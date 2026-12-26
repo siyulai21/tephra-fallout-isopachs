@@ -1,6 +1,10 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**[Expanded map](../../../eruptions/aira-osumi/results/expanded.png)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** of bulk fallout
+**Current primary survey** · [197 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** of bulk fallout
 
 Only two of the 24 measured distal beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
 

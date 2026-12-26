@@ -4,6 +4,8 @@
 
 **monte-burney-mb2** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the ten measured MB2 marker thicknesses in the host sequence as local inventories. The LMP1 minimum does not capture a closed bed and remains partial.
 
+Kilian et al. (2013), p. 12 and Fig. 4, bracket BA1 in lake sediment but report only >10 cm. Both BA1 and LMP1 remain partial. The 27 sections comprise 25 complete and two partial.
+
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
 [Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](provenance.json)

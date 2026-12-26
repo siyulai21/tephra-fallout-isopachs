@@ -1,8 +1,8 @@
 # Askja eruption
 
-**Angular Reach + gap and flank thinning** · 136 accepted observations · 29 March 1875 · Plinian pumice fall, layer D
+**Angular Reach + gap and flank thinning** · 208 accepted observations · 28–29 March 1875 · Preserved B, C and D fallout · 202 minima, six distal pits
 
-The whole-Earth median map integrates to **0.3654 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.2903 and 0.4932 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **0.3703 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.2283 and 0.6747 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **0.3654 km³**. The pointwise 25th and
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 134 | 1.440 | 87.7% | 1 | 2.651 |
-| Quadrants | 134 | 2.711 | 59.0% | 1 | 1.707 |
-| Outer distance band | 34 | 0.974 | 100.0% | 0 | — |
+| Geographic blocks | 1 | 1.414 | 100.0% | 202 | 1.226 |
+| Quadrants | 1 | 1.834 | 100.0% | 202 | 1.237 |
+| Outer distance band | 1 | 1.417 | 100.0% | 46 | 0.787 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,15 +35,15 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 181 km | 82.5° | 2/122 | 0/1 | 8 | 0 |
-| 2 | 126 km | 82.5° | 7/110 | 0/1 | 6 | 0 |
-| 4 | 87.9 km | 82.5° | 7/91 | 0/1 | 4 | 0 |
-| 8 | 56.2 km | 82.5° | 13/73 | 0/1 | 6 | 0 |
-| 16 | 29.7 km | 82.5° | 7/41 | 0/1 | 7 | 0 |
-| 32 | 12.1 km | 84.0° | 5/20 | 0/1 | 5 | 0 |
-| 64 | 3.27 km | 88.5° | 4/16 | 0/1 | 1 | 0 |
-| 128 | 2.07 km | 91.5° | 1/8 | 0/1 | 1 | 0 |
-| 256 | 1.4 km | 93.0° | 3/6 | — | 1 | 1 |
+| 1 | 163 km | 82.5° | 0/1 | 5/177 | 0 | 0 |
+| 2 | 102 km | 82.5° | 1/1 | 17/152 | 0 | 0 |
+| 4 | 60.5 km | 81.0° | — | 24/127 | 0 | 0 |
+| 8 | 29.6 km | 81.0° | — | 33/92 | 0 | 0 |
+| 16 | 6.64 km | 81.0° | — | 25/45 | 0 | 0 |
+| 32 | 3.61 km | 84.0° | — | 7/22 | 0 | 0 |
+| 64 | 2.54 km | 85.5° | — | 5/18 | 0 | 0 |
+| 128 | 1.86 km | 88.5° | — | 1/10 | 0 | 0 |
+| 256 | 1.35 km | 90.0° | — | 3/7 | 0 | 0 |
 
 ## Thickness and area
 

@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from benchmarks.andes_calbuco_water import TABLE, run
+from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.principal_input_figures import packet, readable_ticks
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.catalog import datasets
@@ -67,7 +68,7 @@ def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
     for row in checks:
         assert row["water2020"] == row["water2021"] == ("80" if row in cores else "10")
     included = {r["EvidenceID"] for r in rows(case(CALBUCO)["path"])}
-    assert len(included) == 205
+    assert len(included) == 211
     assert {"M-" + r["site"] for r in checks} - included == {"M-EN02", "M-LPT07", "M-LPT08"}
 
 
@@ -122,7 +123,7 @@ def test_coastal_detail_resolution(slug, lon, lat, span, seconds):
     np.testing.assert_allclose(z, sample(tile, x, y), atol=0.001)
 
 
-@pytest.mark.parametrize("slug,count,key", [(PALMA, 189, "la_palma"), (CALBUCO, 67, "calbuco")])
+@pytest.mark.parametrize("slug,count,key", [(PALMA, 192, "la_palma"), (CALBUCO, 73, "calbuco")])
 def test_distinct_map_layers_and_coverage(slug, count, key):
     record = case(slug)
     with atlas_terrain(slug):
@@ -140,7 +141,7 @@ def test_distinct_map_layers_and_coverage(slug, count, key):
 
 def test_measured_coverage_excludes_ranges_and_minima_and_discloses_large_calbuco_fold():
     for slug, checks in ((CALBUCO, ((135, 137), (83, 137))), (PALMA, ((260, 262), (253, 262)))):
-        rec = case(slug)
+        rec, = wrapped_records([case(slug)])
         source = rows(ROOT / "data" / rec.get("reported_file", rec["file"]))
         with gzip.open(release(slug) / "heldout.csv.gz", "rt") as h:
             predictions = list(csv.DictReader(h))

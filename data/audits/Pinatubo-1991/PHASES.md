@@ -1,6 +1,10 @@
 # Pinatubo 1991 from the opening falls through the late ash
 
-[Phase register](../../inputs/pinatubo-1991-layer-c-phases.csv) · [Expanded reported survey](../../inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting survey](../../inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Map](../../../eruptions/pinatubo-1991-layer-c/results/expanded-transport-trend.png) · [Climactic edition](../../../eruptions/pinatubo-1991-layer-c/README.md)
+**Current primary survey** · [335 sites and holdout scores](../../../eruptions/pinatubo-1991-layer-c/README.md) · [Three-scale map](../../../eruptions/pinatubo-1991-layer-c/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+[Phase register](../../inputs/pinatubo-1991-layer-c-phases.csv) · [Expanded reported survey](../../inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting survey](../../inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/pinatubo-1991-layer-c/results/expanded-transport-trend.png) · [Climactic edition](../../../eruptions/pinatubo-1991-layer-c/README.md)
 
 The register contains **467 readings, 363 section or visit IDs and 361 positions**. Relative to the 235-site [climactic survey](reaudit/localities.csv), it adds 127 positions, resolves four cross-site assignments and drops one sediment-trap equivalent. The additions include repeated station groups and approximate map positions. They are not 127 independent new outcrops. The single-field comparison retains 335 positions. **No log verifies a final, uninterrupted 1991 airfall total.**
 

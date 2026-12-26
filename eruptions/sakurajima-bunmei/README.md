@@ -1,28 +1,24 @@
 # Sakurajima Bunmei eruption
 
-**Eruption age** 1471–1476 CE · **Mapped fallout** P3 Plinian airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1471–1476 CE · **Mapped fallout** P3 fallout · 114 sections including Kurokami. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 113 observations · **0.5496 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 114 observations · **0.5496 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/sakurajima-bunmei-p3-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-p3-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json)
+[Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/PHASES.md)
 
 [Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [114 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 112 complete, 2 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Sakurajima-historical/PHASES.md)
-
-The 114-site edition adds five beds at Kurokami as one minimum of 118 cm. The 113-site map below predates that addition.
-
-The 4 cm lobe follows P3 pumice northeast across Kyushu. The proximal 250 cm section is incomplete and northern sections locally include density-current deposits. Treat both thick inner contours and the opposite offshore flank cautiously. The thin western flank pulls in while the northeastern tip persists. **The 182.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The new Kurokami constraint lies in a survey with a 182° gap. The 32 cm line misses 19 measured beds and encloses six thinner ones. The eastern flank is better constrained than the western sea. **The 182.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Sakurajima Bunmei eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 108 of 113 accepted records. The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0475 km³ (8.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 109 of 114 accepted records. The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0474 km³ (8.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 587 cm at the vent. The nearest accepted site is 2.41 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 585 cm at the vent. The nearest accepted site is 2.41 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -33,8 +29,8 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 104 | 1.534 | 86.9% | 1 | 2.990 |
-| Quadrants | 104 | 1.928 | 97.6% | 1 | 0.976 |
+| Geographic blocks | 104 | 1.536 | 86.9% | 2 | 1.840 |
+| Quadrants | 104 | 1.933 | 97.6% | 2 | 0.962 |
 | Outer distance band | 24 | 1.144 | 100.0% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.5496 | 0.3749 | 8.203 | 1.211 |
+| 0.5496 | 0.3751 | 7.964 | 0.9715 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.348 and 0.929 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.349 and 0.924 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

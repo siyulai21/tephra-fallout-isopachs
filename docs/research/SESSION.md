@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 25 December 2026 UTC · Discovery, Mentolat
-
-[MEN1](../../data/audits/mentolat-men1/README.md) adds 17 sections including one fjord interval and one diffuse upper bound. Six coverage decisions are inferred, including partial recovery at Pepa. The catalogue has 54 cases with phase tables and 5,987 accepted sites. Compare the T-03 road cut with the later paper on early-Holocene Río Mañiguales ash. Seek dates for upper Río Cisnes. Keep Coyhaique Q3 separate. Compare [Discovery instructions](../schedules/tephra-discovery.md) with the live schedule each session.
-
 ## Handover on 25 December 2026 UTC · Expansion, Pacific cores
 
 [Shikotsu](../../data/audits/shikotsu-1/README.md#pacific-core-corrections) revises S189–192 and S201. The 41 cm Minami-Naganuma bed stands. The principal regional-flanks estimate falls from 181.45 to 154.53 km³ and measured distal loss from 1.763 to 1.624 on fewer beds. Omitting S189–192 gives 94.15 km³. Look for measured logs for KH81-3-2 and KH77-1-6. At [Cordón Caulle](../../data/audits/cordon-caulle-2011/README.md#checking-the-illustrated-columns), seek the GPS184 notebook to reconcile the K subtotal. Keep the section partial.
+
+## Handover on 25 December 2026 UTC · Expansion, primary surveys
+
+[Calbuco](../../data/audits/calbuco-2015/TEPU.md) adds six stations including the Tepu tree and five June sections. The 211-site regional-flanks map uses 7 cm as a minimum at CAL112. Volume falls from 0.4199 to 0.3943 km³. Geographic loss rises from 1.513 to 1.548. The [19 revised fits](../../comparisons/README.md#primary-survey-revisions) bring the master CSV to 6,500 sites. VB and BA1 are partial. Keep opening surveys for replay only. Check distal performance at Aira and Taupō. Seek Romero's GPS register, especially DF09-1 and DF10. Check KAL18 and KAL21 against shore positions. The timing of B, disputed DF08 split, seven questioned dustings and 30 April deposit remain unresolved.
 
 ## Session cadence
 

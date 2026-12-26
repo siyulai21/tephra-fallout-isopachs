@@ -1,39 +1,37 @@
 # El Chichón eruption
 
-**Eruption age** 4 April 1982 · 01:35 UTC · **Mapped fallout** Plinian airfall, unit B. [Dating reference](https://doi.org/10.1007/BF01046547)
+**Eruption age** 29 March–4 April 1982 UTC · **Mapped fallout** Preserved A, B and C fallout · 116 minima, one range and one distal bed. [Dating reference](https://doi.org/10.1007/BF01046547)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 63 observations · **0.2815 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 118 observations · **0.3625 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-carey-1986-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/el-chichon-1982/provenance.json)
+[Reported CSV](../../data/inputs/el-chichon-1982-expanded-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/el-chichon-1982/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/el-chichon-1982/PHASES.md)
 
 [Phase observations](../../data/inputs/el-chichon-1982-phases.csv) · [123 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 119 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/el-chichon-1982-expanded-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/el-chichon-1982/PHASES.md)
-
-The eastern survey constrains Unit B better than the southwestern flank. An isolated 0.6 cm bed west-southwest of the vent gives little control on the intervening 1 cm contour. Six reported zeros lack detection limits. The expanded survey puts Ostuacán outside the 2 cm contour despite a reported 15–20 cm range. The Pozo Petrolero marsh core is its only measured bed for validation. About 37% of the expanded volume lies beyond the farthest site. **The 1 cm line encloses only 47/63 records.**
+Combining the March and April falls gives a weakly asymmetric field. Inspect the deep inward bend and sparse southern control. The 2 cm line misses four minima. Only one measured bed anchors the measured holdout score.
 
 ![El Chichón eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 47 of 63 accepted records. The largest gap between station bearings spans 48.7° clockwise from 292.1°. It accounts for **0.00337 km³ (1.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 107 of 118 accepted records. The largest gap between station bearings spans 35.5° clockwise from 305.3°. It accounts for **0.00716 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 8.36 cm 0.969 km from the vent at 126.0° clockwise from north. The nearest accepted site is 2.35 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 11.1 cm 3.71 km from the vent at 351.0° clockwise from north. The nearest accepted site is 0.896 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 1 (1) | 0 (0) | 0 (0) |
+| Displayed | 3/3 | 3 | 1 (1) | 1 (1) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 63 | 1.130 | 95.2% | 0 | — |
-| Quadrants | 63 | 2.034 | 78.1% | 0 | — |
-| Outer distance band | 16 | 1.134 | 93.8% | 0 | — |
+| Geographic blocks | 1 | 1.782 | 100.0% | 116 | 0.994 |
+| Quadrants | 1 | 1.983 | 100.0% | 116 | 0.886 |
+| Outer distance band | 1 | 2.628 | 100.0% | 29 | 1.127 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -41,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.2815 | 0.1574 | 127.8 | 0.1337 |
+| 0.3625 | 0.1841 | 171.4 | 0.136 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.144 and 0.656 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.162 and 0.968 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

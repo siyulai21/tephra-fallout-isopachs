@@ -21,7 +21,7 @@ In each registered [phase table](../templates/phases.csv), decide whether the re
 | Decision | Field evidence |
 |---|---|
 | `complete` | A verified whole local deposit, or a disjoint stack accounting for it from the original base to the intact top. A documented full column can contain fewer phases than the eruption. Check for loss, mixing, omitted beds and sampling before the end. |
-| `partial` | A selected unit, interim accumulation, truncated or eroded log, or other known subset. Individual beds can still have exact measurements. |
+| `partial` | A selected unit, interim accumulation, truncated or eroded log, or other known subset. A `lower_limit` or `minimum` always requires a partial section, even when both contacts are described. Other individual beds can still have exact measurements. |
 
 When contacts are poorly documented, make a binary judgment from the original survey. For example, a post-eruption inventory of whole local beds can support `complete`. Use `partial` for a likely subset or when the evidence supports only a sampled interval. Document how the survey, host sediment, timing or preservation supports the inference in the case audit. Distinguish inferred coverage from observed contacts. A coordinate, a number or a phase name alone cannot establish completeness. A ceiling on a whole local bed remains a ceiling. `PhaseAttribution` can still be `unknown` for either decision.
 

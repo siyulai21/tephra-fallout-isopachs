@@ -1,6 +1,10 @@
 # Aso-4 ash in the Jōetsu cores
 
-**[Expanded map](../../../../eruptions/aso-4/results/expanded.png)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** of bulk fallout
+**Current primary survey** · [118 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** of bulk fallout
 
 The 95% prediction intervals cover 19 of 26 measured distal beds. The 1 cm contour extends about 3,630 km from the vent and much of the offshore field remains unsampled.
 

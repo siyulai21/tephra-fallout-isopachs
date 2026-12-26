@@ -1,8 +1,12 @@
 # Hunga, 15 January 2022 · stage and contact evidence
 
+**Current primary survey** · [62 sites and holdout scores](../../../eruptions/hunga-2022/README.md) · [Three-scale map](../../../eruptions/hunga-2022/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
 **The recovered station table changes the Nomuka-iki constraint.** Use ≥1.5 cm of preserved ash at HT117_tot in the expanded field. The earlier ≥4 cm value depends on an unresolved bulk reading across coral sand. The [signed 59-position reconstruction](README.md) preserves the earlier selection for comparison.
 
-[66 observations at 64 sections](../../inputs/hunga-2022-phases.csv) · [62 reported positions](../../inputs/hunga-2022-expanded-reported.csv) · [Fitting input](../../inputs/hunga-2022-expanded-fitting.csv) · [Map](../../../eruptions/hunga-2022/results/expanded-transport-trend.png)
+[66 observations at 64 sections](../../inputs/hunga-2022-phases.csv) · [62 reported positions](../../inputs/hunga-2022-expanded-reported.csv) · [Fitting input](../../inputs/hunga-2022-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hunga-2022/results/expanded-transport-trend.png)
 
 ## Station reconciliation on 24 December 2026
 

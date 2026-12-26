@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv",
-  "input_sha256": "69bab496f43c9160735d64292ce56d1470679de5419417c392bc6d983209f73a",
+  "input": "data/inputs/aniakchak-1931-t1-expanded-fitting.csv",
+  "input_sha256": "4580f7b570d4e68fc1807b8c08ba623baba562dc5398093ca5d1960a6b5d0f67",
   "presentation": {
-    "title": "Aniakchak, 1931 T1",
+    "title": "Aniakchak, 1931",
     "age": "May 1931",
-    "target": "Opening magmatic fall, unit T1",
+    "target": "Preserved T1, T2 and T3 fallout \u00b7 56 of 58 sites give minima",
     "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
   },
   "projection": "+proj=laea +lat_0=56.90548045 +lon_0=-158.21179797 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,21 +13,21 @@
     56.90548045
   ],
   "reported_counts": {
-    "Lower limit": 6,
-    "Measured": 24,
-    "Range": 7
+    "Lower limit": 56,
+    "Measured": 1,
+    "Upper limit": 1
   },
-  "n_rows": 37,
+  "n_rows": 58,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -7.822044031476089,
-    -9.342336186846076,
-    16.583606861356003,
-    12.4618473981782
+    -32.0817414887124,
+    -18.19878102656441,
+    54.806553570405526,
+    40.97718431079509
   ],
   "colour_limits_cm": [
-    0.1,
-    164.0
+    0.5,
+    384.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
   "basemap_relief": {
@@ -55,10 +55,22 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -7.729873571773941,
-        -6.553899691036207,
+        -26.149774497218726,
+        2.013891483670557,
+        -24.759561776272836,
+        3.404104204616444
+      ],
+      "input_rows": [
+        47
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -6.790368187413419,
+        -5.756536324902774,
         2.811348573652748,
-        12.369676938476053
+        1.1381277413216626
       ],
       "input_rows": [
         6,
@@ -67,6 +79,28 @@
         9,
         10,
         11,
+        36,
+        37,
+        38,
+        42,
+        43,
+        44,
+        45,
+        46,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -6.988601945748368,
+        1.1381277413216626,
+        2.811348573652748,
+        11.628405312450479
+      ],
+      "input_rows": [
         17,
         18,
         19,
@@ -76,53 +110,100 @@
         32,
         34,
         35,
-        36,
-        37,
-        38
+        41
       ]
     },
     {
-      "file": "detail-02.png",
+      "file": "detail-04.png",
       "bounds_km": [
         2.811348573652748,
-        -9.095725948563949,
-        16.336996623073876,
-        8.176016527440721
+        -4.274286111608415,
+        5.408483386866131,
+        7.678737979234546
       ],
       "input_rows": [
         2,
         3,
         4,
         5,
-        12,
         13,
         14,
         15,
         16,
-        20,
-        21,
-        22,
         24,
         25,
         26,
         27,
         28,
         29,
-        33
+        54,
+        58
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        5.408483386866131,
+        -14.435193895612176,
+        17.58564513291709,
+        16.191658729150376
+      ],
+      "input_rows": [
+        12,
+        20,
+        21,
+        22,
+        33,
+        39,
+        40,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        27.052450434431528,
+        9.30377701890369,
+        28.442663155377417,
+        10.693989739849576
+      ],
+      "input_rows": [
+        52
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        12.729143980756701,
+        27.245019463307987,
+        51.83579292456756,
+        40.280569111244944
+      ],
+      "input_rows": [
+        53,
+        59
       ]
     }
   ],
-  "row_sources": "data/audits/aniakchak-1931/localities.csv",
-  "row_sources_sha256": "6a58fd4bcbc72b5d8a213121fae2c83450147b0e933dab4e4a7741db2bb33e00",
-  "reported_input": "data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv",
-  "reported_input_sha256": "782780f98ecfab66a33efd7dd0309d2a711219622252a3ad1310837832ce1444",
-  "audit": "data/audits/aniakchak-1931/provenance.json",
-  "audit_sha256": "f3af76ae7191bb923ca71183ce2607cfe1e4a2f37c20525170557e7f2eb2de63",
+  "row_sources": "data/inputs/aniakchak-1931-t1-phases.csv",
+  "row_sources_sha256": "4845eda23e70bae29c7e460caca027e2788c913e2923beb94f0e8edbd2f35cc9",
+  "reported_input": "data/inputs/aniakchak-1931-t1-expanded-reported.csv",
+  "reported_input_sha256": "5269c575e4f895db5c44a7ebef6a3dc5fadf6857ad1c3967e8acc3745ed28ab9",
+  "audit": "data/audits/aniakchak-1931/phase-provenance.json",
+  "audit_sha256": "cca295c6c10afd415327dcce44b61cea83fb7aa7cde0bf5f633c8cbdf5e95f54",
   "files_sha256": {
-    "overview.png": "be376382d87af303c86b32e5c2f9a2bd6dece172567d4cbc2dbd098b5e18f3a0",
-    "detail-01.png": "7b4fb59b50a383f64a91c979431d72c25c81788886d1552d518af300003602eb",
-    "detail-02.png": "d5dbaed4ebce9109a5c2f96feff3e486150549c312d47192e4cc2af047b13b60",
-    "sites.csv": "1a57b45b9fcb5aaf3c47284a1cd43fd6a3bd24e83b214bdfdf9dad3511090bcb",
-    "README.md": "b7a202965c363cb5a4c357ef67de27dff8942f1fed619d9b4cd1627037435eb2"
+    "overview.png": "121b85cb8ae8b2e57ec2171a68f2ecff4d00949dd4ccce3f6aef6f8a69f7dce9",
+    "detail-01.png": "e28e94fff389aef9e54e48dd4938b97e59198f98e1c4fe8701f310c2a9bec47e",
+    "detail-02.png": "17135974bfb7de9fdbf2359a81bdb7326f5a158f087206e017011295e7c607ed",
+    "detail-03.png": "e25e47ee14d160f75a8c0e7ad0cddccbd83c8d4c5343d72fcc4ca3a19b226d57",
+    "detail-04.png": "41854bca36d47a70eaafa09236f7565b2457c6b4fa359c9c3c469717e81c609f",
+    "detail-05.png": "b6f53ba4446f202250bf13ffd953e49fd937f194b628534cfa2bbaf55bb08447",
+    "detail-06.png": "dc8b164888005ba9b7d56d994d88b11dcd0af5e70aa1b0538fa0cec36bef7b2c",
+    "detail-07.png": "978d93e072615f575fdaaf3e3e4ba2645549a3625a18d50f149e88053a01bc52",
+    "sites.csv": "09186a4860044068c7d492e79437667903c15776411c5881082849e439ada535",
+    "README.md": "95119f2ec5990e47e2be2587084aee48af6a0410492f521b7732f31d624c7d05"
   }
 }

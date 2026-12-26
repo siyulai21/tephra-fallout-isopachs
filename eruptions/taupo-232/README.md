@@ -1,39 +1,37 @@
 # Taupō eruption
 
-**Eruption age** 232 CE · **Mapped fallout** Rotongaio ash fall, subunit Rn-C. [Dating reference](https://doi.org/10.1177/0959683611425551)
+**Eruption age** 232 CE · **Mapped fallout** Preserved Y1–Y5 fallout · 248 of 257 sites give minima. [Dating reference](https://doi.org/10.1177/0959683611425551)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 147 observations · **0.0896 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 257 observations · **8.416 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/provenance.json)
+[Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/taupo-232/PHASES.md)
 
 [Phase observations](../../data/inputs/taupo-232-phases.csv) · [266 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 9 complete, 257 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/taupo-232/PHASES.md)
-
-The Rotongaio C lobes meet at a pronounced waist on the 0.25 cm contour. The western margin crosses unsampled lake water. The field represents one ash bed within phase 4, and four ranges starting at zero supply only upper limits. In the separate Y1–Y5 survey, the 64 cm loop misses 99 of 103 minima at least that thick. The 4 cm lobe reaches 195 km southeast across unsampled water. Only two of seven withheld distal measurements fall within the 95% intervals. The 9.32 km³ integral describes a mixture of incomplete logs. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 89/147 records.**
+The Y1–Y5 lobe extends east over the sea. The 64 cm line misses 99 minima and distal prediction is weak. Incomplete sections and the 115° gap make the combined-field peak and distal tail uncertain. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Taupō eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 89 of 147 accepted records. The largest gap between station bearings spans 142.3° clockwise from 197.6°. It accounts for **0.0107 km³ (12.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 240 of 257 accepted records. The largest gap between station bearings spans 114.6° clockwise from 210.2°. It accounts for **0.186 km³ (2.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 19.6 cm at the vent. The nearest accepted site is 3.99 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 170 cm at the vent. The nearest accepted site is 3.96 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 4/4 | 4 | 1 (1) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 4 (3) | 0 (0) | 0 (0) |
+| Displayed | 5/5 | 5 | 1 (1) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 3 (3) | 1 (1) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 137 | 1.259 | 88.9% | 0 | — |
-| Quadrants | 137 | 1.890 | 86.4% | 0 | — |
-| Outer distance band | 36 | 1.308 | 80.6% | 0 | — |
+| Geographic blocks | 7 | 2.085 | 100.0% | 248 | 1.194 |
+| Quadrants | 7 | 2.178 | 100.0% | 248 | 1.154 |
+| Outer distance band | 7 | 4.770 | 28.6% | 56 | 0.990 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -41,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.0896 | 0.03772 | 2.213 | 0.128 |
+| 8.416 | 3.136 | 5599 | 2.321 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0501 and 0.19 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 3.82 and 21.3 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

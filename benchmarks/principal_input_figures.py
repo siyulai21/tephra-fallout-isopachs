@@ -83,7 +83,7 @@ NEAR_VENT = {
     "b-tm": ("Changbaishan–Tianchi area", (-47., -21., 71., 62.)),
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
     "novarupta-1912": ("Katmai, Shelikof Strait and Kodiak", (-107., -105., 199., 65.)),
-    "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 52., 45.)),
+    "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 60., 45.)),
 }
 # Give the nearby offshore and inland plates their own index when their numbers
 # crowd the vent on the overview.
@@ -410,7 +410,11 @@ def digest(path):
 
 def audited_rows(record):
     data, meta = audited_data(record["path"])
-    ledger, provenance = provenance_reader(record["slug"])
+    if any(e.get("phase_baseline") for e in record.get("previous_inputs", [])):
+        from benchmarks.principal_input_sources import phase_provenance
+        ledger, provenance = phase_provenance(ROOT / "data" / record["phases_file"])
+    else:
+        ledger, provenance = provenance_reader(record["slug"])
     with record["path"].open(newline="", encoding="utf-8-sig") as stream:
         raw = dict(enumerate(csv.DictReader(stream), 2))
     order = np.argsort(data.row_ids)
@@ -919,6 +923,7 @@ def case_page(record, manifest, directory):
                  f"[{VINCENT_CREDIT}](https://doi.org/10.5281/zenodo.5571936) · GSHHG elsewhere.")
     if record["slug"] == "calbuco-2015":
         shore = ("Contains data supplied by UKRI. "
+                 "See the [Tepu and June sections](../../../data/audits/calbuco-2015/TEPU.md). "
                  "See the [Table S3 and companion readings](../../../data/audits/calbuco-2015/primary/README.md). "
                  "The lake district uses a WorldCover permanent-water mask. "
                  "See the [core site and shoreline comparison](../../../data/audits/calbuco-2015/WATER.md). "

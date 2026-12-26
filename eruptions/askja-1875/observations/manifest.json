@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/askja-1875-sparks-layer-d-fitting.csv",
-  "input_sha256": "fa12a562c0d529124659eddc6e6d06bb81cd48da1a63d4039b9af00dc37267d0",
+  "input": "data/inputs/askja-1875-expanded-fitting.csv",
+  "input_sha256": "774e847a9c08815577e8952eb1d3b8a098f16b6ff7bd0580f51bfa3d3cc118bb",
   "presentation": {
     "title": "Askja eruption",
-    "age": "29 March 1875",
-    "target": "Plinian pumice fall, layer D",
+    "age": "28\u201329 March 1875",
+    "target": "Preserved B, C and D fallout \u00b7 202 minima, six distal pits",
     "age_source": "https://doi.org/10.1098/rsta.1981.0023"
   },
   "projection": "+proj=laea +lat_0=65.037097927 +lon_0=-16.74173182 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,20 +13,20 @@
     65.037097927
   ],
   "reported_counts": {
-    "Lower limit": 1,
-    "Measured": 134,
-    "Range": 1
+    "Lower limit": 202,
+    "Measured": 1,
+    "Upper limit": 5
   },
-  "n_rows": 136,
+  "n_rows": 208,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -15.662996222772552,
-    -23.616848194546833,
+    -23.616848194546932,
     157.25562643667175,
-    65.83168150108412
+    65.83168150108405
   ],
   "colour_limits_cm": [
-    0.2,
+    0.1,
     480.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -55,10 +55,10 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -2.940412937675494,
-        -2.481907609993197,
+        -2.9404129376754393,
+        -2.4819076099928026,
         0.14171114066742815,
-        2.503605642848473
+        2.503605642848281
       ],
       "input_rows": [
         3,
@@ -78,9 +78,9 @@
       "file": "detail-02.png",
       "bounds_km": [
         0.14171114066742815,
-        -2.527202451165068,
-        2.7803686646805335,
-        2.8679970964092867
+        -2.5272024511651026,
+        2.780368664680541,
+        2.867997096409332
       ],
       "input_rows": [
         2,
@@ -103,33 +103,67 @@
       "file": "detail-03.png",
       "bounds_km": [
         8.0,
-        -4.267427605722034,
-        9.892644427220146,
-        5.0
+        -3.7408776084747455,
+        9.46940548870002,
+        0.516060440187348
       ],
       "input_rows": [
-        36,
-        48,
         57,
         60,
         62,
-        66
+        66,
+        175,
+        177,
+        179
       ]
     },
     {
       "file": "detail-04.png",
       "bounds_km": [
-        9.892644427220146,
-        -5.160752119882524,
-        17.160091354189632,
-        8.178322199683876
+        8.216564832607554,
+        1.4132657616285706,
+        9.519567639961355,
+        5.0
       ],
       "input_rows": [
-        29,
-        31,
-        33,
-        34,
-        35,
+        36,
+        48,
+        147,
+        156
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        11.703103816942614,
+        -4.33132977444793,
+        14.25923767920812,
+        0.0499609017776122
+      ],
+      "input_rows": [
+        58,
+        59,
+        61,
+        63,
+        64,
+        65,
+        67,
+        171,
+        172,
+        174,
+        176,
+        178
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        9.613288305631617,
+        0.0499609017776122,
+        16.587679083935193,
+        3.7757865983247276
+      ],
+      "input_rows": [
         39,
         42,
         46,
@@ -138,22 +172,71 @@
         52,
         54,
         55,
-        58,
-        59,
-        61,
-        63,
-        64,
-        65,
-        67
+        151,
+        153,
+        157,
+        158,
+        162,
+        163,
+        167,
+        169
       ]
     },
     {
-      "file": "detail-05.png",
+      "file": "detail-07.png",
       "bounds_km": [
-        17.162752548540936,
-        -5.742782088372999,
-        31.278788677052788,
-        14.836111577644528
+        10.665488081730082,
+        3.9671359393124392,
+        12.867401680866635,
+        7.236880830349748
+      ],
+      "input_rows": [
+        29,
+        31,
+        33,
+        34,
+        35,
+        143,
+        144,
+        146,
+        148
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        16.655491708511356,
+        -4.9170322655483325,
+        28.046708985338334,
+        4.810682154941491
+      ],
+      "input_rows": [
+        37,
+        45,
+        50,
+        53,
+        116,
+        119,
+        124,
+        128,
+        150,
+        159,
+        161,
+        164,
+        165,
+        198,
+        200,
+        202,
+        203
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        20.925987259665636,
+        4.810682154941491,
+        26.102547554044612,
+        13.77081260297371
       ],
       "input_rows": [
         25,
@@ -162,24 +245,34 @@
         28,
         30,
         32,
-        37,
-        45,
-        50,
-        53,
-        108,
-        116,
-        119,
-        124,
-        128
+        138,
+        139,
+        140,
+        141,
+        142,
+        145
       ]
     },
     {
-      "file": "detail-06.png",
+      "file": "detail-10.png",
+      "bounds_km": [
+        29.159967639747883,
+        7.905495887130885,
+        29.525446811328045,
+        8.027322277657605
+      ],
+      "input_rows": [
+        108,
+        192
+      ]
+    },
+    {
+      "file": "detail-11.png",
       "bounds_km": [
         31.278788677052788,
-        -11.978252618231103,
+        -11.978252618231142,
         47.05309694278528,
-        20.97758286389314
+        20.97758286389333
       ],
       "input_rows": [
         89,
@@ -191,16 +284,53 @@
         121,
         126,
         130,
-        134
+        134,
+        183,
+        186,
+        188,
+        193,
+        197,
+        199,
+        201
       ]
     },
     {
-      "file": "detail-07.png",
+      "file": "detail-12.png",
       "bounds_km": [
         47.05309694278528,
-        -15.347954208157311,
-        81.10072893642501,
-        37.27267067433884
+        -13.404977302554844,
+        59.72446009223869,
+        18.434242415670422
+      ],
+      "input_rows": [
+        93,
+        97,
+        101,
+        105,
+        106,
+        109,
+        111,
+        115,
+        122,
+        127,
+        131,
+        133,
+        135,
+        185,
+        189,
+        191,
+        194,
+        195,
+        196
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        59.72446009223869,
+        -10.341754573013201,
+        81.10072893642504,
+        36.75633618282184
       ],
       "input_rows": [
         77,
@@ -208,58 +338,47 @@
         85,
         87,
         91,
-        93,
-        97,
         98,
-        101,
         103,
-        105,
-        106,
-        109,
-        111,
-        115,
-        122,
         125,
-        127,
         129,
-        131,
-        133,
-        135
+        184,
+        187,
+        190
       ]
     },
     {
-      "file": "detail-08.png",
+      "file": "detail-14.png",
       "bounds_km": [
-        81.10072893642501,
-        -15.205208287596843,
-        151.0880908027311,
-        20.130590041446613
+        81.10072893642504,
+        -11.705939869160133,
+        117.16040135440845,
+        23.10524469318947
       ],
       "input_rows": [
+        86,
         88,
         90,
-        92,
         95,
         96,
-        100,
         102,
         104,
-        110,
         113,
         114,
         117,
         120,
         123,
-        132
+        132,
+        182
       ]
     },
     {
-      "file": "detail-09.png",
+      "file": "detail-15.png",
       "bounds_km": [
-        81.10072893642501,
-        20.130590041446613,
-        139.1990723521138,
-        58.09522090369679
+        82.58141824615831,
+        23.10524469318947,
+        122.73883044897657,
+        56.397527792610816
       ],
       "input_rows": [
         68,
@@ -272,21 +391,58 @@
         75,
         76,
         78,
-        79,
         80,
         82,
-        83,
         84,
-        86
+        181
       ]
     },
     {
-      "file": "detail-10.png",
+      "file": "detail-16.png",
       "bounds_km": [
-        3.199655089400944,
-        0.2138072141577107,
-        7.5083730138820055,
-        4.21202488522906
+        124.71126004264703,
+        4.329391519560998,
+        146.63622028281844,
+        31.8097558283139
+      ],
+      "input_rows": [
+        79,
+        83,
+        92,
+        100,
+        110,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ]
+    },
+    {
+      "file": "detail-17.png",
+      "bounds_km": [
+        6.043077831081677,
+        -4.174710324412742,
+        8.0,
+        1.4045527285962627
+      ],
+      "input_rows": [
+        56,
+        166,
+        168,
+        170,
+        173,
+        180
+      ]
+    },
+    {
+      "file": "detail-18.png",
+      "bounds_km": [
+        3.2000548394662847,
+        1.4045527285962627,
+        7.504497176291963,
+        4.211625135164153
       ],
       "input_rows": [
         38,
@@ -295,7 +451,11 @@
         43,
         44,
         51,
-        56
+        149,
+        152,
+        154,
+        155,
+        160
       ]
     }
   ],
@@ -312,36 +472,49 @@
     "detail_numbers": [
       1,
       2,
-      10
+      17,
+      18
     ],
-    "observations": 32,
+    "observations": 42,
     "split_details": [
       {
         "original_detail": 3,
-        "regional_detail": 10
+        "regional_detail": 17
+      },
+      {
+        "original_detail": 4,
+        "regional_detail": 18
       }
     ]
   },
-  "row_sources": "data/audits/askja-1875/localities.csv",
-  "row_sources_sha256": "3a6c803faaf9ea73d440190fdc8a232f8ede3dabd499a84526112463fc148a00",
-  "reported_input": "data/inputs/askja-1875-sparks-layer-d-reported.csv",
-  "reported_input_sha256": "e6a9d8092056eba2d51885a8a3290b5b69347d0f0750c28e76c862448cc15089",
-  "audit": "data/audits/askja-1875/provenance.json",
-  "audit_sha256": "55061fc5ba80980f94e85506914a97f5502a980724d3a19893aa7f180792aa00",
+  "row_sources": "data/inputs/askja-1875-phases.csv",
+  "row_sources_sha256": "8c2a5a7cd5f395da20064900c200ce120092f9262c8445af3ad69b632bce1d85",
+  "reported_input": "data/inputs/askja-1875-expanded-reported.csv",
+  "reported_input_sha256": "1f76b59ce806a2ffa459275c46c6dfd2ccf77d54de0ac8f75d2682628a7a1892",
+  "audit": "data/audits/askja-1875/phase-provenance.json",
+  "audit_sha256": "0b5788d8e33944dc8b90d77ff4120057f9a87836ac1063ac028f27b363bfc71a",
   "files_sha256": {
-    "overview.png": "9b5216606fa15fc4a0ad87b33e981f8cb3f2b163e92c3d6bb1b8f6e69fc930e8",
-    "detail-01.png": "bba678287383cbea2cad62f4178d2dac1b8e14e46c2e7b5943587ea3ef61f372",
-    "detail-02.png": "07b541fc48e1ebb80f11f25d14ae86d609602b05bb53d3b87f95a938743c6330",
-    "detail-03.png": "0158b12df31f4103b2007f69a7f6f1a5a028503348e16bfb8672c4f784e62c9e",
-    "detail-04.png": "879a5293c5d531e38431dd4614e52f06b120559f635a2a50b72451f71d070b5c",
-    "detail-05.png": "9203bf7863290ded823fb7893969ef8c584a67a5fd5a069c28ccd5d3c36b555b",
-    "detail-06.png": "3eee7cf5d5e17c1d0188ec1fb82b1466aa8680d611c8d26d4e3b6d5962b33be0",
-    "detail-07.png": "68a1d25d6cc7847d0b097175d91dbf92bb75a5661da53f1c1960353796cc2486",
-    "detail-08.png": "36ac2338aefda975accfe408060d0401bfa81ae9598c283dc9934df85229fc8b",
-    "detail-09.png": "10510a7337d24966de8d1f3733caae3de6a4a2077a3a8206e5c66cefaaf2d1b1",
-    "detail-10.png": "3128a65e5bada2c3f99452962f3ad6776dacf7eef8b35559e349226c45d7db46",
-    "near-vent.png": "ad534860e42fe4907522036577f6de4170f4cd935fa7b0d486ac5f0e2b71dca2",
-    "sites.csv": "5836613ba341821ea38d387dea6072b515ad98e5caa842dcbf900186db2e5332",
-    "README.md": "8bc0bb88b06a3b82d326b0ffc143b9daad371d99cbe283d917f238268f2107c3"
+    "overview.png": "d5b43d4d2c0b3d76c4d4bab7e3048a7f954175982b35176c66e0858b833f0696",
+    "detail-01.png": "97ba15ab37e7027b485be89ff91f525bf3bb510889b1d16a60a48dcdbd807e92",
+    "detail-02.png": "e402af7c77b5ec757fcea22c5d8a614452faffe5b98c0ae3ddaa0cc9991b8bc6",
+    "detail-03.png": "501a482a4b9b65d4521c2d1a848d26f047ee0b9646815fb1442ea5836cb50cd7",
+    "detail-04.png": "b97e9ae559ad67c69a5f06167e5517ab756a4d543ed3fd2bb69d60b45ddf26f8",
+    "detail-05.png": "11bbc4129a568cb18ee5513c02a584139f94b8b46294caf5853698ee4fc26e3f",
+    "detail-06.png": "171b7537b42c82b021cde7a686fd0284ac5bab1210dd61ba35e2187045fdd52e",
+    "detail-07.png": "e86e3fde779fc3369fd1c2aabbab9d9f8252f86f1ff3c83030a9f3b7af2013a7",
+    "detail-08.png": "18b5c2385c9dffe31c1c320fe87d1a1984c14a93c21bdd4cf9705212149d2ddc",
+    "detail-09.png": "24a77c552b8416bd2ce92d16190c4c48c2a3960b844513c61e04ce7b95e17937",
+    "detail-10.png": "a051a3f1d3ef803063210c43fc6f03d83689be2b5373dfe769827b5c1c09723a",
+    "detail-11.png": "5cc163e36b0a825c578175bee9bdfbba94e2a2a64228582f23aa9c370d2b602f",
+    "detail-12.png": "23f7a13361ab79123609d7147cc07e706e514f1350546cda0c29c3ad17aa7c30",
+    "detail-13.png": "1543c37ba974c658ce2d2d8aba8f79f2a81e32fa30c5baebbc2f2c0afbd00e4b",
+    "detail-14.png": "ed9ec9f3e850cb8221b4f1172e740d2c14603daafa06fb131e5a1ee8b5b752af",
+    "detail-15.png": "7406b59f60eed4b4504009cb6b3b0ae85fac054e329820687618a44accd3b130",
+    "detail-16.png": "7b129840e50e2ac7b53dba281a0059dd57fe93961fd8fff0b798d19f2d66a449",
+    "detail-17.png": "57be74c3e33c67e7dcbc0fe5c68d9b76a8ac26a79965e8b8fdc8398d5ad0bfb8",
+    "detail-18.png": "9a8cda4151a4032651113b26a2f9f34c183912b27980303fdb41fd4ffc01d7ab",
+    "near-vent.png": "b6cabf445f29da0a1e35d67788b07100acfb0546f38b85d6cd592b1fde8f4d4c",
+    "sites.csv": "13b7254a5c280ec72daccfded41bb0c41315c0c300213d4e0795eed515db2781",
+    "README.md": "af7098f2556ce3914dc2ea821f9d577fd137ae89a38108ceecd83441fa9847d0"
   }
 }

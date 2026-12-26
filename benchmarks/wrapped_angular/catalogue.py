@@ -207,6 +207,8 @@ def input_page(records):
             page = next((p / "README.md" for p in (folder, *folder.parents)
                          if p != audits and p.is_relative_to(audits) and (p / "README.md").is_file()),
                         ROOT / "data" / audit)
+            if notes := json.loads((ROOT / "data" / audit).read_bytes()).get("accounts"):
+                page = ROOT / "data" / notes
             evidence = f"[Field audit](../{page.relative_to(ROOT / 'data').as_posix()})"
         else:
             evidence = f"[Inclusion flags]({case}#principal-thickness-dataset) · Source audit pending"

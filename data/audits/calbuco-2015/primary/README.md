@@ -6,9 +6,11 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [reconstruction](../../../../eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
+**Historical control.** See the [211-site primary survey](../TEPU.md) for the current field, fit and scores.
 
-[Reported depths](../../../inputs/calbuco-2015-primary-reported.csv) · [Fitting table](../../../inputs/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Site atlas](../../../../eruptions/calbuco-2015/observations/README.md)
+**The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [205-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
+
+[Reported depths](../../../inputs/calbuco-2015-primary-reported.csv) · [Fitting table](../../../inputs/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Control site atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/observations/README.md)
 
 ## Which evidence changed the input?
 
@@ -108,8 +110,15 @@ python -m benchmarks.wrapped_angular.field_validation --paired
 
 ## Phase evidence at the 205 stations
 
-The [register](../../../inputs/calbuco-2015-phases.csv) keeps the same
-locations, 137 measurements, 54 ranges, seven minima and seven ceilings.
+The [current primary survey](../TEPU.md) adds five June logs and the Tepu T5 tree.
+[Romero et al. (2023)](https://doi.org/10.5027/andgeoV50n3-3650), Fig. 2 on p. 324,
+Fig. 9B on p. 335 and the section on p. 336 give the position and two beds. The new CSV distinguishes
+original and preserved thickness in the paired workbooks. It uses a 7 cm
+minimum for the full airfall at CAL112. This earlier 205-site edition retains
+the 7–8 cm interval on the surviving bed.
+
+At these 205 locations the [register](../../../inputs/calbuco-2015-phases.csv)
+keeps 137 measurements, 54 ranges, seven minima and seven ceilings.
 The target remains 22–23 April. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 describe a smaller southeast-directed pulse on 30 April (§2). The reviewed
 tables yield no separately tied 30 April depth. Later sampling alone cannot
@@ -118,8 +127,8 @@ separate that contribution. No third-pulse absence is inferred.
 **Two pulses in a single reading.** DF07 has the full 19 cm sequence
 (Fig. 3B–B′ and §4.1). Keep A and B including the internal B1 in P1 and
 C and D in P2 following §4. The 0.5 cm B1 is already inside the total.
-The [other logs](../../../sources/calbuco-2015/Romero-sections.csv) still
-lack a reliable station crosswalk. Fig. 1B locates the station symbols. Fig. 3 places DF05
+The [five newly located logs](../TEPU.md#five-field-sections-from-the-june-transects)
+use approximate positions from Fig. 1B in the 211-site edition. Fig. 3 places DF05
 at 14 km and Table 2 gives 15 km. Neither a nearby
 Reckziegel station nor similar thickness establishes a match. The
 [Chilean thesis](https://repositorio.uchile.cl/handle/2250/142799) remains
@@ -141,15 +150,17 @@ EN02 location and the unregistered KAL-26 tie as in the [earlier review](../READ
 Cross-check [BGS 114389](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md)
 Table S3 against CalbucoMapLocs D (original total in mm), E–F
 (preserved thickness and notes), matching the site and coordinates.
-At rows 24–26, 114–115, 121–127, 129–132 and 135–141 the original
-total agrees with the retained value or range and its notes. These 23
-local totals are complete for the survey target, with unknown pulse
-shares. Keep the preserved 7–8 cm at CAL112 partial against the original
+At rows 24–26, 114–115, 121–127, 129–133 and 135–141 the original
+total agrees with the retained value or range and its notes. These 24
+local totals include LB230415-6. Row 133 gives 0.5 mm in both D and E
+with no question in F. S3 D158 gives 0.05 cm. The questioned limits at
+CAL073–079 do not transfer here. All 24 retain unknown pulse shares.
+Keep the preserved 7–8 cm at CAL112 partial against the original
 10 cm. Neither of its neighbours supplies that difference.
 
-The remaining 174 stations lack evidence of both boundaries or an
-unambiguous original total. These include the questioned 0.5 mm LB230415-6,
-preserved-only depths, land comparisons lacking an exposure description
+The remaining 173 stations lack evidence of both boundaries or an
+unambiguous original total. These include preserved depths without
+original estimates, land comparisons lacking an exposure description
 and point reports in the [source review](../SEARCH_AND_GAPS.md).
 A strict inequality describes the observation, without proving erosion,
 full recovery or membership of a specific pulse.

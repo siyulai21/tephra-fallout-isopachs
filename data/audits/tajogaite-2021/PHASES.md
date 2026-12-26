@@ -1,6 +1,10 @@
 # Tajogaite · from the first falls to the December shutdown
 
-**[Expanded map](../../../eruptions/tajogaite-2021/results/expanded.png)** · Angular Reach with regional flanks · 285 sites · **0.068965 km³** of bulk fallout
+**Current primary survey** · [285 sites and holdout scores](../../../eruptions/tajogaite-2021/README.md) · [Three-scale map](../../../eruptions/tajogaite-2021/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../eruptions/tajogaite-2021/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 285 sites · **0.068965 km³** of bulk fallout
 
 The 95% intervals cover 69 of 72 measured distal beds. The 1 cm contour misses eight of the 234 measured beds at least that thick.
 

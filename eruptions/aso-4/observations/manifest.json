@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/aso-4-occurrence-review-fitting.csv",
-  "input_sha256": "069484533df3fe924424f3f862f113b39d22fdd62bfb0e3e464a02114f596e40",
+  "input": "data/inputs/aso-4-expanded-fitting.csv",
+  "input_sha256": "9c61bbff5dbfa367487e5946ce971b5d27d1a3467c1f87240139d1ef74441663",
   "presentation": {
     "title": "Aso-4 caldera-forming eruption",
     "age": "86.4 \u00b1 1.1 ka",
-    "target": "Primary Aso-4 tephra fallout",
+    "target": "Fallout with two MD179 sediment bounds \u00b7 118 sites",
     "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
   },
   "projection": "+proj=laea +lat_0=32.884444 +lon_0=131.103889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -16,22 +16,15 @@
     "Lower limit": 3,
     "Measured": 89,
     "Range": 15,
-    "Upper limit": 9
+    "Upper limit": 11
   },
-  "n_rows": 116,
-  "pseudo_rows_omitted": [
-    86,
-    87,
-    88,
-    89,
-    90,
-    91
-  ],
+  "n_rows": 118,
+  "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -503.4955609942657,
-    -645.4403232076272,
-    3124.3341825609104,
-    2072.482586845564
+    -503.4955609942656,
+    -645.440323207627,
+    3124.334182560909,
+    2072.4825868455646
   ],
   "colour_limits_cm": [
     0.1,
@@ -63,9 +56,9 @@
       "file": "detail-01.png",
       "bounds_km": [
         -282.5063070413399,
-        -236.83061581547187,
-        313.3444624817363,
-        225.06213375859357
+        -236.83061581547193,
+        313.34446248173623,
+        225.06213375859346
       ],
       "input_rows": [
         4,
@@ -80,17 +73,17 @@
         83,
         84,
         85,
-        92,
-        108
+        86,
+        102
       ]
     },
     {
       "file": "detail-02.png",
       "bounds_km": [
-        -25.77244157888977,
-        400.7158000785085,
-        333.94546483511846,
-        772.0466904977546
+        -25.77405646119773,
+        400.71418519620056,
+        333.9470797174264,
+        772.0623478349145
       ],
       "input_rows": [
         23,
@@ -98,21 +91,21 @@
         25,
         31,
         48,
-        93,
-        94,
-        95,
-        96,
-        97,
-        109
+        87,
+        88,
+        89,
+        90,
+        91,
+        103
       ]
     },
     {
       "file": "detail-03.png",
       "bounds_km": [
         576.6397343413496,
-        -397.7640824103349,
+        -397.76408241033477,
         634.6850102382325,
-        -339.7188065134521
+        -339.71880651345197
       ],
       "input_rows": [
         36
@@ -122,9 +115,9 @@
       "file": "detail-04.png",
       "bounds_km": [
         340.2030682834338,
-        150.38867206283624,
-        689.2033951366228,
-        657.351328576781
+        150.38867206283652,
+        689.2033951366227,
+        657.3513285767808
       ],
       "input_rows": [
         15,
@@ -140,44 +133,46 @@
         78,
         80,
         81,
-        104,
+        98,
+        99,
+        100,
         105,
-        106,
-        111,
-        113,
-        120,
-        121
+        107,
+        114,
+        115,
+        118,
+        119
       ]
     },
     {
       "file": "detail-05.png",
       "bounds_km": [
         439.71098919413146,
-        755.5081351851971,
-        689.2033951366228,
-        1328.187067167636
+        755.5081351851973,
+        689.2033951366227,
+        1328.1870671676363
       ],
       "input_rows": [
         7,
         16,
         44,
-        98,
-        99,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119
+        92,
+        93,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
       ]
     },
     {
       "file": "detail-06.png",
       "bounds_km": [
-        689.2033951366228,
-        -105.51815594250544,
-        1144.083251223347,
-        790.1792043654073
+        689.2033951366227,
+        -105.47499696435075,
+        1144.0832512233471,
+        789.9915566343
       ],
       "input_rows": [
         9,
@@ -198,17 +193,17 @@
         74,
         75,
         79,
-        110,
-        112
+        104,
+        106
       ]
     },
     {
       "file": "detail-07.png",
       "bounds_km": [
-        1144.083251223347,
-        -27.725817922846673,
+        1144.0832512233471,
+        -27.725817922846986,
         2711.90677461752,
-        790.1792043654073
+        789.9915566343
       ],
       "input_rows": [
         2,
@@ -225,10 +220,10 @@
     {
       "file": "detail-08.png",
       "bounds_km": [
-        689.2033951366228,
-        790.1792043654073,
+        689.2033951366227,
+        789.9915566343,
         1684.0972258784939,
-        1158.6533939129167
+        1158.6533939129172
       ],
       "input_rows": [
         3,
@@ -242,8 +237,8 @@
         43,
         49,
         50,
-        100,
-        101
+        94,
+        95
       ]
     },
     {
@@ -252,7 +247,7 @@
         811.2439542542076,
         1160.6399434185385,
         1135.2519114226764,
-        1460.7167331938513
+        1460.7167331938508
       ],
       "input_rows": [
         12,
@@ -263,10 +258,10 @@
         40,
         54,
         72,
-        102,
-        103,
-        122,
-        123
+        96,
+        97,
+        116,
+        117
       ]
     },
     {
@@ -275,7 +270,7 @@
         1112.7516346923157,
         1744.5423656571852,
         1138.0231746005452,
-        1801.0686896073678
+        1801.0686896073682
       ],
       "input_rows": [
         55,
@@ -287,36 +282,36 @@
       "file": "detail-11.png",
       "bounds_km": [
         2702.5589627419367,
-        954.1355997934398,
-        2862.598334508829,
-        1060.6560985387232
+        954.1355997934401,
+        2862.598334508828,
+        1060.656098538723
       ],
       "input_rows": [
         47,
-        107
+        101
       ]
     }
   ],
-  "row_sources": "data/audits/Aso-4/occurrence-review/localities.csv",
-  "row_sources_sha256": "b88e90ded862da653a9b00b4edc362d3b7257d76d7b0ab38c5f444a7557642cc",
-  "reported_input": "data/inputs/aso-4-occurrence-review-reported.csv",
-  "reported_input_sha256": "de08829d665ae20a8efe6e99d1da1074e4b7155bb8f24e7edab35c0685c47f83",
-  "audit": "data/audits/Aso-4/occurrence-review/provenance.json",
-  "audit_sha256": "618c054ce89fc88c85cd5d96c51f78429c4437acf942b9d4bc2f41d99432a3d3",
+  "row_sources": "data/inputs/aso-4-phases.csv",
+  "row_sources_sha256": "c03b2d6671000e1687992d30f0c047d9a79fb1aa89bdeaa099bc8359bd824d1a",
+  "reported_input": "data/inputs/aso-4-expanded-reported.csv",
+  "reported_input_sha256": "74f2959ae41dbabf75645c4ca57af4d6605dd3f4c32f57c76cfc22474194ed0a",
+  "audit": "data/audits/Aso-4/occurrence-review/phase-provenance.json",
+  "audit_sha256": "8acef092f55ede8bf3c806ebcdbad31fb5522775d33d8a5faf54287e8bd1d0c4",
   "files_sha256": {
-    "overview.png": "9c20b0a8ca44e8f26964498e453b7f5e77fcc394b3abbf0e2d5b802116c34c86",
-    "detail-01.png": "b8f816631fd882c6055f479e459f48df336b9a407699e5c9e44baf9778fc15b6",
-    "detail-02.png": "6482a62631b50bbde1458a69b188475458b9487eaab07fd0ab187a244ea23bcd",
-    "detail-03.png": "4390aa45730f758090f6b6fa77df7741eae07dac8893bb7958152805ed71d917",
-    "detail-04.png": "e52b7091a70392ff7cc28f30b3713af62805f5ea8429a223aa7c8f17a0a80336",
-    "detail-05.png": "aefe897584fffc12ccaebc7dd91ddab6cd30f8286545d4591ccef241f3efabe9",
-    "detail-06.png": "1f7e57fa7b63a538f00a9b79341759bb853015fe93cdabbbd994f0d6e4215d41",
-    "detail-07.png": "a45b91283b2fab5bf690216aea85f5a8f315d37912bd0a289d99afda5261576c",
-    "detail-08.png": "16f205821097137b27d621eea774bba951c10a99b8506fb4213cffb4ee1e8dbc",
-    "detail-09.png": "ed0096f3017cb86ee5e3f1dee1a020b0fd92a6e58a0f5e0d3711c8cd8d51488e",
-    "detail-10.png": "eee66cf93df9941b046948fa6314843bca4fbcead4c386ad8311db22e47b3fab",
-    "detail-11.png": "c656b8400d90e24582731930822d5733e68f875d3a0f392ab7b4af2d882ab53a",
-    "sites.csv": "fcf5244552f75af46f39f644d02e6ac725498b1abf3bc7d499677697e23b96f0",
-    "README.md": "816f5b3e227669ec811bb048bb2b497bbc92f93f0c67a47508e16188d8c52162"
+    "overview.png": "8b794012adcf09ead2eeba82811c5f85128e4467ff39537b81ec4a7f0f6ce53e",
+    "detail-01.png": "39cb7df83a1fb5ab797daf5873ca60e38cbc6e05069fb59b5cd5c30ff80275a7",
+    "detail-02.png": "a4b1bcedc39036a9fc99490f954989af51e14f0c14531817af369f7b9a2409c5",
+    "detail-03.png": "8e1755c01a9ef82486df125d13765cacb6b47a98b1206a2fca51a29ef2949299",
+    "detail-04.png": "257da65249e8768e737095968b8485831e7be1cace6d71cfe0a75525af35f2dd",
+    "detail-05.png": "5946ce1c0c436f723c6bbac4b27ff734fe6b4712c252172c5c3c6d6b813f04a1",
+    "detail-06.png": "960216c61ee1b74d152fdd4f6dd188cafb43fd5eb0b3f8440bbceba0d06eb4d2",
+    "detail-07.png": "d94ed0004404338e48259b66a4bdf56cd64ef39eefc848529cbc8aaa46e097b2",
+    "detail-08.png": "9cbfd1a174c29fa52269b29403e264b254a4219367daf3dd51f8db6286aa586f",
+    "detail-09.png": "7c126ba9588d1da543f5c1d55afb0ddb3c3fede5f9015694e035b7de3e94a0d2",
+    "detail-10.png": "99e6d6e27d8a4a3e977f5d6fadd8c840a5739c5bc68fb38a1cffa099e1bfad91",
+    "detail-11.png": "cdd7392610f6e2ce5af2f0d719efd0807a282e77848e323b049d62856baafd1f",
+    "sites.csv": "57858b5e3b313cc4ebe45311cae4d451360e9cd74ba16d2dace8beb47b90b6e1",
+    "README.md": "84a11223299729123a479c78ebfa8b0cfdded4f26525b1732ba82f2ead74063b"
   }
 }

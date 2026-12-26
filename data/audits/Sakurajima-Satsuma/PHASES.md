@@ -1,8 +1,12 @@
 # Satsuma P14 airfall by section
 
+**Current primary survey** · [77 sites and holdout scores](../../../eruptions/sakurajima-satsuma/README.md) · [Three-scale map](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
 **Use the expanded survey for the new fallout readings.** At Loc. 2 the published 95 cm includes density-current material. Two fall beds bound the preserved fallout at **19.2–32.7 cm**. The [original 57-site fit](README.md) remains reproducible with the original mixed value.
 
-[131 bed records](../../inputs/sakurajima-satsuma-phases.csv) · [77 reported sections](../../inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting input](../../inputs/sakurajima-satsuma-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/sakurajima-satsuma/results/expanded-transport-trend.png)
+[131 bed records](../../inputs/sakurajima-satsuma-phases.csv) · [77 reported sections](../../inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting input](../../inputs/sakurajima-satsuma-expanded-fitting.csv) · [Transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-satsuma/results/expanded-transport-trend.png)
 
 On 24 December 2026 we checked the [202 selection decisions](selection.csv), original [station sources](../../sources/sakurajima-satsuma/README.md), GSJ report and excavation records against Japanese 薩摩噴火 and 薩摩テフラ section logs. The expanded survey adds 20 sections and changes four prior readings. Twelve sections have local top and base, four preserve only part of the sequence and 61 lack a contact check. The fit uses 62 measurements, seven intervals, five minima and three ceilings. Only the minima become measurements at their thresholds for fitting.
 

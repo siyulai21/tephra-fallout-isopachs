@@ -1,6 +1,10 @@
 # What does a thin ash sample represent?
 
-**[Expanded map](../../../eruptions/novarupta-1912/results/expanded.png)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** of bulk fallout
+**Current primary survey** · [78 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** of bulk fallout
 
 The 95% prediction intervals cover all 19 distal measurements, but the median smooths the contrast between Kodiak and Shuyak. Measured log loss rises from 1.954 to 2.134 when holding out quadrants.
 

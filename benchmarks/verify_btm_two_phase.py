@@ -7,7 +7,8 @@ from pathlib import Path
 
 from .minimum_fit_inputs import verify as verify_source_translation
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import dataset_record
+from .wrapped_angular import wrapped_records
+from src.empirical_isopach.core.catalog import dataset_record, datasets
 from src.empirical_isopach.core.archive import load_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ def digest(path):
 
 def verify():
     manifest = json.loads((AUDIT/'provenance.json').read_text())
-    record = dataset_record(ROOT / manifest['fitting_table']['file'])
+    record, = wrapped_records([r for r in datasets() if r["slug"] == "b-tm"])
     case = manifest['cases']['principal']
     raw_path = ROOT / case['file']
     assert case['sha256'] == digest(raw_path)

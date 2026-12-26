@@ -14,7 +14,7 @@ from benchmarks.sakurajima_satsuma import csv_bytes
 from benchmarks.toya_caulle_airfall import CAULLE, TOYA
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.core.fitting import fitting_bytes
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
@@ -75,7 +75,7 @@ def run(slug, verify):
 
 def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None, checkpoints=None, output=None):
     """Rebuild each field interpretation, retaining common locations and a fixed bearing."""
-    path = resolve_dataset(slug)
+    path = wrapped_input(slug)
     _, meta = audited_data(path)
     original = read_csv(ROOT / meta["reported_source"])
     folder = (ROOT / "data" / meta["audit"]["file"]).parent

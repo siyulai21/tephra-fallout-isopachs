@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/hunga-2022-airfall-fitting.csv",
-  "input_sha256": "cd7320dbce411b14ed2eacf1e6effefbe34e2946cbe54d063df22e75931a9c73",
+  "input": "data/inputs/hunga-2022-expanded-fitting.csv",
+  "input_sha256": "4fb6f7f6ec757d9c0b01a95fd4428033f730df6c55a7916f5044ee6874c841cd",
   "presentation": {
     "title": "Hunga Tonga\u2013Hunga Ha\u02bbapai",
     "age": "15 January 2022",
-    "target": "Primary airfall, provisional western cap",
+    "target": "Airfall \u00b7 62 positions including partial stages and a provisional western cap",
     "age_source": "https://doi.org/10.1007/s00445-024-01744-6"
   },
   "projection": "+proj=laea +lat_0=-20.5532 +lon_0=-175.3841 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,12 +13,12 @@
     -20.5532
   ],
   "reported_counts": {
-    "Lower limit": 3,
+    "Lower limit": 6,
     "Measured": 51,
     "Range": 4,
     "Upper limit": 1
   },
-  "n_rows": 59,
+  "n_rows": 62,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -97.74188520986334,
@@ -97,7 +97,10 @@
         38,
         39,
         40,
-        57
+        57,
+        61,
+        62,
+        63
       ]
     },
     {
@@ -258,7 +261,7 @@
         6,
         7
       ],
-      "observations": 46
+      "observations": 49
     },
     {
       "label": "B",
@@ -279,28 +282,28 @@
       "observations": 12
     }
   ],
-  "row_sources": "data/audits/hunga-2022/localities.csv",
-  "row_sources_sha256": "ff42d82b99011d59fa65e219753365b36af04e4f6a69f767b6934fd159456c6d",
-  "reported_input": "data/inputs/hunga-2022-airfall-reported.csv",
-  "reported_input_sha256": "1dd53f2bbbe98a8a2ef14a6feb6fcda8619a6f338fa6ba77fc22662cafd31d88",
-  "audit": "data/audits/hunga-2022/provenance.json",
-  "audit_sha256": "43d1c237062aa52baa4217425155ec7af32d76f283d8487d73b53891e672da7f",
+  "row_sources": "data/inputs/hunga-2022-phases.csv",
+  "row_sources_sha256": "07066dc95118a3880b94c37883f4808ec5b77292795456fda117775ebb01d61e",
+  "reported_input": "data/inputs/hunga-2022-expanded-reported.csv",
+  "reported_input_sha256": "43c431244b3961d9a8911685d6cc2f1a565760306d95dc537c221cb91b3ad65b",
+  "audit": "data/audits/hunga-2022/phase-provenance.json",
+  "audit_sha256": "fb8f11b34753ef8430543aeae8b3a560bc343a331f79d82a2c01406eb855630f",
   "files_sha256": {
-    "overview.png": "0cf137802a84c6b8fa75a84e5ba860224df614998c90f09c48a9d6c67683cc47",
-    "detail-01.png": "ed190d03255db2db5d0ac7c84eedfee28196f728ac11d265913b71b6710e2e54",
-    "detail-02.png": "d9dcd43c6ad8e72fd7ecd3738313987afc401df376ef3a3ac9d071b1489991ca",
-    "detail-03.png": "8587129a1ab03b4b74641c29e7bd13437641352e7393c855e028224dc3564eea",
-    "detail-04.png": "a435325518cec05a5874223ff52a0fb49ce5b2c1f57588726b61ef24115de176",
-    "detail-05.png": "207e00df75a008f3fde549eb547697babc3097e7726f5c9088593c4c4c9b8dee",
-    "detail-06.png": "6dbcf064147a27d17654e133ae5df5fabd3000684e7e96f37331f95261db3c43",
-    "detail-07.png": "7bc2c87d3a010a1d540c82265b3ca8aeca9bd2ff7102c5d87de9218669ef9191",
-    "detail-08.png": "95a0aee552f3db4d2cc3b870b8460ea40df6a5cddaa531e99ff0b722f22b5f36",
-    "detail-09.png": "3c1a28bb7bafaa7ad5d3773b514440a944a2668f44bd81c700316752698f8249",
-    "detail-10.png": "1e729467fc68e2721dc2bdcd7fcf49f6cc05595cd3efb55cc5fd8a451cb3adec",
-    "detail-11.png": "bf85d06dd5ec8ee58fd295b2caf21b7dee47de0112e3b0048d8fa82a807adaf1",
-    "catchment-a.png": "179b9dffc7576f14a6a88ae1d67c1626c4f9a84ad1522259355514a2c7073712",
-    "catchment-b.png": "9dd0f847cd888a12dcb422290ea43a96f79348e40e44519a182ad16b201ebc74",
-    "sites.csv": "46ef9f1717ca62a04c8d4373ccbcedd993ae9687572eaac758808d0e15ff2d5d",
-    "README.md": "5d4f99977683c58c188790ef0da914b55b6ee91f4959e6ab77f853d6c5ac2633"
+    "overview.png": "ced645d63db4302ae2bde826e6f7a392e112a61f3b034b4b6db7d41098400678",
+    "detail-01.png": "4878c7a36f186f58cff5f53f04574a5d1a8686621754d8cdeab589591b536cfb",
+    "detail-02.png": "5794d2976186ed95a05c0c938f291bdfecf975a5472e6aead6191295be35824a",
+    "detail-03.png": "0238f35c20e41bb6348481228b489b082f29d3bee1bf897b3f3d51b862e75e2b",
+    "detail-04.png": "ef4a7d64c82b0c4196ad244904561293f66d162cfe38e1f40b64ca7d4d355d9e",
+    "detail-05.png": "7ab6362ed5bf7b894eb91646d85fa4f169c96e3734f6e5891670d57deed1291a",
+    "detail-06.png": "f241c981a10d9db868244b9a30929c54de47dac51c375828ae64d1d5dbfc7d41",
+    "detail-07.png": "e6c7cc4c8d22e63104689c2da14e4eb3cd268221a2357d688ac09dda0d2baf7d",
+    "detail-08.png": "f95d6e524137a710ab973907d2eca7f6f03a8731380d9f00882bb31da89422d2",
+    "detail-09.png": "03094f85064d504ff5d557242d1518b2fe478676301585f0a20671ce87c9125b",
+    "detail-10.png": "152b93d7283a1cfc5bdda081f149341edf7a7b78bdcdf4881b2bfeae00984ec9",
+    "detail-11.png": "73b562858f004e56fc084c784b0568985d14e1a0f0217dbb0aac05bc28bb8a3b",
+    "catchment-a.png": "3cec9e8814aad311454839092f2c44feb6f5c593453eabf2b560bdcd088ddbba",
+    "catchment-b.png": "90597cf278f4cae0f1b747f284987e8003e1763fa7523d08013b3b9def4d2a9f",
+    "sites.csv": "84bf03881a625d8a7ea521eb7d993c7d48ba6c63410a08e263cac5d13c4237d1",
+    "README.md": "3f17c1a07348dafcc4531528808e5d1aa22cd29b7934767757ca39d0ab82fa54"
   }
 }

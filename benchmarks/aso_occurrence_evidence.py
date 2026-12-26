@@ -12,7 +12,7 @@ from pyproj import Geod
 
 from src.empirical_isopach.core.archive import load_inventory
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,7 +81,7 @@ def verify():
     info = json.loads((AUDIT / "provenance.json").read_text())
     for name, expected in info["files"].items():
         assert hashlib.sha256((AUDIT / name).read_bytes()).hexdigest() == expected, name
-    path = resolve_dataset("aso-4")
+    path = wrapped_input("aso-4")
     source = ROOT / info["cases"]["principal"]["file"]
     assert fitting_bytes(source) == path.read_bytes()
     data, _ = audited_data(path)

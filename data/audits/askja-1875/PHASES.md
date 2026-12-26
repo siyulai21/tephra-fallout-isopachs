@@ -1,6 +1,10 @@
 # Askja · Airfall of 28–29 March 1875
 
-[Case](../../../eruptions/askja-1875/README.md) · [Phase table](../../inputs/askja-1875-phases.csv) · [Expanded survey](../../inputs/askja-1875-expanded-reported.csv) · [Fitting table](../../inputs/askja-1875-expanded-fitting.csv) · [Map](../../../eruptions/askja-1875/results/expanded-transport-trend.png)
+**Current primary survey** · [208 sites and holdout scores](../../../eruptions/askja-1875/README.md) · [Three-scale map](../../../eruptions/askja-1875/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+[Case](../../../eruptions/askja-1875/README.md) · [Phase table](../../inputs/askja-1875-phases.csv) · [Expanded survey](../../inputs/askja-1875-expanded-reported.csv) · [Fitting table](../../inputs/askja-1875-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/askja-1875/results/expanded-transport-trend.png)
 
 **212 readings at 208 mapped positions.** The [signed layer D survey](README.md) contributes 136 readings unchanged. We added 66 downwind C readings, four more beds at two of the existing rim sections and six pits near Seyðisfjörður. There is no verified whole sequence. The expanded comparison maps preserved material, with different beds represented at different sites.
 

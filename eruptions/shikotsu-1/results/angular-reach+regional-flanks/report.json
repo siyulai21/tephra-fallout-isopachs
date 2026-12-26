@@ -6,15 +6,15 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
     "name": "Shikotsu caldera-forming eruption",
-    "input_sha256": "cae8256aecad23d5af982e80e30d86e7f26a65b40bb51bef7945dce18723beb3",
+    "input_sha256": "8b109b4823b23accd61b6b8912b63690c9e60a22ef4cb32b5986091340666726",
     "inventory_sha256": "683d2691b24fe188f8dbe030412077f4365dac4d0d48aca2f6f37d6d14327cdc",
     "presentation": {
       "title": "Shikotsu caldera-forming eruption",
       "age": "ca. 45\u201346 ka",
-      "target": "Spfa-1 pumice and ash fallout",
+      "target": "Preserved fallout \u00b7 292 sites, revised Opoppu minimum",
       "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
     },
-    "reported_source_sha256": "1e5c65b9aa40ef8ecc2efe900ed9ee417dc8dcb5cf4d66bab17f807d78c0cfe5"
+    "reported_source_sha256": "21a9030ebb1954ede7cdc9d2185b159e2e597a9838205d83d5e5096a65c68b56"
   },
   "observations": 292,
   "training_rows": [
@@ -314,7 +314,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "cae8256aecad23d5af982e80e30d86e7f26a65b40bb51bef7945dce18723beb3",
+    "input_sha256": "8b109b4823b23accd61b6b8912b63690c9e60a22ef4cb32b5986091340666726",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -336,46 +336,46 @@
       2154.117502952948,
       4308.235005905896
     ],
-    "station_max_error_log10_cm": 0.0003557752291027949
+    "station_max_error_log10_cm": 0.000355937201747647
   },
   "validation": {
     "distal": {
-      "measured": 63,
-      "minimum": 2,
+      "measured": 62,
+      "minimum": 3,
       "upper": 3,
       "interval": 5,
-      "measured_nll": 1.6243512979532981,
-      "minimum_nll": 4.918475378176087,
-      "upper_nll": 0.8464626444973774,
-      "interval_nll": 2.980684161948445,
-      "coverage50": 0.30158730158730157,
-      "coverage95": 0.9682539682539683,
+      "measured_nll": 1.6309543277464518,
+      "minimum_nll": 3.7373929006572837,
+      "upper_nll": 0.8453979250713491,
+      "interval_nll": 2.9810950017156097,
+      "coverage50": 0.2903225806451613,
+      "coverage95": 0.967741935483871,
       "checks": true
     },
     "geographic": {
-      "measured": 234,
-      "minimum": 42,
+      "measured": 228,
+      "minimum": 48,
       "upper": 6,
       "interval": 10,
-      "measured_nll": 1.288211938813027,
-      "minimum_nll": 1.8057765776393517,
-      "upper_nll": 0.42744056174070877,
-      "interval_nll": 1.9730766525928636,
-      "coverage50": 0.43273809523809526,
-      "coverage95": 0.963938492063492,
+      "measured_nll": 1.292470410686885,
+      "minimum_nll": 1.5282970830394387,
+      "upper_nll": 0.42821854420906624,
+      "interval_nll": 1.9742781275337968,
+      "coverage50": 0.43414842623154426,
+      "coverage95": 0.962601249500563,
       "checks": true
     },
     "quadrants": {
-      "measured": 234,
-      "minimum": 42,
+      "measured": 228,
+      "minimum": 48,
       "upper": 6,
       "interval": 10,
-      "measured_nll": 1.7105790968240868,
-      "minimum_nll": 1.095455181837759,
-      "upper_nll": 0.29492801889076214,
-      "interval_nll": 2.1332674499495328,
-      "coverage50": 0.39020601700457813,
-      "coverage95": 0.9878821942446043,
+      "measured_nll": 1.7139981857674624,
+      "minimum_nll": 1.090820970308041,
+      "upper_nll": 0.29424704358616793,
+      "interval_nll": 2.132170105726973,
+      "coverage50": 0.386986242550195,
+      "coverage95": 0.9875070848290195,
       "checks": true
     }
   },

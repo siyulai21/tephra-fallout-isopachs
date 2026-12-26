@@ -1,6 +1,10 @@
 # Mazama field sections, Saanich Inlet drill sites and Montana ash beds
 
-**[Expanded map](../../../eruptions/mazama/results/expanded.png)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** of bulk fallout
+**Current primary survey** · [312 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** of bulk fallout
 
 The 95% intervals cover 79.2% of measured beds on average across withheld quadrants. The five Montana ceilings depend on the interpretation of the host sediment.
 

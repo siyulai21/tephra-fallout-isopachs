@@ -1,24 +1,20 @@
 # Mount Mazama climactic eruption
 
-**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Primary climactic airfall. [Dating reference](https://doi.org/10.1177/0959683615576230)
+**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Expanded climactic airfall, conditional Montana limits. [Dating reference](https://doi.org/10.1177/0959683615576230)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 304 observations · **101.9 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 312 observations · **99.58 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/young-marker-review/provenance.json)
+[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/PHASES.md)
 
 [Phase observations](../../data/inputs/mazama-phases.csv) · [321 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 173 complete, 148 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **99.58 km³** · [Holdouts, volumes and phase assignments](../../data/audits/Mazama/PHASES.md)
-
-The 312-site survey adds two Saanich drill sites, one Twin Lakes trench and five conditional upper limits in Montana. The map and scores below use the original 304 sites.
-
-The northeastern lobe gives about 1.8 cm where Cypress Hills preserves 8 and 12 cm beds. Near the vent, 106 sections from Young supply only upper pumice minima for the climactic fall. Some lower pumice may predate the climax. The separate phase table includes both pumices, the basal and divider ashes, the Saanich Inlet cores and the Twin Lakes trench. Its wider sequence cannot be interpreted as one climactic fall. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Five Montana limits and the new coastal and lake sections constrain the northeast lobe. The 1 cm line misses five measured beds. The 64 cm line misses 25 minima. Treat the peak over Crater Lake as an extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 277 of 304 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.03 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 283 of 312 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.03 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -33,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 47 | 1.936 | 86.2% | 132 | 0.691 |
-| Quadrants | 47 | 2.334 | 78.3% | 132 | 1.484 |
-| Outer distance band | 20 | 1.574 | 95.0% | 2 | 0.477 |
+| Geographic blocks | 49 | 1.974 | 87.5% | 132 | 0.678 |
+| Quadrants | 49 | 2.358 | 79.2% | 132 | 1.456 |
+| Outer distance band | 19 | 1.582 | 94.7% | 2 | 0.473 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 101.9 | 91.17 | 380.2 | 321.9 |
+| 99.58 | 88.92 | 368.8 | 316.2 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 69.2 and 154 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 68 and 150 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

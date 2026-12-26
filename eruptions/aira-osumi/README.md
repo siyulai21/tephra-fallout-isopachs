@@ -1,41 +1,37 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi Plinian pumice fall. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 197 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 178 observations · **30.92 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 197 observations · **280 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aira-osumi-field-review-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/provenance.json)
+[Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 35 complete, 179 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **280 km³** · [Holdouts, volumes and phase assignments](../../data/audits/aira-osumi/PHASES.md)
-
-The expanded survey includes late ash and 157 minima. Its 95% intervals cover just two of 24 measured distal beds. The map and scores below cover only the 178 Ōsumi pumice observations.
-
-Two outcrops southeast of the vent preserve at least 40 m of Ōsumi pumice each. The map gives only 5.0 and 6.1 m there. The thin offshore margins remain uncertain. The separate expanded survey includes the later co-ignimbrite ash and marine beds. This map covers only the opening pumice. Without continued axial support, the added flank rule stays inactive.
+The wider target combines Ōsumi pumice and later airborne ash. The outer lobe extends far into the Pacific beyond near-source pumice measurements. The 128 cm line misses 16 minima. Treat the distal volume as sensitive to extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 162 of 178 accepted records. The largest gap between station bearings spans 38.8° clockwise from 243.2°. It accounts for **0.134 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 191 of 197 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **5.58 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 960 cm 17.1 km from the vent at 112.5° clockwise from north. The nearest accepted site is 3.36 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 728 cm 13.7 km from the vent at 99.0° clockwise from north. The nearest accepted site is 1.72 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 7/7 | 7 | 3 (2) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 136 | 1.173 | 95.9% | 17 | 0.688 |
-| Quadrants | 136 | 1.216 | 98.6% | 17 | 0.893 |
-| Outer distance band | 34 | 1.210 | 97.1% | 2 | 0.846 |
+| Geographic blocks | 25 | 2.384 | 85.5% | 157 | 1.138 |
+| Quadrants | 25 | 2.011 | 87.5% | 157 | 0.945 |
+| Outer distance band | 24 | 5.372 | 8.3% | 12 | 3.471 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 30.92 | 25.09 | 51.91 | 24.5 |
+| 280 | 199.4 | 1636 | 1636 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.2 and 44.9 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 163 and 509 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

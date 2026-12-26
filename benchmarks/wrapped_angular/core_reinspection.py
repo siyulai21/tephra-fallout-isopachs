@@ -12,7 +12,7 @@ from benchmarks.japanese_caldera_airfall import GEOD
 from benchmarks.sakurajima_satsuma import csv_bytes
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.core.fitting import fitting_bytes
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
@@ -94,7 +94,7 @@ def outer_reach(post, forward, vent, bearing, levels):
 
 
 def run(slug, verify, previous_packet=None):
-    path = resolve_dataset(slug)
+    path = wrapped_input(slug)
     _, meta = audited_data(path)
     current = read_csv(ROOT / meta["reported_source"])
     old, = read_csv(OUTPUT / f"{slug}-previous-row.csv")

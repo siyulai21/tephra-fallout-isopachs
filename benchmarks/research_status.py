@@ -69,28 +69,47 @@ def atlas_files(obs):
         raise ValueError("Observation plate list and hashes disagree")
 
 
-def check_rows(atlas, obs, report, volume, extent):
+def check_rows(atlas, obs, report, volume, extent, *, editions=None):
     """The volume laws use the fit order. Atlas plates regroup those rows by location."""
     ids = report["fit"]["training_rows"]
     if (not ids or not isinstance(ids, list) or not all(type(i) is int and i > 0 for i in ids)
             or len(set(ids)) != len(ids)
-            or not report["observations"]["sites"] == obs["n_rows"] == int(extent["sites"]) == len(ids)):
+            or not report["observations"]["sites"] == int(extent["sites"]) == len(ids)):
         raise ValueError("Invalid training rows or observation counts")
     if ids != volume["training_rows"] or not all(type(i) is int for i in volume["training_rows"]):
         raise ValueError("Volume laws use different training rows")
+    plate_rows = sorted(ids)
+    evidence = None
+    if editions is not None:
+        # Each edition has its own row numbers. A new survey may regroup
+        # layers, correct positions, drop sites or add new ones.
+        archived, evidence = editions
+        if plate_rows != sorted(archived):
+            raise ValueError("Archived training rows differ from their original survey")
+        for stations in editions:
+            if not all(stations.values()) or len(stations) != len(set(stations.values())):
+                raise ValueError("Missing or duplicate station identity")
+        plate_rows = sorted(evidence)
+    if obs["n_rows"] != len(plate_rows):
+        raise ValueError("Invalid observation atlas count")
     panels = []
     for n, plate in enumerate(obs["details"], 1):
         if plate["file"] != f"detail-{n:02}.png" or not plate["input_rows"]:
             raise ValueError("Missing or empty detail plate")
         panels.extend((n, i) for i in plate["input_rows"])
-    if any(type(i) is not int for _, i in panels) or sorted(i for _, i in panels) != sorted(ids):
-        raise ValueError("Detail plates must cover each fitted row exactly once")
+    if any(type(i) is not int for _, i in panels) or sorted(i for _, i in panels) != plate_rows:
+        raise ValueError("Detail plates must cover each atlas row exactly once")
     with member(atlas, "sites.csv").open(encoding="utf-8", newline="") as h:
         reader = csv.DictReader(h, strict=True)
         names = reader.fieldnames or []
         if len(set(names)) != len(names):
             raise ValueError("Ambiguous site index columns")
-        index = [(int(row["panel"]), int(row["input_row"])) for row in reader]
+        index = []
+        for row in reader:
+            number = int(row["input_row"])
+            if evidence is not None and row.get("evidence_id") != evidence.get(number):
+                raise ValueError("Site index differs from the current survey")
+            index.append((int(row["panel"]), number))
     if sorted(index) != sorted(panels):
         raise ValueError("Site index and detail plate assignments disagree")
 
@@ -243,22 +262,25 @@ def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
     deposit = document(folder, "deposit.json")
     probe = document(folder, "archive-probes.json")
     inventory = check_sources(record, data, obs, receipt["identity"], probe, atlas_record=atlas_record)
-    if obs["presentation"] != record["presentation"]:
+    if obs["presentation"] != (atlas_record or record)["presentation"]:
         raise ValueError("Observation atlas and registry descriptions disagree")
     fit_hash = obs["input_sha256"]
+    editions = None
     if atlas_record and atlas_record["file"] != record["file"]:
-        # A corrected edition can share row numbers only for the same ordered sites.
+        from src.empirical_isopach.core.fitting import fitting_bytes
+
         def station_ids(edition):
             with member(data, edition["file"]).open(encoding="utf-8-sig", newline="") as f:
-                return [r["EvidenceID"] for r in csv.DictReader(f, strict=True)]
+                return {n: r["EvidenceID"] for n, r in enumerate(csv.DictReader(f, strict=True), 2)
+                        if r.get("Pseudo") != "Yes"}
 
-        ids = station_ids(record)
-        if not all(ids) or len(ids) != len(set(ids)) or ids != station_ids(atlas_record):
-            raise ValueError("Archive and atlas need a station crosswalk")
+        editions = station_ids(record), station_ids(atlas_record)
         fit_hash = digest(member(data, record["file"]))
         audit = json.loads(member(data, record["audit"]).read_bytes())
-        reported = digest(member(data, record["reported_file"]))
-        if audit["fitting_sha256"] != fit_hash or audit["cases"][record["audit_case"]]["sha256"] != reported:
+        reported = member(data, record["reported_file"])
+        if (audit["cases"][record["audit_case"]]["sha256"] != digest(reported)
+                or sha256(fitting_bytes(reported)).hexdigest() != fit_hash
+                or audit.get("fitting_sha256", fit_hash) != fit_hash):
             raise ValueError("Archived survey differs from its original audit")
     for label, doc in (("fit", receipt["identity"]), ("report", report),
                        ("volume laws", volume), ("map", deposit), ("survey extent", extent)):
@@ -271,7 +293,7 @@ def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
         raise ValueError("Conflicting median grids")
     if digest(folder / "artifacts.json") != volume["native_manifest_sha256"]:
         raise ValueError("Volume laws refer to another fit")
-    check_rows(atlas, obs, report, volume, extent)
+    check_rows(atlas, obs, report, volume, extent, editions=editions)
     outside, far = check_extent(extent, deposit)
     if not member(home, "README.md").is_file():
         raise ValueError("Missing case README.md")
@@ -290,7 +312,7 @@ def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
         warnings.append("map integration check failed")
     if not report["validation"]["geographic"]["all_folds_passed"]:
         warnings.append("geographic fold check failed")
-    return dict(slug=slug, sites=obs["n_rows"], input_sha256=fit_hash, warnings=warnings,
+    return dict(slug=slug, sites=report["observations"]["sites"], input_sha256=fit_hash, warnings=warnings,
                 continuation=report["fit"].get("continuation", "original"), engine_sha256=report["engine_sha256"],
                 inventory_sha256=inventory, outside_hull=outside, beyond_farthest=far)
 

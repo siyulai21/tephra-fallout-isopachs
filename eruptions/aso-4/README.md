@@ -1,24 +1,20 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Primary Aso-4 tephra fallout. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Fallout with two MD179 sediment bounds · 118 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 116 observations · **570.4 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 118 observations · **570.1 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/provenance.json)
+[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 5 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **570.1 km³** · [Holdouts, volumes and phase assignments](../../data/audits/Aso-4/occurrence-review/PHASES.md)
-
-The 118-site survey adds two Jōetsu ceilings and corrects four positions, including Hole 1150A. The 116-site map uses the earlier positions.
-
-The northeastern lobe reaches the Pacific core east of Shatsky Rise, but its 2.5 cm bed lies outside the 2 cm contour. The 1 cm contour contracts from 1,379 to 836 km due south while its northeastern tip remains 3,615 km away. The southern flank still extends far beyond field control. The 95% prediction intervals covered 18 of 25 withheld distal measurements. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The two MD179 bounds and four corrected station positions constrain the northern flank. The 4 cm line misses 19 measured beds and encloses 14 thinner ones. The nearest observation to the peak is 47 km away. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 116 of 116 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **36.3 km³ (6.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 118 of 118 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **36.4 km³ (6.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -33,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.405 | 93.8% | 3 | 1.267 |
-| Quadrants | 89 | 1.852 | 93.6% | 3 | 1.843 |
-| Outer distance band | 25 | 2.466 | 72.0% | 1 | 4.254 |
+| Geographic blocks | 89 | 1.365 | 100.0% | 3 | 1.082 |
+| Quadrants | 89 | 1.853 | 93.6% | 3 | 1.843 |
+| Outer distance band | 26 | 2.369 | 73.1% | 1 | 4.082 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 570.4 | 499.5 | 1012 | 865.6 |
+| 570.1 | 501.2 | 1019 | 914 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 343 and 984 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 342 and 984 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

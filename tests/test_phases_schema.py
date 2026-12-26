@@ -5,6 +5,7 @@ from decimal import Decimal
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 import pytest
 
@@ -56,6 +57,8 @@ def test_registered_sections(slug):
             assert evidence.strip() and evidence not in seen, evidence
             seen.add(evidence)
             assert row["ThicknessCompleteness"] == QUALIFIERS[row["Kind"]], evidence
+            if row["Kind"] == "lower_limit" or row["ThicknessCompleteness"] == "minimum":
+                assert coverage == "partial", evidence
             if row["Kind"] == "measurement":
                 assert Decimal(row["Thickness"]) > 0, evidence
             if row["SequenceScope"] == "cumulative_all" or row["Phases"] == "ALL":
@@ -78,14 +81,14 @@ def endpoints(row):
 
 
 @pytest.mark.parametrize("slug", ["b-tm", "aira-osumi", "soufriere-st-vincent-2021",
-                                   "kelud-2014", "oldoinyo-lengai-2007", "hudson-1991",
+                                   "kelud-2014", "oldoinyo-lengai-2007", "hudson-1991", "calbuco-2015",
                                    "campanian-ignimbrite", "ilopango-tbj",
                                    "sakurajima-satsuma", "sakurajima-bunmei",
                                    "sakurajima-anei", "hunga-2022", "vesuvius-1631"])
 def test_complete_stacks_agree_with_same_section_in_survey(slug):
     """Use separately tabulated totals only to audit co-logged beds."""
     case = TABLES[slug]
-    survey = DATA / case.get("expanded_survey", case)["reported_file"]
+    survey = DATA / case["reported_file"]
     totals = {r["EvidenceID"]: r for r in read(survey)}
     checked = 0
     for key, beds in sections(slug).items():
@@ -232,7 +235,7 @@ def test_hudson_section_contacts_do_not_assign_pulses():
 
 
 def expanded_rows(slug):
-    edition = TABLES[slug]["expanded_survey"]
+    edition = TABLES[slug]
     result = read(DATA / edition["reported_file"])
     assert len({(r["Lon"], r["Lat"]) for r in result}) == len(result)
     return {r["EvidenceID"]: r for r in result}
@@ -608,6 +611,7 @@ def test_reclus_fall_and_section_evidence():
             assert bed["SequenceScope"] == "undifferentiated_distal"
             assert bed["PhaseAttribution"] == "unknown"
             assert all(bed[k] == v for k, v in total.items() if k != "Beds_cm")
+    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"VB", "LPA"}
     assert reported["VB"]["Kind"] == "lower_limit" and reported["VB"]["Limit_cm"] == "40"
     assert reported["CB"]["Thickness"] == "23"
     assert reported["LPA"]["Thickness"] == "5"
@@ -711,14 +715,18 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", set()),
+    ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10"}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4")}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
+    from benchmarks.phase_sources import baseline
     groups = sections(slug)
-    reported = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    case = baseline(TABLES[slug])
+    if slug == "calbuco-2015":
+        case, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
+    reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert set(groups) == reported.keys() | extra
     for key, beds in groups.items():
         used = set()
@@ -729,7 +737,7 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
             if key in reported:
                 for field in ("Lon", "Lat", "Vent Lon", "Vent Lat"):
                     assert Decimal(bed[field]) == Decimal(reported[key][field])
-        if slug == "calbuco-2015":
+        if slug == "calbuco-2015" and key in reported:
             bed, = beds
             for field in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"):
                 assert bed[field] == reported[key][field]
@@ -783,6 +791,113 @@ def test_calbuco_cores_and_preservation():
     assert groups["RO-DF07"][0]["Phases"] == "P1+P2"
 
 
+def test_calbuco_tepu_tree_and_preservation_basis():
+    case = TABLES["calbuco-2015"]
+    phases = sections(case["slug"])
+    beds = phases["TEPU-T5"]
+    assert [(r["EvidenceID"], r["Phases"], r["Thickness"]) for r in beds] == [
+        ("TEPU-T5-A", "P1", "16"), ("TEPU-T5-BCD", "P2", "40")]
+    assert {(r["SectionCompleteness"], r["PhaseAttribution"]) for r in beds} == {
+        ("complete", "ambiguous")}
+    control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
+    rows = read(DATA / case["reported_file"])
+    survey = {r["EvidenceID"]: r for r in rows}
+    assert len(rows) == len(survey) == len(phases) == 211
+    assert survey.keys() == phases.keys()
+    assert survey["TEPU-T5"]["Thickness"] == "56"
+    assert survey["TEPU-T5"]["Lon"] == "-72.56950"
+    assert survey["TEPU-T5"]["Lat"] == "-41.28122"
+    assert sum(r["Thickness_basis"] == "logged fall beds" for r in rows) == 7
+    assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
+    assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
+    assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
+    assert sum(bool(r["Measurement_date"]) for r in rows) == 156
+    assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
+    assert survey["V-CAL073"]["Thickness"] == "0.05"
+    assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
+    assert survey["V-CAL112bis"]["Thickness_basis"] == "original"
+    assert endpoints(phases["V-CAL112"][0]) == (7, 8)
+    assert survey["V-CAL112"]["Kind"] == "lower_limit"
+    assert survey["V-CAL112"]["Limit_cm"] == "7"
+    for old in read(DATA / control["reported_file"]):
+        current = survey[old["EvidenceID"]]
+        if old["EvidenceID"] != "V-CAL112":
+            assert all(old[k] == current[k] for k in old if k != "Reference")
+    fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    assert fit["V-CAL112"]["Reported_lower_limit_cm"] == fit["V-CAL112"]["Thickness"] == "7"
+
+
+def test_calbuco_romero_station_positions_and_fall_beds():
+    logs = {r["site"]: r for r in read(DATA / "sources/calbuco-2015/Romero-sections.csv")}
+    marks = read(DATA / "audits/calbuco-2015/romero-positions.csv")
+    assert len({m["Site"] for m in marks}) == len(marks) == 21
+    phases = sections("calbuco-2015")
+    for m in marks:
+        site = m["Site"]
+        x, y = float(m["x_px"]), float(m["y_px"])
+        # A second pick uses the coloured area, biased at overlapping symbols.
+        assert (x - float(m["Colour_x_px"]))**2 + (y - float(m["Colour_y_px"]))**2 < 2.5**2
+        key = "RO-" + site
+        if m["Decision"] == "pending":
+            assert key not in phases
+            continue
+        if m["Decision"] == "retain":
+            assert site == "DF07" and phases[key][0]["Thickness"] == "19"
+            continue
+        assert m["Decision"] == "add"
+        beds = phases[key]
+        scale = 14 / (60 * 561.5)
+        lon = -72 - 37/60 + (x - 76.5) * scale
+        lat = -41 - 20/60 - (y - 643.5) * scale
+        assert {(b["Lon"], b["Lat"]) for b in beds} == {(f"{lon:.5f}", f"{lat:.5f}")}
+        assert {(b["SectionCompleteness"], b["PhaseAttribution"]) for b in beds} == {
+            ("complete", "ambiguous")}
+        log = logs[site]
+        components = list(map(Decimal, log["T2_components_cm"].split()))
+        values = [Decimal(b["Thickness"]) for b in beds]
+        if components:
+            assert sum(values) == sum(components)
+        if log["F3_total_cm"]:
+            assert sum(values) == Decimal(log["F3_total_cm"])
+        if log["T2_layers"] == "A B C D":
+            assert [b["Phases"] for b in beds] == ["P1", "P2"]
+            assert values == [sum(components[:2]), sum(components[2:])]
+        else:
+            assert len(values) == 1
+
+
+def test_calbuco_workbook_qualifiers_and_units():
+    notes = read(DATA / "audits/calbuco-2015/field-notes.csv")
+    groups = sections("calbuco-2015")
+    assert {n["EvidenceID"] for n in notes} == {k for k in groups if k.startswith("V-")}
+    assert len({n["S3_row"] for n in notes}) == len(notes) == 156
+    assert len({n["Map_row"] for n in notes if n["Map_row"]}) == 111
+    for n in notes:
+        key = n["EvidenceID"]
+        bed, = groups[key]
+        # Check the phase observation before CAL112 becomes a whole-section minimum.
+        sample = n["S3_cm"]
+        if key == "V-CAL006":
+            sample = "<0.1"  # local deposit, excluding the 2–3 mm accumulation
+        elif key in {"V-CAL028", "V-CAL029", "V-CAL030"}:
+            sample = sample.split("-")[0]  # common floor of disputed thresholds
+        elif key == "V-CAL093":
+            sample = "1.1-1.2"  # the preserved log says 11–12 mm
+        expected = [Decimal(v) for v in sample.lstrip("<>").split("-")]
+        values = [Decimal(bed[k]) for k in ("Thickness", "Limit_cm", "Lower_cm", "Upper_cm") if bed[k]]
+        assert values == expected, key
+        assert bed["Kind"] == {"<": "upper_limit", ">": "lower_limit"}.get(
+            sample[0], "interval" if len(expected) == 2 else "measurement")
+        note = n["Preserved_note"].split("(")[0].split(";")[0]
+        if not note:
+            continue
+        if note == "< 1 mm?":
+            assert n["Preserved_mm"] == "0.5" and values == [Decimal("0.05")]
+            continue
+        scale = 1 if "cm" in note else 10
+        assert [Decimal(x) / scale for x in re.findall(r"\d+(?:\.\d+)?", note)] == values, key
+
+
 def test_helens_section_intervals_and_interim_observations():
     groups = sections("mount-st-helens-1980")
     path = DATA / "audits/mount-st-helens-1980/reinspection/columns.csv"
@@ -808,8 +923,7 @@ def test_helens_section_intervals_and_interim_observations():
 
 @pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
-    reg = TABLES[slug]
-    ed = reg["expanded_survey"]
+    ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / ed["file"])}
     groups = sections(slug)
@@ -862,7 +976,7 @@ def test_monte_burney_mb2_sections_and_registration():
     assert len(positions) == 24
     assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
         ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
-    assert sum(row["SectionCompleteness"] == "complete" for row in ledger) == 26
+    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1", "LMP1"}
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
             if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5")}
     assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1", "LMP1"}
@@ -883,7 +997,8 @@ def test_monte_burney_mb2_sections_and_registration():
 
 @pytest.mark.parametrize("slug", ["aso-4", "ytt", "shikotsu-1", "toya", "tajogaite-2021", "reventador-2002"])
 def test_new_registers_cover_every_field_station(slug):
-    case = TABLES[slug]
+    from benchmarks.phase_sources import baseline
+    case = baseline(TABLES[slug])
     groups = sections(slug)
     survey = read(DATA / case.get("reported_file", case["file"]))
     for r in survey:
@@ -939,7 +1054,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
         ("B1a", "10"), ("B1b", "220"), ("B1c", "70"), ("B2d", "60")]
     assert [r["Thickness"] for r in groups["OPP-A"]] == ["20", "10"]
     assert groups["OPP-F"][0]["Thickness"] == "30"
-    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["shikotsu-1"]["expanded_survey"]["reported_file"])}
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["shikotsu-1"]["reported_file"])}
     assert len(survey) == 292 and {"OPP-A", "OPP-F"}.isdisjoint(survey)
     assert survey["OPP-B1"]["Limit_cm"] == "360"
     assert endpoints(survey["S201"]) == (4, 24)
@@ -951,7 +1066,7 @@ def test_tajogaite_road_and_conflicting_roof_log():
     assert [b["Thickness"] for b in groups["R13"]] == ["20", "8", "16", "26"]
     assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 265
     assert tuple(map(sum, zip(*map(endpoints, groups["DSLP-6"])))) == (61, 62)
-    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["expanded_survey"]["reported_file"])}
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["reported_file"])}
     assert len(survey) == 285 and {"DSLP-6", "LP68"}.isdisjoint(survey)
     assert survey["DSLP-18"]["Limit_cm"] == "60"
     assert survey["LM"]["Thickness"] == "100"

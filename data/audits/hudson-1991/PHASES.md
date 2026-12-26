@@ -1,6 +1,10 @@
 # Hudson, 8–15 August 1991
 
-[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-expanded-reported.csv) · [Fitting input](../../inputs/hudson-1991-expanded-fitting.csv) · [Three-scale map](../../../eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
+**Current primary survey** · [127 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-expanded-reported.csv) · [Fitting input](../../inputs/hudson-1991-expanded-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
 
 ## What the new survey measures
 

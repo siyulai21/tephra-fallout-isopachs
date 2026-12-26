@@ -95,6 +95,18 @@ def phase_bytes(records, *, complete=(), partial=()):
     return stream.getvalue().encode()
 
 
+def baseline(record):
+    """Select the source survey that precedes a reconstruction from components."""
+    sources = [r for r in record.get("previous_inputs", ()) if r.get("phase_baseline")]
+    if not sources:
+        return record
+    source, = sources
+    entry = {**record, **source}
+    if "path" in record:
+        entry["path"] = DATA / source["file"]
+    return entry
+
+
 def catalogue():
     registry = json.loads((DATA / "datasets.json").read_text())["datasets"]
     reported = {}
@@ -118,7 +130,8 @@ def catalogue():
                 raise ValueError(f"Different observation type in {slug}")
         if set(counts) - {"measurement", "lower_limit", "interval", "upper_limit", "unqualified"}:
             raise ValueError(f"Unknown observation type in {slug}")
-        reported[slug] = obs
+        original = baseline(meta)
+        reported[slug] = rows(DATA / original["reported_file"]) if original is not meta else obs
         summary.append(dict(slug=slug, target=meta["presentation"]["target"], sites=len(obs),
                             points=counts["measurement"], minima=counts["lower_limit"],
                             intervals=counts["interval"], upper=counts["upper_limit"],
@@ -1436,8 +1449,44 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
         yield row
 
 
+def calbuco_survey(phases):
+    """Use the depth actually retained at each site. Contains data supplied by UKRI."""
+    notes = index(rows(DATA / "audits/calbuco-2015/field-notes.csv"), "EvidenceID")
+    for row in section_survey(phases, use_coverage=True, preserve_single=True):
+        key = row["EvidenceID"]
+        basis = date = qualifier = ""
+        if key.startswith("V-"):
+            field = notes.pop(key)
+            date, qualifier = field["Measurement_date"], field["Preserved_note"]
+            original, preserved = field["Original_mm"], field["Preserved_mm"]
+            reference = row["Reference"]
+            if not date or f"Table S3 D{field['S3_row']} " not in reference:
+                raise ValueError(f"Check the Calbuco S3 reading at {key}")
+            if field["Map_row"] and (f"CalbucoMapLocs row {field['Map_row']}." not in reference
+                                      or field["Map_id"].removeprefix("AA-") != row["Site"]):
+                raise ValueError(f"Check the CalbucoMapLocs join at {key}")
+            if original and key != "V-CAL112":
+                # F identifies the original reading in the ranges at CAL023–025.
+                if (preserved and preserved != original
+                        or Decimal(original) != 10 * Decimal(row["Thickness"] or row["Upper_cm"])):
+                    raise ValueError(f"Reconcile original and retained thickness at {key}")
+                basis = "original" if not preserved or "orig" in qualifier else "original = preserved"
+            elif preserved or qualifier:
+                # CAL112 has a separate original estimate. The surviving range
+                # supplies only a floor for the complete airfall in this edition.
+                basis = "preserved"
+        elif key == "TEPU-T5" or key.startswith("RO-DF"):
+            basis = "logged fall beds"
+        row.update(Thickness_basis=basis, Measurement_date=date, Qualification=qualifier)
+        yield row
+    if notes:
+        raise ValueError(f"Unmatched Calbuco field notes: {sorted(notes)}")
+
+
 def preserved_survey(slug, phases):
     """Expand an opening-fall field to the surviving airfall at each section."""
+    if slug == "calbuco-2015":
+        return list(calbuco_survey(phases))
     if slug == "shikotsu-1":
         # The A and F logs share a reach locator with the B log. Only the
         # continuous Fig. 8 B column contributes to the single-field minimum.
@@ -1471,38 +1520,6 @@ def preserved_survey(slug, phases):
     if slug in published_whole:
         return list(section_survey(phases, retained=published_whole[slug]))
     return list(section_survey(phases, use_coverage=True))
-
-
-def expanded_plate(slug, fit, output):
-    """Caption an expanded survey from a signed primary fit of this exact edition."""
-    from scripts.publish_catalogue import expanded_fit
-    from src.empirical_isopach.visualization.deposit_field import read_grid
-    from src.empirical_isopach.visualization.deposit_maps import plate
-
-    record = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")[slug]
-    data, meta, _, receipt, _ = expanded_fit(record, Path(fit))
-    receipt["presentation"] = meta["presentation"]
-    with io.BytesIO() as png:
-        plate(png, read_grid(Path(fit) / "median-grid.npz"), data, meta, record["name"], receipt)
-        save_expanded_plate(png, output, receipt, meta)
-
-
-def save_expanded_plate(png, output, receipt, meta):
-    """Preserve the pixels and credits, with the exact edition on the single published PNG."""
-    from PIL import Image, PngImagePlugin
-
-    with Image.open(png) as image:
-        info = PngImagePlugin.PngInfo()
-        tags = dict(image.text, Model=receipt["model"], InputSHA256=receipt["input_sha256"],
-                    ReportedSHA256=meta["reported_source_sha256"], MedianGridSHA256=receipt["median_grid_sha256"],
-                    MedianMapKM3=str(receipt["median_map_volume_km3"]))
-        for key, value in tags.items():
-            info.add_text(key, value)
-        # An opaque alpha channel contains no information.
-        opaque = image.mode == "RGBA" and image.getextrema()[3] == (255, 255)
-        pixels = image.convert("RGB") if opaque else image
-        pixels.save(output, format="PNG", optimize=True, dpi=image.info["dpi"], pnginfo=info)
-    print(receipt["model"], sha256(Path(output).read_bytes()).hexdigest())
 
 
 def expanded_phase_bytes(slug, phases, survey):
@@ -1628,8 +1645,7 @@ def novarupta_survey(reported, phases):
 
 
 def verify_companions():
-    """Check component registers, matching single-field surveys and rendered maps together."""
-    from scripts.publish_catalogue import expanded_map
+    """Check component registers, registered survey inputs and provenance hashes."""
     from src.empirical_isopach.core.fitting import fitting_bytes
 
     records = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")
@@ -1643,6 +1659,7 @@ def verify_companions():
                                ("hudson-1991", hudson_phases),
                                ("fuji-1707", None),
                                ("cordon-caulle-2011", None),
+                               ("calbuco-2015", None),
                                ("sakurajima-satsuma", None),
                                ("sakurajima-bunmei", None),
                                ("tajogaite-2021", None),
@@ -1652,10 +1669,9 @@ def verify_companions():
                                ("novarupta-1912", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
-        reported = rows(DATA / record["reported_file"])
+        reported = rows(DATA / baseline(record)["reported_file"])
         register = DATA / record["phases_file"]
         phases = list(build_phases(reported)) if build_phases else rows(register)
-        edition = record["expanded_survey"]
         if build_phases is None:
             survey = (novarupta_survey(reported, phases) if slug == "novarupta-1912"
                       else preserved_survey(slug, phases))
@@ -1690,14 +1706,20 @@ def verify_companions():
         replay = expanded_phase_bytes(slug, phases, survey) if build_phases else phase_bytes(phases)
         if replay != register.read_bytes():
             raise ValueError(f"Reconcile the {slug} field register")
-        source = DATA / edition["reported_file"]
+        source = DATA / record["reported_file"]
         if encode(survey) != source.read_bytes():
             raise ValueError(f"Check the {slug} transfers")
         fit = fitting_bytes(source)
-        if fit != (DATA / edition["file"]).read_bytes() or sha256(fit).hexdigest() != edition["input_sha256"]:
-            raise ValueError(f"Check the {slug} expanded fit")
-        expanded_map(record)
-        print(slug, len(phases), "phase readings,", len(survey), "expanded observations")
+        audit = json.loads((DATA / record["audit"]).read_bytes())
+        expected = audit["fitting_sha256"]
+        if audit["cases"][record["audit_case"]]["sha256"] != sha256(source.read_bytes()).hexdigest():
+            raise ValueError(f"Check the {slug} survey source")
+        if audit.get("phase_register") and (audit["phase_register"] != record["phases_file"]
+                                             or sha256(replay).hexdigest() != audit["phase_sha256"]):
+            raise ValueError(f"Check the {slug} phase source")
+        if fit != (DATA / record["file"]).read_bytes() or sha256(fit).hexdigest() != expected:
+            raise ValueError(f"Check the {slug} survey fit")
+        print(slug, len(phases), "phase readings,", len(survey), "survey observations")
 
 
 def build():
@@ -1720,14 +1742,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output", type=Path, help="Rebuild into a new directory")
-    mode.add_argument("--verify-companions", action="store_true", help="Replay expanded survey editions")
-    mode.add_argument("--expanded-plate", nargs=3, metavar=("SLUG", "FIT", "PNG"),
-                      help="Render a registered survey with its expanded deposit description")
+    mode.add_argument("--verify-companions", action="store_true", help="Replay registered section surveys")
     args = parser.parse_args()
     if args.verify_companions:
         return verify_companions()
-    if args.expanded_plate:
-        return expanded_plate(*args.expanded_plate)
     tables = build()
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)
