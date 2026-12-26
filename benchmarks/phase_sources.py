@@ -836,6 +836,26 @@ def aira_phases(reported):
                         ref, scope="undifferentiated_distal", attribution="unknown")
 
     yield from marine_at(folder / "marine-at.csv", vent)
+    yield from ulleung_at(DATA / "audits/aira-osumi/ulleung-at.csv", vent)
+
+
+def ulleung_at(path, vent):
+    # GHP reports decimal minutes, Chen degrees, minutes and seconds.
+    # Subtract the two contacts within each core in centimetres.
+    def position(text):
+        parts = list(map(Decimal, text.split()))
+        degrees, minutes, seconds = parts + [Decimal(0)] if len(parts) == 2 else parts
+        value = degrees + minutes / 60 + seconds / 3600
+        return f"{value:.9f}".rstrip("0").rstrip(".")
+
+    for bed in rows(path):
+        core = bed["core"]
+        key = "AT-" + core
+        top, base = bed["top_cm"], bed["base_cm"]
+        ref = f"{bed['reference']}. {core} AT, {top}–{base} cm below seafloor"
+        yield phase_row(key, key, core, position(bed["lon_E"]), position(bed["lat_N"]), vent,
+                        "undifferentiated", str(Decimal(base) - Decimal(top)), ref,
+                        scope="undifferentiated_distal", attribution="unknown")
 
 
 def marine_at(path, vent):
@@ -1691,6 +1711,8 @@ def expanded_phase_bytes(slug, phases, survey):
             complete.add(key)
             continue
         if slug == "aira-osumi" and key in {
+                "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06",
+                "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
                 "AT-KH76-2-7", "AT-CSH1"}:

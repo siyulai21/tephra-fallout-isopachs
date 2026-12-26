@@ -1,37 +1,37 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 197 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 206 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 197 observations · **280 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 206 observations · **277.3 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
+[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/ulleung-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 35 complete, 179 partial
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [223 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 44 complete, 179 partial
 
-The wider target combines Ōsumi pumice and later airborne ash. The outer lobe extends far into the Pacific beyond near-source pumice measurements. The 128 cm line misses 16 minima. Treat the distal volume as sensitive to extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 4 cm outline encloses 191 of 206 stations. The median smooths the Ulleung contrast, predicting 3.14 cm at 01GHP-04 (0.4 cm) and 4.63 cm at 03GHP-02 (9 cm). The eastward lobe extends beyond offshore support. Near the vent G016 and G017 remain far below their 40 m minima. The 8 cm line misses ten of 15 measured beds at least that thick. Only eight of 30 outer beds fall within their nominal 95% intervals. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 191 of 197 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **5.58 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 191 of 206 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.8 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 728 cm 13.7 km from the vent at 99.0° clockwise from north. The nearest accepted site is 1.72 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 716 cm 13.7 km from the vent at 99.0° clockwise from north. The nearest accepted site is 1.72 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 7/7 | 7 | 3 (2) | 0 (0) | 0 (0) |
+| Displayed | 7/7 | 7 | 2 (2) | 1 (1) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 25 | 2.384 | 85.5% | 157 | 1.138 |
-| Quadrants | 25 | 2.011 | 87.5% | 157 | 0.945 |
-| Outer distance band | 24 | 5.372 | 8.3% | 12 | 3.471 |
+| Geographic blocks | 34 | 2.550 | 73.1% | 157 | 1.179 |
+| Quadrants | 34 | 2.033 | 84.4% | 157 | 0.958 |
+| Outer distance band | 30 | 4.261 | 26.7% | 8 | 4.517 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 280 | 199.4 | 1636 | 1636 |
+| 277.3 | 197 | 1560 | 1560 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 163 and 509 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 162 and 502 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
