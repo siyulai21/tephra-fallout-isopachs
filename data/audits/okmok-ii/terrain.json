@@ -1,0 +1,72 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Produced using Copernicus WorldDEM\u2122-90 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-90. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-90 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from GLO-30 and GLO-90 with variable longitude posting. Round heights to whole metres, floor at zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/okmok-ii/terrain.json --output data/audits/okmok-ii/terrain.json --assets data/audits/okmok-ii",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_30_N53_00_W169_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N53_00_W169_00_DEM/Copernicus_DSM_COG_30_N53_00_W169_00_DEM.tif",
+      "sha256": "379008fabf3dcb7e588d4fccafaca157b78cfb77b36fe3f24a2653a6b85157ef",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N53_00_W169_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N53_00_W169_00_DEM/Copernicus_DSM_COG_10_N53_00_W169_00_DEM.tif",
+      "sha256": "31b08d8aa9638ca5b6acd97c08c44d19d3f3d801a0f2892723406a1d75610ef7",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N53_00_W168_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N53_00_W168_00_DEM/Copernicus_DSM_COG_30_N53_00_W168_00_DEM.tif",
+      "sha256": "eabc7c09761130520f522717e5dc62f17200f58885ae1b3cb6cc7c1091601408",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N53_00_W168_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N53_00_W168_00_DEM/Copernicus_DSM_COG_10_N53_00_W168_00_DEM.tif",
+      "sha256": "9a068ba88f372e8048f62eb1bd82fbdcd8c1959e9ec9d13386ed477328996715",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "okmok-ii",
+      "view": "survey",
+      "key": "elevation",
+      "file": "flank.npz",
+      "bounds": [
+        -168.08,
+        53.32,
+        -167.76,
+        53.55
+      ],
+      "arcseconds": 1,
+      "sources": [
+        "Copernicus_DSM_COG_10_N53_00_W169_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N53_00_W168_00_DEM.tif"
+      ],
+      "sha256": "67944ba57d2927e0c3f6e53434f509aca207b54b869ad28d70fb48d7ae4b7000"
+    },
+    {
+      "case": "okmok-ii",
+      "view": "survey",
+      "key": "elevation",
+      "file": "islands.npz",
+      "bounds": [
+        -168.54,
+        53.17,
+        -167.26,
+        53.63
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "Copernicus_DSM_COG_30_N53_00_W169_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N53_00_W168_00_DEM.tif"
+      ],
+      "sha256": "84a2bef00b438808ea17b3021f9d9b58ec5c9e3183a808bf920692b86912ea6d"
+    }
+  ]
+}
