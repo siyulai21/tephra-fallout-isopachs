@@ -1,9 +1,9 @@
 {
   "protocol": "angular-reach-regional-flanks-v1-thickness-area",
   "algorithm_sha256": "de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a",
-  "input_sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
-  "native_manifest_sha256": "dae96b719b09552c6b6d0e494ab1b60b1d0cd8cf9cb249f3372295470edde524",
-  "native_median_grid_sha256": "57ff626fc7955e4e9c956ecbd5d3b6e022213277d698cf0e1b34dd9aa909f346",
+  "input_sha256": "4c07b858fa4e50ec5579010db66d8402cc096c40d45d18b815b50f12cf68659d",
+  "native_manifest_sha256": "4d1c063fb093d3fdf7ca237d379e49112c371c8a50b6131400585930ee898059",
+  "native_median_grid_sha256": "6d6d98594a400e403ef899bca16a175746548acc1e68a6cc92b4eb2c97383cf7",
   "observation_model": "all-site",
   "training_rows": [
     9,
@@ -16,6 +16,7 @@
     14,
     7,
     15,
+    32,
     12,
     22,
     13,
@@ -38,15 +39,15 @@
     30
   ],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 12.308891250139038,
+  "direct_km3": 11.222755508782644,
   "principal_screen": "site-brackets-only",
   "fits": {
     "site-brackets-only": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.0674608865798394,
-        "2": 0.02944710667292309,
-        "3": 0.020993778426587933,
-        "4": 0.01669401650839336
+        "1": 0.07608111694165659,
+        "2": 0.03896458922030993,
+        "3": 0.02760854773998178,
+        "4": 0.023079664015278833
       },
       "identifiable_counts": [
         1,
@@ -60,41 +61,41 @@
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            90.30835388412397,
-            164.679714043839,
-            211.79335573814186,
-            264.69692798500694
+            96.19841032590978,
+            155.78912184255495,
+            211.58002839200424,
+            267.02162175131446
           ],
           "log_thickness": [
-            3.1170944255611204,
-            2.1676880971078987,
-            1.6387874505149493,
-            1.1196180112899516
+            2.942104973352351,
+            2.137037137291464,
+            1.4895140675005236,
+            0.9443799666549806
           ],
           "rates": [
-            0.012765751848753863,
-            0.011226061657995463,
-            0.009813504403868724,
-            0.008498267220185148
+            0.013509955084795595,
+            0.011606247502306119,
+            0.009832583585983807,
+            0.008374294141056334
           ],
           "counts": [
-            6,
-            3,
+            5,
+            4,
             3,
             3
           ]
         },
         "power law": {
-          "reference": 180.98445567297208,
-          "log_thickness": 1.9061547465398492,
-          "exponent": 1.9812515795255106
+          "reference": 184.68547098407365,
+          "log_thickness": 1.7328679513998637,
+          "exponent": 2.0618723934012597
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 180.98445567297208,
-          "log_thickness": 1.9847955872403138,
-          "rate": 1.0534249822018733,
-          "shape": 1.0675597013110514,
+          "reference": 184.68547098407365,
+          "log_thickness": 1.7973664969549406,
+          "rate": 1.027441259733376,
+          "shape": 0.9647715673857828,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -102,10 +103,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "3a10c7c9c1e5a06c16ccbb6508113a45803b040ad255e0bb6d82b7c89621837a",
-    "profiles.csv": "ae0493c2a57acf0e3899dccf2ca53bc2466da161b4a53a41f32397c67f4a64b8",
-    "thickness-area.png": "b8a83f43a7d258d06b6df200ba82931883583706faa6141d4c9019d621c6d8aa",
-    "volume-methods.csv": "54e3c61d9f4b828db9f92b7cb7e0b8c11e42fe1c330e977e43f116a4afca1ae9"
+    "contour-selection.csv": "b8add5bd36447d028db59ba53cbc6f0a478268ff9ab4c0d8a038717e8d22b873",
+    "profiles.csv": "a7b90c59f2aff4c29c493d389c1c485d84e790cc0682699389038d7adb0a33fb",
+    "thickness-area.png": "4a18f6bfdc7f15bb5b67e69c40d945c152ac04f4f479d2c54849a3d46ac61eee",
+    "volume-methods.csv": "3c413b2eece075c13baac194e4f228049527942da90cd4fe63d7360096408727"
   },
   "model": "angular-reach+regional-flanks"
 }

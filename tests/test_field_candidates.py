@@ -77,7 +77,10 @@ def test_aniakchak_preserves_each_incomplete_bed_and_interval():
     assert survey["reported_file"] == "inputs/aniakchak-1931-t1-expanded-reported.csv"
     assert survey["file"] == "inputs/aniakchak-1931-t1-expanded-fitting.csv"
     notes = json.loads((fc.ROOT / "data" / survey["audit"]).read_bytes())
-    assert notes["accounts"] == "audits/aniakchak-1931/PHASES.md"
+    assert notes["accounts"] == "audits/aniakchak-1931/CONTACTS.md"
+    assert notes["previous_audit"] == "audits/aniakchak-1931/phase-provenance.json"
+    previous = json.loads((fc.ROOT / "data" / notes["previous_audit"]).read_bytes())
+    assert previous["accounts"] == "audits/aniakchak-1931/PHASES.md"
     original = alaska.registry()
     record = baseline(survey)
     assert {k: record[k] for k in original} == original

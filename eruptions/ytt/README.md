@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/ytt-marine-reported.csv) · [Fitting CSV](../../data/inputs/ytt-marine-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/marine.md)
 
-[Phase observations](../../data/inputs/ytt-phases.csv) · [109 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 36 partial
+[Phase observations](../../data/inputs/ytt-phases.csv) · [116 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 76 complete, 40 partial
 
 The 1 cm contour encloses 98 of 109 sites. The median at U1444A (5.74 cm) lies in its 5–6 cm range. At U1453A the median (10.31 cm) falls below the 13–14 cm range, with possible disturbance at the base. Only four of seven outer measurements fall in the 95% prediction intervals. The 0.1 cm Lake Malawi ceiling depends on a shard transfer. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 98/109 records.**
 

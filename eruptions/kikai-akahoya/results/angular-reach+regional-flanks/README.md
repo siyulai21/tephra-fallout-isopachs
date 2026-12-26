@@ -1,8 +1,8 @@
 # Kikai–Akahoya eruption
 
-**Angular Reach + gap and flank thinning** · 187 accepted observations · 7.3 ka · Plinian fallout, Unit A
+**Angular Reach + gap and flank thinning** · 188 accepted observations · 7.3 ka · Plinian fallout, Unit A
 
-The whole-Earth median map integrates to **4.11 km³**. The pointwise 25th and 75th percentile surfaces integrate to 2.933 and 6.024 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **4.101 km³**. The pointwise 25th and 75th percentile surfaces integrate to 2.926 and 6.013 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,8 +12,8 @@ The whole-Earth median map integrates to **4.11 km³**. The pointwise 25th and 7
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 159 | 1.088 | 82.2% | 18 | 1.397 |
-| Quadrants | 159 | 1.655 | 83.3% | 18 | 3.506 |
+| Geographic blocks | 160 | 1.041 | 82.1% | 18 | 1.400 |
+| Quadrants | 160 | 1.651 | 83.3% | 18 | 3.503 |
 | Outer distance band | 47 | 0.567 | 97.9% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
@@ -35,13 +35,13 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 192 km | 72.0° | 3/152 | 0/18 | 2 | 0 |
-| 4 | 158 km | 70.5° | 6/140 | 0/18 | 2 | 0 |
-| 8 | 128 km | 70.5° | 6/122 | 0/18 | 3 | 0 |
-| 16 | 101 km | 70.5° | 12/90 | 1/12 | 2 | 0 |
-| 32 | 74.5 km | 70.5° | 24/53 | 3/10 | 0 | 0 |
-| 64 | 50.4 km | 70.5° | 7/14 | 0/4 | 0 | 0 |
-| 128 | 28.7 km | 69.0° | 0/5 | 0/4 | 2 | 2 |
+| 2 | 192 km | 72.0° | 3/153 | 0/18 | 2 | 0 |
+| 4 | 158 km | 70.5° | 6/141 | 0/18 | 2 | 0 |
+| 8 | 128 km | 70.5° | 6/123 | 0/18 | 3 | 0 |
+| 16 | 101 km | 70.5° | 13/91 | 0/12 | 2 | 0 |
+| 32 | 74.7 km | 70.5° | 24/53 | 3/10 | 0 | 0 |
+| 64 | 50.6 km | 70.5° | 7/14 | 0/4 | 0 | 0 |
+| 128 | 28.6 km | 69.0° | 0/5 | 0/4 | 2 | 2 |
 
 ## Thickness and area
 

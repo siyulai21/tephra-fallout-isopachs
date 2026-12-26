@@ -95,7 +95,7 @@ Use the [GSI district result](https://msearch.gsi.go.jp/address-search/AddressSe
 
 ## Testing the two indirect constraints
 
-For each check, drop one key from the [70-site reported CSV](../../inputs/toya-expanded-reported.csv) and fit the reduced CSV with `tephra-isopachs fit` and `--model angular-reach+regional-flanks`. Minima enter at the floor. The upper limit remains censored. Folds regenerate for each survey. Scores are measured-bed mean log losses, lower is better.
+For each check, drop one key from the [70-site reported CSV](../../replay/toya-pre-kamikita-reported.csv) and fit the reduced CSV with `tephra-isopachs fit` and `--model angular-reach+regional-flanks`. Minima enter at the floor. The upper limit remains censored. Folds regenerate for each survey. Scores are measured-bed mean log losses, lower is better.
 
 | Sites retained | Median map km³ | Geographic | Quadrant | Outer |
 |---|---:|---:|---:|---:|

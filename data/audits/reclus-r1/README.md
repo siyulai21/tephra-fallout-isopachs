@@ -4,19 +4,19 @@
 
 **reclus-r1** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the enclosed peat and lake markers and the individually described outcrop beds as local deposits. Exclude the dune cover at ESA from the ash. Treat the diffuse, potentially remobilized LPA interval as partial.
 
-Stern et al. (2011), Tables 1–2 and §3.3.2, describe contacts at Vega Benítez (VB) but give only >40 cm. The minimum leaves VB partial. Together with LPA this gives two partial and 28 complete sections.
+Stern et al. (2011), Tables 1–2 and §3.3.2, describe contacts at Vega Benítez (VB) but give only >40 cm. The minimum leaves VB partial. Together with LPA this gives two partial and 29 complete sections, including SK1 in the revised survey.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](provenance.json)
+[Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](skyring-provenance.json)
 
-**Thirty sections record fallout from the late-glacial R1 eruption.** They constrain only a fan southeast of Reclús, from 107.8° to 149.5° and 91 to 434 km from the modern volcano. The observations combine open exposures with peat, lake and glaciolacustrine records. Local trapping, focusing, compaction and loss may bias a preserved thickness in either direction. Treat the resulting bulk volume as a spatial reconstruction conditional on those records. No site establishes the proximal maximum.
+**Thirty-one sections record fallout from the late-glacial R1 eruption.** They constrain only a fan southeast of Reclús, from 107.8° to 149.5° and 91 to 434 km from the modern volcano. The observations combine open exposures with peat, lake and glaciolacustrine records. Local trapping, focusing, compaction and loss may bias a preserved thickness in either direction. Treat the resulting bulk volume as a spatial reconstruction conditional on those records. No site establishes the proximal maximum.
 
 ## Which fall beds belong together?
 
 [Stern et al. 2011, p. 90](https://doi.org/10.5027/andgeoV38n1-a06) explicitly correlate three subdivisions of the white layer in Lago Dorotea PS0402 with successive R1 phases. The **20 cm fine basal fall, 7 cm sandy middle and 10 cm finer upper fall** total 37 cm. LD1–LD3 are local labels in upward order. Dated organic silts below and cover above enclose the stack. The four chemical sample windows in [Table 2](../../sources/reclus-r1/S11-T2.csv) span just 33 cm and repeat the 37 cm total. Only the three disjoint beds enter the phase table. Only the sum enters the fit.
 
-The other 29 sections each record one undifferentiated R1 bed. None can be tied to a particular Dorotea subdivision. The table distinguishes physical preservation from both bed thickness and phase identity. A core with both contacts can record the whole *local* fall without resolving the pulses. The [ledger](ledger.csv) gives the evidence for every decision. With 19 directly supported whole beds and ten inferred ones, 29 sections are complete and one is partial. Analytical windows, depth tags and radiocarbon brackets alone cannot establish an intact section. No known subset was fitted as a complete sequence.
+The other 30 sections each record one undifferentiated R1 bed. None can be tied to a particular Dorotea subdivision. The table distinguishes physical preservation from both bed thickness and phase identity. A core with both contacts can record the whole *local* fall without resolving the pulses. The [ledger](ledger.csv) documents the section decisions, including the complete local bed with unresolved phase attribution at Skyring. Analytical windows, depth tags and radiocarbon brackets alone cannot establish an intact section. No known subset was fitted as a complete sequence.
 
 Vega Benítez illustrates the distinction. The lower PS0302AT9 bed lies between peat and 1.7 m of laminated sand. Both boundaries are documented, but its reported thickness is **>40 cm**. Retain the strict minimum and use 40 cm for fitting, with held-out exceedance scored separately. The 24 cm upper repeat across that sand is probably redeposited and the higher 1 cm layer belongs to a younger event. The [separate Cerro Benítez core](benitez/README.md) has 23 cm of silty ash between inwash units. Never combine these cores. No density current, ignimbrite, outwash, ash dune or identified secondary layer contributes to a reported sum.
 
@@ -32,7 +32,7 @@ The 24 December 2026 search used English and Spanish, including Reclús, Reclus,
 | `Laguna Potrok Aike tephra Reclus`, `5022-2CP PASADO coring location 5022-1A`, `Reclus volcano marine ash cores Magellan Strait`, `Patagonia marine tephra cores Reclus ODP IODP southern Chile fjord` | Checked the Site 2 composite and drill chart. Marine and borehole searches gave no additional assignable primary bed width. No ODP or IODP hole enters the compilation. |
 | `Reclus volcán Patagonia ceniza Tierra del Fuego Malvinas testigos marinos perforación`, `tefra Isla de los Estados Laguna Cascada espesor ceniza`, `R1 Reclus Falkland peat`, `tephra R1 Antarctic Peninsula Scotia Sea sediment cores` | The Cascada horizon and Hooker’s Point glass carry no defensible airfall width. No new distal thickness from the marine, peat or polar leads. |
 
-The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1 records in the [pinned compilation](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) to a decision. Row numbers count the header. A blank supplies no thickness. Analytical repeats, dates and duplicate coordinates supply no extra surveys. **21 fitted site keys** have a counterpart there. PU, CV1, ES, CB, PCH, RG, PY, LL and PU98 extend that list. Row 15871 gives Pampa Alegre the Vega Benítez position and >40 cm. The original ALL bed at Pampa Alegre measures 6 cm. No point was taken from a contour or inferred from a blank map.
+The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1 records in the [pinned compilation](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) to a decision. Row numbers count the header. A blank supplies no thickness. Analytical repeats, dates and duplicate coordinates supply no extra surveys. **21 fitted site keys** have a counterpart there. PU, CV1, ES, CB, PCH, RG, PY, LL, PU98 and SK1 extend that list. Row 15871 gives Pampa Alegre the Vega Benítez position and >40 cm. The original ALL bed at Pampa Alegre measures 6 cm. No point was taken from a contour or inferred from a blank map.
 
 ## The field sources
 
@@ -50,6 +50,12 @@ The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1
 
 [Del Carlo et al. 2018](../../sources/reclus-r1/D18.md), pp. 156–159, 163–164, Table 1 and Figs. 1–3, give two R1 sections in nine station records. Use 1–2 cm at EO-2B and 1–3 at RTB-2B. The ash is B at each section. Preserve the [position and dating conflicts](del-carlo/README.md). LA-1B is a different younger event. Do not combine RTB-2 with RT or transfer the younger sample from RTB-1.
 
+
+**Seno Skyring East (SK1), 26 December 2026.** [Baeza Urrea (2005)](https://freidok.uni-freiburg.de/data/2415), §§3.1.1–3, pp. 23–32, Figs. 3.5b and 3.8, reports **2 mm (0.2 cm)** of fine tephra at 356 cm in Sky-E1. The 356–358 cm sample in Table 3.1 is an analytical window. Its glass trace-element ratios plot near Reclús in both comparisons. The enclosing clayey sediment continues above and below the bed, well above the ice-rafted debris. Infer complete local recovery. The log gives no basis for splitting the layer among LD1–LD3.
+
+[Kilian et al. (2013)](https://doi.org/10.4067/S0718-686X2013000200001), Figs. 2, 4, 10b and pp. 12, 19, 22, confirm a **2 mm** Reclús layer only in SK1 among these cores. The marker labelled 14820 Reclus-T lies near 3.55 m in the former proglacial lake. The authors warn that floating pumice, wind and currents can redistribute the fall. Retain the measured bed without a correction for loss or focusing. Neither of the two northern T2 terrace occurrences on p. 19 has a separate width and station fix.
+
+The [registered station 15](../monte-burney-mb2/registration.json) and Baeza’s Fig. 3.1 identify one record. The logs both give 62 m water depth and the same deep ash and basal debris sequence, despite core lengths of 475.5 versus 474.5 cm. Use Baeza’s projected pair 723354, 4165162, interpreted as UTM 18S on WGS84. The [cross-check against three other sites](../monte-burney-mb2/README.md#core-logs-of-the-skyring-transect) supports this reading. The 1.09 km offset from the later map is within its symbol width. SK1 is distinct from the Sky-1 peat profile.
 
 **Laguna Potrok Aike.** [Smith et al. 2019](https://doi.org/10.1016/j.quascirev.2019.06.001), p. 149 and Fig. 7, place a diffuse initial 5 cm unit at 18.20–18.25 m composite depth. [Supplementary File 2](../andes-boom/witnesses.csv), sheet *Tephra in LPA*, row 54, gives LPA_18.20, 1819.6 cm, 5 cm, Group 3C, R1, primary. Page 151 instead calls it 1.5 cm. Use the matching depth span and detailed inventory. Test the smaller reading. Reject the subsequent reworked facies between 16.47 and 18.20 m. The text also invokes expected regional thickness in discussing the correlation. This is a measured bed with a conditional attribution and an uncertain top. Neither predicted thickness nor the full disturbed interval enters the fit.
 
@@ -80,6 +86,10 @@ S11 gives **>5 km³**. The [area check](area/README.md) and [volume audit](volum
 
 ## Sensitivity to the field evidence
 
+With Sky-E1 at the dissertation position, the current fit gives **11.223 km³**, compared with 12.309 before adding the core. An independent fit using the original Figure 2 registration for the same 2 mm bed gives 11.244 km³. At the preferred position the regional median of 3.69 cm exceeds the recovered 0.2 cm by more than a factor of 18. The section lies toward the edge of the observed sector. Its thin bed remains in the data. There is no eligible quadrant split in the [revised validation](../../../eruptions/reclus-r1/README.md).
+
+The following sensitivity tests and model comparisons describe the original **30-section survey**, before adding SK1. The [current publication](../../../eruptions/reclus-r1/README.md) uses all 31 sections.
+
 The largest change comes from dropping 18 sediment records. The gap-thinning integral rises from 16.57 to 25.93 km³. The reduced survey loses six of the eight sites within 130 km and all three sites beyond 390 km. This comparison cannot distinguish sediment bias from spatial coverage. Switching the LPA reading to 1.5 cm lowers the same integral by 10.0%. Dropping the four positions that plot in water lowers it by 13.4%. The site positions and field interpretations were fixed before scoring. None of these substitutions sets the published inputs.
 
 **Coarse median integrals in bulk km³** use a common 48-angle, 97-radius grid for comparison. The [results](sensitivity.csv) also give areas at 2, 8 and 32 cm and eight outer 2 cm reaches. Refer to the signed case packets for the finer publication grids, integration checks and holdouts. These exploratory refits use no holdouts for selection.
@@ -106,7 +116,7 @@ The largest change comes from dropping 18 sediment records. The gap-thinning int
 
 The broad removal drops LD, VB, LA, PD, SE, CB, LPA, EO-2, CC, BF, PU, PH, ES, CM, RG, PY, LL, PU98. These groups follow the observation setting recorded in the ledger. Glaciolacustrine outcrops remain. The shelter comparisons deliberately admit an uncertain vertical component. The first uses >40 cm for AQ, CV and DH and 4 cm for 3AR. The second substitutes 19 cm at AQ and 37 cm at CV as low alternatives. Both remain outside the publication inputs. For the four position substitutions use the corresponding -P rows in [locations.csv](stern/locations.csv).
 
-To repeat the screen, apply each change independently to the reported records and regenerate fitting bytes with the project’s reported-minimum policy. In accelerated mode fit `angular-reach+gap-thinning` and `angular-reach+transport-trend` at the same vent. For each predictor use `sample_field(Median(fit), data, latitude, n_angles=48, n_radii=97)`, `within_cells(field, [2., 8., 32.])` and every sixth entry of `field.outer_crossings(2.)` clockwise from north. Volumes integrate the entire grid. No regional ellipse or additional detection threshold enters a refit.
+To repeat the screen, apply each change independently to the original 30 records (omit SK1) and regenerate fitting bytes with the project’s reported-minimum policy. In accelerated mode fit `angular-reach+gap-thinning` and `angular-reach+transport-trend` at the same vent. For each predictor use `sample_field(Median(fit), data, latitude, n_angles=48, n_radii=97)`, `within_cells(field, [2., 8., 32.])` and every sixth entry of `field.outer_crossings(2.)` clockwise from north. Volumes integrate the entire grid. No regional ellipse or additional detection threshold enters a refit.
 
 ## Model comparison and verification
 
@@ -118,20 +128,17 @@ All three fits use identical, buffered training and test IDs. Four geographic fo
 | Transport trend | 17.605 | 8.712 / 40.423 | 88.9% | 19.1% | 0.761 / 0.696 | 100.0% / 100.0% |
 | Smooth narrow | 17.618 | 8.771 / 40.359 | 88.9% | 19.2% | 0.764 / 0.689 | 100.0% / 100.0% |
 
-See the [case page](../../../eruptions/reclus-r1/README.md) for the catalogue edition and linked transport-trend reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
+See the [case page](../../../eruptions/reclus-r1/README.md) for the current Angular Reach + gap and flank thinning reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
 
 ### Replay
 
-The [manifest](provenance.json) records SHA-256 hashes of the working editions. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
+The [manifest](skyring-provenance.json) records SHA-256 hashes of the working editions. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
 
 ```sh
 python -m benchmarks.minimum_fit_inputs --bed-sums reclus-r1
 python -m pytest -q tests/test_phases_schema.py -k reclus
 python -m benchmarks.principal_input_figures reclus-r1 --verify
-for method in gap-thinning transport-trend smooth-narrow
-do
-    tephra-isopachs fit reclus-r1 --model angular-reach+"$method" --numerics accelerated --output "results/check-r1-$method"
-done
+tephra-isopachs fit reclus-r1 --model angular-reach+regional-flanks --output results/check-r1-regional-flanks
 python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue --verify
 ```

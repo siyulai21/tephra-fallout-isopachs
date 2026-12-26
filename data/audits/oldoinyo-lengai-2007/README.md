@@ -8,6 +8,26 @@ The target is the entire explosive sequence. Ash first fell to the north during 
 
 The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) carries the 429 beds plus the two direct constraints. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, one has a probable date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
 
+## Field grain codes
+
+[Stadlin (2015), Appendix A.3, Table A.1, pp. 150–155](https://doi.org/10.3929/ethz-a-010474108)
+orders layers from surface to base. The register pairs 420 printed grain codes
+with their own beds after checking all 421 thicknesses in the 143 numbered
+sections, including ranges and open bases, in mm against the cm entries.
+At 84 the 24 mm bed has no grain code. At 55 the fourth entry reads only
+`F`. Keep it verbatim. Coordinates agree at the printed precision except for
+the reviewed longitude at 66.
+
+The author's classes are FA (0–1 mm), CA (1–2 mm), FL (2–30 mm) and CL
+(30–64 mm). Preserve hyphenated grades and slashes. The key defines FA/CA
+as fine ash with coarse ash lenses. The lenticular basal material at 47
+and 48 stays within one reading at each site. The brown base at 144 belongs
+to its own log. The 23 mm ash–soil mix at 122 stays outside the 27 mm
+minimum. Vegetation and patchiness at 7 and 112 still limit coverage.
+Neither repeated grain classes nor a matching ordinal demonstrate the
+same eruptive pulse across sites. These descriptions refine the local
+stratigraphy without changing dates, thicknesses or regional weights.
+
 ## The light ash on the west slope
 
 The [7 April log, Fig. 115](https://volcano.si.edu/gallery/bulletin/222120/3308odl2.jpg) identifies the fluffy white to light grey cap at 0–0.05 cm above a salt crust. De Moor attributes it **probably** to the light grey plume on 5 April 2008. The [5–8 April observations](https://volcano.si.edu/showreport.cfm?doi=10.5479/si.GVP.BGVN200808-222120) include darker activity on the sixth. There is no intervening thickness measurement. Use `Apr05` as an ambiguous candidate for OL-W-B01 only. The remaining seven beds and the 51 cm partial sum retain their original interpretation. No extra observation enters the fit.

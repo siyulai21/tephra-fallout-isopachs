@@ -1,88 +1,50 @@
 {
   "protocol": "angular-reach-regional-flanks-v1-thickness-area",
   "algorithm_sha256": "de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a",
-  "input_sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
-  "native_manifest_sha256": "cc6bee1f80c53f64c4faf2a6bb15b2593f47af088e9d3b266d0e86a1d5154820",
-  "native_median_grid_sha256": "c5dd2dc48784144cb59d3ee85fe63fa8beb0adebef28c859acffb3fd4ef9ca30",
+  "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
+  "native_manifest_sha256": "86b1b59588ecb3f35167d516cb1bae92a99af9e325d7458c4040b1db35448798",
+  "native_median_grid_sha256": "4a02bed9af1f2006e3fd41fcd46284f62ea54b4a4e22ec67c7ade5288ecfcce9",
   "observation_model": "all-site",
   "training_rows": [
     2,
-    3,
-    6,
+    30,
     5,
     4,
-    7,
+    3,
+    29,
+    6,
+    28,
+    20,
+    8,
+    14,
     21,
+    26,
     9,
     15,
+    7,
     22,
+    23,
+    16,
+    17,
     27,
     10,
-    16,
-    8,
-    23,
-    24,
-    17,
-    18,
-    28,
     11,
+    24,
     12,
-    25,
-    13,
-    20,
-    26,
     19,
-    14
+    25,
+    18,
+    13
   ],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 8.895231010800565,
-  "principal_screen": "site-brackets-only",
-  "fits": {
-    "site-brackets-only": {
-      "segment_forecast_mae_log_cm": {
-        "1": 0.015060485359516318
-      },
-      "identifiable_counts": [
-        1,
-        2
-      ],
-      "parameters": {
-        "multi-segment exponential": {
-          "starts": [
-            101.14928317041888
-          ],
-          "log_thickness": [
-            1.9175807553889073
-          ],
-          "rates": [
-            0.005516824586228031
-          ],
-          "counts": [
-            5
-          ]
-        },
-        "power law": {
-          "reference": 159.7175218974257,
-          "log_thickness": 1.5595811562598774,
-          "exponent": 0.8495033459220358
-        },
-        "Weibull": {
-          "family": "weibull",
-          "reference": 159.7175218974257,
-          "log_thickness": 1.6042558653547132,
-          "rate": 0.6387855093160892,
-          "shape": 1.7729591569504952,
-          "breakpoint": 0.0,
-          "inner_rate": 0.0
-        }
-      }
-    }
-  },
+  "direct_km3": 6.683663552988427,
+  "principal_screen": null,
+  "fits": {},
   "artifacts_sha256": {
-    "contour-selection.csv": "f0618c40d533e2405f6dd7eaf07a7da2c8e7a209c3436ae83840079d8312bf29",
-    "profiles.csv": "92a550a52e6131d7be7d786a4392253e884148cd4071a4c399a38aa66253f788",
-    "thickness-area.png": "6e80c1b67ef542de4b1c6cf45ee156e92d9c55fec8d49cf84396dcde951f06de",
-    "volume-methods.csv": "7c66871d9c3f8d9d15b24c6bec5e00cd3319f9c261fcc01af635191102fb48ba"
+    "contour-selection.csv": "7e2121f5b3e3b9ea7a4b1c07db1465dfcee316cc25091216c20ab40bbde87895",
+    "profiles.csv": "b6194d41598253f995824b436230d64a05c78562b14b67ece92850eea0419932",
+    "thickness-area.png": "306e6951a694d94d12b15daa8d7db328ff33be628027bf34a5ce432b8d956964",
+    "volume-methods.csv": "1468f3379c89d715c934153e62eb2d64dd8895ef30c92706ae065193e0813118"
   },
   "model": "angular-reach+regional-flanks"
 }

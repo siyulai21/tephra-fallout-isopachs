@@ -16,7 +16,7 @@ SURVEYS = {
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
     "hudson-1991": (299, 122, 0, 1, 0, 79),
-    "kikai-akahoya": (372, 159, 18, 10, 0, 184),
+    "kikai-akahoya": (373, 160, 18, 10, 0, 184),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
@@ -133,6 +133,7 @@ def test_field_correlations_limits_and_units():
     assert sites["RNC-165"]["upper_cm"] == "2"
     assert sites["KA-2022102602"]["value_cm"] == "14"
     assert sites["KA-2022102201"]["upper_cm"] == "232"
+    assert (sites["KA-KY"]["kind"], sites["KA-KY"]["value_cm"]) == ("measurement", "21")
     assert sites["MC4-CT1"]["kind"] == "lower_limit"
     assert sites["MC5-CT13"]["value_cm"] == "10.2"
     assert not sites["MC9-CT17"]["kind"] and not sites["MC15-CT53"]["kind"]

@@ -1,8 +1,8 @@
 # Novarupta (Katmai), 6–8 June 1912
 
-**Angular Reach + gap and flank thinning** · 78 accepted observations · 6–8 June 1912 · Primary airfall · Episodes I–III and undivided island ash
+**Angular Reach + gap and flank thinning** · 79 accepted observations · 6–8 June 1912 · Primary airfall · Episodes I–III and undivided island ash
 
-The whole-Earth median map integrates to **18.3 km³**. The pointwise 25th and 75th percentile surfaces integrate to 10.81 and 32.19 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **18.28 km³**. The pointwise 25th and 75th percentile surfaces integrate to 10.8 and 32.14 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **18.3 km³**. The pointwise 25th and 7
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 62 | 1.462 | 100.0% | 10 | 0.677 |
-| Quadrants | 62 | 2.134 | 93.5% | 10 | 0.988 |
-| Outer distance band | 19 | 1.599 | 100.0% | 1 | 1.058 |
+| Geographic blocks | 63 | 1.462 | 100.0% | 10 | 0.679 |
+| Quadrants | 63 | 2.137 | 93.7% | 10 | 0.987 |
+| Outer distance band | 19 | 1.613 | 100.0% | 1 | 1.058 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,11 +35,11 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 582 km | 106.5° | 2/61 | 0/10 | 0 | 0 |
-| 2 | 449 km | 108.0° | 2/56 | 0/8 | 1 | 0 |
-| 4 | 317 km | 108.0° | 1/47 | 0/8 | 4 | 0 |
-| 8 | 190 km | 109.5° | 3/41 | 0/8 | 6 | 0 |
-| 16 | 105 km | 109.5° | 16/32 | 0/8 | 1 | 1 |
+| 1 | 581 km | 106.5° | 2/62 | 0/10 | 0 | 0 |
+| 2 | 449 km | 108.0° | 2/57 | 0/8 | 1 | 0 |
+| 4 | 317 km | 108.0° | 1/48 | 0/8 | 4 | 0 |
+| 8 | 190 km | 109.5° | 3/42 | 0/8 | 6 | 0 |
+| 16 | 105 km | 109.5° | 17/33 | 0/8 | 1 | 1 |
 | 32 | 62.9 km | 111.0° | 4/8 | 0/7 | 4 | 0 |
 | 64 | 39.5 km | 112.5° | 3/6 | 0/7 | 1 | 0 |
 | 128 | 25.9 km | 114.0° | 1/3 | 0/5 | 0 | 0 |

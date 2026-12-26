@@ -2,15 +2,11 @@
 
 ## Local section coverage
 
-**monte-burney-mb2** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the ten measured MB2 marker thicknesses in the host sequence as local inventories. The LMP1 minimum does not capture a closed bed and remains partial.
+**The revised survey covers 29 sections, 28 complete and one partial.** BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds three logged beds and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-Kilian et al. (2013), p. 12 and Fig. 4, bracket BA1 in lake sediment but report only >10 cm. Both BA1 and LMP1 remain partial. The 27 sections comprise 25 complete and two partial.
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](skyring-provenance.json)
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
-
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](provenance.json)
-
-**The 27 sections record the full local MB2 fall where preserved.** The sections occupy 24 mapped positions from 41.6 to 333.3 km, at bearings 105–169° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The sections occupy 26 mapped positions from 41.6 to 333.3 km, at bearings 105–169° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -18,7 +14,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 The original columns show one correlated horizon for this eruption. None resolves multiple explosive fall units within MB2. The entire visible bed enters once at each section as `undifferentiated_distal`. A locally intact bed does not establish which pulses reached that site. Never add distinct cores, radiocarbon brackets, glass analyses or alternative determinations. Exclude older MB1 (~9 ka), separate smaller Burney falls including the ~5.47 ka marker, MB3 and younger events, Hudson H1, Aguilera A1 and Reclús R1. No flow, ignimbrite, erosion cap or known reworked thickness enters.
 
-Sixteen logs have evidence of both sides of the bed and no identified loss. Eleven lack sufficient contact evidence. No accepted log demonstrates truncation. In particular `complete` refers to local preservation, not confidence in age, thickness or pristine atmospheric loading. The two named >10 cm reports are lower bounds even where the enclosing strata are visible. The 23 measurements, two ranges and two lower bounds use centimetres. The fitting file changes only the lower bounds to points at 10 cm, retaining their qualifiers.
+Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 25 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
 
 ## Where the readings come from
 
@@ -31,7 +27,7 @@ Sixteen logs have evidence of both sides of the bed and no identified loss. Elev
 | SKY1 | K03 Fig. 4, 172–180 cm. Dated peat at 168 cm gave 3921 ± 27 cal yr BP. The text measures 7 cm above the ash, while Table 1 puts the sample 4 cm above the logged top. The growth-rate correction to 4221 ± 27 is an inference. See the position conflict below. |
 | PBR | PBr-2, 213–220 cm in K03. Keep the 7 cm logged span. Test the 4 cm S08 assigns at 213 cm separately. The 245 cm record comes from a different core. |
 
-**Two additional near-source basins.** [Kilian et al. 2013](https://doi.org/10.4067/S0718-686X2013000200001) (K13), p. 12, explicitly include BA1 and LMP1 among the >10 cm records. Fig. 4 and p. 15 place the BA1 ash above coarse clastics in a shallow bay. LMP1 is provisionally the western LM1 in Lago Más Profundo, labelled in Fig. 3e. The LMP1 contacts remain unclear. The statement also names CH1 and MA1. Resolve CH1 as above. MA1 is ambiguous between a local map label and a stalagmite. No secure sediment-core measurement can be assigned to it. K13 p. 22 warns that wind and currents redistribute pumice in deep open water. Lake, bay and marine thicknesses here are preserved archive widths subject to focusing and dilution.
+**Near-source basins.** [Kilian et al. 2013](https://doi.org/10.4067/S0718-686X2013000200001) (K13), p. 12, explicitly include BA1 and LMP1 among the >10 cm records. Fig. 4 and p. 15 place the BA1 ash above coarse clastics in a shallow bay. The LMP1 report cannot be assigned to a single primary interval in the individual lake records below. The statement also names CH1 and MA1. Resolve CH1 as above. MA1 is ambiguous between a local map label and a stalagmite. No secure sediment-core measurement can be assigned to it. K13 p. 22 warns that wind and currents redistribute pumice in deep open water. Lake, bay and marine thicknesses here are preserved archive widths subject to focusing and dilution.
 
 **Peat and outcrops farther east.** The 20 MB2 entries in S08 Table 4 reconcile to five K03 sections, one regional soil summary, one disputed deep bed, and 13 other entries representing 12 retained sections. Use only the MB2 block. [Stern 1992](https://bibliotecadigital.umag.cl/server/api/core/bitstreams/2320661e-bfd3-48eb-9f4e-472031fc645e/content) (S92) Table 4 and [S08 Table 6](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/6) provide contact checks.
 
@@ -52,12 +48,41 @@ Sixteen logs have evidence of both sides of the bed and no identified loss. Elev
 
 [K13 original p. 8 with legend](https://www.scielo.cl/pdf/ainpat/v41n2/art01.pdf#page=4) · [Numbered field positions](stations.png) · [01–08](details-1.png) · [09–16](details-2.png) · [Pixel readings, checks and decisions](registration.json)
 
-K13 gives no numeric BA1 or LMP1 position in its core descriptions. The western group in Fig. 2 and the labelled lake in Fig. 3e establish the working crosswalk. Match by name and neighbours because the inset letters and positions of LM1 and MA1 differ between panels. The inset also labels LO1 and LU1 without comparable MB2 widths. The numbered diagrams show our measurements of station geometry. The publisher hosts the original pixels, which are excluded here along with all papers. The coordinates have more decimal places than field precision so that the transformations can be checked.
+K13 gives no numeric BA1 or LMP1 position in its core descriptions. The western group in Fig. 2 and the labelled lake in Fig. 3e locate the basin only. Match by name and neighbours because the inset letters and positions of LM1 and MA1 differ between panels. The inset also labels LO1 and LU1 without comparable MB2 widths. The numbered diagrams show our measurements of station geometry. The publisher hosts the original pixels, which are excluded here along with all papers. The coordinates have more decimal places than field precision so that the transformations can be checked.
 
 - Extract the 1499 × 1179 JPEG (PDF page 4, object 8). Red station symbols carry positions only. Count from the upper-left pixel centre, right and down. The 15 edge ticks constrain longitude along the top and bottom and latitude at right. Assume UTM 18S on WGS84, fit separate origins and pixel scales by least squares in the labelled coordinate, and inverse-project to WGS84. The source does not specify the datum. Signs, weights, coefficients and residuals are in the registration file.
 - BA1 at (195.4, 356.2) gives E 616352 m and N 4160078 m, or 73.27823° W, 52.69670° S. The 146 m pixels and roughly 10-pixel symbols imply kilometre-scale support. Tick RMS is 0.31 pixel, leave-one-out RMS 0.52 and maximum 1.24. The repeat on 24 December 2026 was a self-check of labels plus a separate colour-component calculation. Both accepted centres and ES1 agree within 0.15 pixel. MA1 overlaps the red frame. Keep only its visual pick for identification.
-- [01–08](details-1.png) cover PALM1, TML, BA1, LM1, MA1, GC2, CH1 and EN1. The CH1 and GC2 map positions differ by 1.1 and 3.0 km from the S08 table, EN1 by 1.8 km from the K13 text. [09–16](details-2.png) cover ME1, VO1, ES1, BW2, EC, ALTA1, SK1 and OTW2. ALTA1 agrees within 0.24 km. K13 repeats the ALTA1 longitude for OTW2, 22.6 km off the mark. OTW2 has only the group occurrence statement on p. 12. Fig. 4 lacks an explicit 4150 tie there. No calibrated numerical width follows from a drawn line weight.
+- [01–08](details-1.png) cover PALM1, TML, BA1, LM1, MA1, GC2, CH1 and EN1. The CH1 and GC2 map positions differ by 1.1 and 3.0 km from the S08 table, EN1 by 1.8 km from the K13 text. [09–16](details-2.png) cover ME1, VO1, ES1, BW2, EC, ALTA1, SK1 and OTW2. ALTA1 agrees within 0.24 km. K13 repeats the ALTA1 longitude for OTW2, 22.6 km off the mark. The first column in [K13 Fig. 4](https://www.scielo.cl/pdf/ainpat/v41n2/art01.pdf#page=7) explicitly labels OTW2 **4150-T** at about 0.95 m, between 3300-T and 9050-T. Its depth and the line weight do not give a measured width. The same graphic uses similar strokes for millimetre-scale Aguilera and centimetre-scale Burney beds.
 - ES1 in S08 at 52°42′ S, 72°18′ W is 15.0 km from the K13 island station. K03 Fig. 3 and S08 give 10 cm at 335 cm, but the later K13 Fig. 4 correlates the deep marker near 3.2 m with ~9.05 ka and puts 4.15 ka near 1.1 m. Withhold the old width. K03 locates the Sky-1 peat core roughly 7 km northeast of ES1. Use the WGS84 forward solution from the mapped island station at 45°, approximately 52.522° S, 72.189° W. This field proxy is uncertain by several kilometres. The S08 Sky-1 point lies 34.8 km away near the open-water SK1 sediment record. Preserve that alternative in the sensitivity comparison.
+
+## Core logs of the Skyring transect
+
+[Baeza Urrea (2005)](https://freidok.uni-freiburg.de/data/2415), *Lake and fjord sediments as Late Glacial to Holocene environmental and climate archives of the southernmost Andes at 53°S, Chile*, correlates the 4281 ± 86 cal yr BP marker across these cores (Fig. 4.6, pp. 205–206). Ages transferred from this correlation are not independent dates. Use the reported core coordinates, interpreting the pairs labelled W and S as eastings and northings in metres in UTM zone 18S. WGS84 is assumed. Offsets from K13 Fig. 2 are about one station-symbol width or less. The extra decimals preserve the inverse projection.
+
+| Section | Baeza easting, northing and K13 offset | Local bed and decision |
+|---|---|---|
+| SK1 | 723354, 4165162 (Fig. 3.1), 1.09 km | Sky-E1 in the fjord, distinct from peat SKY1. Marine water entered the eastern proglacial lake at 11–10 ka (K13 abstract and Fig. 10). Fig. 3.7 and §3.1.3 give 96–117.5 cm, **21.5 cm**. The text on p. 30 rounds the base to 118. Clayey sediment encloses the pumice. K13 Fig. 4 agrees on the setting, 62 m water depth and sequence including the deeper [Reclús marker](../reclus-r1/README.md#the-field-sources). K13 p. 22 warns of possible redistribution in open water. This unusually thick bed is the local archive width. |
+| VO1 | 664949, 4145058 (Fig. 3.38), 1.61 km | VO-1 in Estero Vogel, matching the 468 cm core in 25 m of water in K13 Fig. 4. The pumice and plagioclase bed spans 146–148 cm, **2 cm** (pp. 76–77, Fig. 3.43). Infer whole local coverage from its position within 340 cm of homogeneous clayey sediment (Fig. 3.40). The separate 2 mm ash at 343 cm is older. |
+| LMK1 | 639018, 4149384 (Fig. 3.92), no offset available | Lmk-1 at Low Martillo Lake has a discrete bed in clay. §§3.8.2–3 give 566–571 cm, Fig. 3.95 and §§3.8.6–7 give 566–572 cm and 6 cm. Retain **5–6 cm** across the two descriptions of the same bed. The wood and coarse debris are 6 cm above it. The nearest Bahamondes peat cores are 2.03 km away. |
+| CH1 | 641424, 4145765 (Fig. 3.77), 0.81 km | The Ch-1 log (§§3.7.1–3) confirms K03’s **6 cm**. The projected position moves 307 m from the S08 minute-rounded coordinate. Exclude all later reworked material above 408 cm, including the pumice extending to about 225 cm (pp. 123, 137). |
+
+### Lago Muy Profundo
+
+Baeza §§3.9.1–3, pp. 149–154 and Figs. 3.101–102, resolve the ambiguity behind the old provisional LMP1 record. K13 reports >10 cm at LMP1 but gives no matching drive. The 23 cm LMP-1 (printed LPM-1 in the coordinate list, 620274, 4153914) has a 6 cm ash above coarse unsorted material. The author explicitly cannot correlate that core. K13’s LM1 symbol lies 1.15 km from the field position. Neither the 6 cm ash nor the group minimum can be safely assigned there.
+
+The three deeper drives lie just 17–22 m apart. **Do not combine them.** The photos and logs show laminated sediment intercalated in the ash package. The overlying ~2 ka and deeper probable ~9 ka markers are separate.
+
+| Core | Easting, northing | Archive constraint |
+|---|---|---|
+| LMP-2 | 620400, 4154327 | 26–40 cm contains at most 14 cm of ash, with conspicuous intervening laminae. |
+| LMP-3 | 620379, 4154334 | 29–34 cm contains at most 5 cm of ash. The author does not quantify sediment admixture by core. |
+| LMP-4 | 620383, 4154317 | The drive stops at 45 cm within the logged package. §3.9.2 and Fig. 3.102 put its top near 29 cm, §3.9.3 at 39 cm. Neither establishes a complete primary interval. |
+
+These are geometric limits on what survived in a mixed interval. No retention or packing evidence transfers them to the original local fall. Keep the four drives in the [archive](archive-sites.json). Likewise, Baeza Fig. 3.31 assigns a deep Escarpada layer to MB2, but the later K13 log places MB1 at that depth. Retain the ES1 exclusion.
+
+### Karukinka peat
+
+[De Vleeschouwer et al. (2014)](https://doi.org/10.1371/journal.pone.0111315), Methods §§9–10 and Figs. 2, 4–5, identify transparent rhyolitic glass at **347 cm**. They use the Burney tie to date the peat. [Vanneste et al. (2016)](https://doi.org/10.1002/jqs.2896), Figs. 1–2 and pp. 714, 718, confirm KAR12-PB01 at 53.86° S, 69.58° W and the MB2 isotopic match (εNd 2.0 ± 0.1). This resolves the earlier anomalous N on the longitude as west. Retain the decimal magnitudes 53.86002° S, 69.57639° W, 10.38 km from Lago Lynch. The depth denotes a sampled midpoint. The 0.8–1.3 cm slices, blade losses and grain counts supply no bounding contacts. Keep the occurrence separate from Hudson ash at 428 cm.
 
 ## Other reported evidence
 
@@ -90,6 +115,14 @@ Searched English and Spanish by volcano and by receiving archive. OpenAlex, Cros
 Stop at the available logs and site evidence. Priority leads are a dated proximal section, a new western transect, the Hansen field notes, and original core logs that settle the conflicts above. Another analysis of the same glass samples would leave these gaps open.
 
 ## How far do the observations constrain volume?
+
+The [29-section fit](../../../eruptions/monte-burney-mb2/README.md) gives **6.68 km³**, down from [8.90 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/eruptions/monte-burney-mb2/results/angular-reach+regional-flanks/README.md). The local median at SK1 is 4.82 cm against a 21.5 cm bed. At VO1 the median is 7.09 cm against 2 cm. Fjord beds may differ substantially from the regional deposit at these sites.
+
+Two refits isolate the influence of the added cores. Keep the revised CH1 position and leave out LMP1 in both tests. Omitting SK1 alone gives 7.53 km³. Omitting SK1, VO1 and LMK1 together gives 8.37 km³. Both tests use the same regional-flanks fit and integrate the median over the WGS84 Earth. Geographic holdout loss for measurements rose from 0.867 to 1.329. Outer-band loss fell from 1.672 to 1.288 with ORO joining the seven earlier test sites.
+
+### Earlier 27-section comparison
+
+The model and sensitivity tables below refer to the preceding 27-section edition, including the provisional LMP1. See the [current publication](../../../eruptions/monte-burney-mb2/README.md) for the 29-section fit.
 
 [Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [previous gap-thinning fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6d05b152351c63cff0a05683373be0679166427b/eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
 

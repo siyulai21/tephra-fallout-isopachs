@@ -1,20 +1,18 @@
 # What does a thin ash sample represent?
 
-**Current primary survey** · [78 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [79 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** of bulk fallout
+**[Primary map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
 
-The 95% prediction intervals cover all 19 distal measurements, but the median smooths the contrast between Kodiak and Shuyak. Measured log loss rises from 1.954 to 2.134 when holding out quadrants.
+The 95% prediction intervals cover all 19 distal measurements. The Isthmus profile replaces P-IZHUT in that holdout. The median still smooths the contrast between Kodiak and Shuyak. At Isthmus it predicts 8.35 cm against 20 cm observed. The pointwise quartile surfaces integrate to 10.8 and 32.14 km³. Segmented exponential, power and Weibull extrapolations give 15.43, 75.38 and 75.38 km³.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.462 (62) | 100.0% | 0.677 (10) | — | 3.110 (6) |
-| Quadrants | 2.134 (62) | 93.5% | 0.988 (10) | — | 3.702 (6) |
-| Outer distance band | 1.599 (19) | 100.0% | 1.058 (1) | — | — |
-
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 10.81 and 32.19 km³. Segmented exponential, power law and Weibull extrapolations give 15.45, 75.51 and 75.51 km³ respectively.
+| Geographic blocks | 1.462 (63) | 100.0% | 0.679 (10) | — | 3.109 (6) |
+| Quadrants | 2.137 (63) | 93.7% | 0.987 (10) | — | 3.702 (6) |
+| Outer distance band | 1.613 (19) | 100.0% | 1.058 (1) | — | — |
 
 [24 December survey and holdout checks](#island-survey-and-prediction-checks) · 19 December 2026 · [1912 field audit](README.md) · [Layer experiment](../../../comparisons/phase-fields/novarupta/README.md) · [Log cards](PLATE.md)
 
@@ -61,7 +59,7 @@ Four specialists checked the nine profiles, Table 3a identities and archives, ad
 
 23 December 2026 UTC · [Phase CSV](../../inputs/novarupta-1912-phases.csv) · [Six new sections](../../sources/novarupta-1912/proximal.csv) · [Replay and checksums](provenance.json)
 
-The register now has **162 rows, 103 sections and 102 working positions**. The 78 sections in the revised survey contribute 134 rows. S14 and PP46 each add one partial observation. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
+The register now has **163 rows, 104 sections and 103 working positions**. The 79 sections in the revised survey contribute 135 rows, including the [Isthmus profile](ISTHMUS.md). S14 and PP46 each add one partial observation. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
 
 Use the register **instead of** the overlapping survey readings for a component analysis. Block repeated SectionIDs and the possible aliases S7/S76, S4/S37 and PP45/S84 together in prediction tests. Never join sections by a common map position, local name or thickness. Keep the two ENE sites in the same holdout. Neither the earlier [experiment](../../../comparisons/phase-fields/novarupta/README.md) nor the published 72-site fit used this register.
 

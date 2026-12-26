@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 78 observations · **18.3 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 79 observations · **18.28 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/LAYERS.md)
+[Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/isthmus-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/ISTHMUS.md)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 59 complete, 44 partial
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [104 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 60 complete, 44 partial
 
-The three episodes and undivided island ash define a southeast lobe. The 16 cm line misses 16 measured beds. Inspect the two inward bends and the offshore reach where observations are sparse. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The regional field extends southeast across Shelikof Strait toward Kodiak. The distinct Isthmus spruce section is close to the inland Kodiak pedon. The 8.35 cm local median falls below their 20 and 21 cm readings. The new point enters the outer holdout and replaces P-IZHUT. Retain the island contrast and treat the southern offshore reach cautiously. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 75 of 78 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.314 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 76 of 79 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.314 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 62 | 1.462 | 100.0% | 10 | 0.677 |
-| Quadrants | 62 | 2.134 | 93.5% | 10 | 0.988 |
-| Outer distance band | 19 | 1.599 | 100.0% | 1 | 1.058 |
+| Geographic blocks | 63 | 1.462 | 100.0% | 10 | 0.679 |
+| Quadrants | 63 | 2.137 | 93.7% | 10 | 0.987 |
+| Outer distance band | 19 | 1.613 | 100.0% | 1 | 1.058 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 18.3 | 15.45 | 75.51 | 75.51 |
+| 18.28 | 15.43 | 75.38 | 75.38 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.8 and 32.2 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.8 and 32.1 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

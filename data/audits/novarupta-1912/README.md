@@ -10,9 +10,9 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **Publish provisionally.** We recovered 72 distinct working locations for cumulative primary fallout from the three explosive episodes of 6–8 June 1912 and their delayed settling. The 60 measurements, three ranges and nine preserved minima are thicknesses in different states of preservation. They mix fresh estimates, old soil horizons and submarine beds. No common correction for compaction or losses is supported. Ignimbrite, surges, collapse mud and redeposition are outside the target.
 
-**Field revision.** The [78-site survey](../../inputs/novarupta-1912-expanded-reported.csv) adds two Kodiak soil profiles and four Shuyak marsh sections. At Lower Mageik Creek the flow cut into B2. Retain ≥341 cm and fit the stated minimum in the [revised input](../../inputs/novarupta-1912-expanded-fitting.csv). The 72-site edition, cards and original locality ledger above describe the earlier fit.
+**Field revision.** The [79-site survey](../../inputs/novarupta-1912-expanded-reported.csv) adds two Kodiak soil profiles, the [Isthmus spruce exposure](ISTHMUS.md) and four Shuyak marsh sections. At Lower Mageik Creek the flow cut into B2. Retain ≥341 cm and fit the stated minimum in the [revised input](../../inputs/novarupta-1912-expanded-fitting.csv). The 72-site edition, cards and original locality ledger above describe the earlier fit.
 
-The [phase register](../../inputs/novarupta-1912-phases.csv) covers 103 sections, including 25 outside the revised survey. The [bed assignments and near-vent station checks](LAYERS.md#phase-register-for-episodes-iiii) explain which components overlap survey totals.
+The [phase register](../../inputs/novarupta-1912-phases.csv) covers 104 sections, including 25 outside the revised survey. The [bed assignments and near-vent station checks](LAYERS.md#phase-register-for-episodes-iiii) explain which components overlap survey totals.
 
 ## Counting the evidence
 

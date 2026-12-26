@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/monte-burney-mb2-fitting.csv",
-  "input_sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
+  "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
   "presentation": {
     "title": "Monte Burney MB2 (southern Patagonia, Chile)",
     "age": "~4.2 cal ka BP",
@@ -13,11 +13,11 @@
     -52.33
   ],
   "reported_counts": {
-    "Lower limit": 2,
-    "Measured": 23,
-    "Range": 2
+    "Lower limit": 1,
+    "Measured": 25,
+    "Range": 3
   },
-  "n_rows": 27,
+  "n_rows": 29,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -27.727429786857943,
@@ -27,7 +27,7 @@
   ],
   "colour_limits_cm": [
     1.0,
-    10.0
+    21.5
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
   "basemap_relief": {
@@ -60,7 +60,8 @@
         -76.29896481764868
       ],
       "input_rows": [
-        8,
+        7,
+        9,
         10,
         11,
         12,
@@ -71,20 +72,19 @@
         17,
         18,
         19,
-        20,
+        22,
         23,
         24,
         25,
         26,
-        27,
-        28
+        27
       ]
     },
     {
       "file": "detail-02.png",
       "bounds_km": [
         -8.74816416041822,
-        -71.25214236302713,
+        -71.72779493204388,
         172.87284032622432,
         -5.119965190300594
       ],
@@ -94,22 +94,24 @@
         4,
         5,
         6,
-        7,
-        9,
+        8,
+        20,
         21,
-        22
+        28,
+        29,
+        30
       ]
     }
   ],
   "reported_input": "data/inputs/monte-burney-mb2-reported.csv",
-  "reported_input_sha256": "56eab1969ce5aeba6ac18126f304a5c6f61e9856ba1e6d6ca382c26f19d4359a",
-  "audit": "data/audits/monte-burney-mb2/provenance.json",
-  "audit_sha256": "211a98e83a72e592eccedc17ef26a624facf5a82329d4e92863523f860dbafcc",
+  "reported_input_sha256": "dd4c8931721c2289c62612d753a6995d7dfafc16349abe40b9a78c70890c528b",
+  "audit": "data/audits/monte-burney-mb2/skyring-provenance.json",
+  "audit_sha256": "27873bfbf76427a5a2ef8608c0534c1cd310eb324559980f62c16115f6ec32c9",
   "files_sha256": {
-    "overview.png": "45d8b9fb4796996887a7f6b74df621ddc1d19df4a4a4fc7a9c782657365a5d42",
-    "detail-01.png": "32f1474e9c55d2fabb073358f4279783621d650756eac0f38308e7be6e00b428",
-    "detail-02.png": "07f6658c72aadc0fe9295ae73d2bf1976672d17a5e2f88303aa9fbe06de09a26",
-    "sites.csv": "9dc26e3e74685ff18fd85947660f3b0688ff71fa94996041278c3dbd16a0efed",
-    "README.md": "5ff415800992f6f1ac9caab2abe41560885356eca1097849ba1218dfa2f5383d"
+    "overview.png": "4eda2e7b4deb3d8223c7d7d803dca34d20bd1b5c7c8fbfd2970287f2033fb42f",
+    "detail-01.png": "cd0b1aacdf3b76bc6c791c3ad51286bc803b745b83d9434aea86a40a5da92f5e",
+    "detail-02.png": "482b3f8b18896c00041b1dd58039f8407b412df11894138772fe7891e42cd9ad",
+    "sites.csv": "8e6f7b7e768387ffa427b591baade1ce52fcc1010b2fe69b16977c2b3413042a",
+    "README.md": "e2a3df1ce2e703fb23aeb2475b31ccf1aa91fea0a73e621f975f7c97d57d4300"
   }
 }

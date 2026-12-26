@@ -2,21 +2,23 @@
 
 ## Local section coverage
 
-The current register has 30 complete local sections and 191 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+The current register has 32 complete local sections and 193 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
-**187 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 159 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
+**188 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
 [Reported observations](../../inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting observations](../../inputs/kikai-akahoya-unit-a-fitting.csv) · [Localities and decisions](localities.csv) · [All source rows](sections.csv) · [Original files and figure references](../../sources/kikai-akahoya/README.md) · [Checksums](provenance.json)
 
 ## Phase register across the eruption
 
-The [phase table](../../inputs/kikai-akahoya-phases.csv) has **350 readings at 221 sections**. It includes all 187 principal sections, 23 further K-Ah profiles, one island log, five marine cores, four lake cores and a delta core. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
+The [phase table](../../inputs/kikai-akahoya-phases.csv) has **354 readings at 225 sections**. It includes all 188 principal sections, 23 further K-Ah profiles, two additional Kyushu markers, one island log, five marine cores, five lake cores and a delta core. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
 
 **Opening beds.** The [source replay](../../../benchmarks/kikai_airfall.py) uses 302 component readings at 174 Haruta outcrops. Members at each section must share the workbook position and observation date. Use the components' own position even when the total has a rounded fix. Keep proximal and distal equivalents under the same unit name. Exclude the 38 nested tk8 entries, the alternative Takeshima Harbor profile and the questionable A1 at Sataura 1. Preserve numeric minima on the specific beds. The ten A2 readings bound possible co-current fallout from above because the primary share could be smaller than the logged bed. Their attribution remains ambiguous. The principal package intervals below stay separate from this partition.
 
 At nine outcrops without quantified components, 2022102506 (only 3 cm of A0 against a 73 cm package), Koabi and Oura (components from different visits), use one direct A package. `A0+A1+A2+A3+A4a+A4b` denotes the scope of the survey, with no claim of six visible beds at every site. All 186 Haruta sections are partial because the survey targets Unit A. At [Miyawaki](#additional-field-record-from-miyawaki), the exposure spans the eruption. Enter the excavation means of **10 cm Vc and 30 cm Va** as two complete-section rows. Omit both sands, the nested basal interval and any redundant total.
 
 ### Additional K-Ah sections
+
+The [Kyushu logs](kyushu-logs.md) distinguish the independent KY core opening pumice from its overlying sand. The same audit records K-Ah in the N13 soil at Aso and the surviving airfall above tsunami beds at Yokoo. Only KY enters the Unit A fit.
 
 Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records are `undifferentiated_distal`. Treat Locs. 1, 37 and 49 as partial and the other 20 as complete at the scale of the local bed.
 
@@ -40,6 +42,12 @@ For T-1, render the [accepted manuscript](https://archimer.ifremer.fr/doc/00226/
 **Other holes and field leads.** [Table T2](https://publications.iodp.org/proceedings/346/109/109_t2.htm) puts U1429C at 31°37.0315′ N, 128°59.8503′ E. Its [visual log, p. 44](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1429.PDF#page=44) shows an upward-mixed bed in 1H-2 at 124–145 cm. [Sagawa et al. (2018), Table S2, row 5](https://doi.org/10.1186/s40645-018-0168-7) sample NK454 at 145–147 cm only touches this boundary. The 2 cm sample and Lake Biwa BT3 value in AF cannot give a thickness for the hole. Nor can we transfer the tie to U1429A or the disturbed B core. [C9036B](https://doi.org/10.1038/s43247-024-01591-5) contains submarine current deposits. [Haruta and Maeno (2024), P114](https://doi.org/10.18940/vsj.2024.0_215) discuss 406 ash readings but supply no station matrix. Seek those logs and a direct U1429 bed correlation.
 
 ### Lake Biwa and the Hii River delta
+
+**Lake Biwa, 1,400 m borehole.** [Danhara et al. (2010), Table 4, p. 108, no. 2 and Table 6, p. 113](https://doi.org/10.4116/jaqua.49.101) give **1.5–1.8 cm** for B5-3U at 12.9 m and correlate it with K-Ah, equivalent to BT3. This is a thickness range in the original table. Use that intact local bed once as undifferentiated distal ash. B3-3 at 10.3 m (0.5 cm) is explicitly reworked. B5-3M is separate and B5-3L is U-Oki. Do not combine these horizons. The 1,400 m describes the borehole, not water depth.
+
+[Kuwae, Yoshikawa & Inouchi (1997), p. 114](https://doi.org/10.4116/jaqua.36.113) give the 1,400 m site as 35°13′06″ N, 136°00′50″ E, distinct from the 200 m hole at 35°13′04″ N, 136°01′06″ E and Takashima-oki. Following the [independent station check](../Aso-4/occurrence-review/PHASES.md), assume Tokyo datum for these historical coordinates, convert with Tokyo to WGS 84 (108) and use 35.2215294° N, 136.0109963° E. These digits reproduce the conversion. The second-rounded position, uncertain datum and borehole navigation do not support metre precision. BIW07-1 is about 1.05 km away.
+
+**Other Biwa cores.** The [Lake Biwa Museum BT3 log](https://www.biwahaku.jp/study/tephra/takashima/bt03.html) describes a distinct lens at 2.23 m in Takashima-oki. The quoted 0.66 mm is maximum glass grain size. No thickness follows. [Yoshikawa (1999), pp. 76–78, Table 1](https://doi.org/10.51038/rrlbm.12.0_75) describes 16 cm of vitric ash at KR21 (11.74 m) in the Karasuma core. [Satoguchi (2021)](https://doi.org/10.51038/rrlbm.34.0_81) confirms its K-Ah correlation. The 1 cm base and 4 cm lower part lie beneath 6 cm of parallel-laminated fine ash and 5 cm of cross-laminated medium ash, within medium to coarse sand. Flow redistribution could affect the lower material too. Without independent evidence of basal retention or a contact separating primary from redeposited material, neither 5 cm of fall nor a firm 16 cm ceiling is supported.
 
 [Takemura et al. (2010), pp. 149–155, Tables 1–2 and Figs. 1, 3](https://doi.org/10.4116/jaqua.49.147) locate the 2007 piston cores by GPS. We checked the station positions against Fig. 1 and used the depth pairs in Table 2. Each retained K-Ah bed has glassy ash, bubble-wall shards, enclosing fine lake sediments and two logged limits. These are complete sections at the visible-bed scale. Neither grain type nor a single K-Ah correlation separates the source phases. Core focusing or compaction may affect the recovered thickness.
 
@@ -70,7 +78,8 @@ Haruta et al. infer a source in the western part of the submarine caldera. The G
 | Additional locations in the text | 2 | 0 | Locations 1 and 7 lack an in-place thickness in the outcrop table |
 | Additional survey checks | 141 | 0 | Of 142 none_UnitAB rows, one also appears on A total |
 | Miyawaki excavation | 1 | 1 | Mean of a defined excavation |
-| **Total** | **372** | **187** | **184 archive probes and one linked repeat** |
+| Yoshimoto Bridge KY core | 1 | 1 | Measured K-KyP only |
+| **Total** | **373** | **188** | **184 archive probes and one linked repeat** |
 
 The [section reconciliation](sections.csv) preserves 766 rows with original cell values, dates, coordinates, notes, worksheet and row numbers. The primary key is the outcrop code. Dates span 25 September 2021 through 31 January 2025 and come from the thickness or observation date column. The ID can describe a different visit. The clast-axis and maximum-diameter columns use millimetres and do not enter bed thickness. On A1(tk1), 59 otherwise empty rows contain only a zero in clast column T. None has a location or thickness.
 
@@ -130,7 +139,13 @@ The [archive inventory](archive-sites.json) supplies locations for predictions. 
 
 [Search log and remaining coverage gaps](search.md) · [Source replay program](../../../benchmarks/kikai_airfall.py)
 
-## Influence of the evidence
+## Current fit and the earlier sensitivity tests
+
+The 188-site Unit A map gives **4.101 km³**. At the approximate KY location the regional median is 8.7 cm against 21 cm in the core. KY replaces KA-2023010707 in the outer band. [Holdout results](../../../eruptions/kikai-akahoya/README.md) describe the revised field. The wider K-Ah markers remain separate from Unit A.
+
+### Earlier sensitivity tests
+
+The following tests use the [187-site edition](../../replay/kikai-akahoya-pre-ky-reported.csv) before KY.
 
 Omitting the ten mixed A2 sections changes the median integral from 4.278 to 4.347 km³. Removing the three Iwojima minima gives 4.725 km³. Removing three readings reconstructed from preserved components gives 4.914 km³. Weaker single-component minima at four locations give 4.272 km³. The Miyawaki excavation has little effect on that integral (4.274 km³ when omitted). The contrast between removing sections and weakening their evidence is important for the proximal footprint.
 
