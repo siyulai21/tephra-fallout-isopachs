@@ -32,17 +32,15 @@ class Component:
 def _component(field, obs, mode, predict, *, positive_xy=None):
     if mode == "native":
         return Component(field, obs, None, pd.DataFrame())
-    protect = None
-    if mode in ("protected", "terminal"):
-        # The slope screen can end well inside the sampled deposit.
-        # Respect both the analytic predictor and its mesh interpolant.
-        if positive_xy is None:
-            positive_xy = obs.xy[~obs.censored | obs.interval]
-        on_grid = field.at_xy(*positive_xy.T) * np.log(10.)
-        protect = np.minimum(on_grid, predict(positive_xy)).min()
-    elif mode != "screened":
-        raise ValueError("Choose native, screened, protected or terminal continuation")
-    law, table = continuation.estimate(field, obs, protect=protect, terminal=mode == "terminal")
+    if mode != "micro":
+        raise ValueError("Choose native or micro continuation")
+    # A contour screen can end well inside the sampled deposit. Respect
+    # both the analytic predictor and its mesh interpolant at positive sites.
+    if positive_xy is None:
+        positive_xy = obs.xy[~obs.censored | obs.interval]
+    on_grid = field.at_xy(*positive_xy.T) * np.log(10.)
+    protect = np.minimum(on_grid, predict(positive_xy)).min()
+    law, table = continuation.estimate(field, obs, protect=protect)
     return Component(field, obs, law, table)
 
 
@@ -89,7 +87,7 @@ def _mesh(data, latitude, resolution):
     return PolarField(r, np.zeros((n, m)), axis)
 
 
-def fit_single(data, latitude, *, resolution=(193, 240), mode="protected"):
+def fit_single(data, latitude, *, resolution=(193, 240), mode="micro"):
     """One survey, retaining the supported narrow crest adjustment."""
     grid = _mesh(data, latitude, resolution)
     model = phase_budget.fit_single(data, latitude, None, transport=True, core=True)
@@ -111,18 +109,14 @@ def _support(model, study, j):
     return obs
 
 
-def fit(table, names, *, split_lobes=None, resolution=(193, 240), mode="protected"):
+def fit(table, names, *, split_lobes=None, resolution=(193, 240), mode="micro"):
     """Calibrate locally, continue each mapped unit, then infer conditional excess."""
     grid = _mesh(table.data, table.vent[1], resolution)
     names = tuple(names)
     model = phase_budget.fit(table, names, None, split_lobes=split_lobes, flanks=True,
                              open_budget=True, transport=True, core=True)
-    return _project(table, names, grid, model, mode)
-
-
-def _project(table, names, grid, model, mode):
-    if mode not in ("native", "screened", "protected", "terminal"):
-        raise ValueError("Choose native, screened, protected or terminal continuation")
+    if mode not in ("native", "micro"):
+        raise ValueError("Choose native or micro continuation")
     if not model.shapes:
         return Fit(model, {}, abstention="No mapped subtotal")
     study = design(table, names, undifferentiated_as_total=False)

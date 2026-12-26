@@ -35,10 +35,10 @@ def test_areas_against_reference_with_flat_cells_reversals_and_periodic_seam():
 
 def test_exponential_recovers_known_slope_replaces_only_outer_columns():
     r = np.linspace(0., 160., 321)
-    native = 4. - r/5. + .14*np.maximum(0., r-38.)
+    native = 4. - r/5. + .14*np.maximum(0., r-50.)
     z = np.repeat(native[:, None], 48, axis=1)/np.log(10.)
     field = PolarField(r, z, 1.)
-    law, rows = continuation.estimate(field, fan())
+    law, rows = continuation.estimate(field, fan(), protect=-3.)
     assert law.screen == "survey-majority"
     assert len(law.ranks) >= 5 and set(law.ranks) <= set(rows["rank"])
     assert law.rate == pytest.approx(.2/np.sqrt(np.pi))
@@ -56,7 +56,6 @@ def test_geometry_sensitivity_does_not_invent_a_screened_fit():
     d = fan().subset([1, 3, 10, 30])
     r = np.arange(101.)
     field = PolarField(r, (4.-r[:, None]/5.)*np.ones((1, 48))/np.log(10.), 1.)
-    assert continuation.estimate(field, d)[0] is None
     law, _ = continuation.estimate(field, d, protect=-1.)
     assert law.screen == "geometry-only" and not law.ranks
     assert law.rate == pytest.approx(.2/np.sqrt(np.pi))
@@ -64,7 +63,7 @@ def test_geometry_sensitivity_does_not_invent_a_screened_fit():
     with pytest.raises(ValueError, match="finite"):
         continuation.estimate(field, d, protect=np.nan)
     with pytest.raises(ValueError, match="even"):
-        continuation.estimate(replace(field, log10_cm=field.log10_cm[:, :-1]), d)
+        continuation.estimate(replace(field, log10_cm=field.log10_cm[:, :-1]), d, protect=-1.)
 
 
 def test_single_protects_positive_training_predictions_without_a_volume(monkeypatch):
@@ -75,7 +74,7 @@ def test_single_protects_positive_training_predictions_without_a_volume(monkeypa
     d = fan()
     fit = phase_exponential.fit_single(d, 0., resolution=(129, 96))
     unit = fit.named["deposit"]
-    assert unit.law is not None
+    assert unit.law is not None and unit.law.anchor_cm == pytest.approx(.01)
     np.testing.assert_allclose(fit.total_log_cm(d.xy), fit.model.logs(d.xy)[:, 0], atol=1e-12)
     balance = fit.model.balance(unit.native)
     assert balance["sequence_km3"] is balance["difference_km3"] is balance["residual_km3"] is None
@@ -84,7 +83,7 @@ def test_single_protects_positive_training_predictions_without_a_volume(monkeypa
 
 def test_condition_on_continued_named_map_before_fitting_ash():
     d = fan()
-    xy = np.vstack([d.xy, d.xy * 3.])
+    xy = np.vstack([d.xy, d.xy * 30.])
     cm = np.r_[np.exp(d.log_value), np.exp(4.-np.linalg.norm(d.xy, axis=1)/12.)]
     n = len(d.xy)
     rows = tuple(Reading(str(i), str(i), "A" if i < n else "undifferentiated",
@@ -111,13 +110,14 @@ def test_terminal_uses_local_slope_beyond_screen_without_changing_spatial_order(
     theta = np.arange(72) * np.pi / 36.
     x = r[:, None] * (1. + .15*np.cos(theta))
     field = PolarField(r, (4. - .2*x + .1*np.maximum(0., x-40.))/np.log(10.), 1.)
-    outer, _ = continuation.estimate(field, fan(), protect=-8.)
-    local, _ = continuation.estimate(field, fan(), protect=-8., terminal=True)
-    assert outer.ranks == local.ranks and local.segments == 0 < outer.segments
-    assert local.rate == pytest.approx(.5*outer.rate, rel=1e-4)
-    assert local.start_km == outer.start_km
+    local, _ = continuation.estimate(field, fan(), protect=-8.)
+    assert local.ranks
+    assert np.log(local.anchor_cm) == pytest.approx(-8.)
     sample = np.linspace(-15., 3., 201)
     assert np.all(np.diff(local.apply(sample)) > 0.)
-    assert np.all(local.apply(sample) >= outer.apply(sample) - 1e-12)
-    with pytest.raises(ValueError, match="protected"):
-        continuation.estimate(field, fan(), terminal=True)
+    np.testing.assert_allclose(local.apply(sample[sample >= -8.]), sample[sample >= -8.])
+    projected = local.project(field)
+    np.testing.assert_array_equal(projected.log10_cm[x < 40.], field.log10_cm[x < 40.])
+    # Angular order within an annulus is unchanged, including the seam.
+    for old, new in zip(field.log10_cm, projected.log10_cm, strict=True):
+        assert np.all(np.diff(new[np.argsort(old)]) >= 0.)

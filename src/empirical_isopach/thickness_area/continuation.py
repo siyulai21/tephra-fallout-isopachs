@@ -5,7 +5,6 @@ import numpy as np
 from scipy.special import roots_legendre
 
 from .area_laws import exponential_integral
-from .classical_thinning import choose_count, exponential_segments, ordered_ranks
 from .contours import rank_table, select_ranks, superlevels
 
 
@@ -44,7 +43,6 @@ def _areas(field, levels):
 class Continuation:
     screen: str
     ranks: tuple[int, ...]
-    segments: int
     rate: float
     anchor_cm: float
     start_km: float
@@ -66,17 +64,14 @@ class Continuation:
                                                field.log10_cm, z))
 
 
-def estimate(field, data, *, protect=None, terminal=False):
-    """Return (law or None, screening table).
+def estimate(field, data, *, protect):
+    """Return a local exponential below 100 µm or abstain at an open rim.
 
-    Optionally delay the join through the lowest fitted log cm at positive
-    sites. In this sensitivity only, allow an explicitly model-only slope
-    in the absence of a screened band. The terminal sensitivity uses
-    this local slope at every protected join, even with a screened band.
+    The contour screen supplies evidence metadata and a ceiling on the
+    join. The slope comes from the shape itself, never an external volume.
+    Protect is the lowest fitted natural log cm at positive positions.
     """
-    if terminal and protect is None:
-        raise ValueError("A terminal slope needs a protected join")
-    if protect is not None and not np.isfinite(protect):
+    if not np.isfinite(protect):
         raise ValueError("Protection needs a finite log thickness")
     n, m = field.log10_cm.shape
     if (n < 5 or m < 4 or n % 2 == 0 or m % 2 or field.radii[0] != 0.
@@ -84,41 +79,30 @@ def estimate(field, data, *, protect=None, terminal=False):
             or not np.isfinite(field.log10_cm).all()):
         raise ValueError("Use a finite polar grid with odd radial and even angular counts")
     table, _, _ = rank_table(field, data)
+    join = min(protect, np.log(.01))
+    ranks = ()
     for screen, fraction in (("survey-majority", .5), ("site-brackets-only", 0.)):
         rows = select_ranks(table, fraction)
         if len(rows):
+            band = table.iloc[rows]
+            ranks = tuple(band["rank"])
+            join = min(join, np.log(band.iloc[0].thickness_cm))
             break
-    ranks, count = (), 0
-    if len(rows):
-        band = table.iloc[rows]
-        ranks = tuple(band["rank"])
-        x, y = ordered_ranks(band.sqrt_area_km, band.thickness_cm)
-        count, _ = choose_count(x, np.exp(y))
-        rate = exponential_segments(x, y)[count].rates[-1]
-        outer = band.iloc[0]
-        start, join, core = outer.sqrt_area_km, np.log(outer.thickness_cm), outer.enclosed_km3
-    elif protect is None:
-        return None, table
     else:
-        join = np.inf
+        screen = "geometry-only"
 
-    if protect is not None and protect < join:
-        join = protect
-        if join <= max(np.log(np.finfo(float).tiny), field.log10_cm[-1].max() * np.log(10.)):
-            return None, table
-        area, enclosed, _ = superlevels(field, [np.exp(join)])
-        start, core = np.sqrt(area[0]), enclosed[0]
-    if not len(rows) or terminal:
-        # A local secant is a shape assumption, even with a screened band.
-        # Never count either endpoint as an independently supported rank.
-        if not len(rows):
-            screen = "geometry-only"
-        count = 0
-        step = min(np.log(2.), (field.log10_cm.max() * np.log(10.) - join) / 2.)
-        inner = np.sqrt(superlevels(field, [np.exp(join + step)])[0][0])
-        if inner >= start or step <= 0.:
-            return None, table
-        rate = step / (start - inner)
+    if join <= max(np.log(np.finfo(float).tiny), field.log10_cm[-1].max() * np.log(10.)):
+        return None, table
+    step = min(np.log(2.), (field.log10_cm.max() * np.log(10.) - join) / 2.)
+    if step <= 0.:
+        return None, table
+    # Secant on the last inward octave. These two contours are model
+    # evaluations, even when the thicker ranks passed the survey screen.
+    areas, enclosed, _ = superlevels(field, np.exp([join, join + step]))
+    start, inner = np.sqrt(areas)
+    if inner >= start:
+        return None, table
+    rate = step / (start - inner)
     if not np.isfinite(rate) or rate <= 0.:
         return None, table
     stop = np.sqrt(np.pi) * field.radii[-1]
@@ -128,5 +112,5 @@ def estimate(field, data, *, protect=None, terminal=False):
     levels = join - np.expm1(np.linspace(np.log1p(drop), 0., 2049))
     roots = np.sqrt(_areas(field, levels))
     roots[-1] = start
-    return Continuation(screen, ranks, count, rate, np.exp(join), start, core, tail,
+    return Continuation(screen, ranks, rate, np.exp(join), start, enclosed[0], tail,
                         levels, np.maximum.accumulate(roots[::-1])[::-1]), table
