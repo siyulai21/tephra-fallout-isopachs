@@ -10,7 +10,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, logsumexp
 
-from . import footprints, phase_flanks
+from . import footprints, phase_core, phase_flanks
 from .wrapped_angular.parsimonious import RegionalFlanks
 
 
@@ -198,11 +198,14 @@ def _screen(shape, transport):
     axis = shape.earth.axis_scale
     r = np.r_[0., np.geomspace(.0005*transport.scale, shape.earth.rho_max, 144)]
     pts = (r[:, None, None]*np.c_[np.sin(a), np.cos(a)]).reshape(-1, 2)
-    logs = shape.log_cm(pts*[axis, 1./axis]) + transport.change(pts)
+    if shape.core is None:
+        logs = shape.log_cm(pts*[axis, 1./axis]) + transport.change(pts)
+    else:
+        logs = replace(shape, transport=transport).log_cm(pts*[axis, 1./axis])
     return _worst_indent(logs.reshape(len(r), -1), r), float(logs.max() - logs[0])
 
 
-def fit(shape, data, *, conditional=None):
+def fit(shape, data, *, conditional=None, core=False):
     """Use only the owner's sites or bounded excesses to steer the correction."""
     if shape.pooled:
         return shape  # Membership in an unresolved split is not a measured direction.
@@ -245,4 +248,12 @@ def fit(shape, data, *, conditional=None):
     if indent >= 18. or peak_gain > 1.e-8:
         # Roll back the taper and attenuation with the coefficients.
         return replace(original, **checks)
-    return replace(shape, transport=fitted, **checks)
+    steered = replace(shape, transport=fitted, **checks)
+    if core:
+        candidate = phase_core.propose(steered, data)
+        if candidate is not None:
+            adjusted = replace(steered, core=candidate)
+            indent, peak_gain = _screen(adjusted, fitted)
+            if indent < 18. and peak_gain <= 1.e-8:
+                return replace(adjusted, proposed_indent_deg=indent, proposed_peak_log_gain=peak_gain)
+    return steered
