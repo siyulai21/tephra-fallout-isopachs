@@ -194,13 +194,14 @@ def _section_record(sections):
                         ["range", "upper", "minimum"], "measured"), strict=True))])
 
 
-def _ash_review(table, sections, fit, grid, output, report, flanks, transport):
+def _ash_review(table, sections, fit, grid, output, report, flanks, transport, continuation):
     from . import unresolved_ash
     from .fractions import _phase_screen
 
-    scenarios, info = unresolved_ash.fit(table, sections, fit, grid, flanks=flanks, transport=transport)
-    info["warning"] = ("Conditional alternatives for the same unresolved fallout. Neither identifies "
-                       "co-ignimbrite ash. Do not add both or add either to the sequence field.")
+    scenarios, info = unresolved_ash.fit(table, sections, fit, grid, flanks=flanks, transport=transport,
+                                        continuation=continuation)
+    info["warning"] = ("Conditional alternatives for the same unresolved fallout. None identifies "
+                       "co-ignimbrite ash. Do not add them together or to the sequence field.")
     report["unresolved_ash"] = info
     positions = sections.data
     empty = positions.subset(np.zeros(len(positions.xy), bool))
@@ -213,9 +214,11 @@ def _ash_review(table, sections, fit, grid, output, report, flanks, transport):
         _phase_screen(diagnostics, 0)
         info[key]["review"] = diagnostics
         fields[f"unresolved_{key}_log10_cm"] = g.log10_cm
-        title = "Unassigned fallout from section excess" if key == "excess" else "All remaining volume"
+        title = {"excess": "Unassigned fallout from section excess",
+                 "continued": "Unassigned fallout with attenuated tail",
+                 "closure": "All remaining volume"}[key]
         _plate(output / f"unresolved-{key}.png", g, positions, title, scenario.fitted_km3, latent=True)
-        fitted = scenario.shape.log_cm(positions.xy) + scenario.log_scale
+        fitted = scenario.log_cm(positions.xy)
         for row, value in zip(report["section_fit"]["stacks"], fitted, strict=True):
             row[f"unresolved_{key}_cm"] = float(np.exp(value))
     return fields
@@ -247,14 +250,14 @@ def _stack(grids, grid):
 
 
 def _shape_review(table, study, grid, sections, output, exclude, split, *, flanks=False, ash=False,
-                  transport=False):
+                  transport=False, core=False, continuation=False):
     """Compare phase hypotheses. Never save their sum as the sequence."""
     from . import phase_budget
     from .fractions import _phase_screen
 
     volume = within_cells(grid)[0]
     fit = phase_budget.fit(table, study.names, volume, split_lobes=split, flanks=flanks, open_budget=ash,
-                           transport=transport)
+                           transport=transport, core=core)
     grids = fit.grids(grid)
     budget = fit.balance(grid)
     report = dict(status="Development only. The section estimate and mapped sum may disagree "
@@ -270,12 +273,16 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
     output.mkdir(parents=True, exist_ok=False)
     if transport:
         report["phase_transport"] = True
+    if core:
+        report["phase_core"] = True
+    if continuation:
+        report["excess_continuation"] = True
     if flanks or ash:
         arrays = _paired_fields(table, study, grid, sections, split, fit, grids, report)
     else:
         arrays = dict(names=np.array(fit.names, dtype=str), phase_log10_cm=_stack(grids, grid))
     if ash:
-        arrays.update(_ash_review(table, sections, fit, grid, output, report, flanks, transport))
+        arrays.update(_ash_review(table, sections, fit, grid, output, report, flanks, transport, continuation))
     np.savez_compressed(output / "fields.npz", radii_km=grid.radii, axis=grid.axis,
                         vent_lonlat=table.vent, sequence_log10_cm=grid.log10_cm, **arrays)
     _plate(output / "sequence.png", grid, sections.data, "Section constraints", volume)
@@ -323,6 +330,9 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
                 guard = fit.shapes[j].guard
                 info["flank_bands"] = guard.regional.summary() if guard else []
             if transport:
+                if core:
+                    crest = fit.shapes[j].core
+                    info["core_log_gain_limit"] = crest.amplitude if crest else None
                 steering = fit.shapes[j].transport
                 info["transport"] = steering.summary() if steering else None
                 info["proposed_indent_deg"] = fit.shapes[j].proposed_indent_deg
@@ -445,8 +455,13 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
         sequence_input=None, fixed_total=False, ghost=None, from_sections=False, use_crosswind=False,
         split_lobes=None, regional=False, proximal=False, phase_shapes=False,
-        phase_flanks=False, unresolved_ash=False, phase_transport=False):
+        phase_flanks=False, unresolved_ash=False, phase_transport=False,
+        phase_core=False, excess_continuation=False):
     """Use a registered companion alone, or an explicit template-format CSV."""
+    if excess_continuation and not (phase_transport and unresolved_ash):
+        raise ValueError("Use --excess-continuation with --unresolved-ash and --phase-transport")
+    if phase_core and not phase_transport:
+        raise ValueError("Use --phase-core with --phase-transport")
     if phase_transport and not phase_flanks:
         raise ValueError("Use --phase-transport with --phase-flanks and --phase-shapes")
     if (phase_flanks or unresolved_ash) and not phase_shapes:
@@ -497,7 +512,8 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
                             n_angles=720 if isinstance(parent, ProtectedReach) else 240)
         if phase_shapes:
             return _shape_review(table, compiled, grid, sections, output, exclude, split_lobes,
-                                 flanks=phase_flanks, ash=unresolved_ash, transport=phase_transport)
+                                 flanks=phase_flanks, ash=unresolved_ash, transport=phase_transport,
+                                 core=phase_core, continuation=excess_continuation)
         model = joint.fit(compiled, sequence=grid, fixed_total=True, ghost=ghost, sections=sections,
                           split_lobes=split_lobes, regional=regional and split_lobes is not None,
                           proximal=proximal)

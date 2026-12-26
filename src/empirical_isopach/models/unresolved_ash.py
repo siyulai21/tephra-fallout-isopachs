@@ -1,4 +1,4 @@
-"""Two conditional scenarios for unassigned fallout. Neither identifies a process."""
+"""Conditional scenarios for unassigned fallout. None identifies a process."""
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -12,11 +12,63 @@ from .fractions import _coordinates
 
 
 @dataclass(frozen=True)
+class Continuation:
+    """Attenuate only the extrapolated part of a free excess fit."""
+    radius_km: float
+    exterior_fraction: float
+
+    @property
+    def strength(self):
+        return 2.*np.clip(4.*self.exterior_fraction-1., 0., 1.)
+
+    def loss(self, radius):
+        # C2 join. At full strength the asymptotic slope cancels the r²
+        # area factor per log radius without imposing an outer cutoff.
+        u = np.log(np.maximum(1., radius/self.radius_km))
+        return self.strength*np.maximum(0., u-.1*np.arctan(10.*u))
+
+
+def _outside(field, radius):
+    """Split a log-bilinear field at the exact equal-area chart radius."""
+    r, z = field.radii, field.log10_cm
+    if radius >= r[-1]:
+        return 0.
+    if radius <= r[0]:
+        return within_cells(field)[0]
+    j = np.searchsorted(r, radius, side="right")
+    alpha = (radius-r[j-1])/(r[j]-r[j-1])
+    edge = (1.-alpha)*z[j-1]+alpha*z[j]
+    return within_cells(PolarField(np.r_[radius, r[j:]], np.vstack([edge, z[j:]]), field.axis))[0]
+
+
+@dataclass(frozen=True)
 class Scenario:
     shape: footprints.Shape
     grid: PolarField
     fitted_km3: float
     log_scale: float
+    continuation: Continuation | None = None
+
+    def log_cm(self, xy):
+        values = self.shape.log_cm(xy) + self.log_scale
+        if self.continuation is not None:
+            values -= self.continuation.loss(self.shape.earth.rho(xy))
+        return values
+
+    def continued(self, data, background):
+        if self.continuation is not None:
+            raise ValueError("Continuation already applied")
+        # Protect every positive lower endpoint including partial minima.
+        # Upper limits and complete mapped-only logs cannot extend support.
+        positive = (~data.censored | data.interval) & (data.log_value > background)
+        radius = self.shape.earth.rho(data.xy[positive]).max(initial=0.)
+        if radius <= 0.:
+            return self
+        fraction = _outside(self.grid, radius)/self.fitted_km3
+        tail = Continuation(radius, fraction)
+        cost = tail.loss(self.grid.radii[:, None])
+        field = replace(self.grid, log10_cm=self.grid.log10_cm - cost/np.log(10.))
+        return replace(self, continuation=tail, grid=field, fitted_km3=within_cells(field)[0])
 
 
 @dataclass(frozen=True)
@@ -88,8 +140,10 @@ def _support(data, background):
     return support
 
 
-def fit(table, sections, model, grid, *, flanks=False, transport=False):
+def fit(table, sections, model, grid, *, flanks=False, transport=False, continuation=False):
     """Condition on frozen mapped phases. Abstain on missing support or budget."""
+    if continuation and not transport:
+        raise ValueError("Excess continuation requires phase transport")
     if transport and not flanks:
         raise ValueError("Phase transport requires phase flanks")
     if not model.open_budget:
@@ -134,4 +188,17 @@ def fit(table, sections, model, grid, *, flanks=False, transport=False):
                          shape=shape.params.tolist(), log_scale=scale, taper_cm=np.exp(shape.taper_log_cm))
         if transport:
             info[key]["transport"] = shape.transport.summary() if shape.transport else None
+    if continuation:
+        scenarios["continued"] = scenarios["excess"].continued(data, background)
+        scenario = scenarios["continued"]
+        tail = scenario.continuation
+        info["continued"] = dict(source="excess", fitted_km3=scenario.fitted_km3,
+                                 difference_after_fit_km3=remaining-scenario.fitted_km3,
+                                 positive_radius_km=tail.radius_km if tail else None,
+                                 free_exterior_fraction=tail.exterior_fraction if tail else None,
+                                 strength=tail.strength if tail else 0.)
+        radius = earth.rho(sections.data.xy).max()
+        info["section_radius_km"] = radius
+        for key, scenario in scenarios.items():
+            info[key]["beyond_sections_km3"] = _outside(scenario.grid, radius)
     return scenarios, info

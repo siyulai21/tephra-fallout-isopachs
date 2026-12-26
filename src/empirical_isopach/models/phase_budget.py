@@ -188,8 +188,10 @@ def _guarded(model, study):
 
 
 def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budget=False,
-        transport=False):
+        transport=False, core=False):
     """The only input from Regional Reach is a training-only scalar volume."""
+    if core and not transport:
+        raise ValueError("A narrow phase core requires phase transport")
     if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
         raise ValueError("Supply a finite positive training volume")
     if transport and not flanks:
@@ -208,7 +210,7 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
         for key, shape in zip(labels if unit == name else (name,), group, strict=True):
             outputs.append(key)
             owners.append(name)
-            shapes.append(phase_transport.fit(shape, obs) if transport else shape)
+            shapes.append(phase_transport.fit(shape, obs, core=core) if transport else shape)
             pivot.append(np.median(obs.log_value[~obs.censored]))
     if not shapes:
         return Reconstruction((), (), (), tuple(sparse), np.empty(0), np.empty((0, 3)),
@@ -225,12 +227,14 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
     return _guarded(model, study) if flanks else model
 
 
-def fit_single(data, latitude, sequence_km3, *, transport=False):
+def fit_single(data, latitude, sequence_km3, *, transport=False, core=False):
     """Compare a whole survey as one unit, without assigning it a stratigraphy.
 
     Supply the accepted fitting observations (reported minima at threshold)
     and the corresponding training-only volume. Both arms include flanks.
     """
+    if core and not transport:
+        raise ValueError("A narrow phase core requires phase transport")
     if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
         raise ValueError("Supply a finite positive training volume")
     if np.any(data.lower_censored & ~data.interval):
@@ -239,7 +243,7 @@ def fit_single(data, latitude, sequence_km3, *, transport=False):
     earth = EarthDomain.wgs84(latitude)
     shape, = footprints.infer(obs, earth)
     if transport:
-        shape = phase_transport.fit(shape, obs)
+        shape = phase_transport.fit(shape, obs, core=core)
     names = ("deposit",)
     pivot = np.array([np.median(obs.log_value[~obs.censored])])
     term = _term(obs, [(names,)]*len(obs.xy), names, [shape], pivot, whole=False)
