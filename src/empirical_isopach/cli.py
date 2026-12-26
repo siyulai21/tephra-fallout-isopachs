@@ -63,6 +63,9 @@ def main(argv=None):
                             "phase shapes. Leave unsupported units unmapped")
     joint.add_argument("--phase-flanks", action="store_true",
                        help="Guard phase shapes against unsupported lateral spread after calibration")
+    joint.add_argument("--phase-transport", action="store_true",
+                       help="Allow smooth changes of dispersal direction with distance on supported "
+                            "phase and excess fields. Requires --phase-shapes and --phase-flanks")
     joint.add_argument("--unresolved-ash", action="store_true",
                        help="Allow a remainder and compare two conditional unassigned fallout fits "
                             "with --phase-shapes. Does not establish a source mechanism")
@@ -118,7 +121,8 @@ def main(argv=None):
                              ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
                              split_lobes=args.split_lobes, regional=args.regional_flanks,
                              proximal=args.proximal_shares, phase_shapes=args.phase_shapes,
-                             phase_flanks=args.phase_flanks, unresolved_ash=args.unresolved_ash)
+                             phase_flanks=args.phase_flanks, unresolved_ash=args.unresolved_ash,
+                             phase_transport=args.phase_transport)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         if "budget" in result:

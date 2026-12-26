@@ -1,5 +1,7 @@
 # Phase flanks and unassigned fallout
 
+See [Steered Phase Shapes](phase-transport.md) for the experimental extension that allows the dispersal direction to change with distance.
+
 **Development only.** [Phase shapes](phase-shapes.md) sometimes spreads a proximal unit too far across the wind. Another problem arises if the last named unit completes the list but part of the fallout has no identifiable bed. Test these hypotheses separately. Retain the [Regional Reach](regional-flanks.md) section field for the whole sequence.
 
 ```sh

@@ -1,5 +1,6 @@
 """Phase-specific nested fallout footprints, independent of sequence geometry."""
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy.optimize import minimize
@@ -11,6 +12,9 @@ from ..core.validation import valid_training
 from .phase_flanks import Guard
 from .wrapped_angular.gap_thinning import Gap
 from .wrapped_angular.parsimonious import RegionalFlanks
+
+if TYPE_CHECKING:
+    from .phase_transport import Transport
 
 LOG2 = np.log(2.)
 BEARINGS = 48
@@ -119,12 +123,18 @@ class Shape:
     taper_log_cm: float
     pooled: bool
     guard: Guard | None = None
+    transport: "Transport | None" = None
+    proposed_indent_deg: float | None = None
+    proposed_peak_log_gain: float | None = None
 
     def log_cm(self, xy):
         raw = profile(_chart(xy, self.earth), self.params, pooled=self.pooled, guard=self.guard)
         if self.pooled:
             return raw
-        return taper(raw, self.taper_log_cm)[0]
+        result = taper(raw, self.taper_log_cm)[0]
+        if self.transport is not None:
+            result += self.transport.change(_chart(xy, self.earth))
+        return result
 
 
 def supported(data):

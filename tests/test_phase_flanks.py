@@ -110,7 +110,8 @@ def make_table():
     return PhaseTable(obs, rows, (0., 42.), "synthetic")
 
 
-def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monkeypatch):
+@pytest.mark.parametrize("transport", [False, True])
+def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monkeypatch, transport):
     table = make_table()
     sec = reduce_sections(table)
     grid = mesh()
@@ -119,7 +120,12 @@ def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monk
     assert phase_budget.direct(study, 0, False).sum() == 40
     monkeypatch.setattr(joint_review, "_plate", lambda *args, **kw: None)
     out = tmp_path / "check"
-    report = joint_review._shape_review(table, study, grid, sec, out, (), None, flanks=True, ash=True)
+    report = joint_review._shape_review(table, study, grid, sec, out, (), None, flanks=True,
+                                        ash=True, transport=transport)
+    if transport:
+        assert report["phase_transport"]
+        assert report["phases"]["A"]["transport"]["strength"] > 0.
+        assert report["unresolved_ash"]["closure"]["transport"]["strength"] > 0.
     assert json.loads((out/"review.json").read_text())["open_budget"]
     control = phase_budget.fit(table, ("A",), within_cells(grid)[0])
     assert report["comparison"]["same_inventory"]
