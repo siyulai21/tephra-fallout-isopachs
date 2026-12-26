@@ -125,7 +125,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 214, 28, 197),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 223, 37, 206),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -156,6 +156,24 @@ def test_aniakchak_bomb_screen_and_log_positions():
     assert rows["PR126A-127"]["Thickness"] == "1.8"
     assert rows["PR126A-56"]["Kind"] == "upper_limit"
     assert rows["N03-NA02-10C-fall"]["SequenceScope"] == "phase_subset"
+
+
+def test_aira_ulleung_ash_contacts():
+    table = {
+        row["Site"]: row for row in inv.rows(inv.DATA / "inputs/aira-osumi-phases.csv")
+        if "GHP-" in row["Site"] or row["Site"] == "13PT-P4"
+    }
+    expected = {"01GHP-01": "1.5", "01GHP-02": "2.5", "01GHP-04": "0.4",
+                "01GHP-05": "1", "01GHP-06": "1", "03GHP-02": "9", "03GHP-03": "8",
+                "03GHP-05": "7.5", "13PT-P4": "3"}
+    assert {core: r["Thickness"] for core, r in table.items()} == expected
+    assert float(table["01GHP-02"]["Lon"]) == pytest.approx(129 + 52.76 / 60, abs=1e-9)
+    assert float(table["13PT-P4"]["Lat"]) == pytest.approx(37 + 52 / 3600, abs=1e-9)
+    for core, r in table.items():
+        assert r["SectionID"] == r["EvidenceID"] == "AT-" + core
+        assert r["Phases"] == "undifferentiated" and r["SequenceScope"] == "undifferentiated_distal"
+        assert r["ThicknessCompleteness"] == r["SectionCompleteness"] == "complete"
+        assert r["Kind"] == "measurement" and r["PhaseAttribution"] == "unknown"
 
 
 def test_aira_holes_and_disjoint_fall():

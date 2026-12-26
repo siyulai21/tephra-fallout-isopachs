@@ -2,9 +2,11 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-aso-4x-and-core-stations/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-ulleung-at/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 58 cases and 6,538 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 58 cases and 6,547 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+
+[Nine Ulleung Basin cores](../data/audits/aira-osumi/PHASES.md#ulleung-basin-piston-cores) extend Aira from the 197 sites in the historical comparison below to 206. The median map volume changes from 279.950 to 277.346 km³. The measured distal loss falls from 5.372 to 4.261 on a changed test set, while geographic loss rises from 2.384 to 2.550.
 
 ## Primary survey revisions
 

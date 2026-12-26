@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/aira-osumi-expanded-fitting.csv",
-  "input_sha256": "bee3f8217386ff91711c6feb75047561a2fe23e79ea03737e0bceb203c07db9e",
+  "input": "data/inputs/aira-osumi-ulleung-fitting.csv",
+  "input_sha256": "e813c8bd8e558b36b71234287db57e25a4e378e5d0ac4c6945dccffda6f463fc",
   "presentation": {
     "title": "Aira caldera-forming eruption",
     "age": "ca. 30 ka",
-    "target": "\u014csumi and later airborne ash \u00b7 157 of 197 sites give minima",
+    "target": "\u014csumi and later airborne ash \u00b7 157 of 206 sites give minima",
     "age_source": "https://doi.org/10.1029/2019GC008874"
   },
   "projection": "+proj=laea +lat_0=31.577222222 +lon_0=130.658888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 157,
-    "Measured": 25,
+    "Measured": 34,
     "Range": 12,
     "Upper limit": 3
   },
-  "n_rows": 197,
+  "n_rows": 206,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -531.9974628377784,
@@ -27,7 +27,7 @@
     1224.5278048320197
   ],
   "colour_limits_cm": [
-    1.0,
+    0.4,
     4000.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -80,12 +80,13 @@
     {
       "file": "detail-03.png",
       "bounds_km": [
-        -201.49966569979182,
-        -54.16837793346298,
-        -167.29184086998015,
-        -19.960553103651332
+        -189.30482459809005,
+        -41.97353683176124,
+        -152.71913467361048,
+        8.26556569052796
       ],
       "input_rows": [
+        181,
         198
       ]
     },
@@ -107,10 +108,11 @@
         -39.19791800253248,
         -39.681329077305186,
         1.9332153743510152,
-        -18.753028221955027
+        -17.448153849249643
       ],
       "input_rows": [
         8,
+        9,
         33,
         40,
         41,
@@ -131,22 +133,10 @@
     {
       "file": "detail-06.png",
       "bounds_km": [
-        7.03987644845202,
-        -142.68324468239857,
-        21.60958901147847,
-        -108.47541985258691
-      ],
-      "input_rows": [
-        20
-      ]
-    },
-    {
-      "file": "detail-07.png",
-      "bounds_km": [
-        7.1649838473645495,
-        -52.0429913720799,
-        21.60958901147847,
-        -18.753028221955027
+        8.853097564025719,
+        -50.4229373078806,
+        19.202125717735786,
+        -31.753164384218593
       ],
       "input_rows": [
         31,
@@ -156,26 +146,38 @@
         76,
         84,
         85,
-        86,
         87,
-        88,
-        121,
+        121
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        9.71922179042155,
+        -24.380326221208993,
+        18.397288879344593,
+        -17.448153849249643
+      ],
+      "input_rows": [
+        86,
         143,
         144,
         145,
+        146,
         147
       ]
     },
     {
       "file": "detail-08.png",
       "bounds_km": [
-        21.60958901147847,
-        -126.40348905121616,
-        43.992716886441265,
-        -79.22651982506812
+        19.202125717735786,
+        -130.40265739104163,
+        44.405187163643,
+        -78.8140495478664
       ],
       "input_rows": [
         19,
+        20,
         21,
         22,
         23,
@@ -186,49 +188,51 @@
     {
       "file": "detail-09.png",
       "bounds_km": [
-        21.60958901147847,
-        -48.65370600986398,
-        42.29853446199296,
-        -24.425694022406375
+        19.202125717735786,
+        -49.58996730264498,
+        43.234795754773955,
+        -17.448153849249643
       ],
       "input_rows": [
         35,
         70,
         71,
         72,
+        88,
         89,
         111,
         112,
         119,
-        120
+        120,
+        164
       ]
     },
     {
       "file": "detail-10.png",
       "bounds_km": [
-        -28.97717442209284,
-        -18.753028221955027,
-        10.949395836088089,
-        3.1389883782622165
+        -26.275820478620858,
+        -17.448153849249643,
+        -12.630504523200411,
+        -11.343943604855765
+      ],
+      "input_rows": [
+        10,
+        11,
+        44
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        4.859089022799288,
+        -17.448153849249643,
+        10.389182668351497,
+        -9.270573568366686
       ],
       "input_rows": [
         3,
-        9,
-        10,
-        11,
-        17,
-        18,
         25,
-        44,
-        79,
-        93,
-        138,
         142,
-        148,
-        149,
-        150,
-        151,
-        152,
         153,
         154,
         155,
@@ -239,42 +243,75 @@
       ]
     },
     {
-      "file": "detail-11.png",
+      "file": "detail-12.png",
       "bounds_km": [
-        10.949395836088089,
-        -18.753028221955027,
-        67.61128044756207,
-        3.1389883782622165
+        -48.56062317231993,
+        -9.270573568366686,
+        -17.657031941364075,
+        8.26556569052796
       ],
       "input_rows": [
-        2,
+        26
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        -6.1197847210083465,
+        -9.270573568366686,
+        18.07839669380897,
+        3.9867508727260454
+      ],
+      "input_rows": [
         4,
         5,
         6,
+        17,
+        18,
+        39,
+        79,
+        93,
+        136,
+        138,
+        148,
+        149,
+        150,
+        151,
+        152
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        18.81066598664247,
+        -17.448153849249643,
+        66.5198932568166,
+        8.26556569052796
+      ],
+      "input_rows": [
+        2,
         13,
         15,
         16,
         32,
         37,
         38,
-        39,
+        68,
         69,
+        90,
         91,
         92,
         116,
         117,
         118,
-        136,
         137,
         139,
         140,
-        141,
-        146,
-        164
+        141
       ]
     },
     {
-      "file": "detail-12.png",
+      "file": "detail-15.png",
       "bounds_km": [
         631.8062872000692,
         -239.37174180730827,
@@ -286,28 +323,26 @@
       ]
     },
     {
-      "file": "detail-13.png",
+      "file": "detail-16.png",
       "bounds_km": [
-        -158.38902229348778,
-        4.862294811326817,
-        -153.36899236398213,
-        12.999721395744956
+        -171.2337210855612,
+        8.26556569052796,
+        -137.02589625574953,
+        29.342817503977543
       ],
       "input_rows": [
-        180,
-        181
+        180
       ]
     },
     {
-      "file": "detail-14.png",
+      "file": "detail-17.png",
       "bounds_km": [
-        -35.315114305440694,
-        3.1389883782622165,
-        5.953027990843713,
-        33.85293094200216
+        -15.875880817229847,
+        8.26556569052796,
+        4.4062745151586045,
+        32.30617746631705
       ],
       "input_rows": [
-        26,
         45,
         46,
         47,
@@ -322,7 +357,7 @@
       ]
     },
     {
-      "file": "detail-15.png",
+      "file": "detail-18.png",
       "bounds_km": [
         6.369568487084274,
         8.82200455360249,
@@ -349,10 +384,10 @@
       ]
     },
     {
-      "file": "detail-16.png",
+      "file": "detail-19.png",
       "bounds_km": [
         29.33537777916988,
-        3.1389883782622165,
+        8.26556569052796,
         71.51125726378612,
         36.52523542505041
       ],
@@ -365,13 +400,11 @@
         64,
         65,
         66,
-        67,
-        68,
-        90
+        67
       ]
     },
     {
-      "file": "detail-17.png",
+      "file": "detail-20.png",
       "bounds_km": [
         48.772235575957914,
         96.99068795498225,
@@ -385,7 +418,7 @@
       ]
     },
     {
-      "file": "detail-18.png",
+      "file": "detail-21.png",
       "bounds_km": [
         162.7338384182708,
         143.38884962965722,
@@ -399,7 +432,7 @@
       ]
     },
     {
-      "file": "detail-19.png",
+      "file": "detail-22.png",
       "bounds_km": [
         839.9139959770531,
         185.7351013093828,
@@ -411,65 +444,107 @@
       ]
     },
     {
-      "file": "detail-20.png",
+      "file": "detail-23.png",
       "bounds_km": [
-        -29.93834249844555,
-        253.50551865285425,
-        731.4362820081017,
-        569.0722863522509
+        74.78445710270296,
+        284.489062822116,
+        201.14751285175038,
+        326.6100814051318
       ],
       "input_rows": [
         99,
-        100,
+        100
+      ]
+    },
+    {
+      "file": "detail-24.png",
+      "bounds_km": [
+        -90.96698620658003,
+        515.0748305282224,
+        138.466046935776,
+        687.3839218444316
+      ],
+      "input_rows": [
+        182,
+        183,
+        184,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "file": "detail-25.png",
+      "bounds_km": [
+        125.37119346317071,
+        958.5159166081238,
+        175.92002416178633,
+        1038.7036869694648
+      ],
+      "input_rows": [
+        192,
+        194
+      ]
+    },
+    {
+      "file": "detail-26.png",
+      "bounds_km": [
+        225.74893912965118,
+        349.2383183585349,
+        417.94610537101613,
+        823.3698933740325
+      ],
+      "input_rows": [
         101,
         102,
         103,
         104,
         105,
+        166,
+        177,
+        178,
+        179,
+        185,
+        186,
+        187,
+        188,
+        189
+      ]
+    },
+    {
+      "file": "detail-27.png",
+      "bounds_km": [
+        417.94610537101613,
+        345.59364326108005,
+        748.4303280215736,
+        1135.2946800193095
+      ],
+      "input_rows": [
         107,
         108,
         109,
-        166,
         167,
         168,
+        169,
+        170,
         172,
         173,
         174,
         175,
         176,
-        179,
-        183,
-        185
-      ]
-    },
-    {
-      "file": "detail-21.png",
-      "bounds_km": [
-        -87.24799311689249,
-        569.0722863522509,
-        753.1723797737952,
-        1140.0367317715313
-      ],
-      "input_rows": [
-        169,
-        170,
-        177,
-        178,
-        182,
-        184,
-        186,
-        187,
-        188,
-        189,
         190,
         191,
-        192,
-        193,
-        194
+        193
       ]
     },
     {
-      "file": "detail-22.png",
+      "file": "detail-28.png",
       "bounds_km": [
         31.555216021206334,
         36.839015352123354,
@@ -505,55 +580,65 @@
     ],
     "detail_numbers": [
       5,
+      6,
       7,
       9,
       10,
       11,
+      12,
+      13,
       14,
-      15,
-      16,
-      22
+      17,
+      18,
+      19,
+      28
     ],
     "observations": 140,
     "split_details": [
       {
-        "original_detail": 17,
-        "regional_detail": 22
+        "original_detail": 20,
+        "regional_detail": 28
       }
     ]
   },
   "row_sources": "data/inputs/aira-osumi-phases.csv",
-  "row_sources_sha256": "e2a79e4b38157b288183f8523bb6fada759e7499841918941a7faaea392bb24e",
-  "reported_input": "data/inputs/aira-osumi-expanded-reported.csv",
-  "reported_input_sha256": "84f55f796ee00e2581eb879ca4317c1731451d0e087901a5da6f35d629b83aff",
-  "audit": "data/audits/aira-osumi/phase-provenance.json",
-  "audit_sha256": "f0a9c3d2661f0ce5a351eddde545ee96dc2f4ef4980ba844eae26dfc1baf2807",
+  "row_sources_sha256": "666385569df8281bb0a2565435866af9123b1ceb1691bd2189c92ee8cefa162f",
+  "reported_input": "data/inputs/aira-osumi-ulleung-reported.csv",
+  "reported_input_sha256": "37ed6e8e09f4b7d60ca1d543dde99e471fb9558076dd786e9e59f2f9dde96a45",
+  "audit": "data/audits/aira-osumi/ulleung-provenance.json",
+  "audit_sha256": "d3001ba910c491dc92741e790e15b3dfd25a7e874f393157aee7dc3030ab06fc",
   "files_sha256": {
-    "overview.png": "5b0d9a419ab52fa44103bcef8c216501303b83a91ca0379b746b77a356dacd66",
-    "detail-01.png": "a4b2a781827f0d0357958dd89ff2a21e3dd5a7ee70b303dc1d011d4a2286b9f6",
-    "detail-02.png": "acc729ea0a018b8781083a77faf9ef3ce19da93f531346434beee5cd56abb4c4",
-    "detail-03.png": "a2b64a1efe599e6f6c059498fd9aa9123e0102b9a63bd5fc359c92cdc0cda825",
-    "detail-04.png": "55fc5db59da71e395ca4d49b912f1db213edaed592fa7253fad47b504edb83e6",
-    "detail-05.png": "bc311d4be3dcc7e8f66b913ac850bdfb170517a55dc438f0274e202ace93a60f",
-    "detail-06.png": "6f2f86e35a0deebe9185e1d6ca9beddb3a8f00337c084f0abcf24e03c11313ca",
-    "detail-07.png": "4a1ca0093972ba9e8a8393384849fd065001077fcbd55cfce4385c7003d0f2ee",
-    "detail-08.png": "28bfa3eec24171510827460089c5b67d32d8655cecc6b063b2b99502f33f6217",
-    "detail-09.png": "988b50c9f5ef58454fd15612123686e96dcf2a3d307b49918c11dd763bf1152f",
-    "detail-10.png": "de54352b6e9b4c61ca3a25f31fa69adff5db576ecadaf99ed5d0183cb99f3f79",
-    "detail-11.png": "44757a2c5e51c9aca885464961c2aa059394cd389147c35570ef7307594ca841",
-    "detail-12.png": "53cd7edcd3145f7023826b05995ce0492856eae7493429a4c2199b2bb2483659",
-    "detail-13.png": "a5994918c52fa792113926136e1d7dbb9b521745dd4889d1ff36d0f1a3945ffe",
-    "detail-14.png": "991d5e7e2134fb02593102de76b4373b7585ab003c48b5e0e2b8148fc6b53c3b",
-    "detail-15.png": "325bb9cfc81c38c97d0e5aaf5a91563dee9e8f07a153696a8d38ae07cf6d1069",
-    "detail-16.png": "4beb896cfce941c1929b8297b2294859f295f67627c092fce601b48c4d89fb26",
-    "detail-17.png": "c7f5aebe56cbe79c3a561a046aafbf4bf98b0b1803d2476791cba9ff447a9764",
-    "detail-18.png": "c97333c1029ccafc3f1e5d82471a8f391ca94e1378a577cad124a382348d4ac1",
-    "detail-19.png": "9a3bf6b2b3d8415e0fb8b9436a3e6c2ce203bd056dfe5114b96303f01cb1f593",
-    "detail-20.png": "908b12e69ea836b9ac1dd20ec9261f43b7811078a4ca0bf2134865dc25f2b77a",
-    "detail-21.png": "62530a343d28d2259b30b8441d89d038a5f53bd07081a64643d5ab43500bc4d5",
-    "detail-22.png": "9018f207d4bb6ad187e24b2ed33dfdba33cb49b3a2e94c0f618200173dc2e4bf",
-    "near-vent.png": "23188eea9080768fabb2c8e5288f6534f57cf2e5d0d044520e00e992f84a53d2",
-    "sites.csv": "1b39f9bf9003845e753fb0828a8539a3f822a34c6f2346ede1bec3015f30f8bc",
-    "README.md": "c71fcc7f04d1c6605ce73df97521f5bd2c9ae659381274750b877fc0d90d73f4"
+    "overview.png": "a4755536054f735f669a41009a04fa475ec12d00ab4576dc6d37e6574ebeeeef",
+    "detail-01.png": "a168b865ef74990e14e3b97481d59114bf739c5cd81901223762c2c7ade8e707",
+    "detail-02.png": "e66afb8fcf5b60ebc1afc3d5aa614829d07fcc6987a143a59149e3074391dac1",
+    "detail-03.png": "2be3852fe6c247a2c4946341ea8546ee79370bff385ea4170dc14ce500e75ad2",
+    "detail-04.png": "8aca7ef095748b2e71c3e04ca8f9e13370939f977cc80ff5d87dcb34120c7f7d",
+    "detail-05.png": "96da49547852dd4743019d84f8795ab22561f49783a7e455ebd1c8c6631cca99",
+    "detail-06.png": "b1c4ffd0721fc3ca59d3c2c00634db3dcd899bf792f2b0bd2a2f18f809181e74",
+    "detail-07.png": "4e7464b7db51c4727f400a98648d3597cb9fcb0e082f5f6d1b41d5244733a0ba",
+    "detail-08.png": "fc2378d60fc03280fddeb629cc6f460b8afc157bb68f7ffa83b840cd4fdf2fdf",
+    "detail-09.png": "2004d91a1acf994ff426a455a333ed5b26ab8cf85230ba2701bb8f56b390c9b1",
+    "detail-10.png": "5d56e8b8e8e893ca861b8a305539f8d9a59b0be0ec333d42070028359585b0a2",
+    "detail-11.png": "a90dd92022cbd89f478069b3c17c1538f32cc52fa0a83a79eaf3b5a51c472b36",
+    "detail-12.png": "979aa7d0134754996dc3f2911fb154747434358d0a6eb73c6c1e6e232d5b5744",
+    "detail-13.png": "e4e91e19e544ca9265cfd840bb8663037fce8263adca8765c9c519c8e8c38ccf",
+    "detail-14.png": "cedc1f6e05cfd577185ca23b8d0d2addcf090122ec474fd2d87e5ed4cdb95847",
+    "detail-15.png": "d6876b213706ac172716d3a6c96d347b8227a8c156a0c7d6842d44bef0fea3e6",
+    "detail-16.png": "f93beb1819f02293e57a777a9370fbe5a0d72ff3803d5b992f152d49e299b618",
+    "detail-17.png": "31eeeb3bce2c1fcbcb0d644aa61a2848b412c3058a1021c02195d4851fb3f2a0",
+    "detail-18.png": "cb4fcdb248cdede5b44cc412959afcf9243413495332dce79e1cccf62de55359",
+    "detail-19.png": "0e515882c4309aad265864c28b7446253e7b807a125d5fe2109a3b2078b1b4f5",
+    "detail-20.png": "1fc49259db69b457d363a0f763f0044cc29750d8bd7d6123927dbcc8cc991d72",
+    "detail-21.png": "da96b899a072cb93b38f9916944f2ed86344c0706051d354d67e1bbabd071361",
+    "detail-22.png": "2cfa08d1cdce8fc63757a33ef84877031f2f3a70c9c2a91ba6f1d22a7f84fe10",
+    "detail-23.png": "53fd37494b36ccb18fed72d7a5d202c2004df4c5a989af67d2e787320921613e",
+    "detail-24.png": "d1beace20a84c41399930fec282f71e5140899a24a535886eb8edf77d06adf0c",
+    "detail-25.png": "6d5636e978d26e0f55c92ba523e8684636966449f3a5cce7419557b14ce2b743",
+    "detail-26.png": "50ae319bfebb2535b12992eefce4b3ce1b1cb41906f4cb2bf3a3b491b7cf7758",
+    "detail-27.png": "ea44d196821f32029e6559a8a490d5fa0c97f67664353b8b1625fd167eddc6a7",
+    "detail-28.png": "3a9ee8755098aa35279f41eabc90b516b5fdea6f2408eabf72e5514f0368737f",
+    "near-vent.png": "42483188d3c03a5e72a7dfcd3c90bc4a94a513372435df26030a7424760b41e9",
+    "sites.csv": "1423a83b1446405d47372624f4383adea68957a4d358f9b839c287205e6422c9",
+    "README.md": "b906de97bd8de83e43f80f29155287a171915d7db70c6cd8d20dd6a3df2a1c48"
   }
 }
