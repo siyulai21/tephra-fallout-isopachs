@@ -1,6 +1,6 @@
 # Hunga, 15 January 2022 · stage and contact evidence
 
-**Current primary survey** · [62 sites and holdout scores](../../../eruptions/hunga-2022/README.md) · [Three-scale map](../../../eruptions/hunga-2022/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [62 sites and holdout scores](../../../eruptions/hunga-2022/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hunga-2022/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

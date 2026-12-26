@@ -4,48 +4,48 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 76 observations · **7.877 km³** of bulk fallout on the median map.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 76 observations · **79.28 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/nakao-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/nakao.md)
 
 [Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [76 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 70 complete, 6 partial
 
-The 8 cm line contains 72 of 76 sites and bends south past the bay to the island stations. The southern overwater reach remains weakly constrained after removing the Nakao soil. The inner 64 cm line surrounds the vent. The median at trench 8 is 14.7 cm against 35 cm observed. Geographic measured loss falls slightly but the outer loss rises.
+Provisional volume. Broad outer contours extend well beyond the main station belt. Estimate sensitivity to the distal continuation before using the direct integral. The model places 93.2% of its median volume beyond the farthest accepted station.
 
-![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
+![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 72 of 76 accepted records. The largest gap between station bearings spans 41.4° clockwise from 326.6°. It accounts for **0.562 km³ (7.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 71 of 76 accepted records. The largest gap between station bearings spans 41.4° clockwise from 326.6°. It accounts for **1.28 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 100 cm at the vent. The nearest accepted site is 8.65 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 233 cm at the vent. The nearest accepted site is 8.65 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
-| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
-|---|---:|---:|---:|---:|---:|
-| Geographic blocks | 61 | 1.015 | 98.6% | 6 | 1.636 |
-| Quadrants | 61 | 1.046 | 96.7% | 6 | 1.909 |
-| Outer distance band | 16 | 1.126 | 100.0% | 1 | 0.309 |
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Geographic blocks | 61 | 1.754 | 80.4% | 6 | 4.886 | 0.769 |
+| Quadrants | 61 | 1.116 | 97.8% | 6 | 1.438 | 0.564 |
+| Outer distance band | 16 | 0.890 | 100.0% | 1 | 0.607 | 0.377 |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
 ### How much depends on the thinning law?
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 7.877 | 5.471 | 541.8 | 5.302 |
+| 79.28 | 5.573 | 179 | 7.708 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.72 and 14.9 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 43.5 and 86.5 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+regional-flanks/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+regional-flanks/median-grid.npz) · [Reconstruction files](results/angular-reach+regional-flanks/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

@@ -76,7 +76,7 @@ tied to the fallout section is still needed.
 
 ## Regional fit after the field review
 
-The [current map](../../../eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) uses 257 regional observations. There are 279 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [0.3825 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/calbuco-2015/results/angular-reach+regional-flanks/README.md) to **0.3827 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [current map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) uses 257 regional observations. There are 279 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [0.3825 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/calbuco-2015/results/angular-reach+regional-flanks/README.md) to **0.3827 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The nested northeast lobe reaches across the lake district, but the 1 cm display floor encloses just 110 of 257 sites. The 0.48 cm median at Bahía Craft fits the 0.3–1 cm interval beyond the plotted line. The unsampled 239° sector and weak quadrant coverage limit extrapolation.
 
@@ -86,4 +86,4 @@ The nested northeast lobe reaches across the lake district, but the 1 cm display
 | Quadrants | 2.022 (188) | 74.4% | 4.061 (8) | 0.046 (7) | 6.108 (54) |
 | Outer distance band | 1.531 (35) | 100.0% | 1.270 (2) | 0.113 (4) | 2.175 (24) |
 
-Measured negative log loss before and after the change, in table order, was 1.324 → 1.328 · 2.022 → 2.022 · 1.589 → 1.531. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Added `V-Cz.7`. [Predictions by fold](../../../eruptions/calbuco-2015/results/angular-reach+regional-flanks/folds.csv).
+Measured negative log loss before and after the change, in table order, was 1.324 → 1.328 · 2.022 → 2.022 · 1.589 → 1.531. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Added `V-Cz.7`. [Predictions by fold](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/results/angular-reach+regional-flanks/folds.csv).

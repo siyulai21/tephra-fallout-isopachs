@@ -1,0 +1,163 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v1-thickness-area",
+  "algorithm_sha256": "de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a",
+  "input_sha256": "c55fbe30fd7dfaf456b6d2806b54431a97af37c5b130a024dd52c8de7ef87290",
+  "native_manifest_sha256": "477731edbe387d8230a337f2ff8886df046ac76f87db115a3e597fef137670e4",
+  "native_median_grid_sha256": "847c7e06a37aef90a624e165016a2c5ded0ddc73b124343e947b3a284a7f3c03",
+  "observation_model": "all-site",
+  "training_rows": [
+    4,
+    36,
+    18,
+    8,
+    9,
+    16,
+    22,
+    7,
+    37,
+    19,
+    20,
+    14,
+    21,
+    10,
+    32,
+    11,
+    35,
+    34,
+    2,
+    5,
+    23,
+    26,
+    25,
+    28,
+    17,
+    6,
+    24,
+    27,
+    12,
+    3,
+    38,
+    33,
+    15,
+    13,
+    31,
+    30,
+    29
+  ],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 3.279006177935665,
+  "principal_screen": "survey-majority",
+  "fits": {
+    "survey-majority": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.012290898847332254,
+        "2": 0.006429300256588721
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            10.889979714429272,
+            15.61601631153615
+          ],
+          "log_thickness": [
+            5.370830693447125,
+            4.943088864098012
+          ],
+          "rates": [
+            0.09050751524246806,
+            0.08238678796287434
+          ],
+          "counts": [
+            3,
+            3
+          ]
+        },
+        "power law": {
+          "reference": 15.427738880591447,
+          "log_thickness": 4.938673661489613,
+          "exponent": 1.3237733074202092
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 15.427738880591447,
+          "log_thickness": 4.963570189776775,
+          "rate": 0.7209289642920785,
+          "shape": 1.3964770157913367,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    },
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.06602916739272129,
+        "2": 0.037996620728043405,
+        "3": 0.0304034543634204,
+        "4": 0.024123319962577366
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            10.889979714429272,
+            17.70023643373743,
+            26.44809123313987,
+            34.461941017139864
+          ],
+          "log_thickness": [
+            5.368853269863971,
+            4.762974362641911,
+            4.074153580320732,
+            3.524724204627045
+          ],
+          "rates": [
+            0.08896564875510453,
+            0.07874167988799166,
+            0.06855997934858317,
+            0.05537572371906998
+          ],
+          "counts": [
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        "power law": {
+          "reference": 23.127259968280256,
+          "log_thickness": 4.245526480929663,
+          "exponent": 1.7067875427707788
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 23.127259968280256,
+          "log_thickness": 4.327451309228402,
+          "rate": 0.8667327210756793,
+          "shape": 1.1573943798061128,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "1170c7d720f7892cc98383122bf8f26485906a6bc2fea2cbc148fdcb6aaf6859",
+    "profiles.csv": "fb5d2736f7cce8154098c04e57e462a0948cd515335b5af4f2703b8495ed16a5",
+    "thickness-area.png": "ff8edabc87011d34cb8021c22017bf2fa1adf336944c27eefe11b1fff9090ba0",
+    "volume-methods.csv": "08a2773b070537e272d2fdb61d72415c439ba45431b37a51dcb932e7a3aa7a2f"
+  },
+  "model": "steered-phase-shapes"
+}

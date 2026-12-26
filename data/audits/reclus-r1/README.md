@@ -82,7 +82,7 @@ pp. 75, 93 and 119, gives one 523 cm core from the peat fringe at
 pp. 100–101, identify the same 523 cm CAS record at the northeastern
 edge of the lake, distinct from Lago Galvarne Bog. The coring position
 is 28.73 km northeast of the earlier archive point (54°55′ S, 64°42′ W).
-Use the published core position for location checks. The median [archive prediction](../../../eruptions/reclus-r1/results/angular-reach+regional-flanks/archive-probes.json) there changes from 0.354 to 0.337 cm. These are model predictions only. All 31 fitted observations, the median map, volume and held-out scores stay unchanged. The [prior archive](archive-pre-cascada.json) preserves the earlier check. The probable R1
+Use the published core position for location checks. The median [archive prediction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/reclus-r1/results/angular-reach+regional-flanks/archive-probes.json) there changes from 0.354 to 0.337 cm. These are model predictions only. All 31 fitted observations, the median map, volume and held-out scores stay unchanged. The [prior archive](archive-pre-cascada.json) preserves the earlier check. The probable R1
 layer occurs at 475 cm within unit 4. Its 477.5–472 cm limits describe
 the host gyttja and do not fix the ash contacts. The [0.5 cm silty
 layer](../monte-burney-mb2/README.md#laguna-cascada) at 235 cm is much

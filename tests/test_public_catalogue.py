@@ -240,16 +240,17 @@ def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():
         p = feature["properties"]
         packet = export.ROOT / "eruptions" / p["slug"] / "results" / export.MODEL
         report = json.loads((packet / "report.json").read_bytes())
-        assert p["flank_bands"] == len(report["fit"]["regional_flanks"])
-        assert p["gradual_transport"] is (report["fit"]["branch"] == "crosswind")
-        assert p["gap_thinning_active"] is (report["fit"]["gap_thinning"] is not None)
+        assert p["phase_steering"] is report["fit"]["steered"]["transport"]
+        assert p["narrow_crest"] is report["fit"]["steered"]["narrow_crest"]
+        assert p["steered_minimum_support"] is report["fit"]["steered"]["minimum_support"]
         with (packet / "folds.csv").open(encoding="utf-8") as stream:
             folds = list(csv.DictReader(stream))
         assert folds and all(r["eruption"] == p["slug"] and r["model"] == p["model"]
                              and r["input_sha256"] == p["input_sha256"] for r in folds)
         for design in ("geographic", "distal"):
-            rows = [r for r in folds if r["design"] == design and int(r["measured"])]
-            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95")):
+            rows = [r for r in folds if r["design"] == design and int(r["measured"]) and r["supported"] == "True"]
+            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95"),
+                                ("absolute_log_error", "measured_absolute_log_error")):
                 actual = p[f"{design}_measured_{key}"]
                 if rows:
                     assert actual == pytest.approx(np.mean([float(r[metric]) for r in rows]), rel=1e-8)

@@ -2,9 +2,9 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-glacier-bogs-and-patagonia/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Steered Phase Shapes](../docs/methods/steered-single-field.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-steered-phase-shapes/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 63 cases and 6,824 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 63 cases and 6,824 observations. [Current maps and prediction scores](../eruptions/README.md). The field audits below retain the sensitivity tests for their original models.
 
 The current survey adds 12 sites and removes one disputed record. The [Kamikita transect](../data/audits/toya/aomori-terraces.md) includes four Rokkasho profiles with scaled contact ranges. [Skyring](../data/audits/monte-burney-mb2/README.md) records two distinct eruptions in one core. [Seven further Toba recoveries](../data/audits/YTT/drill-holes.md) enter the phase register without increasing regional sample size.
 
@@ -76,7 +76,7 @@ At [Corbetti](../eruptions/corbetti-wkyp/README.md), the median integral decreas
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
-[Angular Reach + smooth narrow](smooth-narrow.csv) is the second choice. Against this comparator, the [earlier transport trend](transport-trend.csv) improves measured distal loss from 1.707 to 1.583 and nominal 95% coverage from 83.9% to 88.1%. Mean quadrant loss worsens from 1.877 to 1.882. Neither fit shows inward turns ≥45° on the standard comparison levels at the 2% scale. Four such bends remain across three sub-centimetre levels. These 38 surveys informed development.
+[Angular Reach + smooth narrow](smooth-narrow.csv) was the second choice in this comparison. Against this comparator, the [earlier transport trend](transport-trend.csv) improves measured distal loss from 1.707 to 1.583 and nominal 95% coverage from 83.9% to 88.1%. Mean quadrant loss worsens from 1.877 to 1.882. Neither fit shows inward turns ≥45° on the standard comparison levels at the 2% scale. Four such bends remain across three sub-centimetre levels. These 38 surveys informed development.
 
 ### Effect on bulk volume
 

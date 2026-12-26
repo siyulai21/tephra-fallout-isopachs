@@ -135,7 +135,7 @@ The 2024 estimate of 0.5–8 km³ (about 2 km³ on average) covers the pumice fa
 
 ## Reading the published map
 
-The [three views and integration checks](../../../eruptions/belbashani/results/angular-reach+regional-flanks/README.md) support a **conditional reconstruction**. The long axis runs north-northeast, broadly consistent with the field study. The 64 cm loop extends to 62.7 km at 25.5°. The farthest occurrence and the farthest reading above 64 cm are both BP08 (130 cm at 17.67 km). The unsampled continuation accounts for most of the integral. A distance check on the signed grid puts 92.7% of the median volume beyond the farthest observation, 97.5% outside the station hull and 39.2% in the 174.95° gap clockwise from 197.57°. These areas overlap.
+The [three views and integration checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/belbashani/results/angular-reach+regional-flanks/README.md) support a **conditional reconstruction**. The long axis runs north-northeast, broadly consistent with the field study. The 64 cm loop extends to 62.7 km at 25.5°. The farthest occurrence and the farthest reading above 64 cm are both BP08 (130 cm at 17.67 km). The unsampled continuation accounts for most of the integral. A distance check on the signed grid puts 92.7% of the median volume beyond the farthest observation, 97.5% outside the station hull and 39.2% in the 174.95° gap clockwise from 197.57°. These areas overlap.
 
 In the full view all 17 stations fall inside 64 cm, including BP04 (54 cm, mapped 94 cm) and the 55 cm minimum at BP15. The intermediate view shows why the 128 cm loop (maximum radius 16.5 km) misses BP08, BP13 and BP18. Their mapped medians are 126, 110 and 126 cm against 130, 140 and 170 cm. Up close, the 256 cm contour encloses BP06, BP10 and BP11. The small 512 cm loop reaches only BP11. Its mapped 533 cm falls well below 1,160–1,390 cm. Even the vent peak of 813 cm cannot represent this local accumulation. The regional median smooths strong local contrasts.
 
@@ -143,7 +143,7 @@ The full integral is **18.10 km³** of bulk airfall. The pointwise quartile surf
 
 ### Withheld readings
 
-The [standard folds](../../../eruptions/belbashani/results/angular-reach+regional-flanks/folds.csv) were replayed from the frozen input with no shared physical sections between training and test. Scores are means over populated folds for each class. Negative log losses measure density for exact beds and event probability for censored or interval data. Coverage applies only to the exact beds.
+The [standard folds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/belbashani/results/angular-reach+regional-flanks/folds.csv) were replayed from the frozen input with no shared physical sections between training and test. Scores are means over populated folds for each class. Negative log losses measure density for exact beds and event probability for censored or interval data. Coverage applies only to the exact beds.
 
 | Held out | Folds | Measurements / minima / ranges | Measured loss | Minimum loss | Range loss | 50% / 95% coverage |
 |---|---:|---|---:|---:|---:|---|

@@ -1,6 +1,6 @@
 # Fuji Speedway and the 1707 opening fall
 
-**Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Three-scale map](../../../../eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -10,7 +10,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**[Primary map](../../../../eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
+**[Primary map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
 
 Only eight sections give whole-deposit measurements. The outer holdout contains just one measured bed and 34 minima. A 248° gap in station bearings leaves much of the map unconstrained.
 

@@ -193,6 +193,28 @@ def test_steered_single_marginals_use_its_own_fields():
     np.testing.assert_allclose(bed.means[1]-bed.means[0], .5)
 
 
+def test_standalone_training_and_volume_do_not_fit_regional_reach(monkeypatch):
+    from src.empirical_isopach.models.review import Median
+    from src.empirical_isopach.visualization.deposit_field import sample_field
+
+    record = next(r for r in datasets() if r["slug"] == "cotopaxi-layer-3")
+    data, meta = audited_data(record["path"])
+    latitude = meta["vent_lonlat"][1]
+
+    def unsupported(*args, **kwargs):
+        pytest.fail("Standalone Steered Phase Shapes called its secondary comparator")
+
+    monkeypatch.setattr(parsimonious, "fit", unsupported)
+    fitted = predictor().fit(data, latitude)
+    assert steered_single.checks(fitted)
+    assert fitted.reconstruction.reference_km3 is None
+    grid = sample_field(Median(fitted), data, latitude, n_radii=65, n_angles=48)
+    volume = within_cells(grid)[0]
+    assert np.isfinite(volume) and volume > 0
+    points = data.xy
+    np.testing.assert_allclose(fitted.distribution(points).quantile(.5), fitted.median(points), atol=1e-10)
+
+
 def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
     keys = ["eruption", "design", "fold"]
     trend = pd.read_csv("comparisons/transport-trend.csv").set_index(keys).sort_index()

@@ -1,6 +1,6 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [129 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [129 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-1991/results/angular-reach+regional-flanks/deposit.png)
 
 The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC0607B. The 129-site survey counts the corroborating A core and B core only once. The two further lake records remain outside the fit. Earlier comparisons below retain their original targets and methods.
 

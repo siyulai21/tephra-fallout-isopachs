@@ -1,6 +1,6 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [339 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [339 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
 
 [Eleven Glacier National Park logs](GLACIER-BOGS.md) extend the distal survey with two measured beds and nine conditional ceilings.
 
@@ -202,7 +202,7 @@ The [expanded publication](../../README.md#publishing-an-expanded-survey) uses t
 
 ### Sensitivity to the Idaho limits
 
-The [mapped medians](../../../eruptions/mazama/results/angular-reach+regional-flanks/sites.csv) at the 13 Idaho cuts range from 2.79 to 3.03 cm. They lie below all 13 conditional ceilings. The median volume falls by 1.33 km³ compared with the previous edition. This comparison includes the removal of the unsupported 30 m fen reading.
+The [mapped medians](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/mazama/results/angular-reach+regional-flanks/sites.csv) at the 13 Idaho cuts range from 2.79 to 3.03 cm. They lie below all 13 conditional ceilings. The median volume falls by 1.33 km³ compared with the previous edition. This comparison includes the removal of the unsupported 30 m fen reading.
 
 | Regional-flanks survey | Sites | Median km³ | Geographic loss | Quadrant loss | Outer loss | Outer 95% coverage (n) |
 |---|---:|---:|---:|---:|---:|---:|

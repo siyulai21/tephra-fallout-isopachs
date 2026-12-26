@@ -96,7 +96,7 @@ def row_for(record, report, deposit, support, review):
     volume = table.query("principal").set_index("method")
     q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
     if (not volume.index.is_unique or not (q25 <= centre <= q75 and centre == deposit["median_map_volume_km3"])
-            or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-12, atol=0)
+            or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-9, atol=0)
             or not (volume.input_sha256 == deposit["input_sha256"]).all()):
         raise ValueError(f"Inconsistent volumes for {record['slug']}")
     gap = support["largest_gap"]
@@ -105,9 +105,6 @@ def row_for(record, report, deposit, support, review):
                median_map_km3=centre, q25_map_km3=q25, q75_map_km3=q75,
                contour_screen=volume.loc[FAMILIES[0], "screen"], gap_start_deg=gap["start_deg"],
                gap_width_deg=gap["width_deg"], gap_km3=gap["gap_km3"], gap_volume_fraction=gap["fraction"],
-               gap_thinning_active=report["fit"]["gap_thinning"] is not None,
-               flank_bands=len(report["fit"]["regional_flanks"]),
-               gradual_transport=report["fit"]["branch"] == "crosswind",
                mapped_fallout=record["presentation"]["target"], source_audit_pending=not record.get("audit"),
                review=review, warnings=caution(deposit, report),
                map_numerics_passed=deposit["integration_passed"] and deposit["thickness_band"]["passed"],

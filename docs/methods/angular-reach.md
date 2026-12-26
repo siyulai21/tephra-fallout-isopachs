@@ -1,6 +1,6 @@
 # How far does fallout extend beyond the survey?
 
-[Angular Reach + gap and flank thinning](regional-flanks.md) supplies the current maps, volume tables, and catalogue predictions. This guide records the methods that led to it. The earlier complete account has the matched plates, case-by-case comparisons, equations, and sensitivity tests. [Full development record at a71ab54b](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/docs/methods/angular-reach.md)
+[Angular Reach + gap and flank thinning](regional-flanks.md) is the Regional Reach comparison method. This guide records the methods that led to it. The earlier complete account has the matched plates, case-by-case comparisons, equations, and sensitivity tests. [Full development record at a71ab54b](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/docs/methods/angular-reach.md)
 
 ## Distal transport trend
 

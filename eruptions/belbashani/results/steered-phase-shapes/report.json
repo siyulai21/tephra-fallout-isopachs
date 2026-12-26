@@ -1,0 +1,109 @@
+{
+  "identity": {
+    "model": "steered-phase-shapes",
+    "protocol": "steered-phase-shapes-single-field-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "441addedd78c4a5645dfee8abb97e921cc842952613d4ddb6115b89b5b7b4377",
+    "name": "Belba\u015fhan\u0131, Hasanda\u011f",
+    "input_sha256": "4c78a5620aafdb0a76da15c3bc8763dae396d92ccdeda93e6523545f8f52d00e",
+    "inventory_sha256": null,
+    "presentation": {
+      "title": "Belba\u015fhan\u0131 (Hasanda\u011f, T\u00fcrkiye)",
+      "age": "ca. 400 ka",
+      "target": "Plinian pumice, terminal ash and intercalated pumice falls",
+      "age_source": "https://doi.org/10.1016/j.jvolgeores.2025.108345"
+    },
+    "reported_source_sha256": "33bfe2fb0c86914689eb76cb9ed001af07848d661dfaba90c72c4c9f1fc4ad1e"
+  },
+  "observations": 17,
+  "training_rows": [
+    5,
+    7,
+    11,
+    10,
+    2,
+    6,
+    17,
+    16,
+    15,
+    3,
+    12,
+    14,
+    8,
+    4,
+    9,
+    18,
+    13
+  ],
+  "fit": {
+    "model": "steered-phase-shapes",
+    "protocol": "steered-phase-shapes-single-field-v1",
+    "input_sha256": "4c78a5620aafdb0a76da15c3bc8763dae396d92ccdeda93e6523545f8f52d00e",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "steered",
+    "regional_flanks": [],
+    "gap_thinning": null,
+    "steered": {
+      "minimum_support": false,
+      "transport": true,
+      "narrow_crest": false,
+      "deletion_fits": 4,
+      "bed_scatter_log": 1.2880370611493812
+    },
+    "station_max_error_log10_cm": 2.688876149337105e-05
+  },
+  "validation": {
+    "distal": {
+      "measured": 4,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 0.8496086493580146,
+      "minimum_nll": 1.6782747212405957,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.75,
+      "coverage95": 1.0,
+      "measured_absolute_log_error": 0.4513028469080389,
+      "checks": true,
+      "unsupported_folds": 0,
+      "minimum_support": 0
+    },
+    "geographic": {
+      "measured": 9,
+      "minimum": 6,
+      "upper": 0,
+      "interval": 2,
+      "measured_nll": 3.2594541559814947,
+      "minimum_nll": 2.30597622815741,
+      "upper_nll": null,
+      "interval_nll": 3.8532214810786343,
+      "coverage50": 0.5833333333333334,
+      "coverage95": 0.8333333333333333,
+      "measured_absolute_log_error": 1.0766334349249647,
+      "checks": true,
+      "unsupported_folds": 0,
+      "minimum_support": 0
+    },
+    "quadrants": {
+      "measured": 3,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": 2.8733607744111107,
+      "minimum_nll": 1.3410610760762554,
+      "upper_nll": null,
+      "interval_nll": 5.065283869245908,
+      "coverage50": 0.0,
+      "coverage95": 0.25,
+      "measured_absolute_log_error": 1.4684556668230138,
+      "checks": true,
+      "unsupported_folds": 1,
+      "minimum_support": 0
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

@@ -1,6 +1,6 @@
 # Two historical Sakurajima sequences at Kurokami
 
-**Current primary survey** · [115 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Three-scale map](../../../eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [115 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
 
 [Matsumoto and the GSJ site notes](matsumoto.md) replace the 1 cm ceiling with the 0.3 cm T-6 bed. A second 0.2 cm exposure at 17-E is retained separately for phase analysis. Eight other P3 readings are scaled section estimates.
 
