@@ -110,8 +110,8 @@ def make_table():
     return PhaseTable(obs, rows, (0., 42.), "synthetic")
 
 
-@pytest.mark.parametrize("transport", [False, True])
-def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monkeypatch, transport):
+@pytest.mark.parametrize("transport,continued", [(False, False), (True, False), (True, True)])
+def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monkeypatch, transport, continued):
     table = make_table()
     sec = reduce_sections(table)
     grid = mesh()
@@ -121,7 +121,7 @@ def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monk
     monkeypatch.setattr(joint_review, "_plate", lambda *args, **kw: None)
     out = tmp_path / "check"
     report = joint_review._shape_review(table, study, grid, sec, out, (), None, flanks=True,
-                                        ash=True, transport=transport)
+                                        ash=True, transport=transport, continuation=continued)
     if transport:
         assert report["phase_transport"]
         assert report["phases"]["A"]["transport"]["strength"] > 0.
@@ -141,6 +141,14 @@ def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monk
         assert list(f["scenario_names"]) == ["A"]
         np.testing.assert_array_equal(f["phase_log10_cm"][0], control.grids(grid)["A"].log10_cm)
         assert not np.array_equal(f["phase_log10_cm"], f["scenario_phase_log10_cm"])
+        assert ("unresolved_continued_log10_cm" in f) == continued
+        if continued:
+            info = report["unresolved_ash"]["continued"]
+            tail = f["unresolved_continued_log10_cm"]
+            assert np.all(tail <= f["unresolved_excess_log10_cm"])
+            assert info["fitted_km3"] == pytest.approx(within_cells(replace(grid, log10_cm=tail))[0])
+            assert 0. <= info["beyond_sections_km3"] <= info["fitted_km3"]
+            assert all("unresolved_continued_cm" in row for row in report["section_fit"]["stacks"])
         z = f["unresolved_closure_log10_cm"]
         assert not np.array_equal(z, f["unresolved_excess_log10_cm"])
         volume = within_cells(replace(grid, log10_cm=z))[0]

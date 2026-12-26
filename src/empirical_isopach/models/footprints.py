@@ -14,6 +14,7 @@ from .wrapped_angular.gap_thinning import Gap
 from .wrapped_angular.parsimonious import RegionalFlanks
 
 if TYPE_CHECKING:
+    from .phase_core import Core
     from .phase_transport import Transport
 
 LOG2 = np.log(2.)
@@ -126,6 +127,7 @@ class Shape:
     transport: "Transport | None" = None
     proposed_indent_deg: float | None = None
     proposed_peak_log_gain: float | None = None
+    core: "Core | None" = None
 
     def log_cm(self, xy):
         raw = profile(_chart(xy, self.earth), self.params, pooled=self.pooled, guard=self.guard)
@@ -134,6 +136,8 @@ class Shape:
         result = taper(raw, self.taper_log_cm)[0]
         if self.transport is not None:
             result += self.transport.change(_chart(xy, self.earth))
+        if self.core is not None:
+            result += self.core.change(self.earth.rho(xy), result)
         return result
 
 
