@@ -1,10 +1,10 @@
 # Aniakchak, 1931 T1
 
-**Angular Reach + gap and flank thinning** · 37 accepted observations · May 1931 · Opening magmatic fall, unit T1
+**Angular Reach + gap and flank thinning** · 58 accepted observations · May 1931 · Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima
 
-The whole-Earth median map integrates to **0.0487 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.02741 and 0.09777 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **0.2973 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.1657 and 0.6243 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
-**Check before use.** The 1 cm line encloses only 33/37 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **0.0487 km³**. The pointwise 25th and
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 24 | 1.917 | 92.9% | 6 | 1.122 |
-| Quadrants | 24 | 2.660 | 75.0% | 6 | 2.121 |
-| Outer distance band | 4 | 1.750 | 75.0% | 5 | 2.388 |
+| Geographic blocks | 1 | 1.741 | 100.0% | 56 | 1.030 |
+| Quadrants | 1 | 1.514 | 100.0% | 56 | 0.932 |
+| Outer distance band | 1 | 1.811 | 100.0% | 14 | 0.696 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -24,22 +24,21 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 53.1° clockwise from 164.2°. It accounts for **0.00127 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.0295 km³ (9.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 25 km | 0.0° | 1/23 | 2/6 | 1 | 0 |
-| 2 | 20 km | 358.5° | 1/22 | 0/2 | 0 | 1 |
-| 4 | 15.8 km | 358.5° | 0/17 | 0/2 | 3 | 2 |
-| 8 | 12 km | 358.5° | 0/13 | — | 7 | 2 |
-| 16 | 8.4 km | 357.0° | 5/10 | — | 1 | 1 |
+| 4 | 22.6 km | 343.5° | — | 0/49 | 0 | 0 |
+| 8 | 16.2 km | 343.5° | — | 1/44 | 0 | 0 |
+| 16 | 11 km | 346.5° | — | 1/37 | 0 | 0 |
+| 32 | 6.51 km | 352.5° | — | 10/21 | 0 | 0 |
 
 ## Thickness and area
 

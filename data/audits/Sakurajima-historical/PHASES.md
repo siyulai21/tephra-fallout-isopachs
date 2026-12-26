@@ -1,8 +1,12 @@
 # Two historical Sakurajima sequences at Kurokami
 
+**Current primary survey** · [114 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Three-scale map](../../../eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
 The same excavation preserves five measurable Bunmei beds with a damaged top and three An-ei units between soils. Keep the beds separate within each eruption. The older maps describe undivided deposits at most other localities.
 
-[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](../../inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-expanded-fitting.csv) · [Map](../../../eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
+[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](../../inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
 
 ## The KURP excavation
 

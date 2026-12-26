@@ -1,0 +1,27 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Airfall · 62 positions including partial stages and a provisional western cap",
+      "sha256": "43c431244b3961d9a8911685d6cc2f1a565760306d95dc537c221cb91b3ad65b"
+    }
+  },
+  "fitting_sha256": "4fb6f7f6ec757d9c0b01a95fd4428033f730df6c55a7916f5044ee6874c841cd",
+  "rows_fitted": 62,
+  "reported_events": {
+    "measurement": 51,
+    "interval": 4,
+    "upper_limit": 1,
+    "lower_limit": 6
+  },
+  "accounts": "audits/hunga-2022/PHASES.md",
+  "phase_register": "inputs/hunga-2022-phases.csv",
+  "phase_sha256": "07066dc95118a3880b94c37883f4808ec5b77292795456fda117775ebb01d61e",
+  "previous_audit": "audits/hunga-2022/provenance.json",
+  "principal_limits": [
+    {
+      "evidence_id": "HT76",
+      "interpreted_upper_cm": 1.5,
+      "interpretation": "Overthickening. Conditional ceiling under net addition."
+    }
+  ]
+}

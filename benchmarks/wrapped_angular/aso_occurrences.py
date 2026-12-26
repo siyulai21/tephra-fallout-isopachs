@@ -9,7 +9,7 @@ import pandas as pd
 
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.packet import read
@@ -71,7 +71,7 @@ def training(data, ids, scenario):
 
 
 def evaluate(scenario, packet):
-    path = resolve_dataset("aso-4")
+    path = wrapped_input("aso-4")
     data, meta = audited_data(path)
     ids = pd.read_csv(path).EvidenceID.to_numpy()[data.row_ids - 2]
     train = training(data, ids, scenario)
@@ -98,7 +98,7 @@ def evaluate(scenario, packet):
 
 
 def verify():
-    path = resolve_dataset("aso-4")
+    path = wrapped_input("aso-4")
     data, meta = audited_data(path)
     ids = pd.read_csv(path).EvidenceID.to_numpy()[data.row_ids - 2]
     assert set(INTERPRETED) | set(PROBES) <= set(ids)

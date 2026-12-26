@@ -1,26 +1,24 @@
 # Askja eruption
 
-**Eruption age** 29 March 1875 · **Mapped fallout** Plinian pumice fall, layer D. [Dating reference](https://doi.org/10.1098/rsta.1981.0023)
+**Eruption age** 28–29 March 1875 · **Mapped fallout** Preserved B, C and D fallout · 202 minima, six distal pits. [Dating reference](https://doi.org/10.1098/rsta.1981.0023)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 136 observations · **0.3654 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 208 observations · **0.3703 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-sparks-layer-d-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/provenance.json)
+[Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/askja-1875/PHASES.md)
 
 [Phase observations](../../data/inputs/askja-1875-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 207 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/askja-1875/PHASES.md)
-
-Layer D reaches 2.0–2.1 cm at stations 093 and 101 in eastern Iceland. Nearby readings of 0.5 and 0.6 cm also lie inside the 1 cm contour. The thin contours draw closer together on the western side. The eastern survey ends at the coast, leaving the pointed offshore tip uncertain. The expanded map puts the 2 cm bed at Seyðisfjörður outside its 2 cm contour. Only that pit supplies a measured bed for validation. Half of the expanded volume lies beyond the outermost site. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The long eastern lobe reaches the Seyðisfjörður pits. Inspect the sharp outward turn and the small near-source loops. The 8 cm line misses 33 minima. Separate dots on the C and D maps do not establish local totals. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Askja eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 130 of 136 accepted records. The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.00923 km³ (2.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 196 of 208 accepted records. The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.00923 km³ (2.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 1.14e+03 cm at the vent. The nearest accepted site is 0.91 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 1.25e+03 cm at the vent. The nearest accepted site is 0.91 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -31,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 134 | 1.440 | 87.7% | 1 | 2.651 |
-| Quadrants | 134 | 2.711 | 59.0% | 1 | 1.707 |
-| Outer distance band | 34 | 0.974 | 100.0% | 0 | — |
+| Geographic blocks | 1 | 1.414 | 100.0% | 202 | 1.226 |
+| Quadrants | 1 | 1.834 | 100.0% | 202 | 1.237 |
+| Outer distance band | 1 | 1.417 | 100.0% | 46 | 0.787 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -41,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.3654 | 0.3102 | 9.754 | 5.938 |
+| 0.3703 | 0.2427 | 5.722 | 5.722 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.29 and 0.493 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.228 and 0.675 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

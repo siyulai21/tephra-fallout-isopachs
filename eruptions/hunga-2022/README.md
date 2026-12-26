@@ -1,28 +1,24 @@
 # Hunga Tonga–Hunga Haʻapai
 
-**Eruption age** 15 January 2022 · **Mapped fallout** Primary airfall, provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 62 positions including partial stages and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 59 observations · **2.108 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 62 observations · **2.259 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/provenance.json)
+[Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
 
 [Phase observations](../../data/inputs/hunga-2022-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 8 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hunga-2022/PHASES.md)
-
-The 62-position edition replaces the 4 cm minimum at HT117 with ≥1.5 cm of ash above coral sand. Two additional marine ceilings constrain caps alone. The 59-site map below retains the earlier reading.
-
-All 59 sites lie about 57–100 km from the vent. The 1.8 cm bed at site S3 on ʻEua supports southeastward transport, but the 1 cm line runs well beyond the island. The western extent relies on a tentative seabed interpretation. Too few consecutive contours have field support for the three extrapolations. The whole-map integral barely changes. Measured quadrant loss rises from 1.276 to 2.026 when flanks thin into withheld sectors. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Both island groups lie far from the vent and the western cap remains provisional. The 2 cm line misses 27 measurements. The nearest observation is 43 km from the peak. The area over open water drives much of the volume. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Hunga Tonga–Hunga Haʻapai at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 59 of 59 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.406 km³ (19.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 61 of 62 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.445 km³ (19.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 3.79 cm 7.99 km from the vent at 112.5° clockwise from north. The nearest accepted site is 53.1 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 2.82 cm 25 km from the vent at 100.5° clockwise from north. The nearest accepted site is 42.9 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -33,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 51 | 0.530 | 97.9% | 3 | 2.167 |
-| Quadrants | 51 | 2.026 | 100.0% | 3 | 1.781 |
-| Outer distance band | 14 | -0.060 | 100.0% | 0 | — |
+| Geographic blocks | 51 | 0.601 | 100.0% | 6 | 0.918 |
+| Quadrants | 51 | 1.887 | 100.0% | 6 | 1.173 |
+| Outer distance band | 15 | 0.330 | 100.0% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 2.108 | — | — | — |
+| 2.259 | — | — | — |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.16 and 4.05 km³. The model supplies no joint volume interval. There are too few consecutive supported contours for the three extrapolations.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.26 and 4.3 km³. The model supplies no joint volume interval. There are too few consecutive supported contours for the three extrapolations.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

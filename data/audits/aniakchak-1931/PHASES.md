@@ -1,6 +1,10 @@
 # Aniakchak 1931 airborne deposits from the opening pumice to the crater rim
 
-The [phase register](../../inputs/aniakchak-1931-t1-phases.csv) contains **91 readings at 58 sections**. It carries forward all 37 [T1 readings](T1.csv) and adds 54 readings at 21 new and 33 previously measured sections. The [catalogue reconstruction](../../../eruptions/aniakchak-1931-t1/README.md) still describes T1. The [expanded map](../../../eruptions/aniakchak-1931-t1/results/expanded-transport-trend.png) tests the preserved airborne sequence. **Only one unconstrained measurement supports its predictive check.** Use the sections for field comparisons. The whole-eruption volume remains poorly constrained.
+**Current primary survey** · [58 sites and holdout scores](../../../eruptions/aniakchak-1931-t1/README.md) · [Three-scale map](../../../eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+The [phase register](../../inputs/aniakchak-1931-t1-phases.csv) contains **91 readings at 58 sections**. It carries forward all 37 [T1 readings](T1.csv) and adds 54 readings at 21 new and 33 previously measured sections. The [catalogue reconstruction](../../../eruptions/aniakchak-1931-t1/README.md) still describes T1. The [expanded map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/aniakchak-1931-t1/results/expanded-transport-trend.png) tests the preserved airborne sequence. **Only one unconstrained measurement supports its predictive check.** Use the sections for field comparisons. The whole-eruption volume remains poorly constrained.
 
 ## Reading the section logs
 

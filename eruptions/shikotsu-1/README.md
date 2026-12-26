@@ -1,28 +1,24 @@
 # Shikotsu caldera-forming eruption
 
-**Eruption age** ca. 45–46 ka · **Mapped fallout** Spfa-1 pumice and ash fallout. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 292 sites, revised Opoppu minimum. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 292 observations · **154.5 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 292 observations · **154.7 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/shikotsu-1-field-review-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/provenance.json)
+[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
 
 [Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 55 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **154.7 km³** · [Holdouts, volumes and phase assignments](../../data/audits/shikotsu-1/PHASES.md)
-
-Both current surveys use the revised Pacific cores, including ≥8 cm at MR99-K04 PC3 and 4–24 cm at C9001C. The expanded survey also uses ≥360 cm at Opoppu and treats six basal packages as minima.
-
-The 8 cm contour reaches 864 km east-southeast. The map gives 4.6 cm at MR99-K04 PC3 and 6.0 cm at MR98-03 PC1, below the preserved minima of 8 and 11.5 cm. At MR99-K04 PC2 the mapped 9.8 cm falls below the 23–28 cm range. Few cores constrain the Pacific tail. Near the vent the 256 cm contour misses 31 of 51 qualifying measurements. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Pacific cores anchor the eastward lobe. Opoppu remains a minimum. The 8 cm line misses one measurement and two minima. The 256 cm line misses 31 measurements and eight minima. Close inspection of the thick proximal field remains necessary. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 8 cm outer contour encloses 278 of 292 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.16 km³ (0.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 278 of 292 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.16 km³ (0.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 728 cm 13.3 km from the vent at 111.0° clockwise from north. The nearest accepted site is 5.26 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 750 cm 13.3 km from the vent at 111.0° clockwise from north. The nearest accepted site is 5.26 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -33,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 234 | 1.288 | 96.4% | 42 | 1.806 |
-| Quadrants | 234 | 1.711 | 98.8% | 42 | 1.095 |
-| Outer distance band | 63 | 1.624 | 96.8% | 2 | 4.918 |
+| Geographic blocks | 228 | 1.292 | 96.3% | 48 | 1.528 |
+| Quadrants | 228 | 1.714 | 98.8% | 48 | 1.091 |
+| Outer distance band | 62 | 1.631 | 96.8% | 3 | 3.737 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 154.5 | 130 | 1192 | 702.9 |
+| 154.7 | 130.3 | 1173 | 903.8 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 96.1 and 256 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 96.2 and 256 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

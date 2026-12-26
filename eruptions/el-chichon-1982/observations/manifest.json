@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/el-chichon-1982-carey-1986-fitting.csv",
-  "input_sha256": "2ee6020cbe990d91797d22b8ce68a8b96bd31f9836a1b6b7e3a0630e688301c8",
+  "input": "data/inputs/el-chichon-1982-expanded-fitting.csv",
+  "input_sha256": "3d95c0a816bcaa16714bd1a19189449a9cecc206be137dac9291a09ba2494c4e",
   "presentation": {
     "title": "El Chich\u00f3n eruption",
-    "age": "4 April 1982 \u00b7 01:35 UTC",
-    "target": "Plinian airfall, unit B",
+    "age": "29 March\u20134 April 1982 UTC",
+    "target": "Preserved A, B and C fallout \u00b7 116 minima, one range and one distal bed",
     "age_source": "https://doi.org/10.1007/BF01046547"
   },
   "projection": "+proj=laea +lat_0=17.36 +lon_0=-93.228 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,15 +13,17 @@
     17.36
   ],
   "reported_counts": {
-    "Measured": 63
+    "Lower limit": 116,
+    "Measured": 1,
+    "Range": 1
   },
-  "n_rows": 63,
+  "n_rows": 118,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -79.16542882260683,
-    -43.56199280902495,
-    55.75968220444372,
-    65.47771101075631
+    -83.20516717339305,
+    -47.60173115981116,
+    88.6993314357091,
+    140.28883824421413
   ],
   "colour_limits_cm": [
     0.1,
@@ -53,10 +55,10 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -69.95393141214988,
-        -34.35049539856801,
-        -67.79512963571709,
-        -32.1916936221352
+        -70.37765507916569,
+        -34.77421906558381,
+        -67.37140596870128,
+        -31.7679699551194
       ],
       "input_rows": [
         64
@@ -65,76 +67,41 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
-        -6.7621585018838655,
-        -9.809130000198403,
-        6.965836605677339,
-        1.1993987747081478
+        -5.5581948781262875,
+        -9.48979895571118,
+        5.130905238571607,
+        -2.5926542833612585
       ],
       "input_rows": [
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
         41,
         42,
         43,
         44,
-        45,
         46,
         47,
         48,
-        49
+        49,
+        91,
+        92,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
       ]
     },
     {
       "file": "detail-03.png",
       "bounds_km": [
-        -14.358146549356912,
-        1.1993987747081478,
-        6.965836605677339,
-        24.232292149717495
+        5.130905238571607,
+        -29.289941682447434,
+        39.99224707561501,
+        -14.831557747850157
       ],
       "input_rows": [
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        21,
-        27,
-        28,
-        29,
-        30,
-        31
-      ]
-    },
-    {
-      "file": "detail-04.png",
-      "bounds_km": [
-        6.965836605677339,
-        -30.30092656882341,
-        49.79440488699948,
-        12.058048597937425
-      ],
-      "input_rows": [
-        20,
-        22,
-        26,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
         58,
         59,
         60,
@@ -144,12 +111,125 @@
       ]
     },
     {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -6.507374321700539,
+        -2.5926542833612585,
+        4.206198466006362,
+        1.208070341442729
+      ],
+      "input_rows": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        39,
+        65,
+        66,
+        67,
+        68,
+        69,
+        72,
+        90,
+        93,
+        94,
+        114
+      ]
+    },
+    {
       "file": "detail-05.png",
       "bounds_km": [
-        6.965836605677339,
-        12.058048597937425,
-        46.68900013222176,
-        59.958641008421466
+        7.39799456327651,
+        1.0681574092380182,
+        7.636581916130988,
+        1.1680832606147786
+      ],
+      "input_rows": [
+        79,
+        80
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -9.43213458147305,
+        1.208070341442729,
+        4.468499789386351,
+        4.605939700502034
+      ],
+      "input_rows": [
+        29,
+        30,
+        31,
+        82,
+        83,
+        84,
+        85,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        113
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -14.048963490408598,
+        4.605939700502034,
+        4.468499789386351,
+        23.92310909076918
+      ],
+      "input_rows": [
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        21,
+        27,
+        28,
+        86,
+        87,
+        88,
+        89,
+        115,
+        116,
+        118
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        7.0,
+        1.208070341442729,
+        15.261405716462818,
+        21.748624433174147
+      ],
+      "input_rows": [
+        17,
+        18,
+        19,
+        20,
+        22,
+        51,
+        81,
+        104,
+        117
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        15.807129385961934,
+        1.208070341442729,
+        51.672459704589684,
+        61.39048851090227
       ],
       "input_rows": [
         2,
@@ -160,12 +240,88 @@
         7,
         8,
         16,
-        17,
-        18,
-        19,
         23,
         24,
-        25
+        25,
+        26,
+        50,
+        57
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        72.86557023101734,
+        124.45507703952238,
+        75.87181934148175,
+        127.46132614998679
+      ],
+      "input_rows": [
+        119
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        7.0,
+        -12.0,
+        30.419271362629747,
+        -2.5926542833612585
+      ],
+      "input_rows": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        6.074934794533055,
+        -4.335844202522285,
+        6.0790347945330545,
+        -4.331744202522286
+      ],
+      "input_rows": [
+        45
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        4.235636351533856,
+        -1.8826110986183204,
+        6.958944967603752,
+        1.208070341442729
+      ],
+      "input_rows": [
+        37,
+        38,
+        40,
+        70,
+        71,
+        73,
+        74,
+        75,
+        77,
+        78
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        4.468499789386351,
+        1.208070341442729,
+        7.0,
+        10.944944421345593
+      ],
+      "input_rows": [
+        13,
+        76,
+        102,
+        103
       ]
     }
   ],
@@ -181,25 +337,53 @@
     ],
     "detail_numbers": [
       2,
-      3
+      4,
+      6,
+      7,
+      12,
+      13,
+      14
     ],
-    "observations": 31
+    "observations": 80,
+    "split_details": [
+      {
+        "original_detail": 3,
+        "regional_detail": 12
+      },
+      {
+        "original_detail": 5,
+        "regional_detail": 13
+      },
+      {
+        "original_detail": 8,
+        "regional_detail": 14
+      }
+    ]
   },
-  "row_sources": "data/audits/el-chichon-1982/localities.csv",
-  "row_sources_sha256": "8b43a95b55b93e3b7238c7c683e45aea0d1f97c826f5ed70e76257f807a4ebf9",
-  "reported_input": "data/inputs/el-chichon-1982-carey-1986-reported.csv",
-  "reported_input_sha256": "2ee6020cbe990d91797d22b8ce68a8b96bd31f9836a1b6b7e3a0630e688301c8",
-  "audit": "data/audits/el-chichon-1982/provenance.json",
-  "audit_sha256": "0a5767c01bdf82d43b9bb2367a2a638869b501b50814fe6b4ed4cc58f2b35dff",
+  "row_sources": "data/inputs/el-chichon-1982-phases.csv",
+  "row_sources_sha256": "af03cad597a9acc56a8d62c09187b596e43c50e978f6bb2294c47704063ff0e4",
+  "reported_input": "data/inputs/el-chichon-1982-expanded-reported.csv",
+  "reported_input_sha256": "0e129ba0d617621c28599311f6cb6fa2578f9d38bcaf5357b3e7cab2f274c1ff",
+  "audit": "data/audits/el-chichon-1982/phase-provenance.json",
+  "audit_sha256": "a0af6f3d1be253c478ca6d87e1e0446b75f12444d3657b9ee63183e28f62c469",
   "files_sha256": {
-    "overview.png": "9b955a33797fb2906b02b7b8fabe3398a32a901efdf19882addca0e7ee2be315",
-    "detail-01.png": "da4ca4e0bf14bc6c40df16fb5e10ce2c74ba13ec294917474049fcffea756f18",
-    "detail-02.png": "cfeba682b5774c4a9fb1152fb5b9cfe2e4ec541fe2cdb7d3460cb66501b555dd",
-    "detail-03.png": "70abafc1ba0ba3118ba76f7ee110160dd60f2a8fd77885b7d53364609bd00160",
-    "detail-04.png": "a23580319ff776d50780b9b85952d9196fd6318d4ebf22f2c0247dd7701103ba",
-    "detail-05.png": "85ccdb2dc3801719674b6f0185d041477143355e55168c97f13ca700c2b24f11",
-    "near-vent.png": "1ca459449f66c14d54fd04ffbb8823189a13dc59213231b499f8214fda33f45e",
-    "sites.csv": "3111c65236683f2f1c5096c6856f678f49e685d195e52b1d1533f17c78a5856b",
-    "README.md": "9792b7501b5a7557261b744ef0c1bcd226d7fb9cb86d13cbcfb721706dcd89a7"
+    "overview.png": "01d125d3416a508ec68d9dcdd9154bfb3cb493fef7ff38600cca51217189f230",
+    "detail-01.png": "ca053bfa14ccaf992d0336794ccb410e0688ea52c75a6c4f7028da2b594ed5be",
+    "detail-02.png": "5b3f3c1d7c758c4659eeeb65c50ac84a58cb97fe14eced2552c9905f2dc937ce",
+    "detail-03.png": "c21903c8ef8e647bccec985420f976d8f843e9e03bda7939f349470dd457152c",
+    "detail-04.png": "64196da648059222b2afab3242d1ffe437f3d3d7db636de83abe8912a92e371d",
+    "detail-05.png": "f5efe8aa70fdc81479c8aa94e5fc0c70e0887057b5fc5bd88a0fa3da83381517",
+    "detail-06.png": "d072ff257b5ccaa6af7ebb58eb331d08d08ab67f028a1e5c2317623bb0b57ec8",
+    "detail-07.png": "8f2885ece5977e0a0158a506cea55571c6d6bcab9fe91115418cc3136ef74130",
+    "detail-08.png": "a379b2b7405772d27deec73051600e36e2e7db589b420971da4d47fd891c1656",
+    "detail-09.png": "9658e7e9d43e719d1942197bca7b88190c3f3b72d6fc04511b7934847d194339",
+    "detail-10.png": "9a6b0a8a724d78ece2d90f5a917a3e022913974067e6990ded18f814352091e7",
+    "detail-11.png": "5c08885b391817f9b3d8f3f3686ffed846e6d533c028985d554158fa41bd1ce1",
+    "detail-12.png": "31293a7f2e107d2645b361d492c43c0da7b302bfe8b9119769b98d0da15d697a",
+    "detail-13.png": "830c12a062d8edb45f50c351f301cc7e54dc8eaeadb2a7c1606f3c840ba9c09a",
+    "detail-14.png": "b578e3c6a118dcf431d78309e48b8fc6933e997ad176fc16973cd72add1cf629",
+    "near-vent.png": "3306f87124a75b285357df99e2f3fbd070d11ce94a8c128130b3d813417837d6",
+    "sites.csv": "7c7663a1d6e3099a33423aa6846b2b07d0e3d7d376179bf91668ba7ac2dd0039",
+    "README.md": "5e9dc5996eac6503c73927986a610ca182ade68ca4350f184ff180c425cadb06"
   }
 }

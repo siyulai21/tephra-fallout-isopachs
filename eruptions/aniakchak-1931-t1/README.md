@@ -1,39 +1,37 @@
-# Aniakchak, 1931 T1
+# Aniakchak, 1931
 
-**Eruption age** May 1931 · **Mapped fallout** Opening magmatic fall, unit T1. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
+**Eruption age** May 1931 · **Mapped fallout** Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 37 observations · **0.0487 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 58 observations · **0.2973 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/provenance.json)
+[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/PHASES.md)
 
 [Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 58 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/aniakchak-1931/PHASES.md)
+The retained T1–T3 packages give 56 minima at 58 sites. The roughly concentric inner contours smooth out variations across the caldera. The 32 cm line misses ten minima. Wind shifts between units remain unresolved.
 
-The northern 1 cm contour extends beyond the surveyed T1 sections. A crater wall where the geologist found no T1 challenges the inferred thick cover inside the caldera. Five uncertain ash correlations make the footprint provisional. The separate T1–T3 survey includes preserved minima and omits the mixed 40 m crater wall. **The 1 cm line encloses only 33/37 records.**
+![Aniakchak, 1931 at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-![Aniakchak, 1931 T1 at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
-
-The 1 cm outer contour encloses 33 of 37 accepted records. The largest gap between station bearings spans 53.1° clockwise from 164.2°. It accounts for **0.00127 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 53 of 58 accepted records. The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.0295 km³ (9.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 30.6 cm 3.54 km from the vent at 358.5° clockwise from north. The nearest accepted site is 0.512 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 51.8 cm 1.75 km from the vent at 349.5° clockwise from north. The nearest accepted site is 1.39 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 24 | 1.917 | 92.9% | 6 | 1.122 |
-| Quadrants | 24 | 2.660 | 75.0% | 6 | 2.121 |
-| Outer distance band | 4 | 1.750 | 75.0% | 5 | 2.388 |
+| Geographic blocks | 1 | 1.741 | 100.0% | 56 | 1.030 |
+| Quadrants | 1 | 1.514 | 100.0% | 56 | 0.932 |
+| Outer distance band | 1 | 1.811 | 100.0% | 14 | 0.696 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -41,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.0487 | 0.03169 | 0.4386 | 0.03142 |
+| 0.2973 | 0.17 | 30.8 | 0.1583 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0274 and 0.0978 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.166 and 0.624 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

@@ -1,6 +1,10 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**[Expanded map](../../../eruptions/shikotsu-1/results/expanded.png)** · Angular Reach with regional flanks · 292 sites · **154.71 km³** of bulk fallout
+**Current primary survey** · [292 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+**[Primary map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 292 sites · **154.71 km³** of bulk fallout
 
 Both current surveys incorporate the [Pacific core review](README.md#pacific-core-corrections). The expanded survey raises the Opoppu minimum to 360 cm and treats six measured basal packages as minima for the broader target. These six enter the fit at their measured depths. The distal 95% prediction intervals cover 60 of 62 measured beds.
 

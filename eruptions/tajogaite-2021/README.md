@@ -1,28 +1,24 @@
 # Tajogaite eruption, La Palma
 
-**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli fallout from the full eruption. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
+**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli at 285 sites · three additional sections. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 282 observations · **0.06871 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 285 observations · **0.06897 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/provenance.json)
+[Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/tajogaite-2021/PHASES.md)
 
 [Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 265 complete, 22 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.06897 km³** · [Holdouts, volumes and phase assignments](../../data/audits/tajogaite-2021/PHASES.md)
-
-Las Manchas, LP5 and the road beneath lava at DSLP-18 extend the 282-site survey shown below. Two uncertain exposures remain in the phase register only.
-
-Stations surround the vent. The shoreline limits survey distance across many bearings, so marine gaps give little evidence for upwind thinning. The smooth inner contours miss 182 and 190 cm beds close to the evolving fissure. The flank rule leaves this map unchanged.
+Three additional sections improve local coverage. The 1 cm line misses eight measurements and encloses 23 thinner ones. Check the southwest offshore reach and the 32 cm line which misses 40 measurements and three minima.
 
 ![Tajogaite eruption, La Palma at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 268 of 282 accepted records. The largest gap between station bearings spans 13.3° clockwise from 273.3°. It accounts for **0.00211 km³ (3.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 271 of 285 accepted records. The largest gap between station bearings spans 13.3° clockwise from 273.3°. It accounts for **0.00211 km³ (3.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 34.5 cm 0.149 km from the vent at 216.0° clockwise from north. The nearest accepted site is 0.384 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 34.9 cm 0.16 km from the vent at 217.5° clockwise from north. The nearest accepted site is 0.376 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -33,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 262 | 1.094 | 98.9% | 20 | 0.241 |
-| Quadrants | 262 | 1.215 | 96.4% | 20 | 0.353 |
-| Outer distance band | 71 | 1.444 | 95.8% | 0 | — |
+| Geographic blocks | 263 | 1.089 | 98.8% | 21 | 0.279 |
+| Quadrants | 263 | 1.221 | 95.9% | 21 | 0.402 |
+| Outer distance band | 72 | 1.431 | 95.8% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.06871 | 0.02091 | 2.402 | 0.01703 |
+| 0.06897 | 0.02097 | 2.13 | 0.01754 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0291 and 0.206 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0292 and 0.207 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

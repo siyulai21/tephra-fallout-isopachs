@@ -6,6 +6,7 @@ from PIL import Image
 from scipy.ndimage import map_coordinates
 from scipy.optimize import least_squares
 
+from benchmarks.phase_sources import baseline
 from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, build, read_csv
 from benchmarks.wrapped_angular import wrapped_records
 from src.empirical_isopach.core.catalog import datasets, resolve_dataset
@@ -43,6 +44,11 @@ def test_caldera_inputs_replay_and_spatial_coverage():
         assert sha256((SOURCE / slug / panel).read_bytes()).hexdigest() == digest
 
 
+def source_sites(slug):
+    source = baseline(next(r for r in datasets() if r["slug"] == slug))
+    return {r["EvidenceID"]: r for r in read_csv(source["path"])}
+
+
 def accepted(slug):
     return {r["EvidenceID"]: r for r in read_csv(resolve_dataset(slug))}
 
@@ -55,7 +61,7 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     assert list(old) == list(current)
     assert [old[k]["Thickness"] for k in ("S189", "S191", "S192")] == ["28", "15", "10"]
     assert current["S191"]["Thickness"] == current["S191"]["Reported_lower_limit_cm"] == "8"
-    for source in (case["reported_file"], case["expanded_survey"]["reported_file"], case["phases_file"]):
+    for source in (case["reported_file"], baseline(case)["reported_file"], case["phases_file"]):
         rows = {r["EvidenceID"]: r for r in read_csv(ROOT / "data" / source)}
         assert (rows["S189"]["Lower_cm"], rows["S189"]["Upper_cm"]) == ("23", "28")
         assert abs(float(rows["S190"]["Lon"]) - (152 + 29.43 / 60)) < 1e-9
@@ -129,7 +135,7 @@ def test_second_review_field_semantics_and_station_identity():
 
 
 def test_osumi_basal_phases_and_independent_subsurface_contacts():
-    sites = accepted("aira-osumi")
+    sites = source_sites("aira-osumi")
     assert sites["UWA-UT"]["Thickness"] == "2"
     assert sites["K05-2001"]["Thickness"] == "1025"
     np.testing.assert_allclose([float(sites["SG06-AOS"][k]) for k in ("Lon", "Lat")],
@@ -159,7 +165,7 @@ def test_osumi_basal_phases_and_independent_subsurface_contacts():
 
 
 def test_shikotsu_excavation_ranges_and_exposed_packages():
-    sites = accepted("shikotsu-1")
+    sites = source_sites("shikotsu-1")
     assert (sites["S129"]["Kind"], sites["S129"]["Lower_cm"], sites["S129"]["Upper_cm"]) == ("interval", "10", "40")
     for key, cm in (("150513-1", "450"), ("HAM-3", "200"), ("OPP-B1", "300")):
         assert sites[key]["Reported_lower_limit_cm"] == sites[key]["Thickness"] == cm
@@ -176,7 +182,7 @@ def test_yamagata_reviewed_readings_and_overlooked_marker():
         assert sha256((folder / filename).read_bytes()).hexdigest() == expected
     register = {r["id"]: r for r in read_csv(ROOT / "data/audits/shikotsu-1/map-registration.csv")}
     assert [register[k]["raw_cm"] for k in receipt["reviewed_ids"]] == ["50", "300", "80", "10", "53", "45", "35"]
-    sites = accepted("shikotsu-1")
+    sites = source_sites("shikotsu-1")
     for key in ("Y00-068", "Y00-100", "Y00-119"):
         assert sites[key]["Thickness"] == register[key]["raw_cm"]
     for key, nearby in [("Y00-024", "S145"), ("Y00-047", "S079"), ("Y00-118", "S092"), ("Y00-129", "S077")]:

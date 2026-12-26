@@ -1,10 +1,10 @@
 # El Chichón eruption
 
-**Angular Reach + gap and flank thinning** · 63 accepted observations · 4 April 1982 · 01:35 UTC · Plinian airfall, unit B
+**Angular Reach + gap and flank thinning** · 118 accepted observations · 29 March–4 April 1982 UTC · Preserved A, B and C fallout · 116 minima, one range and one distal bed
 
-The whole-Earth median map integrates to **0.2815 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.1445 and 0.656 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **0.3625 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.1618 and 0.9676 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
-**Check before use.** The 1 cm line encloses only 47/63 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **0.2815 km³**. The pointwise 25th and
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 63 | 1.130 | 95.2% | 0 | — |
-| Quadrants | 63 | 2.034 | 78.1% | 0 | — |
-| Outer distance band | 16 | 1.134 | 93.8% | 0 | — |
+| Geographic blocks | 1 | 1.782 | 100.0% | 116 | 0.994 |
+| Quadrants | 1 | 1.983 | 100.0% | 116 | 0.886 |
+| Outer distance band | 1 | 2.628 | 100.0% | 29 | 1.127 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -24,20 +24,20 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 1 (1) | 0 (0) | 0 (0) |
+| Displayed | 3/3 | 3 | 1 (1) | 1 (1) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 48.7° clockwise from 292.1°. It accounts for **0.00337 km³ (1.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 35.5° clockwise from 305.3°. It accounts for **0.00716 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 55.4 km | 93.0° | 3/49 | — | 1 | 0 |
-| 2 | 31.6 km | 97.5° | 7/34 | — | 4 | 0 |
-| 4 | 12.8 km | 114.0° | 5/16 | — | 3 | 0 |
+| 1 | 53.3 km | 93.0° | — | 1/102 | 0 | 0 |
+| 2 | 30.2 km | 100.5° | — | 4/86 | 0 | 1 |
+| 4 | 15.5 km | 112.5° | — | 1/60 | 0 | 1 |
 
 ## Thickness and area
 

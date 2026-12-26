@@ -50,7 +50,7 @@ CHECKS = (
     Check("mazama_young_centroids --verify", ("mazama",)),
     Check("phase_sources --verify-companions", ("b-tm", "mazama", "aniakchak-1931-t1", "aira-osumi",
                                                "pinatubo-1991-layer-c", "taupo-232", "askja-1875",
-                                               "el-chichon-1982", "hudson-1991")),
+                                               "el-chichon-1982", "hudson-1991", "calbuco-2015")),
     Check("verify_btm_two_phase", ("b-tm",)),
     Check("european_airfall --verify", ("laacher-see", "campanian-ignimbrite")),
     Check("toya_caulle_airfall --verify", TOYA_CAULLE),

@@ -1,10 +1,10 @@
 # Tajogaite eruption, La Palma · Observation atlas
 
-**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli fallout from the full eruption. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
+**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli at 285 sites · three additional sections. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
 
-All 282 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. La Palma uses the 26 November 2026 municipal union (BDLJE CC-BY 4.0 ign.es). It shows the island after the eruption. The relief can predate the lava deltas. Neither layer constrains the thickness fit or clips the offshore integral. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-30 and GLO-90](https://registry.opendata.aws/copernicus-dem/) · [Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · [IGN source and processing](../../../data/sources/tajogaite-2021/README.md#terrain-and-placement)
+All 285 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. La Palma uses the 26 November 2026 municipal union (BDLJE CC-BY 4.0 ign.es). It shows the island after the eruption. The relief can predate the lava deltas. Neither layer constrains the thickness fit or clips the offshore integral. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-30 and GLO-90](https://registry.opendata.aws/copernicus-dem/) · [Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · [IGN source and processing](../../../data/sources/tajogaite-2021/README.md#terrain-and-placement)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Audit provenance](../../../data/audits/tajogaite-2021/provenance.json) · [Source ledger](../../../data/audits/tajogaite-2021/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Audit provenance](../../../data/audits/tajogaite-2021/phase-provenance.json) · [Source ledger](../../../data/inputs/tajogaite-2021-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -12,7 +12,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 ## Near-vent detail index
 
-**Box A · Cumbre Vieja and the western and eastern flanks** contains 189 accepted observations. Match a numbered box to the links below for its site locations and readings. [01](detail-01.png), [02](detail-02.png), [04](detail-04.png), [05](detail-05.png), [06](detail-06.png), [08](detail-08.png), [09](detail-09.png), [10](detail-10.png), [11](detail-11.png), [12](detail-12.png), [13](detail-13.png), [14](detail-14.png), [15](detail-15.png), [16](detail-16.png), [17](detail-17.png), [18](detail-18.png), [19](detail-19.png), [20](detail-20.png), [21](detail-21.png)
+**Box A · Cumbre Vieja and the western and eastern flanks** contains 192 accepted observations. Match a numbered box to the links below for its site locations and readings. [01](detail-01.png), [02](detail-02.png), [04](detail-04.png), [05](detail-05.png), [06](detail-06.png), [08](detail-08.png), [09](detail-09.png), [10](detail-10.png), [11](detail-11.png), [12](detail-12.png), [13](detail-13.png), [14](detail-14.png), [15](detail-15.png), [16](detail-16.png), [17](detail-17.png), [18](detail-18.png), [19](detail-19.png), [20](detail-20.png), [21](detail-21.png)
 
 ![Enlarged box A with numbered boundaries for the near-vent detail plates](near-vent.png)
 
@@ -21,11 +21,11 @@ The table shows the evidence ID and source citation alongside the reported or in
 | Detail plate | Input rows | Easting × northing span |
 |---|---:|---:|
 | [01](detail-01.png) · A | 15 | 3.42 × 5.36 km |
-| [02](detail-02.png) · A | 16 | 1.16 × 3.31 km |
+| [02](detail-02.png) · A | 16 | 1.14 × 3.31 km |
 | [03](detail-03.png) | 5 | 1.72 × 4.52 km |
 | [04](detail-04.png) · A | 5 | 0.519 × 1.34 km |
 | [05](detail-05.png) · A | 9 | 2.25 × 2.91 km |
-| [06](detail-06.png) · A | 17 | 2.32 × 1.29 km |
+| [06](detail-06.png) · A | 20 | 2.34 × 1.29 km |
 | [07](detail-07.png) | 18 | 5.42 × 10.9 km |
 | [08](detail-08.png) · A | 12 | 2.47 × 3.29 km |
 | [09](detail-09.png) · A | 4 | 2.77 × 3.73 km |

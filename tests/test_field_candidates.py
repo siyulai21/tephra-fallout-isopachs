@@ -71,16 +71,17 @@ def test_aniakchak_preserves_each_incomplete_bed_and_interval():
     from benchmarks import aniakchak_1931 as alaska
 
     datasets = json.loads((fc.ROOT / "data/datasets.json").read_bytes())["datasets"]
-    entry = fixture_entry(next(r for r in datasets if r["slug"] == "aniakchak-1931-t1"))
-    # The pre-fit registry is frozen to the opening survey. Check the two
-    # additions separately and still require exact equality for every T1 field.
-    record = entry["record"].copy()
-    assert record.pop("phases_file") == "inputs/aniakchak-1931-t1-phases.csv"
-    survey = record.pop("expanded_survey")
+    from benchmarks.phase_sources import baseline
+    survey = next(r for r in datasets if r["slug"] == "aniakchak-1931-t1")
+    assert survey["phases_file"] == "inputs/aniakchak-1931-t1-phases.csv"
     assert survey["reported_file"] == "inputs/aniakchak-1931-t1-expanded-reported.csv"
     assert survey["file"] == "inputs/aniakchak-1931-t1-expanded-fitting.csv"
-    assert survey["audit"] == "audits/aniakchak-1931/PHASES.md"
-    assert record == alaska.registry()
+    notes = json.loads((fc.ROOT / "data" / survey["audit"]).read_bytes())
+    assert notes["accounts"] == "audits/aniakchak-1931/PHASES.md"
+    original = alaska.registry()
+    record = baseline(survey)
+    assert {k: record[k] for k in original} == original
+    entry = fixture_entry(original)
     raw = fc.inputs(entry, fc.ROOT / "data")
 
     def table(key):

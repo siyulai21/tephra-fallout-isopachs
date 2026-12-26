@@ -1,10 +1,10 @@
 # Hunga Tonga–Hunga Haʻapai · Observation atlas
 
-**Eruption age** 15 January 2022 · **Mapped fallout** Primary airfall, provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 62 positions including partial stages and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
 
-All 59 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Boxes A and B lead to enlarged island indexes. Plate 01 shows the western sediment core. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. The island groups use the 2021 permanent-water classification and GLO-30 relief. Small coastal changes during the eruption are unresolved. [Shoreline checks](../../../data/sources/hunga-2022/README.md#island-maps) · [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502) · [© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium](https://doi.org/10.5281/zenodo.7254221)
+All 62 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Boxes A and B lead to enlarged island indexes. Plate 01 shows the western sediment core. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. The island groups use the 2021 permanent-water classification and GLO-30 relief. Small coastal changes during the eruption are unresolved. [Shoreline checks](../../../data/sources/hunga-2022/README.md#island-maps) · [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502) · [© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium](https://doi.org/10.5281/zenodo.7254221)
 
-[Eruption report](../README.md) · [Reported CSV](../../../data/inputs/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../../data/inputs/hunga-2022-airfall-fitting.csv) · [Audit provenance](../../../data/audits/hunga-2022/provenance.json) · [Source ledger](../../../data/audits/hunga-2022/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Eruption report](../README.md) · [Reported CSV](../../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/hunga-2022-expanded-fitting.csv) · [Audit provenance](../../../data/audits/hunga-2022/phase-provenance.json) · [Source ledger](../../../data/inputs/hunga-2022-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -14,7 +14,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 ### Box A · Tongatapu, nearby islands and ʻEua
 
-46 observations on plates [02](detail-02.png), [03](detail-03.png), [04](detail-04.png), [05](detail-05.png), [06](detail-06.png), [07](detail-07.png)
+49 observations on plates [02](detail-02.png), [03](detail-03.png), [04](detail-04.png), [05](detail-05.png), [06](detail-06.png), [07](detail-07.png)
 
 ![Tongatapu, nearby islands and ʻEua](catchment-a.png)
 
@@ -29,7 +29,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 | Detail plate | Input rows | Easting × northing span |
 |---|---:|---:|
 | [01](detail-01.png) | 1 | 5 × 5 km |
-| [02](detail-02.png) · A | 19 | 16.5 × 20 km |
+| [02](detail-02.png) · A | 22 | 16.5 × 20 km |
 | [03](detail-03.png) · A | 17 | 18.5 × 13.2 km |
 | [04](detail-04.png) · A | 6 | 11.2 × 6.2 km |
 | [05](detail-05.png) · A | 1 | 2.8 × 2.8 km |

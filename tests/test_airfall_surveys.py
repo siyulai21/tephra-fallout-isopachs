@@ -5,6 +5,7 @@ import json
 
 import pytest
 
+from benchmarks.phase_sources import baseline
 from benchmarks.european_airfall import ROOT, read_csv
 from benchmarks.mocho_airfall import CASES as MOCHO, survey
 from src.empirical_isopach.core.catalog import datasets
@@ -28,7 +29,7 @@ SURVEYS = {
 
 @pytest.mark.parametrize("slug", SURVEYS)
 def test_complete_register_and_fitting_events(slug):
-    record = next(r for r in datasets() if r["slug"] == slug)
+    record = baseline(next(r for r in datasets() if r["slug"] == slug))
     data = ROOT / "data"
     audit = (data / record["audit"]).parent
     ledger = read_csv(audit / "localities.csv")
@@ -62,7 +63,8 @@ def test_speedway_replaces_only_the_thickness_and_its_citation():
 
     data = ROOT / "data"
     current = next(r for r in datasets() if r["slug"] == "fuji-1707")
-    previous, = current["previous_inputs"]
+    previous, = (r for r in current["previous_inputs"] if not r.get("phase_baseline"))
+    current = baseline(current)
     for edition in (current, previous):
         obs, meta = audited_data(data / edition["file"])
         assert len(obs.xy) == 69 and meta["audit"]["file"] == edition["audit"]

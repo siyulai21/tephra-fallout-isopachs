@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/tajogaite-2021-field-surveys-fitting.csv",
-  "input_sha256": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+  "input": "data/inputs/tajogaite-2021-expanded-fitting.csv",
+  "input_sha256": "e323b066395aa16ab119d5df0dcc29513f7252e7fe2ef5e5de30d01723aaf1c4",
   "presentation": {
     "title": "Tajogaite eruption, La Palma",
     "age": "19 September\u201313 December 2021",
-    "target": "Ash and lapilli fallout from the full eruption",
+    "target": "Ash and lapilli at 285 sites \u00b7 three additional sections",
     "age_source": "https://doi.org/10.5479/si.GVP.BGVN202202-383010"
   },
   "projection": "+proj=laea +lat_0=28.6126 +lon_0=-17.8647 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,10 +13,11 @@
     28.6126
   ],
   "reported_counts": {
-    "Lower limit": 20,
-    "Measured": 262
+    "Lower limit": 21,
+    "Measured": 263,
+    "Range": 1
   },
-  "n_rows": 282,
+  "n_rows": 285,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -12.920138584333326,
@@ -95,7 +96,7 @@
       "bounds_km": [
         -3.016614237724262,
         -3.373948247670523,
-        -1.8565519558723813,
+        -1.8776359239583593,
         -0.06124775337907562
       ],
       "input_rows": [
@@ -172,10 +173,10 @@
     {
       "file": "detail-06.png",
       "bounds_km": [
-        -1.8565519558723813,
-        -1.1851363061444429,
+        -1.8776359239583593,
+        -1.1899856188042177,
         0.4613477114181369,
-        0.09991829948229983
+        0.10476761214207478
       ],
       "input_rows": [
         5,
@@ -194,7 +195,10 @@
         272,
         273,
         274,
-        278
+        278,
+        284,
+        285,
+        286
       ]
     },
     {
@@ -664,44 +668,44 @@
       20,
       21
     ],
-    "observations": 189
+    "observations": 192
   },
-  "row_sources": "data/audits/tajogaite-2021/localities.csv",
-  "row_sources_sha256": "6e5a717064a42bea2c373db8a7b85e7f0545622e96c9e033a166bfe2aae4a0d5",
-  "reported_input": "data/inputs/tajogaite-2021-field-surveys-reported.csv",
-  "reported_input_sha256": "85148368a638336622c55dca2629c65912dfcc04dca484872da517ba69fbaa58",
-  "audit": "data/audits/tajogaite-2021/provenance.json",
-  "audit_sha256": "4c90f6d47b2eb69a650890cb04b874dc2ec10ef355ad5139491f02c3a7ec4a97",
+  "row_sources": "data/inputs/tajogaite-2021-phases.csv",
+  "row_sources_sha256": "36ed8e5f8f433511c40112cc3f18948288663b0479738ec861b0cfa24bbf014d",
+  "reported_input": "data/inputs/tajogaite-2021-expanded-reported.csv",
+  "reported_input_sha256": "22a59fca8fe6db8fdb9087415f488e93b94019ec149127748f1a48d4191caf4e",
+  "audit": "data/audits/tajogaite-2021/phase-provenance.json",
+  "audit_sha256": "aa845a93734958594bcb6367a557bfd5a3b1e06847535dfe5139e1e54de39cc4",
   "files_sha256": {
-    "overview.png": "0fe100a38dbbda6fbd09321f7705281bf9e5dcf2b23418eb995e9ed3683b421f",
-    "detail-01.png": "13f26adc33b50fb7de6e369f5327d54542b221378da102b4b709e6b0381f0608",
-    "detail-02.png": "72cbda5e40ea27bbd19802127b614c5f3518757965d8f2254ac1f478bf09b388",
-    "detail-03.png": "37f34b20e83c1affbe3fc721ed9bcaacee5808c4a83e43bf5cfd971877d82f61",
-    "detail-04.png": "85df50b7b89505abe4fdda5eff55e2b17e705a4ae6e450d52c7fbc7f538dbe88",
-    "detail-05.png": "be3dafe6ff433ef621b92abc022a5d87595a0b083aecc7720dfafec4ebe8c5e7",
-    "detail-06.png": "4e9b6fe3cad5bc39152fe6dc23533481e68cce4ffc3a52488b1605f89d2e4d59",
-    "detail-07.png": "91a164f1a7ea9091eb19a4c019a3a13359d0c7cc1d3e4af4ae94cf8e2c74532e",
-    "detail-08.png": "44d368f58980501dbd6186e2ee83aec2e41fc9dfbb38861a31b310f4ab707b8e",
-    "detail-09.png": "be95c7d0fcd4ff1dd3a7ad4e997a16358822107e0836be6fabc7a9ea655810aa",
-    "detail-10.png": "763db73be782340ef4557e97a818c9693201cc1e7641a4809fb3d0b78616dd55",
-    "detail-11.png": "3ac57d5f3b2a1e0546ffa9bfd33ee19e8b4f11a44e6b4a25fc1a72bfb556008e",
-    "detail-12.png": "f69de570ee29ef511cbce2152712b9e30c27d984f80fc6acf60c3abc1e392b6c",
-    "detail-13.png": "84952c5710eab3e980a9db3196fc6fc3c9c6f30e06315c9320e86566dc734936",
-    "detail-14.png": "a0e34cbea13de9ec01ba7c1075ed78f7090a935b4e4ec8811e965ce55fef4c21",
-    "detail-15.png": "64d1d925862f424929d6b549bae3af9bfd99e212b0676fed73070a835a85924b",
-    "detail-16.png": "fc0325acecab9c3e2926d2f115599735f6bdf30897a4b11c581c378e0553d043",
-    "detail-17.png": "033da57061d4934dd0112c5b72a3ed5080a8588d656a41e9934c0674495eb97e",
-    "detail-18.png": "08c9a3c7e74d8676ede2272da474edb2b1a3d6e88aa20c0e50c1c4cc478dc052",
-    "detail-19.png": "2cf4db65e050f0bc8d22ea514ccb0d60f117e0639dc310219829cbe51aee1839",
-    "detail-20.png": "8f5b7c92f3efec34272e2d938b7b4a3727bfd1ffeb5d142269fb019206780d77",
-    "detail-21.png": "53286127a4575c24d00201caa2c2829d046a5376efd2160ebfd7701237c7e86e",
-    "detail-22.png": "cda7709195b1030b1a0123bd216ea06134ab7bc4bcb7ea1230f9fb9225d3c6fb",
-    "detail-23.png": "4f8b881cd168ba09ee37444b32f7299f3099ead413247a04e7905fa073bd897d",
-    "detail-24.png": "5700b75c36c0150a9e9e08b4b500b3abb0b629635ca6140e2db5b5548464006c",
-    "detail-25.png": "33bf699b05e9c822665f61c8895e037f5bcc6cd9492e691dcabc706d03abe989",
-    "detail-26.png": "c66437bc9c2cf9ce83bf90a8c56bdb0ba2c085147107c6b93cde0e7efb5a4720",
-    "near-vent.png": "2a4c98b72ffb3c8fd5c8503a5bac1f0b41910622511bdecc2f95cf038d576b76",
-    "sites.csv": "43ea10ebaf983d166b5631ac923d463d21efc447503fbd9d7a9123a99e7fda42",
-    "README.md": "5f922f89706d9bf4e12b4ecbf1870d676478591b87d72bf0f08be8a519d01735"
+    "overview.png": "3abd97846261f977716c601f290796cdeac7452bf1c8881236dc001a5cee73f8",
+    "detail-01.png": "665720b8f186177c599c6501d50a820c91d2c27a91073ca819e25d3593eb5d02",
+    "detail-02.png": "44489ae02ed622f451439bbbfb4f0b1f4610e289a8c1a088f2ed70d4a6da44a6",
+    "detail-03.png": "d4483d671c4ccafeea40678a0a279842f86f3d4f80d516e871347014e025c556",
+    "detail-04.png": "1ba5cdc53d21302dc1fd2741e715bcc37749749ea848e2770ce6ad7fdbd68798",
+    "detail-05.png": "d8f623d6ed411b8ab2ee6f4beaef45ddd901c32113469ef3d26d2b4564af95f3",
+    "detail-06.png": "3faeeac38ec0a144a2ef583e5327115d614c54c87bacd48e0b93621aba974d49",
+    "detail-07.png": "60b6bcd7f0eb68d089ea254edceadbb73d6eb7c3f461da77c8cdbec44aa2e1a3",
+    "detail-08.png": "e6c4829ded8f5829eb3f60ac89969898d41369e386af4bd68e67408c8f2371a5",
+    "detail-09.png": "886d451bfa532ac530cf1e0a2fa0365337bc16a7df01fd63b7e0ceefeb3fd45c",
+    "detail-10.png": "9d1a4f0e33845081cb669c148f431f8bc2de42000b6dec0ecf2b70a652b12649",
+    "detail-11.png": "e5f4c796e54e36a46577f257cf799da8e1d196641304b858b506703a98b9d319",
+    "detail-12.png": "2262565fcde7f728d7bb01cab04bd4e402577a2937764596be07c1a9f8b7313f",
+    "detail-13.png": "97c5cdb336d890bbfa08adfd7a861c073ee515722d42cd1db1d78d06a91b0fa3",
+    "detail-14.png": "534721f10c62382498a39ca4d8b998e3d2fc33ace6992e24d3faaaff137e764c",
+    "detail-15.png": "885831c8cd457d6c9b3cd5d36cadc36da78dd610b00e8d41848e255057ef59df",
+    "detail-16.png": "0194d931880e5fad96f7133389018673f8ccb1af24805af4b462db697fe39e69",
+    "detail-17.png": "22a827ca1c443843a498508d6acf335fab7b84cd6a2d76113a220f44d0962728",
+    "detail-18.png": "31f24d30f2016af240d00ed45e172c0c669bc962da2e38824c3e9b5da114aa5f",
+    "detail-19.png": "fba6e9db09ad61c6c60a1756e6b5aacaa7d9bd1db338a1d8eb520b194b4179fb",
+    "detail-20.png": "cf6d003ca8eea2162f139b2b9d5a972b739e63040adaffc5d1992444016c0ddd",
+    "detail-21.png": "47f6239a91a274d080cdb75211542fdecb730b1226cbae387820b51d295ffd17",
+    "detail-22.png": "974429d00bac75bc3e24629ed8493c57e6e1b95fc02ed2f84121a6f6185f3c50",
+    "detail-23.png": "43914738563f96bef0e504eb651922c67038b8596a78b935d6c6082a6356ddc1",
+    "detail-24.png": "8965a57a574f0fe89ecba8fd157461383c7355cf88865978c6f9ec94be1c755d",
+    "detail-25.png": "8f7f32900c42d44d37b24494e5516b6fa98e19719edeb6a9dda4ea081ec304d1",
+    "detail-26.png": "00021b8efe18ae6fa92f540359644bf87fa2e812709639781a1d122cca22292a",
+    "near-vent.png": "f4c6e14663707a74592abd88418094d165aef18254b6895fe0699b99cc4c6c8d",
+    "sites.csv": "73edf69912bc63d640d3b294f9658a26824a79192a5c1f64634a04513e026d19",
+    "README.md": "209e8d33e1da423a2d992f473d269636427d04e0d3c4a066024592506fe1ad2f"
   }
 }

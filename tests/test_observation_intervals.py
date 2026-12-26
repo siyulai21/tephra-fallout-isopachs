@@ -49,10 +49,15 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (304,179,29,0,96)
-    assert meta["n_reported_measurements"] == 47 and data.reported_minimum.sum() == 132
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (312, 181, 30, 0, 101)
+    assert meta["n_reported_measurements"] == 49 and data.reported_minimum.sum() == 132
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
+    source, = (item for item in record["previous_inputs"] if item.get("phase_baseline"))
+    prior, receipt = audited_data(data_directory() / source["file"])
+    assert (len(prior.xy), receipt["n_measurements"], receipt["n_intervals"],
+            receipt["n_lower_limits"], receipt["n_upper_limits"]) == (304, 179, 29, 0, 96)
+    assert receipt["n_reported_measurements"] == 47 and prior.reported_minimum.sum() == 132
     edition = next(item for item in record["previous_inputs"] if item["file"] == "eruptions/Mazama_reviewed.csv")
     previous, old = audited_data(data_directory() / edition["file"])
     assert len(previous.xy) == 271 and old["input_sha256"] != meta["input_sha256"]

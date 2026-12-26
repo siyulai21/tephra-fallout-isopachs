@@ -2,9 +2,39 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-shikotsu-pacific/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-phase-surveys/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 54 cases and 5,987 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 54 cases and 6,500 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+
+## Primary survey revisions
+
+The 18 surveys in [#358](https://github.com/siyulai21/tephra-fallout-isopachs/issues/358) and [Calbuco](../data/audits/calbuco-2015/TEPU.md) now supply the primary maps. Each pair goes from the [previous primary catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/comparisons/principal-volumes.csv) to the revised one. Both use Angular Reach with gap and flank thinning. Survey scope and test samples changed. Aira now includes later airborne ash and Taupō spans Y1–Y5. Their increases in bulk volume reflect the broader targets.
+
+Loss is the mean negative log predictive density for withheld measured beds, with equal weight for populated folds. Lower values indicate better predictions on that sample. Each case links to coverage, bounds, minimum scores and geological cautions. The revised surveys at Aniakchak, Askja and El Chichón each have only one measured bed. Hudson’s previous fit has no quadrant score.
+
+| Eruption | Sites | Median map (km³) | Geographic loss | Quadrant loss | Distal loss |
+|---|---:|---:|---:|---:|---:|
+| [Aira](../eruptions/aira-osumi/README.md) | 178 → 197 | 30.919 → 279.95 | 1.173 → 2.384 | 1.216 → 2.011 | 1.210 → 5.372 |
+| [Aniakchak](../eruptions/aniakchak-1931-t1/README.md) | 37 → 58 | 0.048704 → 0.29734 | 1.917 → 1.741 | 2.660 → 1.514 | 1.750 → 1.811 |
+| [Askja](../eruptions/askja-1875/README.md) | 136 → 208 | 0.36536 → 0.37034 | 1.440 → 1.414 | 2.711 → 1.834 | 0.974 → 1.417 |
+| [Aso-4](../eruptions/aso-4/README.md) | 116 → 118 | 570.43 → 570.08 | 1.405 → 1.365 | 1.852 → 1.853 | 2.466 → 2.369 |
+| [Millennium Eruption](../eruptions/b-tm/README.md) | 150 → 152 | 38.774 → 41.601 | 1.304 → 1.308 | 1.587 → 1.463 | 1.035 → 1.097 |
+| [Calbuco](../eruptions/calbuco-2015/README.md) | 205 → 211 | 0.4199 → 0.39429 | 1.513 → 1.548 | 2.014 → 2.067 | 1.968 → 1.945 |
+| [Cordón Caulle](../eruptions/cordon-caulle-2011/README.md) | 76 → 86 | 0.52417 → 1.7848 | 1.562 → 1.262 | 4.872 → 2.394 | 3.168 → 2.460 |
+| [El Chichón](../eruptions/el-chichon-1982/README.md) | 63 → 118 | 0.28145 → 0.36249 | 1.130 → 1.782 | 2.034 → 1.983 | 1.134 → 2.628 |
+| [Fuji](../eruptions/fuji-1707/README.md) | 69 → 140 | 0.24345 → 0.38185 | 1.131 → 2.026 | 2.117 → 1.927 | 1.256 → 2.012 |
+| [Hudson](../eruptions/hudson-1991/README.md) | 123 → 127 | 3.5037 → 5.3109 | 0.864 → 0.721 | — → 3.295 | 0.725 → 0.808 |
+| [Hunga](../eruptions/hunga-2022/README.md) | 59 → 62 | 2.1082 → 2.2594 | 0.530 → 0.601 | 2.026 → 1.887 | -0.060 → 0.330 |
+| [Mazama](../eruptions/mazama/README.md) | 304 → 312 | 101.87 → 99.58 | 1.936 → 1.974 | 2.334 → 2.358 | 1.574 → 1.582 |
+| [Novarupta](../eruptions/novarupta-1912/README.md) | 72 → 78 | 18.481 → 18.301 | 1.557 → 1.462 | 1.954 → 2.134 | 1.597 → 1.599 |
+| [Pinatubo](../eruptions/pinatubo-1991-layer-c/README.md) | 235 → 335 | 5.4865 → 6.1278 | 0.664 → 1.528 | 0.653 → 1.605 | 2.682 → 3.890 |
+| [Sakurajima Bunmei](../eruptions/sakurajima-bunmei/README.md) | 113 → 114 | 0.54965 → 0.54961 | 1.534 → 1.536 | 1.928 → 1.933 | 1.144 → 1.144 |
+| [Sakurajima Satsuma](../eruptions/sakurajima-satsuma/README.md) | 57 → 77 | 7.9303 → 7.9087 | 1.064 → 1.063 | 1.193 → 1.040 | 1.250 → 1.119 |
+| [Shikotsu](../eruptions/shikotsu-1/README.md) | 292 → 292 | 154.53 → 154.71 | 1.288 → 1.292 | 1.711 → 1.714 | 1.624 → 1.631 |
+| [Tajogaite](../eruptions/tajogaite-2021/README.md) | 282 → 285 | 0.068712 → 0.068965 | 1.094 → 1.089 | 1.215 → 1.221 | 1.444 → 1.431 |
+| [Taupō](../eruptions/taupo-232/README.md) | 147 → 257 | 0.089598 → 8.4158 | 1.259 → 2.085 | 1.890 → 2.178 | 1.308 → 4.770 |
+
+## Other field surveys
 
 [Mentolat MEN1](../eruptions/mentolat-men1/README.md) adds 17 records in Chile and Argentina. The [field audit](../data/audits/mentolat-men1/README.md) compares the older Coyhaique lake assignments with revised ages and tests how uncertain correlations affect volume and reach.
 

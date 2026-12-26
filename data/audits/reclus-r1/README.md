@@ -4,6 +4,8 @@
 
 **reclus-r1** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the enclosed peat and lake markers and the individually described outcrop beds as local deposits. Exclude the dune cover at ESA from the ash. Treat the diffuse, potentially remobilized LPA interval as partial.
 
+Stern et al. (2011), Tables 1–2 and §3.3.2, describe contacts at Vega Benítez (VB) but give only >40 cm. The minimum leaves VB partial. Together with LPA this gives two partial and 28 complete sections.
+
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
 [Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](provenance.json)

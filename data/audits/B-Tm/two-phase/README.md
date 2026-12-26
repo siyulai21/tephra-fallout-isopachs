@@ -1,12 +1,16 @@
 # Millennium Eruption airfall, second field audit
 
+**Current primary survey** · [152 sites and holdout scores](../../../../eruptions/b-tm/README.md) · [Three-scale map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
 ## Local section coverage
 
 **b-tm** · Of the previously undecided sections, 75 were judged complete and 4 partial. Treat the B-Tm station inventory and identified marker intervals as the local deposit. Include the single trachytic fall at Costa P82 and the fen range at Yueliangwan without adding other cores. Retain their P2 assignments. The Miyamoto logs leave late ash in doubt, Mori IV is a patch maximum and the Lv53-27 interval has uncertain margins. Treat these four as subsets.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**[Expanded map](../../../../eruptions/b-tm/results/expanded.png)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** of bulk fallout
+**[Primary map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** of bulk fallout
 
 At Atosanupuri the interpolated median is 0.74 cm against 5 cm observed. All 22 measured distal beds fall inside their 95% prediction intervals, but the median 1 cm contour still misses that borehole.
 

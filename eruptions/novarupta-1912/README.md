@@ -1,41 +1,37 @@
 # Novarupta (Katmai)
 
-**Eruption age** 6–8 June 1912 · **Mapped fallout** Primary airfall, Episodes I–III. [Dating reference](https://doi.org/10.3133/pp1791)
+**Eruption age** 6–8 June 1912 · **Mapped fallout** Primary airfall · Episodes I–III and undivided island ash. [Dating reference](https://doi.org/10.3133/pp1791)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 72 observations · **18.48 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 78 observations · **18.3 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
+[Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/LAYERS.md)
 
 [Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 59 complete, 44 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **18.3 km³** · [Holdouts, volumes and phase assignments](../../data/audits/novarupta-1912/LAYERS.md)
-
-The 78-site survey adds two Kodiak soil profiles and four Shuyak marsh sections. Ignimbrite eroded B2 at Lower Mageik Creek, so 341 cm is a minimum. The 72-site map and scores below retain the earlier reading.
-
-The three episodes left 37 cm on Kodiak Island, outside the 16 cm contour. Soil sections and offshore cores differ in compaction. A 7 cm bed in a seafloor depression may reflect sediment focusing and remains excluded. The separate phase register adds partial sections with no verified whole-eruption depth. The thin northwestern shoulder contracts. Its reach and the bend west of the vent remain weakly constrained. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The three episodes and undivided island ash define a southeast lobe. The 16 cm line misses 16 measured beds. Inspect the two inward bends and the offshore reach where observations are sparse. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 65 of 72 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.32 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 75 of 78 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.314 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 1.99e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 2.02e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 10/10 | 10 | 1 (1) | 0 (0) | 0 (0) |
+| Displayed | 11/11 | 11 | 2 (2) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 3 (3) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 60 | 1.557 | 95.0% | 9 | 0.707 |
-| Quadrants | 60 | 1.954 | 95.8% | 9 | 0.999 |
-| Outer distance band | 17 | 1.597 | 100.0% | 1 | 0.899 |
+| Geographic blocks | 62 | 1.462 | 100.0% | 10 | 0.677 |
+| Quadrants | 62 | 2.134 | 93.5% | 10 | 0.988 |
+| Outer distance band | 19 | 1.599 | 100.0% | 1 | 1.058 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 18.48 | 15.56 | 79.04 | 79.04 |
+| 18.3 | 15.45 | 75.51 | 75.51 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.9 and 32.5 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.8 and 32.2 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

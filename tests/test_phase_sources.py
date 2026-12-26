@@ -29,7 +29,7 @@ def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, range
     record = inv.index(datasets(), "slug")[slug]
     path = inv.DATA / record["phases_file"]
     table = read_phases(path)
-    raw = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
+    raw = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
     assert len(table.readings) == n
     grouped = {"old-031"} if slug == "b-tm" else set()
     assert {r.section for r in table.readings} == (raw.keys() - grouped) | extra
@@ -91,8 +91,8 @@ def test_expanded_field_editions():
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01"}, 152),
                                ("mazama", set(inv.MAZAMA_ADDITIONS), 312)):
         record = grouped[slug]
-        edition = record["expanded_survey"]
-        base = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
+        edition = record
+        base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
         current = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
         assert len(current) == n and current.keys() - base.keys() == additions
         assert base.keys() - current.keys() == ({"old-031"} if slug == "b-tm" else set())
@@ -133,9 +133,9 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     assert len(design(table, names).assumed_totals) == unknown
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
-    for r in inv.rows(inv.DATA / record["reported_file"]):
+    for r in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         assert all(registered[r["EvidenceID"]][k] == r[k] for k in r if k != "Reference")
-    survey = inv.rows(inv.DATA / record["expanded_survey"]["reported_file"])
+    survey = inv.rows(inv.DATA / record["reported_file"])
     assert len(inv.index(survey, "EvidenceID")) == len({(r["Lon"], r["Lat"]) for r in survey}) == survey_size
 
 
@@ -214,7 +214,7 @@ def test_pinatubo_field_markers_and_partial_packages():
 
 def test_pinatubo_one_preserved_minimum_per_position():
     record = inv.index(datasets(), "slug")["pinatubo-1991-layer-c"]
-    edition = record["expanded_survey"]
+    edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 335
@@ -244,7 +244,7 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert len(design(table, names).assumed_totals) == 9
     assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
         31, 9, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8)
-    for original in inv.rows(inv.DATA / record["reported_file"]):
+    for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         r = p[original["EvidenceID"]]
         assert r["Phases"] == "RnC" and all(r[k] == v for k, v in original.items())
     assert p["RNC-165"]["Upper_cm"] == "2" and p["RNC-011-RnF"]["Limit_cm"] == "23"
@@ -261,7 +261,7 @@ def test_taupo_unit_y_sections_and_boundaries():
 
 
 def test_taupo_partial_sections_and_shared_coordinates():
-    edition = inv.index(datasets(), "slug")["taupo-232"]["expanded_survey"]
+    edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 257
@@ -283,7 +283,7 @@ def test_askja_fall_packages_and_distal_pits():
     path = inv.DATA / record["phases_file"]
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 212 and all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
-    for original in inv.rows(inv.DATA / record["reported_file"]):
+    for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         r = p[original["EvidenceID"]]
         assert r["Phases"] == "D" and all(r[k] == v for k, v in original.items())
     assert Counter(r["Phases"] for r in p.values()) == {
@@ -298,7 +298,7 @@ def test_askja_fall_packages_and_distal_pits():
     assert strict.operators.count(((2,), (2, 3))) == 66
     assert p["ASK-X1-IA"]["Kind"] == "upper_limit" and p["ASK-X1-IA"]["Limit_cm"] == "11"
     assert p["ASK-X1-B"]["Upper_cm"] == "38" and p["ASK-X1-C1"]["Upper_cm"] == "254"
-    edition = record["expanded_survey"]
+    edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 208
@@ -316,7 +316,7 @@ def test_askja_fall_packages_and_distal_pits():
 def test_chichon_logged_falls_and_marsh_core():
     record = inv.index(datasets(), "slug")["el-chichon-1982"]
     path = inv.DATA / record["phases_file"]
-    original = inv.rows(inv.DATA / record["reported_file"])
+    original = inv.rows(inv.DATA / inv.baseline(record)["reported_file"])
     phases = list(inv.chichon_phases(original))
     survey = list(inv.section_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
@@ -341,7 +341,7 @@ def test_chichon_logged_falls_and_marsh_core():
     assert float(p["EC-POZ"]["Lat"]) == pytest.approx(18.496825, abs=1e-6)
     assert float(p["EC-POZ"]["Lon"]) == pytest.approx(-92.523818, abs=1e-6)
 
-    edition = record["expanded_survey"]
+    edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 118
@@ -362,7 +362,7 @@ def test_chichon_logged_falls_and_marsh_core():
 def test_hudson_two_falls_and_partial_columns():
     record = inv.index(datasets(), "slug")["hudson-1991"]
     path = inv.DATA / record["phases_file"]
-    original = inv.rows(inv.DATA / record["reported_file"])
+    original = inv.rows(inv.DATA / inv.baseline(record)["reported_file"])
     phases = list(inv.hudson_phases(original))
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
@@ -382,7 +382,7 @@ def test_hudson_two_falls_and_partial_columns():
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
 
-    edition = record["expanded_survey"]
+    edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 127

@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/novarupta-1912-airfall-fitting.csv",
-  "input_sha256": "da4e050fd5b2d7b9bb28ad6369a0e55190239912ad5080d00ca045cafc0c6183",
+  "input": "data/inputs/novarupta-1912-expanded-fitting.csv",
+  "input_sha256": "675ce839ee1119492d0b94e3208dc48484944b588220f40acf46fffa28ccabb5",
   "presentation": {
     "title": "Novarupta (Katmai)",
     "age": "6\u20138 June 1912",
-    "target": "Primary airfall, Episodes I\u2013III",
+    "target": "Primary airfall \u00b7 Episodes I\u2013III and undivided island ash",
     "age_source": "https://doi.org/10.3133/pp1791"
   },
   "projection": "+proj=laea +lat_0=58.2654 +lon_0=-155.1591 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,11 +13,11 @@
     58.2654
   ],
   "reported_counts": {
-    "Lower limit": 9,
-    "Measured": 60,
-    "Range": 3
+    "Lower limit": 10,
+    "Measured": 62,
+    "Range": 6
   },
-  "n_rows": 72,
+  "n_rows": 78,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -148.21719756397144,
@@ -228,7 +228,8 @@
         46,
         47,
         54,
-        55
+        55,
+        74
       ]
     },
     {
@@ -245,7 +246,8 @@
         45,
         50,
         52,
-        56
+        56,
+        75
       ]
     },
     {
@@ -326,6 +328,21 @@
         72,
         73
       ]
+    },
+    {
+      "file": "detail-19.png",
+      "bounds_km": [
+        148.8,
+        34.2,
+        153.6,
+        39.1
+      ],
+      "input_rows": [
+        76,
+        77,
+        78,
+        79
+      ]
     }
   ],
   "regional_index": {
@@ -350,38 +367,40 @@
       9,
       10,
       11,
-      12
+      12,
+      19
     ],
-    "observations": 59
+    "observations": 65
   },
-  "row_sources": "data/audits/novarupta-1912/localities.csv",
-  "row_sources_sha256": "6b7fd2280e6ac9def1503fc8599e05ec00374e19233cfa76c6c35d892ebbdee3",
-  "reported_input": "data/inputs/novarupta-1912-airfall-reported.csv",
-  "reported_input_sha256": "a8be5e597512a4a9ea3b30680a6f03b797547bba35ab6c7d3e96d0acc8809176",
-  "audit": "data/audits/novarupta-1912/provenance.json",
-  "audit_sha256": "6f86e351a00071fd268eee110e2a45d6b1aa8d8a0ece3e2ec569fe40fc8c619d",
+  "row_sources": "data/inputs/novarupta-1912-phases.csv",
+  "row_sources_sha256": "270299d2a10a314c9d0f79f421671cffda4e3c11371c42c923244b4e92ba4776",
+  "reported_input": "data/inputs/novarupta-1912-expanded-reported.csv",
+  "reported_input_sha256": "dfffea0959fbbd693584ea75fdfc83d10f326f4e7df01e25b7e965fb8212bdad",
+  "audit": "data/audits/novarupta-1912/phase-provenance.json",
+  "audit_sha256": "14d78fa1c4b429b2a8e1a16cb4c858c3c59001515d368734208110559d7b23bd",
   "files_sha256": {
-    "overview.png": "05f146feeafe9056e1f125572fabab58c8cd300a4b28e87f663091525f140422",
-    "detail-01.png": "39fbb0dbaf1a8d209751cd32f8455456439e5a5f5d9d9cd2c908aaa38a403013",
-    "detail-02.png": "e9778f1ccb57c49b8c10d64d1d3110af5402c2e549567a5cab8f9fe420be2434",
-    "detail-03.png": "fb3f0864a9e839ae545a5dff441a223e694442fae7ff0394073ab437d615b2c2",
-    "detail-04.png": "cb43d92f3bbef6ed63499f93f14243a489b2906d889055396ebdbb0c7e5b96c5",
-    "detail-05.png": "af132ffdc8e8b23f1cfb84a57b517a2ccc204bfd7b758014453b07a98f1f0c3f",
-    "detail-06.png": "65061fe61fb03eb12ba2821fe36e7b7fd33680c29700231097f26ae8b4fac783",
-    "detail-07.png": "7df3d9e4fe6bb00809287d151dcfa843f141d284b76506e838d03e4798ba2944",
-    "detail-08.png": "f72550aad2fd9bba44df86a2ae79f637dd57e62d5068a4143aa057de44009d28",
-    "detail-09.png": "cd6e100a043de92b4d417b3532144b1a95ae3f4f4ac7d90d1d37bc3c107ad3e3",
-    "detail-10.png": "60dd889cae9dbd5f94d7f6b66781128ea5e85e55f5e818205265832c91c0215e",
-    "detail-11.png": "2bbf21b247c7a2a164c3c7c02c8bd0ecb3a1e18e925e5167738f1a58744b94df",
-    "detail-12.png": "3346b6785ea37ef1c9e5a275b7e1c98b2225b7a3a94deae952289e5b4bc4baf6",
-    "detail-13.png": "bb84703222e72d245d2fddf1712c6a5715ef46c3f4f5f4bfb4deb31d3f1710c7",
-    "detail-14.png": "d3159bc56eabae9795732860eb7c306cfa42ff0de698b57cbde2408fdde5c2c8",
-    "detail-15.png": "389ef21c4042e0c454927436e5531e72f82c54448a900aac4ae367cedbe72e79",
-    "detail-16.png": "60f90bbc3b58bab20df6fabbfe43ea463591e1a1772f257a51ed63be8feecedd",
-    "detail-17.png": "43684aa6ca774a773ed091211671c756484f57c42eb75fd776c3457dfa3632d2",
-    "detail-18.png": "e71f949917b7ab827c928a6b2ab892b1bea10c4d02ad38a63c70016aca3b429e",
-    "near-vent.png": "4492b77dda0861261432587d6ce8daafb6918d9ea12e73f8d6286e768ddbcc48",
-    "sites.csv": "f958640649a20b042d2876a1a99e636c923a9b3f8f41c08455183908f97e29fb",
-    "README.md": "376c78215a4cc81be12b31a74435c9d14a3bb7f28fdbfaf1b82efba1733ba694"
+    "overview.png": "55932622f668ebb8ee3b51944a2f9ce12f773835baa50bc568d8854a1d88028f",
+    "detail-01.png": "bea86c0f0cfe2e6338cfc4b4f1145be04ba13d96757b9007575f2eeac29a19d9",
+    "detail-02.png": "3290181cae1aafede4f39932f0bcba4bb4c4c68ec246a42781eb79e87021a42c",
+    "detail-03.png": "9df0c07f1ff88b2cfe55f2cc8a2311ce8079ef58f0487963224b202c01684f7a",
+    "detail-04.png": "195f05dc66291fa38a23fc3eb9d5de72f643c3080e31ef059f3949de2dab7b90",
+    "detail-05.png": "f7e03679e6fd57bbe9a5ecc4825ca434859eaf285721306a53f3a33e70f7f5be",
+    "detail-06.png": "775109486ae7422a8ed76b3a23992265b217e6415efa4681f8e2d2468daa7d4e",
+    "detail-07.png": "e0cf3a837dbb07df84a02dbc38eb8c47dd9cc8500601eef11733bdbda9e210f7",
+    "detail-08.png": "e27e4685eaf5e68aa4c61bdec32992ba0ab06cf31bf8dcb697d5459361866b73",
+    "detail-09.png": "4f1d1ac2f7fbcfb206dd94f6d5b39bf27adbbe9ea2497882e006088b7ed87d74",
+    "detail-10.png": "7fc4fd39539fb952c6299794d415f235dff7269be27b251e09357bb766931a47",
+    "detail-11.png": "7afef505c730c31302bb2f267b4f18db4aa851492eb8919133da0e8caa106c67",
+    "detail-12.png": "8f8a99a5bac116561a0735bcc9a7f4e75c3b2038372e1a5afb4eb246216a2fe9",
+    "detail-13.png": "2ae5f0581df05455fc61be9baa53e3584bc9e0d643ddaa53c34c7685f5c3616b",
+    "detail-14.png": "e07b0e41fd17325c79396cda635c1a1653c64269426814e1b766cdeab9b75767",
+    "detail-15.png": "507eda7305749c54eacac26201219c9a60a7a77be6b009f3fde86e5e8b4ea2a0",
+    "detail-16.png": "f0ed25e20c05d6f23fa64951abe99a8dc3aa116c556c6ded1994a3843883091a",
+    "detail-17.png": "831911357472b1856c3b54d60050b29874bbd4684dbf2231d0f8098a24454c62",
+    "detail-18.png": "e654c287bb2ac4009bf6d1cb2014d0ee38f476055ac57428b12dcef513d2eee2",
+    "detail-19.png": "8ff579983f2be1a3f8722a0e486cb944757daf6c70e3ac3f391f7bd543f966bb",
+    "near-vent.png": "766c3266e150284f67c4fcb2012d7ac426cc9e16465effbb2ab7ea60d4546eb4",
+    "sites.csv": "352773a0c88344da0154119155ddc278072fe03837ebdfbde5833dd49c71ce3c",
+    "README.md": "7cd40559240b4b8e9def654182d30f8f712541a54246d36e3bcf117900acfa23"
   }
 }

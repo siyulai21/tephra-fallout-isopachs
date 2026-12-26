@@ -1,5 +1,6 @@
 """Join figure rows to the registered source evidence without changing fitting inputs."""
 import csv
+from collections import defaultdict
 from pathlib import Path
 import re
 
@@ -36,7 +37,6 @@ LEDGERS = {
     **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
     "tambora": "tambora-1815/sequence/localities.csv",
     "aniakchak-1931-t1": "aniakchak-1931/localities.csv",
-    "calbuco-2015": "calbuco-2015/primary/localities.csv",
     "fuji-1707": "fuji-1707/speedway/localities.csv",
     "mount-st-helens-1980": "mount-st-helens-1980/reinspection/localities.csv",
     "sakurajima-anei": "Sakurajima-historical/anei/localities.csv",
@@ -94,13 +94,41 @@ def check_position(raw, audit, lat, lon):
         raise ValueError(f"Source row position differs from fitting table: {audit}")
 
 
+def phase_provenance(register):
+    """Use each section once, keeping the source for every constituent fall bed."""
+    groups = defaultdict(list)
+    with register.open(newline="", encoding="utf-8-sig") as stream:
+        for bed in csv.DictReader(stream):
+            groups[bed["SectionID"]].append(bed)
+
+    def get(raw, number):
+        key = raw["EvidenceID"]
+        if key not in groups:
+            raise ValueError(f"No section for input row {number} at {key}")
+        beds = groups[key]
+        for bed in beds:
+            check_position(raw, bed, "Lat", "Lon")
+        refs = list(dict.fromkeys(bed["Reference"] for bed in beds))
+        if not all(refs):
+            raise ValueError(f"Uncited phase at {key}")
+        source = raw.get("Reference") or " · ".join(refs)
+        return key, source, refs[0] if len(refs) == 1 else source
+
+    return register, get
+
+
 def provenance_reader(slug):
     """Return the ledger and a callable providing the ID, full source and optional short label."""
     ledger = AUDITS / LEDGERS[slug] if slug in LEDGERS else None
+    if slug == "calbuco-2015":
+        ledger = AUDITS.parent / "inputs/calbuco-2015-phases.csv"
     if ledger:
         with ledger.open(newline="", encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
-    if slug in SURVEY_LABELS or slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
+    if slug == "calbuco-2015":
+        from benchmarks.phase_sources import calbuco_survey
+        keyed = lookup(calbuco_survey(rows), "EvidenceID")
+    elif slug in SURVEY_LABELS or slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
         keyed = lookup(rows, "id")
     elif slug == "ytt":
         keyed = lookup(rows, "record_id")
@@ -117,12 +145,20 @@ def provenance_reader(slug):
         source = raw.get("Reference") or raw.get("Refs") or raw.get("Source", "")
         if slug in SURVEY_LABELS:
             row = keyed[identity]
+            if slug == "calbuco-2015":
+                check_position(raw, row, "Lat", "Lon")
+                if identity == "TEPU-T5":
+                    label = "Romero et al. (2023), Fig. 9B"
+                elif identity.startswith("RO-DF"):
+                    label = "Romero et al. (2016), " + (
+                        "Table 2" if identity in {"RO-DF02", "RO-DF10"} else "Fig. 3")
+                elif identity.startswith("V-"):
+                    label = {"V-CAL006": "UKRI 114389, Locs F7", "V-CAL093": "UKRI 114389, Locs F94",
+                             "V-CAL112": "UKRI 114389, Locs F113"}.get(identity, "Van Eaton et al. (2016), S3")
+                return identity, row["Reference"], label or source.split(", ")[0]
             check_position(raw, row, "latitude", "longitude")
             source = row["reference"]
             label = SURVEY_LABELS[slug] or source.split(", ")[0]
-            if slug == "calbuco-2015" and identity.startswith("V-"):
-                label = {"V-CAL006": "UKRI 114389, Locs F7", "V-CAL093": "UKRI 114389, Locs F94"}.get(
-                    identity, "Van Eaton et al. (2016), S3")
             if identity.startswith("MSH-USGS-"):
                 label = f"USGS (1981), Fig. {identity.split('-')[2]}"
             if identity.startswith("ASK-D-"):

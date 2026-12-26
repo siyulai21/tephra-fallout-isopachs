@@ -80,7 +80,8 @@ class Survey:
 
 def survey():
     registry = json.loads((ROOT / "data/datasets.json").read_bytes())
-    (item,) = [q for q in registry["datasets"] if q["slug"] == SLUG]
+    from benchmarks.wrapped_angular import wrapped_records
+    item, = wrapped_records([q for q in registry["datasets"] if q["slug"] == SLUG])
     paths = {key: ROOT / "data" / item[key] for key in INPUTS}
     for key, path in paths.items():
         require(report.digest(path) == INPUTS[key], "Changed Pinatubo inputs")

@@ -1,6 +1,10 @@
 # El Chichón, March–April 1982
 
-[Signed unit B audit](README.md) · [Phase register](../../inputs/el-chichon-1982-phases.csv) · [Sections and source figures](sections/README.md) · [Expanded observations](../../inputs/el-chichon-1982-expanded-reported.csv) · [Fitting file](../../inputs/el-chichon-1982-expanded-fitting.csv) · [Map](../../../eruptions/el-chichon-1982/results/expanded-transport-trend.png)
+**Current primary survey** · [118 sites and holdout scores](../../../eruptions/el-chichon-1982/README.md) · [Three-scale map](../../../eruptions/el-chichon-1982/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
+[Signed unit B audit](README.md) · [Phase register](../../inputs/el-chichon-1982-phases.csv) · [Sections and source figures](sections/README.md) · [Expanded observations](../../inputs/el-chichon-1982-expanded-reported.csv) · [Fitting file](../../inputs/el-chichon-1982-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/el-chichon-1982/results/expanded-transport-trend.png)
 
 **The expanded map mixes local minima with two undivided ash reports.** It estimates the distribution of preserved material across the March and April falls. Neither a complete sequence nor an upper bound on missing phases follows from an isolated component. The [catalogue case](../../../eruptions/el-chichon-1982/README.md) and pooled export retain the original 63 Carey measurements of B.
 
@@ -75,7 +79,7 @@ Both gap-thinning and transport-trend full fits give these median volumes. The d
 
 Each populated fold has equal weight. For signed B, geographic and quadrant validation test 63 beds and the outer band tests 16. The published gap-thinning geographic score remains 1.080. All nine signed gap-thinning folds reproduced. The expanded 95% interval covers **one measured bed**, Pozo Petrolero, in all three designs. This cannot establish calibration or a change in skill. The high interval loss at Ostuacán is a substantial failure. Only 1.56 cm is predicted there even with the station included. Its 15–20 cm range is outside the 2 cm and 4 cm lines. The interval has been retained as reported. Check for a field notebook, unit or location correction before interpreting this sector.
 
-![Expanded map of preserved March and April fallout](../../../eruptions/el-chichon-1982/results/expanded-transport-trend.png)
+![Expanded map of preserved March and April fallout](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/el-chichon-1982/results/expanded-transport-trend.png)
 
 The 1 cm outline encloses 107 of 118 positions, reaching 53.3 km at 93°. ECB-033 reports 1 cm of B but falls just outside that outline. The 2 cm and 4 cm contours reach 30.2 and 15.5 km. The innermost contour turns inward west of the vent. Section 54 on the northwest side gives 18 cm of early fallout against a median of 5.47 cm. The 35.5° gap clockwise from 305.3° accounts for 0.00716 km³. The plot is framed on the 1 cm contour. The much more distant marsh core and ECB-074 lie outside this frame. Their predicted thicknesses are 0.053 and 0.375 cm respectively. The thin distal tail remains poorly constrained.
 

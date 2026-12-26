@@ -25,3 +25,11 @@ def wrapped_records(records):
                 record["path"] = data_directory() / edition["file"]
         selected.append(record)
     return selected
+
+
+def wrapped_input(slug):
+    """Resolve a historical experiment against the survey signed with its fit."""
+    from src.empirical_isopach.core.catalog import datasets
+
+    record, = wrapped_records([r for r in datasets() if r["slug"] == slug])
+    return record["path"]

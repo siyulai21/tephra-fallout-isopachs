@@ -1,6 +1,6 @@
 {
-  "input": "data/inputs/calbuco-2015-primary-fitting.csv",
-  "input_sha256": "5f14def236dcfd5282bdbbb4780c0d408a5eaab9dc558d8add47c65cf77e489e",
+  "input": "data/inputs/calbuco-2015-field-review-fitting.csv",
+  "input_sha256": "ecdce6ceadf4207cab3c0084b6410339535256a64c4e8600ed766a180db7cf7f",
   "presentation": {
     "title": "Calbuco 2015 eruption",
     "age": "22\u201323 April 2015",
@@ -13,12 +13,12 @@
     -41.33
   ],
   "reported_counts": {
-    "Lower limit": 7,
-    "Measured": 137,
-    "Range": 54,
+    "Lower limit": 8,
+    "Measured": 143,
+    "Range": 53,
     "Upper limit": 7
   },
-  "n_rows": 205,
+  "n_rows": 211,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -50.25216346053977,
@@ -72,7 +72,7 @@
       "file": "detail-01.png",
       "bounds_km": [
         -5.378332817533575,
-        2.300820403801435,
+        1.0951812281332185,
         9.558852891068794,
         13.15569649076773
       ],
@@ -93,13 +93,16 @@
         152,
         158,
         160,
-        161
+        161,
+        207,
+        208,
+        212
       ]
     },
     {
       "file": "detail-02.png",
       "bounds_km": [
-        0.7856456257432571,
+        -0.15469686201175592,
         13.15569649076773,
         9.558852891068794,
         23.480796675704593
@@ -122,7 +125,8 @@
         162,
         196,
         197,
-        198
+        198,
+        211
       ]
     },
     {
@@ -141,9 +145,9 @@
       "file": "detail-04.png",
       "bounds_km": [
         9.558852891068794,
-        1.026763292341273,
-        15.45067206248878,
-        14.8429369011212
+        0.6633786362107796,
+        15.74291599399394,
+        14.854991181604962
       ],
       "input_rows": [
         105,
@@ -157,7 +161,8 @@
         199,
         200,
         201,
-        206
+        206,
+        209
       ]
     },
     {
@@ -198,7 +203,8 @@
         126,
         137,
         194,
-        202
+        202,
+        210
       ]
     },
     {
@@ -534,22 +540,22 @@
       5,
       6
     ],
-    "observations": 67
+    "observations": 73
   },
-  "row_sources": "data/audits/calbuco-2015/primary/localities.csv",
-  "row_sources_sha256": "7de983a22c16987a088e5fb310711808d9030e8d2ba9c87d54c314e1044d81c7",
-  "reported_input": "data/inputs/calbuco-2015-primary-reported.csv",
-  "reported_input_sha256": "9d269f5735ebacd3a5a8100f2f557368c5812345723601c7317bef29a3ccb54d",
-  "audit": "data/audits/calbuco-2015/primary/provenance.json",
-  "audit_sha256": "3fc95bdc1dfd3515da2e04f61d06ca19d530c3bfa103ab13a760bed014cf880d",
+  "row_sources": "data/inputs/calbuco-2015-phases.csv",
+  "row_sources_sha256": "b0a9bcfc8bf70075f590cff9a9312215d5442845549eac612d97874f99e8ea1f",
+  "reported_input": "data/inputs/calbuco-2015-field-review-reported.csv",
+  "reported_input_sha256": "a432d4fd5628aca45b20cecdf2585818cff130d58ed19ac889f3eb604bc67086",
+  "audit": "data/audits/calbuco-2015/field-provenance.json",
+  "audit_sha256": "4cf43b4eac730211ab38769ac5fda79fe08ea36bd95b2970ef9ea2bf54747588",
   "files_sha256": {
-    "overview.png": "a48bc457db02dc5088c2b3fc339e8a43719cdbab96e48487453b2682a6d580b0",
-    "detail-01.png": "d24a8f13804592c90c000945c4581f136346f9296ac55da6371fbd2bfb297342",
-    "detail-02.png": "6f37e3da59f6d39e0d54ffba90c56a89b78f31c69bf624ccce3ec4866c8b0599",
-    "detail-03.png": "03a4f406742eaa5c14d2334093f42d9dccf89dec0476c34a44e7f2dbca9bbe82",
-    "detail-04.png": "7b07bd9c6ea355817cb03853175c39ab511f78bd585cd64f3925570579381ad0",
+    "overview.png": "4115b99c11e8755bc6b1d3efcc0b5ab297f971674edcbeaace8dd7af11537a7c",
+    "detail-01.png": "937d2d51f54820d71cd151745b9fbb01f64e8d88031c637c442c663d4f11d1a0",
+    "detail-02.png": "22bb086f8241ecd63210889ed3376e03fba2aa2a0e35759718120a1a7196e3c4",
+    "detail-03.png": "9e3e6ad18709ecd0f9508f43effdb0a0b9e064954287ad9afa7dc3167f95d721",
+    "detail-04.png": "3b741fc5f458b463ed365601438ce0d5cb0fa694e62c3b32ca3441265c5f2de9",
     "detail-05.png": "324f46fdff903cda0af260bbe797cc3e3e3868ca77ebaf674accd4fbcdf00ffb",
-    "detail-06.png": "66458d3c0f398653fc8c685f482101ef16417e01ba25ee722ae849f531ba4f94",
+    "detail-06.png": "b61e920a646d9da6571436d0efcc0dd90ca8975a77804949e5cb88df081ae8c8",
     "detail-07.png": "07c20cfb002f9c8cd2b807a7ac1ac831c86a0621b582c9d0adc72175531e2506",
     "detail-08.png": "8cb8bdba1bbd97ceffab0ef9b1bd7b3cf09c47e41370fef5ebfce3f4a0a1f2b2",
     "detail-09.png": "b87531539b4c56b8e09e1a9e3bd0ac26287f1232dbe3e4c32e63b59e9a5322ac",
@@ -557,17 +563,17 @@
     "detail-11.png": "2cd1bdf87847bbfa3b27bcc4bb3c257ce76e067a36692d6ce92ae6ebcf3c57fd",
     "detail-12.png": "1e082142ddb28173fdbe7bfb3bccbd3d11159b2e088bd5a7ffaf9eca4a9d1c3d",
     "detail-13.png": "686d79264c6a7812fbe3069258c28b719793ead2cf719c8c92a1fe58bf99f68b",
-    "detail-14.png": "d35c2d857d167798aa479a411e385c3d39c5646225c4a29cbd09d78c33e255c9",
+    "detail-14.png": "5c1f4091b78c2e7dfaa9073b2bd58afafe2d07ae5cc03e0448589f7f1ee7cdf1",
     "detail-15.png": "438ec4da4e1ebc0863bb8f1784c2dfe0fa91d3c56fed822a442102462dab6092",
     "detail-16.png": "22dfdcced8cd53892b45d8165f90d6a56607b6a95d9252dbc58304ae299d2361",
     "detail-17.png": "02cdc538152b6255019ae116a88f5d24b6f8ca0cee45e75dc250fa92fdd8dbcd",
-    "detail-18.png": "741dc0d922368468f52f8adaf95a443d70c59307cf0e5a5ca1f317f4a9c021dd",
+    "detail-18.png": "e02b7be2cda6b58f95d42c5ab170c52e0fe7fa8ad6f29b9dcd8c2fca50c0b05a",
     "detail-19.png": "0a86bc642ad6c4c7687360b182b95b44a4149131732e2d4357c822064b5a1d26",
     "detail-20.png": "a047a39a5d3cc16beb60e4b18e4864435f7fb5e6b0cd4d0ad436f71d069a07ee",
     "detail-21.png": "fbf17078915cad42d09f1f9da14869d6e88ed41aa31bb134bb348352cc3e1eba",
-    "detail-22.png": "55a40d469a49f86d01f735b1405ff2e9bc37e596d6c9f11a6adf7181917f03b1",
-    "near-vent.png": "383f0e3aeb1418dfaf2f147de57603c372fbb6b67a4697fba78c35f707efe395",
-    "sites.csv": "1eb82e3e16b66df75868f8c974c1f3f81a00025e39a42de013ddb2fc9a0bf19d",
-    "README.md": "37c1d8541496ddc06bacf20b43f58b7a98613a0185c4fa9afe2fc51c1193aeae"
+    "detail-22.png": "ca1db43908c6092f81524dc0d6f4620f987693f4498c8067d77e64b29accd7f3",
+    "near-vent.png": "787d3763f76c3fc494f36cc1f68a329835d55dd566fa2e70090ff125fe5a346e",
+    "sites.csv": "c57e7ba7d27fad1b0b0d3c7f595983b98b70ebddb2f1fd984182c2f947973a6d",
+    "README.md": "bbae7f90c367608c847ce08afa692252837a16fbe86543c27dfad98f3393e313"
   }
 }

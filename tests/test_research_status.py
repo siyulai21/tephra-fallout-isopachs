@@ -88,6 +88,8 @@ def test_catalogue_status_includes_warnings_without_hiding_checked_cases(publish
     archived = sorted(wrapped_records(records), key=lambda r: r["slug"])
     for row, record in zip(result["cases"], archived, strict=True):
         assert row["slug"] == record["slug"]
+        if row["slug"] == "calbuco-2015":
+            assert row["sites"] == 205
         assert ("source audit pending" in row["warnings"]) == ("audit" not in record)
         assert (row["inventory_sha256"] is not None) == ("archive_evidence" in record)
         assert 0 <= row["beyond_farthest"] <= row["outside_hull"] + 1e-9
@@ -256,6 +258,29 @@ def test_station_counts_cannot_hide_a_missing_or_misplaced_row(tmp_path, change)
         index.write_text("input_row,panel\n1,2\n7,1\n7,1\n")
     with pytest.raises(ValueError):
         check_rows(tmp_path, obs, fit, laws, extent)
+
+
+def test_archived_fit_and_atlas_use_their_own_input_rows(tmp_path):
+    obs = dict(n_rows=3, details=[dict(file="detail-01.png", input_rows=[3, 2, 4])])
+    fit = dict(fit=dict(training_rows=[3, 2]), observations=dict(sites=2))
+    laws = dict(training_rows=[3, 2])
+    extent = dict(sites="2")
+    index = tmp_path / "sites.csv"
+    index.write_text("input_row,panel,evidence_id\n3,1,B\n2,1,A\n4,1,C\n")
+
+    def check(current, archived=None):
+        editions = (archived or {2: "B", 3: "D"}, dict(enumerate(current, 2)))
+        check_rows(tmp_path, obs, fit, laws, extent, editions=editions)
+
+    check(["A", "B", "C"])
+    with pytest.raises(ValueError):
+        check(["A", "B", "C"], {2: "B", 4: "D"})
+    for changed in (["A", "C", "B"], ["A", "B", "B"], ["A", "B", "D"], ["A", "B"]):
+        with pytest.raises(ValueError):
+            check(changed)
+    obs["details"][0]["input_rows"].pop()
+    with pytest.raises(ValueError):
+        check(["A", "B", "C"])
 
 
 @pytest.mark.parametrize("failure", [

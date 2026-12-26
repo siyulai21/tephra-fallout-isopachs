@@ -1,41 +1,37 @@
 # Mount Fuji Hōei eruption
 
-**Eruption age** 16 December 1707 · **Mapped fallout** Opening Plinian fall, Unit A. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
+**Eruption age** 1707–1708 · **Mapped fallout** Hōei fallout · 8 whole sections and 132 minima. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 69 observations · **0.2434 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 140 observations · **0.3818 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/provenance.json)
+[Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/README.md)
 
 [Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 54 complete, 86 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.3818 km³** · [Holdouts, volumes and phase assignments](../../data/audits/fuji-1707/speedway/README.md)
-
-The expanded survey combines eight whole sections and 132 minima for Hōei fallout. The map and scores below use the 69 observations of Unit A alone.
-
-The narrow eastern tip is sensitive to grid spacing. The unsampled vent peak is about 211 m, far above any measured Unit A thickness. Treat that peak as unsupported extrapolation. The 50 and 60 cm readings may belong to the later Ho-Ib fall. The phase register flags both. Its Lake Yamanaka cores give no separate A thickness. **The 277.7° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The easterly lobe reflects the Hōei layers retained at each site. A 248° survey gap leaves the opposite flank dependent on the thinning assumption. The 32 cm contour misses 50 minima and four measurements. **The 247.8° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Mount Fuji Hōei eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 65 of 69 accepted records. The largest gap between station bearings spans 277.7° clockwise from 114.7°. It accounts for **0.0761 km³ (31.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 128 of 140 accepted records. The largest gap between station bearings spans 247.8° clockwise from 138.3°. It accounts for **0.067 km³ (17.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 2.11e+04 cm at the vent. The nearest accepted site is 1.87 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 43.4 cm 0.117 km from the vent at 76.5° clockwise from north. The nearest accepted site is 1.76 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 7/7 | 7 | 0 (0) | 0 (0) | 4 (4) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 4 (3) |
+| Displayed | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 69 | 1.131 | 91.2% | 0 | — |
-| Quadrants | 69 | 2.117 | 77.5% | 0 | — |
-| Outer distance band | 18 | 1.256 | 100.0% | 0 | — |
+| Geographic blocks | 8 | 2.026 | 100.0% | 132 | 0.855 |
+| Quadrants | 8 | 1.927 | 92.9% | 132 | 1.034 |
+| Outer distance band | 1 | 2.012 | 100.0% | 34 | 0.650 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.2434 | 0.1554 | 1.698 | 0.3019 |
+| 0.3818 | 0.2863 | 17.54 | 0.2648 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.148 and 0.425 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.205 and 0.75 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

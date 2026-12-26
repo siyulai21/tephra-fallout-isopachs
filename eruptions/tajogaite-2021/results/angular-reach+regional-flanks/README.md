@@ -1,8 +1,8 @@
 # Tajogaite eruption, La Palma
 
-**Angular Reach + gap and flank thinning** · 282 accepted observations · 19 September–13 December 2021 · Ash and lapilli fallout from the full eruption
+**Angular Reach + gap and flank thinning** · 285 accepted observations · 19 September–13 December 2021 · Ash and lapilli at 285 sites · three additional sections
 
-The whole-Earth median map integrates to **0.06871 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.02909 and 0.2063 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **0.06897 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.02918 and 0.2071 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 262 | 1.094 | 98.9% | 20 | 0.241 |
-| Quadrants | 262 | 1.215 | 96.4% | 20 | 0.353 |
-| Outer distance band | 71 | 1.444 | 95.8% | 0 | — |
+| Geographic blocks | 263 | 1.089 | 98.8% | 21 | 0.279 |
+| Quadrants | 263 | 1.221 | 95.9% | 21 | 0.402 |
+| Outer distance band | 72 | 1.431 | 95.8% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,12 +35,12 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 17 km | 210.0° | 8/233 | 0/19 | 23 | 0 |
-| 2 | 10 km | 216.0° | 28/206 | 0/16 | 5 | 0 |
-| 4 | 5.85 km | 217.5° | 31/174 | 0/14 | 2 | 0 |
-| 8 | 3.57 km | 219.0° | 34/137 | 0/11 | 0 | 0 |
-| 16 | 2.11 km | 220.5° | 47/88 | 0/8 | 0 | 0 |
-| 32 | 0.662 km | 220.5° | 39/42 | 2/2 | 0 | 0 |
+| 1 | 17 km | 210.0° | 8/234 | 0/20 | 23 | 0 |
+| 2 | 10 km | 216.0° | 28/207 | 0/17 | 4 | 0 |
+| 4 | 5.86 km | 217.5° | 31/175 | 0/15 | 2 | 0 |
+| 8 | 3.58 km | 219.0° | 34/138 | 0/12 | 1 | 0 |
+| 16 | 2.13 km | 220.5° | 45/89 | 0/9 | 0 | 0 |
+| 32 | 0.703 km | 220.5° | 40/43 | 3/3 | 0 | 1 |
 
 ## Thickness and area
 

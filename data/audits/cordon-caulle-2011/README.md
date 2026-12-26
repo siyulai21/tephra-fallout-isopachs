@@ -1,5 +1,9 @@
 # Cordón Caulle Unit I field audit
 
+**Current primary survey** · [86 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+
+The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+
 ## Local section coverage
 
 **cordon-caulle-2011** · Of the 86 sections, 38 are complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others infer coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
@@ -104,7 +108,7 @@ published expanded survey. No Unit I reading changes.
 
 [Reported survey](../../inputs/cordon-caulle-2011-expanded-reported.csv) ·
 [Fitting input](../../inputs/cordon-caulle-2011-expanded-fitting.csv) ·
-[Three-scale transport-trend map](../../../eruptions/cordon-caulle-2011/results/expanded-transport-trend.png)
+[Three-scale transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/cordon-caulle-2011/results/expanded-transport-trend.png)
 
 The expanded field retains all 76 opening locations, raises the recorded
 amount at 71 with later airfall, and adds the ten stations with later fall

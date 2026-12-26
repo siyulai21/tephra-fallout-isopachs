@@ -7,14 +7,14 @@ from pathlib import Path
 from benchmarks.european_airfall import ROOT, read_csv
 from benchmarks.wrapped_angular.toya_caulle_sensitivity import run_scenarios
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.models.wrapped_angular.packet import effective_mode, protocol
 from src.empirical_isopach.visualization.deposit_field import open_field
 
 
 def signed_principal(slug, folder):
     """Use the original conditioning and quadrature for an already completed reference run."""
-    data, meta = audited_data(resolve_dataset(slug))
+    data, meta = audited_data(wrapped_input(slug))
     view, _ = open_field(folder, meta)
     report = json.loads((folder / "report.json").read_text())
     integral = (folder / "earth-integrals.json").read_bytes()
@@ -35,7 +35,7 @@ def select(slug, field, value):
 
 
 def review(slug):
-    if slug == "mount-st-helens-1980" and resolve_dataset(slug).name.endswith("reinspection-fitting.csv"):
+    if slug == "mount-st-helens-1980" and wrapped_input(slug).name.endswith("reinspection-fitting.csv"):
         from benchmarks.helens_reinspection import sensitivity
 
         return sensitivity()

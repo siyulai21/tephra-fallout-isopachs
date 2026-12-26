@@ -20,7 +20,7 @@ python -m scripts.build_catalogue --verify
 python -m scripts.release_artifacts --build-case atlas-only --output results/atlas-review
 ```
 
-For a revised field survey, follow the [expanded publication procedure](../data/README.md#publishing-an-expanded-survey). The case page links each edition to its own map and scores. The plate command checks the primary fit, volumes and holdouts. The catalogue builder checks the published image against its method and both CSVs without refitting.
+For a [revised field survey](../data/README.md#publishing-an-expanded-survey), promote the verified inputs to the registry, preserve the signed earlier edition in `previous_inputs` and rebuild the primary products above. The catalogue verifies the registered method, data, grid, held-out predictions and volume calculations. Publish one current result directory per case.
 
 For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. The publication tools preserve their checks, receipts and page sections. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
 
