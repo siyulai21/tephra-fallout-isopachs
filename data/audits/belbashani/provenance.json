@@ -1,0 +1,92 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Belbaşhanı eruption of Hasandağ, ca. 400 ka. Plinian pumice, terminal ash and intercalated pumice falls. Exclude currents, lag deposits, reworking and separate Yenipınar and Ulukışla eruptions.",
+      "sha256": "33bfe2fb0c86914689eb76cb9ed001af07848d661dfaba90c72c4c9f1fc4ad1e"
+    }
+  },
+  "fitting_sha256": "4c78a5620aafdb0a76da15c3bc8763dae396d92ccdeda93e6523545f8f52d00e",
+  "rows_fitted": 17,
+  "distinct_fitted_coordinates": 17,
+  "reported_events": {
+    "lower_limit": 6,
+    "interval": 2,
+    "measurement": 9
+  },
+  "vent_lonlat": [
+    34.26,
+    38.125
+  ],
+  "vent_basis": "Approximate northern Ulukışla caldera rim near the Tuz Gölü fault, Özsoy et al. (2024, 2025), Fig. 1c. Proxy only.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 11,
+      "partial": 6
+    },
+    "phase_rows": {
+      "partial": 6,
+      "complete": 15
+    }
+  },
+  "bed_sums": {
+    "incomplete_sections": [],
+    "direct_totals": [
+      "BP01",
+      "BP03",
+      "BP04",
+      "BP07",
+      "BP08",
+      "BP09",
+      "BP10",
+      "BP12",
+      "BP13",
+      "BP14",
+      "BP15",
+      "BP16",
+      "BP17",
+      "BP18"
+    ],
+    "components": 7,
+    "phase_events": {
+      "lower_limit": 6,
+      "interval": 2,
+      "measurement": 13
+    }
+  },
+  "source_sha256": {
+    "10.1007/s00445-024-01752-6": "7882cd0e306048dddea3546771b54c030f9e000b492eab00a6827099a4dc287f",
+    "10.1016/j.jvolgeores.2025.108345": "36e926daf93041b98e2d54a404b2a7b07cc1453cbfe4cdd9e8da49762e605c10"
+  },
+  "files": {
+    "inputs/belbashani-reported.csv": "33bfe2fb0c86914689eb76cb9ed001af07848d661dfaba90c72c4c9f1fc4ad1e",
+    "inputs/belbashani-phases.csv": "929bf8e34608d84bb7e36616bb3a0cd0fc74a2891ca7881220d9c1da39aa4418",
+    "audits/belbashani/stations.csv": "fba359f51d58c809163acc60e4e70b840a4ce924b6c75c3ae948b410d52c87f4",
+    "audits/belbashani/visual/BP06.png": "9445ff29d1960697040d901967fabb759b0fedefd9de1418523bcf18be453f83",
+    "audits/belbashani/visual/BP11.png": "9a647fc33cada6a4900dea424af50d42071e740a43fafac2b4fd0df8954725db",
+    "audits/belbashani/visual/ash-contacts.png": "6e261fba0b2f45858976f284857d59ff61cc95f7e53766f23e36ce00391774d5",
+    "audits/belbashani/visual/stations-2024.jpg": "4222fffaaf9266004b0aefd62f52eccd84d6cf757f5aa18a5c58d937cb9fabf6",
+    "audits/belbashani/visual/stations-2025.jpg": "f71e2b6eafa2324e90f209afb955159ef6f74bb528f7baa78c3c9316526e50f1"
+  },
+  "registration": {
+    "datum": "WGS84",
+    "units": "metres",
+    "matched_sites": 9,
+    "papers": [
+      {
+        "year": 2024,
+        "figure": "1c",
+        "check_count": 18,
+        "median_offset": 244,
+        "max_offset": 758
+      },
+      {
+        "year": 2025,
+        "figure": "1c",
+        "check_count": 27,
+        "median_offset": 160,
+        "max_offset": 862
+      }
+    ]
+  }
+}

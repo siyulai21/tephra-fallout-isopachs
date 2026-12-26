@@ -193,6 +193,10 @@ def provenance_reader(slug):
             }[identity[0]]
         elif slug in ("hudson-ho", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
+        elif slug == "belbashani":
+            label = ("Özsoy et al. (2025) · " + raw["Reference"].split(", ")[2]
+                     if raw["Reference"].startswith("Özsoy et al. (2025)")
+                     else "Özsoy et al. (2024) · Table 1")
         elif slug == "cape-tripiti":
             label = {
                 "SAN15-39": "Wulf et al. (2020) · Table S1-1",
