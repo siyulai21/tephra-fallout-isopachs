@@ -843,7 +843,7 @@ def marine_at(path, vent):
                         ref, scope="undifferentiated_distal", attribution="unknown", kind=kind, upper=upper)
 
 
-def pinatubo_phases(reported):
+def _pinatubo_phases(reported):
     """Keep measured packages, source dates and independently placed map markers distinct."""
     from benchmarks.pinatubo_sections import marks
 
@@ -990,20 +990,40 @@ def pinatubo_phases(reported):
                                 f"{ref}, ash {start}–{end} cm", scope="phase_subset", attribution="unknown")
 
 
+def pinatubo_phases(reported):
+    """Assign field dots corroborated on two registered layers of the same base map."""
+    readings = index(list(_pinatubo_phases(reported)), "EvidenceID")
+    links = index(rows(PIN / "paladio-overlay.csv"), "EvidenceID")
+    for key, link in links.items():
+        anchor = readings[link["SectionID"]]
+        item = readings[key]
+        if (anchor["EvidenceID"] in links or item["SectionID"] != key
+                or anchor["SectionID"] != link["SectionID"]
+                or anchor["PhaseAttribution"] != "certain"
+                or float(link["black_gap_px"]) > 3 or float(link["water_gap_px"]) > 3.5
+                or float(link["black_competitor_px"]) < 4.5
+                or float(link["water_competitor_px"]) <= float(link["water_gap_px"])):
+            raise ValueError(f"Check Paladio-Melosantos registration at {key}")
+        readings[key] = dict(item, **{k: anchor[k] for k in ("SectionID", "Site", "Lon", "Lat")})
+    return list(readings.values())
+
+
 def pinatubo_survey(phases):
-    """One preserved package per field position. No same-season A/B join inferred from a marker."""
+    """Sum disjoint beds at a shared section, retaining one visit per position."""
     selected = []
+    seasons = {}
     for r in phases:
         key = r["SectionID"]
-        if key in {"P6-066", "P6-090", "P3-031"}:
-            continue  # retain only the stronger minimum at each 0.001° A/B map tie
         if key in {"H01-03", "H01-05", "H01-28"} or key.endswith(("-b", "-c")):
             continue  # prefer original measured core or pit a to closely spaced replicates
+        if key in {"K-26", "K-41"}:
+            continue  # June C2 alone equals or exceeds the separate December A+B+C1
         if key.startswith("K-"):
-            if r["Phases"] in {"A", "B"} and key != "K-11":
-                continue
-            if key in {"K-26", "K-41"}:
-                continue  # at these mixed visits use only the larger component (June C2)
+            # Fig. 3 has the same 52 markers in all panels. Compare visit tags
+            # independently of the section ID to catch substitutions between visits.
+            visit = r["Reference"].split(", ")[2]
+            if visit not in {"June", "December"} or seasons.setdefault(key, visit) != visit:
+                raise ValueError(f"Inconsistent Koyaguchi survey date at {key}")
         selected.append(r)
     return list(section_survey(selected))
 
@@ -1553,6 +1573,10 @@ def preserved_survey(slug, phases):
         # LP68 has unresolved exposure on a lava-surrounded property.
         phases = [r for r in phases if r["SectionID"] not in {"DSLP-6", "LP68"}]
         return list(section_survey(phases, use_coverage=True, preserve_single=True))
+    if slug == "toya":
+        # Candidate correlations do not divide the measured marker thickness.
+        # Only the basal U1 beds beneath currents give new sequence minima.
+        return list(section_survey(phases, use_coverage=True, preserve_single=True))
     if slug in {"sakurajima-satsuma", "sakurajima-bunmei", "hunga-2022"}:
         # Preserve the field team's undivided readings, including ranges and
         # ceilings. Two S2 columns bound the surviving fallout between PDCs.
@@ -1719,6 +1743,7 @@ def verify_companions():
                                ("sakurajima-bunmei", None),
                                ("tajogaite-2021", None),
                                ("aso-4", None),
+                               ("toya", None),
                                ("shikotsu-1", None),
                                ("hunga-2022", None),
                                ("novarupta-1912", None),

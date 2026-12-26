@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "5892c072d42e941cc73f53f3bf53c2bb8c1d3d93659fbf13329fb225082a5f97",
+      "definition": "Widespread Tōya fallout and preserved Unit 1 minima below density-current deposits. Includes Gonohe Core 1 and Ōma."
+    }
+  },
+  "accounts": "audits/toya/README.md",
+  "principal_limits": [
+    {
+      "evidence_id": "T021",
+      "interpreted_upper_cm": 10.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T022",
+      "interpreted_upper_cm": 20.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T058",
+      "interpreted_upper_cm": 1.0,
+      "derivation": "At 2657.5 cmbsf the table reports very fine sand, spot, max 1 cm. A conditional ceiling on locally retained ash. Kakuwa Fig. 1b and the station paper place the core on Unnamed Ridge, away from the compiler pin on Umitaka Spur.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "NGA-1",
+      "interpreted_upper_cm": 65.0,
+      "derivation": "Two contacts enclose 65 cm of pale silty to fine sandy ash in peat; one internal sample has Tōya glass. The local peatland and separately recognizable ash support a conditional ceiling if deposition retained the local inventory and compaction or erosion did not hide a larger fall. Admixture and concentration can enlarge the host. The nearby 24.4 m ash is distinct. Test omission, a weaker cap and 65 cm as a complete bed.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    }
+  ],
+  "previous_audit": "audits/toya/provenance.json",
+  "phase_register": "inputs/toya-phases.csv",
+  "phase_sha256": "3787f4504fa5d50623391af661efae09f119cb27f266e190e00f3ee697f244d0",
+  "fitting_sha256": "be61014ed44ef0f1a73a471dabbc973228abbf55af0432f8213de30d572621e5",
+  "rows_fitted": 65,
+  "reported_events": {
+    "measurement": 47,
+    "lower_limit": 6,
+    "upper_limit": 6,
+    "interval": 6
+  }
+}

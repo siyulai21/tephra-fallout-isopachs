@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Preserved fallout across A–D · 296 of 335 sites give minima",
+      "sha256": "d9d557abd7653701f692ce9d614386a7786aa144942e8a5390b6aed12165be70"
+    }
+  },
+  "fitting_sha256": "c5e17733371bafb078e1c1d2bf21efb56365e0e3c55710a3025831b19f5ec4c9",
+  "rows_fitted": 335,
+  "reported_events": {
+    "lower_limit": 296,
+    "measurement": 18,
+    "interval": 15,
+    "upper_limit": 6
+  },
+  "accounts": "audits/Pinatubo-1991/PHASES.md",
+  "phase_register": "replay/pinatubo-pre-overlay-phases.csv",
+  "phase_sha256": "57af276454af98379877f5c7d850653b3c53717fdd26eb1372a893040616ed68",
+  "previous_audit": "audits/Pinatubo-1991/reaudit/provenance.json",
+  "principal_limits": [
+    {
+      "evidence_id": "SO95-17949",
+      "interpreted_upper_cm": 27
+    },
+    {
+      "evidence_id": "SO95-17951",
+      "interpreted_upper_cm": 43
+    },
+    {
+      "evidence_id": "SO95-17952",
+      "interpreted_upper_cm": 38
+    },
+    {
+      "evidence_id": "SO95-17962",
+      "interpreted_upper_cm": 20
+    }
+  ]
+}

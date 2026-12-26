@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "8385eb27ebd2d875dc2977a17d2640bc23a3f548c063429da1dc65a82e1a2d8c",
+      "definition": "Local primary TBJ fallout, including co-ignimbrite ash, with eight offshore positions checked against the cruise registers."
+    }
+  },
+  "accounts": "audits/Ilopango-TBJ/petapilla/README.md",
+  "principal_limits": [
+    {
+      "evidence_id": "SM1-P26",
+      "interpreted_upper_cm": 350.0
+    },
+    {
+      "evidence_id": "SM1-P66",
+      "interpreted_upper_cm": 700.0
+    },
+    {
+      "evidence_id": "I21-SAN",
+      "interpreted_upper_cm": 52.0
+    },
+    {
+      "evidence_id": "R10-108",
+      "interpreted_upper_cm": 150.0
+    },
+    {
+      "evidence_id": "I18-TRAP",
+      "interpreted_upper_cm": 25.0
+    }
+  ],
+  "source_sha256": {
+    "so173-events.tsv": "2bed28cec8ad802e4f4cc590947c9e03dc96e284e6ac5f788f09ae0d4a9731a6",
+    "m66-events.tsv": "d98ecfd3cf9be5be3ff4feeb0bb53fd6d418f4d10485a6cab9e127c65fdbc936"
+  },
+  "previous_audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
+  "phase_register": "inputs/ilopango-tbj-phases.csv",
+  "phase_sha256": "d89ad28e12da7416c82c64600d5af6bb53235bc695a2ea460aa4d628bbca24b2",
+  "fitting_sha256": "9cfa097cd8c64661fcbb2407f981a0320de5ea4a8432d6c07fd1c68919a354b5",
+  "rows_fitted": 168,
+  "reported_events": {
+    "lower_limit": 84,
+    "interval": 14,
+    "upper_limit": 5,
+    "measurement": 65
+  }
+}

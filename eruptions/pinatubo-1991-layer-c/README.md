@@ -1,37 +1,37 @@
 # Mount Pinatubo, 1991
 
-**Eruption age** June–July 1991 CE · **Mapped fallout** Preserved fallout across A–D · 296 of 335 sites give minima. [Dating reference](https://pubs.usgs.gov/pinatubo/paladio/index.html)
+**Eruption age** June–July 1991 CE · **Mapped fallout** Preserved A–D fallout · 268 sites after matching same-section beds. [Dating reference](https://pubs.usgs.gov/pinatubo/paladio/index.html)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 335 observations · **6.128 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 268 observations · **5.591 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Pinatubo-1991/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Pinatubo-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [363 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 321 partial
+[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [292 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 250 partial
 
-The A–D field extends west over the South China Sea. The single lobe cannot resolve pulse directions or loss at incomplete sections. The 8 cm contour misses 102 minima. Check offshore thickness and distal coverage before using the volume. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 1 cm line reaches 434 km west over the South China Sea. The 8 cm contour misses 58 of 117 minima and the 16 cm contour misses 55 of 60. The offshore coverage test cannot validate local loads at the paired onshore sections. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Mount Pinatubo, 1991 at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 313 of 335 accepted records. The largest gap between station bearings spans 31.3° clockwise from 312.0°. It accounts for **0.125 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 247 of 268 accepted records. The largest gap between station bearings spans 31.3° clockwise from 312.0°. It accounts for **0.131 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 16.7 cm at the vent. The nearest accepted site is 4.08 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 20.5 cm 4.33 km from the vent at 211.5° clockwise from north. The nearest accepted site is 1.88 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 4/4 | 4 | 1 (1) | 0 (0) | 0 (0) |
+| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 18 | 1.528 | 100.0% | 296 | 0.922 |
-| Quadrants | 18 | 1.605 | 100.0% | 296 | 0.903 |
-| Outer distance band | 18 | 3.890 | 50.0% | 45 | 1.123 |
+| Geographic blocks | 18 | 1.393 | 100.0% | 229 | 0.944 |
+| Quadrants | 18 | 1.491 | 100.0% | 229 | 0.878 |
+| Outer distance band | 18 | 3.102 | 94.4% | 28 | 0.933 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 6.128 | 5.595 | 437.3 | 5.046 |
+| 5.591 | 5.043 | 170.8 | 4.917 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 3.72 and 10.6 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 3.21 and 9.53 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

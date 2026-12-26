@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "Sunset Crater, c. 1085",
-    "input_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
+    "input_sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
     "inventory_sha256": "0f8819f04b0bf9f49d0a4b2b7719e22358e2e022ce66092e5e55ec5c08c49c1e",
     "presentation": {
       "title": "Sunset Crater (Arizona, USA)",
@@ -14,9 +14,9 @@
       "target": "Fissure and central-vent scoria, interbeds and waning ash",
       "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
     },
-    "reported_source_sha256": "7d130acdb0668e0eccd43883524cae027457b81cc63f8888c9863821ba154337"
+    "reported_source_sha256": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51"
   },
-  "observations": 97,
+  "observations": 99,
   "training_rows": [
     86,
     87,
@@ -51,6 +51,7 @@
     21,
     54,
     51,
+    100,
     65,
     80,
     18,
@@ -108,6 +109,7 @@
     30,
     93,
     2,
+    99,
     3,
     94,
     95,
@@ -119,33 +121,21 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
+    "input_sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [],
     "gap_thinning": null,
     "protected_arcs_deg": [],
-    "training_bearings": 97,
+    "training_bearings": 99,
     "rings_km": [
       11.717679877833959,
       23.435359755667918,
       46.870719511335835,
       93.74143902267167
     ],
-    "station_max_error_log10_cm": 0.00028762004479732095,
-    "regional_flanks": [],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "ec30feb1e263c5fbd4ee2a53456d0401c0892ce8002973c5afde02b3b2856502",
-      "median_grid": "unchanged",
-      "identical_folds": [
-        "distal-0",
-        "geographic-0",
-        "geographic-1",
-        "geographic-2",
-        "quadrants-3"
-      ]
-    }
+    "station_max_error_log10_cm": 0.00028037951534676253
   },
   "validation": {
     "distal": {
@@ -153,34 +143,34 @@
       "minimum": 20,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.6154744454,
-      "minimum_nll": 1.059073743,
+      "measured_nll": 0.6451319370224919,
+      "minimum_nll": 0.9878991400148388,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 1.0,
+      "coverage50": 0.8,
       "coverage95": 1.0,
       "checks": true
     },
     "geographic": {
       "measured": 8,
-      "minimum": 89,
+      "minimum": 91,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.8911404059000001,
-      "minimum_nll": 1.0820214467927451,
+      "measured_nll": 0.6883849212169115,
+      "minimum_nll": 1.064206238970435,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.35714285715,
+      "coverage50": 0.8571428571428572,
       "coverage95": 1.0,
       "checks": true
     },
     "quadrants": {
       "measured": 8,
-      "minimum": 89,
+      "minimum": 91,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.8767141720474205,
-      "minimum_nll": 0.8873410990476357,
+      "measured_nll": 0.8729244548104069,
+      "minimum_nll": 0.894056750867225,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.8571428571428572,

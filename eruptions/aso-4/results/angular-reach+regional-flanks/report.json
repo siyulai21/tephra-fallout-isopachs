@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "Aso-4",
-    "input_sha256": "9c61bbff5dbfa367487e5946ce971b5d27d1a3467c1f87240139d1ef74441663",
+    "input_sha256": "ea1a562ec0a29f13c3a3aaf5fa51f2ba7d031acbc36fda5dddd3fb4e7bcc3d8b",
     "inventory_sha256": "d2337d560c4e763efa3e3b2a9638d3dacb4a50091155ff3d85c58b73ea44b9f8",
     "presentation": {
       "title": "Aso-4 caldera-forming eruption",
       "age": "86.4 \u00b1 1.1 ka",
-      "target": "Fallout with two MD179 sediment bounds \u00b7 118 sites",
+      "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds \u00b7 119 sites",
       "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
     },
-    "reported_source_sha256": "74f2959ae41dbabf75645c4ca57af4d6605dd3f4c32f57c76cfc22474194ed0a"
+    "reported_source_sha256": "0709862209fa8bd477f1d9b3f8848f331419efa6dc77d64524d242200ce6ee17"
   },
-  "observations": 118,
+  "observations": 119,
   "training_rows": [
     102,
     86,
@@ -56,6 +56,7 @@
     62,
     81,
     115,
+    120,
     36,
     92,
     118,
@@ -140,38 +141,38 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "9c61bbff5dbfa367487e5946ce971b5d27d1a3467c1f87240139d1ef74441663",
+    "input_sha256": "ea1a562ec0a29f13c3a3aaf5fa51f2ba7d031acbc36fda5dddd3fb4e7bcc3d8b",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
     "regional_flanks": [
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 61.00163293185358,
+        "axis_deg": 60.9095638338287,
         "gap_deg": 129.64863209244862,
         "centre_deg": 296.16912519019104,
-        "strength": 0.06683363877811148
+        "strength": 0.06894066967416292
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 61.00163293185358,
+        "axis_deg": 60.9095638338287,
         "gap_deg": 109.97055165810283,
         "centre_deg": 176.35953331491524,
-        "strength": 0.020082209725138748
+        "strength": 0.020523659890818072
       },
       {
         "start_km": 384.0,
-        "axis_deg": 56.09817230774197,
+        "axis_deg": 56.084466600102104,
         "gap_deg": 239.61918375055149,
         "centre_deg": 241.1838493611396,
-        "strength": 0.6212955329403794
+        "strength": 0.6216290267617691
       },
       {
         "start_km": 543.0580079512686,
-        "axis_deg": 53.35605152472272,
+        "axis_deg": 53.36625568162422,
         "gap_deg": 259.9055169792606,
         "centre_deg": 251.32701597549416,
-        "strength": 0.9964904379547151
+        "strength": 0.9964562680313274
       },
       {
         "start_km": 768.0,
@@ -188,14 +189,14 @@
         "width": 125.76470532470752
       }
     ],
-    "training_bearings": 118,
+    "training_bearings": 119,
     "rings_km": [
       1515.868424174555,
       3031.73684834911,
       6063.47369669822,
       12126.94739339644
     ],
-    "station_max_error_log10_cm": 0.0003702144499154736
+    "station_max_error_log10_cm": 0.0003695003514817552
   },
   "validation": {
     "distal": {
@@ -203,37 +204,37 @@
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 2.369395293734215,
-      "minimum_nll": 4.08247386047906,
+      "measured_nll": 2.3739497911426093,
+      "minimum_nll": 4.110900214734791,
       "upper_nll": null,
-      "interval_nll": 2.0563411938319143,
-      "coverage50": 0.3076923076923077,
+      "interval_nll": 2.0631141146829357,
+      "coverage50": 0.34615384615384615,
       "coverage95": 0.7307692307692307,
       "checks": true
     },
     "geographic": {
       "measured": 89,
-      "minimum": 3,
+      "minimum": 4,
       "upper": 11,
       "interval": 15,
-      "measured_nll": 1.3652181661530864,
-      "minimum_nll": 1.0823496494019873,
-      "upper_nll": 0.5658480632401286,
-      "interval_nll": 1.7495023198353084,
-      "coverage50": 0.5462454212454212,
-      "coverage95": 1.0,
+      "measured_nll": 1.3934601271053617,
+      "minimum_nll": 1.0354003032847137,
+      "upper_nll": 0.5800286803340436,
+      "interval_nll": 1.7927218058206984,
+      "coverage50": 0.5139568764568765,
+      "coverage95": 0.9394230769230769,
       "checks": true
     },
     "quadrants": {
       "measured": 89,
-      "minimum": 3,
+      "minimum": 4,
       "upper": 11,
       "interval": 15,
-      "measured_nll": 1.852827871051137,
-      "minimum_nll": 1.8431240452014264,
+      "measured_nll": 1.845411832714275,
+      "minimum_nll": 1.923473491328354,
       "upper_nll": 0.4354715973569162,
       "interval_nll": 2.2455781957339203,
-      "coverage50": 0.2576219512195122,
+      "coverage50": 0.2606707317073171,
       "coverage95": 0.9359756097560976,
       "checks": true
     }

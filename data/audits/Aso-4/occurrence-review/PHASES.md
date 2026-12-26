@@ -1,10 +1,12 @@
 # Aso-4 ash in the Jōetsu cores
 
-**Current primary survey** · [118 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [119 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+The [Shirouma and Adachi review](shirouma.md) adds the trench mean of 3 cm and reclassifies Adachi’s 4 cm as a preserved minimum. The point used for fitting at Adachi stays at 4 cm. The [current regional-flanks fit](../../../../eruptions/aso-4/README.md) gives 571.48 km³. Measured outer-band coverage remains 19/26. Geographic coverage falls to 93.9%. Compare the [118-site survey](../../../replay/aso-4-pre-shirouma-reported.csv) below. Its measured set included Adachi and excluded Shirouma.
 
-**[Primary map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** of bulk fallout
+## Previous regional-flanks fit at 118 sites
+
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/4982f60697bc7c4f535ab4667a59cf70b5e7dba2/eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** of bulk fallout
 
 The 95% prediction intervals cover 19 of 26 measured distal beds. The 1 cm contour extends about 3,630 km from the vent and much of the offshore field remains unsampled.
 
@@ -16,7 +18,9 @@ The 95% prediction intervals cover 19 of 26 measured distal beds. The 1 cm conto
 
 The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 7 displayed levels. The pointwise quartile maps integrate to 342.1 and 984.1 km³. Segmented exponential, power law and Weibull extrapolations give 501.2, 1019 and 914 km³ respectively.
 
-[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [118-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
+## Survey history
+
+[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [119-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
 
 The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. The earlier comparison below isolates the two additions before the position changes.
 

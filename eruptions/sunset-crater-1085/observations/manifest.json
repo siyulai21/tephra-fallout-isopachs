@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/sunset-crater-1085-fitting.csv",
-  "input_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
+  "input_sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
   "presentation": {
     "title": "Sunset Crater (Arizona, USA)",
     "age": "c. 1085 CE",
@@ -13,10 +13,10 @@
     35.364167
   ],
   "reported_counts": {
-    "Lower limit": 89,
+    "Lower limit": 91,
     "Measured": 8
   },
-  "n_rows": 97,
+  "n_rows": 99,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -8.506596861698316,
@@ -25,7 +25,7 @@
     26.63671536459758
   ],
   "colour_limits_cm": [
-    6.0,
+    5.0,
     300.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -211,23 +211,37 @@
         82,
         83,
         84,
-        85
+        85,
+        100
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        12.004360046055929,
+        18.067033066982003,
+        12.685079120481376,
+        18.74775214140745
+      ],
+      "input_rows": [
+        99
       ]
     }
   ],
   "reported_input": "data/inputs/sunset-crater-1085-reported.csv",
-  "reported_input_sha256": "7d130acdb0668e0eccd43883524cae027457b81cc63f8888c9863821ba154337",
+  "reported_input_sha256": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51",
   "audit": "data/audits/sunset-crater-1085/provenance.json",
-  "audit_sha256": "b3cae611f57b07904b7235e78625dd6b88dba61fc9269fdc86e6dc37c81b478f",
+  "audit_sha256": "d59c91846e0bc0b1598dbe1b706560b0fc0c672c40cccb8383d09d875ddf67db",
   "files_sha256": {
-    "overview.png": "289aa1ac5904193baef4be5b845b9d25e93fab292543a090d289b55cbf0ed6d5",
-    "detail-01.png": "0049487d0a8d72c55fc218ec830181f09e5876c826552d4e041fdafb0cbd00b3",
-    "detail-02.png": "11fe82c308811a6a54123ddfd3cbbb9c1e5cc9da9cc1e74c46d00c311c12604e",
-    "detail-03.png": "93a3a4111b35e9e87733001105ffaa71b7af65538047787eca6519e1d679ecb6",
-    "detail-04.png": "bad9bc535a787368e5593ff75e888e1f6c74ddeed6fbb7ee5288439b16b1d7ec",
-    "detail-05.png": "863a54feee92d49ccef928b1e59979eeacfc8fe1d23cf53b6498f6d067a27801",
-    "detail-06.png": "ee220e1987c7f7884fa753675d1d6ee9704f33c5ee965bf510c6f7f115a1b5b9",
-    "sites.csv": "fadfc3d047212869cb6812f73d7ac1e741c1f9afcd32e2bb5c3702ff40fd26f9",
-    "README.md": "590b68fd266894e2e97d4971d86d0a8a50e776af2a0b109c92b822b4b0b9d71a"
+    "overview.png": "e9e0e3ed18ad62ee9b1d0903bc13695763e0809797b1827b242b677c75d54a33",
+    "detail-01.png": "bc3942f806bce5b3600c039c7c2936070c95f82503fb648667fef5735ddac8f1",
+    "detail-02.png": "8aab305e50603bfeeb303c83ab8816c95ed6ce68fe059fe85929544186c10934",
+    "detail-03.png": "769637ef802ab74a68d8fb5a0d56b27544e76ba20d69e7a9621df722ea4619aa",
+    "detail-04.png": "fecb10c22627b133a4b17b6e2205c538eb992df6ba54104c95b94829d85af96d",
+    "detail-05.png": "3538e1181fef2a2c3ad535949de147a42c4504f4739f6174b757850214d7166b",
+    "detail-06.png": "81f55c81dd91919fb1b03f6718f1916f7f301357b54967f35fb7419d2420c317",
+    "detail-07.png": "2716784571689e37cbc87f11e75c1712acfb6cb164cc8f73dd156e929e5ed84b",
+    "sites.csv": "82b0c78a6ec590ab2505cdd32e414c36845f52697e0f25e6b0afd280b83bca29",
+    "README.md": "a583db47428a731203c8176ecb5fe76b3f28ca19ae7b5266a8ea29a8e2041ff3"
   }
 }

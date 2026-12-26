@@ -6,7 +6,13 @@ The target is the entire explosive sequence. Ash first fell to the north during 
 
 **146 constraints** comprise 104 measurements, 28 intervals and 14 minima. Post-eruption sections integrate the local ash and lapilli fall, including any late ash retained there. The number of beds records changes in grain size. A local bed cannot generally be assigned to a particular explosion or traced across the cone. A complete section at one site does not imply complete preservation elsewhere. There is no separate measured thickness for the late minor emissions.
 
-The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) carries the 429 beds plus the two direct constraints. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. The other 410 beds lack a unique explosion assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) carries the 429 beds plus the two direct constraints. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, one has a probable date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+
+## The light ash on the west slope
+
+The [7 April log, Fig. 115](https://volcano.si.edu/gallery/bulletin/222120/3308odl2.jpg) identifies the fluffy white to light grey cap at 0–0.05 cm above a salt crust. De Moor attributes it **probably** to the light grey plume on 5 April 2008. The [5–8 April observations](https://volcano.si.edu/showreport.cfm?doi=10.5479/si.GVP.BGVN200808-222120) include darker activity on the sixth. There is no intervening thickness measurement. Use `Apr05` as an ambiguous candidate for OL-W-B01 only. The remaining seven beds and the 51 cm partial sum retain their original interpretation. No extra observation enters the fit.
+
+Stadlin Table 2.1, §2.3.4 and Table A.1 row 3 tie LA07_2a–c to the top, middle and bottom of one complete section (OL-003). Grain-size changes alone cannot date those beds. Fig. 3.2 shows the 2011 survey and cannot independently locate the later no. 141.
 
 ## Building each section
 

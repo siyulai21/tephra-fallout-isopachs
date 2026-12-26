@@ -22,7 +22,36 @@ The revised reported and fitting tables each carry the new position on the exist
 
 The [phase table](../../../inputs/ilopango-tbj-phases.csv) records **246 readings in 183 sections at 170 positions**. Each of the 168 survey keys occurs. The additional 15 sections distinguish field records within existing localities. They include two historical stops with their own printed coordinates, 12 further San Andrés excavations and one Tazumal pit. The [principal survey](../../../inputs/ilopango-tbj-petapilla-reported.csv) keeps one constraint per grouped locality. Use the field logs separately for section work.
 
-SHA-256 of the phase table is `6b1daba15b4010d758d9f314d642137d35fd470c66f19a8e9c477ac0b0bb2ad4`.
+SHA-256 of the phase table is `d89ad28e12da7416c82c64600d5af6bb53235bc695a2ea460aa4d628bbca24b2`.
+
+### Offshore positions checked on 26 December 2026
+
+For the eight rows below use the gravity corer event, preserving the bed and its qualifier. [SO173/3](https://www.pangaea.de/expeditions/events/SO173/3?format=textfile) and [M66/3b](https://www.pangaea.de/expeditions/events/M66/3b?format=textfile) give one nominal position per cast with no endpoint. Launch, seabed contact and recovery cannot be distinguished. The [receipt](phase-provenance.json) gives SHA-256 values for both TSVs. [Dull et al. (2019), Fig. 7](https://doi.org/10.1016/j.quascirev.2019.07.037) supplies the station and sample cross-check. Sample depths below identify the material only. The M66 events also carry the alternate labels M66/3_nGC.
+
+| SM1 row | GC event | Recorded date and time | Latitude °N | Longitude °E | Dull sample cm | Shift m |
+|---|---|---|---:|---:|---:|---:|
+| 106 | SO173/3_13-1 | 2003-09-08 00:50 | 11.43950 | -88.46667 | 2–10 | 277 |
+| 107 | SO173/3_15 | 2003-09-08 16:30 | 10.71933 | -88.90150 | 22–25 | 131 |
+| 108 | SO173/3_17 | 2003-09-09 01:35 | 11.26317 | -88.21000 | 24–31 | 728 |
+| 110 | M66/3b_222 | 2005-11-15 20:30 | 11.62250 | -89.12283 | 15–17 | 367 |
+| 111 | M66/3b_223 | 2005-11-16 02:15 | 11.91300 | -89.77683 | 0–14 | 724 |
+| 112 | M66/3b_226 | 2005-11-16 17:15 | 12.37333 | -91.09850 | 0–13 | 724 |
+| 113 | M66/3b_228 | 2005-11-17 03:15 | 12.56600 | -92.03350 | 0–6 | 708 |
+| 114 | M66/3b_229 | 2005-11-17 08:45 | 12.25100 | -91.51083 | 20–30 | 473 |
+
+Distances use the WGS84 geodesic from [the earlier positions](../../../eruptions/Ilopango_TBJ_petapilla.csv). Brückmann & Bleyer (2012), PANGAEA, also give the five M66 positions at five decimals in the geochemistry metadata for [222](https://doi.org/10.1594/PANGAEA.784418), [223](https://doi.org/10.1594/PANGAEA.784419), [226](https://doi.org/10.1594/PANGAEA.784420), [228](https://doi.org/10.1594/PANGAEA.784421) and [229](https://doi.org/10.1594/PANGAEA.784422).
+
+Round the absolute event minutes to hundredths and split them into whole M and fractional f. The workbook behaves as if it used D + M/60 + f/100. Correct conversion gives D + (M + f)/60. Restoring sign, the first formula reproduces all 16 historical components to four decimal places. Testing all 35 GC events (23 SO173/3 and 12 M66/3b) without matching station names first gives one match per row. For example 11°26.37′ N gives 11.4370° in the workbook and 11.43950° at SO173/3_13-1. The suffix is inferred. SO173/3_13 bears a surface flag at a different location. P105 already matches SO173/3_11-1. P109 has no such match. The GC18 register repeats GC17's timestamp with a longitude a degree west of the workbook position, about 109 km away. Retain P109 pending a deployment log. Neither the register nor the geochemistry metadata supplies a new thickness.
+
+[Ichikawa (2022), p. 137 and Fig. 3](https://doi.org/10.1017/laq.2021.28) separates primary material from fill at San Andrés without a bed thickness for each of B, D, E and G. Keep the existing trench ceilings. [Rapprich et al. (2005), Fig. 4](https://revistas.ucr.ac.cr/index.php/geologica/article/download/4236/4060) shows TBJ over San Diego scoria without a scale.
+
+### Unit G at 16 distal sections
+
+Pedrazzi et al. (2019), §§4 and 4.8 and Fig. 2, describe the final co-ignimbrite fall. In SM1 Hoja1, P6 and P82 identify column P as G in cm. In [rows 35–37, 78–79, 85–90, 92, 94–95 and 97–98](../reaudit/workbook-sections.csv), P reports the bed once and H agrees. These are explicit single-phase observations. The literature block beginning at row 102 does not support the same inference from a TBJ correlation alone.
+
+Keep the existing local coverage judgments. Agreement between H and P alone cannot establish intact contacts. G/Q in rows 35–37 give 20/70, 20/20 and 100/10 cm of older/younger material. Fig. 2 depicts G above a paleosol at ILO113-1 and ILO302-1 even though G78 records 0 cm for pre-TBJ material. At 79 the 80 cm in Q lies above 30 cm of G and F mentions a lahar. Preserve >50 cm at 85 and 65 cm at 89, both partial. The possible historical repeat of 89 remains a separate log below.
+
+[Kitamura (2014), §§3–5](https://doi.org/10.14866/ajg.2014s.0_100249) describes about 20–30 cm near Jiquilisco Bay and primary fallout on the older islands. No separate station tie was established. Glass-rich peat near the north-shore ash horizon gives no primary-bed thickness.
 
 ### Section decisions
 

@@ -6,19 +6,19 @@
 
 **[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 168 observations · **40.02 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/provenance.json)
+[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Ilopango-TBJ/petapilla/README.md)
 
 [Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 108 partial
 
-The rounded inner contours miss two large minima of 550 and 600 cm north and northwest of the vent. The southeastern lobe extends toward the Osa margin, where a 1 cm minimum gives only a lower bound on the total fall.
+The revised gravity cores constrain the offshore field while the 8 cm outline reaches 316 km southeast. The 64 cm contour misses all three qualifying measurements and 25 of 43 qualifying minima. SO173-18 still needs a deployment log.
 
 ![Ilopango Tierra Blanca Joven eruption (TBJ) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 8 cm outer contour encloses 152 of 168 accepted records. The largest gap between station bearings spans 19.3° clockwise from 201.9°. It accounts for **2.03 km³ (5.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 152 of 168 accepted records. The largest gap between station bearings spans 19.2° clockwise from 202.0°. It accounts for **2.01 km³ (5.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 259 cm at the vent. The nearest accepted site is 5.81 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 260 cm at the vent. The nearest accepted site is 5.81 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 65 | 1.836 | 93.8% | 84 | 1.419 |
+| Geographic blocks | 65 | 1.837 | 93.8% | 84 | 1.419 |
 | Quadrants | 65 | 1.470 | 100.0% | 84 | 1.119 |
 | Outer distance band | 31 | 1.600 | 100.0% | 8 | 1.314 |
 
@@ -39,7 +39,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 40.02 | 31.87 | 755.8 | 38.42 |
+| 40.02 | 31.85 | 754.5 | 38.42 |
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 20.6 and 80.2 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
