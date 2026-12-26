@@ -76,13 +76,13 @@ def signed_inputs():
 def run_fit(verify, checkpoints):
     """Use the shared sensitivity engine and a separate destination."""
     from benchmarks.wrapped_angular.toya_caulle_sensitivity import run_scenarios
-    from src.empirical_isopach.core.catalog import resolve_dataset
+    from benchmarks.wrapped_angular import wrapped_input
 
     signed = signed_inputs()
     if h.table(signed) != (AUDIT / "wood-scenario-inputs.csv").read_bytes():
         raise ValueError("Regenerate the Wood audit and review the input signatures")
-    if resolve_dataset(h.SLUG).resolve() != h.FITTING.resolve():
-        raise ValueError("The registry must select the 206-site survey to fit this challenge")
+    if wrapped_input(h.SLUG).resolve() != h.FITTING.resolve():
+        raise ValueError("The wrapped archive must select the 206-site survey to fit this challenge")
     threshold, keys, scenarios = sensitivity()
     run_scenarios(h.SLUG, verify, scenarios, keys, threshold, output=RESULT, checkpoints=checkpoints)
     records = read_csv(RESULT)

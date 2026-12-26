@@ -1,6 +1,6 @@
 # Mount St. Helens field audit, 18 May 1980
 
-**First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. Use the [current case](../../../eruptions/mount-st-helens-1980/README.md) for the 206-site fit. The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
+**First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. Use the [current case](../../../eruptions/mount-st-helens-1980/README.md) for the 213-site fit, including [two lake profiles and five preserved minima](preserved-beds.md). The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
 
 [Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Archive checks](archive-sites.json) · [Checksums](provenance.json)
 

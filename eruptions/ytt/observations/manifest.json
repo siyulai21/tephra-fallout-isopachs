@@ -1,6 +1,6 @@
 {
-  "input": "data/inputs/ytt-second-review-fitting.csv",
-  "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+  "input": "data/inputs/ytt-marine-fitting.csv",
+  "input_sha256": "75cb5bd5b1cfeed0fe37051a77a1d0147350592e21b7141d0fef24be53c96639",
   "presentation": {
     "title": "Youngest Toba Tuff eruption (YTT)",
     "age": "73.88 \u00b1 0.32 ka",
@@ -14,17 +14,17 @@
   ],
   "reported_counts": {
     "Lower limit": 3,
-    "Measured": 71,
-    "Range": 16,
+    "Measured": 69,
+    "Range": 18,
     "Upper limit": 19
   },
   "n_rows": 109,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -7455.302097300596,
-    -2590.8290119697176,
-    2332.026066107922,
-    3207.89932422278
+    -7455.252640593447,
+    -2590.779555262568,
+    2331.4270904324458,
+    3207.8498675156306
   ],
   "colour_limits_cm": [
     0.03,
@@ -111,7 +111,7 @@
         -2580.1525506817147,
         -745.890884320068,
         -1313.1355567541186,
-        566.6575872830005
+        566.6573353245104
       ],
       "input_rows": [
         29,
@@ -136,7 +136,7 @@
         -1313.1355567541186,
         -780.7302937188342,
         493.93059734126837,
-        566.6575872830005
+        566.6573353245104
       ],
       "input_rows": [
         4,
@@ -164,10 +164,10 @@
     {
       "file": "detail-06.png",
       "bounds_km": [
-        1381.9691193143833,
-        438.3686319571026,
-        1538.5663699289196,
-        566.6575872830005
+        1381.9386090429443,
+        438.33618936510544,
+        1538.5254847393585,
+        566.6573353245104
       ],
       "input_rows": [
         8
@@ -204,10 +204,10 @@
     {
       "file": "detail-08.png",
       "bounds_km": [
-        -1618.1133502971284,
-        566.6575872830005,
-        -539.3669141824989,
-        1493.5760959068184
+        -1618.232458371256,
+        566.6573353245104,
+        -539.349165809723,
+        1493.588891428277
       ],
       "input_rows": [
         20,
@@ -270,10 +270,10 @@
     {
       "file": "detail-11.png",
       "bounds_km": [
-        1170.554155603732,
-        621.653855173674,
-        1628.3356431893963,
-        924.6716450220823
+        1170.4980443707198,
+        621.6670656074912,
+        1627.7352346340188,
+        924.6761797511863
       ],
       "input_rows": [
         7,
@@ -285,24 +285,24 @@
   ],
   "row_sources": "data/audits/YTT/second-review/sites.csv",
   "row_sources_sha256": "e3fb460262c1f05f3ec4551b2a87113d6446f22f6a1bf8987c813de003442690",
-  "reported_input": "data/inputs/ytt-second-review-reported.csv",
-  "reported_input_sha256": "3baeb40090a69c5b2b91994237f6164e24808389ffed6e81a27ae69535489f37",
-  "audit": "data/audits/YTT/second-review/provenance.json",
-  "audit_sha256": "f5d96cc18f2ca5b837d1322c4b04a03e59f28a632ab3a3f932ccd5eaf851fd0a",
+  "reported_input": "data/inputs/ytt-marine-reported.csv",
+  "reported_input_sha256": "ff746de5cb1c1c3a53a18c4ae75af6316767ee411870c7a1aba5242fa1e060f2",
+  "audit": "data/audits/YTT/marine-provenance.json",
+  "audit_sha256": "3310a9db90062ab72b85535a159c36d5d6fe760970241acb24ce20b5369a0886",
   "files_sha256": {
-    "overview.png": "51eff73e1a3bf699b7585e0a4c034c5d2aa4cfaed9615ced8852630b9e9f0d76",
-    "detail-01.png": "7737e24183ef220b6eb34b3b2fdc60b4a5016d7a22e2e8390de556062f7e557b",
-    "detail-02.png": "9be50f33f9102a05a73caac81fa198aff7eee613c401da9e16038982d1e68415",
-    "detail-03.png": "58f45947dc717285466d2c690317654f33cfd2aeabc1df394e9b2cb1144e3651",
-    "detail-04.png": "a4d5be50fc510fc47ebb3561530dfca150c7ba847273d4439a93a2fc6232a973",
-    "detail-05.png": "94a95246fd1021524827966c23c5b407d8265998de48118b30e855ce99e686fc",
-    "detail-06.png": "632949876197d0357d9a92a82d3653a2c755c5d4a4e7caccc87ff50b21ff636d",
-    "detail-07.png": "2e7dad4ca53c9bb88a56d1d1f0aa06fd44a43881656feb54142b031e606bfe16",
-    "detail-08.png": "99274f1f17739e62d56dd7dce88efd07e1bef613d2bba965203dff71d1037f5b",
-    "detail-09.png": "ac34581f3c123d9cf29c1736d479bcae3547ac5391e2c67f0c5dde8a233ae093",
-    "detail-10.png": "3e0ba2982276945d303a116c5936a335b9b471c07f04212d4e49196b7f766456",
-    "detail-11.png": "800b08f09e7d6e18f24bb2dd2078d0856c9e78efb8faa02da38a65808fd25e57",
-    "sites.csv": "c292b4a6d59578caf6c7dc9302d45fc91e32d92eae455d38f48475908c8cdca8",
-    "README.md": "1d27142a6361b9487dc6a2c05d17308074bb7e163e7b7d09ecbf4cdc2f17d5d0"
+    "overview.png": "8eb92ee451c7b7f63a88caa49477bbfa1ca1447a624ee917b19f5287e1b5ee04",
+    "detail-01.png": "d47f88cf79373eba1438eabfde097aec07952f7cb0c6db53e7e555de281d2231",
+    "detail-02.png": "4515fd3779ad30081af663667bfe962d1fc01bae1cb5fbcc9e891c007097b3b6",
+    "detail-03.png": "d77cd12d1d1efce53c05089d8aeaa49f824534331b6bb06191e6f77a296c908a",
+    "detail-04.png": "436b3c476e10f23f6458c08dd73a4f5d2e796a6eb615e343793b1d9f7a2442e5",
+    "detail-05.png": "b89d539253c2407693e8e9beb6029d4f08b42ccebb381a164ad81be95d49b96a",
+    "detail-06.png": "255979e00270dfd9c7bfcdca951e57ea79c494f7c7f9374ff890e9720da9cfe8",
+    "detail-07.png": "d6c1d82986af24b8c16a103c4bc9654ebdf5512a6bb9ebbef5fdb903996f4a2c",
+    "detail-08.png": "a29b8a5192ddcaf8ba0b6f4765c592510250d9cca56ec5265fa4671d1c5475af",
+    "detail-09.png": "87b3af681b7ff540d97ddc704bcc10bf961f427608cc46a784ec2130745a3716",
+    "detail-10.png": "a1a00c033db850513b22c59cfc4c62c2a73ba765b5e6cb22e9159da1729e73b5",
+    "detail-11.png": "787f9e0d00ab5e94cdd4ae5c4d5216e619b5fddc8a262c40c385daf11f02e688",
+    "sites.csv": "1eb46419af4ab55cfbad26389b85ff258c1dea76df22b30601f7661babe08f0d",
+    "README.md": "9ee21208efbc410337fc195000c6aaf71c610ee163e3bb48c85163a4f7d19481"
   }
 }

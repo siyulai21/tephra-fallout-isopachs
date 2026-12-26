@@ -110,10 +110,10 @@ def test_every_numbered_mark_reaches_native_pixels():
 
 
 def test_separate_runner_rejects_mismatched_edition(monkeypatch):
-    from src.empirical_isopach.core import catalog
+    from benchmarks import wrapped_angular
 
-    monkeypatch.setattr(catalog, "resolve_dataset", lambda _: w.h.REPORTED)
-    with pytest.raises(ValueError, match="registry"):
+    monkeypatch.setattr(wrapped_angular, "wrapped_input", lambda _: w.h.REPORTED)
+    with pytest.raises(ValueError, match="wrapped archive"):
         w.run_fit(True, None)
 
 

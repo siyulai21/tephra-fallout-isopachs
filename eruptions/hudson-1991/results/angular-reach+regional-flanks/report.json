@@ -4,25 +4,25 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "Cerro Hudson eruption",
-    "input_sha256": "0f66302db96b8edf18a2abf5d540563fca63af7cdeba0a29ba4f34a63c90760e",
-    "inventory_sha256": "efa947bd64d270e2c4498af8aef55f1dbf649b9fb81de430e5c7aaa35398e983",
+    "input_sha256": "ebb462edff53c8ac513851b587c72eecfaf17ee235a839485033dda44e69e185",
+    "inventory_sha256": "bdccd1b2d835e48d539b2705f6477da76ec5916c5eaed711981b0dd60491ab38",
     "presentation": {
       "title": "Cerro Hudson eruption",
       "age": "8\u201315 August 1991",
-      "target": "Both August falls \u00b7 27 minima, four ranges and 96 measured beds",
+      "target": "Both August falls \u00b7 27 minima, four ranges and 97 measured beds",
       "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
     },
-    "reported_source_sha256": "a33faa9e5a9ab2d3725595f77da201ed6889aa6bd6fcc719696673bb1f51e368"
+    "reported_source_sha256": "fcef65cbd659efaf4f20a3e19f7a3e41f16e0183cfb643aca3c0e2797928d398"
   },
-  "observations": 127,
+  "observations": 128,
   "training_rows": [
-    124,
+    125,
     98,
     111,
     99,
-    125,
+    126,
     100,
     110,
     109,
@@ -57,6 +57,7 @@
     70,
     2,
     8,
+    124,
     7,
     71,
     72,
@@ -140,16 +141,16 @@
     58,
     117,
     120,
-    126,
-    122,
     127,
+    122,
+    128,
     123,
-    128
+    129
   ],
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "0f66302db96b8edf18a2abf5d540563fca63af7cdeba0a29ba4f34a63c90760e",
+    "input_sha256": "ebb462edff53c8ac513851b587c72eecfaf17ee235a839485033dda44e69e185",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -170,28 +171,28 @@
       },
       {
         "start_km": 24.0,
-        "axis_deg": 123.15317455023647,
+        "axis_deg": 123.09844246374874,
         "gap_deg": 204.8848147272826,
         "centre_deg": 271.52686285586026,
-        "strength": 0.8259345924911583
+        "strength": 0.8248660394856373
       },
       {
         "start_km": 33.941125496954285,
-        "axis_deg": 126.74499493495922,
+        "axis_deg": 126.70523802627851,
         "gap_deg": 204.8848147272826,
         "centre_deg": 271.52686285586026,
-        "strength": 0.8905113765453389
+        "strength": 0.889861122543418
       },
       {
         "start_km": 48.0,
-        "axis_deg": 126.32179569519401,
+        "axis_deg": 126.28254536897981,
         "gap_deg": 204.8848147272826,
         "centre_deg": 271.52686285586026,
-        "strength": 0.8835107256816853
+        "strength": 0.8828526828849279
       },
       {
         "start_km": 67.88225099390857,
-        "axis_deg": 127.23204567190632,
+        "axis_deg": 127.19242149501217,
         "gap_deg": 304.6723855518158,
         "centre_deg": 321.42064826812685,
         "strength": 1.0
@@ -207,14 +208,14 @@
         "width": 212.86728989218494
       }
     ],
-    "training_bearings": 127,
+    "training_bearings": 128,
     "rings_km": [
       133.9803989806686,
       267.9607979613372,
       535.9215959226744,
       1071.8431918453489
     ],
-    "station_max_error_log10_cm": 0.0005238386653828031
+    "station_max_error_log10_cm": 0.0005242001890170267
   },
   "validation": {
     "distal": {
@@ -222,34 +223,34 @@
       "minimum": 5,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 0.8079167639410215,
-      "minimum_nll": 1.50269304463077,
+      "measured_nll": 0.8082276531403072,
+      "minimum_nll": 1.504715800734253,
       "upper_nll": null,
-      "interval_nll": 3.9625822140627878,
+      "interval_nll": 3.9531491510613144,
       "coverage50": 0.4583333333333333,
       "coverage95": 0.9583333333333334,
       "checks": true
     },
     "geographic": {
-      "measured": 96,
+      "measured": 97,
       "minimum": 27,
       "upper": 0,
       "interval": 4,
-      "measured_nll": 0.7205245140686648,
-      "minimum_nll": 1.8321684224385826,
+      "measured_nll": 0.7190753367835495,
+      "minimum_nll": 1.8289837185645905,
       "upper_nll": null,
-      "interval_nll": 3.4946686118767816,
-      "coverage50": 0.48965168225603795,
-      "coverage95": 0.9360047846889952,
+      "interval_nll": 3.4926238157532525,
+      "coverage50": 0.48421689964734227,
+      "coverage95": 0.9364988558352403,
       "checks": true
     },
     "quadrants": {
-      "measured": 96,
+      "measured": 97,
       "minimum": 27,
       "upper": 0,
       "interval": 4,
-      "measured_nll": 3.2949909641776007,
-      "minimum_nll": 2.1220375112922514,
+      "measured_nll": 3.291483764008147,
+      "minimum_nll": 2.1228127353289863,
       "upper_nll": null,
       "interval_nll": 4.862067608773559,
       "coverage50": 0.0,

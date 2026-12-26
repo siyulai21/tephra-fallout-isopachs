@@ -1,6 +1,7 @@
 """Controls for links between individual beds and published inputs."""
 
 from collections import Counter
+import json
 
 import pytest
 
@@ -449,7 +450,7 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 149 and len({r["SectionID"] for r in p.values()}) == 132
+    assert len(p) == 150 and len({r["SectionID"] for r in p.values()}) == 133
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
@@ -461,15 +462,15 @@ def test_hudson_two_falls_and_partial_columns():
     interim = {f"H91-I0{i}" for i in range(1, 6)}
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     assert set(design(table, phases).unresolved) == interim
-    assert len(strict.unresolved) == 105
+    assert len(strict.unresolved) == 106
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
 
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 127
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 96}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 128
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 97}
     assert not interim & survey.keys()
     assert {r["EvidenceID"] for r in original} - survey.keys() == {"H91-T-LS_G04"}
     for r in original:
@@ -483,6 +484,11 @@ def test_hudson_two_falls_and_partial_columns():
             assert fit[key]["Kind"] == "measurement"
             assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == row["Limit_cm"]
     assert survey["H91-PC"]["Limit_cm"] == survey["H91-PA"]["Limit_cm"] == "0.5"
+    ls = p["H91-C-LS01"]
+    assert (ls["Lon"], ls["Lat"], ls["Thickness"]) == ("-72.092686", "-46.2436", "5.5")
+    assert "IERTS0001" in ls["Reference"] and fit["H91-C-LS01"]["Thickness"] == "5.5"
+    archive = json.loads((inv.DATA / record["archive_evidence"]).read_text())
+    assert "H91-C-LS01" not in {r["id"] for r in archive["sites"]}
     assert fit["H91-SD3"]["Thickness"] == "3"
     assert (fit["H91-SD2"]["Lower_cm"], fit["H91-SD2"]["Upper_cm"]) == ("19", "27")
     assert (fit["H91-SD4"]["Lower_cm"], fit["H91-SD4"]["Upper_cm"]) == ("4", "11")

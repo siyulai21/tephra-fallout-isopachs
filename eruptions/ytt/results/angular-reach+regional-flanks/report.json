@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "YTT",
-    "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "input_sha256": "75cb5bd5b1cfeed0fe37051a77a1d0147350592e21b7141d0fef24be53c96639",
     "inventory_sha256": null,
     "presentation": {
       "title": "Youngest Toba Tuff eruption (YTT)",
@@ -14,7 +14,7 @@
       "target": "Primary YTT airfall",
       "age_source": "https://doi.org/10.1073/pnas.1208178109"
     },
-    "reported_source_sha256": "3baeb40090a69c5b2b91994237f6164e24808389ffed6e81a27ae69535489f37"
+    "reported_source_sha256": "ff746de5cb1c1c3a53a18c4ae75af6316767ee411870c7a1aba5242fa1e060f2"
   },
   "observations": 109,
   "training_rows": [
@@ -131,38 +131,27 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "input_sha256": "75cb5bd5b1cfeed0fe37051a77a1d0147350592e21b7141d0fef24be53c96639",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [
+      {
+        "start_km": 1536.0,
+        "axis_deg": 306.38201560097923,
+        "gap_deg": 90.09558648557588,
+        "centre_deg": 19.242802630600455,
+        "strength": 5.957218198353694e-07
+      }
+    ],
+    "gap_thinning": null,
     "protected_arcs_deg": [],
     "training_bearings": 109,
     "rings_km": [
       3447.3268086901426,
       6894.653617380285
     ],
-    "station_max_error_log10_cm": 0.00034014116861191823,
-    "gap_thinning": null,
-    "regional_flanks": [
-      {
-        "start_km": 1536.0,
-        "axis_deg": 306.3862499506008,
-        "gap_deg": 90.1095874866627,
-        "centre_deg": 19.249803131143867,
-        "strength": 7.85532538921385e-07
-      }
-    ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "d9e3678948b15c66525e9edfe236f2d966407b038ba2bec6b7528cfcd4cba771",
-      "median_grid": "shifted",
-      "identical_folds": [
-        "distal-0",
-        "geographic-0",
-        "geographic-1",
-        "quadrants-3"
-      ]
-    }
+    "station_max_error_log10_cm": 0.0003390796257940476
   },
   "validation": {
     "distal": {
@@ -170,38 +159,38 @@
       "minimum": 0,
       "upper": 12,
       "interval": 9,
-      "measured_nll": 2.297299223,
+      "measured_nll": 2.3004450288095155,
       "minimum_nll": null,
-      "upper_nll": 0.09788020671,
-      "interval_nll": 3.101832371,
-      "coverage50": 0.2857142857,
-      "coverage95": 0.5714285714,
+      "upper_nll": 0.09819216952665666,
+      "interval_nll": 3.0951358414731374,
+      "coverage50": 0.2857142857142857,
+      "coverage95": 0.5714285714285714,
       "checks": true
     },
     "geographic": {
-      "measured": 71,
+      "measured": 69,
       "minimum": 3,
       "upper": 19,
-      "interval": 16,
-      "measured_nll": 1.8331865557287066,
-      "minimum_nll": 0.9372513122035432,
-      "upper_nll": 0.4598632073577721,
-      "interval_nll": 3.2607657017423395,
-      "coverage50": 0.4363621917056064,
-      "coverage95": 0.8757309941631579,
+      "interval": 18,
+      "measured_nll": 1.8448699071941235,
+      "minimum_nll": 0.9345641753444126,
+      "upper_nll": 0.45812579172867296,
+      "interval_nll": 3.292652463605701,
+      "coverage50": 0.4210844139333842,
+      "coverage95": 0.8757309941520468,
       "checks": true
     },
     "quadrants": {
-      "measured": 71,
+      "measured": 69,
       "minimum": 3,
       "upper": 19,
-      "interval": 16,
-      "measured_nll": 1.9389993725769794,
-      "minimum_nll": 1.2737220311764907,
-      "upper_nll": 0.13996535249456304,
-      "interval_nll": 3.947130075890661,
-      "coverage50": 0.31810897435897434,
-      "coverage95": 0.988636363625,
+      "interval": 18,
+      "measured_nll": 1.9404689373952035,
+      "minimum_nll": 1.2737773024568773,
+      "upper_nll": 0.14000277140405812,
+      "interval_nll": 3.996109645279371,
+      "coverage50": 0.3210851648351648,
+      "coverage95": 0.9880952380952381,
       "checks": true
     }
   },

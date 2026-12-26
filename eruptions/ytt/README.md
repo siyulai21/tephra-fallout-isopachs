@@ -6,11 +6,11 @@
 
 **[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 109 observations · **1718 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/ytt-second-review-reported.csv) · [Fitting CSV](../../data/inputs/ytt-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/second-review/provenance.json)
+[Reported CSV](../../data/inputs/ytt-marine-reported.csv) · [Fitting CSV](../../data/inputs/ytt-marine-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/marine.md)
 
-[Phase observations](../../data/inputs/ytt-phases.csv) · [109 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 77 complete, 32 partial
+[Phase observations](../../data/inputs/ytt-phases.csv) · [109 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 36 partial
 
-The broad northwest lobe underestimates beds of 10 and 12 cm at Tejpur and Morgaon. The 95% prediction intervals covered 4 of 7 withheld distal measurements. The 0.1 cm ceiling at Lake Malawi depends on the conversion from shard counts to ash thickness. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 98/109 records.**
+The 1 cm contour encloses 98 of 109 sites. The median at U1444A (5.74 cm) lies in its 5–6 cm range. At U1453A the median (10.31 cm) falls below the 13–14 cm range, with possible disturbance at the base. Only four of seven outer measurements fall in the 95% prediction intervals. The 0.1 cm Lake Malawi ceiling depends on a shard transfer. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 98/109 records.**
 
 ![Youngest Toba Tuff eruption (YTT) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 71 | 1.833 | 87.6% | 3 | 0.937 |
-| Quadrants | 71 | 1.939 | 98.9% | 3 | 1.274 |
-| Outer distance band | 7 | 2.297 | 57.1% | 0 | — |
+| Geographic blocks | 69 | 1.845 | 87.6% | 3 | 0.935 |
+| Quadrants | 69 | 1.940 | 98.8% | 3 | 1.274 |
+| Outer distance band | 7 | 2.300 | 57.1% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,7 +39,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 1718 | 1586 | 2332 | 1648 |
+| 1718 | 1585 | 2330 | 1647 |
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.05e+03 and 2.85e+03 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
@@ -59,7 +59,7 @@ The second review retains 109 observations from 257 reviewed site, sample and co
 |---:|---:|---:|---:|---:|
 | 109 | 71 | 3 | 19 | 16 |
 
-[Reported CSV](../../data/inputs/ytt-second-review-reported.csv) · [Fitting CSV](../../data/inputs/ytt-second-review-fitting.csv) · [Field audit](../../data/audits/YTT/second-review/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/YTT_second_review.csv) · [Fitting CSV](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Field audit](../../data/audits/YTT/second-review/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

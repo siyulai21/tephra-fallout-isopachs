@@ -88,7 +88,7 @@ def test_field_crosswalk_and_spokane(masks):
 def test_archived_scores_and_trace_bounds(masks):
     a, b, shared = masks
     receipt = json.loads((FIXED / "receipt.json").read_bytes())
-    source = read(ROOT / "data/inputs/mount-st-helens-1980-reinspection-fitting.csv",
+    source = read(ROOT / "data/replay/mount-st-helens-1980-reinspection-fitting.csv",
                   receipt["signed_revision"]["input"])
     ids = {j: r["EvidenceID"] for j, r in enumerate(source, 2)}
     # Changes in absolute error and negative log score in the order of the published table.

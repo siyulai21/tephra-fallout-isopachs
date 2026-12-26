@@ -1,0 +1,786 @@
+{
+  "schema": "tephra-archive-evidence-v1",
+  "sites": [
+    {
+      "id": "H91-T-LLP_G01",
+      "name": "Laguna de los Patos LLP_G01",
+      "longitude": -72.09327,
+      "latitude": -46.23299,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 2, LLP_G01",
+      "inspection": "High soil content. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LLP_G02",
+      "name": "Laguna de los Patos LLP_G02",
+      "longitude": -72.09314,
+      "latitude": -46.23277,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 3, LLP_G02",
+      "inspection": "Same field description as LLP_G01. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LLP_G05",
+      "name": "Laguna de los Patos LLP_G05",
+      "longitude": -72.09169,
+      "latitude": -46.23312,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 6, LLP_G05",
+      "inspection": "Indistinct layer mixed with fine sediment. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LM_G01",
+      "name": "Laguna Magdalena LM_G01",
+      "longitude": -72.0896,
+      "latitude": -46.23717,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 14, LM_G01",
+      "inspection": "Layer described as nearly identical to LLP_G01–03, with uncertain soil fraction. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LM_G02",
+      "name": "Laguna Magdalena LM_G02",
+      "longitude": -72.0896,
+      "latitude": -46.23712,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 15, LM_G02",
+      "inspection": "Indistinct, possible soil mixing. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LM_G03",
+      "name": "Laguna Magdalena LM_G03",
+      "longitude": -72.08955,
+      "latitude": -46.23707,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 16, LM_G03",
+      "inspection": "Mixed with other sediment. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LM_G05",
+      "name": "Laguna Magdalena LM_G05",
+      "longitude": -72.08992,
+      "latitude": -46.23738,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 18, LM_G05",
+      "inspection": "Coarse tephra mixed with soil. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-LM_G06",
+      "name": "Laguna Magdalena LM_G06",
+      "longitude": -72.08992,
+      "latitude": -46.23755,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 19, LM_G06",
+      "inspection": "Layer similar to LM_G05. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-T-CCL3_G02",
+      "name": "Laguna de los Pescados CCL3_G02",
+      "longitude": -71.83258,
+      "latitude": -46.51361,
+      "reading": "unclear_thickness",
+      "confidence": "2020 land section",
+      "reference": "Lawson et al. (2024), terrestrial_measurements.csv row 63, CCL3_G02",
+      "inspection": "Field team marked DISCARD for probable disturbance."
+    },
+    {
+      "id": "H91-C-LS05",
+      "name": "Laguna Serena LS05",
+      "longitude": -72.09222,
+      "latitude": -46.24396,
+      "reading": "unresolved_horizon",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 6, LS05",
+      "inspection": "No layer in this drive. Nearby LS05a recovered a bed. No secure recovery of the 1991 horizon or local detection threshold."
+    },
+    {
+      "id": "H91-C-LS06",
+      "name": "Laguna Serena LS06",
+      "longitude": -72.09261,
+      "latitude": -46.24357,
+      "reading": "occurrence_only",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 8, LS06 + Streeter et al. (2024), Table 2 LS06",
+      "inspection": "Tephra sampled without thickness or a local thickness conversion."
+    },
+    {
+      "id": "H91-C-LLP03",
+      "name": "Laguna de los Patos LLP03",
+      "longitude": -72.09281,
+      "latitude": -46.23359,
+      "reading": "unresolved_horizon",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 11, LLP03",
+      "inspection": "No layer in this drive. Nearby LLP03a recovered a bed. No secure recovery of the 1991 horizon or local detection threshold."
+    },
+    {
+      "id": "H91-C-LM01",
+      "name": "Laguna Magdalena LM01",
+      "longitude": -72.08892,
+      "latitude": -46.23614,
+      "reading": "unresolved_horizon",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 16, LM01",
+      "inspection": "No layer in this drive. Nearby LM01a recovered a bed. No secure recovery of the 1991 horizon or local detection threshold."
+    },
+    {
+      "id": "H91-C-LM01a",
+      "name": "Laguna Magdalena LM01a",
+      "longitude": -72.08906,
+      "latitude": -46.23549,
+      "reading": "unclear_thickness",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 17, LM01a + Streeter et al. (2024), Table 2 LMO1a",
+      "inspection": "Possible sediment mixing, 23.6% organic and dry density 0.15 g/cm³. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-C-LM02",
+      "name": "Laguna Magdalena LM02",
+      "longitude": -72.08892,
+      "latitude": -46.23589,
+      "reading": "unclear_thickness",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 18, LM02 + Streeter et al. (2024), Table 2 LMO2",
+      "inspection": "Similar to LM01a, 8% organic and dry density 0.16 g/cm³. No separate fallout thickness established."
+    },
+    {
+      "id": "H91-C-LM06",
+      "name": "Laguna Magdalena LM06",
+      "longitude": -72.08878,
+      "latitude": -46.23581,
+      "reading": "unresolved_horizon",
+      "confidence": "2020 lake core",
+      "reference": "Lawson et al. (2024), lake_core_measurements.csv row 22, LM06",
+      "inspection": "No layer in this drive. Nearby LM06a recovered a bed. No secure recovery of the 1991 horizon or local detection threshold."
+    },
+    {
+      "id": "H91-K2",
+      "name": "Kratzmann 2",
+      "longitude": -71.6655556,
+      "latitude": -46.5302778,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 2 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K6",
+      "name": "Kratzmann 6",
+      "longitude": -72.4391667,
+      "latitude": -45.7919444,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 6 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K7",
+      "name": "Kratzmann 7",
+      "longitude": -72.42,
+      "latitude": -45.8183333,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 7 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K16",
+      "name": "Kratzmann 16",
+      "longitude": -72.1169444,
+      "latitude": -45.78,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 16 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K19",
+      "name": "Kratzmann 19",
+      "longitude": -72.7166667,
+      "latitude": -46.5383333,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 19 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K20",
+      "name": "Kratzmann 20",
+      "longitude": -72.7188889,
+      "latitude": -46.4902778,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 20 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K22",
+      "name": "Kratzmann 22",
+      "longitude": -72.7816667,
+      "latitude": -46.3211111,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 22 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K23",
+      "name": "Kratzmann 23",
+      "longitude": -72.7980556,
+      "latitude": -46.2627778,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 23 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K24",
+      "name": "Kratzmann 24",
+      "longitude": -72.8038889,
+      "latitude": -46.1941667,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 24 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K25",
+      "name": "Kratzmann 25",
+      "longitude": -72.8025,
+      "latitude": -46.1930556,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 25 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K34",
+      "name": "Kratzmann 34",
+      "longitude": -72.4588889,
+      "latitude": -46.1325,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 34 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K36",
+      "name": "Kratzmann 36",
+      "longitude": -72.4263889,
+      "latitude": -46.1336111,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 36 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K37",
+      "name": "Kratzmann 37",
+      "longitude": -72.3619444,
+      "latitude": -46.1594444,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 37 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K38",
+      "name": "Kratzmann 38",
+      "longitude": -72.3255556,
+      "latitude": -46.1558333,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 38 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K39",
+      "name": "Kratzmann 39",
+      "longitude": -72.2580556,
+      "latitude": -46.1569444,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 39 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K40",
+      "name": "Kratzmann 40",
+      "longitude": -72.1772222,
+      "latitude": -46.1897222,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 40 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K41",
+      "name": "Kratzmann 41",
+      "longitude": -72.1661111,
+      "latitude": -46.1288889,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 41 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K42",
+      "name": "Kratzmann 42",
+      "longitude": -72.1933333,
+      "latitude": -46.1255556,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 42 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K54",
+      "name": "Kratzmann 54",
+      "longitude": -72.0238889,
+      "latitude": -46.195,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 54 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-K55",
+      "name": "Kratzmann 55",
+      "longitude": -71.7977778,
+      "latitude": -46.5480556,
+      "reading": "occurrence_only",
+      "confidence": "2005 register",
+      "reference": "Kratzmann (2009), Appendix A 55 + Table 1.S1",
+      "inspection": "Phase II listed. No tied column or total in the published register."
+    },
+    {
+      "id": "H91-KL-2",
+      "name": "Kratzmann L-2",
+      "longitude": -72.615,
+      "latitude": -46.1405556,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-2",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-5",
+      "name": "Kratzmann L-5",
+      "longitude": -72.5763889,
+      "latitude": -46.0877778,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-5",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-7",
+      "name": "Kratzmann L-7",
+      "longitude": -72.6408333,
+      "latitude": -46.0475,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-7",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-8",
+      "name": "Kratzmann L-8",
+      "longitude": -72.7188889,
+      "latitude": -46.0508333,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-8",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-10",
+      "name": "Kratzmann L-10",
+      "longitude": -72.7816667,
+      "latitude": -45.995,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-10",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-11",
+      "name": "Kratzmann L-11",
+      "longitude": -72.7552778,
+      "latitude": -46.0094444,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-11",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-13",
+      "name": "Kratzmann L-13",
+      "longitude": -72.7391667,
+      "latitude": -46.0355556,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-13",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-14",
+      "name": "Kratzmann L-14",
+      "longitude": -72.7486111,
+      "latitude": -46.0316667,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-14",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-16",
+      "name": "Kratzmann L-16",
+      "longitude": -72.8147222,
+      "latitude": -45.9816667,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-16",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-KL-17",
+      "name": "Kratzmann L-17",
+      "longitude": -72.8316667,
+      "latitude": -45.9869444,
+      "reading": "attribution_uncertain",
+      "confidence": "2006 register",
+      "reference": "Kratzmann (2009), Appendix A L-17",
+      "inspection": "1991 listed. No phase or total tabulated for this 2006 station."
+    },
+    {
+      "id": "H91-B02",
+      "name": "Puerto Ibáñez doublet NW",
+      "longitude": -71.95281,
+      "latitude": -46.26934,
+      "reading": "unclear_thickness",
+      "confidence": "1991 mapped survey",
+      "reference": "Banks and Iven (1991) via Streeter et al. (2024), Fig. 1B H91-B02",
+      "inspection": "Two overlapping markers share one 1.5 cm label. Assignment uncertain."
+    },
+    {
+      "id": "H91-B03",
+      "name": "Puerto Ibáñez doublet SE",
+      "longitude": -71.94852,
+      "latitude": -46.27133,
+      "reading": "unclear_thickness",
+      "confidence": "1991 mapped survey",
+      "reference": "Banks and Iven (1991) via Streeter et al. (2024), Fig. 1B H91-B03",
+      "inspection": "Two overlapping markers share one 1.5 cm label. Assignment uncertain."
+    },
+    {
+      "id": "H91-A01",
+      "name": "Puerto Deseado",
+      "longitude": -65.89674,
+      "latitude": -47.75131,
+      "reading": "occurrence_only",
+      "confidence": "Contemporaneous report",
+      "reference": "BGVN 16(9) Santa Cruz Commission. GeoNames 3840104",
+      "inspection": "Reported extent of phase II fall. No town-specific numerical reading."
+    },
+    {
+      "id": "H91-A02",
+      "name": "Puerto San Julián",
+      "longitude": -67.7298,
+      "latitude": -49.30696,
+      "reading": "occurrence_only",
+      "confidence": "Contemporaneous report",
+      "reference": "BGVN 16(9) Santa Cruz Commission. GeoNames 3840082",
+      "inspection": "Reported extent of phase II fall. No station link to the farm in Craig B.2 row 31."
+    },
+    {
+      "id": "H91-A03",
+      "name": "Río Gallegos",
+      "longitude": -69.25229,
+      "latitude": -51.6253,
+      "reading": "attribution_uncertain",
+      "confidence": "Contemporaneous report",
+      "reference": "Naranjo et al. 1993 p. 32 and BGVN 16(8). GeoNames 3838859",
+      "inspection": "Transport by reworking reported. No reliable primary deposit thickness or trace threshold."
+    },
+    {
+      "id": "H91-S01",
+      "name": "Los Antiguos–Perito Moreno S01",
+      "longitude": -71.587866,
+      "latitude": -46.561662,
+      "reading": "unclear_thickness",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (641, 132) px",
+      "inspection": "See pooled H91-G01. No local value, contacts or retention test."
+    },
+    {
+      "id": "H91-S02",
+      "name": "Los Antiguos–Perito Moreno S02",
+      "longitude": -71.529327,
+      "latitude": -46.589806,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (677, 153) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S03",
+      "name": "Los Antiguos–Perito Moreno S03",
+      "longitude": -71.522774,
+      "latitude": -46.59254,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (681, 155) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S04",
+      "name": "Los Antiguos–Perito Moreno S04",
+      "longitude": -71.511097,
+      "latitude": -46.595563,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (688, 157) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S05",
+      "name": "Los Antiguos–Perito Moreno S05",
+      "longitude": -71.467519,
+      "latitude": -46.605107,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (714, 163) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S06",
+      "name": "Los Antiguos–Perito Moreno S06",
+      "longitude": -71.407081,
+      "latitude": -46.610264,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (749.5, 164.5) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading."
+    },
+    {
+      "id": "H91-S07",
+      "name": "Los Antiguos–Perito Moreno S07",
+      "longitude": -71.39847,
+      "latitude": -46.610154,
+      "reading": "unclear_thickness",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (754.5, 164) px",
+      "inspection": "See pooled H91-G01. No local value, contacts or retention test."
+    },
+    {
+      "id": "H91-S08",
+      "name": "Los Antiguos–Perito Moreno S08",
+      "longitude": -71.345438,
+      "latitude": -46.612516,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (785.5, 163.5) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S09",
+      "name": "Los Antiguos–Perito Moreno S09",
+      "longitude": -71.312395,
+      "latitude": -46.616712,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (805, 165.5) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S10",
+      "name": "Los Antiguos–Perito Moreno S10",
+      "longitude": -71.25526,
+      "latitude": -46.613369,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (838, 160) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S11",
+      "name": "Los Antiguos–Perito Moreno S11",
+      "longitude": -71.174114,
+      "latitude": -46.603052,
+      "reading": "unclear_thickness",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (884.5, 147.5) px",
+      "inspection": "See pooled H91-G01. No local value, contacts or retention test."
+    },
+    {
+      "id": "H91-S12",
+      "name": "Los Antiguos–Perito Moreno S12",
+      "longitude": -71.130209,
+      "latitude": -46.602495,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (910, 145) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S13",
+      "name": "Los Antiguos–Perito Moreno S13",
+      "longitude": -71.062719,
+      "latitude": -46.606162,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (949.5, 145) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold."
+    },
+    {
+      "id": "H91-S14",
+      "name": "Los Antiguos–Perito Moreno S14",
+      "longitude": -71.009004,
+      "latitude": -46.594884,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.2 (980, 133) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading."
+    },
+    {
+      "id": "H91-S15",
+      "name": "Ruta 40 south of Perito Moreno S15",
+      "longitude": -70.89317,
+      "latitude": -46.673152,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1052.5, 194) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S16",
+      "name": "Ruta 40 south of Perito Moreno S16",
+      "longitude": -70.819215,
+      "latitude": -46.742595,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1100, 249.5) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S17",
+      "name": "Ruta 40 south of Perito Moreno S17",
+      "longitude": -70.785656,
+      "latitude": -46.81987,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1124.5, 313.5) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S18",
+      "name": "Ruta 40 south of Perito Moreno S18",
+      "longitude": -70.738488,
+      "latitude": -46.875993,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1155.5, 359) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S19",
+      "name": "Ruta 40 south of Perito Moreno S19",
+      "longitude": -70.689758,
+      "latitude": -46.965143,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1189.5, 432.5) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S20",
+      "name": "Ruta 40 south of Perito Moreno S20",
+      "longitude": -70.67837,
+      "latitude": -46.986934,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1197.5, 450.5) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S21",
+      "name": "Ruta 40 south of Perito Moreno S21",
+      "longitude": -70.778418,
+      "latitude": -47.048243,
+      "reading": "dispersed_no_continuous_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1143.5, 507) px",
+      "inspection": "No coherent bed. Mixing and deflation preclude an upper limit on initial loading. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-S22",
+      "name": "Ruta 40 south of Perito Moreno S22",
+      "longitude": -70.824298,
+      "latitude": -47.07232,
+      "reading": "inspected_no_bed",
+      "confidence": "2020 preservation survey",
+      "reference": "Streeter, Cutler & Lawson (2020) p. 12 Fig. 8 §4.3.1 (1118.5, 529.5) px",
+      "inspection": "No ash observed in 2020. No proof of an intact surface or known recovery threshold. Map has five grey symbols vs four positives in text. No coherent layer at any stop."
+    },
+    {
+      "id": "H91-CV3",
+      "name": "Fitz Roy",
+      "longitude": -67.24798,
+      "latitude": -47.02627,
+      "reading": "occurrence_only",
+      "confidence": "Soil chemistry sample",
+      "reference": "Díaz-Zorita and Peinemann (1993) p. 33 CV3. GeoNames 3855544",
+      "inspection": "The 8 cm intact bed on p. 32 is Quizapu at Trenel. The Hudson sample has no logged thickness."
+    },
+    {
+      "id": "H91-FR1",
+      "name": "Cerro Tres Tetas Cueva 1",
+      "longitude": -68.933333,
+      "latitude": -48.149444,
+      "reading": "unclear_thickness",
+      "confidence": "Cave section",
+      "reference": "Frank (2011) §5.1.1 unit 0 PDF p. 62",
+      "inspection": "Shelter and interior enrichment prevent transfer to open ground."
+    },
+    {
+      "id": "H91-FR2",
+      "name": "La María Casa del Minero 1",
+      "longitude": -68.856667,
+      "latitude": -48.411111,
+      "reading": "unclear_thickness",
+      "confidence": "Cave section",
+      "reference": "Frank (2011) §5.2.1.1 unit C PDF p. 71",
+      "inspection": "Sheltered floor. No corresponding outside layer or trapping efficiency."
+    },
+    {
+      "id": "H91-FR3",
+      "name": "La María La Mesada",
+      "longitude": -68.856667,
+      "latitude": -48.411111,
+      "reading": "unclear_thickness",
+      "confidence": "Cave section",
+      "reference": "Frank (2011) §5.2.2.2 unit 1 PDF p. 87",
+      "inspection": "No separation of introduced material or control on sheltering."
+    },
+    {
+      "id": "H91-FR4",
+      "name": "La María Cueva de La Ventana",
+      "longitude": -68.856667,
+      "latitude": -48.411111,
+      "reading": "unclear_thickness",
+      "confidence": "Cave section",
+      "reference": "Frank (2011) §5.2.3.1 unit 1 PDF p. 90",
+      "inspection": "Only a package span. Neither ash fraction nor relation to outside fall known."
+    }
+  ],
+  "scenarios": []
+}

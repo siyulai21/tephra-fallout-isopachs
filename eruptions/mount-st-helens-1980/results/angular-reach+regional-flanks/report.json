@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "Mount St. Helens eruption",
-    "input_sha256": "abb47e6ee40811288e1a4537c7fdde727841125d92344cb4aac39d83bc4e28ca",
+    "input_sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
     "inventory_sha256": "e66ecbfda4e8286beb464e762c7f7c87e700fb60634dfe24b9fd07ea9c1341a2",
     "presentation": {
       "title": "Mount St. Helens eruption",
       "age": "18 May 1980",
-      "target": "Blast-cloud, sustained column and co-ignimbrite fallout",
+      "target": "May 18 fallout \u00b7 1980 survey and seven preserved sections",
       "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
     },
-    "reported_source_sha256": "43671fc7bebc1a43d0326d1154093fea987102a7dcf659e9ff1f76e93d567edd"
+    "reported_source_sha256": "3fd1f3e0410ac640eccf35897250cb754496257d8d91b0c64b62532d18fb880f"
   },
-  "observations": 206,
+  "observations": 213,
   "training_rows": [
     181,
     196,
@@ -89,6 +89,7 @@
     41,
     39,
     42,
+    211,
     43,
     48,
     44,
@@ -173,11 +174,13 @@
     111,
     97,
     96,
+    209,
     121,
     120,
     131,
     124,
     125,
+    210,
     123,
     130,
     122,
@@ -185,11 +188,15 @@
     126,
     128,
     132,
+    213,
     133,
     134,
+    208,
     127,
+    214,
     135,
     136,
+    212,
     137,
     138,
     139,
@@ -228,23 +235,10 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "abb47e6ee40811288e1a4537c7fdde727841125d92344cb4aac39d83bc4e28ca",
+    "input_sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "crosswind",
-    "gap_thinning": {
-      "centre_deg": 224.08782289984018,
-      "width_deg": 181.89978645179448
-    },
-    "protected_arcs_deg": [
-      {
-        "centre": 224.08782289984018,
-        "width": 181.89978645179448
-      }
-    ],
-    "distal_centres": 64,
-    "inner_centres": 3,
-    "station_max_error_log10_cm": 0.0035073415216323456,
     "regional_flanks": [
       {
         "start_km": 6.0,
@@ -276,111 +270,113 @@
       },
       {
         "start_km": 24.0,
-        "axis_deg": 55.58640907589652,
+        "axis_deg": 55.38470104532033,
         "gap_deg": 195.77687334649283,
         "centre_deg": 230.87286966028032,
-        "strength": 0.11381078520154088
+        "strength": 0.11048380240706362
+      },
+      {
+        "start_km": 33.941125496954285,
+        "axis_deg": 52.54421709256612,
+        "gap_deg": 238.7141057813091,
+        "centre_deg": 209.40425344287218,
+        "strength": 0.956998612847163
       },
       {
         "start_km": 48.0,
-        "axis_deg": 63.304410558378144,
-        "gap_deg": 315.999427689808,
-        "centre_deg": 248.04691439712167,
+        "axis_deg": 62.975476181901215,
+        "gap_deg": 310.2208068788099,
+        "centre_deg": 245.15760399162258,
         "strength": 1.0
       },
       {
         "start_km": 67.88225099390857,
-        "axis_deg": 65.50753529380054,
-        "gap_deg": 315.999427689808,
-        "centre_deg": 248.04691439712167,
+        "axis_deg": 65.3587927671175,
+        "gap_deg": 310.2208068788099,
+        "centre_deg": 245.15760399162258,
         "strength": 1.0
       },
       {
         "start_km": 96.0,
-        "axis_deg": 66.7316658206996,
+        "axis_deg": 66.92776512907244,
         "gap_deg": 315.999427689808,
         "centre_deg": 248.04691439712167,
         "strength": 1.0
       },
       {
         "start_km": 135.76450198781714,
-        "axis_deg": 67.93673088435472,
+        "axis_deg": 68.29358275671586,
         "gap_deg": 315.999427689808,
         "centre_deg": 248.04691439712167,
         "strength": 1.0
       },
       {
         "start_km": 192.0,
-        "axis_deg": 70.83612157778259,
+        "axis_deg": 70.92997623952671,
         "gap_deg": 319.00295262012145,
         "centre_deg": 249.54867686227834,
         "strength": 1.0
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 72.54221737837224,
+        "axis_deg": 72.51860967084997,
         "gap_deg": 319.00295262012145,
         "centre_deg": 249.54867686227834,
         "strength": 1.0
       }
     ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "0980a57526cecb1c8e7c6a943dabd8e963b385f4d986651e6f2980ed188e974c",
-      "median_grid": "gradual-transport",
-      "identical_folds": [
-        "quadrants-0"
-      ],
-      "paired_regional_folds": [
-        "distal-0",
-        "geographic-0",
-        "geographic-1",
-        "geographic-2",
-        "geographic-3",
-        "quadrants-1",
-        "quadrants-3"
-      ],
-      "paired_model_revision": "2137fb8f141ca3ab1743f0f3656ceac84ccf5c1c"
-    }
+    "gap_thinning": {
+      "centre_deg": 224.08782289984018,
+      "width_deg": 181.89978645179448
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 224.08782289984018,
+        "width": 181.89978645179448
+      }
+    ],
+    "distal_centres": 66,
+    "inner_centres": 3,
+    "station_max_error_log10_cm": 0.0035274440264830287
   },
   "validation": {
     "distal": {
-      "measured": 52,
-      "minimum": 0,
+      "measured": 51,
+      "minimum": 3,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 2.473399963355827,
-      "minimum_nll": null,
+      "measured_nll": 1.9306310224503893,
+      "minimum_nll": 1.000783460651821,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.3269230769230769,
-      "coverage95": 0.7884615384615384,
+      "coverage50": 0.4117647058823529,
+      "coverage95": 0.9411764705882353,
       "checks": true
     },
     "geographic": {
-      "measured": 180,
-      "minimum": 20,
+      "measured": 182,
+      "minimum": 25,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 1.7653684166055492,
-      "minimum_nll": 1.5011764976060862,
+      "measured_nll": 1.5784534740791492,
+      "minimum_nll": 1.3077629358160419,
       "upper_nll": null,
-      "interval_nll": 4.47254021834958,
-      "coverage50": 0.4790658969157955,
-      "coverage95": 0.900104670515421,
+      "interval_nll": 4.356554091820818,
+      "coverage50": 0.6147163735221136,
+      "coverage95": 0.9287147861626041,
       "checks": true
     },
     "quadrants": {
-      "measured": 180,
-      "minimum": 20,
+      "measured": 182,
+      "minimum": 25,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 3.4729131349605757,
-      "minimum_nll": 1.8469620832162665,
+      "measured_nll": 3.519844955492156,
+      "minimum_nll": 2.2794481863442826,
       "upper_nll": null,
-      "interval_nll": 5.010003506,
-      "coverage50": 0.035502958566666666,
-      "coverage95": 0.6264518956814814,
+      "interval_nll": 5.010003506415601,
+      "coverage50": 0.03508771929824561,
+      "coverage95": 0.5896686159844055,
       "checks": true
     }
   },

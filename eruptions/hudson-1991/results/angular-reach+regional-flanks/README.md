@@ -1,8 +1,8 @@
 # Cerro Hudson eruption
 
-**Angular Reach + gap and flank thinning** · 127 accepted observations · 8–15 August 1991 · Both August falls · 27 minima, four ranges and 96 measured beds
+**Angular Reach + gap and flank thinning** · 128 accepted observations · 8–15 August 1991 · Both August falls · 27 minima, four ranges and 97 measured beds
 
-The whole-Earth median map integrates to **5.311 km³**. The pointwise 25th and 75th percentile surfaces integrate to 2.959 and 12.02 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **5.317 km³**. The pointwise 25th and 75th percentile surfaces integrate to 2.962 and 12.04 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The 204.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **5.311 km³**. The pointwise 25th and 
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 96 | 0.721 | 93.6% | 27 | 1.832 |
-| Quadrants | 96 | 3.295 | 100.0% | 27 | 2.122 |
-| Outer distance band | 24 | 0.808 | 95.8% | 5 | 1.503 |
+| Geographic blocks | 97 | 0.719 | 93.6% | 27 | 1.829 |
+| Quadrants | 97 | 3.291 | 100.0% | 27 | 2.123 |
+| Outer distance band | 24 | 0.808 | 95.8% | 5 | 1.505 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,9 +35,9 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 295 km | 123.0° | 0/95 | 1/21 | 1 | 0 |
-| 4 | 164 km | 123.0° | 0/86 | 1/18 | 8 | 1 |
-| 8 | 85.5 km | 124.5° | 28/41 | 3/12 | 27 | 2 |
+| 2 | 295 km | 123.0° | 0/96 | 1/21 | 1 | 0 |
+| 4 | 164 km | 123.0° | 0/87 | 1/18 | 8 | 1 |
+| 8 | 85.4 km | 124.5° | 28/41 | 3/12 | 28 | 2 |
 | 16 | 59 km | 124.5° | 1/1 | 0/8 | 0 | 1 |
 | 32 | 43.2 km | 124.5° | — | 1/7 | 0 | 0 |
 

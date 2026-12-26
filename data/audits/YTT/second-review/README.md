@@ -1,5 +1,7 @@
 # Youngest Toba Tuff fallout field audit
 
+See the [marine register update](../marine.md) for the current edition and four revisions to local coverage.
+
 ## Local section coverage
 
 **ytt** · Of the previously undecided sections, 75 were judged complete and 29 partial. Use the reported thickness or range of a discrete Toba marker as the likely local deposit. Treat the isolated primary horizons in terrestrial profiles and the ash-bearing sample spans, smear observations and host ceilings as partial. Mixing or discontinuous recovery can leave material outside those spans.

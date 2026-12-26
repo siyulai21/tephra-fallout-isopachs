@@ -27,7 +27,7 @@ from src.empirical_isopach.models.wrapped_angular.regional import ARCHIVES, GEOM
 HELENS = "abb47e6ee40811288e1a4537c7fdde727841125d92344cb4aac39d83bc4e28ca"
 LABELS = ("A1", "A3", "B5", "C1", "C2", "C7")
 ROOT = Path(__file__).resolve().parents[2]
-INPUT = ROOT / "data/inputs/mount-st-helens-1980-reinspection-fitting.csv"
+INPUT = ROOT / "data/replay/mount-st-helens-1980-reinspection-fitting.csv"
 
 
 def read_profile(path):

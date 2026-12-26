@@ -9,7 +9,7 @@ Both logs support a whole visible deposit at the local site. Neither demonstrate
 
 ## Opening ashfall
 
-Goto et al., Table 1 and p. 202, explicitly measure **Unit 1** at Localities 3, 4 and 5 (2, 1 and 1 cm respectively). Figs. 4, 7A and 10A and the preservation discussion on p. 217 distinguish this fine ashfall from the immediately overlying surge and flow. Each measurement represents one intact unit within a partial section. For an all-airfall survey each supplies at most a lower constraint on total local fallout. They cannot measure the thickness of the later widespread ash alone. Do not add deposits from separate outcrops. Loc. 14 also has 1 cm of Unit 1. Leave it out pending confirmation of the Suzukawa quarry position.
+Goto et al., Table 1 and p. 202, explicitly measure **Unit 1** at Localities 3, 4 and 5 (2, 1 and 1 cm respectively). Figs. 4, 7A and 10A and the preservation discussion on p. 217 distinguish this fine ashfall from the immediately overlying surge and flow. Each measurement represents one intact unit within a partial section. For an all-airfall survey each supplies at most a lower constraint on total local fallout. They cannot measure the thickness of the later widespread ash alone. Do not add deposits from separate outcrops. The [Suzukawa district check](sanriku.md#suzukawa-quarry) also supports the 1 cm Unit 1 measurement at Loc. 14.
 
 Figure 3 shows distinct station markers. To recover their positions, render PDF page 5 with Poppler at a long edge of 2500 pixels. Crop 1312 × 1028 from (228, 274) and use pixel coordinates from its upper left. Reference pixels are in the [GSI standard map](https://maps.gsi.go.jp/#14/42.5209/140.8689/) mosaic at zoom 14, starting at tile (14601, 6048), 256 pixels per tile. The eight point pairs below use road and river crossings, junctions, the interchange and the Usu summit.
 
@@ -56,7 +56,7 @@ No correction for 1h or transfer of ignimbrite thickness into the ash survey fol
 
 * [Sagayama et al. (2010), pp. 14, 20, 23, 26, Figs. 1, 2 and 7](https://doi.org/10.5575/geosoc.116.13) document the SSC-1 core at Teine Yamaguchi. Mixed marine sand spans 42.40–42.25 m. The 42.38–42.25 m sample contains glass with refractive index 1.494–1.498. Pumice continues above, including a secondary occurrence at 35.30–35.25 m. With uncertain retention and no clean upper contact, 15 cm of host sediment supplies no defensible fallout ceiling.
 * [Nakagawa et al. (2018), Stops 4 and 6](https://doi.org/10.5575/geosoc.2018.0038) describe disturbed, upward-reworked material at Hayakita-Mizuho (up to 15 cm) and 40 cm of surge at Kowa. Exclude both.
-* [Sanriku terrace study (2018), Fig. 2](https://doi.org/10.5026/jgeography.127.735) gives leads at Localities 08 and 10 (about 10 cm) and 04 (about 5 cm, patch). Defer addition until the station map is registered and the site identities checked.
+* [Sanriku terrace study (2018), Fig. 2](https://doi.org/10.5026/jgeography.127.735) gives leads at Localities 08 and 10 (about 10 cm) and 04 (about 5 cm, patch). The [station map replay and log review](sanriku.md) resolve 08 and 10, retain an interval at 01 and a conditional ceiling at 11, and keep 04 out for potential overlap with T031.
 
 ## Replaying the Date positions
 

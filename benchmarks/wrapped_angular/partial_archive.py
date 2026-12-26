@@ -122,7 +122,7 @@ def references(slug):
 
 def evidence(slug):
     stem, sha, n, mins, _ = CASES[slug]
-    file = ROOT / ("data/inputs" if slug == "mount-st-helens-1980" else "data/replay") / (stem + "-fitting.csv")
+    file = ROOT / "data/replay" / (stem + "-fitting.csv")
     need(digest(file.read_bytes()) == sha, "Input edition changed")
     with file.open(encoding="utf-8-sig", newline="") as fh:
         rows = dict(enumerate(csv.DictReader(fh), 2))
