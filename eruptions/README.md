@@ -2,7 +2,7 @@
 
 ## Angular Reach + gap and flank thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-shikotsu-pacific/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-phase-surveys/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
 **54 eruptions · 6,500 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
