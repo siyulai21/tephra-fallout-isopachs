@@ -1817,7 +1817,27 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 67 and len(survey) == 49 and fits.keys() == survey.keys()
+    assert len(groups) == 75 and len(survey) == 57 and fits.keys() == survey.keys()
+    # Figure 6 gives YA / GA in cm. The first field alone belongs to KO.
+    marks = read(folder / "paramushir.csv")
+    expected = {"B06": "10/6", "B11": "8/5", "B15": "8/4", "B14": "10/1+",
+                "C04": "6/", "B10": "10/3", "E1": "10/", "E2": "9/"}
+    assert len(marks) == len(expected)
+    assert {m["EvidenceID"] for m in marks} == {"H11-" + code for code in expected}
+    for mark in marks:
+        key = mark["EvidenceID"]
+        assert mark["YA_GA_cm"] == expected[key[4:]]
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+        assert not survey[key]["Beds_cm"]
+        x, y = float(mark["Fig3_x"]), float(mark["Fig3_y"])
+        lon = 155 + 20 / 60 + (x - 464.5 - 0.032 * (y - 35)) / (12 * 204)
+        lat = 50 + 20 / 60 - (y - 203.2 + 0.032 * (x - 110)) / (12 * 318.5)
+        for row in (bed, survey[key], fits[key]):
+            assert row["Thickness"] == mark["YA_cm"] == mark["YA_GA_cm"].split("/")[0]
+            assert row["Lon"] == mark["Lon"] == f"{lon:.6f}"
+            assert row["Lat"] == mark["Lat"] == f"{lat:.6f}"
     ko, = groups["KBP08-48"]
     assert endpoints(ko) == endpoints(survey["KBP08-48"]) == (7, 11)
     assert (ko["Lon"], ko["Lat"]) == ("154.8185000", "49.4016667")

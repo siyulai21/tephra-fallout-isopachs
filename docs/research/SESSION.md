@@ -16,9 +16,9 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 [Layer 3](../../data/audits/cotopaxi-layer-3/README.md) adds 18 whole pumice fall readings to bring the catalogue to 6,797 observations from 63 eruptions. The upper lithic-rich bed is included once. All sites lie west of the vent. Seek the CP field sheets for coordinates, contacts and the missing thickness at CP013. The 9 cm there belongs to Layer 5.
 
-## Handover on 26 December 2026 UTC · Expansion, Glacier National Park and Patagonia
+## Handover on 26 December 2026 UTC · Expansion, Glacier, Patagonia and Paramushir
 
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-glacier-bogs-and-patagonia) covers 6,816 observations in 63 eruptions. [Eleven Montana holes](../../data/audits/Mazama/GLACIER-BOGS.md), [eight lake and river localities](../../data/audits/cordon-caulle-2011/RIPARIAN.md) and [Sakaehama](../../data/audits/B-Tm/two-phase/README.md) add 20 records. Remove the [Nakao host soil](../../data/audits/Sakurajima-Satsuma/nakao.md). Keep two K-Ah markers separate from Unit A. Seek paired logs on the Nakao walls, late ash dates at the ports and evidence of focusing at McGee. Preserve Kagawa’s 10–40 cm range on printed p. 54.
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-glacier-bogs-and-patagonia) covers 6,824 observations in 63 eruptions. [Eleven Montana holes](../../data/audits/Mazama/GLACIER-BOGS.md), [eight lake and river localities](../../data/audits/cordon-caulle-2011/RIPARIAN.md), [Sakaehama](../../data/audits/B-Tm/two-phase/README.md) and [eight Paramushir YA logs](../../data/audits/kurile-lake-ko/PARAMUSHIR.md) add 28 records. Seek GPS data for B06 and neighbours. Remove the [Nakao host soil](../../data/audits/Sakurajima-Satsuma/nakao.md). Keep two K-Ah markers separate from Unit A. Seek paired logs on the Nakao walls, late ash dates at the ports and evidence of focusing at McGee. Preserve Kagawa’s 10–40 cm range on printed p. 54.
 
 ## Session cadence
 
