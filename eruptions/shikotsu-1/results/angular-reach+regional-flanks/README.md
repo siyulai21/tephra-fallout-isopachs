@@ -1,8 +1,8 @@
 # Shikotsu caldera-forming eruption
 
-**Angular Reach + gap and flank thinning** · 292 accepted observations · ca. 45–46 ka · Preserved fallout · 292 sites, revised Opoppu minimum
+**Angular Reach + gap and flank thinning** · 293 accepted observations · ca. 45–46 ka · Preserved fallout · 293 sites including the Fumonke River minimum
 
-The whole-Earth median map integrates to **154.7 km³**. The pointwise 25th and 75th percentile surfaces integrate to 96.23 and 256.2 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **154.7 km³**. The pointwise 25th and 75th percentile surfaces integrate to 96.21 and 256.2 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **154.7 km³**. The pointwise 25th and 
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 228 | 1.292 | 96.3% | 48 | 1.528 |
-| Quadrants | 228 | 1.714 | 98.8% | 48 | 1.091 |
-| Outer distance band | 62 | 1.631 | 96.8% | 3 | 3.737 |
+| Geographic blocks | 228 | 1.277 | 96.2% | 49 | 1.501 |
+| Quadrants | 228 | 1.717 | 98.8% | 49 | 1.092 |
+| Outer distance band | 63 | 1.622 | 98.4% | 3 | 3.780 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,11 +35,11 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 8 | 864 km | 109.5° | 1/213 | 2/48 | 7 | 0 |
-| 16 | 546 km | 109.5° | 6/176 | 0/46 | 33 | 2 |
-| 32 | 292 km | 109.5° | 2/143 | 0/42 | 42 | 2 |
-| 64 | 139 km | 111.0° | 4/101 | 1/40 | 10 | 0 |
-| 128 | 78.9 km | 111.0° | 27/83 | 4/29 | 10 | 0 |
+| 8 | 864 km | 109.5° | 1/213 | 2/49 | 7 | 0 |
+| 16 | 546 km | 109.5° | 6/176 | 0/47 | 33 | 2 |
+| 32 | 292 km | 109.5° | 2/143 | 0/43 | 42 | 2 |
+| 64 | 139 km | 111.0° | 4/101 | 1/41 | 10 | 0 |
+| 128 | 78.8 km | 111.0° | 28/83 | 4/30 | 10 | 0 |
 | 256 | 47.8 km | 111.0° | 31/49 | 8/20 | 1 | 2 |
 
 ## Thickness and area

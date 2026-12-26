@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/serena-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [133 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 94 complete, 39 partial
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [133 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 93 complete, 40 partial
 
 The southeast 2 cm contour encloses 123 of 128 positions. The model gives 9.10 cm at Laguna Serena LS01 against the inferred 5.5 cm. Only two port observations constrain the first fall. The 205° gap and a quadrant log loss of 3.29 limit interpretation of the northern lobe and extrapolation between the falls. **The 204.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

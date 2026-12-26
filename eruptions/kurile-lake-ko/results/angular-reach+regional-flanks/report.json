@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Kurile Lake KO",
-    "input_sha256": "bc449670371ff50e3073fe3e657654ad41c5656063c694b65aa3f7724c50d65f",
+    "input_sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
     "inventory_sha256": null,
     "presentation": {
       "title": "Kurile Lake KO (Kamchatka, Russia)",
       "age": "8.40 \u00b1 0.02 cal ka BP",
-      "target": "Phreatoplinian ash, Plinian fall, co-ignimbrite ash and undifferentiated distal KO",
+      "target": "Kurile Lake airfall \u00b7 48 sites including three Sea of Okhotsk cores",
       "age_source": "https://doi.org/10.1594/PANGAEA.995594"
     },
-    "reported_source_sha256": "ddf48db4e275109d5f22146ae28056df800da2cbaa1ec063842a63d4a2ff1efd"
+    "reported_source_sha256": "aa44f2531a2730cb17e12211f59418ea117551691a5d86aefd74dd385497a064"
   },
-  "observations": 45,
+  "observations": 48,
   "training_rows": [
     40,
     46,
@@ -49,6 +49,9 @@
     28,
     29,
     35,
+    48,
+    47,
+    49,
     44,
     14,
     12,
@@ -67,7 +70,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "bc449670371ff50e3073fe3e657654ad41c5656063c694b65aa3f7724c50d65f",
+    "input_sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -96,14 +99,14 @@
     ],
     "gap_thinning": null,
     "protected_arcs_deg": [],
-    "training_bearings": 45,
+    "training_bearings": 48,
     "rings_km": [
       870.9088423755647,
       1741.8176847511295,
       3483.635369502259,
       6967.270739004518
     ],
-    "station_max_error_log10_cm": 0.0006212710538687771
+    "station_max_error_log10_cm": 0.0008231850367068083
   },
   "validation": {
     "distal": {
@@ -111,38 +114,38 @@
       "minimum": 0,
       "upper": 0,
       "interval": 1,
-      "measured_nll": 1.3112660528114883,
+      "measured_nll": 1.2964399218073075,
       "minimum_nll": null,
       "upper_nll": null,
-      "interval_nll": 2.3086293530432163,
-      "coverage50": 0.7272727272727273,
+      "interval_nll": 1.8205536575622392,
+      "coverage50": 0.9090909090909091,
       "coverage95": 1.0,
       "checks": true
     },
     "geographic": {
       "measured": 40,
-      "minimum": 2,
+      "minimum": 5,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.5503188655606275,
-      "minimum_nll": 1.5303215520522522,
+      "measured_nll": 1.5834755291824398,
+      "minimum_nll": 1.3547156173789086,
       "upper_nll": null,
-      "interval_nll": 3.745357996795498,
-      "coverage50": 0.6409090909090909,
-      "coverage95": 0.9522727272727273,
+      "interval_nll": 3.5946557860396324,
+      "coverage50": 0.6551136363636363,
+      "coverage95": 0.9545454545454546,
       "checks": true
     },
     "quadrants": {
       "measured": 40,
-      "minimum": 2,
+      "minimum": 5,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 2.088099674197198,
-      "minimum_nll": 3.038638485279577,
+      "measured_nll": 1.972989449724293,
+      "minimum_nll": 1.9085353460228227,
       "upper_nll": null,
-      "interval_nll": 6.306096176626859,
-      "coverage50": 0.5700757575757576,
-      "coverage95": 0.7878787878787878,
+      "interval_nll": 6.105562259719787,
+      "coverage50": 0.5625,
+      "coverage95": 0.8181818181818181,
       "checks": true
     }
   },

@@ -643,13 +643,13 @@ def test_sunset_crater_sections_and_station_ledger():
     ledger = read(folder / "stations.csv")
     pits = read(folder / "pits.csv")
     logs = read(folder / "columns.csv")
-    assert len(archive) == 27 and len(sites) == 99 and not archive.intersection(sites)
+    assert len(archive) == 27 and len(sites) == 101 and not archive.intersection(sites)
     assert {r["SectionID"] for r in ledger + pits + logs} == sites.keys() | archive
     assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
     phases = root / record["phases_file"]
     names = ["U1", "U2", "U3", "U4", "U5"]
     op = design(read_phases(phases), names + ["B23", "B34", "B45"], undifferentiated_as_total=False)
-    assert len(op.operators) == 186 and len(op.unresolved) == 43
+    assert len(op.operators) == 186 and len(op.unresolved) == 45
     parts = {k: [] for k in sites}
     statuses = {}
     for r in read(phases):
@@ -663,7 +663,12 @@ def test_sunset_crater_sections_and_station_ledger():
     assert {k for k, v in statuses.items() if v == "complete"} == {
         "SC006", "SC012", "SC039", "SC034", "SC001", "SC014", "SC028", "SC029"}
     assert all(statuses[k] == "partial" for k in sites if k.startswith("A"))
-    assert sum(v == "partial" for v in statuses.values()) == 91
+    assert sum(v == "partial" for v in statuses.values()) == 93
+    nrcs = Transformer.from_crs(26912, 4269, always_xy=True)
+    for k, east, north, depth in [("NRCS-29", 451778, 3915583, "46"), ("NRCS-30", 451533, 3913204, "30")]:
+        lon, lat = nrcs.transform(east, north)
+        assert (sites[k]["Lon"], sites[k]["Lat"]) == (f"{lon:.6f}", f"{lat:.6f}")
+        assert (sites[k]["Kind"], sites[k]["Limit_cm"], statuses[k]) == ("lower_limit", depth, "partial")
     assert sites["D-060904"]["Beds_cm"] == "10-15" and sites["D-060904"]["Limit_cm"] == "10"
     assert sites["D-1609"]["Limit_cm"] == "5" and not sites["D-1609"]["Beds_cm"]
     assert parts["H14"] == ["lower", "upper"] and sites["H14"]["Beds_cm"] == "13+13"

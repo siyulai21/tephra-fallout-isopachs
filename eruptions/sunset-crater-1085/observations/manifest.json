@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/sunset-crater-1085-fitting.csv",
-  "input_sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
+  "input_sha256": "26235a2c62407ee332b94e9414eb6dd9579af2a0f30f3fed297f1578add6ffea",
   "presentation": {
     "title": "Sunset Crater (Arizona, USA)",
     "age": "c. 1085 CE",
-    "target": "Fissure and central-vent scoria, interbeds and waning ash",
+    "target": "Preserved fallout at 101 sites including two surveyed soil profiles",
     "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
   },
   "projection": "+proj=laea +lat_0=35.364167 +lon_0=-111.502778 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,10 +13,10 @@
     35.364167
   ],
   "reported_counts": {
-    "Lower limit": 91,
+    "Lower limit": 93,
     "Measured": 8
   },
-  "n_rows": 99,
+  "n_rows": 101,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -8.506596861698316,
@@ -90,7 +90,7 @@
         -6.314176363304529,
         -7.629475762192677,
         4.943347474663944,
-        -0.404435344210309
+        -0.676129553174081
       ],
       "input_rows": [
         22,
@@ -138,7 +138,7 @@
       "file": "detail-04.png",
       "bounds_km": [
         -6.654524893132727,
-        -0.404435344210309,
+        -0.676129553174081,
         11.989337592278668,
         3.3590145236923017
       ],
@@ -154,7 +154,9 @@
         71,
         75,
         89,
-        91
+        91,
+        101,
+        102
       ]
     },
     {
@@ -229,19 +231,19 @@
     }
   ],
   "reported_input": "data/inputs/sunset-crater-1085-reported.csv",
-  "reported_input_sha256": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51",
-  "audit": "data/audits/sunset-crater-1085/provenance.json",
-  "audit_sha256": "9301efd15f273cee851ed2fd1ab7da6aa26f6d8f301038c9575487585e26b051",
+  "reported_input_sha256": "000e065acde0a4eeda4e8dd24840111c259d5b6a2a0e77eae502da23344d3117",
+  "audit": "data/audits/sunset-crater-1085/soil-provenance.json",
+  "audit_sha256": "889bf9e215739e6f601b23ec8956421f395a00bfc07ae25370f6771fd6e752a4",
   "files_sha256": {
-    "overview.png": "e9e0e3ed18ad62ee9b1d0903bc13695763e0809797b1827b242b677c75d54a33",
-    "detail-01.png": "bc3942f806bce5b3600c039c7c2936070c95f82503fb648667fef5735ddac8f1",
-    "detail-02.png": "8aab305e50603bfeeb303c83ab8816c95ed6ce68fe059fe85929544186c10934",
-    "detail-03.png": "769637ef802ab74a68d8fb5a0d56b27544e76ba20d69e7a9621df722ea4619aa",
-    "detail-04.png": "fecb10c22627b133a4b17b6e2205c538eb992df6ba54104c95b94829d85af96d",
-    "detail-05.png": "3538e1181fef2a2c3ad535949de147a42c4504f4739f6174b757850214d7166b",
-    "detail-06.png": "81f55c81dd91919fb1b03f6718f1916f7f301357b54967f35fb7419d2420c317",
-    "detail-07.png": "2716784571689e37cbc87f11e75c1712acfb6cb164cc8f73dd156e929e5ed84b",
-    "sites.csv": "82b0c78a6ec590ab2505cdd32e414c36845f52697e0f25e6b0afd280b83bca29",
-    "README.md": "a583db47428a731203c8176ecb5fe76b3f28ca19ae7b5266a8ea29a8e2041ff3"
+    "overview.png": "e902e909f9ca64322ad65b72c796d3b9138fabacc6487483911dbf62561be920",
+    "detail-01.png": "1332e53c50cb610f8508f50f153faaac5054ab775bb33d137fbbf7afae69f742",
+    "detail-02.png": "6b87dea49fbd37144c8a74ecbecb64e5412ef2595259cfd774dd6276760f3904",
+    "detail-03.png": "d7687d1c7988de85accece46e28ea29218a8730a708b18634fbeee5028c16f5a",
+    "detail-04.png": "078a69693d53ce15d8603c13589f2e6beed9ce849dfb4bcfa48bdecb0c1d26ee",
+    "detail-05.png": "31e4536814e40b561ebd9c9e128a8fa7762fe648e5f91f3bf04adc585f441ea5",
+    "detail-06.png": "48223ecdabfc0ae690d88397e4ba3cee7d29ac2d266f6cba9f0aa18fd33ef39e",
+    "detail-07.png": "aa27da0bd7f7268f2b4cbb8b8f0e2fe4c87ff33faec23631ab0589639f342913",
+    "sites.csv": "7be40fe867fd5d766e728880db0bb99bb8eb591e4eb6c4f379ba81a213c33dd7",
+    "README.md": "2d0dd816220432ee92596984f56ed75797b8395dab177478ef230a062cdae2d2"
   }
 }

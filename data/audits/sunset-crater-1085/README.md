@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Observation atlas and site index](../../../eruptions/sunset-crater-1085/observations/README.md) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](provenance.json)
+[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Observation atlas and site index](../../../eruptions/sunset-crater-1085/observations/README.md) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](soil-provenance.json) · [Prior survey](provenance.json)
 
 ## What the sections measure
 
@@ -21,13 +21,14 @@ The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and
 | [Amos, A](pits.csv) | 10 | 10 | 10 | Undivided minima preserved in Table 7.1 |
 | [Pasdeloup, SC](columns.csv) | 9 | 8 | 52 | Measured columns from base through the last primary contact drawn |
 | [Hooten & Ort, Appendix D](pits.csv) | 2 | 2 | 2 | One primary basal unit and one bedded interval, both preserved minima |
-| **Total** | **126** | **99** | **229** | **91 minima and eight measured sections** |
+| [NRCS & NPS, Sunsetcrater pedons](pits.csv) | 2 | 2 | 2 | Unweathered cinders above an older soil, preserved minima |
+| **Total** | **128** | **101** | **231** | **93 minima and eight measured sections** |
 
 [Section preservation](#preservation-by-physical-section) · [Station maps](#station-maps) · [Sensitivity and holdouts](#sensitivity-and-holdouts)
 
-The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 189 component entries give 59 sections and the remaining 40 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
+The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 189 component entries give 59 sections and the remaining 42 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
 
-Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 229 readings, 186 have named units and 43 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 43 unresolved.
+Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 231 readings, 186 have named units and 45 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 45 unresolved.
 
 ### Measured units at T stations
 
@@ -60,9 +61,24 @@ The analytical appendix gives individual bed descriptions behind the regional es
 * **D-1609**, site WS1609, Structure 2 near Citadel Ruin, 35°34.20′ N, 111°28.10′ W. Of 50 cm, only the basal **5 cm** fines upward from coarse ash and lapilli and is explicitly identified as primary fallout. The upper 45 cm consists of wind-reworked material with organic debris and more lithics. H36 at the same latitude is 0.28′ farther east, about 423 m away. Keep the two positions separate.
 * **D-060904**, 35°31.80′ N, 111°22.00′ W. The **10–15 cm** bedded deposit includes a central 3–4 cm lapilli zone. Its fine material above and below the lapilli and uncommon lithics support a preserved fall interpretation by the criteria on p. 79. This is an inference, weaker than the explicit assignment at WS1609. The text calls the locality Deadman Wash. Use the matching sample coordinates in both tables and retain the wash setting as a warning about possible redistribution. Do not substitute the Homestead sample D7. The observed interval belongs to the preserved package only. In the whole-sequence survey use a conditional minimum of 10 cm. The lapilli zone is internal and contributes no extra thickness. The nearest earlier station with thickness is H27, approximately 6.12 km away.
 
-**Location check.** Figure 6.1 shows unnumbered dots. Use their relative pattern as a coarse check. In the native 1906 × 1001 image I associated 060901, 317002, 317001, 407001 and 22500D1 with centres (338,327), (875,284), (769,424), (825.5,560) and (707,507) respectively. Fit x and y to the west and north minutes in Table D.1 by ordinary least squares with a constant. This uses 35° N for 060901, consistent with the monument, despite the 34° in Table 6.1. With both new stations withheld, the predicted centres are (489,341) and (823,500) for WS1609 and 060904. The closest dots are (497,351) and (799.5,505) respectively, within 14 and 24 pixels. The next candidates are over 110 and 60 pixels away. This supports the broad locations. Retain the tabulated coordinates. The last two lines of the pit ledger give the lower endpoints. Leave the Figure 7.1 pixel and offset fields blank for these independently tabulated stations.
+**Location check.** Figure 6.1 shows unnumbered dots. Use their relative pattern as a coarse check. In the native 1906 × 1001 image I associated 060901, 317002, 317001, 407001 and 22500D1 with centres (338,327), (875,284), (769,424), (825.5,560) and (707,507) respectively. Fit x and y to the west and north minutes in Table D.1 by ordinary least squares with a constant. This uses 35° N for 060901, consistent with the monument, despite the 34° in Table 6.1. With both new stations withheld, the predicted centres are (489,341) and (823,500) for WS1609 and 060904. The closest dots are (497,351) and (799.5,505) respectively, within 14 and 24 pixels. The next candidates are over 110 and 60 pixels away. This supports the broad locations. Retain the tabulated coordinates. The two D lines of the pit ledger give the lower endpoints. Leave the Figure 7.1 pixel and offset fields blank for these independently tabulated stations.
 
 **Other samples.** The 20–30 cm at 060901 and 20–45 cm at 407001 are wind deposits. At 060903 the loose 10–15 cm lacks a diagnostic primary bed and the position near Doney is uncertain. The thin surface material at 317001 and 317002 contains other rock fragments. The authors also flag anomalous 317001 chemistry. For 22500D2 the two tables disagree by three minutes of latitude and the deposit contains abundant red-brown scoria. Exclude 22500D1, 022300M1 and 022300ST as samples of other vents. The coordinates of D7 already occur at H01. Its geochemistry supplies no additional depth. No other profile here justifies a bound on original airfall.
+
+### Two profiles west of the vent
+
+The [2014 NRCS and NPS soil survey](https://archive.org/download/SunsetCraterAZ2014/SunsetCraterAZ2014.pdf) describes two Sunsetcrater pedons. The authors distinguish young dark cinders from the brown, oxidized cinders of an older eruption beneath them (pp. 110–111, Fig. 100). The lower deposit may be from Lenox Crater. Stop at the C3–2Bw contact. C1–C3 are soil horizons within the cover and give no phase boundaries. Each profile contributes one undifferentiated proximal minimum.
+
+| Section | Printed pages and figures | NAD83 zone 12N, E and N in metres | C1, C2 and C3 lower contacts, cm | Base |
+|---|---|---|---|---|
+| NRCS-29 | 58–60, Figs. 55–56 | 451778, 3915583 | 5, 20, 46 | Clear smooth |
+| NRCS-30 | 62–64, Figs. 59–60 | 451533, 3913204 | 5, 18, 30 | Abrupt wavy |
+
+Use the metric contacts as printed. Invert the map sheet's NAD83 UTM coordinates with EPSG 26912 to 4269 and treat NAD83 and WGS84 as coincident at survey precision. The [pit ledger](pits.csv) records the converted decimal minutes. The [September 2025 NRCS series description](https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SUNSETCRATER.html) repeats the three depths, textures and contacts of map unit 30. Its type location at 35°21′39.50″ N, 111°32′00.50″ W falls within 2 m of that position. Count it once. The nearest previous stations are AD and AE respectively, both over 1 km away.
+
+Both sites have low reported runoff and coarse, cinder-rich cover on a shoulder or backslope. The survey describes windblown fines entering voids below the surface (pp. 111–112). Treat the surviving thickness as a minimum conditional on no net thickening by those fines or by slope wash. Rooting, surface loss and the steeper terrain at NRCS-30 make original preservation uncertain. Neither record verifies the full local sequence.
+
+The 26 December 2026 review covered the survey’s map units 20–30 and NRCS series records. The other profiles lack this marked boundary to an earlier eruption. Cone construction, rafted cinders, wind accumulation and lava crevice fill complicate the other units. Neither the [Wupatki](https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WUPATKI.html) nor the [Wukoki](https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WUKOKI.html) series assigns its deeper cinders to this eruption. In the [archaeological survey](https://www.academia.edu/11686253/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Environmental_Analyses), the control pit at AR-03-04-02-2572 has a stated 42 cm cover but Table 3.5 puts the older Av top at 40 cm. The runoff setting and lack of a precise pit position prevent a separate constraint. [Site NA:1920B](https://nmgs.nmt.edu/publications/guidebooks/downloads/9/9_p0186_p0190.pdf) preserves two ash layers with windblown sediment between them and no individual depths.
 
 ### Transect of measured columns
 
@@ -86,13 +102,14 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 | T30, T45 | partial | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
 | H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
 | D-060904, D-1609 | partial | 2 | The preserved primary thicknesses are minima under chapter 6, p. 83. Neither the bedded interval nor the boundary with wind cover proves an intact roof. |
+| NRCS-29, NRCS-30 | partial | 2 | Cinders end at the older soil. The rooted surface records neither the original top nor the individual falls. |
 | AA–AJ | partial | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
 
-Thus 8 sections are complete and 91 partial, with 52 and 177 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
+Thus 8 sections are complete and 93 partial, with 52 and 179 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
 
 ## Station maps
 
-[Original 124-location register and enlargements](register.png) · [T ledger](stations.csv) · [H, A and Appendix D ledger](pits.csv) · [SC ledger](columns.csv)
+[Original 124-location register and enlargements](register.png) · [T ledger](stations.csv) · [H, A, Appendix D and NRCS ledger](pits.csv) · [SC ledger](columns.csv)
 
 ![Numbered station locations, enlarged groups and sampling controls](register.png)
 
@@ -131,7 +148,7 @@ On 23 December 2026 I checked source and receiving records for **Sunset Crater V
 
 ## Rechecking the readings
 
-This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.
+This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](soil-provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.
 
 To see every pick on a privately obtained copy of the images, run the following from the repository root with `SOURCE` set to a private directory containing the named originals and the extracted JPEG. This writes only into that directory. The unmarked pixel crops preserve the original line work. Each number on the companion page uses the ID in the adjacent CSV.
 
@@ -179,9 +196,13 @@ marked.save(source / "contacts.png")
 
 `python -m pytest -q tests/test_minimum_fitting.py -k sunset` replays the station transform, minutes, UTM controls, log arithmetic, phase identities, joins, archive split and file digests. `python -m benchmarks.minimum_fit_inputs --bed-sums sunset-crater-1085` checks the declared sums and derived fitting bytes.
 
+## Influence of the two soil profiles
+
+The volume changes from 0.69798 to **0.69784 km³**. Exploratory regional-flanks fits omitting NRCS-29 and NRCS-30 in turn give 0.6993 and 0.6953 km³. Geographic measured loss increases from 0.688 to 0.909 across just eight beds. The new sites are minima. T05 joins the outer holdout, which retains five measurements.
+
 ## Sensitivity and holdouts
 
-The following checks describe the earlier 97-site survey before the Appendix D additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 99-site fit.
+The following checks describe the earlier 97-site survey before the Appendix D and soil survey additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 101-site fit.
 
 [Diagnostic fits](sensitivity.csv) · [Fold scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/folds.csv) · [Station predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/sites.csv)
 

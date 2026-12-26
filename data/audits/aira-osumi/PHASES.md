@@ -1,8 +1,21 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**Current primary survey** · [211 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [212 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
 
-The [phase register](../../inputs/aira-osumi-phases.csv) now has 259 readings in 228 sections. Five additional Lake Biwa cores constrain the local AT bed. The opening pumice observations remain unchanged.
+The [phase register](../../inputs/aira-osumi-phases.csv) now has 260 readings in 229 sections. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan. The opening pumice observations remain unchanged.
+
+## Kita-Yamato Trough · 20EEZ-1
+
+[Chun et al. (2006), Economic and Environmental Geology 39(1), 83–93](https://koreascience.kr/article/JAKO200614222975264.pdf) report one **6.0 cm AT bed** on a ridge in the southwestern Kita-Yamato Trough. Use 39°00.0′ N, 133°35.7′ E (39° N, 133.595° E) from §2, pp. 85–86. The piston core recovered 1,105 cm in 1,700 m of water. The site symbol in the regional map (Fig. 1B) appears near 133.5° E, about 9 km west of the stated position. The navigation fixes bracketing the arrow on the local seismic profile (Fig. 2) put it near 133.59–133.61° E. The nearest earlier AT site, P127, is 157 km away. Keep one independent section.
+
+* **Contacts.** The AT-specific account (§4.3, pp. 88–89) reports sharp boundaries with the mud above and below at 128–134 cm and explicitly gives 6.0 cm. Table 1 repeats 128–134 cm. These take precedence over the 126–134 cm interval in the general facies description (§4.2). Fig. 3A shows one bed. Use the written thickness. The core sits on a flat summit in the draped KY-III facies, away from the slope slump. Page 89 raises possible erosion of the thinner *Ulleung Basin* beds. It identifies no truncated contact in 20EEZ-1 or at a named 01GHP station.
+* **Identity.** The abstract, §4.3, Table 1 and Figs. 4–6 assign this glass-rich rhyolitic ash to Aira-Tn (19 analyses, 78.19 wt% SiO₂, 6.31 wt% total alkalis). The isolated reference to Aso in §5 conflicts with the explicit Aira correlation and AT label. The measured local bed is complete. Its constituent pulses remain unresolved, so keep `undifferentiated_distal` and `PhaseAttribution=unknown`. The six lower layers are SKP-I, SKP-II, SKP-IV, B-KY1, SKP-V and B-KY2. None provides another AT reading.
+
+KoreaScience PDF SHA-256 `3fe9903b9a28894a2bea8494f7919505ea674f8c0d48d9974d3467f37877640e`.
+
+### Response to 20EEZ-1
+
+The measured 6 cm bed lies outside the 4 cm contour, where the full-data median is 3.38 cm. The new input moves the median volume from 276.04 to **276.49 km³**. The outer holdout exchanges KM99-13 for 20EEZ-1. Measured loss falls from 2.319 to 1.888 and its 95% intervals cover 34 of 34 measurements. Geographic block loss rises from 2.363 to 2.436 with 65.9% coverage. Five 01GHP records remain in the [Ulleung register](ulleung-at.csv).
 
 ## Five Aira-Tn beds in the 2007 Lake Biwa cores
 
@@ -22,7 +35,7 @@ J-STAGE PDF SHA-256 `e4db8e1e3c59d5a7450275d80303c3d02618a046cb2384ffdf00aba8b57
 
 [Ajioka et al. (2011), p. 11](https://doi.org/10.14862/geochemproc.58.0.11.0) reproduce the same BIW07-6 coordinates, 55 m water depth and 18.42 m recovery. [Albert et al. (2019), Fig. 9E–F](https://doi.org/10.1016/j.quageo.2019.01.005) analysed BIW07-06-9.87 m and find a strong geochemical match to the Suigetsu AT. This supports the correlation but does not independently measure the bed or exclude local focusing.
 
-### Effect on the reconstruction
+### Effect on the earlier 211-site reconstruction
 
 The regional-flank median changes from 277.346 to **276.037 km³**. The predicted medians in these holes are 9.25–9.61 cm, well below the 33 cm saddle bed. Omitting AT-BIW07-6 gives 276.69 km³ using the same minimum translation, refit and whole-Earth median quadrature (mean of two 4,096-point scrambles). Treating 33 cm as a ceiling under a net enrichment scenario gives 276.69 km³ at the same precision. With all five measured beds the quadrature yields 276.00 km³. Local focusing at that hole remains a larger concern than its influence on the overall integral.
 

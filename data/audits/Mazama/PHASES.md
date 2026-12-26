@@ -1,22 +1,22 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [324 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [323 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
 
-With the [section 104 correction](#youngs-sampled-horizons-and-the-reworked-cap-at-section-104), the median map gives 31.9 cm there against 30 cm of preserved primary fall. The whole-Earth integral falls from 98.25 to 98.04 km³ relative to the [previous survey](../../replay/mazama-pre-cap-review-reported.csv). Earlier comparisons below retain their original targets and methods.
+The earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 324 sites · **98.04 km³** of bulk fallout
+**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 323 sites · **98.765 km³** of bulk fallout
 
-Nominal 95% intervals cover 78.3% of measured beds on average across withheld quadrants. Interpreting the Montana and Idaho packages as ceilings requires retention of local ash.
+Removing the [mislocated shelter record](#paisley-cave-2) lowers the range count by one. The 30 cm primary minimum at [section 104](#youngs-sampled-horizons-and-the-reworked-cap-at-section-104) remains in the survey. The median there is 32.0 cm. The Montana and Idaho upper limits still assume local retention.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.867 (49) | 88.7% | 0.667 (131) | 0.182 (114) | 2.934 (30) |
-| Quadrants | 2.326 (49) | 78.3% | 1.215 (131) | 0.108 (114) | 3.493 (30) |
-| Outer distance band | 1.510 (20) | 95.0% | 0.562 (2) | 0.218 (51) | 2.734 (8) |
+| Geographic blocks | 1.869 (49) | 88.7% | 0.669 (131) | 0.182 (114) | 2.946 (29) |
+| Quadrants | 2.333 (49) | 78.3% | 1.223 (131) | 0.108 (114) | 3.482 (29) |
+| Outer distance band | 1.510 (20) | 95.0% | 0.561 (2) | 0.220 (51) | 2.729 (8) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 66.8 and 148.1 km³. Segmented exponential, power law and Weibull extrapolations give 88.17, 335.7 and 204.4 km³ respectively.
+[Previous regional-flanks fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382/eruptions/mazama/results/angular-reach+regional-flanks/README.md) · 98.039 km³. Compare losses within each observation type. The samples can change when the outer distance band is redrawn.
 
-The [phase table](../../inputs/mazama-phases.csv) has **537 readings at 333 sections**. It retains 303 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures and [13 Idaho cuts](#idaho-ash-beds). The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
+The [phase table](../../inputs/mazama-phases.csv) has **536 readings at 332 sections**. It retains 302 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures and [13 Idaho cuts](#idaho-ash-beds). The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
 
@@ -28,7 +28,7 @@ The [phase table](../../inputs/mazama-phases.csv) has **537 readings at 333 sect
 | Joined LPU+UPU | 6 | A single observation of the two pumices. Both ash units and the later cap remain separate. |
 | CIA | 2 | Newberry supplies a conditional minimum. The Mount Bachelor contact is disputed. |
 | Unseparated distal fallout | 189 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. A complete local bed does not establish the presence of all five units. |
-| Other local components | 20 | The Newberry sand has two possible contributors. The other 19 correlations remain unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave and the LU4 bed in Connley Cave 2 out of assumed totals. See the [site ledger](LOCALITIES.md). |
+| Other local components | 19 | The Newberry sand has two possible contributors. The other 18 correlations remain unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave out of assumed totals. See the [site ledger](LOCALITIES.md). |
 
 For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 327 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
 
@@ -116,7 +116,7 @@ The 23 December 2026 review covered Crater Lake and Mazama, fall and vitric ash,
 
 ## Which sections preserve the whole local deposit?
 
-The 24 December 2026 review changes 14 `SectionCompleteness` values from `unknown` to `complete`. The logs bracket the local bed. None resolves the individual phases. Keep each as one `undifferentiated_distal` row with `PhaseAttribution=unknown`. Across the register, 21 sections are complete, 135 partial and 165 unresolved.
+The 24 December 2026 review changes 14 `SectionCompleteness` values from `unknown` to `complete`. The logs bracket the local bed. None resolves the individual phases. Keep each as one `undifferentiated_distal` row with `PhaseAttribution=unknown`. That review left 21 sections complete, 135 partial and 165 unresolved. The current register after the [Paisley Cave correction](#paisley-cave-2) includes 186 complete and 146 partial sections.
 
 | Section | Evidence for the base and top |
 |---|---|
@@ -126,10 +126,16 @@ The 24 December 2026 review changes 14 `SectionCompleteness` values from `unknow
 | D2025-LOST | [Duncan et al. (2025)](https://doi.org/10.3389/fevo.2025.1504983), §§2.3 and 3.1 and Fig. 3. A compact 2 cm bed separates gyttja above and below. The authors give 207–209 cm in the piston core and 204–206 cm in the stratigraphy. Count one bed. Exclude displaced flecks at 228–233 cm. |
 | J1985-FLODELLE | [Johnson et al. (1985)](https://doi.org/10.3133/ofr85443), Unit G, Figs. 9–11. The eastern lower mine cut shows a pure, flat-topped bed about 20 cm thick between F and H. Avoid the eroded channels and thicker marginal accumulations elsewhere in the meadow. |
 | M2014-CLELAND-F | [Mihindukulasooriya (2014)](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=kent1416567848&disposition=inline), pp. 92, 118, 142 and 181. In F-09 the fine sand ash at 209–214 cm lies between laminated mud units. The upper mud shows reworking. The text also gives 209–213 cm, so keep the 4–5 cm interval. |
-| S2009-FOY-A | [Shuman et al. (2009)](https://doi.org/10.1016/j.quascirev.2009.03.003), Figs. 6b and 7c. Core A, drive 4, shows the ash between carbonate sand and massive marl inside one 20–40 cm window. Drying cracks and possible shrinkage qualify the 8 cm ceiling. Core C has an analogous transition but no equivalent contact image. Leave C unresolved. |
+| S2009-FOY-A | [Shuman et al. (2009)](https://doi.org/10.1016/j.quascirev.2009.03.003), Figs. 6b and 7c. Core A, drive 4, shows the ash between carbonate sand and massive marl inside one 20–40 cm window. Drying cracks and possible shrinkage qualify the 8 cm ceiling. Core C has an analogous transition but no equivalent contact image. The current register treats the core C sampling bracket as partial. |
 | B2020-182, 183, 184 and R2006-CYP-T, W | [Robertson (2006)](principal-ranges/source-notes.md), pp. 164–165, Table 4.5 and Appendix 8. The author identifies primary bands by clear upper and lower boundaries and little or no mixing. All 11 [retained tests](principal-ranges/cypress-sections.csv) meet that criterion. H, Q and X retain their existing ranges across individual completed logs. T and W use only their primary auger beds at 280–292 and 282–290 cm. Exclude the possible secondary band at T and never sum neighbouring holes. |
 
-At Effingham Inlet [Dallimore et al. (2008)](https://doi.org/10.1139/E08-042), pp. 1351–1352, identify 0.5 cm of ash at 1646 cm in MD02-2494. A hand sample and bracketing dates leave both contact conditions unresolved. Seek the core image across that depth. The [source register](../../sources/mazama/source-manifest.csv) identifies the editions checked.
+At Effingham Inlet [Dallimore et al. (2008)](https://doi.org/10.1139/E08-042), pp. 1351–1352, identify 0.5 cm of ash at 1646 cm in MD02-2494. A hand sample and bracketing dates leave both contact conditions unresolved. The current register treats this sampled interval as partial pending a core image across that depth. The [source register](../../sources/mazama/source-manifest.csv) identifies the editions checked.
+
+### Paisley Cave 2
+
+[Saban (2023)](https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ddb83168-488c-422f-8d98-78a7542f3b84/content), Figs. 1 and 3, pp. 28–29, 32–38 and Table 1, places the west wall of unit 2/6 at **Paisley Cave 2**. The [earlier review](LATE_SOURCE_REVIEW.md) incorrectly attached `S2023-CONNLEY2` to Connley Cave (`B2020-032`). LU4 spans 180–152 cm (28 cm, about 30 cm in the text). Laminations, fine ash below and above, guano at the base and little ash in LU5 support preservation of a primary bed at the west wall.
+
+[Jenkins et al.](https://pages.uoregon.edu/ftrock/pdfs/jenkins_geochronology.pdf), pp. 494–495, report 35 cm over guano beneath roof fall at the mouth of the same cave (`P13-C2`). The two descriptions may overlap. The [Great Basin review](GREAT_BASIN.md#source-checks-that-affect-interpretation) documents early water transport and roof shielding. These can respectively increase or reduce thickness relative to open ground. An intact local bed therefore gives no reliable bound on open-air fallout here. Retain both descriptions in the historical [ledger](LOCALITIES.md). Exclude `S2023-CONNLEY2` from the current survey and phase table. The older Paisley collection (`B2020-022`) lacks an excavation-unit tie.
 
 ## Montana ash beds
 
@@ -186,9 +192,9 @@ Figures 6 and 19 check drainage and order. Use the original mileages along roads
 
 ## Expanded climactic survey
 
-[324 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
+[323 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
 
-The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 324-site regional-flanks fit. The [312-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b81bd0829e330c6c13991a7c31b1fe7e966776de/eruptions/mazama) preserves the survey before Idaho. To reproduce that fit use the [earlier fitting CSV](../../replay/mazama-montana-fitting.csv) with its [original reports](../../replay/mazama-montana-reported.csv), [phase register](../../replay/mazama-montana-phases.csv) and [hashes](montana-provenance.json). The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 323-site regional-flanks fit. The [312-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b81bd0829e330c6c13991a7c31b1fe7e966776de/eruptions/mazama) preserves the survey before Idaho. To reproduce that fit use the [earlier fitting CSV](../../replay/mazama-montana-fitting.csv) with its [original reports](../../replay/mazama-montana-reported.csv), [phase register](../../replay/mazama-montana-phases.csv) and [hashes](montana-provenance.json). The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
 
 ### Sensitivity to the Idaho limits
 

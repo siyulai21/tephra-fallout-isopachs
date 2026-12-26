@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Expansion, KAL and Hikurangi
-
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-kal-and-hikurangi) covers 6,650 sites across 59 eruptions. New [Calbuco logs](../../data/audits/calbuco-2015/TEPU.md), [Taupō cores](../../data/audits/taupo-232/PHASES.md#offshore-sensitivity), Lake Biwa AT and Ritzville minima add 58 sites. Check S932 for current focusing and recover the H209/H210 logs. Without the offshore cores the Taupō estimate falls from 44 to 7.46 km³. Keep K-Ah separate from opening Unit A. Hudson, Kikai and ten May 18 sections received phase or preservation checks.
-
 ## Handover on 26 December 2026 UTC · Discovery, Vourvoulos
 
 [Vourvoulos](../../data/audits/vourvoulos/README.md) adds 29 V-A sections on Santorini and one proposed marine correlate to the [KAL and Hikurangi edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-kal-and-hikurangi). The atlas now covers 60 eruptions and 6,680 observations. Omitting LC21 roughly halves the coarse volume estimate. Seek independent S5 glass profiles between the caldera and Crete and original Phira station IDs before combining nearby exposures.
+
+## Handover on 26 December 2026 UTC · Expansion, Okhotsk and Patagonia
+
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-okhotsk-and-patagonia) covers 6,693 observations in 60 eruptions. Added 14 sites, moved BT22, dropped the mislocated [Paisley shelter](../../data/audits/Mazama/PHASES.md#paisley-cave-2) and revised Hudson LM_W03 coverage. Eight fits changed. Check the [Okhotsk](../../data/audits/kurile-lake-ko/README.md#sea-of-okhotsk-transect) remnants against undisturbed cores. Seek independent thicknesses near the eastern Argentine meadow and a survey pin for Washinoki. Preserve all prior surveys in replay.
 
 ## Session cadence
 

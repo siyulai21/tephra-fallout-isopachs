@@ -215,7 +215,11 @@ def provenance_reader(slug):
             else:
                 label = "Wulf et al. (2020) · Table S1-1"
         elif slug == "kurile-lake-ko":
-            if identity == "EL1":
+            if identity == "LV29-108-5":
+                label = "Lembke · LV29 II-97, K0"
+            elif identity.startswith("LV29-"):
+                label = "Sakhno et al. (2010) · KL and LV29 core log"
+            elif identity == "EL1":
                 label = "Lozhkin & Anderson (2020) · p. 15"
             elif identity == "Shchya-1":
                 label = "Lozhkin et al. (2018) · Table 1"
@@ -257,7 +261,8 @@ def provenance_reader(slug):
                 "C": "Cassel (1903)",
             }[identity[0]]
         elif slug == "sunset-crater-1085":
-            label = {"D": "Hooten & Ort (2007) · App. D, p. 155",
+            label = {"N": f"USDA NRCS & NPS (2014) · unit {identity.removeprefix('NRCS-')}",
+                     "D": "Hooten & Ort (2007) · App. D, p. 155",
                      "T": "Alfano et al. (2019) · SM3", "A": "Amos (1986) · via table 7.1",
                      "H": "Hooten & Ort (2007) · table 7.1", "S": "Pasdeloup et al. (2026) · Fig. 2"}[identity[0]]
         elif slug == "spurr-1992":

@@ -393,7 +393,10 @@ def mazama_montana(vent):
 def mazama_retained(reported):
     # Weatherford (2015) Fig. 15 places the 30 m piezometer above the
     # eroded Plinian contact. The basal 53 cm cannot bound primary fall.
-    retained = [r.copy() for r in reported if r["EvidenceID"] != "W2015-RM-30M"]
+    # Saban's LU4 is at Paisley Cave 2. Like P13-C2, the sheltered
+    # deposit cannot bound local open-air fallout.
+    omitted = {"W2015-RM-30M", "S2023-CONNLEY2"}
+    retained = [r.copy() for r in reported if r["EvidenceID"] not in omitted]
     row = index(retained, "EvidenceID")["Y1990-A104"]
     if row["Kind"] != "lower_limit" or Decimal(row["Limit_cm"]) != 43:
         raise ValueError("Check the original section 104 upper pumice")
@@ -471,7 +474,6 @@ def mazama_phases(reported):
     # The joint reader can treat a lone "undifferentiated" as a total even
     # with subset scope. Keep local names on the near-field packages.
     partial = {"B2020-026": "upland_fall", "B2020-033": "upland_fall", "B2020-038": "upland_fall",
-               "S2023-CONNLEY2": "LU4",
                "B2020-021": "C1", "B2020-103": "C1", "B2020-072": "lower_ash",
                "C2014-SEC5": "residual_pumice", "B2023-GOLD": "coarse_tephra",
                "SW1995-GLB": "pumiceous_tephra", "J2025-NTL": "coarse_tephra",
@@ -530,7 +532,7 @@ def mazama_phases(reported):
     yield from mazama_idaho(vent)
 
 
-BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01")
+BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012")
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
 BTM_LOCATIONS = {
@@ -671,6 +673,12 @@ def btm_phases(raw, sites, *, northeast_p2=True):
                     vent, 'undifferentiated', 192 - 187,
                     'JMA11 pp. 25–28, JMA11register pp. 401–402 station 1, Hasegawa17 pp. 272–273, '
                     'Figs. 2–4, B-Tm at 1.87–1.92 m in black soil',
+                    scope='undifferentiated_distal', attribution='unknown')
+    # The similarly thick lower bed lies below reworked sediment.
+    yield phase_row('WASH-2012', 'WASH-2012', 'Washinoki coast, Mori (shoreline proxy)',
+                    '140.529', '42.122', vent, 'undifferentiated', '2',
+                    'Nakagawa, Takahashi & Miyamoto (2012), B3-10 p. 91, doi:10.18940/vsj.2012.0_91. '
+                    'About 2 cm in black soil below Ko-d, Washinoki sea cliff. GSI coast proxy ±2 km',
                     scope='undifferentiated_distal', attribution='unknown')
 
 
@@ -837,6 +845,14 @@ def aira_phases(reported):
 
     yield from marine_at(folder / "marine-at.csv", vent)
     yield from ulleung_at(DATA / "audits/aira-osumi/ulleung-at.csv", vent)
+    # Chun et al. (2006) §2 prints decimal minutes. The AT description
+    # (§4.3) and Table 1 agree on both contacts at Kita-Yamato Trough.
+    key = "AT-20EEZ-1"
+    yield phase_row(key, key, "20EEZ-1", f"{133 + 35.7 / 60:.3f}", "39.0", vent,
+                    "undifferentiated", str(134 - 128),
+                    "Chun et al. (2006), Econ. Environ. Geol. 39, pp. 85, 88–89, "
+                    "§§2, 4.3 and Table 1. 20EEZ-1 AT, 128–134 cm below seafloor",
+                    scope="undifferentiated_distal", attribution="unknown")
     # Takemura et al., Tables 1 and 2. Where the bed spans a section
     # break the contacts are on the same continuous depth scale.
     for i, lat, lon, sections, top, base in (
@@ -1767,13 +1783,13 @@ def expanded_phase_bytes(slug, phases, survey):
                 "old-046", "old-047", "old-043", "old-057", "old-074",
                 "old-044", "old-059", "old-034", "naka-31",
                 "old-033", "old-066", "old-067", "old-068", "old-080", "kase-nakanogawa",
-                "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
+                "WASH-2012", "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
                 "ogawara95", "tashiro-core", "old-052", "old-082"}:
             complete.add(key)
             continue
         if slug == "aira-osumi" and key in {
                 *(f"AT-BIW07-{i}" for i in range(2, 7)),
-                "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06",
+                "AT-20EEZ-1", "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06",
                 "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
@@ -1808,7 +1824,8 @@ def expanded_phase_bytes(slug, phases, survey):
             whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
                             "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5"}
         elif slug == "hudson-1991":
-            whole = marker and not key.startswith("H91-T-CCL")
+            # Lawson et al. row 22 records a 40° woodland edge.
+            whole = marker and key != "H91-T-LM_W03" and not key.startswith("H91-T-CCL")
         elif slug == "askja-1875":
             whole = key == "ASK-SG25"
         elif slug == "aniakchak-1931-t1":
@@ -1824,6 +1841,7 @@ def expanded_phase_bytes(slug, phases, survey):
 # Aso-4 occurrence-review/PHASES.md. Only these four station ties change
 # between the historical 116-site edition and the expanded survey (lon, lat).
 ASO_POSITIONS = {
+    "BIWA-BT22": (("136.05", "35.25"), ("136.0509918", "35.2481940")),
     "ASO-LEGACY-021": (("135.883", "35.583"), ("135.8825", "35.58555556")),
     "ASO-LEGACY-030": (("143.367", "39.182"), ("143.331925", "39.1819117")),
     "IODP-U1422D": (("138.833167", "43.7665"), ("138.832975", "43.76649833")),

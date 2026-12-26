@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/kurile-lake-ko-fitting.csv",
-  "input_sha256": "bc449670371ff50e3073fe3e657654ad41c5656063c694b65aa3f7724c50d65f",
+  "input_sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
   "presentation": {
     "title": "Kurile Lake KO (Kamchatka, Russia)",
     "age": "8.40 \u00b1 0.02 cal ka BP",
-    "target": "Phreatoplinian ash, Plinian fall, co-ignimbrite ash and undifferentiated distal KO",
+    "target": "Kurile Lake airfall \u00b7 48 sites including three Sea of Okhotsk cores",
     "age_source": "https://doi.org/10.1594/PANGAEA.995594"
   },
   "projection": "+proj=laea +lat_0=51.45 +lon_0=157.12 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,17 +13,17 @@
     51.45
   ],
   "reported_counts": {
-    "Lower limit": 2,
+    "Lower limit": 5,
     "Measured": 40,
     "Range": 3
   },
-  "n_rows": 45,
+  "n_rows": 48,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -947.3651503595656,
-    -174.4523228936925,
-    184.7445574170542,
-    1710.718338280598
+    -956.5214674489816,
+    -285.3454965321743,
+    193.90087450647013,
+    1719.874655370014
   ],
   "colour_limits_cm": [
     0.05,
@@ -54,6 +54,20 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
+        -265.8813143626381,
+        -155.6257939194208,
+        -178.71610807002705,
+        92.73599269385682
+      ],
+      "input_rows": [
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
         -50.026817309912616,
         -39.558823284624914,
         23.32644879634033,
@@ -74,7 +88,7 @@
       ]
     },
     {
-      "file": "detail-02.png",
+      "file": "detail-03.png",
       "bounds_km": [
         -78.914674451161,
         116.09903805457044,
@@ -87,7 +101,7 @@
       ]
     },
     {
-      "file": "detail-03.png",
+      "file": "detail-04.png",
       "bounds_km": [
         -821.0174720475651,
         1397.875657094932,
@@ -100,7 +114,7 @@
       ]
     },
     {
-      "file": "detail-04.png",
+      "file": "detail-05.png",
       "bounds_km": [
         -322.23784282599405,
         850.1797998796935,
@@ -121,7 +135,7 @@
       ]
     },
     {
-      "file": "detail-05.png",
+      "file": "detail-06.png",
       "bounds_km": [
         -521.2207439892934,
         1060.4735321732674,
@@ -153,17 +167,18 @@
     }
   ],
   "reported_input": "data/inputs/kurile-lake-ko-reported.csv",
-  "reported_input_sha256": "ddf48db4e275109d5f22146ae28056df800da2cbaa1ec063842a63d4a2ff1efd",
-  "audit": "data/audits/kurile-lake-ko/provenance.json",
-  "audit_sha256": "807c02e593db229f5cf3e13495a690acc57eac8b25ef7aa289c5999d68910e86",
+  "reported_input_sha256": "aa44f2531a2730cb17e12211f59418ea117551691a5d86aefd74dd385497a064",
+  "audit": "data/audits/kurile-lake-ko/komex-provenance.json",
+  "audit_sha256": "b07931f05adf375c3f056e83c208744262bc7431b7d72e7278484e9812eff45e",
   "files_sha256": {
-    "overview.png": "52344e8e4e2e926b776e0e0ad97ad6970fbf117dcdb91ebd02214bc29c968a07",
-    "detail-01.png": "1ef13305340dc4bcc4c883cbdf3ba319e40e80b000d29697088529e7994c6bad",
-    "detail-02.png": "d734e06afcb6342d108bb25494247b3a8c3e376a0b961c2d27a279ecbd6418d7",
-    "detail-03.png": "0d6b329adfd9d10429d1d7da33893b9b7a1e075c90a94fa4ec6f117836c5268b",
-    "detail-04.png": "ee7ac7c0d0163c20e68c62242c0ae9fd5823610e1fcf23dfd4267664a6bde9cc",
-    "detail-05.png": "1405b39e7a1daf02b3a21f2607adbeec91caf81b7e5351e4ec43ccbd3773aa66",
-    "sites.csv": "be98ec38ae5431059de7b29e9bf8e98ba1ef8a7b84aed0726c88fe34e64013dc",
-    "README.md": "8878538811423f5d783a3b734163bf88e73e17d54ef5423b4ba01bf8821794c8"
+    "overview.png": "48a7cf040e64fd54d9e072c72343bd4de00a41801b6d4086d317ea19a02c33fa",
+    "detail-01.png": "9986417a400f3ccfefad9315282e49f02a68043a6b772dba6441d4ff69d0b2d9",
+    "detail-02.png": "0156d572b5bf07026b18cbf97c5edd20f008db86cac139aca32ee5c682db6b18",
+    "detail-03.png": "a558fa181bbb5d03aa345eee9930aa30c9f1c063bbd2c598271f2d7ce5fbd587",
+    "detail-04.png": "346a6ae86b9d687eff9cb2844f2535d9e49c3d70df91e272bd46581d31b5dfd4",
+    "detail-05.png": "b594df7bf9364b3a0b5caa326a0687beb05133c6e4523c803d643f338e685df4",
+    "detail-06.png": "ed0e37fc0e3e98a195f07d6694dff850b1a9313630c38f7f49eb1df43d560ab5",
+    "sites.csv": "2b73859d80a53bf551ee20835216ff0f28ed4265e7c0d1dce6486d301e386039",
+    "README.md": "38ef3b3b7618990ef7f667a9df74ce027d79b295ef0d4383fa438445ec6d8a6f"
   }
 }

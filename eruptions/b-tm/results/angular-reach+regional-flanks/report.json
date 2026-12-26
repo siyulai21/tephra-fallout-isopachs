@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "B-Tm",
-    "input_sha256": "0ff679fb09710410cb8e54e28b202a146fc089aaea90c85354a52cbb2d25adb2",
+    "input_sha256": "5fe2efa1118fc150237e22e19615c20ec167a1b3ad8d797f1029e83122e6783f",
     "inventory_sha256": "0b8fa4a91f2049c842d3a8b3b6e52f0ea3c818738e3b2fc104d4841bbf3d3fcb",
     "presentation": {
       "title": "Changbaishan (Paektu) Millennium Eruption",
       "age": "946 CE",
-      "target": "Expanded airfall from both phases including Atosanupuri",
+      "target": "Airfall from both phases including the Washinoki sea cliff \u00b7 153 sites",
       "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
     },
-    "reported_source_sha256": "29a0089b076291baafc5024747560c756e518d1e3dfe87179a9e6025d000322e"
+    "reported_source_sha256": "dd3e0f5881cadb248595693f0203a2807f6701af23310e075cccb09a79413399"
   },
-  "observations": 152,
+  "observations": 153,
   "training_rows": [
     69,
     70,
@@ -128,6 +128,7 @@
     102,
     77,
     101,
+    154,
     151,
     152,
     31,
@@ -174,7 +175,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "0ff679fb09710410cb8e54e28b202a146fc089aaea90c85354a52cbb2d25adb2",
+    "input_sha256": "5fe2efa1118fc150237e22e19615c20ec167a1b3ad8d797f1029e83122e6783f",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -237,21 +238,21 @@
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 91.47375916478339,
+        "axis_deg": 91.38107712158249,
         "gap_deg": 287.7119520083159,
         "centre_deg": 277.7383423844569,
         "strength": 1.0
       },
       {
         "start_km": 384.0,
-        "axis_deg": 89.42779727826026,
+        "axis_deg": 89.38025317588188,
         "gap_deg": 287.8280809137225,
         "centre_deg": 277.79640683716025,
         "strength": 1.0
       },
       {
         "start_km": 543.0580079512686,
-        "axis_deg": 88.41603906832714,
+        "axis_deg": 88.37481840950169,
         "gap_deg": 291.6935022865543,
         "centre_deg": 279.7291175235762,
         "strength": 1.0
@@ -264,52 +265,52 @@
         "width": 140.86898045052635
       }
     ],
-    "training_bearings": 152,
+    "training_bearings": 153,
     "rings_km": [
       673.5668216791028,
       1347.1336433582055,
       2694.267286716411,
       5388.534573432822
     ],
-    "station_max_error_log10_cm": 0.0007567415161488511
+    "station_max_error_log10_cm": 0.0007620569450083603
   },
   "validation": {
     "distal": {
-      "measured": 22,
+      "measured": 23,
       "minimum": 0,
       "upper": 7,
       "interval": 9,
-      "measured_nll": 1.0969913205162916,
+      "measured_nll": 1.0811549075744495,
       "minimum_nll": null,
-      "upper_nll": 0.4452585569705309,
-      "interval_nll": 1.2055007470846766,
-      "coverage50": 0.6818181818181818,
+      "upper_nll": 0.4311850250873605,
+      "interval_nll": 1.2130447308893775,
+      "coverage50": 0.782608695652174,
       "coverage95": 1.0,
       "checks": true
     },
     "geographic": {
-      "measured": 75,
+      "measured": 76,
       "minimum": 34,
       "upper": 14,
       "interval": 29,
-      "measured_nll": 1.3075893702270145,
-      "minimum_nll": 1.2706423754485021,
-      "upper_nll": 0.5856730211945116,
-      "interval_nll": 1.7996185749218139,
-      "coverage50": 0.6932712215320911,
+      "measured_nll": 1.2888227828818353,
+      "minimum_nll": 1.2576656439444187,
+      "upper_nll": 0.5790884254739753,
+      "interval_nll": 1.7872246109828267,
+      "coverage50": 0.705952380952381,
       "coverage95": 0.975,
       "checks": true
     },
     "quadrants": {
-      "measured": 75,
+      "measured": 76,
       "minimum": 34,
       "upper": 14,
       "interval": 29,
-      "measured_nll": 1.463335741338318,
-      "minimum_nll": 1.626882398614787,
-      "upper_nll": 0.5058526857976565,
-      "interval_nll": 1.9209523773971475,
-      "coverage50": 0.6611111111111111,
+      "measured_nll": 1.4702994788953656,
+      "minimum_nll": 1.6182429293473828,
+      "upper_nll": 0.5086156847439853,
+      "interval_nll": 1.9238241215806395,
+      "coverage50": 0.6630434782608696,
       "coverage95": 0.9,
       "checks": true
     }

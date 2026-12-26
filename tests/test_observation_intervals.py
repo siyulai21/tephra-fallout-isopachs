@@ -49,10 +49,18 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (324, 180, 30, 0, 114)
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (323, 180, 29, 0, 114)
     assert meta["n_reported_measurements"] == 49 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
+    pre_paisley, = (item for item in record["previous_inputs"]
+                    if item["file"] == "replay/mazama-pre-paisley-fitting.csv")
+    with (data_directory() / pre_paisley["file"]).open(newline="") as stream:
+        previous = list(csv.DictReader(stream))
+    cave, = (row for row in previous if row["EvidenceID"] == "S2023-CONNLEY2")
+    assert (cave["Kind"], cave["Lower_cm"], cave["Upper_cm"]) == ("interval", "28", "30")
+    with resolve_dataset("Mazama").open(newline="") as stream:
+        assert list(csv.DictReader(stream)) == [row for row in previous if row != cave]
     montana, = (item for item in record["previous_inputs"] if item["file"] == "replay/mazama-montana-fitting.csv")
     before, historical = audited_data(data_directory() / montana["file"])
     assert (len(before.xy), historical["n_measurements"], historical["n_intervals"],

@@ -178,3 +178,7 @@ The [revised archive register](archive-serena.json) removes LS01 from the occurr
 ### Effect of LS01
 
 The old and new surveys differ by this reading alone. Regional-flanks median volume increases from 5.3109 to 5.3165 km³. Geographic log loss for measured beds moves from 0.721 to 0.719. Outer coverage is 23/24 in both editions. The modeled 9.10 cm at LS01 exceeds the inferred 5.5 cm. This agreement in catalogue-scale metrics provides no independent validation of the local estimate.
+
+### Laguna Magdalena woodland edge
+
+[Lawson et al. (2024)](https://doi.org/10.17630/c8d9774d-e669-433e-9da7-53038c5c81d1), [terrestrial measurements](../../sources/hudson-1991/terrestrial_measurements.csv), row 22, record LM_W03 on a roughly 40° slope at the woodland edge on 10 January 2020. As at CCL2_S06, this departs from the locally flat sampling criterion in [Streeter et al. (2024), §2.4](https://doi.org/10.3389/feart.2024.1433960). The note does not document bounding contacts or a stable patch here. The sharp contacts at LM_W04 apply only to that pit. Downgrade section coverage at LM_W03 to partial because retention is uncertain. No erosion rate or thickness adjustment is implied. Preserve the measured mean of 105, 95, 110 and 105 mm, rounded to 10.4 cm. The two August falls remain unresolved.
