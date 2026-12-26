@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Kolumbo
-
-[Kolumbo 1650](../../data/audits/kolumbo-1650/README.md) adds 12 marine sections to the [expanded survey edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-phase-surveys). The 55 cases have 6,512 accepted records. Keep the 31 cm fall minimum below the ignimbrite separate. The model underpredicts all three distal holdouts. Seek dated Anatolian ash and northern basin facies logs to test the thick bed at 32 and the atmospheric origin at 16. The [Discovery schedule](../schedules/tephra-discovery.md) now requires binary section judgments.
-
 ## Handover on 26 December 2026 UTC · Expansion, Tambora
 
 [Tambora](../../data/audits/tambora-1815/sequence/README.md) adds six coastal ash beds and the SWS2 minimum. The 1989 plates now share 50 station IDs with offsets in the register. The 55 cases have 6,519 accepted records. Median volume is 61.99 km³. Thinning the Kiantar transect to T3 changes outer coverage from 17/17 to 10/14 on a different split. Seek the field coordinates, independent F5 station keys and the two 2026 papers in the audit. Use the [atlas edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-tambora-alas) for the new fit.
+
+## Handover on 26 December 2026 UTC · Discovery, Cape Tripiti
+
+[Cape Tripiti](../../data/audits/cape-tripiti/README.md) adds the Therasia cliff and seven cores to the [Tambora edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-tambora-alas). The 56 cases have 6,527 accepted records. Six sections appear complete. Two are partial. The four geographic folds cover all eight readings at 95%, but the sole supported quadrant misses the cliff. Both farthest cores exceed the predicted upper quartile. Seek original Y-4 logs and an independent tie between CTP and the Oia beds.
 
 ## Session cadence
 

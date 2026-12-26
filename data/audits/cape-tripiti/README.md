@@ -58,3 +58,42 @@ Search on 26 December 2026 UTC covered OpenAlex, Crossref, DataCite, PANGAEA, in
 Kutterolf Part 1, p. 22 groups LC21, V10-58, TR172-26/27 and MC10/12 into a **1–5 cm** description. LC21 shows why assigning that range to each site is unsafe. Part 2 Fig. 5a labels contours only. No contour or regional range supplies observations. The PANGAEA inventory covers POS513. Searches of publisher, repository and library holdings for [Keller et al. (1978)](https://doi.org/10.1130/0016-7606%281978%2989%3C591%3AEVAITM%3E2.0.CO%3B2), [Vinci (1985)](https://doi.org/10.1016/0025-3227%2885%2990165-3), [Hardiman (1999)](https://doi.org/10.1144/GSL.SP.1999.161.01.06) and [Fabbro et al. (2013)](https://doi.org/10.1007/s00445-013-0767-5) did not recover their original logs. Reopen for individual Y-4 depths or thicknesses and glass identifications, additional proximal sections, or evidence resolving the Oia links. Further copies of the same composite ranges would not change the survey.
 
 The inputs transcribe numerical observations with attribution. Table 3 is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other extracts give site facts, conversions and our interpretations. The repository contains no new third-party figures, papers or supplements.
+
+## Test design
+
+Freeze the eight sections, source hashes, register, model, holdout memberships and sensitivity cases before reading predictions. The usual nested design fails even with no buffer because a six-site training fold cannot hold out another third and retain six measurements. Use the repository's `wrapped-outer-only-v1` option without inner selection or tuning. The support rule halves the initial 17.972 km buffer to 8.986 km. Each geographic split tests two sections against six. Only the northwest quadrant has a supported test. Northeast and southeast leave too little training support and southwest is empty. The distal split tests P31 and P40 together. No paired locations cross the splits.
+
+[Observations and diagnostics](../../../eruptions/cape-tripiti/README.md) use the primary Angular Reach model with gap and flank thinning. In a separate numerical replay of the same fixed splits, all eight geographic tests fell within the nominal 95% intervals but only three within 50%. When the two Wulf sites are withheld, the model predicts about 2.5 cm at the 100 cm cliff. When the cliff alone is held out by quadrant, the median is about 2.8 cm and even the 95% interval misses. Both distal observations exceed the upper quartile and are about seven times the predicted medians. These overlapping tests diagnose sparse sampling. Broad intervals can cover poor point predictions.
+
+For [sensitivity checks](sensitivity.csv), use the same primary model and a coarse 48-bearing, 97-radius grid in every scenario. Integrate within cells, compare 2 and 8 cm areas and the last 2 cm crossing in eight directions. A blank means no crossing. Flag volume changes over 10%, reach shifts over 20 km and lost crossings. Compare with the coarse baseline only. Keep the full production grid for the catalogue.
+
+- Omit each section separately. Also omit the two partial records, both Wulf records, the two farthest cores, the catcher with KL49, the thick eastern pair P30 and P31, and the three cores south of the vent.
+- Treat P31 or KL49 as a ceiling if local focusing added ash. Treat the cliff or catcher as a minimum if loss dominates. The latter two retain their point values under the shared fitting policy.
+- Test the hypothetical 1 cm sheet at 41 and the separate Oia alternatives, FP2 alone or FP5 alone at either endpoint, outside the accepted survey. Substitute the ship fixes as a group. Shift the vent by 2 km in each cardinal direction.
+
+### How much do individual sections matter?
+
+The coarse baseline is **1.664 km³**. Every single omission changes at least one 2 cm crossing by more than 20 km, though all eight directions still cross. The two strongest individual effects have opposite signs.
+
+| Change | Coarse volume effect | Spatial consequence |
+|---|---:|---|
+| Omit the 1 cm bed at P28 | +56.3% | The 2 cm area expands from 15,371 to 28,568 km². Rechecking the 46–47 cm contacts confirms the thin bed between other events. |
+| Omit P40 | −32.9% | Southeast reach drops from 103 to 72 km. Omitting both distant sites P31 and P40 reduces it to 59 km and volume by 41.4%. |
+| Omit the catcher P20 | +25.5% | The 2 cm area grows to 20,416 km². Omitting this record and KL49 together raises volume by 40.6%. |
+| Omit SAN15-39 | +11.7% | With no proximal constraint the 8 cm area vanishes on this grid, yet the broad thin deposit grows. Omitting both partial sections raises volume by 21.9%. |
+| Omit KL49 | +17.7% | Reach increases by up to 31 km. Using 7 cm as a ceiling instead raises volume by 4.4%. |
+| Omit P31 | −12.9% | With 7 cm as a ceiling, volume falls by 15.1% and the eastern reach contracts by 27 km. |
+
+Omitting P30 or P15 individually increases volume by 16.9% or 9.3%. Removing P30 and P31 together lowers it by 17.9%. Omitting the southern group reduces volume by 46.3% with only five sites left. All such reductions are diagnostic fits, without new holdout tests.
+
+Neither conditional minimum changes the fit. Substitution of ship fixes changes volume by less than 0.04%, vent shifts by at most 4.2% and the hypothetical pod sheet by −1.4%. Adding FP2 gives +28.6%. FP5 at 30 or 40 cm gives +20.1% or +16.9%. The field correlation remains unresolved. None of these scenario differences represents a probability interval.
+
+**Exploratory checks after the omission results.** Refit using one ceiling at a time for possible accumulation in excess of primary fallout. At P28 a 1 cm ceiling gives +7.7%, much less than deleting that low reading. At P40 a 3 cm ceiling gives −39.2% and shortens southeast reach to 64 km. At P20 a 2 cm ceiling for possible catcher thickening gives +16.7%. The source logs support retaining the reported measurements. The three tests illustrate the cost of relaxing them.
+
+## Production fit and map review
+
+The [median map](../../../eruptions/cape-tripiti/results/angular-reach+regional-flanks/README.md) integrates to **1.664 km³ of bulk airfall**. The pointwise quartile surfaces integrate to 0.6985 and 4.921 km³. There is no joint volume interval. None of the multi-segment exponential, power law or Weibull fits has enough consecutive supported contours. Kutterolf et al., Part 2, §6.2 and Table 1 give about **3.1 km³** of bulk tephra from a different reconstruction. They report seven POS513 occurrences and six other cores. Our screen requires individual thickness evidence and excludes the pod horizon. The reconstructions share observations, so this comparison cannot validate either volume independently.
+
+The five displayed contours resolve without sharp bends. At all three scales the near-vent cliff and vent symbols crowd together. The observation details separate them. The local median at the cliff is 28.6 cm, well short of the measured metre. The low readings at P20 and P28 lie inside the 4 and 2 cm contours, while the 7 cm at P31 and 3 cm at P40 lie outside those respective contours. At P40 the mapped median is 1.98 cm. These contrasts and possible redistribution on the seabed limit interpretation of the eastward lobe.
+
+The 1 cm contour reaches 148 km almost due east. The 2 cm contour reaches 103 km southeast. Approximately 79.0% of the median volume lies outside the station hull and 39.5% beyond the farthest station. The unsampled sector from 152° to 283° alone accounts for 29.1%. These fractions overlap. Survey limits could explain the apparent thin flank. The contours give little independent evidence of transport direction west of Santorini.
