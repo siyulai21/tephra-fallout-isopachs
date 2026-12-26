@@ -1,6 +1,70 @@
 # Tambora · field edition
 
-## Local section coverage
+## Alas Strait and the western flank · 26 December 2026
+
+The [75-site survey](../../../inputs/tambora-1815-reported.csv) adds six ash beds about 140 km west-southwest of Tambora and a minimum from a soil pit on its west flank. The [phase table](../../../inputs/tambora-phases.csv) has **161 readings, 81 sections and 80 positions**. Twenty sections represent the whole visible local fall and 61 preserve or report part of it. Six alternative source records contribute eight readings at five additional positions. Keep them out of the fit because of possible overlap. The survey already includes the mapped sums.
+
+### Locating the seven new observations
+
+[Mutaqin et al. (2021)](https://doi.org/10.3390/geosciences11020046), §§3.1–3.2 and 4.1–4.2, report 2016–18 fieldwork on both sides of a short stretch of the Alas Strait coast. The pits target older marine deposits. Their overlying tephra supplies the observations here.
+
+| Register ID | Source and contacts below the ground surface | Fall used |
+|---|---|---|
+| BEL-T6 | Fig. 4, p. 9. Dark brown ash B at 15–30 cm below soil on Belang Island. Exclude the ash-impregnated fringe and shell burrows in the sand below. | 15 cm |
+| KIA-T45 | Figs. 5–6, p. 11. T4 and T5 share one logged column at 41 m inland. Soil G overlies Tambora F at 10–30 cm. Fig. 9 repeats T4. | 20 cm once |
+| KIA-T3, KIA-T2, KIA-T1 | Separate exposures at 142, 156 and 176 m. In each column F spans 10–30 cm. | 20 cm each |
+| KIA-P1 | Fig. 6 shows a separate inland column at 211 m with the same two contacts. P2 and P3 have clast data only. | 20 cm |
+| SWS2 | [Anda et al. (2023)](https://doi.org/10.1016/j.geoderma.2023.116454), Table 1, Figs. 1, 2b and 4a–b. The base of Ap varies from 22 to 27 cm. C4 rests on a paleosol at 57 cm. | 30–35 cm in C1–C4, ≥30 cm for the eruption |
+
+At Kiantar, §4.2(3) identifies 20 cm of Tambora fall at all sampling points. Exclude the underlying 2 cm Samalas current deposit E and marine beds. Neither the older tsunami deposits nor clast sizes give ash thickness. Both contacts of the local ash are drawn at each of the six coastal sections, with some mixing possible at Belang. Use `complete` for local coverage, `undifferentiated_distal` for sequence scope and `unknown` for phase attribution. These logs do not demonstrate that every regional phase arrived. The five Kiantar depths are spatially correlated and may share rounding.
+
+At SWS2 the basal ash C4, pumice C3, ash C2 and pumice C1 match the early fall succession by facies. The authors do not number the four beds F1–F4. That correlation is **ambiguous**. Thickness follows from the two outside contacts, 57 − 27 to 57 − 22 cm. Adding ranges for the wavy internal contacts would double count their uncertainty. Leave out the soil and any flow material. Later fallout above the early package is unverified, so record a partial section. SWS11 has basaltic andesite parent material and the other three mapped profiles (SWS15–17) lack a securely bounded fall distinct from pyroclastic currents or breccia. See Figs. 2–4.
+
+### Map checks and private reading cards
+
+Neither article prints a station coordinate table. Mutaqin et al. point to the article data and Anda et al. offer data on request. The [numbered maps and reading cards](profiles.html) use the original pixels privately. Save the HTML beside the extracts below and open it locally. The [first PDF](https://www.mdpi.com/2076-3263/11/2/46/pdf) has SHA-256 `95fc6b8b3b3257cdf99ead2570512eb52eab9685962813994ce860048890372f` and the [second PDF](https://escholarship.org/content/qt2g80k44n/qt2g80k44n.pdf) has `4ae012c5ee8a4139a537d28e59b02b1c85f4a5c0c32ab322ecf179ef386e8f5a`. No source imagery is redistributed.
+
+```sh
+pdfimages -f 4 -l 4 -png alas.pdf bel
+pdfimages -f 4 -l 4 -png soil.pdf sws
+```
+
+* **Mutaqin Fig. 2** (1302 × 1529, right and down from upper left). Infer WGS84 UTM 50S from the grid and Poto Tano. In panel b use the first four eastings 472500–480000 at x = 634, 773, 910, 1050. Discard the repeated eastern 472500 label. Northings 9057500–9050000 occur at y = 47, 186.5, 324.5, 463.5. Use E = 475000 + (x − 773) × 2500/138.25 and N = 9055000 − (y − 186.5) × 2500/139. Read T6 at (751,185) and the western Kiantar mark at (855,482). Panel c checks at (514,993.5) and (581,1186) fall within 60 m using origin (528.5,992.5) for (475000,9055000) and 89.8 × 90.1 pixels per 2500 m.
+* The Kiantar dots overlap in panel b. Use panel d for direction and **Fig. 6 for spacing**. From the shared T4/T5 log project each difference from 41 m at about 6° north of grid east along the printed line of stations. T1 checks within 35 m of the east mark (864,482). P1 is projected 35 m farther along this line. Transform EPSG:32750 to EPSG:4326. Allow roughly 0.15–0.2 km common position uncertainty, larger than the spacing of the inner group. The nearest earlier survey site is SC01, about 47 km away.
+* **Anda Fig. 1** (1808 × 2602). The black SWS2 square centres on (346.5,1785.5). From 117°40′ E at x = 193.5 the next ticks are 579.5, 963.5 and 1349.5. At 8°10′ S interpolate y = 1651.5 between 1650.5 and 1655.5. Ten minutes span 385.3 pixels east and 385 south. Use the map position, 29.6 km from the adopted vent, despite the approximate 25 km in the study. The symbol spans about 1.4 km. SC17 is 1.28 km away. A nearby section is possible but there is no shared exposure ID. Do not join the two.
+* [Replay tests](../../../../tests/test_tambora_audit.py) check the numeric conversions, signs, spacing, shared positions and totals. Printed decimal places preserve these calculations. They do not express GPS accuracy.
+
+### Cross-checking the 1989 stations
+
+Rechecked [Sigurdsson & Carey (1989)](https://doi.org/10.1007/BF01073515), Figs. 3, 6, 8 and 9, against the [symbol picks](../../../sources/tambora-1815/phase-symbols.csv), [reading cards](reading-cards.html) and [label decisions](#reading-and-registration). For each labelled mark on F1, F2 or F4, omit that station from the clear controls, fit the affine transform to F3 and compare with all 62 F3 positions. The final three columns of the [register](phase-register.csv) give the transformed centre minus the F3 centre in pixels, right then down. Blank cells lack a corresponding reading.
+
+| Plate | Largest offset (px) | Nearest competing centre (px) |
+|---|---:|---:|
+| F1 | 2.38 | 10.24 |
+| F2 | 2.06 | 8.92 |
+| F4 | 3.16 | 8.72 |
+
+Each adopted position falls uniquely within the smaller 4 px symbol radius. SC07 on F1 and SC18 on F4 use the second picks where ink touches a line. SC37 on F2 is obscured and its centre was estimated using the other sheets. Its offset cannot independently confirm the tie. The three other marks agree and the next F3 centre is over 44 px away. Use only the printed 13.5 cm there. The test addresses station alignment. It cannot resolve the competing label assignments below.
+
+The 50 accepted SC stations retain their single survey minima. **106 bed rows at 37 stations** now share a station ID within each group. Eleven singletons take their survey ID. SC01 and SC24 already had linked readings. The 39 multi-bed stations retain disjoint component rows and each station uses its existing survey coordinate. SC10's separate F1 ceiling contributes nothing to the 14 cm minimum. Keep the Gully and T7S1 walls separate despite the same village proxy.
+
+### Search limits and sensitivity
+
+On 26 December 2026, searched Crossref, OpenAlex, DataCite and the available paper collection for Tambora fall units, *jatuhan*, *tebal*, *abu*, buried soils, Sumbawa, Moyo, Sanggar, Alas Strait, Saleh Bay and offshore cores. Revisited the [land](../land/README.md), [trench](../trenches/EVIDENCE.md) and [marine](../marine/EVIDENCE.md) decisions. Fig. 15 of Sigurdsson & Carey plots F5 by distance without unique station ties. Multiple sections fit similar distances. Their F6 locality at Sanggar is already in the companion. [Sutawidjaja et al.](https://doi.org/10.17014/ijog.1.1.49-57), pp. 53–55, describe disturbed caldera deposits. At [Doro Bente](https://doi.org/10.55981/purbawidya.2024.877) excavation spits do not define the ash contacts. The Saleh Bay limits below still apply. Only metadata was accessible for [Paris et al.](https://doi.org/10.1007/s00445-026-01956-y) and [Suhendro et al.](https://doi.org/10.1016/j.jseaes.2026.107246). Check their unit logs and seek the Kiantar station survey before tightening those positions.
+
+Used the current `angular-reach+regional-flanks` fit and its default partitions. To replay each omission, filter the [fitting CSV](../../../inputs/tambora-1815-fitting.csv) by EvidenceID without reordering, then run `tephra-isopachs fit subset.csv --name Tambora --model angular-reach+regional-flanks --output trial` in a fresh directory. The earlier edition is preserved in [replay](../../../replay/tambora-1815-fitting.csv).
+
+| Survey | Bulk km³ | Geographic loss | Quadrant loss | Outer loss | Outer measured 95% coverage |
+|---|---:|---:|---:|---:|---:|
+| Earlier 68 sites | 60.91 | 1.618 | 1.646 | 3.425 | 10/12 |
+| All 75 sites | 61.99 | 1.732 | 1.663 | 1.970 | 17/17 |
+| Keep only T3 at Kiantar | 61.46 | 1.723 | 1.675 | 3.428 | 10/14 |
+| Omit BEL-T6 and all five KIA rows | 60.96 | 1.696 | 1.646 | 3.573 | 8/12 |
+| Omit SWS2 | 61.91 | 1.796 | 1.663 | 1.962 | 17/17 |
+
+Lower measured log loss is better. Geographic and quadrant coverage stay at 100%. The set of held-out sites changes, especially at the outer boundary. The lower outer loss does not establish better extrapolation. The [three-scale map](../../../../eruptions/tambora/results/angular-reach+regional-flanks/README.md) shows the 4 cm outline extending far over open water. The 8 and 16 cm lines cross the closer views, with limited control on the flanks. Keep the estimate provisional.
+
+## Local section coverage · earlier review
 
 **tambora** · Of the previously undecided sections, 14 were judged complete and 2 partial. The historical locality depths and mapped or cored ash intervals including G6.5 describe the local fall as a whole. Infer partial coverage at MD98-2160 from top loss and stretching and at GeoB10065-7 from the selected glass interval within ooze.
 
@@ -8,9 +72,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 ## Phase evidence · 23 December 2026
 
-The [phase table](../../../inputs/tambora-phases.csv) resolves **154 readings at 73 positions**. The [68-site survey](../../../inputs/tambora-1815-reported.csv) remains the input to the published map. Six additional source records contribute eight readings at five additional positions. Several may describe the same locality as an older observation. Use them as alternatives. Never fit the companion alongside the survey totals.
-
-* The [four plates](../../../sources/tambora-1815/phase-labels.csv) carry 122 numbered readings. Divide F1 and F3 millimetres by ten. F2 and F4 are already centimetres. SC03's F1 zero stays in the transcription only. The ceiling at SC10 is **<0.1 cm for F1 alone**. Repeated map symbols establish position more strongly than identity of the exposure. Except at the two named reference sections each plate reading therefore has its own `SectionID`. The SC prefix retains the inferred map tie, including the [contested choices](#reading-and-registration). The [wide register](phase-register.csv) documents the older sums.
+* The [four plates](../../../sources/tambora-1815/phase-labels.csv) carry 122 numbered readings. Divide F1 and F3 millimetres by ten. F2 and F4 are already centimetres. SC03's F1 zero stays in the transcription only. The ceiling at SC10 is **<0.1 cm for F1 alone**. The [wide register](phase-register.csv) links the phase readings to each survey section. The [contested choices](#reading-and-registration) remain conditional.
 * [Sigurdsson & Carey (1989)](https://doi.org/10.1007/BF01073515), Fig. 2 at Gambah (SC24), gives four preserved layers of about **5, 11, 4 and 26 cm**. From the bottom up use y = 1041, 973, 826, 766, 400 and round each difference times 60/836 to whole centimetres. The 40 mm F3 label in Fig. 8 agrees. It enters once. At SC01 only the two beds of F5 are combined (3 and 17 cm). The other three numbered depths remain separate. Neither section establishes a full eruption total. Calabai Table 3 spans 0–20 cm in F4. This agrees with SC13 near the [village](https://www.geonames.org/7057733/) to within the positional uncertainty. No second 20 cm point or tie to Suhendro's site 3 is justified.
 * [Gully and T7S1](../trenches/EVIDENCE.md) share a rounded village coordinate. The Gully has four measured fall intervals. Haribuana's T7S1 wall in [Geria (2015)](https://repositori.kemendikdasmen.go.id/4738/1/Menyingkap%20misteri%20terkuburnya%20peradaban%20TAMBORA.pdf), pp. 82, 86–93, preserves **2, 16 and 6 cm** above soil G. Keep local F, E and D separate from regional correlations. Shelter or ponding could affect the thickness. Exclude C and B, assigned to currents. In Suhendro et al., Fig. 3, use the three labelled packages up to the first current. `SU_F5` at Km 17 is a local upper fall distinct from regional F5.
 * On p. 260 Sigurdsson & Carey place **1 cm of F6** above S-1 near Sanggar. This discriminates a late pumice fall. Use the [Kandlbauer & Sparks (2014)](https://doi.org/10.1016/j.jvolgeores.2014.08.020) Table 1 locality as a coarse proxy (118.29° E, 8.38° S, near [Kore](https://openadmindata.org/id/districts/sanggar-5206090/)). Leave both SC62 and the historical 3 ft shore report unlinked. The 10 cm maximum between Kawinda and Oi Sengai, 3–4 cm western range and occurrence at Doro Petie give no other site depths.
@@ -20,11 +82,11 @@ The [phase table](../../../inputs/tambora-phases.csv) resolves **154 readings at
 
 Run `python -m benchmarks.tambora_readings` for the phase replay. The [receipt](provenance.json) covers the table and its field registers. Source image controls and the limits on their redistribution are below.
 
-The published survey reports 55 minima. The fit treats each as a point measurement at its stated minimum, flagged by `Reported_lower_limit_cm`. Held-out minima are scored separately as one-sided exceedances. The H07 range keeps both endpoints. SC10's F1 ceiling remains an upper limit in the companion.
+The current survey reports 56 minima. The fit treats each as a point measurement at its stated minimum, flagged by `Reported_lower_limit_cm`. Held-out minima are scored separately as one-sided exceedances. The H07 range keeps both endpoints. SC10's F1 ceiling remains an upper limit in the companion.
 
-### Sensitivity to uncertain section identities
+### Earlier 68-site sensitivity to uncertain section identities
 
-These local checks use Angular Reach + gap thinning and the default splits at `54112801`. Replace rows in place in the 68-site reported table, at the companion coordinates. Treat each alternate depth as a minimum on the wider sequence and fit at the threshold. The land trial substitutes TB-108, TB-093, TB141/142 and TB-080 for SC03, SC08, SC10 and SC11, respectively. The Sanggar trial replaces SC62's 5.5 cm minimum with the weaker 1 cm F6 constraint. The last trial makes both substitutions and replaces Gully with the three T7S1 beds at 24 cm. These are tests of possible overlap. None establishes a physical tie.
+These local checks use Angular Reach + gap thinning and the default splits at `54112801`. Replace rows in place in the [earlier reported table](../../../replay/tambora-1815-reported.csv), at the companion coordinates. Treat each alternate depth as a minimum on the wider sequence and fit at the threshold. The land trial substitutes TB-108, TB-093, TB141/142 and TB-080 for SC03, SC08, SC10 and SC11, respectively. The Sanggar trial replaces SC62's 5.5 cm minimum with the weaker 1 cm F6 constraint. The last trial makes both substitutions and replaces Gully with the three T7S1 beds at 24 cm. These are tests of possible overlap. None establishes a physical tie.
 
 | Input | Median map km³ | Geographic loss | Quadrant loss | Outer loss | Outer 95% coverage |
 |---|---:|---:|---:|---:|---:|
@@ -45,7 +107,7 @@ Test separately with central fits on the same grid recipe. Drop F-1 and insepara
 
 ## From map symbols to observations
 
-[122 original values](../../../sources/tambora-1815/phase-labels.csv) · [62 positions](../../../sources/tambora-1815/phase-symbols.csv) · [68 locality decisions](localities.csv) · [Other evidence](archive-sites.json) · [Checksums](provenance.json)
+[122 original values](../../../sources/tambora-1815/phase-labels.csv) · [62 positions](../../../sources/tambora-1815/phase-symbols.csv) · [75 locality decisions](localities.csv) · [Other evidence](archive-sites.json) · [Checksums](provenance.json)
 
 Run `python -m benchmarks.verify_sources --case tambora` and `python -m pytest -q tests/test_tambora_audit.py` to check the source files, phase totals, site decisions, inputs and trial edits. The [input build at the release tag](https://github.com/siyulai21/tephra-fallout-isopachs/blob/3663fe1899fe53e0573865c5cce3868f44813dc4/benchmarks/tambora_readings.py) preserves the original derivation of the localities, controls and model inputs. In an export of **that revision**, run `python -m benchmarks.tambora_readings --sequence` to compare all reconstructed bytes. Add `--write` there to regenerate them. The [reported data](../../../inputs/tambora-1815-reported.csv) preserve minima. The [fit](../../../inputs/tambora-1815-fitting.csv) uses their thresholds as point inputs with explicit flags. The uncertainty in the number of falls preserved, section ties and completeness is additional to the model interval. One cumulative field is fitted. No phase-specific field or missing depth is inferred here.
 
@@ -96,7 +158,7 @@ For each original panel fit `[x y 1] B` to F-3 using shared clear centres, exclu
 |---|---:|---|---|---|
 | F-1 | 59 | 1.00004559, 0.00201851, −8.813888 | −0.00312480, 0.99991146, 5.424411 | 1.19 / 2.57 |
 | F-2 | 58 | 0.99689417, −0.00339558, 6.798421 | 0.00117027, 0.98819943, 1700.993782 | 0.87 / 2.37 |
-| F-4 | 59 | 1.00271324, 0.00533573, −11.612067 | −0.00490066, 0.98955966, 1711.296110 | 1.07 / 2.60 |
+| F-4 | 58 | 1.00271098, 0.00533119, −11.603744 | −0.00489187, 0.98957732, 1711.26370 | 1.08 / 2.59 |
 
 [Coast controls](controls.csv) refer to the F-3 crop beginning at (220,1990). Match cape tips and shoreline extrema to [GSHHG](../../../../src/empirical_isopach/assets/shorelines/README.md), full-resolution tile `f/29/8/1`. Fit 11 points by least squares. At crop coordinates (u,v), longitude is 117.074853184 + 0.000907752830u − 0.000006553713v. Latitude is −7.718755958 + 0.000008705676u − 0.000923766331v. For SC03, (596,2463.5) becomes (376,473.5), giving 117.413065° E, 8.152886° S. Ground spacing is roughly 100 m per pixel. Ten check points give RMS 0.483 km and maximum 0.895 km. Symbols 01–04, 49, 52, 54–56 and 62 fall outside the fitted control hull. Map datum and original survey error are unknown. Coastal offsets remain possible. Do not snap to land or treat printed output digits as GPS precision.
 
@@ -143,6 +205,8 @@ Additional scan checksums (SHA-256) for the editions cited above follow.
 
 ## Sensitivity of the refit
 
+These trials refer to the archived 68-site survey and its earlier method.
+
 The [33 central fits](sensitivity.csv) include the principal fit, 29 planned challenges and three follow-ups. [All numeric changes](edits.csv) apply independently to the principal fitting table, never cumulatively across trials. Retain omitted records in the archive. The previous 26-point survey at [94afb26e](https://github.com/siyulai21/tephra-fallout-isopachs/tree/94afb26e94bf48daa4464db318cc2af074f64b4a/eruptions/tambora) integrated to 118.93 km³. Its 118.91 km³ legacy sensitivity value used the earlier integration procedure.
 
 | Evidence change | Sites | Integral (km³) | Longest 2 cm reach (km) | Longest 16 cm reach (km) |
@@ -186,7 +250,7 @@ from src.empirical_isopach.visualization.deposit_field import sample_field
 from src.empirical_isopach.visualization.deposit_integrals import within_cells
 
 trial = "noLetter"
-sample = {r["EvidenceID"]: r for r in rows(ROOT / "data/inputs/tambora-1815-fitting.csv")}
+sample = {r["EvidenceID"]: r for r in rows(ROOT / "data/replay/tambora-1815-fitting.csv")}
 for edit in rows(AUDIT / "sequence/edits.csv"):
     if edit.pop("trial") != trial:
         continue

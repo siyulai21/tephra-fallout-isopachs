@@ -1,6 +1,6 @@
 # Tambora 1815 • from reported ash to model input
 
-**Use the [68-locality field edition](sequence/README.md) for the current fit.** The [current map](../../../eruptions/tambora/README.md) includes the 1989 phase maps, additional measured sections, historical accounts and marine cores. The earlier investigations below describe the supplied edition and retain their original decisions.
+**Use the [75-locality field edition](sequence/README.md) for the current fit.** The [current map](../../../eruptions/tambora/README.md) includes the 1989 phase maps, the Alas Strait logs, a western soil profile, historical accounts and marine cores. The earlier investigations below describe the supplied edition and retain their original decisions.
 
 ## Supplied edition · superseded
 

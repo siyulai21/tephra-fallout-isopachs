@@ -121,6 +121,21 @@
       "archive_evidence": "audits/tambora-1815/sequence/archive-sites.json",
       "previous_inputs": [
         {
+          "file": "replay/tambora-1815-fitting.csv",
+          "reported_file": "replay/tambora-1815-reported.csv",
+          "audit": "audits/tambora-1815/sequence/original-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Mount Tambora eruption",
+            "age": "April 1815 CE",
+            "target": "Preserved fallout sequence including basal F-1",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
+          },
+          "archive_evidence": "audits/tambora-1815/sequence/archive-sites.json",
+          "wrapped_archive": true,
+          "revision": "d630ab85f247c01501e767425bfa879a2e9ce2d8"
+        },
+        {
           "file": "replay/tambora-supplied-observations.csv",
           "audit": null,
           "audit_case": null
