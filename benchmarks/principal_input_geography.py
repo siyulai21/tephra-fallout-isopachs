@@ -28,6 +28,7 @@ LOCATOR_RESOLUTION = 440
 SHORELINE_LIMITS = {"f": .3, "h": 1.5}
 # Local crops for the observation plates only. Locators keep the global relief.
 SURVEY_RELIEF = {
+    "okmok-ii": ROOT / "data/audits/okmok-ii/terrain.json",
     "al-madinah-1256": ROOT / "data/audits/al-madinah-1256/terrain.json",
     "cerro-negro-1995": ROOT / "data/audits/cerro-negro-1995/terrain.json",
     "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
@@ -51,7 +52,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "cotopaxi-layer-3": (1,), "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
+                   "cotopaxi-layer-3": (1,), "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "okmok-ii": (1, 3), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
                    "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
@@ -142,11 +143,12 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
-    elif (ATLAS_CASE.get() in {"salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"} and resolution == MAP_RESOLUTION
-          and max(np.ptp(x), np.ptp(y)) <= 60):
+    elif (ATLAS_CASE.get() in {"okmok-ii", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}
+          and resolution == MAP_RESOLUTION
+          and max(np.ptp(x), np.ptp(y)) <= (85 if ATLAS_CASE.get() == "okmok-ii" else 60)):
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
-                                survey_tiles(ATLAS_CASE.get()), ((1, 30), (3, 60)))
+                                survey_tiles(ATLAS_CASE.get()), ((1, 30), (3, 85)))
         if tile is None:
             raise ValueError(f"Extend the {ATLAS_CASE.get()} survey relief")
         rgb = shade(z, mask, x, y)

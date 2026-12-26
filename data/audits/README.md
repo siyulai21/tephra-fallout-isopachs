@@ -41,6 +41,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
 | Mount St. Helens | 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Field audit](mount-st-helens-1980/reinspection/README.md) · [First edition](mount-st-helens-1980/README.md) |
 | Pelée, 1902 and P5 | [Historical estimates](pelee-1902-may-2/GEOGRAPHY.md) · [Shoreline](pelee-1902-may-2/SHORE.md) · [Outcrop candidates](pelee-1902-may-2/OUTCROPS.md) · [P5 station ranges](pelee-p5-a/RANGES.md) · [Origin-independent test](pelee-p5-a/AFFINE.md) · [Terrain discrepancies](pelee-p5-a/TERRAIN.md) |
+| Okmok II | [Station maps and section decisions](okmok-ii/README.md) · [Seven mapped units at 41 sections](okmok-ii/ledger.csv) |
 | Oldoinyo Lengai 2007–08 | [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Raluan Scoria | [New Britain survey](raluan-scoria/README.md) · [Station readings](raluan-scoria/marks.csv) · [Registration](raluan-scoria/controls.csv) |

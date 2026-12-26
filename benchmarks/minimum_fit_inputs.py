@@ -118,6 +118,68 @@ def verify_bed_sums(record):
     print(f"{record['slug']}: verified {count} beds and {len(rows)} reported constraints")
 
 
+def verify_phase_sums(record):
+    """Replay disjoint unit readings, including ceilings on only part of a section."""
+    root = data_directory()
+    audit = json.loads((root / record["audit"]).read_bytes())
+
+    def load(field):
+        path = root / record[field]
+        assert sha256(path.read_bytes()).hexdigest() == audit["files"][record[field]]
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    rows = load("reported_file")
+    phases = load("phases_file")
+    assert len({r["EvidenceID"] for r in phases}) == len(phases)
+    sections = defaultdict(list)
+    for phase in phases:
+        sections[phase["SectionID"]].append(phase)
+    totals = {r["EvidenceID"]: r for r in rows}
+    assert len(totals) == len(rows) == audit["rows_fitted"]
+    assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
+    assert totals.keys() <= sections.keys()
+    for key, beds in sections.items():
+        complete = beds[0]["SectionCompleteness"]
+        assert complete in {"complete", "partial"} and key
+        assert len({b["Phases"] for b in beds}) == len(beds)
+        low = high = Decimal(0)
+        for bed in beds:
+            assert bed["SectionCompleteness"] == complete
+            assert bed["SequenceScope"] == "single_phase" and bed["PhaseAttribution"] == "certain"
+            assert re.fullmatch(r"[^+|\s]+", bed["Phases"])
+            assert all(bed[k] == totals.get(key, beds[0])[k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat"))
+            kind, value, limit, left, right = reading(bed)
+            if kind == "measurement":
+                assert value > 0
+                low += value
+                high += value
+            elif kind == "interval":
+                assert 0 < left < right
+                low += left
+                high += right
+            elif kind == "upper_limit":
+                assert limit > 0
+                high += limit
+            else:
+                assert kind == "lower_limit" and limit > 0 and complete == "partial"
+                low += limit
+        if complete == "partial":
+            if not low:
+                # A cap on just a subset gives no ceiling for the eruption.
+                assert key not in totals
+                continue
+            expected = "lower_limit", None, low, None, None
+        elif not low:
+            expected = "upper_limit", None, high, None, None
+        elif low < high:
+            expected = "interval", None, None, low, high
+        else:
+            expected = "measurement", low, None, None, None
+        assert reading(totals[key]) == expected, key
+    print(f"{record['slug']}: verified {len(phases)} units, {len(sections)} sections and {len(totals)} totals")
+
+
 def verify_direct_sections(record):
     """Reconcile one reported observation per section, with no summation across sites."""
     root = data_directory()
@@ -189,11 +251,15 @@ if __name__ == "__main__":
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--bed-sums", metavar="SLUG", choices=[r["slug"] for r in records],
                       help="Replay bed arithmetic for a reported table with a bed_sums audit")
+    mode.add_argument("--phase-sums", metavar="SLUG", choices=[r["slug"] for r in records],
+                      help="Reconcile disjoint single-phase measurements and bounds with local totals")
     mode.add_argument("--direct-sections", metavar="SLUG", choices=[r["slug"] for r in records],
                       help="Replay direct fall and unresolved distal records against the phase register")
     args = parser.parse_args()
     assert json.loads((data_directory() / "datasets.json").read_text())["observation_fitting_policy"]["id"] == POLICY
-    if args.direct_sections:
+    if args.phase_sums:
+        verify_phase_sums(next(r for r in records if r["slug"] == args.phase_sums))
+    elif args.direct_sections:
         verify_direct_sections(next(r for r in records if r["slug"] == args.direct_sections))
     elif args.bed_sums:
         verify_bed_sums(next(r for r in records if r["slug"] == args.bed_sums))

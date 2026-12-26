@@ -51,6 +51,7 @@ LEDGERS = {
     "pinatubo-1991-layer-c": "Pinatubo-1991/reaudit/localities.csv",
     "sakurajima-satsuma": "Sakurajima-Satsuma/selection.csv",
     "ytt": "YTT/second-review/sites.csv",
+    "okmok-ii": "okmok-ii/ledger.csv",
 }
 PINATUBO_SOURCES = {
     "P2": "Paladio-Melosantos et al., Table 2",
@@ -128,6 +129,8 @@ def provenance_reader(slug):
     if slug == "calbuco-2015":
         from benchmarks.phase_sources import calbuco_survey
         keyed = lookup(calbuco_survey(rows), "EvidenceID")
+    elif slug == "okmok-ii":
+        keyed = lookup(rows, "SectionID")
     elif slug in SURVEY_LABELS or slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
         keyed = lookup(rows, "id")
     elif slug == "ytt":
@@ -200,6 +203,10 @@ def provenance_reader(slug):
             }[identity[0]]
         elif slug in ("hudson-ho", "maca-mac1", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
+        elif slug == "okmok-ii":
+            row = keyed[identity]
+            check_position(raw, row, "Latitude", "Longitude")
+            label = "Burgisser (2005) · " + row["Marks"]
         elif slug == "upper-scoriae-2":
             if identity.startswith("D"):
                 label = "Druitt et al. (1989) · Fig. 11"

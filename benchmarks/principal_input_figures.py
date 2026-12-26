@@ -134,6 +134,14 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "okmok-ii":
+        # Keep the two closely spaced southeastern stations and the two
+        # Kettle Cape marks legible without moving them off their survey positions.
+        frames = [(-20., -8., 4.7, 15.9), (-17., -24., 4.7, -9.),
+                  (5.2, -10., 16.4, -1.5), (9., -1., 23., 10.5),
+                  (18., -17., 32., -4.), (33., -17., 51., 1.5)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == ST_VINCENT:
         # Keep the isolated inland station on the same plate as its coastal neighbours.
         south = np.flatnonzero((xy[:, 0] > 0) & (xy[:, 1] < -6.6))
@@ -748,7 +756,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         rights, dem = COPERNICUS_CREDIT, SOURCE
         if ATLAS_CASE.get() == "spurr-1992":
             dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
-        elif ATLAS_CASE.get() in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
+        elif ATLAS_CASE.get() in {"corbetti-wkyp", "okmok-ii", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
         elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
@@ -851,7 +859,7 @@ def packet(record):
             manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
                 SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
             )
-        elif slug in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
+        elif slug in {"corbetti-wkyp", "okmok-ii", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
         elif slug in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
@@ -948,6 +956,10 @@ def case_page(record, manifest, directory):
         shore = ("[Copernicus GLO-30](../../../data/audits/kelud-2014/terrain.json) supplies 1″ local relief "
                  "and 3″ or 15″ regional crops. Adjacent markers can be closer than the map registration "
                  "accuracy. [Survey reconciliation](../../../data/audits/kelud-2014/README.md#station-maps) · " + shore)
+    elif record["slug"] == "okmok-ii":
+        shore = ("[Copernicus GLO-30 and GLO-90](../../../data/audits/okmok-ii/terrain.json) supply 1″ relief "
+                 "on the eastern flank and 3″ across the islands. The two southeast marks are 228 m apart. "
+                 "[Station matching](../../../data/audits/okmok-ii/README.md#station-maps) · " + shore)
     elif record["slug"] == "salak-orange-tuff":
         shore = ("[Copernicus GLO-30](../../../data/audits/salak-orange-tuff/terrain.json) supplies 1″ detail "
                  "and 3″ overview relief. Positions are approximate. The closest marks are separated by less than "
