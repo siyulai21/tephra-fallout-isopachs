@@ -1,0 +1,136 @@
+{
+  "input": "data/inputs/upper-scoriae-2-fitting.csv",
+  "input_sha256": "96e020560d7ef65230510ca308e48db9fbf071b88d8c47e634785855fd22a497",
+  "presentation": {
+    "title": "Upper Scoriae 2 (Santorini, Greece)",
+    "age": "54 \u00b1 3 ka",
+    "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
+    "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+  },
+  "projection": "+proj=laea +lat_0=36.4174 +lon_0=25.4024 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.4024,
+    36.4174
+  ],
+  "reported_counts": {
+    "Lower limit": 12,
+    "Measured": 11,
+    "Range": 1
+  },
+  "n_rows": 24,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -44.40812282326242,
+    -52.474278101408544,
+    164.71204727755554,
+    28.80279369919991
+  ],
+  "colour_limits_cm": [
+    3.0,
+    75.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -30.131240701803183,
+        -18.356445698786896,
+        -26.785317980190097,
+        -15.010522977173808
+      ],
+      "input_rows": [
+        18
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -5.62207539222798,
+        -4.1929515611212365,
+        -4.163396297594663,
+        0.18308572277871463
+      ],
+      "input_rows": [
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -0.4395274440697098,
+        -5.893660651018243,
+        4.041057971378756,
+        5.956032785661833
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        8.753316440724156,
+        -51.95613865175602,
+        164.19390782790302,
+        28.284654249547387
+      ],
+      "input_rows": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/upper-scoriae-2-reported.csv",
+  "reported_input_sha256": "862f0c3bde384442fe30044eb1d852b6f3a21ab7650f6af22be0ae2b436d6ecf",
+  "audit": "data/audits/upper-scoriae-2/provenance.json",
+  "audit_sha256": "cd7d98c4691b8d8052a4ba338c5cbf9024969881190f6e9ff6175ae5098d0d0f",
+  "files_sha256": {
+    "overview.png": "ff2266355470a9488dd9bcbc36399d4ea6304b8f7cece6f78683f99e14d35f74",
+    "detail-01.png": "e3762d244c1c747889af797e5eb24c4e9f50c95f38db29a69cd7104b21ab6e01",
+    "detail-02.png": "07a2e6cb911f1ea2656a8496d877122fb5180323f387fb7c6a6e2cca2ab08ec0",
+    "detail-03.png": "0446e499219e7fa71aaa7ca6006d368dfdb390e0344a4c731fccdd70f403a1cf",
+    "detail-04.png": "a7156bcabf30bd3bdd9eda7873d6bab004649b72e73002ba0657e756a5d6b985",
+    "sites.csv": "41b1f2202b19055e286522e40d97fe596e8a85af600807ea8c7fa6219189697d",
+    "README.md": "8492225ef7afffb4115544c54e524efd9ca5ba88d9dcc5b1f24db68347462fcf"
+  }
+}

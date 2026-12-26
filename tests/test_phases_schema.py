@@ -1467,3 +1467,65 @@ def test_belbashani_revised_stratigraphy_and_same_section_sums():
             assert total == Decimal(row["Limit_cm"] or row["Thickness"]) == Decimal(fitted[key]["Thickness"])
     assert reported["BP11"]["Beds_cm"] == "1000+20+140-370"
     assert [(p["Lower_cm"], p["Upper_cm"]) for p in groups["BP11"] if p["Phases"] == "B2"] == [("140", "370")]
+
+
+def test_upper_scoriae_2_rim_and_cored_fallout():
+    slug = "upper-scoriae-2"
+    case = TABLES[slug]
+    folder = (DATA / case["audit"]).parent
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    groups = sections(slug)
+    assert len(groups) == 24 and groups.keys() == survey.keys() == fits.keys()
+    marks = read(folder / "marks.csv")
+    assert [r["Mark"] for r in marks] == [f"D{i:02d}" for i in range(1, 17)]
+    assert [int(r["Read_cm"]) for r in marks] == [
+        25, 30, 40, 60, 84, 75, 60, 38, 41, 30, 30, 27, 20, 15, 31, 16,
+    ]
+    for i, mark in enumerate(marks, 1):
+        key = mark["EvidenceID"]
+        bed, = groups[key]
+        assert (bed["Phases"], bed["SequenceScope"]) == ("US2-A", "single_phase")
+        assert mark["Recheck_cm"] == mark["Read_cm"]
+        assert bed["SectionCompleteness"] == ("partial" if i >= 6 else "complete")
+        if i == 5:  # Cape Skaros, tabulated section within registration uncertainty
+            assert key == "SAN15-27" and "D05" not in groups and bed["Thickness"] == "50"
+            assert (bed["Lon"], bed["Lat"]) == ("25.41847778", "36.43243056")
+        else:
+            assert key == mark["Mark"]
+            assert (bed["Lon"], bed["Lat"]) == (mark["Lon"], mark["Lat"])
+            assert bed["Limit_cm" if i >= 6 else "Thickness"] == mark["Read_cm"] == fits[key]["Thickness"]
+
+    text = (DATA / "sources/minoan/pangaea_937486.tsv").read_text(encoding="utf-8")
+    source = list(csv.DictReader(text.split("*/\n")[1].splitlines(), delimiter="\t"))
+    ledger = read(folder / "stations.csv")
+    stations = {r["Event"]: r for r in ledger if r["Sample"]}
+    assert len(ledger) == 60 and sum(int(r["TableRows"]) for r in ledger) == len(source)
+    layers = [r for r in source if re.fullmatch(r"Upper *Scoriae? *2", r["Eruption"], re.I)]
+    assert len(layers) == len(stations) == 7
+    assert set(groups) == {r["EvidenceID"] for r in marks + list(stations.values())} | {"KL49"}
+    for layer in layers:
+        record = stations[layer["Event"]]
+        key = record["EvidenceID"]
+        station, cast = layer["Event"].split("_")[1].split("-")
+        assert key == f"P{int(station):02d}-{cast}"
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (layer["Longitude"], layer["Latitude"])
+        assert layer["Sample label"] in record["Glass"]
+        assert record["Source_cm"] == layer["Thick [cm]"]
+        span = 100 * (Decimal(layer["Depth bot [m]"]) - Decimal(layer["Depth top [m]"]))
+        if key == "P09-1":
+            assert Decimal(bed["Lower_cm"]) == span == 12
+            assert Decimal(bed["Upper_cm"]) == Decimal(record["Source_cm"]) == 13
+            assert fits[key]["Kind"] == "interval"
+        elif key == "P27-1":
+            assert record["Source_cm"] == ">5.0" and bed["Kind"] == "lower_limit"
+            assert bed["Limit_cm"] == fits[key]["Thickness"] == "5"
+        else:
+            assert Decimal(bed["Thickness"]) == Decimal(record["Source_cm"]) == span
+    assert Decimal(survey["KL49"]["Thickness"]) == Decimal("663.5") - 660
+    for key, (bed,) in groups.items():
+        assert all(bed[k] == v for k, v in survey[key].items())
+        if key.startswith("P") or key == "KL49":
+            assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+            assert bed["SectionCompleteness"] == ("partial" if key in {"KL49", "P27-1"} else "complete")
