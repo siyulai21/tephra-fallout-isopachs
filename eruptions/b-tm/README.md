@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/b-tm-phases.csv) · [154 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 38 partial
 
-The long eastern arc runs beyond the Japanese sites. The spatial extent of the thinnest continuation remains uncertain. The model places 80.8% of its median volume beyond the farthest accepted station.
+Provisional volume. The eastern contours extend beyond the Japanese sites. The 0.1 cm contour reaches the antipodal chart rim without field support. The model places 80.8% of its median volume beyond the farthest accepted station.
 
 ![Changbaishan (Paektu) Millennium Eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

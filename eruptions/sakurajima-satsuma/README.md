@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [76 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 70 complete, 6 partial
 
-Provisional volume. Broad outer contours extend well beyond the main station belt. Estimate sensitivity to the distal continuation before using the direct integral. The model places 93.2% of its median volume beyond the farthest accepted station.
+Provisional volume. The 0.5 cm contour extends nearly 1,940 km in the equal-area chart without field support for that reach. The model places 93.2% of its median volume beyond the farthest accepted station.
 
 ![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

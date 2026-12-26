@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [231 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 51 complete, 180 partial
 
-Provisional volume. The broad 4 cm arc encloses a large offshore sector east of Kyushu. Extensive thin fallout beyond the survey controls the bulk estimate. The geographic test covers 63% of measured beds at nominal 95%. The model places 86.8% of its median volume beyond the farthest accepted station.
+Provisional volume. The broad 4 cm arc extends offshore east of Kyushu. The 0.1 and 0.25 cm contours reach the antipodal chart rim without field support. The model places 86.8% of its median volume beyond the farthest accepted station. The geographic test covers 63% of measured beds at nominal 95%.
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

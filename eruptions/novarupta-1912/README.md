@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [108 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 64 complete, 44 partial
 
-The 1 cm outer curve reaches 1.62e+03 km from the vent. The model places 68.5% of its median volume beyond the farthest accepted station.
+Provisional distal extent and volume. The 1 cm outline reaches 1,625 km in the equal-area chart. The distance and width of the southeast continuation depend on extrapolation. The model places 68.5% of its median volume beyond the farthest accepted station.
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
