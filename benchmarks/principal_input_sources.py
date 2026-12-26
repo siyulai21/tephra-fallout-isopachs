@@ -193,6 +193,8 @@ def provenance_reader(slug):
             }[identity[0]]
         elif slug in ("hudson-ho", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
+        elif slug == "kolumbo-1650":
+            label = f"Kutterolf et al. (2021) · Table 3, {raw['Site']}"
         elif slug == "salak-orange-tuff":
             label = "Harpel et al. (2019) · Fig. 5a"
         elif slug == "santa-maria-1902":
