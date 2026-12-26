@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/calbuco-2015-field-review-fitting.csv",
-  "input_sha256": "81f2f2ea64397ac785205bd36a7c0b7fbe2a1be393728630e42a051b5fcc674b",
+  "input_sha256": "738aff3c55ec4b825c06b7d1f13372ba01c0019b7491fd9a5c66edd9dce0c29c",
   "presentation": {
     "title": "Calbuco 2015 eruption",
     "age": "22\u201323 April 2015",
-    "target": "First two pulses \u00b7 256 sections including the KAL transects",
+    "target": "April fallout \u00b7 257 sites including the Bah\u00eda Craft T7 interval",
     "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
   },
   "projection": "+proj=laea +lat_0=-41.33 +lon_0=-72.618 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 8,
     "Measured": 188,
-    "Range": 53,
+    "Range": 54,
     "Upper limit": 7
   },
-  "n_rows": 256,
+  "n_rows": 257,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -50.25216346053977,
@@ -334,12 +334,13 @@
     {
       "file": "detail-14.png",
       "bounds_km": [
-        63.896838738520735,
-        49.41796383741748,
-        95.52307439470451,
-        95.44155514769038
+        62.78862842698407,
+        48.309753525880815,
+        99.47910251792777,
+        107.985707503268
       ],
       "input_rows": [
+        13,
         14,
         15,
         16,
@@ -347,6 +348,7 @@
         33,
         34,
         35,
+        36,
         180,
         181,
         182,
@@ -355,18 +357,20 @@
         188,
         189,
         192,
-        193
+        193,
+        258
       ]
     },
     {
       "file": "detail-15.png",
       "bounds_km": [
-        97.05304309124003,
+        99.47910251792777,
         -9.454975986991473,
         264.17286292411507,
-        95.44155514769038
+        117.47589959512544
       ],
       "input_rows": [
+        12,
         19,
         20,
         21,
@@ -377,6 +381,9 @@
         29,
         30,
         31,
+        89,
+        90,
+        91,
         174,
         190,
         191,
@@ -386,57 +393,73 @@
     {
       "file": "detail-16.png",
       "bounds_km": [
-        78.1176968034601,
-        95.44155514769038,
-        131.31281794106664,
-        142.53383350958762
+        79.71780615916639,
+        119.10260522738191,
+        115.34839005180129,
+        140.81627273419915
       ],
       "input_rows": [
         10,
         11,
-        12,
-        13,
-        22,
-        36,
         37,
         38,
-        39,
         93,
         100,
         101,
         102,
         103,
         175,
-        183,
         184,
-        185,
         204
       ]
     },
     {
       "file": "detail-17.png",
       "bounds_km": [
-        132.69788442707343,
-        95.44155514769038,
-        225.113230792327,
-        142.53383350958762
+        117.34368643198185,
+        132.3703323443849,
+        127.26708806906665,
+        138.69579988469562
       ],
       "input_rows": [
-        87,
-        88,
-        89,
-        90,
-        91,
-        92,
-        97,
-        98,
-        99,
-        176,
-        177
+        22,
+        39,
+        183,
+        185
       ]
     },
     {
       "file": "detail-18.png",
+      "bounds_km": [
+        136.35878311710147,
+        127.52496562416799,
+        165.21239459430683,
+        139.8113334613026
+      ],
+      "input_rows": [
+        92,
+        97,
+        98,
+        99,
+        177
+      ]
+    },
+    {
+      "file": "detail-19.png",
+      "bounds_km": [
+        198.78141974935383,
+        126.11310157034399,
+        218.0378171376069,
+        140.69145624408677
+      ],
+      "input_rows": [
+        87,
+        88,
+        176
+      ]
+    },
+    {
+      "file": "detail-20.png",
       "bounds_km": [
         57.14985131811116,
         156.6536200951968,
@@ -448,7 +471,7 @@
       ]
     },
     {
-      "file": "detail-19.png",
+      "file": "detail-21.png",
       "bounds_km": [
         114.72864410529846,
         146.37962394679536,
@@ -467,7 +490,7 @@
       ]
     },
     {
-      "file": "detail-20.png",
+      "file": "detail-22.png",
       "bounds_km": [
         141.02808608738695,
         144.11960913783466,
@@ -483,7 +506,7 @@
       ]
     },
     {
-      "file": "detail-21.png",
+      "file": "detail-23.png",
       "bounds_km": [
         217.84522509384126,
         144.46083874875796,
@@ -497,7 +520,7 @@
       ]
     },
     {
-      "file": "detail-22.png",
+      "file": "detail-24.png",
       "bounds_km": [
         90.34186085328048,
         164.12471266150055,
@@ -519,7 +542,7 @@
       ]
     },
     {
-      "file": "detail-23.png",
+      "file": "detail-25.png",
       "bounds_km": [
         158.3606308839679,
         163.18366713660433,
@@ -536,7 +559,7 @@
       ]
     },
     {
-      "file": "detail-24.png",
+      "file": "detail-26.png",
       "bounds_km": [
         45.5010989309274,
         186.70736200745998,
@@ -566,7 +589,7 @@
       ]
     },
     {
-      "file": "detail-25.png",
+      "file": "detail-27.png",
       "bounds_km": [
         162.37885404083184,
         186.70736200745998,
@@ -596,7 +619,7 @@
       ]
     },
     {
-      "file": "detail-26.png",
+      "file": "detail-28.png",
       "bounds_km": [
         9.818086137951388,
         26.24249156343632,
@@ -631,52 +654,54 @@
       7,
       8,
       9,
-      26
+      28
     ],
     "observations": 113,
     "split_details": [
       {
         "original_detail": 10,
-        "regional_detail": 26
+        "regional_detail": 28
       }
     ]
   },
   "row_sources": "data/inputs/calbuco-2015-phases.csv",
-  "row_sources_sha256": "2358e27c683c21c7a06eaa788f851e6c4e00199fabe1544eb7223e2047e4f2de",
+  "row_sources_sha256": "dd71fbc791c86677ff14934bc47f50714ab05e74366e264e2180df4fd19b2ed1",
   "reported_input": "data/inputs/calbuco-2015-field-review-reported.csv",
-  "reported_input_sha256": "b6359f7f9be7d1102658a25245580200cd3c6e9e4c39284baf18774f3f11ea7f",
-  "audit": "data/audits/calbuco-2015/segura-provenance.json",
-  "audit_sha256": "30486d7351015cbb64f985f753889cb8f8055bd88472bed372ce833630cfe37e",
+  "reported_input_sha256": "90d0a5ca9234aed8a29900ab7eb15d3819947e85722a74c27579b5decdf72b10",
+  "audit": "data/audits/calbuco-2015/craft-provenance.json",
+  "audit_sha256": "ed780064f2fc88274b71c4bbde592555b80352d595eaa67c002a3cd4e858e795",
   "files_sha256": {
-    "overview.png": "ff2e66df39e945b4848159c45c0c4f78a8bb373be16f573112d9620a84e90c38",
-    "detail-01.png": "7dc09ad4178e672266c21cad2a5833a5eccd6ee1f505975a89b6746eef52fca6",
-    "detail-02.png": "73f26c147b4b04cf60c60f7f12e8f3c32ef7efb5063ae2e1dfd714839283b1c8",
-    "detail-03.png": "6823d9b28df9e93ed158240553f45248443fa840fce4208b9029e69dfdbcde83",
-    "detail-04.png": "b79c4e93994ad8d45bf0d9732e3c5b9663356aae59e4741adc2da7d24865196f",
-    "detail-05.png": "337cf4a6db211cd626cf7c30fb01df5f6a84c5461cc61f30add61e5b745b5858",
-    "detail-06.png": "630542ab631055156c3f8f8c6f66a1889d855213ba75b12b86fc83306ec0ba17",
-    "detail-07.png": "6ebeaf2da879264abfc3d57cb37b262158a01152241e0bd304ee09efba5d945c",
-    "detail-08.png": "3f4206229f41906335ae8b0a46f968920d3776b0e129e01dd9a7a0757bcbd977",
-    "detail-09.png": "555b3ba40f633a1e4aaec99ed990dba6db0abce8edad519483025a5dfe8814bf",
-    "detail-10.png": "d3355b4d68a356ad3302482b31c6fe51f70e3562ad578e3ccba29db074e3b8d9",
-    "detail-11.png": "f0fe41363832eb50d19799c86739be0c451332789de0b33248d39c67cf72e15b",
-    "detail-12.png": "244f066d928438737ff0ddfe39390f2140d2090fb2a271330fda2a509a439915",
-    "detail-13.png": "565b252c19dd1c89e983b074bc29d0eb253a0293ef411ac4c55e3fdc94a7eeb4",
-    "detail-14.png": "04ebf80194ac86a1cffb67e369ea5abe05fe8103a03c984025dc9330937d64e9",
-    "detail-15.png": "891eec89812b517d71705c16d2b1a18c564789b9874e793811a3a0d999126ba3",
-    "detail-16.png": "6d92f5b540e62b23676563f94fde497f7211c87b9ded64fd93c7ae4e1bf28639",
-    "detail-17.png": "2af3a1a708f4a2181f94d52452ebf2cf78981ec83a46b32dad2491a62d39c7b1",
-    "detail-18.png": "a3faf2694b85e20698b3fe81dd13666c9924d86b38c92c4211850bd6d81c7c02",
-    "detail-19.png": "05609e58870ae557fcad5742100558939866df2e9884e2e45854e8b3de729678",
-    "detail-20.png": "11aaf8babe74654d7f7733e4df90034175b5d997965d8efcfc40ed6569d65f6b",
-    "detail-21.png": "6e5f40517f5fbbf9ab534cdeb28ccdddb16b29db9c6bf0f9a0374cf56fec8945",
-    "detail-22.png": "835011cc7ca7ab838e52e14c2ce09e6b021a2fceb596e31087628887e3466180",
-    "detail-23.png": "bd6ced90373bb65a0246c6ecfdb69693bf98518ba8d5539ff98b78a7437c8719",
-    "detail-24.png": "722f51bd5373fbd1d3b2b9d6a0116192304d43030ba9cf4e5410ee3b4d2dcd5e",
-    "detail-25.png": "c3cf1ae3ea95d22f215c04303c060ce1ba213cb5a956a59db9d61c83f2edb7a0",
-    "detail-26.png": "8973949074fefdd0e74e526d6869779116614db63110455f19ab46dc6957580f",
-    "near-vent.png": "a2c6105d989769d2464f3c75588f12bcc7785a2de60cbc86c83d09830a39f8d1",
-    "sites.csv": "d96513c625ebfd24b6ec95bfc1cf467b370dfb5f5d7613df25032ed1a15dd203",
-    "README.md": "ef25006a5435c22bb06dec800b8e20412e6c7922d3446246509776384d600e04"
+    "overview.png": "1ad2781a4a4cb8ab7d6f52d0f01f421be9d65e6fd5a4411ba5dfbe2ef01165b5",
+    "detail-01.png": "23aeb7da017ecbad64648a73c3df78df1eaa544ea922752898981d284a77ee6f",
+    "detail-02.png": "a7770c52d946c26855c05cc0ca44ca495f7a0aff146f7b30741f9696ec1f6819",
+    "detail-03.png": "f507e1d75ba323d5828623d96d30aa132cbe1f5bff07eaad04f979ebb8664722",
+    "detail-04.png": "15ccfb6eacf6811cf73f5cb03371ebcdbdbf0ce1294032728291b6f3b632dd0e",
+    "detail-05.png": "9bf74c279c0a515b03ad74c459fc5e91367164523d4308d9986aa82c8626e4a7",
+    "detail-06.png": "6dafb2d02c75a789e8d87c8875a817c65986b15935f8e24b48973b7006155783",
+    "detail-07.png": "7d07c2305f69ef256fe2ae196c309c54c5e42c5cdff93d5a49df0f63549afb7b",
+    "detail-08.png": "accc338a8f2b7109e45b260b3003d736907c71b159e11495062add90676df5e5",
+    "detail-09.png": "df3fdb8bdd625c7b80c39d17a45d8e759cc90c5852883c4f7329e7565be60a06",
+    "detail-10.png": "4442d2eefb1b5f90776ae273a0cd24cd2264dd3c9fc0315a4d3eeeae34b49e85",
+    "detail-11.png": "65311a6a16a1174d8a5c1a880acd1ca82261787ed6faed24c2e44c968385ab73",
+    "detail-12.png": "fa36de46f2f389f4f5c43f0d4ca08f4c3c12d30cfaff8a4353edceddc881dff0",
+    "detail-13.png": "2fabd5d955a8a6e61e40d13ff6cdeec86cd2b5619a60dc3e39e2c33d478c7fcf",
+    "detail-14.png": "b8c4b44a9d1d3622f77ace039f1cc2803f8cbb6a858504935eb77bb1384f7b0b",
+    "detail-15.png": "15afadcd4ec0fa5360c953b0ba28c9f0d485ac951ac0a9064f7d3f46a3545e0c",
+    "detail-16.png": "2f750422f4dce8b80a2daa6be234165b809cd07973ebc53fbdf3df8e21573a03",
+    "detail-17.png": "f7342747cee8155be77bd09f0b1c321a0505f2cc8a16067ff05688fa39bfb96c",
+    "detail-18.png": "f27ea8c22d996bd9e6dcedbbe60614095663aa05a8b3d5c2aa5c52036ee1d395",
+    "detail-19.png": "57e05840bf3f3717973cce2b160a2a11c8ece714e90638d107e5f000726085ff",
+    "detail-20.png": "baf4f591be7cc6af5a3054e9e21ccf59d19c72f22cbd2e45ef011e0b81591327",
+    "detail-21.png": "6d581b6ee58d29de0c709fe7d43728f2ac04d0f09d28fe50b32555c20ccd2e5c",
+    "detail-22.png": "974be695eefbac97c6780fec8a001acbfefcda5e3278ba213d77d64c5863c17e",
+    "detail-23.png": "9aeaa3735a661e0d523fa5fa3b79c9760602c825d8433042840766e21970eb11",
+    "detail-24.png": "e55ec514b08a953dc0d726b3e8a136e6d85299f8e62012ad93aa417554fa5d13",
+    "detail-25.png": "41e680e4dbf4ee3bde7adc263daa348c7468cf3ea76cfd9e940feadb46f75f52",
+    "detail-26.png": "b36c99ad992bac7bf34ccff9df82bfeddec74307856f4edad95a456e52e676e5",
+    "detail-27.png": "743ba0a24cfc157f1dde0762650798162747fc7f8a22ac49a2bef67895d58258",
+    "detail-28.png": "d9cdfed65bd3397e1299c920991b638bf8dfe071c0922e06c3a29dc61ee70c26",
+    "near-vent.png": "308e083b0c9574738f52c33ac441387480c8cf3fec9f6188134326c64ff965e2",
+    "sites.csv": "32374099c596330b9d67b37c964afd1fb1a209935be47a3876b25b92fdfb5162",
+    "README.md": "d4b6bb8d3b514a70d648eda4d0f61cab00daadbffe9d7311fa4d1404841f0213"
   }
 }

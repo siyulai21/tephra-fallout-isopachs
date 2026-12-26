@@ -362,7 +362,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 37
+    assert len(groups.keys() - original) == 38
     assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
     assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
     assert groups["KA-MW97"][0]["Thickness"] == "20"
@@ -775,14 +775,14 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 @pytest.mark.parametrize("slug,extra", [
     ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
-                       "GA-CALRO-2"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
+                       "GA-CALRO-2", "L24-PIE1-10422-T7"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
-                             "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3")}),
+                             "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3")} | {"L24-PIE1-10422-T6"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -823,6 +823,8 @@ def test_caulle_station_columns_and_limits():
     stations = {"PC-" + r["station"].split(" (")[0].replace(" ", "").upper(): r for r in table}
     distal = {"PC-VE12-CCT15": "0.1", "PC-LL12-CCT16": "0.1", "PC-SR2011": "3.4",
               "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5"}
+    t6, = groups.pop("L24-PIE1-10422-T6")
+    assert (t6["Thickness"], t6["SectionCompleteness"]) == ("3.5", "complete")
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -918,7 +920,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 256
+    assert len(rows) == len(survey) == len(phases) == 257
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -927,7 +929,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
-    assert sum(bool(r["Measurement_date"]) for r in rows) == 204
+    assert sum(bool(r["Measurement_date"]) for r in rows) == 205
     assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
     assert survey["V-CAL073"]["Thickness"] == "0.05"
     assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
@@ -1047,7 +1049,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 92, 4), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 93, 5), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1159,6 +1161,12 @@ def test_new_registers_cover_every_field_station(slug):
             assert endpoints(r) == (min(endpoints(a)[0], endpoints(b)[0]),
                                     max(endpoints(a)[1], endpoints(b)[1]))
             continue
+        if key == "S060" and slug == "shikotsu-1":
+            # WS-7-1, p. 27 labels Spfa-1 >6 m under the flow unit.
+            bed, = beds
+            assert (bed["Kind"], bed["ThicknessCompleteness"]) == ("lower_limit", "minimum")
+            assert Decimal(bed["Limit_cm"]) == Decimal(r["Thickness"]) == 600
+            continue
         if key == "OPP-B1" and slug == "shikotsu-1":
             continue  # revised against Figs. 8–9 below
         if slug == "tajogaite-2021" and key.startswith("R"):
@@ -1234,7 +1242,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Lon"], fumonke["Lat"]) == ("141.781666667", "42.777222222")
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
-    assert len(survey) == 293 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 296 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     a2, = groups["GUIDE-3"]
     assert (a2["Phases"], a2["SectionCompleteness"]) == ("A2a_fall+A2b_fall", "partial")
     assert a2["Kind"] == "upper_limit" and a2["Limit_cm"] == "10"
@@ -1245,6 +1253,12 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert survey["OPP-B1"]["Limit_cm"] == "360"
     assert endpoints(survey["S201"]) == (4, 24)
     assert survey["S060"]["Limit_cm"] == "600"
+    assert (survey["K83-KR"]["Lower_cm"], survey["K83-KR"]["Upper_cm"]) == ("230", "250")
+    assert survey["K83-SZ"]["Thickness"] == "670"
+    pit = groups["H01-GZ"]
+    assert [r["Phases"] for r in pit] == [f"Spfa1_L{i}" for i in range(5, 0, -1)]
+    assert [r["Thickness"] or r["Limit_cm"] for r in pit] == ["30", "150", "130", "90", "90"]
+    assert (survey["H01-GZ"]["Kind"], survey["H01-GZ"]["Limit_cm"]) == ("lower_limit", "490")
 
 
 def test_tajogaite_road_and_conflicting_roof_log():
@@ -1751,7 +1765,10 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 66 and len(survey) == 48 and fits.keys() == survey.keys()
+    assert len(groups) == 67 and len(survey) == 49 and fits.keys() == survey.keys()
+    ko, = groups["KBP08-48"]
+    assert endpoints(ko) == endpoints(survey["KBP08-48"]) == (7, 11)
+    assert (ko["Lon"], ko["Lat"]) == ("154.8185000", "49.4016667")
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == {
         "K05", "K07", "Chs-4", "Chs-4a", "LV29-108-4", "LV29-108-5", "LV29-112-2"}
     for key, top, base, lon, lat in [
@@ -1897,3 +1914,29 @@ def test_raluan_scoria_original_labels_and_adelaide_sections():
         else:
             assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
             assert (bed["Kind"], bed["Thickness"], point["Reported_lower_limit_cm"]) == ("measurement", cm, "")
+
+
+def test_bahia_craft_two_dated_beds():
+    six, = sections("cordon-caulle-2011")["L24-PIE1-10422-T6"]
+    seven, = sections("calbuco-2015")["L24-PIE1-10422-T7"]
+    assert (six["Lon"], six["Lat"]) == (seven["Lon"], seven["Lat"]) == ("-71.629777778", "-40.785500000")
+    assert endpoints(six) == (Decimal("3.5"), Decimal("3.5"))
+    assert endpoints(seven) == (Decimal("0.3"), 1)
+    assert seven["Kind"] == "interval" and "radiograph" in seven["Reference"]
+
+
+def test_matsumoto_separate_trenches_and_gsj_profiles():
+    at, = sections("aira-osumi")["AT-MAT-T1"]
+    ka, = sections("kikai-akahoya")["KA-MAT-T5"]
+    bunmei = sections("sakurajima-bunmei")
+    t6, = bunmei["GSJ-1D-08"]
+    other, = bunmei["MAT-17E"]
+    assert [v["Thickness"] for v in (at, ka, t6, other)] == ["18", "18", "0.3", "0.2"]
+    assert {v["SequenceScope"] for v in (at, ka, t6, other)} == {"undifferentiated_distal"}
+    assert {(v["Lon"], v["Lat"], v["SectionCompleteness"]) for v in (at, ka, t6)} == {
+        ("131.37349", "31.99062", "complete")}
+    assert other["SectionCompleteness"] == "partial"
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["sakurajima-bunmei"]["reported_file"])}
+    assert "MAT-17E" not in survey and survey["GSJ-1D-08"]["Thickness"] == "0.3"
+    assert {k for k, r in survey.items() if "estimate of typical thickness" in r["Reference"]} == {
+        "GSJ-1" + key for key in ("A-03", "A-05", "A-06", "A-08", "D-33", "D-39", "D-44", "D-45")}

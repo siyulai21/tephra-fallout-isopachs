@@ -6,17 +6,17 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Cord\u00f3n Caulle 2011 eruption",
-    "input_sha256": "2561e447f3a64934fbf7bbee97ba81e7b8b7bc9c9b37a21ce8673ca7af745b3a",
+    "input_sha256": "1d4c19b4f039ebb06ce73241f88d41bf7a991b5505bba45d07e87fa559384bee",
     "inventory_sha256": "e64881f345e9d5b89f263360375f4fd9e09f2211cbebfd32dd2b3b2d576d6ee4",
     "presentation": {
       "title": "Cord\u00f3n Caulle 2011 eruption",
       "age": "June 2011",
-      "target": "Units I\u2013III and distal fallout \u00b7 4 whole sections and 88 minima",
+      "target": "Preserved fallout \u00b7 93 sites including Bah\u00eda Craft T6",
       "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
     },
-    "reported_source_sha256": "eb7d4a8b51c7aca06b7b255e12c538ba5b2037e9efa5431b008008fb3c06e1ce"
+    "reported_source_sha256": "b08651456d6de1c810de3f589af05169033718acc7fcffa73708f2f711b68371"
   },
-  "observations": 92,
+  "observations": 93,
   "training_rows": [
     88,
     89,
@@ -67,6 +67,7 @@
     54,
     63,
     19,
+    94,
     87,
     61,
     65,
@@ -114,7 +115,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "2561e447f3a64934fbf7bbee97ba81e7b8b7bc9c9b37a21ce8673ca7af745b3a",
+    "input_sha256": "1d4c19b4f039ebb06ce73241f88d41bf7a991b5505bba45d07e87fa559384bee",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -142,28 +143,28 @@
       },
       {
         "start_km": 16.970562748477143,
-        "axis_deg": 121.32549435019735,
+        "axis_deg": 121.32832185008729,
         "gap_deg": 191.90848929382037,
         "centre_deg": 250.87050323361652,
-        "strength": 0.9896840271459547
+        "strength": 0.9896999300728437
       },
       {
         "start_km": 24.0,
-        "axis_deg": 118.51697754627763,
+        "axis_deg": 118.5461193013683,
         "gap_deg": 205.47364353798312,
         "centre_deg": 244.08792611153515,
         "strength": 1.0
       },
       {
         "start_km": 33.941125496954285,
-        "axis_deg": 114.98021451784173,
+        "axis_deg": 115.047959246978,
         "gap_deg": 295.24435464767436,
         "centre_deg": 286.46225837873703,
         "strength": 1.0
       },
       {
         "start_km": 48.0,
-        "axis_deg": 112.55586930780666,
+        "axis_deg": 112.64994440901262,
         "gap_deg": 295.24435464767436,
         "centre_deg": 286.46225837873703,
         "strength": 1.0
@@ -183,23 +184,23 @@
         "width": 161.32123228450433
       }
     ],
-    "training_bearings": 92,
+    "training_bearings": 93,
     "rings_km": [
       129.73899780602054,
       259.47799561204107,
       518.9559912240821,
       1037.9119824481643
     ],
-    "station_max_error_log10_cm": 0.000688923793338958
+    "station_max_error_log10_cm": 0.0006857123670745979
   },
   "validation": {
     "distal": {
       "measured": 2,
-      "minimum": 21,
+      "minimum": 22,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 2.4194485375375967,
-      "minimum_nll": 3.103292516341018,
+      "measured_nll": 2.334010482552106,
+      "minimum_nll": 2.850043558747928,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.0,
@@ -207,29 +208,29 @@
       "checks": true
     },
     "geographic": {
-      "measured": 4,
+      "measured": 5,
       "minimum": 88,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.7346785197590906,
-      "minimum_nll": 1.5367886884139224,
+      "measured_nll": 2.1982424804659635,
+      "minimum_nll": 1.6418729473514533,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.25,
-      "coverage95": 0.75,
+      "coverage50": 0.0,
+      "coverage95": 0.375,
       "checks": true
     },
     "quadrants": {
-      "measured": 4,
+      "measured": 5,
       "minimum": 88,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 2.221569679760229,
-      "minimum_nll": 2.8604059262755728,
+      "measured_nll": 2.1049407324493012,
+      "minimum_nll": 2.8249706547362683,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.3333333333333333,
-      "coverage95": 0.8333333333333333,
+      "coverage50": 0.375,
+      "coverage95": 0.875,
       "checks": true
     }
   },

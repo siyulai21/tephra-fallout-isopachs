@@ -58,7 +58,9 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     original, = wrapped_records([case])
     old = {r["EvidenceID"]: r for r in read_csv(original["path"])}
     current = accepted(case["slug"])
-    assert list(current) == [*old, "IRG-2020"]
+    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ"]
+    assert current["H01-GZ"]["Thickness"] == current["H01-GZ"]["Reported_lower_limit_cm"] == "490"
+    assert current["K83-KR"]["Kind"] == "interval"
     fumonke = current["IRG-2020"]
     assert fumonke["Thickness"] == fumonke["Reported_lower_limit_cm"] == "140"
     assert [old[k]["Thickness"] for k in ("S189", "S191", "S192")] == ["28", "15", "10"]

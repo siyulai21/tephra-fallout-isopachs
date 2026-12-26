@@ -1,5 +1,9 @@
 # Independent Kyushu sections
 
+## Matsumoto T-5, Kunitomi
+
+The [Matsumoto excavation logs](../Sakurajima-historical/matsumoto.md) identify an 18 cm laminated K-Ah bed between soils. Keep the reported total as one complete, undifferentiated distal marker. There is no basis for assigning the whole bed to the opening pumice or changing its fit.
+
 ## KY core at Yoshimoto Bridge, Kushira River
 
 [Matsushita (2002), pp. 302–305, Fig. 1, Table 1 and §II.5](https://doi.org/10.4116/jaqua.41.301) identifies the 56 m KY core (串良川吉元橋, elevation 5 m) on the Kimotsuki Plain. Table 1 places **K-KyP** at **18.82–19.03 m**. The 21 cm difference matches the explicit thickness of 幸屋降下軽石 (Kōya fall pumice) on p. 305. The base elevation of −14.03 m provides a second depth check. The text distinguishes the fall from the overlying roughly six metres of pumice-bearing sand. The shells at 19.88 m and 13.40 m bracket the event in the succession. The younger Ikeda pumice and older Sakurajima P13 have separate depths.

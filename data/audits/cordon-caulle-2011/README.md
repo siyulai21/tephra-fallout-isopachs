@@ -1,17 +1,19 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [92 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [93 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+
+The [Bahía Craft core](BAHIA_CRAFT.md) adds 3.5 cm of primary T6 ash at PIE1-10422. The same log preserves the younger [Calbuco T7](../calbuco-2015/BAHIA_CRAFT.md) as a distinct bed.
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
 ## Six additional sections beyond the Pistolesi survey
 
-The phase table records 92 sections, 38 complete and 54 partial. The
-published survey retains four directly corroborated totals and 88 minima.
+Including T6, the phase table records 93 sections, 39 complete and 54 partial. The
+published survey retains five directly corroborated totals and 88 minima.
 Of those minima, 34 have inferred local coverage in the phase table. That
 inference leaves their original measurement bounds intact.
 
-The six new rows each represent a single undivided local deposit. No field log
+The six earlier rows each represent a single undivided local deposit. No field log
 identifies individual A–F, G, H, K or later beds at these stations. Each
 row is `undifferentiated_distal` with unknown phase attribution. Report
 a minimum where the survey predates the end of fallout or only the

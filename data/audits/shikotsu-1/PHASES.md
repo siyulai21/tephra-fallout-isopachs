@@ -1,10 +1,10 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [293 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [296 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
 
 The [Pacific core review](README.md#pacific-core-corrections), 360 cm Opoppu minimum and six basal packages fitted at their minima are unchanged. The map gives 244 cm against the Fumonke minimum of 140 cm. Adding this near-source exposure moves Y00-080 into the outer holdout. The measured loss there changes from 1.631 to 1.622. The 95% intervals now cover 62 of 63 measured beds in that band, up from 60 of 62.
 
@@ -60,7 +60,7 @@ At [field-guide Stop 3](https://doi.org/10.5575/geosoc.2018.0038) in Hayakita–
 
 The three accepted MD179 horizons retain their measured depths and complete local coverage. [Nakamura et al. (2013)](https://doi.org/10.3720/japt.78.79), Table 1, Fig. 2 and §5.5, pp. 84–85, discuss the fine bubble-wall glass and suggest dispersal of co-ignimbrite ash by secondary explosions. [Nagahashi et al. (2018)](https://doi.org/10.4116/jaqua.57.65), pp. 66 and 71, contrast those horizons with other distal occurrences and leave three possibilities for widespread Spfa-1. Preserve **pumice fall, co-ignimbrite ash or both** as ambiguous alternatives in each of 3296, 3299 and 3304. These are process-level candidates, with no tie to a specific proximal B subunit. Each is one observation. The earlier undifferentiated label could admit an assumed full-sequence total. Do not extend these alternatives to the unlogged stations. No change to the exclusions at 3301.
 
-## Bibi, Shirataki and the Shizukawa borehole
+## Bibi and Shirataki
 
 **S074 · Bibi borrow pit, Tomakomai.** [Yanagida (1994), pp. 205–206, Figs. 1–2](https://doi.org/10.4116/jaqua.33.205) identifies Katsui’s fossil forest locality D. The printed 42°44′26″ N, 141°43′28″ E converts to the exact coordinate pair recorded for GSJ feature 74. The paper predates JGD2000, so the numeric match identifies the record without implying metre-scale spatial accuracy. Keep S060, the 6 m Bibi log about 2 km north, separate.
 
@@ -68,7 +68,29 @@ Here `Spfa1_package` refers to the bedded **pumice fall beneath Spfl**. The colu
 
 **S034 · Shirataki check.** [Nakamura, Hirakawa and Naganuma (1999), Figs. 1–2, pp. 618, 620, 627](https://doi.org/10.5026/jgeography.108.5_616) show Loc. 5 behind the starch factory on the north side of the valley, near the [GSJ coordinate](https://maps.gsi.go.jp/#13/43.880278/143.165000/). The logged Sit2b ash is about 10 cm thick, about 5 cm below Sit1 and above fan gravel. The authors correlate it with Spfa-1 using glass (about 95%, refractive index near 1.502) and orthopyroxene (γ = 1.730–1.735). This supports the existing 10 cm local bed. It cannot establish a separate observation or a particular airfall pulse. The nearby Sit2a sections represent Kc-Sr. Preserve the undifferentiated assignment. PDF SHA-256 `b15e96ac587c476f02c5e59e373875139fe1db601ce3617a910a9f244f55a2c9`.
 
-**Shizukawa.** [Kondo et al. (1984), p. 317 and Fig. 3](https://doi.org/10.4116/jaqua.22.313) report 12.2 m for SZ-VIIb. This interval contains Spfa-10, -8, -7, -4, -3, -2 and -1 plus loam. The logged aggregate provides no useful separate thickness for Spfa-1. Exclude it.
+## Gozensui and Bibi · two measured faces
+
+**H01-GZ · 御前水土取場, Tomakomai.** [Hoe et al. (2001), pp. 147–150, Figs. 1 and 3](https://doi.org/10.15080/agcjchikyukagaku.55.3_145) describe site ② in a residential excavation. Their Fig. 3 caption warns that vertical distances are schematic. Use the five printed thicknesses at this face. From the exposed base up, L5 yellow pumice is **≥30 cm**, L4 brownish-yellow pumice 150 cm, L3 yellowish-white pumice 130 cm, L2 laminated brown pumice 90 cm and L1 coarse white pumice 90 cm. These are local fall units. The source supplies no crosswalk from these units to A–F. Keep one partial section with five disjoint rows. The sum of the minima equals the authors’ Spfa1 **490 cm+**. Use that minimum once in the survey. Exclude the overlying 150 cm of Spfl and all individual radiocarbon sample lengths.
+
+To locate ②, render leaf 3 of the [PDF](https://www.jstage.jst.go.jp/article/agcjchikyukagaku/55/3/55_KJ00004412534/_pdf) at 3400 pixels high (SHA-256 `99c91f4a756a2c713e40da3eedae66ede02cad550fac8bc2fc8c2d2745a48620`). With coordinates measured right and down from crop origin (310,190), the station centre is (1134,880). At this row 141°30′ and 141°45′ E lie near x = 400 and 1222. At this column 42°50′ N is near y = 520. The 5 km scale spans about 200 pixels. This gives 141.72324° E, 42.75233° N on the source map. Assume the historical Tokyo datum for this pre-JGD2000 sheet. Converting EPSG:4301 to EPSG:4326 gives 141.7195° E, 42.7548° N. Allow roughly 0.5 km for plotting and datum uncertainty. The Bibi bridge symbol ① at (1149,850) lies about 0.84 km north-northeast of ②.
+
+**S060 · Bibi, Hayakita.** [Machida and Yamagata (1996), WS-7-1, pp. 26–27](https://docs.ikgm.net/Tephras_in_Japan_1996_corrected/tephras_1996_en.html#ws-7-1) describe a factory cliff logged in 1990 at 25 m elevation. The text gives 6 m and the GSJ record reads 600 cm. The [section sketch](https://docs.ikgm.net/Tephras_in_Japan_1996_corrected/images/p48_63.png) explicitly labels Spfa-1 **>6 m** and ends within pumice. Use the labelled minimum, preserving the existing 600 cm survey limit. The overlying Spfl is 7–8 m. At Gozensui the logged cover of Spfl is only 1.5 m. The different faces, settings and overburden support separate observations despite possible overlap of the broader workings. The printed Bibi coordinates (42°45′30″ N, 141°43′30″ E) lie about 0.68 km from ② on the historical graticule and 0.60 km from its transformed position as stored. Never add the two local sections together.
+
+## Shizukawa core and Karumai outcrop
+
+**K83-SZ · Shizukawa, Tomakomai.** [Kondo (1983), p. 214 and Fig. 4, p. 212](https://doi.org/10.15080/agcjchikyukagaku.37.4_205) gives **670 cm** for Spfa 1 in C(6) and specifically contrasts that unusually thick bed with the previous regional maximum of 450 cm. Use the explicit bed measurement. The three sampling positions in the pumice column belong to that one bed. The log continues into loam (7) below and 100 cm of loam B(5) above. [Kondo et al. (1984), Figs. 2–3, pp. 315–317 and footnote 7](https://doi.org/10.4116/jaqua.22.313) describe the 80 m borehole at surface elevation 20.16 m and equate C with SZ-VIIb. Its 12.2 m aggregate includes older falls and loam and remains excluded.
+
+**K83-KR · Karumai, Atsuma.** In Kondo (1983), Fig. 2, use the Spfa-1 bracket across KR-12 to KR-15 once. The section continues upward through a separate ash-bearing horizon into the Tarumai beds and downward through finer material into Spfa-2. The 1 m bar gives an approximate **230–250 cm** interval. Keep the range in both surveys. The two K83 logs identify the fall package and show both boundaries of the local deposit. Code each as a complete section with certain attribution at package scale. Neither log resolves A, B or F separately.
+
+### Reading the Kondo logs and maps
+
+Use full-page `pdftoppm -singlefile -f N -l N -scale-to H -png` renders, with x right and y down from the upper left. The page numbers below count PDF leaves. The two [1983 figures](https://www.jstage.jst.go.jp/article/agcjchikyukagaku/37/4/37_KJ00005303304/_pdf) are in SHA-256 `fd29e1f7756fdb0154d2a875dac59638692aa0d8161407fadf46f8deead7f677`.
+
+* **Thickness at KR.** On leaf 3 at H = 2450, crop from (220,136). In the crop the 1 m ruler runs from about y = 89 to 199, the Spfa-1 bracket from about 313 to 576. Allow two pixels per bed edge and one per ruler tick. The resulting 100 × 259/112 to 100 × 267/108 cm rounds outward to the nearest 10 cm. Table 1 measures other horizons. No thickness comes from a contour.
+* **Position at KR.** On leaf 2 at H = 3600, crop from (1360,1425). Interpolate the Fig. 1 Karumai point (788,762) between the 141° and 142° E lines (x ≈ 166 and 828) and the 43° and 42° N lines (y ≈ 473 and 1371 at the target). Retain 141.940° E, 42.679° N as a district-scale position. Allow roughly 1.5 km for the symbol, generalized geography and unspecified historical datum. S102, the nearest existing location, is 2.74 km away.
+* **Position at SZ.** Use the more detailed [1984 map](https://www.jstage.jst.go.jp/article/jaqua1957/22/4/22_4_313/_pdf) (SHA-256 `98494d7f036ee1471a9eba23a56c577d019a1e380839cba80a66dc06bcb2d5e8`), leaf 3 at H = 1200. Match Fig. 2 against the [GSI standard map](https://maps.gsi.go.jp/#12/42.642/141.818/) using a four-by-four 256 px tile mosaic starting at z/x/y = 12/3660/1508. Pond west of SZ (108,427) → (245,656), Atsuma mouth (232,500) → (478,804), Mukawa (352,568) → (715,918), Hayakita (157,189) → (420,180), Atsuma (266,273) → (587,344). A least-squares similarity takes SZ (182,442) to (402.1,671.9), or 141.818° E, 42.642° N after rounding. Residuals span 0.41–0.83 km. Allow about 1.2 km for this map estimate. S104 is 3.11 km away.
+
+**Overlap checks.** The Ninomiya column on the same Fig. 2 starts within Spfa-1 at the plotting limit. Its map symbol covers the vicinity of S011. It offers no secure independent full bed at that locality. [Kato et al. (1995), p. 310, Figs. 1–2 and §II](https://doi.org/10.4116/jaqua.34.4_309) show at least 1 m of Spfa 1 above Kt-1 at Loc. 1 on the Shiomi sea cliff. Its position near the railway and the numerical bound agree within a few hundred metres with the S073 minimum. The GSJ table lacks a source-section key. Retain S073 alone and leave the exact correspondence open.
 
 ## Spfa-1 in the original field surveys
 
@@ -113,3 +135,17 @@ The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob
 In the expanded survey the new readings at S189, S191 and S192 move three measured beds to range, minimum and ceiling respectively. S190 moves to the cruise longitude. S201 already used the reinspection. The lower measured losses therefore compare different samples. Distal range loss rises from 2.140 for four intervals to 2.981 for five.
 
 The expanded median gives 459 cm at Opoppu against the 360 cm minimum and 12.0 cm within the 4–24 cm envelope at C9001C. At S189, S190 and S191 it gives 9.83, 6.00 and 4.59 cm, below all three lower endpoints. These are in-sample checks. The [offshore sensitivity tests](README.md#how-much-the-pacific-readings-matter) quantify the effect of removing distant evidence from the principal survey.
+
+## Regional fit after the field review
+
+The [current map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png) uses 296 regional observations. There are 307 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [154.6924 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) to **155.0469 km³**. Exploratory omission of `H01-GZ` keeps the Bibi record and both Kondo sections. The median integral becomes 154.905 km³. This checks the effect of giving the nearby pit a separate observation. The field descriptions determine inclusion. Each check removes the named rows before fitting, without moving neighbouring sites. Use the primary model and the same whole-Earth integration settings.
+
+The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sampled Pacific. Medians of 330 cm at Gozensui and 309 cm at Shizukawa fall below the 490 cm minimum and 670 cm borehole reading. At Karumai 218 cm falls below the graphical 230–250 cm bracket. Retain the distal minimum warning.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.277 (229) | 96.3% | 1.508 (50) | 0.524 (6) | 2.178 (11) |
+| Quadrants | 1.714 (229) | 98.8% | 1.088 (50) | 0.294 (6) | 2.257 (11) |
+| Outer distance band | 1.619 (63) | 98.4% | 3.787 (3) | 0.839 (3) | 3.011 (5) |
+
+Measured negative log loss before and after the change, in table order, was 1.277 → 1.277 · 1.717 → 1.714 · 1.622 → 1.619. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Membership unchanged. [Predictions by fold](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/folds.csv).

@@ -1,10 +1,12 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [323 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [328 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+
+The [Mount Rainier logs](RAINIER.md) add five layer O localities and relocate the McNeeley section. Use the 5–6 cm field interval there. The [phase register](../../inputs/mazama-phases.csv) has 541 rows.
 
 The earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 323 sites · **98.765 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 323 sites · **98.765 km³** of bulk fallout
 
 Removing the [mislocated shelter record](#paisley-cave-2) lowers the range count by one. The 30 cm primary minimum at [section 104](#youngs-sampled-horizons-and-the-reworked-cap-at-section-104) remains in the survey. The median there is 32.0 cm. The Montana and Idaho upper limits still assume local retention.
 
@@ -16,7 +18,7 @@ Removing the [mislocated shelter record](#paisley-cave-2) lowers the range count
 
 [Previous regional-flanks fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382/eruptions/mazama/results/angular-reach+regional-flanks/README.md) · 98.039 km³. Compare losses within each observation type. The samples can change when the outer distance band is redrawn.
 
-The [phase table](../../inputs/mazama-phases.csv) has **536 readings at 332 sections**. It retains 302 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures and [13 Idaho cuts](#idaho-ash-beds). The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
+The [phase table](../../inputs/mazama-phases.csv) has **541 readings at 337 sections**. It retains 302 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures, [13 Idaho cuts](#idaho-ash-beds) and five additional Rainier logs. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
 
@@ -192,9 +194,9 @@ Figures 6 and 19 check drainage and order. Use the original mileages along roads
 
 ## Expanded climactic survey
 
-[323 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
+[328 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
 
-The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 323-site regional-flanks fit. The [312-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b81bd0829e330c6c13991a7c31b1fe7e966776de/eruptions/mazama) preserves the survey before Idaho. To reproduce that fit use the [earlier fitting CSV](../../replay/mazama-montana-fitting.csv) with its [original reports](../../replay/mazama-montana-reported.csv), [phase register](../../replay/mazama-montana-phases.csv) and [hashes](montana-provenance.json). The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 328-site regional-flanks fit. The [312-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b81bd0829e330c6c13991a7c31b1fe7e966776de/eruptions/mazama) preserves the survey before Idaho. To reproduce that fit use the [earlier fitting CSV](../../replay/mazama-montana-fitting.csv) with its [original reports](../../replay/mazama-montana-reported.csv), [phase register](../../replay/mazama-montana-phases.csv) and [hashes](montana-provenance.json). The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
 
 ### Sensitivity to the Idaho limits
 

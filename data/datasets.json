@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall excluding the mislocated Paisley shelter · 323 sites",
+        "target": "Climactic airfall · 328 sites including six Mount Rainier layer O logs",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/paisley-provenance.json",
+      "audit": "audits/Mazama/rainier-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-rainier-fitting.csv",
+          "reported_file": "replay/mazama-pre-rainier-reported.csv",
+          "audit": "audits/Mazama/paisley-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall excluding the mislocated Paisley shelter · 323 sites",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-rainier-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "faddf92a30fabc0b3790448031248bc35bf6b3f8c716294cde2f98cd1aa51a4c",
+          "reported_sha256": "f21ee3a4b014738fa698cbb276ef0db07fb96f3599ccf665baab5b1a0341eb49"
+        },
         {
           "file": "replay/mazama-pre-paisley-fitting.csv",
           "reported_file": "replay/mazama-pre-paisley-reported.csv",
@@ -695,16 +712,33 @@
       "presentation": {
         "title": "Sakurajima Bunmei eruption",
         "age": "1471–1476 CE",
-        "target": "P3 fallout · 115 sections including Kurokami and Shirahama",
+        "target": "P3 fallout · 115 sites including Matsumoto trench 6",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
       "file": "inputs/sakurajima-bunmei-expanded-fitting.csv",
-      "audit": "audits/Sakurajima-historical/phase-provenance.json",
+      "audit": "audits/Sakurajima-historical/matsumoto-provenance.json",
       "audit_case": "principal",
       "reported_file": "inputs/sakurajima-bunmei-expanded-reported.csv",
       "phases_file": "inputs/sakurajima-bunmei-phases.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-bunmei-pre-matsumoto-fitting.csv",
+          "reported_file": "replay/sakurajima-bunmei-pre-matsumoto-reported.csv",
+          "audit": "audits/Sakurajima-historical/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Bunmei eruption",
+            "age": "1471–1476 CE",
+            "target": "P3 fallout · 115 sections including Kurokami and Shirahama",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-bunmei-pre-matsumoto-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "c9085bd2ca8e25fc55c7d91fbcb5587825e7add416a8aea4c4dd42e712577312",
+          "reported_sha256": "5ab44718369bfe5135ed0647973243dafd36b65cacd22dc9e06b827525ea8328"
+        },
         {
           "presentation": {
             "title": "Sakurajima Bunmei eruption",
@@ -950,16 +984,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 157 of 212 sites give minima",
+        "target": "Ōsumi and later airborne ash · 157 of 213 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
       "file": "inputs/aira-osumi-ulleung-fitting.csv",
       "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/kita-yamato-provenance.json",
+      "audit": "audits/aira-osumi/matsumoto-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-matsumoto-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-matsumoto-reported.csv",
+          "audit": "audits/aira-osumi/kita-yamato-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 157 of 212 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-matsumoto-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "c165a7621e4ca1315b29bc0fb7a0b40deeeda717db17470b03052f3e28230502",
+          "reported_sha256": "6b3f1099eab8d4531aea8e772c308a48020ab85cccd8d49c1b52c20f125b3fce"
+        },
         {
           "file": "replay/aira-osumi-pre-kita-yamato-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-kita-yamato-reported.csv",
@@ -1035,15 +1086,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout · 293 sites including the Fumonke River minimum",
+        "target": "Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
       "file": "inputs/shikotsu-1-expanded-fitting.csv",
       "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/fumonke-provenance.json",
+      "audit": "audits/shikotsu-1/shizukawa-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-shizukawa-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-shizukawa-reported.csv",
+          "audit": "audits/shikotsu-1/fumonke-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 293 sites including the Fumonke River minimum",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-shizukawa-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "78da7e20c0f27e8cb23b95cb3dafc1fcf23a8efc61f484b5f7f8207993c4b6eb",
+          "reported_sha256": "15d7138a7ce04b18627ffd0cdb3b7b20a58a77365a067a02c20698e0b89605f3"
+        },
         {
           "file": "replay/shikotsu-1-pre-fumonke-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-fumonke-reported.csv",
@@ -1099,16 +1167,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Units I–III and distal fallout · 4 whole sections and 88 minima",
+        "target": "Preserved fallout · 93 sites including Bahía Craft T6",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
       "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/lakes-provenance.json",
+      "audit": "audits/cordon-caulle-2011/craft-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-craft-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-craft-reported.csv",
+          "audit": "audits/cordon-caulle-2011/lakes-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Units I–III and distal fallout · 4 whole sections and 88 minima",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-craft-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "2561e447f3a64934fbf7bbee97ba81e7b8b7bc9c9b37a21ce8673ca7af745b3a",
+          "reported_sha256": "eb7d4a8b51c7aca06b7b255e12c538ba5b2037e9efa5431b008008fb3c06e1ce"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-lakes-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-lakes-reported.csv",
@@ -1464,16 +1549,33 @@
       "presentation": {
         "title": "Cerro Hudson eruption",
         "age": "8–15 August 1991",
-        "target": "Both August falls · 27 minima, four ranges and 97 measured beds",
+        "target": "Both August falls · 27 minima, four ranges and 98 measured beds",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
       },
       "file": "inputs/hudson-1991-expanded-fitting.csv",
       "reported_file": "inputs/hudson-1991-expanded-reported.csv",
       "phases_file": "inputs/hudson-1991-phases.csv",
-      "audit": "audits/hudson-1991/serena-provenance.json",
+      "audit": "audits/hudson-1991/cochrane-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-1991/archive-serena.json",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-1991-pre-cochrane-fitting.csv",
+          "reported_file": "replay/hudson-1991-pre-cochrane-reported.csv",
+          "audit": "audits/hudson-1991/serena-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-1991/archive-serena.json",
+          "presentation": {
+            "title": "Cerro Hudson eruption",
+            "age": "8–15 August 1991",
+            "target": "Both August falls · 27 minima, four ranges and 97 measured beds",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+          },
+          "phases_file": "replay/hudson-1991-pre-cochrane-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "ebb462edff53c8ac513851b587c72eecfaf17ee235a839485033dda44e69e185",
+          "reported_sha256": "fcef65cbd659efaf4f20a3e19f7a3e41f16e0183cfb643aca3c0e2797928d398"
+        },
         {
           "file": "replay/hudson-1991-two-falls-fitting.csv",
           "reported_file": "replay/hudson-1991-two-falls-reported.csv",
@@ -1646,16 +1748,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "First two pulses · 256 sections including the KAL transects",
+        "target": "April fallout · 257 sites including the Bahía Craft T7 interval",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
       "file": "inputs/calbuco-2015-field-review-fitting.csv",
       "reported_file": "inputs/calbuco-2015-field-review-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/segura-provenance.json",
+      "audit": "audits/calbuco-2015/craft-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-craft-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-craft-reported.csv",
+          "audit": "audits/calbuco-2015/segura-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "First two pulses · 256 sections including the KAL transects",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-craft-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "81f2f2ea64397ac785205bd36a7c0b7fbe2a1be393728630e42a051b5fcc674b",
+          "reported_sha256": "b6359f7f9be7d1102658a25245580200cd3c6e9e4c39284baf18774f3f11ea7f"
+        },
         {
           "file": "replay/calbuco-2015-pre-segura-fitting.csv",
           "reported_file": "replay/calbuco-2015-pre-segura-reported.csv",
@@ -2358,16 +2477,32 @@
       "presentation": {
         "title": "Kurile Lake KO (Kamchatka, Russia)",
         "age": "8.40 ± 0.02 cal ka BP",
-        "target": "Kurile Lake airfall · 48 sites including three Sea of Okhotsk cores",
+        "target": "Kurile Lake airfall · 49 sites including Onekotan and three offshore cores",
         "age_source": "https://doi.org/10.1594/PANGAEA.995594"
       },
       "file": "inputs/kurile-lake-ko-fitting.csv",
       "reported_file": "inputs/kurile-lake-ko-reported.csv",
       "phases_file": "inputs/kurile-lake-ko-phases.csv",
-      "audit": "audits/kurile-lake-ko/komex-provenance.json",
+      "audit": "audits/kurile-lake-ko/onekotan-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/kurile-lake-ko-pre-onekotan-fitting.csv",
+          "reported_file": "replay/kurile-lake-ko-pre-onekotan-reported.csv",
+          "audit": "audits/kurile-lake-ko/komex-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Kurile Lake KO (Kamchatka, Russia)",
+            "age": "8.40 ± 0.02 cal ka BP",
+            "target": "Kurile Lake airfall · 48 sites including three Sea of Okhotsk cores",
+            "age_source": "https://doi.org/10.1594/PANGAEA.995594"
+          },
+          "phases_file": "replay/kurile-lake-ko-pre-onekotan-phases.csv",
+          "revision": "2d6c31bc630db1ad4f19b26f5d083991d1cfc515",
+          "sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
+          "reported_sha256": "aa44f2531a2730cb17e12211f59418ea117551691a5d86aefd74dd385497a064"
+        },
         {
           "file": "replay/kurile-lake-ko-pre-komex-fitting.csv",
           "reported_file": "replay/kurile-lake-ko-pre-komex-reported.csv",

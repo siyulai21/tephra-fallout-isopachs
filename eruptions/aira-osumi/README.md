@@ -1,24 +1,24 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 212 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 213 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 212 observations · **276.5 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 213 observations · **276.2 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/kita-yamato-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
+[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/matsumoto-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [229 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 50 complete, 179 partial
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [230 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 51 complete, 179 partial
 
-The 4 cm outline contains 198 of 212 sites. At Kita-Yamato the new 6 cm bed lies beyond that line, with a 3.38 cm mapped median. Korean and Japanese cores constrain the northern margin better than the open Pacific. Geographic coverage remains low despite the improved outer score. The vent contours cannot apportion distal ash to individual pulses. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 4 cm line encloses 199 of 213 sites. Broad offshore closure contrasts with a tight eastward proximal gradient. The Matsumoto proxy yields 39.13 cm against the logged 18 cm. Five 01GHP markers constrain the western basin, but quadrant coverage and distal minima remain limitations. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 198 of 212 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.59 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 199 of 213 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.58 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 717 cm 13.7 km from the vent at 99.0° clockwise from north. The nearest accepted site is 1.72 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 715 cm 13.7 km from the vent at 99.0° clockwise from north. The nearest accepted site is 1.72 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 40 | 2.436 | 65.9% | 157 | 1.512 |
-| Quadrants | 40 | 2.047 | 84.4% | 157 | 0.966 |
-| Outer distance band | 34 | 1.888 | 100.0% | 7 | 2.375 |
+| Geographic blocks | 41 | 2.410 | 66.7% | 157 | 1.429 |
+| Quadrants | 41 | 2.047 | 84.4% | 157 | 0.969 |
+| Outer distance band | 34 | 2.341 | 97.1% | 7 | 3.209 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,7 +39,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 276.5 | 200 | 1592 | 1592 |
+| 276.2 | 199.8 | 1596 | 1596 |
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 163 and 496 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 

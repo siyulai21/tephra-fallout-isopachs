@@ -69,8 +69,10 @@ def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
         assert row["water2020"] == row["water2021"] == ("80" if row in cores else "10")
     included = {r["EvidenceID"] for r in rows(case(CALBUCO)["path"])}
     previous = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-segura-fitting.csv")}
-    assert len(previous) == 211 and len(included) == 256
-    assert previous < included
+    pre_craft = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-craft-fitting.csv")}
+    assert len(previous) == 211 and len(pre_craft) == 256 and len(included) == 257
+    assert previous < pre_craft < included
+    assert included - pre_craft == {"L24-PIE1-10422-T7"}
     assert len({k for k in included - previous if k.startswith("SA-KAL-")}) == 44
     assert "GA-CALRO-2" in included - previous
     assert {"M-" + r["site"] for r in checks} - included == {"M-EN02", "M-LPT07", "M-LPT08"}

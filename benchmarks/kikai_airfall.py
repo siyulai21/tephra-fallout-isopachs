@@ -251,6 +251,12 @@ def distal_beds(profiles):
                     "About 30 cm of Unit VI fall survives below a truncated top. Excludes tsunami beds I–V.",
                     kind="lower_limit", scope="undifferentiated_distal", attribution="unknown")
 
+    yield marker("KA-MAT-T5", "Matsumoto excavation, Kunitomi, T-5", "131.37349", "31.99062", 18,
+                 "Miyazaki Prefectural Archaeological Center (2001), report 44, "
+                 "doi:10.24484/sitereports.3823, pp. 72–74, Fig. 43, T-5. "
+                 "K-Ah, 3 cm pumice with accretionary lapilli and 15 cm fine ash. "
+                 "Excavation proxy from Fig. 3, inferred Tokyo datum.")
+
 
 def miyawaki_beds(site):
     """Register two area means within one excavation, omitting the injected sands."""
@@ -281,7 +287,7 @@ def phase_register(rows, groups, profiles):
     beds.extend(distal_beds(profiles))
     partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-YOKOO"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
-    whole.add("KA-MW97")
+    whole.update({"KA-MW97", "KA-MAT-T5"})
     whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19", "KA-B5-3U"})
     whole.update(r["SectionID"] for r in beds
                  if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"

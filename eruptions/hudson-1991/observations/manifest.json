@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/hudson-1991-expanded-fitting.csv",
-  "input_sha256": "ebb462edff53c8ac513851b587c72eecfaf17ee235a839485033dda44e69e185",
+  "input_sha256": "310738464d207b92853eb31c9b20213f9fa19d5a407addbd46617a82e6a70318",
   "presentation": {
     "title": "Cerro Hudson eruption",
     "age": "8\u201315 August 1991",
-    "target": "Both August falls \u00b7 27 minima, four ranges and 97 measured beds",
+    "target": "Both August falls \u00b7 27 minima, four ranges and 98 measured beds",
     "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
   },
   "projection": "+proj=laea +lat_0=-45.9 +lon_0=-72.97 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,10 +14,10 @@
   ],
   "reported_counts": {
     "Lower limit": 27,
-    "Measured": 97,
+    "Measured": 98,
     "Range": 4
   },
-  "n_rows": 128,
+  "n_rows": 129,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -19.98791415439253,
@@ -55,78 +55,46 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        28.221055760693016,
-        -152.8704215597642,
-        32.41407597441447,
-        -148.67740134604273
+        -2.8947239850358777,
+        -170.761825607296,
+        242.07584920319846,
+        -71.02768901314276
       ],
       "input_rows": [
-        105
-      ]
-    },
-    {
-      "file": "detail-02.png",
-      "bounds_km": [
-        12.727014953411686,
-        -113.06354013637676,
-        86.25389168740361,
-        -54.33907780724773
-      ],
-      "input_rows": [
+        105,
         106,
-        109,
         110,
         111,
         112,
         113,
         116,
+        117,
         118,
         119,
-        121
+        120,
+        121,
+        122,
+        123,
+        127,
+        128,
+        129,
+        130
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        20.69364425223609,
+        -63.81027248748359,
+        24.886664465957544,
+        -59.61725227376213
+      ],
+      "input_rows": [
+        109
       ]
     },
     {
       "file": "detail-03.png",
-      "bounds_km": [
-        96.21624159638144,
-        -74.94954557907279,
-        103.34062449265834,
-        -71.43148809470203
-      ],
-      "input_rows": [
-        117,
-        120,
-        122,
-        127
-      ]
-    },
-    {
-      "file": "detail-04.png",
-      "bounds_km": [
-        144.31645880597173,
-        -138.90382310449624,
-        166.4326188855616,
-        -72.55534286572659
-      ],
-      "input_rows": [
-        123,
-        128
-      ]
-    },
-    {
-      "file": "detail-05.png",
-      "bounds_km": [
-        219.99142494194518,
-        -152.12658053873878,
-        224.18444515566665,
-        -147.9335603250173
-      ],
-      "input_rows": [
-        129
-      ]
-    },
-    {
-      "file": "detail-06.png",
       "bounds_km": [
         15.522504184085818,
         -33.34722228991565,
@@ -145,7 +113,7 @@
       ]
     },
     {
-      "file": "detail-07.png",
+      "file": "detail-04.png",
       "bounds_km": [
         63.560183369147204,
         -49.06090334073333,
@@ -157,7 +125,7 @@
       ]
     },
     {
-      "file": "detail-08.png",
+      "file": "detail-05.png",
       "bounds_km": [
         77.26618206441333,
         -46.223122117099166,
@@ -169,7 +137,7 @@
       ]
     },
     {
-      "file": "detail-09.png",
+      "file": "detail-06.png",
       "bounds_km": [
         69.40287845756183,
         -33.53301867208408,
@@ -181,7 +149,7 @@
       ]
     },
     {
-      "file": "detail-10.png",
+      "file": "detail-07.png",
       "bounds_km": [
         60.95983285668627,
         -26.542370100089244,
@@ -193,7 +161,7 @@
       ]
     },
     {
-      "file": "detail-11.png",
+      "file": "detail-08.png",
       "bounds_km": [
         10.865554551907898,
         47.025679885595906,
@@ -206,7 +174,7 @@
       ]
     },
     {
-      "file": "detail-12.png",
+      "file": "detail-09.png",
       "bounds_km": [
         67.54728042351695,
         -38.653699266598416,
@@ -233,7 +201,7 @@
       ]
     },
     {
-      "file": "detail-13.png",
+      "file": "detail-10.png",
       "bounds_km": [
         67.59424091389089,
         -37.58450590753101,
@@ -259,7 +227,7 @@
       ]
     },
     {
-      "file": "detail-14.png",
+      "file": "detail-11.png",
       "bounds_km": [
         67.83259907303265,
         -37.864399035704665,
@@ -281,7 +249,7 @@
       ]
     },
     {
-      "file": "detail-15.png",
+      "file": "detail-12.png",
       "bounds_km": [
         86.18438830821003,
         -70.08433444883254,
@@ -310,7 +278,7 @@
       ]
     },
     {
-      "file": "detail-16.png",
+      "file": "detail-13.png",
       "bounds_km": [
         86.43886871178677,
         -69.37587353061029,
@@ -333,7 +301,7 @@
       ]
     },
     {
-      "file": "detail-17.png",
+      "file": "detail-14.png",
       "bounds_km": [
         86.79344775899386,
         -69.32257207830996,
@@ -350,7 +318,7 @@
       ]
     },
     {
-      "file": "detail-18.png",
+      "file": "detail-15.png",
       "bounds_km": [
         86.8737981699748,
         -69.01553937890914,
@@ -390,7 +358,7 @@
       3.0
     ],
     "detail_numbers": [
-      6
+      3
     ],
     "observations": 8
   },
@@ -406,9 +374,9 @@
         -37.1
       ],
       "detail_numbers": [
-        12,
-        13,
-        14
+        9,
+        10,
+        11
       ],
       "observations": 42
     },
@@ -423,44 +391,41 @@
         -68.45
       ],
       "detail_numbers": [
-        15,
-        16,
-        17,
-        18
+        12,
+        13,
+        14,
+        15
       ],
       "observations": 54
     }
   ],
   "row_sources": "data/inputs/hudson-1991-phases.csv",
-  "row_sources_sha256": "edd1b190666044669776e802e6398caddd17f31e0661afbd2c5f2be62d0fd64d",
+  "row_sources_sha256": "2cf8fcc20a217cee7860fd076c56e5f1c95a46b83019dbc70b1706125ab8a35e",
   "reported_input": "data/inputs/hudson-1991-expanded-reported.csv",
-  "reported_input_sha256": "fcef65cbd659efaf4f20a3e19f7a3e41f16e0183cfb643aca3c0e2797928d398",
-  "audit": "data/audits/hudson-1991/serena-provenance.json",
-  "audit_sha256": "381e407991d63568276d85e4c2683d30ba029c806a11e3b2245e9ed6cb887d79",
+  "reported_input_sha256": "ea23062c1ac3e510210959bd63721bed074c3f6b126f6eb29d2fb080b8486de3",
+  "audit": "data/audits/hudson-1991/cochrane-provenance.json",
+  "audit_sha256": "7145aecd5fff8390efc8a5382c3ff8220feb337eb5a65794c3fd25a7218a3ea5",
   "files_sha256": {
-    "overview.png": "38abfa9aa19d64598d391e2aedfbe54434f9640be9d43e4532f147e857a32bab",
-    "detail-01.png": "1caddb7a3ca32850cf5f16aed1423f17c49e980cd9cf133e3f298cf9ab9a13db",
-    "detail-02.png": "34582826ce0614511c449c65c58b9e6fceb08221ff592579dd8b0f2ab7a49755",
-    "detail-03.png": "4e9e92b807e9f5fb2ff056ce2b7f16b71a1ee3d9692efde848b46e2f06f9dc7b",
-    "detail-04.png": "d43088e2bf2abe9b3f22055601ce11e9a708a59db9583ec46c93af56cdc2887b",
-    "detail-05.png": "87a787487300cbce6bc84fedde6d0a21d9513d973a0ca1cd7d3db14cf03aeac8",
-    "detail-06.png": "115823af7299d659654586ef7a99b1dc81ac9c7df73aff3badeec396a3a48549",
-    "detail-07.png": "e59b8988b78f1a4461dc67c016b8c97d6e258f1f26f6dc52d676bb9e657fa7db",
-    "detail-08.png": "d178f21f421d3bbccf09f2fe3f19032c84d433919a9489f8d8b51fd0ec946c33",
-    "detail-09.png": "1707eb118c0b3c82b9c6fa97266007633b2b8e2d3efd2101af9abf015de25b3a",
-    "detail-10.png": "2eb9aa41d5fcac796bb5c0a7102ca79166668817968dac1a249a7718885f5bc7",
-    "detail-11.png": "5ab41747a050914e5fd5d047f2e33eb64dc11c38ac65644fd1e28d82e6bbdfb9",
-    "detail-12.png": "2d3e3a2692e0a48a03f53624fc02264110104375bbc83a33e80fb96095852d17",
-    "detail-13.png": "adc95e963c57affd8a7ceb28433fcf635aa6c58dc656cb671c5fb290bf9315e2",
-    "detail-14.png": "e4fe8ed0822736a862d565ac21b8e9f7f5962112c1e9acc36a081e58901faf0e",
-    "detail-15.png": "50df633f23b7151e3a8d581c846e174d5e9a44ecd70c8144e95bd1d6666d477b",
-    "detail-16.png": "bd15d072510000ce796a9d2213e68fe8c2b33ade8d5ecf00247a55527cc2aae2",
-    "detail-17.png": "a24f4529db97b6efd7c535c4e4fed8cfd54257857143e4fabb2670f311af54c4",
-    "detail-18.png": "6473f71c1c99c0287c99a6f865c15484469cc67c248a54cc00815ef5039e78fe",
-    "near-vent.png": "9ca6f584bd4eab0ac1919d932aa9010febc390e455012862d5941382d46dadd8",
-    "catchment-b.png": "373892636f0a5150c0119ae535af28158aba39f970f0a2a9ba994c106a57df30",
-    "catchment-c.png": "458676ba65b3c22812e7fc46fe7702f57baf7103da7fd734e2f703589f4c79ef",
-    "sites.csv": "240f7a7465b91b784d11bd17fc7ce5073a5280605ec080990016263d4384e3d7",
-    "README.md": "e9c2fb2591bcf27ce7049b8b38d421c3f72aea9e96e97b1e2e354a07b02962b1"
+    "overview.png": "9dfe7dca428dbe0c3de715c54ed585d9c003ba1b500b006c11768d2c61f42a96",
+    "detail-01.png": "5e00c97a9cab4cfbb1e6ba1a5fef365c4b1b520099a882413ca893e80c477174",
+    "detail-02.png": "4bf56c931b59844f5602c451200bc9d5cefa1df0096f72efab403eab1c35a80b",
+    "detail-03.png": "04d7de8e78437facba587f382fcbeede3e822bbd117880ef2857e9ebcd4f8fae",
+    "detail-04.png": "3df5600074e71c9282107ea7b2e2a9acc680fb884b682c66e35364b6e9e98a85",
+    "detail-05.png": "ef9d40a75a935d428bd58d53be0b3325673be02593814d58514e96298618d51e",
+    "detail-06.png": "2c74d12c1f0b4ef833cbce2dcea41cc49992a1d75f56a4290a88c7c0687a63cd",
+    "detail-07.png": "4af1527698049315f1f60236161a8525cc944ef37a8a7320d47a6b9ed34e35eb",
+    "detail-08.png": "920b2ddb040f449a704b9a613f3d094459b8c319614be66ec9a9310cf51e9152",
+    "detail-09.png": "d5973dd95e64dbc38532a00932fcf8ac2a11d61da050812ffc6a7b8269ca1233",
+    "detail-10.png": "25f5a8f6f40c8a64a39a39536ce7db58fce3544c3c3db68ad92bab17591fc9df",
+    "detail-11.png": "c46fe75f13b61e2845e8ffb42e79866aa6d23ef2f306f95296872cd7361eea64",
+    "detail-12.png": "e8b70602049ccd83534009b3cc39a078c835652e327edb7578d49ebb6a040a18",
+    "detail-13.png": "75af9c361d1af8b7e98a43b4b612f4a396e81edfba254ba7ba5d0c05b8e8c7e0",
+    "detail-14.png": "07a8ebcf0e19a9eb7a3a6d6a46181fa81362ef54aac8d08e1a6f54a9f5cfbcb5",
+    "detail-15.png": "bbeb0df5d410a998873740d84c91e83241dd934617cc68da451f2b8b9f12a7d6",
+    "near-vent.png": "2983ab80333ce74bc0a9a197452223fbeff6db542b23a0f0a91bde033ae40a17",
+    "catchment-b.png": "4acced7e60105e32b8d9beba504c40a4ad35f2986445fd8f5ce26f695c61d770",
+    "catchment-c.png": "040ca3c14b011957d6423d89ae7141f7496a93733c55a938bf7614855d28106e",
+    "sites.csv": "b9f7a0a38e7d3cbc46109822e5e9b6b5c431244260fd26668f08558365ed3801",
+    "README.md": "0a316e3f9602bb45a273c00c6c9ebe3d527e106ef6735c0ef61d583c8ed8a9a6"
   }
 }

@@ -1,8 +1,8 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**Current primary survey** · [212 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [213 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
 
-The [phase register](../../inputs/aira-osumi-phases.csv) now has 260 readings in 229 sections. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan. The opening pumice observations remain unchanged.
+The [phase register](../../inputs/aira-osumi-phases.csv) now has 261 readings in 230 sections. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan. The opening pumice observations remain unchanged.
 
 ## Kita-Yamato Trough · 20EEZ-1
 
@@ -215,3 +215,17 @@ The tests each include 11 measured beds. Averages weight populated folds equally
 The proximal and intermediate panels show an east-southeast thick axis. Predicted medians of 4.11 and 5.09 m fall well below the 40 m minima at G016 and G017. The full 8 cm line bends northeast, reaches 747 km and encloses 168 of 180 stations. It misses five of ten measurements at least that thick. The model gives 4.31 and 4.27 cm at nearby U1428A and U1429C, smoothing the observed 8 versus 48 cm contrast. Recovery, local concentration or correlation deserve checking. The widest empty sector spans 28.9° and contributes 1.6% of the integral.
 
 Using the [same fitting commands](../../README.md) after excluding KM99-10, all five Wakasa stations and the four IODP stations gives 154.10 km³ at 170 sites, geographic loss 4.649 and 20% measured coverage. An earlier 179-site calculation used the 17 cm U1426A summary and omitted U1428A. It gave 180.88 km³. The chapter contacts and hole identities determine the published choice.
+
+## Regional fit after the field review
+
+The [current map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png) uses 213 regional observations. There are 261 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [276.4898 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) to **276.2328 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+
+The 4 cm line encloses 199 of 213 sites. Broad offshore closure contrasts with a tight eastward proximal gradient. The Matsumoto proxy yields 39.13 cm against the logged 18 cm. Five 01GHP markers constrain the western basin, but quadrant coverage and distal minima remain limitations.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 2.410 (41) | 66.7% | 1.429 (157) | 0.063 (3) | 4.795 (12) |
+| Quadrants | 2.047 (41) | 84.4% | 0.969 (157) | 0.432 (3) | 4.037 (12) |
+| Outer distance band | 2.341 (34) | 97.1% | 3.209 (7) | 0.217 (3) | 4.756 (10) |
+
+Measured negative log loss before and after the change, in table order, was 2.436 → 2.410 · 2.047 → 2.047 · 1.888 → 2.341. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Added `KM99-13`. [Predictions by fold](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/folds.csv).

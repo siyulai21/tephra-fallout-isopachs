@@ -217,7 +217,9 @@ def provenance_reader(slug):
         elif slug == "raluan-scoria":
             label = "Nairn et al. (1995) · Figs. 6, 8" if identity == "R04" else "Nairn et al. (1995) · Fig. 8"
         elif slug == "kurile-lake-ko":
-            if identity == "LV29-108-5":
+            if identity == "KBP08-48":
+                label = "Nakagawa et al. (2008) · Fig. 3, locality 48"
+            elif identity == "LV29-108-5":
                 label = "Lembke · LV29 II-97, K0"
             elif identity.startswith("LV29-"):
                 label = "Sakhno et al. (2010) · KL and LV29 core log"
