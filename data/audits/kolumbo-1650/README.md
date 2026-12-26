@@ -47,3 +47,38 @@ Check the sample positions against the green points in Part 1 Fig. 1b, p. 2 of t
 In December 2026 the search covered the source and receiving archives through OpenAlex, Crossref, DataCite, PANGAEA and the IODP proceedings. English terms included Kolumbo, Columbo, 1650, KT, CA1, K5, POS513, AEG01, Expedition 398, thickness, tephra, pumice, peat, lake, sediment cores and boreholes. Greek searches included Κολούμπο, Κολούμπος, Σαντορίνη, έκρηξη, τέφρα, ελαφρόπετρα and πυρήνες ιζημάτων Αιγαίο. Searches eastward included Anafi, Amorgos, Naxos, Kos, Rhodes, Çeşme, İzmir, Gölhisar and Nar Gölü, Turkish terms kül yağışı, tefra and Ege karotları, and French Colombos, Santorin, cendres and Smyrne. Following historical accounts, cruise samples, glass measurements, analytical supplements and the later drill correlations yielded no additional site with a separately measurable airborne bed. Some language queries returned little indexed material. A dated section from western Anatolia and facies-resolved northern basin logs would most directly test the eastern extent and the origin of the thick beds. No zero or detection threshold was assigned to an unreported interval.
 
 The station and input tables adapt [Kutterolf, Freundt, Druitt, McPhie, Nomikou, Pank, Schindlbeck-Belo, Hansteen and Allen (2021)](https://doi.org/10.1594/PANGAEA.937486) and [Kutterolf, Freundt, Hansteen, Dettbarn, Hampel, Sievers, Wittig, Allen, Druitt, McPhie, Nomikou, Pank, Schindlbeck-Belo, Wang, Lee and Friedrichs (2021)](https://doi.org/10.1594/PANGAEA.937662) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include the event join, converted depths, fall selection, section judgments and distance checks. Source papers and unbundled supplements remain with their publishers.
+
+## Withheld sections
+
+The registered fit uses Angular Reach with gap and flank thinning. I fixed the input hashes, partition memberships, inclusion decisions and sensitivity cases before fitting. I replayed the nine populated folds with the same observation noise and scored the 31 cm minimum as an exceedance. All eleven measured sections lie within their geographic and quadrant 95% prediction intervals. The reported coverages and measured negative log likelihoods average over folds.
+
+| Design | Measured negative log likelihood | Central 50% | Central 95% | Probability of ≥31 cm at 16 |
+|---|---:|---:|---:|---:|
+| Geographic | 1.320 | 83.3% | 100% | 1.94% |
+| Quadrants | 1.229 | 92.9% | 100% | 3.47% |
+| Distal | 2.437 | 0% | 100% | In training |
+
+The outer three casts all exceed the upper quartile when held out together. Predictive medians at 7, 32 and 35 are 0.31, 0.82 and 0.39 cm against 2, 11 and 2 cm. The observed 11 cm reaches the 97th percentile. At 16, the geographic predictive median is only 3.69 cm. The low probability of meeting the minimum is a distinct warning even though all **measured** beds fall inside their 95% intervals.
+
+The geographic split puts 15 and 21 on opposite sides in folds 1 and 2, so their forecasts have unusually close training support. Removing the other cast from each training set while preserving its test set increases the two measured losses from 0.721 to 0.845 and from 1.105 to 1.207. Both folds retain 100% measured coverage at 95%. These are separate dependence checks. The published scores use the standard folds.
+
+## Sensitivity to field decisions
+
+The [28 fits](sensitivity.csv) use the same primary model and accelerated backend. Each starts from its own reported table and minimum-to-point conversion. To reproduce the comparison, sample the median with `sample_field` at 48 angles and 97 radial nodes, apply `within_cells` at 2 and 8 cm and take every sixth 2 cm outer crossing clockwise from north. Distances are equal-area chart radii. The reference volume on this coarse grid is 3.049 km³. The archived high-resolution map supplies the published estimate. Before fitting I flagged volume changes over 10%, 2 cm shifts over 20 km or a lost crossing for inspection. No comparison informed selection of the principal data.
+
+| Scenario | Change and interpretation |
+|---|---|
+| Individual omissions | Each `omit-` row drops one cast. Removing 16 raises volume by 48% and moves the north 2 cm crossing from 149 to 221 km. The steep local contrast between the 31 cm minimum and thin nearby beds constrains the fit. Removing the 1 cm bed at 31 also increases volume, by 22%. |
+| Western and eastern controls | Omitting 7 or 32 reduces volume by about 39% each. The 2 cm reach contracts by up to 43 and 62 km respectively. Removing 9 reduces volume by 15%, removing 35 by 12%. The glass and positions support keeping them. Removing the three farthest beds together (`far`) lowers volume by 82%. |
+| Preservation | Dropping both partial sections (`partial`) lowers volume by 10.2%. Also dropping 32 (`partial-32`) lowers it by 51%. Treating 7 as a minimum (`min7`) leaves the fitted value unchanged by design. Testing 30 cm at 16 using the approximate figure endpoint (`fall30`) raises volume by 0.7%. |
+| Potential basin accumulation | Capping 32 at 11 cm (`upper32`) reduces volume by 40% and the northern reach by 65 km. That ceiling assumes net local addition without erosion. Including the full 9 cm at 58 as hypothetical fallout (`alt58`) lowers volume by 16%. The missing facies separation keeps 58 outside the principal data. |
+| Proximity and replication | Dropping all three sites within 20 km (`near`) increases volume by 19%. Dropping 15 and 21 together (`pair`) reduces it by 6.5%. Removing both groups (`near-pair`) reduces it by 11.5%. The omitted IDs in the table define each set. |
+| Position | Substitute the deployment fixes for sample coordinates (`deploy`) or move the vent 1 km on each cardinal bearing (`vent-` followed by degrees). Each difference is below 1% in volume and 6 km in the sampled reaches. |
+
+## Reading the mapped deposit
+
+The [full-resolution reconstruction](../../../eruptions/kolumbo-1650/results/angular-reach+regional-flanks/README.md) integrates to **3.051 km³ of bulk airfall**. The pointwise quartile maps integrate to **1.165 and 9.471 km³**. These describe local uncertainties. No joint volume interval is available. The multi-segment exponential, power and Weibull fits all have too few consecutive supported contours to estimate volume. The mixed 4.4 km³ literature volume includes other transport mechanisms and assumed proximal thicknesses.
+
+The full view contains all casts within the 1 cm loop. That loop reaches 232 km at 19.5° east of north, against a maximum sample distance of 99 km. The clearest field evidence for long transport is eastward. The northward extent is poorly constrained. The 122° gap across the south accounts for about 14% of the integral. **92.5% lies outside the station hull and 73.5% beyond the farthest cast.** Treat the bulk estimate as strongly dependent on extrapolation.
+
+In the intermediate view the 2 cm loop misses stations 7 and 35 while enclosing thinner beds at 9 and 31. The 4 cm loop misses 32 and encloses thinner beds at 20 and 21. In the proximal view, the map smooths the 31 cm minimum at 16 down to 5.33 cm. The peak is only 6.40 cm. The displayed 1, 2 and 4 cm levels each form one smooth loop. No sharp inward or outward bends were flagged at the 2% chord scale. The legend, relief, contour labels and observation identifiers were inspected across the three scales and the two detail plates. Casts 15 and 21 overlap at map scale but have separate callouts and index entries.
