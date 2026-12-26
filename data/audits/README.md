@@ -31,6 +31,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Kurile Lake KO | [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
+| Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, ten lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |
 | Minoan | Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
