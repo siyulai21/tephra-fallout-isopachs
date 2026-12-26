@@ -190,8 +190,8 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert len(strict.unresolved) == 56 and not strict.assumed_totals
     assert len(design(t, names).assumed_totals) == 45
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 467 and len({r["SectionID"] for r in p.values()}) == 363
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 361
+    assert len(p) == 467 and len({r["SectionID"] for r in p.values()}) == 292
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 290
     assert all(r["Reference"] and r["Phases"] != "ALL" for r in p.values())
     assert p["KB-31"]["Thickness"] == "1.5" and "P6-087" not in p
     assert p["K-39-C2"]["Limit_cm"] == "5.5" and "K-03-C2" not in p
@@ -201,8 +201,20 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert p["P13-059"]["Limit_cm"] == "0.5"
     assert (p["P13-063"]["Lower_cm"], p["P13-063"]["Upper_cm"]) == ("0.1", "1")
     assert p["P4B-D-July12"]["SectionID"] == "P7-096" and "P4B-D-July12" in strict.unresolved
-    assert p["P6-068"]["SectionID"] != p["P7-099"]["SectionID"]
-    assert p["P3-015"]["Lon"] != p["P6-066"]["Lon"]
+    links = inv.rows(inv.PIN / "paladio-overlay.csv")
+    assert len(links) == 71 and len({r["SectionID"] for r in links}) == 54
+    for link in links:
+        anchor = p[link["SectionID"]]
+        bed = p[link["EvidenceID"]]
+        for key in ("SectionID", "Site", "Lon", "Lat"):
+            assert bed[key] == anchor[key]
+        assert anchor["PhaseAttribution"] == "certain"  # no undivided circles
+    assert p["P6-068"]["SectionID"] == "P7-099" == p["P13-051"]["SectionID"]
+    assert p["P3-015"]["SectionID"] == p["P6-066"]["SectionID"] == "P7-094"
+    assert p["P3-013"]["SectionID"] != p["P13-046"]["SectionID"]
+    assert p["P3-022"]["SectionID"] != p["P7-091"]["SectionID"]
+    with pytest.raises(ValueError, match="survey date at K-28"):
+        inv.pinatubo_survey([p["K-28-C1"], dict(p["KB-28"], Reference="Koyaguchi Fig. 3, K-28 B 50 mm, June")])
     assert p["Q20-P2"]["Limit_cm"] == "6" and p["Q20-P2-c"]["Limit_cm"] == "3"
     assert p["Q20-P3"]["Limit_cm"] == "9" and p["Q20-P3-b"]["Limit_cm"] == "8"
     assert p["Q20-P2-c"]["Lon"] == "120.539083" and "Q20-P1-b" not in p
@@ -212,17 +224,87 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert "WW-SCS-C" not in p
 
 
+def test_pinatubo_panel_registration():
+    """Replay both registrations from native symbol centres and the published corrections."""
+    from math import dist
+    from benchmarks.pinatubo_sections import marks
+
+    groups = marks()
+    groups["P7"].extend(groups.pop("P2"))  # Table 2 triangles also compete on Fig. 7
+    matrices = {}
+    for line in (inv.PIN / "OVERLAYS.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| Fig. "):
+            frame, mode, _, *coef = (s.strip() for s in line.strip("|").replace("−", "-").split("|"))
+            matrices["P" + frame.split()[-1], mode] = tuple(map(float, coef))
+    for mode, field in (("dark", "black"), ("water", "water")):
+        coords = {}
+        for frame in ("P3", "P6", "P7", "P13"):
+            a, b, c, d, e, f = (0,) * 6 if frame == "P7" else matrices[frame, mode]
+            for mark in groups[frame]:
+                lon, lat = mark.xy
+                x, y = 40 + (lon - 120) * 874 / 0.75, 23 + (15.5 - lat) * 600.5 / 0.5
+                coords[mark.key] = (x + a*x + b*y + c, y + d*x + e*y + f)
+        for link in inv.rows(inv.PIN / "paladio-overlay.csv"):
+            left, right = link["EvidenceID"], link["SectionID"]
+            gap = dist(coords[left], coords[right])
+            rival = min(dist(coords[k], coords[m.key]) for k, other in ((left, right), (right, left))
+                        for m in groups[other.split("-")[0]] if m.key != other)
+            assert gap < rival
+            # Published affine coefficients rounded to five decimals.
+            assert gap == pytest.approx(float(link[field + "_gap_px"]), abs=0.015)
+            assert rival == pytest.approx(float(link[field + "_competitor_px"]), abs=0.015)
+
+
+def test_pinatubo_precursor_links_and_contributions():
+    import numpy as np
+
+    ledger = inv.rows(inv.PIN / "koyaguchi-overlay.csv")
+    c = inv.rows(inv.SOURCE / "koyaguchi-figure-3.csv")
+    inputs = inv.rows(inv.SOURCE / "context/precursor-thickness.csv")
+    markers = [r["id"] for r in c]
+    target = np.array([(int(r["c1_x"]), int(r["c1_y"])) for r in c])
+    for panel in ("A", "B", "C2"):
+        rows = [r for r in ledger if r["panel"] == panel]
+        assert [r["marker"] for r in rows] == markers
+        xy = [(int(r["x"]), int(r["y"])) for r in rows]
+        if panel == "C2":
+            assert xy == [(int(r["c2_x"]), int(r["c2_y"])) for r in c]
+        else:
+            source = {r["matched_field_site"]: r for r in inputs if r["phase"] == panel}
+            assert xy == [(int(source[k]["source_x"]), int(source[k]["source_y"])) for k in markers]
+        x = np.column_stack((xy, np.ones(len(rows))))
+        for i, r in enumerate(rows):
+            keep = np.arange(len(x)) != i
+            prediction = x[i] @ np.linalg.lstsq(x[keep], target[keep], rcond=None)[0]
+            gaps = np.linalg.norm(target - prediction, axis=1)
+            assert gaps[i] == pytest.approx(float(r["held_gap_px"]), abs=0.00051)
+            assert gaps[keep].min() == pytest.approx(float(r["next_C1_px"]), abs=0.00051)
+            assert gaps[i] < gaps[keep].min()
+    restored = [r for r in ledger if r["contribution_cm"]]
+    assert Counter(r["panel"] for r in restored) == {"A": 6, "B": 33}
+    assert len({r["marker"] for r in restored}) == 34
+    before = inv.index(inv.rows(inv.DATA / "replay/pinatubo-pre-overlay-reported.csv"), "EvidenceID")
+    after = inv.index(inv.rows(inv.DATA / "inputs/pinatubo-1991-layer-c-expanded-reported.csv"), "EvidenceID")
+    omitted = {"K-01", "K-25", "K-29", "K-44", "K-26", "K-41"}  # ceilings only or separate visits
+    assert set(markers) - before.keys() == set(markers) - after.keys() == omitted
+    for k in set(markers) - omitted:
+        increment = sum(float(r["contribution_cm"]) for r in restored if r["marker"] == k)
+        assert float(after[k]["Limit_cm"]) == pytest.approx(float(before[k]["Limit_cm"]) + increment)
+
+
 def test_pinatubo_one_preserved_minimum_per_position():
     record = inv.index(datasets(), "slug")["pinatubo-1991-layer-c"]
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 335
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 268
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 296, "measurement": 18, "interval": 15, "upper_limit": 6}
+        "lower_limit": 229, "measurement": 18, "interval": 15, "upper_limit": 6}
     assert not {"K-26", "K-41", "P13-059", "P6-066", "H01-03", "Q20-P2-c"} & survey.keys()
-    for key, low in {"P7-096": 45.5, "K-28": 31, "K-26-June": 8, "K-39": 9.6,
-                     "Q20-P2": 14, "Q20-P3": 13, "P13-063": 0.1, "P6-068": 23}.items():
+    assert not {"P6-068", "P13-063", "P3-015", "P13-051", "P3-027", "P6-097"} & survey.keys()
+    for key, low in {"P7-096": 45.5, "K-28": 38, "K-26-June": 8, "K-41-June": 8, "K-39": 12.4,
+                     "K-31": 17.8, "P7-066": 1, "P7-074": 18.1, "P7-082": 25.5, "P7-094": 43,
+                     "Q20-P2": 14, "Q20-P3": 13, "P6-114": 1.3, "P7-099": 56}.items():
         assert float(survey[key]["Limit_cm"]) == low
         assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == survey[key]["Limit_cm"]
     assert fit["WW-17920-1"]["Upper_cm"] == "6.5" and fit["WW-17954-1"]["Kind"] == "upper_limit"

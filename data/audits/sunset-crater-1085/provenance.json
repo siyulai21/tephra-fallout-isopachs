@@ -2,18 +2,18 @@
   "cases": {
     "principal": {
       "definition": "Sunset Crater primary fall from the fissure through central-vent and waning activity wherever preserved. All five main units, interbeds and undivided primary fallout. Exclude lava, agglutinate, reworking and older cones.",
-      "sha256": "7d130acdb0668e0eccd43883524cae027457b81cc63f8888c9863821ba154337"
+      "sha256": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51"
     }
   },
-  "fitting_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
+  "fitting_sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
   "vent_lonlat": [
     -111.502778,
     35.364167
   ],
-  "rows_fitted": 97,
-  "distinct_fitted_coordinates": 97,
+  "rows_fitted": 99,
+  "distinct_fitted_coordinates": 99,
   "reported_events": {
-    "lower_limit": 89,
+    "lower_limit": 91,
     "measurement": 8
   },
   "archive_records": 27,
@@ -68,7 +68,8 @@
       "T58",
       "T60",
       "T61",
-      "H14"
+      "H14",
+      "D-060904"
     ],
     "direct_totals": [
       "H08",
@@ -109,12 +110,14 @@
       "H04",
       "AE",
       "AI",
-      "AJ"
+      "AJ",
+      "D-1609"
     ],
-    "components": 188,
+    "components": 189,
     "phase_events": {
       "measurement": 188,
-      "lower_limit": 39
+      "lower_limit": 40,
+      "interval": 1
     }
   },
   "source_sha256": {
@@ -131,28 +134,31 @@
     "445_2026_2042_Fig4_HTML.png": "6c9ad0202af4663240707a4ac736a8bbc3f1eaed6680a982cba209d28396f5af",
     "445_2026_2042_MOESM1_ESM.xlsx": "31047afbef5cd658007f16af91dfddc16634850169b24e8ffc70189519c8f93e",
     "445_2026_2042_MOESM2_ESM.pdf": "1366b07f3b6f2c87ffa6930504f94ae829413c093a9ade430fed7120cd22df05",
-    "sinagua.pdf": "ae20dc06008f296f095826c8ade8c732b598d3e5493db6e3ccc3d08eaa438bf8"
+    "sinagua.pdf": "ae20dc06008f296f095826c8ade8c732b598d3e5493db6e3ccc3d08eaa438bf8",
+    "table_031.jpg": "31454dd7a99cc64918efa4968018aa39cbf75f21674a14a95e6c2af094d0dbed",
+    "table_032.jpg": "fa23e9b66b5a4dfc6036df10457b3e8230b92f4399ae810e80cf3dbf57b77860",
+    "table_060.jpg": "95e802e257a68983f927bfea77638fc256e32ddccaf33ce603cebff3a36dac01",
+    "figure_088.jpg": "ea90a6470ca9472e4fe864ba0a63e5d0006f90ca92e5292edaf0688a5204d882"
   },
   "files": {
-    "inputs/sunset-crater-1085-reported.csv": "7d130acdb0668e0eccd43883524cae027457b81cc63f8888c9863821ba154337",
-    "inputs/sunset-crater-1085-phases.csv": "0e8febe13f235a1a115e8af97e628789cfaecaeb446f8f683be712ff429dc1f9",
+    "inputs/sunset-crater-1085-reported.csv": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51",
+    "inputs/sunset-crater-1085-phases.csv": "6360443443e34c720aa2bea44bf6edb56e62d588f284a7d2ebab8dc358d64413",
     "audits/sunset-crater-1085/archive-sites.json": "0f8819f04b0bf9f49d0a4b2b7719e22358e2e022ce66092e5e55ec5c08c49c1e",
     "audits/sunset-crater-1085/columns.csv": "ddfad265aa790bbe7983f5a885c8912bb92fc61caead457f0030ab31f6dcf7ca",
     "audits/sunset-crater-1085/stations.csv": "8e7bfa20ed779d784699c1305fcc53cfef4280ad2607fb66e0431fe0dbe346f3",
-    "audits/sunset-crater-1085/pits.csv": "7e737bac571d57906e99712643506c9bb30053ed490286389211df2dcfe0b1ab",
+    "audits/sunset-crater-1085/pits.csv": "79d7695843cd1d29a96e79991b5196cbd809882dc2fe9a118e1e4f3397fe429a",
     "audits/sunset-crater-1085/register.png": "5efb5e4f8117a3b89817a041644f08edbfc4f4cb9b8247f8e00aaf4675905141",
     "audits/sunset-crater-1085/sensitivity.csv": "aea0cf19ff9302721499311b9d5e141be4d4b16e836c2787e07e2efc94b2a0c3"
   },
   "section_completeness": {
     "sections": {
-      "partial": 77,
-      "unknown": 17,
-      "complete": 3
+      "partial": 91,
+      "complete": 8
     },
     "phase_rows": {
-      "partial": 155,
-      "unknown": 53,
-      "complete": 19
+      "partial": 177,
+      "complete": 52
     }
-  }
+  },
+  "previous_audit": "audits/sunset-crater-1085/pre-wupatki-provenance.json"
 }

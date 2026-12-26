@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Cape Tripiti
-
-[Cape Tripiti](../../data/audits/cape-tripiti/README.md) adds the Therasia cliff and seven cores to the [Tambora edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-tambora-alas). The 56 cases have 6,527 accepted records. Six sections appear complete. Two are partial. The four geographic folds cover all eight readings at 95%, but the sole supported quadrant misses the cliff. Both farthest cores exceed the predicted upper quartile. Seek original Y-4 logs and an independent tie between CTP and the Oia beds.
-
 ## Handover on 26 December 2026 UTC · Expansion, six eruptions
 
 [Mazama](../../data/audits/Mazama/PHASES.md#idaho-ash-beds) adds 13 conditional Idaho limits and drops the unsupported Round Meadow 30 m minimum. Eight other logs tie to Young UPU. Check Hoodoo Mine against the field sheets. [Bunmei](../../data/audits/Sakurajima-historical/PHASES.md) gains Shirahama SH3-1. Both surveys depend on ash retention. [Atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-mazama-idaho) · 56 eruptions, 6,540 records. Shikotsu gains an A2 ceiling only in the phase table. Rechecked Shikotsu, Calbuco, Hudson and Mount St. Helens phase labels. Seek Huemules Glacier sections with fallout isolated from near-vent debris. Novarupta YUKUK's smooth ash contacts cannot exclude floodplain washing.
+
+## Handover on 26 December 2026 UTC · Expansion, seven eruptions
+
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-pinatubo-overlays) covers 56 cases and 6,481 records. [Pinatubo](../../data/audits/Pinatubo-1991/OVERLAYS.md) gains 39 same-visit contributions and 71 map links. Its 268 sites retain 229 minima. Aso-4, Tōya and Sunset Crater add eight sites. [Ilopango](../../data/audits/Ilopango-TBJ/petapilla/README.md) corrects eight marine positions and assigns 16 logs to G. Reventador and Lengai have phase edits only. Seek the SO173-18 log, the Suzukawa quarry position and final Pinatubo D contacts. Treat the three basal Tōya minima cautiously.
 
 ## Session cadence
 

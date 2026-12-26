@@ -192,6 +192,27 @@ def test_campanian_only_partitions_matching_beds():
     assert groups["POS513-53"][0]["Thickness"] == "8.0"
 
 
+def test_ilopango_gravity_corer_positions():
+    # PANGAEA SO173/3 and M66/3b event registers, including the cast suffix at SO173-13.
+    groups = sections("ilopango-tbj")
+    survey = expanded_rows("ilopango-tbj")
+    original = {r["EvidenceID"]: r for r in read(DATA / "eruptions/Ilopango_TBJ_petapilla.csv")}
+    casts = {106: ("SO173/3_13-1", "11.43950", "-88.46667"), 107: ("SO173/3_15", "10.71933", "-88.90150"),
+             108: ("SO173/3_17", "11.26317", "-88.21000"), 110: ("M66/3b_222", "11.62250", "-89.12283"),
+             111: ("M66/3b_223", "11.91300", "-89.77683"), 112: ("M66/3b_226", "12.37333", "-91.09850"),
+             113: ("M66/3b_228", "12.56600", "-92.03350"), 114: ("M66/3b_229", "12.25100", "-91.51083")}
+    assert {k for k in original if survey[k] != original[k]} == {f"SM1-P{i}" for i in casts}
+    for i, (label, lat, lon) in casts.items():
+        key = f"SM1-P{i}"
+        assert survey[key] == dict(original[key], Lat=lat, Lon=lon)
+        assert label in groups[key][0]["Reference"]
+        for col in ("Lat", "Lon"):
+            angle = abs(Decimal(survey[key][col]))
+            m = round((angle % 1) * 60, 2)
+            historical = int(angle) + Decimal(int(m)) / 60 + m % 1 / 100
+            assert round(historical, 4) == abs(Decimal(original[key][col]))
+
+
 def test_ilopango_field_stops_and_excavations():
     groups = sections("ilopango-tbj")
     base = DATA / "audits/Ilopango-TBJ"
@@ -207,6 +228,12 @@ def test_ilopango_field_stops_and_excavations():
         assert total == Decimal(s["sum_cm"])
     assert [b["Thickness"] for b in groups["SM1-P45"]] == ["5", "5", "110"]
     assert groups["SM1-P89"][0]["Thickness"] == "65"
+    ledger = {r["id"]: r for r in read(base / "reaudit/workbook-sections.csv")}
+    for i in (35, 36, 37, 78, 79, 85, 86, 87, 88, 89, 90, 92, 94, 95, 97, 98):
+        key = f"SM1-P{i}"
+        bed, = groups[key]
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("G", "single_phase", "certain")
+        assert ledger[key]["total_TBJ"] == ledger[key]["G"] == (bed["Thickness"] or ">" + bed["Limit_cm"])
     assert endpoints(groups["HS83-07"][0]) == (1, 50)
     assert endpoints(groups["HS83-44"][1]) == (20, 25)
     assert groups["HS83-48"][-1]["Limit_cm"] == "67"
@@ -1033,6 +1060,11 @@ def test_new_registers_cover_every_field_station(slug):
                 assert xy == before
                 xy = after
         assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
+        if slug == "aso-4" and key == "ASO-LEGACY-018":
+            bed, = beds
+            assert r["Kind"] == "measurement" and Decimal(r["Thickness"]) == 4
+            assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", "4", "partial")
+            continue
         if key == "OPP-B1" and slug == "shikotsu-1":
             continue  # revised against Figs. 8–9 below
         if slug == "tajogaite-2021" and key.startswith("R"):
@@ -1047,7 +1079,9 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 118
+    assert len(aso) == 119
+    assert aso["SHIROUMA-IS87"][0]["Thickness"] == "3"
+    assert expanded_rows("aso-4")["ASO-LEGACY-018"]["Limit_cm"] == "4"
     whole = {f"ASO-LEGACY-{n:03d}" for n in (7, 13, 16, 25, 26, 27, 32, 33, 37, 38, 39, 40, 41, 44)}
     for key in whole | {"OKINAWA-CSH1", "IODP-U1422D", "IODP-U1423B"}:
         bed, = aso[key]
@@ -1060,6 +1094,17 @@ def test_joetsu_and_shimokita_horizons():
     assert aso["ASO-LEGACY-029"][0]["Thickness"] == "5.5"
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
+    survey = expanded_rows("toya")
+    assert len(toya) == len(survey) == 65
+    for key, depth in (("G18-03", "2"), ("G18-04", "1"), ("G18-05", "1")):
+        bed, = toya[key]
+        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("U1", depth, "partial")
+        assert survey[key]["Kind"] == "lower_limit" and survey[key]["Limit_cm"] == depth
+    assert survey["G18-18"]["Thickness"] == "15" and survey["K10-C1"]["Thickness"] == "10"
+    for key in ("T004", "T007", "T026", "G18-18"):
+        bed, = toya[key]
+        assert bed["SequenceScope"] == "phase_subset"
+        assert bed["PhaseAttribution"] == "ambiguous" and "|" in bed["Phases"]
     assert toya["T054"][0]["Thickness"] == "6.5"
     assert endpoints(toya["T050"][0]) == (14, 22)
     g2, = sections("shikotsu-1")["S201"]
@@ -1120,6 +1165,11 @@ def test_bounded_distal_beds_and_interim_ash():
     assert len(groups) == 68 and {"S4", "S5"}.isdisjoint(groups)
     assert {k for k, (b,) in groups.items() if b["SectionCompleteness"] == "partial"} == (
         {f"S{i}" for i in range(1, 48) if i not in (4, 5)} | {"SEQU"})
+    for number in range(37, 48):
+        bed, = groups[f"S{number}"]
+        assert "5 November" in bed["Reference"]
+        assert (bed["Phases"], bed["SequenceScope"]) == ("interim", "phase_subset")
+    assert groups["S48"][0]["SequenceScope"] == "undifferentiated_distal"
     for key in ("S14", "S15"):
         assert endpoints(groups[key][0]) == (0, Decimal("0.05"))
 

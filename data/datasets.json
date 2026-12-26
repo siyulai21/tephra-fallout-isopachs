@@ -168,13 +168,28 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Fallout with two MD179 sediment bounds · 118 sites",
+        "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds · 119 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
       "file": "inputs/aso-4-expanded-fitting.csv",
       "audit": "audits/Aso-4/occurrence-review/phase-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Fallout with two MD179 sediment bounds · 118 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "file": "replay/aso-4-pre-shirouma-fitting.csv",
+          "audit": "audits/Aso-4/occurrence-review/pre-shirouma-provenance.json",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "audit_case": "principal",
+          "reported_file": "replay/aso-4-pre-shirouma-reported.csv",
+          "phases_file": "replay/aso-4-pre-shirouma-phases.csv",
+          "revision": "4982f60697bc7c4f535ab4667a59cf70b5e7dba2"
+        },
         {
           "file": "eruptions/Aso-4_occurrence_review_fit.csv",
           "reported_file": "eruptions/Aso-4_occurrence_review.csv",
@@ -361,9 +376,25 @@
         "age_source": "https://doi.org/10.1073/pnas.2003008117"
       },
       "file": "inputs/ilopango-tbj-petapilla-fitting.csv",
-      "audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
+      "audit": "audits/Ilopango-TBJ/petapilla/phase-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
+          "presentation": {
+            "title": "Ilopango Tierra Blanca Joven eruption (TBJ)",
+            "age": "431 ± 2 CE (Smith et al.)",
+            "target": "Total primary airfall",
+            "age_source": "https://doi.org/10.1073/pnas.2003008117"
+          },
+          "file": "eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv",
+          "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv",
+          "phases_file": "replay/ilopango-petapilla-phases.csv",
+          "revision": "4982f60697bc7c4f535ab4667a59cf70b5e7dba2",
+          "wrapped_archive": true
+        },
         {
           "file": "eruptions/Ilopango_TBJ_Unit_G.csv",
           "audit": "audits/Ilopango-TBJ/provenance.json",
@@ -397,11 +428,7 @@
       ],
       "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
       "reported_file": "inputs/ilopango-tbj-petapilla-reported.csv",
-      "phases_file": "inputs/ilopango-tbj-phases.csv",
-      "published_paths": {
-        "file": "eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv",
-        "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv"
-      }
+      "phases_file": "inputs/ilopango-tbj-phases.csv"
     },
     {
       "name": "Sakurajima Satsuma (P14)",
@@ -451,7 +478,7 @@
       "presentation": {
         "title": "Mount Pinatubo, 1991",
         "age": "June–July 1991 CE",
-        "target": "Preserved fallout across A–D · 296 of 335 sites give minima",
+        "target": "Preserved A–D fallout · 268 sites after matching same-section beds",
         "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
       },
       "file": "inputs/pinatubo-1991-layer-c-expanded-fitting.csv",
@@ -460,6 +487,21 @@
       "audit_case": "principal",
       "archive_evidence": "audits/Pinatubo-1991/reaudit/archive-probes.json",
       "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Mount Pinatubo, 1991",
+            "age": "June–July 1991 CE",
+            "target": "Preserved fallout across A–D · 296 of 335 sites give minima",
+            "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
+          },
+          "file": "replay/pinatubo-pre-overlay-fitting.csv",
+          "audit": "audits/Pinatubo-1991/pre-overlay-provenance.json",
+          "archive_evidence": "audits/Pinatubo-1991/reaudit/archive-probes.json",
+          "audit_case": "principal",
+          "reported_file": "replay/pinatubo-pre-overlay-reported.csv",
+          "phases_file": "replay/pinatubo-pre-overlay-phases.csv",
+          "revision": "4982f60697bc7c4f535ab4667a59cf70b5e7dba2"
+        },
         {
           "file": "eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv",
           "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv",
@@ -841,15 +883,34 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Tōya co-ignimbrite ash fallout",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 65 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-field-review-fitting.csv",
-      "reported_file": "inputs/toya-field-review-reported.csv",
-      "audit": "audits/toya/provenance.json",
+      "file": "inputs/toya-expanded-fitting.csv",
+      "reported_file": "inputs/toya-expanded-reported.csv",
+      "audit": "audits/toya/phase-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
-      "phases_file": "inputs/toya-phases.csv"
+      "phases_file": "inputs/toya-phases.csv",
+      "previous_inputs": [
+        {
+          "audit": "audits/toya/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Tōya co-ignimbrite ash fallout",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-field-review-phases.csv",
+          "revision": "4982f60697bc7c4f535ab4667a59cf70b5e7dba2",
+          "wrapped_archive": true,
+          "phase_baseline": true,
+          "file": "replay/toya-field-review-fitting.csv",
+          "reported_file": "replay/toya-field-review-reported.csv"
+        }
+      ]
     },
     {
       "name": "El Chichón eruption",
@@ -1570,7 +1631,24 @@
       "transport_trend_revision": "e80092141134641d874957f472ab85b236bd8137",
       "audit_case": "principal",
       "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Sunset Crater (Arizona, USA)",
+            "age": "c. 1085 CE",
+            "target": "Fissure and central-vent scoria, interbeds and waning ash",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
+          },
+          "file": "replay/sunset-pre-wupatki-fitting.csv",
+          "audit": "audits/sunset-crater-1085/pre-wupatki-provenance.json",
+          "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
+          "audit_case": "principal",
+          "reported_file": "replay/sunset-pre-wupatki-reported.csv",
+          "phases_file": "replay/sunset-pre-wupatki-phases.csv",
+          "revision": "4982f60697bc7c4f535ab4667a59cf70b5e7dba2"
+        }
+      ]
     },
     {
       "name": "Milos, Firiplaka CA7",

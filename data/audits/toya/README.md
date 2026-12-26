@@ -1,6 +1,16 @@
 # Tōya ash field audit
 
-## Local section coverage
+## Current survey
+
+The [65-site reconstruction](../../../eruptions/toya/README.md) includes the original widespread ash, two additional distal sites and the opening fallout. The [Kamikita, Ōma and Date audit](kamikita.md) records the evidence, alternatives and registration. The [phase register](../../inputs/toya-phases.csv) records the exact 2, 1 and 1 cm of basal Unit 1 at Goto Localities 3–5. Only minima on the full sequence follow at those partial sections. The [reported survey](../../inputs/toya-expanded-reported.csv) retains these minima and the [fit](../../inputs/toya-expanded-fitting.csv) uses the stated depths. Surge and flow thicknesses are excluded. Ōma uses a town proxy. The competing explanations at T004, T007 and T026 concern the same undivided local beds.
+
+### Sensitivity to basal minima
+
+At the same regional-flanks settings, removing only G18-03, G18-04 and G18-05 from the reported CSV leaves 62 sites. The median integral rises from **41.52 to 44.33 km³**. The grid peak shifts from 98.1 km to 6.2 km from the caldera centre and increases from 23.0 to 33.6 cm. Contours enclosing the vent and at least one observation then extend through 16 cm, compared with just 2 cm in the full fit. The three measurements describe opening ash beneath currents. Fitting each preserved minimum as a point can suppress the modeled thickness of later fallout near the caldera.
+
+Geographic measured loss changes from 1.539 to 1.584 on omission. Quadrant and outer measured losses change from 1.573 and 1.282 to 1.496 and 1.164. Both fits cover all ten outer measurements at 95%. These are development comparisons with folds regenerated for each survey. Use caution with proximal loads even where the outer coverage looks good.
+
+## Earlier 60-site survey and local section coverage
 
 **toya** · Of the previously undecided sections, 55 were judged complete and 3 partial. The Tōya station survey describes the visible marker across the area. Infer whole local coverage for the bed measurements, ranges and ceilings. Separate patches at T054 and open minima suggest only part of the local deposit is represented.
 
@@ -10,7 +20,7 @@ GSJ LVI 5 dates the Tōya caldera-forming eruption in Hokkaido to 109 ± 3 ka, a
 
 ## Locality reconciliation
 
-All 62 features of the V03 ash-point layer are present in the ledger. Machida et al. provide 46 of these, with original station codes in Table 1. The additional eight proximal entries from that table describe either flows or combined packages. The separately measured TH-7 exposure adds one fitted station, and the original MD179 core table adds an unsized offshore patch. Three further cores add two measured beds and one conditional ceiling. Of the 75 ledger entries, 60 have independent numerical constraints. Eleven located records receive archive predictions. Three flow-only sections and the unresolved Fukaura location remain in the ledger. [Locality ledger](localities.csv) · [Reported measurements and limits](../../inputs/toya-field-review-reported.csv) · [Archive sites](archive-sites.json) · [Source and input hashes](provenance.json)
+All 62 features of the V03 ash-point layer are present in the ledger. Machida et al. provide 46 of these, with original station codes in Table 1. The additional eight proximal entries from that table describe either flows or combined packages. The separately measured TH-7 exposure adds one fitted station, and the original MD179 core table adds an unsized offshore patch. Three further cores add two measured beds and one conditional ceiling. Of the 75 ledger entries, 60 have independent numerical constraints. Eleven located records receive archive predictions. Three flow-only sections and the unresolved Fukaura location remain in the ledger. [Locality ledger](localities.csv) · [Reported measurements and limits](../../replay/toya-field-review-reported.csv) · [Archive sites](archive-sites.json) · [Source and input hashes](provenance.json)
 
 | Stations | Evidence and decision |
 |---|---|
@@ -34,7 +44,7 @@ The core review records the positions, stratigraphic and chemical evidence, alte
 
 Table 1 prints its coordinates to 0.1 arcminute and does not state a datum. For matching stations the input follows GSJ’s JGD2000 geometry. Decimal places retained from the GIS describe its encoding.
 
-The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Table 1, pp. 132–133](https://doi.org/10.4116/jaqua.26.129) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
+The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Table 1, pp. 132–133](https://doi.org/10.4116/jaqua.26.2_129) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
 
 ## Marine station positions
 

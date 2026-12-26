@@ -2,7 +2,7 @@
 
 **Angular Reach + gap and flank thinning** · 168 accepted observations · 431 ± 2 CE (Smith et al.) · Total primary airfall
 
-The whole-Earth median map integrates to **40.02 km³**. The pointwise 25th and 75th percentile surfaces integrate to 20.62 and 80.21 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **40.02 km³**. The pointwise 25th and 75th percentile surfaces integrate to 20.63 and 80.17 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,7 +12,7 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 65 | 1.836 | 93.8% | 84 | 1.419 |
+| Geographic blocks | 65 | 1.837 | 93.8% | 84 | 1.419 |
 | Quadrants | 65 | 1.470 | 100.0% | 84 | 1.119 |
 | Outer distance band | 31 | 1.600 | 100.0% | 8 | 1.314 |
 
@@ -29,7 +29,7 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 19.3° clockwise from 201.9°. It accounts for **2.03 km³ (5.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 19.2° clockwise from 202.0°. It accounts for **2.01 km³ (5.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
@@ -37,9 +37,9 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 |---:|---:|---:|---:|---:|---:|---:|
 | 8 | 316 km | 139.5° | 3/53 | 0/71 | 5 | 0 |
 | 16 | 167 km | 144.0° | 8/34 | 1/63 | 18 | 1 |
-| 32 | 46.3 km | 183.0° | 5/10 | 8/58 | 11 | 1 |
+| 32 | 46.3 km | 183.0° | 5/10 | 7/58 | 11 | 1 |
 | 64 | 20.3 km | 228.0° | 3/3 | 25/43 | 0 | 2 |
-| 128 | 9.74 km | 228.0° | — | 18/21 | 0 | 0 |
+| 128 | 9.75 km | 228.0° | — | 18/21 | 0 | 0 |
 
 ## Thickness and area
 

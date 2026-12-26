@@ -214,7 +214,8 @@ def provenance_reader(slug):
                 "C": "Cassel (1903)",
             }[identity[0]]
         elif slug == "sunset-crater-1085":
-            label = {"T": "Alfano et al. (2019) · SM3", "A": "Amos (1986) · via table 7.1",
+            label = {"D": "Hooten & Ort (2007) · App. D, p. 155",
+                     "T": "Alfano et al. (2019) · SM3", "A": "Amos (1986) · via table 7.1",
                      "H": "Hooten & Ort (2007) · table 7.1", "S": "Pasdeloup et al. (2026) · Fig. 2"}[identity[0]]
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
@@ -274,6 +275,14 @@ def provenance_reader(slug):
             source = source or keyed[identity]["source"]
         elif slug == "ilopango-tbj":
             source = source or keyed[identity]["reference"]
+            if identity in {"SM1-P106", "SM1-P107", "SM1-P108", "SM1-P110", "SM1-P111",
+                            "SM1-P112", "SM1-P113", "SM1-P114"}:
+                # The Petapilla ledger retains the historical workbook position.
+                event = raw["Site"].replace("SO173-", "SO173/3_").replace("M66-", "M66/3b_")
+                if identity == "SM1-P106":
+                    event += "-1"
+                source += f" Position from PANGAEA gravity corer {event}."
+                label = f"Pedrazzi et al. (2019) · PANGAEA {event}"
         elif slug == "pinatubo-1991-layer-c":
             row = keyed[identity]
             citation = row["source"]

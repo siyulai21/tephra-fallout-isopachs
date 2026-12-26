@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
     "name": "Ilopango TBJ (total primary airfall)",
-    "input_sha256": "1d3b95d5ac6fcb1551754c25519674ec4aa4eded572b03fbacda22d688f56356",
+    "input_sha256": "9cfa097cd8c64661fcbb2407f981a0320de5ea4a8432d6c07fd1c68919a354b5",
     "inventory_sha256": "beeffe901f00474a91b42f47c2e08b15da8cb1f980cd7a91a12dd2fd3e07d7d4",
     "presentation": {
       "title": "Ilopango Tierra Blanca Joven eruption (TBJ)",
@@ -14,7 +14,7 @@
       "target": "Total primary airfall",
       "age_source": "https://doi.org/10.1073/pnas.2003008117"
     },
-    "reported_source_sha256": "80a7c222d031ada7a60b933e9974a05864f8a869280fae06ce22ee7631d27bfe"
+    "reported_source_sha256": "8385eb27ebd2d875dc2977a17d2640bc23a3f548c063429da1dc65a82e1a2d8c"
   },
   "observations": 168,
   "training_rows": [
@@ -109,8 +109,8 @@
     153,
     144,
     143,
-    6,
     65,
+    6,
     72,
     169,
     164,
@@ -190,10 +190,12 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "1d3b95d5ac6fcb1551754c25519674ec4aa4eded572b03fbacda22d688f56356",
+    "input_sha256": "9cfa097cd8c64661fcbb2407f981a0320de5ea4a8432d6c07fd1c68919a354b5",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [],
+    "gap_thinning": null,
     "protected_arcs_deg": [],
     "training_bearings": 168,
     "rings_km": [
@@ -202,21 +204,7 @@
       1637.4693071066602,
       3274.9386142133203
     ],
-    "station_max_error_log10_cm": 0.0001910231095729742,
-    "gap_thinning": null,
-    "regional_flanks": [],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "288bbd9c546c6e160b0220e29128753fd076f9037c855c4dd2fd39f3acf7cfaf",
-      "median_grid": "unchanged",
-      "identical_folds": [
-        "distal-0",
-        "geographic-1",
-        "geographic-3",
-        "quadrants-0",
-        "quadrants-2"
-      ]
-    }
+    "station_max_error_log10_cm": 0.00019122934104132128
   },
   "validation": {
     "distal": {
@@ -224,11 +212,11 @@
       "minimum": 8,
       "upper": 1,
       "interval": 2,
-      "measured_nll": 1.600462281,
-      "minimum_nll": 1.314058063,
-      "upper_nll": 0.02338413845,
-      "interval_nll": 2.784193462,
-      "coverage50": 0.6129032258,
+      "measured_nll": 1.600366215103406,
+      "minimum_nll": 1.3137362757246411,
+      "upper_nll": 0.023384138452629433,
+      "interval_nll": 2.784193461599792,
+      "coverage50": 0.6129032258064516,
       "coverage95": 1.0,
       "checks": true
     },
@@ -237,10 +225,10 @@
       "minimum": 84,
       "upper": 5,
       "interval": 14,
-      "measured_nll": 1.835983914760288,
-      "minimum_nll": 1.4185654281558504,
-      "upper_nll": 0.12118352213674118,
-      "interval_nll": 2.264452065786293,
+      "measured_nll": 1.8374353904464946,
+      "minimum_nll": 1.4186087092828794,
+      "upper_nll": 0.12133174170369258,
+      "interval_nll": 2.2647759657105007,
       "coverage50": 0.4384259259259259,
       "coverage95": 0.9375,
       "checks": true
@@ -250,10 +238,10 @@
       "minimum": 84,
       "upper": 5,
       "interval": 14,
-      "measured_nll": 1.470241721009473,
-      "minimum_nll": 1.1190564061713564,
-      "upper_nll": 0.11758338044916619,
-      "interval_nll": 2.081158248653251,
+      "measured_nll": 1.4701232693298167,
+      "minimum_nll": 1.118875936657081,
+      "upper_nll": 0.11755099253492518,
+      "interval_nll": 2.0813265187236323,
       "coverage50": 0.47715053763440857,
       "coverage95": 1.0,
       "checks": true
