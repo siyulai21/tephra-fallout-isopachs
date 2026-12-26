@@ -164,7 +164,7 @@ def test_downloads_and_every_published_level():
         base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
         receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
-        assert properties["model"] == receipt["model"] == "angular-reach+regional-flanks"
+        assert properties["model"] == receipt["model"] == export.MODEL
         assert properties["input_sha256"] == receipt["input_sha256"]
         assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == layer["grids"][slug]
         assert properties["review"].strip()

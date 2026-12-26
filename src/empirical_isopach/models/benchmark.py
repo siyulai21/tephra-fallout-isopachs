@@ -84,7 +84,11 @@ def evaluate(record, models: list[Model], reference=None):
         if np.intersect1d(train.row_ids, test.row_ids).size:
             raise ValueError("Training and test overlap")
         ids = json.dumps(splits[f"{design}-{k}"], sort_keys=True).encode()
+        from . import steered_single
+
         for model in models:
+            if model.name == steered_single.NAME and not steered_single.supported(train):
+                continue
             fitted = model.fit(train, meta["vent_lonlat"][1])
             yield dict(eruption=record["slug"], design=design, fold=k, model=model.name,
                        training=len(train.xy), withheld=len(test.xy),

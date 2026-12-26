@@ -9,6 +9,13 @@ def fmt(v, spec=".3g"):
 
 def caution(receipt, report):
     notes = []
+    if steered := report["fit"].get("steered"):
+        if steered["minimum_support"]:
+            notes.append("Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown.")
+        missing = sum(row.get("unsupported_folds", 0) for row in report["validation"].values())
+        if missing:
+            notes.append(f"Steered Phase Shapes has insufficient training support in {missing} held-out "
+                         f"fold{'s' if missing != 1 else ''}.")
     if gap := report["fit"].get("gap_thinning"):
         notes.append(f"The {gap['width_deg']:.1f}° survey gap activates an upwind-thinning prior. "
                      "Wind direction remains uncertain.")
@@ -17,7 +24,7 @@ def caution(receipt, report):
                      "A survey boundary could also explain the empty flank.")
     if not report["fit"]["numerical_checks_passed"] or not all(
             row["checks"] for row in report["validation"].values()):
-        notes.append("At least one mixture fit failed a numerical check.")
+        notes.append("At least one full fit or training fold needs numerical review.")
     if not receipt["integration_passed"]:
         notes.append("The median integral needs further numerical refinement.")
     if not receipt["thickness_band"]["passed"]:
@@ -29,19 +36,23 @@ def caution(receipt, report):
 
 
 def performance(report):
-    lines = [
-        "| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
+    absolute = any("measured_absolute_log_error" in row for row in report["validation"].values())
+    title = "| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |"
+    rule = "|---|---:|---:|---:|---:|---:|"
+    if absolute:
+        title += " Mean absolute log error ↓ |"
+        rule += "---:|"
+    lines = [title, rule]
     for design, title in (("geographic", "Geographic blocks"), ("quadrants", "Quadrants"),
                           ("distal", "Outer distance band")):
         row = report["validation"].get(design)
         if row is None:
-            lines.append(f"| {title} | No eligible split | — | — | — | — |")
+            lines.append(f"| {title} | No eligible split | — | — | — | — |" + (" — |" if absolute else ""))
         else:
             lines.append(f"| {title} | {row['measured']} | {fmt(row['measured_nll'], '.3f')} | "
                          f"{fmt(row['coverage95'], '.1%')} | {row['minimum']} | "
-                         f"{fmt(row['minimum_nll'], '.3f')} |")
+                         f"{fmt(row['minimum_nll'], '.3f')} |" +
+                         (f" {fmt(row['measured_absolute_log_error'], '.3f')} |" if absolute else ""))
     return "\n".join(lines)
 
 
@@ -63,11 +74,14 @@ def packet_page(report, receipt, support):
     review = caution(receipt, report)
     description = receipt.get("presentation") or {}
     target = " · ".join(filter(None, [description.get("age"), description.get("target")]))
+    calibration = ("The pointwise uncertainty and withheld event probabilities use spatial deletions "
+                   "of the Steered Phase Shapes training fit. "
+                   if report["fit"].get("steered") else "")
     return f"""# {identity['name']}
 
 **{receipt['model_label']}** · {report['observations']} accepted observations{(' · ' + target) if target else ''}
 
-The whole-Earth median map integrates to **{median:.4g} km³**. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **{median:.4g} km³**. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. {calibration}The model supplies no joint volume interval.
 
 {('**Check before use.** ' + review) if review else 'Numerical stability does not establish geological accuracy.'} Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

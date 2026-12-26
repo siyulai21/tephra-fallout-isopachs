@@ -87,8 +87,8 @@ def test_wrapped_adapter_replays_production_predictions():
 
 def test_cli_defaults_to_active_models_with_explicit_reference_choices(monkeypatch, tmp_path):
     from src.empirical_isopach.cli import main
-    from src.empirical_isopach.models import benchmark, SMOOTH_NARROW
-    from src.empirical_isopach.publication import MODEL
+    from src.empirical_isopach.models import benchmark
+    from src.empirical_isopach.publication import MODEL, SECONDARY
 
     calls = []
 
@@ -101,7 +101,7 @@ def test_cli_defaults_to_active_models_with_explicit_reference_choices(monkeypat
     main(args)
     main(args + ["--model", "wrapped-angular-covariance"])
     main(args + ["--model", "angular-reach"])
-    assert calls == [[MODEL, SMOOTH_NARROW], ["wrapped-angular-covariance"], ["angular-reach"]]
+    assert calls == [[MODEL, SECONDARY], ["wrapped-angular-covariance"], ["angular-reach"]]
     with pytest.raises(SystemExit, match="2"):
         main(args + ["--model", "advective-settling"])
 

@@ -435,13 +435,14 @@ def _sequence(folder, source, vent, output):
     from ..core.fitting import model_input
     from ..publication import MODEL
     from ..publication.packet import verified
+    from .wrapped_angular.parsimonious import NAME as REGIONAL
     from ..visualization.deposit_field import read_grid
 
     folder = Path(folder)
     _, meta = audited_data(model_input(resolve_dataset(source), output))
     manifest = json.loads((folder / "artifacts.json").read_text())
     identity = manifest.get("identity", {})
-    if (identity.get("model") not in (MODEL, joint.gap_thinning.NAME) or not verified(folder, identity)
+    if (identity.get("model") not in (MODEL, REGIONAL, joint.gap_thinning.NAME) or not verified(folder, identity)
             or identity["input_sha256"] != meta["input_sha256"]
             or identity.get("reported_source_sha256") != meta.get("reported_source_sha256")
             or not np.allclose(meta["vent_lonlat"], vent, atol=1e-8, rtol=0.)):

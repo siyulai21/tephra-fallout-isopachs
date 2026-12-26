@@ -1,4 +1,4 @@
-"""Regional-median products for the primary and second-choice Angular Reach fits."""
+"""Median-map products for the primary single-field method and supported alternatives."""
 
 from hashlib import sha256
 import json
@@ -14,6 +14,7 @@ from ..core.audit import audited_data
 from ..core.catalog import dataset_record
 from ..core.fitting import model_input
 from ..core.numerics import current_backend, using_numerics
+from ..models.steered_single import NAME as STEERED
 from ..models.wrapped_angular.report import OBSERVATION_MODEL, engine_sha256, publication_lock
 from ..thickness_area import estimates
 from ..visualization.deposit import read_json, write_json
@@ -133,8 +134,9 @@ def publish(folder, edition, data, meta, surface, validation):
     frame.to_csv(folder / "folds.csv", index=False, float_format="%.10g")
     write_json(folder / "partitions.json", groups)
     write_json(folder / "archive-probes.json", details["archive"])
-    pd.DataFrame(dict(row_id=data.row_ids, regional_median_cm=10.**station,
-                      interpolated_median_cm=10.**field.at_xy(*data.xy.T))).to_csv(folder / "sites.csv", index=False)
+    station_column = "fitted_median_cm" if edition["model"] == STEERED else "regional_median_cm"
+    pd.DataFrame({"row_id": data.row_ids, station_column: 10.**station,
+                  "interpolated_median_cm": 10.**field.at_xy(*data.xy.T)}).to_csv(folder / "sites.csv", index=False)
     receipt, geometry = render(folder, data, meta, edition["name"], field, details)
     report = dict(identity=edition, observations=len(station), training_rows=data.row_ids.tolist(),
                   fit={k: v for k, v in details.items() if k not in ("archive", "quantile_integrals")},
@@ -167,7 +169,7 @@ def fit_dataset(path, output, name=None, resume=False, archives=None, numerics="
                 _volumes(folder, volumes, data, meta)
             return read_json(folder / "report.json")
         if any(p.name != ".wrapped-publication.lock" for p in folder.iterdir()):
-            raise FileExistsError("Use a fresh output directory or --resume with a matching Angular Reach fit")
+            raise FileExistsError("Use a fresh output directory or --resume with a matching publication fit")
         with TemporaryDirectory(dir=folder, prefix=".trend-") as tmp:
             stage = Path(tmp)
             validation = folds(path, data, meta, record["slug"] if record else Path(path).stem, method=method)

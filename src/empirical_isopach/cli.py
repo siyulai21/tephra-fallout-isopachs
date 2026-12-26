@@ -12,7 +12,7 @@ from .models.wrapped_angular.geometry import (
 )
 from .models.wrapped_angular.packet import FAMILY
 from .models.wrapped_angular.reach import TREND, FAMILY as ANGULAR
-from .publication import MODEL, PROTOCOLS
+from .publication import MODEL, PROTOCOLS, SECONDARY
 
 
 def fit_arguments(parser):
@@ -21,7 +21,7 @@ def fit_arguments(parser):
     parser.add_argument("--name", help="Report and figure title")
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
     parser.add_argument("--model", choices=(*PROTOCOLS, FAMILY, ANGULAR),
-                        help=f"Publication model (default {MODEL}). Second choice {SMOOTH_NARROW}")
+                        help=f"Publication model (default {MODEL}). Second choice {SECONDARY}")
     parser.add_argument("--numerics", choices=tuple(BACKENDS),
                         help="Default accelerated for the primary model, reference for historical wrapped fits")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
@@ -196,7 +196,7 @@ def main(argv=None):
     elif args.command == "benchmark":
         from .models.benchmark import benchmark
 
-        defaults = models if args.transport else active
+        defaults = models if args.transport else (MODEL, SECONDARY)
         selected = [models[name] for name in dict.fromkeys(args.model or defaults)]
         print(benchmark(selected, args.output, args.case, args.reference).to_string())
     elif args.command == "review":

@@ -141,10 +141,10 @@ class Shape:
         return result
 
 
-def supported(data):
+def supported(data, *, minimum_support=False):
     """A map needs its own positive observations, spread in radius and bearing."""
     xy = np.unique(data.xy[~data.censored | data.interval], axis=0)
-    bounded = data.xy[(~data.censored & ~data.reported_minimum) | data.interval]
+    bounded = data.xy[(~data.censored & (~data.reported_minimum | minimum_support)) | data.interval]
     return (valid_training(data) and len(xy) >= 8 and len(np.unique(bounded, axis=0)) >= 4
             and np.ptp(np.linalg.norm(xy, axis=1)) > 0.)
 
@@ -162,9 +162,10 @@ def _saddle(logs, weight):
     return .5*weight*np.sum(trough**2), gradient
 
 
-def infer(data, earth, *, bisector=None, conditional=None):
+def infer(data, earth, *, bisector=None, conditional=None, minimum_support=False):
     """A pooled unit enters once via its log sum. Bearings are scenario labels."""
-    if not supported(data):
+    eligible = supported(data, minimum_support=True) if minimum_support else supported(data)
+    if not eligible:
         raise ValueError("Insufficient direct phase support")
     x = _chart(data.xy, earth)
     positive = ~data.censored | data.interval
