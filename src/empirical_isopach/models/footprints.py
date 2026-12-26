@@ -12,14 +12,20 @@ from .wrapped_angular.gap_thinning import Gap
 from .wrapped_angular.parsimonious import RegionalFlanks
 
 LOG2 = np.log(2.)
+BEARINGS = 48
 
 
-def event(data, mu):
+def event(data, mu, *, robust=None):
     """Log-cm discrepancy and score derivative, with threshold fits for minima."""
     sd = np.hypot(LOG2, data.log_sd)
     loss = .5*((mu-data.log_value)/sd)**2 + np.log(sd*np.sqrt(2*np.pi))
     grad = (mu-data.log_value)/sd**2
     m = data.censored
+    if robust is not None:
+        delta = (mu[~m]-data.log_value[~m])/sd[~m]
+        ratio = np.hypot(1., delta / robust)
+        loss[~m] = robust**2 * (ratio-1.)
+        grad[~m] /= ratio
     if m.any():
         loss[m], grad[m], _ = censored_terms(
             mu[m], data.log_value[m], sd[m], data.lower_censored[m], data.interval_log_upper[m])
@@ -30,7 +36,7 @@ def _chart(xy, earth):
     return np.asarray(xy) * [1 / earth.axis_scale, earth.axis_scale]
 
 
-def profile(x, params, *, derivative=False):
+def profile(x, params, *, derivative=False, pooled=False):
     """Each distance is a norm minus a linear form. Their powered sum is convex."""
     peak, inner, outer = params[:3]
     r2 = (x*x).sum(axis=1)
@@ -51,17 +57,25 @@ def profile(x, params, *, derivative=False):
             jac[:, i:i+2] = -x*(slope/safe)[:, None]
             jac[:, 7:] += x*(power*distance**(power-1)*np.exp(-length)*w/safe)[:, None]
     z = 1. + terms[0] + terms[1]
-    value = peak - 2.*np.log(z)
+    t = np.log(z)
+    # A second log slope lets a directly observed unit carry finer fallout.
+    # Do not fit that extra tail in either of two unlabelled components.
+    value = peak - 2.*t
+    slope = 2.
+    if not pooled:
+        contrast = 2. - .42
+        value += contrast*(np.logaddexp(0., 2*(t-2.)) - np.logaddexp(0., -4.))/2.
+        slope -= contrast/(1. + np.exp(-2*(t-2.)))
     if not derivative:
         return value
-    jac *= -2. / z[:, None]
+    jac *= (-slope / z)[:, None]
     jac[:, 0] = 1.
     return value, jac
 
 
 def _penalty(data, earth, scale):
     """Integrate exposure to the phase's own empty bearings. No invented sites."""
-    theta = np.arange(48)*np.pi/24
+    theta = np.arange(BEARINGS)*(2*np.pi/BEARINGS)
     u = np.c_[np.sin(theta), np.cos(theta)]
     r = np.geomspace(.25*scale, min(8*scale, earth.rho_max), 9)
     x = (r[:, None, None]*u).reshape(-1, 2)
@@ -92,9 +106,16 @@ def _penalty(data, earth, scale):
 class Shape:
     earth: EarthDomain
     params: np.ndarray
+    taper_log_cm: float
+    pooled: bool
 
     def log_cm(self, xy):
-        return profile(_chart(xy, self.earth), self.params)
+        raw = profile(_chart(xy, self.earth), self.params, pooled=self.pooled)
+        if self.pooled:
+            return raw
+        # Steepen the unobserved tail smoothly before joint calibration.
+        delta = np.maximum(0., self.taper_log_cm - raw)
+        return raw - 1.8 * delta*delta / (1.+delta)
 
 
 def supported(data):
@@ -103,6 +124,19 @@ def supported(data):
     bounded = data.xy[(~data.censored & ~data.reported_minimum) | data.interval]
     return (valid_training(data) and len(xy) >= 8 and len(np.unique(bounded, axis=0)) >= 4
             and np.ptp(np.linalg.norm(xy, axis=1)) > 0.)
+
+
+def _second(rings):
+    return np.roll(rings, 1, axis=1) + np.roll(rings, -1, axis=1) - 2.*rings
+
+
+def _saddle(logs, weight):
+    """Penalize angular troughs of the pooled thickness, allowing broad lobes."""
+    total = logsumexp(logs, axis=0)
+    trough = np.maximum(0., _second(total.reshape(-1, BEARINGS)))
+    # The periodic second-difference matrix is symmetric.
+    gradient = weight*_second(trough).ravel()*np.exp(logs-total)
+    return .5*weight*np.sum(trough**2), gradient
 
 
 def infer(data, earth, *, bisector=None):
@@ -128,6 +162,8 @@ def infer(data, earth, *, bisector=None):
         axes = np.c_[np.sin(start_angles), np.cos(start_angles)]
     else:
         axes = centre[None, :]
+    # Downweight the bridge penalty if few rays constrain the pooled bed.
+    smoothing = len(direction)**2 / (len(direction) + 2*BEARINGS)
     n = len(axes)
     target = np.log(scale)
     peak = np.median(data.log_value[positive]) + 2.
@@ -139,10 +175,11 @@ def infer(data, earth, *, bisector=None):
         p = flat.reshape(n, -1)
         grad = (p-anchor)/sigma**2
         loss = .5*np.sum(((p-anchor)/sigma)**2)
-        predictions, jac = zip(*(profile(x, q, derivative=True) for q in p), strict=True)
+        predictions, jac = zip(*(profile(x, q, derivative=True, pooled=n == 2) for q in p), strict=True)
         z = np.asarray(predictions)
         total = logsumexp(z, axis=0)
-        row, score = event(data, total)
+        row, score = event(data, total, robust=1. if n == 1 else None)
+        samples = [profile(nodes, q, derivative=True, pooled=n == 2) for q in p]
         loss += row.sum()
         for j, q in enumerate(p):
             grad[j] += (score*np.exp(z[j]-total)) @ jac[j]
@@ -150,21 +187,26 @@ def infer(data, earth, *, bisector=None):
             loss += .5*turns @ turns
             grad[j, 3:5] += turns
             grad[j, 5:7] -= turns
-            ln, slope = profile(nodes, q, derivative=True)
+            ln, slope = samples[j]
+            if n == 2 and j == 0:
+                cost, derivative = _saddle(np.array([ln, samples[1][0]]), smoothing)
+                loss += cost
+                grad[0] += derivative[0] @ slope
+                grad[1] += derivative[1] @ samples[1][1]
             if pressure.any():
                 weights = softmax(ln+log_area)
                 risk = weights @ pressure
-                loss += 12.*risk
-                grad[j] += 12.*(weights*(pressure-risk)) @ slope
+                loss += 10.*risk
+                grad[j] += 10.*(weights*(pressure-risk)) @ slope
             if unsupported.any():
                 # Average over external rings, where a misplaced axis can
                 # be invisible to a penalty weighted by integrated volume.
                 m = len(unsupported)
                 weights = softmax(ln.reshape(-1, m)[-5:], axis=1)
                 risk = weights @ unsupported
-                loss += 36.*risk.mean()
+                loss += 24.*risk.mean()
                 contrast = weights*(unsupported-risk[:, None])
-                grad[j] += 36./len(risk)*contrast.ravel() @ slope[-contrast.size:]
+                grad[j] += 24./len(risk)*contrast.ravel() @ slope[-contrast.size:]
         return loss, grad.ravel()
 
     fits = []
@@ -187,4 +229,6 @@ def infer(data, earth, *, bisector=None):
         if not (order.min() < 0. < order.max()):
             raise ValueError("Both fitted directions lie on one side of the proposed split")
         params = params[np.argsort(-order)]
-    return tuple(Shape(earth, q) for q in params)
+    values = data.log_value[positive]
+    taper = min(np.log(12.), values.min(), values.max()-np.log(10.))
+    return tuple(Shape(earth, q, taper, n == 2) for q in params)

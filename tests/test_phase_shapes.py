@@ -150,3 +150,28 @@ def test_caps_and_tail_gradients_with_interval_limits():
         for j, step in enumerate(np.eye(3)*1.e-6):
             derivative = (objective(p + step)[0] - objective(p - step)[0])/2.e-6
             assert gradient[0, j] == pytest.approx(derivative, abs=1.e-8)
+
+
+def test_pooled_trough_gradient_is_periodic_and_ignores_flat_sums():
+    width = footprints.BEARINGS
+    x = np.random.default_rng(602).normal(size=(2, 3*width))
+    cost, grad = footprints._saddle(x, 1.5)
+    shifted = np.roll(x.reshape(2, 3, width), 11, axis=-1).reshape(x.shape)
+    assert footprints._saddle(shifted, 1.5)[0] == pytest.approx(cost)
+    assert footprints._saddle(np.zeros_like(x), 1.5)[0] == 0.
+    for i in (0, width-1, 2*width):
+        step = np.zeros_like(x)
+        step[1, i] = 1.e-5
+        delta = footprints._saddle(x+step, 1.5)[0] - footprints._saddle(x-step, 1.5)[0]
+        assert delta / 2.e-5 == pytest.approx(grad[1, i], abs=1.e-7)
+
+
+def test_taper_preserves_rank_and_turns_on_below_threshold():
+    earth = EarthDomain.wgs84(12.)
+    x = np.c_[np.geomspace(.01, 5000., 200), np.zeros(200)]
+    shape = footprints.Shape(earth, np.array([4., 1., 2., 1., .2, .2, .3, 0., .3]), 0., False)
+    raw = footprints.profile(footprints._chart(x, earth), shape.params)
+    fitted = shape.log_cm(x)
+    assert np.all(np.diff(fitted) < 0.)
+    assert np.all(fitted[raw < 0.] < raw[raw < 0.])
+    np.testing.assert_array_equal(fitted[raw >= 0.], raw[raw >= 0.])

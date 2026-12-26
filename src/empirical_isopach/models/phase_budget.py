@@ -130,16 +130,11 @@ def _term(obs, operators, owners, shapes, pivot, *, whole):
         shift, deriv = _transform(raw, core, tail)
         values = mask + pivot + offset + shift
         mu = logsumexp(values, axis=1)
-        loss, grad = footprints.event(expanded, mu)
+        loss, grad = footprints.event(expanded, mu, robust=1.5 if whole else None)
         if whole:
-            # Robustify discordant total measurements. A large error in
-            # one part of a section need not reflect every constituent.
-            m = ~expanded.censored
-            scale = np.hypot(footprints.LOG2, expanded.log_sd[m])
-            delta = (mu[m] - expanded.log_value[m])/scale
-            ratio = np.hypot(1., delta/1.5)
-            loss[m] = 1.5**2*(ratio-1.)
-            grad[m] /= ratio
+            # Reduce the leverage of whole deposits on any particular unit.
+            loss *= .4
+            grad *= .4
         logp = np.logaddexp.reduceat(-loss, first)
         g = grad*weights[index]*np.exp(-loss-logp[index])
         a = np.exp(values-mu[:, None])*g[:, None]
@@ -210,12 +205,12 @@ def fit(table, names, sequence_km3, *, split_lobes=None):
         log_v, slope = volume(offset, core, tail)
         excess = log_v - np.log(sequence_km3)
         if not sparse or excess > 0.:
-            loss += .5*(excess/.04)**2
-            grad += slope*(excess/.04**2)
+            loss += .5*(excess/.06)**2
+            grad += slope*(excess/.06**2)
         return loss, grad.ravel()
 
     result = minimize(objective, np.zeros(3*len(shapes)), jac=True, method="L-BFGS-B",
-                      bounds=[(-1., 1.), (-.35, .35), (-1., .5)]*len(shapes),
+                      bounds=[(-1., 1.), (-.35, .35), (-.45, .5)]*len(shapes),
                       options={"ftol": 1.e-11, "maxiter": 500})
     if not result.success or not np.isfinite(result.fun):
         raise ArithmeticError("Joint calibration failed")

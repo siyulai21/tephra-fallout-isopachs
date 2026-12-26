@@ -247,7 +247,8 @@ def _shape_review(table, study, grid, sections, output, exclude, split):
             _phase_screen(info, len(np.unique(direct.xy, axis=0)))
             info.update(mapped=True, unit=name, evidence=[] if branch else evidence,
                         volume_km3=budget["mapped_km3"][key], shape=fit.shapes[j].params.tolist(),
-                        pivot_log_cm=fit.pivot[j], calibration=fit.coefficients[j].tolist())
+                        pivot_log_cm=fit.pivot[j], calibration=fit.coefficients[j].tolist(),
+                        taper_cm=None if branch else np.exp(fit.shapes[j].taper_log_cm))
             if len(direct.xy):
                 radius = fit.shapes[j].earth.rho(direct.xy[~direct.censored | direct.interval]).max()
                 info["farthest_positive_km"] = float(radius)
