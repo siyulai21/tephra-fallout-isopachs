@@ -49,8 +49,8 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (328, 182, 31, 0, 115)
-    assert meta["n_reported_measurements"] == 51 and data.reported_minimum.sum() == 131
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (339, 184, 31, 0, 124)
+    assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
     pre_paisley, = (item for item in record["previous_inputs"]
@@ -64,12 +64,25 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     with (data_directory() / pre_rainier["file"]).open(newline="") as stream:
         retained = list(csv.DictReader(stream))
     assert retained == [row for row in previous if row != cave]
+    pre_bogs, = (item for item in record["previous_inputs"]
+                 if item["file"] == "replay/mazama-pre-glacier-bogs-fitting.csv")
+    archived = data_directory() / pre_bogs["file"]
+    prior_bogs, receipt_bogs = audited_data(archived)
+    assert (len(prior_bogs.xy), receipt_bogs["n_measurements"], receipt_bogs["n_intervals"],
+            receipt_bogs["n_lower_limits"], receipt_bogs["n_upper_limits"]) == (328, 182, 31, 0, 115)
+    assert receipt_bogs["n_reported_measurements"] == 51 and prior_bogs.reported_minimum.sum() == 131
+    with archived.open(newline="") as stream:
+        rainier = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
+    assert rainier.keys() - {r["EvidenceID"] for r in retained} == {
+        "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
+    assert [r["EvidenceID"] for r in retained if rainier[r["EvidenceID"]] != r] == ["B2020-104"]
+    assert rainier["B2020-104"]["Kind"] == "interval"
     with resolve_dataset("Mazama").open(newline="") as stream:
         latest = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
-    assert latest.keys() - {r["EvidenceID"] for r in retained} == {
-        "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
-    assert [r["EvidenceID"] for r in retained if latest[r["EvidenceID"]] != r] == ["B2020-104"]
-    assert latest["B2020-104"]["Kind"] == "interval"
+    assert {key: latest[key] for key in rainier} == rainier
+    assert latest.keys() - rainier.keys() == {
+        "C1989-" + code for code in ("BOW", "NUM", "MCG", "EMG", "GR7", "BEN",
+                                     "SNY", "MFK", "CBB", "CL1", "CL4")}
     montana, = (item for item in record["previous_inputs"] if item["file"] == "replay/mazama-montana-fitting.csv")
     before, historical = audited_data(data_directory() / montana["file"])
     assert (len(before.xy), historical["n_measurements"], historical["n_intervals"],

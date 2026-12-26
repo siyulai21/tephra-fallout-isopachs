@@ -1,5 +1,7 @@
 # An’ei fallout in Akechi, Gifu
 
+[The 天神段 excavation](../../Sakurajima-Satsuma/nakao.md) confirms 3 cm for GSJ 1A-20. The phase register identifies N-18 sample 1. This site check leaves the An-ei survey unchanged.
+
 ## Current reconstruction · 26 December 2026
 
 The [revised survey](../../../../eruptions/sakurajima-anei/README.md) has 97 stations. Angular Reach with regional flanks gives a median-map bulk volume of **2.724 km³**, compared with [2.740 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../../eruptions/sakurajima-anei/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../../eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json)

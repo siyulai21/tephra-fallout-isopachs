@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [93 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [101 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+
+[Three riparian profiles](RIPARIAN.md) and [five port deposits](PORTS.md) add independent thickness constraints. Locations at ports and stream reaches are approximate.
 
 The [Bahía Craft core](BAHIA_CRAFT.md) adds 3.5 cm of primary T6 ash at PIE1-10422. The same log preserves the younger [Calbuco T7](../calbuco-2015/BAHIA_CRAFT.md) as a distinct bed.
 

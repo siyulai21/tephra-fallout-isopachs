@@ -1,6 +1,6 @@
 # Kurile Lake KO airfall across Kamchatka and northeast Siberia
 
-[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Observation atlas](../../../eruptions/kurile-lake-ko/observations/README.md) · [Reported](../../inputs/kurile-lake-ko-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](onekotan-provenance.json)
+[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Observation atlas](../../../eruptions/kurile-lake-ko/observations/README.md) · [Reported](../../inputs/kurile-lake-ko-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](paramushir-provenance.json)
 
 ## Deposit and sampling
 
@@ -8,9 +8,13 @@ The caldera-forming eruption at Kurile Lake (Курильское озеро, Ku
 
 The caldera reference is 51.45° N, 157.12° E ([GVP 300023](https://volcano.si.edu/volcano.cfm?vn=300023)). A moving vent within the depression is possible. [Paine et al. (2026)](https://doi.org/10.1594/PANGAEA.995594), Kurile_Lake, CF, give the same position and an IntCal20 median of 8.40 ± 0.02 cal ka BP for the 7,618 ± 14 radiocarbon yr BP determination. We use those calibration fields. The trailing ice-core selection fields in that export are inconsistent with the stratigraphy.
 
-The **49 fitted locations** comprise 11 mapped sections, two further Kamchatka localities, 32 lake records, three marine cores and [Onekotan locality 48](#onekotan--kbp08-48). There are 40 measurements, four intervals and five minima. Eighteen additional lake cores share published locations with selected cores. The 73 phase rows describe 67 physical sections, 60 complete and seven partial. The fitted subset has 44 complete and five partial. The phase table SHA-256 is `34264d43e79ecd53c224cd36cf4b9dbc0865746fac944374b372c6cdf671294a`.
+The **57 fitted locations** comprise 11 mapped sections, two further Kamchatka localities, 32 lake records, three marine cores, [Onekotan locality 48](#onekotan--kbp08-48) and [eight Paramushir outcrops](PARAMUSHIR.md). There are 48 measurements, four intervals and five minima. Eighteen additional lake cores share published locations with selected cores. The 81 phase rows describe 75 physical sections, 68 complete and seven partial. The fitted subset has 52 complete and five partial. The phase table SHA-256 is `98926ec21879dfaf84af9af09534509ec26d2baf1179ef013bd8aad14b1e12ea`.
 
 The observations span very different spatial scales. Treat positions as localities with the support given below. Decimal places retain the transform or coordinate conversion. Co-located cores never add thickness to one another. Distal layers remain undifferentiated even when their likely contributors are known.
+
+## Southwestern Paramushir · northern Kuril Islands
+
+[Hasegawa et al. (2011), Table 1 and Fig. 6](PARAMUSHIR.md) add eight marked YA deposits, 6–10 cm, between Fuss and Chikurachki. B06 supplies a single 10 cm KO measurement. Omit the separate 6 cm of GA. The [station ledger](paramushir.csv) links both figures, including two unnamed marks east of B10. Positions rely on the published graticule.
 
 ## Eleven sections around the caldera
 
@@ -211,7 +215,7 @@ The 1 m bar at x = 279 spans y ≈ 952–1046. Allow 92–96 pixels for the rule
 
 ## Validation design for the earlier 45-site survey
 
-The following sensitivity runs and map assessment describe the [pre-KOMEX survey](../../replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 49-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
+The following sensitivity runs and map assessment describe the [pre-KOMEX survey](../../replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 57-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
 
 We first assembled 38 locations. During a coordinate check on Elikchan, the earlier archived logs came to light. We stopped the preliminary runs after inspecting some coarse results and holdouts. We replaced CKB-2 with the better located EK4 and added seven observations based on primary reports. That decision concerned field evidence. We applied the same model, comparison thresholds and validation rules to the revised data. The new results are a replay with prior exposure to overlapping observations.
 
@@ -281,9 +285,9 @@ The two thick eastern records have more local influence. Removing PRY and GOLUBO
 
 The SMOR omission raises the integral by 7.0% to 75.60 km³ and shifts the NW crossing outward by 46 km. Omitting Gulb-1 changes volume by less than 0.1%. Only the two marine scenarios and the two experiments weakening or removing the entire lake record cross the 10% volume threshold for the primary method. In addition to those four, both thick-lake tests, selecting one well per lake, omitting the disputed group, dropping both very thick proximal logs and removing SMOR cross the 25 km threshold. All eight sampled bearings retain a 4 cm crossing. All 140 comparisons across the five models passed the numerical checks. These checks test the calculations. They cannot resolve the field uncertainties.
 
-## Regional fit after the field review
+## Onekotan edition before the Paramushir observations
 
-The [current map](../../../eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/deposit.png) uses 49 regional observations. There are 73 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [65.3092 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) to **67.9593 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [Onekotan map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/deposit.png) uses 49 regional observations. There are 73 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [65.3092 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) to **67.9593 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The 1 cm display floor includes only 41 of 49 sites. The southern turn reaches Onekotan, where the 8.83 cm median lies within the 7–11 cm log estimate. Its continuation past the island and the far northern closure lack comparable constraints. Keep the coverage warning.
 
@@ -293,4 +297,4 @@ The 1 cm display floor includes only 41 of 49 sites. The southern turn reaches O
 | Quadrants | 2.012 (40) | 81.1% | 1.966 (5) | — | 5.172 (4) |
 | Outer distance band | 1.328 (12) | 100.0% | — | — | 1.867 (1) |
 
-Measured negative log loss before and after the change, in table order, was 1.583 → 1.595 · 1.973 → 2.012 · 1.296 → 1.328. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Added `Gz-3`. [Predictions by fold](../../../eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/folds.csv).
+Measured negative log loss before and after the change, in table order, was 1.583 → 1.595 · 1.973 → 2.012 · 1.296 → 1.328. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Added `Gz-3`. [Predictions by fold](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/folds.csv).

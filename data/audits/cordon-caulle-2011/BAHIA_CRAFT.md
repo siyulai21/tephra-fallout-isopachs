@@ -28,7 +28,7 @@ for the original file hashes and independent radiograph check.
 
 ## Regional fit after the field review
 
-The [current map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png) uses 93 regional observations. There are 339 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [2.5342 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/README.md) to **2.5465 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [map from the preceding survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png) uses 93 regional observations. There are 339 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [2.5342 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/README.md) to **2.5465 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The 2 cm ellipse extends southeast beyond the lake sites and contains 85 of 93 stations. The mapped median is 11.45 cm at Bahía Craft against 3.5 cm measured. Keep the discrepancy visible. The western 130° gap and poor geographic coverage limit the outer flank.
 

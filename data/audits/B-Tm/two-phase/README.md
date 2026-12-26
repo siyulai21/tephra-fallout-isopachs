@@ -1,6 +1,28 @@
 # Millennium Eruption airfall, second field audit
 
-**Current primary survey** · [153 sites and holdout scores](../../../../eruptions/b-tm/README.md) · [Three-scale map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)
+## Current reconstruction · 26 December 2026
+
+The [revised survey](../../../../eruptions/b-tm/README.md) has 154 stations. Angular Reach with regional flanks gives a median-map bulk volume of **41.083 km³**, compared with [41.415 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/b-tm/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/report.json)
+
+At the [Sakaehama hollow](#sakaehama-1-yakumo) the fitted median of 1.95 cm falls inside the logged interval of 1–3 cm. The fit uses the interval once. Neither pulse has an independent thickness there. The 1 cm outline contains 144 of 154 sites and continues east beyond the main cluster, with little offshore control there. The broadest unsampled sector spans 113° to the southwest. Adding K-31 lowers geographic and outer measured loss slightly. Quadrant loss increases by 0.009. Geographic coverage of the measurements remains 97.5%. K-31 contributed to fitting this field, so agreement with its thickness does not independently validate the map.
+
+The tables give negative log loss by observation type and nominal 95% coverage for measurements. Lower loss is better. Coverage averages the individual fold percentages. Counts refer to held-out observations. A dash marks an unavailable score. The outer split uses distance. Membership unchanged.
+
+**Revised survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.280 (76) | 97.5% | 1.260 (34) | 0.584 (14) | 1.770 (30) |
+| Quadrants | 1.479 (76) | 90.0% | 1.618 (34) | 0.512 (14) | 1.908 (30) |
+| Outer distance band | 1.079 (23) | 100.0% | — | 0.421 (7) | 1.214 (9) |
+
+**Previous survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.289 (76) | 97.5% | 1.258 (34) | 0.579 (14) | 1.787 (29) |
+| Quadrants | 1.470 (76) | 90.0% | 1.618 (34) | 0.509 (14) | 1.924 (29) |
+| Outer distance band | 1.081 (23) | 100.0% | — | 0.431 (7) | 1.213 (9) |
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -10,7 +32,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**[Primary map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 153 sites · **41.415 km³** of bulk fallout
+**[Previous map before adding K-31](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 153 sites · **41.415 km³** of bulk fallout
 
 The map gives 1.97 cm against about 2 cm at Washinoki and 0.74 cm against 5 cm at Atosanupuri. Shifting the Washinoki proxy [east and west along the shore](#washinoki-sea-cliff) gives 41.448 and 41.452 km³ respectively. These differences are within the precision of the integration. All 23 measured distal beds fall inside their 95% prediction intervals. The median 1 cm contour still misses the Atosanupuri borehole.
 
@@ -24,7 +46,27 @@ The map gives 1.97 cm against about 2 cm at Washinoki and 0.74 cm against 5 cm a
 
 ## The two-phase register, updated 26 December 2026
 
-The [phase table](../../../inputs/b-tm-phases.csv) contains **161 readings at 153 sections**. It counts the two Tashirotai reports once and updates the position of section V and five Japanese stations. The Nakanogawa ash is in the hand core labelled in Kase et al. (2022), Fig. 3D. The Hokkaido additions comprise two excavations, the Atosanupuri borehole and the Washinoki coastal section.
+The [phase table](../../../inputs/b-tm-phases.csv) contains **162 readings at 154 sections**. It counts the two Tashirotai reports once and updates the position of section V and five Japanese stations. The Nakanogawa ash is in the hand core labelled in Kase et al. (2022), Fig. 3D. The Hokkaido additions comprise two excavations, the Atosanupuri borehole and the Washinoki coastal section.
+
+### Sakaehama 1, Yakumo
+
+**SAKA-1** represents the K-31 buried hollow at 栄浜1 (B-16-33). The Hokkaido Archaeological Operations Center [調査年報 13, pp. 67–69](https://www.domaibun.or.jp/files/libs/68/201502021213208964.pdf#page=77) describes patches of B-Tm **1–3 cm thick** high in layer III. The full 30–70 cm of III includes older soils and a separate basal orange tephra. Above III are 15–40 cm of Ko-d, 15–30 cm of old topsoil and later fill. Deep ploughing removed much of the sequence outside the hollow. The [following season's report, 調査年報 14, pp. 48–49](https://www.domaibun.or.jp/files/libs/67/201502021211061993.pdf#page=58) describes how the hollows escaped cultivation. The overlying cover and underlying soils support a vertically complete local interval where the patches survive. Lateral continuity and the contributions of the two eruptive phases remain unresolved. Retain one undifferentiated distal range with unknown phase attribution. There is no basis for a zero elsewhere in the field.
+
+**Location.** Use the K-31 trench grid on p. 68 of no. 13 and the 2000–01 black excavation strip on p. 49 of no. 14, near line 30 toward the southeastern end. The older excavation east of the strip is a separate area. Match the latter page's upper map with the [GSI standard map](https://maps.gsi.go.jp/#16/42.1730/140.4501/). Rasterize PDF p. 59 to 3130 pixels on the long edge and take (330,230) as crop origin. The target origin is the top left of GSI tile 16/58334/24283 with 256-pixel tiles. Coordinates below increase right and down.
+
+| Control | Report pixels | GSI pixels |
+|---|---:|---:|
+| Post office | 983,299 | 598,387 |
+| Western railway crossing (approximate on modern track) | 729,212 | 468,309 |
+| Coastal crossing east of the post office | 1303,443 | 776,480 |
+| Lane at railway near the post office | 1003,347 | 620,423 |
+| Ebisu shrine | 880,511 | 546,496 |
+
+A least-squares similarity fit takes the estimated trench position (940,831) to (551.75,679.17), **140.4501° E, 42.1730° N**. The control RMS is 9.61 target pixels (17 m). Dropping one control at a time moves the position by up to 24 m. The largest shift comes from omitting the western crossing, where only the historical map shows a lane reaching the tracks. The other four controls alone put K-31 at 140.45035° E, 42.17302° N. Allow about 100 m for grid transfer and placement within the buried hollow. The nearest registered section, Honkayabe 1, is 5.4 km away.
+
+SHA-256 checksums for no. 13 and no. 14 respectively are `9f26c4b22dcfc4ada8658dd7d6905854f9a1321cbcbf75dd1a9d51e2d9e82b96` and `fe5793296dcb9b9160b3046b773f9a25be8b14e9eac58d3a16ea72fac636da65`.
+
+**Other Hokkaido leads.** [鯉沼3, p. 9, layer III](https://sitereports.nabunken.go.jp/37164) gives approximately 5 cm for the black soil containing patches of B-Tm. [札苅7, B-05-50, no. 28, p. 52](https://www.domaibun.or.jp/files/libs/157/201603311718321385.pdf#page=60) records sparse B-Tm atop III in depressions. Its 7–10 cm refers to the upper soil containing the ash. [No. 27, p. 44](https://www.domaibun.or.jp/files/libs/111/201503181604268784.pdf#page=54) also describes plantation disturbance in II and III. Neither excavation measures the retained ash itself. At [アンカリトー15, A-03-348, no. 38, p. 21](https://www.domaibun.or.jp/files/libs/3603/20260424094503322.pdf#page=42) the excavators reconsidered the tentative B-Tm identification of ~1 cm in upper III after finding an older ash in the same layer. Keep this occurrence out pending analysis of both samples.
 
 ### Washinoki sea cliff
 

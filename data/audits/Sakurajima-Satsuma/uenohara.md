@@ -1,8 +1,8 @@
 # P14 at Uenohara and Tōji Taguchi A
 
-## Current reconstruction · 26 December 2026
+## Earlier reconstruction before the [Nakao correction](nakao.md) · 26 December 2026
 
-The [revised survey](../../../eruptions/sakurajima-satsuma/README.md) has 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **7.931 km³**, compared with [7.909 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/report.json)
+The [Uenohara survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/README.md) has 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **7.931 km³**, compared with [7.909 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/report.json)
 
 The median at Uenohara is 25.40 cm against a 12 cm minimum. F-6 has 2.53 cm on the map against 4 cm logged. With the F-6 correction and B-16 exclusion fixed, removing only E-7 changes the independent median integral from 7.929 to 7.933 km³ (two scrambles of 4,096 points). The 8 cm outline leaves four stations outside. The southern offshore bend has little direct control.
 

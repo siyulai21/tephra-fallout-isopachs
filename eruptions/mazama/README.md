@@ -1,20 +1,20 @@
 # Mount Mazama climactic eruption
 
-**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 328 sites including six Mount Rainier layer O logs. [Dating reference](https://doi.org/10.1177/0959683615576230)
+**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 339 sites including eleven Glacier National Park profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 328 observations · **98.2 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 339 observations · **99.53 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/rainier-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/PHASES.md)
+[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/glacier-bogs-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/GLACIER-BOGS.md)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [337 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 191 complete, 146 partial
+[Phase observations](../../data/inputs/mazama-phases.csv) · [348 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 202 complete, 146 partial
 
-The 1 cm outline contains 298 of 328 sites. The broad northeastern lobe extends beyond the northernmost controls. Rainier medians span 4.03–4.46 cm. The 4.21 cm estimate at McNeeley falls below the 5–6 cm log. Poorer quadrant coverage and the southern gap limit extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 1 cm line encloses 312 of 339 sites and extends northeast past the Montana bogs. Western contours tighten along the Cascades and the inner loops surround the caldera. The broad southern arc crosses a 63° data gap. The 3.7 cm median at McGee is far below the 60 cm logged bed. Local focusing is possible. Measured loss rises in every split. Quadrant coverage is only 78%. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 298 of 328 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **1.93 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 312 of 339 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **1.86 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 51 | 1.854 | 88.7% | 131 | 0.666 |
-| Quadrants | 51 | 2.337 | 78.3% | 131 | 1.223 |
-| Outer distance band | 20 | 1.507 | 95.0% | 2 | 0.554 |
+| Geographic blocks | 53 | 1.970 | 87.0% | 131 | 0.649 |
+| Quadrants | 53 | 2.379 | 77.6% | 131 | 1.227 |
+| Outer distance band | 21 | 1.679 | 90.5% | 1 | 0.203 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 98.2 | 88.26 | 335 | 209 |
+| 99.53 | 89.66 | 339.8 | 213.5 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 66.8 and 149 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 68.1 and 150 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

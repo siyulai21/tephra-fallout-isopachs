@@ -2,7 +2,7 @@
 
 **Current primary survey** · [296 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+Correcting the source page for S129 changes only the input citation. The new run reproduces every value in the median field, the **155.047 km³** bulk volume and all three holdout results. The median at S129 is 48.6 cm, above the logged 10–40 cm. Earlier comparisons below retain their original targets and methods.
 
 **[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
 
@@ -59,6 +59,16 @@ Read y down from the crop top. The 3 m bar spans y = 132–468. The Spfa1 top li
 At [field-guide Stop 3](https://doi.org/10.5575/geosoc.2018.0038) in Hayakita–Tomioka, Nakagawa et al. (2018), p. 484 and Fig. 13, describe ~10 cm of alternating white pumice and pink ash between the 1–3 cm A1 surge and B1. Use the printed stop coordinates in [GUIDE-3](localities.csv). A11 is a different face 1.18 km away. The complete mixed A2 package can cap its retained **airborne portion** if erosion or compaction did not reduce that interval. Assign one approximate 10 cm upper limit to A2a and A2b together. Their individual contributions here are unmeasured. The 3 m composite includes surge deposits and erosion higher in B2/B3. The section remains partial and the A2 ceiling never limits total fallout. The phase register gains one row while the survey stays at 292 sites.
 
 The three accepted MD179 horizons retain their measured depths and complete local coverage. [Nakamura et al. (2013)](https://doi.org/10.3720/japt.78.79), Table 1, Fig. 2 and §5.5, pp. 84–85, discuss the fine bubble-wall glass and suggest dispersal of co-ignimbrite ash by secondary explosions. [Nagahashi et al. (2018)](https://doi.org/10.4116/jaqua.57.65), pp. 66 and 71, contrast those horizons with other distal occurrences and leave three possibilities for widespread Spfa-1. Preserve **pumice fall, co-ignimbrite ash or both** as ambiguous alternatives in each of 3296, 3299 and 3304. These are process-level candidates, with no tie to a specific proximal B subunit. Each is one observation. The earlier undifferentiated label could admit an assumed full-sequence total. Do not extend these alternatives to the unlogged stations. No change to the exclusions at 3301.
+
+## Excavation checks at Atsuma, Obihiro and Sarabetsu
+
+The [Hokkaido excavation annual reports](https://www.domaibun.or.jp/pages/133/) and the Atsuma field log distinguish a measured pumice bed from three other kinds of exposure.
+
+* At **鯉沼3** (J-13-85), the [Atsuma Board of Education report (2008), p. 9 §6, p. 27 plate 2 photograph 3 and p. 36](https://sitereports.nabunken.go.jp/37164) identifies Spfa-1 as the terrace substrate (VIII) and records redeposition in the gully. The photographed wall shows the overburden. Neither the photograph nor the pit fills give a measurable primary interval for VIII. The printed register gives 42°38′11″ N, 141°53′01″ E. Proximity to S042 (~370 m using those coordinates) gives no grounds to transfer its 523 cm.
+* At **鯉沼2** (J-13-68), [no. 31, p. 20](https://www.domaibun.or.jp/files/libs/224/201904171716249589.pdf#page=27) groups Spfa-1 with underlying material in IX. At **空港南A** (L-01-027), [no. 35, p. 23](https://www.domaibun.or.jp/files/libs/269/202304141531067594.pdf#page=36) describes an inland dune built from redeposited En-a and Spfa-1. Neither exposure constrains the primary fall.
+* **S129** is the 香川 site (L-10-16) in [no. 24, printed p. 54, PDF p. 64](https://www.domaibun.or.jp/files/libs/57/201502021102381191.pdf#page=64). The current survey and phase register correct the printed page number. The archived GSJ crosswalk and baseline retain the former p. 62 citation with the same PDF page link. Layer V explicitly measures **10–40 cm**. Retain the existing single interval with the [site report's preservation cautions](distal-review.md). It adds no independent section or phase split.
+
+SHA-256 for [鯉沼3](https://sitereports.nabunken.go.jp/files/attach/52/52013/37164_1_%E9%AF%89%E6%B2%BC3%E9%81%BA%E8%B7%A1.pdf#page=11) is `ecd089624be3dd7e3ac8c20e65071684f7062e1daef453744f4d436998145a8f`. The no. 24 scan is `8f0cbaeb6c6d41b8697bb890c1d8354b5822c8e6b2225fc4c1a67669e135db1a`.
 
 ## Bibi and Shirataki
 
