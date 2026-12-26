@@ -1598,3 +1598,69 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
                     assert abs(Decimal(r[c]) - deg) <= Decimal("5e-9")
     assert positions["V10-49"] == (Decimal("26.833"), Decimal("36.083"))
     assert positions["V10-58"] == (Decimal("26.3"), Decimal("35.67166667"))
+
+
+def test_kurile_lake_ko_sections_and_lake_register():
+    slug = "kurile-lake-ko"
+    case = TABLES[slug]
+    folder = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    assert len(groups) == 63 and len(survey) == 45 and fits.keys() == survey.keys()
+    assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == {
+        "K05", "K07", "Chs-4", "Chs-4a"}
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == len(survey)
+    marks = read(folder / "marks.csv")
+    assert [m["SectionID"] for m in marks] == [f"K{i:02d}" for i in range(1, 12)]
+    for mark in marks:
+        key = mark["SectionID"]
+        beds = groups[key]
+        assert [r["Phases"] for r in beds] == [u for u in ("I", "II", "III") if mark[u + "_cm"]]
+        assert all(b["SequenceScope"] == "single_phase" for b in beds)
+        assert all(b["Lon"] == mark["Lon"] and b["Lat"] == mark["Lat"] for b in beds)
+        span = tuple(map(sum, zip(*(endpoints(b) for b in beds))))
+        if key in {"K05", "K07"}:
+            assert survey[key]["Kind"] == "lower_limit"
+            assert span[0] == Decimal(survey[key]["Limit_cm"]) == Decimal(fits[key]["Thickness"])
+        else:
+            assert span == endpoints(survey[key]) == endpoints(fits[key])
+    assert survey["K03"]["Beds_cm"] == "5+40+20"
+    assert survey["K05"]["Limit_cm"] == "380"
+    assert endpoints(fits["K06"]) == (490, 498)
+
+    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che84": "3", "ALUT": "2", "PRY": "14",
+                     "GOLUBOY": "12", "JUL": "0.2", "ELGENNYA": "1.3", "SMOR": "0.1"}.items():
+        bed, = groups[core]
+        assert bed["Thickness"] == cm and bed["SequenceScope"] == "undifferentiated_distal"
+        assert (core in fits) == (core not in {"E4-5", "Che84"})
+    assert "CKB-2" not in groups
+    for alternate, selected in [("E4-5", "Gr-13"), ("Che84", "Che-5")]:
+        assert all(groups[alternate][0][k] == survey[selected][k] for k in ("Lat", "Lon"))
+
+    wells = read(folder / "wells.csv")
+    assert len(wells) == len({r["Well"] for r in wells}) == 68
+    for well in wells:
+        key = well["Well"]
+        assert (key in survey) == (well["Decision"] == "fit")
+        if key not in groups:
+            continue
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (well["Lon"], well["Lat"])
+        assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+        if key == "Shchya-1":
+            assert (well["Core_cm"], well["KO_depth_cm"]) == ("347", "244")
+            assert bed["Thickness"] == "0.2" and "10.1111/bor.12316" in bed["Reference"]
+            continue
+        if key == "Gulb-1":
+            assert endpoints(bed) == (Decimal("0.05"), Decimal("0.2"))
+            continue
+        top, base = map(Decimal, well["KO_depth_cm"].rstrip("?").split("-"))
+        if key in {"Chs-4", "Chs-4a"}:
+            assert base == Decimal(well["Core_cm"]) and Decimal(bed["Limit_cm"]) == base - top
+        elif key == "Gz-1":
+            assert endpoints(bed) == (base - Decimal("196.5"), base - top)
+        else:
+            assert Decimal(bed["Thickness"]) == base - top
+    mixed = [r for r in read(folder / "okhotsk.csv") if r["Label"].startswith("K0")]
+    assert len(mixed) == 4 and all(r["Station"] not in groups for r in mixed)

@@ -207,6 +207,24 @@ def provenance_reader(slug):
                 label = "Kutterolf et al. (2021) · Table 3"
             else:
                 label = "Wulf et al. (2020) · " + {"KL49": "Table 2", "SAN15-27": "Table S1-1"}[identity]
+        elif slug == "kurile-lake-ko":
+            if identity == "EL1":
+                label = "Lozhkin & Anderson (2020) · p. 15"
+            elif identity == "Shchya-1":
+                label = "Lozhkin et al. (2018) · Table 1"
+            elif identity == "JUL":
+                label = "Anderson et al. (2010) · Table 1"
+            elif source.startswith("Lozhkin et al. (2016)"):
+                label = "Lozhkin et al. (2016) · " + {
+                    "PRY": "Fig. 3", "ALUT": "Fig. 2", "EK4": "EK4",
+                    "GOLUBOY": "GOLUBOY", "ELGENNYA": "ELGENNYA", "SMOR": "SMOR",
+                }[identity]
+            elif identity == "Gulb-1":
+                label = "Minyuk et al. (2025) · Fig. 7g"
+            elif source.startswith("Ponomareva"):
+                label = "Ponomareva et al. (2004) · " + ("Fig. 5" if identity.startswith("K") else "Table 2")
+            else:
+                label = "Minyuk et al. (2025) · Table 2"
         elif slug == "belbashani":
             label = ("Özsoy et al. (2025) · " + raw["Reference"].split(", ")[2]
                      if raw["Reference"].startswith("Özsoy et al. (2025)")
