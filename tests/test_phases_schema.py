@@ -1741,3 +1741,40 @@ def test_kurile_lake_ko_sections_and_lake_register():
             assert Decimal(bed["Thickness"]) == base - top
     mixed = [r for r in read(folder / "okhotsk.csv") if r["Label"].startswith("K0")]
     assert len(mixed) == 4 and all(r["Station"] not in groups for r in mixed)
+
+
+def test_vourvoulos_fall_marks_phira_revisit_and_lc21_contacts():
+    slug = "vourvoulos"
+    case = TABLES[slug]
+    groups = sections(slug)
+    rows = read(DATA / case["reported_file"])
+    assert read(DATA / case["file"]) == rows
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 30
+    for row in rows:
+        bed, = groups[row["EvidenceID"]]
+        assert all(bed[k] == value for k, value in row.items())
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+        if bed["SectionID"] != "LC21":
+            assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+                "V-A", "single_phase", "certain")
+
+    marks = read((DATA / case["audit"]).with_name("marks.csv"))
+    assert [int(m["Read_cm"]) for m in marks] == [
+        80, 70, 55, 82, 78, 56, 48, 25, 24, 19, 17, 13, 12, 10, 6, 5, 5, 4, 8, 6, 8, 7, 12, 8, 8, 95, 80,
+    ]
+    for i, mark in enumerate(marks, 1):
+        assert mark["EvidenceID"] == mark["Mark"] == f"D{i:02d}"
+        bed, = groups[mark["Mark"]]
+        assert (bed["Lon"], bed["Lat"], bed["Thickness"]) == (mark["Lon"], mark["Lat"], mark["Read_cm"])
+
+    # Table S1-1 repeats the 1 m quarry bed as SAN16-03a.
+    assert "SAN16-03a" not in groups
+    for key, lon, lat, cm in [("SAN15-02", "25.43216111", "36.41273056", "100"),
+                              ("SAN16-03b", "25.42972222", "36.41877778", "70")]:
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"], bed["Thickness"]) == (lon, lat, cm)
+    ash, = groups["LC21"]
+    assert (ash["Lon"], ash["Lat"]) == ("26.58000", "35.66000")
+    assert Decimal(ash["Thickness"]) == (Decimal("9.709") - Decimal("9.707")) * 100
+    assert (ash["Phases"], ash["SequenceScope"], ash["PhaseAttribution"]) == (
+        "undifferentiated", "undifferentiated_distal", "unknown")

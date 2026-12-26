@@ -38,6 +38,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections kilauea-1924", ("kilauea-1924",)),
     Check("minimum_fit_inputs --direct-sections corbetti-wkyp", ("corbetti-wkyp",)),
     Check("minimum_fit_inputs --direct-sections upper-scoriae-2", ("upper-scoriae-2",)),
+    Check("minimum_fit_inputs --direct-sections vourvoulos", ("vourvoulos",)),
     Check("minimum_fit_inputs --bed-sums kurile-lake-ko", ("kurile-lake-ko",)),
     Check("minimum_fit_inputs --bed-sums belbashani", ("belbashani",)),
     Check("minimum_fit_inputs --direct-sections cape-tripiti", ("cape-tripiti",)),
