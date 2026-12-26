@@ -58,6 +58,9 @@ def main(argv=None):
     joint.add_argument("--ghost", help="Name in --phases lacking direct readings, given a 10%% prior share")
     joint.add_argument("--from-sections", action="store_true",
                        help="Fit one sequence constraint per disjoint SectionID, then estimate its shares")
+    joint.add_argument("--phase-shapes", action="store_true",
+                       help="Use Regional Reach with --from-sections and calibrate independent "
+                            "phase shapes. Leave unsupported units unmapped")
     flank = joint.add_mutually_exclusive_group()
     flank.add_argument("--crosswind", action="store_true",
                        help="Apply experimental crosswind thinning when fitting new fields")
@@ -66,8 +69,7 @@ def main(argv=None):
     joint.add_argument("--proximal-shares", action="store_true",
                        help="Allow a local near-vent contrast when partitioning a fixed total")
     joint.add_argument("--split-lobes", nargs=4, metavar=("UNIT", "BISECTOR_DEG", "CW", "CCW"),
-                       help="Split a pooled unit on a fixed total. Apply separate crosswind "
-                            "priors to the clockwise and counterclockwise branches.")
+                       help="Test two hypothetical lobes through a single pooled observation operator")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -110,9 +112,15 @@ def main(argv=None):
                              sequence_input=args.sequence_input, fixed_total=args.fixed_total,
                              ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
                              split_lobes=args.split_lobes, regional=args.regional_flanks,
-                             proximal=args.proximal_shares)
+                             proximal=args.proximal_shares, phase_shapes=args.phase_shapes)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
+        if "budget" in result:
+            v = result["budget"]
+            print(f"Development sequence {v['sequence_km3']:.5g} km³. "
+                  f"Mapped phases {sum(v['mapped_km3'].values()):.5g} km³. "
+                  f"Unmapped {len(result['withheld'])}. Inspect the difference in {args.output}")
+            return
         if result.get("partition"):
             print("Using fixed sequence fractions.", result["partition"]["reason"])
         assumed = result.get("section_fit", {}).get("assumed", result["assumed_totals"])

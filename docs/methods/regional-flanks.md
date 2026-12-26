@@ -1,6 +1,6 @@
 # Angular Reach with gap and flank thinning
 
-**Primary model for the [eruption catalogue](../../eruptions/README.md).**
+**Regional Reach** is the short name for this method. **Primary model for the [eruption catalogue](../../eruptions/README.md).**
 `angular-reach+regional-flanks` keeps the [wide-gap prior](gap-thinning.md) and steepens thinning
 along unsampled flanks when the survey continues forward. A changing axis can support different
 flanks at different distances. If forward evidence also ends, the method adds no further penalty.

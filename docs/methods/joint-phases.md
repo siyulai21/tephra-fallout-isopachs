@@ -1,12 +1,12 @@
 # Joint reconstruction from phase and whole-deposit observations
 
-[Section sums and pooled lobes](crosswind.md)
+[Section sums and pooled lobes](crosswind.md) · [Independent phase shapes](phase-shapes.md)
 
 **Development method.** The published reconstruction uses [Angular Reach + gap and flank thinning](regional-flanks.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
 
 For unmeasured packages see [inferring a missing fall from sums](latent-fall.md).
 
-For sparse phases supply a verified whole-deposit fit to `joint`. Use [fixed fractions](fixed-fractions.md) with `--fixed-total` for well-sampled phases too.
+To force every phase to share a verified whole-deposit field, use [fixed fractions](fixed-fractions.md) with `--fixed-total`.
 
 ## Run a reconstruction
 

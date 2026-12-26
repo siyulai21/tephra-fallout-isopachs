@@ -181,6 +181,88 @@ def _conditional(model, output, grids, report):
                f"{name} (conditional, {label})", row["volume_km3"], latent=not row["direct_locations"])
 
 
+def _section_record(sections):
+    return dict(
+        assumed=sections.assumed, unbounded=sections.unbounded,
+        measured_denominators=sorted(sections.exact_totals()),
+        stacks=[dict(section=name, evidence=ids, kind=kind, completeness=sections.completeness[i],
+                     value_cm=float(np.exp(sections.data.log_value[i])),
+                     upper_cm=float(np.exp(sections.data.interval_log_upper[i])) if kind == "range" else None)
+                for i, (name, ids, kind) in enumerate(zip(
+                    sections.ids, sections.evidence, np.select(
+                        [sections.data.interval, sections.data.censored, sections.data.reported_minimum],
+                        ["range", "upper", "minimum"], "measured"), strict=True))])
+
+
+def _shape_review(table, study, grid, sections, output, exclude, split):
+    """Compare phase hypotheses. Never save their sum as the sequence."""
+    from . import phase_budget
+    from .fractions import _phase_screen
+
+    volume = within_cells(grid)[0]
+    fit = phase_budget.fit(table, study.names, volume, split_lobes=split)
+    grids = fit.grids(grid)
+    budget = fit.balance(grid)
+    report = dict(status="Development only. The section estimate and mapped sum may disagree "
+                         "locally and in volume. A difference does not identify missing ash.",
+                  base=joint.base_method(False, True).NAME, numerics=current_backend().name,
+                  input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(exclude),
+                  units=study.names, unassigned=study.unresolved, withheld=fit.withheld,
+                  constraints=fit.constraints, budget=budget, split_lobes=split, phases={},
+                  section_fit=_section_record(sections),
+                  sequence=review.support(grid, sections.data, {}, levels(grid)))
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    np.savez_compressed(output / "fields.npz", radii_km=grid.radii, axis=grid.axis,
+                        names=np.array(fit.names, dtype=str), vent_lonlat=table.vent,
+                        phase_log10_cm=np.array([g.log10_cm for g in grids.values()]).reshape(
+                            len(grids), *grid.log10_cm.shape), sequence_log10_cm=grid.log10_cm)
+    _plate(output / "sequence.png", grid, sections.data, "Section constraints", volume)
+    if grids:
+        log_sum = logsumexp(fit.logs(sections.data.xy), axis=1)
+        for row, z in zip(report["section_fit"]["stacks"], log_sum, strict=True):
+            row["mapped_sum_cm"] = float(np.exp(z))
+    for name in study.names:
+        mask = study.direct(study.names.index(name))
+        sample = study.table.data.subset(mask)
+        evidence = [study.evidence[j] for j in np.flatnonzero(mask)]
+        if name in fit.withheld:
+            report["phases"][name] = dict(mapped=False, evidence=evidence,
+                                          reason="Insufficient independent spatial support")
+            continue
+        children = [k for k, owner in enumerate(fit.owners) if owner == name]
+        branch = len(children) > 1
+        if branch:
+            pooled = sum_grid([grids[fit.names[k]] for k in children])
+            merged = review.support(pooled, sample, {}, levels(pooled))
+            _phase_screen(merged, len(np.unique(sample.xy, axis=0)))
+            merged.update(evidence=evidence, volume_km3=within_cells(pooled)[0])
+            report["recombined"] = {name: merged}
+            _plate(output / "recombined.png", pooled, sample, f"{name} (pooled)", merged["volume_km3"])
+        for j in children:
+            key = fit.names[j]
+            g = grids[key]
+            direct = sample.subset(np.zeros(len(sample.xy), bool)) if branch else sample
+            info = review.support(g, direct, {}, levels(g))
+            _phase_screen(info, len(np.unique(direct.xy, axis=0)))
+            info.update(mapped=True, unit=name, evidence=[] if branch else evidence,
+                        volume_km3=budget["mapped_km3"][key], shape=fit.shapes[j].params.tolist(),
+                        pivot_log_cm=fit.pivot[j], calibration=fit.coefficients[j].tolist(),
+                        taper_cm=None if branch else np.exp(fit.shapes[j].taper_log_cm))
+            if len(direct.xy):
+                radius = fit.shapes[j].earth.rho(direct.xy[~direct.censored | direct.interval]).max()
+                info["farthest_positive_km"] = float(radius)
+                for c in info["contours"]:
+                    reach = c["longest_radius_km"]
+                    c["reach_over_positive_radius"] = None if reach is None else float(reach/radius)
+            report["phases"][key] = info
+            label = f"{key} (hypothesis, points constrain {name} only)" if branch else key
+            _plate(output / f"phase-{j+1}.png", g, sample, label, info["volume_km3"], latent=branch)
+    (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
+                                                   default=lambda v: v.item()) + "\n")
+    return report
+
+
 def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_record=None,
                  sections=None, use_crosswind=False, regional=False):
     output = Path(output)
@@ -214,16 +296,7 @@ def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_re
     all_phases = (tuple(range(len(study.names))),)
     whole = np.array([op == all_phases for op in study.operators], dtype=bool)
     if sections is not None:
-        report["section_fit"] = dict(
-            assumed=sections.assumed, unbounded=sections.unbounded,
-            measured_denominators=sorted(sections.exact_totals()),
-            stacks=[dict(section=name, evidence=ids, kind=kind, completeness=sections.completeness[i],
-                         value_cm=float(np.exp(sections.data.log_value[i])),
-                         upper_cm=float(np.exp(sections.data.interval_log_upper[i])) if kind == "range" else None)
-                    for i, (name, ids, kind) in enumerate(zip(
-                        sections.ids, sections.evidence, np.select(
-                            [sections.data.interval, sections.data.censored, sections.data.reported_minimum],
-                            ["range", "upper", "minimum"], "measured"), strict=True))])
+        report["section_fit"] = _section_record(sections)
         _plate(output / "sum.png", total, sections.data, "One constraint per section", report["total_km3"])
     else:
         _plate(output / "sum.png", total, table.data, "Sum of declared phases", report["total_km3"], whole=whole)
@@ -293,8 +366,13 @@ def _sequence(folder, source, vent, output):
 def run(source, phases, output, *, exclude=(), minimum_sections=(),
         undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
         sequence_input=None, fixed_total=False, ghost=None, from_sections=False, use_crosswind=False,
-        split_lobes=None, regional=False, proximal=False):
+        split_lobes=None, regional=False, proximal=False, phase_shapes=False):
     """Use a registered companion alone, or an explicit template-format CSV."""
+    if phase_shapes:
+        if not from_sections or use_crosswind or fixed_total or ghost is not None or proximal:
+            raise ValueError("Use --phase-shapes with --from-sections and no fixed-share options. "
+                             "List unmeasured phases directly in --phases")
+        regional = True
     method = joint.base_method(use_crosswind, regional)
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -334,6 +412,8 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         parent = parent.current if isinstance(parent, joint.gap_thinning.GapThinning) else parent
         grid = sample_field(review.Median(base), sections.data, table.vent[1],
                             n_angles=720 if isinstance(parent, ProtectedReach) else 240)
+        if phase_shapes:
+            return _shape_review(table, compiled, grid, sections, output, exclude, split_lobes)
         model = joint.fit(compiled, sequence=grid, fixed_total=True, ghost=ghost, sections=sections,
                           split_lobes=split_lobes, regional=regional and split_lobes is not None,
                           proximal=proximal)
