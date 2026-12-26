@@ -26,6 +26,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kelud, February 2014 | [Full airfall sequence](kelud-2014/README.md), [UGM field data](kelud-2014/field.csv), [station marks and columns](kelud-2014/marks.csv) and [dune sites](kelud-2014/dunes.csv). |
 | Kīlauea, May 1924 | [Halemaʻumaʻu ash and lapilli](kilauea-1924/README.md). [Profile classes, ring labels and four historical readings](kilauea-1924/field-marks.csv). |
 | Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) |
+| Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
 | Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |

@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 25 December 2026 UTC · Expansion, primary surveys
-
-[Calbuco](../../data/audits/calbuco-2015/TEPU.md) adds six stations including the Tepu tree and five June sections. The 211-site regional-flanks map uses 7 cm as a minimum at CAL112. Volume falls from 0.4199 to 0.3943 km³. Geographic loss rises from 1.513 to 1.548. The [19 revised fits](../../comparisons/README.md#primary-survey-revisions) bring the master CSV to 6,500 sites. VB and BA1 are partial. Keep opening surveys for replay only. Check distal performance at Aira and Taupō. Seek Romero's GPS register, especially DF09-1 and DF10. Check KAL18 and KAL21 against shore positions. The timing of B, disputed DF08 split, seven questioned dustings and 30 April deposit remain unresolved.
-
 ## Handover on 26 December 2026 UTC · Expansion, historical inputs
 
 [PR #356](https://github.com/siyulai21/tephra-fallout-isopachs/pull/356) published the [revised atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-phase-surveys). For [#359](https://github.com/siyulai21/tephra-fallout-isopachs/issues/359), [active inputs](../../data/inputs/README.md) stay separate from [replay tables](../../data/replay/). Fourteen historical paths now use identical published CSVs. The [source inventory](../../data/sources/README.md#document-access) distinguishes linked documents from live checks. Keep the signed editions for comparison. No measurements or primary fits changed in this cleanup.
+
+## Handover on 26 December 2026 UTC · Discovery, Kolumbo
+
+[Kolumbo 1650](../../data/audits/kolumbo-1650/README.md) adds 12 marine sections to the [expanded survey edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-phase-surveys). The 55 cases have 6,512 accepted records. Keep the 31 cm fall minimum below the ignimbrite separate. The model underpredicts all three distal holdouts. Seek dated Anatolian ash and northern basin facies logs to test the thick bed at 32 and the atmospheric origin at 16. The [Discovery schedule](../schedules/tephra-discovery.md) now requires binary section judgments.
 
 ## Session cadence
 

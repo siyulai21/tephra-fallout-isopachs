@@ -1,0 +1,99 @@
+{
+  "input": "data/inputs/kolumbo-1650-fitting.csv",
+  "input_sha256": "5ed8c48522bcb44a2ced170d03c64b9d54e69a45b1d701418ce32588f52c79b2",
+  "presentation": {
+    "title": "Kolumbo (Aegean Sea, Greece)",
+    "age": "1650 CE",
+    "target": "Primary fallout from all September\u2013December explosions in undivided marine ash beds",
+    "age_source": "https://doi.org/10.1007/s00445-025-01824-1"
+  },
+  "projection": "+proj=laea +lat_0=36.527 +lon_0=25.484 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.484,
+    36.527
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 11
+  },
+  "n_rows": 12,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -104.68229329942497,
+    -45.60485581077897,
+    115.40657213599027,
+    51.71309052058563
+  ],
+  "colour_limits_cm": [
+    1.0,
+    31.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -100.41136349574296,
+        -41.33392600709695,
+        26.655809437514563,
+        32.75779867172696
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        26.655809437514563,
+        -22.21249863556845,
+        106.23809822788492,
+        42.544616612480276
+      ],
+      "input_rows": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/kolumbo-1650-reported.csv",
+  "reported_input_sha256": "0d5f42ce64987f1e7394da94690df30a84893cef8f04ed112e07f8fbfa4c07fd",
+  "audit": "data/audits/kolumbo-1650/provenance.json",
+  "audit_sha256": "fc98da872f52f399fc58ac3e43954c14842f7e7595c536621cf1f5d3cb2d4b12",
+  "files_sha256": {
+    "overview.png": "9dfdbf9407e867dfc8066983a3e77e8cae2e366642bef68c989cbb5417cff540",
+    "detail-01.png": "ff53c2ea0a33da5e1295fe780294f1680ad4ebe8d40cfe075769b16f0de1f71a",
+    "detail-02.png": "70aab564a77c1966c739aa869f3051df2d52e8004d64750dc386e60cd9bce4eb",
+    "sites.csv": "4173c0f6729e64171fae39af79d6cb98a96e176932d3324e4f63506410dad035",
+    "README.md": "f11ec3a0b243ad1bcf8fadc3d36219649940d0d44af0d1ab556cc33d20ef8dd6"
+  }
+}
