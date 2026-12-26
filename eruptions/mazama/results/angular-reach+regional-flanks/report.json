@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "8cea805a9aff7a8b95eacba449351c8a18cb8be8ef8989ec9be607023c4cd771",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
     "name": "Mazama",
-    "input_sha256": "a79de9d2e294f351e78f7ded863608a1263298ed38fbc39a27ad0008c0ea3431",
+    "input_sha256": "36e2a9dbb2f621e59b799d69aa0c2b6cc5832c83f0c0d7e459310df3c8de1d14",
     "inventory_sha256": "a5bf8c55a9bf36fe9679ef95d6e2976dadaf54829c3a6ad716928257315e4a1d",
     "presentation": {
       "title": "Mount Mazama climactic eruption",
@@ -14,7 +14,7 @@
       "target": "Climactic airfall with conditional Montana and Idaho limits",
       "age_source": "https://doi.org/10.1177/0959683615576230"
     },
-    "reported_source_sha256": "c8b1b016688b6fede4caaadd501e08017ca38b1e847a8bc6f57bf8558f3d475c"
+    "reported_source_sha256": "e701faa73f207a8c9626178289265d552ae47f52aba256bce73e5039fe604791"
   },
   "observations": 324,
   "training_rows": [
@@ -346,7 +346,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "a79de9d2e294f351e78f7ded863608a1263298ed38fbc39a27ad0008c0ea3431",
+    "input_sha256": "36e2a9dbb2f621e59b799d69aa0c2b6cc5832c83f0c0d7e459310df3c8de1d14",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -360,17 +360,17 @@
       },
       {
         "start_km": 48.0,
-        "axis_deg": 47.0327196377222,
+        "axis_deg": 47.07469163393692,
         "gap_deg": 91.17235928951804,
         "centre_deg": 273.393878681596,
-        "strength": 1.3891624705502832e-06
+        "strength": 1.3291104482458857e-06
       },
       {
         "start_km": 67.88225099390857,
-        "axis_deg": 43.139257748502644,
+        "axis_deg": 43.2031865830061,
         "gap_deg": 91.17235928951804,
         "centre_deg": 273.393878681596,
-        "strength": 1.0659196710508792e-05
+        "strength": 1.0396811362601615e-05
       },
       {
         "start_km": 135.76450198781714,
@@ -417,7 +417,7 @@
       2964.631660787739,
       5929.263321575478
     ],
-    "station_max_error_log10_cm": 0.00045025245961605176
+    "station_max_error_log10_cm": 0.0004489664191734133
   },
   "validation": {
     "distal": {
@@ -425,10 +425,10 @@
       "minimum": 2,
       "upper": 51,
       "interval": 8,
-      "measured_nll": 1.5077032568689401,
-      "minimum_nll": 0.5616238307519721,
-      "upper_nll": 0.21858812288613833,
-      "interval_nll": 2.730999964568496,
+      "measured_nll": 1.5104559932013804,
+      "minimum_nll": 0.5624187242216276,
+      "upper_nll": 0.21784217684886734,
+      "interval_nll": 2.734279848074,
       "coverage50": 0.3,
       "coverage95": 0.95,
       "checks": true
@@ -438,10 +438,10 @@
       "minimum": 131,
       "upper": 114,
       "interval": 30,
-      "measured_nll": 1.8686434865923336,
-      "minimum_nll": 0.6636401715285103,
-      "upper_nll": 0.1847055426569218,
-      "interval_nll": 2.9358926318798555,
+      "measured_nll": 1.8671004243839566,
+      "minimum_nll": 0.667262713912392,
+      "upper_nll": 0.18162639904871852,
+      "interval_nll": 2.9337061771176467,
       "coverage50": 0.36874355005159953,
       "coverage95": 0.8872549019607843,
       "checks": true
@@ -451,10 +451,10 @@
       "minimum": 131,
       "upper": 114,
       "interval": 30,
-      "measured_nll": 2.328877757899558,
-      "minimum_nll": 1.2174988898721086,
-      "upper_nll": 0.10791741487073221,
-      "interval_nll": 3.495833148736393,
+      "measured_nll": 2.326322037398699,
+      "minimum_nll": 1.2145914630417627,
+      "upper_nll": 0.10813558616643576,
+      "interval_nll": 3.493202931570383,
       "coverage50": 0.4910714285714286,
       "coverage95": 0.7827380952380952,
       "checks": true

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from benchmarks.wrapped_angular import wrapped_input
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.packet import read
@@ -57,7 +57,7 @@ def training(data, ids, scenario):
 
 
 def observations():
-    path = resolve_dataset("minoan")
+    path = wrapped_input("minoan")
     data, meta = audited_data(path)
     ids = pd.read_csv(path).EvidenceID.to_numpy()[data.row_ids - 2]
     required = set(QUALIFIED + NEIGHBOURS + PROBES) | set(ALTERNATIVES)

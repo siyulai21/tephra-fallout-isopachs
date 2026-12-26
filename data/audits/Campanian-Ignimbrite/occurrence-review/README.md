@@ -1,5 +1,30 @@
 # Campanian Ignimbrite worldwide occurrence review
 
+## Core positions checked against cruise records
+
+The [station corrections](marine-stations.csv) supersede the coordinates in the [earlier locality ledger](localities.csv) only for the listed IDs. Retain every bed, qualifier and eruption assignment. The [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv) counts each log once. All rows at each affected [section](../../../inputs/campanian-ignimbrite-phases.csv) move together. A shared core can record different eruptions at different depths.
+
+For **27 Y-5 records** the displacement from two-decimal positions is 153–576 m. Most of this is rounding. The 27 sections contain 31 readings, including four split Plinian and co-ignimbrite pairs. Keep the two measured components disjoint at RC9-191, V10-69, V10-67 and RC9-185. At TR172-42, TR171-21, RC9-189 and RC9-190 the component estimates disagree with the logged beds. Keep the logged beds undivided. V10-68 already matches the station register.
+
+* **Vema and Conrad.** Match the piston core ID and cruise, padding RC9 to RC09. The PANGAEA event catalogue gives station dates, depths and positions. For example, RC09-191 on 24 July 1965 has a depth of 2,345 m, consistent with [Martí et al., Table 1](../../../sources/campanian-ignimbrite/Marti-Table1.csv). TR171-21 and RC09-185 are **different cores**, even though both round to 34.45° N. Their water depths are 2,785 and 2,858 m.
+* **Trident.** Read core number on p. 3 of each URI report (TR171 Table 1 and the single TR172 core list, called Table 1 here). In TR171, use the first column, distinct from the last column of ship station numbers. Where the TR172-19 scan is faint, use [Duman et al., supplementary table 3, row 73](../../Minoan/occurrence-review/duman-crosswalk.csv). The Minoan logs supply independent cross-checks on core keys and minute conversions. TR172-42 lies at 40°01.5′ N, 14°33.1′ E. The cruise list prints 748 m water depth while Martí gives 728 m. Retain the core ID and measured bed of 21 cm. The 528 cm recovery reaches the logged 405 cm interval.
+* **V10-58.** Use the finer coordinates in [Downey, p. 153](https://www.maajournal.com/index.php/maa/article/download/258/204/390) for the [same Vema core](../../Minoan/occurrence-review/marine-stations.csv). The 2,283 m water depth agrees with V10. The younger 59 cm minimum is a separate deposit.
+
+Decimal degrees are degrees plus minutes divided by 60. Retained decimal places support reproducibility and do not imply modern GPS accuracy. Offsets use the great-circle distance from each previous location with mean radius 6,371.0088 km. Event dates and elevations in the ledger refer to the ship deployments.
+
+| Source inspected | SHA-256 of the retrieved edition |
+|---|---|
+| [V10 events](https://www.pangaea.de/expeditions/events/V10?format=textfile) | `3de3f6c9992062e4a48adbf925ed649d114c1c9e9599bdb7a2d07c80cf902809` |
+| [downey](https://www.maajournal.com/index.php/maa/article/download/258/204/390) | `b5e6b8aaae2fd6948bad48a0eb6a09655ea97377d3dcd3c91be09577d278e009` |
+| [V14 events](https://www.pangaea.de/expeditions/events/V14?format=textfile) | `35e24b95e843948d373996aa460880cc6e07bbaf050103273d1256682404fa12` |
+| [RC09 events](https://www.pangaea.de/expeditions/events/RC09?format=textfile) | `35d8890b51eacc9382e8da371f7b1b86375c387361f6f35c9f931ec6b775ae75` |
+| [TR171](https://web.uri.edu/wp-content/uploads/sites/916/TR171.pdf) | `8a6de6e27d3a5590e157ab75b1d72b8455f1295990b048fe3b91be2702edd848` |
+| [TR172](https://web.uri.edu/wp-content/uploads/sites/916/TR172.pdf) | `c9276b066f906db17f22f80b78c50bcd8f848b566cdf803d5cd3ce5853c415ca` |
+
+### Effect on the Y-5 fit
+
+The [revised fit](../../../../eruptions/campanian-ignimbrite/README.md) gives **344.93 km³** against 344.88 previously. Outer-band intervals cover 49 of 51 measurements in both editions. The median at V10-49 remains low at 3.0 cm against a 10 cm bed. A more precise core location does not resolve local sediment redistribution.
+
 ## Local section coverage
 
 **campanian-ignimbrite** · Of the previously undecided sections, 138 were judged complete and 3 partial. Use the five paired Plinian and co-ignimbrite sections and the undivided CI or Y5 marker inventories as local totals or bounds. Allow for material outside the interval at Ohrid where shards enter overlying sediment, CET1 at the erosion surface and the Stalać host horizon.
@@ -47,7 +72,7 @@ Run `python -m benchmarks.european_airfall --verify` to replay the reported and 
 
 The [phase table](../../../inputs/campanian-ignimbrite-phases.csv) has **256 readings in 220 sections**. It uses the same 218 positions and section keys as the [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv). Two pairs of Italian records coincide only at the precision of S2. Keep Italia28/47 and Italia31/60 separate. The published survey retains one observation per log for the principal reconstruction.
 
-SHA-256 of the phase table is `47461dd91676127064745a2bba028e910f1834ecdbc6535c46aff32a15ed63b3`.
+SHA-256 of the phase table is `b1a2cbdc14827edae34af5fb03cc678aa4a557395163f35cedcf73e6124aad01`.
 
 ### Medial Plinian pumice fall (PPF)
 

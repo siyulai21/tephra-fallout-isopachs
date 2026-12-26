@@ -393,7 +393,18 @@ def mazama_montana(vent):
 def mazama_retained(reported):
     # Weatherford (2015) Fig. 15 places the 30 m piezometer above the
     # eroded Plinian contact. The basal 53 cm cannot bound primary fall.
-    return [r for r in reported if r["EvidenceID"] != "W2015-RM-30M"]
+    retained = [r.copy() for r in reported if r["EvidenceID"] != "W2015-RM-30M"]
+    row = index(retained, "EvidenceID")["Y1990-A104"]
+    if row["Kind"] != "lower_limit" or Decimal(row["Limit_cm"]) != 43:
+        raise ValueError("Check the original section 104 upper pumice")
+    # Fig. 4.14, p. 162. The top 13 cm is strongly reworked.
+    row.update(Limit_cm="30.0",
+               Evidence="Young (1990), Appendix 1c section 104, Fig. 4.14 and p. 162. Of 43 cm UPU retain "
+                        "primary fall from 0 to 30 cm above base. Exclude the strongly reworked 30 to 43 cm cap.",
+               Qualification="Minimum on climactic fallout assuming retention without local thickening of the "
+                             "lower two layers. Unknown primary contribution to the reworked cap. Earlier pumice "
+                             "and divider ash remain separate in the phase register.")
+    return retained
 
 
 def mazama_phases(reported):
@@ -402,6 +413,13 @@ def mazama_phases(reported):
 
     vent, = {(r["Vent Lon"], r["Vent Lat"]) for r in reported if r["Vent Lon"]}
     markers = index(rows(MARKERS), "evidence_id")
+    samples = {}
+    for entry in rows(MAZAMA / "young-samples.csv"):
+        for site in entry["sites"].split():
+            k = (site, entry["unit"])
+            if k in samples:
+                raise ValueError(f"Repeated sample group {k}")
+            samples[k] = entry["sample_evidence"]
     for section, tokens in read_sections(reported):
         key = section["section"]
         if section["related"]:  # 047, 103 and 128 may repeat the Buckland pits
@@ -419,11 +437,24 @@ def mazama_phases(reported):
             if code.startswith("joined"):
                 bed = "LPU+UPU"
             kind = {"below": "upper_limit", "minimum": "lower_limit", "joined_min": "lower_limit"}
+            source = f"Young (1990) Appendix {part} PDF p. {page}, site {marker['site']}, Th {token} cm"
+            value, event = token.strip("J< +"), kind.get(code, "measurement")
+            if key == "Y1990-A104" and bed == "UPU":
+                if value != "43" or event != "measurement":
+                    raise ValueError("Check the Fig. 4.14 contact pair")
+                value, event = "30", "lower_limit"
+                source += ". Fig. 4.14 and pp. 161-162 support primary fall at 0-10 and 10-30 cm. " \
+                          "Exclude 30-43 cm as reworked."
+            else:
+                source += ", key p. 299"
+                if note := samples.pop((marker["site"], bed), None):
+                    source += ". " + note
             yield phase_row(
                 f"{key}-{bed.replace('+', '-')}", key, site, marker["longitude"], marker["latitude"],
-                vent, bed, token.strip("J< +"),
-                f"Young (1990) Appendix {part} PDF p. {page}, site {marker['site']}, Th {token} cm, key p. 299",
-                kind=kind.get(code, "measurement"), scope="phase_subset" if "+" in bed else "single_phase")
+                vent, bed, value, source, kind=event,
+                scope="phase_subset" if "+" in bed else "single_phase")
+    if samples:
+        raise ValueError(f"Unmatched samples {sorted(samples)}")
 
     # These are named components of particular sections. Their cross-site correlation
     # is a separate question. In particular, two ranges in one wall are not a point.

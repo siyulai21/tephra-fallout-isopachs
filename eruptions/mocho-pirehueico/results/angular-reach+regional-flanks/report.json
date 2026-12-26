@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
     "name": "Mocho-Choshuenco, Pirehueico eruption",
-    "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+    "input_sha256": "433d0284d29861f641a696a80886a06e33d198b25111854cf38def162b85daea",
     "inventory_sha256": "40e1355dbe914d800fcc233a00c65a02dfa531e6fd0fe7eefa77110e2748fea1",
     "presentation": {
       "title": "Mocho-Choshuenco, Pirehueico eruption",
@@ -14,13 +14,14 @@
       "target": "Plinian fallout sequence, MC5",
       "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
     },
-    "reported_source_sha256": "3a68946f7e0ea00d5a0878145779548a519a32d732a66639d75744d90abb8734"
+    "reported_source_sha256": "151da71b8dc545cacea3f79542a1aeeccd4a2b1bb267ff1f31f152c33ede634f"
   },
-  "observations": 30,
+  "observations": 31,
   "training_rows": [
     10,
     22,
     7,
+    32,
     20,
     16,
     19,
@@ -52,46 +53,28 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+    "input_sha256": "433d0284d29861f641a696a80886a06e33d198b25111854cf38def162b85daea",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
-    "gap_thinning": {
-      "centre_deg": 272.32339949282016,
-      "width_deg": 279.1687192414242
-    },
-    "protected_arcs_deg": [
-      {
-        "centre": 273.4019107490369,
-        "width": 298.9826328390535
-      }
-    ],
-    "training_bearings": 30,
-    "rings_km": [
-      32.542120082224116,
-      65.08424016444823,
-      130.16848032889646,
-      260.33696065779293
-    ],
-    "station_max_error_log10_cm": 0.0005128210606646366,
     "regional_flanks": [
       {
         "start_km": 6.0,
-        "axis_deg": 103.8644772925026,
+        "axis_deg": 101.2966099289303,
         "gap_deg": 279.1687192414242,
         "centre_deg": 272.32339949282016,
-        "strength": 0.5
+        "strength": 0.4991469757084492
       },
       {
         "start_km": 8.485281374238571,
-        "axis_deg": 100.92473425092645,
+        "axis_deg": 99.29206730690247,
         "gap_deg": 279.1687192414242,
         "centre_deg": 272.32339949282016,
-        "strength": 0.8414821774909784
+        "strength": 0.8357157017955519
       },
       {
         "start_km": 12.0,
-        "axis_deg": 89.03707884130743,
+        "axis_deg": 88.4675702501595,
         "gap_deg": 298.74998710785803,
         "centre_deg": 262.5327655596033,
         "strength": 1.0
@@ -111,15 +94,24 @@
         "strength": 1.0
       }
     ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "c17e3053dcc6ff3fcaeb41c14a980eb6bf2ea488955870516e598bcb86999af1",
-      "median_grid": "shifted",
-      "identical_folds": [
-        "geographic-1",
-        "geographic-2"
-      ]
-    }
+    "gap_thinning": {
+      "centre_deg": 272.32339949282016,
+      "width_deg": 279.1687192414242
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 268.96651043504096,
+        "width": 290.11183221106154
+      }
+    ],
+    "training_bearings": 31,
+    "rings_km": [
+      32.542120082224116,
+      65.08424016444823,
+      130.16848032889646,
+      260.33696065779293
+    ],
+    "station_max_error_log10_cm": 0.0004774642180365163
   },
   "validation": {
     "distal": {
@@ -127,38 +119,38 @@
       "minimum": 0,
       "upper": 0,
       "interval": 1,
-      "measured_nll": 2.949044665133603,
+      "measured_nll": 2.0373518264482295,
       "minimum_nll": null,
       "upper_nll": null,
-      "interval_nll": 1.9284457961421513,
-      "coverage50": 0.0,
-      "coverage95": 0.42857142857142855,
+      "interval_nll": 2.2050656667467914,
+      "coverage50": 0.14285714285714285,
+      "coverage95": 0.8571428571428571,
       "checks": true
     },
     "geographic": {
-      "measured": 26,
+      "measured": 27,
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.8328167118397614,
-      "minimum_nll": 0.13529568035198736,
+      "measured_nll": 1.5991165105571818,
+      "minimum_nll": 0.11689698286195949,
       "upper_nll": null,
-      "interval_nll": 3.953938152536363,
-      "coverage50": 0.23809523809166666,
-      "coverage95": 0.75,
+      "interval_nll": 3.7985018940677033,
+      "coverage50": 0.2693452380952381,
+      "coverage95": 0.8660714285714286,
       "checks": true
     },
     "quadrants": {
-      "measured": 26,
+      "measured": 27,
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.983489823366658,
-      "minimum_nll": 0.06535087705648479,
+      "measured_nll": 1.992118591603465,
+      "minimum_nll": 0.04774765491825583,
       "upper_nll": null,
-      "interval_nll": 3.7022495334866443,
-      "coverage50": 0.25757575757575757,
-      "coverage95": 0.8878787878787879,
+      "interval_nll": 3.744232738001498,
+      "coverage50": 0.2471590909090909,
+      "coverage95": 0.8920454545454546,
       "checks": true
     }
   },

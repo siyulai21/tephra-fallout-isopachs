@@ -54,6 +54,36 @@ Here `Spfa1_package` refers to the bedded **pumice fall beneath Spfl**. The colu
 
 **Shizukawa.** [Kondo et al. (1984), p. 317 and Fig. 3](https://doi.org/10.4116/jaqua.22.313) report 12.2 m for SZ-VIIb. This interval contains Spfa-10, -8, -7, -4, -3, -2 and -1 plus loam. The logged aggregate provides no useful separate thickness for Spfa-1. Exclude it.
 
+## Spfa-1 in the original field surveys
+
+For 64 stations, the source explicitly identifies the fall package. `Spfa1_package` with `phase_subset` and `certain` records that level of attribution. Individual B pulses remain unresolved. All amounts, qualifiers and station coordinates stay as published in the [survey](../../inputs/shikotsu-1-expanded-reported.csv).
+
+* **59 Y00 stations.** [Yamagata (2000), pp. 447–448, Figs. 3–4](https://juen.repo.nii.ac.jp/record/4757/files/kiyo19_2-04.pdf#page=3) defines Spfa-1 as Unit 4 of eleven, separates Spfl (5–7), and maps the thickness of Unit 4 in the section on pumice fall. Use only the [accepted individual Fig. 4 symbols](map-registration.csv). Fig. 3 shows a current interbed in the idealized column. It supplies no additional fall thickness. The 600 cm Bibi maximum is already represented at S060. Around Noboribetsu (Y00-011, -012, -013) the author considers a possible south-directed fall unit within this distribution. Preserve its reported Spfa-1 membership without assigning the same pulse to both lobes.
+* **Local coverage.** Yamagata restricts other minor units to the caldera surroundings and describes poor exposure under thick current deposits there. At the two rim-area symbols Y00-005 and Y00-009 (about 10 and 14 km from the vent) only the selected Unit 4 bed is established. Mark both sections `partial`. The other 57 accepted symbols are farther afield, where the author's local inventory supports retaining `complete` as an inference. The map alone supplies no observed upper or lower contacts. No missing phase receives a zero.
+* **Yamamoto's sampled columns.** [GSJ Open-File 632 (2016), §§3.1–3.2, pp. 28–29 and §3.4.2, p. 37](https://www.gsj.jp/data/openfile/no0632/gsj_openfile_632.pdf#page=28) defines the sampled deposit as Plinian fall preceding the main flow. The two tables printed as 3.2 pair thickness with grain-size measurements. Kōwa 150513-2 (three samples, mean −0.96 φ) lacks the base. Keep ≥300 cm and partial coverage, excluding the nearby maximum borrowed for a simulation. Shoya 150514-1 (two, 1.76 φ) and Nishihakutsu 150605-2 (two, 0.32 φ) have whole-bed readings of 60 and 130 cm. The author reports no marked vertical grain-size change. Retain the [Misawa trench and Tomikawa-higashi duplicate decisions](README.md).
+* **GUIDE-4 and GUIDE-5.** [Nakagawa et al. (2018), p. 485, Figs. 14–15](https://doi.org/10.5575/geosoc.2018.0038) identify Spfa-1 above Kt-1 in both pits, describing the poorly sorted stratified upper part at Stop 4 and the fall sequence at Stop 5. The exposed package bounds fall conditionally. Keep the [320 and 250 cm ceilings](localities.csv) and partial sections. Neither the internal facies nor the original top is separately measured.
+
+### Three contrasting distal logs
+
+[Nagahashi et al. (2018), §II p. 66, Fig. 2, Table 1 and p. 71](https://doi.org/10.4116/jaqua.57.65) explicitly allow distal pumice fall, ash from the pyroclastic flows, or both. They contrast the glass populations of these three occurrences and suggest different source units could dominate. Use the same three `ambiguous` alternatives as at MD179. Preserve each observed local bed once, with complete local coverage and no division of its thickness.
+
+| Section | Evidence |
+|---|---|
+| S195 · Lake Inawashiro INW-A2144 | 0.2 cm, very fine material dominated by flat glass shards |
+| S196 · Miwa, Koshimizu | 10 cm of weakly laminated pale pink ash on slightly pedogenized loam, predominantly intermediate with flat shards. Exclude the overlying 3 cm probable Mashu ash and reworked material. |
+| S197 · SO219A-GeoB16442-1 A296 | 3 cm, medium to fine sand, predominantly intermediate and vesicular shards with a small flat component |
+
+Yamagata's discussion of possible co-ignimbrite ash in Shari and Konsen concerns occurrences beyond Fig. 4. [Takarada et al. (2022), GSJ LVI 02, §3.6, p. 11](https://www.gsj.jp/data/LVI/02/GSJ_MAP_LVI_02_2022_D-L.zip) explicitly combine early pumice and ash separated from eruption columns and currents. No general membership follows from the GSJ layer name. Preserve the unresolved assignments outside the evidence above.
+
+PDF SHA-256 values for replay
+
+| Source | SHA-256 |
+|---|---|
+| Yamagata | `c888dcad260aa5e258764e9fa9e5ea190caa54473f39f7966315533399acc809` |
+| Yamamoto | `1e62364bb25f06a00dbef209ed9343f91f4f0c7d5f9fc477e68ce0e376c85ef2` |
+| Nakagawa | `0262966f9860330d4ade6ed8870adec38b2ab2df9a0a16b817103a6209704acc` |
+| Nagahashi | `bdd692852ff02189f890d607a61136a5ed26238f0e7e2ad9cd5885b93846be1f` |
+
 ## Survey comparison
 
 The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cfcf6baa4b74a39d345e73b54e1fb96a7bf78b12/data/audits/shikotsu-1/PHASES.md#survey-comparison) preserves the earlier transport-trend comparison, the 9 cm T11 control and the first regional-flanks results. Here all rows use regional flanks. Scores are mean negative log losses for measured beds. Counts differ after the reassessment.

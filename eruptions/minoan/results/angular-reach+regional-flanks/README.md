@@ -2,7 +2,7 @@
 
 **Angular Reach + gap and flank thinning** · 168 accepted observations · 17th–16th century BCE · Plinian and co-ignimbrite airfall
 
-The whole-Earth median map integrates to **34.06 km³**. The pointwise 25th and 75th percentile surfaces integrate to 23.68 and 51.9 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **34.11 km³**. The pointwise 25th and 75th percentile surfaces integrate to 23.77 and 51.87 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.573 | 93.6% | 63 | 2.498 |
-| Quadrants | 89 | 1.667 | 92.6% | 63 | 3.263 |
-| Outer distance band | 31 | 1.666 | 96.8% | 0 | — |
+| Geographic blocks | 89 | 1.572 | 93.6% | 63 | 2.490 |
+| Quadrants | 89 | 1.667 | 92.6% | 63 | 3.269 |
+| Outer distance band | 31 | 1.672 | 96.8% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,13 +35,13 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 669 km | 84.0° | 3/76 | 0/63 | 5 | 0 |
+| 2 | 668 km | 85.5° | 4/76 | 0/63 | 5 | 0 |
 | 4 | 514 km | 84.0° | 4/63 | 0/61 | 10 | 1 |
 | 8 | 364 km | 84.0° | 10/48 | 1/56 | 10 | 2 |
-| 16 | 147 km | 88.5° | 17/25 | 2/54 | 6 | 2 |
-| 32 | 27.7 km | 93.0° | 11/11 | 3/44 | 0 | 1 |
+| 16 | 156 km | 88.5° | 16/25 | 2/54 | 6 | 2 |
+| 32 | 27.8 km | 93.0° | 11/11 | 3/44 | 0 | 1 |
 | 64 | 13 km | 100.5° | 2/2 | 1/34 | 0 | 0 |
-| 128 | 6.32 km | 109.5° | 1/1 | 16/26 | 0 | 0 |
+| 128 | 6.31 km | 109.5° | 1/1 | 16/26 | 0 | 0 |
 
 ## Thickness and area
 

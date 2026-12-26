@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **344.9 km³**. The pointwise 25th and 
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 142 | 2.196 | 79.2% | 55 | 1.098 |
-| Quadrants | 142 | 2.466 | 89.5% | 55 | 2.199 |
-| Outer distance band | 51 | 1.444 | 96.1% | 0 | — |
+| Geographic blocks | 142 | 2.195 | 79.2% | 55 | 1.100 |
+| Quadrants | 142 | 2.455 | 89.5% | 55 | 2.133 |
+| Outer distance band | 51 | 1.445 | 96.1% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,7 +29,7 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **5.19 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **5.18 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
@@ -39,7 +39,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | 4 | 1.78e+03 km | 64.5° | 24/83 | 1/54 | 7 | 0 |
 | 8 | 1.2e+03 km | 67.5° | 20/63 | 1/51 | 7 | 2 |
 | 16 | 471 km | 76.5° | 12/36 | 1/44 | 5 | 3 |
-| 32 | 80.7 km | 238.5° | 5/22 | 4/36 | 4 | 0 |
+| 32 | 80.6 km | 238.5° | 5/22 | 4/36 | 4 | 0 |
 | 64 | 39.7 km | 249.0° | 14/14 | 13/19 | 0 | 0 |
 | 128 | 24.3 km | 78.0° | 1/1 | 3/7 | 0 | 0 |
 | 256 | 16.1 km | 76.5° | — | 1/5 | 0 | 0 |

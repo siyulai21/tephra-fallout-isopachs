@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
     "name": "Minoan",
-    "input_sha256": "3100861f8169922f7de997f1a235c9fc76dcda0a4ade3a1d39daf0bdfe98e41c",
+    "input_sha256": "e96804ae1273deb53a66e0d999b2db5386afb15c66facb911ce097c9b1ad942f",
     "inventory_sha256": "e377f2f6c9228bd322831382dc29f0fd467bd23438ed0c39b3f654c72bc68fb7",
     "presentation": {
       "title": "Minoan eruption of Santorini (Thera)",
@@ -15,7 +15,7 @@
       "age_source": "https://doi.org/10.1371/journal.pone.0274835",
       "proximal_min_half_width_km": 15
     },
-    "reported_source_sha256": "ce798586a99211a846646bb0d752b5e2a65e7de86e8e168f109efd587218ab36"
+    "reported_source_sha256": "3250a1c0acab51585fddc7f33c45d39e1fdef875ea2f141e9fb46cb34c7cd5a3"
   },
   "observations": 168,
   "training_rows": [
@@ -125,10 +125,10 @@
     147,
     49,
     150,
-    55,
     23,
     69,
     27,
+    55,
     25,
     149,
     40,
@@ -191,10 +191,12 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "3100861f8169922f7de997f1a235c9fc76dcda0a4ade3a1d39daf0bdfe98e41c",
+    "input_sha256": "e96804ae1273deb53a66e0d999b2db5386afb15c66facb911ce097c9b1ad942f",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [],
+    "gap_thinning": null,
     "protected_arcs_deg": [],
     "training_bearings": 168,
     "rings_km": [
@@ -203,17 +205,7 @@
       2308.085956032009,
       4616.171912064018
     ],
-    "station_max_error_log10_cm": 0.00042101829194196583,
-    "gap_thinning": null,
-    "regional_flanks": [],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "bc73797694e95363a1b052a52e392ada521805fa0d61b39dc7b8694b1d196824",
-      "median_grid": "unchanged",
-      "identical_folds": [
-        "distal-0"
-      ]
-    }
+    "station_max_error_log10_cm": 0.0004178716642438962
   },
   "validation": {
     "distal": {
@@ -221,12 +213,12 @@
       "minimum": 0,
       "upper": 3,
       "interval": 8,
-      "measured_nll": 1.665831652,
+      "measured_nll": 1.6716861971320893,
       "minimum_nll": null,
-      "upper_nll": 0.1239390866,
-      "interval_nll": 1.996143671,
-      "coverage50": 0.5806451613,
-      "coverage95": 0.9677419355,
+      "upper_nll": 0.12299366080312117,
+      "interval_nll": 1.9976335898629152,
+      "coverage50": 0.5806451612903226,
+      "coverage95": 0.967741935483871,
       "checks": true
     },
     "geographic": {
@@ -234,10 +226,10 @@
       "minimum": 63,
       "upper": 4,
       "interval": 12,
-      "measured_nll": 1.572515665174536,
-      "minimum_nll": 2.4984909801275013,
-      "upper_nll": 0.5017068262459421,
-      "interval_nll": 1.9454225313359923,
+      "measured_nll": 1.5719788964730659,
+      "minimum_nll": 2.4904583433223437,
+      "upper_nll": 0.5083333514451993,
+      "interval_nll": 1.9474774647707445,
       "coverage50": 0.5866143724696357,
       "coverage95": 0.9357287449392713,
       "checks": true
@@ -247,10 +239,10 @@
       "minimum": 63,
       "upper": 4,
       "interval": 12,
-      "measured_nll": 1.667472151421179,
-      "minimum_nll": 3.262836319184068,
-      "upper_nll": 0.6135898391735894,
-      "interval_nll": 2.127782547122114,
+      "measured_nll": 1.6669160156032907,
+      "minimum_nll": 3.268617711783328,
+      "upper_nll": 0.6191043524671374,
+      "interval_nll": 2.1301156563360424,
       "coverage50": 0.5580357142857143,
       "coverage95": 0.9255952380952381,
       "checks": true

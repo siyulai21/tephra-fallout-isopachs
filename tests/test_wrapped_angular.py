@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from scipy.stats import norm, t
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from src.empirical_isopach.core.catalog import data_directory, resolve_dataset
 from src.empirical_isopach.models.wrapped_angular.conditioning import single_event, bounded_normal
 from src.empirical_isopach.models.wrapped_angular.geometry import basis, heat_weights
 from src.empirical_isopach.models.wrapped_angular.packet import MapView, read, write
@@ -15,8 +15,8 @@ from src.empirical_isopach.models.wrapped_angular.source import student_events
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
 
 
-def four_kinds():
-    d, _ = audited_data(resolve_dataset("aso-4"))
+def four_kinds(geometry="aso-4"):
+    d, _ = audited_data(resolve_dataset(geometry))
     # Use a well-observed flank so the finite geometry library is identified
     # even in the reduced-cost regression test.
     n = len(d.xy)
@@ -141,8 +141,7 @@ def test_four_kind_identity_draws_and_integral(tmp_path, continuation):
     assert 0 < va["volumes_km3"][0] < va["volumes_km3"][2]
 
 
-def test_source_sections_cannot_move_exterior():
-    d = four_kinds()
+def source_section_experiment(d):
     xy = d.xy.copy()
     xy[:2] = [[0.0, 0.0], [0.6, -0.2]]
     d = replace(d, xy=xy)
@@ -154,7 +153,20 @@ def test_source_sections_cannot_move_exterior():
     before, *_ = fit_historical(d, 0.0, source, bound_power=6, refined_source=False)
     after, *_ = fit_historical(replace(d, log_value=value), 0.0, source, bound_power=6, refined_source=False)
     np.testing.assert_array_equal(before.quantiles(xy[2:]), after.quantiles(xy[2:]))
-    assert after.quantiles(xy[:1], (0.5,))[0, 0] > before.quantiles(xy[:1], (0.5,))[0, 0]
+    return before.quantiles(xy[:1], (0.5,))[0, 0], after.quantiles(xy[:1], (0.5,))[0, 0]
+
+
+def test_source_sections_cannot_move_exterior():
+    source_section_experiment(four_kinds())
+
+
+def test_source_response_on_original_geometry():
+    # The direction of this synthetic vent response depends on the station
+    # geometry. Reproduce the original intervention on its fixed 119 sites.
+    d = four_kinds(data_directory() / "replay/aso-4-pre-4x-fitting.csv")
+    assert len(d.xy) == 119
+    before, after = source_section_experiment(d)
+    assert after > before
 
 
 def test_registered_geometry_is_invariant_to_minimum_provenance():
