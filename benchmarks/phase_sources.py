@@ -300,8 +300,8 @@ def kikai(reported):
     counts = Counter()
     for row in reported:
         key = row["EvidenceID"]
-        if key == "KA-MIY88":
-            continue  # independent excavation
+        if key in {"KA-MIY88", "KA-KY"}:
+            continue  # independent excavation and borehole
         labels = grouped[key]
         if "A total" not in labels or ("A2" in labels) != (row["Kind"] == "interval"):
             raise ValueError(f"Reconcile the Kikai section at {key}")
@@ -749,7 +749,14 @@ def aniakchak_phases(reported):
             if n == "44":
                 parts["D"] = Decimal("2.7") + Decimal("2.5")
                 ref += ", smaller D subtotal 2.7 + 2.5"
-            if n in omit or n == "44":
+            if n == "10":
+                # Appendix A, p. 109 questions primary deposition of G.
+                if parts.pop("G", None) != "5":
+                    raise ValueError("Recheck Nicholson site 10 upper G before omitting it")
+                retained = " ".join(f"{k}={v}" for k, v in parts.items())
+                ref = (f"Nicholson (2003), Appendix A p. {r['page']}, site 10, T2 {retained}, "
+                       f"omit possibly non-primary G=5 included in Fig. 11 minimum {r['label_cm']} cm")
+            if n in omit or n in {"10", "44"}:
                 total, _, _ = summed(" ".join(f"{k}={v}" for k, v in parts.items()))
         if n == "53":
             ref += ", use log location, displaced map symbol near 52"
@@ -763,9 +770,10 @@ def aniakchak_phases(reported):
         yield locality_bed(site, vent, "-T3", "T3", cm, site["reference"] + ", " + note,
                            kind="lower_limit")
     site = sites["N03-NA02-10C"]
-    yield locality_bed(site, vent, "-fall", "upper-fall", "75",
+    # Nicholson pp. 42, 48–50 and 55–57 exclude T1 at the Main Crater wall.
+    yield locality_bed(site, vent, "-fall", "T2|T3", "75",
                        site["reference"] + ", isolated lapilli fall within the upper sequence",
-                       scope="phase_subset", attribution="unknown")
+                       scope="phase_subset", attribution="ambiguous")
     for key in ("PR126A-56", "PR126A-127"):
         s = sites[key]
         if key == "PR126A-56":
@@ -1829,7 +1837,7 @@ def expanded_phase_bytes(slug, phases, survey):
         elif slug == "askja-1875":
             whole = key == "ASK-SG25"
         elif slug == "aniakchak-1931-t1":
-            whole = False  # PR126A-56 and PR126A-127
+            whole = key == "PR126A-127"  # PR126, Fig. 8D, between soils
         elif slug in {"el-chichon-1982", "taupo-232", "pinatubo-1991-layer-c"}:
             whole = marker
         else:
@@ -1851,8 +1859,13 @@ ASO_POSITIONS = {
 
 def novarupta_survey(reported, phases):
     """Carry forward the 72 original sections, correcting the shaved B2 contact."""
-    additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC")
+    additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST")
     survey = expanded_survey(reported, phases, additions)
+    # The Isthmus entry carries both vent fields in the field register.
+    marker = index(phases, "EvidenceID")["FKB-IST"]
+    isthmus = index(survey, "EvidenceID")["FKB-IST"]
+    for field in ("Vent Lon", "Vent Lat"):
+        isthmus[field] = marker[field]
     mageik = index(survey, "EvidenceID")["S5"]
     parts = [r for r in phases if r["SectionID"] == "S5"]
     if (len(parts) != 9 or {r["SectionCompleteness"] for r in parts} != {"partial"}

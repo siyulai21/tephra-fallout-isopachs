@@ -157,8 +157,13 @@ def test_aniakchak_bomb_screen_and_log_positions():
     assert rows["N03-53-T2"]["Lon"] == rows["N03-53"]["Lon"] != rows["N03-52"]["Lon"]
     assert rows["N03-37-T3"]["Limit_cm"] == "13.5"
     assert rows["PR126A-127"]["Thickness"] == "1.8"
+    assert rows["PR126A-127"]["SectionCompleteness"] == "complete"
+    assert rows["PR126A-56"]["SectionCompleteness"] == "partial"
     assert rows["PR126A-56"]["Kind"] == "upper_limit"
     assert rows["N03-NA02-10C-fall"]["SequenceScope"] == "phase_subset"
+    assert rows["N03-NA02-10C-fall"]["Phases"] == "T2|T3"
+    assert rows["N03-NA02-10C-fall"]["PhaseAttribution"] == "ambiguous"
+    assert rows["N03-10-T2"]["Limit_cm"] == "12.0"
 
 
 def test_kita_yamato_ash_contacts():

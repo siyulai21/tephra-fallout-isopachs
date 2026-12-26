@@ -2,7 +2,7 @@
 
 ## Local section coverage
 
-**aniakchak-1931-t1** · Of the previously undecided sections, 0 were judged complete and 2 partial. The PR126A-56 ceiling and PR126A-127 reading lack evidence that the full succession was captured in the surveyed interval. Treat them as selected parts of the 1931 fall given the T1 focus of the archive.
+**aniakchak-1931-t1** · The [contact review](CONTACTS.md) distinguishes the complete 1.8 cm marker at PR126A-127 from the conditional ceiling at PR126A-56. The minimum at Site 10 excludes the disputed upper 5 cm.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 

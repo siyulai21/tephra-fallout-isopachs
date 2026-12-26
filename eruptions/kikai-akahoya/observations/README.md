@@ -2,9 +2,9 @@
 
 **Eruption age** 7.3 ka · **Mapped fallout** Plinian fallout, Unit A. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108541)
 
-All 187 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 188 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Audit provenance](../../../data/audits/kikai-akahoya/provenance.json) · [Source ledger](../../../data/audits/kikai-akahoya/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Audit provenance](../../../data/audits/kikai-akahoya/ky-provenance.json) · [Source ledger](../../../data/audits/kikai-akahoya/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -35,4 +35,4 @@ The table shows the evidence ID and source citation alongside the reported or in
 | [13](detail-13.png) | 1 | 2.18 × 2.79 km |
 | [14](detail-14.png) | 20 | 6.9 × 26.1 km |
 | [15](detail-15.png) | 21 | 24 × 23.6 km |
-| [16](detail-16.png) | 23 | 57.2 × 52.2 km |
+| [16](detail-16.png) | 24 | 57.2 × 52.2 km |

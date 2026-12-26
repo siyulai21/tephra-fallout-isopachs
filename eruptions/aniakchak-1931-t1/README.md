@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 58 observations · **0.2973 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 58 observations · **0.2979 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/PHASES.md)
+[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
 
-[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 58 partial
+[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 57 partial
 
-The retained T1–T3 packages give 56 minima at 58 sites. The roughly concentric inner contours smooth out variations across the caldera. The 32 cm line misses ten minima. Wind shifts between units remain unresolved.
+The crater maps retain a smooth near-vent maximum. The Site 10 median is 25.6 cm over a supported minimum of 20 cm. The sole unconstrained 1.8 cm measurement is a northern marker, so coverage at the other 57 sites gives little leverage on the offshore outline. The outer band keeps the same stations.
 
 ![Aniakchak, 1931 at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
@@ -18,7 +18,7 @@ The 4 cm outer contour encloses 53 of 58 accepted records. The largest gap betwe
 
 ### Geometry and prediction
 
-The median grid peaks at 51.8 cm 1.75 km from the vent at 349.5° clockwise from north. The nearest accepted site is 1.39 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 51.7 cm 1.75 km from the vent at 349.5° clockwise from north. The nearest accepted site is 1.39 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1 | 1.741 | 100.0% | 56 | 1.030 |
-| Quadrants | 1 | 1.514 | 100.0% | 56 | 0.932 |
-| Outer distance band | 1 | 1.811 | 100.0% | 14 | 0.696 |
+| Geographic blocks | 1 | 1.741 | 100.0% | 56 | 1.028 |
+| Quadrants | 1 | 1.514 | 100.0% | 56 | 0.930 |
+| Outer distance band | 1 | 1.806 | 100.0% | 14 | 0.700 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.2973 | 0.17 | 30.8 | 0.1583 |
+| 0.2979 | 0.1722 | 31.31 | 0.1584 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.166 and 0.624 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.166 and 0.627 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/reclus-r1-fitting.csv",
-  "input_sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
+  "input_sha256": "4c07b858fa4e50ec5579010db66d8402cc096c40d45d18b815b50f12cf68659d",
   "presentation": {
     "title": "Recl\u00fas R1 (southern Patagonia, Chile and Argentina)",
     "age": "~14.9 cal ka BP",
@@ -14,10 +14,10 @@
   ],
   "reported_counts": {
     "Lower limit": 1,
-    "Measured": 25,
+    "Measured": 26,
     "Range": 4
   },
-  "n_rows": 30,
+  "n_rows": 31,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -30.39328435899141,
@@ -26,7 +26,7 @@
     30.39328435899141
   ],
   "colour_limits_cm": [
-    1.0,
+    0.2,
     45.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -54,10 +54,10 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        135.16060169117281,
-        -353.1660904616144,
-        287.60116866122104,
-        -187.77995978129746
+        110.13661652433622,
+        -354.88218729625856,
+        289.31726549586523,
+        -171.14128177583422
       ],
       "input_rows": [
         12,
@@ -77,7 +77,8 @@
         28,
         29,
         30,
-        31
+        31,
+        32
       ]
     },
     {
@@ -105,14 +106,14 @@
     }
   ],
   "reported_input": "data/inputs/reclus-r1-reported.csv",
-  "reported_input_sha256": "f53326dbee1292ba4012398906a7efb02569d01d8ea6177e59b9f58982b4bc26",
-  "audit": "data/audits/reclus-r1/provenance.json",
-  "audit_sha256": "949c3a762d1bdc7d9254fa59b12daa74b1f19d1b238d6d7091ce174ce695300f",
+  "reported_input_sha256": "d50054726f464e3fafff3497bf159c2b2adaa6f10b81fa13dc4e240248aa01f0",
+  "audit": "data/audits/reclus-r1/skyring-provenance.json",
+  "audit_sha256": "f46b418e86186049a294e6c5b2f83ea66ead6fdc7f8cd87fe65d3e352f2b4dc4",
   "files_sha256": {
-    "overview.png": "156288b58c43a484e3bf32a33c98b5f69e25dd3c663c5d7cbaad7140820122f8",
-    "detail-01.png": "87a19273ce052427637b1983fac7da8ba3c13759cedba5afba1c79d41638d6af",
-    "detail-02.png": "25717c05d39180be09a9e575785ce6f0c849d984d475ed3d8b500d747b459335",
-    "sites.csv": "8f1169ebcc746f1671833e4802acfbecfb6bfb9dcd3279bf906ed0ade7ee8554",
-    "README.md": "f63f6cfc7b830124ed3f43b28cbbebaaa1b251e97ea0fd9f3c53edb0d9d0d79b"
+    "overview.png": "1d927e2425ad1b883bdb4106b090281382f82ac2b61300418cbe6dfeb92c6183",
+    "detail-01.png": "293d451fe43b8503db04b65803a91fd59697ac4003a8a101937e203821d88ecf",
+    "detail-02.png": "18f913f8fa8a6808f123335c3ceaf68f0193095de82112e45c23a607ab613b80",
+    "sites.csv": "5f4b61ac23a3efd1becb1bcb84f88b94a88854b01f48e0406138af7b8ac144de",
+    "README.md": "2056c6ae7215c06dd2a9a2d8962e8bc17de7a5a4cd693839da3d9ba33f789336"
   }
 }

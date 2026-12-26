@@ -362,9 +362,13 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 34
+    assert len(groups.keys() - original) == 37
+    assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
+    assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
+    assert groups["KA-MW97"][0]["Thickness"] == "20"
+    assert groups["KA-KY"][0]["Thickness"] == "21"
     for key, low, high in (("BIW07-1", 2, 2), ("BIW07-2", 3, 3),
-                           ("BIW07-4", 4.5, 4.5), ("HK19", 1, 2)):
+                           ("BIW07-4", 4.5, 4.5), ("HK19", 1, 2), ("B5-3U", Decimal("1.5"), Decimal("1.8"))):
         bed, = groups["KA-" + key]
         assert endpoints(bed) == (low, high)
         assert (bed["SectionCompleteness"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
@@ -386,7 +390,7 @@ def test_kikai_components_and_distal_markers():
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
-            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49"})
+            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -642,9 +646,10 @@ def test_reclus_fall_and_section_evidence():
     groups = sections(slug)
     ledger = read(DATA / "audits" / slug / "ledger.csv")
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(ledger) == len(groups) == len(reported) == 30
+    assert len(ledger) == len(groups) == len(reported) == 31
+    assert (reported["SK1"]["Thickness"], reported["SK1"]["Lat"]) == ("0.2", "-52.617529753")
     assert set(groups) == set(reported) == {r["SectionID"] for r in ledger}
-    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 30
+    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 31
     for item in ledger:
         key = item["SectionID"]
         beds, total = groups[key], reported[key]
@@ -745,7 +750,7 @@ def test_novarupta_buried_sections_keep_their_distal_scope():
     soils = {key for key in groups if key.startswith("P-")} - {"P-SHUYAK", "P-YUKUK"}
     assert len(soils) == 14
     sampled = {"S57", "S58", "S59", "S60", "S63", "S65"}
-    islands = {"KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC"}
+    islands = {"KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST"}
     buried = {"KAL", "DR43", "DR47", "DR49", "525G1", "537G2", "539G3", "640G1", "662K1"}
     for key in soils | sampled | islands | buried:
         bed, = groups[key]
@@ -1081,7 +1086,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 27
+    assert len(ledger) == len(groups) == len(survey) == 29
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1094,22 +1099,28 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == 24
+    assert len(positions) == 26
     assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
         ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
-    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1", "LMP1"}
+    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1"}
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
-            if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5")}
-    assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1", "LMP1"}
+            if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5"),
+                                        "LMK1": ("5", "6")}
+    assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1"}
     registration = json.loads((folder / "registration.json").read_text())
     for mark in registration["stations"]:
-        if mark["label"] in {"BA1", "LM1"}:
-            key = "BA1" if mark["label"] == "BA1" else "LMP1"
+        if mark["label"] == "BA1":
+            key = "BA1"
             assert survey[key]["Limit_cm"] == fit[key]["Thickness"] == "10"
             assert fit[key]["Kind"] == "measurement"
             assert float(survey[key]["Lon"]) == mark["lon"]
             assert float(survey[key]["Lat"]) == mark["lat"]
     assert survey["MD07-3132"]["Thickness"] == "8"
+    assert "LMP1" not in survey
+    assert survey["VO1"]["Thickness"] == "2"
+    assert survey["SK1"]["Thickness"] == "21.5"
+    for field in ("Lon", "Lat"):
+        assert survey["SK1"][field] == sections("reclus-r1")["SK1"][0][field]
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     held = {s["id"] for s in inventory["sites"]}
     assert {"RTB-1", "ES1", "PMG"} <= held
@@ -1139,6 +1150,14 @@ def test_new_registers_cover_every_field_station(slug):
             bed, = beds
             assert r["Kind"] == "measurement" and Decimal(r["Thickness"]) == 4
             assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", "4", "partial")
+            continue
+        if slug == "ytt" and key in {"P13", "T028"}:
+            # A regional interval spans two drilled holes. Each has its own local log.
+            a, = beds
+            b, = groups[{"P13": "K09", "T028": "K07"}[key]]
+            assert (a["Lon"], a["Lat"]) != (b["Lon"], b["Lat"])
+            assert endpoints(r) == (min(endpoints(a)[0], endpoints(b)[0]),
+                                    max(endpoints(a)[1], endpoints(b)[1]))
             continue
         if key == "OPP-B1" and slug == "shikotsu-1":
             continue  # revised against Figs. 8–9 below
@@ -1176,7 +1195,13 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 70
+    assert len(toya) == len(survey) == 76
+    assert toya["K04-02"][0]["Thickness"] == "9"
+    for key, interval in (("N08-E", (20, 36)), ("W08-01", (7, 13)), ("W08-02", (4, 11)),
+                          ("W08-03", (6, 12)), ("W08-06", (10, 17))):
+        ash, = toya[key]
+        assert endpoints(ash) == interval
+        assert (ash["SequenceScope"], ash["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
     assert endpoints(toya["MI18-01"][0]) == (6, 11)
     assert all(survey[k]["Thickness"] == "10" for k in ("MI18-08", "MI18-10"))
     assert (survey["MI18-11"]["Kind"], survey["MI18-11"]["Limit_cm"]) == ("upper_limit", "14")
@@ -1267,6 +1292,32 @@ def test_ytt_hole_register_and_contact_ranges():
     assert endpoints(groups["T021"][0]) == (45 - 40, 44 - 38)
     assert endpoints(groups["P14"][0]) == (59 - 46, 59 - 45)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in ("T027", "T028", "P13", "P14"))
+
+
+def test_ytt_companion_recoveries_are_not_extra_regional_stations():
+    groups = sections("ytt")
+    regional = expanded_rows("ytt")
+    assert groups.keys() - regional.keys() == {"N004", "U1443D", "K01", "K05", "K06", "K07", "K09"}
+    positions = read(DATA / "audits/YTT/core-positions.csv")
+    assert len({r["hole"] for r in positions}) == len(positions) == 9
+    for r in positions:
+        row, = groups[r["SectionID"]]
+        assert r["regional_id"] in regional
+        assert row["SequenceScope"] == "undifferentiated_distal"
+        assert r["position_doi"] in row["Reference"]
+        for column, field in (("Lat", "latitude"), ("Lon", "longitude")):
+            deg, minutes = r[field][:-2].split("°")
+            value = Decimal(deg) + Decimal(minutes) / 60
+            assert abs(Decimal(row[column]) - value) <= Decimal("0.000000005")
+    for key, cm in (("N004", "19"), ("K05", "11"), ("K06", "20")):
+        row, = groups[key]
+        assert (row["Kind"], row["Limit_cm"], row["SectionCompleteness"]) == ("lower_limit", cm, "partial")
+    assert endpoints(groups["T028"][0]) == (19, 42)
+    assert endpoints(groups["K07"][0]) == (34, 50)
+    assert endpoints(groups["K01"][0]) == (5, 6)
+    assert groups["U1443D"][0]["Thickness"] == str(150 - 140 + 12)
+    assert groups["P13"][0]["Thickness"] == "23"
+    assert groups["K09"][0]["Thickness"] == "14"
 
 
 def test_helens_preserved_beds():

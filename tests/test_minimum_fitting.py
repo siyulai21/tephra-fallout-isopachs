@@ -136,6 +136,11 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     with (data_directory() / record["phases_file"]).open(newline="", encoding="utf-8") as f:
         phases = {p["EvidenceID"]: p for p in csv.DictReader(f)}
     assert len(phases) == 431
+    # Table A.1 reports one texture per bed except the site 84 entry.
+    assert sum("Grain code " in row["Reference"] for row in phases.values()) == 420
+    assert "Grain code FA/CA." in phases["OL-047-B04"]["Reference"]
+    assert "Grain code F." in phases["OL-055-B04"]["Reference"]
+    assert "Grain code" not in phases["OL-084-B01"]["Reference"]
     assert {p["SectionID"] for p in phases.values()} == rows.keys()
     assert phases["OL-E"]["Phases"] == "Opening"
     assert phases["OL-S"]["SequenceScope"] == "cumulative_all"

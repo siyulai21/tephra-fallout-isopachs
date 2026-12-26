@@ -1,37 +1,37 @@
 # Tōya caldera-forming eruption
 
-**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 70 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
+**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 76 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 70 observations · **39.89 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 76 observations · **40.2 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/sanriku-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/sanriku.md)
+[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/kamikita-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/README.md)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [70 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 61 complete, 9 partial
+[Phase observations](../../data/inputs/toya-phases.csv) · [76 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 67 complete, 9 partial
 
-Only the 2 cm outline meets the contour rules. It encloses 69 of 70 sites. The two 10 cm Sanriku cuts fit closely, but the median at MI18-01 is 12.5 cm against 6–11 cm. The 1 cm opening ash at the approximate Suzukawa position constrains only part of the sequence. Outer 95% coverage is 12/12 while quadrant coverage falls to 85%.
+The Aomori terrace sections fall on the southern axis. The median near Rokkasho is about 15.5 cm, above three logged ranges, while the Naganuma median is below the 20 cm lower reading. The 4 cm threshold covers 69 of 76 sites but the vent connectivity test leaves no visible contours. Treat the map as station context and consult the gridded field and area table.
 
 ![Tōya caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 69 of 70 accepted records. The largest gap between station bearings spans 46.0° clockwise from 98.2°. It accounts for **6.99 km³ (17.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 69 of 76 accepted records. The largest gap between station bearings spans 46.0° clockwise from 98.2°. It accounts for **7.14 km³ (17.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 21.8 cm 103 km from the vent at 177.0° clockwise from north. The nearest accepted site is 14.4 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 21.2 cm 103 km from the vent at 177.0° clockwise from north. The nearest accepted site is 14.4 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 1/1 | 1 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 0/0 | 0 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 49 | 1.525 | 97.9% | 7 | 0.392 |
-| Quadrants | 49 | 1.701 | 85.0% | 7 | 0.359 |
-| Outer distance band | 12 | 1.152 | 100.0% | 1 | 0.384 |
+| Geographic blocks | 50 | 1.529 | 97.9% | 7 | 0.451 |
+| Quadrants | 50 | 1.725 | 85.0% | 7 | 0.366 |
+| Outer distance band | 12 | 1.140 | 100.0% | 1 | 0.378 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 39.89 | 33.79 | 1437 | 29.1 |
+| 40.2 | 34.27 | 1678 | 28.93 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.2 and 73.1 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.2 and 74.1 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

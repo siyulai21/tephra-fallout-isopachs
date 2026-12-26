@@ -352,6 +352,14 @@ def phase_rows(ledger):
         site = record(key + "-" + unit, "Novarupta " + key, polar(r), ref, cm, "Local fall only")
         yield phase(observation(site, cm), key, "F" if unit == "Fall3" else unit)
 
+    # Fig. 5 measures the Isthmus profile. The adjacent Kodiak-town
+    # account describes a different locality and supplies no episode split.
+    ref = ("Felix and Kaiser-Bernhard (vol. 38, 1984–86), pp. 72–76, 83–84, Figs. 2, 3 and 5, "
+           "doi:10.5169/seals-1101577. Approximate 20 cm preserved 1912 horizon under spruce. East-shore proxy.")
+    site = record("FKB-IST", "Isthmus east shore, Kalsin Bay, Kodiak", (-152.325, 57.632),
+                  ref, "20", "Undivided island ash")
+    yield phase(observation(site, "20"), "FKB-IST", "undifferentiated", scope="undifferentiated_distal")
+
 
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
@@ -371,10 +379,12 @@ def build():
     sections = {p["SectionID"] for p in parts}
     # The additional profiles, selected PP beds and MP 164 K-192 sample are subsets.
     islands = {r["section"] for r in read_csv(SOURCE / "island-sections.csv")}
+    islands.add("FKB-IST")
     partial = sections - {o["EvidenceID"] for o in obs} - islands
     partial.update({"PP24", "PP25", "PP45", "K192"})
     # LAYERS.md documents both contacts. Keep the distal beds undivided.
     complete = {
+        "FKB-IST",  # spruce profile
         "KN60", "KN62",  # USDA profiles to buried soil
         "SH-DM", "SH-BT", "SH-SP", "SH-SC",  # Shuyak marsh logs
         "S57", "S58", "S59", "S60", "S63", "S65",  # FH92 Table 3a, both ends sampled

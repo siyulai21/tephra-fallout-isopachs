@@ -4,21 +4,21 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 187 observations · **4.11 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 188 observations · **4.101 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/provenance.json)
+[Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/ky-provenance.json)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [221 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 191 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [225 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 32 complete, 193 partial
 
-Eastern outcrops support the elongate 2 cm lobe but leave its continuity across open water uncertain. At 110 surveyed outcrops the only recorded component is A4b. Other parts of Unit A may also have fallen there. The western return draws closer to the vent. The local high to the east persists. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Unit A trends east to northeast across southern Kyushu. The 2 cm outline extends over unsampled sea, especially along the eastern flank. At the approximate Yoshimoto Bridge core the median is 8.7 cm against 21 cm recovered. This core replaces KA-2023010707 in the outer band. Later K-Ah sections stay outside this field. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 179 of 187 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.185 km³ (4.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 180 of 188 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.185 km³ (4.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 339 cm at the vent. The nearest accepted site is 1.56 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 336 cm at the vent. The nearest accepted site is 1.56 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,8 +29,8 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 159 | 1.088 | 82.2% | 18 | 1.397 |
-| Quadrants | 159 | 1.655 | 83.3% | 18 | 3.506 |
+| Geographic blocks | 160 | 1.041 | 82.1% | 18 | 1.400 |
+| Quadrants | 160 | 1.651 | 83.3% | 18 | 3.503 |
 | Outer distance band | 47 | 0.567 | 97.9% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 4.11 | 3.709 | 165.3 | 3.456 |
+| 4.101 | 3.714 | 170.1 | 3.462 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.93 and 6.02 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.93 and 6.01 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

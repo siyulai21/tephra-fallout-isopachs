@@ -235,6 +235,22 @@ def distal_beds(profiles):
                     "K-Ah 22.49 to 22.50 or 22.51 m", kind="interval", upper=2,
                     scope="undifferentiated_distal", attribution="unknown")
 
+    yield phase_row("KA-B5-3U", "KA-B5-3U", "Lake Biwa, 1,400 m core, B5-3U",
+                    "136.0109963", "35.2215294", VENT, "undifferentiated", 1.5,
+                    "Danhara et al. (2010), doi:10.4116/jaqua.49.101, Tables 4 and 6, B5-3U at 12.9 m. "
+                    "Excludes reworked B3-3. Position from Kuwae et al. (1997), p. 114, inferred Tokyo datum.",
+                    kind="interval", upper=1.8, scope="undifferentiated_distal", attribution="unknown")
+
+    yield marker("KA-MW97", "Aso, N13 buried soil NNE of Nakadake", "131.1070578", "32.9152975", 20,
+                 "Miyabuchi & Watanabe (1997), doi:10.18940/kazan.42.6_403, pp. 404–405, Figs. 1–2. "
+                 "K-Ah within N13 Andisol, inferred Tokyo datum.")
+
+    yield phase_row("KA-YOKOO", "KA-YOKOO", "Yokoo midden, Oita, excavation 100",
+                    "131.6772", "33.2047", VENT, "undifferentiated", 30,
+                    "Fujiwara, Machida & Shiochi (2010), doi:10.4116/jaqua.49.23, pp. 24–31, Figs. 1C, 3–4. "
+                    "About 30 cm of Unit VI fall survives below a truncated top. Excludes tsunami beds I–V.",
+                    kind="lower_limit", scope="undifferentiated_distal", attribution="unknown")
+
 
 def miyawaki_beds(site):
     """Register two area means within one excavation, omitting the injected sands."""
@@ -254,13 +270,19 @@ def phase_register(rows, groups, profiles):
         key = site["id"]
         if key == "KA-MIY88":
             beds.extend(miyawaki_beds(site))
+        elif key == "KA-KY":
+            partial.add(key)
+            beds.append(phase_row(key, key, site["site"], site["longitude"], site["latitude"], VENT,
+                                  UNIT_A, site["value_cm"], site["reference"], scope="phase_subset",
+                                  attribution="certain"))
         else:
             partial.add(key)
             beds.extend(opening_beds(site, groups[key.removeprefix("KA-")]))
     beds.extend(distal_beds(profiles))
-    partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1"})
+    partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-YOKOO"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
-    whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19"})
+    whole.add("KA-MW97")
+    whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19", "KA-B5-3U"})
     whole.update(r["SectionID"] for r in beds
                  if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"
                  and r["SectionID"] not in partial)
@@ -365,6 +387,15 @@ def build():
         rows.append(r)
 
     rows.append(miyawaki())
+    # Table 1 and the mapped bridge resolve the thickness independently of
+    # the inconsistent printed longitude. The overlying sand is a separate unit.
+    ky = record("KA-KY", "Kushira River, Yoshimoto Bridge, KY core", "130.9650", "31.3730",
+                "21", "K-KyP core interval",
+                "Matsushita (2002), doi:10.4116/jaqua.41.301, Table 1, Fig. 1, pp. 302–305. "
+                "K-KyP at 18.82–19.03 m. Bridge proxy, printed longitude inconsistent with Fig. 1.",
+                "K-KyP 18.82–19.03 m")
+    accept(ky, "measurement", "21", "Kōya pumice fall only. Exclude pumice-bearing sand above.")
+    rows.append(ky)
     for r in rows:
         for field in ("component_cm", "field_note", "survey_note"):
             r.setdefault(field, "")
@@ -379,7 +410,9 @@ def build():
     phases = phase_register(rows, groups, profiles)
     files[inputs / f"{SLUG}-phases.csv"] = phases
     receipt = audit / "provenance.json"
-    files[receipt] = json_bytes(dict(json.loads(files[receipt]), phases_sha256=sha256(phases).hexdigest()))
+    files[audit / "ky-provenance.json"] = json_bytes(dict(
+        json.loads(files.pop(receipt)), phases_sha256=sha256(phases).hexdigest(),
+        previous_audit="audits/kikai-akahoya/provenance.json"))
     return files
 
 

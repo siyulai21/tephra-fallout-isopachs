@@ -1150,16 +1150,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 70 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 76 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
       "file": "inputs/toya-expanded-fitting.csv",
       "reported_file": "inputs/toya-expanded-reported.csv",
-      "audit": "audits/toya/sanriku-provenance.json",
+      "audit": "audits/toya/kamikita-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-kamikita-fitting.csv",
+          "reported_file": "replay/toya-pre-kamikita-reported.csv",
+          "audit": "audits/toya/sanriku-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 70 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-kamikita-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "20a263cb5b9d6a31f506b473427e2933547994bd2f2046e97c9bd72ba6a552dc",
+          "reported_sha256": "dfe34814128a03cfb15f0e8119001330dfed0ab49b160f3052a9ff7b2f8d534a"
+        },
         {
           "file": "replay/toya-kamikita-fitting.csv",
           "reported_file": "replay/toya-kamikita-reported.csv",
@@ -1417,9 +1434,29 @@
       "file": "inputs/kikai-akahoya-unit-a-fitting.csv",
       "reported_file": "inputs/kikai-akahoya-unit-a-reported.csv",
       "phases_file": "inputs/kikai-akahoya-phases.csv",
-      "audit": "audits/kikai-akahoya/provenance.json",
+      "audit": "audits/kikai-akahoya/ky-provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/kikai-akahoya/archive-sites.json"
+      "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "replay/kikai-akahoya-pre-ky-fitting.csv",
+          "reported_file": "replay/kikai-akahoya-pre-ky-reported.csv",
+          "audit": "audits/kikai-akahoya/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
+          "presentation": {
+            "title": "Kikai–Akahoya eruption",
+            "age": "7.3 ka",
+            "target": "Plinian fallout, Unit A",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108541"
+          },
+          "phases_file": "replay/kikai-akahoya-pre-ky-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "e73f44c251b7d2e7a85040f951648acfcc443cd346a87c30507e3c69c9876684",
+          "reported_sha256": "80d1f9fe9a2e5aa4547324e7ae30290bf413f246c907d04c9c43b0a923775a5b",
+          "wrapped_archive": true
+        }
+      ]
     },
     {
       "name": "Cerro Hudson eruption",
@@ -1707,10 +1744,27 @@
       "file": "inputs/aniakchak-1931-t1-expanded-fitting.csv",
       "reported_file": "inputs/aniakchak-1931-t1-expanded-reported.csv",
       "phases_file": "inputs/aniakchak-1931-t1-phases.csv",
-      "audit": "audits/aniakchak-1931/phase-provenance.json",
+      "audit": "audits/aniakchak-1931/main-crater-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aniakchak-1931/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aniakchak-1931-t1-pre-main-crater-fitting.csv",
+          "reported_file": "replay/aniakchak-1931-t1-pre-main-crater-reported.csv",
+          "audit": "audits/aniakchak-1931/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aniakchak-1931/archive-sites.json",
+          "presentation": {
+            "title": "Aniakchak, 1931",
+            "age": "May 1931",
+            "target": "Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima",
+            "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
+          },
+          "phases_file": "replay/aniakchak-1931-t1-pre-main-crater-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "4580f7b570d4e68fc1807b8c08ba623baba562dc5398093ca5d1960a6b5d0f67",
+          "reported_sha256": "5269c575e4f895db5c44a7ebef6a3dc5fadf6857ad1c3967e8acc3745ed28ab9"
+        },
         {
           "file": "replay/aniakchak-1931-t1-nicholson-2003-fitting.csv",
           "reported_file": "replay/aniakchak-1931-t1-nicholson-2003-reported.csv",
@@ -1791,10 +1845,27 @@
       "file": "inputs/novarupta-1912-expanded-fitting.csv",
       "reported_file": "inputs/novarupta-1912-expanded-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/phase-provenance.json",
+      "audit": "audits/novarupta-1912/isthmus-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-isthmus-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-isthmus-reported.csv",
+          "audit": "audits/novarupta-1912/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Primary airfall · Episodes I–III and undivided island ash",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-isthmus-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "675ce839ee1119492d0b94e3208dc48484944b588220f40acf46fffa28ccabb5",
+          "reported_sha256": "dfffea0959fbbd693584ea75fdfc83d10f326f4e7df01e25b7e965fb8212bdad"
+        },
         {
           "file": "replay/novarupta-1912-airfall-fitting.csv",
           "reported_file": "replay/novarupta-1912-airfall-reported.csv",
@@ -2120,10 +2191,29 @@
       "file": "inputs/reclus-r1-fitting.csv",
       "reported_file": "inputs/reclus-r1-reported.csv",
       "phases_file": "inputs/reclus-r1-phases.csv",
-      "audit": "audits/reclus-r1/provenance.json",
+      "audit": "audits/reclus-r1/skyring-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/reclus-r1/archive-sites.json",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/reclus-r1-pre-skyring-fitting.csv",
+          "reported_file": "replay/reclus-r1-pre-skyring-reported.csv",
+          "audit": "audits/reclus-r1/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/reclus-r1/archive-sites.json",
+          "presentation": {
+            "title": "Reclús R1 (southern Patagonia, Chile and Argentina)",
+            "age": "~14.9 cal ka BP",
+            "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
+            "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
+          },
+          "phases_file": "replay/reclus-r1-pre-skyring-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
+          "reported_sha256": "f53326dbee1292ba4012398906a7efb02569d01d8ea6177e59b9f58982b4bc26"
+        }
+      ]
     },
     {
       "name": "Monte Burney, MB2",
@@ -2138,10 +2228,29 @@
       "file": "inputs/monte-burney-mb2-fitting.csv",
       "reported_file": "inputs/monte-burney-mb2-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/provenance.json",
+      "audit": "audits/monte-burney-mb2/skyring-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-skyring-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-skyring-reported.csv",
+          "audit": "audits/monte-burney-mb2/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/pre-skyring-archive.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-skyring-phases.csv",
+          "revision": "a533e7cb04996fee159570cc04550278619bc0f1",
+          "sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
+          "reported_sha256": "56eab1969ce5aeba6ac18126f304a5c6f61e9856ba1e6d6ca382c26f19d4359a"
+        }
+      ]
     },
     {
       "name": "Hudson, Ho",

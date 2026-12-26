@@ -1,5 +1,7 @@
 # YTT thickness audits
 
+The [hole review](drill-holes.md) distinguishes 116 logged sections from the 109 regional estimates. Hole-specific ranges at U1480 and measurements at U1452 replace the two pooled entries in the phase register.
+
 The [second field review](second-review/README.md) registers 109 quantitative observations and accounts for 257 evidence records. The current [marine log review](marine.md) refines 15 locations, two thickness ranges and four section assessments within that set. The selection below documents the earlier 46-site model comparison. [109-site reconstruction](../../../eruptions/ytt/README.md)
 
 ## Earlier 46-measurement input

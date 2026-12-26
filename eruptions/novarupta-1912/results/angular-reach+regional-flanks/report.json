@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Novarupta (Katmai), 6\u20138 June 1912",
-    "input_sha256": "675ce839ee1119492d0b94e3208dc48484944b588220f40acf46fffa28ccabb5",
+    "input_sha256": "5db199e3a79995d7eef4635725706fc6b8adb8009993376af0701d69946c8a27",
     "inventory_sha256": "2c7c7d20e8aca4cbff703b6a64b450148909ea9c70e069aba825d9b5db45b335",
     "presentation": {
       "title": "Novarupta (Katmai)",
@@ -14,9 +14,9 @@
       "target": "Primary airfall \u00b7 Episodes I\u2013III and undivided island ash",
       "age_source": "https://doi.org/10.3133/pp1791"
     },
-    "reported_source_sha256": "dfffea0959fbbd693584ea75fdfc83d10f326f4e7df01e25b7e965fb8212bdad"
+    "reported_source_sha256": "3bd426d8bdf2f5615eebcc0bec70968b8d3d59b29130b70ff60807e3bf86f353"
   },
-  "observations": 78,
+  "observations": 79,
   "training_rows": [
     23,
     22,
@@ -90,6 +90,7 @@
     50,
     45,
     52,
+    80,
     38,
     36,
     71,
@@ -100,7 +101,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "675ce839ee1119492d0b94e3208dc48484944b588220f40acf46fffa28ccabb5",
+    "input_sha256": "5db199e3a79995d7eef4635725706fc6b8adb8009993376af0701d69946c8a27",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -128,24 +129,24 @@
       },
       {
         "start_km": 48.0,
-        "axis_deg": 94.01367387462524,
+        "axis_deg": 94.42172257866082,
         "gap_deg": 137.19610737708788,
         "centre_deg": 230.41585669620446,
-        "strength": 0.14980179847435351
+        "strength": 0.15586316457649768
       },
       {
         "start_km": 67.88225099390857,
-        "axis_deg": 96.0847452096897,
+        "axis_deg": 96.45040735355377,
         "gap_deg": 137.19610737708788,
         "centre_deg": 230.41585669620446,
-        "strength": 0.1847398986626322
+        "strength": 0.1904257350316175
       },
       {
         "start_km": 135.76450198781714,
-        "axis_deg": 98.74285220814335,
+        "axis_deg": 99.0726190339689,
         "gap_deg": 217.03916715139567,
         "centre_deg": 270.3373865833584,
-        "strength": 0.42339543974571214
+        "strength": 0.431561954385884
       },
       {
         "start_km": 192.0,
@@ -157,14 +158,14 @@
     ],
     "gap_thinning": null,
     "protected_arcs_deg": [],
-    "training_bearings": 77,
+    "training_bearings": 78,
     "rings_km": [
       321.59173601605926,
       643.1834720321185,
       1286.366944064237,
       2572.733888128474
     ],
-    "station_max_error_log10_cm": 0.00048256407820446157
+    "station_max_error_log10_cm": 0.00048289592723671504
   },
   "validation": {
     "distal": {
@@ -172,7 +173,7 @@
       "minimum": 1,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.5992744693158791,
+      "measured_nll": 1.6132326598280198,
       "minimum_nll": 1.0577279681359215,
       "upper_nll": null,
       "interval_nll": null,
@@ -181,29 +182,29 @@
       "checks": true
     },
     "geographic": {
-      "measured": 62,
+      "measured": 63,
       "minimum": 10,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 1.4624880955936423,
-      "minimum_nll": 0.676636473522306,
+      "measured_nll": 1.4622095073389083,
+      "minimum_nll": 0.6794017786212221,
       "upper_nll": null,
-      "interval_nll": 3.110451575592695,
-      "coverage50": 0.4372519841269841,
+      "interval_nll": 3.1086953930599392,
+      "coverage50": 0.43432800751879697,
       "coverage95": 1.0,
       "checks": true
     },
     "quadrants": {
-      "measured": 62,
+      "measured": 63,
       "minimum": 10,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 2.1335665993787956,
-      "minimum_nll": 0.9882534484340849,
+      "measured_nll": 2.136651155653221,
+      "minimum_nll": 0.9866647225702075,
       "upper_nll": null,
-      "interval_nll": 3.701910712274542,
-      "coverage50": 0.3346883468834689,
-      "coverage95": 0.9349593495934959,
+      "interval_nll": 3.701571136408404,
+      "coverage50": 0.3333333333333333,
+      "coverage95": 0.9365079365079364,
       "checks": true
     }
   },

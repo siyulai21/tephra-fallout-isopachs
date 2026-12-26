@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Aniakchak, 1931 T1",
-    "input_sha256": "4580f7b570d4e68fc1807b8c08ba623baba562dc5398093ca5d1960a6b5d0f67",
+    "input_sha256": "865258f3589058450c8692d4a2e0bb27287c48e82aaff4b5d0c69963292e5912",
     "inventory_sha256": "b7bee64ebde4234f0184f59c18fd13fd23bf4132c60a6cbf212f028bbb28d7be",
     "presentation": {
       "title": "Aniakchak, 1931",
@@ -14,7 +14,7 @@
       "target": "Preserved T1, T2 and T3 fallout \u00b7 56 of 58 sites give minima",
       "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
     },
-    "reported_source_sha256": "5269c575e4f895db5c44a7ebef6a3dc5fadf6857ad1c3967e8acc3745ed28ab9"
+    "reported_source_sha256": "de44bdb3f5d6bfd5559c69a59121ddaeb735f557519726e1eef70ba86e228a72"
   },
   "observations": 58,
   "training_rows": [
@@ -80,7 +80,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "4580f7b570d4e68fc1807b8c08ba623baba562dc5398093ca5d1960a6b5d0f67",
+    "input_sha256": "865258f3589058450c8692d4a2e0bb27287c48e82aaff4b5d0c69963292e5912",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -94,7 +94,7 @@
       118.32885162851558,
       236.65770325703116
     ],
-    "station_max_error_log10_cm": 0.0006999039303670074
+    "station_max_error_log10_cm": 0.0007002271885670486
   },
   "validation": {
     "distal": {
@@ -102,8 +102,8 @@
       "minimum": 14,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.811408657714114,
-      "minimum_nll": 0.69634738416991,
+      "measured_nll": 1.805817079374485,
+      "minimum_nll": 0.7002522151930427,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 1.0,
@@ -116,7 +116,7 @@
       "upper": 1,
       "interval": 0,
       "measured_nll": 1.741284185554053,
-      "minimum_nll": 1.0301555156421582,
+      "minimum_nll": 1.0278809891102658,
       "upper_nll": 0.1701604640305361,
       "interval_nll": null,
       "coverage50": 1.0,
@@ -129,8 +129,8 @@
       "upper": 1,
       "interval": 0,
       "measured_nll": 1.514145642480337,
-      "minimum_nll": 0.9320769143330024,
-      "upper_nll": 0.07413462829490847,
+      "minimum_nll": 0.9298053466474263,
+      "upper_nll": 0.07411382406342515,
       "interval_nll": null,
       "coverage50": 1.0,
       "coverage95": 1.0,

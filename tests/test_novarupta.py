@@ -39,9 +39,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 162
+    assert len(rows) == len(table) == 163
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 103 and len({(r["Lon"], r["Lat"]) for r in table}) == 102
+    assert len(sections) == 104 and len({(r["Lon"], r["Lat"]) for r in table}) == 103
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -72,7 +72,8 @@ def test_island_logs_and_lower_mageik_revision():
     assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-expanded-reported.csv"))
     rows = {r["EvidenceID"]: r for r in revised}
     assert rows.keys() - {r["EvidenceID"] for r in opening} == {
-        "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC"}
+        "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST"}
+    assert rows["FKB-IST"]["Thickness"] == "20"
     assert [r["EvidenceID"] for r in opening if r != rows[r["EvidenceID"]]] == ["S5"]
     assert (rows["S5"]["Kind"], rows["S5"]["Limit_cm"], rows["S5"]["Thickness"]) == (
         "lower_limit", "341", "")
