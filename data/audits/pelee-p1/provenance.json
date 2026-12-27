@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Montagne Pelée P1. Primary BU1 ash and P1A, P1C pumice. Exclude dome currents, P1B, P1D, 1902 and P2.",
+      "sha256": "f9b3f0d671c71b3354719a4e68ff5a1da390aaeb38f24da9a8997edf5b9ab978"
+    }
+  },
+  "fitting_sha256": "cabf66129f9e0235546d6f08fe4ae8107e881d81a9437e17a3ec05e516225298",
+  "rows_fitted": 68,
+  "distinct_fitted_coordinates": 68,
+  "reported_events": {
+    "lower_limit": 63,
+    "interval": 1,
+    "measurement": 4
+  },
+  "vent_lonlat": [
+    -61.166474,
+    14.810134
+  ],
+  "vent_basis": "Carazzo et al. (2012) Fig. 1 summit cross (635,637) on the registered station frame",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 63,
+      "complete": 5
+    },
+    "fitted": {
+      "partial": 63,
+      "complete": 5
+    },
+    "phase_rows": {
+      "partial": 72,
+      "complete": 10
+    }
+  },
+  "source_sha256": {
+    "pelee.pdf": "6154f598229741485f041616d3bb6ea347a47ba0c4561a04b19e622eb8334f5b",
+    "boud.pdf": "3d13c8dd6a131f64e8d615fa225289922dfacee23d9056305e082cf406939793",
+    "wt.pdf": "bd59412c8ddfb60628876764de7cf466ff0fbbfb58a87730be72e077fb015bcf",
+    "bard.pdf": "952ed0a710a675e12e3f121d7a6e3e0fdee89aa5ae2a4c6e3ae5132abc5fce63",
+    "marpdf.pdf": "ef544a7e821c822e4bf33f9798ee8689daa9c118fade6d7ac4133c1d19d50f0f"
+  },
+  "files": {
+    "inputs/pelee-p1-reported.csv": "f9b3f0d671c71b3354719a4e68ff5a1da390aaeb38f24da9a8997edf5b9ab978",
+    "inputs/pelee-p1-phases.csv": "3d762eb577057bb4e3e0cf9851440528a7e7e974caac5d299c866437a3054c41",
+    "audits/pelee-p1/ledger.csv": "692234b68bc4797487dead2f2e69fbe8e56dc5112e92703b1696c3a12154f98a",
+    "audits/pelee-p1/marks.csv": "08af95c11d6921c9d5722738cd35291ce26ae61998e651ffbb456732c4a60477",
+    "audits/pelee-p1/ties.csv": "56d99b20c34ef24f2eb165e65d7fc48f92210072faa729fa23ddf98c1fe262b4",
+    "audits/pelee-p1/coasts.csv": "f1d939ef5a61a267e54431e01e5482d23c3b0b3285043bcca9a5080ab88a0044",
+    "audits/pelee-p1/legacy.csv": "92fdced80125cae56a3652c44bf61e6ade2295da2f7e230d7b17d10611c024a1"
+  },
+  "principal_limits": []
+}

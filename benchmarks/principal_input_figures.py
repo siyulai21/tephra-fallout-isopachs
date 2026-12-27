@@ -759,10 +759,12 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() in {"corbetti-wkyp", "okmok-ii", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "pelee-p1", "sii-aks-1700"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
+        if ATLAS_CASE.get() == "pelee-p1":
+            attribution = "ETOPO / GLO-30 · GLO-30 coast / GSHHG locator"
         if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015", ST_VINCENT}:
             attribution = "ETOPO / Copernicus GLO-30/90 · GSHHG"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
@@ -861,7 +863,7 @@ def packet(record):
             )
         elif slug in {"corbetti-wkyp", "okmok-ii", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif slug in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "pelee-p1", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -956,6 +958,11 @@ def case_page(record, manifest, directory):
         shore = ("[Copernicus GLO-30](../../../data/audits/kelud-2014/terrain.json) supplies 1″ local relief "
                  "and 3″ or 15″ regional crops. Adjacent markers can be closer than the map registration "
                  "accuracy. [Survey reconciliation](../../../data/audits/kelud-2014/README.md#station-maps) · " + shore)
+    elif record["slug"] == "pelee-p1":
+        shore = ("[Copernicus GLO-30](../../../data/audits/pelee-p1/terrain.json) supplies modern 1″ relief and "
+                 "the local coast from the elevation grid’s sea edge. Adjacent sites can be closer than absolute "
+                 "map accuracy. [Station registration](../../../data/audits/pelee-p1/README.md#station-maps) · "
+                 f"[NOAA ETOPO]({DOI}) and [GSHHG](https://doi.org/10.5281/zenodo.7007502) on locators.")
     elif record["slug"] == "okmok-ii":
         shore = ("[Copernicus GLO-30 and GLO-90](../../../data/audits/okmok-ii/terrain.json) supply 1″ relief "
                  "on the eastern flank and 3″ across the islands. The two southeast marks are 228 m apart. "
@@ -978,7 +985,7 @@ def case_page(record, manifest, directory):
                  "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
                  "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
                  + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
-    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kilauea-1924", "oldoinyo-lengai-2007", "pelee-p1", "sii-aks-1700"}:
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "
