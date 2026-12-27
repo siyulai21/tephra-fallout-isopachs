@@ -3491,3 +3491,38 @@ def test_futatsuzuka_fall_partition_and_revised_correlations():
             assert bed["Site"].endswith(r["SourceID"])
             for field in ("Lon", "Lat"):
                 assert Decimal(bed[field]) == Decimal(r["Printed" + field])
+
+
+def test_fuji_su1_whole_fall_excludes_fissure_and_younger_scoria():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "fuji-su-1"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    survey = read(DATA / "audits" / slug / "localities.csv")
+    assert len(survey) == 233
+    readings = {int(r["Loc"]): r for r in survey if r["BM_cm"]}
+    assert len(readings) == 19
+    assert {n for n, r in readings.items() if not r["SectionID"]} == {95, 117}
+    assert {r["SectionID"] for r in readings.values() if r["SectionID"]} == set(groups)
+    assert len(groups) == 17
+    assert sum(bool(r["OFR732_log"]) for r in survey) == 13
+    for n, record in readings.items():
+        if n in (95, 117):
+            assert not record["Accepted_cm"]
+            continue
+        bed, = groups[record["SectionID"]]
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["Thickness"] == record["Accepted_cm"]
+        assert bed["Thickness"] == ("9.5" if n == 71 else record["BM_cm"])
+        if record["OFR732_log"]:
+            assert Decimal(record["Base_cm"]) - Decimal(record["Top_cm"]) == Decimal(bed["Thickness"])
+        for axis in ("Lon", "Lat"):
+            assert Decimal(bed[axis]) == Decimal(record["Printed" + axis])
+
+    for n, cm in ((125, "18"), (126, "23")):
+        assert readings[n]["CE_SU3_cm"] == "6"
+        assert groups[f"FJ702-{n}"][0]["Thickness"] == cm
+    assert groups["FJ702-136"][0]["SequenceScope"] == "undifferentiated_distal"
+    trench, = groups["FJ702-182"]
+    assert (trench["Phases"], trench["PhaseAttribution"], trench["Thickness"]) == ("O", "ambiguous", "8")

@@ -10,13 +10,11 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 27 December 2026 UTC · Discovery, Fuji
 
+[Fuji SU-1](../../data/audits/fuji-su-1/README.md) adds 17 scoria sections. Two welded cone deposits stay outside the fall estimate. Seek a field position for 051127-2 and test bed O at GS-FJ-13 with clast chemistry. The 4 cm outline extends beyond the 2 cm Gotemba bed. The segmented tail supplies 62% of bulk volume.
+
+## Handover on 27 December 2026 UTC · Discovery, Fuji
+
 [Futatsuzuka](../../data/audits/fuji-futatsuzuka/README.md) adds 12 sections. Separate S-23 and S-22 from older FTT assignments. Seek the GS-FJ-23 trench log, the open contact at 31029 and glass or clast chemistry for the Dainichidō ash. The model smooths the southern thickness contrast and extrapolates two thirds of the volume.
-
-## Handover on 27 December 2026 UTC · Kumano and field logs
-
-Thirty-seven new sections give 38 phase readings. Two existing sections changed. Omitting the 29 [Kumano stations](../../data/audits/kikai-akahoya/kumano.md) lowers Kikai's joint volume by 16.58 km³, almost all unassigned. Check the GH82-2 station 70 fix against the cruise log. [Bunmei](../../data/audits/Sakurajima-historical/bunmei/kagoshima.md) shares the Yanagisako position. Its geographic score worsened.
-
-Check the [Pollux fen](../../data/audits/hudson-ho/POLLUX.md) correlation with glass. Seek contact images at [Edita](../../data/audits/mentolat-men1/EDITA.md) and an independent review of [Aniakchak Site 38](../../data/audits/aniakchak-1931/FIELD.md). Keep [Reindeer Point](../../data/audits/okmok-ii/FIELD.md) separate from the count until located. The [1124D glass samples](../../data/audits/whakamaru-rangitawa/README.md#checking-the-1124d-sample-intervals) leave the 38 cm ceiling in place. [Aguilera](../../data/audits/aguilera-a1/README.md) still lacks a measurable Falkland bed.
 
 ## Session cadence
 
