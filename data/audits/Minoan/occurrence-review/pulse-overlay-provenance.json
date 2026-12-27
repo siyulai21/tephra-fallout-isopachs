@@ -1,0 +1,26 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "694e6813b20874cc11169abe87f7989a9ceef9ffce59b632748a06148e3f46c0",
+      "definition": "The 168 main-stage observations and one four-pulse precursor minimum. A partial section gives a lower bound on eruption fallout. Fitting uses the numeric minimum as a point."
+    }
+  },
+  "accounts": "audits/Minoan/occurrence-review/README.md",
+  "previous_audit": "audits/Minoan/occurrence-review/marine-provenance.json",
+  "phase_register": "inputs/minoan-phases.csv",
+  "phase_sha256": "5e87723083fa6cb13dfcb6282e140afad91ef30456dc16b8a4e07a39d4915aab",
+  "fitting_sha256": "60a2df5d5b7fa7eb5ac4e1c7cd8ecdf44ea464139c5eafeba3dc004db3651846",
+  "rows_fitted": 169,
+  "reported_events": {
+    "lower_limit": 64,
+    "measurement": 89,
+    "interval": 12,
+    "upper_limit": 4
+  },
+  "source_sha256": {
+    "audits/Minoan/occurrence-review/precursor/pulse-markers.csv": "c6bb7a053f90759ada03d8afeea95833546161bdf908a40e988c95f568dc471f",
+    "audits/Minoan/occurrence-review/precursor/overlay.csv": "e1787f9ad23c397c43c09b30529bb439290f3cbe093e670975692a69f3281258",
+    "audits/Minoan/occurrence-review/precursor/registration.json": "3fbcf541daacfa26c342c83317f1bc578e211e3722402223700f9dc07b00633e",
+    "audits/Minoan/occurrence-review/marine-stations.csv": "e061a5f30795e816c9dd57a8f29d2b12c919a1648f33facc9470dc56cf4f574d"
+  }
+}

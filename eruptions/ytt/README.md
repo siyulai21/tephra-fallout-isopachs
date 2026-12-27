@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/ytt-marine-reported.csv) · [Fitting CSV](../../data/inputs/ytt-marine-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/marine.md)
 
-[Phase observations](../../data/inputs/ytt-phases.csv) · [116 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 76 complete, 40 partial
+[Phase observations](../../data/inputs/ytt-phases.csv) · [116 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 74 complete, 42 partial
 
 The inner footprint elongates northwest across Sumatra. Much broader thin contours cross the Indian Ocean. Only one station lies in the proximal frame, leaving the central peak uncertain.
 

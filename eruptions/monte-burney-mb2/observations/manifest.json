@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/monte-burney-mb2-fitting.csv",
-  "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
+  "input_sha256": "39634e56af525cdbbcb71a98cf454b5dcc25afb760edfa3cd61445bad00d17b1",
   "presentation": {
     "title": "Monte Burney MB2 (southern Patagonia, Chile)",
     "age": "~4.2 cal ka BP",
-    "target": "MB2 fallout \u00b7 31 sites including two 2004 fjord cores",
+    "target": "MB2 fallout \u00b7 32 sites including Isla Escarpada and two 2004 fjord cores",
     "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
   },
   "projection": "+proj=laea +lat_0=-52.33 +lon_0=-73.4 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,10 +14,10 @@
   ],
   "reported_counts": {
     "Lower limit": 1,
-    "Measured": 27,
+    "Measured": 28,
     "Range": 3
   },
-  "n_rows": 31,
+  "n_rows": 32,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -47.64842999022155,
@@ -86,7 +86,7 @@
         -38.305485568653964,
         -74.38542901509935,
         175.9213532965805,
-        -2.0714522199444403
+        -0.8871056948761549
       ],
       "input_rows": [
         2,
@@ -101,19 +101,20 @@
         29,
         30,
         31,
-        32
+        32,
+        33
       ]
     }
   ],
   "reported_input": "data/inputs/monte-burney-mb2-reported.csv",
-  "reported_input_sha256": "81f65afe3e448afdd99665ad5c232131900e2917e95d2a05855ffcc8df8d6457",
-  "audit": "data/audits/monte-burney-mb2/steinke-provenance.json",
-  "audit_sha256": "e7f864e9a15cf0fb4c2d1f6155b78bd1da4f434588bcb8a6e642fa4e1256bc81",
+  "reported_input_sha256": "5fd78d8f2c7b7caf9cb3578d0fec4c007f8241ce1daa243b55db720b84d97de0",
+  "audit": "data/audits/monte-burney-mb2/escarpada-provenance.json",
+  "audit_sha256": "ae9959d89d0c87bc77afb1f13fe7c0c383cc4c6ff020871bcf1420fb14ac7e9f",
   "files_sha256": {
-    "overview.png": "ce0be40c5a55824fb892ab557371997ff9f9fd3ecfe64f0e665883880fae6f34",
-    "detail-01.png": "4c71e08d6d2bad8a183bd420df94d730b9c9a3d5547f4198ff7d5e38f412749a",
-    "detail-02.png": "084b6cea61b261a4ff93cc790339517adf3d87c051958486792c8c3cfc3132cd",
-    "sites.csv": "8723a2346a2cd83c8145a21f57010c4983de7da5d8e53d9c8ac395bed42914ba",
-    "README.md": "93d3b2c884975dd5c927876312d87386db036f97d52e0021bcfd4ee9260cc3fc"
+    "overview.png": "ce883eb3d8167322bfeeed14d1c78c00b1788882dc015bb9ead1c7812b25daf7",
+    "detail-01.png": "97554fe819ab425b1458d524037ae2a7b9e5d79654c90e878a878b2c8111fbd1",
+    "detail-02.png": "f5a9f6933b6e3e4fab63d6d044b42a3bcea72340948db7978c979f9e46979a27",
+    "sites.csv": "f5cb4687bde9a43613f92ad3d1084c8ea49ec0ffbc0e7587c924ece863de51e2",
+    "README.md": "ee67fe29008198aba24268307690cb78b4fb558d1ea55445a0934d4f3366ecb5"
   }
 }

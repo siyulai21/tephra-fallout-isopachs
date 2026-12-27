@@ -1,24 +1,24 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice, the Lake Biwa BT22 core and three Tokachi sections · 125 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 122 observations · **529.6 km³ of bulk fallout** includes 280.5 km³ inside the 2.38 cm isopach and 249.1 km³ (47.0%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 635.6 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 125 observations · **530.7 km³ of bulk fallout** includes 278.9 km³ inside the 2.38 cm isopach and 251.8 km³ (47.4%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 636.2 km³.
 
-[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/shibetsu-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
+[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/hiroo-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
-[Phase observations](../../data/inputs/aso-4-phases.csv) · [122 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 114 complete, 8 partial
+[Phase observations](../../data/inputs/aso-4-phases.csv) · [125 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 117 complete, 8 partial
 
-The southeastern shoulder turns northeast at lower thickness. Only two sites fall in the proximal view. The broad Pacific arc and the thinning rate through the turn both affect the volume. **Sparse training data required radial predictions in 1 held-out fold.**
+The 2 cm line encloses 122 of 125 observations. The broad northeast lobe reaches Tokachi, where the median of 3.4 cm fits the two ceilings but lies below the 7–14 cm Nozuka band. Only two proximal sites constrain the core. The offshore margins remain extrapolations. **Sparse training data required radial predictions in 1 held-out fold.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 120 of 122 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **23.1 km³ (4.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 122 of 125 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **23.2 km³ (4.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 179 cm at the vent. The nearest accepted site is 14.2 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 187 cm at the vent. The nearest accepted site is 14.2 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.611 | 91.6% | 6 | 1.481 | 1.156 |
-| Quadrants | 89 | 1.862 | 100.0% | 6 | 0.865 | 1.705 |
-| Outer distance band | 26 | 2.157 | 73.1% | 1 | 3.665 | 1.030 |
+| Geographic blocks | 89 | 1.624 | 91.5% | 6 | 1.615 | 1.126 |
+| Quadrants | 89 | 1.807 | 100.0% | 6 | 0.872 | 1.648 |
+| Outer distance band | 24 | 2.268 | 70.8% | 1 | 3.732 | 1.056 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 500.3 | 668.9 | 1605 | 1605 |
+| 494.8 | 667.5 | 1628 | 1628 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 299 and 1e+03 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 297 and 985 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
