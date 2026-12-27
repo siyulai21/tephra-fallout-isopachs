@@ -6,7 +6,7 @@ Use **Single field** for the catalogue’s main estimate of the named target. Us
 
 ## Reading the map
 
-The catalogue offers 44 joint views. One independently mappable package distinct from `cumulative_all` or undifferentiated thickness is sufficient. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage), for example, only ULST is mappable by itself. Whole sections constrain the additional ash.
+The catalogue offers 44 joint views. One independently mappable package distinct from `cumulative_all` or undifferentiated thickness is sufficient. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage), for example, only ULST is mappable by itself. Whole sections constrain the additional ash. Of the 44 eruptions, 19 have one independently mappable package; 18 of those were newly added under the one-package rule. The 22 named-sum-only eruptions described below are a separate classification, not an additional 22 one-package cases.
 
 The 8,673 readings support 132 named packages. The 222 layers include 133 named fields (two lobes for Mazama lower pumice), their pooled lower pumice map, 22 unassigned fields, 22 named subtotals and 44 joint maps. For 22 eruptions the joint map shows only the named sum. A single package and its subtotal have the same field with different evidence overlays. Count each component once and keep the single field separate.
 
