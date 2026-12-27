@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "b7c6ab81a7c058ad8fed1dfe4b1572d56cdf641c1b9471bfdba7e5a232a66e35",
+      "definition": "Preserved primary fallout including nine disjoint beds through L at Route 215, treated as an interim minimum."
+    }
+  },
+  "accounts": "audits/cordon-caulle-2011/RUTA215.md",
+  "previous_audit": "audits/cordon-caulle-2011/samore-provenance.json",
+  "phase_register": "inputs/cordon-caulle-2011-phases.csv",
+  "phase_sha256": "76f03bbeec17bf6a33ff826a77897d43875a31c617d7c156542563aba9a58aba",
+  "fitting_sha256": "b0cf261d6542f49308987356c77f5e9e0dc6c6ed536bebee1056919b84ac7a64",
+  "rows_fitted": 109,
+  "reported_events": {
+    "measurement": 12,
+    "lower_limit": 93,
+    "upper_limit": 2,
+    "interval": 2
+  },
+  "section_completeness": {
+    "sections": {
+      "complete": 47,
+      "partial": 63
+    },
+    "phase_rows": {
+      "complete": 146,
+      "partial": 233
+    }
+  },
+  "source_document_sha256": {
+    "Pistolesi et al. (2015), ESM1, doi:10.1007/s00445-014-0898-3": "2b93c35bb01bd3c6384e31cbdab69fbe5504ceea14db154684b82f3be3460943",
+    "Fig. 4, Florence manuscript, PDF object 486": "f962e87757e1387f869407fdfe98839900ba1345cc89c1f8b3e87f1e9f7292c2",
+    "Romero et al. (2024), doi:10.3989/egeol.45173.1075, CONICET 11336/295891": "fe223466043696f473da41291edbd79070d4837dfce873b501c131fb140e3cd9"
+  },
+  "source_sha256": {
+    "audits/cordon-caulle-2011/layer-table.csv": "bd80ee4f6437458d59156178ab52f27cc84f2711c61babe3af869b7eab05208b"
+  }
+}

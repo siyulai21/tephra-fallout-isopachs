@@ -401,7 +401,14 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 64
+    assert len(groups.keys() - original) == 70
+    guide = read(DATA / "audits/kikai-akahoya/outcrops.csv")
+    assert len(guide) == 6
+    for r in guide:
+        bed, = groups[r["EvidenceID"]]
+        assert bed["SequenceScope"] == "undifferentiated_distal" and bed["SectionID"] not in original
+        for field in ("Kind", "Thickness", "Lower_cm", "Upper_cm", "SectionCompleteness", "Lon", "Lat"):
+            assert bed[field] == r[field]
     hokuriku = read(DATA / "sources/kikai-akahoya/hokuriku.csv")
     assert len(hokuriku) == len({r["EvidenceID"] for r in hokuriku}) == 10
     for core in hokuriku:
@@ -924,7 +931,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
-                              "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL"} |
+                              "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
       if r["Decision"] == "add"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
@@ -932,7 +939,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
                              "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P",
-                             "M18-CS1", "M18-CS2")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
+                             "M18-CS1", "M18-CS2", "R24-215")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -961,7 +968,10 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
                 assert bed[field] == reported[key][field]
         elif slug == "cordon-caulle-2011":
             opening = [r for r in beds if r["Phases"][0] in "ABCDEF"]
-            if key in extra:
+            if key == "PC-R24-215":
+                assert [b["Phases"] for b in beds] == ["A", "B", "C", "D", "E", "F", "H", "K2+K3+K4+K5", "L"]
+                assert sum(Decimal(r["Thickness"]) for r in opening) == 41
+            elif key in extra:
                 assert not opening
             else:
                 total = reported[key]["Thickness"] or reported[key]["Limit_cm"]
@@ -999,6 +1009,10 @@ def test_caulle_station_columns_and_limits():
         bed, = groups.pop("PC-M18-" + site)
         assert (bed["Lon"], bed["Lat"], bed["Thickness"]) == (lon, lat, "50")
         assert (bed["SectionCompleteness"], bed["SequenceScope"]) == ("complete", "undifferentiated_distal")
+    ruta = groups.pop("PC-R24-215")
+    assert sum(Decimal(b["Thickness"]) for b in ruta) == 49
+    assert {b["SectionCompleteness"] for b in ruta} == {"partial"}
+    assert expanded_rows("cordon-caulle-2011")["PC-R24-215"]["Limit_cm"] == "49"
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -1009,6 +1023,13 @@ def test_caulle_station_columns_and_limits():
         src = stations[key]
         for bed in beds:
             col = bed["EvidenceID"].removeprefix(key + "-").replace("Ktot", "K tot")
+            if col == "E-F":
+                assert Decimal(bed["Thickness"]) == Decimal(src["C-F"]) - Decimal(src["C-D"])
+                continue
+            if col == "K3-K5" or (key == "PC-070" and col == "K3"):
+                first = Decimal(src["K1"]) if col == "K3-K5" else Decimal(0)
+                assert Decimal(bed["Thickness"]) == Decimal(src["K tot"]) - Decimal(src["K2"]) - first
+                continue
             value = src[col]
             if value.startswith("<"):
                 assert bed["Kind"] == "upper_limit" and bed["Limit_cm"] == value[1:]
@@ -1175,7 +1196,7 @@ def test_calbuco_romero_coincident_beds_and_transects():
     # DF08 follows the text in section 4.1 and the station label on Fig. 5B.
     stacks = {
         "DF07": ("A B C D", "3 5 8 3", "19"), "DF08": ("B C D", "1.5 4.5 0.5", "6.5"),
-        "DF05": ("A B+C D", "2 9 2", "13"), "DF09": ("B C", "2 3", "5"),
+        "DF05": ("A B C D", "2 3 6 2", "13"), "DF09": ("B C", "2 3", "5"),
         "KAL20": ("A B C D", "12.5 14.5 15.5 8", "50.5"),
     }
     for site, (units, values, total) in stacks.items():
@@ -1184,6 +1205,9 @@ def test_calbuco_romero_coincident_beds_and_transects():
         assert [r["Thickness"] for r in groups[key]] == values.split()
         assert current[key]["Thickness"] == total
         assert all(r["PhaseAttribution"] == "ambiguous" for r in groups[key] if "B" in r["Phases"])
+    diffuse, = groups["RO-DF09-1"]
+    assert (diffuse["Thickness"], diffuse["Phases"], diffuse["PhaseAttribution"]) == (
+        "0.5", "B+C|B+C+D", "ambiguous")
     for site, thickness in {"DF01": "45", "DF04": "24", "DF13": "42", "J41": "41", "G14": "14",
                             "CB47": "17.3", "CB26": "0.05", "CB15": "0.1"}.items():
         bed, = groups["RO-" + site]
@@ -1257,7 +1281,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 108, 12), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 109, 12), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1543,12 +1567,22 @@ def test_ytt_hole_register_and_contact_ranges():
         return degrees + sum(minutes, Decimal(0)) / 60
 
     groups = sections("ytt")
-    previous = TABLES["ytt"]["previous_inputs"][0]
+    marine, previous, *_ = TABLES["ytt"]["previous_inputs"]
     old = {r["EvidenceID"]: r for r in read(DATA / previous["reported_file"])}
     current = expanded_rows("ytt")
     stations = read(DATA / "audits/YTT/marine-stations.csv")
-    assert old.keys() == current.keys()
-    moved = {k for k, v in current.items() if (v["Lat"], v["Lon"]) != (old[k]["Lat"], old[k]["Lon"])}
+    baseline = {r["EvidenceID"]: r for r in read(DATA / marine["reported_file"])}
+    assert old.keys() == baseline.keys()
+    assert all(current[k] == v for k, v in baseline.items())
+    assert current.keys() - old.keys() == {"BN26-1", "BN26-2"}
+    for key in current.keys() - old.keys():
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["Phases"], bed["PhaseAttribution"]) == (
+            "single_phase", "Unit2_ash", "certain")
+        assert (bed["Kind"], bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == (
+            "measurement", "complete", "partial")
+        assert current[key]["Kind"] == "lower_limit" and current[key]["Limit_cm"] == bed["Thickness"] == "5"
+    moved = {k for k, v in baseline.items() if (v["Lat"], v["Lon"]) != (old[k]["Lat"], old[k]["Lon"])}
     assert len(moved) == 15 and moved == {v["record_id"] for v in stations}
     for position in stations:
         bed, = groups[position["record_id"]]
@@ -1610,9 +1644,9 @@ def test_ytt_companion_recoveries_are_not_extra_regional_stations():
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
     editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
-    prior = read(DATA / editions[3]["reported_file"])
+    prior = read(DATA / editions[4]["reported_file"])
     current = expanded_rows(slug)
-    for count, edition in zip((217, 216, 213), editions[:3], strict=True):
+    for count, edition in zip((269, 217, 216, 213), editions[:4], strict=True):
         assert list(current.values())[:count] == read(DATA / edition["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
@@ -1651,7 +1685,14 @@ def test_helens_preserved_beds():
     assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
     assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
         "lower_limit", "undifferentiated_distal", "partial")
-    assert len(current) == 269
+    assert len(current) == 271
+    for suffix, kind, field, cm in (("S", "measurement", "Thickness", "1"),
+                                    ("NE", "upper_limit", "Limit_cm", "0.01")):
+        key = "MSH-BC87-" + suffix
+        bed, = groups[key]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+        assert bed["Kind"] == current[key]["Kind"] == kind
+        assert bed[field] == current[key][field] == cm
 
 
 def test_cutler_resurvey_keeps_positive_preserved_sites_once():
@@ -1664,7 +1705,7 @@ def test_cutler_resurvey_keeps_positive_preserved_sites_once():
     ledger = read(DATA / "audits" / slug / "cutler-sites.csv")
     assert [int(r["Row"]) for r in ledger] == list(range(2, 88))
     selected = {r["SectionID"] for r in ledger if r["Decision"] == "add"}
-    assert len(selected) == 52 and set(list(current)[217:]) == selected
+    assert len(selected) == 52 and set(list(current)[217:269]) == selected
     for r in ledger:
         src = book[int(r["Row"])]
         assert (src["A"], src["B"], src["C"]) == (r["Site"], r["Team"], r["Year"])

@@ -38,3 +38,39 @@ Rechecked the original station tables and logs for the [common A–D register](T
 * [Gadea and Caballero (2024)](https://doi.org/10.30550/j.agl/1906), pp. 138–140, Figs. 3–4, distinguish the plume over Encarnación and visible particles at Posadas from a measured deposit. No Paraguayan fallout thickness was reported. The mapped Ash3d cloud is atmospheric. [Vergara-Jara et al. (2021)](https://doi.org/10.5194/os-17-561-2021) remains an offshore lead for the southeast Pacific and southwest Atlantic. The article endpoint refused access. No thickness follows from a phytoplankton response.
 * [Vander Auwera et al. (2021)](https://doi.org/10.1007/s00410-021-01803-7) include KAL20A among petrological samples. No KAL-18 or KAL-21 field thickness and position pair was established. Rechecked the Namur article route without retrieving the station supplement. No separate 30 April bed was recovered.
 * The [Nahuel Huapi coastal thesis](https://doi.org/10.35537/10915/75828), pp. 149–152 and 159–160, identifies the 2015 fall in the top 2 cm of TOT90217 in Brazo Rincón. The separate annex concerns Laguna El Trébol among other locations. It supplies no second T5 thickness at this core. OpenAlex searches for `"TOT90217"`, `"Pireco" "2011" "Brazo Rincón" geología Calbuco 2015` and `Brazo Rincón testigo sedimentario Totoral Calbuco erupción Delménico` found no later independent measurement of the bed. The paper by [Losano et al. (2024)](https://doi.org/10.1002/dep2.274) also discusses Totoral but its measured 2022 core is in the Las Piedritas prodelta.
+
+## Crosswind and offshore checks
+
+On 27 December 2026 UTC we rechecked the [two transects](ROMERO.md#crosswind-profiles)
+and the 47 distal labels against earlier exclusions. Keep the two revised
+sections at their original positions and depths. No extra station emerged
+from the following checks.
+
+* CONICET Digital queries included `Calbuco tephra`, `Calbuco erupción ceniza`,
+  `Calbuco 2015 San Martín de los Andes`, `Calbuco ash samples 30 April`,
+  `Calbuco erupción Puelo` and `Calbuco estratigrafía depósitos`. DataCite
+  returned 12 records for `Calbuco tephra`, including repeated versions,
+  the earlier housing and clean-up studies and [Watt's 2010 thesis](https://doi.org/10.5287/ora-qzmygz1yg).
+  The [Lago Frías data description](https://doi.org/10.1594/PANGAEA.992634)
+  attributes the 1 cm volcanic bed to 1893. Its 53 cm bed is a 1960 mass
+  movement. Neither records a thickness for 2015 or Cordón Caulle 2011.
+  OpenAlex and Crossref rate-limited broader text searches.
+* The previously unavailable [Vergara-Jara et al. (2021)](https://doi.org/10.5194/os-17-561-2021),
+  pp. 562–563 and 571, describe the southern 30 April fall, measurements at
+  stations A–C in Reloncaví Fjord and mixed delivery by rainfall and runoff.
+  They explicitly lack direct ash deposition per unit area there. The
+  Petrohué basin maximum of 50 cm has no station tie. None of the three
+  stations yields a bed or a threshold for either the main falls or 30 April.
+* The [Bristol copy of McNamara et al.](https://research-information.bris.ac.uk/ws/files/183272212/McNamara_2019_Calbuco.pdf),
+  Table 1 and pp. 6–8, reaffirms the four units in LQ02 and LQ03. The
+  prose and table disagree about which core has four versus five subsamples.
+  The shared 13 cm table totals stand. The two thick inlet cores LPT07
+  and LPT08 contain organics and lake sediment. The grain-size profiles in
+  LPT01, LPT05, LPT06 and TLS03 cannot establish individual layer depths.
+  No separate new KAL-06, KAL-12 or KAL-26 measurement was identified.
+* [Romero et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2021.107281)
+  include 2015 in a historical survey within 16 km. [CONICET](https://hdl.handle.net/11336/208330)
+  restricted the files, [Auckland](https://hdl.handle.net/2292/57402)
+  supplied metadata and the library search yielded no full copy. Seek
+  original section coordinates and compare against CALRO and the KAL
+  records before using a 2015 thickness from that survey.

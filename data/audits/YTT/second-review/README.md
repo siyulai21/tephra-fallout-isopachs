@@ -1,6 +1,6 @@
 # Youngest Toba Tuff fallout field audit
 
-See the [marine register update](../marine.md) for the current edition and four revisions to local coverage.
+See the [marine register update](../marine.md) for four revisions to local coverage and the [Unit 2 audit](../unit2.md) for the current survey.
 
 ## Local section coverage
 

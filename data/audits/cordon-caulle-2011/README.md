@@ -1,6 +1,15 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [108 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [109 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+
+[Route 215](RUTA215.md) adds one section with an approximate 49 cm
+minimum through the late L layer. The [section review](#same-section-subtotals-and-the-late-cap) now
+resolves additional Unit I and III measurements at ten stations. Three
+near-vent sections lack evidence of a final surface above Unit III.
+The [379 phase records](../../inputs/cordon-caulle-2011-phases.csv)
+represent 110 physical sections, 47 complete and 63 partial. The
+[Meliquina plantation](FOREST.md) remains a companion to the woodland
+at the same reported position. The preceding 108 survey constraints stand.
 
 [Cardenal Samoré forest sites](SAMORE.md) add two separate approximate 50 cm beds. The Cerro Otto control has conflicting accounts.
 
@@ -14,12 +23,112 @@ The [Bahía Craft core](BAHIA_CRAFT.md) adds 3.5 cm of primary T6 ash at PIE1-10
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
+## Same-section subtotals and the late cap
+
+On 27 December 2026 UTC we checked the [publisher's ESM1](https://doi.org/10.1007/s00445-014-0898-3)
+against the [transcription](layer-table.csv). All 96 rows and 21 fields
+match after stripping outer whitespace. See the [receipt](ruta215-provenance.json)
+for the source hashes. Row numbers include the two header rows in the
+Word table. [Pistolesi et al., manuscript](https://flore.unifi.it/bitstream/2158/975999/2/Rosi_800962.pdf)
+lines 217–218 and 993–996 identify these as layer measurements at each
+location. The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/cordon-caulle-2011-phases.csv)
+kept 11 of the packages below undivided. Its survey citations still
+identify the full columns used for the sums. Each new partition replaces
+one of those packages at the same coordinates. No new exposure or
+independent repeat is implied.
+
+### Unit I
+
+Six rows give separate positive A–B, C–D and C–F readings where
+A–B + C–F equals A–F and the E and F cells are dashes. Retain C–D
+directly. Subtract it from the encompassing C–F to obtain the combined
+E–F package. All depths are cm. The last column is the published
+minimum across all retained units at that station.
+
+| ESM1 row and site | A–B | C–D | C–F | Derived E–F | A–F check | Survey minimum |
+|---|---:|---:|---:|---:|---:|---:|
+| 50 CC5 MV | 7.0 | 7.3 | 12.8 | 5.5 | 19.8 | 27.8 |
+| 51 CC7 MV | 11.5 | 8.2 | 16.8 | 8.6 | 28.3 | 29.3 |
+| 63 GPS12 | 13.0 | 11.0 | 18.5 | 7.5 | 31.5 | 37.0 |
+| 64 GPS13 | 13.0 | 9.5 | 18.0 | 8.5 | 31.0 | 35.6 |
+| 65 GPS18 | 9.5 | 8.0 | 15.0 | 7.0 | 24.5 | 28.0 |
+| 67 GPS 73 | 1.2 | 1.2 | 2.8 | 1.6 | 4.0 | 8.7 |
+
+Rows 4, 5, 9, 13, 14 and 85–87 independently give E and F. In all
+eight, E + F equals C–F less C–D. This checks how the columns nest.
+At the six revised sites the package names follow ESM1. The authors
+warn that individual contacts become hard to identify beyond 20–25 km
+(lines 223–235). The six sites are 25.48–50.36 km from the catalogue
+vent by WGS84 geodesics. Neither the numerical identities nor the
+printed tenths establish exact individual bed thicknesses. Retain the
+pairs intact. Do not split GPS158 (row 72, 10.5 + 11.0 differs from
+24.6) or GPS159 (row 73, negative C–F). GPS 53 also has a negative
+C–F and no C–D measurement.
+
+### Unit III
+
+Four rows, including CC5 MV, give K1, K2 and a larger
+K total. The K3, K4 and K5 cells are dashes. The [manuscript](https://flore.unifi.it/bitstream/2158/975999/2/Rosi_800962.pdf),
+lines 261–273 and 357–365, identifies five ordered beds with a
+distinctive coarse K2. The overlying K5 could be eroded or reworked.
+Use the retained K total less K1 and K2 once as the undivided
+remainder. Keep all seven nonempty combinations of K3–K5 open.
+The evidence establishes neither which survived nor how they split
+the residual. The reported total remains a check, with no additional
+likelihood. All depths are cm.
+
+| ESM1 row and site | K1 | K2 | K total | Derived remainder | Survey minimum |
+|---|---:|---:|---:|---:|---:|
+| 50 CC5 MV | 0.8 | 1.2 | 3.8 | 1.8 | 27.8 |
+| 59 CC15 MV | 0.3 | 1.2 | 4.2 | 2.7 | 12.5 |
+| 66 GPS 53 | 0.1 | 3.6 | 7.0 | 3.3 | 11.9 |
+| 70 GPS156 | 0.9 | 1.4 | 3.3 | 1.0 | 9.2 |
+
+At **070** (row 98), Fig. 4B log 10 explicitly shows K2 and K3
+above G. Use the positive K2 reading of 2.0 cm and a K3 remainder
+of 4.0 − 2.0 = 2.0 cm. This is a subtraction within K. The 1.5 cm
+G makes 5.5 cm against 5 cm illustrated. Retain partial coverage and
+the earlier minimum. For visual inspection use `pdfimages -j -f 48 -l 48`
+on the Florence copy and rotate the first JPEG clockwise through 90°.
+Do not infer any numbers from the drawn heights.
+
+In 052r, 080r, 063–066 and 069 the only quantified component of a
+larger K package is K2. No comparable log identifies the remainder
+above or below K2. Leave these packages intact. For GPS184 the two
+components exceed K total. No subtraction is supported. The earlier
+[illustrated column checks](#checking-the-illustrated-columns) stand
+except for the finer partition within K at 070.
+
+### Coverage near the vent
+
+The ESM1 thickness columns end at K. Lines 275–282 and 363–365 explicitly
+describe the younger white L ash capping very proximal upwind deposits,
+with discontinuous and partly reworked preservation. ESM1 has no L
+column. Withdraw the inference of complete coverage at **051, 052 and
+054**, the three previously complete sections west of the registered
+vent in the near-vent group. Their WGS84 distances and bearings from
+the catalogue origin are 5.29 km at 350°, 5.01 km at 333° and 3.57 km
+at 326°. The remaining quantified sections in that cluster (053, 055,
+056) were already partial. The registered vent is rounded. These
+positions establish the general sector. The decision reflects a
+likely missing cap. It cannot assign
+L to any specific section. No amount follows from the regional
+description. Farther east, L occurs at only some exposures. Proximity
+within 20 km alone cannot decide a particular sequence.
+
+The new partitions add six opening and nine later rows to the
+original Pistolesi register, giving 139 and 208 respectively across
+the same 86 sections. Of these, 35 are now complete and 51 partial.
+All three revised sections were already published as 4 cm minima.
+The [additional search](RUTA215.md#field-registers-and-distal-checks)
+also identifies a separate section describing L on Route 215.
+
 ## Six additional sections beyond the Pistolesi survey
 
-Including T6, the phase table records 93 sections, 39 complete and 54 partial. The
-published survey retains five directly corroborated totals and 88 minima.
-Of those minima, 34 have inferred local coverage in the phase table. That
-inference leaves their original measurement bounds intact.
+The survey with T6 recorded 93 sections, 39 complete and 54 partial.
+It retained five directly corroborated totals and 88 minima. At that
+stage, 34 of the minima had inferred local coverage in the phase table.
+The inference left the original measurement bounds intact.
 
 The six earlier rows each represent a single undivided local deposit. No field log
 identifies individual A–F, G, H, K or later beds at these stations. Each
@@ -89,9 +198,9 @@ Two exploratory refits use the primary settings, dropping all three PC-WM sites 
 
 ## Local section coverage
 
-**cordon-caulle-2011** · Of the original 86 Pistolesi sections, 38 are complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others infer coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
+**Earlier assessment** · Of the original 86 Pistolesi sections, 38 were complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others the first assessment inferred coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. The [near-vent review](#coverage-near-the-vent) supersedes three of these. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+The earlier coverage judgments included inferences from survey context. They left the original attributions and bounds intact. The current register incorporates the [later review of Unit I and III](#same-section-subtotals-and-the-late-cap).
 
 The original Unit I survey targets the primary A–F airfall erupted on 4–5 June 2011, the first 24–30 hours of the Puyehue–Cordón Caulle episode. The 96 surveyed sections form one opening-phase dataset. Deposits G, H and K were produced by later activity. Ballistic blocks, pyroclastic density currents, resuspended ash and the rhyolite lava flow have separate emplacement histories. The vent study reports 40°32′ S, 72°08′ W to minute precision. This origin represents the vent area throughout Unit I. [Source register](../../sources/cordon-caulle-2011/README.md)
 
@@ -118,7 +227,8 @@ Seventy of 76 fitted sections lie east or southeast of the registered source. Th
 ## Airfall after the opening phase
 
 The original Pistolesi subset of the [phase table](../../inputs/cordon-caulle-2011-phases.csv) covers 86 sections.
-It keeps 133 opening readings at the 76 survey stations and 199 later readings
+The [revised partition](#same-section-subtotals-and-the-late-cap) gives
+139 opening readings at the 76 survey stations and 208 later readings
 at 81 stations. Ten sites have quantitative later fall only (005, 053, 063,
 064, 068–070, CC12 MV, CC13 MV and GPS4). They have no measured positive
 opening thickness to add to the Unit I fit.
@@ -140,7 +250,8 @@ lines 207–280 and Fig. 4. Use each centimetre column once.
   Use the station values for G at 055 and H at 013 and 055r where the text
   gives different precision or thickness. Keep the reported station suffixes.
 - **III, from 7 June.** Use positive K subbeds when they account for the
-  reported package. Otherwise use K tot once. K1 through K5 names the
+  reported package. Allow a residual only in the [five audited rows](#unit-iii).
+  Otherwise use K tot once. K1 through K5 names the
   inclusive interval, without asserting deposition of each bed. Fig. 4
   narrows the package to K1–K2 at 001 and K2–K3 at 070. A blank or zero
   subtotal cannot cancel positive components at 056, GPS 73, GPS160 or GPS161.
@@ -174,7 +285,7 @@ do not give a thickness scale for individual layers.
 | 7 | 055r, Ingeniero Jacobacci | 6.5 | 0.6 + 0.2 and four K beds each <0.7 | Partial. Even the sum of the upper endpoints gives only 3.6. Preserve the four limits. |
 | 8 | 067 | 32 | 5 + 17 + 8 + 1.5 = 31.5 | Partial. The log includes K1, K3 and K4 in addition to the quantified K2. |
 | 9 | 005 | 8 | 3 + 5 = 8 | Complete. The G or H conflict affects attribution alone. |
-| 10 | 070 | 5 | 1.5 + 4 = 5.5 | Partial. The log supports G plus K2–K3. Keep the K subtotal once despite the difference. |
+| 10 | 070 | 5 | 1.5 + 4 = 5.5 | Partial. The log supports G plus K2–K3. Retain K2 and the derived K3 once despite the difference. |
 | 11 | 038 | 5 | 3 + 0.2 + 1.7 = 4.9 | Partial. The log shows basal A–B below the measured C–F. |
 | 12 | 035 | 4 | 1.5 + 0.4 + 1.1 = 3 | Partial. The upper K interval is unresolved. |
 | 13 | CC13 MV | 2 | K alone = 2 | Complete. K accounts for the illustrated local deposit. |

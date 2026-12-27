@@ -1,8 +1,117 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+## Japanese field inventory
+
+On 27 December 2026 [twelve additional sections](outcrops.csv) brought the [phase register](../../inputs/aira-osumi-phases.csv) to **280 readings in 248 sections**, 63 complete and 185 partial. The [reported survey](../../inputs/aira-osumi-outcrops-reported.csv) now has **230 stations** with 51 measurements, 160 minima, 14 intervals and five ceilings. [Fitting input](../../inputs/aira-osumi-outcrops-fitting.csv) · [Checksums](outcrops-provenance.json) · [Earlier audit](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
+
+**Influence of the new sections.** The published SPS estimate falls from 322.38 to 284.81 km³. Geographic measured log loss falls from 1.874 to 1.805 and distal loss from 1.390 to 1.347. The field gives 6.64 cm at Itō against 1 cm, and 2.82 cm at Dekijima against 2 cm. About half of the total lies in the extrapolated tail.
+
+Refit the SPS median after dropping the indicated JAQUA rows from the fitting survey. Compute segmented volume at 1,440 azimuths by 385 radii for each diagnostic. All rows give 284.78 km³. Omitting CB-20 (Itō) gives 309.56, TH-2 (Dekijima) 295.98, KT-50 (Hachijō) 288.20 and KK-5 with its corrected latitude 284.71. Omitting both new ceilings gives 284.90, both new minima 280.09 and all twelve 322.36. The terminal contour moves from 4 cm before the additions to 3.36 cm with them. Check thin northeastern beds and their preservation before interpreting the change as a well-constrained distal limit.
+
+**Source.** Japan Association for Quaternary Research, *第四紀露頭集―日本のテフラ* (1996). The readings, authors and coordinate panels were checked against the [publisher's scan](https://quaternary.jp/links/books/inventory_of_quaternary_outcrops/) following a search of the [corrected Japanese transcription](https://docs.ikgm.net/Tephras_in_Japan_1996_corrected/tephras_1996_ja.html). Page links below open the corresponding PDF leaf. The ledger retains each guide ID, description date, original coordinates, interpreted position, nearest earlier section and decision. Historical marker ages in the guide belong to its original chronology. Use the eruption assignment and stratigraphy, without recalibrating or redating the event from these ages.
+
+| Source | SHA-256 |
+|---|---|
+| [JAQUA scan](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf) | `aad9add225d4d81ed6e29f0067030e3d4050849e45600714bfd6a2c20cac7440` |
+| Japanese HTML | `92d028e5457fe82ac67812a729a66084d4674e41de0dfaec36fd1413b3deb083` |
+
+**Two selected beds.** The measurements are complete for the named bed and partial for the eruption. Enter the reported value as a minimum for the retained sequence and fit it at that minimum. Neither site has a second independent thickness to add.
+
+| Guide, printed page | Local observation and scope |
+|---|---|
+| [WS-5-2, p. 20](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=41) | At Ogawa on the Kōchi–Ehime border, Machida reports **11 cm** of extremely fine basal AT. He describes differing interpretations and cites Machida and Arai (1992) for fall contemporaneous with Tsumaya. Use `A-Tm_fall` provisionally, with ambiguous attribution. The overlying graded Ito co-ignimbrite ash tapers in the sketch. Neither its thickness nor the point where the 11 cm was measured is specified there. Exclude the talus and higher K-Ah. Preserve the separate 2, 10 and 7–10 cm at Noji (KM99-11), 1.60 km north. |
+| [KS-13, p. 307](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=324) | At Aya, Imura describes **about 10 cm** of coarse sand-sized A-Os pumice below the A-Ito current and upper AT. Use opening AT1. The flow supplies no airborne thickness. The text gives no thickness for the upper ash. R017 lies 5.07 km away. |
+
+**Ten undivided AT markers.** Each supplies one preserved bed. Keep the seven enclosed beds as inferred complete local records. No section here resolves the individual phase contributions. For the three partial records at the end of the table, retain only the local lens or maximum with its original scope. These constraints concern the ash remaining at the exposure. Loss or tectonic redistribution could invalidate them as estimates of original deposition. A line marking a horizon on a column supplies no additional thickness.
+
+| Guide, printed page | Observation and contacts |
+|---|---|
+| [WS-5-3, p. 21](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=42) | Ōguchi Bridge on the Sakawa River. **5–10 cm** of yellow-white glassy ash in about 10 m of Fuji scoria. The author's wider comment about ≥5 cm in waterlain deposits refers to other sites. |
+| [WS-8-1, p. 30](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=51) | Daisen Pond, **20 cm** of glassy AT above three pumices including DKP. DSs and DHg overlie AT despite poor preservation in the higher sequence. The nearest previous station KM99-16 is 6.29 km away. |
+| [TH-2, p. 139](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=160) | Dekijima, Aomori. **About 2 cm** of white volcanic glass in Tateoka peat. The text and photograph caption disagree on height above the buried forest (10–15 m versus about 10 cm). Both distinguish the forest from the ash. The approximately 25 ka radiocarbon estimate concerns the forest. Tsuji describes coastal retreat and observes the seam within peat. The fix lies near the cliff west of Ōtakinuma. This far northern constraint is 275 km from the nearest earlier section. Check its influence separately. |
+| [KT-50, p. 222](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=239) | Sueyoshi, Hachijō. **6 cm** during a pause in local pumice falls, capped promptly by coarse ash. The surge lies 30–50 cm higher. Use the roadcut 50 m NE of 供養橋 (菅 1994, Fig. 5, loc. 5 as cited), distinct from the farm 300 m north and the square on the inset. KM99-24 shares the place name but lies 1.30 km SSE. Keep its 2 and 5 cm beds separate. |
+| [KK-3, p. 267](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=284) | Kuwahata. **20 cm** at the top of about 5 m of gravelly slope sediment, overlain by about 2 m of ash-rich soil and then humus. The K-Ah horizon at the base of the humus lacks a separate width. |
+| [KK-5, p. 269](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=286) | 五坊谷, Hyōgo. **20 cm** at 2–2.5 m depth, nearly continuous for 30 m parallel to the land surface with similar angular gravel above and below. Use the corrected latitude below. |
+| [KK-8, p. 272](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=289) | Sakai, Yamato River south bank. **5–10 cm** of AT (Heian Jingū ash) in 50 cm of organic silt of the uppermost Tokiwa Formation. The K-Tz and Aso-4 beds are in older deposits. |
+| [CB-20, p. 244](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=261) | Akazawa cemetery, Itō. A **1 cm** white lens 25 cm below Jizōdō scoria. A composite of nearby cuts (including Koyama et al. 1995, 381–382) gives one position proxy. Treat the isolated lens as partial despite a long surrounding loess record. |
+| [CB-36, p. 261](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=278) | Takada trench. Wavy AT with a local maximum of **about 20 cm** at roughly 1 m depth. Keep a conditional upper limit on retained AT and partial coverage. A separate 2–3 cm [K-Ah bed](../kikai-akahoya/README.md#six-further-japanese-field-sections) lies above. |
+| [CG-3, p. 278](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=295) | Fukumoto near the Oda fault. Disturbed AT **≤20 cm**, cut by faults. Exclude the liquefaction veins up to 10 cm wide. Use a second conditional upper limit with partial coverage. The two sides of the exposure share one description. KM99-16 lies 3.58 km away. |
+
+### Position and transfer checks for the 1996 inventory
+
+The source gives whole seconds and no explicit datum on these panels. Infer Tokyo datum from the period and Japanese topographic sheets as in the [Kawai and Miyake survey](../../sources/aira-osumi/README.md). Retain the original DMS separately. Seven decimal places in WGS84 reproduce the transform. PROJ 9.8.1 selected Tokyo to WGS 84 (108). The replay fixes its three translation parameters to avoid selecting another operation where grid files differ. Field arrows, roadcuts, retreating cliffs and composite sites can introduce hundreds of metres of uncertainty.
+
+**KK-5.** The original scan prints N34°7′19″ E135°12′50″. The [Miyata inset](https://quaternary.jp/books/Inventory_of_Quaternary_Outcrops_-Tephras_in_Japan-_JAQUA.pdf#page=286) places the arrow on the road immediately northwest of 五坊谷池 and northeast of 坂本 in the northern Sasayama Basin. At [GSI zoom 14](https://maps.gsi.go.jp/#14/35.1251326/135.2110701/) the location using N35°7′19″ lies beside the same pond and road. The printed location lies about 111 km south. Correct only the latitude degree. At zoom 14, in 256-pixel [GSI standard tiles](https://maps.gsi.go.jp/development/ichiran.html), the corrected point is (411,438) pixels right and down from the upper left of tile (14344,6481). Allow roughly 300 m for this inferred roadcut. No measurements come from the base map.
+
+Run from the repository root for both the Aira and [Kikai](../kikai-akahoya/outcrops.csv) entries. This checks the WGS84 transforms, closest earlier sections in metres and one-to-one transfers. Both registers retain their earlier rows byte for byte, as in revision [21b711e5](https://github.com/siyulai21/tephra-fallout-isopachs/tree/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs). The [survey replay](../../../benchmarks/phase_sources.py) also derives the Aira minima and fitting input.
+
+```python
+import csv, re
+from hashlib import sha256
+from pathlib import Path
+from pyproj import Geod, Transformer
+
+def read(path):
+    with Path(path).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+def dms(d, m, s):
+    return d + m/60 + s/3600
+
+project = Transformer.from_pipeline(
+    "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad "
+    "step proj=push v_3 step proj=cart ellps=bessel "
+    "step proj=helmert x=-146.414 y=507.337 z=680.507 "
+    "step inv proj=cart ellps=WGS84 step proj=pop v_3 "
+    "step proj=unitconvert xy_in=rad xy_out=deg"
+)
+earth = Geod(ellps="WGS84")
+previous = [
+    ("aira-osumi", 268, 12, "1c698229887c76b62e3e9d849bf2cccc2e3456e1e9e5699727bd05e53f15b8e7"),
+    ("kikai-akahoya", 381, 6, "c2ae36ce039279f2006187e0f1539c5aef324e87e4a94fccc65edc22ebd59111"),
+]
+for slug, prior, count, digest in previous:
+    table = read(f"data/audits/{slug}/outcrops.csv")
+    source = Path(f"data/inputs/{slug}-phases.csv")
+    current = read(source)
+    prefix = source.read_bytes().splitlines(keepends=True)[:prior + 1]
+    assert sha256(b"".join(prefix)).hexdigest() == digest
+    new = {r["EvidenceID"] for r in table}
+    old = current[:prior]
+    assert len(new) == len(table) == count
+    for r in table:
+        parts = list(map(int, re.findall(r"\d+", r["PublishedDMS"])))
+        parts[0] += int(r["NorthDegreeCorrection"] or 0)
+        x, y = project.transform(dms(*parts[3:]), dms(*parts[:3]))
+        assert (f"{x:.7f}", f"{y:.7f}") == (r["Lon"], r["Lat"])
+        x, y = map(float, [r["Lon"], r["Lat"]])
+        assert (int(r["Distance_m"]), r["NearestPriorSection"]) == min(
+            (round(earth.inv(x, y, float(p["Lon"]), float(p["Lat"]))[2]),
+             p["SectionID"]) for p in old)
+        p, = [p for p in current if p["SectionID"] == r["EvidenceID"]]
+        assert all(p[k] == r[k] for k in p.keys() & r.keys())
+```
+
+### Remaining AT leads
+
+In 300 guide entries, a case-sensitive search of the Japanese text preceding the first figure credits for `AT|姶良|A-Os|大隅降下|ＡＴ|大隅軽石` returned 72 entries. Twelve yield the readings above. The other 60 are grouped by entry ID below. These include geographic comparisons and older or non-fall units. A guide entry can describe several cuts.
+
+| Entries | Reason for withholding another thickness |
+|---|---|
+| WS-2-2, WS-5-1, KS-12, KS-14, KS-17, KS-19 | Ōsumi and adjoining deposits. At Shibushi, WS-5-1 is about 85 m from G032. No separate thickness for possible airfall at the top of Ito. At KS-17 the sand injection and photograph scales do not measure the bed. At KS-19 the 50 cm separates Yd and A-Os. |
+| WS-2-5, WS-3-1, WS-4-1, TH-10, KT-2, KT-42, KS-6 | Dispersed glass, mixtures or soil concentrations. No original contact pair. |
+| WS-5-4, KT-7, KK-1 | At Chōfu, about 3 cm applies to most of 36 beds, without an AT-specific reading. Site B in WS-5-4 refers back to KT-7 at Shimoōshima. At Biwa BT10 the hole is already represented. |
+| WS-14-2, WS-17-2, WS-20-1, KT-1, KT-39, CB-15, KS-4, KS-5, KS-9, KS-10, KS-15 | Other eruptions, currents, breccia or age and regional comparisons. |
+| WS-8-2, WS-9-2, WS-10-1, TH-1, TH-4, TH-9, TH-21, TH-23, KT-14, KT-21, KT-22, KT-24–29, KT-41, KT-48 | Marker horizons or brackets without a secure local thickness in the text. The 170 cm at KT-21 is the Tachikawa loam. At KT-41 the 1.4 m is depth. |
+| CB-3–5, CB-8, CB-16, CB-21, KK-6, CG-1, CG-7, KS-2, KS-3, KS-16, KS-21, KS-23 | Correlations or enclosing units. At CB-21 the 1–1.5 m and 3.5 m are stratigraphic spans. Neither isolates AT. |
+
+**Continuation pages and figure labels.** A second scan including captions found DKP and AT in a soil at WS-12-2, an age chart at WS-15-2, a regional column at TH-26, a cultural sequence at KT-12 and AT in a schematic profile at KT-15. KT-23 shows AT by an arrow between Y-119–121 and Y-115. The adjacent 15 and 13 cm figures refer to the enclosing units. At KT-28, unit 42 contains AT glass alongside lithic debris. Its 20 cm is a mixed host width. No isolated ash reading follows.
+
+**Independent searches.** CiNii queries included `大隅降下軽石`, `志布志 大隅降下軽石`, `出来島 火山灰`, `Aira ash Dekizima`, `Oga ash Aira Tn`, `Sukumo Aira Tn tephra`, `末吉I 八丈島 菅`, `梅原断層 高田 トレンチ`, `琵琶湖 1400m テフラ` and `Aira Tn ash thickness`. The opening fall search led back to the [GSJ and historical field surveys](README.md). The [Hachijō record](https://cir.nii.ac.jp/crid/1573105974090085760) references the same exposure. Four trench catalogue hits describe the 1981 work. [Shiraishi et al. (1988)](https://cir.nii.ac.jp/crid/1390282681473600128) compare the Oga ash chemically with Dekijima. At Oga, 0.2–1.4 m describes the peat. Seek the ash contacts and precise outcrop there. J-STAGE returned HTTP 503 for the paper and [Biwa 1400 m core](https://doi.org/10.4116/jaqua.49.101). [KH-18-3 PC03 and PC09](https://doi.org/10.14863/geosocabst.2021.0_185) contain transported glass in younger sediment. The [Korean soil survey](https://doi.org/10.5026/jgeography.92.6_409) identifies four localities by glass, without a thickness in the abstract. The PDF also returned HTTP 503. Reopen these leads for original station logs or a calibrated thickness tied to the named horizon.
+
 ## Yamato Bank, Oki Trough and two land sections
 
-On 27 December 2026, [four more AT records](yamato-at.csv) brought the [phase register](../../inputs/aira-osumi-phases.csv) to **268 readings in 236 sections**. The [reported survey](../../inputs/aira-osumi-yamato-reported.csv) and [fitting input](../../inputs/aira-osumi-yamato-fitting.csv) represent 218 stations, with 45 measurements, 158 minima, 12 intervals and three ceilings. [Input checksums](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
+On 27 December 2026, [four more AT records](yamato-at.csv) brought the [phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/aira-osumi-phases.csv) to **268 readings in 236 sections**. The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/aira-osumi-yamato-reported.csv) and [fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/aira-osumi-yamato-fitting.csv) represented 218 stations, with 45 measurements, 158 minima, 12 intervals and three ceilings. [Input checksums](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
 
 In all four sections the identifiable AT bed has sediment above and below. Infer complete local preservation at the scale of the logged bed. None of the logs resolves the proportions of AT1, AT3 or AT4. Use one undifferentiated reading per section. The local sedimentary record can differ from original deposition through compaction, mixing or loss, especially offshore.
 
@@ -246,7 +355,7 @@ The [core register](ulleung-at.csv) records nine AT beds, each once. The top and
 
 ## How much of the airborne deposit does one field recover?
 
-The [reported survey](../../inputs/aira-osumi-yamato-reported.csv) uses one location per station. Omit U1426D, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-yamato-fitting.csv) uses 158 minima at their thresholds, 45 measurements, 12 ranges and three ceilings. These are different constraints from the original Ōsumi edition.
+The [reported survey](../../inputs/aira-osumi-outcrops-reported.csv) uses one location per station. Omit U1426D, AT-ODP798C, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-outcrops-fitting.csv) uses 160 minima at their thresholds, 51 measurements, 14 ranges and five ceilings. These are different constraints from the original Ōsumi edition.
 
 ### Effect of the Ulleung cores
 

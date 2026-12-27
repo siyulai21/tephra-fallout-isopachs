@@ -41,21 +41,21 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3995 | 36.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.06857 | 40.9% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01702 | 31.6% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02673 | 48.0% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02483 | 39.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.3309 | 34.9% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.4036 | 36.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.06951 | 41.1% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01701 | 31.6% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02752 | 48.3% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02498 | 39.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.3341 | 35.3% |
 
-All 260 complete sections constrained unassigned fallout. 246 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Bed B lacks a separate mapped field and its pulse attribution is disputed. Mixed distal measurements may also include contributions from A, C and D that their maps miss.
+All 260 complete sections constrained unassigned fallout. 245 supplied positive differences for the initial shape. The fit adjusted the initial footprint. DF05 separates B and C, though B timing remains disputed. The 0.5 cm layer at DF09-1 may include D. The remainder includes unresolved fallout from B and possible contributions from A, C and D beyond the mapped fields.
 
 The soft volume range is 0.1559–0.6236 km³, based on the published single field (0.3118 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 199 / 199 | 0.680 | 0.669 |
-| Outer quarter | 38 / 38 | 0.970 | 0.789 |
+| Spatial blocks | 199 / 199 | 0.711 | 0.669 |
+| Outer quarter | 38 / 38 | 0.959 | 0.789 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

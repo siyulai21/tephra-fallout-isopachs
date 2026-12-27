@@ -39,9 +39,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 168
+    assert len(rows) == len(table) == 235
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 109 and len({(r["Lon"], r["Lat"]) for r in table}) == 108
+    assert len(sections) == 118 and len({(r["Lon"], r["Lat"]) for r in table}) == 116
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -74,11 +74,17 @@ def test_island_logs_and_lower_mageik_revision():
     phases = nova.read_csv(nova.PHASES)
     opening = nova.read_csv(nova.REPORTED)
     revised = novarupta_survey(opening, phases)
-    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-pike-reported.csv"))
+    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-fenner-reported.csv"))
     rows = {r["EvidenceID"]: r for r in revised}
     assert rows.keys() - {r["EvidenceID"] for r in opening} == {
         "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST",
-        "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE"}
+        "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE",
+        "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19"}
+    assert (rows["FEN2"]["Lower_cm"], rows["FEN2"]["Upper_cm"]) == ("47.625", "50.165")
+    assert (rows["FEN3"]["Lower_cm"], rows["FEN3"]["Upper_cm"]) == ("49.53", "52.07")
+    assert rows["SHIP19"]["Limit_cm"] == "157.48"
+    assert {k for k in rows if k.startswith("FEN") and rows[k]["Kind"] == "lower_limit"} == {
+        "FEN4", "FEN5", "FEN6", "FEN7"}
     assert rows["SWAN-NAK"]["Limit_cm"] == "2" and not rows["SWAN-NAK"]["Thickness"]
     pike, = nova.read_csv(nova.AUDIT / "pike.csv")
     assert pike["SWAN_plot"] == "KATM_2015_01_S009"

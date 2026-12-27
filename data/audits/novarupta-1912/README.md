@@ -1,6 +1,6 @@
 # Novarupta · What do the 1912 sections measure?
 
-**Current survey.** The [four SWAN soil pits](SWAN.md) bring the reconstruction to 83 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 167 readings at 108 sections. The original survey and subsequent extensions follow.
+**Current survey.** The [expedition sections](FENNER.md) add seven positions to the [Pike Lake survey](PIKE.md), bringing the reconstruction to 91 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 235 readings at 118 sections. The original survey and subsequent extensions follow.
 
 ## Local section coverage
 

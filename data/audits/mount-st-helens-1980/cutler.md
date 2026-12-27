@@ -1,6 +1,6 @@
 # Mount St. Helens · 2015 and 2018 soil sections
 
-[Site decisions](cutler-sites.csv) · [Full crosswalk](cutler-review.csv) · [Reported depths](../../inputs/mount-st-helens-1980-cutler-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv) · [Earlier preserved beds](preserved-beds.md)
+[Site decisions](cutler-sites.csv) · [Full crosswalk](cutler-review.csv) · [Reported depths](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/mount-st-helens-1980-cutler-reported.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/mount-st-helens-1980-phases.csv) · [Earlier preserved beds](preserved-beds.md)
 
 The 269-site survey adds **52 conditional minima** to the [217-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/815f20d49435d62e877b513f346eacced81519de/data/inputs/mount-st-helens-1980-chatcolet-reported.csv). These measurements describe surviving local patches of the **18 May 1980** fallout. They give lower bounds on the original fall only if compaction and loss at least offset local concentration, later ash and incorporated sediment. The field teams preferentially sampled sites favourable to preservation. Local enrichment and a bias towards finding thicker patches could violate that assumption. See the omission tests below.
 
