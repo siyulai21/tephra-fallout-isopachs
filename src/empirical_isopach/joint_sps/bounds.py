@@ -313,6 +313,14 @@ def survey(component, **options):
     return refine(fit.Joint((component,), np.zeros(1), None, 0, (), ""), **options)
 
 
+def _survey_template(data, latitude, resolution):
+    minimum = data.lower_censored & ~data.interval
+    if minimum.any():
+        data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
+                       reported_minimum=data.reported_minimum | minimum)
+    return Mesh(data, latitude, resolution).one("Survey", data) if supported(data) else None
+
+
 def fit_survey(data, latitude, *, resolution=(289, 480), pressure=1.):
     """Return a one-component Joint and decision, or abstain on missing support.
 
@@ -320,11 +328,7 @@ def fit_survey(data, latitude, *, resolution=(289, 480), pressure=1.):
     edition. The SPS initializer alone needs a threshold for a lower limit.
     """
 
-    minimum = data.lower_censored & ~data.interval
-    if minimum.any():
-        data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
-                       reported_minimum=data.reported_minimum | minimum)
-    c = Mesh(data, latitude, resolution).one("Survey", data) if supported(data) else None
+    c = _survey_template(data, latitude, resolution)
     if c is None:
         return None, dict(status="no survey anchor")
     return survey(c.segmented(), pressure=pressure)

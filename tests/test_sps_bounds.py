@@ -125,3 +125,86 @@ def test_joint_projection_keeps_disjoint_packages_and_excess_additive():
     parts = np.exp(candidate.log_components(xy))
     np.testing.assert_allclose(parts.sum(axis=1), np.exp(candidate.log_total(xy)))
     assert sum(candidate.volumes.values()) == pytest.approx(candidate.volume_km3)
+
+
+def test_segmented_rate_preserves_core_and_limits_the_log_drop():
+    from src.empirical_isopach.joint_sps import review, tail
+
+    d = readings(100. / np.arange(1, 22))
+    c = bounds._survey_template(d, 5., (81, 96)).segmented()
+    k = c.terminal["rate_per_km"]
+    fast = tail._rescale(c, k * np.sqrt(2.))
+    z = c.field.log10_cm * np.log(10.)
+    assert fast.field is c.field
+    np.testing.assert_array_equal(fast.project(z[z >= c.levels[-1]]), z[z >= c.levels[-1]])
+    drop = c.project(z) - fast.project(z)
+    assert drop.min() >= -1.e-10 and 0. < drop.max() <= np.log(4.) + 1.e-10
+    assert fast.volume() < c.volume()
+    assert review.quadrature(fast, 0.) == pytest.approx(fast.volume(), rel=2.e-4)
+    assert tail._rate(c, fast, 0., c.volume()) == k
+    assert tail._rate(c, c, 0., fast.volume()) == k
+    target = (c.volume() + fast.volume()) / 2.
+    step = tail._rate(c, fast, 0., target)
+    assert k < step < k * np.sqrt(2.)
+    assert tail._rescale(c, step).volume() == pytest.approx(target)
+    with pytest.raises(ValueError, match="decay rate"):
+        tail._rescale(c, .9 * k)
+
+
+def test_tail_shortfall_respects_bounds_and_competing_assignments():
+    from src.empirical_isopach.joint_sps import tail
+
+    class Trial:
+        components = (None, None)
+
+        def __init__(self, values):
+            self.values = values
+
+        def log_components(self, xy):
+            return np.log(np.tile(self.values, (len(xy), 1)))
+
+    # Measured, minimum, upper limit, range and structural upper bound.
+    mask = np.array([False, True, True, True, False])
+    d = replace(readings([4.] * 5), censored=mask, lower_censored=mask & [1, 1, 0, 1, 1],
+                interval_log_upper=np.log([np.nan, np.nan, np.nan, 6., np.nan]))
+    groups = [((0,), (1,))] * 5
+    measure = tail._shortfall(Trial([4., 4.]), [(d, groups, np.ones(5), np.array([0, 0, 0, 0, -1]), None)])
+    # Take the worst alternative once. Never score a shortfall on an upper limit.
+    assert measure(Trial([2., 4.])) == pytest.approx(3.)
+    assert measure(Trial([2., 2.])) == pytest.approx(3.)
+    assert measure(Trial([4., 1.])) == pytest.approx(12.)
+
+
+def test_limited_joint_reduces_growth_without_moving_any_ceiling_up():
+    from src.empirical_isopach.core.catalog import data_directory, datasets
+    from src.empirical_isopach.core.phases import read_phases
+    from src.empirical_isopach.joint_sps import tail, templates
+    from src.empirical_isopach.joint_sps.surveys import scenarios
+
+    row = next(d for d in datasets() if d["slug"] == "ilopango-tbj")
+    table = read_phases(data_directory() / row["phases_file"])
+    args = templates.prepare(table, resolution=(161, 240), **scenarios(row["slug"])["modern"])
+    start = fit.assemble(table, *args)[1]
+    before, _ = bounds.refine(start, table, args[0])
+    after, info = tail.stabilize(start, before, table, args[0])
+    assert after.owners == before.owners and EXCESS in after.owners
+    np.testing.assert_array_equal(before.offsets, after.offsets)
+    assert after.volume_km3 < before.volume_km3
+    assert 0. <= info["shortfall"] <= 1.
+    xy = args[0].data.xy
+    assert np.all(after.log_components(xy) <= before.log_components(xy) + 1.e-10)
+    np.testing.assert_allclose(np.exp(after.log_components(xy)).sum(axis=1), np.exp(after.log_total(xy)))
+    assert sum(after.volumes.values()) == pytest.approx(after.volume_km3)
+    with pytest.raises(ValueError, match="unmodified"):
+        tail.stabilize(start, after, table, args[0])
+
+
+def test_survey_tail_accepts_both_minimum_encodings_and_abstains_without_support():
+    from src.empirical_isopach.joint_sps import tail
+
+    d = readings(100. / np.arange(1, 22), True)
+    a, _ = tail.fit_survey(d, 5., resolution=(81, 96))
+    b, report = tail.fit_survey(d.reported_bounds(), 5., resolution=(81, 96))
+    np.testing.assert_array_equal(a.log_total(d.xy), b.log_total(d.xy))
+    assert report["tail"]["shortfall"] == 0.
+    assert tail.fit_survey(readings([1.]), 5.)[0] is None

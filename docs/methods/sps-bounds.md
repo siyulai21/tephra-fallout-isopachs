@@ -36,12 +36,44 @@ Removing Ilopango still improved measured block scores by 0.0087, 0.0251 and 0.0
 
 Full fits used 289 radii and 480 bearings with the published reference for the joint prior. Of 2,534 finite complete sections, predictions above five times the ceiling fell from 80 to 68. At Ilopango, SM1-P116 and SM1-P118 still give 1.48 and 3.62 cm against 0.2–0.3 and 0.35 cm. These are unresolved conflicts. The 71 single and 155 component fields had 1,696 reviewed contours enclosing the vent. Two sharp 2% outward turns persisted at Askja D (16 cm) and Millennium unassigned (4 cm). The largest relative discrepancy between independent quadrature and component volume was below 0.000004.
 
+## When fitting sections lengthens the distal tail
+
+Changing the area of supported contours can flatten the estimated log-thickness slope against √area. A larger decay length then affects all bearings and every subsequent exponential segment. Fitting two thin sections does not imply that ash must move to the other side of a volcano.
+
+The optional [tail adjustment](../../src/empirical_isopach/joint_sps/tail.py) compares each field to its own empirical segmented SPS fit **on the same training data**. This applies separately to a survey, each named component and unassigned ash.
+
+1. Act only if both integrated component volume and initial decay length have increased. Freeze the section fit's native geometry, anchor, source membership, amplitudes and mapped core. Let k be the new positive decay rate and k₀ the earlier one.
+2. Increase k at most to min(k₀, √2 k), stopping sooner if the recomputed segmented volume reaches the earlier volume. One factor of √2 is one step in the segmented law. It limits the extra log drop to log 4, even far beyond the anchor. Keep every subsequent two-octave break, and integrate the same function that generates the map. The original rank residual and one-octave sensitivity refer to the empirical fit recorded by `fitted_rate_per_km` when a rate changes.
+3. Reduce the common step in rate space until the increase in weighted squared positive log shortfall is at most one scatter unit squared. Check both the calibration operators and, separately, the reduced section totals. The larger increase governs. For a lower endpoint L use max(0, log L − log prediction) / σ. Count alternative assignments once using the worst increase, share weight across visits and skip purely upper constraints. The extra check limits deterioration where the mapped subtotal was already low. It cannot create a missing unit. This tolerance is a modeling choice and allows some predictions to fall below a measurement.
+4. Veto new bends or topology failures separately for each component. Restoring a component can only reduce shortfall. The adjustment never increases a calibrated prediction at any position, so it cannot worsen any finite upper overrun, including reserved package budgets. No volume is transferred between bearings or components. Joint predictions and volumes remain sums.
+
+### Catalogue comparison
+
+At [d30b3e7](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d30b3e759ec0bdf89b8153a88fe2bc35131cf373) the 72 surveys included 7,216 readings, 2,690 of them minima. The 45 joint fits included 134 named components and 23 unassigned fields. We compared empirical SPS, the stronger section fit above and that fit with limited tails. Each entry below gives mean absolute natural-log distance to an observation or its admissible interval. The same positions were held out in all three arms within a target.
+
+| Measured target | Design | Paired / eligible | Empirical | Section fit | Limited tail |
+|---|---|---:|---:|---:|---:|
+| Survey | Four spatial blocks | 3,570 / 3,599 | 0.9218 | 0.9128 | 0.9157 |
+| Section | Four spatial blocks | 1,971 / 2,106 | 1.0045 | 0.9556 | 0.9676 |
+| Package | Four spatial blocks | 4,443 / 5,178 | 0.8591 | 0.8324 | 0.8350 |
+| Survey | Outer quarter | 1,009 / 1,038 | 1.3475 | 1.3200 | 1.3336 |
+| Section | Outer quarter | 682 / 682 | 1.8019 | 1.8007 | 1.8166 |
+| Package | Outer quarter | 773 / 840 | 0.7176 | 0.7076 | 0.7156 |
+
+For full fits the number of complete sections above five times their finite upper endpoint was 78 → 65 → 65 of 2,576. At Ilopango the joint estimate fell from 90.77 to 74.69 km³, almost entirely in unassigned ash. The due-south 1 cm crossing retreated from 1,205 to 1,080 km on the equal-area grid. This is still extrapolation. SM1-P116 and SM1-P118 fell to 1.41 and 3.43 cm. Unit G alone still exceeds both ceilings.
+
+The adjustment reduced volume at 25 surveys and 29 joint fits. Integrating outside each fit's farthest observation radius gave a sum of 954.81 → 901.23 km³ for surveys and 618.59 → 581.69 km³ for joint fits. These are separate, size-weighted diagnostics. Cerro Blanco accounts for 34.28 km³ of the survey decrease. Amplitude changes, moving anchors and already long empirical tails can still produce large extrapolations. Five surveys and the Taupō joint estimate remain at least 1.5 times the empirical volume.
+
+Across three views of 298 layers, all 1,726 reviewed individual contours enclosed the vent in one loop. The two sharp tips above persist. The Tajogaite survey retained the section fit after a shape veto. Novarupta's 0.1 cm named sum gained a 2% indentation flag, with none added to its individual phases. Independent volume integration agreed within 0.0004% per component.
+
+**Keep this as a sensitivity test.** Measured distal errors increased against the section fit in all three targets. Spatial survey upper-limit error moved from 0.1752 to 0.1976 to 0.1965. An earlier attempt to stop repeated slope reductions entirely beyond training support was much worse. On catalogue 6b2e2ae distal section error rose from 1.8085 to 2.6952. We rejected it. All tests are exploratory, with overlapping eruptions and prior inspection of errors. Independent distal evidence is needed before promotion.
+
 ## Use
 
 With the repository on the Python path, load the accepted or reported observations and the phase table independently. For holdouts subset the table **before** preparing any model. Use the same [scenario](../../src/empirical_isopach/joint_sps/surveys.py) for both joint arms.
 
 ```python
-from empirical_isopach.joint_sps import bounds, fit, templates
+from empirical_isopach.joint_sps import bounds, fit, tail, templates
 
 survey, decision = bounds.fit_survey(observations, latitude)
 joint, decision = bounds.fit_joint(table, **scenario)
@@ -49,6 +81,10 @@ joint, decision = bounds.fit_joint(table, **scenario)
 prepared = templates.prepare(table, resolution=(289, 480), **scenario)
 baseline = fit.assemble(table, *prepared, published_km3=full_data_reference)[1]
 trial, decision = bounds.refine(baseline, table, prepared[0])
+limited, report = tail.stabilize(baseline, trial, table, prepared[0])
+# With training-only references from scratch
+survey_limited, info = tail.fit_survey(observations, latitude)
+joint_limited, info = tail.fit_joint(table, **scenario)
 ```
 
 The convenience functions can return no map if support is insufficient. Use the returned model's log_total, grids and volumes so that calibration offsets are included. The comparison kit attached to the research session provides per-case scores, screen results and the replay driver.
