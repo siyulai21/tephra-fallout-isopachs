@@ -18,20 +18,20 @@ def unit_count(model):
     return 0 if model is None else len(set(model.owners) - {EXCESS})
 
 
-def compare(table, options, *, testing=False):
+def compare(table, options, *, testing=False, named_reach=False):
     """Share native named maps only. Each tail law learns its own excess."""
     prepared = prepare(table, resolution=(161, 240) if testing else (289, 480), **options)
     sections, _, reference, named, _ = prepared
-    for law in ("segmented", "terminal"):
-        free, model = (assemble(table, *prepared, segmented=law == "segmented")
+    for law in (("segmented",) if named_reach else ("segmented", "terminal")):
+        free, model = (assemble(table, *prepared, segmented=law == "segmented", named_reach=named_reach)
                        if named else (None, None))
         yield law, sections, model.reference if model else reference, free, model
 
 
-def evaluate(table, options, case):
+def evaluate(table, options, case, *, named_reach=False):
     for fold, mask in folds(table):
         train, test = table.select(~mask), table.select(mask)
-        for law, _, ref, free, model in compare(train, options, testing=True):
+        for law, _, ref, free, model in compare(train, options, testing=True, named_reach=named_reach):
             for row in validation.records(test, ref, free, model):
                 yield dict(**case, law=law, fold=fold, design=fold.split("-")[0],
                            training_packages=unit_count(model), **row)
@@ -49,6 +49,8 @@ def export(folder, case, result, maps):
                named_km3=model.named_km3, excess_km3=model.volumes.get(EXCESS),
                positives=model.positives, omitted=" ".join(model.omitted),
                status=model.reason or "conditional excess", **review.check(model))
+    if model.named_reach is not None:
+        row.update(named_geometry=model.named_reach["status"], named_gain=model.named_reach["gain"])
     components = []
     for c, a in zip(model.components, model.offsets, strict=True):
         t = c.terminal
@@ -81,6 +83,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--validate", action="store_true", help="Repeat the location holdouts")
     parser.add_argument("--maps", action="store_true", help="Include log10 cm polar arrays")
+    parser.add_argument("--named-reach", action="store_true",
+                        help="Test the conditional named-phase update with segmented tails only")
     args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=False)
     cases, parts, geometry, heldout, usage = [], [], [], [], []
@@ -94,12 +98,12 @@ def main(argv=None):
             continue
         for tag, options in scenarios(slug).items():
             case = dict(slug=slug, scenario=tag, sha256=table.sha256)
-            fits = list(compare(table, options))
+            fits = list(compare(table, options, named_reach=args.named_reach))
             model = fits[0][-1]
             role = ("sensitivity" if tag == "historical" else
                     "primary" if unit_count(model) >= 2 else "supplement")
             case["role"] = role
-            if not model or (unit_count(model) < 2 and EXCESS not in model.owners):
+            if not model or (not args.named_reach and unit_count(model) < 2 and EXCESS not in model.owners):
                 cases.append(dict(**case, status="fewer than two mapped components"))
                 continue
             for result in fits:
@@ -111,7 +115,7 @@ def main(argv=None):
                 parts.extend(details)
                 geometry.extend(metrics)
             if args.validate:
-                heldout.extend(evaluate(table, options, case))
+                heldout.extend(evaluate(table, options, case, named_reach=args.named_reach))
     for name, rows in (("cases", cases), ("components", parts), ("geometry", geometry),
                        ("heldout", heldout), ("evidence", usage)):
         if rows:
