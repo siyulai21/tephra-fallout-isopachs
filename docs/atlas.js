@@ -38,7 +38,8 @@ function latLng([lon, lat], reference) {
 function joinLayers(atlas, contours) {
   // Do not overlay cached isopachs on a different grid edition.
   const vents = atlas.features.filter(f => f.geometry.type === "Point");
-  if (vents.length !== Object.keys(contours.grids).length ||
+  if (atlas.contour_policy !== "segmented-sps-v1" || atlas.contour_policy !== contours.contour_policy ||
+      vents.length !== Object.keys(contours.grids).length ||
       vents.some(({properties: p}) => contours.grids[p.slug] !== p.median_grid_sha256)) {
     throw new Error("Atlas layers differ. Reload the page.");
   }
@@ -263,14 +264,15 @@ function start(atlas, terrain) {
     byId("inside").style.width = (100 * (1 - share)) + "%";
     const how = anchor ? "beyond " + Number(anchor.toPrecision(3)) + " cm" : "beyond component joins";
     byId("volume-note").textContent = km3
-      ? "Segmented exponential · " + (100 * share).toFixed(1) + "% extrapolated " + how + "."
+      ? "Segmented exponential · " + (100 * share).toFixed(1) + "% extrapolated " + how + "." +
+        (joint ? "" : " Outer contours follow that curve in area and SPS in shape.")
       : "Too few supported contours for a volume estimate.";
     byId("joint-error").hidden = !joint;
     for (const id of ["scores", "scores-note", "gap"]) byId(id).hidden = joint;
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
-      "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the direct median integral.";
+      "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the segmented single-field volume.";
     const minimaOnly = Number.isFinite(active.geographic_minimum_nll);
-    byId("scores").caption.textContent = minimaOnly ? "Withheld minima" : "Withheld measured beds";
+    byId("scores").caption.textContent = minimaOnly ? "Native fit · withheld minima" : "Native fit · withheld beds";
     byId("scores-note").textContent = minimaOnly
       ? "Loss tests the probability of exceeding each minimum. No measured totals are available for coverage."
       : "Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.";

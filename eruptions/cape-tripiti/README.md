@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 8 observations · **1.671 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.9466 km³ (56.6%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.582 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 8 observations · **1.671 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.9466 km³ (56.6%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.582 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.671 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/cape-tripiti-reported.csv) · [Fitting CSV](../../data/inputs/cape-tripiti-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cape-tripiti/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-tripiti/README.md)
 
@@ -14,7 +14,7 @@ The small central loops open east across the Aegean. Eight sites constrain the e
 
 ![Cape Tripiti (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 8 of 8 accepted records. The largest gap between station bearings spans 131.3° clockwise from 152.1°. It accounts for **0.163 km³ (10.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 8 of 8 accepted records. The largest gap between station bearings spans 131.3° clockwise from 152.1°. It accounts for **0.164 km³ (9.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.602 | 1.554 | 48.18 | 48.18 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.776 and 4.72 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.776 and 4.72 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

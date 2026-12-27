@@ -1,24 +1,24 @@
 # Minoan eruption of Santorini (Thera)
 
-**Eruption age** 17th–16th century BCE · **Mapped fallout** Plinian and co-ignimbrite airfall. [Dating reference](https://doi.org/10.1371/journal.pone.0274835)
+**Eruption age** 17th–16th century BCE · **Mapped fallout** Precursory, Plinian and co-ignimbrite airfall · 169 sites. [Dating reference](https://doi.org/10.1371/journal.pone.0274835)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **29.6 km³ of bulk fallout** includes 22.16 km³ inside the 1 cm isopach and 7.436 km³ (25.1%) in the segmented exponential tail. The quarter-perimeter screen retains 35 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 28.23 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 169 observations · **29.5 km³ of bulk fallout** includes 22.01 km³ inside the 1 cm isopach and 7.496 km³ (25.4%) in the segmented exponential tail. The quarter-perimeter screen retains 35 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 28.12 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 29.5 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/pulse-overlay-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
 
-[Phase observations](../../data/inputs/minoan-phases.csv) · [195 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 92 partial
+[Phase observations](../../data/inputs/minoan-phases.csv) · [192 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 89 partial
 
-The inner eastward lobe broadens over the Aegean. Offshore sites constrain several sides, but the 2 cm line extends well east of the station network.
+The inner eastward lobe broadens over the Aegean. The 2 cm line encloses 155 of 169 records and extends well east of the station network. The segmented continuation starts at 1 cm, below the display limit.
 
 ![Minoan eruption of Santorini (Thera) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 154 of 168 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **1.03 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 155 of 169 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.471 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 921 cm at the vent. The nearest accepted site is 2.94 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 1.05e+03 cm at the vent. The nearest accepted site is 2.94 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.513 | 95.5% | 63 | 1.400 | 0.850 |
-| Quadrants | 89 | 1.610 | 98.8% | 63 | 1.806 | 1.012 |
-| Outer distance band | 31 | 1.736 | 96.8% | 0 | — | 1.120 |
+| Geographic blocks | 89 | 1.499 | 95.5% | 64 | 1.404 | 0.839 |
+| Quadrants | 89 | 1.610 | 98.8% | 64 | 1.774 | 1.012 |
+| Outer distance band | 31 | 1.740 | 96.8% | 1 | 0.649 | 1.133 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -51,22 +51,22 @@ Excess is inferred from positive differences in complete sections. Its origin is
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 89 / 89 | 1.046 | 1.025 |
-| Outer quarter | 36 / 36 | 0.881 | 0.996 |
+| Spatial blocks | 89 / 89 | 1.067 | 1.072 |
+| Outer quarter | 35 / 35 | 0.813 | 1.016 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 44.95 | 27.84 | 309 | 30.52 |
+| 44.83 | 28.46 | 318.8 | 30.43 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.9 and 122 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 23.8 and 122 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

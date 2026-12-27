@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.233 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.09504 km³ (40.8%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2126 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.233 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.09504 km³ (40.8%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2126 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.233 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
@@ -14,7 +14,7 @@ The eastern oval stays close to the vent on the southwest side. The 4 cm tip ext
 
 ![Somma–Vesuvius, 1631 eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 67 of 73 accepted records. The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.0369 km³ (8.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 67 of 73 accepted records. The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.0237 km³ (10.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -56,15 +56,15 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.4379 | 0.2134 | 6.6 | 0.2305 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.202 and 1.71 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.202 and 1.71 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

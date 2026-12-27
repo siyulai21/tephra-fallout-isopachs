@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 9 observations · **15.9 km³ of bulk fallout** includes 14.16 km³ inside the 2.38 cm isopach and 1.732 km³ (10.9%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 15.57 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 9 observations · **15.9 km³ of bulk fallout** includes 14.16 km³ inside the 2.38 cm isopach and 1.732 km³ (10.9%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 15.57 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 15.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/hudson-ho-reported.csv) · [Fitting CSV](../../data/inputs/hudson-ho-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7f25518e6666ac46193bf083eba3659ee8bae293/eruptions/hudson-ho/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/hudson-ho/unco-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-ho/UNCO.md)
 
@@ -14,7 +14,7 @@ The concentric eastern arcs extend far onto the plains. Nine sites, concentrated
 
 ![Hudson Ho (Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 9 of 9 accepted records. The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **7.13 km³ (41.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 9 of 9 accepted records. The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **6.67 km³ (42.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 17.1 | 15.62 | 23.68 | 15.23 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 7.89 and 46.7 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 7.89 and 46.7 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

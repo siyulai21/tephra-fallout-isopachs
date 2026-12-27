@@ -59,9 +59,9 @@ These are development checks using four spatial blocks and a separate outer quar
 
 | Measured target | Holdout | Scored / eligible | Joint SPS | Control |
 |---|---|---:|---:|---:|
-| Section | Spatial blocks | 1,256 / 1,317 | 1.069 | 0.870 |
-| Section | Outer quarter | 471 / 471 | 2.035 | 1.003 |
-| Package | Spatial blocks | 3,710 / 4,371 | 0.889 | 0.811 |
+| Section | Spatial blocks | 1,256 / 1,317 | 1.071 | 0.874 |
+| Section | Outer quarter | 470 / 470 | 2.032 | 1.005 |
+| Package | Spatial blocks | 3,725 / 4,371 | 0.886 | 0.808 |
 | Package | Outer quarter | 603 / 668 | 0.789 | 0.648 |
 
 The joint fits have greater error, especially at distal sections. Some folds lack a supported map for the withheld package. The paired scores exclude those rows and report coverage separately. For bounds, the CSV gives log distance to the permitted set, with zero inside it. The joint volumes for Fuji 1707 and Laacher See exceed three times their training reference despite the penalty. Interpret both with particular caution. None of these checks validates an unseen tail, independent phase attribution or a joint volume interval.

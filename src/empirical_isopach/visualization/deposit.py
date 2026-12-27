@@ -133,6 +133,9 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None, wrapped_page
         raise ValueError("The map grid belongs to a different fitting edition")
     if field is None:
         field = read_grid(grid)
+        if "segmented_map" in receipt:
+            from ..publication.segmented import displayed
+            field = displayed(field, receipt["terminal"])
     receipt.update(eruption=name, **map_observation_policy(data, meta))
     if presentation := meta.get("presentation"):
         # Preserve explicit CLI titles while sourcing the age and fallout unit from the registry.

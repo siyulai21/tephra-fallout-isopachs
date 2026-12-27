@@ -75,7 +75,11 @@ def _baseline(record, reference, meta, baseline):
         label = "Published wrapped"
     # Crosswind counts in the comparison always refer to the fresh candidate.
     receipt.pop("crosswind_support", None)
-    return read_grid(path), dict(receipt, baseline=label, baseline_model=baseline)
+    field = read_grid(path)
+    if "segmented_map" in receipt:
+        from ..publication.segmented import displayed
+        field = displayed(field, receipt["terminal"])
+    return field, dict(receipt, baseline=label, baseline_model=baseline)
 
 
 def pair(record, model, reference, *, baseline=None):
@@ -241,10 +245,11 @@ def support(field, data, views, levels):
                 bearing_deg=float(np.degrees(angle)) if r else None,
                 **_nearest(distance, data.row_ids))
     rows = contour_evidence(field, data, views, levels=levels)
+    raw = getattr(field, "native", field).log10_cm
     lines = contourpy.contour_generator(x=np.r_[field.angles, 2*np.pi], y=field.radii,
-                                        z=np.column_stack((field.log10_cm, field.log10_cm[:, 0])))
+                                        z=np.column_stack((raw, raw[:, 0])))
     for row in rows:
-        polygons = _polygons(lines, row["level_cm"])
+        polygons = _polygons(lines, field.native_cm(row["level_cm"]))
         row["footprint"] = naturalness.footprint(polygons, field, data, row["level_cm"])
         loops = ([_measure_loop(poly, sites, data.row_ids) for poly in polygons]
                  if polygons is not None else None)

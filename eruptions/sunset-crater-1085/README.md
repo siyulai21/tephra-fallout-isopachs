@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.4325 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1407 km³ (32.5%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4067 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.4325 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1407 km³ (32.5%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4067 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.4325 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/soil-provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
@@ -14,7 +14,7 @@ The near-circular vent loops broaden eastward. The northern traverse gives some 
 
 ![Sunset Crater (Arizona, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 98 of 101 accepted records. The largest gap between station bearings spans 35.4° clockwise from 308.4°. It accounts for **0.0404 km³ (4.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 97 of 101 accepted records. The largest gap between station bearings spans 35.4° clockwise from 308.4°. It accounts for **0.0174 km³ (4.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -59,12 +59,12 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.006 | 0.4083 | 3.856 | 0.4475 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.47 and 3.27 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.47 and 3.27 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

@@ -13,7 +13,8 @@ def within_cells(field, levels=(), order=4, angles=4):
     Volume includes material thinner than the lowest drawn contour and all disconnected pieces.
     """
     r = field.radii
-    z = field.log10_cm
+    z = getattr(field, "native", field).log10_cm
+    levels = [field.native_cm(cm) for cm in levels]
     delta = np.roll(z, -1, axis=1) - z
     radii, weights = roots_legendre(order)
     offsets, bearings = roots_legendre(angles)
@@ -25,7 +26,10 @@ def within_cells(field, levels=(), order=4, angles=4):
         dz = np.diff(plane, axis=0)
         for pos, weight in zip((radii+1)/2, weights/2, strict=True):
             rho = r[:-1,None] + pos*dr
-            thickness = 10.**(plane[:-1] + pos*dz)
+            logs = plane[:-1] + pos*dz
+            if hasattr(field, "native"):
+                logs = field.transform(logs)
+            thickness = 10.**logs
             volume += bw*weight*np.sum(rho*dr*thickness)
         ray = PolarField(r, plane, field.axis)
         areas += bw*np.array([ray.area(cm) for cm in levels])
@@ -82,7 +86,7 @@ def largest_gap(field, sites, order=4):
     index = cuts * (len(field.angles) / turn)
     j = np.floor(index).astype(int)
     t = index - j
-    z = field.log10_cm
+    z = getattr(field, "native", field).log10_cm
     values = ((1-t)*z[:, j % z.shape[1]] + t*z[:, (j+1) % z.shape[1]]) * np.log(10.)
     dr = np.diff(field.radii)
     nodes, weights = roots_legendre(order)
@@ -92,9 +96,15 @@ def largest_gap(field, sites, order=4):
         # At fixed radius log thickness is linear in angle. Its exponential
         # integrates exactly via the logarithmic mean, including level arcs.
         log_cm = (1-position)*values[:-1] + position*values[1:]
-        delta = np.abs(np.diff(log_cm, axis=1))
-        ratio = np.divide(-np.expm1(-delta), delta, out=np.ones_like(delta), where=delta > 0.)
-        mean_cm = np.exp(np.maximum(log_cm[:, 1:], log_cm[:, :-1])) * ratio
+        if not hasattr(field, "native"):
+            delta = np.abs(np.diff(log_cm, axis=1))
+            ratio = np.divide(-np.expm1(-delta), delta, out=np.ones_like(delta), where=delta > 0.)
+            mean_cm = np.exp(np.maximum(log_cm[:, 1:], log_cm[:, :-1])) * ratio
+        else:
+            # The log mean is exact only before the thickness transformation.
+            mean_cm = sum(.5*w * 10.**field.transform(
+                (.5*(1-u)*log_cm[:, :-1] + .5*(1+u)*log_cm[:, 1:]) / np.log(10.))
+                for u, w in zip(nodes, weights, strict=True))
         volume += weight * span * ((r * dr) @ mean_cm) * 1.e-5
     total = volume.sum()
     if not np.isfinite(total) or total <= 0.:

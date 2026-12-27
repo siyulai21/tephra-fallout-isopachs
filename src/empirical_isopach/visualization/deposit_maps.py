@@ -160,9 +160,9 @@ def draw_relief(ax, bounds, vent):
 def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *, full=False):
     shoreline, dem = draw_relief(ax, bounds, meta["vent_lonlat"])
     x, y = regular_axes(bounds, 650 if full else 520)
-    z = field.on_grid(x, y)
+    z = getattr(field, "native", field).on_grid(x, y)
     selected, band_colours = contour_colours(levels, palette, outer_cm, inner_cm)
-    tiers = np.log10(selected)
+    tiers = np.log10([field.native_cm(cm) for cm in selected])
     finite = z[np.isfinite(z)]
     visible = tiers[(tiers > finite.min()) & (tiers < finite.max())] if len(finite) else np.array([])
     if len(visible):
@@ -261,7 +261,7 @@ def plate(path, field, data, meta, name, receipt):
     volume_text = f"{volume:,.0f}" if volume >= 1000 else f"{volume:,.3g}"
     caption = f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall"
     if terminal:
-        caption = (f"Median thickness (cm)  ·  {volume_text} km³  ·  "
+        caption = (f"Thickness (cm)  ·  {volume_text} km³  ·  "
                    f"segmented tail from {terminal['outer_cm']:.3g} cm")
     elif "terminal" in receipt:
         caption = "Median thickness (cm)  ·  insufficient contour support for volume"

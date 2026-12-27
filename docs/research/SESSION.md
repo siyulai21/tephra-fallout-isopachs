@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Expansion
-
-The 66 surveys now contain 6,957 observations. Check the [Brazo Rincón](../../data/audits/cordon-caulle-2011/RINCON.md) graded 1 cm T4 against replicate cores and the 2 cm T5 against surface recovery. [Calbuco](../../data/audits/calbuco-2015/TEPU.md) keeps bed B separate where measured because its pulse is disputed. Seek a metric reading for [HT118](../../data/audits/hunga-2022/PHASES.md). The inferred millimetre floor materially affects the volume. Check Aso-4 on the [Tokachi columns](../../data/audits/toya/tokachi.md) for repeats against the mapped stations. Seek original notebook positions for the inland fan and Satsunai. Three Oregon soil ceilings assume retention.
-
 ## Handover on 27 December 2026 UTC · Discovery, Cape Thera
 
 [Cape Thera](../../data/audits/cape-thera/README.md) adds 29 sections and 30 readings, bringing the catalogue to 6,986 sites in 67 eruptions. Land minima omit unquantified opening ash. Seek original Phira contact logs and verify the 42 cm LC21 correlation. Only four exact measurements test coverage. The long southeast tail makes the Earth integral particularly uncertain.
+
+## Handover on 27 December 2026 UTC · Expansion
+
+The 67 surveys contain 6,991 observations. Seek original station IDs for the [five unresolved Evans clusters](../../data/audits/Minoan/occurrence-review/precursor/README.md) and confirm the [Skyring bog position and ES1 correlation](../../data/audits/monte-burney-mb2/README.md). Check the two thin Aso-4 symbols against measured thicknesses. Revisit YTT SO93-51KL for primary contacts and Ilopango S3 for possible older flow material.
 
 ## Session cadence
 

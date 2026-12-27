@@ -223,15 +223,15 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 {joint.case_section(phases)}### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | {fmt(row['median_map_km3'], '.4g')} | {fmt(row['multi_segment_exponential_km3'], '.4g')} | {fmt(row['power_law_km3'], '.4g')} | {fmt(row['weibull_km3'], '.4g')} |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to {fmt(row['q25_map_km3'])} and {fmt(row['q75_map_km3'])} km³. The model supplies no joint volume interval. {law_note}
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to {fmt(row['q25_map_km3'])} and {fmt(row['q75_map_km3'])} km³. The model supplies no joint volume interval. {law_note}
 
 ![Thickness and square root of area for the primary reconstruction]({volumes}/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens]({volumes}/volume-methods.csv) · [Median grid]({home}/median-grid.npz) · [Reconstruction files]({home}/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens]({volumes}/volume-methods.csv) · [Native median grid]({home}/median-grid.npz) · [Reconstruction files]({home}/README.md)
 
 """
 
@@ -252,7 +252,7 @@ def index_page(records, frame):
              "eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, "
              "field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).", "",
              "Field audits retain the sensitivity estimates for their original models. "
-             "Map gap is the share of the direct median integral between the two most widely separated adjacent station bearings. "
+             "Map gap is the share of the mapped single-field volume between the two most widely separated adjacent station bearings. "
              "It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds "
              "in geographic blocks and in the outer distance band. Each populated fold and then each eruption "
              f"gets equal weight. Mean log losses are {geo:.3f} and {distal:.3f} respectively. "

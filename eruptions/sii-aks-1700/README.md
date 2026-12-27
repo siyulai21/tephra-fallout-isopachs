@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.001783 km³ of bulk fallout** includes 0.001693 km³ inside the 2 cm isopach and 8.937e-05 km³ (5.0%) in the segmented exponential tail. The quarter-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.001768 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.001783 km³ of bulk fallout** includes 0.001693 km³ inside the 2 cm isopach and 8.937e-05 km³ (5.0%) in the segmented exponential tail. The quarter-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.001768 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.001783 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/sii-aks-1700-reported.csv) · [Fitting CSV](../../data/inputs/sii-aks-1700-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/bf17a2612fb86ca97bd216467b97aa5837ef44ea/eruptions/sii-aks-1700/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sii-aks-1700/provenance.json) · [Field audit and sensitivity](../../data/audits/sii-aks-1700/README.md)
 
@@ -14,7 +14,7 @@ The compact vent loops open north-northeast. The gradient on the western travers
 
 ![Sii Aks (Tseax, Canada) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 116 of 118 accepted records. The largest gap between station bearings spans 26.7° clockwise from 206.8°. It accounts for **4.03e-05 km³ (1.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 113 of 118 accepted records. The largest gap between station bearings spans 26.7° clockwise from 206.8°. It accounts for **2.97e-05 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Fitted segments (comparison) | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.00221 | 0.001772 | 0.001996 | 0.001743 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.00132 and 0.00466 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.00132 and 0.00466 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

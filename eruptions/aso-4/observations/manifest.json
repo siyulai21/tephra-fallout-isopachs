@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/aso-4-expanded-fitting.csv",
-  "input_sha256": "84a2d40933b86af28987fde3d7f68f2c368cbcc6ecf05120757f724ab54abba3",
+  "input_sha256": "d1461b231d47aa15a8bff2433747ebe34b4ae8f39eaaef962238868cc73ae347",
   "presentation": {
     "title": "Aso-4 caldera-forming eruption",
     "age": "86.4 \u00b1 1.1 ka",
-    "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core \u00b7 122 sites",
+    "target": "Aso-4 fallout including opening 4X pumice, the Lake Biwa BT22 core and three Tokachi sections \u00b7 125 sites",
     "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
   },
   "projection": "+proj=laea +lat_0=32.884444 +lon_0=131.103889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 6,
     "Measured": 89,
-    "Range": 16,
-    "Upper limit": 11
+    "Range": 17,
+    "Upper limit": 13
   },
-  "n_rows": 122,
+  "n_rows": 125,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -503.4955609942656,
@@ -241,7 +241,10 @@
         49,
         50,
         94,
-        95
+        95,
+        124,
+        125,
+        126
       ]
     },
     {
@@ -308,26 +311,26 @@
     }
   ],
   "row_sources": "data/inputs/aso-4-phases.csv",
-  "row_sources_sha256": "52cec4c2082f687fdcd93bbb224d95e384acf6f85959b986e1bf179df5c7c7b0",
+  "row_sources_sha256": "eee427ec836c996d80c4c35e11121767a084bc533f70856cd3555c873e0f45c1",
   "reported_input": "data/inputs/aso-4-expanded-reported.csv",
-  "reported_input_sha256": "001e2a312ab1c8625858679a1f271c6866a1acad5270fff15b2c79fba5ff8296",
-  "audit": "data/audits/Aso-4/occurrence-review/shibetsu-provenance.json",
-  "audit_sha256": "0527f3037f03835c2438edf252945320469278c0c070e17891744e6c6e1723c4",
+  "reported_input_sha256": "ca5bb987c2f138498e723883bdf1f344a8e79ea313df5146329cfccedaa14837",
+  "audit": "data/audits/Aso-4/occurrence-review/hiroo-provenance.json",
+  "audit_sha256": "9e2e97d15c7ab8e89f3ca8f49b30a6239a84613cfd8650a0d222b561d70b8711",
   "files_sha256": {
-    "overview.png": "23dc9e1ce7af7fe31e705dcff81bdcfcc74a4755d452c16fec6a6bb9a11c01c9",
-    "detail-01.png": "26c3483a03cdfdc5f0c9d8f92be673b98a2da729a9dd4ccad899cf999a094d52",
-    "detail-02.png": "c24871bc344541e54ce6fd1a6bc23e4e5f4661a4ecd01fef405f8b94b9b1203c",
-    "detail-03.png": "ed0f9550da4df92bd5cf911fc9e686ead70b67a8b0ae63e9cff5a2c1f41d90f1",
-    "detail-04.png": "8d76c0ecb43c257331fdf6498f4a5a0c179eb8e9f6cc07f1c483816ec404e229",
-    "detail-05.png": "475fc1379f59e4b019bf88ae0cecb3917ddb6c4364eb0ece151def0ff41117d4",
-    "detail-06.png": "269a7c4d6136b0f43bf95f58157b457b1abbeea70ee6ae3f041b19126461b37e",
-    "detail-07.png": "1028bb82342dc515f183fc1889f68a5ed837f30eb2bf76a849712fe4b918fd73",
-    "detail-08.png": "63082c1441e63616b41526a246ed77fb47dd7d78948c617311eb0598ccc1edb2",
-    "detail-09.png": "7c5f2b1e32de98d4e355b41696a2015eb8e0cdc5018519db2b2d7cad70ae7a3c",
-    "detail-10.png": "e8806b5777ae578bc6e3159f758cef7e231115a24972f4ba2f7f7abf17cf7cd6",
-    "detail-11.png": "3f6d16ab2873205adf6579627fb4182ea463af0d4ced17c53055fe60501a7e1b",
-    "detail-12.png": "c9957f344d5587d18d5ba51428502c1c47ba41d9568244646e0d6b0f9bcb22df",
-    "sites.csv": "c26c3cea174f0888b0ac0b079c952e7b3048f73d5f69ae2040c40e6e22968549",
-    "README.md": "dc08e685c52332411c50f145a61bf81e19764b38b08885d6834f540beba34ca7"
+    "overview.png": "2fb7ea80ad4b265270a82a6d782a893b6f5118a0bea26195916de764a289d958",
+    "detail-01.png": "78fcdabd6b48e71a6f2e7231771421cdc43757282f6a7f34af1cff81d2b1d1ae",
+    "detail-02.png": "0ec13b85b2d0e6b9691f26699d18818318511d5f8510933b2caaa2703a9960f3",
+    "detail-03.png": "bfb86525f22af6a29678752e8b5a0a51a85969b0937c4e9059e663ccbb15f512",
+    "detail-04.png": "9e69824a3d2a934e2f53324e840af8ed3787d252cb6a0de398f94186798ad33c",
+    "detail-05.png": "232fe48fbcda9ce8450ce738002fdd59133ebc74058307dc551afc258eae8bd9",
+    "detail-06.png": "b0631fe3a2fcf391585859cbc60bfa6a3eda86764502b727803876683ea02164",
+    "detail-07.png": "43f167600a0c36d247dcd20f8c613340a66a935ad2b4c705bfe799938fcce80b",
+    "detail-08.png": "26f8c613c44f535c2ff1e5e2a7fc88b6806c87983726e9b6fcd5400dbb4e9a24",
+    "detail-09.png": "31ee679aaae2407c473f94f236a5b4a69572e7cc401e251e48e0d0d17e71e79f",
+    "detail-10.png": "88c0408a1526ea1f7a1aee3cd5843a4ef5ab4640fe2e418ce0348973dfb47058",
+    "detail-11.png": "fab54e149075dc1ae3343808b32e9e799496e144ab03568ebdc470302c1e1597",
+    "detail-12.png": "b33266ffc00f12b5c70dddbd7227735e011d0c25d8e4b6e2389c9430cd060ca6",
+    "sites.csv": "7bc0dac2553757e3b42e51ec0d9ed77803f18b58b2bdee212e49d2bb6f47cbe9",
+    "README.md": "c695abc8eaaaece9bf2d8db65e01bb87add87a857ee6c0f79db5356815f2204d"
   }
 }

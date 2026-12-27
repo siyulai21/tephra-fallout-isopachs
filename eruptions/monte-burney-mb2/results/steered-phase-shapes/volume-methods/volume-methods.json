@@ -1,29 +1,30 @@
 {
   "protocol": "steered-phase-shapes-single-field-v2-thickness-area",
   "algorithm_sha256": "7bf96b74f8d9c698512c95fb6e799b54291766521e8a20347ae6a6a3d80fc240",
-  "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
-  "native_manifest_sha256": "abb81a72a9a74c254efe787b28afe88260605eb2e08d8b04e0bc1993216b6d79",
-  "native_median_grid_sha256": "c44fdd8baf807bf088590600edebfaeaf10e1e21348834885795b8e43588519b",
+  "input_sha256": "39634e56af525cdbbcb71a98cf454b5dcc25afb760edfa3cd61445bad00d17b1",
+  "native_manifest_sha256": "1aa521cd7b22ccdc95e97241146f43d0288485124fd3ba1176d52c8e99b97ab5",
+  "native_median_grid_sha256": "73e4350784f9b692d6cf4aa33506e1a3af23eb0ff2d430d4efed96594a638dc2",
   "observation_model": "all-site",
   "training_rows": [
     31,
     32,
     2,
+    4,
     30,
     5,
-    4,
     3,
     29,
+    33,
     6,
     28,
     20,
     8,
     14,
     21,
+    7,
     26,
     9,
     15,
-    7,
     22,
     23,
     16,
@@ -39,31 +40,31 @@
     13
   ],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 9.312139377045812,
+  "direct_km3": 9.89695813953283,
   "principal_screen": "limited-perimeter",
   "terminal": {
     "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
-    "rate_per_km": 0.003919164451857153,
-    "distal_km3": 13.341986784137859,
-    "volume_km3": 16.181896853874186,
+    "rate_per_km": 0.003487302296683423,
+    "distal_km3": 16.235185497935802,
+    "volume_km3": 19.031736524878216,
     "ranks": 5,
     "inner_cm": 6.727171322029716,
-    "rank_fit_rmse_log_cm": 0.003293832049606296,
-    "one_octave_km3": 11.409657409914658,
+    "rank_fit_rmse_log_cm": 0.015989876430597422,
+    "one_octave_km3": 13.0986801147485,
     "outer_cm": 3.363585661014858,
-    "outer_sqrt_area_km": 244.10615308191254,
-    "mapped_core_km3": 2.8399100697363275,
+    "outer_sqrt_area_km": 247.29806834660675,
+    "mapped_core_km3": 2.7965510269424123,
     "bracketed_ranks": 5,
-    "thicker_sites": 15,
+    "thicker_sites": 16,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.12433348109027038,
+    "perimeter_in_hull": 0.129622326984384,
     "segmented": true
   },
   "fits": {
     "limited-perimeter": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.00418671661387926
+        "1": 0.02349328105483539
       },
       "identifiable_counts": [
         1,
@@ -72,29 +73,29 @@
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            68.53879341579861
+            55.788083218432504
           ],
           "log_thickness": [
-            1.9017421557530638
+            1.8835203605010071
           ],
           "rates": [
-            0.0039343838033797564
+            0.00354792103948974
           ],
           "counts": [
             5
           ]
         },
         "power law": {
-          "reference": 141.6831460458529,
-          "log_thickness": 1.5595811562598774,
-          "exponent": 0.5368763644659005
+          "reference": 129.19982702415214,
+          "log_thickness": 1.5595811562598765,
+          "exponent": 0.45413516336429705
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 141.6831460458529,
-          "log_thickness": 1.609999233853475,
-          "rate": 0.2915513783606007,
-          "shape": 1.7553509740010165,
+          "reference": 129.19982702415214,
+          "log_thickness": 1.6056712966565572,
+          "rate": 0.1856508482705862,
+          "shape": 1.742367697857283,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -102,10 +103,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "14a5a2ee0c00bc9e6f63b31a98b4af9c46caa46293e7f0630fe9c0b44a45f7a6",
-    "profiles.csv": "9b7f3d906b86c025fd2608bd87cdfbe926b7883b7ac415da2026cfe4ee05c548",
-    "thickness-area.png": "de54a0468e77ddee0a78d15f2ef777c252d0745eb52d59fa38120979a273c4fe",
-    "volume-methods.csv": "bc6d002f53085be6098c1a198827f68c0f0a5ec578a473bd4907e5413c7d8426"
+    "contour-selection.csv": "1cf747aa0ac5ed4d6f2e04dbd02d3e3261d23ef0b0771202759a03c36036cdd4",
+    "profiles.csv": "2f1f276739324733c4b98b72170dce78aece10c21357f5f259de5cf551b378b2",
+    "thickness-area.png": "dbed23c2f8c605e7e39166b20dd072afa2a63d82f0e07e44c34851299bbf3fed",
+    "volume-methods.csv": "f7b9d2b2dd74ad1e2ab2f42a34675a7c2467ac18515f00f099ce3c2f3bb7e4ad"
   },
   "model": "steered-phase-shapes"
 }

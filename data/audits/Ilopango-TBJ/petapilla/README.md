@@ -4,7 +4,7 @@
 
 **ilopango-tbj** · Of the previously undecided sections, 62 were judged complete and 21 partial. Infer whole local deposits for the undivided Pedrazzi, Kitamura and distal bed inventories, including bounded local alternatives. Use partial for the uncertain bases at P27 and P77, selected G at P67 and the 65 cm bed at P89 within a ≥118 cm survey entry and the P26, P66, San Andrés, R10-108 and Trapiche ceilings. Those exposures constrain possible airfall within a deposit of uncertain origin or extent.
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. The coverage review left phase assignments and bounds unchanged. The [subsequent review](#phase-evidence-for-22-undivided-records) revises attribution alone.
 
 The 0.35 cm Tierra Blanca Joven bed belongs to **Petapilla 2**, recovered in 2001 from the western part of La Laguna de Petapilla, Honduras. McNeil’s field report gives the pond position as **14°52.154′ N, 89°06.979′ W** (14.86923333°, −89.11631667°). The report identifies the sector within the pond, and supplies only a pond-level coordinate. The western core preserved the ash horizon below the disturbance in its first metre. [McNeil (2003), pp. 6–8](https://www.famsi.org/reports/01087/01087McNeil01.pdf#page=6)
 
@@ -22,7 +22,7 @@ The revised reported and fitting tables each carry the new position on the exist
 
 The [phase table](../../../inputs/ilopango-tbj-phases.csv) records **246 readings in 183 sections at 170 positions**. Each of the 168 survey keys occurs. The additional 15 sections distinguish field records within existing localities. They include two historical stops with their own printed coordinates, 12 further San Andrés excavations and one Tazumal pit. The [principal survey](../../../inputs/ilopango-tbj-petapilla-reported.csv) keeps one constraint per grouped locality. Use the field logs separately for section work.
 
-SHA-256 of the phase table is `d89ad28e12da7416c82c64600d5af6bb53235bc695a2ea460aa4d628bbca24b2`.
+The phase table SHA-256 is `ddaed7f2cf8eeb47770f5fd088ba678f5ecf82a743045a346919b2f8a31b5034`. Before the 22 attribution revisions it was `d89ad28e12da7416c82c64600d5af6bb53235bc695a2ea460aa4d628bbca24b2`.
 
 ### Offshore positions checked on 26 December 2026
 
@@ -47,11 +47,25 @@ Round the absolute event minutes to hundredths and split them into whole M and f
 
 ### Unit G at 16 distal sections
 
-Pedrazzi et al. (2019), §§4 and 4.8 and Fig. 2, describe the final co-ignimbrite fall. In SM1 Hoja1, P6 and P82 identify column P as G in cm. In [rows 35–37, 78–79, 85–90, 92, 94–95 and 97–98](../reaudit/workbook-sections.csv), P reports the bed once and H agrees. These are explicit single-phase observations. The literature block beginning at row 102 does not support the same inference from a TBJ correlation alone.
+Pedrazzi et al. (2019), §§4 and 4.8 and Fig. 2, describe the final co-ignimbrite fall. In SM1 Hoja1, P6 and P82 identify column P as G in cm. In [rows 35–37, 78–79, 85–90, 92, 94–95 and 97–98](../reaudit/workbook-sections.csv), P reports the bed once and H agrees. These are explicit single-phase observations. The literature block beginning at row 102 records a proposed correlation for undivided beds.
 
 Keep the existing local coverage judgments. Agreement between H and P alone cannot establish intact contacts. G/Q in rows 35–37 give 20/70, 20/20 and 100/10 cm of older/younger material. Fig. 2 depicts G above a paleosol at ILO113-1 and ILO302-1 even though G78 records 0 cm for pre-TBJ material. At 79 the 80 cm in Q lies above 30 cm of G and F mentions a lahar. Preserve >50 cm at 85 and 65 cm at 89, both partial. The possible historical repeat of 89 remains a separate log below.
 
 [Kitamura (2014), §§3–5](https://doi.org/10.14866/ajg.2014s.0_100249) describes about 20–30 cm near Jiquilisco Bay and primary fallout on the older islands. No separate station tie was established. Glass-rich peat near the north-shore ash horizon gives no primary-bed thickness.
+
+### Phase evidence for 22 undivided records
+
+On 27 December 2026 we checked [Pedrazzi et al. (2019), Figs. 2 and 5g–gi](https://doi.org/10.1016/j.jvolgeores.2019.03.006) against the [original SM1 workbook](../../../sources/ilopango-tbj/pedrazzi-supplement-1.xls) and [locality ledger](localities.csv). **22 readings change from `unknown` to `ambiguous`**. The register now contains 149 certain, 29 ambiguous and 68 unknown readings. Each revised row retains `undifferentiated` and `undifferentiated_distal` because the evidence leaves the phase composition of the full constraint unresolved. The only other edits are to references. All measurements, limits, positions and coverage decisions stand.
+
+In Hoja1 the heading A102 identifies points from the literature. H102 gives total TBJ thickness and P102 explicitly names Unit G in cm. All 19 occupied rows through 124 repeat H in P. This is the compilers’ assignment of the distal deposit to the final co-ignimbrite fall. The primary records give no separate thickness for G. We use the site entries only, without reading thickness from model contours.
+
+| SM1 rows | Evidence and qualifications |
+|---|---|
+| 105–114 | Ten named marine cores correspond to the offshore points on Fig. 5g. [Kutterolf et al. (2008a), Table 1, C1](https://doi.org/10.1029/2007GC001631) and Dull’s glass samples support TBJ identity. Sampling depths cannot resolve fallout phases. At SO173-11 the map label appears to read 10, but P105 and [Dull symbol M07](../reaudit/dull-figure9.csv) both support >7 cm. Keep >1 at P113 and the M10 and M06 lower limits >10 and >5 at P109 and P111, where SM1 gives 10 and 5. |
+| 116–118 | P116 explicitly groups two Yojoa cores and cites Mehringer et al. (2005). Their 2–3 mm description supplies the shared 0.2–0.3 cm range despite the compiled >0.3. P117 assigns 3 cm at Amatitlán to G. Lohse et al. (2018), pp. 7–10, report the same thickness at AM16 without establishing that the earlier compilation used this drive. P118 rounds the Petapilla 2 bed to 0.4 cm. Keep the measured 0.35 cm. |
+| 119–124 | G1, F1, F2, F3, S1 and S3 identify individual compiled readings at rounded positions. Use the [workbook values](../reaudit/workbook-sections.csv), including 30–50 cm at F1. The [Dull map crosswalk](../reaudit/dull-figure9.csv) supplies regional comparisons only. S3 could repeat the [Río Grande excavation](../field-logs/preliminary-records.csv), where the two CH-1 samples were attributed to flow. The link and airborne share remain unresolved. |
+
+Three mixed sections have a measured fall component at the lower bound. Fig. 2 shows B at ILO18 (K15, 5 cm) and A plus B at ILO247 (J63 and K63, 3 + 2 cm). Unit E alternates fall and density-current deposits, leaving its airborne share uncertain in N15 (25 cm) and N63 (5 cm). At ILO294, P72 gives 100 cm of G and O72 gives 180 cm of current deposit F. H15, H63 and H72 give conditional whole-package ceilings of 180, 50 and 280 cm. A ceiling includes current material and cannot be assigned to the named fall alone. P26 and P66 remain unknown because their packages contain no quantified positive fall component.
 
 ### Section decisions
 
@@ -66,7 +80,7 @@ The 41 multirow logs and 142 one-row sections give **75 complete and 108 partial
 | Field records | Constraint and location |
 |---|---|
 | Carretera del Litoral and Cambio | P45 gives 5 + 5 + 110 cm. HS83-16 gives 3–4 + 10 + 210 cm at the road log's own position 120 m away. P89 gives 65 cm. HS83-48 at 170 m gives 4 + 47 + ≥67 cm, excluding the queried 5 cm flow. The two historical positions come from the printed degrees, minutes and seconds. The principal groups still use one minimum each, 223 and 118 cm, at the workbook positions. Retain the logs separately and test as possible repeats. |
-| Tazumal | [Shibata & Herrera (2018), Figs. 6–7](https://portal.amelica.org/ameli/journal/297/2971214009/2971214009.pdf) describe about 17 cm of laminated primary ash in Pozo 19, southwest corner of B1-1b. Ito et al. Fig. 7a–b allows removal at the top. Treat this as a minimum at the P67 site proxy. Keep the approximately 20 cm pits at the same locality grouped pending a station tie. |
+| Tazumal | [Shibata & Herrera (2018), Figs. 6–7](https://portal.amelica.org/ameli/journal/297/2971214009/2971214009.pdf) describe about 17 cm of laminated primary ash in Pozo 19, southwest corner of B1-1b. Ito et al. (2018), p. 710 and Fig. 7a–b, allow removal at the top. The B, D, E and G labels in Fig. 7c belong to Pozo 25, south extension 1, a separate excavation. Treat this as a minimum at the P67 site proxy. Keep the approximately 20 cm pits at the same locality grouped pending a station tie. |
 | San Andrés | [Ichikawa (2021), Figs. 3–4 and Table S1](https://doi.org/10.15184/aqy.2021.21) and the [excavation ledger](../reaudit/san-andres-trenches.csv) distinguish 14 trenches and five pits. The primary package can include other facies. Use its upper endpoint × 100 as a conditional airfall ceiling if preserved. Trench 3 supplies the existing 52 cm once. Add trenches 1, 2, 6–10, 12–13 and pits 1, 3 and 4. The 0–0.10 m at trench 8 supports ≤10 cm. Leave five dashes and the descending 0.5–0.12 at trench 11 unresolved. Exclude construction fill. All 13 records use one Campana locality proxy (13.803° N, 89.388° W). They cannot establish 13 independent map locations. |
 
 ### Marine check

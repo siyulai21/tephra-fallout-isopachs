@@ -26,6 +26,7 @@ from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.publication import MODEL, PROTOCOL
 from src.empirical_isopach.publication.pages import caution
+from src.empirical_isopach.publication.segmented import displayed
 from src.empirical_isopach.visualization.deposit_field import read_grid
 from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
 
@@ -103,14 +104,15 @@ def split_date_line(points):
 def contours(field, levels, inverse):
     """March the periodic native grid, keeping detached rings and inner loops."""
     angles = np.append(field.angles, 2 * np.pi)
-    values = np.column_stack((field.log10_cm, field.log10_cm[:, 0]))
+    raw = getattr(field, "native", field).log10_cm
+    values = np.column_stack((raw, raw[:, 0]))
     # Interpolate between native rays before tracing steep lateral gradients.
     fine = np.linspace(0, 2 * np.pi, 4 * len(field.angles) + 1)
     z = np.array([np.interp(fine, angles, row) for row in values])
     tracer = contourpy.contour_generator(x=fine, y=field.radii, z=z)
     for level in levels:
         lines = []
-        for polar in tracer.lines(np.log10(level)):
+        for polar in tracer.lines(np.log10(field.native_cm(level))):
             theta, r = polar.T
             theta = np.where(np.abs(theta - 2 * np.pi) < 1e-12, 0, theta)
             # Make identical north endpoints bitwise equal across the cut.
@@ -261,7 +263,10 @@ def map_features(record, meta, rows, coverage):
         for entry in sites:
             entry[0] = entry[0][len(prefix):]
     yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois, **metadata)
-    for level, paths in contours(read_grid(grid), levels, meta["transform_inv"]):
+    field = displayed(read_grid(grid), deposit["terminal"])
+    if deposit["terminal"] and "segmented_map" not in deposit:
+        raise ValueError(f"Redraw {slug} before exporting the segmented map")
+    for level, paths in contours(field, levels, meta["transform_inv"]):
         yield feature(slug, "MultiLineString", paths, cm=level)
 
 
@@ -291,7 +296,7 @@ def compile_catalogue():
 
     # Keep both layers valid GeoJSON and retain the full station and line precision.
     def encode(features, **metadata):
-        collection = dict(type="FeatureCollection", **metadata, features=features)
+        collection = dict(type="FeatureCollection", contour_policy="segmented-sps-v1", **metadata, features=features)
         return json.dumps(collection, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
 
     grids = {v["properties"]["slug"]: v["properties"]["median_grid_sha256"] for v in sites[::2]}

@@ -13,6 +13,7 @@ from shapely.geometry import Polygon
 
 from empirical_isopach.core.catalog import data_directory, datasets
 from empirical_isopach.core.projection import make_laea_transform
+from empirical_isopach.publication.segmented import displayed, target_root
 from empirical_isopach.visualization.deposit_field import read_grid
 from empirical_isopach.visualization.deposit_maps import UNDER, colours
 from scripts import build_catalogue as export
@@ -122,6 +123,7 @@ def test_downloads_and_every_published_level():
     assert max(len(summary), len(paths)) < 1_000_000
     assert export.same_atlas(summary, geo) and export.same_atlas(paths, contours)
     atlas, layer = json.loads(summary), json.loads(paths)
+    assert atlas["contour_policy"] == layer["contour_policy"] == "segmented-sps-v1"
     assert atlas["type"] == layer["type"] == "FeatureCollection"
     assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
     assert all(f["geometry"]["type"] == "MultiLineString" for f in layer["features"])
@@ -212,7 +214,9 @@ def test_downloads_and_every_published_level():
         palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
         assert [band["color"] for band in bands] == [UNDER, *(palette[level] for level in levels)]
         assert set(vent["properties"]["views"]) == set(receipt["map_views"])
-        field = read_grid(base / "median-grid.npz")
+        field = displayed(read_grid(base / "median-grid.npz"), t)
+        assert receipt["segmented_map"]["quadrature_km3"] == pytest.approx(t["volume_km3"], rel=1.e-4)
+        assert receipt["segmented_map"]["max_area_relative_error"] < 1.e-4
         forward = make_laea_transform(*vent["geometry"]["coordinates"])[0]
         for name, frame in receipt["map_views"].items():
             left, bottom, right, top = frame["bounds_km"]
@@ -236,6 +240,8 @@ def test_downloads_and_every_published_level():
                     polygon = Polygon(points)
                     assert polygon.is_valid
                     assert polygon.area == pytest.approx(field.area(cm), rel=.01)
+                    if cm < t["outer_cm"]:
+                        assert polygon.area == pytest.approx(target_root(cm, t)**2, rel=.01)
 
 
 def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():

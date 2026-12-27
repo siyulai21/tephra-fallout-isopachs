@@ -127,7 +127,7 @@
       53
     ],
     "mapped_log10_cm": [
-      0.11519260469055881,
+      -0.08166336160479305,
       1.4081441670237893,
       1.2546467277155484,
       0.9464289963794731,
@@ -182,9 +182,9 @@
       0.45948151498098494,
       0.5746269678174877,
       0.41228405368071863,
-      0.1172178414063309,
-      0.1492427697093116,
-      -0.1438236485580951
+      -0.07639627904930775,
+      0.002861230732733894,
+      -0.8188471868838496
     ]
   },
   "inner_contour": {
@@ -225,7 +225,7 @@
     256.0
   ],
   "median_grid_sha256": "1127dc88dd7137eac93c868c276d16bef1f900ce901a3b5146c19b24da7de3d8",
-  "thickness_area_sha256": "6f9da1257cc535ed7f0dc9677b04099257115b2e4f8bc4813172c67b84319e82",
+  "thickness_area_sha256": "de84259d3b5c33174280f16e156911fc62995e156668a6c2158a71ef6aaca94e",
   "grid_shape": [
     193,
     720
@@ -248,7 +248,7 @@
   "lower_quadrature_order_volume_km3": 0.7942187375504535,
   "field_replay_relative_difference": 0.0007238035512246999,
   "integration_passed": true,
-  "maximum_display_edge_cm": 1.6396933433085374,
+  "maximum_display_edge_cm": 1.399181210578497,
   "antipodal_ring_maximum_cm": 2.382598501672031e-06,
   "check_points_x_y_km_log10_cm": [
     [
@@ -634,5 +634,10 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "ae9d97f1d0f9e78af5e6dc0af7474cbdd24056612724b29e192efe9650843aa2"
+  "figure_sha256": "e3931bc4771c2d986f309acb45eac91dda8962a120c39fd7a25b2d3e2b209cc2",
+  "segmented_map": {
+    "quadrature_km3": 0.15996133130971163,
+    "tail_levels": 2,
+    "max_area_relative_error": 2.6406982811533197e-07
+  }
 }

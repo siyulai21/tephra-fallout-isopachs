@@ -20,6 +20,17 @@ The [Pacific core review](README.md#pacific-core-corrections), 360 cm Opoppu min
 
 [Principal survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Expanded survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv)
 
+## Distal ash at Konan and in the Sea of Okhotsk
+
+The [phase register](../../inputs/shikotsu-1-phases.csv) now records the same three alternatives at two additional sections as at Miwa. Early pumice fallout, co-ignimbrite ash, or both could have contributed. Neither source divides the measured thickness. Retain both as complete local marker beds inferred from the source inventories. The reported observations and fitting data are unchanged.
+
+* **S213 · 江南, 清里町.** [Takarada et al. (2022), GSJ LVI 02, pp. 3, 11 and 33, Fig. A14](https://www.gsj.jp/data/LVI/02/GSJ_MAP_LVI_02_2022_D-L.zip) identify distal ash (支笏第１降下火山灰) between Kutcharo and Mashu deposits, 290 km east-northeast of the caldera. The caption gives 43°47′42″ N, 144°35′06″ E, within 20 m of [feature 213](localities.csv). The point supplies **12 cm**. The authors explicitly include fine material from the pumice fall and ash separated from the eruption column or currents. Page 3 groups the early pumice in Units A and B and describes terminal fallout with surge in Unit F. The field caption distinguishes this ash from the fine pumice at A13. Neither section resolves the A or B pulses or demonstrates F. A single contribution cannot be isolated. The Shari maximum of 26 cm on p. 67 of Nagahashi et al. concerns a wider area.
+* **S198 · MD01-2412.** [Nagahashi et al. (2018), §II, pp. 66–67 and Fig. 1](https://doi.org/10.4116/jaqua.57.65) explicitly include the Okhotsk core in their discussion of widespread Spfa-1. The paired thicknesses are 17.2 cm for KP-1 and **5 cm** for Spfa-1, in caption order. The authors leave open the relative contributions of distant pumice fallout and co-ignimbrite ash. They report no new local separation of those components. Neither the older 3 cm Aso-4 in the same core nor the Kutcharo bed contributes to the Shikotsu thickness.
+
+**Nearby holes.** A fresh check of [Aoike et al. (2010), Figs. 3 and 5, Table 3 and pp. 70–72](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf) confirms T11 in S199 and S200. The C9001A 3H-6 sample at 24–27 cm (28.55–28.58 m) is rich in pumice with a principal glass refractive index range of 1.499–1.504. Its sample interval straddles the reported 28.56 m base. Keep the logged 16 cm and the separate 15 cm at C9002B. The sample establishes the correlation at C9001A without apportioning the fall. Neither hole has the G2 glass comparison of C9001C. The laterally correlated T21 at C9002B belongs to Aso-4. PDF SHA-256 `149f5958c62b8ecc0db32cafbd3a11476eef86cac9d6617b817333921030ecc3`.
+
+The 27 December 2026 check followed 江南, 清里, 支笏第１降下火山灰, Spfa-1, MD01-2412, T11 and NP02 through the GSJ explanatory text, the Japanese papers and the [earlier offshore review](second-review.md). The additional Gai and Okhotsk journal links returned HTTP 403. Keep NP02 unresolved. Elsewhere a GSJ field name alone cannot distinguish the fine distal ash from an early pumice package or resolve the later terminal fall.
+
 ## Fall packages and offshore glass · 27 December 2026
 
 Eight [phase readings](../../inputs/shikotsu-1-phases.csv) now distinguish a mapped pumice package from unresolved alternatives for distal glass. The bed thicknesses, bounds, positions and section decisions remain unchanged.

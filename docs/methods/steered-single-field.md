@@ -35,24 +35,32 @@ $$V_{\rm bulk}=V_{\rm core}+2\times10^{-5}\sum_{j:x_j<X}\int_{x_j}^{\min(x_{j+1}
 
 The factor $2x$ comes from the area differential. Do not add another slab under the mapped core. Thickness quarters as the segment length grows by $\sqrt{2}$, so distant segment volumes asymptotically halve. These are prescribed breakpoints, chosen in development after observing distal underprediction. The initial slope and join alone come from the supported band.
 
-Single-field contours, station forecasts, angular gaps and quartile integrals still describe the fitted SPS surface. Single-field extrapolation replaces the volume outside the join in area order only. The map may show thinner native contours. The quartile surfaces do not bound this volume. [Joint SPS](joint-sps.md) also transforms each component’s outer thickness ranks spatially before summing.
+### From the same curve to the map
+
+The core retains its fitted thickness at every point. Outside it, find the total area of the native SPS field at least as thick as the location of interest, including all separate patches and excluding holes. Evaluate the segmented curve at the square root of that area. This single monotone transformation preserves the ordering of thickness and lets the plume bend with distance.
+
+To draw a line at $t$ in segment $j$, solve $x=x_j+\ln(t_j/t)/k_j$. Then find the native SPS threshold enclosing $x^2$ and trace it on the original interpolant. An outer label can therefore move to a different native contour. Its outline, position, orientation and any detached patches come from SPS at the new area. A level below the Earth-wide minimum has no finite ring. The method never stretches a lobe or changes a bearing independently.
+
+[The implementation](../../src/empirical_isopach/publication/segmented.py) tabulates 4,097 log thresholds with extra resolution near the join. It interpolates native log thickness before applying the transformation. The publication checks the resulting areas at the doubling levels and independently integrates mapped thickness with four Gauss nodes per dimension in every polar cell. Both must agree with the curve within 0.01% relative error. The PDF and web map use the same thresholds. Exported lines are simplified for viewing.
+
+Contour limits, station enclosure, gap volumes and bend checks use the continued field. Held-out forecasts and quartile integrals still describe the native fit. The quartile surfaces do not bound the segmented estimate. [Joint SPS](joint-sps.md) transforms each component’s outer ranks separately before adding their thicknesses.
 
 **Read the sensitivity alongside the estimate.** The [algorithm](../../src/empirical_isopach/thickness_area/terminal.py) also gives a single slope using up to one doubling. The historical whole-profile multi-segment exponential, power law and Weibull fit the selected run and can change the core too. In the volume CSV, `principal` selects only the anchored segmented estimate. The [catalogue](../../comparisons/principal-volumes.csv) retains `terminal_cm` for the join, `terminal_rate_per_km` for its initial rate and `one_octave_km3` for the single-slope diagnostic.
 
 ## What changes across 67 surveys
 
-The segmented estimate exceeds the direct median integral in 8 surveys. In 18 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.
+The segmented estimate exceeds the native median integral in 8 surveys. In 18 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.
 
 | Bulk km³ | Direct SPS | Join (cm) | Core | Segmented tail | Primary | One doubling |
 |---|---:|---:|---:|---:|---:|---:|
-| [Aso-4](../../eruptions/aso-4/README.md) | 500.3 | 2.378 | 280.5 | 345.4 | 625.9 | 635.6 |
+| [Aso-4](../../eruptions/aso-4/README.md) | 494.8 | 2.378 | 278.9 | 349.2 | 628.1 | 636.2 |
 | [Taupō](../../eruptions/taupo-232/README.md) | 298.2 | 3.364 | 10.57 | 24.19 | 34.76 | 32.11 |
 | [Satsuma](../../eruptions/sakurajima-satsuma/README.md) | 50.03 | 4.757 | 4.402 | 3.855 | 8.257 | 7.845 |
 | [Tambora](../../eruptions/tambora/README.md) | 132.5 | 3.364 | 24.29 | 39.28 | 63.57 | 53.15 |
 | [Hunga](../../eruptions/hunga-2022/README.md) | 4.814 | 1.414 | 0.4904 | 3.042 | 3.532 | 2.409 |
-| [Monte Burney MB2](../../eruptions/monte-burney-mb2/README.md) | 9.312 | 3.364 | 2.84 | 13.34 | 16.18 | 11.41 |
+| [Monte Burney MB2](../../eruptions/monte-burney-mb2/README.md) | 9.897 | 3.364 | 2.797 | 16.24 | 19.03 | 13.10 |
 
-For Aso-4 a majority-perimeter screen previously selected a run starting at 13.45 cm and gave about 151 km³ by segmented exponential. The new anchor captures the broader footprint through the turn toward the northeast. The initial slope of the extrapolation matters substantially even with 122 stations. The western closure of the Hunga survey and the Pacific flank of Aso-4 warrant independent evidence. None of the volume comparisons establishes ground truth.
+For Aso-4 a majority-perimeter screen previously selected a run starting at 13.45 cm and gave about 151 km³ by segmented exponential. The new anchor captures the broader footprint through the turn toward the northeast. The initial slope of the extrapolation matters substantially even with 125 records. The western closure of the Hunga survey and the Pacific flank of Aso-4 warrant independent evidence. None of the volume comparisons establishes ground truth.
 
 ## Prediction and geological review
 
@@ -68,4 +76,8 @@ The [paired evidence](../../comparisons/steered-survey.csv) covers all 538 popul
 
 Distal upper-limit loss **worsens** from 0.337 to 0.450 on 141 events. Distal minimum loss is essentially unchanged at 1.210. Averaging by case, quadrant loss worsens in 32 surveys and improves in 28. Santa María has the largest deterioration. These tests assess prediction at sites. They cannot validate the terminal slope or unseen deposit volume.
 
-The [three-scale reviews](../../eruptions/map-reviews.csv) cover every case. At a 2% chord length, the matched 195 thin levels (0.1, 0.25 and 0.5 cm) have zero inward turns of at least 20° and zero outward turns of at least 90°, against 13 and 3 for Regional Reach. All 387 displayed levels resolve as single loops with neither flag. Thirteen maps use the half-centimetre floor. It raises the number meeting the enclosure target from 52 to 57 on the same SPS grids. Smoothness can conceal excess width, as at Spurr, or unresolved secondary directions, as at Laacher See. Mount St. Helens retains a narrow 1 cm tongue but only 141 of 216 modeled records lie within the 0.5 cm contour.
+The earlier 65-survey comparison found no inward turns of at least 20° or outward turns of at least 90° at the 2% chord scale across 195 thin levels, against 13 and 3 for Regional Reach.
+
+The [current three-scale reviews](../../eruptions/map-reviews.csv) cover 67 surveys. Of 403 displayed contours, 59 across 41 surveys lie outside the supported anchor. All 403 and the 201 separate checks at 0.1, 0.25 and 0.5 cm resolve as single loops with neither bend flag. The largest relative area discrepancy across 188 extrapolated doubling levels is 0.00020%. Integrating the mapped fields reproduces all 67 segmented volumes within 0.00013%. These checks concern the continuous field before rendering and simplification.
+
+Recomputing enclosure on the mapped surface moves five outer limits down one doubling step. Fourteen surveys use the 0.5 cm floor. In nine of the 67 surveys even that line falls short of 90% enclosure. Smoothness can conceal excess width, as at Spurr, or unresolved secondary directions, as at Laacher See. Mount St. Helens retains a narrow 1 cm tongue but only 141 of 216 modeled records lie within the 0.5 cm contour.

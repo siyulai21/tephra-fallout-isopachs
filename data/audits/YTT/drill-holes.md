@@ -33,3 +33,116 @@ The earlier [regional decisions](marine.md) and [alternative readings](second-re
 still apply to the single-field fit. The U1446B pod, disturbed U1446C ash and
 disintegrated U1447A interval lack sufficient evidence of local primary thickness.
 No extra layer can be inferred from a sample depth or a station's map proximity.
+
+## C1 and the source of the marine ash
+
+On 27 December 2026 the [Kutterolf et al. article](https://doi.org/10.1016/j.jvolgeores.2023.107879)
+and [appendix workbook](https://ars.els-cdn.com/content/image/1-s2.0-S0377027323001361-mmc3.xlsx)
+were checked together. Table G identifies the holes used in the marine reconstruction.
+Section 5.3.1 proposes a co-ignimbrite source for the C1 fallout. Thirteen logged beds
+match C1 by hole, core and section in Table 1 and appendices D and G. Record the
+authors’ proposed contribution as `ambiguous` at those sections. Keep each bed
+`undifferentiated_distal` because an early contribution remains possible and no
+local contact separates the two sources.
+
+The references in the phase register give the worksheet row numbers, counting
+the title as row 1. At eleven holes the same C1 horizon has two to four glass
+composition averages in D. U1448C and U1449B have one each. The authors interpret
+the chemical groups as possible pumice populations (Fig. 6 and §4.3.2).
+These groups provide no layer widths. At U1449A D211 ends at 52 cm, while
+D209, G99 and Table 1 put the base at 53. Both D rows report 21 cm.
+At U1480H the morphology sample in E at 50–52 cm supplies no extension of the
+logged bed. Keep all existing station bounds, including the partial C1 recoveries.
+
+**Hole register.** G3–111 includes 20 C1 entries at 12 sites, one C2 entry,
+49 other horizons and 39 headings or position rows. These are counts in the
+worksheet. Section 5.3.1 mentions 22 holes at 13 sites. No extra hole was inferred from that
+number. The 13 retained C1 entries represent eight regional stations after grouping the companion holes.
+
+* G7, 21, 24, 30, 33, 48, 51, 61, 68, 83, 99, 103 and 106 match N004, T021,
+  K01, N005, T023, N006, K05, T028, K07, T018, T026, K06 and T027, respectively.
+  G40 names U1447A. Its interpretation cannot be transferred to K03 in U1447B.
+* The [site ledger](second-review/sites.csv) records the other seven C1
+  holes. G28, 35, 37, 40 and 44 correspond to T022, K02, K04, T024 and T025,
+  with disintegration, pod geometry or drilling disturbance. G78 and 80 repeat
+  the disturbed DSDP 215 and 216 intervals T019 and T020.
+* D65, 67 and 69 label 758B-1H-1 at 100–120 cm as event 1. G90, the morphology
+  sample at 105–110 cm in E and Table 1 assign event 2. Section 5.1.1 considers
+  a precursor and favors displacement of the main ash. Exclude this pod.
+  D274 at 8.03 m in U1480E lacks an age and a matching C1 entry in G or Table 1.
+  Its 2 cm cannot extend the upper 1H bed. These checks also preclude summing
+  the deeper lenses with their overlying C1 beds.
+
+## Repeated records and preservation in Table G
+
+Rows 113–251 include 103 YTT labels, one possible YTT, 31 other correlations
+and four blank correlations. The 138 additional locations mentioned in §5.3.1
+include map references. Treating every literature line as a new site would
+duplicate observations and introduce other eruptions. Use the original
+[compilation crosswalk](second-review/compilation-crosswalk.csv) and site ledger
+with these checks.
+
+* G113–116 retain the N007 ceiling on IR-GC1 A. Neither deeper layer adds
+  primary ash. G117, 126–127 and 133 repeat T018, T006, T007 and T008. The
+  second South China Sea core is 17962-4 per the original paper. G125 is a
+  terrestrial ignimbrite range. G128 and 159 point to maps. G130 AAS-V/GC-02
+  remains open for the original 4 cm horizon. At G132 the AAS-22/3 sample
+  width is already reviewed under T049.
+* G137–150 repeat named Ninkovich cores T039, T040, T038, T037, T036, T035,
+  T034, T048, T033, T004, T032, T031, T030 and T029. G165–177 and 187–189
+  repeat legacy Bengal, Sri Lanka, Sumatra and Site 758 values. The 218 and
+  216 labels conflict with the piston-core records. Keep the named stations,
+  the measured 15 cm plus dispersed equivalent at T039 and the X012 hold on
+  anonymous Bengal12. G152–158 and 178–185 refer to the T052–T059 suite.
+  A depth or shard-bearing slice cannot replace the local host constraints.
+* G151 gives 15 cm in the Khunteli Formation without a demonstrated primary
+  face matching N017 or G07. G160–164 repeat G24, the paired G26 samples,
+  T005 and the southern Malaysian G21 compilation location. G193 and G246
+  revisit Jurreru pits, G250 repeats T013. No separate face could be verified
+  for the G245 GS1 reading. G235–236 and 238 lack thickness. G239 is an
+  alternate Morgaon exposure near W04 with reworking evidence in the
+  [earlier audit](selection_manifest.csv). Keep T014 separate.
+* G186 combines an ODP 1143 name with the G205 MD97-2151 position.
+  G133 and 247 corroborate the separate T008 upper bed. **T010 is partial.**
+  G205 reports the 2 cm preserved bed. The audited [Song et al. account,
+  pp. 305–306](https://doi.org/10.1016/S0025-3227(00)00034-7) in the
+  [site ledger](second-review/sites.csv) records ash extending into a 20 cm
+  mixed zone. The visible bed misses that dispersed inventory. No bulk
+  correction is available.
+* G190–192 list BC14 at 18–20 cm and BC20 and BC25 at 16–18 cm as
+  uncertain shard-rich intervals. Keep all three as occurrences. G203 and
+  251 refer to graphical transfers. For G204 use the [Malawi counts](second-review/malawi-profile.md).
+* G206–218 repeat SO93 N012, N010, T041–045, X005, X002, N009, T046,
+  X004 and T047. The recurring approximate 10 cm even covers comparison
+  turbidites at 49KL and 56KL. Preserve the log decisions. **X002 is partial.**
+  G214 specifically flags 51KL as reworked. The 721–741 cm samples and
+  [Pearce et al., Fig. 6](https://doi.org/10.1002/jqs.3149) still support
+  the 20 cm bed. Redistribution could remove or concentrate ash, so the
+  measurement supplies no one-sided correction.
+* G220–224 give proximal sample positions but no fallout thickness. G226–227
+  repeat BAR94-25 with only the first row identified as YTT. G228 matches
+  X007. G229–234 repeat A04, A05, A01, A03, T061 and T060.
+
+The two coverage changes concern preservation. The 116 sections now include
+74 complete and 42 partial sections. Neither the 109 regional estimates nor
+any individual bed value changes. Before interpreting all undivided beds as
+whole deposits, test omission of the two mixed records.
+
+Searches for “Multiple ash layers”, “BC14 BC20 Mascarenhas Pereira Toba”
+and “Correlation of the oldest Toba Tuff” in Crossref, Semantic Scholar
+and the NIO catalogue located the [Central Indian Basin paper](https://doi.org/10.1016/j.jvolgeores.2016.03.011)
+and [Pattan et al.](https://doi.org/10.1007/s12040-010-0027-4).
+Neither original log was recovered through these routes. Reopen the BC and
+AAS leads for contact evidence, sampling resolution and an independent
+correlation of the relevant horizon. The Song and Pearce descriptions above
+use the earlier audited readings. The new check is against Table G.
+The workbook SHA-256 is `15e194bbaf2ac19def29bf02ab45e69a4c0ad07affcd4ec3c40f5aff8b2f5a83`.
+The paper matches the [recorded digest](second-review/source-search.csv).
+
+### Sensitivity to disputed sections
+
+The single-field terminal estimate uses the original reported thicknesses.
+Removing SO93-51KL alone changes 1,408.49 to 1,409.12 km³. Omitting both
+SO93-51KL and MD97-2151 gives 1,436.61 km³. These deletion checks test
+influence only. The retained Song reading covers the 2 cm bed within the
+mixed interval. The 20 cm zone does not enter as an additional observation.

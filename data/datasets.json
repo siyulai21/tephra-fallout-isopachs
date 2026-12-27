@@ -266,13 +266,30 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites",
+        "target": "Aso-4 fallout including opening 4X pumice, the Lake Biwa BT22 core and three Tokachi sections · 125 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
       "file": "inputs/aso-4-expanded-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/shibetsu-provenance.json",
+      "audit": "audits/Aso-4/occurrence-review/hiroo-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-hiroo-fitting.csv",
+          "reported_file": "replay/aso-4-pre-hiroo-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/shibetsu-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-hiroo-phases.csv",
+          "revision": "590fb20d95999a4e0a41b55f4feb67c7b1cc71e3",
+          "sha256": "84a2d40933b86af28987fde3d7f68f2c368cbcc6ecf05120757f724ab54abba3",
+          "reported_sha256": "001e2a312ab1c8625858679a1f271c6866a1acad5270fff15b2c79fba5ff8296"
+        },
         {
           "file": "replay/aso-4-pre-shibetsu-fitting.csv",
           "reported_file": "replay/aso-4-pre-shibetsu-reported.csv",
@@ -542,14 +559,32 @@
       "presentation": {
         "title": "Minoan eruption of Santorini (Thera)",
         "age": "17th–16th century BCE",
-        "target": "Plinian and co-ignimbrite airfall",
+        "target": "Precursory, Plinian and co-ignimbrite airfall · 169 sites",
         "age_source": "https://doi.org/10.1371/journal.pone.0274835",
         "proximal_min_half_width_km": 15
       },
       "file": "inputs/minoan-occurrence-review-fitting.csv",
-      "audit": "audits/Minoan/occurrence-review/marine-provenance.json",
+      "audit": "audits/Minoan/occurrence-review/pulse-overlay-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/minoan-pre-pulse-overlay-fitting.csv",
+          "reported_file": "replay/minoan-pre-pulse-overlay-reported.csv",
+          "audit": "audits/Minoan/occurrence-review/marine-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Minoan eruption of Santorini (Thera)",
+            "age": "17th–16th century BCE",
+            "target": "Plinian and co-ignimbrite airfall",
+            "age_source": "https://doi.org/10.1371/journal.pone.0274835",
+            "proximal_min_half_width_km": 15
+          },
+          "phases_file": "replay/minoan-pre-pulse-overlay-phases.csv",
+          "revision": "590fb20d95999a4e0a41b55f4feb67c7b1cc71e3",
+          "sha256": "e96804ae1273deb53a66e0d999b2db5386afb15c66facb911ce097c9b1ad942f",
+          "reported_sha256": "3250a1c0acab51585fddc7f33c45d39e1fdef875ea2f141e9fb46cb34c7cd5a3"
+        },
         {
           "file": "eruptions/Minoan_occurrence_review_fit.csv",
           "reported_file": "eruptions/Minoan_occurrence_review.csv",
@@ -2663,17 +2698,34 @@
       "presentation": {
         "title": "Monte Burney MB2 (southern Patagonia, Chile)",
         "age": "~4.2 cal ka BP",
-        "target": "MB2 fallout · 31 sites including two 2004 fjord cores",
+        "target": "MB2 fallout · 32 sites including Isla Escarpada and two 2004 fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
       "file": "inputs/monte-burney-mb2-fitting.csv",
       "reported_file": "inputs/monte-burney-mb2-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/steinke-provenance.json",
+      "audit": "audits/monte-burney-mb2/escarpada-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-escarpada-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-escarpada-reported.csv",
+          "audit": "audits/monte-burney-mb2/steinke-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-pre-escarpada.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "MB2 fallout · 31 sites including two 2004 fjord cores",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-escarpada-phases.csv",
+          "revision": "590fb20d95999a4e0a41b55f4feb67c7b1cc71e3",
+          "sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
+          "reported_sha256": "81f65afe3e448afdd99665ad5c232131900e2917e95d2a05855ffcc8df8d6457"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-steinke-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-steinke-reported.csv",

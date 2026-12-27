@@ -2,11 +2,11 @@
 
 ## Local section coverage
 
-**The 31 sections include 30 complete records and one partial record.** The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds three logged beds and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
+**The 32 sections include 31 complete records and one partial record.** The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](steinke-provenance.json)
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](escarpada-provenance.json)
 
-The sections occupy 28 mapped positions from 40.4 to 333.3 km, at bearings 105–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The sections occupy 31 mapped positions from 40.4 to 333.3 km, at bearings 104–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -14,7 +14,7 @@ The sections occupy 28 mapped positions from 40.4 to 333.3 km, at bearings 105�
 
 The original columns show one correlated horizon for this eruption. None resolves multiple explosive fall units within MB2. The entire visible bed enters once at each section as `undifferentiated_distal`. A locally intact bed does not establish which pulses reached that site. Never add distinct cores, radiocarbon brackets, glass analyses or alternative determinations. Exclude older MB1 (~9 ka), separate smaller Burney falls including the ~5.47 ka marker, MB3 and younger events, Hudson H1, Aguilera A1 and Reclús R1. No flow, ignimbrite, erosion cap or known reworked thickness enters.
 
-Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 27 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
+Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 28 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
 
 ## Where the readings come from
 
@@ -39,10 +39,45 @@ Use `complete` for the whole local bed, including intact ranges. Closed interval
 
 **Independent sections.** [Del Carlo et al. 2018](https://doi.org/10.1016/j.quascirev.2018.07.028) (D18), Tables 1 and 3, Figs. 1–3, 12 and `5.3, give the [stations](../../sources/reclus-r1/D18-sites.csv), [layers](../../sources/reclus-r1/D18-layers.csv) and [dates](../../sources/reclus-r1/D18-dates.csv). Preserve DMS at the sampled plots. EO-2L directly overlies dated peat EO-2I (RC490, 4219 ± 241 radiocarbon yr BP) without a reported break. EO-1C lies just above H1. PA-1B is enclosed by soils with desiccation cracks. Overlying charcoal PA-1C gives only a minimum age of 1259 ± 32 radiocarbon yr BP. The latter two assignments rely on stratigraphy and shard comparisons. Keep 2–4 and 2–5 cm as intervals. RTB-1B has reworking at both boundaries and dispersed charcoal in its upper 3 cm. The preserved primary share could be at most 15 cm. Neither a retained clean segment nor an upper bound on original fallout follows from the disturbed 12–15 cm span. The age is disputed. Keep RTB-1 out. D18 favour 1910 for RR-2B.
 
-[Mansilla 2015](https://dspace.stir.ac.uk/handle/1893/21979) ``2.1.1–3, pp. 67–68, Table 3.1 and Figs. 3.1, 3.3–4 give three complete B2 intervals. Use visible white coarse silt in lake mud at RG and peat at PY and LL. LL spans 586–590 cm even though the loss-on-ignition peak spans 587–589. [McCulloch et al. 2023](https://doi.org/10.1016/j.palaeo.2023.111822) ``2.1 and 3.1, Table 1 and Fig. 3 report the 223–226 cm bed in PU98. The cited MB2 age is a marker age. The four core positions agree with the corresponding [R1 station records](../reclus-r1/ledger.csv). LL plots within the lake mask, PBR, PH and CV on the water side of the mapped coast. No shoreline snapping.
+[Mansilla 2015](https://dspace.stir.ac.uk/handle/1893/21979) ``2.1.1–3, pp. 67–68, Table 3.1 and Figs. 3.1, 3.3–4 give three complete B2 intervals. Use visible white coarse silt in lake mud at RG and peat at PY and LL. LL spans 586–590 cm even though the loss-on-ignition peak spans 587–589. [McCulloch et al. 2023](https://doi.org/10.1016/j.palaeo.2023.111822) ``2.1 and 3.1, Table 1 and Fig. 3 report the 223–226 cm bed in PU98. The cited MB2 age is a marker age. The four core positions agree with the corresponding [R1 station records](../reclus-r1/ledger.csv). LL plots within the lake mask, PH and CV on the water side of the mapped coast. [PBR](#peat-bog-positions) now uses the bog position. No shoreline snapping.
 
 **Marine record.** [Aracena et al. 2015](https://doi.org/10.1016/j.palaeo.2015.06.023) `3, Figs. 1 and 3 locate MD07-3132 in the Whiteside Channel, 301 m water depth, IMAGES XV, R/V Marion Dufresne, February 2007. [PANGAEA.774038](https://doi.org/10.1594/PANGAEA.774038) confirms the MD159 Pachiderme event at 53°44.17′ S, 70°19.03′ W. Their identified 592–600 cm bed is 8 cm thick. The analytical sampling step happens to be 8 cm too. The deeper 1060 and 1248 cm markers are H1 and MB1. Treat the ash correlation as the investigators’ interpretation, with possible redistribution. Test omission.
 
+
+## Peat bog positions
+
+On 27 December 2026 a Crossref search for `Puerto del Hambre peat
+Brunswick PBr2 Kilian Biester` led from K03 to the pore-water study
+by [Biester et al. (2006)](https://doi.org/10.5194/bg-3-53-2006),
+§§2.1–2.4, pp. 54–56, Figs. 1 and 3. The authors cite K03 for the
+tephra in these three rain-fed bogs. Compare the ash depths with
+[K03 Table 1a](https://www.scielo.cl/fbpe/img/rgch/v30n1/tab4a-pag.27.jpg),
+[Table 1b](https://www.scielo.cl/fbpe/img/rgch/v30n1/tab4b-pag.28.jpg)
+and [Fig. 4](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_10.jpg).
+[Broder et al. (2012)](https://doi.org/10.5194/bg-9-1479-2012),
+pp. 1480–1481 and Fig. 1, identify the SkyI and PBr2 bogs studied
+by K03 and distinguish SkyII further east.
+
+Use the 2006 coordinates as **bog locations**. Their reported 20 cm
+spacing between pore-water and coring holes describes their own
+sampling. It cannot establish a common hole with K03. Convert by
+negating degrees plus decimal minutes divided by 60, assuming WGS84.
+All three points fall on land on full-resolution GSHHG. The K03
+bed measurements stand unchanged. The table gives geodesic shifts
+from the [prior positions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/590fb20d95999a4e0a41b55f4feb67c7b1cc71e3/data/audits/monte-burney-mb2/ledger.csv).
+
+| K03 bed and 2006 site | Printed position | Shift | Evidence and remaining uncertainty |
+|---|---|---:|---|
+| GC1 · GC1 | 52°47.443′ S, 72°56.616′ W | 2.09 km | The GC1 cushion bog and the upper ash near 95 cm in Fig. 3a match K03's ombrogenic core and its 85–105 cm marker. Fig. 3a ends above MB2. [K03 Fig. 1c](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_07.jpg) places GC1 northwest of GC2 and farther from Chandler. GC2 is minerogenic and retains its S08 proxy. |
+| SKY1 · SKY | 52°30.668′ S, 72°07.505′ W | 4.50 km | **Weakest match.** Fig. 3b shows ash near 180 cm, consistent with 172–180 cm in Sky-1. The profile approaches 3 m, the depth reported for SkyI by Broder et al. Their SkyII has a different ash depth of 265 cm. SKY lies 10.48 km northeast of ES1 at 56°, farther than K03's roughly 7 km. Prefer the published bog position over an assumed 45° heading and approximate range. |
+| PBR · PBR | 53°38.281′ S, 70°58.029′ W | 5.39 km | Fig. 3c places ash near 210–220 cm, consistent with PBr-2 at 213–220 cm. Broder et al. cite K03 for the 6.5 m deep PBr2 bog. The older PH record at 245–248 cm lacks a tie to that plot. Its whole-minute S08 position remains unresolved and plots offshore. |
+
+The new positions separate GC1 from GC2 and PBR from PH. Only the
+two Porvenir records still share coordinates. The shaded bands,
+slice sizes and chemistry give no additional measurements. In
+particular Broder's later PBr2 core stops at 3 m and has ash near
+175 cm, so do not equate its depth with K03's. Original drive
+coordinates could supersede these three locality assignments.
 
 ## Registering the fjord stations
 
@@ -53,7 +88,7 @@ K13 gives no numeric BA1 or LMP1 position in its core descriptions. The western 
 - Extract the 1499 × 1179 JPEG (PDF page 4, object 8). Red station symbols carry positions only. Count from the upper-left pixel centre, right and down. The 15 edge ticks constrain longitude along the top and bottom and latitude at right. Assume UTM 18S on WGS84, fit separate origins and pixel scales by least squares in the labelled coordinate, and inverse-project to WGS84. The source does not specify the datum. Signs, weights, coefficients and residuals are in the registration file.
 - BA1 at (195.4, 356.2) gives E 616352 m and N 4160078 m, or 73.27823° W, 52.69670° S. The 146 m pixels and roughly 10-pixel symbols imply kilometre-scale support. Tick RMS is 0.31 pixel, leave-one-out RMS 0.52 and maximum 1.24. The repeat on 24 December 2026 was a self-check of labels plus a separate colour-component calculation. Both accepted centres and ES1 agree within 0.15 pixel. MA1 overlaps the red frame. Keep only its visual pick for identification.
 - [01–08](details-1.png) cover PALM1, TML, BA1, LM1, MA1, GC2, CH1 and EN1. The CH1 and GC2 map positions differ by 1.1 and 3.0 km from the S08 table, EN1 by 1.8 km from the K13 text. [09–16](details-2.png) cover ME1, VO1, ES1, BW2, EC, ALTA1, SK1 and OTW2. ALTA1 agrees within 0.24 km. K13 repeats the ALTA1 longitude for OTW2, 22.6 km off the mark. The first column in [K13 Fig. 4](https://www.scielo.cl/pdf/ainpat/v41n2/art01.pdf#page=7) explicitly labels OTW2 **4150-T** at about 0.95 m, between 3300-T and 9050-T. Its depth and the line weight do not give a measured width. The same graphic uses similar strokes for millimetre-scale Aguilera and centimetre-scale Burney beds.
-- ES1 in S08 at 52°42′ S, 72°18′ W is 15.0 km from the K13 island station. K03 Fig. 3 and S08 give 10 cm at 335 cm, but the later K13 Fig. 4 correlates the deep marker near 3.2 m with ~9.05 ka and puts 4.15 ka near 1.1 m. Withhold the old width. K03 locates the Sky-1 peat core roughly 7 km northeast of ES1. Use the WGS84 forward solution from the mapped island station at 45°, approximately 52.522° S, 72.189° W. This field proxy is uncertain by several kilometres. The S08 Sky-1 point lies 34.8 km away near the open-water SK1 sediment record. Preserve that alternative in the sensitivity comparison.
+- ES1 in S08 at 52°42′ S, 72°18′ W is 15.0 km from the K13 island station. K03 Fig. 3 and S08 give 10 cm at 335 cm, but the later K13 Fig. 4 correlates the deep marker near 3.2 m with ~9.05 ka and puts 4.15 ka near 1.1 m. Withhold the old width and use the [separately logged shallow layer](#isla-escarpada). K03 locates the Sky-1 peat core roughly 7 km northeast of ES1. The earlier WGS84 forward solution from the mapped island station at 45° gave approximately 52.522° S, 72.189° W. The S08 Sky-1 point lies 34.8 km from this proxy near the open-water SK1 sediment record. The current [bog position](#peat-bog-positions) uses the peat survey.
 
 ## Core logs of the Skyring transect
 
@@ -65,6 +100,67 @@ K13 gives no numeric BA1 or LMP1 position in its core descriptions. The western 
 | VO1 | 664949, 4145058 (Fig. 3.38), 1.61 km | VO-1 in Estero Vogel, matching the 468 cm core in 25 m of water in K13 Fig. 4. The pumice and plagioclase bed spans 146–148 cm, **2 cm** (pp. 76–77, Fig. 3.43). Infer whole local coverage from its position within 340 cm of homogeneous clayey sediment (Fig. 3.40). The separate 2 mm ash at 343 cm is older. |
 | LMK1 | 639018, 4149384 (Fig. 3.92), no offset available | Lmk-1 at Low Martillo Lake has a discrete bed in clay. §§3.8.2–3 give 566–571 cm, Fig. 3.95 and §§3.8.6–7 give 566–572 cm and 6 cm. Retain **5–6 cm** across the two descriptions of the same bed. The wood and coarse debris are 6 cm above it. The nearest Bahamondes peat cores are 2.03 km away. |
 | CH1 | 641424, 4145765 (Fig. 3.77), 0.81 km | The Ch-1 log (§§3.7.1–3) confirms K03’s **6 cm**. The projected position moves 307 m from the S08 minute-rounded coordinate. Exclude all later reworked material above 408 cm, including the pumice extending to about 225 cm (pp. 123, 137). |
+
+### Isla Escarpada
+
+On 27 December 2026 the review of Seno Skyring moved **ES1** from
+the [previous archive](archive-pre-escarpada.json) into the survey.
+The [31-section edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/590fb20d95999a4e0a41b55f4feb67c7b1cc71e3/data/inputs/monte-burney-mb2-reported.csv)
+excluded a disputed deep marker. The new observation is **2 cm at
+113 cm depth** in the same core, using the later correlation.
+
+* **Core identity.** Baeza Urrea (2005), §3.3.1, p. 57, places ES-1
+  about 3 km south of the northern shore. The reported 686203 W,
+  4172659 S gives 72.252725455° W, 52.564217832° S under the UTM
+  interpretation above. This point falls in water on full-resolution
+  GSHHG, 0.68 km from the [registered station](registration.json)
+  in K13 Fig. 2. ES-1 and [K13 Fig. 4, ES1](https://www.scielo.cl/pdf/ainpat/v41n2/art01.pdf#page=7)
+  agree on 407 cm recovery, 78 m water depth and the succession of
+  ash near 1.1, 2.8 and 3.1 m. K03's approximate 4.2 m and 80 m
+  description and S08's rounded locality do not warrant a second
+  record. The earlier SKY1 peat proxy lies 6.36 km northeast of
+  the new ES1 position. See the [peat survey](#peat-bog-positions)
+  for the alternative distance and uncertainty.
+* **Measured bed.** Baeza §§3.3.2–3, pp. 60–62, logs the 2 cm of
+  fine ash with plagioclase in homogeneous silty sediment extending
+  from 0 to 140 cm. Infer complete preservation of a discrete local
+  bed. The author gives the width directly without specifying
+  contact depths. Currents could still redistribute the ash. The
+  113 cm depth identifies the horizon, and the symbol width in
+  Fig. 4 contributes no thickness.
+* **Revised correlation.** Baeza pp. 62 and 205 called the shallow
+  ash a ~2.05 ka Burney fall. K13 Fig. 4 resolves two nearby
+  markers. The lower one at about 1.14 m follows the dotted
+  4150-T tie from VO1 to BW2. The upper, thinner marker near
+  1.07 m is 3300-T (Aguilera). K13 p. 12 reports the 4.15 ka
+  event in all these cores and restricts detection of the 2.05 ka
+  event to other sites. [K03 Fig. 5b](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_11.jpg)
+  also puts the shallow ES1 glass in the Burney group, although
+  its 122 cm label differs by 9 cm and cannot identify an eruption
+  on its own. The explicit later correlation and depth match support
+  the 113 cm assignment. There is no independent local age for it.
+  Baeza rejects the anomalously old total-carbon age at 329 cm.
+  Check sensitivity by omitting ES1.
+* **Excluded horizons.** K13 assigns the deeper pair to 8020-T
+  and 9050-T. Retain neither the 276–280 cm bed nor the 302–328 cm
+  package (Baeza Fig. 3.31, formerly assigned to MB2). The legacy
+  10 cm record near 335 cm also stays out. The three widths
+  describe different observations and cannot delimit an MB2 range.
+
+The search followed `Isla Escarpada`, `ES-1`, `ES1`, `113 cm`,
+`Bahía Williams` and `tephra layer` in the Skyring logs and compared
+all ten K13 Fig. 4 columns with the field register. The old BW
+drive lacks the marker. Baeza pp. 44–56 reports a second core with
+ash near 430 cm, whereas K13 puts BW2's younger marker well above
+that depth. Neither establishes another width. At Bahía Inútil
+(IN-1), pp. 91–93 and Table 3.2, the 1 cm ash near 225 or 229 cm
+overlies plant remains at 356 cm dated to 2460 ± 30 radiocarbon
+yr BP. The proposed origins are younger Burney ash or redeposited
+MB2. Exclude it from primary MB2. Searches for `"Monte Burney" peat
+tephra lake Magallanes` and `"Bahamondes" Skyring isotope peat Chile`
+in DataCite returned no new logs. OpenAlex and some Crossref
+requests were rate limited. A revised individual glass profile
+through the ES1 shallow pair could resolve the remaining ambiguity.
 
 ### Lago Muy Profundo
 
@@ -78,7 +174,7 @@ The three deeper drives lie just 17–22 m apart. **Do not combine them.** The p
 | LMP-3 | 620379, 4154334 | 29–34 cm contains at most 5 cm of ash. The author does not quantify sediment admixture by core. |
 | LMP-4 | 620383, 4154317 | The drive stops at 45 cm within the logged package. §3.9.2 and Fig. 3.102 put its top near 29 cm, §3.9.3 at 39 cm. Neither establishes a complete primary interval. |
 
-These are geometric limits on what survived in a mixed interval. No retention or packing evidence transfers them to the original local fall. Keep the four drives in the [archive](archive-sites.json). Likewise, Baeza Fig. 3.31 assigns a deep Escarpada layer to MB2, but the later K13 log places MB1 at that depth. Retain the ES1 exclusion.
+These are geometric limits on what survived in a mixed interval. No retention or packing evidence transfers them to the original local fall. Keep the four drives in the [archive](archive-sites.json). The [deep Escarpada layer](#isla-escarpada) remains excluded independently of the new shallow reading.
 
 ### Karukinka peat
 
@@ -86,7 +182,7 @@ These are geometric limits on what survived in a mixed interval. No retention or
 
 ## Other reported evidence
 
-**K03 [Fig. 6a](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_12.jpg).** Read the upper panel, leaving the lower contour map and Fig. 7 area curve out of the measurements. The three western 13, 15 and 10 cm marks are in the Gran Campo sector. The authors sampled about 40 profiles plus peat and lake cores there. S08 gives a collective 13–15 cm soil range. Without a key to the individual profiles the symbols cannot be assigned independent sections safely. Test one regional interval at the S08 proxy. The Skyring 10 cm reading cannot resolve the disputed ES1 horizon. Eastern 5, 5, 2–3, 3, 2 and 1 cm marks revisit the historical network without unambiguous new station identities. The numbers in parentheses point to sources. The open symbols are possible Auer Tephra III equivalents, with no secure MB2 assignment.
+**K03 [Fig. 6a](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_12.jpg).** Read the upper panel, leaving the lower contour map and Fig. 7 area curve out of the measurements. The three western 13, 15 and 10 cm marks are in the Gran Campo sector. The authors sampled about 40 profiles plus peat and lake cores there. S08 gives a collective 13–15 cm soil range. Without a key to the individual profiles the symbols cannot be assigned independent sections safely. Test one regional interval at the S08 proxy. The Skyring 10 cm reading cannot resolve the superseded deep ES1 assignment. Eastern 5, 5, 2–3, 3, 2 and 1 cm marks revisit the historical network without unambiguous new station identities. The numbers in parentheses point to sources. The open symbols are possible Auer Tephra III equivalents, with no secure MB2 assignment.
 
 A separate **5–10 cm** filled point credited to Hansen (oral communication, 2001) has no field ID. On the 600 × 739 image the point is at (229.5, 246), the Burney triangle near (210, 168), the scale 200 km per 129 px and the 52° and 54° ticks near rows 164 and 300. Vent-centred equal-area offsets give 72.9453° W, 53.4159° S. Applying the printed latitudes instead gives 53.2059° S, 23.4 km away. The ticks place the source itself 30 km north of its known position. Even the tentative ties to the Bahamondes and Escarpada groups miss by 11–14 km using the vent. Preserve both readings of position for sensitivity only. A named station or registered log would resolve whether the point is on land or in the strait.
 
@@ -129,6 +225,20 @@ Searched English and Spanish by volcano and by receiving archive. OpenAlex, Cros
 | 15845–15856 | OT, POR, RUS, ORO, LP, CM and PH repeats. Use 6 cm for OT from the actual station row in S08 over the exported 3. Sahlstein and Salmi #16 have chemistry and a common source placeholder at 52.325° S, 73.38° W. [S08 Table 5](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/5) supplies no station widths for them. |
 
 Stop at the available logs and site evidence. Priority leads are a dated proximal section, a new western transect, the Hansen field notes, and original core logs that settle the conflicts above. Another analysis of the same glass samples would leave these gaps open.
+
+## Sensitivity of the 32-section reconstruction
+
+The [current field](../../../eruptions/monte-burney-mb2/README.md) gives 13.099 km³ with a terminal exponential tail. Repeating the fit on the original 31 records and positions gives 11.410. Adding ES1 alone gives 12.700. Moving just the bogs gives 11.881. Reverting only SKY1 to the earlier position gives 13.254. All use the limited-perimeter screen at 3.364 cm. The 5.25 cm median at ES1 exceeds the logged 2 cm. A sensitivity run halving ES1 to 1 cm switches to sparse brackets at 2.378 cm and gives 13.314 km³. There is no basis for applying that hypothetical thinning to the observation.
+
+The same eight distal measurements give loss 0.936, previously 0.982. Geographic block loss moves from 1.034 to 1.008 and quadrant loss from 1.567 to 1.593. The wide azimuth gap and uncertainty in the revised ES1 correlation still limit the inferred area.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.008 (28) | 100.0% | 1.313 (1) | — | 1.506 (3) |
+| Quadrants | 1.593 (28) | 100.0% | 0.417 (1) | — | 2.261 (3) |
+| Outer distance band | 0.936 (8) | 100.0% | — | — | — |
+
+Measured loss is mean negative log predictive density. Lower values indicate better predictive performance. The coverage column uses measurements only.
 
 ## How far do the observations constrain volume?
 

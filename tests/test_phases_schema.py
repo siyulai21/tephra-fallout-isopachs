@@ -242,6 +242,10 @@ def test_ilopango_field_stops_and_excavations():
         bed, = groups[key]
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("G", "single_phase", "certain")
         assert ledger[key]["total_TBJ"] == ledger[key]["G"] == (bed["Thickness"] or ">" + bed["Limit_cm"])
+    for i in (15, 63, 72, *range(105, 115), *range(116, 125)):
+        bed, = groups[f"SM1-P{i}"]
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "undifferentiated", "undifferentiated_distal", "ambiguous")
     assert endpoints(groups["HS83-07"][0]) == (1, 50)
     assert endpoints(groups["HS83-44"][1]) == (20, 25)
     assert groups["HS83-48"][-1]["Limit_cm"] == "67"
@@ -578,7 +582,10 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
         key = r["EvidenceID"]
         beds = groups[key]
         assert beds and all((b["Lon"], b["Lat"]) == (r["Lon"], r["Lat"]) for b in beds)
-        if len(beds) > 1:
+        if key == "EV-S36":
+            assert r["Kind"] == "lower_limit"
+            assert sum(endpoints(b)[0] for b in beds) == Decimal(r["Limit_cm"]) == Decimal("3.5")
+        elif len(beds) > 1:
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
         elif key == "LST-527":
             assert r["Thickness"] == "9" and endpoints(beds[0]) == (Decimal("7.8"), 8)
@@ -636,15 +643,43 @@ def test_minoan_logged_facies_and_component_qualifiers():
             assert (bed["Phases"], bed["SectionCompleteness"]) == ("A", "partial")
 
 
-def test_minoan_marker_classes_never_merge_across_panels():
+def test_minoan_join_only_isolated_four_pulse_exposure():
+    from pyproj import Geod
+
     groups = sections("minoan")
-    marks = read(DATA / "audits/Minoan/occurrence-review/precursor/pulse-markers.csv")
+    src = DATA / "audits/Minoan/occurrence-review/precursor"
+    marks = read(src / "pulse-markers.csv")
     eligible = {m["id"]: m for m in marks if m["facies"].startswith("Precursory fall")}
-    assert {k for k in groups if k.startswith("EV-P")} == eligible.keys()
     assert [sum(m["pulse"] == p for m in eligible.values()) for p in "1234"] == [5, 6, 6, 8]
+    joined = {"EV-P1-36", "EV-P2-37", "EV-P3-39", "EV-P4-56"}
+    assert {b["EvidenceID"] for b in groups["EV-S36"]} == joined
+    assert {k for k in groups if k.startswith("EV-P")} == eligible.keys() - joined
+    survey = expanded_rows("minoan")
+    assert {k for k in survey if k.startswith("EV-")} == {"EV-S36"}
+    assert len(survey) == 169 and len(groups) == 192
+    anchor = eligible["EV-P1-36"]
+    geod = Geod(ellps="WGS84")
+    overlay = read(src / "overlay.csv")
+    assert len(overlay) == 23
+    assert {r["marker"] for r in overlay} == eligible.keys() - {"EV-P4-22", "EV-P4-26"}
+    for row in overlay:
+        mark, base = eligible[row["marker"]], eligible[row["anchor"]]
+        assert (mark["longitude"], mark["latitude"]) == (row["source_lon"], row["source_lat"])
+        distance = geod.inv(float(base["longitude"]), float(base["latitude"]),
+                            float(mark["longitude"]), float(mark["latitude"]))[2]
+        assert row["offset_m"] == f"{distance:.1f}"
+        if row["marker"] in joined:
+            assert row["decision"] == "EV-S36" and base == anchor and distance < 33
+        else:
+            assert row["decision"] == "hold"
     for key, mark in eligible.items():
-        bed, = groups[key]
-        assert (bed["Lon"], bed["Lat"]) == (mark["longitude"], mark["latitude"])
+        if key in joined:
+            bed, = (b for b in groups["EV-S36"] if b["EvidenceID"] == key)
+            point = anchor
+        else:
+            bed, = groups[key]
+            point = mark
+        assert (bed["Lon"], bed["Lat"]) == (point["longitude"], point["latitude"])
         assert (bed["Phases"], bed["SectionCompleteness"]) == ("P" + mark["pulse"], "partial")
         assert endpoints(bed) == (Decimal(mark["lower_cm"]), Decimal(mark["upper_cm"]))
 
@@ -1169,7 +1204,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 31
+    assert len(ledger) == len(groups) == len(survey) == 32
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1182,11 +1217,16 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == 28
+    assert len(positions) == audit["distinct_fitted_coordinates"] == 31
+    assert survey["ES1"]["Thickness"] == "2"
+    assert positions["-72.252725455", "-52.564217832"] == {"ES1"}
+    assert positions["-72.943600000", "-52.790716667"] == {"GC1"}
+    assert positions["-72.125083333", "-52.511133333"] == {"SKY1"}
+    assert positions["-70.967150000", "-53.638016667"] == {"PBR"}
     assert (survey["PAR04"]["Thickness"], survey["BA04"]["Thickness"]) == ("14", "6")
     assert positions["-73.393333333", "-52.693150000"] == {"BA04"}
     assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
-        ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
+        ["POR-131", "POR-93"]]
     assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1"}
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
             if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5"),
@@ -1208,7 +1248,9 @@ def test_monte_burney_mb2_sections_and_registration():
         assert survey["SK1"][field] == sections("reclus-r1")["SK1"][0][field]
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     held = {s["id"] for s in inventory["sites"]}
-    assert {"RTB-1", "ES1", "PMG"} <= held
+    before = json.loads((DATA / case["previous_inputs"][0]["archive_evidence"]).read_text())
+    assert {s["id"] for s in before["sites"]} == held | {"ES1"}
+    assert {"RTB-1", "PMG"} <= held and len(held) == 13
     assert held.isdisjoint(survey)
 
 
@@ -1264,7 +1306,7 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 122
+    assert len(aso) == 125
     assert endpoints(aso["HOK-SHIBETSU"][0]) == (10, 15)
     bt22, = aso["BIWA-BT22"]
     assert (bt22["Lon"], bt22["Lat"], bt22["Limit_cm"]) == ("136.0509918", "35.2481940", "2")
@@ -1397,6 +1439,26 @@ def test_ytt_hole_register_and_contact_ranges():
     assert endpoints(groups["T021"][0]) == (45 - 40, 44 - 38)
     assert endpoints(groups["P14"][0]) == (59 - 46, 59 - 45)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in ("T027", "T028", "P13", "P14"))
+
+
+def test_revisited_marine_and_terrace_logs():
+    groups = sections("ytt")
+    for key in ("T018", "T021", "T023", "T026", "T027", "T028", "N005", "N006",
+                "N004", "K01", "K05", "K06", "K07"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
+    for key, cm in (("X002", "20"), ("T010", "2")):
+        bed, = groups[key]
+        assert (bed["SectionCompleteness"], bed["Thickness"]) == ("partial", cm)
+    japan = sections("shikotsu-1")
+    for key in ("S198", "S213"):
+        bed, = japan[key]
+        assert bed["PhaseAttribution"] == "ambiguous" and len(bed["Phases"].split("|")) == 3
+    aso = sections("aso-4")
+    for number, bounds in (("02", (0, 9)), ("03", (7, 14)), ("05", (0, 9))):
+        bed, = aso["NH01-" + number]
+        assert endpoints(bed) == bounds
+    assert "NH01-04" not in aso
 
 
 def test_ytt_companion_recoveries_are_not_extra_regional_stations():
@@ -1823,7 +1885,21 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
         assert len(shifts) == len(ledger) == count
         for table, field in (("reported_file", "EvidenceID"), ("phases_file", "SectionID")):
             seen = set()
-            for orig, row in zip(read(DATA / archive[table]), read(DATA / case[table]), strict=True):
+            current = read(DATA / case[table])
+            if slug == "minoan":
+                marine = read(DATA / case["previous_inputs"][0][table])
+                if table == "reported_file":
+                    assert current[:-1] == marine and current[-1]["EvidenceID"] == "EV-S36"
+                else:
+                    for before, after in zip(marine, current, strict=True):
+                        if after["SectionID"] == "EV-S36":
+                            assert before["SectionID"] == after["EvidenceID"]
+                            assert {k for k in after if before[k] != after[k]} <= {
+                                "SectionID", "Lon", "Lat", "Site", "Reference"}
+                        else:
+                            assert before == after
+                current = marine
+            for orig, row in zip(read(DATA / archive[table]), current, strict=True):
                 key = row[field]
                 if (slug == "campanian-ignimbrite" and table == "phases_file"
                         and key in {"T1-" + name for name in CI_UNSPLIT}):
