@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Primary Plinian Unit A fallout of the 7.3 ka Kikai–Akahoya eruption. Exclude Unit B and the later climactic deposits. Bracket the uncertain fall share of A2.",
+      "sha256": "b9568bb4446f604b70b02e9e696d8e3cdd54ff4f09b3f4c28660bb57dcab1cec"
+    }
+  },
+  "fitting_sha256": "75233c1283bbec9248411ab2e8c8cb049dff38469c478210bff7dfe837c1a66f",
+  "rows_reviewed": 374,
+  "rows_fitted": 189,
+  "vent_lonlat": [
+    130.305,
+    30.793
+  ],
+  "distinct_fitted_coordinates": 189,
+  "reported_events": {
+    "measurement": 160,
+    "lower_limit": 18,
+    "interval": 10,
+    "upper_limit": 1
+  },
+  "archive_records": 184,
+  "source_sha256": {
+    "1-s2.0-S0377027326000144-mmc2.xlsx": "d3809e9338720dbeb88d20ae4291f05b3e5b0d0b168429b341ecb7a90c16602b",
+    "gh82-2.csv": "3c7467764c2c8e84382ca512f9bb06119a132226f121e69287ac68b76199914f",
+    "hokuriku.csv": "0175fa639e18d0e4aa25ce934fcfe1c0a2a838ccde38fdfbaf9b797b35aca821",
+    "miyawaki.csv": "b893f785c4cabf443a7fa4b3bb9e16b8d55c8dea2dd341f26af8051e8e8ad61c"
+  },
+  "phases_sha256": "febfa4b6698c93954d993457f8c4ee311be8561def41ead11cd087900f91a29f",
+  "previous_audit": "audits/kikai-akahoya/ky-provenance.json",
+  "accounts": "audits/kikai-akahoya/kumano.md",
+  "principal_limits": [
+    {
+      "evidence_id": "KA-YANA",
+      "interpreted_upper_cm": 6,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2024), report 227, doi:10.24484/sitereports.142176, Table 2, p. 11, photo 4. VIIb contains initial Akahoya fall pumice. Conditional host ceiling. Longitude corrected by 1′ west using Figs. 1–2 and GSI.",
+      "qualifications": "The light-brown pumice unit contains initial fallout. The ceiling assumes local retention within VIIb without substantial compaction. Exclude the overlying 30 cm ash."
+    }
+  ]
+}

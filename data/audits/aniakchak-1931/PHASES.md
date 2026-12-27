@@ -1,8 +1,10 @@
 # Aniakchak 1931 airborne deposits from the opening pumice to the crater rim
 
-**Current primary survey** · [58 sites and holdout scores](../../../eruptions/aniakchak-1931-t1/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
+**27 December 2026** · [Field edition at 59 sections](FIELD.md) · [Catalogue maps](../../../eruptions/aniakchak-1931-t1/README.md). The earlier survey and diagnostics below preserve the preceding interpretation.
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+**Previous primary survey** · 58 sites and holdout scores · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
+
+Earlier comparisons below retain their original targets and methods.
 
 The [phase register](../../inputs/aniakchak-1931-t1-phases.csv) contains **91 readings at 58 sections**. It carries forward all 37 [T1 readings](T1.csv) and adds 54 readings at 21 new and 33 previously measured sections. The [catalogue reconstruction](../../../eruptions/aniakchak-1931-t1/README.md) uses the preserved sequence. The [contact review](CONTACTS.md) updates Site 10, NA02-10C and the section at 02ANBLB037. The [expanded map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/aniakchak-1931-t1/results/expanded-transport-trend.png) tests the preserved airborne sequence. **Only one unconstrained measurement supports its predictive check.** Use the sections for field comparisons. The whole-eruption volume remains poorly constrained.
 
@@ -32,7 +34,7 @@ The [earlier search](SEARCH.md), [sample decisions](../../sources/aniakchak-1931
 
 The joint partition `T1 T2 T3` has 37, 42 and two direct supports with automatic distal totals disabled. Seven provisional T2 assignments, NA02-10C and the bomb-bearing bed have unresolved membership. The two T3 faces alone cannot resolve its footprint. No row asserts `cumulative_all`.
 
-For the [expanded survey](../../inputs/aniakchak-1931-t1-expanded-reported.csv), take just one positive minimum per Nicholson section. Add lower endpoints only for the 33 logs where T1 and T2 are physically superposed. Keep PR126's ceiling and undifferentiated reading separately. The [fitting CSV](../../inputs/aniakchak-1931-t1-expanded-fitting.csv) fits 56 minima at their thresholds and scores withheld minima as exceedances. The [replay commands](../../README.md) use the common inferred T1 vent, an approximation for later activity.
+For the [expanded survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/aniakchak-1931-t1-expanded-reported.csv), take just one positive minimum per Nicholson section. Add lower endpoints only for the 33 logs where T1 and T2 are physically superposed. Keep PR126's ceiling and undifferentiated reading separately. The [fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/aniakchak-1931-t1-expanded-fitting.csv) fits 56 minima at their thresholds and scores withheld minima as exceedances. The [replay commands](../../README.md) use the common inferred T1 vent, an approximation for later activity.
 
 The revised median map integrates to **0.2979 km³**. Pointwise quartile surfaces integrate to 0.1655 and 0.6274 km³. There is no joint volume interval. Segmented exponential, power and Weibull extrapolations give 0.1722, 31.31 and 0.1584 km³. Treat the power tail with particular caution.
 

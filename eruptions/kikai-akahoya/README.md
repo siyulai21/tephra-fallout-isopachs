@@ -1,20 +1,20 @@
 # Kikai–Akahoya eruption
 
-**Eruption age** 7.3 ka · **Mapped fallout** Plinian fallout, Unit A. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108541)
+**Eruption age** 7.3 ka · **Mapped fallout** Opening Plinian fall, Unit A, including the Yanagisako host limit. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108541)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 188 observations · **5.109 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7524 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.065 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.109 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 189 observations · **5.106 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7487 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.062 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.106 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/ky-provenance.json)
+[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/kagoshima-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/kumano.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [258 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 58 complete, 200 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [288 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 88 complete, 200 partial
 
-The nested northeast plume passes through the southern Kyushu cluster. The offshore apex of the 2 cm loop and the proximal crosswind gradient have weak station support. **Limited contour support (extended-perimeter).**
+The 2 cm outline encloses 184 of 189 sites and extends east over unmeasured water. The field gives 1.86 cm at Yanagisako against a conditional ceiling of 6 cm. The overlying 30 cm ash and the Kumano core markers constrain the wider eruption separately from this Unit A fit. **Limited contour support (extended-perimeter).**
 
 ![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 184 of 188 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.252 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 184 of 189 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.252 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,8 +29,8 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 160 | 0.737 | 98.3% | 18 | 0.999 | 0.522 |
-| Quadrants | 160 | 1.665 | 99.8% | 18 | 1.413 | 1.133 |
+| Geographic blocks | 160 | 0.735 | 98.3% | 18 | 1.001 | 0.523 |
+| Quadrants | 160 | 1.665 | 99.8% | 18 | 1.413 | 1.134 |
 | Outer distance band | 47 | 0.454 | 100.0% | 0 | — | 0.257 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
@@ -41,28 +41,28 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 104.9 | 11.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.101 | 11.1% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.432 | 12.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 121.2 | 11.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.102 | 11.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4321 | 12.7% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04138 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.687 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.94 | 12.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 98.8 | 11.5% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.688 | 5.5% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.941 | 12.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 115.1 | 11.6% |
 
-All 58 complete sections constrained unassigned fallout. 55 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Japanese field inventory and Hokuriku cores constrain undivided K-Ah ash. The remainder may include co-ignimbrite fallout beyond the mapped Unit A beds. Secondary concentration and weak distal prediction limit the interpretation.
+All 88 complete sections constrained unassigned fallout. 85 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Hokuriku and Kumano cores constrain undivided K-Ah ash. At Yanagisako 30 cm of ash overlies a 6 cm host for opening pumice. The remainder may include co-ignimbrite fallout beyond the mapped Unit A beds. Secondary concentration and weak distal prediction limit the interpretation.
 
 Only one bracket constrains the extrapolation for A3.
 
 The primary map covers only Unit A. The joint fit covers a wider sequence.
 
-The soft volume range is 23.5–94 km³, based on one SPS field fitted to the phase register’s section totals and bounds (47 km³). It applies once to the sum.
+The soft volume range is 28.17–112.7 km³, based on one SPS field fitted to the phase register’s section totals and bounds (56.35 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 2.23 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 2.15 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 46 / 46 | 0.919 | 1.315 |
-| Outer quarter | 30 / 30 | 2.055 | 2.176 |
+| Spatial blocks | 75 / 75 | 0.956 | 1.236 |
+| Outer quarter | 49 / 49 | 6.291 | 1.388 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -70,9 +70,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 7.159 | 5.278 | 34.76 | 4.607 |
+| 7.145 | 5.272 | 34.83 | 4.606 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 3.89 and 18.3 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 3.88 and 18.2 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
@@ -90,7 +90,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Of 186 fitted outcrops in the survey, 110 have component entries only for A4b and nine have no component entry. Missing entries do not establish absence.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kikai-akahoya-pre-ky-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kikai-akahoya-pre-ky-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya)
 
 ## Volumes and geographic prediction
 

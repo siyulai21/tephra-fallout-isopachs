@@ -301,8 +301,8 @@ def kikai(reported):
     counts = Counter()
     for row in reported:
         key = row["EvidenceID"]
-        if key in {"KA-MIY88", "KA-KY"}:
-            continue  # independent excavation and borehole
+        if key in {"KA-MIY88", "KA-KY", "KA-YANA"}:
+            continue  # independent excavations and borehole
         labels = grouped[key]
         if "A total" not in labels or ("A2" in labels) != (row["Kind"] == "interval"):
             raise ValueError(f"Reconcile the Kikai section at {key}")
@@ -796,10 +796,11 @@ def aniakchak_phases(reported):
     for r in reported:
         yield reported_bed(r, vent, r["Reference"], "T1")
 
-    omit = {"15": "A", "30": "B", "31": "M"}
-    for r in rows(folder / "T2.csv"):
+    omit = {"30": "B", "31": "M"}
+    layers = index(rows(folder / "T2.csv"), "site")
+    for r in layers.values():
         n = r["site"]
-        if n in ("22", "38"):  # pooled specimen and mixed surge/bomb section
+        if n in {"22", "38"}:  # pooled specimen and mixed wall, checked separately below
             continue
         ref = f"Nicholson (2003), Appendix A pp. {r['page']}, site {n}, T2 {r['components']}"
         if r["panel"]:
@@ -827,6 +828,14 @@ def aniakchak_phases(reported):
                        f"omit possibly non-primary G=5 included in Fig. 11 minimum {r['label_cm']} cm")
             if n in omit or n in {"10", "44"}:
                 total, _, _ = summed(" ".join(f"{k}={v}" for k, v in parts.items()))
+        if n == "15":
+            # A is either T1 or T2. Its entire thickness belongs in the local minimum.
+            ref = ("Nicholson (2003), Appendix A p. 112, site 15. A 10–12 cm above soil "
+                   "(T2 in log, T1 in Fig. 16 and Table 2), B–I 23–23.5 cm T2. "
+                   "Use 10 + 23 once. Fig. 11 labels 34.3 cm as a minimum.")
+            yield locality_bed(sites["N03-15"], vent, "-T2", "T2|T1+T2", r["lower_cm"], ref,
+                               kind="lower_limit", scope="phase_subset", attribution="ambiguous")
+            continue
         if n == "53":
             ref += ", use log location, displaced map symbol near 52"
         uncertain = r["assignment"] == "map only" or n in ("23", "24", "25", "27")
@@ -838,6 +847,13 @@ def aniakchak_phases(reported):
         site = sites["N03-" + n]
         yield locality_bed(site, vent, "-T3", "T3", cm, site["reference"] + ", " + note,
                            kind="lower_limit")
+    # Only three separately logged ash beds qualify in the mixed Main Crater wall.
+    parts = dict(layer.split("=") for layer in layers["38"]["components"].split())
+    ash, _, _ = summed(" ".join(f"{k}={parts[k]}" for k in ("F", "K", "BB")))
+    yield locality_bed(sites["N03-38"], vent, "-T2", "T2", str(ash),
+                       "Nicholson (2003), pp. 80, 125–129, site 38. T2 settling ash inferred for F 3, "
+                       "K 5 and BB 6–7 cm only. AVO samples 63672 and 63732 check F and K. "
+                       "Exclude mixed deposits, bombs and the 40 m bulk wall.", kind="lower_limit")
     site = sites["N03-NA02-10C"]
     # Nicholson pp. 42, 48–50 and 55–57 exclude T1 at the Main Crater wall.
     yield locality_bed(site, vent, "-fall", "T2|T3", "75",

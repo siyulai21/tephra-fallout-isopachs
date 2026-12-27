@@ -1,10 +1,10 @@
 # Hudson, Ho
 
-**Steered Phase Shapes** · 9 accepted observations · 17.37 ± 0.07 cal ka BP · Whole primary Ho fallout recorded in lake cores east and northeast of Hudson
+**Steered Phase Shapes** · 11 accepted observations · 18.46 ± 0.50 cal ka BP · Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano
 
-**15.9 km³ of bulk fallout** includes 14.16 km³ inside the 2.38 cm isopach and 1.732 km³ (10.9%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 15.57 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 15.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 17.1 km³. The pointwise 25th and 75th percentile surfaces integrate to 7.889 and 46.66 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**15.09 km³ of bulk fallout** includes 13.27 km³ inside the 2.38 cm isopach and 1.815 km³ (12.0%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 14.74 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 15.09 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 16.21 km³. The pointwise 25th and 75th percentile surfaces integrate to 7.558 and 44.46 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-**Check before use.** Sparse training data required radial predictions in 5 held-out folds. Limited contour support (sparse-brackets). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Sparse training data required radial predictions in 2 held-out folds. Limited contour support (sparse-brackets). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 9 | 1.321 | 100.0% | 0 | — | 0.458 |
+| Geographic blocks | 10 | 1.299 | 100.0% | 0 | — | 0.660 |
 | Quadrants | No eligible split | — | — | — | — | — |
-| Outer distance band | 3 | 1.579 | 100.0% | 0 | — | 0.905 |
+| Outer distance band | 2 | 1.601 | 100.0% | 0 | — | 1.238 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -24,22 +24,18 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 1/1 | 1 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **6.67 km³ (42.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **6.44 km³ (42.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 471 km | 79.5° | 0/9 | — | 0 | 0 |
-| 4 | 388 km | 79.5° | 0/8 | — | 0 | 0 |
-| 8 | 313 km | 79.5° | 0/8 | — | 0 | 0 |
-| 16 | 242 km | 79.5° | 0/8 | — | 0 | 0 |
-| 32 | 168 km | 79.5° | 0/7 | — | 1 | 0 |
+| 32 | 159 km | 80.5° | 0/8 | — | 1 | 1 |
 
 ## Thickness and area
 

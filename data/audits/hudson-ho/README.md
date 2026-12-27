@@ -1,6 +1,16 @@
 # The Ho bed east of Hudson
 
-## Local section coverage
+[**Current survey** · Mallín Pollux and La Trapananda](POLLUX.md) · [Eleven sections](ledger.csv) · [Reported observations](../../inputs/hudson-ho-pollux-reported.csv) · [Fitting observations](../../inputs/hudson-ho-pollux-fitting.csv) · [Phase table](../../inputs/hudson-ho-phases.csv) · [Source and input hashes](pollux-provenance.json)
+
+The new cores give 42 cm at Mallín Pollux and 19–23 cm at Laguna La Trapananda. The updated age is 18.46 ± 0.50 cal ka BP. The following field review documents the earlier nine-section survey and its 17.37 ± 0.07 cal ka BP chronology.
+
+## Sensitivity of the eleven-section fit
+
+These Steered Phase Shapes checks use 1,440 angles, 385 radii and anchored segmented extrapolation. Small differences from the published grid reflect the diagnostic resolution.
+
+Bulk volume falls from 15.893 to 15.085 km³. Removing Mallín Pollux gives 15.560 and treating its 42 cm as a ceiling gives 14.120. Removing La Trapananda gives 15.373. Replacing the range with 19 or 23 cm gives 14.932 or 15.033, and using the printed position gives 15.174. Without Lago Shaman there is no valid outer anchor. The published sparse-bracket warning still applies.
+
+## Earlier local section coverage
 
 **hudson-ho** · Of the two previously undecided sections, one is complete and one is partial. At PC1106A the T6 to T7 drive break crosses the interval and could hide loss. At PC1105B both ends lie within T7. Infer local coverage there while retaining the reported thickness discrepancy.
 
@@ -8,7 +18,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 Nine lake sections preserve 2–88 cm of ash. Eight are near Coyhaique, 85–107 km from the modern caldera. The only more distant constraint is a contested correlation at Lago Shaman, 215 km away. **The ground thickness near the vent and the width of the deposit west of the Andes remain unconstrained.**
 
-[Station ledger](ledger.csv) · [Repeated drives](drives.csv) · [Map checks](positions.csv) · [Analysis crosswalk](analyses.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho) · [Reported beds](../../inputs/hudson-ho-reported.csv) · [Phase records](../../inputs/hudson-ho-phases.csv) · [Source hashes](unco-provenance.json)
+[Earlier station ledger](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/audits/hudson-ho/ledger.csv) · [Repeated drives](drives.csv) · [Map checks](positions.csv) · [Analysis crosswalk](analyses.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho) · [Reported beds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/hudson-ho-reported.csv) · [Earlier phase records](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/hudson-ho-phases.csv) · [Source hashes](unco-provenance.json)
 
 ## Which fallout is included
 
@@ -26,7 +36,7 @@ W14 [Table 2](https://link.springer.com/article/10.1007/s00445-014-0831-9/tables
 * **Castor.** [Vervoort et al. 2024](https://doi.org/10.5194/nhess-24-3401-2024), p. 3411, give both composite depths. The difference (9.17 − 8.58 m) gives 59 cm, consistent with “∼60 cm”. [Fig. S2](https://doi.org/10.5194/nhess-24-3401-2024-supplement) distinguishes the bounded ash from three turbidites and a much deeper hiatus. Accept the local bed as complete. The adjoining Pollux reflection identifies a probable base. It supplies no top or measured width. Keep a [lake-level occurrence](archive-sites.json) at the approximate basin position in Fig. 1c. Neither the short POL02 core nor the short Castor surface core reaches the targeted interval.
 * **Shaman.** [Stern et al. 2015](https://doi.org/10.5027/andgeoV42n2-a02) (S15), Table 1 and section 4.8, identify layer v at 570 cm in LS0604A. Fig. 3 labels the core PC0604AT. Drive 7 shows the full distinct band between darker sediments, separated from u and w. The core continues to 613 cm. Retain the 2 cm local bed. The High Abundance elemental pattern, glass colour and stretched vesicles (Fig. 8C) support the authors' correlation despite the ~18,820 BP estimate in this core. Treat that age discrepancy independently of preservation. The text says northwest, but Figs. 1–2 and the mapped coordinates put Shaman northeast. Test removal.
 
-All nine individual thicknesses are measurements. Seven sections have direct evidence for full local coverage. With Élida inferred complete and Mellizas partial, eight are complete and one partial. The preservation risk at the drive break does not change the measured bed thickness. The [fitting file](../../inputs/hudson-ho-fitting.csv) thus equals the reported input. W15 gives revised lake summaries, including 32 cm at El Toro versus 35 and 50 cm in W14. Without an explicit drive assignment those values warrant a separate comparison. The blank for Espejo supplies no constraint.
+All nine individual thicknesses are measurements. Seven sections have direct evidence for full local coverage. With Élida inferred complete and Mellizas partial, eight are complete and one partial. The preservation risk at the drive break does not change the measured bed thickness. The [fitting file](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/hudson-ho-fitting.csv) thus equals the reported input. W15 gives revised lake summaries, including 32 cm at El Toro versus 35 and 50 cm in W14. Without an explicit drive assignment those values warrant a separate comparison. The blank for Espejo supplies no constraint.
 
 ## Positions and identifiers
 
@@ -70,7 +80,7 @@ Further DataCite and Crossref queries included `PC1106 tephra`, `Lago Shaman`, `
 
 The validation design and comparisons below describe the original survey before the [Unco position check](UNCO.md). See the [case page](../../../eruptions/hudson-ho/README.md) for the current reconstruction.
 
-`python -m benchmarks.minimum_fit_inputs --direct-sections hudson-ho` checks the section translation. The default nested validation cannot preserve six measurements in every inner complement. Register the repository's `wrapped-outer-only-v1` design with no inner tuning. Before fitting, the geometry rule reduced a 7.117 km proposed buffer to 3.559 km. Four geographic blocks withhold two, two, two and three sections. The farthest quartile withholds Tranquilo, Unco and Shaman together. Only one quadrant has observations, precluding a quadrant score. Use the same split identities for both models.
+`python -m benchmarks.minimum_fit_inputs --direct-sections hudson-ho` checks the section translation at each revision. The default nested validation cannot preserve six measurements in every inner complement. Register the repository's `wrapped-outer-only-v1` design with no inner tuning. Before fitting, the geometry rule reduced a 7.117 km proposed buffer to 3.559 km. Four geographic blocks withhold two, two, two and three sections. The farthest quartile withholds Tranquilo, Unco and Shaman together. Only one quadrant has observations, precluding a quadrant score. Use the same split identities for both models.
 
 
 ## Field sensitivity and model limits

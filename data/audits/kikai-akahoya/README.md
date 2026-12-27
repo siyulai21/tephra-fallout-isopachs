@@ -2,15 +2,15 @@
 
 ## Local section coverage
 
-The current register has 58 complete local sections and 200 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+The current register has 88 complete local sections and 200 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
-**188 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
+**189 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima, 10 intervals and [one conditional ceiling at Yanagisako](kumano.md#two-beds-at-one-excavation). It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
-[Reported observations](../../inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting observations](../../inputs/kikai-akahoya-unit-a-fitting.csv) · [Localities and decisions](localities.csv) · [All source rows](sections.csv) · [Original files and figure references](../../sources/kikai-akahoya/README.md) · [Checksums](provenance.json)
+[Reported observations](../../inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting observations](../../inputs/kikai-akahoya-kagoshima-fitting.csv) · [Localities and decisions](localities.csv) · [All source rows](sections.csv) · [Original files and figure references](../../sources/kikai-akahoya/README.md) · [Checksums](kagoshima-provenance.json)
 
 ## Phase register across the eruption
 
-The [phase table](../../inputs/kikai-akahoya-phases.csv) has **387 readings at 258 sections**. It includes all 188 principal sections, 23 further K-Ah profiles, three additional Kyushu markers including [Matsumoto T-5](kyushu-logs.md#matsumoto-t-5-kunitomi), one island log, five marine cores, six lake cores, a delta core and [13 additional markers at the Kyushu excavations](../Sakurajima-Satsuma/uenohara.md). Nine of these new sections preserve both margins. Four have a single exposed limit. [Two further markers](../Sakurajima-Satsuma/nakao.md) preserve 10 cm at 天神段 and 20 cm in trench 8 at 栫. [Ten Hokuriku cores](#hokuriku-coastal-cores) extend coverage northeast along the Japan Sea coast. [Six Japanese outcrops](#six-further-japanese-field-sections) extend the record to Amami Ōshima and Mt Iide. All 70 additional sections remain outside the Unit A fit. The primary reconstruction uses the separately reported Unit A series. The joint reconstruction also uses the wider phase register. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
+The [phase table](../../inputs/kikai-akahoya-phases.csv) has **418 readings at 288 sections**. It includes all 189 principal sections, 23 further K-Ah profiles, three additional Kyushu markers including [Matsumoto T-5](kyushu-logs.md#matsumoto-t-5-kunitomi), one island log, five marine cores, six lake cores, a delta core and [13 additional markers at the Kyushu excavations](../Sakurajima-Satsuma/uenohara.md). Nine of these new sections preserve both margins. Four have a single exposed limit. [Two further markers](../Sakurajima-Satsuma/nakao.md) preserve 10 cm at 天神段 and 20 cm in trench 8 at 栫. [Ten Hokuriku cores](#hokuriku-coastal-cores) extend coverage northeast along the Japan Sea coast. [Six Japanese outcrops](#six-further-japanese-field-sections) extend the record to Amami Ōshima and Mt Iide. [Twenty-nine Kumano Basin cores](kumano.md#gh82-2-pacific-side-of-kii) add 1–10 cm beds with unresolved pulses. All 99 additional sections remain outside the Unit A fit. The primary reconstruction uses the separately reported Unit A series. The joint reconstruction also uses the wider phase register. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
 
 **Opening beds.** The [source replay](../../../benchmarks/kikai_airfall.py) uses 302 component readings at 174 Haruta outcrops. Members at each section must share the workbook position and observation date. Use the components' own position even when the total has a rounded fix. Keep proximal and distal equivalents under the same unit name. Exclude the 38 nested tk8 entries, the alternative Takeshima Harbor profile and the questionable A1 at Sataura 1. Preserve numeric minima on the specific beds. The ten A2 readings bound possible co-current fallout from above because the primary share could be smaller than the logged bed. Their attribution remains ambiguous. The principal package intervals below stay separate from this partition.
 
@@ -18,7 +18,7 @@ At nine outcrops without quantified components, 2022102506 (only 3 cm of A0 agai
 
 ### Additional K-Ah sections
 
-The [Kyushu logs](kyushu-logs.md) distinguish the independent KY core opening pumice from its overlying sand. The same audit records K-Ah in the N13 soil at Aso and the surviving airfall above tsunami beds at Yokoo. Only KY enters the Unit A fit.
+The [Kyushu logs](kyushu-logs.md) distinguish the independent KY core opening pumice from its overlying sand. The same audit records K-Ah in the N13 soil at Aso and the surviving airfall above tsunami beds at Yokoo. Of these three records, only KY enters the Unit A fit.
 
 Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records are `undifferentiated_distal`. Treat Locs. 1, 37 and 49 as partial and the other 20 as complete at the scale of the local bed.
 
@@ -47,7 +47,7 @@ On 27 December 2026 the [1996 inventory review](outcrops.csv) added **three meas
 
 The six-row ledger has SHA-256 `bda107f2282a95752bc960eabf9962b362d1b4510c547f5d981b9ebab82eb289`. All 381 earlier readings remain byte for byte unchanged.
 
-The authors describe local K-Ah layers within soil or sediment. Infer complete **local** sections from the interbeds below. These are preservation judgments. Disturbance, compaction and redistribution remain possible, especially in the blocky Amami ash. All six are `undifferentiated_distal` because no description separates the pulses or demonstrates which reached the site. Use the wider register once per section in joint work. No new guide station has an isolated opening Unit A thickness or an unambiguous opening minimum. The 188-station principal series therefore stays unchanged.
+The authors describe local K-Ah layers within soil or sediment. Infer complete **local** sections from the interbeds below. These are preservation judgments. Disturbance, compaction and redistribution remain possible, especially in the blocky Amami ash. All six are `undifferentiated_distal` because no description separates the pulses or demonstrates which reached the site. Use the wider register once per section in joint work. No new guide station has an isolated opening Unit A thickness or an unambiguous opening minimum. The six outcrops left the earlier 188-station principal series unchanged.
 
 | Guide, printed page | Reading, placement and qualifier |
 |---|---|
@@ -115,7 +115,7 @@ The searches included `アカホヤ 火山灰 ボーリング コア`, `幸屋�
 
 ### Lake Mikata east shore
 
-[Ishimura et al. (2010), pp. 779–785, Figs. 2–3 and Table 3](https://doi.org/10.5026/jgeography.119.775) describe **7 cm** of brown, fine sand-sized ash at 7.74–7.81 m in the 60 m MK09 core. The reported thickness agrees with the contacts. Petrography, including glass refractive indices of 1.510–1.512, and the stratigraphic comparison with MK7 and BT3 identify K-Ah. Record KA-MK09-8 once as a complete local bed with unresolved source phases. The Unit A fit stays at 188 sites. The nearest existing marker is SG06-0967 in a different lake, about 3.15 km away.
+[Ishimura et al. (2010), pp. 779–785, Figs. 2–3 and Table 3](https://doi.org/10.5026/jgeography.119.775) describe **7 cm** of brown, fine sand-sized ash at 7.74–7.81 m in the 60 m MK09 core. The reported thickness agrees with the contacts. Petrography, including glass refractive indices of 1.510–1.512, and the stratigraphic comparison with MK7 and BT3 identify K-Ah. Record KA-MK09-8 once as a complete local bed with unresolved source phases. The Mikata addition left the Unit A fit at 188 sites. The nearest existing marker is SG06-0967 in a different lake, about 3.15 km away.
 
 In the [earlier Mikata comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/815f20d49435d62e877b513f346eacced81519de/eruptions/kikai-akahoya/README.md#joint-sps-by-phase), adding MK09 raised the joint sum from 122.19 to 133.18 km³. The whole-section reference changed from 98.15 to 106.93 km³. The Unit A primary estimate stayed unchanged. Measured section block loss fell from 1.085 to 1.026 (38 to 39 predictions), while distal loss rose from 4.541 to 4.655 (30 to 31). Different holdout memberships and uncertain distal correlations limit the comparison.
 
@@ -168,7 +168,8 @@ Haruta et al. infer a source in the western part of the submarine caldera. The G
 | Additional survey checks | 141 | 0 | Of 142 none_UnitAB rows, one also appears on A total |
 | Miyawaki excavation | 1 | 1 | Mean of a defined excavation |
 | Yoshimoto Bridge KY core | 1 | 1 | Measured K-KyP only |
-| **Total** | **373** | **188** | **184 archive probes and one linked repeat** |
+| [Yanagisako excavation](kumano.md) | 1 | 1 | Opening pumice host ceiling only |
+| **Total** | **374** | **189** | **184 archive probes and one linked repeat** |
 
 The [section reconciliation](sections.csv) preserves 766 rows with original cell values, dates, coordinates, notes, worksheet and row numbers. The primary key is the outcrop code. Dates span 25 September 2021 through 31 January 2025 and come from the thickness or observation date column. The ID can describe a different visit. The clast-axis and maximum-diameter columns use millimetres and do not enter bed thickness. On A1(tk1), 59 otherwise empty rows contain only a zero in clast column T. None has a location or thickness.
 
@@ -230,7 +231,7 @@ The [archive inventory](archive-sites.json) supplies locations for predictions. 
 
 ## Current fit and the earlier sensitivity tests
 
-The [primary Steered Phase Shapes fit](../../../eruptions/kikai-akahoya/README.md) gives **5.109 km³** for Unit A. The [mapped estimate at KY](../../../eruptions/kikai-akahoya/results/steered-phase-shapes/sites.csv) is 9.16 cm (row ID 189), against 21 cm in the core. Adding the Hokuriku records leaves the 188 Unit A measurements and bounds, volume and holdout scores unchanged.
+See the [primary Steered Phase Shapes fit](../../../eruptions/kikai-akahoya/README.md) for the current reconstruction and holdouts. Before Yanagisako the [188-site edition](ky-provenance.json) gave **5.109 km³** for Unit A, with 9.16 cm mapped at KY against 21 cm in the core. The Hokuriku cores affected only the joint reconstruction.
 
 ### Earlier sensitivity tests
 

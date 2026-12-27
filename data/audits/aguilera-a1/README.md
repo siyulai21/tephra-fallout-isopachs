@@ -183,6 +183,44 @@ concerns Hudson H2. No ocean drilling coordinates were used.
   No published isopach supplies a station or a width. The original photos,
   maps, PDFs and analytical databases remain at the providers.
 
+### Possible A1 in the Falkland Islands and at Río Bote
+
+A forward citation search from Del Carlo et al. and Franco et al. on
+27 December 2026 found [Panaretos et al. (2025)](https://doi.org/10.1016/j.quascirev.2025.109599),
+[Table 1, Figs. 2b–c and 6, §§2.1–2.2 and 3.1.4, Table 4](https://nora.nerc.ac.uk/id/eprint/539587/1/1-s2.0-S0277379125004196-main.pdf).
+They suggest Aguilera Falkland’s Tephra One (AF1) may be A1, with
+an integrated age of **4390–4150 cal yr BP** (2σ). The major and minor
+element match supports the comparison, but a near-source trace-element
+match and resolution of the mainland age conflict are still needed.
+Keep the catalogue age pending that work. These two possible occurrences
+extend the search eastward without adding bulk thicknesses.
+
+| Peat record | Depth below surface | Evidence and decision |
+|---|---|---|
+| Cape Carysfort, 51.40742° S, 57.90282° W | CC_241–242, 241–242 cm | AF1. Exclude the distinct, less evolved CC_255–256. |
+| Hooker’s Point, 51.70101° S, 57.78329° W | HP05_224–228, 224–228 cm | AF1 in the 2005 profile. Table 1 prints HP05_224–225 beside the wider depth span. Use one occurrence. HP05_289–290 is an older Aguilera candidate. |
+
+The 1 and 4 cm spans describe shard-bearing peat. The authors report
+vertical migration and use concentration peaks to locate horizons.
+Counts are per gram of dry sediment in different size fractions
+(25–90 µm at Cape Carysfort and 15–80 µm at HP05). High counts can
+exceed the plotted axes. Neither span bounds the original fall without
+a retention and packing calibration. Supplementary counts were unavailable
+from the publisher and the NERC and Swansea records. To convert an
+integrated profile to a limit, seek local dry bulk densities, complete
+peak flanks and a measured bed with comparable recovery. Neither Pond
+Point nor Canopus Hill supplies an AF1 tie in this study.
+
+For the mainland comparison, Panaretos et al. report a recalibrated
+4410–4160 cal yr BP range for the [Río Bote 1 rockshelter](https://doi.org/10.1017/laq.2017.35).
+The original full text was restricted at Cambridge and CONICET.
+[Guarido (2020), p. 28](https://plarci.org/index.php/lazarandadeideas/article/download/668/658)
+describes a thin ash deposit beneath burial J. The nearby **25–30 cm**
+refers to covering rocks. No numerical ash depth, undisturbed fallout
+contact pair or independent A1 identification was verified there.
+The [Caleta Olivia coastal ash](https://doi.org/10.5027/andgeoV48n2-3290)
+is assigned to Hudson H2. No A1 width follows from either site.
+
 ## What the observations constrain
 
 Freeze the above interpretations before fitting. Use Steered Phase Shapes

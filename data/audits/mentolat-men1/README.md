@@ -1,6 +1,16 @@
 # Mentolat MEN1 in central Patagonia
 
-[Reconstruction](../../../eruptions/mentolat-men1/README.md) · [Station ledger and contacts](ledger.csv) · [Phase table](../../inputs/mentolat-men1-phases.csv) · [Source and input hashes](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1)
+[Reconstruction](../../../eruptions/mentolat-men1/README.md) · [Station ledger and contacts](ledger.csv) · [Phase table](../../inputs/mentolat-men1-phases.csv) · [Source and input hashes](edita-provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1)
+
+[**Current survey** · Edita contact check](EDITA.md) · [Reported observations](../../inputs/mentolat-men1-edita-reported.csv) · [Fitting observations](../../inputs/mentolat-men1-edita-fitting.csv)
+
+Read the earlier survey below with one change. PC0902A now has a 2–3 cm interval. The totals are 14 measurements, two intervals and one upper limit. The [original 3 cm survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bb9e0cd8e3077c2d956faf05f3087a1f28e83b70/data/inputs/mentolat-men1-reported.csv) and the historical model comparisons below predate the contact check.
+
+## Edita sensitivity
+
+These Steered Phase Shapes checks use 1,440 angles, 385 radii and anchored segmented extrapolation. Small differences from the published grid reflect the diagnostic resolution.
+
+The 2–3 cm interval gives 6.383 km³. Holding the other sections fixed, the 2 and 3 cm alternatives give 6.337 and 6.431 km³ respectively. Omitting Edita gives 6.334 km³. The two reports concern a single core, so neither reading supplies an independent second constraint.
 
 ## What fell
 
@@ -71,7 +81,7 @@ Marine searches covered *fiordo Aysén*, *crucero*, *testigos marinos*, *sondeos
 
 The hash list uses W2041963631 for de Porras, W2508604484 for Méndez and W2728414243 for W17. The two Wils files are named by Archimer ID. Cambridge supplements 001–008 are the lake logs, 009–011 the tables and 012 the model specification. S16 is coch, S15 is upper, the Anónima repeat is coch22 and La Frontera is ze0. The five Mendeley workbooks from Weller et al. (2019) are md0 (Supplementary Tables S1_S4.xlsx), md1 (Table 2 Glass Major Elements.xlsx), md2 (Table 3. Trace element contents.xlsx), md3 (Table 4. Sr isotope ratios.xlsx), md4 (Table 8 radiocarbon ages.xlsx). Only measurements, derived coordinates, original diagrams and audit notes are shared.
 
-## Model checks and geological interpretation
+## Earlier model checks and geological interpretation
 
 The [primary regional-flanks fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/mentolat-men1/results/angular-reach+regional-flanks/README.md) uses the registered 17 observations. The reported and fitting tables are byte-identical. All seven training and test masks match the partitions saved before fitting. The 193 × 240 grid integrates to **8.728 km³**. Two independent 4,096-point integrations give 8.729 and 8.734. The pointwise quartile surfaces give 4.643 and 18.039 km³. There are no joint volume draws.
 

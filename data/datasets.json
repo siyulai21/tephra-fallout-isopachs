@@ -935,16 +935,33 @@
       "presentation": {
         "title": "Sakurajima Bunmei eruption",
         "age": "1471–1476 CE",
-        "target": "P3 fallout · 115 sites including Matsumoto trench 6",
+        "target": "P3 fallout at 119 sites including four excavations in Sōo",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-bunmei-expanded-fitting.csv",
-      "audit": "audits/Sakurajima-historical/matsumoto-provenance.json",
+      "file": "inputs/sakurajima-bunmei-kagoshima-fitting.csv",
+      "audit": "audits/Sakurajima-historical/kagoshima-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/sakurajima-bunmei-expanded-reported.csv",
+      "reported_file": "inputs/sakurajima-bunmei-kagoshima-reported.csv",
       "phases_file": "inputs/sakurajima-bunmei-phases.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-bunmei-pre-kagoshima-fitting.csv",
+          "reported_file": "replay/sakurajima-bunmei-pre-kagoshima-reported.csv",
+          "audit": "audits/Sakurajima-historical/matsumoto-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Bunmei eruption",
+            "age": "1471–1476 CE",
+            "target": "P3 fallout · 115 sites including Matsumoto trench 6",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-bunmei-pre-kagoshima-phases.csv",
+          "revision": "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70",
+          "sha256": "68c4c6dcd569c7ae83ef53771826f373101219fb5380bc53f5da519a60c385b3",
+          "reported_sha256": "19423276a466b0b9c17b0243d8b5759a3d7a91271efdf6a2c9f342f4dadb9fb0"
+        },
         {
           "file": "replay/sakurajima-bunmei-pre-matsumoto-fitting.csv",
           "reported_file": "replay/sakurajima-bunmei-pre-matsumoto-reported.csv",
@@ -2261,16 +2278,33 @@
       "presentation": {
         "title": "Kikai–Akahoya eruption",
         "age": "7.3 ka",
-        "target": "Plinian fallout, Unit A",
+        "target": "Opening Plinian fall, Unit A, including the Yanagisako host limit",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108541"
       },
-      "file": "inputs/kikai-akahoya-unit-a-fitting.csv",
-      "reported_file": "inputs/kikai-akahoya-unit-a-reported.csv",
+      "file": "inputs/kikai-akahoya-kagoshima-fitting.csv",
+      "reported_file": "inputs/kikai-akahoya-kagoshima-reported.csv",
       "phases_file": "inputs/kikai-akahoya-phases.csv",
-      "audit": "audits/kikai-akahoya/ky-provenance.json",
+      "audit": "audits/kikai-akahoya/kagoshima-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/kikai-akahoya-pre-kagoshima-fitting.csv",
+          "reported_file": "replay/kikai-akahoya-pre-kagoshima-reported.csv",
+          "audit": "audits/kikai-akahoya/ky-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
+          "presentation": {
+            "title": "Kikai–Akahoya eruption",
+            "age": "7.3 ka",
+            "target": "Plinian fallout, Unit A",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108541"
+          },
+          "phases_file": "replay/kikai-akahoya-pre-kagoshima-phases.csv",
+          "revision": "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70",
+          "sha256": "e38b345ad81b671d48874696420462d52923300e7d2d2377c3f2ccc5d5a7ea45",
+          "reported_sha256": "230abbb07694ee0ead17d26a4bcd9886d8a1b0ca42c84f29b468656c24bfbea9"
+        },
         {
           "file": "replay/kikai-akahoya-pre-ky-fitting.csv",
           "reported_file": "replay/kikai-akahoya-pre-ky-reported.csv",
@@ -2673,16 +2707,33 @@
       "presentation": {
         "title": "Aniakchak, 1931",
         "age": "May 1931",
-        "target": "Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima",
+        "target": "Preserved T1, T2 and T3 fallout including the Site 38 ash beds",
         "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
       },
-      "file": "inputs/aniakchak-1931-t1-expanded-fitting.csv",
-      "reported_file": "inputs/aniakchak-1931-t1-expanded-reported.csv",
+      "file": "inputs/aniakchak-1931-t1-field-fitting.csv",
+      "reported_file": "inputs/aniakchak-1931-t1-field-reported.csv",
       "phases_file": "inputs/aniakchak-1931-t1-phases.csv",
-      "audit": "audits/aniakchak-1931/main-crater-provenance.json",
+      "audit": "audits/aniakchak-1931/field-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aniakchak-1931/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aniakchak-1931-t1-pre-field-fitting.csv",
+          "reported_file": "replay/aniakchak-1931-t1-pre-field-reported.csv",
+          "audit": "audits/aniakchak-1931/main-crater-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aniakchak-1931/archive-sites.json",
+          "presentation": {
+            "title": "Aniakchak, 1931",
+            "age": "May 1931",
+            "target": "Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima",
+            "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
+          },
+          "phases_file": "replay/aniakchak-1931-t1-pre-field-phases.csv",
+          "revision": "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70",
+          "sha256": "865258f3589058450c8692d4a2e0bb27287c48e82aaff4b5d0c69963292e5912",
+          "reported_sha256": "de44bdb3f5d6bfd5559c69a59121ddaeb735f557519726e1eef70ba86e228a72"
+        },
         {
           "file": "replay/aniakchak-1931-t1-pre-main-crater-fitting.csv",
           "reported_file": "replay/aniakchak-1931-t1-pre-main-crater-reported.csv",
@@ -3400,19 +3451,36 @@
       "transport_trend_revision": "7f25518e6666ac46193bf083eba3659ee8bae293",
       "presentation": {
         "title": "Hudson Ho (Patagonia, Chile)",
-        "age": "17.37 ± 0.07 cal ka BP",
-        "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
-        "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+        "age": "18.46 ± 0.50 cal ka BP",
+        "target": "Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano",
+        "age_source": "https://doi.org/10.1017/qua.2018.81"
       },
-      "file": "inputs/hudson-ho-fitting.csv",
-      "reported_file": "inputs/hudson-ho-reported.csv",
+      "file": "inputs/hudson-ho-pollux-fitting.csv",
+      "reported_file": "inputs/hudson-ho-pollux-reported.csv",
       "phases_file": "inputs/hudson-ho-phases.csv",
-      "audit": "audits/hudson-ho/unco-provenance.json",
+      "audit": "audits/hudson-ho/pollux-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-ho/archive-sites.json",
       "wrapped_archive": false,
       "validation_design": "wrapped-outer-only-v1",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-ho-pre-pollux-fitting.csv",
+          "reported_file": "replay/hudson-ho-pre-pollux-reported.csv",
+          "audit": "audits/hudson-ho/unco-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-ho/archive-sites.json",
+          "presentation": {
+            "title": "Hudson Ho (Patagonia, Chile)",
+            "age": "17.37 ± 0.07 cal ka BP",
+            "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+            "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+          },
+          "phases_file": "replay/hudson-ho-pre-pollux-phases.csv",
+          "revision": "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70",
+          "sha256": "d839e5f7e8af015106331ba999ae35f09c3d2715411ffe11e41b33c24f7878ec",
+          "reported_sha256": "d839e5f7e8af015106331ba999ae35f09c3d2715411ffe11e41b33c24f7878ec"
+        },
         {
           "file": "replay/hudson-ho-pre-unco-fitting.csv",
           "reported_file": "replay/hudson-ho-pre-unco-reported.csv",
@@ -3441,12 +3509,30 @@
         "target": "Whole MEN1 primary fall, including the graded pumice and scoria where preserved",
         "age_source": "https://doi.org/10.5027/andgeoV43n1-a01"
       },
-      "file": "inputs/mentolat-men1-fitting.csv",
-      "reported_file": "inputs/mentolat-men1-reported.csv",
+      "file": "inputs/mentolat-men1-edita-fitting.csv",
+      "reported_file": "inputs/mentolat-men1-edita-reported.csv",
       "phases_file": "inputs/mentolat-men1-phases.csv",
-      "audit": "audits/mentolat-men1/provenance.json",
+      "audit": "audits/mentolat-men1/edita-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/mentolat-men1-pre-edita-fitting.csv",
+          "reported_file": "replay/mentolat-men1-pre-edita-reported.csv",
+          "audit": "audits/mentolat-men1/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Mentolat MEN1 (Patagonia, Chile)",
+            "age": "7.69 cal ka BP",
+            "target": "Whole MEN1 primary fall, including the graded pumice and scoria where preserved",
+            "age_source": "https://doi.org/10.5027/andgeoV43n1-a01"
+          },
+          "phases_file": "replay/mentolat-men1-pre-edita-phases.csv",
+          "revision": "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70",
+          "sha256": "d76af2897024440093ecab4d47eb015b1dacf0e24306affd354658f33e2e2fdd",
+          "reported_sha256": "d76af2897024440093ecab4d47eb015b1dacf0e24306affd354658f33e2e2fdd"
+        }
+      ]
     },
     {
       "name": "Kolumbo, 1650 CE",

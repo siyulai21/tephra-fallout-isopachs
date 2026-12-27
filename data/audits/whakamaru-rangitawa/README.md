@@ -51,6 +51,21 @@ All 29 observations in M12 Table 3 can be accounted for separately from its vent
 * [1124D](https://doi.org/10.1594/PANGAEA.270684) has a [section start](https://doi.org/10.1594/PANGAEA.254933) of 23.48 m composite at 1H-4. The three working-half sample starts fall at 23.97, 24.16 and 24.36 m. Compare [Alloway et al. A1](https://doi.org/10.1594/PANGAEA.743489) AT-413 to AT-415 at 24.00, 24.17 and 24.38 m with a combined Rangitawa/Onepuhi attribution. The [shipboard log](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1124.PDF#page=52) and [photograph](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1124D1H.PDF) show separate features and potential bioturbation. The M26 38 cm value equals the older depth span. Use it only as a ceiling for the whole mixed package and test 10 cm from M12. Do not add AT-483 or material from adjacent holes.
 * Match the [RC09 positions](https://doi.org/10.1594/PANGAEA.832499) and [RC12-215](https://doi.org/10.1594/PANGAEA.58365) by cruise and station, cross-checked against M12 Fig. 2 and M26 Fig. 1. The two tables agree on all four bed widths. Use the event coordinates at their published precision. M26 §4.1.2 and the separate RC9-113 glass sheet identify younger Matahina contamination, so 10 cm caps the whole mixed bed. Neither a proportion of counted shards nor a sample depth difference estimates its primary part. M26 found no matching contaminant in the other three beds. Keep these as best local totals with uncertain marine preservation.
 
+### Checking the 1124D sample intervals
+
+In 1H-4 the three M26 starts (49, 68 and 88 cm) fall 3, 1 and 2 cm above the respective Alloway depths on the composite scale. Using metres below seafloor instead would shift all three comparisons by 3.62 m. The core photograph shows a broad patch near 45–52 cm and discontinuous mottling lower in the section. The visual core description records bioturbation. Neither gives two recoverable contacts around a continuous 38 cm fall.
+
+[Pank et al. (2023), supplementary glass analyses](https://doi.org/10.14379/iodp.proc.372B375.210supp.2023), ELEMENT workbook, sheet 181-1124, provides two independent sample intervals. The medians below use the 20 normalized analyses per interval, columns Q, O, P and T in wt %.
+
+| 1124D-1H-4 | Workbook rows | SiO₂ | K₂O | FeO | CaO |
+|---|---|---:|---:|---:|---:|
+| 49–51 cm | 4087–4106 | 77.628 | 4.104 | 1.058 | 0.800 |
+| 86–88 cm | 4110–4129 | 77.580 | 4.062 | 1.043 | 0.814 |
+
+Only the upper sample shares a start with M26. The deeper interval ends at the last M26 start. There is no equivalent analysis at 68 cm in this workbook. Similar rhyolitic glasses at the ends leave continuity, reworking and pulse identity unresolved. Retain the single 38 cm upper limit and the separate 10 cm sensitivity case. The supplement's 1122C samples come from 37X, 44X and 50X, so they cannot check the 18X-1 bed.
+
+The [supplement archive](https://publications.iodp.org/proceedings/372B_375/210/372B375210suppmat.zip) has SHA-256 `87f6c1199d1f33a7be3222d2d51a090af8a51b8e917900de90f90ae0b6d41f55`.
+
 ## Search and limits
 
 On 27 December 2026 I checked the available paper library, Crossref, DataCite, Wellington’s Figshare, the Leg 90 and 181 reports and PANGAEA. The principal English queries paired Rangitawa, Mt Curl, Kohioawa, Haywards Ash, Onepuhi and Whakamaru with thickness, fall, lake, peat, bog, loess, borehole, cruise and core numbers. Māori terms included Aotearoa, Wharekauri, Rēkohu, pungarehu puia, roto, repo, kūkūwai and moana. Searches included Waikato, the Whanganui basin, Wellington, Awatere, the Chathams and the Hikurangi margin. I also checked ODP 1123 and U1520 leads. No additional horizon with both a defensible correlation and a local width emerged. Several OpenAlex queries were rate limited and some DataCite requests timed out. The primary papers, station tables and logs above were reviewed directly.

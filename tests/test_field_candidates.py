@@ -74,12 +74,15 @@ def test_aniakchak_preserves_each_incomplete_bed_and_interval():
     from benchmarks.phase_sources import baseline
     survey = next(r for r in datasets if r["slug"] == "aniakchak-1931-t1")
     assert survey["phases_file"] == "inputs/aniakchak-1931-t1-phases.csv"
-    assert survey["reported_file"] == "inputs/aniakchak-1931-t1-expanded-reported.csv"
-    assert survey["file"] == "inputs/aniakchak-1931-t1-expanded-fitting.csv"
+    assert survey["reported_file"] == "inputs/aniakchak-1931-t1-field-reported.csv"
+    assert survey["file"] == "inputs/aniakchak-1931-t1-field-fitting.csv"
     notes = json.loads((fc.ROOT / "data" / survey["audit"]).read_bytes())
-    assert notes["accounts"] == "audits/aniakchak-1931/CONTACTS.md"
-    assert notes["previous_audit"] == "audits/aniakchak-1931/phase-provenance.json"
-    previous = json.loads((fc.ROOT / "data" / notes["previous_audit"]).read_bytes())
+    assert notes["accounts"] == "audits/aniakchak-1931/FIELD.md"
+    assert notes["previous_audit"] == "audits/aniakchak-1931/main-crater-provenance.json"
+    crater = json.loads((fc.ROOT / "data" / notes["previous_audit"]).read_bytes())
+    assert crater["accounts"] == "audits/aniakchak-1931/CONTACTS.md"
+    assert crater["previous_audit"] == "audits/aniakchak-1931/phase-provenance.json"
+    previous = json.loads((fc.ROOT / "data" / crater["previous_audit"]).read_bytes())
     assert previous["accounts"] == "audits/aniakchak-1931/PHASES.md"
     original = alaska.registry()
     record = baseline(survey)
