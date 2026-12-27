@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Reported cm](../../inputs/santa-maria-1902-reported.csv) · [Fitting input](../../inputs/santa-maria-1902-fitting.csv) · [Phase register](../../inputs/santa-maria-1902-phases.csv) · [Observation atlas](../../../eruptions/santa-maria-1902/observations/README.md) · [Source hashes and arithmetic](provenance.json)
+[Reported cm](../../inputs/santa-maria-1902-reported.csv) · [Fitting input](../../inputs/santa-maria-1902-fitting.csv) · [Phase register](../../inputs/santa-maria-1902-phases.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902) · [Source hashes and arithmetic](provenance.json)
 
 The 73 localities include 35 reported depths, 32 minima, four upper limits and two ranges. Distal observations in Mexico carry much of the information on area. The northern flank survey constrains pumice exceptionally well, but says little about the thickness of later ash. The eruption-wide map combines records of different ages and preservation. It cannot recover an uncompacted deposit everywhere.
 

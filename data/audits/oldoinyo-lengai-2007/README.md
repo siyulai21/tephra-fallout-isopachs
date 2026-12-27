@@ -1,6 +1,6 @@
 # Oldoinyo Lengai, Tanzania, 2007–08
 
-[Reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) · [Reported CSV](../../inputs/oldoinyo-lengai-2007-sequence-reported.csv) · [Fitting CSV](../../inputs/oldoinyo-lengai-2007-sequence-fitting.csv) · [Observation atlas and site index](../../../eruptions/oldoinyo-lengai-2007/observations/README.md) · [Source hashes](provenance.json)
+[Reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) · [Reported CSV](../../inputs/oldoinyo-lengai-2007-sequence-reported.csv) · [Fitting CSV](../../inputs/oldoinyo-lengai-2007-sequence-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007) · [Source hashes](provenance.json)
 
 The target is the entire explosive sequence. Ash first fell to the north during the night of 3–4 September 2007. Activity intensified in late September and again in February–March 2008. Renewed April explosions and the minor ash emissions later in 2008 also count. The main activity ended in April. Reports differ on when intermittent emissions ceased, before effusion resumed late in the year. See [Kervyn et al. (2010)](https://doi.org/10.1007/s00445-010-0360-0), [De Schutter et al. (2015), pp. 3–4](https://doi.org/10.1186/s13617-015-0032-z) and the [2008 observations](https://doi.org/10.5479/si.GVP.BGVN200808-222120).
 

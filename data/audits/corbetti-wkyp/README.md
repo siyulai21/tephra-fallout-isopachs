@@ -50,7 +50,7 @@ The [Ghent copy](https://biblio.ugent.be/publication/01M20C1GT1D1Z17RRC464TJTB7/
 
 ![Numbered field readings at the original symbol positions](field-key.png)
 
-[Publisher’s full Fig. 2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027317303670-gr2_lrg.jpg) · [Mark coordinates, map and workbook readings and decisions](field-marks.csv) · [Outcrop register ST2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027317303670-mmc1.xlsx) · [Numbered site maps](../../../eruptions/corbetti-wkyp/observations/README.md)
+[Publisher’s full Fig. 2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027317303670-gr2_lrg.jpg) · [Mark coordinates, map and workbook readings and decisions](field-marks.csv) · [Outcrop register ST2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027317303670-mmc1.xlsx) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp)
 
 The caption explicitly identifies individual thicknesses in cm. The 31 turquoise field circles are the inventory. The legend circle, regional summaries, gray general sites, orange numbers and yellow Bedded Pumice symbols supply no further WKYP readings. No contour supplied a value or a bound. In particular F03 has **57**, beside an orange 6. F10 and F11 are **>60** and **120**. F12 is **>200** while F13 is **210**.
 

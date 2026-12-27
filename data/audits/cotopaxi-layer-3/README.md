@@ -2,7 +2,7 @@
 
 **18 field thicknesses, 14–179 cm.** The plume carried pumice west across the Interandean Depression. The furthest measured site, CP018, still has 80 cm at 25.16 km. There is little direct evidence for where the deposit thins out downwind. East of the cone the field team reports dense vegetation prevented sampling.
 
-[Field ledger](marks.csv) · [Phase table](../../inputs/cotopaxi-layer-3-phases.csv) · [Source and input hashes](provenance.json) · [Observation atlas](../../../eruptions/cotopaxi-layer-3/observations/README.md) · [Fit and limits](../../../eruptions/cotopaxi-layer-3/README.md)
+[Field ledger](marks.csv) · [Phase table](../../inputs/cotopaxi-layer-3-phases.csv) · [Source and input hashes](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3) · [Fit and limits](../../../eruptions/cotopaxi-layer-3/README.md)
 
 ![Field locations and thicknesses on modern relief. The sole purple point, CP013, has a lithic sample but lacks a thickness.](stations.png)
 

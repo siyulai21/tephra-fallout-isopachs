@@ -1,6 +1,6 @@
 # Mentolat MEN1 in central Patagonia
 
-[Reconstruction](../../../eruptions/mentolat-men1/README.md) · [Station ledger and contacts](ledger.csv) · [Phase table](../../inputs/mentolat-men1-phases.csv) · [Source and input hashes](provenance.json) · [Observation atlas](../../../eruptions/mentolat-men1/observations/README.md)
+[Reconstruction](../../../eruptions/mentolat-men1/README.md) · [Station ledger and contacts](ledger.csv) · [Phase table](../../inputs/mentolat-men1-phases.csv) · [Source and input hashes](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1)
 
 ## What fell
 

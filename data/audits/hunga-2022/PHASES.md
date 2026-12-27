@@ -53,7 +53,7 @@ The gap-thinning comparison has the same three integrals and the same limit on c
 
 The [published reconstruction](../../../eruptions/hunga-2022/README.md) uses one observation per accepted position and the terminal exponential. Omitting the new observations reproduces the preceding volume of **2.10528 km³**. With them it is **2.40925 km³**.
 
-[Detail 09](../../../eruptions/hunga-2022/observations/detail-09.png) shows both Nomuka-iki positions. The western cap and the thin late remnant have different preservation histories. The wide ocean sectors between the islands have little direct control.
+[Detail 09](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a3bd5d164ec05b123dfa44b267868143706c9d5f/eruptions/hunga-2022/observations/detail-09.png) shows both Nomuka-iki positions. The western cap and the thin late remnant have different preservation histories. The wide ocean sectors between the islands have little direct control.
 
 Measured negative log loss for geographic blocks, quadrants and the distal band, in that order, changes as follows.
 

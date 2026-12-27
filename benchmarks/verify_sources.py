@@ -163,8 +163,6 @@ def plan(records, requested=None):
         raise ValueError(f"Unregistered surveys: {sorted(unknown)}")
     # The translation is cheap, and includes a check of the catalogue-wide policy.
     yield Check("minimum_fit_inputs", tuple(sorted(slugs)))
-    scope = " " + " ".join(sorted(selected)) if requested else ""
-    yield Check("principal_input_figures --verify" + scope, tuple(sorted(selected)))
     for check in (*CHECKS, *SENSITIVITY):
         if selected.intersection(check.cases):
             yield check

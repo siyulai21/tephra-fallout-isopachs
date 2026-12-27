@@ -1,6 +1,6 @@
 # June 1912 · Novarupta source record
 
-[Field decisions](../../audits/novarupta-1912/README.md) · [Log reading cards](../../audits/novarupta-1912/PLATE.md) · [Localities](../../audits/novarupta-1912/localities.csv) · [Observation atlas](../../../eruptions/novarupta-1912/observations/README.md)
+[Field decisions](../../audits/novarupta-1912/README.md) · [Log reading cards](../../audits/novarupta-1912/PLATE.md) · [Localities](../../audits/novarupta-1912/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912)
 
 Search and reconciliation on 18 December 2026. These are reduced site facts and our interpretations. Blank cells mean the field was unavailable or inapplicable. Longitude is negative west except in the explicit **west** degree-minute or degree-minute-second strings. One inch is 2.54 cm and one foot 30.48 cm. [Source and accepted file hashes](../../audits/novarupta-1912/provenance.json) identify this edition.
 
@@ -42,7 +42,7 @@ The [follow-up](../../audits/novarupta-1912/README.md#follow-up-on-23-december-2
 
 ## Relief
 
-[Observation atlas](../../../eruptions/novarupta-1912/observations/README.md) only. [Source URLs, hashes and windows](terrain.json) · [Derived display grids](relief.npz) · [Rebuild](../../../benchmarks/novarupta_terrain.py). Set negative elevations to zero and round to metres. Use GSHHG for coastlines and lakes. No site moves or model changes. [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74), CC0 1.0, 15″ cell centres on regional views. Copernicus GLO-90 posts for close views, 1200 per degree of latitude and 800 per degree of longitude here, 600 north of 60° N. The default relief fills outside the crops. Put the 13 original GeoTIFFs in one folder. Run `python -m benchmarks.novarupta_terrain FOLDER` with GDAL and NumPy to verify the arrays and identities. Use `--write` only when creating absent files.
+[Archived observation maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/dfd1db5271eca007f5bf4c69d0db9fa3dea5e675/eruptions/novarupta-1912/observations/README.md) only. [Source URLs, hashes and windows](terrain.json) · [Derived display grids](relief.npz) · [Rebuild](../../../benchmarks/novarupta_terrain.py). Set negative elevations to zero and round to metres. Use GSHHG for coastlines and lakes. No site moves or model changes. [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74), CC0 1.0, 15″ cell centres on regional views. Copernicus GLO-90 posts for close views, 1200 per degree of latitude and 800 per degree of longitude here, 600 north of 60° N. The default relief fills outside the crops. Put the 13 original GeoTIFFs in one folder. Run `python -m benchmarks.novarupta_terrain FOLDER` with GDAL and NumPy to verify the arrays and identities. Use `--write` only when creating absent files.
 
 Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.
 

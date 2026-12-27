@@ -2,7 +2,7 @@
 
 ## Current field review
 
-[Swiss member audit and four new cores](swiss-members.md) · [Earlier lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](nussbaumer-provenance.json) · [Observation atlas](../../../../eruptions/laacher-see/observations/README.md)
+[Swiss member audit and four new cores](swiss-members.md) · [Earlier lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](nussbaumer-provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
 
 The [reported](../../../inputs/laacher-see-nussbaumer-reported.csv) and [fitting](../../../inputs/laacher-see-nussbaumer-fitting.csv) tables have 166 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 169 constraints at the same 166 sections. Fifty-three sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
 
@@ -18,7 +18,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **149 earlier observations at 149 positions**, up from 136. The target combines the lower, middle and upper Laacher See airborne sequence. The reference age of [13,006 ± 9 cal yr BP](https://doi.org/10.1038/s41586-021-03608-x) identifies the eruption. It is not an independent dating result for each archive.
 
-[Reported events](../../../eruptions/Laacher_See_second_review.csv) · [Fitting input](../../../eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Numbered observation atlas](../../../../eruptions/laacher-see/observations/README.md)
+[Reported events](../../../eruptions/Laacher_See_second_review.csv) · [Fitting input](../../../eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
 
 | Reported event | Count | Fitting treatment |
 |---|---:|---|

@@ -2,7 +2,7 @@
 
 The two pumice falls of **US1-A** bracket an ash surge. At one quarry face the photograph preserves at least 75 cm of lower fallout and 25 cm of upper fallout. Across most of the island only the lower fall has a mapped depth. Offshore, a single buried bed may record several pulses. The reconstruction therefore combines 36 local minima, five measured beds and one ceiling.
 
-[Case and maps](../../../eruptions/upper-scoriae-1/README.md) · [Observation atlas](../../../eruptions/upper-scoriae-1/observations/README.md) · [Reported depths](../../inputs/upper-scoriae-1-reported.csv) · [Fit input](../../inputs/upper-scoriae-1-fitting.csv) · [Phase table](../../inputs/upper-scoriae-1-phases.csv) · [Hashes and counts](provenance.json)
+[Case and maps](../../../eruptions/upper-scoriae-1/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1) · [Reported depths](../../inputs/upper-scoriae-1-reported.csv) · [Fit input](../../inputs/upper-scoriae-1-fitting.csv) · [Phase table](../../inputs/upper-scoriae-1-phases.csv) · [Hashes and counts](provenance.json)
 
 ![Fall depths on Thera and Aspronisi. The red squares indicate quarry sections.](rim.png)
 

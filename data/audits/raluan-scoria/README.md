@@ -1,6 +1,6 @@
 # Raluan Scoria on the Gazelle Peninsula
 
-[Field marks](marks.csv) · [Map controls](controls.csv) · [File hashes](provenance.json) · [Reported values](../../inputs/raluan-scoria-reported.csv) · [Fitting values](../../inputs/raluan-scoria-fitting.csv) · [Phase register](../../inputs/raluan-scoria-phases.csv) · [Observation atlas](../../../eruptions/raluan-scoria/observations/README.md) · [Results](../../../eruptions/raluan-scoria/README.md)
+[Field marks](marks.csv) · [Map controls](controls.csv) · [File hashes](provenance.json) · [Reported values](../../inputs/raluan-scoria-reported.csv) · [Fitting values](../../inputs/raluan-scoria-fitting.csv) · [Phase register](../../inputs/raluan-scoria-phases.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria) · [Results](../../../eruptions/raluan-scoria/README.md)
 
 **26 sections, 24 measurements and two minima.** New Britain contributes the first Papua New Guinea survey in this edition. The western fan is well represented compared with the other bearings. No reading lies east of the assumed source.
 

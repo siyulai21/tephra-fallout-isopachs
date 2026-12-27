@@ -2,7 +2,7 @@
 
 **118 separate positive pit sections** constrain the primary fall. They comprise **89 measurements, 25 excavated minima and four ranges**. The strongest deposits sit close to the cone. The northeast traverse follows the valley beyond the lakes, while the sharp western margin has closely spaced, sometimes quite different depths. A continuous sheet around either cone is an inference.
 
-[Reported readings](../../inputs/sii-aks-1700-reported.csv) · [Model input](../../inputs/sii-aks-1700-fitting.csv) · [Phase register](../../inputs/sii-aks-1700-phases.csv) · [Observation maps and site index](../../../eruptions/sii-aks-1700/observations/README.md) · [Checksums](provenance.json)
+[Reported readings](../../inputs/sii-aks-1700-reported.csv) · [Model input](../../inputs/sii-aks-1700-fitting.csv) · [Phase register](../../inputs/sii-aks-1700-phases.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700) · [Checksums](provenance.json)
 
 ## Eruption and section boundaries
 

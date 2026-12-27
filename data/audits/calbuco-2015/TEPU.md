@@ -4,7 +4,7 @@
 
 [The Brazo Rincón core](RINCON.md) adds a partial surface section.
 
-[Station maps](../../../eruptions/calbuco-2015/observations/README.md) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
 ## Bed measurements and the disputed pulse boundary
 
@@ -281,7 +281,7 @@ The control is the [205-site reconstruction at 71b50ce8](https://github.com/siyu
 python -m benchmarks.phase_sources --verify-companions
 out=results/calbuco-2015-tepu
 tephra-isopachs fit calbuco-2015 --numerics accelerated --output "$out"
-python -m benchmarks.principal_input_figures calbuco-2015 --verify
+python -m scripts.build_catalogue --verify
 ```
 
 For each sensitivity run pass the modified reported CSV to the fit command in place of the slug and use a new destination. Keep all unchanged rows and their order. The intermediate and sensitivity fits stay local.

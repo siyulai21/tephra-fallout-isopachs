@@ -84,7 +84,7 @@ Use the [installed commands](../../../docs/QUICKSTART.md) from the repository. U
 
 ```sh
 python -m benchmarks.novarupta
-python -m benchmarks.principal_input_figures --verify novarupta-1912
+python -m scripts.build_catalogue --verify
 python -m benchmarks.wrapped_angular.thin_fallout eruptions/novarupta-1912/results/wrapped-angular-covariance --check-order 16
 python -m pytest -q tests/test_novarupta.py
 work=$(mktemp -d)

@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Observation atlas and site index](../../../eruptions/sunset-crater-1085/observations/README.md) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](soil-provenance.json) · [Prior survey](provenance.json)
+[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](soil-provenance.json) · [Prior survey](provenance.json)
 
 ## What the sections measure
 
