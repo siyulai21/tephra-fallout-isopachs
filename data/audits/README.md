@@ -15,6 +15,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
 | Cape Thera | [Opening ash, pumice and marine ash](cape-thera/README.md) · [Rim stations](cape-thera/rim.png) · [POS513 inventory](cape-thera/stations.csv) |
 | Cape Tripiti | [Therasia pumice and marine ash](cape-tripiti/README.md) · [POS513 core inventory](cape-tripiti/stations.csv) |
+| Cerro Blanco | [CB2 field audit](cerro-blanco/README.md) · [Station readings](cerro-blanco/marks.csv) · [Measured sections](cerro-blanco/logs.csv) |
 | Cerro Negro, 1995 | [May–December fall](cerro-negro-1995/README.md) across 81 [survey points](cerro-negro-1995/utm.csv), the WSW section and Malpaisillo. |
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |
 | Cordón Caulle 2011 | [Airfall phases](cordon-caulle-2011/README.md) · [Forest soils](cordon-caulle-2011/FOREST.md) |

@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Expansion
-
-The 69 surveys have 7,080 observations. [Laacher See](../../data/audits/Laacher-See/second-review/cores.md) has 162 sections. Seek member diagnostics for the Swiss lake beds before restoring a joint map. Only ULST currently meets the mapping criteria. Resolve the two Pichersee IDs, the Hennigsdorf sample and Nickenich layer I. [Mikata MK09](../../data/audits/kikai-akahoya/README.md#lake-mikata-east-shore) adds one K-Ah section. Mazama Section 5 is a UPU minimum. Both changes affect phase products only.
-
 ## Handover on 27 December 2026 UTC · Discovery, Lower Pumice 2
 
 [Lower Pumice 2](../../data/audits/lower-pumice-2/README.md) adds 19 sites and 21 phase rows. The catalogue now has 7,099 sites in 70 eruptions. The map underpredicts the thick eastern rim, Anafi and KL51. Seek the original Anafi sections and basal A1 logs. Count the Phira quarry once.
+
+## Handover on 27 December 2026 UTC · Discovery, Cerro Blanco
+
+[Cerro Blanco](../../data/audits/cerro-blanco/README.md) adds 18 sites and 23 phase rows. The catalogue now has 7,117 sites in 71 eruptions. The segmented tail contributes 88%. Seek the CB53 field sheet and verify the Santa María contacts against the 2026 lahar criteria before extending Tafí coverage. Keep post-caldera ash separate.
 
 ## Session cadence
 
