@@ -28,11 +28,28 @@ Neither repeated grain classes nor a matching ordinal demonstrate the
 same eruptive pulse across sites. These descriptions refine the local
 stratigraphy without changing dates, thicknesses or regional weights.
 
+## Matching May 2011 samples to the measured beds
+
+[Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), Tables 2.1 (p. 26), 3.1 (pp. 58–60) and A.1 (pp. 150–155), match 16 sampled sections by identifier, both coordinates to 0.001′ and elevation. The LA07 prefix denotes the eruption. The sampling campaign for these analyses was May 2011. The count agrees with the 16 locations screened for reworking in §3.3.1. This supports the field interpretation but cannot demonstrate intact contacts. At 7 and 112 plants still limit recovery. At 110 the steep upper flank warrants caution even with a screen for reworking.
+
+Table 2.1 calls a, b and c top, middle and bottom. Appendix A, p. 147, orders them downward starting with a. Use the agreed positions below and retain each original log in full, including beds without laboratory samples. All 25 bed links have a chemistry entry. A subset of 16 also have loose material in the sieve register (Table C.1, p. 166). The sieve protocol in §2.3.6 excludes solidified material. Omission there does not establish a solid crust or a missing bed.
+
+| Table A.1 section | LA07 sample numbers | Bed links in surface order |
+|---|---|---|
+| 1, 6, 118 | 1, 4, 17 | a and b to beds 1 and 2 of three. The range at 1 extends to c in A.1, but the two analytical tables stop at b. |
+| 3, 8, 11, 32 | 2, 6, 7, 8 | a, b and c to all three beds. Section 3 has an explicit full profile in §2.3.4. |
+| 5, 62, 127 | 3, 11, 18 | One sample in the sole logged bed at each site. |
+| 37, 110 | 9, 15 | a to the top only. Five and four beds make the other suffixes uncertain. |
+| 112 | 16 | a and b to the two visible beds only. |
+| 7, 46, 68 | 5, 10, 12 | No suffix at a multi-bed section. Keep the link at section level. |
+
+LA07_13 and STOP3 in Table 2.1 lack exact position matches in A.1. STOP3 lies about 18 m from section 4. The close spacing and similar beds there do not identify the same exposure. LA07_14 in C.1 has no location in 2.1. Neither the later entries 19–21 nor J42 in A.1 have the corresponding position and analysis in Tables 2.1 and 3.1. The investigator explicitly could not date the 2011 samples within the eruption (§3.4.2, p. 54). The dated collection of a loose fraction does not identify an eruptive pulse. The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) retains the timing uncertainty.
+
+The [west profile](https://volcano.si.edu/gallery/bulletin/222120/3308odl2.jpg) gives a separate set of samples OL 4-7-08.1 through .8. Beds 2–8 now carry their field descriptions. The gradational base of bed 3, cement in bed 5, poor sorting of bed 7 and basal relief under bed 8 qualify the partition. None dates a separate explosion. The April 7 visit still predates the end of fallout.
+
 ## The light ash on the west slope
 
 The [7 April log, Fig. 115](https://volcano.si.edu/gallery/bulletin/222120/3308odl2.jpg) identifies the fluffy white to light grey cap at 0–0.05 cm above a salt crust. De Moor attributes it **probably** to the light grey plume on 5 April 2008. The [5–8 April observations](https://volcano.si.edu/showreport.cfm?doi=10.5479/si.GVP.BGVN200808-222120) include darker activity on the sixth. There is no intervening thickness measurement. Use `Apr05` as an ambiguous candidate for OL-W-B01 only. The remaining seven beds and the 51 cm partial sum retain their original interpretation. No extra observation enters the fit.
-
-Stadlin Table 2.1, §2.3.4 and Table A.1 row 3 tie LA07_2a–c to the top, middle and bottom of one complete section (OL-003). Grain-size changes alone cannot date those beds. Fig. 3.2 shows the 2011 survey and cannot independently locate the later no. 141.
 
 ## Building each section
 
@@ -61,7 +78,7 @@ Use the northern crater proxy from the June 2007 OL-PADAY location in Table 2.1 
 We compared all 145 published elevations to [SRTM 30 m via Open Topo Data](https://www.opentopodata.org/datasets/srtm/). Terrain is a check on horizontal registration. GPS heights, canopy and the radar surface can differ.
 
 * **66** has 84 mm at 02°46.541′ S. Read 35°32.842′ E as 35°52.842′ E, changing one digit. The literal point lies about 41 km west, above the unsurveyed escarpment. Fig. 3.2 puts the 80–90 mm station between 106 and 105 in the west traverse through 108, 68, 107 and 67. The revised position is 4.11 km from the vent. Terrain gives 1,569 m against GPS 1,573 m. Even the distant position gives 1,588 m, so elevation alone would not resolve this. Test omission.
-* **141** reports 9 mm inversely graded at 02°45.215′ S, 35°53.058′ E. SRTM gives 1,446 m against GPS 1,634 m, the only mismatch over 47 m. A possible change to 56.058′ gives 1,641 m but would place it within 8 m of 142 at identical latitude. Withhold 141 pending the GPS log. Keep 142 at 35°56.062′ E (1,639 vs 1,636 m) with 10 + 18 mm. Test dropping it and a conditional one-site 0.9–2.8 cm range.
+* **141** reports 9 mm inversely graded at 02°45.215′ S, 35°53.058′ E. SRTM gives 1,446 m against GPS 1,634 m, the only mismatch over 47 m. A possible change to 56.058′ gives 1,641 m but would place it within 8 m of 142 at identical latitude. Fig. 3.2 shows the 2011 survey and cannot independently place the later no. 141. Withhold 141 pending the GPS log. Keep 142 at 35°56.062′ E (1,639 vs 1,636 m) with 10 + 18 mm. Test dropping it and a conditional one-site 0.9–2.8 cm range.
 * **144–145** are 4.83 and 4.93 km north of the vent. The brownish basal 40 mm of fine ash at 144 brings its 50 + 12 mm upper beds to 102 mm, close to 105 mm at 145. The section has no reported current structures and lies north of the documented northwest flow. Keep the field attribution, test the 6.2 cm upper package alone as a minimum and omit both northern sites together.
 * **146** at 02°46.4256′ S, 35°56.879′ E was grass-obscured. Keep the [archive record](archive-sites.json) without a zero or detection limit. Exclude the massive, poorly sorted ~2.5 m block-bearing northwest flow at 02°44.722′ S, 35°53.987′ E (Stadlin, pp. 120–121), western basal flow ash described by [Sherrod et al. (2013), pp. 45–47](https://doi.org/10.3133/ofr20131306), crater-cone construction, lava and identified remobilized debris.
 
@@ -71,9 +88,19 @@ On 22 December 2026 we searched ETH Research Collection, the University of New M
 
 [Keller et al. (2010), Fig. 3 and profiles](https://doi.org/10.1007/s00445-010-0371-x) report 16–20 cm on the southern rim and about 1 cm at the eastern start of the trail. These opening deposits predate the complete South Crater section. An elevation of about 1,200 m does not uniquely locate the eastern trailhead. The Lesele boma and nearby west parking profiles (5–6 cm) overlap the sampling area of 68 and 108, respectively 4.10 and 4.29 km almost due west. Without an individual tie, retain the early readings as corroboration only. Sample suffixes and unsized collections including STOP3, LA07_13, BD4465, BD4468, BD4496 and OL836–837 supply no independent new thickness.
 
-[January 2009 field report, Figs. 117–121](https://doi.org/10.5479/si.GVP.BGVN200902-222120) gives a western maximum of 17 cm at 4 km with no unique station. The 5–6 cm measurement near Naiyobi is 5.6 km NW in the text, NNW in the caption, with the volcano reported 6.5 km NE. These descriptions do not identify a reliable common position. The USGS pamphlet repeats the interval. Its older multi-eruption sections cannot constrain this event. Direct access to the USGS download returned HTTP 403. We checked the indexed pamphlet and did not obtain an individual field register.
+[January 2009 field report, Figs. 117–121](https://doi.org/10.5479/si.GVP.BGVN200902-222120) gives a western maximum of 17 cm at 4 km with no unique station. The 5–6 cm measurement near Naiyobi is 5.6 km NW in the text, NNW in the caption, with the volcano reported 6.5 km NE. These descriptions do not identify a reliable common position. The USGS pamphlet repeats the interval. The direct USGS download returned HTTP 403. The [archived GIS check](#checking-the-january-2009-reports-against-the-usgs-field-files) follows below.
 
 De Schutter et al. report 105 Bosshard-Stadlin locations, 20 Sherrod observations shared privately and 19 de Moor control sites averaging five or six holes each. Their 144 points overlap the field surveys. Fig. 9e gives classes without a unique crosswalk. Two thick northeastern points have disputed origins. The 84 cm summit assignment, vegetation mask, imposed outer boundaries, interpolated map and contour lines add no observations. The authors' interpolated ash volume of 0.0152 km³ is a comparison only. Reopen if station IDs with the original measurement sheets or coordinates emerge, especially west of the cone where sampling is sparse.
+
+### Checking the January 2009 reports against the USGS field files
+
+On 27 December 2026 we recovered the [OFR 2013-1306 pamphlet, map, GIS and metadata](https://pubs.usgs.gov/of/2013/1306/) through the Internet Archive. The nine point workbooks contain no January 2009 thickness register. Three checks matter here.
+
+* The Mosonik quadrangle's Engare Sero village point in `ODL_GeogrNames.xls` row 2 (35.8791° E, 2.6158° S, WGS84) lies 28 m from OL-E on a 6,371 km sphere. This supports the village proxy. Stadlin §3.4.2, p. 50 describes the 7 September samples as 24-hour canister collections. They cannot place the 4 September relic bed at that exact position or supply a second thickness.
+* `ODL_NotableSites.xls` row 9 gives site 8 at 35.86622° E, 2.76092° S, 5.32 km from the survey vent. The authors photographed that escarpment from a distance (pp. 31–32, Fig. 23). The thick tuff sequence is undated across several units. There is no tie to the 17 cm western measurement. The 11 tephra and scoria samples in `ODL_geochem_new.xls` rows 6–16 (assignment 2), including S10-L259 on the NW flank, are geochemistry locations without 2007–08 bed depths.
+* The 5–6 cm near Naiyobi on p. 45 has no station coordinates. Fig. 40 shows western ash on January 19. Fig. 41 gives regional distribution. Neither identifies the January 22 exposure. The village distance of 12 km cannot resolve its bearing. In the North Crater, the March 2010 estimate of at most 30 cm in most places (Fig. 51 and accompanying text) concerns ash coating vent-building beds. The time span and the original thickness at a specific site remain unresolved.
+
+OpenAlex searches for “Oldonyo Lengai mlipuko majivu unene 2007”, “Lengai 2007 ash recent Natron Lake 2008 cores sediment” and “Oldoinyo Lengai tephra ash thickness 2007 2008” yielded no additional site depth verified for this sequence. The [hazard scenarios](https://doi.org/10.14195/1647-7723_28-2_6), Fig. 9, model hypothetical deposition. Reopen with the original USGS–GST field positions or a dated core log. No contour values entered the register.
 
 ## How much of the volume has field support?
 

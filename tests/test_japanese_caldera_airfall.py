@@ -74,17 +74,20 @@ def test_shikotsu_core_constraints_and_archived_station_order():
         assert (rows["S201"]["Lower_cm"], rows["S201"]["Upper_cm"]) == ("4", "24")
         assert {"S193", "S194"}.isdisjoint(rows)
     phases = {r["SectionID"]: r for r in read_csv(ROOT / "data" / case["phases_file"])}
-    for key in ("S195", "S196", "S197"):
-        assert (phases[key]["SectionCompleteness"], phases[key]["PhaseAttribution"]) == ("complete", "ambiguous")
+    for key in ("S188", "S189", "S190", "S191", "S192", "S195", "S196", "S197", "S201"):
+        coverage = "complete" if key in {"S188", "S195", "S196", "S197"} else "partial"
+        assert (phases[key]["SectionCompleteness"], phases[key]["PhaseAttribution"]) == (coverage, "ambiguous")
         assert phases[key]["Phases"] == "pumice_fall|coignimbrite_ash|pumice_fall+coignimbrite_ash"
     mapped = [v for k, v in phases.items() if k.startswith("Y00-")]
     assert len(mapped) == 59
     assert {(v["Phases"], v["PhaseAttribution"]) for v in mapped} == {("Spfa1_package", "certain")}
     assert {v["SectionID"] for v in mapped if v["SectionCompleteness"] == "partial"} == {"Y00-005", "Y00-009"}
-    for key in ("S188", "S199", "S200", "KIM-MINA"):
+    for key in ("S199", "S200"):
         assert (phases[key]["SectionCompleteness"], phases[key]["PhaseAttribution"]) == ("complete", "unknown")
-    assert all(phases[key]["SectionCompleteness"] == "partial" for key in ("S189", "S190", "S191", "S192", "S201"))
-    assert phases["KIM-MINA"]["Thickness"] == "41"
+    for key, cm in (("KIM-MINA", "41"), ("CHI-SY", "35")):
+        bed = phases[key]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "certain")
+        assert (bed["SectionCompleteness"], bed["Thickness"]) == ("complete", cm)
     exposure = phases["IRG-2020"]
     assert (exposure["Phases"], exposure["Kind"], exposure["Limit_cm"]) == (
         "Spfa1_package", "lower_limit", "140")

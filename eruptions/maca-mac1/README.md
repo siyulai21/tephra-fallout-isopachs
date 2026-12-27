@@ -4,21 +4,21 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 13 observations · **2.078 km³ of bulk fallout** includes 1 km³ inside the 4 cm isopach and 1.078 km³ (51.9%) in the exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 2.078 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 14 observations · **1.984 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.015 km³ (51.2%) in the exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 1.984 km³.
 
-[Reported CSV](../../data/inputs/maca-mac1-reported.csv) · [Fitting CSV](../../data/inputs/maca-mac1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/maca-mac1/provenance.json) · [Field audit and sensitivity](../../data/audits/maca-mac1/README.md)
+[Reported CSV](../../data/inputs/maca-mac1-reported.csv) · [Fitting CSV](../../data/inputs/maca-mac1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/maca-mac1/llt-provenance.json) · [Field audit and sensitivity](../../data/audits/maca-mac1/README.md)
 
-[Phase observations](../../data/inputs/maca-mac1-phases.csv) · [13 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 12 complete, 1 partial
+[Phase observations](../../data/inputs/maca-mac1-phases.csv) · [14 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 1 partial
 
-The inner arcs open into a broad southeast fan. The distal cluster constrains one sector much better than the long northeast and southwest flanks. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
+Provisional. All 14 sites lie inside the 2 cm loop. The three nested contours extend east across the lakes, with little western control at either closer scale. The median at La Trapananda is 4.44 cm against 3–4 cm. Only 9.3% of the terminal 4 cm perimeter lies within the station hull. Sparse brackets and a conditional fjord ceiling leave the tail, 51% of the volume, poorly constrained. Distal coverage is 2/4. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Macá MAC1 (Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 13 of 13 accepted records. The largest gap between station bearings spans 300.9° clockwise from 154.6°. It accounts for **1.17 km³ (39.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 14 of 14 accepted records. The largest gap between station bearings spans 300.9° clockwise from 154.6°. It accounts for **1.11 km³ (39.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 14 cm at the vent. The nearest accepted site is 41.3 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 14.1 cm at the vent. The nearest accepted site is 41.3 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 9 | 1.889 | 77.8% | 1 | 2.011 | 1.034 |
+| Geographic blocks | 9 | 1.759 | 77.8% | 1 | 1.275 | 0.955 |
 | Quadrants | No eligible split | — | — | — | — | — |
-| Outer distance band | 4 | 3.167 | 50.0% | 0 | — | 1.526 |
+| Outer distance band | 4 | 3.047 | 50.0% | 0 | — | 1.436 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 2.972 | 2.09 | 71.64 | 1.766 |
+| 2.799 | 1.998 | 64.26 | 1.676 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.39 and 8.13 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.34 and 7.4 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -31,6 +31,31 @@ Tables 30–31 explicitly describe total fallout of the first two pulses. Infer 
 
 [Segura Acevedo, §4.2, pp. 59–64](https://hdl.handle.net/2250/142799) and [Castruccio et al. (2016), p. 6](https://doi.org/10.1007/s00445-016-1058-8) favour level 0 in P1 and 1–3 in P2. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027) move the boundary after the second bed. Preserve the numerical levels in the crosswalk and mark both pulse shares ambiguous at all 18 partitioned KAL sections. Each enters the survey once. KAL-42 has no level 2 reading. KAL-33 and 41 lack a distinct basal level, so keep their totals as `P2|P1+P2`. At KAL-43 the first three levels sum to 1.6 cm before adding a cap under 0.1 cm. Use the direct 1.5 cm total covering both pulses. Preserve the cap limit only in the crosswalk.
 
+### Layer identifications at ten undivided KAL sections
+
+**27 December 2026 UTC.** Ten totals include material from the second pulse. The first pulse may also contribute. In the [phase register](../../inputs/calbuco-2015-phases.csv) these change from `ALL` with unknown contributors to `P2|P1+P2`, `phase_subset`, `ambiguous`. Each remains one complete local section. The 257 survey readings and the fitting input are unchanged.
+
+[Segura Acevedo (2016)](https://hdl.handle.net/2250/142799), Anexo 3, printed p. 92 (PDF p. 104, same file and hash as above), gives the largest measured clasts by level. The caption identifies **Table 32**, despite “Tabla 33” in the sentence above. I checked the column alignment on the page image and matched all 41 codes, visit dates and both UTM axes to [Tables 30–31](Segura-KAL.csv). MP(1) and MP(3) document sampling of levels 1 and 3. Only Tables 30–31 supply the total thicknesses below.
+
+| KAL | Date in 2015 | MP(1) | MP(3) | Retained total (cm) |
+|---|---|---:|---:|---:|
+| 3 | 24 April | 2.2 | 1.7 | 18.1 |
+| 4 | 24 April | 2.2 | 0.6 | 17 |
+| 5 | 24 April | 1.7 | 1.3 | 17.3 |
+| 6 | 24 April | 1.5 | 0.7 | 5 |
+| 11 | 25 April | 3.9 | blank | 18 |
+| 34 | 23 May | 0.8 | 0.4 | 1.5 |
+| 45 | 24 May | 1.4 | 0.7 | 1.9 |
+| 51 | 25 May | 5.3 | 4.4 | 9 |
+| 52 | 25 May | 4.9 | 3.0 | 7 |
+| 53 | 25 May | 4.1 | 2.5 | 8 |
+
+The MP entries reproduce the diameters with decimal points. Table 32 omits units in its headings. Figures 33–34 use cm. No diameter enters a thickness calculation. Use `M-KAL-06` for KAL-6 and `SA-KAL-` with two digits for the others.
+
+* At **KAL-11** the level evidence comes from §3.7, Fig. 25 (pp. 37–38) and Table 29 on p. 90. The author identifies the sampled levels as 1 and 3 at KAL-3, 11 and 17. Each locality has paired brown and dense grey scoria samples, including 11A and 11B. Level 1 contains brown scoria and lithics, while dense grey scoria dominates level 3 (§3.2). A blank MP(3) need not mean a missing level. KAL-38 and KAL-49 also have blank MP(3) cells despite measured level 3 beds in Table 31.
+* Section 4.2, pp. 59–64, places level 3 in pulse 2 and discusses the conflicting assignments of level 1. Neither the layer identifications nor the undivided totals establish whether level 0 is present. Thus P1 alone is excluded at these ten sites. No numerical split follows. As elsewhere, the May records cannot rule out some later ash.
+* Of 26 paired MP records, 16 already have level thicknesses. KAL-54 remains withheld because of the near-coincidence and disagreement with KAL-50. The other nine are in the table above. Among 15 rows with only MP(1), KAL-38 and KAL-49 already have logs and KAL-11 has the sample pair. Keep KAL-1, 2, 7–10, 12–16 and 32 unresolved. Level 1 by itself cannot identify a pulse. KAL-37, 39, 40 and 46 lack MP records. The general description of levels 1 and 3 across the survey (pp. 18–19) does not resolve individual gaps given the diffuse distal contacts reported on p. 74.
+
 ### The 2019 section
 
 [Gutiérrez Astorga (2020)](https://hdl.handle.net/2250/176975), Anexo A1 p. 143 and Fig. 10, locate CALRO 2 on 6 January 2019 at 704417 E, 5428255 N (WGS84 UTM 18S). Fig. 56A identifies the **43 cm** fall at this site. Section 4.3.2, pp. 81–82 and Fig. 58 identify a basal 7 cm bed, 13 and 12 cm intermediate beds and an 11 cm cap. Infer a complete local section from this base-to-top log. Fig. 59 combines samples from two locations and supplies no thickness. Post-depositional compaction remains possible. Fig. 56 explicitly correlates a–d to levels 0–3, giving ambiguous shares of 7 and 36 cm under the same timing convention.

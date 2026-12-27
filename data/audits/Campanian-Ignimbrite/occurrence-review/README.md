@@ -72,7 +72,7 @@ Run `python -m benchmarks.european_airfall --verify` to replay the reported and 
 
 The [phase table](../../../inputs/campanian-ignimbrite-phases.csv) has **256 readings in 220 sections**. It uses the same 218 positions and section keys as the [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv). Two pairs of Italian records coincide only at the precision of S2. Keep Italia28/47 and Italia31/60 separate. The published survey retains one observation per log for the principal reconstruction.
 
-SHA-256 of the phase table is `b1a2cbdc14827edae34af5fb03cc678aa4a557395163f35cedcf73e6124aad01`.
+SHA-256 of the phase table is `72de91a722215c1527d4abfb1158711bdbbe286287813c1e4259985f90f645ea`.
 
 ### Medial Plinian pumice fall (PPF)
 
@@ -99,6 +99,18 @@ Ledger SHA-256 is `69364d5e2f8176c9f12defba5881ce3c59e4a2a0fb424753db3a9df7bf233
 
 * The proximal lower coarse lapilli correlate to A–D (p. 1152). At Trefola the three logged thicknesses give a minimum of 25 + 60 + 800 cm. P1 and P2 retain the conditional minima after subtracting the entire mixed upper 200 cm packet. The upper stratified deposit includes currents alongside the equivalent of E. Trecase and the western well retain 500 and 220 cm of basal pumice. R03-SM preserves the reported 20–25 m as a 2,000–2,500 cm component interval. Santuario gives about 60 cm. The last four have uncertain internal membership within the Plinian package. All seven logs remain partial.
 * Of the ten [Martí et al. pairs](../../../sources/campanian-ignimbrite/Marti-Table1.csv), the [Methods and Table 1](https://doi.org/10.1038/srep21220) distinguish the sharp lapilli to vitric ash break at Monticchio J10 (16.5 + 13 cm) from grain-size estimates. J10 counts as complete. Keep the matching estimates at MONTEN, RC9-191, V10-69, V10-67 and RC9-185 as ambiguous with unknown whole-section coverage. Do not treat them as direct contact measurements. In the [Engwell crosswalk](../second-review/engwell.csv), TR172-42, RC9-190, RC9-189 and TR171-21 give 21, 4.5, 9 and 1.5 cm against component sums of 15, 4, 10 and 2.5. Use the logged thickness once. [Wutke et al., §4.2.2 and Fig. 6A](https://pure.port.ac.uk/ws/files/1653093/Wutkeetal_Revised_PostPrint.pdf) describe a 23 cm bed and roughly equal portions but the basal subdivisions alone give 12.5 + 4.1 cm. This does not support splitting 23 equally or adding another J10 observation.
+
+  **Four bimodal cores with conflicting totals.** [Martí et al., pp. 8–9, Geological datasets, Dataset 1](https://nora.nerc.ac.uk/id/eprint/513668/1/srep21220.pdf) selected ten deposits with distinct grain-size modes. Their Table 1 assigns both Plinian and co-ignimbrite contributions to the four cores below. This supports an `ambiguous` attribution at each of these sites. Bimodality alone does not prove separate contacts or the presence of every Plinian subunit. Keep `undifferentiated_distal` for the logged bed. Neither split the log nor rescale the estimates to force agreement.
+
+  | Core | Engwell Table 1 no. | Logged bed (cm) | Martí Table 1 estimates (cm) |
+  |---|---:|---:|---:|
+  | TR172-42 | 26 | 21 | 11 + 4 |
+  | RC9-190 | 29 | 4.5 | 1.4 + 2.6 |
+  | RC9-189 | 32 | 9 | 5.2 + 4.8 |
+  | TR171-21 | 15 | 1.5 | 0.32 + 2.18 |
+
+  The inference is specific to the named samples. The broad discussion of unimodal distal ash on p. 9 supplies no site-specific split for the rest of S2.
+
 * The [POS513 contact intervals](../../../sources/minoan/pangaea_937486.tsv) support 13 complete visible beds. Keep the published 8 cm at 53 (7.5 cm span). At 32 the core catcher interrupts recovery. The [locality logs](localities.csv) and [Aegean panels](aegean/README.md) support nine further bounded beds at LC21, KL51, Co1215, Co1204, MD01-2430, MRS-CS18, MRS-CS27, KC13 and MAR03-49-N13. Their phases remain unresolved. [Lz1120](https://doi.org/10.5194/bg-7-3273-2010) ends after 5 cm of ash, G1 lacks its top and I08T-30.14 has a 7 cm extraction gap. The latter retains a conditional ceiling only.
 * [ODP Leg 160, ch. 5, Hole 964A](https://www-odp.tamu.edu/publications/160_IR/VOLUME/CHAPTERS/ir160_05.pdf) gives 36°15.623′ N, 17°44.990′ E, within 16 m of the [event register](https://www.pangaea.de/expeditions/events/Leg160). Retain that shipboard position. The 3 cm I3 description in Vakhrameeva et al. §4.2.6 identifies the bed. Sample 964A-1H-2-125.5 alone cannot establish recovery at both contacts.
 

@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/hudson-1991-expanded-fitting.csv",
-  "input_sha256": "310738464d207b92853eb31c9b20213f9fa19d5a407addbd46617a82e6a70318",
+  "input_sha256": "d254ba996fa4b9d9d91852cccfa200a9ea2f16251483e3d1752454afa90a2681",
   "presentation": {
     "title": "Cerro Hudson eruption",
     "age": "8\u201315 August 1991",
-    "target": "Both August falls \u00b7 27 minima, four ranges and 98 measured beds",
+    "target": "Both August falls \u00b7 27 minima, five ranges and 98 measured beds",
     "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
   },
   "projection": "+proj=laea +lat_0=-45.9 +lon_0=-72.97 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,9 +15,9 @@
   "reported_counts": {
     "Lower limit": 27,
     "Measured": 98,
-    "Range": 4
+    "Range": 5
   },
-  "n_rows": 129,
+  "n_rows": 130,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -19.98791415439253,
@@ -163,14 +163,15 @@
     {
       "file": "detail-08.png",
       "bounds_km": [
-        10.865554551907898,
-        47.025679885595906,
-        22.90313923683762,
-        56.323287693486364
+        -0.6722584681500687,
+        45.835681233302935,
+        24.093137889130595,
+        57.513286345779335
       ],
       "input_rows": [
         125,
-        126
+        126,
+        131
       ]
     },
     {
@@ -400,32 +401,32 @@
     }
   ],
   "row_sources": "data/inputs/hudson-1991-phases.csv",
-  "row_sources_sha256": "2cf8fcc20a217cee7860fd076c56e5f1c95a46b83019dbc70b1706125ab8a35e",
+  "row_sources_sha256": "d77c381b309f2a34ac6506318aec85765cb06aa459ba501e9ab9e4acbd2a0c31",
   "reported_input": "data/inputs/hudson-1991-expanded-reported.csv",
-  "reported_input_sha256": "ea23062c1ac3e510210959bd63721bed074c3f6b126f6eb29d2fb080b8486de3",
-  "audit": "data/audits/hudson-1991/cochrane-provenance.json",
-  "audit_sha256": "7145aecd5fff8390efc8a5382c3ff8220feb337eb5a65794c3fd25a7218a3ea5",
+  "reported_input_sha256": "eff25a96a67b549c4eabcb4beaf07abebedb12196b8694938b876c9c4dcabc42",
+  "audit": "data/audits/hudson-1991/aysen-provenance.json",
+  "audit_sha256": "287edafca28842553ce8dff45cfe8f8cb559ab5c55b4cf906e781afa276d5adb",
   "files_sha256": {
-    "overview.png": "9dfe7dca428dbe0c3de715c54ed585d9c003ba1b500b006c11768d2c61f42a96",
-    "detail-01.png": "5e00c97a9cab4cfbb1e6ba1a5fef365c4b1b520099a882413ca893e80c477174",
-    "detail-02.png": "4bf56c931b59844f5602c451200bc9d5cefa1df0096f72efab403eab1c35a80b",
-    "detail-03.png": "04d7de8e78437facba587f382fcbeede3e822bbd117880ef2857e9ebcd4f8fae",
-    "detail-04.png": "3df5600074e71c9282107ea7b2e2a9acc680fb884b682c66e35364b6e9e98a85",
-    "detail-05.png": "ef9d40a75a935d428bd58d53be0b3325673be02593814d58514e96298618d51e",
-    "detail-06.png": "2c74d12c1f0b4ef833cbce2dcea41cc49992a1d75f56a4290a88c7c0687a63cd",
-    "detail-07.png": "4af1527698049315f1f60236161a8525cc944ef37a8a7320d47a6b9ed34e35eb",
-    "detail-08.png": "920b2ddb040f449a704b9a613f3d094459b8c319614be66ec9a9310cf51e9152",
-    "detail-09.png": "d5973dd95e64dbc38532a00932fcf8ac2a11d61da050812ffc6a7b8269ca1233",
-    "detail-10.png": "25f5a8f6f40c8a64a39a39536ce7db58fce3544c3c3db68ad92bab17591fc9df",
-    "detail-11.png": "c46fe75f13b61e2845e8ffb42e79866aa6d23ef2f306f95296872cd7361eea64",
-    "detail-12.png": "e8b70602049ccd83534009b3cc39a078c835652e327edb7578d49ebb6a040a18",
-    "detail-13.png": "75af9c361d1af8b7e98a43b4b612f4a396e81edfba254ba7ba5d0c05b8e8c7e0",
-    "detail-14.png": "07a8ebcf0e19a9eb7a3a6d6a46181fa81362ef54aac8d08e1a6f54a9f5cfbcb5",
-    "detail-15.png": "bbeb0df5d410a998873740d84c91e83241dd934617cc68da451f2b8b9f12a7d6",
-    "near-vent.png": "2983ab80333ce74bc0a9a197452223fbeff6db542b23a0f0a91bde033ae40a17",
-    "catchment-b.png": "4acced7e60105e32b8d9beba504c40a4ad35f2986445fd8f5ce26f695c61d770",
-    "catchment-c.png": "040ca3c14b011957d6423d89ae7141f7496a93733c55a938bf7614855d28106e",
-    "sites.csv": "b9f7a0a38e7d3cbc46109822e5e9b6b5c431244260fd26668f08558365ed3801",
-    "README.md": "0a316e3f9602bb45a273c00c6c9ebe3d527e106ef6735c0ef61d583c8ed8a9a6"
+    "overview.png": "f870b87fe226b9675920c3d0c5988916e4281a7d2550b7f0b73b30d589dee8af",
+    "detail-01.png": "51a9b5f762440cea7190c9dd3a1fabc7ad469582ba1aae46e59a0a2f88b19da1",
+    "detail-02.png": "a1f8782cc7c9c2bd8451bb53635e6373a0d83124f06e73399e3e91215e8598f9",
+    "detail-03.png": "84a2d2d4f2fc62441b694863f7b55b37157f99fbb5703f11c2c89a104301863a",
+    "detail-04.png": "60f0fb043eb58c38c1ad8ce9d82922a3728c0d15874a219064d75b3c5837fcff",
+    "detail-05.png": "f8cf02703d443a4e71b8efccced8baaabd76531620f1e33b2a0cda0095554975",
+    "detail-06.png": "2bf2404039b302e0900513fe3feec3eb380d86cebfc9f501aa2d50b6895369aa",
+    "detail-07.png": "5a9127e708500cfd454ef6724ee4f616e52661c914f288dda6b85d0888fd295d",
+    "detail-08.png": "33815f3021c791bdc4fb1820a8ef32132e7ee3ff2e2c9ad5c164de163e909448",
+    "detail-09.png": "7fdf7ed84d38caa8ca500c89e4110fae0b264f957b068c1605560bc30447e6f3",
+    "detail-10.png": "820e9274faa761737b0267ede2225f67dc4e13d7a85b3d40353cfc80d1d2b874",
+    "detail-11.png": "fca805e9c2999f3e48002bba38236d13e15099d2647106c22d3cd290dd4419d4",
+    "detail-12.png": "a3ef080b68313996ac4d3266247b64dab63d51ca21ce7af58fc9604fc26a6ab1",
+    "detail-13.png": "b651c5a89f3d4c8b92c1348b8a5ee2c992dfe175355b6815b0cbc71613c00ae5",
+    "detail-14.png": "6e923320177886a45cfcbee9d6c1b906aec35e91e47ca12892c4715b24cc60ab",
+    "detail-15.png": "2fe0bede0cbdfbd2802f61011feabf84e3217e6638c3ff7f3865a2b08ddd7f78",
+    "near-vent.png": "5b1bd40b91c11be849c0477311ad66a4dd924d2ddb8b26bb070e9fd6630a1b6f",
+    "catchment-b.png": "0663b1aa32030ad9e46c0a15d99e521267aecc7919984bf07651f48a0f9ba2aa",
+    "catchment-c.png": "68adadcadc08a4cdb53279dad198eb91e8460552b9eb4832b1ec04ab6830a6d7",
+    "sites.csv": "17aa126bf5be2bd3c70165c2982da3224bfe1776933f8dfe661e8f44ad111ce1",
+    "README.md": "04b5e852fe11521129985dea106c30086d8282fc44b1b288362018bd83258faf"
   }
 }

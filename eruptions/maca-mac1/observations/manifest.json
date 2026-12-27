@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/maca-mac1-fitting.csv",
-  "input_sha256": "3a755c7f46e4d7c8cfbf62e7ff7cf48e84008e950f0bb229e85aeeb6ca9eb61d",
+  "input_sha256": "3e5ced13c755298c1e9ed491345898987bc677f55580831aa3f3e08671f5f3be",
   "presentation": {
     "title": "Mac\u00e1 MAC1 (Chile)",
     "age": "1,440 \u00b1 60 cal yr BP",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 1,
     "Measured": 9,
-    "Range": 2,
+    "Range": 3,
     "Upper limit": 1
   },
-  "n_rows": 13,
+  "n_rows": 14,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -10.193436773286946,
@@ -71,10 +71,10 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
-        94.96390502005609,
-        -72.06203649531673,
-        116.46899136032843,
-        -37.744151234890346
+        93.36048883416883,
+        -73.66545268120399,
+        118.07240754621569,
+        -22.19798560650525
       ],
       "input_rows": [
         6,
@@ -84,19 +84,20 @@
         10,
         11,
         12,
-        13
+        13,
+        15
       ]
     }
   ],
   "reported_input": "data/inputs/maca-mac1-reported.csv",
-  "reported_input_sha256": "991abf71df1cc181e123bfde0af36ee610f0a7da2a979dd69f808bdc4c38eaa6",
-  "audit": "data/audits/maca-mac1/provenance.json",
-  "audit_sha256": "4d8cb30532b35f238e9cd4b0f0d61f7aeef4ada9d187cf34f47450f8dc3da47b",
+  "reported_input_sha256": "0f67b9380b11e6d4f79b12991a302aaee1467f54fd3af0e85fff06f715e670f0",
+  "audit": "data/audits/maca-mac1/llt-provenance.json",
+  "audit_sha256": "6f48f03a18f2ef9392468cbcc45571444581df27cd5529a6fda0e6db15346093",
   "files_sha256": {
-    "overview.png": "a67194d33ee26ec4cd92259d017d1163e1290658d1b9f8bf19cf8cbe8d7ec6ed",
+    "overview.png": "4bdfa3d699a9644211e1bc714b3417781c6dbc7690d191a60ec5a31637056411",
     "detail-01.png": "0d199016fc79e3c5a6de039b2cc438f2519925fb52d90a1e56df8006399d0f75",
-    "detail-02.png": "d25bf5b54b330e226dddf7c4a27093302696388b5f126d48fbede94c0e2b15b2",
-    "sites.csv": "06aa4dfc346b1df3654169c139bc1a8d8ee44c080d53863a7cf71843d39e66d9",
-    "README.md": "81f58364e372d874994b173adf992cca137adb0ef4c12b38700cdde111900bf7"
+    "detail-02.png": "9f1b6c240d8011a7491363f7df2c019d43c8357961e02bf066b0ece8b078af59",
+    "sites.csv": "111721770a9a5a7ad95bfdd84fc9ae145db60e5a6efc01eb37c7d57746aba916",
+    "README.md": "daf8a9af310239b5561d3a32dacf3701fe9a7cadd12763c326de78d5dcc4a20a"
   }
 }
