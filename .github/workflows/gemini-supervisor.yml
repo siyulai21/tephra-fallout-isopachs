@@ -37,7 +37,7 @@ jobs:
               ["git", "diff", "--stat", "origin/main...HEAD"], text=True
           )[:12000]
           core_diff = subprocess.check_output(
-              ["git", "diff", "origin/main...HEAD", "--", "src/", "docs/research/CHARTER.md", ".github/"], text=True
+              ["git", "diff", "origin/main...HEAD", "--", "src/", "AGENTS.md", "docs/research/CHARTER.md", "docs/schedules/", ".github/"], text=True
           )[:12000]
           open_directives = subprocess.check_output(
               ["gh", "issue", "list", "--label", "supervisor-directive", "--state", "open", "--json", "number,title"],
@@ -56,7 +56,7 @@ jobs:
           6. It adds an eruption without primary observation provenance or hides holdout/model failures.
           7. It adds or keeps a modeling method in src/empirical_isopach/models/ that is materially worse than the current method on quantitative prediction OR visual isopach review (only comparable, marginally less with clear tradeoff, or better is acceptable), fails to report both quantitative holdout metrics and visual/naturalness review, or duplicates full per-eruption result trees in eruptions/ without retiring superseded outputs.
           8. It marks a dataset-expansion PR ready to merge without crossing the aggregate hard bar across its touched eruptions (>= 20 verified added/corrected/removed/resolved/refined entries or entry attributes total across the batch, OR a new distal/marine transect / single-phase-to-multiphase upgrade), parks verified changes in a sidecar `expanded_survey` block or standalone `expanded*.png` instead of promoting them to the primary catalogue, uses a retired model instead of the repository's current primary method, or omits regenerating publication products for every touched eruption.
-          9. It submits a brand-new multi-phase eruption covering only a single layer/phase, omits `data/inputs/<slug>-phases.csv` (including binary `SectionCompleteness`), fabricates cumulative sums from non-coincident coordinates, uses `SectionCompleteness=unknown` (retired—must be `complete` or `partial`), or marks a `lower_limit`/`minimum` bed as `SectionCompleteness=complete`.
+          9. It submits a brand-new multi-phase eruption covering only a single layer/phase, omits `data/inputs/<slug>-phases.csv` (including binary `SectionCompleteness`), fabricates cumulative sums from non-coincident coordinates, uses `SectionCompleteness=unknown` (retired—must be `complete` or `partial`), marks a `lower_limit`/`minimum` bed as `SectionCompleteness=complete`, or retires a joint fit while >= 1 independently mappable phase distinguishable from `cumulative_all` remains.
 
           APPROVE (verdict="APPROVE") ONLY if it resolves a matching open supervisor-directive, adds a new explosive airfall eruption covering all recoverable airfall phases in eruptions/ using the current primary method, merges a dataset-expansion batch meeting the >= 20 entry/attribute aggregate hard bar across one or more eruptions (promoting updated inputs directly to the primary catalogue and regenerating current-primary-method publication products), merges a modeling method/improvement in src/ that is at least comparable or better quantitatively and visually, or shrinks repo bloat.
 
