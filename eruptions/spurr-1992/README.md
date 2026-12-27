@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 61 observations · **0.6627 km³ of bulk fallout** includes 0.1779 km³ inside the 0.177 cm isopach and 0.4848 km³ (73.2%) in the segmented exponential tail. The quarter-perimeter screen retains 24 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.7855 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6627 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
+[Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
 
 [Phase observations](../../data/inputs/spurr-1992-phases.csv) · [69 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 69 partial
 

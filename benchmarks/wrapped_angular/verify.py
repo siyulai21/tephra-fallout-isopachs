@@ -121,7 +121,7 @@ def verify_native(record, primary_presentation):
     presentation = primary_presentation
     case_page = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
     assert case_page.startswith(f"# {presentation['title']}\n\n{case_summary(presentation)}\n")
-    assert "(observations/README.md)" in case_page
+    assert f"(https://siyulai21.github.io/tephra-fallout-isopachs/#{record['slug']})" in case_page
     _, case_page = split_archive(case_page)
     assert "(results/wrapped-volumes.csv)" in case_page
     for section, image in [("Isopachs at three scales", "deposit.png"),

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 154 observations · **30.88 km³ of bulk fallout** includes 24.02 km³ inside the 0.5 cm isopach and 6.86 km³ (22.2%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 29.52 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 30.88 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/sakaehama-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/README.md)
+[Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm) · [Field provenance](../../data/audits/B-Tm/two-phase/sakaehama-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/README.md)
 
 [Phase observations](../../data/inputs/b-tm-phases.csv) · [154 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 38 partial
 
@@ -82,7 +82,7 @@ The principal dataset combines fallout from both phases, including the regional 
 |---:|---:|---:|---:|---:|
 | 150 | 75 | 34 | 13 | 28 |
 
-[Reported CSV](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm)
 
 ## Volumes and geographic prediction
 

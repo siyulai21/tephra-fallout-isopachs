@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **98.21 km³ of bulk fallout** includes 11.45 km³ inside the 22.6 cm isopach and 86.76 km³ (88.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 65.59 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 98.21 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/cerro-blanco-reported.csv) · [Fitting CSV](../../data/inputs/cerro-blanco-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cerro-blanco/provenance.json) · [Field audit and sensitivity](../../data/audits/cerro-blanco/README.md)
+[Reported CSV](../../data/inputs/cerro-blanco-reported.csv) · [Fitting CSV](../../data/inputs/cerro-blanco-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-blanco) · [Field provenance](../../data/audits/cerro-blanco/provenance.json) · [Field audit and sensitivity](../../data/audits/cerro-blanco/README.md)
 
 [Phase observations](../../data/inputs/cerro-blanco-phases.csv) · [18 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 15 complete, 3 partial
 

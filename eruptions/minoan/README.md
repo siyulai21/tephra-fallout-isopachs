@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 169 observations · **35.25 km³ of bulk fallout** includes 29.08 km³ inside the 0.21 cm isopach and 6.171 km³ (17.5%) in the segmented exponential tail. The extended-perimeter screen retains 44 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.37 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 35.25 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/pulse-overlay-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/pulse-overlay-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [192 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 89 partial
 
@@ -82,9 +82,9 @@ The principal dataset includes the measured pumice-fall sections on Santorini an
 |---:|---:|---:|---:|---:|
 | 168 | 89 | 63 | 4 | 12 |
 
-[Reported CSV](../../data/eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Minoan_occurrence_review_fit.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Current observation atlas](observations/README.md)
+[Reported CSV](../../data/eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Minoan_occurrence_review_fit.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan)
 
-Of the 48 sites in Bond and Sparks’ Figure 1b, 46 enter the fit. Two deposits thickened by downslope movement remain documented as phase-specific accumulations. At Akrotiri the fall has a 120 cm minimum with local thickening against walls. At Megalochori about 250 cm of basal fall lies beneath about 7 m of later deposits. [Numbered original map and close-ups](../../data/audits/Minoan/occurrence-review/bond-1976/README.md) · [Santorini and Therasia observation map](observations/near-vent.png)
+Of the 48 sites in Bond and Sparks’ Figure 1b, 46 enter the fit. Two deposits thickened by downslope movement remain documented as phase-specific accumulations. At Akrotiri the fall has a 120 cm minimum with local thickening against walls. At Megalochori about 250 cm of basal fall lies beneath about 7 m of later deposits. [Numbered original map and close-ups](../../data/audits/Minoan/occurrence-review/bond-1976/README.md) · [Santorini and Therasia observation map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/eruptions/minoan/observations/near-vent.png)
 
 ## Volumes and geographic prediction
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 43 observations · **8.544 km³ of bulk fallout** includes 4.029 km³ inside the 1.68 cm isopach and 4.516 km³ (52.9%) in the segmented exponential tail. The extended-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 8.453 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 8.544 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/veidivotn-1477/provenance.json)
+[Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Field provenance](../../data/audits/veidivotn-1477/provenance.json)
 
 [Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 7 partial
 
@@ -61,7 +61,7 @@ The median map gives **7.57 km³ of bulk basaltic fall**. This reconstruction is
 
 Payet–Clerc et al. (2026) describe up to 32 layers near the fissure. Their Table S.1 reports the basaltic deposit by section. We use 35 of those sections, four southern soil profiles, three Askja logs and one northern excavation. Five incomplete sections enter at their reported minima. The survey extends 5.48–278.50 km from the authors’ effective source on the 28 km explosive segment. The [field audit](../../data/audits/veidivotn-1477/README.md) explains why an ambiguous minimum at section 6 stays outside the fit.
 
-[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Table and map checks](../../data/audits/veidivotn-1477/READINGS.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Table and map checks](../../data/audits/veidivotn-1477/READINGS.md)
 
 ## Volumes and geographic prediction
 

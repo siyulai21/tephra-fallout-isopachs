@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 220 observations · **415.4 km³ of bulk fallout** includes 279.6 km³ inside the 1.41 cm isopach and 135.8 km³ (32.7%) in the segmented exponential tail. The extended-perimeter screen retains 36 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 386 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 415.4 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 161 complete, 59 partial
 
@@ -86,7 +86,7 @@ Nineteen observations added in the worldwide review constrain the fit, including
 |---:|---:|---:|---:|---:|
 | 220 | 142 | 55 | 12 | 11 |
 
-The 220 observations occupy 218 positions. The reported minima enter the likelihood at the measured minimum. Upper limits and ranges retain their one- or two-sided likelihood. The ledger also preserves ash occurrences in disturbed deposits and observations without a quantitative thickness. The separate Black Sea review documents the 1 mm bed at BSC_721 and the ≤44 cm shell bracket at 24-GC3. [Reported CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv) · [280 locality decisions](../../data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv) · [Black Sea cores](../../data/audits/Campanian-Ignimbrite/black-sea/README.md) · [Current observation atlas](observations/README.md)
+The 220 observations occupy 218 positions. The reported minima enter the likelihood at the measured minimum. Upper limits and ranges retain their one- or two-sided likelihood. The ledger also preserves ash occurrences in disturbed deposits and observations without a quantitative thickness. The separate Black Sea review documents the 1 mm bed at BSC_721 and the ≤44 cm shell bracket at 24-GC3. [Reported CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv) · [280 locality decisions](../../data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv) · [Black Sea cores](../../data/audits/Campanian-Ignimbrite/black-sea/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite)
 
 ## Volumes and geographic prediction
 

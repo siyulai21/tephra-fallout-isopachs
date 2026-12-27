@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 166 observations · **22.37 km³ of bulk fallout** includes 19.26 km³ inside the 0.297 cm isopach and 3.114 km³ (13.9%) in the segmented exponential tail. The extended-perimeter screen retains 41 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 21.97 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 22.37 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/laacher-see-nussbaumer-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-nussbaumer-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Laacher-See/second-review/nussbaumer-provenance.json) · [Field audit and sensitivity](../../data/audits/Laacher-See/second-review/swiss-members.md)
+[Reported CSV](../../data/inputs/laacher-see-nussbaumer-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-nussbaumer-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see) · [Field provenance](../../data/audits/Laacher-See/second-review/nussbaumer-provenance.json) · [Field audit and sensitivity](../../data/audits/Laacher-See/second-review/swiss-members.md)
 
 [Phase observations](../../data/inputs/laacher-see-phases.csv) · [166 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 53 complete, 113 partial
 

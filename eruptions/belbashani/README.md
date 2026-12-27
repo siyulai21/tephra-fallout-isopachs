@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **1.969 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 1.392 km³ (70.7%) in the segmented exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 1.715 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.969 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/belbashani-reported.csv) · [Fitting CSV](../../data/inputs/belbashani-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/belbashani/provenance.json) · [Field audit and sensitivity](../../data/audits/belbashani/README.md)
+[Reported CSV](../../data/inputs/belbashani-reported.csv) · [Fitting CSV](../../data/inputs/belbashani-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani) · [Field provenance](../../data/audits/belbashani/provenance.json) · [Field audit and sensitivity](../../data/audits/belbashani/README.md)
 
 [Phase observations](../../data/inputs/belbashani-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 6 partial
 

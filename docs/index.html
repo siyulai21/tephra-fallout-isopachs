@@ -57,6 +57,18 @@
           <label class="locked"><input type="checkbox" id="keep-view"> Keep extent when switching maps</label>
         </div>
         <p id="unit"></p>
+        <form id="find-site" role="search" aria-label="Find a site in this layer">
+          <label class="label" for="site-query">Find a site</label>
+          <div class="search-row">
+            <input id="site-query" type="search" placeholder="Site ID or name" autocomplete="off"
+                   aria-controls="site-results" aria-describedby="site-status">
+            <button type="submit">Go</button>
+          </div>
+          <p class="small" id="site-status" role="status"></p>
+          <div id="site-results" hidden></div>
+          <label><input type="checkbox" id="show-labels"> Site IDs and thicknesses</label>
+          <span id="zoom-hint" hidden>Zoom in to show labels</span>
+        </form>
         <div class="estimate">
           <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>
           <div class="partition" aria-hidden="true"><span id="inside"></span></div>
@@ -110,8 +122,10 @@
           <p class="small">Colours follow the contour levels. Ranges use their lower endpoint.
             Select a site to see its reported thickness or bounds. Areas without sites have unknown deposition.</p>
         </div>
+        <p class="label">Data with full citations</p>
         <a id="download" class="download">Download sites · CSV ↓</a>
-        <div class="links"><a id="case">Eruption</a><a id="observations">Observation atlas</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
+        <a id="phase-download" class="download" hidden>Download phase evidence · CSV ↓</a>
+        <div class="links"><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
       </section>
       <div id="status" role="status">Loading the catalogue…</div>
       <noscript>Enable JavaScript to view the map or download all observations above.</noscript>

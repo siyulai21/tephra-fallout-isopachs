@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **47.47 km³ of bulk fallout** includes 23.74 km³ inside the 2.38 cm isopach and 23.72 km³ (50.0%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.34 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 47.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Ilopango-TBJ/petapilla/README.md)
+[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Ilopango-TBJ/petapilla/README.md)
 
 [Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 108 partial
 
@@ -85,7 +85,7 @@ Petapilla 2 uses McNeil’s field position for the pond, 5.19 km northwest of th
 |---:|---:|---:|---:|---:|
 | 168 | 65 | 84 | 5 | 14 |
 
-[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Field audit](../../data/audits/Ilopango-TBJ/petapilla/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Field audit](../../data/audits/Ilopango-TBJ/petapilla/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj)
 
 ## Volumes and geographic prediction
 

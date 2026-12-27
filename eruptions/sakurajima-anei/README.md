@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3115 km³ of bulk fallout** includes 0.2181 km³ inside the 2.38 cm isopach and 0.09343 km³ (30.0%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3056 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3115 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-anei-soil-pits-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-soil-pits-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/soil-pits-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/README.md)
+[Reported CSV](../../data/inputs/sakurajima-anei-soil-pits-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-soil-pits-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei) · [Field provenance](../../data/audits/Sakurajima-historical/anei/soil-pits-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/README.md)
 
 [Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [101 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 9 partial
 
@@ -59,7 +59,7 @@ The November 1779 P2 fall is recorded in pumice sections on Sakurajima, archaeol
 |---:|---:|---:|---:|---:|
 | 97 | 84 | 5 | 1 | 7 |
 
-Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/replay/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/replay/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Observation atlas and site index](observations/README.md)
+Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/replay/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/replay/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei)
 
 ## Volumes and geographic prediction
 
