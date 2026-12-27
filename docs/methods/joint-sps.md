@@ -4,8 +4,6 @@
 
 Use **Single field** for the catalogue’s main estimate of the named target. Use **Joint phases** to explore which beds could contribute to it. Both use [Steered Phase Shapes](steered-single-field.md). Each phase gets its own geometry from its own evidence. Joint calibration adjusts the amounts. A sum can depart from the single field because the evidence, spatial constraints and extrapolations differ.
 
-An [experimental comparison](named-reach.md) also tests whether intact sections can constrain the spatial reach of named packages.
-
 ## Reading the map
 
 The catalogue offers 44 joint views. One independently mappable package distinct from `cumulative_all` or undifferentiated thickness is sufficient. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage), for example, only ULST is mappable by itself. Whole sections constrain the additional ash.
