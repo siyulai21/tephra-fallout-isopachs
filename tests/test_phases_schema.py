@@ -3215,3 +3215,60 @@ def test_aguilera_a1_stern_inventory_and_southern_markers():
         else:
             xy = east + dx * float(core["Fig2x"]), north - dy * float(core["Fig2y"])
         assert (float(bed["Lon"]), float(bed["Lat"])) == pytest.approx(project.transform(*xy), abs=1e-9)
+
+
+def test_oruanui_contacts_and_core_qualifiers():
+    from decimal import ROUND_HALF_UP
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from benchmarks.nz_airfall import NZMG
+
+    slug = "taupo-oruanui"
+    verify_phase_sums(TABLES[slug])
+    logs = sections(slug)
+    assert len(logs) == 52 and sum(map(len, logs.values())) == 157
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 31
+    audit = DATA / "audits" / slug
+    widths = defaultdict(Decimal)
+    last = {}
+    for r in read(audit / "contacts.csv"):
+        key = r["SectionID"]
+        base, top = Decimal(r["Base_px"]), Decimal(r["Top_px"])
+        assert top < base == last.get(key, base)
+        last[key] = top
+        if r["Reading"] in ("X", "M"):
+            continue
+        unit = r["Reading"].rstrip("?!")
+        widths[key, unit] += (base - top) * Decimal(r["Scale_mm"]) / Decimal(r["Scale_px"]) / 10
+    assert len(last) == 32
+    assert {unit for _, label in widths for unit in label.split("+")} == {f"F{i}" for i in range(1, 11)}
+    assert ("W01-1288", "F3") not in widths
+    assert ("W01-2623", "F3") not in widths
+    for key in last:
+        for bed in logs[key]:
+            value = widths.pop((key, bed["Phases"]))
+            assert value.quantize(Decimal(".1"), rounding=ROUND_HALF_UP) == Decimal(
+                bed["Thickness"] or bed["Limit_cm"])
+    assert not widths
+    for r in read(audit / "sections.csv"):
+        if r["Grid"].startswith("CI/"):
+            continue
+        bed = logs[r["SectionID"]][0]
+        xy = NZMG.transform(int(r["E_m"]), int(r["N_m"]))
+        assert xy == pytest.approx((float(bed["Lon"]), float(bed["Lat"])), abs=1e-6)
+    cores = read(audit / "cores.csv")
+    assert len(cores) == 35
+    for core in cores:
+        key = core["Core"]
+        if core["Reported_cm"] == "-":
+            assert key not in logs
+            continue
+        bed, = logs[key]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+        for axis, coord in (("Longitude", "Lon"), ("South", "Lat")):
+            d, m = core[axis].rstrip("EW").split(":")
+            sign = 1 if core[axis].endswith("E") else -1
+            assert float(bed[coord]) == pytest.approx(sign * (int(d) + float(m) / 60), abs=1e-8)
+    assert logs["S794"][0]["Kind"] == "upper_limit"
+    assert endpoints(logs["S936"][0]) == (2, 4)
+    assert logs["Q585"][0]["Limit_cm"] == "0.5"
+    assert logs["U950"][0]["Thickness"] == "6"

@@ -71,6 +71,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
+| Taupō Ōruanui | [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
 | Upper Scoriae 1 | [Two Santorini falls and marine ash](upper-scoriae-1/README.md) · [Rim stations](upper-scoriae-1/rim.png) · [Core decisions](upper-scoriae-1/stations.csv) |
 | Upper Scoriae 2 | [Santorini fallout](upper-scoriae-2/README.md) · [Caldera stations](upper-scoriae-2/marks.csv) · [Offshore casts](upper-scoriae-2/stations.csv) |
 | Vourvoulos | [Santorini and core LC21](vourvoulos/README.md) · [Field readings](vourvoulos/marks.csv) · [Registration](vourvoulos/controls.csv) |

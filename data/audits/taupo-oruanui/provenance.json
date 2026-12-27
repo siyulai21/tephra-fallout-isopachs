@@ -1,0 +1,79 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Ōruanui F1–F10 primary airfall, including distal Kawakawa beds.",
+      "sha256": "c1f3409893c35d706053685bb035baa0226f94ad35fc807cb43157b4eebea92c"
+    }
+  },
+  "fitting_sha256": "36b551e0c0635449598cd8d90cbb5c8ab372fb73ed79aa15b0b5b41ed5124993",
+  "rows_fitted": 52,
+  "distinct_fitted_coordinates": 52,
+  "reported_events": {
+    "measurement": 28,
+    "lower_limit": 21,
+    "upper_limit": 1,
+    "interval": 2
+  },
+  "vent_lonlat": [
+    175.911212,
+    -38.772994
+  ],
+  "vent_basis": "Wilson (2001) Fig. 1 and p. 136, NZMS 260 T18 630 660, virtual source.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 31,
+      "partial": 21
+    },
+    "phase_rows": {
+      "complete": 64,
+      "partial": 93
+    }
+  },
+  "phase_units": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+  ],
+  "ambiguous_phase_rows": [
+    "W01-2106-F7",
+    "W01-2106-F8",
+    "W01-1734-F5-F9",
+    "W01-1210-F1-F2-F3-F4",
+    "W01-2270-F1-F2",
+    "W01-2011-F3-F4-F5-F6",
+    "W01-2623-F4",
+    "W01-2071-F2",
+    "W01-2060-F4-F5",
+    "W01-1823-F6-F7-F8",
+    "W01-1996-F1-F2",
+    "W01-1663-F7",
+    "W01-2757-F2-F3-F4",
+    "W01-2757-F6-F7"
+  ],
+  "source_sha256": {
+    "Wilson 2001": "cb32ea3749e884e5247396daa6975352464f309084623bbd20163436485a9ffa",
+    "Carter et al. 1995": "f7cb170db9e95a101ac0d85f0b641ea0e7e263b8e1d148b21b7f1c5c6c9921bf",
+    "Miller 2026 Supplementary File 1": "4fdcf17e9388c718ff292c7f2b83a831c75a71203984c791eb201006cd71600d",
+    "Dunbar et al. 2017": "72db0418a943ff8ea79953bb09e31b956c233d1efe0a98400fd1e9c7b44d6497",
+    "LINZ NZMS260MapRef.pm": "dd92d6022488eaf27f2aa61ee9bd13b0e6ffe6b08425adde661625da50a9e1b5",
+    "GVP": "7184b413fb3486b133ba3fb95d109761f85b394360bc022bb54712bfb63b2560",
+    "Woodhouse et al.": "640de344343fbed7a4fba8358c7edbaa2355da7a9406e4fac1ea659d5ffa855e",
+    "U1520D thesis": "4fdb2ae3c39d67ea60e8b3caada67d0cfa1a64fa570f9633a40fc9ec004f91f7",
+    "Oruanui thesis": "f8813da0b2733a909949c27684a0b6ddcbae8957b2594df1d9c6be04ac50a358"
+  },
+  "files": {
+    "inputs/taupo-oruanui-reported.csv": "c1f3409893c35d706053685bb035baa0226f94ad35fc807cb43157b4eebea92c",
+    "inputs/taupo-oruanui-phases.csv": "74eb7adad76a63eb3187e8f177fc5dc4bed1092d2bd1a47eaf03799593f6aca6",
+    "audits/taupo-oruanui/contacts.csv": "7fa2be594762b103ac39d0a8d383b293f2c6ea8d6c4ec4cd1518ece7775d5832",
+    "audits/taupo-oruanui/cores.csv": "dec61c21b96dfee3d9b302ddb3562242b5b1a6b04623dad88593b34e94212770",
+    "audits/taupo-oruanui/sections.csv": "69d84e6d5b749538d0655cced051d8a730701b28a7ec096625a09e4535e579e5"
+  }
+}
