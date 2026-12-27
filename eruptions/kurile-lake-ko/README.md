@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/kurile-lake-ko-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 68 complete, 7 partial
 
-The nested plume opens north along Kamchatka and broadens to the northwest offshore. Only 49 of 57 positions lie inside the 0.5 cm line. The Sea of Okhotsk flank and offshore closure rely strongly on extrapolation. **More than half of the estimate depends on extrapolation. The 0.5 cm line encloses only 49/57 records.**
+The nested plume opens north along Kamchatka and broadens to the northwest offshore. Only 49 of 57 positions lie inside the 0.5 cm line. The Sea of Okhotsk flank and offshore closure rely strongly on extrapolation. At 1 cm the segmented contour misses 24 of 42 measured beds at least that thick, up from four on the native grid. All 20 additional misses lie across the Sea of Okhotsk. **More than half of the estimate depends on extrapolation. The 0.5 cm line encloses only 49/57 records.**
 
 ![Kurile Lake KO (Kamchatka, Russia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

@@ -47,6 +47,8 @@ Contour limits, station enclosure, gap volumes and bend checks use the continued
 
 **Read the sensitivity alongside the estimate.** The [algorithm](../../src/empirical_isopach/thickness_area/terminal.py) also gives a single slope using up to one doubling. The historical whole-profile multi-segment exponential, power law and Weibull fit the selected run and can change the core too. In the volume CSV, `principal` selects only the anchored segmented estimate. The [catalogue](../../comparisons/principal-volumes.csv) retains `terminal_cm` for the join, `terminal_rate_per_km` for its initial rate and `one_octave_km3` for the single-slope diagnostic.
 
+**Check the distal measurements.** Matching the volume curve can worsen local agreement. At [Kurile Lake](../../eruptions/kurile-lake-ko/README.md) the 1 cm loop has 54% less area. It misses 24 of 42 measured beds at least 1 cm thick, up from four on the native grid. The 20 additional misses cluster across the Sea of Okhotsk. Two lake cores may reflect [sediment focusing](../../data/audits/kurile-lake-ko/README.md), but 18 other beds measure 1–4 cm. At [Veiðivötn](../../eruptions/veidivotn-1477/README.md) the 1 cm loop misses five of 21 such beds, up from zero. These are in-sample checks. Compare `mapped_sps_cm` with `interpolated_median_cm` in each station table. The mapped values govern enclosure.
+
 ## What changes across 67 surveys
 
 The segmented estimate exceeds the native median integral in 8 surveys. In 18 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.

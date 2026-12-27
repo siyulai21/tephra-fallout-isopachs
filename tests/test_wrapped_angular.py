@@ -274,7 +274,8 @@ def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path, 
         assert fresh["median_grid_sha256"] == updated["median_grid_sha256"]
 
 
-def test_isopachs_use_uniform_lines_and_observations_use_plotted_breaks(monkeypatch):
+@pytest.mark.parametrize("remap", [False, True])
+def test_isopachs_use_uniform_lines_and_observations_use_plotted_breaks(monkeypatch, remap):
     from dataclasses import replace
     from types import SimpleNamespace
 
@@ -289,6 +290,8 @@ def test_isopachs_use_uniform_lines_and_observations_use_plotted_breaks(monkeypa
     measurements = [.25, .75, 1., 9., 10., 100., 2000.]
     data = replace(measured, xy=np.zeros((7, 2)), log_value=np.log(measurements))
     field = SimpleNamespace(on_grid=lambda x, y: np.add.outer(y, x))
+    if remap:
+        field = SimpleNamespace(native=field, native_cm=lambda cm: 2 * cm if cm < 10 else cm)
     bounds = np.array([-2., -2., 2., 2.])
     levels = np.array([.5, 1., 10., 100., 1000.])
     palette = deposit_maps.colours(len(levels))
@@ -303,5 +306,6 @@ def test_isopachs_use_uniform_lines_and_observations_use_plotted_breaks(monkeypa
         np.testing.assert_allclose(ax.collections[1].get_facecolors(), to_rgba_array(fills))
         contour, = [artist for artist in ax.collections if isinstance(artist, QuadContourSet)]
         assert len(set(contour.get_linewidths())) == 1
+        np.testing.assert_allclose(contour.levels, np.log10([2 if remap else 1, 10, 100]))
     finally:
         plt.close(fig)

@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 7 partial
 
-The small inner fan opens eastward. The broad 0.5 cm curve encloses 41 of 43 sites and reaches 520 km. The offshore tip and northern shoulder have little direct support.
+The small inner fan opens eastward. The broad 0.5 cm curve encloses 41 of 43 sites and reaches 520 km. The offshore tip and northern shoulder have little direct support. The 1 cm contour loses 66% of its native area and now misses five of the 21 measured beds at least 1 cm thick.
 
 ![Veiðivötn, 1477 CE at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
