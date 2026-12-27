@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Calbuco 22–23 April 2015 primary fall. Includes eleven additional Romero stations, the A–D stack at DF07 and the 6.5 cm B–D reading at DF08. No separate 30 April thickness.",
+      "sha256": "d1ce24d9c5c6376be01fa6c4053c8407bd69f1911f1820876d19b25cc10a4a9a"
+    }
+  },
+  "accounts": "audits/calbuco-2015/ROMERO.md",
+  "previous_audit": "audits/calbuco-2015/rincon-provenance.json",
+  "phase_register": "inputs/calbuco-2015-phases.csv",
+  "phase_sha256": "46ec0ee9447028247077bc7e3c9b3a55df07633678cb567ca411d4d4b5fe868b",
+  "fitting_sha256": "1b085b3b06f3d4786f59e0eef05da5a258eb8992a01e8f4cd0af69faefa41be2",
+  "rows_fitted": 269,
+  "reported_events": {
+    "interval": 54,
+    "measurement": 200,
+    "lower_limit": 8,
+    "upper_limit": 7
+  },
+  "distinct_fitted_coordinates": 269,
+  "acknowledgement": "Contains data supplied by UKRI.",
+  "section_completeness": {
+    "sections": {
+      "complete": 260,
+      "partial": 9
+    },
+    "phase_rows": {
+      "complete": 337,
+      "partial": 9
+    }
+  },
+  "source_document_sha256": {
+    "Romero et al. (2016) doi:10.1016/j.jvolgeores.2016.02.027, CONICET 11336/60946": "b5d6f81ecea40f3e5316179db8ec40a9718ee528979f814ed52eeaa7aeaf9266",
+    "Fig. 1, journal object 3": "6d2fe021ba7275927567da427a05f7bcf174acb0d57afcc3e43d8f9aacb61762",
+    "Fig. 5, journal object 24": "11212974b20435af0ef929a7e393ab844044efa71331f1d8f05c1c842fbb5582",
+    "Fig. 5, Manchester accepted manuscript object 315": "ac9cccb0ec7c105ff7ded5f76a0e8c74514c62aec9cd43d343ea45c4c519a5dd"
+  },
+  "source_sha256": {
+    "audits/calbuco-2015/romero-positions.csv": "e61bb134b5276a2c66cc7ff77992d7cf07bb92668cf5947737eac24d2aeb1e29",
+    "audits/calbuco-2015/romero-units.csv": "65ee15d5dd5e85260bbf11d767b3c0572bb3e013d66a7abcf12d8c4062207bbf",
+    "audits/calbuco-2015/romero-distal.csv": "28570503f2027d35bd544bdc8f13768ecf508c21109dd1f04d61ebe52fbb8cde",
+    "sources/calbuco-2015/Romero-sections.csv": "41513a2596dfc971dad896dcae069a24b30f05433aa370f11b5c896ff82829cf"
+  }
+}

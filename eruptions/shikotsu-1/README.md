@@ -1,24 +1,24 @@
 # Shikotsu caldera-forming eruption
 
-**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 297 sites including the Satsunai section. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 306 sites including the Chitose logs. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 297 observations · **258.9 km³ of bulk fallout** includes 226.9 km³ inside the 0.354 cm isopach and 32.02 km³ (12.4%) in the segmented exponential tail. The extended-perimeter screen retains 43 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 252 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 258.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 306 observations · **258.5 km³ of bulk fallout** includes 226.5 km³ inside the 0.354 cm isopach and 32.06 km³ (12.4%) in the segmented exponential tail. The extended-perimeter screen retains 43 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 251.6 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 258.5 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1) · [Field provenance](../../data/audits/shikotsu-1/satsunai-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
+[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1) · [Field provenance](../../data/audits/shikotsu-1/chitose-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/chitose.md)
 
-[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [300 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 240 complete, 60 partial
+[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [309 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 248 complete, 61 partial
 
-Steep western nesting gives way to an east-southeast lobe with 280 of 297 sites inside 8 cm. The median at Satsunai exceeds the logged interval. Few offshore points control the long Pacific arc. **Limited contour support (extended-perimeter).**
+The 8 cm contour contains 289 of 306 sites. The long southeastern lobe closes over sparsely sampled ocean. In the Chitose logs the field exceeds the open 150 cm minimum at C80-312, but predicts 244 cm at C80-229 against 80 cm logged there. The perimeter required extension. **Limited contour support (extended-perimeter).**
 
 ![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 280 of 297 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.34 km³ (0.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 289 of 306 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.35 km³ (0.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 959 cm at the vent. The nearest accepted site is 9.93 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 980 cm at the vent. The nearest accepted site is 9.93 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 229 | 1.198 | 96.6% | 50 | 0.896 | 0.598 |
-| Quadrants | 229 | 1.738 | 98.3% | 50 | 1.217 | 1.144 |
-| Outer distance band | 64 | 1.341 | 96.9% | 3 | 1.662 | 0.801 |
+| Geographic blocks | 237 | 1.195 | 97.1% | 51 | 0.864 | 0.597 |
+| Quadrants | 237 | 1.730 | 98.3% | 51 | 1.228 | 1.138 |
+| Outer distance band | 66 | 1.333 | 97.0% | 3 | 1.702 | 0.806 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,19 +41,19 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 201.3 | 28.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 19.53 | 15.2% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 19.53 | 15.2% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 181.8 | 30.3% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 203.8 | 29.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 19.42 | 15.0% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 19.42 | 15.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 184.4 | 31.0% |
 
-All 240 complete sections constrained unassigned fallout. 164 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped Spfa-1 pumice package may include the basal fall. The distant blanket could mix fine pumice fall and co-ignimbrite ash. The joint sum underperforms the single field on distal measurements.
+All 248 complete sections constrained unassigned fallout. 164 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped Spfa-1 pumice package may include the basal fall. The distant blanket could mix fine pumice fall and co-ignimbrite ash. The joint sum underperforms the single field on distal measurements.
 
-The soft volume range is 129.5–517.8 km³, based on the published single field (258.9 km³). It applies once to the sum.
+The soft volume range is 129.3–517.1 km³, based on the published single field (258.5 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 227 / 227 | 0.634 | 0.606 |
-| Outer quarter | 64 / 64 | 1.790 | 0.810 |
+| Spatial blocks | 235 / 235 | 0.641 | 0.619 |
+| Outer quarter | 66 / 66 | 1.766 | 0.810 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -61,7 +61,7 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 258.5 | 251.6 | 505.4 | 273.4 |
+| 258.1 | 251.4 | 509.2 | 270.9 |
 
 All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 137 and 547 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 

@@ -46,6 +46,10 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
     assert rows["S82"]["Phases"] == "F+G+H|ALL" and rows["S82"]["PhaseAttribution"] == "ambiguous"
+    tentative = rows["S1-FG"]
+    assert (tentative["Phases"], tentative["Thickness"], tentative["PhaseAttribution"]) == (
+        "F+G", "480", "ambiguous")
+    assert rows["S2-FG"]["PhaseAttribution"] == "certain"
     assert rows["S70H"]["SectionID"] == rows["S70E"]["SectionID"] == "S70"
     assert rows["S76H"]["SectionID"] == "S76" and rows["S7-H"]["SectionID"] == "S7"
     assert (rows["PP24-E"]["Lower_cm"], rows["PP24-E"]["Upper_cm"]) == ("3", "4")

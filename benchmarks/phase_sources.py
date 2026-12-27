@@ -442,7 +442,8 @@ def mazama_retained(reported):
     sites = index(retained, "EvidenceID")
     # Bound the Oregon ash mantles using the reported mineral horizons.
     for field in [*rows(DATA / "audits/Mazama/rainier.csv"),
-                  *rows(DATA / "audits/Mazama/oregon-soils.csv")]:
+                  *rows(DATA / "audits/Mazama/oregon-soils.csv"),
+                  *rows(DATA / "audits/Mazama/deschutes-soils.csv")]:
         key = field["EvidenceID"]
         if key == "B2020-104":
             if sites[key]["Thickness"] != "6":
@@ -1899,6 +1900,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "169S-1033B", "169S-1034B", "M2018-OVERLAND", "M2018-SOLDIER",
                 "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
                 "NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
+                "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
                 "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
                 "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
                 "B2020-182", "B2020-183", "B2020-184",

@@ -20,6 +20,18 @@ COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
 # Last replay compatible with the published archive links. The older benchmark
 # release predates some surveys and cannot reproduce the current receipts.
 REPLAY_EDITION = "15ddfac177b02ea5a233d791fbbda6ffe7fff860"
+# These surveys were current at REPLAY_EDITION. Restore those original
+# blobs under the historical names used by the newer registry.
+PRIOR_SURVEYS = {}
+for _slug, _survey, _edition in (
+    ("mazama", "expanded", "deschutes"),
+    ("calbuco-2015", "field-review", "romero"),
+    ("shikotsu-1", "expanded", "chitose"),
+    ("toya", "expanded", "higashino"),
+):
+    for _role in ("phases", "reported", "fitting"):
+        _key = _slug if _role == "phases" else f"{_slug}-{_survey}"
+        PRIOR_SURVEYS[f"data/inputs/{_key}-{_role}.csv"] = f"data/replay/{_slug}-pre-{_edition}-{_role}.csv"
 PLATES = {
     path: checksum for checksum, path in (
         line.split("  ", 1) for line in Path(__file__).with_name("audit-plates.sha256").read_text().splitlines()
@@ -99,7 +111,7 @@ def _source(root, offline, revision):
 
 def _entries(repo, revision, slugs):
     folders = {EDITION: ("eruptions",), COMPARISON_EDITION: (f"comparisons/{WRAPPED}",),
-               REPLAY_EDITION: REPLAY_PATHS}[revision]
+               REPLAY_EDITION: (*REPLAY_PATHS, *PRIOR_SURVEYS)}[revision]
     listing = _git(repo, "ls-tree", "-r", "-z", revision, "--", *folders).stdout
     entries = {}
     for record in listing.split(b"\0"):
@@ -111,7 +123,13 @@ def _entries(repo, revision, slugs):
             continue
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError(f"Unexpected archived file type for {path}")
+        if revision == REPLAY_EDITION:
+            path = PRIOR_SURVEYS.get(path, path)
+        if path in entries:
+            raise ValueError(f"Duplicate archive destination for {path}")
         entries[path] = oid
+    if revision == REPLAY_EDITION and not set(PRIOR_SURVEYS.values()) <= entries.keys():
+        raise ValueError("Missing survey inputs in the historical revision")
     if not entries:
         raise ValueError("No wrapped archive files for the requested eruptions")
     return entries

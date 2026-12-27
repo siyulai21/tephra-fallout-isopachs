@@ -1,10 +1,10 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [342 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [345 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
 
-[Three Oregon soil profiles](OREGON-SOILS.md) add conditional ceilings. The phase register now has 555 readings at 351 sections.
+The [Deschutes County profiles](DESCHUTES.md) add three conditional ceilings to the preceding [Oregon soil survey](OREGON-SOILS.md). The phase register now has 558 readings at 354 sections.
 
-Assigning the Section 5 residual bed to UPU changes the [joint sum](../../../eruptions/mazama/README.md#joint-sps-by-phase) from 181.97 to 182.09 km³. Measured package loss over 282 held-out predictions falls from 0.830 to 0.828. The 49 measured section predictions retain block loss of 1.444. The principal survey and single-field estimate are unchanged.
+In the earlier Section 5 comparison, assigning the residual bed to UPU changes the [joint sum](../../../eruptions/mazama/README.md#joint-sps-by-phase) from 181.97 to 182.09 km³. Measured package loss over 282 held-out predictions falls from 0.830 to 0.828. The 49 measured section predictions retain block loss of 1.444. The principal survey and single-field estimate are unchanged.
 
 [Eleven Glacier National Park logs](GLACIER-BOGS.md) extend the distal survey with two measured beds and nine conditional ceilings.
 
