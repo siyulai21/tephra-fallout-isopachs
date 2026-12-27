@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Expansion
-
-The 67 surveys contain 6,991 observations. Seek original station IDs for the [five unresolved Evans clusters](../../data/audits/Minoan/occurrence-review/precursor/README.md) and confirm the [Skyring bog position and ES1 correlation](../../data/audits/monte-burney-mb2/README.md). Check the two thin Aso-4 symbols against measured thicknesses. Revisit YTT SO93-51KL for primary contacts and Ilopango S3 for possible older flow material.
-
 ## Handover on 27 December 2026 UTC · Discovery, Middle Pumice
 
 [Middle Pumice](../../data/audits/middle-pumice/README.md) adds 34 sites and 35 phase records, bringing the catalogue to 7,025 sites in 68 eruptions. Aspronisi includes the basal 144 cm. Keep the two Phira faces separate. Seek MP-C logs, TR172 W-2 bed contacts and better KB28 correlations. Only two exact measurements test coverage. Recheck the distal tail against new cores.
+
+## Handover on 27 December 2026 UTC · Discovery, Upper Scoriae 1
+
+[Upper Scoriae 1](../../data/audits/upper-scoriae-1/README.md) adds 42 sites and 43 phase readings. The catalogue has 7,067 sites in 69 eruptions. The two fall minima at KAT share one face. Seek full upper-bed sections, original POS513-30 and -46 logs and a reconciliation of the U1593A ash contacts. Five marine depths test coverage.
 
 ## Session cadence
 

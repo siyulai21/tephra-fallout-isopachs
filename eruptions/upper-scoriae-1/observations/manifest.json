@@ -1,0 +1,201 @@
+{
+  "input": "data/inputs/upper-scoriae-1-fitting.csv",
+  "input_sha256": "7fad7046f18f19aba3ecb724a6218f27c0e561bd61df2f2d5cd4f637dc1bd474",
+  "presentation": {
+    "title": "Upper Scoriae 1 (Santorini, Greece)",
+    "age": "80.8 \u00b1 2.9 ka",
+    "target": "Both US1-A pumice falls and undifferentiated marine ash",
+    "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+  },
+  "projection": "+proj=laea +lat_0=36.408 +lon_0=25.408 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.408,
+    36.408
+  ],
+  "reported_counts": {
+    "Lower limit": 36,
+    "Measured": 5,
+    "Upper limit": 1
+  },
+  "n_rows": 42,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -126.05033613623051,
+    -81.5192725053088,
+    148.2549370113462,
+    39.47230251936551
+  ],
+  "colour_limits_cm": [
+    3.0,
+    220.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -107.32318969151122,
+        5.567767273933377,
+        -102.93430532114998,
+        9.956651644294606
+      ],
+      "input_rows": [
+        36
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -6.174503315909178,
+        -7.081987547693535,
+        1.2396341945251554,
+        -1.9154502664505042
+      ],
+      "input_rows": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -1.6029649502678898,
+        16.356271704284985,
+        1.2396341945251554,
+        20.74515607464621
+      ],
+      "input_rows": [
+        43
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        4.197984713387994,
+        -70.46919088799055,
+        109.78019015230473,
+        -19.171324972785605
+      ],
+      "input_rows": [
+        39,
+        40,
+        42
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        40.969250333807835,
+        -8.0,
+        136.2408562518305,
+        4.0
+      ],
+      "input_rows": [
+        37,
+        38,
+        41
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        1.2396341945251554,
+        -4.687828081379207,
+        3.3141427870208138,
+        3.2969266057782836
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        35
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Santorini caldera and quarry sections",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -7.0,
+      -8.0,
+      5.0,
+      4.0
+    ],
+    "detail_numbers": [
+      2,
+      6
+    ],
+    "observations": 34,
+    "split_details": [
+      {
+        "original_detail": 4,
+        "regional_detail": 6
+      }
+    ]
+  },
+  "reported_input": "data/inputs/upper-scoriae-1-reported.csv",
+  "reported_input_sha256": "3c6e7710cae4b87afc861c3787eafd322ea74ad3fc4104995f68642ed1d2d5df",
+  "audit": "data/audits/upper-scoriae-1/provenance.json",
+  "audit_sha256": "5c785c1a437f506625e3152f9037d275028e00ad575e9747b0ef81650b654d48",
+  "files_sha256": {
+    "overview.png": "719c7051a7176659da300ab74b7e5b1c6ac9b45322a02adeda42e0a833203840",
+    "detail-01.png": "ad1250f413446a6c2d8259e363cd95e07dbf9aeaad50a417211e2066e08f5f8d",
+    "detail-02.png": "8ba1a78f891a0ced16ebf92e0347dcc71961d34268e8b14541a4f92d3f2fc4e2",
+    "detail-03.png": "f5d9a88b3b75d57e6e3e43f696b604ce33c973c97fb06af9a534ecee49060721",
+    "detail-04.png": "610dbd5362610b83e8b9892c64c76c44f6b965fddd9d3e0f68c46c9692ae7e22",
+    "detail-05.png": "0014adea25d8167da3ce2384a203ffeb21cab75844ea72f68dd5cebcdf3cf773",
+    "detail-06.png": "439ca365eae93c844a0cbe7f89fb18ddf4c41c7570de87e7bb5b90a0e7e68db6",
+    "near-vent.png": "89004b0a2405f631139410e7a1d92e6a5d8aede60b3e399ba182208c944362b6",
+    "sites.csv": "875e5ed49480113ead414b93ce4546fad1af21d57882d10d8f1e3576f2c2717d",
+    "README.md": "20a80a5a7e6907291d69802be2c51913bc4c2414efd7b3ab0b4779010d73d6d6"
+  }
+}

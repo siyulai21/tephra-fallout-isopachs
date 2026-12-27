@@ -2561,3 +2561,67 @@ def test_middle_pumice_fall_partition_and_core_contacts():
         row = totals[key]
         assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", low, high)
     assert totals["P40-1"]["Thickness"] == "1" and totals["KL51"]["Thickness"] == "2.5"
+
+
+def test_upper_scoriae_1_falls_share_only_the_photographed_face():
+    import numpy as np
+
+    slug = "upper-scoriae-1"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    rows = read(DATA / case["reported_file"])
+    totals = {r["EvidenceID"]: r for r in rows}
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 42
+    assert totals.keys() == groups.keys()
+    assert {k for k, beds in groups.items() if len(beds) > 1} == {"KAT"}
+    assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "complete"} == {
+        "P08-2", "P37-1", "P39-2", "P40-1", "P46-1", "KL49",
+    }
+    assert [(b["Phases"], b["Limit_cm"]) for b in groups["KAT"]] == [("US1-L", "75"), ("US1-U", "25")]
+    assert totals["KAT"]["Limit_cm"] == "100"
+    assert "D02" not in totals and "SAN15-11" not in totals
+    assert groups["SAN15-12"][0]["Thickness"] == totals["SAN15-12"]["Limit_cm"] == "150"
+
+    controls = read(audit / "controls.csv")
+    pixels = np.array([[float(c["MapX"]), float(c["MapY"]), 1.] for c in controls])
+    shore = np.array([[25 + int(c["DEMCol"]) / 3600, 37 - int(c["DEMRow"]) / 3600] for c in controls])
+    fit = np.array([c["Role"] == "fit" for c in controls])
+    assert (sum(fit), sum(~fit)) == (10, 9)
+    affine = np.linalg.lstsq(pixels[fit], shore[fit], rcond=None)[0]
+    marks = read(audit / "marks.csv")
+    assert [int(m["Read_cm"]) for m in marks] == [
+        48, 80, 82, 90, 83, 79, 77, 80, 60, 61, 69, 85, 90, 105, 119, 121, 131,
+        140, 180, 203, 220, 216, 205, 173, 170, 163, 158, 120, 170, 193, 175, 200, 24,
+    ]
+    for i, mark in enumerate(marks, 1):
+        key = mark["Mark"]
+        assert key == f"D{i:02d}" and mark["First_cm"] == mark["Read_cm"]
+        ll = np.array([float(mark["MapX"]), float(mark["MapY"]), 1.]) @ affine
+        raw = [float(mark["AffineLon"]), float(mark["AffineLat"])]
+        np.testing.assert_allclose(ll, raw, atol=5.1e-8, rtol=0)
+        if 24 <= i <= 27:
+            ll += np.array([3, -5]) / 3600
+        np.testing.assert_allclose(ll, [float(mark["Lon"]), float(mark["Lat"])], atol=5.1e-8, rtol=0)
+        assert float(mark["Elevation_m"]) > 0
+        if key == "D02":
+            assert mark["EvidenceID"] == "KAT"
+            continue
+        bed, = groups[key]
+        assert mark["EvidenceID"] == key and bed["Phases"] == "US1-L"
+        assert (bed["Lon"], bed["Lat"], bed["Thickness"]) == (mark["Lon"], mark["Lat"], mark["Read_cm"])
+        assert totals[key]["Kind"] == "lower_limit" and totals[key]["Limit_cm"] == bed["Thickness"]
+
+    casts = read(audit / "stations.csv")
+    assert len(casts) == 60 and sum(int(c["TableRows"]) for c in casts) == 159
+    assert {c["EvidenceID"]: c["Source_cm"] for c in casts if c["EvidenceID"]} == {
+        "P08-2": "13.0", "P30-2": ">3.0", "P37-1": "26.0", "P39-2": "12.0",
+        "P40-1": "20.0", "P46-1": "5.0",
+    }
+    assert next(c["Decision"] for c in casts if c["Event"] == "POS513_14-1") == "exclude"
+    for key, kind, value in [
+        ("P30-2", "lower_limit", "3"), ("U1593A", "lower_limit", "77"), ("KL49", "upper_limit", "5"),
+    ]:
+        bed, = groups[key]
+        assert (bed["Kind"], bed["Limit_cm"]) == (kind, value)
+        assert (bed["SequenceScope"], bed["Phases"]) == ("undifferentiated_distal", "undifferentiated")
