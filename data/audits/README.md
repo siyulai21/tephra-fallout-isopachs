@@ -33,6 +33,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Kurile Lake KO | [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
+| Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |

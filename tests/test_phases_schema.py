@@ -2675,3 +2675,50 @@ def test_upper_scoriae_1_falls_share_only_the_photographed_face():
         bed, = groups[key]
         assert (bed["Kind"], bed["Limit_cm"]) == (kind, value)
         assert (bed["SequenceScope"], bed["Phases"]) == ("undifferentiated_distal", "undifferentiated")
+
+
+def test_lower_pumice_2_map_quarry_and_marine_bed():
+    import numpy as np
+
+    slug = "lower-pumice-2"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(groups) == len(totals) == 19 and totals.keys() == groups.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 19
+    controls = read(audit / "controls.csv")
+    design = np.array([[float(r["MapX"]), float(r["MapY"]), 1.] for r in controls])
+    posts = np.array([[25 + int(r["DEMCol"]) / 3600, 37 - int(r["DEMRow"]) / 3600] for r in controls])
+    fit = np.array([r["Role"] == "fit" for r in controls])
+    assert (fit.sum(), (~fit).sum()) == (10, 9)
+    matrix = np.linalg.lstsq(design[fit], posts[fit], rcond=None)[0]
+    offsets = np.linalg.norm((design @ matrix - posts) * [89580, 110970], axis=1)
+    np.testing.assert_allclose(offsets, [float(r["Offset_m"]) for r in controls], atol=.051)
+    marks = read(audit / "marks.csv")
+    assert len(marks) == 18 and [r["Mark"] for r in marks if not r["EvidenceID"]] == ["D05"]
+    for mark in marks:
+        key = mark["Mark"]
+        xy = np.array([float(mark["MapX"]), float(mark["MapY"]), 1.]) @ matrix
+        np.testing.assert_allclose(xy, [float(mark["Lon"]), float(mark["Lat"])], atol=5.1e-8, rtol=0)
+        assert float(mark["Elevation_m"]) > 0 and float(mark["Landward_m"]) > 0
+        assert mark["Read_cm"] == mark["First_cm"]
+        if key == "D05":
+            assert key not in totals and mark["Read_cm"] == "1720"
+            continue
+        bed, = groups[key]
+        assert bed["EvidenceID"] == mark["EvidenceID"] == key
+        assert (bed["Phases"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
+            "ALL", "cumulative_all", "complete")
+        assert bed["Thickness"] == mark["Read_cm"] == totals[key]["Thickness"]
+        assert (bed["Lon"], bed["Lat"]) == (mark["Lon"], mark["Lat"])
+
+    quarry = groups["PHI"]
+    assert [(b["EvidenceID"], b["Phases"], int(b["Thickness"])) for b in quarry] == [
+        ("SAN15-13", "LP2-A2-1", 50), ("SAN15-14", "LP2-A2-2", 150), ("SAN15-15", "LP2-A3", 1200)]
+    assert all(b["SectionCompleteness"] == "partial" for b in quarry)
+    assert (totals["PHI"]["Kind"], totals["PHI"]["Limit_cm"]) == ("lower_limit", "1400")
+    core, = groups["KL51"]
+    assert (core["SequenceScope"], core["Thickness"], core["SectionCompleteness"]) == (
+        "undifferentiated_distal", "6", "complete")
+    assert (core["Lon"], core["Lat"]) == ("27.28770", "34.80830")
