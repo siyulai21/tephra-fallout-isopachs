@@ -41,24 +41,24 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 182.1 | 30.2% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 31.81 | 27.5% |
-| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2578 | 38.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 170.6 | 30.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 31.74 | 27.5% |
+| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2575 | 38.0% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1631 | 48.5% |
-| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.117 | 0.0% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.107 | 0.0% |
 | [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.778 | 5.8% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.662 | 13.9% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 22.61 | 35.7% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 150.3 | 30.7% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.671 | 13.9% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 22.54 | 35.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 138.8 | 31.2% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed.
+All 205 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed. The inferred 1 cm reach shortens to the northeast and widens to the southeast.
 
 The soft volume range is 56.15–224.6 km³, based on the published single field (112.3 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 49 / 49 | 1.444 | 1.264 |
-| Outer quarter | 20 / 20 | 1.221 | 1.070 |
+| Spatial blocks | 49 / 49 | 1.359 | 1.264 |
+| Outer quarter | 20 / 20 | 1.163 | 1.070 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

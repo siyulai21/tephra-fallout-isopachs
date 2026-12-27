@@ -30,7 +30,7 @@ def records(test, reference, free=None, joint=None):
         if joint is not None:
             raw = np.column_stack([c.logs(d.xy, native=True) for c in joint.components])
             mapped = np.column_stack([c.logs(d.xy) for c in joint.components])
-            predictions.update(native=raw, continued=mapped, free=mapped + free.offsets,
+            predictions.update(native=raw, continued=mapped, free=free.log_components(d.xy),
                                joint=mapped + joint.offsets)
         for i in range(len(d.xy)):
             if scope == "package":

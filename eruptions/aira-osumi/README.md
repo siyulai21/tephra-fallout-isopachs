@@ -41,20 +41,20 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 361.9 | 57.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 216 | 61.1% |
-| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 38.11 | 20.9% |
-| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 48.47 | 45.1% |
-| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 129.5 | 79.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 145.8 | 50.9% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 367.6 | 54.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 218.9 | 61.3% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 38.07 | 20.9% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 49.28 | 45.1% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 131.5 | 79.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 148.7 | 44.9% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Some distal ash may belong to units outside AT1, AT3 and AT4, including ash lofted from pyroclastic currents. The long AT4 tail also affects the remainder.
+All 52 complete sections constrained unassigned fallout. 31 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Some distal ash may belong to units outside AT1, AT3 and AT4, including ash lofted from pyroclastic currents. The long AT4 tail also affects the remainder. The update worsened spatial prediction for measured sections.
 
 The soft volume range is 165.9–663.7 km³, based on the published single field (331.9 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 42 / 42 | 3.763 | 1.363 |
+| Spatial blocks | 42 / 42 | 3.849 | 1.363 |
 | Outer quarter | 36 / 36 | 6.050 | 1.118 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

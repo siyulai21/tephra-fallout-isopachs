@@ -41,22 +41,22 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Joint) | 2.359 | 77.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Subtotal) | 2.252 | 80.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/A) | 0.1208 | 83.1% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/B) | 0.1647 | 75.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/C) | 0.3295 | 95.8% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/D) | 0.3599 | 95.3% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/E) | 0.3295 | 96.8% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/F) | 0.1812 | 91.3% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/H) | 0.1725 | 44.2% |
-| [K1](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K1) | 0.1096 | 73.7% |
-| [K2](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K2) | 0.0915 | 33.8% |
-| [K3](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K3) | 0.1174 | 62.7% |
-| [K4](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K4) | 0.2755 | 65.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Unassigned) | 0.1066 | 13.3% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Joint) | 2.355 | 77.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Subtotal) | 2.255 | 80.3% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/A) | 0.1209 | 83.1% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/B) | 0.165 | 75.7% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/C) | 0.3299 | 95.8% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/D) | 0.3605 | 95.3% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/E) | 0.3299 | 96.8% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/F) | 0.1815 | 91.3% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/H) | 0.1727 | 44.2% |
+| [K1](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K1) | 0.1097 | 73.7% |
+| [K2](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K2) | 0.09155 | 33.8% |
+| [K3](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K3) | 0.1175 | 62.7% |
+| [K4](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K4) | 0.276 | 65.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Unassigned) | 0.09983 | 13.4% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Overlapping pulses and thin ash beyond the southeast corridor can leave a remainder. Preservation and core recovery also affect the distal measurements.
+All 48 complete sections constrained unassigned fallout. 25 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Overlapping pulses and thin ash beyond the southeast corridor can leave a remainder. Preservation and core recovery also affect the distal measurements.
 
 Only one bracket constrains the extrapolation for E, C, D.
 
@@ -64,8 +64,8 @@ The soft volume range is 1.244–4.974 km³, based on the published single field
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 43 / 43 | 0.831 | 0.663 |
-| Outer quarter | 9 / 9 | 0.832 | 0.526 |
+| Spatial blocks | 43 / 43 | 0.838 | 0.663 |
+| Outer quarter | 9 / 9 | 0.829 | 0.526 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

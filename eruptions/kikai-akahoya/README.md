@@ -49,7 +49,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.94 | 12.5% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 127.1 | 44.4% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. The offshore Akahoya ash blanket could include substantial co-ignimbrite fallout beyond the mapped A beds. Marine preservation and uncertain distal correlations matter.
+All 45 complete sections constrained unassigned fallout. 45 supplied positive differences for the initial shape. The initial footprint was stationary. The offshore Akahoya ash blanket could include substantial co-ignimbrite fallout beyond the mapped A beds. Marine preservation and uncertain distal correlations matter.
 
 Only one bracket constrains the extrapolation for A3.
 

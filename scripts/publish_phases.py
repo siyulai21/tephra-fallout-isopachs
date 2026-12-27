@@ -72,7 +72,18 @@ def records(path, table, sections, model):
         info = trace[row["EvidenceID"].strip()]
         for field in ("source_row", "operator", "mapped", "section_use"):
             row[field] = info[field]
-    return dict(columns=columns + ["source_row", "operator", "mapped", "section_use"],
+    # Keep initial residuals separate from fitted contributions. The web
+    # layer shows observed section endpoints and the final predictions.
+    reach = {}
+    if model.reach is not None:
+        complete = np.array(sections.completeness) == "complete"
+        xy = sections.data.xy[complete]
+        named = np.exp(model.log_total(xy, named_only=True))
+        extra = np.exp(model.log_components(xy)[:, -1])
+        reach = dict(reach=model.reach, section_fit={
+            sid: [float(a), float(b)] for sid, a, b in
+            zip(np.asarray(sections.ids)[complete], named, extra, strict=True)})
+    return dict(**reach, columns=columns + ["source_row", "operator", "mapped", "section_use"],
                 readings=[list(r.values()) for r in rows], residual=residual)
 
 

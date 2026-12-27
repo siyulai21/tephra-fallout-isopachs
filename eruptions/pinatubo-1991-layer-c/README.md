@@ -41,16 +41,16 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Joint) | 6.01 | 14.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.457 | 26.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Joint) | 6.05 | 14.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.456 | 26.7% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/A) | 0.01408 | 15.6% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/B) | 0.1093 | 11.8% |
-| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4986 | 25.6% |
-| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C2) | 0.6712 | 31.1% |
+| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4987 | 25.6% |
+| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C2) | 0.6705 | 31.1% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/D) | 0.1638 | 22.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.553 | 9.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.594 | 9.9% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. The western marine remainder could include ash lofted by pyroclastic currents or broader fallout from C. The sharp join with the mapped beds warrants caution.
+All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The western marine remainder could include ash lofted by pyroclastic currents or broader fallout from C. The sharp join with the mapped beds warrants caution.
 
 The soft volume range is 3.363–13.45 km³, based on the published single field (6.727 km³). It applies once to the sum.
 

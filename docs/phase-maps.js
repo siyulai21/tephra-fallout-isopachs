@@ -22,6 +22,13 @@ function preparePhases(data, event) {
     if (!logs.has(key)) logs.set(key, []);
     logs.get(key).push(row);
   }
+  if (data.components.Unassigned) {
+    const complete = [...logs].filter(([, rows]) => rows[0].SectionCompleteness === "complete");
+    if (data.reach?.sections !== complete.length ||
+        complete.some(([id]) => !Object.hasOwn(data.section_fit || {}, id))) {
+      throw Error("Missing complete-section fits");
+    }
+  }
   const fields = Object.keys(data.layers).filter(k => !["Joint", "Subtotal", "Unassigned"].includes(k));
   fields.sort((a, b) => a.localeCompare(b, "en", {numeric: true}));
   const keys = ["Joint", "Subtotal", "Unassigned", ...fields].filter(k => data.layers[k]);
@@ -41,6 +48,15 @@ function logPopup(site) {
   const text = site.qualifier === "interval" ? fmt(site.lower_cm) + "–" + fmt(site.upper_cm)
     : ({measurement: "", lower_limit: "≥ ", upper_limit: "≤ "})[site.qualifier] + fmt(site.thickness_cm);
   box.append(element("div", site.origin + " · " + text + " cm"));
+  if (site.fit) {
+    const [named, excess] = site.fit;
+    box.append(element("div", "Fitted • " + fmt(named) + " named + " + fmt(excess) +
+      " unassigned = " + fmt(named + excess) + " cm"));
+    const initial = site.seed ? "Initial positive difference • " +
+      site.seed.map(fmt).filter((v, i, a) => !i || v !== a[0]).join("–") + " cm"
+      : "This section constrained the fit without supplying a positive difference.";
+    box.append(element("small", initial));
+  }
   for (const r of site.log) {
     const part = element("article", "");
     const lit = site.selected.includes(r);
@@ -81,17 +97,16 @@ function phaseRows(data, key, all) {
       const kind = lo === hi ? "measurement" : lo === 0 ? "upper_limit"
         : Number.isFinite(hi) ? "interval" : "lower_limit";
       rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
-        log, origin, selected, qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
+        log, origin, selected, fit: data.section_fit?.[id], seed: data.residual[id], qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
     };
     if (all) {
       for (const r of log) add(...ends(r), r.Phases, [r]);
-    } else if (sum) {
+    } else if (sum || key === "Unassigned") {
+      if (key === "Unassigned" && first.SectionCompleteness !== "complete") continue;
       const totals = log.map(ends);
       const lo = totals.reduce((v, r) => v + r[0], 0);
       const hi = first.SectionCompleteness === "partial" ? Infinity : totals.reduce((v, r) => v + r[1], 0);
       add(lo, hi, "Reported section", log);
-    } else if (key === "Unassigned") {
-      if (Object.hasOwn(data.residual, id)) add(...data.residual[id], "Inferred excess", log);
     } else {
       for (const r of log) {
         if (r.operator === "package" && parts(r.Phases) === parts(owner)) {
@@ -113,7 +128,14 @@ function describePhase(data, key, all, note) {
       ? "The named fields and conditional excess add at every location."
       : "This sum covers the named packages only. Other fallout may be missing.";
   } else if (key === "Unassigned") {
-    info = "Hollow symbols mark inferred differences at complete sections. They are estimates, with no unique source.";
+    const outcome = {
+      updated: "The fit adjusted its reach.",
+      stationary: "The starting shape needed no adjustment.",
+      retained: "The proposed change did not improve the joint fit.",
+      "lost anchor": "The proposed shape lost its supported contour."
+    }[data.reach.status];
+    info = "The fit used " + data.reach.sections + " complete sections. " +
+      Object.keys(data.residual).length + " supplied positive differences for the initial map. " + outcome;
   } else if (key === "LPU" || c?.owner === "LPU") {
     info = "Both lobes use the pooled lower pumice readings. Each marker gives the whole bed, never a measured lobe share.";
   } else {
@@ -121,6 +143,7 @@ function describePhase(data, key, all, note) {
   }
   byId("excess-note").textContent = note;
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
+    : key === "Unassigned" ? "Marker colours show reported whole-section thickness or bounds. Rings mark sections without an initial positive difference. Select a site to compare fitted amounts."
     : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
@@ -142,7 +165,7 @@ function describePhase(data, key, all, note) {
   }
   byId("phase-info").textContent = info;
   if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
-    field.enclosed + " of " + field.stations + " supporting records.");
+    field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
   const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
   const messages = ["Exploratory fit. Errors compare the joint total with single-field SPS on matched measured sections. Individual components lack independent validation."];

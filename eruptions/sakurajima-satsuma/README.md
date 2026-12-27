@@ -47,13 +47,13 @@ The single-field and joint fits use different observation groupings. Add only in
 | [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8558 | 75.1% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.118 | 52.6% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
+All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
 
 The soft volume range is 4.128–16.51 km³, based on the published single field (8.257 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 34 / 61 | 0.554 | 0.456 |
+| Spatial blocks | 34 / 61 | 0.561 | 0.456 |
 | Outer quarter | 16 / 16 | 0.935 | 0.400 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
