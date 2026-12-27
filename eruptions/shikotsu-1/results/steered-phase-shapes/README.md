@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 306 accepted observations · ca. 45–46 ka · Preserved fallout · 306 sites including the Chitose logs
 
-**258.5 km³ of bulk fallout** includes 226.5 km³ inside the 0.354 cm isopach and 32.06 km³ (12.4%) in the segmented exponential tail. The extended-perimeter screen retains 43 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 251.6 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 258.5 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 258.1 km³. The pointwise 25th and 75th percentile surfaces integrate to 136.8 and 547.1 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**258.6 km³ of bulk fallout** includes 226.6 km³ inside the 0.354 cm isopach and 32.04 km³ (12.4%) in the segmented exponential tail. The extended-perimeter screen retains 43 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 251.7 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 258.6 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 258.2 km³. The pointwise 25th and 75th percentile surfaces integrate to 136.8 and 547.6 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 237 | 1.195 | 97.1% | 51 | 0.864 | 0.597 |
-| Quadrants | 237 | 1.730 | 98.3% | 51 | 1.228 | 1.138 |
-| Outer distance band | 66 | 1.333 | 97.0% | 3 | 1.702 | 0.806 |
+| Geographic blocks | 235 | 1.193 | 97.0% | 53 | 0.869 | 0.593 |
+| Quadrants | 235 | 1.728 | 98.3% | 53 | 1.125 | 1.097 |
+| Outer distance band | 66 | 1.330 | 97.0% | 3 | 1.690 | 0.799 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,11 +35,11 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 8 | 1.08e+03 km | 105.0° | 5/222 | 1/51 | 7 | 0 |
-| 16 | 608 km | 106.5° | 8/185 | 0/49 | 25 | 3 |
-| 32 | 215 km | 117.5° | 17/152 | 0/45 | 16 | 1 |
-| 64 | 130 km | 118.0° | 5/109 | 1/43 | 7 | 0 |
-| 128 | 85.8 km | 116.0° | 18/90 | 0/32 | 11 | 0 |
+| 8 | 1.08e+03 km | 105.0° | 4/220 | 2/53 | 7 | 0 |
+| 16 | 609 km | 106.5° | 8/185 | 0/49 | 25 | 3 |
+| 32 | 214 km | 117.5° | 17/152 | 0/45 | 16 | 1 |
+| 64 | 130 km | 118.0° | 6/109 | 1/43 | 7 | 0 |
+| 128 | 85.7 km | 116.0° | 18/90 | 0/32 | 11 | 0 |
 | 256 | 53.5 km | 112.0° | 19/52 | 7/21 | 11 | 1 |
 | 512 | 27.1 km | 106.0° | 13/16 | 2/2 | 1 | 0 |
 

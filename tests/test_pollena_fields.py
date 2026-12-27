@@ -73,7 +73,7 @@ def test_threshold_gaussian_and_empirical_score():
     assert abs(score(x, w, 2.)["crps"]-expected) < 1e-12
 
 
-def test_geography_and_hidden_readings():
+def test_geography_and_hidden_readings(di_vito_replay):
     from benchmarks.pollena_study import FOLDS, forecasts, observations, positions, support, survey
 
     sites, _, _ = survey()
@@ -115,7 +115,7 @@ def test_missing_scores_cannot_pass():
         check(rows, 0)
 
 
-def test_wrapped_held_response_invariance():
+def test_wrapped_held_response_invariance(di_vito_replay):
     from dataclasses import replace
     from benchmarks.pollena_study import survey, wrapped
 

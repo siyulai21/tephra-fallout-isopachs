@@ -23,6 +23,31 @@ def published_artifacts():
 
 
 @pytest.fixture
+def di_vito_replay(tmp_path, monkeypatch):
+    """Give the frozen studies their literal survey paths outside the active catalogue."""
+    from benchmarks import pollena_study
+    from benchmarks.mediterranean_airfall import ROOT, SLUG, STEM
+    from benchmarks.wrapped_angular import volume_records, volume_trial
+
+    data = tmp_path / "data"
+    inputs = data / "inputs"
+    inputs.mkdir(parents=True)
+    for name in ("data/replay", "data/audits", "eruptions"):
+        (tmp_path / name).symlink_to(ROOT / name, target_is_directory=True)
+    enco = "mocho-enco-field-sections-fitting.csv"
+    (inputs / enco).symlink_to(ROOT / "data/inputs" / enco)
+    for kind in ("reported", "fitting"):
+        source = data / "replay" / f"{SLUG}-pre-irpinia-{kind}.csv"
+        (inputs / f"{STEM}-{kind}.csv").symlink_to(source)
+    record = {"slug": SLUG, "file": f"inputs/{STEM}-fitting.csv"}
+    (data / "datasets.json").write_text(json.dumps({"datasets": [record]}))
+    # Retain the studies' own digest checks, original posterior and training rows.
+    monkeypatch.setattr(pollena_study, "ROOT", tmp_path)
+    monkeypatch.setattr(volume_records, "BASE", tmp_path)
+    monkeypatch.setattr(volume_trial, "data_directory", lambda: data)
+
+
+@pytest.fixture
 def calbuco_metadata_engine(monkeypatch):
     """Exercise source and metadata checks without issuing a historical fit receipt.
 

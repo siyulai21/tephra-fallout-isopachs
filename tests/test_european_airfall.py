@@ -175,8 +175,8 @@ def test_pollena_companion_keeps_distal_sections_and_workbook_components_separat
     assert files[path] == path.read_bytes()
     phases = read_csv(path)
     beds = {r["EvidenceID"]: r for r in phases}
-    assert len(beds) == len(phases) == 182
-    assert len({r["SectionID"] for r in phases}) == 127
+    assert len(beds) == len(phases) == 184
+    assert len({r["SectionID"] for r in phases}) == 128
     raw, _ = survey.field_database()
     expected = set()
     for _, cells in raw:
@@ -193,13 +193,25 @@ def test_pollena_companion_keeps_distal_sections_and_workbook_components_separat
             minimum = cells["M"] == "Y"
             assert r["ThicknessCompleteness"] == ("minimum" if minimum else "complete")
             assert abs(float(r["Limit_cm" if minimum else "Thickness"]) - value) < 1e-9
-    assert beds.keys() - expected == {"AEC-B10-fine", "AEC-T5b-coarse", "AEC-T5b-fine", "LGM-TM-2b"}
+    assert beds.keys() - expected == {
+        "AEC-B10-fine", "AEC-T5b-coarse", "AEC-T5b-fine", "LGM-TM-2b", "ABE-IIa-IV", "ABE-IIa-III"}
     assert beds["DV472-146-E"]["Thickness"] == "18"
     bath, theatre = beds["AEC-B10-fine"], beds["AEC-T5b-coarse"]
-    assert (bath["Lon"], bath["Lat"]) == (theatre["Lon"], theatre["Lat"])
+    assert (bath["Lon"], bath["Lat"]) == ("15.009453", "41.055262")
+    assert (theatre["Lon"], theatre["Lat"]) == ("15.011272", "41.054909")
     assert bath["SectionID"] != theatre["SectionID"] == beds["AEC-T5b-fine"]["SectionID"]
     assert (bath["Lower_cm"], bath["Upper_cm"]) == ("10", "12")
     assert (theatre["Lower_cm"], theatre["Upper_cm"], beds["AEC-T5b-fine"]["Thickness"]) == ("8", "11", "18")
+    layers = [beds["ABE-IIa-IV"], beds["ABE-IIa-III"]]
+    assert {b["SectionID"] for b in layers} == {"ABE-IIa"}
+    assert {b["PhaseAttribution"] for b in layers} == {"ambiguous"}
+    assert [(b["Lower_cm"], b["Upper_cm"]) for b in layers] == [("28", "35"), ("19", "26")]
+    sites = read_csv(path.with_name("vesuvius-pollena-472-irpinia-reported.csv"))
+    assert len({(r["Lon"], r["Lat"]) for r in sites}) == len(sites) == 127
+    local = {r["EvidenceID"]: r for r in sites if not r["EvidenceID"].startswith("DV472-")}
+    necropolis = local.pop("ABE-IIa")
+    assert (necropolis["Kind"], necropolis["Lower_cm"], necropolis["Upper_cm"]) == ("interval", "47", "61")
+    assert {key: r["Limit_cm"] for key, r in local.items()} == {"AEC-B10": "10", "AEC-T5b": "26", "LGM-BDEJ": "3.5"}
     lake = beds["LGM-TM-2b"]
     assert (lake["Thickness"], lake["SequenceScope"]) == ("3.5", "undifferentiated_distal")
 

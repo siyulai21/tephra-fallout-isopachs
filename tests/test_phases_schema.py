@@ -804,7 +804,8 @@ def test_reclus_fall_and_section_evidence():
     assert reported["RG"]["Thickness"] == "1.5"
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in reported.items()
             if r["Kind"] == "interval"} == {
-                "CR": ("2", "3"), "PCH": ("2", "3"), "EO-2": ("1", "2"), "RTB-2": ("1", "3")}
+                "CR": ("2", "3"), "PCH": ("2", "3"), "EO-2": ("1", "2"), "RTB-2": ("1", "3"),
+                "PA": ("5", "8")}
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     assert not set(groups).intersection(r["id"] for r in archive["sites"])
 
@@ -1294,7 +1295,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 32
+    assert len(ledger) == len(groups) == len(survey) == 33
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1307,7 +1308,9 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == audit["distinct_fitted_coordinates"] == 31
+    assert len(positions) == audit["distinct_fitted_coordinates"] == 32
+    assert survey["STU1"]["Thickness"] == "1.5"
+    assert positions["-72.821166667", "-53.482166667"] == {"STU1"}
     assert survey["ES1"]["Thickness"] == "2"
     assert positions["-72.252725455", "-52.564217832"] == {"ES1"}
     assert positions["-72.943600000", "-52.790716667"] == {"GC1"}
@@ -1338,7 +1341,7 @@ def test_monte_burney_mb2_sections_and_registration():
         assert survey["SK1"][field] == sections("reclus-r1")["SK1"][0][field]
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     held = {s["id"] for s in inventory["sites"]}
-    before = json.loads((DATA / case["previous_inputs"][0]["archive_evidence"]).read_text())
+    before = json.loads((DATA / case["previous_inputs"][1]["archive_evidence"]).read_text())
     assert {s["id"] for s in before["sites"]} == held | {"ES1"}
     assert {"RTB-1", "PMG"} <= held and len(held) == 13
     assert held.isdisjoint(survey)
@@ -1356,6 +1359,12 @@ def test_new_registers_cover_every_field_station(slug):
         key = r["EvidenceID"]
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
+        if slug == "shikotsu-1":
+            from benchmarks.phase_sources import SHIKOTSU_POSITIONS
+            if key in SHIKOTSU_POSITIONS:
+                before, after = SHIKOTSU_POSITIONS[key]
+                assert xy == before
+                xy = after
         if slug == "aso-4":
             from benchmarks.phase_sources import ASO_POSITIONS
             if key in ASO_POSITIONS:
@@ -1419,7 +1428,9 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 83
+    assert len(toya) == len(survey) == 85
+    assert endpoints(toya["HK96-18"][0]) == (6, 11)
+    assert endpoints(toya["HK96-22"][0]) == (3, 13)
     higashino, = toya["T040"]
     assert (higashino["Lon"], higashino["Lat"], higashino["Thickness"]) == ("139.9583", "40.6633", "12")
     assert higashino["SequenceScope"] == "undifferentiated_distal"

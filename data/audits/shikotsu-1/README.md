@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[1996 field sections](outcrops.md) · The 306-site review identifies eleven GSJ entries, revises five positions and isolates two pre-flow pumice minima. [Field changes](outcrops.csv) · [Reported survey](../../inputs/shikotsu-1-outcrops-reported.csv) · [Fitting survey](../../inputs/shikotsu-1-outcrops-fitting.csv)
+
 [Chitose measured columns](chitose.md) · Eight newly recovered local beds and the open 150 cm minimum at Karumai bring the survey to 306 sites. The earlier field inventory below retains its original scope.
 
 ## Local section coverage

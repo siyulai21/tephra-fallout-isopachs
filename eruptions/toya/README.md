@@ -1,24 +1,24 @@
 # Tōya caldera-forming eruption
 
-**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 83 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
+**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 85 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **37.47 km³ of bulk fallout** includes 25.35 km³ inside the 2.38 cm isopach and 12.13 km³ (32.4%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 37.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 85 observations · **38.11 km³ of bulk fallout** includes 25.49 km³ inside the 2.38 cm isopach and 12.62 km³ (33.1%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.65 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 38.11 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya) · [Field provenance](../../data/audits/toya/higashino-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/higashino.md)
+[Reported CSV](../../data/inputs/toya-outcrops-reported.csv) · [Fitting CSV](../../data/inputs/toya-outcrops-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya) · [Field provenance](../../data/audits/toya/outcrops-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/outcrops.md)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [83 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 74 complete, 9 partial
+[Phase observations](../../data/inputs/toya-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 76 complete, 9 partial
 
-The 4 cm contour contains 79 of 83 sites. The north-south oval spans unsurveyed water. The mapped 10.7 cm at Higashino agrees within 1.3 cm of the reported ash bed at the corrected locality. Its position depends on the longitude correction. The perimeter required extension. **Limited contour support (extended-perimeter).**
+The 4 cm loop contains 81 of 85 sites and extends south over the strait. The map gives 7.52 cm at Takushin against 6–11 cm and 14.1 cm at Hayakita against 3–13 cm. The perimeter required extension. **Limited contour support (extended-perimeter).**
 
 ![Tōya caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 79 of 83 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **5.82 km³ (15.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 81 of 85 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **6.08 km³ (16.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 21.5 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 21.1 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 51 | 1.451 | 96.0% | 7 | 0.472 | 1.419 |
-| Quadrants | 51 | 1.555 | 97.5% | 7 | 0.484 | 1.014 |
-| Outer distance band | 12 | 0.916 | 100.0% | 1 | 0.120 | 0.404 |
+| Geographic blocks | 51 | 1.454 | 96.0% | 7 | 0.457 | 1.434 |
+| Quadrants | 51 | 1.552 | 97.5% | 7 | 0.484 | 1.005 |
+| Outer distance band | 13 | 0.916 | 100.0% | 1 | 0.119 | 0.365 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 56.25 | 34.05 | 307.2 | 31.4 |
+| 55.66 | 34.53 | 350.2 | 31.73 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 24.8 and 327 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 24.8 and 317 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

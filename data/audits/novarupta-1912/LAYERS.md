@@ -154,7 +154,7 @@ H ash in the [plate audit](PLATE.md). Use one coverage decision for all
 
 [Fierstein and Hildreth (1992)](https://doi.org/10.1007/BF00430778) (FH92), p. 663, identify **section 5** in Fig. 3 and describe the ignimbrite cutting B2 along the creek axis. Table 2, p. 653, ties the samples K-822 and K-823 to that section. The [2012 log](logs/S5.png) places package 7 directly over B2. The printed 4–23 cm describes variability along the creek. It cannot replace the specific drawn remnant or bound the thickness lost.
 
-The B2 contacts at 586.9429 and 573.3597 points on [Fig. 20](PLATE.md) give 21.651 cm at 100 cm per 62.73831 points. Flag this amount as a minimum. Exclude package 7 itself. All nine disjoint rows share `partial`. The retained sum of about 341.12 cm rounds down to **≥341 cm** for the [revised survey](../../inputs/novarupta-1912-expanded-reported.csv) only. Keep the [earlier ledger](localities.csv) and signed 72-site results recoverable. The fit still uses 341 cm as a point and tests the withheld minimum one-sided.
+The B2 contacts at 586.9429 and 573.3597 points on [Fig. 20](PLATE.md) give 21.651 cm at 100 cm per 62.73831 points. Flag this amount as a minimum. Exclude package 7 itself. All nine disjoint rows share `partial`. The retained sum of about 341.12 cm rounds down to **≥341 cm** for the [revised survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/data/inputs/novarupta-1912-expanded-reported.csv) only. Keep the [earlier ledger](localities.csv) and signed 72-site results recoverable. The fit still uses 341 cm as a point and tests the withheld minimum one-sided.
 
 ### Distal sections sampled at both ends
 
@@ -247,7 +247,7 @@ At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns
 
 ## Island survey and prediction checks
 
-24 December 2026 UTC · [Revised observations](../../inputs/novarupta-1912-expanded-reported.csv) · [Fitting table](../../inputs/novarupta-1912-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/novarupta-1912/results/expanded-transport-trend.png)
+24 December 2026 UTC · [Revised observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/data/inputs/novarupta-1912-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/novarupta-1912/results/expanded-transport-trend.png)
 
 **Retain the revised field observations. The map still misses the contrast between the two islands.** The 78 positions supply 62 measurements, 10 minima and six ranges. The 25 other sections in the phase register supply selected beds. The [72-site publication](../../../eruptions/novarupta-1912/README.md) keeps its original signed inputs. The regional-flanks row for 78 sites gives the expanded publication. The transport and omission runs are comparisons.
 

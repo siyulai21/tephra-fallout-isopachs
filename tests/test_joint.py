@@ -88,12 +88,12 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     d = design(p, ("472_PRIM", "472_ASH"), minimum_sections=["AEC-T5b"])
     j, = np.flatnonzero([len(ids) > 1 for ids in d.evidence])
     assert set(d.evidence[j]) == {"AEC-T5b-coarse", "AEC-T5b-fine"}
-    assert d.unresolved == ("AEC-B10-fine",)
+    assert d.unresolved == ("ABE-IIa-III", "ABE-IIa-IV", "AEC-B10-fine")
     assert d.assumed_totals == ("LGM-TM-2b",)
     assert np.exp(d.table.data.log_value[j]) == pytest.approx(26)
     assert d.table.data.reported_minimum[j] and not d.table.data.censored[j]
     np.testing.assert_array_equal(p.data.log_value, before)
-    assert p.data.interval.sum() == 2
+    assert p.data.interval.sum() == 4
 
 
 def test_assumed_total_preserves_range_minimum_and_alternative_identity():

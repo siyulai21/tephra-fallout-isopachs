@@ -39,9 +39,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 167
+    assert len(rows) == len(table) == 168
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 108 and len({(r["Lon"], r["Lat"]) for r in table}) == 107
+    assert len(sections) == 109 and len({(r["Lon"], r["Lat"]) for r in table}) == 108
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -74,12 +74,15 @@ def test_island_logs_and_lower_mageik_revision():
     phases = nova.read_csv(nova.PHASES)
     opening = nova.read_csv(nova.REPORTED)
     revised = novarupta_survey(opening, phases)
-    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-expanded-reported.csv"))
+    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-pike-reported.csv"))
     rows = {r["EvidenceID"]: r for r in revised}
     assert rows.keys() - {r["EvidenceID"] for r in opening} == {
         "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST",
-        "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM"}
+        "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE"}
     assert rows["SWAN-NAK"]["Limit_cm"] == "2" and not rows["SWAN-NAK"]["Thickness"]
+    pike, = nova.read_csv(nova.AUDIT / "pike.csv")
+    assert pike["SWAN_plot"] == "KATM_2015_01_S009"
+    assert float(pike["base_cm"]) - float(pike["top_cm"]) == float(rows["SWAN-PIKE"]["Thickness"]) == 6.5
     for source in ("katmai-raws.csv", "katmai-vegetation.csv"):
         for pit in nova.read_csv(nova.SOURCE / source):
             row = rows[pit["EvidenceID"]]

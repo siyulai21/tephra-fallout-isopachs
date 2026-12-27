@@ -1,20 +1,20 @@
 # Mount Mazama climactic eruption
 
-**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 345 sites including six Oregon soil profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
+**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 354 sites including 15 Oregon soil profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 345 observations · **112.1 km³ of bulk fallout** includes 79.33 km³ inside the 1.19 cm isopach and 32.81 km³ (29.3%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 105.9 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 112.1 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 354 observations · **110.2 km³ of bulk fallout** includes 77.5 km³ inside the 1.19 cm isopach and 32.72 km³ (29.7%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 103.8 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 110.2 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/deschutes-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/DESCHUTES.md)
+[Reported CSV](../../data/inputs/mazama-paulina-reported.csv) · [Fitting CSV](../../data/inputs/mazama-paulina-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/paulina-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/PAULINA.md)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [354 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 208 complete, 146 partial
+[Phase observations](../../data/inputs/mazama-phases.csv) · [363 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 217 complete, 146 partial
 
-The 1 cm contour contains 336 of 345 sites. The broad northeast lobe extends beyond the lake and wetland records. The mapped values at Fremkle, Wanoga and Sisters are 15.8, 15.9 and 22.6 cm. All lie below the conditional mantle ceilings. The ceilings depend on local preservation.
+The 1 cm outline encloses 345 of 354 sites. The long northeast lobe reaches beyond the core network. The field exceeds two new soil ceilings, 35.2 cm at Klawhop against ≤33 and 27.1 cm at the Kotzman land parcel against ≤17. Local stripping could invalidate these bounds.
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 336 of 345 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.76 km³ (2.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 345 of 354 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.55 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 53 | 1.823 | 91.0% | 131 | 0.668 | 1.340 |
-| Quadrants | 53 | 1.957 | 95.1% | 131 | 1.151 | 1.697 |
-| Outer distance band | 21 | 1.507 | 95.2% | 2 | 0.301 | 0.973 |
+| Geographic blocks | 53 | 1.772 | 97.4% | 131 | 0.713 | 1.333 |
+| Quadrants | 53 | 1.958 | 95.1% | 131 | 1.147 | 1.658 |
+| Outer distance band | 21 | 1.531 | 95.2% | 2 | 0.307 | 0.996 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,24 +41,24 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 169.9 | 30.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 31.49 | 27.5% |
-| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2576 | 38.0% |
-| [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.163 | 48.5% |
-| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.112 | 0.0% |
-| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.76 | 5.8% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.649 | 13.9% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 22.31 | 35.7% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 138.4 | 31.1% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 166 | 29.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 30.14 | 27.1% |
+| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2575 | 38.0% |
+| [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1626 | 48.5% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.123 | 0.0% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.725 | 5.8% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.602 | 13.9% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 20.99 | 35.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 135.9 | 30.3% |
 
-All 208 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed. The inferred 1 cm reach shortens to the northeast and widens to the southeast.
+All 217 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed. The inferred 1 cm reach shortens to the northeast and widens to the southeast.
 
-The soft volume range is 56.07–224.3 km³, based on the published single field (112.1 km³). It applies once to the sum.
+The soft volume range is 55.11–220.4 km³, based on the published single field (110.2 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 49 / 49 | 1.387 | 1.242 |
-| Outer quarter | 20 / 20 | 1.164 | 1.071 |
+| Spatial blocks | 49 / 49 | 1.372 | 1.255 |
+| Outer quarter | 21 / 21 | 1.162 | 1.053 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -66,9 +66,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 126.8 | 105.2 | 402.9 | 402.9 |
+| 124 | 103.2 | 396.5 | 396.5 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 75.9 and 237 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 74.2 and 232 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

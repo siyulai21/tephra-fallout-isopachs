@@ -9,7 +9,7 @@ import pytest
 from benchmarks.wrapped_angular import volume_records as records
 
 
-def test_independent_release():
+def test_independent_release(di_vito_replay):
     assert records.audit() == (
         {"below": 24, "above": 2, "unresolved": 1},
         {"none": 20, "log_q975": 7},

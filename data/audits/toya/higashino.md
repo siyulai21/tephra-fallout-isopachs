@@ -1,6 +1,8 @@
 # Tōya ash at Higashino, Fukaura
 
-**T040 · 12 cm at a district position.** The constraint is an existing measurement that lacked a plausible location. The [83-site survey](../../inputs/toya-expanded-reported.csv) includes it once at **139.9583° E, 40.6633° N**. Allow roughly **2 km** for location uncertainty. The [earlier ledger](localities.csv) preserves the original exclusion and literal GIS coordinates.
+[Current survey and field revisions](outcrops.md) · [Archived edition for the checks below](https://github.com/siyulai21/tephra-fallout-isopachs/tree/249ce780bcf1d332772f42a193146e7992c42eb2)
+
+**T040 · 12 cm at a district position.** The constraint is an existing measurement that lacked a plausible location. The [83-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/toya-expanded-reported.csv) includes it once at **139.9583° E, 40.6633° N**. Allow roughly **2 km** for location uncertainty. The [earlier ledger](localities.csv) preserves the original exclusion and literal GIS coordinates.
 
 ## Source and section
 
@@ -33,4 +35,4 @@ Search terms included Tōya, Toya, 洞爺, 深浦, 広戸, 東野 and 鷹巣盆�
 
 Review of the [opening Unit 1 logs and competing widespread ash interpretations](kamikita.md), [Suzukawa quarry](sanriku.md#suzukawa-quarry) and [Tokachi logs](tokachi.md) yielded no independent thickness to add to those beds. Retain the basal minima where measured, keep flow thickness out of the fall total, and leave the unpartitioned 5f bed outside any particular Unit 2 or Unit 5–6 assignment.
 
-[Updated receipt](higashino-provenance.json) · [Fitting input](../../inputs/toya-expanded-fitting.csv)
+[Updated receipt](higashino-provenance.json) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/toya-expanded-fitting.csv)

@@ -6,9 +6,9 @@
 
 Stern et al. (2011), Tables 1–2 and §3.3.2, describe contacts at Vega Benítez (VB) but give only >40 cm. The minimum leaves VB partial. Together with LPA this gives two partial and 29 complete sections, including SK1 in the revised survey.
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+The [Pampa Alegre log](#pampa-alegre) supplies a 5–8 cm range for one of the complete sections. The survey now has 25 measurements, five ranges and one minimum. Phase assignments and site positions are unchanged.
 
-[Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](skyring-provenance.json)
+[Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-uribe-reported.csv) · [Fitting](../../inputs/reclus-r1-uribe-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](uribe-provenance.json)
 
 **Thirty-one sections record fallout from the late-glacial R1 eruption.** They constrain only a fan southeast of Reclús, from 107.8° to 149.5° and 91 to 434 km from the modern volcano. The observations combine open exposures with peat, lake and glaciolacustrine records. Local trapping, focusing, compaction and loss may bias a preserved thickness in either direction. Treat the resulting bulk volume as a spatial reconstruction conditional on those records. No site establishes the proximal maximum.
 
@@ -32,7 +32,21 @@ The 24 December 2026 search used English and Spanish, including Reclús, Reclus,
 | `Laguna Potrok Aike tephra Reclus`, `5022-2CP PASADO coring location 5022-1A`, `Reclus volcano marine ash cores Magellan Strait`, `Patagonia marine tephra cores Reclus ODP IODP southern Chile fjord` | Checked the Site 2 composite and drill chart. Marine and borehole searches gave no additional assignable primary bed width. No ODP or IODP hole enters the compilation. |
 | `Reclus volcán Patagonia ceniza Tierra del Fuego Malvinas testigos marinos perforación`, `tefra Isla de los Estados Laguna Cascada espesor ceniza`, `R1 Reclus Falkland peat`, `tephra R1 Antarctic Peninsula Scotia Sea sediment cores` | The Cascada horizon and Hooker’s Point glass carry no defensible airfall width. No new distal thickness from the marine, peat or polar leads. |
 
-The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1 records in the [pinned compilation](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) to a decision. Row numbers count the header. A blank supplies no thickness. Analytical repeats, dates and duplicate coordinates supply no extra surveys. **21 fitted site keys** have a counterpart there. PU, CV1, ES, CB, PCH, RG, PY, LL, PU98 and SK1 extend that list. Row 15871 gives Pampa Alegre the Vega Benítez position and >40 cm. The original ALL bed at Pampa Alegre measures 6 cm. No point was taken from a contour or inferred from a blank map.
+The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1 records in the [pinned compilation](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) to a decision. Row numbers count the header. A blank supplies no thickness. Analytical repeats, dates and duplicate coordinates supply no extra surveys. **21 fitted site keys** have a counterpart there. PU, CV1, ES, CB, PCH, RG, PY, LL, PU98 and SK1 extend that list. Row 15871 gives Pampa Alegre the Vega Benítez position and >40 cm. The ALL bed at Pampa Alegre varies from 5 to 8 cm along the exposure. The 6 cm in the compiler is within this range. No point was taken from a contour or inferred from a blank map.
+
+## Pampa Alegre
+
+The [previous edition](../../replay/reclus-r1-pre-uribe-reported.csv) at [249ce78](https://github.com/siyulai21/tephra-fallout-isopachs/tree/249ce780bcf1d332772f42a193146e7992c42eb2/eruptions/reclus-r1) used the 6 cm in Stern (2008), Table 1. **Use one 5–8 cm interval** for PA. [Uribe (1982), pp. 108–110](https://bibliotecadigital.umag.cl/server/api/core/bitstreams/b14cf1c1-0365-4f5c-95c0-f9bb961e65a3/content#page=7) reports these endpoints for one ash layer he traced for about 15 m along the south wall of a gully at km 11 of the Punta Arenas–Río Seco coast road. The ash thickens where the organic deposit thickens. The appendix on p. 110 logs the thick part of the exposure. It shows 8 cm of yellowish white ash immediately beneath 40 cm of silty peat and above 110 cm of silty peat. The 2 cm pale clay higher in the log belongs to the overburden. The separate 6 cm quoted from Mercer on p. 109 is at Seno Otway.
+
+[Stern (1992), Table 3 and Fig. 5](../../sources/reclus-r1/AGES.md) explicitly assigns ALL and 90-05/06 to Uribe’s single bed and reports the Reclús chemistry. [McCulloch et al. (2024), Table 3 and Fig. 6](https://doi.org/10.1016/j.quascirev.2024.108866) cite Uribe at the same gully, where the ash lies below the sand and gravel of a raised beach. Retain their position as a gully location. The positions of the thickest column and the 6 cm reading within that exposure are unresolved. The field range represents this local variation. Repeated samples supply no extra stations or beds.
+
+The continuous layer between peat units supports a complete local fall. Variable peat accumulation or compaction could affect its thickness. No disjoint pulses or reworked cap are distinguished. Keep the phase attribution unknown. DIC-2322 is a peat determination of 11,940 ± 110 radiocarbon yr BP. Uribe’s appendix places the date in the underlying peat, but Stern reports correspondence describing a mixture from both sides. Later adjacent ages also scatter. Retain the investigators’ R1 correlation without using DIC-2322 as a strict age limit.
+
+The 27 December 2026 review followed `tephrochronology`, `tefrocronología`, `Reclus` and `Monte Burney` in the Universidad de Magallanes repository to the original `Sección estratigráfica de Pampa Alegre`. Checked the printed narrative and appendix against Stern's table and the [Edinburgh manuscript](https://www.pure.ed.ac.uk/ws/files/470046221/McCulloch_et_al_2024_Resolving_the_paradox_AAM_QSR.pdf). The only numerical change is PA. For comparison retain 6 cm as the earlier reading and 8 cm as a single thick-column alternative.
+
+* Massone (1991), [*El estudio de las cenizas volcánicas*](https://bibliotecadigital.umag.cl/items/cb5a99b6-8c27-4045-8a99-71325a1c42e2), covers Dos Herraduras and Tres Arroyos, already reviewed as sheltered, plus an older Burney eruption at Laguna Thomas Gould. No additional open section.
+* The [Lago Pato study](https://doi.org/10.3389/feart.2022.813396) counts cryptotephra at 8 cm spacing in LP08. Neither LP08 nor LP16 supplies an identified R1 bed width. The Neotoma search for `Rubens` gives [Rio Rubens Bog, dataset 15303](https://api.neotomadb.org/v2.0/data/downloads/15303). The bog footprint and age controls do not establish a match to the 636 cm Barking Fox bed. Keep BF unchanged.
+* Searches by `Puerto del Hambre`, `Estancia Esmeralda`, `Strait of Magellan` and `Isla Dawson` in DataCite, OpenAIRE, Stirling and the available paper library did not recover the 1998 and 2001 contact logs. M24 Table 3 gives alternative longitudes for basal ages at Puerto del Hambre and Esmeralda II. Without a tie to the ash drives keep the S08 positions. An original log identifying those drives could resolve these offsets.
 
 ## The field sources
 
@@ -116,9 +130,9 @@ S11 gives **>5 km³**. The [area check](area/README.md) and [volume audit](volum
 
 ## Sensitivity to the field evidence
 
-With Sky-E1 at the dissertation position, the current fit gives **11.223 km³**, compared with 12.309 before adding the core. An independent fit using the original Figure 2 registration for the same 2 mm bed gives 11.244 km³. At the preferred position the regional median of 3.69 cm exceeds the recovered 0.2 cm by more than a factor of 18. The section lies toward the edge of the observed sector. Its thin bed remains in the data. There is no eligible quadrant split in the [revised validation](../../../eruptions/reclus-r1/README.md).
+For the [earlier survey with PA at 6 cm](skyring-provenance.json), the comparison fit with Sky-E1 at the dissertation position gave **11.223 km³**, compared with 12.309 before adding the core. An independent fit using the original Figure 2 registration for the same 2 mm bed gives 11.244 km³. At the preferred position the regional median of 3.69 cm exceeds the recovered 0.2 cm by more than a factor of 18. The section lies toward the edge of the observed sector. Its thin bed remains in the data. There is no eligible quadrant split in the [revised validation](../../../eruptions/reclus-r1/README.md).
 
-The following sensitivity tests and model comparisons describe the original **30-section survey**, before adding SK1. The [current publication](../../../eruptions/reclus-r1/README.md) uses all 31 sections.
+The following sensitivity tests and model comparisons describe the original **30-section survey**, before adding SK1 and revising PA. The [current publication](../../../eruptions/reclus-r1/README.md) uses all 31 sections.
 
 The largest change comes from dropping 18 sediment records. The gap-thinning integral rises from 16.57 to 25.93 km³. The reduced survey loses six of the eight sites within 130 km and all three sites beyond 390 km. This comparison cannot distinguish sediment bias from spatial coverage. Switching the LPA reading to 1.5 cm lowers the same integral by 10.0%. Dropping the four positions that plot in water lowers it by 13.4%. The site positions and field interpretations were fixed before scoring. None of these substitutions sets the published inputs.
 
@@ -158,17 +172,23 @@ All three fits use identical, buffered training and test IDs. Four geographic fo
 | Transport trend | 17.605 | 8.712 / 40.423 | 88.9% | 19.1% | 0.761 / 0.696 | 100.0% / 100.0% |
 | Smooth narrow | 17.618 | 8.771 / 40.359 | 88.9% | 19.2% | 0.764 / 0.689 | 100.0% / 100.0% |
 
-See the [case page](../../../eruptions/reclus-r1/README.md) for the current Angular Reach + gap and flank thinning reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
+See the [case page](../../../eruptions/reclus-r1/README.md) for the published reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
 
 ### Replay
 
-The [manifest](skyring-provenance.json) records SHA-256 hashes of the working editions. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
+The [manifest](uribe-provenance.json) records SHA-256 hashes of the working editions. The [earlier manifest](skyring-provenance.json), [phase rows](../../replay/reclus-r1-pre-uribe-phases.csv) and [fitting table](../../replay/reclus-r1-pre-uribe-fitting.csv) preserve the input with PA at 6 cm. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
 
 ```sh
 python -m benchmarks.minimum_fit_inputs --bed-sums reclus-r1
 python -m pytest -q tests/test_phases_schema.py -k reclus
 python -m scripts.build_catalogue --verify
-tephra-isopachs fit reclus-r1 --model angular-reach+regional-flanks --output results/check-r1-regional-flanks
+tephra-isopachs fit reclus-r1 --output results/check-r1-uribe
 python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue --verify
 ```
+
+## Survey sensitivity · 27 December 2026
+
+The new PA range shifts the published bulk volume from 14.979 to 14.968 km³. The grid gives 3.62 cm at PA, below the 5–8 cm gully range. An exploratory SPS refit omitting PA gives 14.95 km³ against 14.97 with PA. Geographic measured log loss rises from 1.480 to 1.572 as PA moves to interval scoring. The distal loss changes from 0.900 to 0.899. The withheld quadrant design has no measured score.
+
+See the [published holdouts](../../../eruptions/reclus-r1/results/steered-phase-shapes/README.md). Lower log loss is better. Splits can change with the survey. For the local comparisons, omit the specified IDs from the current fitting data and refit Steered Phase Shapes. Use its native median with 1,440 angles, 385 radii and the segmented tail. Small numerical differences from the publication grid are expected.

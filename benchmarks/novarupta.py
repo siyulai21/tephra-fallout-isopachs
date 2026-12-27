@@ -366,12 +366,14 @@ def swan_profiles():
     names = {"SWAN-COVI": "Coville RAWS, Wolverine Lake",
              "SWAN-THFO": "Three Forks RAWS, Valley of Ten Thousand Smokes",
              "SWAN-NAK": "Naknek Lake SWAN, adjacent soil plot",
+             "SWAN-PIKE": "Pike Lake SWAN, adjacent soil plot",
              "SWAN-HAM": "Hammersly Lake SWAN, adjacent soil plot"}
-    for r in read_csv(SOURCE / "katmai-raws.csv") + read_csv(SOURCE / "katmai-vegetation.csv"):
+    for r in (read_csv(SOURCE / "katmai-raws.csv") + read_csv(SOURCE / "katmai-vegetation.csv")
+              + read_csv(AUDIT / "pike.csv")):
         key = r["EvidenceID"]
         top, base = r["top_cm"], r["base_cm"]
-        cm = str(int(base) - int(top))
-        if int(cm) <= 0:
+        cm = format(Decimal(base) - Decimal(top), "f")
+        if Decimal(cm) <= 0:
             raise ValueError(f"Check SWAN contacts at {key}")
         bed = f"{r['unit']} {top}–{base} cm"
         if "north_dm" in r:
@@ -387,6 +389,9 @@ def swan_profiles():
                 cm = "<" + cm
                 pages = "367–368"
                 note = f"Organic matter in Novarupta {bed} caps retained ash."
+            elif key == "SWAN-PIKE":
+                pages = "375–376"
+                note = f"Novarupta {bed} between {r['above']} and {r['below']}, very abrupt smooth contacts."
             else:
                 pages = "369–370"
                 note = (f"Novarupta {bed} between {r['above']} and {r['below']}, "

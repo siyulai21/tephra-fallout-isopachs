@@ -2,11 +2,11 @@
 
 ## Local section coverage
 
-**The 32 sections include 31 complete records and one partial record.** The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
+**The 33 sections include 32 complete records and one partial record.** [Lake Stewart](#lake-stewart) contributes one of two matching 1.5 cm beds. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](escarpada-provenance.json)
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-stewart-reported.csv) · [Fit](../../inputs/monte-burney-mb2-stewart-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](stewart-provenance.json)
 
-The sections occupy 31 mapped positions from 40.4 to 333.3 km, at bearings 104–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The sections occupy 32 mapped positions from 40.4 to 333.3 km, at bearings 104–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -14,7 +14,7 @@ The sections occupy 31 mapped positions from 40.4 to 333.3 km, at bearings 104�
 
 The original columns show one correlated horizon for this eruption. None resolves multiple explosive fall units within MB2. The entire visible bed enters once at each section as `undifferentiated_distal`. A locally intact bed does not establish which pulses reached that site. Never add distinct cores, radiocarbon brackets, glass analyses or alternative determinations. Exclude older MB1 (~9 ka), separate smaller Burney falls including the ~5.47 ka marker, MB3 and younger events, Hudson H1, Aguilera A1 and Reclús R1. No flow, ignimbrite, erosion cap or known reworked thickness enters.
 
-Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 28 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
+Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 29 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
 
 ## Where the readings come from
 
@@ -43,6 +43,18 @@ Use `complete` for the whole local bed, including intact ranges. Closed interval
 
 **Marine record.** [Aracena et al. 2015](https://doi.org/10.1016/j.palaeo.2015.06.023) `3, Figs. 1 and 3 locate MD07-3132 in the Whiteside Channel, 301 m water depth, IMAGES XV, R/V Marion Dufresne, February 2007. [PANGAEA.774038](https://doi.org/10.1594/PANGAEA.774038) confirms the MD159 Pachiderme event at 53°44.17′ S, 70°19.03′ W. Their identified 592–600 cm bed is 8 cm thick. The analytical sampling step happens to be 8 cm too. The deeper 1060 and 1248 cm markers are H1 and MB1. Treat the ash correlation as the investigators’ interpretation, with possible redistribution. Test omission.
 
+
+## Lake Stewart
+
+[B. Klaes (2022), Trier dissertation](https://doi.org/10.25353/ubtr-xxxx-302e-72b4) (K22T) reports **approximately 1.5 cm** of visible MB2 ash in both STU1 and STU3. See the [German National Library copy](https://d-nb.info/1274428955/34#page=113), §6.2.1 p. 96. The reported thickness is distinct from the 0.5–2 cm analytical sampling intervals in §6.1.5. A 27 December 2026 search for Klaes and Patagonia through DataCite led to this thesis and the library copy.
+
+- **Location.** Figure 6.1 and §6.1.4 locate two 2009 gravity cores from the Gran Campo II campaign at water depths of 50 m (STU1) and 100 m (STU3). The inset shows two unlabelled station dots. Chapter 6 supplies only the lake coordinate. The electronic appendix (Zenodo 6660137) could not be checked for additional positions. Convert 53°28.93′ S, 72°49.27′ W to decimal degrees by adding minutes divided by 60 and negating both magnitudes. Assuming WGS84, this gives 134.00 km at 163.33° from the vent. Retain the lake proxy even though it plots as land in the coastline mask.
+- **Correlation.** Table A16, p. 179 and Figs. A23–24, p. 180 place MB2 at 500 mm in STU1 and 565 mm in STU3. Both use the same transferred macroplant age from Breuer et al. (2013a), 3870 ± 40 radiocarbon yr BP or 4220 ± 70 cal yr BP. Neither core provides an independent direct date for this eruption. Exclude younger cryptotephras at 250 and 290 mm (MB3) and 32 mm (MB4).
+- **Coverage.** Use STU1 once in both tables. The discrete bed lies within a succession of finely laminated silt and organic-rich sediment. The 67 cm core extends below the bed and the hiatus at about 54 cm is deeper. Infer a complete local deposit with no resolved subunits. STU3 corroborates the thickness close to the base of its 58.5 cm core. Counting both would double the weight at a single proxy position. Neither log identifies a reworked MB2 interval. Agreement across depths supports the local measurement but cannot rule out focusing or catchment input. The [previous edition](escarpada-provenance.json) omits the lake. Its [32 observations](../../replay/monte-burney-mb2-pre-stewart-reported.csv) isolate the effect of excluding STU1.
+
+### Marcelo Arévalo soils
+
+On 27 December 2026 the search followed `Monte Burney`, `cenizas` and `Andosols Patagonia` from the Universidad de Magallanes catalogue and OpenAIRE to the Marcelo Arévalo field accounts. [Klaes et al. (2018), §§2–3](https://doi.org/10.5194/egqsj-67-1-2018) give an upper thickness of 10 cm across four profiles in the roughly 25 × 25 m catchment at 52°41.7′ S, 73°23.3′ W. [Klaes et al. (2023), pp. 2 and 13](https://doi.org/10.1038/s41598-023-29727-1) explicitly describe reworking and report 35–42 cm as pumice sampling depths. K22T, §§3.4.1–2 p. 31, confines the geochemically attributed layer to P1 and P4, reports incomplete recovery at P3 and describes accumulated reworked ash. The organic sample above P4 ash dates to 2547 ± 57 cal yr BP. Neither the 45 cm soil nor the 7 cm sample span measures primary fallout. Redistribution can remove material as well as add it, so the local maximum does not establish a ceiling on the original fall. Keep `MA1-soils` outside the fitted survey.
 
 ## Peat bog positions
 
@@ -226,9 +238,9 @@ Searched English and Spanish by volcano and by receiving archive. OpenAlex, Cros
 
 Stop at the available logs and site evidence. Priority leads are a dated proximal section, a new western transect, the Hansen field notes, and original core logs that settle the conflicts above. Another analysis of the same glass samples would leave these gaps open.
 
-## Sensitivity of the 32-section reconstruction
+## Sensitivity of the earlier 32-section reconstruction
 
-The [current field](../../../eruptions/monte-burney-mb2/README.md) gives 13.099 km³ with a terminal exponential tail. Repeating the fit on the original 31 records and positions gives 11.410. Adding ES1 alone gives 12.700. Moving just the bogs gives 11.881. Reverting only SKY1 to the earlier position gives 13.254. All use the limited-perimeter screen at 3.364 cm. The 5.25 cm median at ES1 exceeds the logged 2 cm. A sensitivity run halving ES1 to 1 cm switches to sparse brackets at 2.378 cm and gives 13.314 km³. There is no basis for applying that hypothetical thinning to the observation.
+The pre-Stewart field gives 13.099 km³ with a terminal exponential tail. Repeating the fit on the original 31 records and positions gives 11.410. Adding ES1 alone gives 12.700. Moving just the bogs gives 11.881. Reverting only SKY1 to the earlier position gives 13.254. All use the limited-perimeter screen at 3.364 cm. The 5.25 cm median at ES1 exceeds the logged 2 cm. A sensitivity run halving ES1 to 1 cm switches to sparse brackets at 2.378 cm and gives 13.314 km³. There is no basis for applying that hypothetical thinning to the observation.
 
 The same eight distal measurements give loss 0.936, previously 0.982. Geographic block loss moves from 1.034 to 1.008 and quadrant loss from 1.567 to 1.593. The wide azimuth gap and uncertainty in the revised ES1 correlation still limit the inferred area.
 
@@ -250,7 +262,7 @@ Two refits isolate the influence of the added cores. Keep the revised CH1 positi
 
 ### Earlier 27-section comparison
 
-The model and sensitivity tables below refer to the preceding 27-section edition, including the provisional LMP1. See the [current publication](../../../eruptions/monte-burney-mb2/README.md) for the 31-section fit.
+The model and sensitivity tables below refer to the preceding 27-section edition, including the provisional LMP1. See the [current publication](../../../eruptions/monte-burney-mb2/README.md) for the updated fit.
 
 [Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [previous gap-thinning fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6d05b152351c63cff0a05683373be0679166427b/eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
 
@@ -292,3 +304,9 @@ The [paired sensitivity results](sensitivity.csv) use fresh accelerated full-dat
 | `flank` | Test >500 cm at the centre of the reported sector, 2.5 km at 112.5° | 28 | 9.92 | 9.55 |
 
 Removing both lower limits changes volume by -16.4% and -16.6% respectively. Removing the marine core alone changes it by -2.6% and -2.8%. Retaining only sections with verified contacts lengthens the southeast 2 cm reach from about 446 to 534 km with gap thinning. That narrow sample also drops San Martín, the most distant 1 cm control. Keeping one record per shared coordinate gives 10.47 or 14.96 km³ under gap thinning, depending on which member of each pair is retained. These tests jointly change the thicknesses and the sample weights, so the difference cannot be attributed to geographic precision alone. The two Hansen positions and the provisional flank test explore unresolved geography. The flank test imposes a large proximal thickness while allowing a different decay with distance. None of these alternatives fills the large unsampled arc.
+
+## Survey sensitivity · 27 December 2026
+
+The published volume falls from 19.03 to 17.73 km³. The field gives 4.75 cm at Lake Stewart against approximately 1.5 cm. Omitting STU1 gives 19.03 km³ in an exploratory SPS refit against 17.73 with it. The outer tail still contributes 76.2% of the published estimate and one training fold needed radial predictions. Geographic and quadrant measured log loss rise from 1.008 and 1.593 to 1.014 and 1.609. Outer-band loss falls from 0.936 to 0.911.
+
+See the [published holdouts](../../../eruptions/monte-burney-mb2/results/steered-phase-shapes/README.md). Lower log loss is better. Splits can change with the survey. For the local comparisons, omit the specified IDs from the current fitting data and refit Steered Phase Shapes. Use its native median with 1,440 angles, 385 radii and the segmented tail. Small numerical differences from the publication grid are expected.

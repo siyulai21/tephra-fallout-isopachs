@@ -34,7 +34,7 @@ def check_values(row, values):
             assert float(row[k]) == pytest.approx(value, rel=2e-10, abs=2e-11)
 
 
-def test_six_full_inputs_and_scalar_archive():
+def test_six_full_inputs_and_scalar_archive(di_vito_replay):
     receipts = rows("receipts.csv")
     labels = rows("labels.csv")
     assert len(receipts) == len(pilot.ROSTER) == 6

@@ -49,7 +49,7 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (345, 184, 31, 0, 130)
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (354, 184, 31, 0, 139)
     assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
@@ -86,7 +86,10 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     assert len(bogs) == 339 and sum(r["Kind"] == "upper_limit" for r in bogs.values()) == 124
     assert {key: latest[key] for key in bogs} == bogs
     ceilings = {"NRCS-STEIGER": "124.46", "NRCS-SHUKASH": "99.06", "NRCS-DEEPDISH": "259.08",
-                "NRCS-FREMKLE": "35.56", "NRCS-WANOGA": "60.96", "NRCS-SISTERS": "58.42"}
+                "NRCS-FREMKLE": "35.56", "NRCS-WANOGA": "60.96", "NRCS-SISTERS": "58.42",
+                "NRCS-BROWLO": "68", "NRCS-DEADWILMA": "62", "NRCS-KAWAK": "41",
+                "NRCS-KLAWHOP": "33", "NRCS-PITSUA": "61", "NRCS-TOOTHCOMB": "75",
+                "NRCS-KOTZMAN": "17", "NRCS-IPSOOT": "76.2", "NRCS-CROSSWHITE": "38.1"}
     assert latest.keys() - bogs.keys() == ceilings.keys()
     for key, limit in ceilings.items():
         assert (latest[key]["Kind"], latest[key]["Limit_cm"]) == ("upper_limit", limit)
