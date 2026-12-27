@@ -48,6 +48,8 @@ function logPopup(site) {
   const text = site.qualifier === "interval" ? fmt(site.lower_cm) + "–" + fmt(site.upper_cm)
     : ({measurement: "", lower_limit: "≥ ", upper_limit: "≤ "})[site.qualifier] + fmt(site.thickness_cm);
   box.append(element("div", site.origin + " · " + text + " cm"));
+  box.append(element("div", "Fit event · " + eventNames[site.qualifier]),
+             coordinates(site.log[0].Lat, site.log[0].Lon));
   if (site.fit) {
     const [named, excess] = site.fit;
     box.append(element("div", "Fitted • " + fmt(named) + " named + " + fmt(excess) +
@@ -71,7 +73,8 @@ function logPopup(site) {
     link.target = "_blank";
     link.rel = "noopener";
     const source = element("small", "");
-    source.append(link, document.createElement("br"), r.Reference);
+    const doi = r.Reference.match(/10\.\d{4,9}\/[^\s,;]+/i)?.[0].replace(/\.$/, "");
+    source.append(link, " · ", doiLink(doi), document.createElement("br"), r.Reference);
     part.append(source);
     box.append(part);
   }

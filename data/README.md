@@ -6,11 +6,11 @@ The source audits explain how published observations became model inputs. An evi
 
 For eruptions with one-sided reported minima, `reported_file` identifies the geological table and `file` identifies the fitting table. Both retain the source row order. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
-Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. When revising a wrapped case, mark the original entry in `previous_inputs` with `"wrapped_archive": true` to keep its CSVs, audit and probe inventory tied to the historical fit. The live observation atlas and master export use the current entry. See the [Shikotsu core corrections](audits/shikotsu-1/README.md#pacific-core-corrections).
+Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. When revising a wrapped case, mark the original entry in `previous_inputs` with `"wrapped_archive": true` to keep its CSVs, audit and probe inventory tied to the historical fit. The live interactive atlas and master export use the current entry. See the [Shikotsu core corrections](audits/shikotsu-1/README.md#pacific-core-corrections).
 
 Only the current `file`, `reported_file` and `phases_file` entries belong in [inputs](inputs/README.md). Use [replay](replay/) for earlier editions, disjoint unit controls and candidate surveys required by tests. Where the same bytes already have a [published filename](eruptions/), use that path directly. The registry’s `previous_inputs` identifies the historical survey for each signed comparison. Chaitén, the Fuji GSJ controls and the individual Spurr and St Vincent units remain separately testable. They add no sites to the current catalogue.
 
-For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. Keep signed earlier reported and fitting files in `previous_inputs` when a survey changes. Promote verified revisions directly to the primary catalogue, including the observation atlas, current model fit, master export and case page.
+For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. Keep signed earlier reported and fitting files in `previous_inputs` when a survey changes. Promote verified revisions directly to the primary catalogue, including the interactive atlas, current model fit, master export and case page.
 
 Where a survey was rebuilt from phase observations, its earlier source table carries `"phase_baseline": true` inside `previous_inputs`. It may have different positions, station IDs or sampling scope. Use `python -m benchmarks.phase_sources --verify-companions` to replay the field decisions and compare the reported and fitting bytes. The original comparison uses the inputs marked `"wrapped_archive": true`. It may predate even that baseline.
 
@@ -42,7 +42,7 @@ The [Calbuco survey](audits/calbuco-2015/TEPU.md) adds two falls at the Tepu tre
 
 Use one primary field per eruption. Register the revised reported and fitting CSVs directly in [datasets.json](datasets.json). Preserve the source evidence, the definition of the mapped fall, both file hashes and the phase register hash in the audit. Link the section decisions and sensitivity tests through `accounts` in that audit. Each physical section contributes at most one constraint to the primary fit.
 
-Check the current default with `tephra-isopachs methods` and follow the [publication procedure](../scripts/README.md). Regenerate the observation atlas and fit by slug in a fresh directory. Review the three map scales and held-out predictions before replacing the primary packet and its signed review. Rebuild and verify both catalogues, the master observations, the case pages, the web maps and the PDF atlas. Earlier method comparisons are available from the case histories.
+Check the current default with `tephra-isopachs methods` and follow the [publication procedure](../scripts/README.md). Fit by slug in a fresh directory. Review the three map scales and held-out predictions before replacing the primary packet and its signed review. Rebuild and verify both catalogues, the master observations, the case pages, the web maps and the PDF atlas. Earlier method comparisons are available from the case histories.
 
 ## Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
@@ -57,6 +57,8 @@ Use the [phase template](../templates/phases.csv) and [section completeness stan
 Store this decision only in the eruption's registered `phases_file`. Leave cases without phase tables alone. Validate all registered files with `python -m pytest -q tests/test_phases_schema.py`.
 
 ## Combined observation table
+
+The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) adds `fit_event` and the full audited `source` to the site and catalogue CSV downloads. A lower limit retains its original qualifier and may have a point fit. Phase downloads include the original citations even for eruptions without a joint map.
 
 [Download all observations](all-observations.csv) as UTF-8 CSV. This export includes each accepted record once, in eruption slug and reported table order. It excludes synthetic points, historical editions and archive-only records. Some rows describe a single phase, a derived constraint or a provisional interpretation. Use the [case catalogue](../eruptions/README.md) to check scope and uncertainty. Use the registered input for fitting.
 

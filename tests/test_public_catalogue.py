@@ -116,13 +116,18 @@ def test_only_inverse_projected_positions_allow_a_rounding_unit():
 
 
 def test_downloads_and_every_published_level():
-    table, geo, contours = export.compile_catalogue()
+    table, geo, contours, refs, phase_tables = export.compile_catalogue()
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000
     summary = export.SUMMARY.read_bytes()
     paths = export.ISOPACHS.read_bytes()
     assert max(len(summary), len(paths)) < 1_000_000
     assert export.same_atlas(summary, geo) and export.same_atlas(paths, contours)
     atlas, layer = json.loads(summary), json.loads(paths)
+    assert refs == export.REFERENCES.read_bytes() and len(refs) < 2_000_000
+    assert phase_tables == export.PHASE_TABLES.read_bytes() and len(phase_tables) < 2_000_000
+    assert atlas["sources_sha256"] == sha256(refs).hexdigest()
+    assert atlas["phase_tables_sha256"] == sha256(phase_tables).hexdigest()
+    sources, unlayered = json.loads(refs), json.loads(phase_tables)
     assert atlas["contour_policy"] == layer["contour_policy"] == "segmented-sps-v1"
     assert atlas["type"] == layer["type"] == "FeatureCollection"
     assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
@@ -130,6 +135,9 @@ def test_downloads_and_every_published_level():
     atlas["features"].extend(layer["features"])
 
     records = {r["slug"]: r for r in datasets()}
+    assert sources.keys() == records.keys()
+    assert unlayered.keys() == {f["properties"]["slug"] for f in atlas["features"]
+                                if "phases_file" in f["properties"] and "joint" not in f["properties"]}
     assert layer["grids"].keys() == {f["properties"]["slug"] for f in atlas["features"]} == records.keys()
     rows = list(csv.DictReader(StringIO(table.decode())))
     assert set(r["eruption_slug"] for r in rows) == records.keys()
@@ -140,6 +148,18 @@ def test_downloads_and_every_published_level():
                       if r.get("Pseudo", "").lower() not in ("1", "true", "yes")}
         accepted = [r for r in rows if r["eruption_slug"] == slug]
         assert [int(r["source_row"]) for r in accepted] == list(source)
+        if slug in unlayered:
+            assert unlayered[slug] == (export.DATA / record["phases_file"]).read_text(encoding="utf-8-sig")
+        with (export.DATA / record["file"]).open(encoding="utf-8-sig", newline="") as stream:
+            fitted = dict(enumerate(csv.DictReader(stream), 2))
+        for row, (key, lat, lon, event, citation) in zip(accepted, sources[slug], strict=True):
+            assert (key, lat, lon) == (row["site_id"], row["lat"], row["lon"])
+            assert citation.strip()
+            kind = fitted[int(row["source_row"])].get("Kind") or "measurement"
+            assert event == {"measurement": "Point", "interval": "Range",
+                             "lower_limit": "Lower limit", "upper_limit": "Upper limit"}[kind]
+        link = f"https://siyulai21.github.io/tephra-fallout-isopachs/#{slug}"
+        assert f"({link})" in (export.ROOT / "eruptions" / slug / "README.md").read_text()
         for row, original in zip(accepted, source.values(), strict=True):
             assert row["qualifier"] == (original.get("Kind") or "measurement")
             assert row["thickness_cm"] == (original["Thickness"] or original.get("Limit_cm", ""))

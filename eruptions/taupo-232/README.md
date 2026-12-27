@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 262 observations · **49.54 km³ of bulk fallout** includes 16.58 km³ inside the 2.38 cm isopach and 32.96 km³ (66.5%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.7 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 49.54 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/hikurangi-provenance.json) · [Field audit and sensitivity](../../data/audits/taupo-232/PHASES.md)
+[Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232) · [Field provenance](../../data/audits/taupo-232/hikurangi-provenance.json) · [Field audit and sensitivity](../../data/audits/taupo-232/PHASES.md)
 
 [Phase observations](../../data/inputs/taupo-232-phases.csv) · [271 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 258 partial
 
@@ -98,7 +98,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Smith logged 198 sections. The accepted records describe the Rotongaio C bed of phase 4. Four ranges start at zero and retain only an upper limit. The appendix and original field map provide the site crosswalk.
 
-[Reported CSV](../../data/replay/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/replay/taupo-232-smith-rnc-fitting.csv) · [Field audit](../../data/audits/taupo-232/README.md) · [Sources](../../data/sources/taupo-232/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/replay/taupo-232-smith-rnc-fitting.csv) · [Field audit](../../data/audits/taupo-232/README.md) · [Sources](../../data/sources/taupo-232/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232)
 
 ## Volumes and geographic prediction
 

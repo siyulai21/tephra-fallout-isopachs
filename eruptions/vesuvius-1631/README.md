@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.233 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.09504 km³ (40.8%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2126 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.233 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
+[Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
 [Phase observations](../../data/inputs/vesuvius-1631-phases.csv) · [73 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 22 complete, 51 partial
 
@@ -80,7 +80,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Twenty sections preserve thicknesses for both the main sequence and late ash. At 47 only the main sequence is quantified, at four only ash. Each partial reading bounds the total from below. The reconstruction adds one archaeological exposure and one tentative lake bed. It excludes lahars and pyroclastic density currents. Workbook units are inferred from the accompanying paper.
 
-[Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Field audit](../../data/audits/vesuvius-1631/README.md) · [Sources](../../data/sources/vesuvius-1631/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Field audit](../../data/audits/vesuvius-1631/README.md) · [Sources](../../data/sources/vesuvius-1631/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631)
 
 ## Volumes and geographic prediction
 

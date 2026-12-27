@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 12 observations · **4.23 km³ of bulk fallout** includes 1.344 km³ inside the 1.41 cm isopach and 2.886 km³ (68.2%) in the segmented exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.588 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 4.23 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/kolumbo-1650-reported.csv) · [Fitting CSV](../../data/inputs/kolumbo-1650-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kolumbo-1650/provenance.json) · [Field audit and sensitivity](../../data/audits/kolumbo-1650/README.md)
+[Reported CSV](../../data/inputs/kolumbo-1650-reported.csv) · [Fitting CSV](../../data/inputs/kolumbo-1650-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kolumbo-1650) · [Field provenance](../../data/audits/kolumbo-1650/provenance.json) · [Field audit and sensitivity](../../data/audits/kolumbo-1650/README.md)
 
 [Phase observations](../../data/inputs/kolumbo-1650-phases.csv) · [12 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 10 complete, 2 partial
 

@@ -84,7 +84,7 @@ The December 5, 2026 search followed 支笏第1テフラ, 支笏降下軽石, Sp
 
 ## Spatial support and sensitivity
 
-The survey spans 9.9–1,078.6 km. Of 292 fitted sites, 173 lie east and 73 northeast. One site lies west and one northwest. The Pacific cores constrain the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by bearing and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
+The survey spans 9.9–1,078.6 km. Of 292 fitted sites, 173 lie east and 73 northeast. One site lies west and one northwest. The Pacific cores constrain the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by bearing and distance](coverage.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1)
 
 ## How much the Pacific readings matter
 

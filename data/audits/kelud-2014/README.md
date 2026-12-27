@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**148 distinct positions** constrain the whole primary airfall sequence. There are 119 measured values, 11 ranges, four minima and 14 ceilings. The [159 phase readings](../../inputs/kelud-2014-phases.csv) preserve the beds behind the [reported observations](../../inputs/kelud-2014-reported.csv). Only the [fitting table](../../inputs/kelud-2014-fitting.csv) treats a minimum as a point. [Observation atlas](../../../eruptions/kelud-2014/observations/README.md) · [Reconstruction](../../../eruptions/kelud-2014/README.md) · [Source and input checksums](provenance.json)
+**148 distinct positions** constrain the whole primary airfall sequence. There are 119 measured values, 11 ranges, four minima and 14 ceilings. The [159 phase readings](../../inputs/kelud-2014-phases.csv) preserve the beds behind the [reported observations](../../inputs/kelud-2014-reported.csv). Only the [fitting table](../../inputs/kelud-2014-fitting.csv) treats a minimum as a point. [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014) · [Reconstruction](../../../eruptions/kelud-2014/README.md) · [Source and input checksums](provenance.json)
 
 ## What fell
 

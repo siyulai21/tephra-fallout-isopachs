@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 140 observations · **0.1936 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.02622 km³ (13.5%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1899 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1936 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/README.md)
+[Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707) · [Field provenance](../../data/audits/fuji-1707/speedway/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/README.md)
 
 [Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 54 complete, 86 partial
 
@@ -98,7 +98,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Miyaji et al. provide 96 locations in a multilayer survey. The thickness audit checks 1,536 map labels. Only the first pale pumice fall is mapped. The field record at Tokyo-Hongo supports 0.2 cm after unit conversion.
 
-[Reported CSV](../../data/replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/replay/fuji-1707-unit-a-speedway-fitting.csv) · [Field audit](../../data/audits/fuji-1707/speedway/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/replay/fuji-1707-unit-a-speedway-fitting.csv) · [Field audit](../../data/audits/fuji-1707/speedway/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707)
 
 **Speedway correction.** At Fuji Speedway (SPEED, HO-A-028), [Miyaji et al. (2011), Table 2, p. 232](../../data/audits/fuji-hoei-revision/nihon-review/README.md) give **3.5 cm** for Unit A. Replacing the rounded 4 cm map label with this measurement raises the median-map integral from 0.24326 to 0.24358 km³ (+0.13%). [Paired refits and source checks](../../data/audits/fuji-1707/speedway/README.md#what-changed-in-the-reconstruction)
 

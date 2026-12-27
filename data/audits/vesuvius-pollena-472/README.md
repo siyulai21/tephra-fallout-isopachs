@@ -71,7 +71,7 @@ Column M flags erosion at a primary contact **or within the lahar**. A positive 
 
 ## Geographic support
 
-The accepted sites span 3.54–62.99 km. Of 123 positions, 122 lie within 25 km. Only ARIANO_2.14, ID 307, reaches the distal northeast. It has 5 cm in E, 7 cm in F, a separate 10 cm lahar in G and no erosion flag. This 12 cm point has disproportionate influence over a long unsampled interval. The measured-bed subset is confined to northeast and east sectors, with the north and northwest represented only by minima. No quantitative stations bracket the southern or western continuation. Sensitivity to removing the minima and to the distal point should be interpreted in light of this changing spatial support. [Coverage](coverage.csv) · [Numbered atlas](../../../eruptions/vesuvius-pollena-472/observations/README.md)
+The accepted sites span 3.54–62.99 km. Of 123 positions, 122 lie within 25 km. Only ARIANO_2.14, ID 307, reaches the distal northeast. It has 5 cm in E, 7 cm in F, a separate 10 cm lahar in G and no erosion flag. This 12 cm point has disproportionate influence over a long unsampled interval. The measured-bed subset is confined to northeast and east sectors, with the north and northwest represented only by minima. No quantitative stations bracket the southern or western continuation. Sensitivity to removing the minima and to the distal point should be interpreted in light of this changing spatial support. [Coverage](coverage.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472)
 
 ## How much the distal record changes the reconstruction
 

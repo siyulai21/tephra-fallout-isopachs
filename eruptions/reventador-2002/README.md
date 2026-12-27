@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 68 observations · **0.08759 km³ of bulk fallout** includes 0.08337 km³ inside the 0.0526 cm isopach and 0.004215 km³ (4.8%) in the segmented exponential tail. The extended-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.08715 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.08759 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/reventador-2002/provenance.json)
+[Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002) · [Field provenance](../../data/audits/reventador-2002/provenance.json)
 
 [Phase observations](../../data/inputs/reventador-2002-phases.csv) · [68 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 22 complete, 46 partial
 
@@ -61,7 +61,7 @@ The median map gives a provisional **0.0844 km³ of bulk fallout**. About 71% of
 
 We use the mean layer depth at each visit and a 3–5 mm report from the old Quito airport. The two limits are <0.5 mm. The authors' loose and rain-compacted estimates describe alternative states of the same ash. Repeated samples from Quito cannot be summed. The 2002 paroxysm opened a much longer period of activity. This case excludes pyroclastic currents and subsequent eruptions.
 
-[Observation atlas and site index](observations/README.md) · [Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Field audit](../../data/audits/reventador-2002/README.md) · [Source and credits](../../data/sources/reventador-2002/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002) · [Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Field audit](../../data/audits/reventador-2002/README.md) · [Source and credits](../../data/sources/reventador-2002/README.md)
 
 ## Volumes and geographic prediction
 

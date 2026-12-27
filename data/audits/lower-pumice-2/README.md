@@ -1,6 +1,6 @@
 # Lower Pumice 2 at Santorini
 
-[Case and map review](../../../eruptions/lower-pumice-2/README.md) · [Observation atlas](../../../eruptions/lower-pumice-2/observations/README.md) · [Reported](../../inputs/lower-pumice-2-reported.csv) · [Fitting](../../inputs/lower-pumice-2-fitting.csv) · [Phases](../../inputs/lower-pumice-2-phases.csv)
+[Case and map review](../../../eruptions/lower-pumice-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2) · [Reported](../../inputs/lower-pumice-2-reported.csv) · [Fitting](../../inputs/lower-pumice-2-fitting.csv) · [Phases](../../inputs/lower-pumice-2-phases.csv)
 
 ## Eruption and scope
 

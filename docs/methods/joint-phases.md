@@ -2,7 +2,7 @@
 
 [Section sums and pooled lobes](crosswind.md) · [Independent phase shapes](phase-shapes.md)
 
-**Development method.** The published reconstruction uses [Angular Reach + gap and flank thinning](regional-flanks.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
+**Development method.** The catalogue uses [Steered Phase Shapes](steered-single-field.md). Each phase represents a disjoint fall package. Delayed settling may blur pulse boundaries. Review each shape separately. Sums may have several axes and represent the target only for exhaustive partitions.
 
 For unmeasured packages see [inferring a missing fall from sums](latent-fall.md).
 
@@ -19,7 +19,7 @@ tephra-isopachs joint spurr-1992 --phases Jun Aug Sep \
   --output results/spurr-dates
 ```
 
-At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. For a separate sensitivity add `--minimum-section AEC-T5b --minimum-section LGM-BDEJ` and use a fresh output. This treats two disjoint beds at Trench 5b as at least 26 cm and a lake bed as at least 3.5 cm, conditional on primary deposition and no focusing. The baths share a proxy position with the theatre but contribute nothing in this scenario. At Spurr the five-centimetre preserved bed constrains the sum. Use `--no-undifferentiated-as-total` to compare with the three independent fields.
+Excluding US1 retains Pozzonuovo US2. In a fresh Pollena run add `--minimum-section AEC-T5b --minimum-section LGM-BDEJ` to test 26 cm at Trench 5b (two beds) and 3.5 cm at the lake as minima assuming primary fall without focusing. The baths share the theatre proxy but add nothing. At Spurr, `--no-undifferentiated-as-total` drops the 5 cm sum constraint for comparison with three independent fields.
 
 ### What can change one phase?
 
@@ -52,7 +52,7 @@ For verified totals, `cumulative_constraints` preserves attribution and qualifie
 
 ## Model and limits
 
-1. Fit the gap-thinning base separately to each phase's certain direct observations. The base log-cm field is its latent median on the source-centred equal-area chart. Each phase gets its own survey, angular gaps and transport. Require the existing training check for multiple fields (six point records, four distinct positions and two-dimensional support per phase). This is a computational floor. It cannot establish identification. With a single declared phase named readings, verified totals and assumed totals go directly to the original fit.
+1. Fit gap-thinning log-cm medians on the source-centred equal-area chart to each phase’s certain direct readings, with separate gaps and transport. Each needs six points at four positions with two-dimensional support. This floor cannot ensure identification. For one phase, pool named readings and verified and assumed totals.
 2. [Jointly calibrate](../../src/empirical_isopach/models/joint.py) on the remaining interpretable rows only. For phase k with base log thickness z and median direct log point value p use
 
 $$
@@ -86,7 +86,7 @@ Use the registers at the revision above. Prior [phase studies](../../comparisons
 
 ### Can distal totals help when their component labels are hidden?
 
-Match Pollena's accepted Di Vito survey by section ID. All 37 unqualified totals equal the two complete measurements at that exposure. Keep the remaining 86 section minima separate. In each training split sort the complete pairs by WGS84 equal-area radius, keep the nearer floor(n/2) pairs resolved and replace each farther pair by its one verified sum. Use the remaining component measurements at their actual locations. Refit everything within the split. The independent sum sees the still-visible labels alone. The labelled control keeps all training labels. The single-field comparator uses the current gap-thinning method on the corresponding principal survey sections.
+Pollena’s 37 measured Di Vito totals match their paired beds by section ID. Keep 86 minima separate. Refit within splits, retaining the nearer floor(n/2) complete training pairs by WGS84 equal-area radius and replacing each farther pair by its sum. Keep other components in place. Controls use visible labels only (independent), all training labels or gap thinning on matched principal sections.
 
 Hold out whole locations using four [geographic folds](../../src/empirical_isopach/core/validation.py), three occupied east/north quadrants, or the outer quarter (radius ≥ 75th percentile). No additional buffer. The quadrant test is unbalanced, with 97, 22 and 4 held sections. Use absolute natural-log error averaged over measured totals only. Each scheme reuses sites.
 
@@ -96,7 +96,7 @@ Hold out whole locations using four [geographic folds](../../src/empirical_isopa
 | Direction | 37 | 1.349 | 0.565 | 0.587 | 0.595 | 28 |
 | Outer quarter | 10 | 0.690 | 0.624 | 0.429 | 0.628 | 9 |
 
-The geographic RMSE in log cm increases from 0.426 for the single field to 0.479 for the joint field. Directional MAE increases slightly against independent phase fits. For geographic, directional and outer splits respectively the joint central prediction reaches **47/86, 51/86 and 8/21** reported section minima, compared with 44, 14 and 5 for the single field and 45, 51 and 5 for independent phases. Many minima still escape prediction. Treat these counts as threshold checks only.
+Geographic log RMSE rises from 0.426 (single) to 0.479 (joint). Directional MAE worsens slightly versus independent fits. For geographic, directional and outer tests, joint predictions reach **47/86, 51/86 and 8/21** minima versus 44, 14 and 5 (single) and 45, 51 and 5 (independent). These are threshold checks.
 
 For 72 geographic main-bed measurements, mean absolute log error changes from 0.895 independently to 0.773 jointly. For 42 late-ash measurements it changes from 0.612 to 0.609. Outer-quarter main and ash errors change from 1.040 to 0.791 and 1.057 to 1.023. The improvement is concentrated in the main sequence.
 
@@ -130,6 +130,6 @@ For Novarupta use all `undifferentiated_distal` rows alongside the 55 operators.
 
 For Tambora the new partition covers late fallout explicitly. Keep F1–3 and replace F4 by **40 minima** for the F4 and later package. Use each F4 thickness as a minimum, adding the 20 cm at SC01 only to its co-logged 3.5 cm. Add the separate 1 cm near Sanggar as a minimum. Fit the three Suhendro lower bounds on the full sum. Leave T7S1 and TB141/142 out because of possible overlap. The late field has no direct measurement of its complete thickness. Its 0.1 cm reach grows from 605 to 879 km. It cannot separate late transport directions.
 
-Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Withhold these reconstructions from publication.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.
+Refit calibration withholding each of four geographic blocks of added beds in turn. Keep other evidence fixed. At Novarupta mean absolute log error on 52 measurements falls from 2.057 to 1.919, yet only 10 fall within a factor of two versus 19. Tambora improves from 2.435 to 1.414 with 2/15 within a factor of two both times. Both B fits miss all four ranges. Sums reach two of three minima. **Withhold both reconstructions** given conflicting verified totals, saturated parameters and unsupported shapes.
 
 [Sharing trial](https://github.com/siyulai21/tephra-fallout-isopachs/pull/311). Reject fixed and adaptive sharing and forced phase volumes. On 89 distal totals log MAE rose from 0.889 to 0.947, 0.949 and 0.941 respectively. Adaptive sharing split Fuji C and nearly doubled Spurr's 0.1 cm reach.

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.02341 km³ of bulk fallout** includes 0.01817 km³ inside the 1.19 cm isopach and 0.005238 km³ (22.4%) in the segmented exponential tail. The extended-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.02241 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.02341 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/soufriere-st-vincent-2021/provenance.json)
+[Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021) · [Field provenance](../../data/audits/soufriere-st-vincent-2021/provenance.json)
 
 [Phase observations](../../data/inputs/soufriere-st-vincent-2021-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 67 partial
 
@@ -82,7 +82,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Twenty-one field labels on Cole et al. Fig. 10e, two captioned sections and two locality totals from Frey et al. represent preserved sequence thickness. The late ash can be incomplete even here. Elsewhere 43 sites preserve positive depths of both U1 and U2, one only U1 and four only U2 in the accepted table. These 48 subtotals constrain the sequence from below if the material is primary and the units are disjoint. The fit uses each subtotal at its stated value. A blank or zero for a unit supplies no zero for the whole deposit. The Barbados loadings lack comparable thicknesses.
 
-[Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Field audit](../../data/audits/soufriere-st-vincent-2021/AIRFALL.md) · [Observation atlas and site index](observations/README.md) · [Sources](../../data/sources/soufriere-st-vincent-2021/README.md)
+[Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Field audit](../../data/audits/soufriere-st-vincent-2021/AIRFALL.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021) · [Sources](../../data/sources/soufriere-st-vincent-2021/README.md)
 
 ## Volumes and geographic prediction
 

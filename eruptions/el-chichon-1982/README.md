@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.1675 km³ of bulk fallout** includes 0.1071 km³ inside the 0.25 cm isopach and 0.06047 km³ (36.1%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1587 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1675 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/el-chichon-1982-expanded-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/el-chichon-1982/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/el-chichon-1982/PHASES.md)
+[Reported CSV](../../data/inputs/el-chichon-1982-expanded-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982) · [Field provenance](../../data/audits/el-chichon-1982/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/el-chichon-1982/PHASES.md)
 
 [Phase observations](../../data/inputs/el-chichon-1982-phases.csv) · [123 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 119 partial
 
@@ -83,7 +83,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The survey has 69 B-fall stations, including six zero entries without a quantified recognition threshold. The 63 positive readings are distinct. [Carey and Sigurdsson (1986)](https://doi.org/10.1007/BF01046547) give the B-phase timing in UTC.
 
-[Reported CSV](../../data/replay/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/replay/el-chichon-1982-carey-1986-fitting.csv) · [Field audit](../../data/audits/el-chichon-1982/README.md) · [Sources](../../data/sources/el-chichon-1982/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/replay/el-chichon-1982-carey-1986-fitting.csv) · [Field audit](../../data/audits/el-chichon-1982/README.md) · [Sources](../../data/sources/el-chichon-1982/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982)
 
 ## Volumes and geographic prediction
 

@@ -2,7 +2,7 @@
 
 This reconstruction covers the caldera-forming eruption at about 4.2 ka cal BP. It combines the alternating basal lapilli and ash (CB21) with the sustained Plinian ash (CB22). Five logs resolve both beds. Eight stations supply one local fall thickness each. Two distal logs preserve only CB22 and three sections give minima under ignimbrite. That makes **18 sections, 15 complete and 3 partial**, from 23 phase rows.
 
-[Reported thicknesses](../../inputs/cerro-blanco-reported.csv) · [Fitting input](../../inputs/cerro-blanco-fitting.csv) · [Disjoint beds](../../inputs/cerro-blanco-phases.csv) · [Source hashes](provenance.json) · [Station atlas](../../../eruptions/cerro-blanco/observations/README.md) · [Reconstruction](../../../eruptions/cerro-blanco/README.md)
+[Reported thicknesses](../../inputs/cerro-blanco-reported.csv) · [Fitting input](../../inputs/cerro-blanco-fitting.csv) · [Disjoint beds](../../inputs/cerro-blanco-phases.csv) · [Source hashes](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-blanco) · [Reconstruction](../../../eruptions/cerro-blanco/README.md)
 
 ![Sections by distance with logged beds and alternative map readings](sections.png)
 

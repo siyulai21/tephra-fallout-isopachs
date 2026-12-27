@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **4.529 km³ of bulk fallout** includes 3.406 km³ inside the 11.3 cm isopach and 1.123 km³ (24.8%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 4.447 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 4.529 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-neltume/provenance.json)
+[Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume) · [Field provenance](../../data/audits/mocho-neltume/provenance.json)
 
 [Phase observations](../../data/inputs/mocho-neltume-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 63 partial
 
@@ -79,7 +79,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The MC4C audit links 87 workbook entries and 18 additional checks. The Carirriñe core ends within the pumice. Two logs at Palguín constrain one section to 32–39 cm.
 
-[Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Field audit](../../data/audits/mocho-neltume/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Field audit](../../data/audits/mocho-neltume/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume)
 
 ## Volumes and geographic prediction
 

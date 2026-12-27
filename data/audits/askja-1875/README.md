@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Case](../../../eruptions/askja-1875/README.md) · [Original records and search](../../sources/askja-1875/README.md) · [Full ledger](localities.csv) · [Reported](../../replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting](../../replay/askja-1875-sparks-layer-d-fitting.csv) · [Atlas](../../../eruptions/askja-1875/observations/README.md)
+[Case](../../../eruptions/askja-1875/README.md) · [Original records and search](../../sources/askja-1875/README.md) · [Full ledger](localities.csv) · [Reported](../../replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting](../../replay/askja-1875-sparks-layer-d-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875)
 
 Sparks, Wilson and Sigurdsson mapped **136 local readings** at three scales in [Fig. 10a](../../sources/askja-1875/sparks-figure-10.png). From that map we use 133 measurements and one lower limit at **134 distinct locations**. Two dots have legible but interchangeable labels. Their positions remain in the [archive](archive-sites.json) and both possible assignments enter [separate sensitivity runs](wrapped-sensitivity.csv).
 
@@ -63,7 +63,7 @@ The complex slope in [the replay](../../../benchmarks/askja_airfall.py) has real
 | 026 | 605.5, 269 | 275.5, 445 | 76.923 | 631119.99, 519839.98 | −16.203563598, 65.151944478 |
 | 069 | 887.5, 339.5 | 257, 631 | 182.307 | 719148.49, 562739.65 | −14.263258127, 65.489071217 |
 
-The standard [atlas](../../../eruptions/askja-1875/observations/README.md) and contour maps use GSHHG 2.3.7. Its full-resolution inland water layer omits Öskjuvatn, so the proximal relief appears flat and lacks a water outline at the submerged vent. The [IS 50V reference outline](../../sources/askja-1875/oskjuhydrology.geojson) locates the lake independently.
+The [archived observation atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b01123b6012d84069d6b41f193b294de0761e90/eruptions/askja-1875/observations/README.md) and contour maps use GSHHG 2.3.7. Its full-resolution inland water layer omits Öskjuvatn, so the proximal relief appears flat and lacks a water outline at the submerged vent. The [IS 50V reference outline](../../sources/askja-1875/oskjuhydrology.geojson) locates the lake independently.
 
 In the [overlay](controls.png), rings at station positions come from projecting the reported WGS84 locations back onto the original. Green lines are the reference lake and coast. Orange squares mark bounds and scale bars. The large orange ring surrounds the layer D source. Red-brown control letters denote fitted coastal ties. Purple letters mark the withheld checks. Short segments connect each printed pick to its reference location.
 

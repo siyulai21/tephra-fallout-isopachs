@@ -218,7 +218,7 @@ The cached survey and [Nakamura & Hirakawa (2001), pp. 375–378](https://doi.or
 
 The [published reconstruction](../../../eruptions/shikotsu-1/README.md) uses one observation per accepted position and the terminal exponential. Omitting the new observations reproduces the preceding volume of **205.80705 km³**. With them it is **205.56888 km³**.
 
-[Detail 31](../../../eruptions/shikotsu-1/observations/detail-31.png) separates N00-02 from Y00-108. The 28.56 cm median is above the graphical 17–24 cm interval. Widening the interval to 15–26 cm gives 205.567 km³. The surveyed Kt-1 bed remains excluded in every fit. Nearby stations and the coarse location warrant rechecking against the original field notebook.
+[Detail 31](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a3bd5d164ec05b123dfa44b267868143706c9d5f/eruptions/shikotsu-1/observations/detail-31.png) separates N00-02 from Y00-108. The 28.56 cm median is above the graphical 17–24 cm interval. Widening the interval to 15–26 cm gives 205.567 km³. The surveyed Kt-1 bed remains excluded in every fit. Nearby stations and the coarse location warrant rechecking against the original field notebook.
 
 Measured negative log loss for geographic blocks, quadrants and the distal band, in that order, changes as follows.
 

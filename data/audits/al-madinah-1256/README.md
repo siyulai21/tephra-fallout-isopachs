@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **124 locations on the basalt plain south of Medina** · 110 composite measurements, 13 preservation minima, one upper limit. The two maps describe the same survey. Their 242 printed site readings include 118 pairs.
 
-[Journal station key](key-M.png) · [Conference station key](key-C.png) · [Paired readings and control points](field-marks.csv) · [Observation atlas](../../../eruptions/al-madinah-1256/observations/README.md) · [Fingerprints](provenance.json)
+[Journal station key](key-M.png) · [Conference station key](key-C.png) · [Paired readings and control points](field-marks.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256) · [Fingerprints](provenance.json)
 
 [Reported CSV](../../inputs/al-madinah-1256-reported.csv) · [Fitting CSV](../../inputs/al-madinah-1256-fitting.csv) · [Phase observations](../../inputs/al-madinah-1256-phases.csv) · [Eruption report](../../../eruptions/al-madinah-1256/README.md)
 
@@ -100,7 +100,7 @@ Use northern cone 6 (39.771528° E, 24.355315° N) as the single model origin. I
 
 ## Recheck the original pixels
 
-The numbered keys and [ten detail plates](../../../eruptions/al-madinah-1256/observations/README.md) are original drawings. Each ledger row supplies the ID, page-image position, literal reading, decision and adopted constraint. See the [site index](../../../eruptions/al-madinah-1256/observations/sites.csv) for the plate number. The original paper figures remain with the publishers and authors. To reproduce the overlays and 242 paired raw crops and enlarged reading cards locally, use the cited author copies matching [these hashes](provenance.json). Use a working directory outside Git with a copy of `field-marks.csv`. The PDF filenames below are local aliases. Poppler 25.03 extracted the unrotated images without resampling or cropping.
+The numbered keys are original drawings. Search the [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256) by station ID. Each ledger row supplies the ID, page-image position, literal reading, decision and adopted constraint. See the [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256) for the plate number. The original paper figures remain with the publishers and authors. To reproduce the overlays and 242 paired raw crops and enlarged reading cards locally, use the cited author copies matching [these hashes](provenance.json). Use a working directory outside Git with a copy of `field-marks.csv`. The PDF filenames below are local aliases. Poppler 25.03 extracted the unrotated images without resampling or cropping.
 
 ```sh
 pdfimages -f 3 -l 4 -png Kawabata-2015.pdf obs
@@ -174,7 +174,7 @@ Each populated fold receives equal weight. Log loss is negative log predictive d
 
 ### Reading the three map scales
 
-[Median contours on local 30 m terrain](terrain-check.png) · [Relief sources and terms](terrain.json) · [Numbered site maps](../../../eruptions/al-madinah-1256/observations/README.md)
+[Median contours on local 30 m terrain](terrain-check.png) · [Relief sources and terms](terrain.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256)
 
 The standard map uses coarse 120″ relief. For a topographic check the companion plate uses the identical median grid, frames, breaks, symbols and line weights on the local Copernicus GLO-30 surface. Neither relief nor the road restricts the fitted area.
 

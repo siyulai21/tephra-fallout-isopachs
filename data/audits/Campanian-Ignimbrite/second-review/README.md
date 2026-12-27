@@ -4,7 +4,7 @@ The subsequent northern-flank review preserves these 194 observations and adds t
 
 **194 accepted observations at 192 positions**, up from 128 at 125. The target is primary Plinian and co-ignimbrite fallout from Campi Flegrei, including the distal Y-5 horizon. The reference age, 39.85 ± 0.14 ka, dates the eruption. A local glass match, a stratigraphic correlation and an independent local age carry different evidential weight. The [age study](https://doi.org/10.1038/srep45940) and the [first audit](../README.md) give the chronology and original compilation.
 
-[Reported evidence](../../../eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting input](../../../eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [236 locality and source decisions](localities.csv) · [Numbered observation atlas](../../../../eruptions/campanian-ignimbrite/observations/README.md) · [Original field maps and marker checks](figures/README.md)
+[Reported evidence](../../../eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting input](../../../eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [236 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Original field maps and marker checks](figures/README.md)
 
 | Reported event | Count | Treatment in the principal fit |
 |---|---:|---|
@@ -15,7 +15,7 @@ The subsequent northern-flank review preserves these 194 observations and adds t
 
 ## The Black Sea bed
 
-**BSC_721 is a measured 0.1 cm bed**, now [site 126 on plate 19](../../../../eruptions/campanian-ignimbrite/observations/detail-19.png). Cullen et al. describe a visible brown horizon at 721 cm in M72/5-25-GC1. The 719–726 cm distribution includes dispersed and reworked shards. The two glass populations support CI/Y-5. The core came from 42.10350° N, 36.62383° E in 418 m of water. Its older assigned CI age is a borrowed marker age. [Cullen et al., p. 680](https://doi.org/10.1002/jqs.2739) · [Station M72/5_628-1](https://doi.org/10.1594/PANGAEA.853655) · [Independent glass compilation](https://doi.org/10.1038/s41597-026-07504-9)
+**BSC_721 is a measured 0.1 cm bed**, now [site 126 on plate 19](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/campanian-ignimbrite/observations/detail-19.png). Cullen et al. describe a visible brown horizon at 721 cm in M72/5-25-GC1. The 719–726 cm distribution includes dispersed and reworked shards. The two glass populations support CI/Y-5. The core came from 42.10350° N, 36.62383° E in 418 m of water. Its older assigned CI age is a borrowed marker age. [Cullen et al., p. 680](https://doi.org/10.1002/jqs.2739) · [Station M72/5_628-1](https://doi.org/10.1594/PANGAEA.853655) · [Independent glass compilation](https://doi.org/10.1038/s41597-026-07504-9)
 
 M72/5-24-GC3 has a second CI analysis at 882 cm. A single sample depth supplies no bed thickness. The [16-station check](black-sea.csv) distinguishes the two corroborated records from the remaining age-model tables. A blank ID means no independent CI bed or glass sample was established here. Interpolation to eruption age does not demonstrate a local deposit or its absence. [Geochemical evidence](https://doi.org/10.1016/j.epsl.2012.06.050) · [Age tables](https://doi.org/10.1594/PANGAEA.919427)
 

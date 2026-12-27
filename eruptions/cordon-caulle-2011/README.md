@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 106 observations · **2.487 km³ of bulk fallout** includes 1.085 km³ inside the 1.19 cm isopach and 1.402 km³ (56.4%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.359 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 2.487 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/rincon-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/RINCON.md)
+[Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011) · [Field provenance](../../data/audits/cordon-caulle-2011/rincon-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/RINCON.md)
 
 [Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [107 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 48 complete, 59 partial
 
@@ -91,7 +91,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 76 | 75 | 1 | 0 | 0 |
 
-The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm minimum from a partial section. Nineteen zeros and one blank total have no quantified local detection threshold. [Reported CSV](../../data/replay/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/replay/cordon-caulle-2011-unit-i-fitting.csv) · [Field audit](../../data/audits/cordon-caulle-2011/README.md) · [Observation atlas and site index](observations/README.md)
+The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm minimum from a partial section. Nineteen zeros and one blank total have no quantified local detection threshold. [Reported CSV](../../data/replay/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/replay/cordon-caulle-2011-unit-i-fitting.csv) · [Field audit](../../data/audits/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
 
 ## Volumes and geographic prediction
 

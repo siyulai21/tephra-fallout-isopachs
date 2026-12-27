@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **102 mapped sections of the late Pleistocene Plinian fall.** The reconstruction uses 69 thickness readings, 29 minima and four upper limits from [Harpel et al. (2019), Fig. 5a](https://doi.org/10.1007/s00445-019-1292-y). The fieldwork covered 170 sites. The map does not identify every exposure or explain every missing thickness. Treat the positions and separation of close sites as provisional until the station register can be reconciled.
 
-[Eruption and maps](../../../eruptions/salak-orange-tuff/README.md) · [Observation atlas](../../../eruptions/salak-orange-tuff/observations/README.md) · [Reported CSV](../../inputs/salak-orange-tuff-reported.csv) · [Fitting CSV](../../inputs/salak-orange-tuff-fitting.csv) · [Phase table](../../inputs/salak-orange-tuff-phases.csv) · [Provenance](provenance.json)
+[Eruption and maps](../../../eruptions/salak-orange-tuff/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff) · [Reported CSV](../../inputs/salak-orange-tuff-reported.csv) · [Fitting CSV](../../inputs/salak-orange-tuff-fitting.csv) · [Phase table](../../inputs/salak-orange-tuff-phases.csv) · [Provenance](provenance.json)
 
 ## One fall, several colours
 
@@ -101,7 +101,7 @@ do
 done
 python -m benchmarks.minimum_fit_inputs --direct-sections salak-orange-tuff
 python -m pytest -q tests/test_minimum_fitting.py -k salak
-python -m benchmarks.principal_input_figures salak-orange-tuff --verify
+python -m scripts.build_catalogue --verify
 python -m benchmarks.pacific_salak_registration --verify
 python -m benchmarks.pacific_salak_marks --verify
 python -m benchmarks.pacific_salak_visual --verify

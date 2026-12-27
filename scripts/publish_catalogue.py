@@ -151,7 +151,8 @@ def evidence(record):
     source = record.get("reported_file")
     links = [f"[Reported CSV]({data}{source})"] if source else []
     label = "Fitting CSV" if source else "Reported and fitting CSV"
-    links.extend([f"[{label}]({data}{record['file']})", "[Observation atlas and site index](observations/README.md)"])
+    links.append(f"[{label}]({data}{record['file']})")
+    links.append(f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#{record['slug']})")
     if revision := record.get("transport_trend_revision"):
         url = (f"https://github.com/siyulai21/tephra-fallout-isopachs/tree/{revision}/"
                f"eruptions/{record['slug']}/results/angular-reach+transport-trend")

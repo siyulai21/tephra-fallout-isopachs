@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 76 observations · **8.257 km³ of bulk fallout** includes 4.402 km³ inside the 4.76 cm isopach and 3.855 km³ (46.7%) in the segmented exponential tail. The quarter-perimeter screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 7.845 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 8.257 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/nakao-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/nakao.md)
+[Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma) · [Field provenance](../../data/audits/Sakurajima-Satsuma/nakao-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/nakao.md)
 
 [Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [76 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 70 complete, 6 partial
 
@@ -82,7 +82,7 @@ The P14 survey combines outcrop, excavation and core records. Five incomplete se
 |---:|---:|---:|---:|---:|
 | 57 | 50 | 5 | 2 | 0 |
 
-[Reported CSV](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma)
 
 ## Volumes and geographic prediction
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.16 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.04759 km³ (29.8%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1564 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.16 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
+[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
 
 [Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 57 partial
 
@@ -82,7 +82,7 @@ The median map gives **0.0460 km³ of bulk T1**. Treat this reconstruction as pr
 
 Nicholson (2003), Figure 10 and Appendix A, supplies the opening unit. Distances from the reconstructed Main Crater vent span 1.22–15.53 km. Six incomplete beds enter the fit at their reported minima. At station 62 the mapped 1 cm represents a local 0–2 cm range. Even within that locality it cannot bound every thickness. The [field audit](../../data/audits/aniakchak-1931/README.md) explains the three repaired positions.
 
-[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Evidence checks](../../data/audits/aniakchak-1931/reconstruction/READINGS.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Reported CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Evidence checks](../../data/audits/aniakchak-1931/reconstruction/READINGS.md)
 
 ## Volumes and geographic prediction
 

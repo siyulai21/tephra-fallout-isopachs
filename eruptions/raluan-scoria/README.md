@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 26 observations · **0.1619 km³ of bulk fallout** includes 0.1408 km³ inside the 9.51 cm isopach and 0.0211 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1601 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1619 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/raluan-scoria-reported.csv) · [Fitting CSV](../../data/inputs/raluan-scoria-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/raluan-scoria/provenance.json) · [Field audit and sensitivity](../../data/audits/raluan-scoria/README.md)
+[Reported CSV](../../data/inputs/raluan-scoria-reported.csv) · [Fitting CSV](../../data/inputs/raluan-scoria-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria) · [Field provenance](../../data/audits/raluan-scoria/provenance.json) · [Field audit and sensitivity](../../data/audits/raluan-scoria/README.md)
 
 [Phase observations](../../data/inputs/raluan-scoria-phases.csv) · [26 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 24 complete, 2 partial
 

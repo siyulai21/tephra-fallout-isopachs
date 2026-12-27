@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 75 observations · **63.57 km³ of bulk fallout** includes 24.29 km³ inside the 3.36 cm isopach and 39.28 km³ (61.8%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 53.15 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 63.57 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tambora-1815/sequence/provenance.json)
+[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora) · [Field provenance](../../data/audits/tambora-1815/sequence/provenance.json)
 
 [Phase observations](../../data/inputs/tambora-phases.csv) · [81 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 20 complete, 61 partial
 
@@ -86,7 +86,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 68 | 12 | 55 | 0 | 1 |
 
-[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Other localities](../../data/audits/tambora-1815/sequence/archive-sites.json)
+[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora) · [Other localities](../../data/audits/tambora-1815/sequence/archive-sites.json)
 
 [Sigurdsson & Carey (1989)](https://doi.org/10.1007/BF01073515) give **122 station readings for F-1 through F-4**. Matching their [labels](../../data/sources/tambora-1815/phase-labels.csv) across the four maps yields 50 positions. Sum only disjoint falls with a common position. At Tandjung Sarokaja, 6.8 cm across F-2 to F-4 and 20 cm of F-5 yield a 26.8 cm minimum. At Gambah, use the 46 cm column in place of one 4 cm layer. Add three [Suhendro sections](https://doi.org/10.1007/s00445-021-01484-x), Museum Gully, eight historical localities and six marine cores. Currents, surge thickness and generic dust descriptions receive no fitted depths.
 

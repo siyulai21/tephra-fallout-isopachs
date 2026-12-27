@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 208 observations · **0.2973 km³ of bulk fallout** includes 0.1569 km³ inside the 1.19 cm isopach and 0.1404 km³ (47.2%) in the segmented exponential tail. The quarter-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2741 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2973 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/askja-1875/PHASES.md)
+[Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875) · [Field provenance](../../data/audits/askja-1875/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/askja-1875/PHASES.md)
 
 [Phase observations](../../data/inputs/askja-1875-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 207 partial
 
@@ -81,7 +81,7 @@ Sparks, Wilson and Sigurdsson mapped 136 field stations across three scales. Two
 
 Two [later rim sections](../../data/audits/askja-1875/sections/README.md) add a 179–200 cm interval at Carey’s X1 and 290 cm at Meara’s 07-61. Both positions come from maps. X1 and Sparks 011 are closer than the registration uncertainty. The sensitivity runs test possible overlap and alternative positions.
 
-[Reported CSV](../../data/replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/replay/askja-1875-sparks-layer-d-fitting.csv) · [Field audit](../../data/audits/askja-1875/README.md) · [Sources](../../data/sources/askja-1875/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/replay/askja-1875-sparks-layer-d-fitting.csv) · [Field audit](../../data/audits/askja-1875/README.md) · [Sources](../../data/sources/askja-1875/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875)
 
 ## Volumes and geographic prediction
 

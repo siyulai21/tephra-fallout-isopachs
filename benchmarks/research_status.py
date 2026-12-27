@@ -55,22 +55,8 @@ def document(folder, filename):
     return row
 
 
-def atlas_files(obs):
-    """Recover required plates from the layout, independently of the hash list."""
-    indexes = list(obs.get("catchment_indexes", []))
-    if "regional_index" in obs:
-        region = obs["regional_index"]
-        indexes.append(region)
-        if "near_vent" in region:
-            indexes.append(region["near_vent"])
-    names = ["overview.png", "sites.csv", "README.md"]
-    names.extend(plate["file"] for plate in (*obs["details"], *indexes))
-    if len(set(names)) != len(names) or set(names) != set(obs["files_sha256"]):
-        raise ValueError("Observation plate list and hashes disagree")
-
-
-def check_rows(atlas, obs, report, volume, extent, *, editions=None):
-    """The volume laws use the fit order. Atlas plates regroup those rows by location."""
+def check_rows(accepted, report, volume, extent):
+    """The fit and volume laws must use the same rows of the archived survey."""
     ids = report["fit"]["training_rows"]
     if (not ids or not isinstance(ids, list) or not all(type(i) is int and i > 0 for i in ids)
             or len(set(ids)) != len(ids)
@@ -78,57 +64,12 @@ def check_rows(atlas, obs, report, volume, extent, *, editions=None):
         raise ValueError("Invalid training rows or observation counts")
     if ids != volume["training_rows"] or not all(type(i) is int for i in volume["training_rows"]):
         raise ValueError("Volume laws use different training rows")
-    plate_rows = sorted(ids)
-    evidence = None
-    if editions is not None:
-        # Each edition has its own row numbers. A new survey may regroup
-        # layers, correct positions, drop sites or add new ones.
-        archived, evidence = editions
-        if plate_rows != sorted(archived):
-            raise ValueError("Archived training rows differ from their original survey")
-        for stations in editions:
-            if not all(stations.values()) or len(stations) != len(set(stations.values())):
-                raise ValueError("Missing or duplicate station identity")
-        plate_rows = sorted(evidence)
-    if obs["n_rows"] != len(plate_rows):
-        raise ValueError("Invalid observation atlas count")
-    panels = []
-    for n, plate in enumerate(obs["details"], 1):
-        if plate["file"] != f"detail-{n:02}.png" or not plate["input_rows"]:
-            raise ValueError("Missing or empty detail plate")
-        panels.extend((n, i) for i in plate["input_rows"])
-    if any(type(i) is not int for _, i in panels) or sorted(i for _, i in panels) != plate_rows:
-        raise ValueError("Detail plates must cover each atlas row exactly once")
-    with member(atlas, "sites.csv").open(encoding="utf-8", newline="") as h:
-        reader = csv.DictReader(h, strict=True)
-        names = reader.fieldnames or []
-        if len(set(names)) != len(names):
-            raise ValueError("Ambiguous site index columns")
-        index = []
-        for row in reader:
-            number = int(row["input_row"])
-            if evidence is not None and row.get("evidence_id") != evidence.get(number):
-                raise ValueError("Site index differs from the current survey")
-            index.append((int(row["panel"]), number))
-    if sorted(index) != sorted(panels):
-        raise ValueError("Site index and detail plate assignments disagree")
+    if sorted(ids) != sorted(accepted):
+        raise ValueError("Archived training rows differ from their original survey")
 
 
-def check_sources(record, data, obs, identity, probe, *, atlas_record=None):
-    """Check the living atlas and the archive against their respective sources."""
-    atlas_record = atlas_record or record
-    for key, field in (("file", "input"), ("reported_file", "reported_input"), ("audit", "audit")):
-        if key not in atlas_record:
-            if field in obs or field + "_sha256" in obs:
-                raise ValueError(f"Atlas contains unregistered {field}")
-            continue
-        path = member(data, atlas_record[key])
-        if obs[field] != path.relative_to(data.parent).as_posix() or digest(path) != obs[field + "_sha256"]:
-            raise ValueError(f"Atlas refers to another {field}")
-    if "row_sources" in obs or "row_sources_sha256" in obs:
-        ledger = Path(obs["row_sources"]).relative_to("data")
-        if digest(member(data, ledger)) != obs["row_sources_sha256"]:
-            raise ValueError("Atlas row sources changed")
+def check_sources(record, data, identity, probe):
+    """Check the inventory against both signed numerical products."""
     inventory = None
     if "archive_evidence" in record:
         inventory = digest(member(data, record["archive_evidence"]))
@@ -247,39 +188,36 @@ def check_summary(record, folder, catalogue, report, deposit):
             raise ValueError(f"Volume summary disagrees with {key}")
 
 
-def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
-    """Link source, fit, observation plates, volume laws and the survey assessment."""
+def inspect(record, root, extent, verify, catalogue=None):
+    """Link source, fit, volume laws and the survey assessment."""
     data = member(root, "data")
     slug = record["slug"]
     home = member(member(root, "eruptions"), slug)
-    atlas = member(home, "observations")
     folder = member(home, f"results/{FAMILY}")
     laws = member(folder, "volume-methods")
     receipt = document(folder, "artifacts.json")
-    obs = document(atlas, "manifest.json")
     report = document(folder, "report.json")
     volume = document(laws, "volume-methods.json")
     deposit = document(folder, "deposit.json")
     probe = document(folder, "archive-probes.json")
-    inventory = check_sources(record, data, obs, receipt["identity"], probe, atlas_record=atlas_record)
-    if obs["presentation"] != (atlas_record or record)["presentation"]:
-        raise ValueError("Observation atlas and registry descriptions disagree")
-    fit_hash = obs["input_sha256"]
-    editions = None
-    if atlas_record and atlas_record["file"] != record["file"]:
-        from src.empirical_isopach.core.fitting import fitting_bytes
+    inventory = check_sources(record, data, receipt["identity"], probe)
+    fit_path = member(data, record["file"])
+    fit_hash = digest(fit_path)
+    # Current atlas rows may come from a later, independently numbered survey.
+    from src.empirical_isopach.core.observations import read_observations
+    from src.empirical_isopach.core.fitting import fitting_bytes
 
-        def station_ids(edition):
-            with member(data, edition["file"]).open(encoding="utf-8-sig", newline="") as f:
-                return {n: r["EvidenceID"] for n, r in enumerate(csv.DictReader(f, strict=True), 2)
-                        if r.get("Pseudo") != "Yes"}
-
-        editions = station_ids(record), station_ids(atlas_record)
-        fit_hash = digest(member(data, record["file"]))
+    accepted, _ = read_observations(fit_path, allow_intervals=True)
+    with fit_path.open(encoding="utf-8-sig", newline="") as f:
+        ids = {n: row["EvidenceID"] for n, row in enumerate(csv.DictReader(f, strict=True), 2)
+               if n in accepted.row_ids}
+    if not all(ids.values()) or len(ids) != len(set(ids.values())):
+        raise ValueError("Missing or duplicate station identity")
+    if record.get("audit"):
         audit = json.loads(member(data, record["audit"]).read_bytes())
-        reported = member(data, record["reported_file"])
+        reported = member(data, record.get("reported_file") or record["file"])
         if (audit["cases"][record["audit_case"]]["sha256"] != digest(reported)
-                or sha256(fitting_bytes(reported)).hexdigest() != fit_hash
+                or (reported != fit_path and sha256(fitting_bytes(reported)).hexdigest() != fit_hash)
                 or audit.get("fitting_sha256", fit_hash) != fit_hash):
             raise ValueError("Archived survey differs from its original audit")
     for label, doc in (("fit", receipt["identity"]), ("report", report),
@@ -287,20 +225,19 @@ def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
         if doc["input_sha256"] != fit_hash:
             raise ValueError(f"{label} refers to another fitting table")
     check_receipts(record, receipt, report, volume, deposit)
-    atlas_files(obs)
     grid = receipt["artifacts_sha256"]["median-grid.npz"]
     if not grid == deposit["median_grid_sha256"] == volume["native_median_grid_sha256"] == extent["grid_sha256"]:
         raise ValueError("Conflicting median grids")
     if digest(folder / "artifacts.json") != volume["native_manifest_sha256"]:
         raise ValueError("Volume laws refer to another fit")
-    check_rows(atlas, obs, report, volume, extent, editions=editions)
+    check_rows(ids, report, volume, extent)
     outside, far = check_extent(extent, deposit)
     if not member(home, "README.md").is_file():
         raise ValueError("Missing case README.md")
     if catalogue is None:
         catalogue = read_table(member(root, "comparisons/wrapped-volumes.csv"))[slug]
     check_summary(record, folder.parent, catalogue, report, deposit)
-    for path, hashes in ((atlas, obs["files_sha256"]), (folder, receipt["artifacts_sha256"]),
+    for path, hashes in ((folder, receipt["artifacts_sha256"]),
                          (laws, volume["artifacts_sha256"])):
         check_files(path, hashes, verify)
     warnings = []
@@ -319,7 +256,6 @@ def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
 
 def status(records, root=ROOT, *, verify=False):
     errors = {}
-    current = {r["slug"]: r for r in records}
     try:
         validate(records)
         records = wrapped_records(records)
@@ -344,8 +280,7 @@ def status(records, root=ROOT, *, verify=False):
         if slug not in tables["extent"] or slug not in tables["volumes"]:
             continue
         try:
-            summaries.append(inspect(record, root, tables["extent"][slug], verify, tables["volumes"][slug],
-                                     atlas_record=current[slug]))
+            summaries.append(inspect(record, root, tables["extent"][slug], verify, tables["volumes"][slug]))
         except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError, csv.Error) as exc:
             errors[slug] = str(exc)
     return dict(verification="file hashes" if verify else "receipts and file presence",
@@ -354,7 +289,7 @@ def status(records, root=ROOT, *, verify=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify", action="store_true", help="Also hash every listed plate and fit artifact")
+    parser.add_argument("--verify", action="store_true", help="Also hash the archived fit and volume files")
     parser.add_argument("--json", action="store_true", help="Include exact input, archive and engine hashes for every case")
     args = parser.parse_args()
     result = status(datasets(), verify=args.verify)

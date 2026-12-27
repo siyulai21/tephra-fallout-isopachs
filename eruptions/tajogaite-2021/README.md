@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 285 observations · **0.03126 km³ of bulk fallout** includes 0.01885 km³ inside the 0.707 cm isopach and 0.01242 km³ (39.7%) in the segmented exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.03075 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.03126 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/tajogaite-2021/PHASES.md)
+[Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021) · [Field provenance](../../data/audits/tajogaite-2021/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/tajogaite-2021/PHASES.md)
 
 [Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 265 complete, 22 partial
 
@@ -86,7 +86,7 @@ This reconstruction combines 253 field totals from Shatto et al., nine complete 
 
 The [584 source records](../../data/audits/tajogaite-2021/localities.csv) include 151 distinct zero reports retained for inspection. No common detection limit is documented. A further 66 observations have the count, location and precision expected of the drone-derived height differences. Individual method flags are missing. We keep these outside the bed fit. The [field audit](../../data/audits/tajogaite-2021/README.md) also records rejected and conflicting depths.
 
-[Reported CSV](../../data/replay/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/replay/tajogaite-2021-field-surveys-fitting.csv) · [Sources](../../data/sources/tajogaite-2021/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/replay/tajogaite-2021-field-surveys-fitting.csv) · [Sources](../../data/sources/tajogaite-2021/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021)
 
 ## Volumes and geographic prediction
 

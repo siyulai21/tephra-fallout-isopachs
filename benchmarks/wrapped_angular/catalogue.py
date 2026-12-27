@@ -169,7 +169,7 @@ def catalogue_page(records, rows):
             f"| [{info['title']}]({slug}/README.md){status}<br>{row['mapped_fallout']} | "
             f"{info['age']} | {row['observations']} | "
             f"[Isopachs]({archive_url(f'eruptions/{slug}/results/{FAMILY}/deposit.png')}) · "
-            f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
+            f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#{slug}) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
             f"[{gap_label}]({slug}/README.md#isopachs-at-three-scales) | "
             f"{score_label} | {coverage_label} |"

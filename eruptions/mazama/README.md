@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 342 observations · **112.3 km³ of bulk fallout** includes 79.48 km³ inside the 1.19 cm isopach and 32.82 km³ (29.2%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 106 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 112.3 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/oregon-soils-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/OREGON-SOILS.md)
+[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/oregon-soils-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/OREGON-SOILS.md)
 
 [Phase observations](../../data/inputs/mazama-phases.csv) · [351 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 205 complete, 146 partial
 
@@ -88,7 +88,7 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 |---:|---:|---:|---:|---:|
 | 304 | 47 | 132 | 96 | 29 |
 
-[Reported CSV](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
 
 ## Volumes and geographic prediction
 
