@@ -10,7 +10,6 @@ from ..models.footprints import LOG2, event
 from ..visualization.contour_limits import inner_contour, near_levels, outer_contour
 from . import fit
 from .continuation import project
-from .named_geometry import _flags
 from .section_geometry import _basis, _radius
 from .templates import Mesh, certain, prepare, resolve, supported
 
@@ -134,6 +133,24 @@ def _design(c, xy):
     if c.observations.reported_minimum.all():
         slope = np.zeros_like(slope)
     return np.column_stack((np.full(len(x), .25), slope[:, None] * _reach(c, r, np.arctan2(u, v))))
+
+
+def _flags(grid, levels):
+    """Count the existing review flags separately at every scale and level."""
+    import contourpy
+    from ..models import review
+
+    generator = contourpy.contour_generator(
+        x=np.r_[grid.angles, 2. * np.pi], y=grid.radii,
+        z=np.column_stack((grid.log10_cm, grid.log10_cm[:, 0])))
+    for cm in levels:
+        loops = review._polygons(generator, cm)
+        if not loops or len(loops) != 1 or grid.log10_cm[0, 0] < np.log10(cm):
+            yield None
+            continue
+        counts = review._measure_loop(loops[0], np.empty((0, 2)), np.empty(0, int))["by_scale"]
+        yield np.array([row[key] for row in counts.values()
+                        for key in ("inward_20", "inward_45", "outward_90")])
 
 
 def _safe(old, new, data):

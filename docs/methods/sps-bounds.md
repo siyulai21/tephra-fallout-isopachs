@@ -1,6 +1,6 @@
 # Censored thickness and complete sections in SPS
 
-This research option fits the **final segmented fields** for either an accepted survey or a disjoint phase model. It follows the [named reach experiment](named-reach.md). Neither option changes the publication defaults. Test this procedure against independently sampled distal sections before considering promotion.
+This research option fits the **final segmented fields** for either an accepted survey or a disjoint phase model. It supersedes the [earlier geometry experiment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/34cdec9b3b91e015a6ecc6bc4e76ab6ef2532585/docs/methods/named-reach.md). Publication defaults remain unchanged. Test this procedure against independently sampled distal sections before considering promotion.
 
 ## What a thickness can constrain
 

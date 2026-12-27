@@ -102,3 +102,26 @@ def test_minima_only_shape_is_conditional_and_volume_is_bounded():
     assert 1. < a.volume_km3 / a.components[0].volume() <= 2.
     with pytest.raises(ValueError, match="weight"):
         bounds.survey(a.components[0], pressure=-1.)
+
+
+def test_joint_projection_keeps_disjoint_packages_and_excess_additive():
+    from src.empirical_isopach.core.catalog import data_directory, datasets
+    from src.empirical_isopach.core.phases import read_phases
+    from src.empirical_isopach.joint_sps import templates
+    from src.empirical_isopach.joint_sps.surveys import scenarios
+
+    row = next(d for d in datasets() if d["slug"] == "mazama")
+    table = read_phases(data_directory() / row["phases_file"])
+    options = dict(resolution=(161, 240), **scenarios(row["slug"])["split"])
+    args = templates.prepare(table, **options)
+    base = fit.assemble(table, *args)[1]
+    candidate, info = bounds.fit_joint(table, **options)
+    assert candidate.owners == base.owners and EXCESS in candidate.owners
+    assert info["gain"] > 0.
+    terms = list(bounds._terms(base, table, args[0]))
+    risk = bounds._risk(base, terms, bounds._reserves(table, base.owners))
+    assert risk(candidate) == pytest.approx(0.)
+    xy = args[0].data.xy
+    parts = np.exp(candidate.log_components(xy))
+    np.testing.assert_allclose(parts.sum(axis=1), np.exp(candidate.log_total(xy)))
+    assert sum(candidate.volumes.values()) == pytest.approx(candidate.volume_km3)

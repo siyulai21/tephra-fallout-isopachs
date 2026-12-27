@@ -189,7 +189,6 @@ class Joint:
     prior_km3: float | None = None
     factor: float | None = None
     reach: dict | None = None
-    named_reach: dict | None = None
 
     @property
     def owners(self):
@@ -229,14 +228,12 @@ class Joint:
 
 
 def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_FACTOR,
-             segmented=True, published_km3=None, named_reach=False):
+             segmented=True, published_km3=None):
     """Seed excess from positive differences and refine its segmented reach.
 
     Only full-data publication may supply a matching single-field estimate.
     Holdouts always use the single field fitted to the training sections.
     """
-    if named_reach and not segmented:
-        raise ValueError("Named reach requires segmented continuation")
     if not named:
         raise ValueError("No named phase with a resolved terminal contour")
     if segmented:
@@ -262,13 +259,11 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
         target = reference.volume()
 
     def finish(model):
-        if segmented and not reason:
-            from .section_geometry import refine
-            model = refine(table, sections, model)
-        if named_reach:
-            from . import named_geometry
-            model = named_geometry.refine(table, sections, model)
-        return model
+        if not segmented or reason:
+            return model
+        from .section_geometry import refine
+
+        return refine(table, sections, model)
 
     unconstrained = finish(joint)
     if target is None or factor is None:
@@ -278,8 +273,7 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
     return unconstrained, finish(replace(joint, offsets=scaled, prior_km3=target, factor=factor))
 
 
-def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR,
-        segmented=True, named_reach=False):
+def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR, segmented=True):
     """Return (unconstrained, regularized). No prior is applied without a reference."""
     return assemble(table, *prepare(table, resolution=resolution, split=split, exclude=exclude),
-                    factor=factor, segmented=segmented, named_reach=named_reach)
+                    factor=factor, segmented=segmented)
