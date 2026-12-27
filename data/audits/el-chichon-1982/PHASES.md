@@ -1,6 +1,6 @@
 # El Chichón, March–April 1982
 
-**Current primary survey** · [118 sites and holdout scores](../../../eruptions/el-chichon-1982/README.md) · [Three-scale map](../../../eruptions/el-chichon-1982/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [118 sites and holdout scores](../../../eruptions/el-chichon-1982/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/el-chichon-1982/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

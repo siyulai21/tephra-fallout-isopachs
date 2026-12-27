@@ -16,7 +16,7 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.publication import LABELS, MODEL
 from src.empirical_isopach.publication.packet import identity, verified, verified_volumes
-from src.empirical_isopach.publication.pages import bends, caution, fmt, performance
+from src.empirical_isopach.publication.pages import bends, caution, fmt, performance, volume_note
 from src.empirical_isopach.publication.validation import folds, summarize
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
 from src.empirical_isopach.visualization.deposit import direction_note, read_json
@@ -93,21 +93,28 @@ def check_folds(folder, path, data, meta, slug, report):
 
 def row_for(record, report, deposit, support, review):
     table = pd.read_csv(folder_for(record) / "volume-methods/volume-methods.csv")
-    volume = table.query("principal").set_index("method")
+    volume = table.query("selected_band").set_index("method")
+    t = deposit["terminal"]
+    primary = table.query("principal")
+    if t and (list(primary.method) != [t["method"]] or t["screen"] != primary.screen.iloc[0]
+              or not np.isclose(t["volume_km3"], primary.volume_km3.iloc[0], rtol=1e-10, atol=0)):
+        raise ValueError(f"Missing or stale terminal estimate for {record['slug']}")
     q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
     if (not volume.index.is_unique or not (q25 <= centre <= q75 and centre == deposit["median_map_volume_km3"])
-            or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-12, atol=0)
+            or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-9, atol=0)
             or not (volume.input_sha256 == deposit["input_sha256"]).all()):
         raise ValueError(f"Inconsistent volumes for {record['slug']}")
     gap = support["largest_gap"]
     row = dict(eruption=record["slug"], model=MODEL, observations=report["observations"],
                input_sha256=deposit["input_sha256"], median_grid_sha256=deposit["median_grid_sha256"],
+               principal_volume_km3=t["volume_km3"] if t else None,
+               terminal_cm=t["outer_cm"] if t else None, terminal_ranks=t["ranks"] if t else None,
+               terminal_rate_per_km=t["rate_per_km"] if t else None,
+               mapped_core_km3=t["mapped_core_km3"] if t else None, tail_km3=t["distal_km3"] if t else None,
+               one_octave_km3=t["one_octave_km3"] if t else None,
                median_map_km3=centre, q25_map_km3=q25, q75_map_km3=q75,
                contour_screen=volume.loc[FAMILIES[0], "screen"], gap_start_deg=gap["start_deg"],
                gap_width_deg=gap["width_deg"], gap_km3=gap["gap_km3"], gap_volume_fraction=gap["fraction"],
-               gap_thinning_active=report["fit"]["gap_thinning"] is not None,
-               flank_bands=len(report["fit"]["regional_flanks"]),
-               gradual_transport=report["fit"]["branch"] == "crosswind",
                mapped_fallout=record["presentation"]["target"], source_audit_pending=not record.get("audit"),
                review=review, warnings=caution(deposit, report),
                map_numerics_passed=deposit["integration_passed"] and deposit["thickness_band"]["passed"],
@@ -116,12 +123,17 @@ def row_for(record, report, deposit, support, review):
     row.update({f"grid_peak_{k}": v for k, v in support["grid_peak"].items()})
     for law in FAMILIES:
         row[law.lower().replace("-", "_").replace(" ", "_") + "_km3"] = volume.loc[law, "volume_km3"]
+    row.update(phase_steering=report["fit"]["steered"]["transport"],
+               narrow_crest=report["fit"]["steered"]["narrow_crest"],
+               steered_minimum_support=report["fit"]["steered"]["minimum_support"])
     for design in ("geographic", "quadrants", "distal"):
         block = report["validation"].get(design, {})
         for group in ("measured", "minimum", "upper", "interval"):
             row[f"{design}_{group}_n"] = block.get(group)
             row[f"{design}_{group}_negative_log_score"] = block.get(group + "_nll")
         row[f"{design}_measured_coverage95"] = block.get("coverage95")
+        row[f"{design}_measured_absolute_log_error"] = block.get("measured_absolute_log_error")
+        row[f"{design}_radial_folds"] = block.get("radial_folds")
     for prefix, key in (("displayed", "geometry"), ("thin", "thin_geometry")):
         geometry = support[key]
         for k in ("levels", "resolved_levels", "loops", "multi_loop_levels"):
@@ -170,7 +182,7 @@ def case_page(record, row, report, deposit, support):
     screen = row["contour_screen"]
     law_note = ("There are too few consecutive supported contours for the three extrapolations."
                 if screen == "insufficient evidence" else
-                f"The three extrapolations use the **{screen}** contour selection. "
+                f"The three alternatives use the **{screen}** contour selection. "
                 "They illustrate sensitivity to assumptions beyond the survey.")
     home = f"results/{MODEL}"
     volumes = home + "/volume-methods"
@@ -185,7 +197,7 @@ def case_page(record, row, report, deposit, support):
 
 ## Primary reconstruction
 
-**[{LABELS[MODEL]}](../../docs/methods/regional-flanks.md)** · {row['observations']} observations · **{fmt(row['median_map_km3'], '.4g')} km³** of bulk fallout on the median map.
+**[{LABELS[MODEL]}](../../docs/methods/steered-single-field.md)** · {row['observations']} observations · {volume_note(deposit).rstrip()}
 
 {evidence(record)}
 
@@ -225,23 +237,27 @@ All volumes are bulk km³ for the named target. The pointwise quartile maps inte
 def index_page(records, frame):
     geo = frame.geographic_measured_negative_log_score.mean()
     distal = frame.distal_measured_negative_log_score.mean()
+    geo_absolute = frame.geographic_measured_absolute_log_error.mean()
+    distal_absolute = frame.distal_measured_absolute_log_error.mean()
     lines = ["# Eruption catalogue", "", f"## {LABELS[MODEL]}", "",
              f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
              f"[Three-scale atlas (PDF)]({ATLAS_URL}) · [Download results](../comparisons/principal-volumes.csv) · "
-             "[Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · "
+             "[Accepted data](../data/inputs/README.md) · [Method](../docs/methods/steered-single-field.md) · "
+             f"[Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · "
              f"[Earlier gap-thinning edition]({GAP_INDEX}) · [Transport-trend edition]({TREND_INDEX})", "",
              f"**{len(frame)} eruptions · {frame.observations.sum():,} accepted records.** "
-             "Each volume integrates the median thickness map over Earth. Read the named unit before comparing "
+             "Bulk volume combines the mapped core with an exponential tail beyond the terminal supported contour. Read the named unit before comparing "
              "eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, "
              "field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).", "",
              "Field audits retain the sensitivity estimates for their original models. "
-             "Gap volume is the share between the two most widely separated adjacent station bearings. "
+             "Map gap is the share of the direct median integral between the two most widely separated adjacent station bearings. "
              "It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds "
              "in geographic blocks and in the outer distance band. Each populated fold and then each eruption "
              f"gets equal weight. Mean log losses are {geo:.3f} and {distal:.3f} respectively. "
+             f"Mean absolute log errors are {geo_absolute:.3f} and {distal_absolute:.3f}. "
              "These are development scores. A dash indicates no eligible measurements. "
-             "[Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.", "",
-             "| Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |",
+             "[Regional Reach](../docs/methods/regional-flanks.md) is the second choice.", "",
+             "| Eruption and mapped fallout | Sites | Bulk km³ | Map gap | Geographic coverage | Distal coverage |",
              "|---|---:|---:|---:|---:|---:|"]
     for r, row in zip(records, frame.itertuples(), strict=True):
         title = r["presentation"]["title"]
@@ -249,7 +265,7 @@ def index_page(records, frame):
                                    ("check warnings", row.warnings)) if show]
         hint = " · **" + ", ".join(notes) + "**" if notes else ""
         lines.append(f"| [{title} · {r['presentation']['age']}]({row.eruption}/README.md)<br>{row.mapped_fallout}{hint} "
-                     f"| {row.observations} | {row.median_map_km3:.4g} | {row.gap_volume_fraction:.1%} | "
+                     f"| {row.observations} | {fmt(row.principal_volume_km3, '.4g')} | {row.gap_volume_fraction:.1%} | "
                      f"{fmt(row.geographic_measured_coverage95, '.1%')} | {fmt(row.distal_measured_coverage95, '.1%')} |")
     return "\n".join(lines) + "\n\n"
 

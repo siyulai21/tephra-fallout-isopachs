@@ -1,6 +1,6 @@
 # Steered Phase Shapes for a single survey
 
-**Development candidate.** This version fits one accepted thickness table without a target volume. [Regional Reach](regional-flanks.md) remains the publication method. The [joint solver](phase-transport.md) and its treatment of unassigned ash are unchanged.
+This is the fit used by the [single-field publication](steered-single-field.md). It fits one accepted thickness table without a target volume. The development comparisons below retain [Regional Reach](regional-flanks.md) as the previous edition. The [joint solver](phase-transport.md) and its treatment of unassigned ash are unchanged.
 
 ## Fit and prediction
 
@@ -73,4 +73,4 @@ from empirical_isopach.models import benchmark, steered_survey
 print(benchmark.benchmark([steered_survey.candidate()], "survey-folds.csv", reference="eruptions"))
 ```
 
-For a map, call [steered_survey.fit](../../src/empirical_isopach/models/steered_survey.py) on the audited fitting observations and vent latitude. Check `not field.sparse` before evaluating `field.median(xy)` in natural-log cm. Apply the same [geological review](../ADDING_METHOD.md) and [thickness–area screens](wrapped-volume.md) to each survey.
+For a map, call [steered_survey.fit](../../src/empirical_isopach/models/steered_survey.py) on the audited fitting observations and vent latitude. Check `not field.sparse` before evaluating `field.median(xy)` in natural-log cm. Apply the same [geological review](../ADDING_METHOD.md) and [terminal support rules](steered-single-field.md#terminal-exponential) to each survey.

@@ -1,6 +1,6 @@
 # Distal continuation in Steered Phase Shapes
 
-**Two independent experiments.** Use the [steered fit](phase-transport.md) as the control. Neither switch changes the default or the published reconstructions. The section reconstruction still provides the scalar volume reference. Its contour geometry does not set a phase shape.
+**Two independent experiments.** Use the [steered fit](phase-transport.md) as the control. These joint-fit switches remain optional. The [standalone single-field method](steered-single-field.md) enables the narrow-crest check. The section reconstruction still provides the scalar volume reference. Its contour geometry does not set a phase shape.
 
 ```sh
 tephra-isopachs joint tambora --phases F1 F2 F3 F4 F5 F6 SU_F5 --from-sections \

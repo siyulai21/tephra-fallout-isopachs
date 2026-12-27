@@ -16,7 +16,7 @@ New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/in
 
 ## Releasing fitted files
 
-The primary release contains the Angular Reach atlas with gap and flank thinning and its checksum list. Rebuild with `build_case=atlas-only` using the reviewed primary grids and plates. A single-case build now returns the full Angular Reach fit for review and the updated atlas for release. It creates no posterior file. Earlier wrapped posteriors remain on their original releases.
+The primary release contains the Steered Phase Shapes atlas and its checksum list. Rebuild with `build_case=atlas-only` using the reviewed primary grids and plates. A single-case build now returns the full Steered Phase Shapes fit for review and the updated atlas for release. It creates no posterior file. Earlier wrapped posteriors remain on their original releases.
 
 When a fit or atlas changes, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view "$TAG" --json isDraft,assets` and test the public links. A [local replay](../../README.md#restore-the-published-files) can succeed using Git history even while an upload is missing.
 

@@ -2,7 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
-const model = "angular-reach+regional-flanks";
+const model = "steered-phase-shapes";
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
 
 function bandLabel({lower_cm: lower, upper_cm: upper}) {
@@ -195,20 +195,20 @@ function start(atlas) {
       row.append(heading);
       for (const n of [g.loops, g.inward, g.outward]) row.insertCell().textContent = n;
     }
+    byId("volume-terminal").textContent = formatVolume(active.principal_volume_km3);
     byId("volume-direct").textContent = formatVolume(active.median_map_km3);
     byId("volume-exponential").textContent = formatVolume(active.multi_segment_exponential_km3);
     byId("volume-power").textContent = formatVolume(active.power_law_km3);
     byId("volume-weibull").textContent = formatVolume(active.weibull_km3);
     const volumeNote = byId("volume-note");
-    const notes = {
-      "insufficient evidence": "Too few supported contours for extrapolation.",
-      "site-brackets-only": "Contour selection uses site brackets only."
-    };
-    volumeNote.textContent = notes[active.contour_screen] ?? "";
-    volumeNote.hidden = !volumeNote.textContent;
+    volumeNote.textContent = active.terminal_cm
+      ? "Beyond " + active.terminal_cm.toPrecision(3) + " cm, the exponential tail contributes " +
+        (100 * active.tail_km3 / active.principal_volume_km3).toFixed(1) + "% of the estimate. " +
+        "Support screen · " + active.contour_screen + "."
+      : "Too few bracketed contours for a terminal estimate.";
     byId("count").textContent = active.sites + " observations";
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
-      "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the modelled volume.";
+      "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the direct median integral.";
     const minimaOnly = Number.isFinite(active.geographic_minimum_nll);
     byId("scores").caption.textContent = minimaOnly ? "Withheld minima" : "Withheld measured beds";
     byId("scores-note").textContent = minimaOnly
@@ -217,6 +217,8 @@ function start(atlas) {
     for (const design of ["geographic", "distal"]) {
       const loss = active[design + (minimaOnly ? "_minimum_nll" : "_measured_negative_log_score")];
       const rate = active[design + "_measured_coverage95"];
+      const absolute = active[design + "_measured_absolute_log_error"];
+      byId(design + "-absolute").textContent = Number.isFinite(absolute) ? absolute.toFixed(3) : "—";
       byId(design + "-loss").textContent = Number.isFinite(loss) ? loss.toFixed(3) : "—";
       const cell = byId(design + "-coverage");
       cell.textContent = Number.isFinite(rate) ? (100 * rate).toFixed(1) + "%" : "—";

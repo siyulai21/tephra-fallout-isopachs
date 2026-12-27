@@ -256,7 +256,7 @@ The directional failure limits transfer to unsampled regions. Lake-to-lake varia
 
 ## Geological assessment of the earlier 45-site map
 
-[Three-scale reconstruction](../../../eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) · [Shape checks](../../../eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/support.json) · [Volume calculations](../../../eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+[Three-scale reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) · [Shape checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/support.json) · [Volume calculations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
 
 Treat the geometry and bulk volume as provisional. We integrated the signed grid again using all 193 radial nodes and 240 bearings. Its seven displayed levels each form one nested loop. No sampled ray re-enters above threshold between 1 and 64 cm at the displayed levels or at 3, 5, 10 and 30 cm. No resolved 2% chord turns reach 20° inward or 90° outward. The low-level checks at 0.1, 0.25 and 0.5 cm also show no separate islands. Smoothness does not establish the width of the footprint.
 

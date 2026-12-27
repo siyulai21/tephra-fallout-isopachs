@@ -16,6 +16,8 @@ from ..core.fitting import model_input
 from ..models.wrapped_angular.report import OBSERVATION_MODEL, digest, publication_lock, verified_release
 from ..visualization.deposit_field import read_grid
 from .classical_thinning import choose_count, exponential_segments, ordered_ranks, outward_weibull, Power
+from ..models import STEERED
+from .terminal import TERMINAL, terminal_band, terminal_estimate
 from .contours import SCREENS, rank_table, select_ranks, superlevels
 
 PROTOCOL = "wrapped-all-site-thickness-area-v2"
@@ -32,6 +34,7 @@ def algorithm_sha256():
         "contours.py",
         "estimates.py",
         "plots.py",
+        "terminal.py",
     )
     return sha256(b"".join(name.encode() + (root / name).read_bytes() for name in files)).hexdigest()
 
@@ -111,13 +114,17 @@ def calculate(path, fit, output):
         return publish_estimates(fit, output, data, meta)
 
 
-def verified_estimates(fit, output):
+def verified_estimates(fit, output, *, archived=False):
+    """Check current results or replay the frozen Wrapped volume edition."""
+    # Original five source files at c494a31a, before the SPS terminal method.
+    expected = ("de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a"
+                if archived else algorithm_sha256())
     try:
         receipt = json.loads((output / "volume-methods.json").read_text())
         hashes = receipt["artifacts_sha256"]
         return (
             receipt["protocol"] == PROTOCOL
-            and receipt["algorithm_sha256"] == algorithm_sha256()
+            and receipt["algorithm_sha256"] == expected
             and receipt["native_manifest_sha256"] == digest(fit / "artifacts.json")
             and set(hashes) == set(ESTIMATE_FILES)
             and all(digest(output / name) == hashes[name] for name in ESTIMATE_FILES)
@@ -166,6 +173,18 @@ def write_estimates(fit, stage, data, meta):
     rows, details, curves = [direct_row], {}, {}
     bands = {s: select_ranks(ranks, coverage) for s, coverage in SCREENS.items()}
     principal = next((s for s in ("survey-majority", "site-brackets-only") if bands[s].size), None)
+    steered = manifest["identity"].get("model") == STEERED
+    terminal = None
+    if steered:
+        principal, ix = terminal_band(ranks)
+        terminal = terminal_estimate(ranks, stop)
+        if (bool(terminal) != bool(native["terminal"]) or (terminal and any(
+                terminal[k] != v if isinstance(v, str) else not np.isclose(terminal[k], v, rtol=1e-9, atol=0)
+                for k, v in native["terminal"].items()))):
+            raise ValueError("Inconsistent terminal estimate for the published map")
+        if terminal:
+            bands[principal] = ix
+            rows.append(dict(**terminal, principal=True, **shared))
     for screen, indices in bands.items():
         ranks[screen] = False
         ranks.loc[indices, screen] = True
@@ -180,6 +199,10 @@ def write_estimates(fit, stage, data, meta):
             for family in FAMILIES
         )
     frame = pd.DataFrame(rows)
+    if steered:
+        # Separate the single headline volume from matched sensitivities.
+        frame["selected_band"] = frame["principal"]
+        frame["principal"] = frame["method"] == TERMINAL
     frame.to_csv(stage / "volume-methods.csv", index=False)
     ranks.to_csv(stage / "contour-selection.csv", index=False)
     # Sample the complete direct profile separately from the observation-defined fit candidates.
@@ -198,7 +221,7 @@ def write_estimates(fit, stage, data, meta):
     direct_area = superlevels(field, levels)[0]
     profile = pd.DataFrame(dict(thickness_cm=levels, direct_area_km2=direct_area))
     profile.to_csv(stage / "profiles.csv", index=False)
-    totals = frame[frame.principal].set_index("method").volume_km3
+    totals = frame[frame.selected_band if steered else frame.principal].set_index("method").volume_km3
     plate(
         native["eruption"],
         ranks,
@@ -208,7 +231,7 @@ def write_estimates(fit, stage, data, meta):
         profile,
         totals,
         stage / "thickness-area.png",
-        presentation=native.get("presentation"),
+        presentation=native.get("presentation"), terminal=terminal,
     )
     receipt = dict(
         protocol=PROTOCOL,
@@ -221,6 +244,7 @@ def write_estimates(fit, stage, data, meta):
         whole_earth_area_km2=stop**2,
         direct_km3=direct,
         principal_screen=principal,
+        **({"terminal": terminal} if steered else {}),
         fits=details,
         artifacts_sha256={p.name: digest(p) for p in sorted(stage.iterdir())},
     )

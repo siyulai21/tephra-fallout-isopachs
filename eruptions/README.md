@@ -1,80 +1,80 @@
 # Eruption catalogue
 
-## Angular Reach + gap and flank thinning
+## Steered Phase Shapes
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-okmok-ii/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-steered-terminal-v2/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/steered-single-field.md) · [Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**65 eruptions · 6,871 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**65 eruptions · 6,871 accepted records.** Bulk volume combines the mapped core with an exponential tail beyond the terminal supported contour. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Field audits retain the sensitivity estimates for their original models. Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.458 and 1.547 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Field audits retain the sensitivity estimates for their original models. Map gap is the share of the direct median integral between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.423 and 1.431 respectively. Mean absolute log errors are 0.926 and 0.911. These are development scores. A dash indicates no eligible measurements. [Regional Reach](../docs/methods/regional-flanks.md) is the second choice.
 
-| Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
+| Eruption and mapped fallout | Sites | Bulk km³ | Map gap | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
-| [Aira caldera-forming eruption · ca. 30 ka](aira-osumi/README.md)<br>Ōsumi and later airborne ash · 158 of 214 sites give minima · **check warnings** | 214 | 276.8 | 1.7% | 59.1% | 97.1% |
-| [Al Madinah (Saudi Arabia) · 1256 CE](al-madinah-1256/README.md)<br>Composite scoria lapilli and ash fall from the Harrat Rahat fissure | 124 | 0.007554 | 5.6% | 95.0% | 100.0% |
-| [Aniakchak, 1931 · May 1931](aniakchak-1931-t1/README.md)<br>Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima | 58 | 0.2979 | 9.9% | 100.0% | 100.0% |
-| [Askja eruption · 28–29 March 1875](askja-1875/README.md)<br>Preserved B, C and D fallout · 202 minima, six distal pits · **check warnings** | 208 | 0.3703 | 2.5% | 100.0% | 100.0% |
-| [Aso-4 caldera-forming eruption · 86.4 ± 1.1 ka](aso-4/README.md)<br>Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites · **check warnings** | 122 | 580.1 | 6.3% | 100.0% | 73.1% |
-| [Changbaishan (Paektu) Millennium Eruption · 946 CE](b-tm/README.md)<br>Airfall from both phases · 154 sites including Sakaehama 1 · **check warnings** | 154 | 41.08 | 0.4% | 97.5% | 100.0% |
-| [Belbaşhanı (Hasandağ, Türkiye) · ca. 400 ka](belbashani/README.md)<br>Plinian pumice, terminal ash and intercalated pumice falls | 17 | 18.1 | 39.2% | 100.0% | 100.0% |
-| [Calbuco 2015 eruption · 22–23 April 2015](calbuco-2015/README.md)<br>April fallout · 257 sites including the Bahía Craft T7 interval · **check warnings** | 257 | 0.3827 | 2.6% | 94.1% | 100.0% |
-| [Campanian Ignimbrite eruption (Campi Flegrei) · 39.85 ± 0.14 ka](campanian-ignimbrite/README.md)<br>Plinian and co-ignimbrite airfall (Y-5) · **check warnings** | 220 | 344.9 | 1.5% | 79.2% | 96.1% |
-| [Cape Tripiti (Santorini, Greece) · ca. 27.5 ka BP](cape-tripiti/README.md)<br>Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4) · **check warnings** | 8 | 1.664 | 29.1% | 100.0% | 100.0% |
-| [Cerro Negro (Nicaragua) · 29 May–6 December 1995](cerro-negro-1995/README.md)<br>Primary ash and scoria fall across the full 1995 sequence · **check warnings** | 83 | 0.003897 | 12.7% | — | — |
-| [Corbetti (Ethiopia) · 1.2–1.6 ka BP](corbetti-wkyp/README.md)<br>Wendo Koshe Younger Pumice and its distal ash · **check warnings** | 44 | 4.579 | 17.6% | 94.1% | 77.8% |
-| [Cordón Caulle 2011 eruption · June 2011](cordon-caulle-2011/README.md)<br>Preserved fallout · 101 sites including three stream banks and five ports · **check warnings** | 101 | 2.351 | 0.3% | 56.2% | 50.0% |
-| [Cotopaxi Layer 3 (Ecuador) · 820 ± 80 yr BP](cotopaxi-layer-3/README.md)<br>Entire Layer 3 pumice fall including the upper lithic-rich bed · **check warnings** | 18 | 0.7185 | 7.4% | 100.0% | 100.0% |
-| [Cotopaxi Layer 5 (Ecuador) · Slightly younger than 1180 yr BP](cotopaxi-layer-5/README.md)<br>Entire Layer 5 black scoria fall · **check warnings** | 27 | 0.2886 | 22.8% | 96.4% | 100.0% |
-| [El Chichón eruption · 29 March–4 April 1982 UTC](el-chichon-1982/README.md)<br>Preserved A, B and C fallout · 116 minima, one range and one distal bed | 118 | 0.3625 | 2.0% | 100.0% | 100.0% |
-| [Mount Fuji Hōei eruption · 1707–1708](fuji-1707/README.md)<br>Hōei fallout · 8 whole sections and 132 minima · **check warnings** | 140 | 0.3818 | 17.5% | 100.0% | 100.0% |
-| [Cerro Hudson eruption · 8–15 August 1991](hudson-1991/README.md)<br>Both August falls · 27 minima, four ranges and 98 measured beds · **check warnings** | 129 | 5.475 | 9.7% | 93.9% | 96.0% |
-| [Hudson Ho (Patagonia, Chile) · 17.37 ± 0.07 cal ka BP](hudson-ho/README.md)<br>Whole primary Ho fallout recorded in lake cores east and northeast of Hudson · **check warnings** | 9 | 22.33 | 51.2% | 87.5% | 100.0% |
-| [Hunga Tonga–Hunga Haʻapai · 15 January 2022](hunga-2022/README.md)<br>Airfall · 62 positions including partial stages and a provisional western cap · **check warnings** | 62 | 2.259 | 19.7% | 100.0% | 100.0% |
-| [Ilopango Tierra Blanca Joven eruption (TBJ) · 431 ± 2 CE (Smith et al.)](ilopango-tbj/README.md)<br>Total primary airfall | 168 | 40.02 | 5.0% | 93.8% | 100.0% |
-| [Kelud (Indonesia) · 13–14 February 2014](kelud-2014/README.md)<br>Main pumice, early and late ash fall · **check warnings** | 148 | 0.1903 | 0.4% | 93.9% | 84.2% |
-| [Kikai–Akahoya eruption · 7.3 ka](kikai-akahoya/README.md)<br>Plinian fallout, Unit A · **check warnings** | 188 | 4.101 | 4.5% | 82.1% | 97.9% |
-| [Kīlauea (Hawaiʻi, USA) · 11–27 May 1924](kilauea-1924/README.md)<br>Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence | 196 | 0.01696 | 2.7% | 75.0% | 100.0% |
-| [Kolumbo (Aegean Sea, Greece) · 1650 CE](kolumbo-1650/README.md)<br>Primary fallout from all September–December explosions in undivided marine ash beds · **check warnings** | 12 | 3.051 | 14.0% | 100.0% | 100.0% |
-| [Kurile Lake KO (Kamchatka, Russia) · 8.40 ± 0.02 cal ka BP](kurile-lake-ko/README.md)<br>Kurile Lake airfall · 57 sites including eight on Paramushir · **check warnings** | 57 | 63.31 | 8.7% | 94.4% | 100.0% |
-| [Laacher See eruption · 13,006 ± 9 cal yr BP](laacher-see/README.md)<br>Lower, middle and upper Laacher See Tephra airfall · **check warnings** | 149 | 18.64 | 1.3% | 97.5% | 86.7% |
-| [Macá MAC1 (Chile) · 1,440 ± 60 cal yr BP](maca-mac1/README.md)<br>Entire MAC1 fall from basal dark ash through light pumice, including distal D3 · **check warnings** | 13 | 2.528 | 63.7% | 44.4% | 50.0% |
-| [Mount Mazama climactic eruption · 7,682–7,584 cal yr BP](mazama/README.md)<br>Climactic airfall · 339 sites including eleven Glacier National Park profiles · **check warnings** | 339 | 99.53 | 1.9% | 87.0% | 90.5% |
-| [Mentolat MEN1 (Patagonia, Chile) · 7.69 cal ka BP](mentolat-men1/README.md)<br>Whole MEN1 primary fall, including the graded pumice and scoria where preserved · **check warnings** | 17 | 8.728 | 8.5% | 100.0% | 100.0% |
-| [Firiplaka tephra (Milos, Greece) · c. 37 ka](milos-firiplaka/README.md)<br>Undivided primary fallout of the CA7 eruption in the Aegean Sea · **check warnings** | 14 | 2.102 | 40.2% | 100.0% | 100.0% |
-| [Minoan eruption of Santorini (Thera) · 17th–16th century BCE](minoan/README.md)<br>Plinian and co-ignimbrite airfall | 168 | 34.11 | 1.7% | 93.6% | 96.8% |
-| [Mocho-Choshuenco, Enco eruption · 1,695–1,465 cal yr BP](mocho-enco/README.md)<br>Sub-Plinian scoria fall, MC15C · **check warnings** | 42 | 0.8257 | 40.9% | 86.9% | 100.0% |
-| [Mocho-Choshuenco, Huilo eruption · 8,422–7,982 cal yr BP](mocho-huilo/README.md)<br>Main pumice fall, MC9A · **check warnings** | 37 | 2.296 | 15.9% | 94.4% | 100.0% |
-| [Mocho-Choshuenco, Neltume eruption · 12,393–10,389 cal yr BP](mocho-neltume/README.md)<br>Main pumice fall, MC4C · **check warnings** | 63 | 3.894 | 1.6% | 94.2% | 100.0% |
-| [Mocho-Choshuenco, Pirehueico eruption · 11,549–8,828 cal yr BP](mocho-pirehueico/README.md)<br>Plinian fallout sequence, MC5 · **check warnings** | 31 | 2.331 | 9.4% | 86.6% | 85.7% |
-| [Monte Burney MB2 (southern Patagonia, Chile) · ~4.2 cal ka BP](monte-burney-mb2/README.md)<br>MB2 fallout · 31 sites including two 2004 fjord cores · **check warnings** | 31 | 8.023 | 14.3% | 83.3% | 100.0% |
-| [Mount St. Helens eruption · 18 May 1980](mount-st-helens-1980/README.md)<br>May 18 fallout · field survey, lake beds and preserved ash · **check warnings** | 216 | 0.797 | 1.2% | 92.8% | 94.1% |
-| [Novarupta (Katmai) · 6–8 June 1912](novarupta-1912/README.md)<br>Episodes I–III, island ash and Katmai soil profiles · **check warnings** | 83 | 17.09 | 2.0% | 96.7% | 100.0% |
-| [Okmok II (Alaska, USA) · 43 BCE](okmok-ii/README.md)<br>Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3 | 34 | 0.7708 | 22.1% | 66.7% | 100.0% |
-| [Oldoinyo Lengai (Tanzania) · 2007–08 CE](oldoinyo-lengai-2007/README.md)<br>Cumulative ash and lapilli fall across all explosive phases | 146 | 0.08778 | 12.9% | 98.4% | 100.0% |
-| [Mount Pinatubo, 1991 · June–July 1991 CE](pinatubo-1991-layer-c/README.md)<br>Preserved A–D fallout · 268 sites after matching same-section beds · **check warnings** | 268 | 5.591 | 2.3% | 100.0% | 94.4% |
-| [Raluan Scoria (New Britain, Papua New Guinea) · ~6.9 ka (radiocarbon BP)](raluan-scoria/README.md)<br>Entire basaltic Raluan Scoria Fall Member · **check warnings** | 26 | 0.3156 | 58.1% | 95.8% | 100.0% |
-| [Reclús R1 (southern Patagonia, Chile and Argentina) · ~14.9 cal ka BP](reclus-r1/README.md)<br>Whole primary R1 fall, including three successive beds at Lago Dorotea · **check warnings** | 31 | 11.22 | 51.3% | 96.4% | 100.0% |
-| [El Reventador (Ecuador) · 3 November 2002](reventador-2002/README.md)<br>Ash fall observed 3–6 November, mixed compaction · **check warnings** | 68 | 0.08491 | 10.2% | 86.1% | 50.0% |
-| [Sakurajima An-ei eruption · 1779–1782 CE](sakurajima-anei/README.md)<br>P2 airfall · 97 sites including the Akechi volume per area range · **check warnings** | 97 | 2.724 | 1.3% | 89.8% | 82.4% |
-| [Sakurajima Bunmei eruption · 1471–1476 CE](sakurajima-bunmei/README.md)<br>P3 fallout · 115 sites including Matsumoto trench 6 · **check warnings** | 115 | 0.526 | 8.9% | 87.9% | 100.0% |
-| [Sakurajima Satsuma eruption · 12.8 cal ka BP](sakurajima-satsuma/README.md)<br>P14 retained fallout · 76 sites after excluding Nakao soil | 76 | 7.877 | 7.1% | 98.6% | 100.0% |
-| [Salak Orange Tuff (West Java, Indonesia) · 34.3–17.2 cal ka BP](salak-orange-tuff/README.md)<br>Whole primary Orange Tuff fall at terrain-registered field sites | 102 | 2.383 | 7.9% | 98.5% | 94.7% |
-| [Santa María (Guatemala) · 1902–1903](santa-maria-1902/README.md)<br>Plinian pumice, alternating sands and late ash · **check warnings** | 73 | 6.778 | 0.2% | 89.9% | 94.1% |
-| [Shikotsu caldera-forming eruption · ca. 45–46 ka](shikotsu-1/README.md)<br>Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui · **check warnings** | 296 | 155 | 0.7% | 96.3% | 98.4% |
-| [Sii Aks (Tseax, Canada) · c. 1700 CE](sii-aks-1700/README.md)<br>Satellite and main-cone primary tephra fall | 118 | 0.003443 | 0.8% | 97.6% | 85.2% |
-| [La Soufrière, St Vincent, April 2021 · 9–22 April 2021 CE](soufriere-st-vincent-2021/README.md)<br>Preserved U1–U7 fallout with early-unit minima | 73 | 0.03202 | 18.3% | 100.0% | 90.9% |
-| [Mount Spurr, Crater Peak (Alaska) · 1992 CE](spurr-1992/README.md)<br>June, August and September primary fallout, partial-section minima · **check warnings** | 61 | 0.6032 | 10.6% | — | — |
-| [Sunset Crater (Arizona, USA) · c. 1085 CE](sunset-crater-1085/README.md)<br>Preserved fallout at 101 sites including two surveyed soil profiles | 101 | 0.6978 | 7.4% | 100.0% | 100.0% |
-| [Tajogaite eruption, La Palma · 19 September–13 December 2021](tajogaite-2021/README.md)<br>Ash and lapilli at 285 sites · three additional sections | 285 | 0.06897 | 3.1% | 98.8% | 95.8% |
-| [Mount Tambora eruption · April 1815 CE](tambora/README.md)<br>Preserved fallout sequence including basal F-1 · **check warnings** | 75 | 61.99 | 10.8% | 100.0% | 100.0% |
-| [Taupō eruption · 232 CE](taupo-232/README.md)<br>Preserved fallout including late ash · 249 of 262 sites give minima · **check warnings** | 262 | 44 | 0.4% | 83.3% | 27.3% |
-| [Tōya caldera-forming eruption · 109 ± 3 ka](toya/README.md)<br>Widespread Tōya ash and basal Unit 1 fallout · 77 sites | 77 | 40.13 | 17.6% | 97.9% | 100.0% |
-| [Upper Scoriae 2 (Santorini, Greece) · 54 ± 3 ka](upper-scoriae-2/README.md)<br>US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1) | 24 | 11.33 | 24.5% | 100.0% | 100.0% |
-| [Veiðivötn, 1477 CE · 1477 CE](veidivotn-1477/README.md)<br>Basaltic primary fallout across units · **check warnings** | 43 | 7.091 | 3.7% | 87.5% | 100.0% |
-| [Somma–Vesuvius, 1631 eruption · 16 December 1631 CE (onset)](vesuvius-1631/README.md)<br>Primary fallout including late ash and tentative Monticchio bed · **check warnings** | 73 | 0.6797 | 39.8% | 100.0% | 100.0% |
-| [Somma–Vesuvius, Pollena eruption · 5 November 472 CE](vesuvius-pollena-472/README.md)<br>Main fallout sequence and late ash · **check warnings** | 123 | 0.7901 | 10.3% | 100.0% | 100.0% |
-| [Vourvoulos (Santorini, Greece) · 126.5 ± 2.9 ka](vourvoulos/README.md)<br>V-A pumice fall and probable undifferentiated LC21 ash | 30 | 0.4137 | 38.2% | 86.2% | 100.0% |
-| [Youngest Toba Tuff eruption (YTT) · 73.88 ± 0.32 ka](ytt/README.md)<br>Primary YTT airfall · **check warnings** | 109 | 1718 | 14.5% | 87.6% | 57.1% |
+| [Aira caldera-forming eruption · ca. 30 ka](aira-osumi/README.md)<br>Ōsumi and later airborne ash · 158 of 214 sites give minima | 214 | 281.7 | 1.4% | 100.0% | 100.0% |
+| [Al Madinah (Saudi Arabia) · 1256 CE](al-madinah-1256/README.md)<br>Composite scoria lapilli and ash fall from the Harrat Rahat fissure | 124 | 0.006938 | 3.3% | 100.0% | 100.0% |
+| [Aniakchak, 1931 · May 1931](aniakchak-1931-t1/README.md)<br>Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima · **check warnings** | 58 | 0.1464 | 4.8% | 100.0% | 100.0% |
+| [Askja eruption · 28–29 March 1875](askja-1875/README.md)<br>Preserved B, C and D fallout · 202 minima, six distal pits · **check warnings** | 208 | 0.2542 | 1.7% | 100.0% | 100.0% |
+| [Aso-4 caldera-forming eruption · 86.4 ± 1.1 ka](aso-4/README.md)<br>Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites · **check warnings** | 122 | 529.6 | 4.6% | 91.6% | 73.1% |
+| [Changbaishan (Paektu) Millennium Eruption · 946 CE](b-tm/README.md)<br>Airfall from both phases · 154 sites including Sakaehama 1 | 154 | 29.1 | 0.8% | 93.9% | 95.7% |
+| [Belbaşhanı (Hasandağ, Türkiye) · ca. 400 ka](belbashani/README.md)<br>Plinian pumice, terminal ash and intercalated pumice falls · **check warnings** | 17 | 1.504 | 10.9% | 100.0% | 100.0% |
+| [Calbuco 2015 eruption · 22–23 April 2015](calbuco-2015/README.md)<br>April fallout · 257 sites including the Bahía Craft T7 interval · **check warnings** | 257 | 0.2926 | 3.7% | 92.6% | 88.6% |
+| [Campanian Ignimbrite eruption (Campi Flegrei) · 39.85 ± 0.14 ka](campanian-ignimbrite/README.md)<br>Plinian and co-ignimbrite airfall (Y-5) | 220 | 358.6 | 1.4% | 94.8% | 96.1% |
+| [Cape Tripiti (Santorini, Greece) · ca. 27.5 ka BP](cape-tripiti/README.md)<br>Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4) · **check warnings** | 8 | 1.374 | 10.2% | 100.0% | 100.0% |
+| [Cerro Negro (Nicaragua) · 29 May–6 December 1995](cerro-negro-1995/README.md)<br>Primary ash and scoria fall across the full 1995 sequence · **check warnings** | 83 | 0.003252 | 1.9% | — | — |
+| [Corbetti (Ethiopia) · 1.2–1.6 ka BP](corbetti-wkyp/README.md)<br>Wendo Koshe Younger Pumice and its distal ash | 44 | 2.884 | 7.9% | 94.1% | 100.0% |
+| [Cordón Caulle 2011 eruption · June 2011](cordon-caulle-2011/README.md)<br>Preserved fallout · 101 sites including three stream banks and five ports | 101 | 1.884 | 0.4% | 93.8% | 100.0% |
+| [Cotopaxi Layer 3 (Ecuador) · 820 ± 80 yr BP](cotopaxi-layer-3/README.md)<br>Entire Layer 3 pumice fall including the upper lithic-rich bed · **check warnings** | 18 | 0.5847 | 10.2% | 100.0% | 100.0% |
+| [Cotopaxi Layer 5 (Ecuador) · Slightly younger than 1180 yr BP](cotopaxi-layer-5/README.md)<br>Entire Layer 5 black scoria fall | 27 | 0.1881 | 9.7% | 100.0% | 100.0% |
+| [El Chichón eruption · 29 March–4 April 1982 UTC](el-chichon-1982/README.md)<br>Preserved A, B and C fallout · 116 minima, one range and one distal bed · **check warnings** | 118 | 0.1504 | 2.1% | 100.0% | 100.0% |
+| [Mount Fuji Hōei eruption · 1707–1708](fuji-1707/README.md)<br>Hōei fallout · 8 whole sections and 132 minima | 140 | 0.1871 | 7.1% | 66.7% | 100.0% |
+| [Cerro Hudson eruption · 8–15 August 1991](hudson-1991/README.md)<br>Both August falls · 27 minima, four ranges and 98 measured beds · **check warnings** | 129 | 2.82 | 2.9% | 96.0% | 76.0% |
+| [Hudson Ho (Patagonia, Chile) · 17.37 ± 0.07 cal ka BP](hudson-ho/README.md)<br>Whole primary Ho fallout recorded in lake cores east and northeast of Hudson · **check warnings** | 9 | 15.48 | 41.7% | 100.0% | 100.0% |
+| [Hunga Tonga–Hunga Haʻapai · 15 January 2022](hunga-2022/README.md)<br>Airfall · 62 positions including partial stages and a provisional western cap · **check warnings** | 62 | 2.105 | 5.1% | 100.0% | 100.0% |
+| [Ilopango Tierra Blanca Joven eruption (TBJ) · 431 ± 2 CE (Smith et al.)](ilopango-tbj/README.md)<br>Total primary airfall | 168 | 40.29 | 7.6% | 90.3% | 96.8% |
+| [Kelud (Indonesia) · 13–14 February 2014](kelud-2014/README.md)<br>Main pumice, early and late ash fall · **check warnings** | 148 | 0.2536 | 0.2% | 97.5% | 100.0% |
+| [Kikai–Akahoya eruption · 7.3 ka](kikai-akahoya/README.md)<br>Plinian fallout, Unit A | 188 | 4.617 | 4.8% | 98.3% | 100.0% |
+| [Kīlauea (Hawaiʻi, USA) · 11–27 May 1924](kilauea-1924/README.md)<br>Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence | 196 | 0.002492 | 3.7% | 87.5% | 100.0% |
+| [Kolumbo (Aegean Sea, Greece) · 1650 CE](kolumbo-1650/README.md)<br>Primary fallout from all September–December explosions in undivided marine ash beds · **check warnings** | 12 | 3.291 | 8.2% | 91.7% | 100.0% |
+| [Kurile Lake KO (Kamchatka, Russia) · 8.40 ± 0.02 cal ka BP](kurile-lake-ko/README.md)<br>Kurile Lake airfall · 57 sites including eight on Paramushir | 57 | 38.16 | 11.5% | 83.4% | 69.2% |
+| [Laacher See eruption · 13,006 ± 9 cal yr BP](laacher-see/README.md)<br>Lower, middle and upper Laacher See Tephra airfall · **check warnings** | 149 | 21.28 | 3.1% | 94.1% | 93.3% |
+| [Macá MAC1 (Chile) · 1,440 ± 60 cal yr BP](maca-mac1/README.md)<br>Entire MAC1 fall from basal dark ash through light pumice, including distal D3 · **check warnings** | 13 | 2.078 | 39.4% | 77.8% | 50.0% |
+| [Mount Mazama climactic eruption · 7,682–7,584 cal yr BP](mazama/README.md)<br>Climactic airfall · 339 sites including eleven Glacier National Park profiles | 339 | 103.5 | 2.6% | 89.1% | 95.2% |
+| [Mentolat MEN1 (Patagonia, Chile) · 7.69 cal ka BP](mentolat-men1/README.md)<br>Whole MEN1 primary fall, including the graded pumice and scoria where preserved · **check warnings** | 17 | 5.894 | 15.8% | 100.0% | 100.0% |
+| [Firiplaka tephra (Milos, Greece) · c. 37 ka](milos-firiplaka/README.md)<br>Undivided primary fallout of the CA7 eruption in the Aegean Sea · **check warnings** | 14 | 1.757 | 27.5% | 85.4% | 75.0% |
+| [Minoan eruption of Santorini (Thera) · 17th–16th century BCE](minoan/README.md)<br>Plinian and co-ignimbrite airfall | 168 | 27.61 | 2.3% | 95.5% | 96.8% |
+| [Mocho-Choshuenco, Enco eruption · 1,695–1,465 cal yr BP](mocho-enco/README.md)<br>Sub-Plinian scoria fall, MC15C · **check warnings** | 42 | 0.5041 | 19.7% | 81.9% | 100.0% |
+| [Mocho-Choshuenco, Huilo eruption · 8,422–7,982 cal yr BP](mocho-huilo/README.md)<br>Main pumice fall, MC9A | 37 | 1.721 | 11.1% | 97.5% | 100.0% |
+| [Mocho-Choshuenco, Neltume eruption · 12,393–10,389 cal yr BP](mocho-neltume/README.md)<br>Main pumice fall, MC4C | 63 | 3.986 | 0.8% | 100.0% | 100.0% |
+| [Mocho-Choshuenco, Pirehueico eruption · 11,549–8,828 cal yr BP](mocho-pirehueico/README.md)<br>Plinian fallout sequence, MC5 | 31 | 1.281 | 5.3% | 90.6% | 71.4% |
+| [Monte Burney MB2 (southern Patagonia, Chile) · ~4.2 cal ka BP](monte-burney-mb2/README.md)<br>MB2 fallout · 31 sites including two 2004 fjord cores · **check warnings** | 31 | 11.41 | 13.0% | 100.0% | 100.0% |
+| [Mount St. Helens eruption · 18 May 1980](mount-st-helens-1980/README.md)<br>May 18 fallout · field survey, lake beds and preserved ash · **check warnings** | 216 | 0.9489 | 1.6% | 93.1% | 96.1% |
+| [Novarupta (Katmai) · 6–8 June 1912](novarupta-1912/README.md)<br>Episodes I–III, island ash and Katmai soil profiles | 83 | 22.48 | 1.6% | 100.0% | 100.0% |
+| [Okmok II (Alaska, USA) · 43 BCE](okmok-ii/README.md)<br>Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3 | 34 | 0.2378 | 9.5% | 100.0% | 100.0% |
+| [Oldoinyo Lengai (Tanzania) · 2007–08 CE](oldoinyo-lengai-2007/README.md)<br>Cumulative ash and lapilli fall across all explosive phases | 146 | 0.01101 | 5.2% | 100.0% | 100.0% |
+| [Mount Pinatubo, 1991 · June–July 1991 CE](pinatubo-1991-layer-c/README.md)<br>Preserved A–D fallout · 268 sites after matching same-section beds | 268 | 6.29 | 4.0% | 100.0% | 100.0% |
+| [Raluan Scoria (New Britain, Papua New Guinea) · ~6.9 ka (radiocarbon BP)](raluan-scoria/README.md)<br>Entire basaltic Raluan Scoria Fall Member · **check warnings** | 26 | 0.1565 | 30.0% | 100.0% | 100.0% |
+| [Reclús R1 (southern Patagonia, Chile and Argentina) · ~14.9 cal ka BP](reclus-r1/README.md)<br>Whole primary R1 fall, including three successive beds at Lago Dorotea · **check warnings** | 31 | 13.06 | 37.8% | 96.4% | 100.0% |
+| [El Reventador (Ecuador) · 3 November 2002](reventador-2002/README.md)<br>Ash fall observed 3–6 November, mixed compaction · **check warnings** | 68 | 0.08494 | 11.6% | 96.9% | 85.7% |
+| [Sakurajima An-ei eruption · 1779–1782 CE](sakurajima-anei/README.md)<br>P2 airfall · 97 sites including the Akechi volume per area range | 97 | 0.263 | 1.2% | 93.2% | 82.4% |
+| [Sakurajima Bunmei eruption · 1471–1476 CE](sakurajima-bunmei/README.md)<br>P3 fallout · 115 sites including Matsumoto trench 6 | 115 | 0.5191 | 5.3% | 92.4% | 100.0% |
+| [Sakurajima Satsuma eruption · 12.8 cal ka BP](sakurajima-satsuma/README.md)<br>P14 retained fallout · 76 sites after excluding Nakao soil | 76 | 7.102 | 2.0% | 98.1% | 100.0% |
+| [Salak Orange Tuff (West Java, Indonesia) · 34.3–17.2 cal ka BP](salak-orange-tuff/README.md)<br>Whole primary Orange Tuff fall at terrain-registered field sites | 102 | 1.756 | 4.0% | 98.5% | 94.7% |
+| [Santa María (Guatemala) · 1902–1903](santa-maria-1902/README.md)<br>Plinian pumice, alternating sands and late ash · **check warnings** | 73 | 5.613 | 1.1% | 85.0% | 88.2% |
+| [Shikotsu caldera-forming eruption · ca. 45–46 ka](shikotsu-1/README.md)<br>Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui | 296 | 205.8 | 0.4% | 96.6% | 96.8% |
+| [Sii Aks (Tseax, Canada) · c. 1700 CE](sii-aks-1700/README.md)<br>Satellite and main-cone primary tephra fall | 118 | 0.001763 | 1.8% | 100.0% | 96.3% |
+| [La Soufrière, St Vincent, April 2021 · 9–22 April 2021 CE](soufriere-st-vincent-2021/README.md)<br>Preserved U1–U7 fallout with early-unit minima | 73 | 0.02131 | 14.2% | 100.0% | 100.0% |
+| [Mount Spurr, Crater Peak (Alaska) · 1992 CE](spurr-1992/README.md)<br>June, August and September primary fallout, partial-section minima · **check warnings** | 61 | 0.4986 | 5.1% | — | — |
+| [Sunset Crater (Arizona, USA) · c. 1085 CE](sunset-crater-1085/README.md)<br>Preserved fallout at 101 sites including two surveyed soil profiles | 101 | 0.3933 | 4.0% | 100.0% | 100.0% |
+| [Tajogaite eruption, La Palma · 19 September–13 December 2021](tajogaite-2021/README.md)<br>Ash and lapilli at 285 sites · three additional sections | 285 | 0.02747 | 2.6% | 98.2% | 94.4% |
+| [Mount Tambora eruption · April 1815 CE](tambora/README.md)<br>Preserved fallout sequence including basal F-1 · **check warnings** | 75 | 51.28 | 12.7% | 100.0% | 100.0% |
+| [Taupō eruption · 232 CE](taupo-232/README.md)<br>Preserved fallout including late ash · 249 of 262 sites give minima · **check warnings** | 262 | 26.86 | 0.5% | 100.0% | 90.9% |
+| [Tōya caldera-forming eruption · 109 ± 3 ka](toya/README.md)<br>Widespread Tōya ash and basal Unit 1 fallout · 77 sites | 77 | 32.65 | 14.8% | 96.2% | 100.0% |
+| [Upper Scoriae 2 (Santorini, Greece) · 54 ± 3 ka](upper-scoriae-2/README.md)<br>US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1) · **check warnings** | 24 | 0.9544 | 3.2% | 100.0% | 100.0% |
+| [Veiðivötn, 1477 CE · 1477 CE](veidivotn-1477/README.md)<br>Basaltic primary fallout across units | 43 | 4.955 | 0.8% | 84.4% | 100.0% |
+| [Somma–Vesuvius, 1631 eruption · 16 December 1631 CE (onset)](vesuvius-1631/README.md)<br>Primary fallout including late ash and tentative Monticchio bed | 73 | 0.2056 | 8.4% | 90.0% | 75.0% |
+| [Somma–Vesuvius, Pollena eruption · 5 November 472 CE](vesuvius-pollena-472/README.md)<br>Main fallout sequence and late ash | 123 | 0.5571 | 7.7% | 100.0% | 100.0% |
+| [Vourvoulos (Santorini, Greece) · 126.5 ± 2.9 ka](vourvoulos/README.md)<br>V-A pumice fall and probable undifferentiated LC21 ash | 30 | 0.116 | 29.4% | 100.0% | 100.0% |
+| [Youngest Toba Tuff eruption (YTT) · 73.88 ± 0.32 ka](ytt/README.md)<br>Primary YTT airfall | 109 | 1408 | 12.3% | 93.1% | 85.7% |
 
 ## Wrapped angular covariance archive
 

@@ -36,7 +36,7 @@ def validate(folder, data, meta, mode):
     identity = read_json(folder, "artifacts.json")["identity"]
     if (identity["continuation"] != mode or identity["input_sha256"] != meta["input_sha256"]
             or not verified_release(folder, identity)
-            or not verified_estimates(folder, folder / "volume-methods")):
+            or not verified_estimates(folder, folder / "volume-methods", archived=True)):
         raise ValueError(f"Unverified edition at {folder}")
     report = read_json(folder, "report.json")
     if sorted(report["fit"]["training_rows"]) != sorted(data.row_ids):

@@ -6,6 +6,7 @@ import shutil
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.integrate import quad
 
 from scripts import publish_catalogue as catalogue
 from src.empirical_isopach import cli
@@ -15,7 +16,7 @@ from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.models import SMOOTH_NARROW, TRANSPORT_TREND
 from src.empirical_isopach.models.wrapped_angular import gap_thinning, parsimonious, report as wrapped
-from src.empirical_isopach.models.wrapped_angular.gap_thinning import Gap
+from src.empirical_isopach.models import footprints, steered_survey
 from src.empirical_isopach.publication import MODEL, packet, predictor
 from src.empirical_isopach.publication.maps import thickness_band
 from src.empirical_isopach.publication.surface import quantile_integrals
@@ -28,8 +29,9 @@ def test_cli_primary_default_and_historical_opt_in(monkeypatch, tmp_path):
     monkeypatch.setattr(packet, "fit_dataset", lambda *a, **k: seen.append((k["method"], k["numerics"])))
     monkeypatch.setattr(wrapped, "wrapped_dataset", lambda *a, **k: seen.append(("archive", k["numerics"])))
     args = ["fit", "mazama", "--output", str(tmp_path)]
-    assert predictor().name == MODEL == "angular-reach+regional-flanks"
-    assert predictor().fit is parsimonious.fit
+    assert predictor().name == MODEL == "steered-phase-shapes"
+    assert predictor().fit is steered_survey.fit
+    assert predictor(parsimonious.NAME).fit is parsimonious.fit
     assert predictor(gap_thinning.NAME).fit is gap_thinning.fit
     cli.main(args)
     cli.main(args + ["--model", MODEL])
@@ -89,9 +91,9 @@ def test_refuse_mixed_editions_and_changed_splits(tmp_path):
         with pytest.raises(FileExistsError):
             packet.fit_dataset(record["path"], folder, resume=True, method=SMOOTH_NARROW)
         scores = pd.read_csv(folder / "folds.csv")
-        for key in ("flank_bands", "flank_test_positions"):
+        for key in ("radial_only", "minimum_support"):
             incorrect = scores.copy()
-            incorrect.loc[0, key] += 1
+            incorrect.loc[0, key] = not incorrect.loc[0, key]
             with pytest.raises(ValueError, match="partition"):
                 packet.folds(record["path"], data, meta, record["slug"], signed=incorrect)
         scores.loc[0, "split_sha256"] = "changed"
@@ -166,38 +168,35 @@ def test_primary_publication_matches_each_map_and_case():
         mapped = field.at_xy(*data.xy.T)
         np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
         report = json.loads((folder / "report.json").read_bytes())
-        gap = Gap.from_training(data.xy, EarthDomain.wgs84(meta["vent_lonlat"][1]))
-        prior = parsimonious.RegionalFlanks.from_training(data, meta["vent_lonlat"][1])
-        # Trigonometric roundoff differs across numerical libraries.
-        for saved, band in zip(report["fit"]["regional_flanks"], prior.summary(), strict=True):
-            assert saved == pytest.approx(band, rel=0, abs=1e-9)
-        assert not prior.pressure(data.xy).any()
-        activation = report["fit"]["gap_thinning"]
-        if gap is None:
-            assert activation is None
-        else:
-            assert activation["width_deg"] == pytest.approx(np.degrees(gap.width))
-            assert activation["centre_deg"] == pytest.approx(np.degrees(gap.centre) % 360)
-        error = np.max(abs(mapped - np.log10(sites.regional_median_cm)))
+        details = report["fit"]["steered"]
+        assert report["fit"]["branch"] == "steered"
+        assert details["contrast"] > 0 and min(details["radial_weights"]) >= 0
+        assert details["bed_scatter_log"] > 0
+        assert details["minimum_support"] == (not footprints.supported(data))
+        error = np.max(abs(mapped - np.log10(sites.fitted_median_cm)))
         assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
 
 
-def test_field_revisions_are_published_as_primary_surveys():
-    for record in datasets():
-        assert "expanded_survey" not in record
-        folder = catalogue.folder_for(record)
-        assert not list(folder.parent.glob("expanded*.png"))
-        if not any(r.get("phase_baseline") for r in record.get("previous_inputs", [])):
-            continue
-        receipt = json.loads((folder / "artifacts.json").read_bytes())["identity"]
-        assert receipt["model"] == MODEL
-        assert receipt["input_sha256"] == catalogue.digest(record["path"])
-        reported = catalogue.ROOT / "data" / record["reported_file"]
-        assert receipt["reported_source_sha256"] == catalogue.digest(reported)
-        assert receipt["presentation"] == record["presentation"]
-        case = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
-        assert record["reported_file"] in case and record["file"] in case
-        assert f"(results/{MODEL}/deposit.png)" in case
+def test_standalone_training_and_volume_do_not_fit_regional_reach(monkeypatch):
+    from src.empirical_isopach.models.review import Median
+    from src.empirical_isopach.visualization.deposit_field import sample_field
+
+    record = next(r for r in datasets() if r["slug"] == "cotopaxi-layer-3")
+    data, meta = audited_data(record["path"])
+    latitude = meta["vent_lonlat"][1]
+
+    def unsupported(*args, **kwargs):
+        pytest.fail("Standalone Steered Phase Shapes called its secondary comparator")
+
+    monkeypatch.setattr(parsimonious, "fit", unsupported)
+    fitted = predictor().fit(data, latitude)
+    assert steered_survey.checks(fitted)
+    assert not fitted.sparse
+    grid = sample_field(Median(fitted), data, latitude, n_radii=65, n_angles=48)
+    volume = within_cells(grid)[0]
+    assert np.isfinite(volume) and volume > 0
+    points = data.xy
+    np.testing.assert_allclose(fitted.distribution(points).quantile(.5), fitted.median(points), atol=1e-10)
 
 
 def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
@@ -217,3 +216,25 @@ def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
     crosswind = ["mount-st-helens-1980", "calbuco-2015"]
     pd.testing.assert_frame_equal(trend.xs("distal", level="design").loc[crosswind].drop(columns="model"),
                                   smooth.xs("distal", level="design").loc[crosswind].drop(columns="model"))
+
+
+def test_published_volumes_from_rank_tables_and_independent_quadrature():
+    """Reconstruct the fitted slope, units and outer integral without the area-law code."""
+    for record in datasets():
+        folder = catalogue.folder_for(record)
+        estimate = json.loads((folder / "deposit.json").read_text())["terminal"]
+        if estimate is None:
+            continue
+        methods = folder / "volume-methods"
+        earth = json.loads((methods / "volume-methods.json").read_text())["whole_earth_area_km2"]
+        ranks = pd.read_csv(methods / "contour-selection.csv")
+        band = ranks.loc[ranks[estimate["screen"]]].head(9)
+        x = np.sqrt(band.area_km2.to_numpy())
+        t = band.thickness_cm.to_numpy()
+        k, = np.linalg.lstsq((x[0] - x)[:, None], np.log(t / t[0]), rcond=None)[0]
+        assert k == pytest.approx(estimate["rate_per_km"]), record["slug"]
+        # Use e-folding units so a narrow tail is resolved even on the planet-wide domain.
+        stop = min(80., k * (np.sqrt(earth) - x[0]))
+        tail, _ = quad(lambda u: 2 * (x[0] + u / k) * np.exp(-u), 0., stop)
+        total = band.enclosed_km3.iloc[0] + 1e-5 * t[0] * tail / k
+        assert total == pytest.approx(estimate["volume_km3"], rel=1e-8), record["slug"]

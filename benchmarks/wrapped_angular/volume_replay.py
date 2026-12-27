@@ -19,7 +19,7 @@ def verify_volumes(record, native=None):
     rec = json.loads((home / "volume-methods.json").read_text())
     assert rec["protocol"] == PROTOCOL and meta["input_sha256"] == rec["input_sha256"]
     assert rec["observation_model"] == OBSERVATION_MODEL
-    assert verified_estimates(native, home)
+    assert verified_estimates(native, home, archived=True)
     assert rec["native_median_grid_sha256"] == digest(native / "median-grid.npz")
     profiles = pd.read_csv(home / "profiles.csv")
     sample = profiles.iloc[np.linspace(0, len(profiles) - 1, 5, dtype=int)]

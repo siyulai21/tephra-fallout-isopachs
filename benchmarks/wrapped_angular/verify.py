@@ -44,7 +44,7 @@ def verify_map(folder, data, meta, sources):
         f"# {presentation['title']} · Wrapped angular covariance\n\n{case_summary(presentation)}\n"
     )
     field = read_grid(folder / "median-grid.npz")
-    outer = outer_contour(field, data)
+    outer = outer_contour(field, data, archived=True)
     inner = inner_contour(field, data, outer)
     for key in ("level_cm", "target_fraction", "inside", "accepted_rows", "target_met", "minimum_enclosed"):
         assert receipt["outer_contour"][key] == outer[key]

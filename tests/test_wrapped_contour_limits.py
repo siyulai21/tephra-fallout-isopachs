@@ -35,7 +35,7 @@ def observations(xy):
     return SimpleNamespace(xy=np.asarray(xy), row_ids=np.arange(2, 2 + len(xy)))
 
 
-def test_outer_contour_uses_90_percent_and_the_one_centimetre_floor():
+def test_outer_contour_uses_90_percent_and_the_half_centimetre_floor():
     data = observations(np.zeros((10, 2)))
     field = SimpleNamespace(central=lambda xy: np.log10([8] * 8 + [4, 0.25]))
     outer = outer_contour(field, data)
@@ -49,7 +49,11 @@ def test_outer_contour_uses_90_percent_and_the_one_centimetre_floor():
 
     field = SimpleNamespace(central=lambda xy: np.full(len(xy), np.log10(0.5)))
     outer = outer_contour(field, data)
-    assert (outer["level_cm"], outer["inside"], outer["target_met"]) == (1, 0, False)
+    assert (outer["level_cm"], outer["inside"], outer["target_met"]) == (.5, 11, True)
+    assert outer_contour(field, data, archived=True)["level_cm"] == 1.
+    field = SimpleNamespace(central=lambda xy: np.log10([4] * 9 + [.4, .25]))
+    outer = outer_contour(field, data)
+    assert (outer["level_cm"], outer["inside"], outer["target_met"]) == (.5, 9, False)
 
 
 def test_innermost_contour_requires_a_site_in_the_vent_component():

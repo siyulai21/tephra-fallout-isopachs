@@ -164,7 +164,7 @@ def test_downloads_and_every_published_level():
         base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
         receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
-        assert properties["model"] == receipt["model"] == "angular-reach+regional-flanks"
+        assert properties["model"] == receipt["model"] == export.MODEL
         assert properties["input_sha256"] == receipt["input_sha256"]
         assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == layer["grids"][slug]
         assert properties["review"].strip()
@@ -188,7 +188,13 @@ def test_downloads_and_every_published_level():
         assert "draw_lower95_km3" not in properties and "draw_upper95_km3" not in properties
         assert properties["median_map_km3"] == receipt["median_map_volume_km3"]
         with (base / "volume-methods/volume-methods.csv").open(encoding="utf-8", newline="") as stream:
-            laws = {r["method"]: r for r in csv.DictReader(stream) if r["principal"] == "True"}
+            laws = {r["method"]: r for r in csv.DictReader(stream) if r["selected_band"] == "True"}
+        assert [k for k, r in laws.items() if r["principal"] == "True"] == ["terminal exponential"]
+        t = receipt["terminal"]
+        assert properties["principal_volume_km3"] == pytest.approx(t["volume_km3"])
+        assert properties["terminal_cm"] == pytest.approx(t["outer_cm"])
+        assert properties["tail_km3"] == pytest.approx(t["distal_km3"])
+        assert float(laws["terminal exponential"]["volume_km3"]) == pytest.approx(t["volume_km3"])
         for method in ("multi-segment exponential", "power law", "Weibull"):
             law = laws[method]
             assert properties["contour_screen"] == law["screen"]
@@ -240,16 +246,17 @@ def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():
         p = feature["properties"]
         packet = export.ROOT / "eruptions" / p["slug"] / "results" / export.MODEL
         report = json.loads((packet / "report.json").read_bytes())
-        assert p["flank_bands"] == len(report["fit"]["regional_flanks"])
-        assert p["gradual_transport"] is (report["fit"]["branch"] == "crosswind")
-        assert p["gap_thinning_active"] is (report["fit"]["gap_thinning"] is not None)
+        assert p["phase_steering"] is report["fit"]["steered"]["transport"]
+        assert p["narrow_crest"] is report["fit"]["steered"]["narrow_crest"]
+        assert p["steered_minimum_support"] is report["fit"]["steered"]["minimum_support"]
         with (packet / "folds.csv").open(encoding="utf-8") as stream:
             folds = list(csv.DictReader(stream))
         assert folds and all(r["eruption"] == p["slug"] and r["model"] == p["model"]
                              and r["input_sha256"] == p["input_sha256"] for r in folds)
         for design in ("geographic", "distal"):
             rows = [r for r in folds if r["design"] == design and int(r["measured"])]
-            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95")):
+            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95"),
+                                ("absolute_log_error", "measured_absolute_log_error")):
                 actual = p[f"{design}_measured_{key}"]
                 if rows:
                     assert actual == pytest.approx(np.mean([float(r[metric]) for r in rows]), rel=1e-8)

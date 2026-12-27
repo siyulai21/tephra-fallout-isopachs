@@ -4,7 +4,7 @@
 
 ## Current reconstruction · 26 December 2026
 
-The [revised survey](../../../../eruptions/sakurajima-anei/README.md) has 97 stations. Angular Reach with regional flanks gives a median-map bulk volume of **2.724 km³**, compared with [2.740 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../../eruptions/sakurajima-anei/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../../eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json)
+The [revised survey](../../../../eruptions/sakurajima-anei/README.md) has 97 stations. Angular Reach with regional flanks gives a median-map bulk volume of **2.724 km³**, compared with [2.740 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-anei/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-anei/results/angular-reach+regional-flanks/report.json)
 
 The interpolated median at Akechi is 0.17 cm, above the historical range. The 4 cm overview ends well short of this station. Eight sites lie outside that contour and measured outer coverage remains below the nominal 95%. Preserving the reported range changes the effective measurement and interval counts.
 

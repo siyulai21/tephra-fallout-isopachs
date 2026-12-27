@@ -1,6 +1,6 @@
 # Calbuco 2015 · the two main falls
 
-[Two-pulse map](../../../eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
+[Two-pulse map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
 ## Lago Nahuel Huapi
 

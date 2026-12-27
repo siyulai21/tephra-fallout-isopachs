@@ -8,6 +8,7 @@ import pytest
 
 from benchmarks.wrapped_angular import transport_status as status
 from src.empirical_isopach.models.wrapped_angular.report import publication_lock
+from src.empirical_isopach.thickness_area.estimates import verified_estimates
 
 
 def test_snapshot_preserves_older_edition_and_all_transport_combinations(tmp_path):
@@ -53,6 +54,9 @@ def test_real_receipt_is_compared_with_expected_history_and_settings(published_a
     folder = status.ROOT / "eruptions/mocho-enco/results/wrapped-angular-covariance"
     raw = (folder / "artifacts.json").read_bytes()
     identity = json.loads(raw)["identity"]
+    # Historical checks pin the volume edition. The current reader must still reject it.
+    assert verified_estimates(folder, folder / "volume-methods", archived=True)
+    assert not verified_estimates(folder, folder / "volume-methods")
     assert status.validate(folder, identity, sha256(raw).hexdigest()) == "verified"
     assert status.validate(folder, identity, "0" * 64) == "wrong reference"
     assert status.validate(folder, {**identity, "engine_sha256": "0" * 64}) == "invalid fit"

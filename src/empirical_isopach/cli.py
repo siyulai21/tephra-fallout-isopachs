@@ -12,7 +12,7 @@ from .models.wrapped_angular.geometry import (
 )
 from .models.wrapped_angular.packet import FAMILY
 from .models.wrapped_angular.reach import TREND, FAMILY as ANGULAR
-from .publication import MODEL, PROTOCOLS
+from .publication import MODEL, PROTOCOLS, SECONDARY
 
 
 def fit_arguments(parser):
@@ -21,7 +21,7 @@ def fit_arguments(parser):
     parser.add_argument("--name", help="Report and figure title")
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
     parser.add_argument("--model", choices=(*PROTOCOLS, FAMILY, ANGULAR),
-                        help=f"Publication model (default {MODEL}). Second choice {SMOOTH_NARROW}")
+                        help=f"Publication model (default {MODEL}). Second choice {SECONDARY}")
     parser.add_argument("--numerics", choices=tuple(BACKENDS),
                         help="Default accelerated for the primary model, reference for historical wrapped fits")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
@@ -36,7 +36,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command")
     fit_arguments(commands.add_parser("fit", aliases=["global"], help="Fit the whole-Earth fallout model"))
     fit_arguments(commands.add_parser("compare", help="Fit the model under the original output layout"))
-    volumes = commands.add_parser("volumes", help="Recalculate four bulk volumes from a verified fit")
+    volumes = commands.add_parser("volumes", help="Recalculate bulk volumes from a verified fit")
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
@@ -189,14 +189,15 @@ def main(argv=None):
 
         output = args.output or args.fit / "volume-methods"
         rows = calculate(resolve_dataset(args.csv), args.fit, output)
-        print(rows.loc[rows.principal, ["method", "volume_km3", "screen"]].to_string(index=False))
+        selected = rows.get("selected_band", rows.principal)
+        print(rows.loc[selected, ["method", "volume_km3", "screen", "principal"]].to_string(index=False))
     elif args.command == "methods":
         for model in active.values():
             print(f"{model.name}  ·  {model.description}")
     elif args.command == "benchmark":
         from .models.benchmark import benchmark
 
-        defaults = models if args.transport else active
+        defaults = models if args.transport else (MODEL, SECONDARY)
         selected = [models[name] for name in dict.fromkeys(args.model or defaults)]
         print(benchmark(selected, args.output, args.case, args.reference).to_string())
     elif args.command == "review":
