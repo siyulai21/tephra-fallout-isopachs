@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.2056 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.06757 km³ (32.9%) in the exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2126 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.233 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.09504 km³ (40.8%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2126 km³.
 
 [Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
@@ -35,9 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Joint) | 0.2706 | 58.6% |
+| [late_ash](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/late_ash) | 0.06276 | 58.8% |
+| [main](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/main) | 0.2079 | 58.5% |
+
+No separate excess map is supported. A subtotal can omit fallout. Two positive sections cannot separate additional ash from the main southeastward fall and later ash. West and southwest coverage remains limited.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 22 / 22 | 0.472 | 0.457 |
+| Outer quarter | 8 / 8 | 0.587 | 0.684 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.4379 | 0.2134 | 6.6 | 0.2305 |
 

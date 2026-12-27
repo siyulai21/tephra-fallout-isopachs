@@ -19,7 +19,7 @@ def caution(receipt, report):
     if "terminal" in receipt:
         t = receipt["terminal"]
         if t is None:
-            notes.append("Too few bracketed contours for a terminal volume.")
+            notes.append("Too few bracketed contours for a segmented volume.")
         else:
             if t["screen"] != "quarter-perimeter":
                 notes.append(f"Limited contour support ({t['screen']}).")
@@ -83,9 +83,9 @@ def volume_note(receipt):
         return ""
     return (f"**{t['volume_km3']:.4g} km³ of bulk fallout** includes {t['mapped_core_km3']:.4g} km³ "
             f"inside the {t['outer_cm']:.3g} cm isopach and {t['distal_km3']:.4g} km³ "
-            f"({t['distal_km3']/t['volume_km3']:.1%}) in the exponential tail. "
+            f"({t['distal_km3']/t['volume_km3']:.1%}) in the segmented exponential tail. "
             f"The {t['screen']} screen retains {t['bracketed_ranks']} ranks. "
-            f"The outermost {t['ranks']} determine the slope. Limiting that fit to one doubling "
+            f"The outermost {t['ranks']} set the initial slope. A single exponential fitted over one doubling "
             f"gives {t['one_octave_km3']:.4g} km³. ")
 
 

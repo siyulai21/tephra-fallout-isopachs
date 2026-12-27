@@ -497,11 +497,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.011122516986571317,
-    "distal_km3": 0.9073509182100008,
-    "volume_km3": 2.773346797141281,
+    "distal_km3": 1.305847429433279,
+    "volume_km3": 3.1718433083645587,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.133577511179758,
@@ -512,7 +512,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 120,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.3494110070662157
+    "perimeter_in_hull": 0.3494110070662157,
+    "segmented": true
   },
   "eruption": "Cerro Hudson eruption",
   "observation_policy": {
@@ -771,5 +772,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "c5d1d1ed42e96a91a00bf7b3e257432a60435fd22fff47ce8cf19106fbe459f3"
+  "figure_sha256": "b43717af4c16a0b210ca0c4a577cf1381f3b3755a4e9227237f0f63ba7f805ad"
 }

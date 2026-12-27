@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 12 observations · **3.291 km³ of bulk fallout** includes 1.344 km³ inside the 1.41 cm isopach and 1.946 km³ (59.1%) in the exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 3.588 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 12 observations · **4.23 km³ of bulk fallout** includes 1.344 km³ inside the 1.41 cm isopach and 2.886 km³ (68.2%) in the segmented exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.588 km³.
 
 [Reported CSV](../../data/inputs/kolumbo-1650-reported.csv) · [Fitting CSV](../../data/inputs/kolumbo-1650-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kolumbo-1650/provenance.json) · [Field audit and sensitivity](../../data/audits/kolumbo-1650/README.md)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 3.997 | 3.513 | 701.1 | 3.26 |
 

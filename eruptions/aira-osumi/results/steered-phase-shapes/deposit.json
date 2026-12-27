@@ -648,11 +648,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0012472941188014935,
-    "distal_km3": 120.51602468727555,
-    "volume_km3": 281.74992169835446,
+    "distal_km3": 170.62961242104655,
+    "volume_km3": 331.8635094321254,
     "ranks": 9,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.03938842667912289,
@@ -663,7 +663,8 @@
     "bracketed_ranks": 32,
     "thicker_sites": 192,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.25013104949457615
+    "perimeter_in_hull": 0.25013104949457615,
+    "segmented": true
   },
   "eruption": "Aira caldera-forming eruption",
   "observation_policy": {
@@ -1077,5 +1078,5 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "603aef82ef51d65fbf5ecb4c78f118c9b2f9d3a3bd593cd479348cc730004891"
+  "figure_sha256": "a2450d753fb530ff87b00c2597e6128cb4446545af67a30bc6c8bf0a1060e9fe"
 }

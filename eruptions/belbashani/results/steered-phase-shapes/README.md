@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 17 accepted observations · ca. 400 ka · Plinian pumice, terminal ash and intercalated pumice falls
 
-**1.504 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 0.9271 km³ (61.6%) in the exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 determine the slope. Limiting that fit to one doubling gives 1.715 km³. The whole-Earth median map integrates directly to 6.946 km³. The pointwise 25th and 75th percentile surfaces integrate to 2.251 and 42.21 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.969 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 1.392 km³ (70.7%) in the segmented exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 1.715 km³. The whole-Earth median map integrates directly to 6.946 km³. The pointwise 25th and 75th percentile surfaces integrate to 2.251 and 42.21 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

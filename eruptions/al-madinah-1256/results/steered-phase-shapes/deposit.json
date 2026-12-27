@@ -445,11 +445,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.40235481863625594,
-    "distal_km3": 0.0014736715434602798,
-    "volume_km3": 0.006938018305030699,
+    "distal_km3": 0.0020354995339776586,
+    "volume_km3": 0.007499846295548078,
     "ranks": 9,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.06967975990756584,
@@ -460,7 +460,8 @@
     "bracketed_ranks": 21,
     "thicker_sites": 98,
     "thinner_sites": 8,
-    "perimeter_in_hull": 0.42639757229561576
+    "perimeter_in_hull": 0.42639757229561576,
+    "segmented": true
   },
   "eruption": "Al Madinah, Harrat Rahat 1256",
   "observation_policy": {
@@ -743,5 +744,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "0c729ab071697f13f82c9a1851650b1ecaf315da052dd11ac3176ec2fd8f829a"
+  "figure_sha256": "2d8c035b7da1535fcf5bb8ac914190d6b012b0531a5789feac66aa30d1a1cc79"
 }

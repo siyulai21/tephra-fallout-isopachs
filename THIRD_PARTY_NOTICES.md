@@ -6,7 +6,9 @@ The interactive atlas serves Leaflet 1.9.4 and its assets from the published npm
 
 Current maps bundle the [Natural Earth 1:10-million coastline](https://github.com/nvkelso/natural-earth-vector/blob/ace5fed0eaf3c6c03c951e75b439ba8fffbc218e/geojson/ne_10m_coastline.geojson), version 5.0.0 GeoJSON, losslessly compressed as `src/empirical_isopach/assets/ne_10m_coastline.geojson.gz`. [Pinned source, original/compressed SHA-256 and transformation record](src/empirical_isopach/assets/coastline-source.json).
 
-The bundled Natural Earth polygons provide geographic context. The primary isopach plates use GSHHG shorelines and shaded relief from NOAA ETOPO 2022 and Copernicus DEM. [Shorelines](src/empirical_isopach/assets/shorelines/README.md) · [Elevation sources and licence](src/empirical_isopach/assets/relief/README.md) [Pinned land and lake sources, hashes and display simplification](src/empirical_isopach/assets/land-source.json)
+The bundled Natural Earth polygons provide geographic context. The primary isopach plates and interactive atlas use GSHHG shorelines and shaded relief from NOAA ETOPO 2022 and Copernicus DEM. [Shorelines](src/empirical_isopach/assets/shorelines/README.md) · [Elevation sources and licence](src/empirical_isopach/assets/relief/README.md) · [Pinned land and lake sources, hashes and display simplification](src/empirical_isopach/assets/land-source.json)
+
+Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 The principal input figures use Natural Earth Populated Places Simple for place-name labels. [Pinned version, retained fields and hashes](src/empirical_isopach/assets/places-source.json)
 

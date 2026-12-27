@@ -373,11 +373,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.14656183867376832,
-    "distal_km3": 0.000637646293631236,
-    "volume_km3": 0.003252319448013636,
+    "distal_km3": 0.0008932357581213431,
+    "volume_km3": 0.0035079089125037433,
     "ranks": 9,
     "inner_cm": 0.8408964152537145,
     "rank_fit_rmse_log_cm": 0.0780277999725936,
@@ -388,7 +388,8 @@
     "bracketed_ranks": 28,
     "thicker_sites": 77,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.33617753286223334
+    "perimeter_in_hull": 0.33617753286223334,
+    "segmented": true
   },
   "eruption": "Cerro Negro, 1995",
   "observation_policy": {
@@ -748,5 +749,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "83c9714b241d5df4ac3913afb7b5cc89355995198ad15cd62954421daaf84ba9"
+  "figure_sha256": "acb37cf5b858c3a6d716ae7f68e800963a0c41df1b15b4af8faffd8b8db96c0a"
 }

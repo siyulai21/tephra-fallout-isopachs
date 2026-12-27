@@ -11,7 +11,7 @@ from ..visualization.deposit_maps import frames
 from ..visualization.thickness_band import median_trials
 from ..models import STEERED
 from ..thickness_area.contours import rank_table
-from ..thickness_area.terminal import terminal_estimate
+from ..thickness_area.terminal import segmented_estimate
 from . import LABELS
 
 
@@ -58,7 +58,7 @@ def render(folder, data, meta, name, field, info):
                    thickness_area_sha256=digest(folder / "thickness-area.csv"), **checks)
     if method == STEERED:
         ranks, _, _ = rank_table(field, data)
-        receipt["terminal"] = terminal_estimate(ranks, np.sqrt(np.pi)*field.radii[-1])
+        receipt["terminal"] = segmented_estimate(ranks, np.sqrt(np.pi)*field.radii[-1])
     publish_plate(folder, data, meta, name, receipt, field=field, wrapped_page=False)
     views = receipt["map_views"]
     shown = sorted({cm for view in views.values() for cm in view["visible_levels_cm"]})

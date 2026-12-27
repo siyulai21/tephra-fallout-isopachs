@@ -286,11 +286,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0964791276986368,
-    "distal_km3": 0.08194905830024839,
-    "volume_km3": 0.1881329151049312,
+    "distal_km3": 0.1177387549600475,
+    "volume_km3": 0.22392261176473033,
     "ranks": 6,
     "inner_cm": 32.0,
     "rank_fit_rmse_log_cm": 0.004789197829137089,
@@ -301,7 +301,8 @@
     "bracketed_ranks": 6,
     "thicker_sites": 18,
     "thinner_sites": 6,
-    "perimeter_in_hull": 0.43785898459836803
+    "perimeter_in_hull": 0.43785898459836803,
+    "segmented": true
   },
   "eruption": "Cotopaxi Layer 5",
   "presentation": {
@@ -498,5 +499,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "128cd671b2eccb01bac6258adc5a26ce841a6bcced152990e13aba353f78f2da"
+  "figure_sha256": "f4af9bd6cebef2a12ffa0ff7ccc4e1d82431c14059b8df45899b120c195e4fc7"
 }

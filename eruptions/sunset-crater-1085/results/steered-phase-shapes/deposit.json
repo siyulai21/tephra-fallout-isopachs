@@ -399,11 +399,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.09603575252481641,
-    "distal_km3": 0.10155171258985177,
-    "volume_km3": 0.3933271713641965,
+    "distal_km3": 0.14069126454045242,
+    "volume_km3": 0.4324667233147972,
     "ranks": 9,
     "inner_cm": 53.81737057623773,
     "rank_fit_rmse_log_cm": 0.04367655921685607,
@@ -414,7 +414,8 @@
     "bracketed_ranks": 12,
     "thicker_sites": 81,
     "thinner_sites": 13,
-    "perimeter_in_hull": 0.2560491577644084
+    "perimeter_in_hull": 0.2560491577644084,
+    "segmented": true
   },
   "eruption": "Sunset Crater, c. 1085",
   "observation_policy": {
@@ -727,5 +728,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "d775805c4e1f948b9c514f9315811c7836ef3ca95f2ea8d371d687344df71268"
+  "figure_sha256": "09fa294864f79578db8cf37b03a2b2c412dee24f5a3f9f265cea576ab36b8661"
 }

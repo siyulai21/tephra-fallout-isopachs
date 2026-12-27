@@ -1,0 +1,77 @@
+"""Render the atlas DEM in Web Mercator, using the same local shorelines as the plates."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from src.empirical_isopach.core.catalog import datasets
+from src.empirical_isopach.core.observations import read_observations
+from src.empirical_isopach.visualization import shorelines as coast
+from src.empirical_isopach.visualization.relief import isopach_terrain
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT / "docs/terrain"
+RADIUS = 6378.137
+
+
+def render(vent, span, size, name):
+    # Pixel centres in spherical Web Mercator. Approximate ground distances
+    # at the vent affect illumination and DEM selection only.
+    world = vent is None
+    lon, lat = vent or (0., 0.)
+    centre = np.arcsinh(np.tan(np.radians(lat)))
+    half = np.pi if world else span / (2 * RADIUS * np.cos(np.radians(lat)))
+    axis = (np.arange(size) + .5) / size - .5
+    east = lon + np.degrees(2 * half * axis)
+    north = np.degrees(np.arctan(np.sinh(centre - 2 * half * axis)))
+    tier = "i" if span > 1000 else "h" if span > 150 else "f"
+    use = vent or (0., 0.)
+    image = np.empty((size, size, 3), np.uint8)
+    # Bound peak memory on the global background.
+    for start in range(0, size, 256 if world else size):
+        sl = slice(start, start + (256 if world else size))
+        x, y = np.meshgrid(east, north[sl])
+        mask = coast.geographic_mask(x, y, tier, la_palma=coast.la_palma_vent(use),
+                                     calbuco=coast.calbuco_vent(use), st_vincent=coast.st_vincent_vent(use))
+        rgb, dem = isopach_terrain(x, y, mask, axis * span, -axis[sl] * span)
+        image[sl] = np.rint(rgb * 255).astype(np.uint8)
+    pic = Image.fromarray(image)
+    if not world:
+        fade = np.clip((.5 - abs(axis)) * 18, 0, 1)
+        pic.putalpha(Image.fromarray((255 * np.minimum.outer(fade, fade)).astype(np.uint8)))
+    path = DEST / (name + ".webp")
+    pic.save(path, quality=84, method=4)
+    if path.stat().st_size > 2_000_000:
+        raise ValueError(f"Reduce terrain image size for {name}")
+    bounds = [[np.degrees(np.arctan(np.sinh(centre + sign * half))),
+               lon + sign * np.degrees(half)] for sign in (-1, 1)]
+    return dict(name=name, bounds=np.round(bounds, 7).tolist(), source=dem["source"],
+                arcseconds=dem["arcseconds"], sha256=sha256(path.read_bytes()).hexdigest())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("slug", nargs="*", help="Only update these vents, or world")
+    args = parser.parse_args()
+    DEST.mkdir(exist_ok=True)
+    index = DEST / "index.json"
+    info = json.loads(index.read_text()) if index.exists() else {}
+    if not args.slug or "world" in args.slug:
+        info["world"] = [render(None, 2 * np.pi * RADIUS, 3072, "world")]
+    for r in sorted(datasets(), key=lambda d: d["slug"]):
+        slug = r["slug"]
+        if args.slug and slug not in args.slug:
+            continue
+        _, meta = read_observations(r["path"])
+        vent = meta["vent_lonlat"]
+        info[slug] = [render(vent, span, 896, f"{slug}-{span}") for span in (3900, 560, 76)]
+        print(slug, flush=True)
+    index.write_text(json.dumps(info, sort_keys=True, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

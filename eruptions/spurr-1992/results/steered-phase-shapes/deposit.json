@@ -316,11 +316,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.004942225034278638,
-    "distal_km3": 0.3206959096501125,
-    "volume_km3": 0.4986185575332509,
+    "distal_km3": 0.4848189743344641,
+    "volume_km3": 0.6627416222176025,
     "ranks": 9,
     "inner_cm": 0.7071067811865476,
     "rank_fit_rmse_log_cm": 0.23756847165203207,
@@ -331,7 +331,8 @@
     "bracketed_ranks": 24,
     "thicker_sites": 39,
     "thinner_sites": 6,
-    "perimeter_in_hull": 0.5791650241031634
+    "perimeter_in_hull": 0.5791650241031634,
+    "segmented": true
   },
   "eruption": "Mount Spurr, 1992",
   "observation_policy": {
@@ -676,5 +677,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "cc8df1248e9084b16434615e6521ea16e5dd412489556dd2fff06d51cf4d329e"
+  "figure_sha256": "effdfe021df91b04e0419d4b74ae49ca12ec41c3d9824d89d2e1a3845f5a0312"
 }

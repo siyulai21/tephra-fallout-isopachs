@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 8 observations · **1.374 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.6488 km³ (47.2%) in the exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.582 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 8 observations · **1.671 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.9466 km³ (56.6%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.582 km³.
 
 [Reported CSV](../../data/inputs/cape-tripiti-reported.csv) · [Fitting CSV](../../data/inputs/cape-tripiti-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cape-tripiti/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-tripiti/README.md)
 
 [Phase observations](../../data/inputs/cape-tripiti-phases.csv) · [8 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 2 partial
 
-The small central loops open east across the Aegean. Eight sites constrain the entire field. The large offshore area between the 4 and 2 cm lines is particularly uncertain. **Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets).**
+The small central loops open east across the Aegean. Eight sites constrain the entire field. The large offshore area between the 4 and 2 cm lines is particularly uncertain. **Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Cape Tripiti (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.602 | 1.554 | 48.18 | 48.18 |
 

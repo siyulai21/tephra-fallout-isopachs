@@ -489,11 +489,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.1513797163145738,
-    "distal_km3": 0.004665007833122231,
-    "volume_km3": 0.01100843415318363,
+    "distal_km3": 0.006780676460841162,
+    "volume_km3": 0.013124102780902563,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.126411371965364,
@@ -504,7 +504,8 @@
     "bracketed_ranks": 10,
     "thicker_sites": 108,
     "thinner_sites": 10,
-    "perimeter_in_hull": 0.31134656883031275
+    "perimeter_in_hull": 0.31134656883031275,
+    "segmented": true
   },
   "eruption": "Oldoinyo Lengai, 2007\u201308",
   "observation_policy": {
@@ -771,5 +772,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "8afb74b28894d89760c6af4a3bfac4079940635cfe47f261dcf65a0711b7958d"
+  "figure_sha256": "fea41edc91a3cb945b7251e4194802143ffc2af1593a53f6f7218a8c11c54b6b"
 }

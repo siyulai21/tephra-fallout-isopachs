@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 208 accepted observations · 28–29 March 1875 · Preserved B, C and D fallout · 202 minima, six distal pits
 
-**0.2542 km³ of bulk fallout** includes 0.1569 km³ inside the 1.19 cm isopach and 0.09727 km³ (38.3%) in the exponential tail. The quarter-perimeter screen retains 34 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2741 km³. The whole-Earth median map integrates directly to 1.29 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.5 and 4.26 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.2973 km³ of bulk fallout** includes 0.1569 km³ inside the 1.19 cm isopach and 0.1404 km³ (47.2%) in the segmented exponential tail. The quarter-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2741 km³. The whole-Earth median map integrates directly to 1.29 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.5 and 4.26 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

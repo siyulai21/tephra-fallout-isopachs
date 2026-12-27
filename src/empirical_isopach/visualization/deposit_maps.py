@@ -262,7 +262,7 @@ def plate(path, field, data, meta, name, receipt):
     caption = f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall"
     if terminal:
         caption = (f"Median thickness (cm)  ·  {volume_text} km³  ·  "
-                   f"exponential tail from {terminal['outer_cm']:.3g} cm")
+                   f"segmented tail from {terminal['outer_cm']:.3g} cm")
     elif "terminal" in receipt:
         caption = "Median thickness (cm)  ·  insufficient contour support for volume"
     if receipt.get("model_label"):

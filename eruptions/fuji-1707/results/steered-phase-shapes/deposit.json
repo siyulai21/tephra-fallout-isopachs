@@ -524,11 +524,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.10521690252176898,
-    "distal_km3": 0.01969826890760538,
-    "volume_km3": 0.18706581348159917,
+    "distal_km3": 0.0262221381927383,
+    "volume_km3": 0.1935896827667321,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.04875398381969237,
@@ -539,7 +539,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 120,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.5423783619086485
+    "perimeter_in_hull": 0.5423783619086485,
+    "segmented": true
   },
   "eruption": "Mount Fuji H\u014dei eruption",
   "observation_policy": {
@@ -919,5 +920,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "551e361b4a993efc931250ac160ff056c5d4dd258bcd8c30118f999d17dab7e2"
+  "figure_sha256": "58ebe6f69f29ef6b09da618f4225b58c74b00334aa1c146c956147a68a5e1184"
 }

@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 26 accepted observations · ~6.9 ka (radiocarbon BP) · Entire basaltic Raluan Scoria Fall Member
 
-**0.1565 km³ of bulk fallout** includes 0.1408 km³ inside the 9.51 cm isopach and 0.01566 km³ (10.0%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1601 km³. The whole-Earth median map integrates directly to 0.2259 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.1189 and 0.6124 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.1619 km³ of bulk fallout** includes 0.1408 km³ inside the 9.51 cm isopach and 0.0211 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1601 km³. The whole-Earth median map integrates directly to 0.2259 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.1189 and 0.6124 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

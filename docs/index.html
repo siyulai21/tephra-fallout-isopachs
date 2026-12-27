@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="atlas.css">
   <script defer src="assets/leaflet-1.9.4/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+  <script defer src="phase-maps.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -35,7 +36,8 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-cape-thera/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
+          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-segmented-sps/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
+          <label class="joint-filter"><input id="only-joint" type="checkbox"> Multiphase maps only <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -45,14 +47,37 @@
         <a class="back" href="#world">← All eruptions</a>
         <p class="label" id="age"></p>
         <h1 id="name" tabindex="-1"></h1>
+        <div id="mode" role="group" aria-label="Reconstruction" hidden>
+          <button id="single" aria-pressed="true">Single field</button>
+          <button id="joint" aria-pressed="false">Joint phases</button>
+        </div>
+        <div id="layer-choice" hidden>
+          <label for="field" class="label">Phase or sum</label>
+          <select id="field"></select>
+          <label class="locked"><input type="checkbox" id="keep-view"> Keep extent when switching maps</label>
+        </div>
         <p id="unit"></p>
+        <div class="estimate">
+          <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>
+          <div class="partition" aria-hidden="true"><span id="inside"></span></div>
+          <p class="small" id="volume-note"></p>
+          <p id="warning" hidden></p>
+        </div>
         <p id="caution" hidden>Provisional input. The source audit is pending.</p>
         <p class="links"><a id="packet">Steered Phase Shapes</a></p>
+        <details id="evidence" hidden open>
+          <summary>Phase evidence</summary>
+          <p id="phase-info"></p>
+          <label for="show-rows">Show on map</label>
+          <select id="show-rows"><option value="active">Layer evidence</option><option value="all">All reported beds</option></select>
+          <p class="small" id="row-note"></p>
+          <p class="small" id="excess-note"></p>
+        </details>
         <details id="geology" open>
           <summary id="assessment">Geological review</summary>
           <p id="review"></p>
         </details>
-        <div class="label">Modelled median isopachs · cm</div>
+        <div class="label">Modelled isopachs · cm</div>
         <div id="levels" aria-label="Toggle contours by thickness"></div>
         <details id="bends">
           <summary>Contour bends and loops</summary>
@@ -62,18 +87,9 @@
           </table>
           <p class="small">Levels show resolved / tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
         </details>
-        <div class="volumes">
-          <h2 class="label">Bulk fallout volume</h2>
-          <p id="warning" hidden></p>
-          <dl>
-            <div><dt><strong>Terminal exponential</strong></dt><dd id="volume-terminal"></dd></div>
-            <div><dt>Direct integration</dt><dd id="volume-direct"></dd></div>
-            <div><dt>Exponential segments</dt><dd id="volume-exponential"></dd></div>
-            <div><dt>Power law</dt><dd id="volume-power"></dd></div>
-            <div><dt>Weibull</dt><dd id="volume-weibull"></dd></div>
-          </dl>
-          <p class="small" id="volume-note" hidden></p>
-          <p class="small">The primary estimate combines the mapped core and an exponential tail. Compare the other four estimates to assess sensitivity. No joint volume interval is available.</p>
+        <details id="validation" open>
+          <summary>Prediction and support</summary>
+          <p id="joint-error" class="small" hidden></p>
           <p id="gap"></p>
           <table id="scores" class="checks">
             <caption class="label">Withheld measured beds</caption>
@@ -84,7 +100,7 @@
             </tbody>
           </table>
           <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
-        </div>
+        </details>
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
           <p class="legend"><span>● Measured</span> <span>▲ Minimum</span> <span>▼ Upper limit</span> <span>◆ Interval</span> <span>✚ Mixed</span></p>
@@ -98,6 +114,10 @@
       </section>
       <div id="status" role="status">Loading the catalogue…</div>
       <noscript>Enable JavaScript to view the map or download all observations above.</noscript>
+      <details class="credits"><summary>Terrain credits</summary><p>Shaded relief uses NOAA ETOPO 2022 and Copernicus DEM. Shorelines use GSHHG 2.3.7 by P. Wessel and W. H. F. Smith with local water masks.</p><p>Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+        <p>La Palma · BDLJE CC-BY 4.0 ign.es. Calbuco · © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. St Vincent · © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium.</p>
+        <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/src/empirical_isopach/assets/shorelines">Shoreline sources and licences</a>
+      </details>
     </aside>
     <section id="canvas" aria-label="Interactive map">
       <div id="map" aria-label="Eruption locations and median thickness contours"></div>
@@ -107,7 +127,8 @@
         <button data-frame="proximal">Vent</button>
         <button data-frame="sites">All sites</button>
       </div>
-      <div id="key"><span class="vent"></span> Eruption vent</div>
+      <div id="map-label" hidden></div>
+      <div id="key"><span class="vent"></span> Vent</div>
     </section>
   </main>
 </body>

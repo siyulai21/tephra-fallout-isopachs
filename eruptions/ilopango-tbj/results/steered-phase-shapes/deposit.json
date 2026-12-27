@@ -542,11 +542,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.002841478816012153,
-    "distal_km3": 16.54365214732344,
-    "volume_km3": 40.28772113268816,
+    "distal_km3": 23.72478850110934,
+    "volume_km3": 47.468857486474064,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.09534209513442288,
@@ -557,7 +557,8 @@
     "bracketed_ranks": 25,
     "thicker_sites": 156,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.2838913336036898
+    "perimeter_in_hull": 0.2838913336036898,
+    "segmented": true
   },
   "eruption": "Ilopango TBJ (total primary airfall)",
   "observation_policy": {
@@ -878,5 +879,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "d19f89635099aecb635cfe99e9464fbd0f786fd08da331bbe504e4254a0a3194"
+  "figure_sha256": "a57f1d26a5acf4152e9a5580698c41eeec5aacd5b51dff595e004dad9eeeb935"
 }

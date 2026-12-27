@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 31 accepted observations · 11,549–8,828 cal yr BP · Plinian fallout sequence, MC5
 
-**1.281 km³ of bulk fallout** includes 1.04 km³ inside the 16 cm isopach and 0.2415 km³ (18.9%) in the exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.285 km³. The whole-Earth median map integrates directly to 2.634 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.218 and 9.037 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.365 km³ of bulk fallout** includes 1.04 km³ inside the 16 cm isopach and 0.3259 km³ (23.9%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.285 km³. The whole-Earth median map integrates directly to 2.634 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.218 and 9.037 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

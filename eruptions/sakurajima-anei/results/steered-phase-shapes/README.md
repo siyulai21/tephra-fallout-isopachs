@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 97 accepted observations · 1779–1782 CE · P2 airfall · 97 sites including the Akechi volume per area range
 
-**0.263 km³ of bulk fallout** includes 0.2126 km³ inside the 3.36 cm isopach and 0.05039 km³ (19.2%) in the exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2763 km³. The whole-Earth median map integrates directly to 15.05 km³. The pointwise 25th and 75th percentile surfaces integrate to 5.845 and 45.58 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.283 km³ of bulk fallout** includes 0.2126 km³ inside the 3.36 cm isopach and 0.0704 km³ (24.9%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2763 km³. The whole-Earth median map integrates directly to 15.05 km³. The pointwise 25th and 75th percentile surfaces integrate to 5.845 and 45.58 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

@@ -212,11 +212,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "sparse-brackets",
     "rate_per_km": 0.016492273104811588,
-    "distal_km3": 0.6488434426247404,
-    "volume_km3": 1.373686311701503,
+    "distal_km3": 0.9465575208239103,
+    "volume_km3": 1.6714003899006729,
     "ranks": 9,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.10513175704404776,
@@ -227,7 +227,8 @@
     "bracketed_ranks": 17,
     "thicker_sites": 5,
     "thinner_sites": 1,
-    "perimeter_in_hull": 0.03584331471473812
+    "perimeter_in_hull": 0.03584331471473812,
+    "segmented": true
   },
   "eruption": "Cape Tripiti, Santorini",
   "presentation": {
@@ -434,5 +435,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "b60db077d83f1147f4ab8c5e4db56fe6dd3481bec46f67a6cf599d82d4a9f7ff"
+  "figure_sha256": "0eeeed403d5810758c1846a1d38d99041a917f388a3bb5a7613da0e3face686c"
 }

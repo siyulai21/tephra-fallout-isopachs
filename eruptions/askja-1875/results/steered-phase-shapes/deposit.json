@@ -687,11 +687,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.02601864193543602,
-    "distal_km3": 0.09726747317628506,
-    "volume_km3": 0.25419167185017655,
+    "distal_km3": 0.1403846873666999,
+    "volume_km3": 0.29730888604059136,
     "ranks": 9,
     "inner_cm": 4.756828460010884,
     "rank_fit_rmse_log_cm": 0.06862350522398708,
@@ -702,7 +702,8 @@
     "bracketed_ranks": 34,
     "thicker_sites": 168,
     "thinner_sites": 10,
-    "perimeter_in_hull": 0.440980025372921
+    "perimeter_in_hull": 0.440980025372921,
+    "segmented": true
   },
   "eruption": "Askja eruption",
   "observation_policy": {
@@ -1173,5 +1174,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "63c547b834f8c6716dab046b8d08e7ea2481cf2cd38fa0a9436a4252e23feadb"
+  "figure_sha256": "2671f0dc8d4b47401049f275af5fb7e01aa9e162847c6897be9f7825f006d198"
 }

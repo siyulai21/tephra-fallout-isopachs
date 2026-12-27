@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 123 observations · **0.5571 km³ of bulk fallout** includes 0.3869 km³ inside the 13.5 cm isopach and 0.1702 km³ (30.6%) in the exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.5459 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 123 observations · **0.625 km³ of bulk fallout** includes 0.3869 km³ inside the 13.5 cm isopach and 0.2381 km³ (38.1%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5459 km³.
 
 [Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
 
@@ -35,9 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5517 | 33.8% |
+| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.07594 | 24.3% |
+| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4757 | 35.3% |
+
+No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 37 / 37 | 0.394 | 0.270 |
+| Outer quarter | 10 / 10 | 0.810 | 0.581 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.8336 | 0.5472 | 32.8 | 0.5169 |
 

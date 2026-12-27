@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 214 accepted observations · ca. 30 ka · Ōsumi and later airborne ash · 158 of 214 sites give minima
 
-**281.7 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 120.5 km³ (42.8%) in the exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 294.9 km³. The whole-Earth median map integrates directly to 353.6 km³. The pointwise 25th and 75th percentile surfaces integrate to 187.3 and 813.2 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**331.9 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 170.6 km³ (51.4%) in the segmented exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 294.9 km³. The whole-Earth median map integrates directly to 353.6 km³. The pointwise 25th and 75th percentile surfaces integrate to 187.3 and 813.2 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 

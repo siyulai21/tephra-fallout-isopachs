@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 57 observations · **38.16 km³ of bulk fallout** includes 20.35 km³ inside the 4.76 cm isopach and 17.81 km³ (46.7%) in the exponential tail. The quarter-perimeter screen retains 16 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 41.82 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 57 observations · **46.04 km³ of bulk fallout** includes 20.35 km³ inside the 4.76 cm isopach and 25.68 km³ (55.8%) in the segmented exponential tail. The quarter-perimeter screen retains 16 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 41.82 km³.
 
 [Reported CSV](../../data/inputs/kurile-lake-ko-reported.csv) · [Fitting CSV](../../data/inputs/kurile-lake-ko-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kurile-lake-ko/paramushir-provenance.json) · [Field audit and sensitivity](../../data/audits/kurile-lake-ko/README.md)
 
 [Phase observations](../../data/inputs/kurile-lake-ko-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 68 complete, 7 partial
 
-The compact Kamchatka core expands broadly northwest. The half-centimetre line spans large marine sectors between distant points. Its area is much less certain than its smooth outline suggests.
+The compact Kamchatka core expands broadly northwest. The half-centimetre line spans large marine sectors between distant points. Its area is much less certain than its smooth outline suggests. **More than half of the estimate depends on extrapolation.**
 
 ![Kurile Lake KO (Kamchatka, Russia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 96 | 42.27 | 1517 | 45.04 |
 

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 154 observations · **29.1 km³ of bulk fallout** includes 24.02 km³ inside the 0.5 cm isopach and 5.073 km³ (17.4%) in the exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 29.52 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 154 observations · **30.88 km³ of bulk fallout** includes 24.02 km³ inside the 0.5 cm isopach and 6.86 km³ (22.2%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 29.52 km³.
 
 [Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/sakaehama-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/README.md)
 
@@ -35,9 +35,30 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 31.78 | 40.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 2.592 | 68.3% |
+| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.361 | 67.8% |
+| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.231 | 68.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 29.19 | 37.4% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Distal ash beyond the mapped P1 and P2 deposits could include co-ignimbrite ash or fine fallout from either plume. The residual follows the eastern blanket.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 70 / 76 | 0.625 | 0.750 |
+| Outer quarter | 23 / 23 | 0.515 | 0.548 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 32.31 | 28.87 | 169.6 | 62.71 |
 

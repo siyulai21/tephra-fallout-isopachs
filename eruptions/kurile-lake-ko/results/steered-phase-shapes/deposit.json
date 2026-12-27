@@ -315,11 +315,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.003832186437856794,
-    "distal_km3": 17.807328234791598,
-    "volume_km3": 38.161643940903765,
+    "distal_km3": 25.684581396155195,
+    "volume_km3": 46.03889710226736,
     "ranks": 9,
     "inner_cm": 19.027313840043536,
     "rank_fit_rmse_log_cm": 0.0644650596452917,
@@ -330,7 +330,8 @@
     "bracketed_ranks": 16,
     "thicker_sites": 22,
     "thinner_sites": 30,
-    "perimeter_in_hull": 0.3012948012238167
+    "perimeter_in_hull": 0.3012948012238167,
+    "segmented": true
   },
   "eruption": "Kurile Lake KO",
   "observation_policy": {
@@ -573,5 +574,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "b32f4d606f7427f552cb764e4cc5d6b7653ad0e804b9b5d81eb4547cfef1af36"
+  "figure_sha256": "ba11c8849411e58f724ffcca6c07fef992f4d7f6c58f60f5b84035567cd251f8"
 }

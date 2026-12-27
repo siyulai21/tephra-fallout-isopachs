@@ -919,11 +919,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0018627064190472728,
-    "distal_km3": 23.8604899983123,
-    "volume_km3": 103.34347870442423,
+    "distal_km3": 32.816485442410816,
+    "volume_km3": 112.29947414852273,
     "ranks": 9,
     "inner_cm": 4.756828460010884,
     "rank_fit_rmse_log_cm": 0.03814112275477975,
@@ -934,7 +934,8 @@
     "bracketed_ranks": 37,
     "thicker_sites": 190,
     "thinner_sites": 6,
-    "perimeter_in_hull": 0.47052828691638077
+    "perimeter_in_hull": 0.47052828691638077,
+    "segmented": true
   },
   "eruption": "Mazama",
   "observation_policy": {
@@ -1349,5 +1350,5 @@
     512.0,
     1024.0
   ],
-  "figure_sha256": "e666f2f13def33968333ac643b482413e890d1848a29450179172434c23efb6c"
+  "figure_sha256": "13c30677fd18eb1a6142e230796c17373f40ca1e0b0237a03b502cc4d211cb3c"
 }

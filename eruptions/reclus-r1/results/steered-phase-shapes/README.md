@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 31 accepted observations · ~14.9 cal ka BP · Whole primary R1 fall, including three successive beds at Lago Dorotea
 
-**13.06 km³ of bulk fallout** includes 8.919 km³ inside the 4 cm isopach and 4.137 km³ (31.7%) in the exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 13.42 km³. The whole-Earth median map integrates directly to 26.91 km³. The pointwise 25th and 75th percentile surfaces integrate to 11.56 and 83.46 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**14.71 km³ of bulk fallout** includes 8.919 km³ inside the 4 cm isopach and 5.795 km³ (39.4%) in the segmented exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.42 km³. The whole-Earth median map integrates directly to 26.91 km³. The pointwise 25th and 75th percentile surfaces integrate to 11.56 and 83.46 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (limited-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

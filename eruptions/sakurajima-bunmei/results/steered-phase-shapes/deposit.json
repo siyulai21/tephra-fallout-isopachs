@@ -441,11 +441,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.07512348125596105,
-    "distal_km3": 0.10037948640637892,
-    "volume_km3": 0.519067415569393,
+    "distal_km3": 0.13868423112506095,
+    "volume_km3": 0.557372160288075,
     "ranks": 9,
     "inner_cm": 32.0,
     "rank_fit_rmse_log_cm": 0.06925295889224162,
@@ -456,7 +456,8 @@
     "bracketed_ranks": 23,
     "thicker_sites": 88,
     "thinner_sites": 6,
-    "perimeter_in_hull": 0.2670754585678744
+    "perimeter_in_hull": 0.2670754585678744,
+    "segmented": true
   },
   "eruption": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
   "observation_policy": {
@@ -748,5 +749,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "4e0d57068a597bad3d011d8208edd51f01d18a3ecbd0922a8bd54e726db60ab4"
+  "figure_sha256": "9864a84b99ba93ab8aac95f64f002f9e360aa1ec453f5696a3c63d734ee07230"
 }

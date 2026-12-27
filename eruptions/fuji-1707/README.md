@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 140 observations · **0.1871 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.0197 km³ (10.5%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1899 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 140 observations · **0.1936 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.02622 km³ (13.5%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1899 km³.
 
 [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/README.md)
 
@@ -35,9 +35,46 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.831 | 84.8% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.762 | 85.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.04936 | 28.7% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.03078 | 38.2% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.4163 | 96.9% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.0856 | 94.4% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1329 | 77.4% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1273 | 95.3% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01218 | 48.0% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.3821 | 97.9% |
+| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1356 | 89.3% |
+| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.07352 | 60.0% |
+| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.04022 | 74.8% |
+| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.1007 | 65.6% |
+| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.08583 | 89.3% |
+| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.0901 | 65.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.0682 | 60.7% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Some Hōei beds lack individual maps. The main volume concern is the extrapolation of C and H offshore, even before adding the small remainder.
+
+Only one bracket constrains the extrapolation for C, F, D, H.
+
+**Extrapolation warning.** The sum is 9.35 times the separate section reference and falls outside the soft volume range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 53 / 53 | 0.764 | 0.844 |
+| Outer quarter | 12 / 12 | 0.744 | 0.561 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.3791 | 0.1917 | 0.331 | 0.1826 |
 

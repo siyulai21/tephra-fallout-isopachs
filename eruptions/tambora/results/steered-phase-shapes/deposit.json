@@ -348,11 +348,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0025425937700080887,
-    "distal_km3": 26.98823284690053,
-    "volume_km3": 51.2780147862551,
+    "distal_km3": 39.278435208883884,
+    "volume_km3": 63.56821714823846,
     "ranks": 9,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.02151181784176786,
@@ -363,7 +363,8 @@
     "bracketed_ranks": 14,
     "thicker_sites": 68,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.33511967446976
+    "perimeter_in_hull": 0.33511967446976,
+    "segmented": true
   },
   "eruption": "Tambora",
   "observation_policy": {
@@ -617,5 +618,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "caff25a8951c99adbcb98c420d1b51203c4d52ac843ac0c467ef2606538f8884"
+  "figure_sha256": "24d01f0639e36923328ee43f128bdf75e89a60baa9a5c18a4694662791698eab"
 }

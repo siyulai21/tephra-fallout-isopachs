@@ -15,6 +15,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
+from scripts import phase_catalogue as joint
+
 import contourpy
 import numpy as np
 from shapely.geometry import MultiLineString
@@ -186,6 +188,8 @@ def map_features(record, meta, rows, coverage):
             [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
         views[name] = np.column_stack(corners).round(5).tolist()
     terminal = deposit["terminal"]
+    if terminal and terminal["method"] != joint.SEGMENTED:
+        raise ValueError(f"Stale segmented estimate for {slug}")
     for key, field in (("principal_volume_km3", "volume_km3"), ("terminal_cm", "outer_cm"),
                        ("tail_km3", "distal_km3")):
         value = coverage[key]
@@ -204,6 +208,8 @@ def map_features(record, meta, rows, coverage):
             metrics[f"{design}_minimum_nll"] = validation["minimum_nll"]
     if phases := record.get("phases_file"):
         metrics["phases_file"] = phases
+    if payload := joint.load(record):
+        metrics["joint"] = joint.metadata(payload)
     levels = deposit["map_views"]["full"]["visible_levels_cm"]
     all_levels = deposit["levels_cm"]
     palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))

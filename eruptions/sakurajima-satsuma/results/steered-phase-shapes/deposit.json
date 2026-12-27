@@ -352,11 +352,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.01015679693927786,
-    "distal_km3": 2.7006895973337985,
-    "volume_km3": 7.102247778130515,
+    "distal_km3": 3.855152696759415,
+    "volume_km3": 8.25671087755613,
     "ranks": 9,
     "inner_cm": 19.027313840043536,
     "rank_fit_rmse_log_cm": 0.08609824411420504,
@@ -367,7 +367,8 @@
     "bracketed_ranks": 17,
     "thicker_sites": 70,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.3060121821956597
+    "perimeter_in_hull": 0.3060121821956597,
+    "segmented": true
   },
   "eruption": "Sakurajima Satsuma (P14)",
   "observation_policy": {
@@ -598,5 +599,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "aa3b31cd3506c6af0a68b847f8acc0cf7b6b0abbf0d245e17ce23b0629676ba8"
+  "figure_sha256": "21d803a77af10d2db9386147a70637520190b59fc41d140707943c9218bcbac7"
 }

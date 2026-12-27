@@ -104,7 +104,7 @@ function siteInfo(row) {
   return box;
 }
 
-function start(atlas) {
+function start(atlas, terrain) {
   const cases = decode(atlas);
   const all = [...cases.values()];
   const observations = all.flatMap(e => e.rows);
@@ -112,15 +112,40 @@ function start(atlas) {
   download(byId("master"), atlas.columns, observations, "all-observations.csv");
 
   const map = L.map("map", {zoomControl: false, minZoom: 0, zoomSnap: 0.25, maxZoom: 18});
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
+  // Static rasters are sampled in Leaflet's spherical Mercator projection.
+  // Repeating the global sheet keeps background relief across the date line.
+  const relief = L.layerGroup().addTo(map);
+  const world = terrain.world[0];
+  for (const offset of [-360, 0, 360]) {
+    L.imageOverlay("terrain/world.webp", world.bounds.map(([y, x]) => [y, x + offset]),
+      {pane: "tilePane", zIndex: 0}).addTo(map);
+  }
+  map.attributionControl.addAttribution('<a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">NOAA ETOPO · Copernicus DEM · GSHHG &amp; local coasts</a>');
+  let terrainSlug;
+  function setTerrain(slug) {
+    if (slug === terrainSlug) return;
+    terrainSlug = slug;
+    relief.clearLayers();
+    (terrain[slug] || []).forEach((layer, i) => {
+      L.imageOverlay("terrain/" + layer.name + ".webp", layer.bounds, {
+        pane: "tilePane", zIndex: i+1, alt: layer.source + " " + layer.arcseconds + " arcseconds"
+      }).addTo(relief);
+    });
+  }
   L.control.zoom({position: "topright"}).addTo(map);
   L.control.scale({imperial: false}).addTo(map);
   const overlay = L.layerGroup().addTo(map);
   const stations = L.layerGroup();
   const frames = [...byId("scales").querySelectorAll("button")];
-  let active;
+  let active, selected, fieldKey, edition = 0;
+  const saved = new Map();
+  const selectedJoint = () => !!fieldKey;
+  byId("phase-count").textContent = all.filter(e => e.joint).length;
+  byId("only-joint").onchange = () => render();
+  byId("single").onclick = () => go(active);
+  byId("joint").onclick = () => { location.hash = active.slug + "/Joint"; };
+  byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
+  byId("show-rows").onchange = () => render(true);
   const position = coords => latLng(coords, active ? active.vent[0] : coords[0]);
   const go = event => { location.hash = event.slug; };
 
@@ -150,13 +175,13 @@ function start(atlas) {
   function list() {
     const normalize = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const query = normalize(byId("filter").value.trim());
-    const matches = all.filter(e => normalize([e.title, e.slug, e.age, e.unit].join(" ")).includes(query));
+    const matches = all.filter(e => (!byId("only-joint").checked || e.joint) && normalize([e.title, e.slug, e.age, e.unit].join(" ")).includes(query));
     const result = byId("list");
     result.replaceChildren();
     for (const event of matches.sort((a, b) => a.title.localeCompare(b.title))) {
       const button = element("button", "", "row");
       const name = element("span", "");
-      name.append(element("b", event.title), element("small", event.age + " · " + event.sites + " sites"));
+      name.append(element("b", event.title), element("small", event.age + " · " + event.sites + " sites" + (event.joint ? "  ·  " + event.joint.packages + " packages" : "")));
       button.append(name, element("span", "→", "arrow"));
       button.onclick = () => go(event);
       result.append(button);
@@ -170,43 +195,78 @@ function start(atlas) {
   }
 
   function frame(name) {
-    const coords = name === "sites" ? [active.vent, ...active.rows.map(r => [r.lon, r.lat])] : active.views[name];
+    let coords = active.views[name];
+    if (name === "sites") coords = [active.vent, ...selected.rows.map(r => [r.lon, r.lat])];
+    if (name === "full" && selectedJoint() && selected.lines.length) {
+      coords = [active.vent, ...selected.lines.flatMap(line => line.paths.flat())];
+    }
+    if (coords.length < 2) coords = active.views.proximal;
     map.fitBounds(coords.map(position), {padding: [22, 50], animate: false});
     frames.forEach(b => b.setAttribute("aria-pressed", b.dataset.frame === name));
   }
   for (const button of frames) button.onclick = () => frame(button.dataset.frame);
   map.on("dragstart zoomstart", () => frames.forEach(b => b.setAttribute("aria-pressed", false)));
 
-  function showCase() {
+  function showCase(phase, keep, changeRows) {
     byId("age").textContent = active.age;
     byId("name").textContent = active.title;
-    byId("unit").textContent = active.unit;
+    const joint = selectedJoint();
+    const key = fieldKey;
+    const layer = joint && phase.layers[key];
+    const raw = byId("show-rows").value === "all";
+    selected = joint ? {...layer, rows: phaseRows(phase, key, raw)} : active;
+    if (joint) {
+      for (const row of selected.rows) {
+        row.band = selected.observation_bands.find(b => b.upper_cm === null || row.thickness_cm < b.upper_cm);
+      }
+      byId("field").replaceChildren(...phase.keys.map(k => {
+        const option = element("option", phaseLabel(k, phase));
+        option.value = k;
+        return option;
+      }));
+      byId("field").value = key;
+    }
+    byId("mode").hidden = !active.joint;
+    byId("single").setAttribute("aria-pressed", !joint);
+    byId("joint").setAttribute("aria-pressed", joint);
+    byId("layer-choice").hidden = byId("evidence").hidden = !joint;
+    byId("geology").hidden = joint;
+    byId("map-label").hidden = false;
+    const title = joint ? phaseLabel(key, phase) : "Single field";
+    byId("map-label").textContent = title;
+    byId("unit").textContent = joint ? "Joint SPS · " + title : active.unit;
     byId("caution").hidden = !active.provisional;
     byId("geology").open = true;
     byId("review").textContent = active.review;
-    byId("warning").textContent = active.caution;
-    byId("warning").hidden = !active.caution;
+    let warning = joint ? describePhase(phase, key, raw, active.joint.note) : active.caution;
+    if (joint && layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
+    byId("warning").textContent = warning;
+    byId("warning").hidden = !warning;
     const bends = byId("bends").querySelector("tbody");
     bends.replaceChildren();
-    for (const [label, g] of [["Map", active.bends.geometry], ["Thin", active.bends.thin_geometry]]) {
+    for (const [label, g] of [["Map", selected.bends.geometry], ["Thin", selected.bends.thin_geometry]]) {
       const row = bends.insertRow();
       const heading = element("th", label + " " + g.resolved + "/" + g.levels);
       heading.scope = "row";
       row.append(heading);
       for (const n of [g.loops, g.inward, g.outward]) row.insertCell().textContent = n;
     }
-    byId("volume-terminal").textContent = formatVolume(active.principal_volume_km3);
-    byId("volume-direct").textContent = formatVolume(active.median_map_km3);
-    byId("volume-exponential").textContent = formatVolume(active.multi_segment_exponential_km3);
-    byId("volume-power").textContent = formatVolume(active.power_law_km3);
-    byId("volume-weibull").textContent = formatVolume(active.weibull_km3);
-    const volumeNote = byId("volume-note");
-    volumeNote.textContent = active.terminal_cm
-      ? "Beyond " + active.terminal_cm.toPrecision(3) + " cm, the exponential tail contributes " +
-        (100 * active.tail_km3 / active.principal_volume_km3).toFixed(1) + "% of the estimate. " +
-        "Support screen · " + active.contour_screen + "."
-      : "Too few bracketed contours for a terminal estimate.";
-    byId("count").textContent = active.sites + " observations";
+    const km3 = joint ? layer.km3 : active.principal_volume_km3;
+    const tail = joint ? layer.tail_km3 : active.tail_km3;
+    const anchor = joint ? phase.components[key]?.anchor_cm : active.terminal_cm;
+    const share = km3 ? tail / km3 : 0;
+    byId("basis").textContent = joint && key === "Unassigned" ? "Inferred excess" :
+      joint && (key === "Subtotal" || (key === "Joint" && !phase.components.Unassigned)) ?
+        "Named subtotal" : "Bulk fallout";
+    byId("volume").textContent = formatVolume(km3);
+    byId("inside").parentElement.hidden = !km3;
+    byId("inside").style.width = (100 * (1 - share)) + "%";
+    const how = anchor ? "beyond " + Number(anchor.toPrecision(3)) + " cm" : "beyond component joins";
+    byId("volume-note").textContent = km3
+      ? "Segmented exponential · " + (100 * share).toFixed(1) + "% extrapolated " + how + "."
+      : "Too few supported contours for a volume estimate.";
+    byId("joint-error").hidden = !joint;
+    for (const id of ["scores", "scores-note", "gap"]) byId(id).hidden = joint;
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
       "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the direct median integral.";
     const minimaOnly = Number.isFinite(active.geographic_minimum_nll);
@@ -226,22 +286,25 @@ function start(atlas) {
     }
     const home = repo + "/tree/main/eruptions/" + active.slug;
     byId("case").href = home;
-    byId("packet").href = home + "/results/" + active.model;
+    byId("packet").href = joint ? repo + "/blob/main/docs/methods/joint-sps.md" : home + "/results/" + active.model;
+    byId("packet").textContent = joint ? "How the phases add" : "Steered Phase Shapes";
     byId("observations").href = home + "/observations";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     const phases = byId("phases");
     phases.hidden = !active.phases_file;
     if (active.phases_file) phases.href = repo + "/blob/main/data/" + active.phases_file;
     else phases.removeAttribute("href");
-    download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
-    const bands = active.observation_bands;
+    byId("download").textContent = joint ? "Download all phase readings · CSV ↓" : "Download sites · CSV ↓";
+    if (joint) download(byId("download"), phase.columns, phase.records, active.slug + "-phase-evidence.csv");
+    else download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
+    const bands = selected.observation_bands;
     byId("thickness-bands").replaceChildren(...bands.map(band => {
       const item = element("li", bandLabel(band));
       item.prepend(swatch(band.color));
       return item;
     }));
     byId("levels").replaceChildren();
-    active.lines.forEach(({cm, paths}, i) => {
+    selected.lines.forEach(({cm, paths}, i) => {
       const color = bands[i + 1].color;
       const line = L.polyline(paths.map(path => path.map(position)),
         {color, weight: 2.5, smoothFactor: 0}).addTo(overlay);
@@ -256,8 +319,11 @@ function start(atlas) {
       };
       byId("levels").append(button);
     });
+    const unit = !joint ? " observations" : raw ? " reported readings" :
+      key === "Unassigned" ? " inferred residuals" : " evidence records";
+    byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
     const groups = new Map();
-    for (const row of active.rows) {
+    for (const row of selected.rows) {
       const key = [row.lon, row.lat].join(",");
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(row);
@@ -266,7 +332,7 @@ function start(atlas) {
       const site = rows[0];
       const sameBand = rows.every(row => row.band === site.band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
-      const glyph = element("span", mixed ? "✚" : symbols[site.qualifier]);
+      const glyph = element("span", joint && !raw && key === "Unassigned" ? "◯" : mixed ? "✚" : symbols[site.qualifier]);
       if (sameBand) glyph.style.color = site.band.color;
       const icon = L.divIcon({html: glyph, className: "station", iconSize: [16, 16]});
       const description = sameBand ? bandLabel(site.band) + " cm" : "multiple thickness bands";
@@ -275,43 +341,98 @@ function start(atlas) {
       });
       marker.bindPopup(() => {
         const info = element("div", "");
-        rows.forEach(row => info.append(siteInfo(row)));
+        const shown = new Set();
+        for (const row of rows) {
+          if (joint && shown.has(row.site_id)) continue;
+          info.append(joint ? logPopup(row) : siteInfo(row));
+          shown.add(row.site_id);
+        }
         return info;
       }).addTo(stations);
     }
     displaySites();
     vent(active);
-    frame("full");
-    byId("name").focus({preventScroll: true});
+    if (!keep) frame("full");
+    if (!changeRows && !joint) byId("name").focus({preventScroll: true});
   }
 
-  function render() {
-    const slug = location.hash.slice(1);
-    active = cases.get(slug);
-    document.querySelector("aside").scrollTop = 0;
+  async function render(changeRows = false) {
+    const request = ++edition;
+    const [slug, encoded] = location.hash.slice(1).split("/");
+    const next = cases.get(slug);
+    let phase, key;
+    const same = next && next === active;
+    const keep = same && (changeRows || byId("keep-view").checked);
+    const status = byId("status");
+    status.hidden = true;
+    if (next?.joint && encoded) {
+      try {
+        key = decodeURIComponent(encoded);
+        if (!saved.has(slug)) {
+          status.textContent = "Loading phase maps…";
+          status.hidden = false;
+          const response = await fetch("phases/" + slug + ".json?v=" + next.joint.digest, {cache: "no-cache"});
+          if (!response.ok) throw Error("Missing phase layer");
+          const raw = await response.arrayBuffer();
+          if (crypto.subtle) {
+            const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", raw));
+            if (Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("") !== next.joint.digest)
+              throw Error("Stale phase map");
+          }
+          saved.set(slug, preparePhases(JSON.parse(new TextDecoder().decode(raw)), next));
+        }
+        phase = saved.get(slug);
+        if (!phase.keys.includes(key)) throw Error("Unknown phase");
+      } catch (error) {
+        if (request !== edition) return;
+        // An old layer must never appear under a new phase or eruption.
+        map.closePopup();
+        overlay.clearLayers();
+        stations.clearLayers();
+        active = selected = fieldKey = undefined;
+        setTerrain();
+        byId("detail").hidden = byId("map-label").hidden = byId("scales").hidden = true;
+        byId("overview").hidden = false;
+        list();
+        status.replaceChildren(element("span", "Could not load this phase. "));
+        const back = element("a", "Open the single field");
+        back.href = "#" + slug;
+        status.append(back);
+        status.hidden = false;
+        console.error(error);
+        return;
+      }
+    }
+    if (request !== edition) return;
+    status.hidden = true;
+    if (!same || (!changeRows && key !== fieldKey)) byId("show-rows").value = "active";
+    if (!changeRows) document.querySelector("aside").scrollTop = 0;
+    active = next;
+    fieldKey = key;
     map.closePopup();
     overlay.clearLayers();
     stations.clearLayers();
+    setTerrain(active?.slug);
     byId("overview").hidden = !!active;
     byId("detail").hidden = byId("scales").hidden = !active;
+    byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
-    if (active) return showCase();
+    if (active) return showCase(phase, keep, changeRows);
     map.fitBounds(all.map(e => position(e.vent)), {padding: [22, 30], animate: false});
-    all.forEach(vent);
+    all.filter(e => !byId("only-joint").checked || e.joint).forEach(vent);
     list();
   }
 
   byId("show-sites").onchange = displaySites;
   byId("filter").oninput = list;
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", () => render());
   window.addEventListener("resize", () => {
     map.invalidateSize();
     const current = frames.find(b => b.getAttribute("aria-pressed") === "true");
-    if (!active) render();
+    if (!active && !location.hash.includes("/")) render();
     else if (current) frame(current.dataset.frame);
   });
-  render();
-  byId("status").hidden = true;
+  return render();
 }
 
 async function loadLayer(path) {
@@ -320,9 +441,10 @@ async function loadLayer(path) {
   return response.json();
 }
 
-Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson")])
-  .then(([atlas, contours]) => start(joinLayers(atlas, contours)))
+Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson"), loadLayer("terrain/index.json")])
+  .then(([atlas, contours, terrain]) => start(joinLayers(atlas, contours), terrain))
   .catch(error => {
+    byId("status").hidden = false;
     byId("status").textContent = "Could not load the atlas. Reload the page or use the catalogue and CSV links.";
     console.error(error);
   });

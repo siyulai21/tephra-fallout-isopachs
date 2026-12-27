@@ -740,11 +740,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0033116677729463475,
-    "distal_km3": 1.1698955192041065,
-    "volume_km3": 6.290327469233081,
+    "distal_km3": 1.6063588626395826,
+    "volume_km3": 6.726790812668558,
     "ranks": 9,
     "inner_cm": 0.7071067811865476,
     "rank_fit_rmse_log_cm": 0.05507134103249908,
@@ -755,7 +755,8 @@
     "bracketed_ranks": 27,
     "thicker_sites": 257,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.29353093010158116
+    "perimeter_in_hull": 0.29353093010158116,
+    "segmented": true
   },
   "eruption": "Pinatubo 1991 (Layer C)",
   "observation_policy": {
@@ -1212,5 +1213,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "5ae57bf23424ddfc7684e104f7149ede8cb20d47e4aa3af7ac756fa29449d79c"
+  "figure_sha256": "1f4abd2416d36afca4f9569ea082232e1f5c32cc45aa38b3557a396f820851f7"
 }

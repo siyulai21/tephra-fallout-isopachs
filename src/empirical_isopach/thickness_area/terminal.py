@@ -61,3 +61,42 @@ def terminal_estimate(table, stop):
                 mapped_core_km3=float(outer.enclosed_km3), bracketed_ranks=len(ix),
                 thicker_sites=int(outer.thicker_sites), thinner_sites=int(outer.thinner_sites),
                 perimeter_in_hull=float(outer.perimeter_in_hull))
+
+
+SEGMENTED = "anchored segmented exponential"
+# Two octaves per exponential segment. Area scales as the square of
+# length, so the asymptotic mass ratio between segments is 2/4 = 1/2.
+STEP = np.log(4.)
+GROWTH = np.sqrt(2.)
+
+
+def segmented_drop(distance):
+    """Continuous log drop as a function of distance in initial e-fold lengths."""
+    i = np.floor(np.log1p((GROWTH - 1.) * distance / STEP) / np.log(GROWTH))
+    stretch = GROWTH**i
+    left = STEP * (stretch - 1.) / (GROWTH - 1.)
+    return i * STEP + (distance - left) / stretch
+
+
+def segmented_tail(estimate, stop):
+    """Use exactly the same breakpoints as segmented_drop for the volume."""
+    x = estimate["outer_sqrt_area_km"]
+    log_t = np.log(estimate["outer_cm"])
+    rate = estimate["rate_per_km"]
+    tail = 0.
+    while x < stop:
+        end = min(x + STEP / rate, stop)
+        if end <= x:
+            raise ArithmeticError("Unresolved exponential segment")
+        tail += exponential_integral(log_t, x, end, rate)
+        x, log_t, rate = end, log_t - STEP, rate / GROWTH
+    return dict(estimate, segmented=True, method=SEGMENTED, distal_km3=tail,
+                volume_km3=estimate["mapped_core_km3"] + tail)
+
+
+def segmented_estimate(table, stop):
+    """Use the same observed anchor and initial slope for both SPS products."""
+    single = terminal_estimate(table, stop)
+    if single is None:
+        return None
+    return segmented_tail(single, stop)

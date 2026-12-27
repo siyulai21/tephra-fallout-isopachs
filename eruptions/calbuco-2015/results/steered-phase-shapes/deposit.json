@@ -757,11 +757,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.010461058750903408,
-    "distal_km3": 0.041896554452323764,
-    "volume_km3": 0.2948180004895135,
+    "distal_km3": 0.05754921404238629,
+    "volume_km3": 0.310470660079576,
     "ranks": 9,
     "inner_cm": 0.25,
     "rank_fit_rmse_log_cm": 0.08135931794534329,
@@ -772,7 +772,8 @@
     "bracketed_ranks": 39,
     "thicker_sites": 230,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.7929244081039344
+    "perimeter_in_hull": 0.7929244081039344,
+    "segmented": true
   },
   "eruption": "Calbuco 2015 eruption",
   "observation_policy": {
@@ -1102,5 +1103,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "ab8b61d07d33d2dbab2eae1ef1133c0d3cbac891c7e6e6c3ad6bc5a402eda823"
+  "figure_sha256": "e1f4738357595ef912477687455c412b59c8a4451e926d72dd004798027f1ba8"
 }

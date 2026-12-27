@@ -493,11 +493,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.019611983197996966,
-    "distal_km3": 0.04334414892910776,
-    "volume_km3": 0.15040765154321728,
+    "distal_km3": 0.06047402757825707,
+    "volume_km3": 0.1675375301923666,
     "ranks": 9,
     "inner_cm": 1.0,
     "rank_fit_rmse_log_cm": 0.06115038587311249,
@@ -508,7 +508,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 112,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.2968727182771459
+    "perimeter_in_hull": 0.2968727182771459,
+    "segmented": true
   },
   "eruption": "El Chich\u00f3n eruption",
   "observation_policy": {
@@ -831,5 +832,5 @@
     2.0,
     4.0
   ],
-  "figure_sha256": "8e5fed61822f47bdcfee29b9bd18de69c246c842054fd37a92897d4f8cb89d88"
+  "figure_sha256": "d875eea3615777aadbcf7f2e50c4e7e01c90c1b6f2d277ecf51766040b2ea1ad"
 }

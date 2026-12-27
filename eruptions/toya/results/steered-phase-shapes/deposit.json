@@ -369,11 +369,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.004437123995246881,
-    "distal_km3": 10.125278900754648,
-    "volume_km3": 34.225590555636735,
+    "distal_km3": 13.981474079477131,
+    "volume_km3": 38.081785734359215,
     "ranks": 9,
     "inner_cm": 11.313708498984761,
     "rank_fit_rmse_log_cm": 0.016778202284556006,
@@ -384,7 +384,8 @@
     "bracketed_ranks": 11,
     "thicker_sites": 64,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.3550517303540702
+    "perimeter_in_hull": 0.3550517303540702,
+    "segmented": true
   },
   "eruption": "T\u014dya caldera-forming eruption",
   "observation_policy": {
@@ -595,5 +596,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "ca896e193ce4bb58bdfae27eb450881a7f3ce47cba393809f493d928c1682683"
+  "figure_sha256": "cddf8596319a8d57cc1bb704d1ed89b1666b649d2f28edf26864330440b3309a"
 }

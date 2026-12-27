@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 29 observations · **0.7816 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.217 km³ (27.8%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.8408 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 29 observations · **0.8683 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.3037 km³ (35.0%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8408 km³.
 
 [Reported CSV](../../data/inputs/cape-thera-reported.csv) · [Fitting CSV](../../data/inputs/cape-thera-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cape-thera/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-thera/README.md)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 5.517 | 0.8841 | 14.93 | 0.8132 |
 

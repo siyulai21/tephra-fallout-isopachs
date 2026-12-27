@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 216 accepted observations · 18 May 1980 · May 18 fallout · field survey, lake beds and preserved ash
 
-**0.9489 km³ of bulk fallout** includes 0.8888 km³ inside the 0.0312 cm isopach and 0.06015 km³ (6.3%) in the exponential tail. The quarter-perimeter screen retains 31 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.9528 km³. The whole-Earth median map integrates directly to 0.9866 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.725 and 1.514 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.9687 km³ of bulk fallout** includes 0.8888 km³ inside the 0.0312 cm isopach and 0.07992 km³ (8.3%) in the segmented exponential tail. The quarter-perimeter screen retains 31 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9528 km³. The whole-Earth median map integrates directly to 0.9866 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.725 and 1.514 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** The 0.5 cm line encloses only 141/216 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

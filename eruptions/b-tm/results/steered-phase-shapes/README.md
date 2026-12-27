@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 154 accepted observations · 946 CE · Airfall from both phases · 154 sites including Sakaehama 1
 
-**29.1 km³ of bulk fallout** includes 24.02 km³ inside the 0.5 cm isopach and 5.073 km³ (17.4%) in the exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 29.52 km³. The whole-Earth median map integrates directly to 32.31 km³. The pointwise 25th and 75th percentile surfaces integrate to 21.52 and 56.5 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**30.88 km³ of bulk fallout** includes 24.02 km³ inside the 0.5 cm isopach and 6.86 km³ (22.2%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 29.52 km³. The whole-Earth median map integrates directly to 32.31 km³. The pointwise 25th and 75th percentile surfaces integrate to 21.52 and 56.5 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

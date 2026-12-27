@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 188 observations · **4.617 km³ of bulk fallout** includes 4.15 km³ inside the 2.83 cm isopach and 0.4678 km³ (10.1%) in the exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 4.715 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 188 observations · **4.778 km³ of bulk fallout** includes 4.15 km³ inside the 2.83 cm isopach and 0.6281 km³ (13.1%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 4.715 km³.
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/ky-provenance.json)
 
@@ -35,9 +35,34 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 130.9 | 52.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.045 | 12.5% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4373 | 17.0% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04137 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.705 | 7.2% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.861 | 13.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 124.9 | 53.9% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. The offshore Akahoya ash blanket could include substantial co-ignimbrite fallout beyond the mapped A beds. Marine preservation and uncertain distal correlations matter.
+
+Only one bracket constrains the extrapolation for A3.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 38 / 38 | 1.050 | 1.101 |
+| Outer quarter | 30 / 30 | 4.580 | 2.329 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 7.159 | 4.846 | 50.87 | 4.387 |
 

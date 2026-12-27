@@ -233,8 +233,12 @@ def test_published_volumes_from_rank_tables_and_independent_quadrature():
         t = band.thickness_cm.to_numpy()
         k, = np.linalg.lstsq((x[0] - x)[:, None], np.log(t / t[0]), rcond=None)[0]
         assert k == pytest.approx(estimate["rate_per_km"]), record["slug"]
-        # Use e-folding units so a narrow tail is resolved even on the planet-wide domain.
-        stop = min(80., k * (np.sqrt(earth) - x[0]))
-        tail, _ = quad(lambda u: 2 * (x[0] + u / k) * np.exp(-u), 0., stop)
-        total = band.enclosed_km3.iloc[0] + 1e-5 * t[0] * tail / k
+        assert estimate["method"] == "anchored segmented exponential"
+        # Integrate each interval independently, including the final partial segment.
+        edge, height, total = x[0], t[0], band.enclosed_km3.iloc[0]
+        while edge < np.sqrt(earth):
+            end = min(np.sqrt(earth), edge + np.log(4.)/k)
+            value, _ = quad(lambda u: 2*u*height*np.exp(-k*(u-edge)), edge, end)
+            total += 1e-5 * value
+            edge, height, k = end, height/4, k/np.sqrt(2.)
         assert total == pytest.approx(estimate["volume_km3"], rel=1e-8), record["slug"]

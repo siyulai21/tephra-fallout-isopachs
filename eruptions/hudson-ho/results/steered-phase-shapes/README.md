@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 9 accepted observations · 17.37 ± 0.07 cal ka BP · Whole primary Ho fallout recorded in lake cores east and northeast of Hudson
 
-**15.48 km³ of bulk fallout** includes 14.16 km³ inside the 2.38 cm isopach and 1.316 km³ (8.5%) in the exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 15.57 km³. The whole-Earth median map integrates directly to 17.1 km³. The pointwise 25th and 75th percentile surfaces integrate to 7.889 and 46.66 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**15.9 km³ of bulk fallout** includes 14.16 km³ inside the 2.38 cm isopach and 1.732 km³ (10.9%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 15.57 km³. The whole-Earth median map integrates directly to 17.1 km³. The pointwise 25th and 75th percentile surfaces integrate to 7.889 and 46.66 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 5 held-out folds. Limited contour support (sparse-brackets). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

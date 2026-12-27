@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 68 observations · **0.2009 km³ of bulk fallout** includes 0.1293 km³ inside the 26.9 cm isopach and 0.07165 km³ (35.7%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2073 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 68 observations · **0.2303 km³ of bulk fallout** includes 0.1293 km³ inside the 26.9 cm isopach and 0.101 km³ (43.8%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2073 km³.
 
 [Reported CSV](../../data/inputs/pelee-p1-reported.csv) · [Fitting CSV](../../data/inputs/pelee-p1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/pelee-p1/provenance.json) · [Field audit and sensitivity](../../data/audits/pelee-p1/README.md)
 
@@ -35,9 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.3299 | 63.8% |
+| [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.293 | 65.0% |
+| [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03687 | 54.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 4 / 4 | 0.722 | 0.672 |
+| Outer quarter | 0 / 0 | — | — |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.4526 | 0.2106 | 29.37 | 0.2049 |
 

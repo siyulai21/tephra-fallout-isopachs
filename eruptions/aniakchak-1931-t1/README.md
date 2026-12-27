@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.1464 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.03406 km³ (23.3%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1564 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.16 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.04759 km³ (29.8%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1564 km³.
 
 [Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
 
@@ -35,9 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.2317 | 23.7% |
+| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.0794 | 19.5% |
+| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.1523 | 26.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. A single positive section cannot establish a third footprint beyond the northward T1 fall and more rounded T2.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 1 / 1 | 0.607 | 0.311 |
+| Outer quarter | 1 / 1 | 1.663 | 0.642 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.7942 | 0.1694 | 0.8149 | 0.1658 |
 

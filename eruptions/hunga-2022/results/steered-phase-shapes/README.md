@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 63 accepted observations · 15 January 2022 · Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap
 
-**2.409 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 1.919 km³ (79.6%) in the exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 determine the slope. Limiting that fit to one doubling gives 2.409 km³. The whole-Earth median map integrates directly to 4.814 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.452 and 28.91 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**3.532 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 3.042 km³ (86.1%) in the segmented exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 set the initial slope. A single exponential fitted over one doubling gives 2.409 km³. The whole-Earth median map integrates directly to 4.814 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.452 and 28.91 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (short-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

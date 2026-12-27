@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3933 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1016 km³ (25.8%) in the exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.4067 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.4325 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1407 km³ (32.5%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4067 km³.
 
 [Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/soil-provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
@@ -35,9 +35,31 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4637 | 43.0% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04212 | 46.0% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04814 | 53.4% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1192 | 45.6% |
+| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1313 | 37.2% |
+| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.123 | 41.6% |
+
+No separate excess map is supported. A subtotal can omit fallout. Changes in dispersal among U1–U5 leave only three positive residual locations, too few to establish another footprint.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 8 / 8 | 0.406 | 0.302 |
+| Outer quarter | 5 / 5 | 0.508 | 0.208 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.006 | 0.4083 | 3.856 | 0.4475 |
 

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 342 observations · **103.3 km³ of bulk fallout** includes 79.48 km³ inside the 1.19 cm isopach and 23.86 km³ (23.1%) in the exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 106 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 342 observations · **112.3 km³ of bulk fallout** includes 79.48 km³ inside the 1.19 cm isopach and 32.82 km³ (29.2%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 106 km³.
 
 [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/oregon-soils-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/OREGON-SOILS.md)
 
@@ -35,9 +35,34 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 171.4 | 29.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 28.53 | 29.3% |
+| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2399 | 40.3% |
+| [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1631 | 48.5% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.2 | 1.4% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.482 | 8.2% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.282 | 19.0% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 19.64 | 38.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 142.9 | 29.2% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 49 / 49 | 1.447 | 1.264 |
+| Outer quarter | 20 / 20 | 1.240 | 1.070 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 127.1 | 105.4 | 403.3 | 403.3 |
 

@@ -10,6 +10,8 @@ COLORS = ("#b34f16", "#685299", "#14786d")
 
 
 def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentation=None, terminal=None):
+    from .terminal import segmented_drop
+
     def volume_label(value):
         return f"{value:,.0f}" if value >= 1000 else f"{value:,.3g}"
 
@@ -62,7 +64,7 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
                     np.exp(law.predict_log(x)),
                     lw=1.6,
                     color=color,
-                    label=f"{label}  {volume_label(totals[label])} km³",
+                    label=f"{'Fitted segments' if terminal and label == 'multi-segment exponential' else label}  {volume_label(totals[label])} km³",
                 )
                 u = np.geomspace(x1, stop, 360)
                 z = law.predict_log(u) - law.predict_log(x1) + np.log(t1)
@@ -75,8 +77,8 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
                 color = "#981448"
                 for ax in (local, global_):
                     ax.plot(x, t1*np.exp((x1-x)*terminal["rate_per_km"]), color=color, lw=2,
-                            label=f"Terminal exponential  {volume_label(terminal['volume_km3'])} km³")
-                    tail = t1*np.exp((x1-u)*terminal["rate_per_km"])
+                            label=f"Segmented tail (primary)  {volume_label(terminal['volume_km3'])} km³")
+                    tail = t1*np.exp(-segmented_drop((u-x1)*terminal["rate_per_km"]))
                     ax.plot(u, np.where(tail >= floor, tail, np.nan), color=color, ls="--", lw=2)
                 local.set_title(f"Terminal contour at {t1:.3g} cm")
             local.set_xlim(0, 1.26 * x1)

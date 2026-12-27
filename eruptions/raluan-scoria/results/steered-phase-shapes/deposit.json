@@ -285,11 +285,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.22555389677766607,
-    "distal_km3": 0.015656349719804234,
-    "volume_km3": 0.15648359988384847,
+    "distal_km3": 0.021096312075382907,
+    "volume_km3": 0.16192356223942714,
     "ranks": 9,
     "inner_cm": 38.05462768008707,
     "rank_fit_rmse_log_cm": 0.07841870396595828,
@@ -300,7 +300,8 @@
     "bracketed_ranks": 11,
     "thicker_sites": 19,
     "thinner_sites": 6,
-    "perimeter_in_hull": 0.2965756126561893
+    "perimeter_in_hull": 0.2965756126561893,
+    "segmented": true
   },
   "eruption": "Raluan Scoria, New Britain",
   "observation_policy": {
@@ -562,5 +563,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "d1b191848bccc16f8c5122fded9c7975682a6b13acdbedc7d10278114222eeba"
+  "figure_sha256": "64fac1feb36d8694d4464daf3a1ad207240630fbe417eb03f0e972f66f01825d"
 }

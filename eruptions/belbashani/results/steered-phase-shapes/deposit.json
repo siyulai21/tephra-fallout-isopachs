@@ -234,11 +234,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
     "rate_per_km": 0.08688055364544171,
-    "distal_km3": 0.9270563412971202,
-    "volume_km3": 1.5038532705799619,
+    "distal_km3": 1.3917373641203414,
+    "volume_km3": 1.968534293403183,
     "ranks": 7,
     "inner_cm": 430.5389646099018,
     "rank_fit_rmse_log_cm": 0.08224451898183022,
@@ -249,7 +249,8 @@
     "bracketed_ranks": 7,
     "thicker_sites": 6,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.5517714080256123
+    "perimeter_in_hull": 0.5517714080256123,
+    "segmented": true
   },
   "eruption": "Belba\u015fhan\u0131, Hasanda\u011f",
   "observation_policy": {
@@ -450,5 +451,5 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "4479cba32c55caf0965d4a54ffcaf02f21f14ec926465e20d088c5d553ff5806"
+  "figure_sha256": "011a5ec001565139e68d7f35c05114d7f9d48f45e3fefc79ff8fe0294ba959c5"
 }

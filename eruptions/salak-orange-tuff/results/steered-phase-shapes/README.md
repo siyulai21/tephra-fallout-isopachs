@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 102 accepted observations · 34.3–17.2 cal ka BP · Whole primary Orange Tuff fall at terrain-registered field sites
 
-**1.756 km³ of bulk fallout** includes 1.164 km³ inside the 45.3 cm isopach and 0.5915 km³ (33.7%) in the exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.752 km³. The whole-Earth median map integrates directly to 2.803 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.416 and 9.163 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.992 km³ of bulk fallout** includes 1.164 km³ inside the 45.3 cm isopach and 0.8274 km³ (41.5%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.752 km³. The whole-Earth median map integrates directly to 2.803 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.416 and 9.163 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

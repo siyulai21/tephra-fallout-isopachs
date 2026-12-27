@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 122 accepted observations · 86.4 ± 1.1 ka · Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites
 
-**529.6 km³ of bulk fallout** includes 280.5 km³ inside the 2.38 cm isopach and 249.1 km³ (47.0%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 635.6 km³. The whole-Earth median map integrates directly to 500.3 km³. The pointwise 25th and 75th percentile surfaces integrate to 299.2 and 999.9 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**625.9 km³ of bulk fallout** includes 280.5 km³ inside the 2.38 cm isopach and 345.4 km³ (55.2%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 635.6 km³. The whole-Earth median map integrates directly to 500.3 km³. The pointwise 25th and 75th percentile surfaces integrate to 299.2 and 999.9 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-**Check before use.** Sparse training data required radial predictions in 1 held-out fold. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 

@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 83 accepted observations · 6–8 June 1912 · Episodes I–III, island ash and Katmai soil profiles
 
-**22.48 km³ of bulk fallout** includes 15.24 km³ inside the 1.68 cm isopach and 7.244 km³ (32.2%) in the exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 23.97 km³. The whole-Earth median map integrates directly to 47.76 km³. The pointwise 25th and 75th percentile surfaces integrate to 20.63 and 131.9 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**25.48 km³ of bulk fallout** includes 15.24 km³ inside the 1.68 cm isopach and 10.24 km³ (40.2%) in the segmented exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 23.97 km³. The whole-Earth median map integrates directly to 47.76 km³. The pointwise 25th and 75th percentile surfaces integrate to 20.63 and 131.9 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

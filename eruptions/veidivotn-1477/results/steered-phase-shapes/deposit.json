@@ -284,11 +284,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.008357321595261482,
-    "distal_km3": 1.8947395262545623,
-    "volume_km3": 4.955026988280895,
+    "distal_km3": 2.730949510112126,
+    "volume_km3": 5.791236972138458,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.11190325568200504,
@@ -299,7 +299,8 @@
     "bracketed_ranks": 18,
     "thicker_sites": 16,
     "thinner_sites": 14,
-    "perimeter_in_hull": 0.2809525204821226
+    "perimeter_in_hull": 0.2809525204821226,
+    "segmented": true
   },
   "eruption": "Vei\u00f0iv\u00f6tn, 1477 CE",
   "observation_policy": {
@@ -594,5 +595,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "0b6a72693c8fb46f64368fac3dce08ee0e5b0b8c99cfafa2a2bdbfec37b369e8"
+  "figure_sha256": "f8114318750b43ac965d1c64fe0fe1452ba177198373b3739c700dedc2aa8b21"
 }

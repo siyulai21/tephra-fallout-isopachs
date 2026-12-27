@@ -272,11 +272,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
     "rate_per_km": 0.003919164451857153,
-    "distal_km3": 8.56974734017833,
-    "volume_km3": 11.409657409914658,
+    "distal_km3": 13.341986784137859,
+    "volume_km3": 16.181896853874186,
     "ranks": 5,
     "inner_cm": 6.727171322029716,
     "rank_fit_rmse_log_cm": 0.003293832049606296,
@@ -287,7 +287,8 @@
     "bracketed_ranks": 5,
     "thicker_sites": 15,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.12433348109027038
+    "perimeter_in_hull": 0.12433348109027038,
+    "segmented": true
   },
   "eruption": "Monte Burney, MB2",
   "observation_policy": {
@@ -459,5 +460,5 @@
     2.0,
     4.0
   ],
-  "figure_sha256": "52cb182ce81877f2093f9ffa9d6d400f112908330bec0f3511a39eedb6153c43"
+  "figure_sha256": "4fbbad1efa7356ce4779ffb4e007840bf1b7bd13e70717f96dd99a9a24add004"
 }

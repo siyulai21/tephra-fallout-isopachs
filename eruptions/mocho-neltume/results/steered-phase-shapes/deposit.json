@@ -369,11 +369,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.03673261151155495,
-    "distal_km3": 0.7329730531255406,
-    "volume_km3": 3.9864189965183257,
+    "distal_km3": 1.0067104293857856,
+    "volume_km3": 4.260156372778571,
     "ranks": 9,
     "inner_cm": 53.81737057623773,
     "rank_fit_rmse_log_cm": 0.07939916086638467,
@@ -384,7 +384,8 @@
     "bracketed_ranks": 20,
     "thicker_sites": 50,
     "thinner_sites": 7,
-    "perimeter_in_hull": 0.25579408900925044
+    "perimeter_in_hull": 0.25579408900925044,
+    "segmented": true
   },
   "eruption": "Mocho-Choshuenco, Neltume eruption",
   "observation_policy": {
@@ -632,5 +633,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "ddfca488b225087857da6bc6de0b4672903a97bec64697d6f59727b4e2602ffc"
+  "figure_sha256": "edb833c052dd8fe2136ee6715da2dcae52ed34a1df7d7361e5d1dd4f2e50205c"
 }

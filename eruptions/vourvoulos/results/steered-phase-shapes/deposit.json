@@ -263,11 +263,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.2735220285512653,
-    "distal_km3": 0.011691194877965706,
-    "volume_km3": 0.11599313296895451,
+    "distal_km3": 0.015557781539766825,
+    "volume_km3": 0.11985971963075563,
     "ranks": 9,
     "inner_cm": 38.05462768008707,
     "rank_fit_rmse_log_cm": 0.04343180123358255,
@@ -278,7 +278,8 @@
     "bracketed_ranks": 12,
     "thicker_sites": 18,
     "thinner_sites": 10,
-    "perimeter_in_hull": 0.2578714026390265
+    "perimeter_in_hull": 0.2578714026390265,
+    "segmented": true
   },
   "eruption": "Vourvoulos, Santorini",
   "presentation": {
@@ -565,5 +566,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "650d0acd48c3bc43cacf5dfefed74b80691add5523a092ec2f48c930620680ed"
+  "figure_sha256": "3d7a64d38bb771755192baa5762236b7e4932e87d2ff42820200cfce32b1adba"
 }

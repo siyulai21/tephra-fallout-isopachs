@@ -222,11 +222,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "sparse-brackets",
     "rate_per_km": 0.0059303647765624815,
-    "distal_km3": 1.9464021306018773,
-    "volume_km3": 3.290747785641857,
+    "distal_km3": 2.8858586470658154,
+    "volume_km3": 4.230204302105795,
     "ranks": 9,
     "inner_cm": 5.656854249492381,
     "rank_fit_rmse_log_cm": 0.060612055906141625,
@@ -237,7 +237,8 @@
     "bracketed_ranks": 10,
     "thicker_sites": 9,
     "thinner_sites": 1,
-    "perimeter_in_hull": 0.05813022647585769
+    "perimeter_in_hull": 0.05813022647585769,
+    "segmented": true
   },
   "eruption": "Kolumbo, 1650 CE",
   "observation_policy": {
@@ -444,5 +445,5 @@
     2.0,
     4.0
   ],
-  "figure_sha256": "28e7dd1039a13888a996be45f4ac81bb02a68713af3523b65f299981f4435339"
+  "figure_sha256": "a274222835620c2994567e56cdc111eb11788458643a8a0bda0706b472f61dcf"
 }

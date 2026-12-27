@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 29 accepted observations · 156.9 ± 2.3 ka · Opening ash and CTR-A pumice fall, with undifferentiated marine ash
 
-**0.7816 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.217 km³ (27.8%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.8408 km³. The whole-Earth median map integrates directly to 5.517 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.974 and 19.03 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.8683 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.3037 km³ (35.0%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8408 km³. The whole-Earth median map integrates directly to 5.517 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.974 and 19.03 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

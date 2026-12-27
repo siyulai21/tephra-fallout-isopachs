@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 8 accepted observations · ca. 27.5 ka BP · Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)
 
-**1.374 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.6488 km³ (47.2%) in the exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.582 km³. The whole-Earth median map integrates directly to 1.602 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.7765 and 4.723 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.671 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.9466 km³ (56.6%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.582 km³. The whole-Earth median map integrates directly to 1.602 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.7765 and 4.723 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-**Check before use.** Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 

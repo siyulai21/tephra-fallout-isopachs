@@ -376,11 +376,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.005375522608368293,
-    "distal_km3": 0.3736265171774511,
-    "volume_km3": 5.612938012966074,
+    "distal_km3": 0.5009178278120906,
+    "volume_km3": 5.740229323600714,
     "ranks": 9,
     "inner_cm": 0.5,
     "rank_fit_rmse_log_cm": 0.03642773941759058,
@@ -391,7 +391,8 @@
     "bracketed_ranks": 40,
     "thicker_sites": 62,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.44248586615116414
+    "perimeter_in_hull": 0.44248586615116414,
+    "segmented": true
   },
   "eruption": "Santa Mar\u00eda, 1902",
   "observation_policy": {
@@ -721,5 +722,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "e8957ef979c545681f94815fc587f2fd5f239d9e311b1448507c4f85d42dfbcb"
+  "figure_sha256": "d99dd7f4ce69d495b5128ff697cbea164c13e5394748f022f078ce7212596b1e"
 }

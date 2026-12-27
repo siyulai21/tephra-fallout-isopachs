@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 149 observations · **21.28 km³ of bulk fallout** includes 19.2 km³ inside the 0.354 cm isopach and 2.074 km³ (9.7%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 21.75 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 149 observations · **22.08 km³ of bulk fallout** includes 19.2 km³ inside the 0.354 cm isopach and 2.879 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 21.75 km³.
 
 [Reported CSV](../../data/inputs/laacher-see-second-review-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Laacher-See/second-review/provenance.json)
 
@@ -35,9 +35,34 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 64.28 | 53.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 36.94 | 89.6% |
+| [MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/MLST_A%2BMLST_B%2BMLST_C1%2BMLST_C2%2BMLST_C3) | 33.96 | 96.0% |
+| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.985 | 16.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 27.34 | 4.7% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Lower Laacher See ash and unresolved middle beds may contribute. Sparse control of the middle package allows a broad southern fan that also changes the residual.
+
+Only one bracket constrains the extrapolation for MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3.
+
+**Extrapolation warning.** The sum is 3.48 times the separate section reference and falls outside the soft volume range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 15 / 22 | 1.101 | 1.168 |
+| Outer quarter | 4 / 4 | 0.369 | 0.238 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 36.38 | 21.99 | 35.46 | 20.28 |
 

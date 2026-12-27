@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 58 accepted observations · May 1931 · Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima
 
-**0.1464 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.03406 km³ (23.3%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1564 km³. The whole-Earth median map integrates directly to 0.7942 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.2743 and 4.22 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.16 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.04759 km³ (29.8%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1564 km³. The whole-Earth median map integrates directly to 0.7942 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.2743 and 4.22 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

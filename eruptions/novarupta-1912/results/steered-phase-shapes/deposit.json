@@ -399,11 +399,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.003765854179394326,
-    "distal_km3": 7.244252148817569,
-    "volume_km3": 22.48361795928875,
+    "distal_km3": 10.243451341548335,
+    "volume_km3": 25.482817152019518,
     "ranks": 9,
     "inner_cm": 6.727171322029716,
     "rank_fit_rmse_log_cm": 0.06542134892226287,
@@ -414,7 +414,8 @@
     "bracketed_ranks": 33,
     "thicker_sites": 71,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.2734424182824011
+    "perimeter_in_hull": 0.2734424182824011,
+    "segmented": true
   },
   "eruption": "Novarupta (Katmai), 6\u20138 June 1912",
   "observation_policy": {
@@ -697,5 +698,5 @@
     512.0,
     1024.0
   ],
-  "figure_sha256": "17138c6a144d9e56af1261eabfccbad0adfcbcd4a339c795a80bb6a55f858369"
+  "figure_sha256": "11ddc0228ae188753c0b1adfd60dec77636d0c73f3410d1fd47d0241e97d594d"
 }

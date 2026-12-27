@@ -642,11 +642,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0010940392551066261,
-    "distal_km3": 141.26003944007172,
-    "volume_km3": 358.57680597497347,
+    "distal_km3": 196.56329210778165,
+    "volume_km3": 413.8800586426834,
     "ranks": 9,
     "inner_cm": 11.313708498984761,
     "rank_fit_rmse_log_cm": 0.007943641012779418,
@@ -657,7 +657,8 @@
     "bracketed_ranks": 32,
     "thicker_sites": 152,
     "thinner_sites": 31,
-    "perimeter_in_hull": 0.3132679219615471
+    "perimeter_in_hull": 0.3132679219615471,
+    "segmented": true
   },
   "eruption": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
   "observation_policy": {
@@ -962,5 +963,5 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "0551aa7b0b879f14a41f71aae0cda64a809f0368d319af8a42bcd29f0b5585b9"
+  "figure_sha256": "e95f754c32723f5fd00696701e25286d47c6b8cbbaee562bfd97287f46c328a0"
 }

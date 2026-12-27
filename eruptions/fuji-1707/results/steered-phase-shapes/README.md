@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 140 accepted observations · 1707–1708 · Hōei fallout · 8 whole sections and 132 minima
 
-**0.1871 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.0197 km³ (10.5%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1899 km³. The whole-Earth median map integrates directly to 0.3791 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.1833 and 1.685 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.1936 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.02622 km³ (13.5%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1899 km³. The whole-Earth median map integrates directly to 0.3791 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.1833 and 1.685 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

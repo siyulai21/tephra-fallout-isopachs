@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.1881 km³ of bulk fallout** includes 0.1062 km³ inside the 13.5 cm isopach and 0.08195 km³ (43.6%) in the exponential tail. The quarter-perimeter screen retains 6 ranks. The outermost 6 determine the slope. Limiting that fit to one doubling gives 0.189 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.2239 km³ of bulk fallout** includes 0.1062 km³ inside the 13.5 cm isopach and 0.1177 km³ (52.6%) in the segmented exponential tail. The quarter-perimeter screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 0.189 km³.
 
 [Reported CSV](../../data/inputs/cotopaxi-layer-5-reported.csv) · [Fitting CSV](../../data/inputs/cotopaxi-layer-5-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cotopaxi-layer-5/provenance.json) · [Field audit and sensitivity](../../data/audits/cotopaxi-layer-5/README.md)
 
 [Phase observations](../../data/inputs/cotopaxi-layer-5-phases.csv) · [27 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 0 partial
 
-The more rounded western lobe retains a steep eastern side. The 8 cm contour bridges a broad southern gap between stations.
+The more rounded western lobe retains a steep eastern side. The 8 cm contour bridges a broad southern gap between stations. **More than half of the estimate depends on extrapolation.**
 
 ![Cotopaxi Layer 5 (Ecuador) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.1822 | 0.1894 | 13.5 | 0.1847 |
 

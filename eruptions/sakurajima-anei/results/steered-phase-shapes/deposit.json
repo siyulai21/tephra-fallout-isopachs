@@ -394,11 +394,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.06647290262667248,
-    "distal_km3": 0.05039305842011948,
-    "volume_km3": 0.26298808369010596,
+    "distal_km3": 0.07040024223540729,
+    "volume_km3": 0.2829952675053938,
     "ranks": 9,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.08527181656875392,
@@ -409,7 +409,8 @@
     "bracketed_ranks": 25,
     "thicker_sites": 82,
     "thinner_sites": 11,
-    "perimeter_in_hull": 0.2500819882555644
+    "perimeter_in_hull": 0.2500819882555644,
+    "segmented": true
   },
   "eruption": "Sakurajima An-ei (1779\u20131782), P2 airfall",
   "observation_policy": {
@@ -689,5 +690,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "b85137734a4c88d0db2b51063ae9501b97632fdfdfc3b38e62ce9e57e62dafdc"
+  "figure_sha256": "8257f590f98f4c34fee36081e8b7c5df77d341759eb263402b7e3a19c9a63102"
 }

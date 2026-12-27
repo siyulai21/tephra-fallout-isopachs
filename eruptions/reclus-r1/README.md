@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **13.06 km³ of bulk fallout** includes 8.919 km³ inside the 4 cm isopach and 4.137 km³ (31.7%) in the exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 13.42 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **14.71 km³ of bulk fallout** includes 8.919 km³ inside the 4 cm isopach and 5.795 km³ (39.4%) in the segmented exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.42 km³.
 
 [Reported CSV](../../data/inputs/reclus-r1-reported.csv) · [Fitting CSV](../../data/inputs/reclus-r1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a1187a5dc632c401d663555e5641e27e019895be/eruptions/reclus-r1/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/reclus-r1/skyring-provenance.json) · [Field audit and sensitivity](../../data/audits/reclus-r1/README.md)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 26.91 | 13.37 | 110.7 | 16.09 |
 

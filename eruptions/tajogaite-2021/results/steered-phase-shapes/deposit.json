@@ -777,11 +777,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.06781561685387232,
-    "distal_km3": 0.008623215551253574,
-    "volume_km3": 0.027470317192357638,
+    "distal_km3": 0.012415171088660753,
+    "volume_km3": 0.03126227272976482,
     "ranks": 9,
     "inner_cm": 2.8284271247461903,
     "rank_fit_rmse_log_cm": 0.11840031176155133,
@@ -792,7 +792,8 @@
     "bracketed_ranks": 29,
     "thicker_sites": 249,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.32295492073720755
+    "perimeter_in_hull": 0.32295492073720755,
+    "segmented": true
   },
   "eruption": "Tajogaite eruption, La Palma",
   "observation_policy": {
@@ -1123,5 +1124,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "d16eb5d6f4ed37b8367305c8d0a0270d75cd0e5262ab01f3cfbcb2be3597afd0"
+  "figure_sha256": "9f8f1ca3f8e345246e3774e6416cde6e0cd1c67d07cff57c0f69ed981e4d5f0c"
 }

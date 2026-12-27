@@ -524,11 +524,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.008937460757358916,
-    "distal_km3": 0.13142965391503178,
-    "volume_km3": 0.25362689317444576,
+    "distal_km3": 0.19366511181456986,
+    "volume_km3": 0.31586235107398386,
     "ranks": 9,
     "inner_cm": 0.8408964152537145,
     "rank_fit_rmse_log_cm": 0.12493899563670478,
@@ -539,7 +539,8 @@
     "bracketed_ranks": 25,
     "thicker_sites": 111,
     "thinner_sites": 14,
-    "perimeter_in_hull": 0.2684407646238796
+    "perimeter_in_hull": 0.2684407646238796,
+    "segmented": true
   },
   "eruption": "Kelud, 2014",
   "observation_policy": {
@@ -820,5 +821,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "b621027116d9d16203945d63c3106930780a1bec7c54197ac58312e8fd1932f5"
+  "figure_sha256": "c9eecb4ce30bd9bb0305c5fa15d20cc9e9485e3491cb4d8755dbfc0930521b48"
 }

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 285 observations · **0.02747 km³ of bulk fallout** includes 0.01885 km³ inside the 0.707 cm isopach and 0.008623 km³ (31.4%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.03075 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 285 observations · **0.03126 km³ of bulk fallout** includes 0.01885 km³ inside the 0.707 cm isopach and 0.01242 km³ (39.7%) in the segmented exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.03075 km³.
 
 [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/tajogaite-2021/PHASES.md)
 
@@ -35,9 +35,32 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Joint) | 0.03245 | 37.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Subtotal) | 0.005615 | 21.7% |
+| [LU1.1+LU1.2](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.1%2BLU1.2) | 0.001845 | 2.5% |
+| [LU1.3+LU1.4+LU1.5](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.3%2BLU1.4%2BLU1.5) | 0.0008432 | 35.2% |
+| [LU1.6](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.6) | 0.001872 | 39.8% |
+| [LU2.1+LU2.2+LU2.3+LU2.4](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU2.1%2BLU2.2%2BLU2.3%2BLU2.4) | 0.001055 | 12.4% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02684 | 41.0% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Overlapping pulses and distal fine ash could contribute. Measurements stop at the coastline, leaving the inferred southwest spread largely untested.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 263 / 263 | 0.607 | 0.529 |
+| Outer quarter | 72 / 72 | 1.077 | 0.752 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.1678 | 0.03275 | 0.1706 | 0.1706 |
 

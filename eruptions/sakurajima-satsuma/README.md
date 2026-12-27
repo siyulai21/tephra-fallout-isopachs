@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 76 observations · **7.102 km³ of bulk fallout** includes 4.402 km³ inside the 4.76 cm isopach and 2.701 km³ (38.0%) in the exponential tail. The quarter-perimeter screen retains 17 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 7.845 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 76 observations · **8.257 km³ of bulk fallout** includes 4.402 km³ inside the 4.76 cm isopach and 3.855 km³ (46.7%) in the segmented exponential tail. The quarter-perimeter screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 7.845 km³.
 
 [Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/nakao-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/nakao.md)
 
@@ -35,9 +35,30 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.077 | 55.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.959 | 63.1% |
+| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 1.103 | 53.7% |
+| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8558 | 75.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.118 | 52.6% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 34 / 61 | 0.554 | 0.456 |
+| Outer quarter | 16 / 16 | 0.935 | 0.400 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 50.03 | 8.324 | 146.3 | 13.06 |
 

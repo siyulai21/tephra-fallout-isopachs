@@ -321,11 +321,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
     "rate_per_km": 0.09574515686804509,
-    "distal_km3": 0.11183230162918939,
-    "volume_km3": 0.5040825398496418,
+    "distal_km3": 0.15275773311342344,
+    "volume_km3": 0.5450079713338759,
     "ranks": 9,
     "inner_cm": 53.81737057623773,
     "rank_fit_rmse_log_cm": 0.01205160553747728,
@@ -336,7 +336,8 @@
     "bracketed_ranks": 12,
     "thicker_sites": 28,
     "thinner_sites": 8,
-    "perimeter_in_hull": 0.10091481411518075
+    "perimeter_in_hull": 0.10091481411518075,
+    "segmented": true
   },
   "eruption": "Mocho-Choshuenco, Enco eruption",
   "observation_policy": {
@@ -593,5 +594,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "9c82993f6dfea47281c7d0a25aeae40449a51fd3ab5bad56138e06e8a38c829c"
+  "figure_sha256": "fe7dcd8810dd6368e7e6d9c2dddc8fa9281767008aa9d1acc1325165a98b07da"
 }

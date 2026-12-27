@@ -221,11 +221,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
     "rate_per_km": 0.013008865057159962,
-    "distal_km3": 0.4884317506127993,
-    "volume_km3": 1.7567016453605793,
+    "distal_km3": 0.6767460331349916,
+    "volume_km3": 1.9450159278827717,
     "ranks": 9,
     "inner_cm": 4.756828460010884,
     "rank_fit_rmse_log_cm": 0.0024511119847117516,
@@ -236,7 +236,8 @@
     "bracketed_ranks": 11,
     "thicker_sites": 9,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.16590150256314348
+    "perimeter_in_hull": 0.16590150256314348,
+    "segmented": true
   },
   "eruption": "Milos, Firiplaka CA7",
   "observation_policy": {
@@ -477,5 +478,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "78c9a0ac2ea58d3efdac5927d8d22e782ceedc37a7613c6be0209b0eab46d889"
+  "figure_sha256": "534400de939502f555ba60ecab18c93ad7a7465584c9dbccb1c5ca2738b0795a"
 }

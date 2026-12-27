@@ -299,11 +299,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0741145324429314,
-    "distal_km3": 0.24154627504479134,
-    "volume_km3": 1.2811150154439042,
+    "distal_km3": 0.3259078614161517,
+    "volume_km3": 1.3654766018152644,
     "ranks": 9,
     "inner_cm": 64.0,
     "rank_fit_rmse_log_cm": 0.005528378473928368,
@@ -314,7 +314,8 @@
     "bracketed_ranks": 14,
     "thicker_sites": 23,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.25508622423044286
+    "perimeter_in_hull": 0.25508622423044286,
+    "segmented": true
   },
   "eruption": "Mocho-Choshuenco, Pirehueico eruption",
   "observation_policy": {
@@ -547,5 +548,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "f1d95d063464f6b56c3c04dc14ce1dcd92fdb59f71433a15bc3cb99fbcee73f3"
+  "figure_sha256": "a2d2bc27331b15b0c7a8fae512198d0c9cc28f1f130f9613450214ced9f7a842"
 }

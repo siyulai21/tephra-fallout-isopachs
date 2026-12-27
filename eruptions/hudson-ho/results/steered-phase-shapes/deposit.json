@@ -254,11 +254,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "sparse-brackets",
     "rate_per_km": 0.013489856810682205,
-    "distal_km3": 1.3163798696812183,
-    "volume_km3": 15.479438635274114,
+    "distal_km3": 1.7319868113190453,
+    "volume_km3": 15.89504557691194,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.023385148706497945,
@@ -269,7 +269,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 8,
     "thinner_sites": 1,
-    "perimeter_in_hull": 0.0005400835066229839
+    "perimeter_in_hull": 0.0005400835066229839,
+    "segmented": true
   },
   "eruption": "Hudson, Ho",
   "presentation": {
@@ -524,5 +525,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "b724599cdb3550cf1400d4a025d543e9109f276e4a3f0aa10526aff66a8a99c0"
+  "figure_sha256": "6c0e8f995ca4fd77586d14574c9c454a1f5f34407211b3c2afb81381d57b2d51"
 }

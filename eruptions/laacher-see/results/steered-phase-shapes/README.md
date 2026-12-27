@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 149 accepted observations · 13,006 ± 9 cal yr BP · Lower, middle and upper Laacher See Tephra airfall
 
-**21.28 km³ of bulk fallout** includes 19.2 km³ inside the 0.354 cm isopach and 2.074 km³ (9.7%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 21.75 km³. The whole-Earth median map integrates directly to 36.38 km³. The pointwise 25th and 75th percentile surfaces integrate to 18.38 and 81.82 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**22.08 km³ of bulk fallout** includes 19.2 km³ inside the 0.354 cm isopach and 2.879 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 21.75 km³. The whole-Earth median map integrates directly to 36.38 km³. The pointwise 25th and 75th percentile surfaces integrate to 18.38 and 81.82 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** The 0.5 cm line encloses only 111/149 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

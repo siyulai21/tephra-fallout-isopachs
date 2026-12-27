@@ -829,11 +829,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0017370183512790648,
-    "distal_km3": 78.45399622559242,
-    "volume_km3": 205.5688792465217,
+    "distal_km3": 110.77924296395466,
+    "volume_km3": 237.89412598488394,
     "ranks": 9,
     "inner_cm": 16.0,
     "rank_fit_rmse_log_cm": 0.03430848827863129,
@@ -844,7 +844,8 @@
     "bracketed_ranks": 29,
     "thicker_sites": 280,
     "thinner_sites": 8,
-    "perimeter_in_hull": 0.25423501058158315
+    "perimeter_in_hull": 0.25423501058158315,
+    "segmented": true
   },
   "eruption": "Shikotsu caldera-forming eruption",
   "observation_policy": {
@@ -1158,5 +1159,5 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "607896ba108b71826368bb103049fdb6fe388a1708741e9768d716929ffdeff9"
+  "figure_sha256": "f816fda89d44a5aa600391085d3cbe49dc6ed014b3bd9d66251977400af1ba2e"
 }

@@ -288,11 +288,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.011441737113330273,
-    "distal_km3": 0.8980962869216572,
-    "volume_km3": 2.883542475693749,
+    "distal_km3": 1.2811987389402169,
+    "volume_km3": 3.2666449277123086,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.07527390060916118,
@@ -303,7 +303,8 @@
     "bracketed_ranks": 28,
     "thicker_sites": 40,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.4535797439798741
+    "perimeter_in_hull": 0.4535797439798741,
+    "segmented": true
   },
   "eruption": "Corbetti, Wendo Koshe Younger Pumice",
   "observation_policy": {
@@ -582,5 +583,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "09ecc1574c140fe768a963f2474c88bd8306c8e4f3befcc372adfea3128ed5e9"
+  "figure_sha256": "f582a526612bd90ee2fe21589db0fcfeaaf848e4069f75a22ae072f51a17cac2"
 }

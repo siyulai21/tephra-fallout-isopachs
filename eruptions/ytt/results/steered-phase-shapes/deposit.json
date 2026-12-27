@@ -414,11 +414,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0008453245715503636,
-    "distal_km3": 104.75236497111639,
-    "volume_km3": 1408.4900529862155,
+    "distal_km3": 132.99652195534372,
+    "volume_km3": 1436.7342099704429,
     "ranks": 9,
     "inner_cm": 2.8284271247461903,
     "rank_fit_rmse_log_cm": 0.023029560633045204,
@@ -429,7 +429,8 @@
     "bracketed_ranks": 20,
     "thicker_sites": 85,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.2629734734178802
+    "perimeter_in_hull": 0.2629734734178802,
+    "segmented": true
   },
   "eruption": "YTT",
   "observation_policy": {
@@ -677,5 +678,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "89cf3aae7a76f7cd647e6fd7a4654be71da5343d25f0886551850151dad60051"
+  "figure_sha256": "9da1ea138951730badaf95d1d7487bec89de04c47baac833df6ddc6e12cbff77"
 }

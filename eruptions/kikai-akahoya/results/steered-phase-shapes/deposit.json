@@ -593,11 +593,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.022781498619233308,
-    "distal_km3": 0.4677815421245373,
-    "volume_km3": 4.61739095057284,
+    "distal_km3": 0.6281351683129269,
+    "volume_km3": 4.777744576761229,
     "ranks": 9,
     "inner_cm": 11.313708498984761,
     "rank_fit_rmse_log_cm": 0.0704223235493863,
@@ -608,7 +608,8 @@
     "bracketed_ranks": 25,
     "thicker_sites": 171,
     "thinner_sites": 12,
-    "perimeter_in_hull": 0.29664735834650324
+    "perimeter_in_hull": 0.29664735834650324,
+    "segmented": true
   },
   "eruption": "Kikai\u2013Akahoya eruption",
   "observation_policy": {
@@ -902,5 +903,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "c76761fe23af1fbbcad430347348a18c782da4ae55d180112062e9261b365e9e"
+  "figure_sha256": "ffbb2da255bd1ff38caa8b8fb7935536155ba5d29b00a102048e72eb3d11e537"
 }

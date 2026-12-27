@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 24 accepted observations · 54 ± 3 ka · US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)
 
-**0.9544 km³ of bulk fallout** includes 0.3325 km³ inside the 6.73 cm isopach and 0.622 km³ (65.2%) in the exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.325 km³. The whole-Earth median map integrates directly to 10.43 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.4 and 64.79 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.269 km³ of bulk fallout** includes 0.3325 km³ inside the 6.73 cm isopach and 0.9364 km³ (73.8%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.325 km³. The whole-Earth median map integrates directly to 10.43 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.4 and 64.79 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

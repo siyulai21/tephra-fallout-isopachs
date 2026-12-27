@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 196 accepted observations · 11–27 May 1924 · Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
 
-**0.002492 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0005853 km³ (23.5%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.00269 km³. The whole-Earth median map integrates directly to 0.0109 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.004578 and 0.03472 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.002727 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0008198 km³ (30.1%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.00269 km³. The whole-Earth median map integrates directly to 0.0109 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.004578 and 0.03472 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

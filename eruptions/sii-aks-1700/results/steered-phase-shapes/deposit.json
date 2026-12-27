@@ -485,11 +485,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 1.8625816609751715,
-    "distal_km3": 6.923542605647075e-05,
-    "volume_km3": 0.0017625246136719088,
+    "distal_km3": 8.936508052073276e-05,
+    "volume_km3": 0.0017826542681361709,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.03006715226370958,
@@ -500,7 +500,8 @@
     "bracketed_ranks": 23,
     "thicker_sites": 86,
     "thinner_sites": 15,
-    "perimeter_in_hull": 0.29465581681187286
+    "perimeter_in_hull": 0.29465581681187286,
+    "segmented": true
   },
   "eruption": "Sii Aks (Tseax), c. 1700",
   "observation_policy": {
@@ -847,5 +848,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "7b2d24117a0b60ff193d3970799357404cdf586eaa8eaf12fc84f7e1bbcbbecf"
+  "figure_sha256": "64de0be45e060542f365ec6176fb1367ef2eb83bf233aad71898f5a52b0a227c"
 }

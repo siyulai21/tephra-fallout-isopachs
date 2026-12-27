@@ -510,11 +510,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.07211523317540183,
-    "distal_km3": 0.17023226537252714,
-    "volume_km3": 0.5571444317951698,
+    "distal_km3": 0.23806289017533386,
+    "volume_km3": 0.6249750565979765,
     "ranks": 9,
     "inner_cm": 53.81737057623773,
     "rank_fit_rmse_log_cm": 0.022720969338789414,
@@ -525,7 +525,8 @@
     "bracketed_ranks": 10,
     "thicker_sites": 96,
     "thinner_sites": 17,
-    "perimeter_in_hull": 0.2842128830707626
+    "perimeter_in_hull": 0.2842128830707626,
+    "segmented": true
   },
   "eruption": "Somma\u2013Vesuvius, Pollena eruption",
   "observation_policy": {
@@ -872,5 +873,5 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "9163979dcbd0e96cfe5d3c3dc35a75e9177f5d6d4678e02ff50091b1733da182"
+  "figure_sha256": "75db787f7b6ab27dccc7c1f506f210000f72a30614d663072b7271311f5cec63"
 }

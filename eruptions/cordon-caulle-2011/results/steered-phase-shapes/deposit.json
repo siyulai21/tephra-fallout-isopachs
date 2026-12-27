@@ -444,11 +444,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.007844080405665173,
-    "distal_km3": 0.9483190605415445,
-    "volume_km3": 2.0328959617406777,
+    "distal_km3": 1.4024804022104034,
+    "volume_km3": 2.4870573034095367,
     "ranks": 9,
     "inner_cm": 4.756828460010884,
     "rank_fit_rmse_log_cm": 0.1267743160000661,
@@ -459,7 +459,8 @@
     "bracketed_ranks": 21,
     "thicker_sites": 95,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.2875974566490015
+    "perimeter_in_hull": 0.2875974566490015,
+    "segmented": true
   },
   "eruption": "Cord\u00f3n Caulle 2011 eruption",
   "observation_policy": {
@@ -809,5 +810,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "6d289777867f7630363331cf4842cfd27501aa7047268f5838a830967a3c7543"
+  "figure_sha256": "5a60f93d3a697053cc8416be4ef44539c52b667643c9fca97217841a83f44c3d"
 }

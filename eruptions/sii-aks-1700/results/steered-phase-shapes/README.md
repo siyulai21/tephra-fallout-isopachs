@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 118 accepted observations · c. 1700 CE · Satellite and main-cone primary tephra fall
 
-**0.001763 km³ of bulk fallout** includes 0.001693 km³ inside the 2 cm isopach and 6.924e-05 km³ (3.9%) in the exponential tail. The quarter-perimeter screen retains 23 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.001768 km³. The whole-Earth median map integrates directly to 0.00221 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.001324 and 0.004665 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.001783 km³ of bulk fallout** includes 0.001693 km³ inside the 2 cm isopach and 8.937e-05 km³ (5.0%) in the segmented exponential tail. The quarter-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.001768 km³. The whole-Earth median map integrates directly to 0.00221 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.001324 and 0.004665 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

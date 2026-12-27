@@ -327,11 +327,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "short-brackets",
     "rate_per_km": 0.005199354074448348,
-    "distal_km3": 1.9188245440462859,
-    "volume_km3": 2.409254801902319,
+    "distal_km3": 3.041731084980962,
+    "volume_km3": 3.5321613428369947,
     "ranks": 3,
     "inner_cm": 2.0,
     "rank_fit_rmse_log_cm": 0.0004137906185211146,
@@ -342,7 +342,8 @@
     "bracketed_ranks": 3,
     "thicker_sites": 53,
     "thinner_sites": 1,
-    "perimeter_in_hull": 0.1322515455618698
+    "perimeter_in_hull": 0.1322515455618698,
+    "segmented": true
   },
   "eruption": "Hunga Tonga\u2013Hunga Ha\u02bbapai, 15 January 2022",
   "observation_policy": {
@@ -520,5 +521,5 @@
     1.0,
     2.0
   ],
-  "figure_sha256": "881f137d3328a741c42357f71ce57e154d8cf38fcea3f196c292ab1aa3aabea0"
+  "figure_sha256": "93bff0c17a98e44e8d2c8a2558cd93c97c0b026475383ed1d4877425f6e9ba94"
 }

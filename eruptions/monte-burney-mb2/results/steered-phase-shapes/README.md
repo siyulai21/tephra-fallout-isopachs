@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 31 accepted observations · ~4.2 cal ka BP · MB2 fallout · 31 sites including two 2004 fjord cores
 
-**11.41 km³ of bulk fallout** includes 2.84 km³ inside the 3.36 cm isopach and 8.57 km³ (75.1%) in the exponential tail. The limited-perimeter screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 11.41 km³. The whole-Earth median map integrates directly to 9.312 km³. The pointwise 25th and 75th percentile surfaces integrate to 4.74 and 24.63 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**16.18 km³ of bulk fallout** includes 2.84 km³ inside the 3.36 cm isopach and 13.34 km³ (82.5%) in the segmented exponential tail. The limited-perimeter screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 11.41 km³. The whole-Earth median map integrates directly to 9.312 km³. The pointwise 25th and 75th percentile surfaces integrate to 4.74 and 24.63 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

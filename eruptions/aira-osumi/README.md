@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 214 observations · **281.7 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 120.5 km³ (42.8%) in the exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 294.9 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 214 observations · **331.9 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 170.6 km³ (51.4%) in the segmented exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 294.9 km³.
 
 [Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/taguchi-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [232 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 52 complete, 180 partial
 
-The tight Kyushu core opens eastward and the outer arcs turn northeast. Much of the 4 cm loop lies offshore. Many sites give only minima, so the eastern width is uncertain.
+The tight Kyushu core opens eastward and the outer arcs turn northeast. Much of the 4 cm loop lies offshore. Many sites give only minima, so the eastern width is uncertain. **More than half of the estimate depends on extrapolation.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -35,9 +35,31 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 372.4 | 56.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 204 | 62.0% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 27.57 | 12.7% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 48.11 | 45.1% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 128.3 | 79.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 168.4 | 49.1% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Some distal ash may belong to units outside AT1, AT3 and AT4, including ash lofted from pyroclastic currents. The long AT4 tail also affects the remainder.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 42 / 42 | 3.729 | 1.363 |
+| Outer quarter | 36 / 36 | 8.168 | 1.118 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 353.6 | 292.8 | 1566 | 1566 |
 

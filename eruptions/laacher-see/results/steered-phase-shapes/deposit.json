@@ -503,11 +503,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0033986178572514877,
-    "distal_km3": 2.0735205618510286,
-    "volume_km3": 21.277213106946263,
+    "distal_km3": 2.879021928983018,
+    "volume_km3": 22.08271447407825,
     "ranks": 9,
     "inner_cm": 1.4142135623730951,
     "rank_fit_rmse_log_cm": 0.07704372295410905,
@@ -518,7 +518,8 @@
     "bracketed_ranks": 39,
     "thicker_sites": 103,
     "thinner_sites": 10,
-    "perimeter_in_hull": 0.2872031766338126
+    "perimeter_in_hull": 0.2872031766338126,
+    "segmented": true
   },
   "eruption": "Laacher See (ca. 13 ka), primary airfall",
   "observation_policy": {
@@ -830,5 +831,5 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "5671a306a85941512fcf2626be717ea0ee8e5705e9ace1a229c0be8413801d02"
+  "figure_sha256": "211a707b38fcd5f3a021fa17728a52b241ee3e46511009ad49e35644a622f822"
 }

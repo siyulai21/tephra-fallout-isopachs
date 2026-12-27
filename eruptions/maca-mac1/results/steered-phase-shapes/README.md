@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 14 accepted observations · 1,440 ± 60 cal yr BP · Entire MAC1 fall from basal dark ash through light pumice, including distal D3
 
-**1.984 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.015 km³ (51.2%) in the exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 1.984 km³. The whole-Earth median map integrates directly to 2.799 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.339 and 7.399 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**2.442 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.473 km³ (60.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 1.984 km³. The whole-Earth median map integrates directly to 2.799 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.339 and 7.399 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

@@ -354,11 +354,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.06139159882677156,
-    "distal_km3": 0.06757447027549386,
-    "volume_km3": 0.20557533916694576,
+    "distal_km3": 0.09503865348721867,
+    "volume_km3": 0.2330395223786706,
     "ranks": 9,
     "inner_cm": 16.0,
     "rank_fit_rmse_log_cm": 0.0356030396537314,
@@ -369,7 +369,8 @@
     "bracketed_ranks": 10,
     "thicker_sites": 59,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.3597367665987788
+    "perimeter_in_hull": 0.3597367665987788,
+    "segmented": true
   },
   "eruption": "Somma\u2013Vesuvius, December 1631",
   "observation_policy": {
@@ -618,5 +619,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "8dde743e2fa394a7c9daf0b49614b520072fa235008478cab938ecff51d04917"
+  "figure_sha256": "91d6fa494e12f5870e6015a4d5c03c0f5973dfacf00fc2d4bb81c378e8f68d08"
 }

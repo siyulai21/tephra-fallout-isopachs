@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 75 accepted observations · April 1815 CE · Preserved fallout sequence including basal F-1
 
-**51.28 km³ of bulk fallout** includes 24.29 km³ inside the 3.36 cm isopach and 26.99 km³ (52.6%) in the exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 53.15 km³. The whole-Earth median map integrates directly to 132.5 km³. The pointwise 25th and 75th percentile surfaces integrate to 48.88 and 595.8 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**63.57 km³ of bulk fallout** includes 24.29 km³ inside the 3.36 cm isopach and 39.28 km³ (61.8%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 53.15 km³. The whole-Earth median map integrates directly to 132.5 km³. The pointwise 25th and 75th percentile surfaces integrate to 48.88 and 595.8 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

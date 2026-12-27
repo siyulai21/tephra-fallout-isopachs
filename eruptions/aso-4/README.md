@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 122 observations · **529.6 km³ of bulk fallout** includes 280.5 km³ inside the 2.38 cm isopach and 249.1 km³ (47.0%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 635.6 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 122 observations · **625.9 km³ of bulk fallout** includes 280.5 km³ inside the 2.38 cm isopach and 345.4 km³ (55.2%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 635.6 km³.
 
 [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/shibetsu-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [122 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 114 complete, 8 partial
 
-The southeastern shoulder turns northeast at lower thickness. Only two sites fall in the proximal view. The broad Pacific arc and the thinning rate through the turn both affect the volume. **Sparse training data required radial predictions in 1 held-out fold.**
+The southeastern shoulder turns northeast at lower thickness. Only two sites fall in the proximal view. The broad Pacific arc and the thinning rate through the turn both affect the volume. **Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 500.3 | 668.9 | 1605 | 1605 |
 

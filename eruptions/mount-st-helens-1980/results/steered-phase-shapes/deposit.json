@@ -723,11 +723,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.006941359084220094,
-    "distal_km3": 0.060150020954493434,
-    "volume_km3": 0.9489130304546629,
+    "distal_km3": 0.07991968808282587,
+    "volume_km3": 0.9686826975829954,
     "ranks": 9,
     "inner_cm": 0.125,
     "rank_fit_rmse_log_cm": 0.024061577267525846,
@@ -738,7 +738,8 @@
     "bracketed_ranks": 31,
     "thicker_sites": 201,
     "thinner_sites": 8,
-    "perimeter_in_hull": 0.3286715630983196
+    "perimeter_in_hull": 0.3286715630983196,
+    "segmented": true
   },
   "eruption": "Mount St. Helens eruption",
   "observation_policy": {
@@ -998,5 +999,5 @@
     4.0,
     8.0
   ],
-  "figure_sha256": "5685f3a302274e13156bece822a63a08c68dfff883e1e1e171f2dfff040ef7e4"
+  "figure_sha256": "2921eea251976176de371d0d619f21a4efed7d6097e0c848bd5dad37839c8ab0"
 }

@@ -247,11 +247,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.02215333652350989,
-    "distal_km3": 0.6219545466133732,
-    "volume_km3": 0.9544395652954276,
+    "distal_km3": 0.936431277417363,
+    "volume_km3": 1.2689162960994174,
     "ranks": 9,
     "inner_cm": 26.908685288118864,
     "rank_fit_rmse_log_cm": 0.16803738040496247,
@@ -262,7 +262,8 @@
     "bracketed_ranks": 12,
     "thicker_sites": 16,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.3233896710537484
+    "perimeter_in_hull": 0.3233896710537484,
+    "segmented": true
   },
   "eruption": "Upper Scoriae 2, Santorini",
   "observation_policy": {
@@ -478,5 +479,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "a4dbc7ab5b3417f8a248ff4681a69384eaeeb8d1333f2fbae49dc6de3c0f41a2"
+  "figure_sha256": "ad0d47fd364e4a8761d4e80f011a0226c7def5807042896e4c5b62cb64529ef1"
 }

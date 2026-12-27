@@ -318,11 +318,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.062310811114567696,
-    "distal_km3": 0.034057522241218136,
-    "volume_km3": 0.146429524343954,
+    "distal_km3": 0.04758926456648265,
+    "volume_km3": 0.15996126666921853,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.09435933380468421,
@@ -333,7 +333,8 @@
     "bracketed_ranks": 21,
     "thicker_sites": 50,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.28826935447419616
+    "perimeter_in_hull": 0.28826935447419616,
+    "segmented": true
   },
   "eruption": "Aniakchak, 1931 T1",
   "observation_policy": {
@@ -633,5 +634,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "eadf4381902c95ad59e55e1eb2b075428078bc51322a7b910529cb7543719e6e"
+  "figure_sha256": "ae9d97f1d0f9e78af5e6dc0af7474cbdd24056612724b29e192efe9650843aa2"
 }

@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 258 accepted observations · 22–23 April 2015 · April fallout · 258 sites including Brazo Rincón and Bahía Craft
 
-**0.2948 km³ of bulk fallout** includes 0.2529 km³ inside the 0.0625 cm isopach and 0.0419 km³ (14.2%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.3054 km³. The whole-Earth median map integrates directly to 0.6321 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.3637 and 1.508 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.3105 km³ of bulk fallout** includes 0.2529 km³ inside the 0.0625 cm isopach and 0.05755 km³ (18.5%) in the segmented exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3054 km³. The whole-Earth median map integrates directly to 0.6321 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.3637 and 1.508 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. The 0.5 cm line encloses only 160/258 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

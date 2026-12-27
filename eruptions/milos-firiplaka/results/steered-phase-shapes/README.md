@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 14 accepted observations · c. 37 ka · Undivided primary fallout of the CA7 eruption in the Aegean Sea
 
-**1.757 km³ of bulk fallout** includes 1.268 km³ inside the 1.19 cm isopach and 0.4884 km³ (27.8%) in the exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.753 km³. The whole-Earth median map integrates directly to 1.875 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.098 and 4.058 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.945 km³ of bulk fallout** includes 1.268 km³ inside the 1.19 cm isopach and 0.6767 km³ (34.8%) in the segmented exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.753 km³. The whole-Earth median map integrates directly to 1.875 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.098 and 4.058 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

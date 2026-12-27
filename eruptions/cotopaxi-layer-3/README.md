@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **0.5847 km³ of bulk fallout** includes 0.3316 km³ inside the 45.3 cm isopach and 0.2531 km³ (43.3%) in the exponential tail. The quarter-perimeter screen retains 6 ranks. The outermost 6 determine the slope. Limiting that fit to one doubling gives 0.5778 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **0.6925 km³ of bulk fallout** includes 0.3316 km³ inside the 45.3 cm isopach and 0.3609 km³ (52.1%) in the segmented exponential tail. The quarter-perimeter screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 0.5778 km³.
 
 [Reported CSV](../../data/inputs/cotopaxi-layer-3-reported.csv) · [Fitting CSV](../../data/inputs/cotopaxi-layer-3-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cotopaxi-layer-3/provenance.json) · [Field audit and sensitivity](../../data/audits/cotopaxi-layer-3/README.md)
 
 [Phase observations](../../data/inputs/cotopaxi-layer-3-phases.csv) · [18 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 18 complete, 0 partial
 
-The elongated western lobe closes tightly east of the vent. The 16 cm and 32 cm tips extend well beyond the thickest sampled zone. **Sparse training data required radial predictions in 1 held-out fold.**
+The elongated western lobe closes tightly east of the vent. The 16 cm and 32 cm tips extend well beyond the thickest sampled zone. **Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation.**
 
 ![Cotopaxi Layer 3 (Ecuador) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.5573 | 0.5683 | 33.54 | 0.5036 |
 

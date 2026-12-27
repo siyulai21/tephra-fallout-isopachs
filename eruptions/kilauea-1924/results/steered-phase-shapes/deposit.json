@@ -591,11 +591,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.3640335345262664,
-    "distal_km3": 0.0005853439097148517,
-    "volume_km3": 0.002492153246137767,
+    "distal_km3": 0.0008198085766518555,
+    "volume_km3": 0.002726617913074771,
     "ranks": 9,
     "inner_cm": 4.756828460010884,
     "rank_fit_rmse_log_cm": 0.10669131503331465,
@@ -606,7 +606,8 @@
     "bracketed_ranks": 18,
     "thicker_sites": 74,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.3050584338692715
+    "perimeter_in_hull": 0.3050584338692715,
+    "segmented": true
   },
   "eruption": "K\u012blauea, May 1924",
   "observation_policy": {
@@ -865,5 +866,5 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "6aea4381a8aff2283659fbf2283d7cd6c9412b9eb20bc9fb14e7ef36c2b6ce6e"
+  "figure_sha256": "1088d65df4e3fd84cef0edd5655ee6f0c243279cc145ed554ae6f6f2d819525f"
 }

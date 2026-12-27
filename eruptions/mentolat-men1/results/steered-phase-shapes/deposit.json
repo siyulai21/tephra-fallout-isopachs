@@ -262,11 +262,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "limited-perimeter",
     "rate_per_km": 0.00875468109799304,
-    "distal_km3": 1.8171919749949432,
-    "volume_km3": 5.8939862891483354,
+    "distal_km3": 2.516561320349357,
+    "volume_km3": 6.593355634502749,
     "ranks": 8,
     "inner_cm": 6.727171322029716,
     "rank_fit_rmse_log_cm": 0.021233690023435017,
@@ -277,7 +277,8 @@
     "bracketed_ranks": 8,
     "thicker_sites": 8,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.10205841749752236
+    "perimeter_in_hull": 0.10205841749752236,
+    "segmented": true
   },
   "eruption": "Mentolat, MEN1",
   "presentation": {
@@ -532,5 +533,5 @@
     4.0,
     8.0
   ],
-  "figure_sha256": "f9abec387b474054767d1611fa78cba730a578c1a8e679fb67422be2f60e1388"
+  "figure_sha256": "c1e8f12a0e1cd94569271d9292d1522bae2e17820536de266558146fa80742e1"
 }

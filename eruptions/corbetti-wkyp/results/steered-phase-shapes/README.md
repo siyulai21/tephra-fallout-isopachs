@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 44 accepted observations · 1.2–1.6 ka BP · Wendo Koshe Younger Pumice and its distal ash
 
-**2.884 km³ of bulk fallout** includes 1.985 km³ inside the 2 cm isopach and 0.8981 km³ (31.1%) in the exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 3.093 km³. The whole-Earth median map integrates directly to 7.303 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.167 and 21.13 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**3.267 km³ of bulk fallout** includes 1.985 km³ inside the 2 cm isopach and 1.281 km³ (39.2%) in the segmented exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.093 km³. The whole-Earth median map integrates directly to 7.303 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.167 and 21.13 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

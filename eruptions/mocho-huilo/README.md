@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **1.721 km³ of bulk fallout** includes 1.344 km³ inside the 26.9 cm isopach and 0.3768 km³ (21.9%) in the exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 1.754 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **1.861 km³ of bulk fallout** includes 1.344 km³ inside the 26.9 cm isopach and 0.5171 km³ (27.8%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.754 km³.
 
 [Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-huilo/provenance.json)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 3.002 | 1.774 | 9.721 | 1.79 |
 

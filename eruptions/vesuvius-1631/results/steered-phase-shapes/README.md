@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 73 accepted observations · 16 December 1631 CE (onset) · Primary fallout including late ash and tentative Monticchio bed
 
-**0.2056 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.06757 km³ (32.9%) in the exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2126 km³. The whole-Earth median map integrates directly to 0.4379 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.2016 and 1.712 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.233 km³ of bulk fallout** includes 0.138 km³ inside the 4 cm isopach and 0.09504 km³ (40.8%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2126 km³. The whole-Earth median map integrates directly to 0.4379 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.2016 and 1.712 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

@@ -12,7 +12,9 @@ In the [volume and validation table](../comparisons/principal-volumes.csv) and e
 
 Check the [visual and geological assessment](../eruptions/README.md) alongside geographic prediction. A high fraction of sites inside the outer line measures survey enclosure. It says little about which direction the thick beds follow. Each case now reports the widest station-free angular sector and its share of the directly integrated median map beside the map. The volume tables include `gap_start_deg`, `gap_width_deg`, `gap_km3` and `gap_volume_fraction`. Bearings run clockwise from north. Compare the share with the angle divided by 360° under circular symmetry. The rest of the map can also contain severe extrapolation, including between groups along a sampled bearing.
 
-The primary estimate is `principal_volume_km3`. It includes `mapped_core_km3` within the supported contour at `terminal_cm` plus `tail_km3` from the terminal exponential. Compare `one_octave_km3` to assess sensitivity to the fitted thickness range. The display floor and inner vent rule do not constrain the volume anchor. See [support tiers and equations](methods/steered-single-field.md#terminal-exponential).
+The primary estimate is `principal_volume_km3`. It includes `mapped_core_km3` within the supported contour at `terminal_cm` plus `tail_km3` from the anchored segmented exponential. The `one_octave_km3` diagnostic uses a single slope over a shorter fitting window. It changes both window and continuation. The display floor and inner vent rule do not constrain the volume anchor. See [support tiers and equations](methods/steered-single-field.md#anchored-segmented-exponential).
+
+In [joint SPS](methods/joint-sps.md), apply the same segmented law to each named component and any inferred excess. Each has its own supported contour. Add thicknesses at shared locations and sum the corresponding integrals. The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) shows one volume per selection. Choose **All reported beds** to see observations beyond a layer’s direct constraints. Hollow circles on the excess layer are inferred positive residuals.
 
 The primary table records steering, the narrow crest and reliance on reported minima for map support. The flags describe fitted features. Sparse training folds that require radial prediction remain in the score and count separately under `*_radial_folds`. Regional Reach retains its own diagnostics for gap and flank thinning when run as a comparator.
 
@@ -44,7 +46,7 @@ Flag the median if it disagrees with the independent mean by ≥1.5%, the coarse
 
 ## Thickness–√area extrapolations
 
-`volume-methods/thickness-area.png` shows the median profile, selected ranks, terminal exponential and three other continuations. In the SPS `volume-methods.csv`, `principal` selects only the terminal volume. `selected_band` groups that estimate, the direct integral and the three alternative laws on the same screen. `contour-selection.csv` retains all candidates. [Terminal screen](methods/steered-single-field.md#terminal-exponential) · [Historical screens and comparison laws](methods/wrapped-volume.md)
+`volume-methods/thickness-area.png` shows the median profile, selected ranks, anchored segmented exponential and three other continuations. In the SPS `volume-methods.csv`, `principal` selects only the anchored segmented estimate. `selected_band` groups that estimate, the direct integral and the three alternative laws on the same screen. `contour-selection.csv` retains all candidates. [Terminal screen](methods/steered-single-field.md#anchored-segmented-exponential) · [Historical screens and comparison laws](methods/wrapped-volume.md)
 
 ## Trace the fit back to the observations
 

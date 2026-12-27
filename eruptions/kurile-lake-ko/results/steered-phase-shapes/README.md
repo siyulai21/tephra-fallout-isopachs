@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 57 accepted observations · 8.40 ± 0.02 cal ka BP · Kurile Lake airfall · 57 sites including eight on Paramushir
 
-**38.16 km³ of bulk fallout** includes 20.35 km³ inside the 4.76 cm isopach and 17.81 km³ (46.7%) in the exponential tail. The quarter-perimeter screen retains 16 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 41.82 km³. The whole-Earth median map integrates directly to 96 km³. The pointwise 25th and 75th percentile surfaces integrate to 45.78 and 234.5 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**46.04 km³ of bulk fallout** includes 20.35 km³ inside the 4.76 cm isopach and 25.68 km³ (55.8%) in the segmented exponential tail. The quarter-perimeter screen retains 16 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 41.82 km³. The whole-Earth median map integrates directly to 96 km³. The pointwise 25th and 75th percentile surfaces integrate to 45.78 and 234.5 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 

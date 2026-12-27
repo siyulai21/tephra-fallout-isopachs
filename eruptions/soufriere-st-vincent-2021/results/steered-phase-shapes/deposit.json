@@ -351,11 +351,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.17266800121769021,
-    "distal_km3": 0.004394336448423333,
-    "volume_km3": 0.021312257380363114,
+    "distal_km3": 0.005982690114938514,
+    "volume_km3": 0.022900611046878294,
     "ranks": 9,
     "inner_cm": 6.727171322029716,
     "rank_fit_rmse_log_cm": 0.01942411535452849,
@@ -366,7 +366,8 @@
     "bracketed_ranks": 16,
     "thicker_sites": 59,
     "thinner_sites": 11,
-    "perimeter_in_hull": 0.262510221320417
+    "perimeter_in_hull": 0.262510221320417,
+    "segmented": true
   },
   "eruption": "La Soufri\u00e8re, St Vincent, April 2021",
   "observation_policy": {
@@ -712,5 +713,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "ba663168fadcf20be42c11d259b3a8400a0732df22a9c03608dfa7564f151150"
+  "figure_sha256": "3a68fae3e318deb530299eb6bc110665a42ff8a2a622ebae1b918c0fe06c0fa8"
 }

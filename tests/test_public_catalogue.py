@@ -189,12 +189,12 @@ def test_downloads_and_every_published_level():
         assert properties["median_map_km3"] == receipt["median_map_volume_km3"]
         with (base / "volume-methods/volume-methods.csv").open(encoding="utf-8", newline="") as stream:
             laws = {r["method"]: r for r in csv.DictReader(stream) if r["selected_band"] == "True"}
-        assert [k for k, r in laws.items() if r["principal"] == "True"] == ["terminal exponential"]
+        assert [k for k, r in laws.items() if r["principal"] == "True"] == ["anchored segmented exponential"]
         t = receipt["terminal"]
         assert properties["principal_volume_km3"] == pytest.approx(t["volume_km3"])
         assert properties["terminal_cm"] == pytest.approx(t["outer_cm"])
         assert properties["tail_km3"] == pytest.approx(t["distal_km3"])
-        assert float(laws["terminal exponential"]["volume_km3"]) == pytest.approx(t["volume_km3"])
+        assert float(laws["anchored segmented exponential"]["volume_km3"]) == pytest.approx(t["volume_km3"])
         for method in ("multi-segment exponential", "power law", "Weibull"):
             law = laws[method]
             assert properties["contour_screen"] == law["screen"]
@@ -277,3 +277,69 @@ def test_web_atlas_rejects_an_archived_model_even_with_current_inputs():
 def test_dateline_crossing_has_no_world_spanning_chord():
     assert export.split_date_line([[179, 1], [-179, 3]]) == [
         [[179, 1], [180, 2]], [[-180, 2], [-179, 3]]]
+
+
+def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_once():
+    from scripts import phase_catalogue
+    from empirical_isopach.thickness_area.terminal import SEGMENTED
+
+    notes = json.loads(phase_catalogue.NOTES.read_bytes())
+    assert set(notes) == {p.stem for p in phase_catalogue.FILES.glob("*.json")}
+    layer_rows = []
+    for record in sorted(datasets(), key=lambda r: r["slug"]):
+        p = phase_catalogue.load(record)
+        if not p:
+            continue
+        assert p["method"] == SEGMENTED and p["note"].strip()
+        path = data_directory() / record["phases_file"]
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            header, *rows = csv.reader(f)
+        assert p["columns"][:-4] == header
+        assert [r[:-4] for r in p["readings"]] == rows
+        assert [r[-4] for r in p["readings"]] == list(range(2, 2 + len(rows)))
+        complete = {r[header.index("SectionID")].strip() for r in rows
+                    if r[header.index("SectionCompleteness")] == "complete"}
+        assert set(p["residual"]) <= complete
+        assert all(0 < lo <= hi for lo, hi in p["residual"].values())
+        assert bool(p["residual"]) == ("Unassigned" in p["components"])
+        for member in p["components"].values():
+            assert 0 < member["tail_km3"] < member["km3"]
+            assert member["quadrature_km3"] == pytest.approx(member["km3"], rel=1e-4, abs=0)
+        for field in p["layers"].values():
+            assert len(field["lines"]) + 1 == len(field["observation_bands"])
+            assert len(set(field["members"])) == len(field["members"])
+        layer_rows.extend(phase_catalogue.field_rows(p))
+    assert set(notes) == {r["eruption"] for r in layer_rows}
+    with (export.ROOT / "comparisons/joint-volumes.csv").open(newline="") as f:
+        for row, public in zip(layer_rows, csv.DictReader(f), strict=True):
+            for key in ("eruption", "layer", "estimator", "product_sha256", "phase_sha256"):
+                assert row[key] == public[key]
+            assert float(public["volume_km3"]) == pytest.approx(row["volume_km3"], rel=1e-12)
+
+
+def test_atlas_relief_files_and_mercator_registration():
+    from PIL import Image
+
+    root = export.ROOT / "docs/terrain"
+    index = json.loads((root / "index.json").read_bytes())
+    catalogue = json.loads((export.ROOT / "docs/catalogue.geojson").read_bytes())
+    vents = {f["properties"]["slug"]: f["geometry"]["coordinates"]
+             for f in catalogue["features"] if f["geometry"]["type"] == "Point"}
+    assert set(index) == set(vents) | {"world"}
+    for slug, layers in index.items():
+        assert len(layers) == (1 if slug == "world" else 3)
+        lon, lat = vents.get(slug, (0, 0))
+        spans = []
+        for layer in layers:
+            path = root / (layer["name"] + ".webp")
+            assert layer["source"] and layer["arcseconds"] > 0
+            assert sha256(path.read_bytes()).hexdigest() == layer["sha256"]
+            with Image.open(path) as image:
+                assert image.format == "WEBP" and image.width == image.height
+            (south, west), (north, east) = layer["bounds"]
+            assert (east + west) * .5 == pytest.approx(lon, abs=1e-6)
+            y = np.arcsinh(np.tan(np.radians([south, north, lat])))
+            assert (y[0] + y[1]) * .5 == pytest.approx(y[2], abs=1e-6)
+            assert np.radians(east-west) == pytest.approx(y[1]-y[0], abs=1e-6)
+            spans.append(east-west)
+        assert spans == sorted(spans, reverse=True)

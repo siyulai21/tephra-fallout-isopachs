@@ -274,11 +274,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.07264026875425707,
-    "distal_km3": 0.37681677757408566,
-    "volume_km3": 1.721178437904402,
+    "distal_km3": 0.5171328242209887,
+    "volume_km3": 1.861494484551305,
     "ranks": 9,
     "inner_cm": 107.63474115247546,
     "rank_fit_rmse_log_cm": 0.029305101452560735,
@@ -289,7 +289,8 @@
     "bracketed_ranks": 12,
     "thicker_sites": 26,
     "thinner_sites": 7,
-    "perimeter_in_hull": 0.2817092430795631
+    "perimeter_in_hull": 0.2817092430795631,
+    "segmented": true
   },
   "eruption": "Mocho-Choshuenco, Huilo eruption",
   "presentation": {
@@ -525,5 +526,5 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "822bfc53111a78ebc9e39ff02e9d294a98b764922b501b39461e614d90227e51"
+  "figure_sha256": "20816cd5dd8477ef804eb5cbb7fe3f5712e4dab81079c0873815606e5da8553c"
 }

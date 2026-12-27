@@ -263,11 +263,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.03789518264667579,
-    "distal_km3": 0.21698723350845164,
-    "volume_km3": 0.7815815761609747,
+    "distal_km3": 0.3036760602067079,
+    "volume_km3": 0.868270402859231,
     "ranks": 9,
     "inner_cm": 19.027313840043536,
     "rank_fit_rmse_log_cm": 0.08595916956503356,
@@ -278,7 +278,8 @@
     "bracketed_ranks": 18,
     "thicker_sites": 23,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.4089100454668323
+    "perimeter_in_hull": 0.4089100454668323,
+    "segmented": true
   },
   "eruption": "Cape Thera, Santorini",
   "observation_policy": {
@@ -577,5 +578,5 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "5e7fe67c1778d4c9dc3ecf93a80a7d4a5fd50675c4f48ef9580630ce517beda0"
+  "figure_sha256": "3e41397c8a53b3d323cd76784bd4d8bb73f08ce1d2f8cb185027fb7539bccf89"
 }

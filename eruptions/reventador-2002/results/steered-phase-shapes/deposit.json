@@ -403,11 +403,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0540537593236335,
-    "distal_km3": 0.0034255690262342594,
-    "volume_km3": 0.08494337324663544,
+    "distal_km3": 0.0044485879556891705,
+    "volume_km3": 0.08596639217609035,
     "ranks": 9,
     "inner_cm": 0.3535533905932738,
     "rank_fit_rmse_log_cm": 0.04197110206224856,
@@ -418,7 +418,8 @@
     "bracketed_ranks": 20,
     "thicker_sites": 62,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.25141959577007317
+    "perimeter_in_hull": 0.25141959577007317,
+    "segmented": true
   },
   "eruption": "El Reventador, 3 November 2002",
   "presentation": {
@@ -615,5 +616,5 @@
     1.0,
     2.0
   ],
-  "figure_sha256": "3c29ec5dadcc1726e74656b3b36a99d9e08a6e0300be85de3b60d6b33e8f604f"
+  "figure_sha256": "1a513d9ae690821951045c0d7c45cda306571be9041e5fc6aa10e5a3b4dc1a9c"
 }

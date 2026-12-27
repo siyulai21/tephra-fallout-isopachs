@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 285 accepted observations · 19 September–13 December 2021 · Ash and lapilli at 285 sites · three additional sections
 
-**0.02747 km³ of bulk fallout** includes 0.01885 km³ inside the 0.707 cm isopach and 0.008623 km³ (31.4%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.03075 km³. The whole-Earth median map integrates directly to 0.1678 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.06234 and 0.5323 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.03126 km³ of bulk fallout** includes 0.01885 km³ inside the 0.707 cm isopach and 0.01242 km³ (39.7%) in the segmented exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.03075 km³. The whole-Earth median map integrates directly to 0.1678 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.06234 and 0.5323 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

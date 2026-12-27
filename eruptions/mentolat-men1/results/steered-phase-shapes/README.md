@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 17 accepted observations · 7.69 cal ka BP · Whole MEN1 primary fall, including the graded pumice and scoria where preserved
 
-**5.894 km³ of bulk fallout** includes 4.077 km³ inside the 2 cm isopach and 1.817 km³ (30.8%) in the exponential tail. The limited-perimeter screen retains 8 ranks. The outermost 8 determine the slope. Limiting that fit to one doubling gives 5.792 km³. The whole-Earth median map integrates directly to 6.05 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.354 and 14.85 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**6.593 km³ of bulk fallout** includes 4.077 km³ inside the 2 cm isopach and 2.517 km³ (38.2%) in the segmented exponential tail. The limited-perimeter screen retains 8 ranks. The outermost 8 set the initial slope. A single exponential fitted over one doubling gives 5.792 km³. The whole-Earth median map integrates directly to 6.05 km³. The pointwise 25th and 75th percentile surfaces integrate to 3.354 and 14.85 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 

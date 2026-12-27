@@ -263,11 +263,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.0500178475779532,
-    "distal_km3": 0.09401658753269435,
-    "volume_km3": 0.2377825443033232,
+    "distal_km3": 0.13414380217304955,
+    "volume_km3": 0.2779097589436784,
     "ranks": 8,
     "inner_cm": 13.454342644059432,
     "rank_fit_rmse_log_cm": 0.045724003335646135,
@@ -278,7 +278,8 @@
     "bracketed_ranks": 8,
     "thicker_sites": 18,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.36020230161927497
+    "perimeter_in_hull": 0.36020230161927497,
+    "segmented": true
   },
   "eruption": "Okmok II",
   "observation_policy": {
@@ -546,5 +547,5 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "712a62274d801165764e3aaeb4c8daed2cabb33be1cab5dd8e032a2f73c52bb5"
+  "figure_sha256": "025ef53be047f898b781aa6ddc8c6e81be02c90bb7b8699c6b06dd80373867b7"
 }

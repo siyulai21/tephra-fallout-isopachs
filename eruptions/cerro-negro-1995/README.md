@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **0.003252 km³ of bulk fallout** includes 0.002615 km³ inside the 0.21 cm isopach and 0.0006376 km³ (19.6%) in the exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.0034 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **0.003508 km³ of bulk fallout** includes 0.002615 km³ inside the 0.21 cm isopach and 0.0008932 km³ (25.5%) in the segmented exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.0034 km³.
 
 [Reported CSV](../../data/inputs/cerro-negro-1995-reported.csv) · [Fitting CSV](../../data/inputs/cerro-negro-1995-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/cc88d77707dea45c151218f0f8aaba049f6127f5/eruptions/cerro-negro-1995/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/cerro-negro-1995/provenance.json) · [Field audit and sensitivity](../../data/audits/cerro-negro-1995/README.md)
 
@@ -37,7 +37,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Median map | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.006609 | 0.00347 | 0.01397 | 0.003673 |
 

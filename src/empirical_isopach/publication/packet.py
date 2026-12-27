@@ -84,7 +84,7 @@ def verified_volumes(folder, output):
 
 
 def _volumes(folder, output, data, meta):
-    # Keep the original comparisons alongside the SPS terminal estimate.
+    # Keep the original comparisons alongside the SPS segmented estimate.
     # Give the result its own protocol, even when the two maps happen to agree.
     output.mkdir(parents=True, exist_ok=True)
     method = read_json(folder / "artifacts.json")["identity"]["model"]

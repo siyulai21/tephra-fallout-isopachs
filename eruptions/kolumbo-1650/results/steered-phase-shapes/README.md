@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 12 accepted observations · 1650 CE · Primary fallout from all September–December explosions in undivided marine ash beds
 
-**3.291 km³ of bulk fallout** includes 1.344 km³ inside the 1.41 cm isopach and 1.946 km³ (59.1%) in the exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 3.588 km³. The whole-Earth median map integrates directly to 3.997 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.228 and 34.12 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**4.23 km³ of bulk fallout** includes 1.344 km³ inside the 1.41 cm isopach and 2.886 km³ (68.2%) in the segmented exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.588 km³. The whole-Earth median map integrates directly to 3.997 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.228 and 34.12 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
