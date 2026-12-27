@@ -1,37 +1,37 @@
 # Somma–Vesuvius, Pollena eruption
 
-**Eruption age** 5 November 472 CE · **Mapped fallout** Main fallout sequence and late ash. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
+**Eruption age** 5 November 472 CE · **Mapped fallout** Main fallout sequence and late ash including the distal Italian sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 123 observations · **0.625 km³ of bulk fallout** includes 0.3869 km³ inside the 13.5 cm isopach and 0.2381 km³ (38.1%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5459 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.625 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 127 observations · **0.8552 km³ of bulk fallout** includes 0.5693 km³ inside the 9.51 cm isopach and 0.2859 km³ (33.4%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.7653 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.8552 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
+[Reported CSV](../../data/inputs/vesuvius-pollena-472-irpinia-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-irpinia-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472) · [Field provenance](../../data/audits/vesuvius-pollena-472/irpinia-provenance.json) · [Field audit and sensitivity](../../data/audits/vesuvius-pollena-472/README.md)
 
-[Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [127 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 37 complete, 90 partial
+[Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [128 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 38 complete, 90 partial
 
-The inner contours point northeast and the western side stays compact. The outer part of the 4 cm tongue has little control beyond the proximal survey.
+The 2 cm contour contains 125 of 127 sites. The ENE extension depends on four distal sections. The mapped thickness falls below Via Cesinali (37 versus 47–61 cm), the theatre (17.8 versus ≥26) and TM-2b (1.76 versus ≥3.5). The two Aeclanum buildings overlap at map scale.
 
 ![Somma–Vesuvius, Pollena eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 111 of 123 accepted records. The largest gap between station bearings spans 222.6° clockwise from 105.6°. It accounts for **0.0562 km³ (9.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 125 of 127 accepted records. The largest gap between station bearings spans 222.6° clockwise from 105.6°. It accounts for **0.0647 km³ (7.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 294 cm at the vent. The nearest accepted site is 3.54 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 275 cm at the vent. The nearest accepted site is 3.54 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 7/7 | 7 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 37 | 0.445 | 100.0% | 86 | 1.618 | 0.287 |
-| Quadrants | 37 | 1.213 | 98.6% | 86 | 0.984 | 0.391 |
-| Outer distance band | 10 | 0.843 | 100.0% | 21 | 3.229 | 0.591 |
+| Geographic blocks | 37 | 0.515 | 100.0% | 89 | 1.613 | 0.305 |
+| Quadrants | 37 | 1.412 | 98.6% | 89 | 0.954 | 0.611 |
+| Outer distance band | 10 | 0.825 | 100.0% | 21 | 3.614 | 0.582 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,18 +41,18 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5517 | 33.8% |
-| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.07594 | 24.3% |
-| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4757 | 35.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5515 | 33.8% |
+| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.07593 | 24.3% |
+| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4755 | 35.3% |
 
 No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
 
-The soft volume range is 0.3125–1.25 km³, based on the published single field (0.625 km³). It applies once to the sum.
+The soft volume range is 0.4276–1.71 km³, based on the published single field (0.8552 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 0.396 | 0.270 |
-| Outer quarter | 10 / 10 | 0.809 | 0.581 |
+| Spatial blocks | 37 / 37 | 0.368 | 0.273 |
+| Outer quarter | 9 / 9 | 0.837 | 0.612 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -60,9 +60,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.8336 | 0.5472 | 32.8 | 0.5169 |
+| 1.075 | 0.7679 | 61.44 | 0.7222 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.414 and 2.48 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.592 and 2.82 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
@@ -80,7 +80,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Di Vito et al. list 573 localities. The complete fall combines the main sequence and late primary ash. At 86 sites only a preserved portion is quantified. The spreadsheet lacks thickness units. The metre interpretation is checked against section descriptions in the audit.
 
-[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Field audit](../../data/audits/vesuvius-pollena-472/README.md) · [Sources](../../data/sources/vesuvius-pollena-472/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Field audit](../../data/audits/vesuvius-pollena-472/README.md) · [Sources](../../data/sources/vesuvius-pollena-472/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472)
 
 ## Volumes and geographic prediction
 

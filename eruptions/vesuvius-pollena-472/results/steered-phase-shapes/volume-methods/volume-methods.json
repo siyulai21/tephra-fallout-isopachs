@@ -1,9 +1,9 @@
 {
   "protocol": "steered-phase-shapes-single-field-v2-thickness-area",
   "algorithm_sha256": "0d34bcf88270c6451b22fdf5a9116b4db114a6236c7c8e95bbdad072cbf26c5c",
-  "input_sha256": "8f4a996ee32fca3b9fbf7804c5f63ddecc0799256e8052d067d6e14590e72535",
-  "native_manifest_sha256": "1c889e8859cd41fed00adbfc0343fbed3e982f8b8861b7393fbfddcfe13dc2a5",
-  "native_median_grid_sha256": "9dccd495b9c9a25b94aeb4d0000a91eb64563bf1b73d2f7cd04e0b041603a20e",
+  "input_sha256": "be880d9abfa035d96220066e130d07f709cd6d872dee7ae1e36718d36cc8d6f6",
+  "native_manifest_sha256": "35189f1682a36a75dcf47f563eb6dccc0985f9ceef714d1db28732144e3cb5b6",
+  "native_median_grid_sha256": "81bbfc63b176a08c2a531aa9d9436a5d0d4ad7f99c0aa901b7710a608f99f27b",
   "observation_model": "all-site",
   "training_rows": [
     70,
@@ -128,65 +128,72 @@
     21,
     25,
     54,
-    87
+    125,
+    126,
+    127,
+    87,
+    128
   ],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 0.833566132945942,
+  "direct_km3": 1.074535873572013,
   "principal_screen": "quarter-perimeter",
   "terminal": {
     "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
-    "rate_per_km": 0.07211523317540183,
-    "distal_km3": 0.23806289017533386,
-    "volume_km3": 0.6249750565979765,
+    "rate_per_km": 0.057117287379598945,
+    "distal_km3": 0.2858573820696784,
+    "volume_km3": 0.8551901867462621,
     "ranks": 9,
-    "inner_cm": 53.81737057623773,
-    "rank_fit_rmse_log_cm": 0.022720969338789414,
-    "one_octave_km3": 0.5458625496807475,
-    "outer_cm": 13.454342644059432,
-    "outer_sqrt_area_km": 31.755523879490557,
-    "mapped_core_km3": 0.38691216642264264,
-    "bracketed_ranks": 10,
-    "thicker_sites": 96,
-    "thinner_sites": 17,
-    "perimeter_in_hull": 0.2842128830707626,
+    "inner_cm": 38.05462768008707,
+    "rank_fit_rmse_log_cm": 0.02264302151677813,
+    "one_octave_km3": 0.7653083451026487,
+    "outer_cm": 9.513656920021768,
+    "outer_sqrt_area_km": 44.624961863381415,
+    "mapped_core_km3": 0.5693328046765838,
+    "bracketed_ranks": 12,
+    "thicker_sites": 107,
+    "thinner_sites": 16,
+    "perimeter_in_hull": 0.2708279994581829,
     "segmented": true
   },
   "fits": {
     "survey-majority": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.02277274496787496
+        "1": 0.017673566057989865,
+        "2": 0.030519556347623638
       },
       "identifiable_counts": [
         1,
-        2
+        2,
+        3,
+        4
       ],
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            10.137076837460423
+            10.0413324891708
           ],
           "log_thickness": [
-            4.136062348662241
+            4.121315203343778
           ],
           "rates": [
-            0.06830130627560303
+            0.05113303023785549
           ],
           "counts": [
-            5
+            9
           ]
         },
         "power law": {
-          "reference": 14.440369101732758,
-          "log_thickness": 3.812309493079699,
-          "exponent": 0.9945871456517704
+          "reference": 21.007607932839264,
+          "log_thickness": 3.4657359027997265,
+          "exponent": 1.0277159059684298
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 14.440369101732758,
-          "log_thickness": 3.8263902236065324,
-          "rate": 0.3428962113479583,
-          "shape": 1.352605757794309,
+          "reference": 21.007607932839264,
+          "log_thickness": 3.5655732803765146,
+          "rate": 0.6858298335336391,
+          "shape": 1.645209276546551,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -194,11 +201,11 @@
     },
     "site-brackets-only": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.043749847343686976,
-        "2": 0.047103774685506444,
-        "3": 0.031182398530948927,
-        "4": 0.03246111631348757,
-        "5": 0.02384594012568272
+        "1": 0.03660913702096608,
+        "2": 0.038139571747586344,
+        "3": 0.04059559774960258,
+        "4": 0.02679607888772605,
+        "5": 0.023516443882916477
       },
       "identifiable_counts": [
         1,
@@ -214,45 +221,45 @@
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            10.137076837460423,
-            12.043049323572077,
-            23.277887663342405,
-            39.92797962189955,
-            47.67899964371608
+            10.0413324891708,
+            11.889593541112017,
+            27.763412854453925,
+            52.270448665973404,
+            62.00680269212987
           ],
           "log_thickness": [
             4.1588830833596715,
-            3.987958526036722,
-            3.2506725724874976,
-            1.9711515611296058,
-            1.4425243454335934
+            3.9864979656820894,
+            3.2504216741169216,
+            1.8044997190467367,
+            1.3080328113291815
           ],
           "rates": [
-            0.08967839702222048,
-            0.06562497218489541,
-            0.0768476843577008,
-            0.06820098699372515,
-            0.053943709042457724
+            0.09326881475781101,
+            0.046370459247101134,
+            0.05900027919290556,
+            0.050991049255584744,
+            0.04143001406324206
           ],
           "counts": [
             2,
             4,
-            7,
+            8,
             3,
-            3
+            2
           ]
         },
         "power law": {
-          "reference": 28.662049477612914,
-          "log_thickness": 2.599301927099794,
-          "exponent": 1.9022974598766427
+          "reference": 33.816768805636386,
+          "log_thickness": 2.5993019270997957,
+          "exponent": 1.6490813344048207
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 28.662049477612914,
-          "log_thickness": 2.8120399382727497,
-          "rate": 1.3754591083973564,
-          "shape": 1.3917553765239687,
+          "reference": 33.816768805636386,
+          "log_thickness": 2.8623666599522957,
+          "rate": 1.2550732049020064,
+          "shape": 1.4973362033939135,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -260,51 +267,52 @@
     },
     "quarter-perimeter": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.017804649848259062,
-        "2": 0.021634623708439864,
-        "3": 0.009880191627128498
+        "1": 0.030567121177256684,
+        "2": 0.02966202305577485,
+        "3": 0.014400512148353842
       },
       "identifiable_counts": [
         1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            10.137076837460423,
-            12.105661288663942,
-            21.680520099814284
+            10.0413324891708,
+            11.889593541112017,
+            27.77164252521724
           ],
           "log_thickness": [
-            4.158883083359671,
-            3.9799037470905527,
-            3.3636345885952172
+            4.1588830833596715,
+            3.986479761779331,
+            3.250091603551147
           ],
           "rates": [
-            0.09091778417720248,
-            0.0643632632762859,
-            0.07551864041892718
+            0.09327866396322458,
+            0.046366067688442585,
+            0.05901021273453736
           ],
           "counts": [
             2,
-            3,
-            5
+            4,
+            6
           ]
         },
         "power law": {
-          "reference": 19.751747177355323,
-          "log_thickness": 3.3790925052297336,
-          "exponent": 1.3310141863224207
+          "reference": 24.92982882913905,
+          "log_thickness": 3.2058057100897477,
+          "exponent": 1.2236799321108849
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 19.751747177355323,
-          "log_thickness": 3.4812885729900227,
-          "rate": 0.971863422637193,
-          "shape": 1.6104285016687567,
+          "reference": 24.92982882913905,
+          "log_thickness": 3.3711860621005294,
+          "rate": 0.9407902748303045,
+          "shape": 1.6638685389516792,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -312,10 +320,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "85e7b78a7323b5d4e0f5bfae50122d2fc4ce54c2757c4f0d0bd582f945b2a983",
-    "profiles.csv": "b5c0e5d5b65a283d91ac373c23b074bcb9f9b94e3a3c7e55fbfee010150f3043",
-    "thickness-area.png": "9acd68232e6997ba1a3d7c3d773dbbab5dafebbd6b21b313c102682e87b1aca6",
-    "volume-methods.csv": "c85feaa21287684e03bfe2cfc3a9b55de92137bd4da5062f37b12f64505f3120"
+    "contour-selection.csv": "ba913b546366076e0b467669f08f04432ad2d15c0d6895076fc70db841eda86f",
+    "profiles.csv": "876dbbc9394556eadab409a8ade9b84e041ee953786a3523e8a7c98c497dd2af",
+    "thickness-area.png": "76eec0e23285a7f39a06776bdeb8d1d6fa2997bce92d6c4f88f5930f5080c156",
+    "volume-methods.csv": "63cb837ddb30daa6bca5449ab031f87cc952239f4fda374f0d03259494b28848"
   },
   "model": "steered-phase-shapes"
 }

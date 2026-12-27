@@ -443,7 +443,8 @@ def mazama_retained(reported):
     # Bound the Oregon ash mantles using the reported mineral horizons.
     for field in [*rows(DATA / "audits/Mazama/rainier.csv"),
                   *rows(DATA / "audits/Mazama/oregon-soils.csv"),
-                  *rows(DATA / "audits/Mazama/deschutes-soils.csv")]:
+                  *rows(DATA / "audits/Mazama/deschutes-soils.csv"),
+                  *rows(DATA / "sources/mazama/paulina-soils.csv")]:
         key = field["EvidenceID"]
         if key == "B2020-104":
             if sites[key]["Thickness"] != "6":
@@ -1827,6 +1828,33 @@ def calbuco_survey(phases):
         raise ValueError(f"Unmatched Calbuco field notes: {sorted(notes)}")
 
 
+# Registered map and datum corrections from the outcrop crosswalk.
+# Keep the opening GSJ locations independently checkable.
+SHIKOTSU_POSITIONS = {
+    "S063": (("144.647222222", "43.850000000"), ("144.6459", "43.8658")),
+    "S066": (("142.797222222", "42.958333333"), ("142.9156", "43.0303")),
+    "S067": (("143.130833333", "42.568888889"), ("143.1270", "42.5714")),
+    "S069": (("141.820555556", "42.728333333"), ("141.8168", "42.7308")),
+    "S071": (("141.169444444", "42.437500000"), ("141.1608", "42.4454")),
+}
+
+
+def check_outcrops(slug, phases, survey):
+    """Check the Hokkaido field logs against both the bed and whole-site readings."""
+    beds = index(phases, "EvidenceID")
+    sites = index(survey, "EvidenceID")
+    for field in rows(DATA / "audits" / slug / "outcrops.csv"):
+        key = field["SectionID"]
+        bed, site = beds[field["EvidenceID"]], sites[key]
+        if any(field[k] != value for k, value in bed.items()):
+            raise ValueError(f"Recheck the {slug} logged bed at {key}")
+        if (site["Kind"], site["Limit_cm"]) != (field["SurveyKind"], field["SurveyLimit_cm"]):
+            raise ValueError(f"Recheck the {slug} section bound at {key}")
+        if slug == "shikotsu-1" and key in {"S071", "S072"}:
+            # The field reference already explains the basal-fall minimum.
+            site["Reference"] = field["Reference"]
+
+
 def preserved_survey(slug, phases):
     """Expand an opening-fall field to the surviving airfall at each section."""
     if slug == "calbuco-2015":
@@ -2005,7 +2033,7 @@ ASO_POSITIONS = {
 
 def novarupta_survey(reported, phases):
     """Carry forward the 72 original sections, correcting the shaved B2 contact."""
-    profiles = ("FKB-IST", "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM")
+    profiles = ("FKB-IST", "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE")
     additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", *profiles)
     survey = expanded_survey(reported, phases, additions)
     # These soil profiles carry both vent fields in the field register.
@@ -2061,6 +2089,8 @@ def verify_companions():
         if build_phases is None:
             survey = (novarupta_survey(reported, phases) if slug == "novarupta-1912"
                       else preserved_survey(slug, phases))
+            if slug in {"shikotsu-1", "toya"}:
+                check_outcrops(slug, phases, survey)
             # The opening observation can carry a bed ID (HO-A-...) while
             # the expanded survey carries the shared section ID (HO-...).
             # The legacy Aso-4 sheet also contains six display-only points.
@@ -2080,7 +2110,7 @@ def verify_companions():
                 if rejected.intersection(current) or (log["Lon"], log["Lat"]) != ("130.82696", "32.39968"):
                     raise ValueError("Recheck the P14 excavation decisions")
                 opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
-            if slug in {"aso-4", "sakurajima-bunmei"}:
+            if slug in {"aso-4", "sakurajima-bunmei", "shikotsu-1"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")
                 positions = ASO_POSITIONS if slug == "aso-4" else {
@@ -2088,6 +2118,8 @@ def verify_companions():
                     "GSJ-1D-08": (("131.37379899999999", "32.003500000000003"),
                                   ("131.37349", "31.99062")),
                 }
+                if slug == "shikotsu-1":
+                    positions = SHIKOTSU_POSITIONS
                 for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:

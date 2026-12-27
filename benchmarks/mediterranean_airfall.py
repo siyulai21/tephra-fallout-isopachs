@@ -1,8 +1,10 @@
 """Replay the 472 and 1631 Somma–Vesuvius primary fallout surveys."""
 import argparse
+import csv
 from collections import Counter
 from decimal import Decimal
 from hashlib import sha256
+from io import StringIO
 import json
 
 from pyproj import Transformer
@@ -13,7 +15,6 @@ from benchmarks.phase_sources import phase_bytes, phase_row
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
 SLUG = "vesuvius-pollena-472"
-STEM = f"{SLUG}-di-vito-2024"
 VENT = (14.426, 40.821)
 DEFINITION = ("Somma–Vesuvius, 472 CE Pollena eruption. Primary fallout including "
               "the main sequence and late ash, excluding current and lahar deposits.")
@@ -142,7 +143,22 @@ def field_database():
     return sites, original
 
 
-def pollena_phases(rows):
+# Structure midpoints at Aeclanum and street midpoint at Atripalda.
+# See IRPINIA.md for the site ties, uncertainty and overlap decisions.
+IRPINIA = {
+    "ABE-IIa": ("Abellinum · Via Cesinali IIa", "14.826299", "40.914308"),
+    "AEC-B10": ("Aeclanum · Baths Room 10", "15.009453", "41.055262"),
+    "AEC-T5b": ("Aeclanum · Theatre Trench 5b", "15.011272", "41.054909"),
+    "LGM-BDEJ": ("Lago Grande di Monticchio", "15.6054", "40.9311"),
+}
+AECLANUM = "De Simone & Russell (2019), doi:10.1017/S1047759419000187, author ms p. 14"
+ABELLINUM = ("Colucci Pescatori (1986), doi:10.4000/books.pcjb.2446, p. 123, Fig. 6, IIa. "
+             "De Simone & Russell (2019), doi:10.1017/S1047759419000187, author ms p. 12 n. 99")
+MONTICCHIO = ("Wulf et al. (2004), doi:10.1016/j.quaint.2004.01.028, Table 1, TM-2b 35 mm. "
+              "Composite profile, IntChron wulf2007dts lake proxy. Excludes TM-2a (AD 512).")
+
+
+def pollena_phases(rows, *, irpinia=False):
     """Keep the survey's two packages separate, including intact components at incomplete sites."""
     vent = tuple(f"{v:.9f}" for v in VENT)
     beds = []
@@ -164,28 +180,54 @@ def pollena_phases(rows):
             beds.append(phase_row(f"{sid}-{col}", sid, row["site"], row["longitude"], row["latitude"],
                                   vent, unit, cm, ref, kind="lower_limit" if flag == "Y" else "measurement"))
 
-    # The baths and theatre share only a gazetteer position. The third theatre bed is truncated.
-    source = ("De Simone & Russell (2019), doi:10.1017/S1047759419000187, author ms p. 14, "
-              "Aeclanum proxy DARE 21759")
-    for sid, site, unit, cm, upper, note in (
-        ("AEC-B10", "Baths Room 10", "fine", 10, 12, "Fig. 12, primary ash on pavement or silt"),
-        ("AEC-T5b", "Theatre Trench 5b", "coarse", 8, 11, "Fig. 13, lowest coarse ash"),
-        ("AEC-T5b", "Theatre Trench 5b", "fine", 18, None, "Fig. 13, middle fine ash below eroded top"),
+    # Keep the town proxy only for replay of the original edition.
+    for sid, unit, cm, upper, note in (
+        ("AEC-B10", "fine", 10, 12, "Fig. 12, primary ash on pavement or silt"),
+        ("AEC-T5b", "coarse", 8, 11, "Fig. 13, lowest coarse ash"),
+        ("AEC-T5b", "fine", 18, None, "Fig. 13, middle fine ash below eroded top"),
     ):
-        beds.append(phase_row(f"{sid}-{unit}", sid, f"Aeclanum · {site}", "15.010364", "41.054064",
-                              vent, f"AEC_{unit}", cm, f"{source}. {note}",
-                              kind="interval" if upper else "measurement", upper=upper, attribution="ambiguous"))
-    beds.append(phase_row("LGM-TM-2b", "LGM-BDEJ", "Lago Grande di Monticchio", "15.6054", "40.9311",
-                          vent, "undifferentiated", "3.5",
-                          "Wulf et al. (2004), doi:10.1016/j.quaint.2004.01.028, Table 1, TM-2b 35 mm. "
-                          "Composite profile, IntChron wulf2007dts lake proxy. Excludes TM-2a (AD 512).",
+        site, lon, lat = IRPINIA[sid]
+        proxy = "Aeclanum building proxy (OSM contributors)" if irpinia else "Aeclanum proxy DARE 21759"
+        if not irpinia:
+            lon, lat = "15.010364", "41.054064"
+        beds.append(phase_row(f"{sid}-{unit}", sid, site, lon, lat, vent, f"AEC_{unit}", cm,
+                              f"{AECLANUM}, {proxy}. {note}", kind="interval" if upper else "measurement",
+                              upper=upper, attribution="ambiguous"))
+    beds.append(phase_row("LGM-TM-2b", "LGM-BDEJ", *IRPINIA["LGM-BDEJ"], vent,
+                          "undifferentiated", "3.5", MONTICCHIO,
                           scope="undifferentiated_distal", attribution="unknown"))
     # E + F with a negative erosion flag. At 101 infer coverage from both beds.
     intact = {r["id"] for r in rows if r["kind"] == "measurement" and r["erosion_472"] == "N"}
     partial = {r["id"] for r in rows if r["kind"] == "lower_limit"} | {"AEC-T5b"}
     intact.add("DV472-101")
     partial.update({"DV472-146", "AEC-B10", "LGM-BDEJ"})
+    if irpinia:
+        # Only IIa. IIb is another exposure along the same wall.
+        for layer, unit, low, high in (("IV", "lapilli", 28, 35), ("III", "ash", 19, 26)):
+            beds.append(phase_row(f"ABE-IIa-{layer}", "ABE-IIa", *IRPINIA["ABE-IIa"], vent,
+                                  f"ABE_{unit}", low, f"{ABELLINUM}, {layer}, street proxy.",
+                                  kind="interval", upper=high, attribution="ambiguous"))
+        intact.add("ABE-IIa")
     return phase_bytes(beds, complete=intact, partial=partial)
+
+
+def distal_sections(companion):
+    """Sum disjoint beds within the same exposure, with no ceiling on partial stacks."""
+    beds = list(csv.DictReader(StringIO(companion.decode("utf-8-sig"))))
+    for sid, (site, lon, lat) in IRPINIA.items():
+        local = [b for b in beds if b["SectionID"] == sid]
+        if not local or any((b["Lon"], b["Lat"]) != (lon, lat) for b in local):
+            raise ValueError(f"Check the shared section coordinates at {sid}")
+        low = sum(Decimal(b["Thickness"] or b["Lower_cm"]) for b in local)
+        high = sum(Decimal(b["Thickness"] or b["Upper_cm"]) for b in local)
+        ref = " / ".join(b["Reference"] for b in local)
+        row = record(sid, site, lon, lat, f"{low}–{high}", "Retained primary beds", ref)
+        if local[0]["SectionCompleteness"] == "complete":
+            accept(row, "interval", low, "Range of the retained stack.", high)
+        else:
+            accept(row, "lower_limit", low, "Surviving minimum conditional on no local enrichment.")
+            row["reference"] += " Partial section, minimum assuming no enrichment."
+        yield row
 
 
 def build():
@@ -197,15 +239,33 @@ def build():
         raise ValueError(f"Review the accepted Pollena input: {events}, {len(positions)} positions")
 
     inputs = ROOT / "data/inputs"
-    files = publication_files(SLUG, VENT, DEFINITION, rows, inputs / f"{STEM}-reported.csv",
-                              inputs / f"{STEM}-fitting.csv")
-    files[ROOT / "data/audits" / SLUG / "workbook-rows.csv"] = csv_bytes(list(original[0]), original)
+    audit = ROOT / "data/audits" / SLUG
+    replay = ROOT / "data/replay"
+    prior = f"{SLUG}-pre-irpinia"
+    files = publication_files(SLUG, VENT, DEFINITION, rows, replay / f"{prior}-reported.csv",
+                              replay / f"{prior}-fitting.csv")
+    files[audit / "workbook-rows.csv"] = csv_bytes(list(original[0]), original)
     companion = inputs / f"{SLUG}-phases.csv"
-    files[companion] = pollena_phases(rows)
-    receipt = ROOT / "data/audits" / SLUG / "provenance.json"
+    previous = replay / f"{prior}-phases.csv"
+    files[previous] = pollena_phases(rows)
+    receipt = audit / "provenance.json"
     manifest = json.loads(files[receipt])
-    manifest["files"] = {f"inputs/{companion.name}": sha256(files[companion]).hexdigest()}
+    # Preserve the original manifest, including the then-current register path.
+    manifest["files"] = {f"inputs/{companion.name}": sha256(files[previous]).hexdigest()}
     files[receipt] = json_bytes(manifest)
+
+    files[companion] = pollena_phases(rows, irpinia=True)
+    distal = list(distal_sections(files[companion]))
+    reported = inputs / f"{SLUG}-irpinia-reported.csv"
+    fitting = inputs / f"{SLUG}-irpinia-fitting.csv"
+    updated = publication_files(SLUG, VENT, DEFINITION, rows + distal, reported, fitting)
+    files[reported], files[fitting] = updated[reported], updated[fitting]
+    files[audit / "irpinia.csv"] = csv_bytes(list(distal[0]), distal)
+    current = json.loads(updated[receipt])
+    current["accounts"] = f"audits/{SLUG}/README.md"
+    current["files"] = {str(path.relative_to(ROOT / "data")): sha256(files[path]).hexdigest()
+                        for path in (companion, audit / "irpinia.csv", receipt)}
+    files[audit / "irpinia-provenance.json"] = json_bytes(current)
     return files
 
 

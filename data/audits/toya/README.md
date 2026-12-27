@@ -1,10 +1,12 @@
 # Tōya ash field audit
 
+[1996 terrace sections](outcrops.md) · Takushin and Hayakita add two graphical ranges. [Field changes](outcrops.csv) · [Reported survey](../../inputs/toya-outcrops-reported.csv) · [Fitting survey](../../inputs/toya-outcrops-fitting.csv)
+
 [Higashino](higashino.md) · GSI maps support a district position for the 12 cm bed at Fukaura.
 
 [Tokachi field review](tokachi.md) · Four additional terrace sections and one inland fan section give three graphical intervals and two conditional ceilings. [Phase register](../../inputs/toya-phases.csv)
 
-**Current primary survey** · [83 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [85 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
 
 ## Previous reconstruction · 26 December 2026
 
@@ -42,7 +44,7 @@ therefore show stations without contour lines. The heading describes the
 coverage test. Inspect the [area table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/thickness-area.csv)
 for the gridded field. In separate exploratory refits with the same method, omitting all four Rokkasho sections gives 40.09 km³. Omitting Naganuma alone gives 39.98 km³. The station data remain in the primary estimate.
 
-The [76-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/README.md) includes the widespread ash and the opening fallout. The [Sanriku and Suzukawa logs](sanriku.md) add three coastal outcrops, a conditional upper limit in an auger section and a district-level position for 1 cm of basal Unit 1 at Goto Locality 14. The [Kamikita, Ōma and Date audit](kamikita.md) records the evidence, alternatives and registration. The [phase register](../../inputs/toya-phases.csv) records the exact 2, 1 and 1 cm of basal Unit 1 at Goto Localities 3–5. Only minima on the full sequence follow at those partial sections. The [reported survey](../../inputs/toya-expanded-reported.csv) retains these minima and the [fit](../../inputs/toya-expanded-fitting.csv) uses the stated depths. Surge and flow thicknesses are excluded. Ōma uses a town proxy. The competing explanations at T004, T007 and T026 concern the same undivided local beds.
+The [76-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/README.md) includes the widespread ash and the opening fallout. The [Sanriku and Suzukawa logs](sanriku.md) add three coastal outcrops, a conditional upper limit in an auger section and a district-level position for 1 cm of basal Unit 1 at Goto Locality 14. The [Kamikita, Ōma and Date audit](kamikita.md) records the evidence, alternatives and registration. The [phase register](../../inputs/toya-phases.csv) records the exact 2, 1 and 1 cm of basal Unit 1 at Goto Localities 3–5. Only minima on the full sequence follow at those partial sections. The [reported survey](../../inputs/toya-outcrops-reported.csv) retains these minima and the [fit](../../inputs/toya-outcrops-fitting.csv) uses the stated depths. Surge and flow thicknesses are excluded. Ōma uses a town proxy. The competing explanations at T004, T007 and T026 concern the same undivided local beds.
 
 The [Naganuma gravel pit](naganuma.md) and [Aomori terrace logs](aomori-terraces.md) document the section measurements, position checks and reading uncertainty for N08-E, K04-02 and the four W08 outcrops.
 

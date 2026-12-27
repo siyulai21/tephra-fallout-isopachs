@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **14.98 km³ of bulk fallout** includes 10.84 km³ inside the 2 cm isopach and 4.143 km³ (27.7%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 14 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.98 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **14.97 km³ of bulk fallout** includes 10.84 km³ inside the 2 cm isopach and 4.129 km³ (27.6%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.99 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.97 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/reclus-r1-reported.csv) · [Fitting CSV](../../data/inputs/reclus-r1-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a1187a5dc632c401d663555e5641e27e019895be/eruptions/reclus-r1/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/reclus-r1/skyring-provenance.json) · [Field audit and sensitivity](../../data/audits/reclus-r1/README.md)
+[Reported CSV](../../data/inputs/reclus-r1-uribe-reported.csv) · [Fitting CSV](../../data/inputs/reclus-r1-uribe-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a1187a5dc632c401d663555e5641e27e019895be/eruptions/reclus-r1/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/reclus-r1/uribe-provenance.json) · [Field audit and sensitivity](../../data/audits/reclus-r1/README.md)
 
 [Phase observations](../../data/inputs/reclus-r1-phases.csv) · [31 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 29 complete, 2 partial
 
-The nested lobe points east-southeast. The southern lake cluster lies to one side of the axis. The 1 cm closure stretches far beyond the shore. **Limited contour support (extended-perimeter).**
+The 1 cm loop contains all 31 sites and extends far over unsampled ocean east of the Strait of Magellan. The map gives 3.62 cm at Pampa Alegre against 5–8 cm along the gully. **Limited contour support (extended-perimeter).**
 
 ![Reclús R1 (southern Patagonia, Chile and Argentina) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -18,7 +18,7 @@ The 1 cm outer contour encloses 31 of 31 accepted records. The largest gap betwe
 
 ### Geometry and prediction
 
-The median grid peaks at 65.7 cm at the vent. The nearest accepted site is 91.5 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 65.3 cm at the vent. The nearest accepted site is 91.5 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 26 | 1.479 | 96.4% | 1 | 2.620 | 0.778 |
+| Geographic blocks | 25 | 1.571 | 95.8% | 1 | 2.620 | 0.812 |
 | Quadrants | No eligible split | — | — | — | — | — |
-| Outer distance band | 6 | 0.900 | 100.0% | 0 | — | 0.399 |
+| Outer distance band | 6 | 0.899 | 100.0% | 0 | — | 0.399 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 26.91 | 14.01 | 64.38 | 14.65 |
+| 26.75 | 14 | 64.29 | 14.62 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 11.6 and 83.5 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 11.5 and 82.9 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

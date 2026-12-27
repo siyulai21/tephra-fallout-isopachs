@@ -35,7 +35,7 @@ def test_original_paired_rows_and_known_exceptions():
     np.testing.assert_array_equal((main > 0) & (ash > 0) & (table.erosion_flag != "Y"), table.group == "complete")
     np.testing.assert_array_equal(table.reported_kind == "measurement", table.group == "complete")
     # The replay binds to 61df518f. Check the matching on-disk fitting edition when present.
-    path = ROOT / "data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv"
+    path = ROOT / "data/replay/vesuvius-pollena-472-pre-irpinia-fitting.csv"
     if path.is_file() and sha256(path.read_bytes()).hexdigest() == INPUT:
         fit = pd.read_csv(path)
         by_row = table.sort_values("fitting_row")

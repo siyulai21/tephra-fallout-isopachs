@@ -1,6 +1,8 @@
 # Spfa-1 in the Chitose survey
 
-**Eight measured beds and one minimum** enter the [306-site table](../../inputs/shikotsu-1-expanded-reported.csv). [Soya & Satoh (1980), *Geology of the Chitose district*, Fig. 8, pp. 20–21](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_04042_1980_D.pdf#page=27) print centimetres beside the beds. The numbered crosses on the inset supply only the missing coordinates. Three possible repeats and one poorly located column remain outside the fit.
+[Current survey and field revisions](outcrops.md) · [Archived edition for the checks below](https://github.com/siyulai21/tephra-fallout-isopachs/tree/249ce780bcf1d332772f42a193146e7992c42eb2)
+
+**Eight measured beds and one minimum** enter the [306-site table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/shikotsu-1-expanded-reported.csv). [Soya & Satoh (1980), *Geology of the Chitose district*, Fig. 8, pp. 20–21](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_04042_1980_D.pdf#page=27) print centimetres beside the beds. The numbered crosses on the inset supply only the missing coordinates. Three possible repeats and one poorly located column remain outside the fit.
 
 [Original p. 20 with legend](../../sources/shikotsu-1/chitose/chitose-p20.png) · [Original p. 21 with inset](../../sources/shikotsu-1/chitose/chitose-p21.png) · [Unmarked inset](../../sources/shikotsu-1/chitose/chitose-map.png) · [Numbered map](figures/chitose-numbered.png) · [Picks and two readings](../../sources/shikotsu-1/chitose/chitose-stations.csv) · [Registration controls](../../sources/shikotsu-1/chitose/chitose-controls.csv)
 
@@ -10,7 +12,7 @@ Start at the Spfa1 label beside the 400 cm pumice at 233. Follow its **solid bas
 
 The survey text (§IV.3.2.10, pp. 31–33, Figs. 22–24) distinguishes a main pumice fall, thin basal units and a later brown ash above the flow horizon. The basal units are described over different areas. The 1–2 cm unit extends from 311 to 298, the 2–4 cm unit from 171 southwards and the 1.5–4 cm ash from Hayakita southwards. None supplies a separate increment to the printed local Spfa1 bed. Exclude the flow, overlying ash and all older beds. The [phase register](../../inputs/shikotsu-1-phases.csv) assigns the named fall package with certainty at that level only. Its scope is a subset of the eruption. The source does not distinguish individual modern pulse codes in these columns.
 
-Treat eight bounded beds as complete locally on the evidence of both logged contacts, conditional on retention. No correction for erosion or compaction is possible. At 312 the top is missing and the authors explicitly print a plus. Retain the [minimum](../../inputs/shikotsu-1-expanded-fitting.csv) at its stated depth in fitting and score it as a lower limit. This assessment concerns the local bed even where an earlier or later pulse could be absent.
+Treat eight bounded beds as complete locally on the evidence of both logged contacts, conditional on retention. No correction for erosion or compaction is possible. At 312 the top is missing and the authors explicitly print a plus. Retain the [minimum](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/shikotsu-1-expanded-fitting.csv) at its stated depth in fitting and score it as a lower limit. This assessment concerns the local bed even where an earlier or later pulse could be absent.
 
 ## Reading cards and duplicate checks
 

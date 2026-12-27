@@ -37,7 +37,24 @@ for _slug, _survey, _edition in (
         PRIOR_SURVEYS[f"data/inputs/{_key}-{_role}.csv"] = f"data/replay/{_slug}-pre-{_edition}-{_role}.csv"
 # Driftwood first entered the catalogue after the historical replay closed.
 DRIFTWOOD_EDITION = "815f20d49435d62e877b513f346eacced81519de"
+# Snapshot of the seven surveys immediately before the Irpinia batch.
+# Earlier editions can use identical paths but contain different observations.
+IRPINIA_EDITION = "249ce780bcf1d332772f42a193146e7992c42eb2"
 SURVEY_PATHS = {
+    IRPINIA_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("mazama", "-expanded", "paulina"),
+            ("novarupta-1912", "-expanded", "pike"),
+            ("monte-burney-mb2", "", "stewart"),
+            ("shikotsu-1", "-expanded", "outcrops"),
+            ("toya", "-expanded", "outcrops"),
+            ("vesuvius-pollena-472", "-di-vito-2024", "irpinia"),
+            ("reclus-r1", "", "uribe"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     REPLAY_EDITION: PRIOR_SURVEYS,
     DRIFTWOOD_EDITION: {
         f"data/inputs/makushin-driftwood-{role}.csv":

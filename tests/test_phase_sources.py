@@ -22,14 +22,16 @@ BTM_POSITIONS = {
 
 
 OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
-          "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS"}
+          "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
+          "NRCS-BROWLO", "NRCS-DEADWILMA", "NRCS-KAWAK", "NRCS-KLAWHOP", "NRCS-PITSUA",
+          "NRCS-TOOTHCOMB", "NRCS-KOTZMAN", "NRCS-IPSOOT", "NRCS-CROSSWHITE"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 162, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 20, 34, 14),
-    ("mazama", 558, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 138),
+    ("mazama", 567, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 147),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -103,7 +105,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 154),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 345)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 354)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -589,7 +591,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 210 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 219 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
@@ -625,14 +627,15 @@ def test_mazama_montana_package_ceilings_are_survey_limits():
         "L1975-RWL-9": ("-111.588630", "47.547609", "12"),
         "L1975-HS-808": ("-112.517132", "47.360832", "6"),
     }
-    for suffix in ("phases", "expanded-reported", "expanded-fitting"):
-        rows = inv.rows(inv.DATA / f"inputs/mazama-{suffix}.csv")
+    record = inv.index(datasets(), "slug")["mazama"]
+    for role in ("phases_file", "reported_file", "file"):
+        rows = inv.rows(inv.DATA / record[role])
         sites = inv.index([r for r in rows if r["EvidenceID"].startswith("L1975-")], "EvidenceID")
         assert sites.keys() == expected.keys()
         for key, row in sites.items():
             assert (row["Lon"], row["Lat"], row["Limit_cm"]) == expected[key]
             assert row["Kind"] == "upper_limit" and not row["Thickness"]
-            if suffix == "phases":
+            if role == "phases_file":
                 assert row["SectionID"] == key and row["SectionCompleteness"] == "complete"
                 assert row["SequenceScope"] == "undifferentiated_distal"
                 assert row["PhaseAttribution"] == "unknown"
@@ -645,15 +648,16 @@ def test_mazama_idaho_retained_packages():
                 "EF-8": "94.5", "EF-11": "106.7", "EF-13": "9.1", "SC-4": "6.1",
                 "SC-5": "6.1", "SC-8": "9.144", "SpC-1": "9.144", "SpC-2": "12.2",
                 "SpC-3": "24.4"}
-    for suffix in ("phases", "expanded-reported", "expanded-fitting"):
-        rows = inv.rows(inv.DATA / f"inputs/mazama-{suffix}.csv")
+    record = inv.index(datasets(), "slug")["mazama"]
+    for role in ("phases_file", "reported_file", "file"):
+        rows = inv.rows(inv.DATA / record[role])
         subset = [r for r in rows if r["EvidenceID"].startswith("BL1983-")]
         assert len(subset) == len(expected) == len({(r["Lon"], r["Lat"]) for r in subset})
         assert {r["EvidenceID"][7:]: r["Limit_cm"] for r in subset} == expected
         assert all(r["Kind"] == "upper_limit" and not r["Thickness"] for r in subset)
         assert all(-114.64 < float(r["Lon"]) < -114.27 and
                    44.11 < float(r["Lat"]) < 44.24 for r in subset)
-        if suffix == "phases":
+        if role == "phases_file":
             for r in subset:
                 assert r["SectionID"] == r["EvidenceID"] and r["SectionCompleteness"] == "complete"
                 assert r["SequenceScope"] == "undifferentiated_distal"

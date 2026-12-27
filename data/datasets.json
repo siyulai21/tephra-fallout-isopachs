@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall · 345 sites including six Oregon soil profiles",
+        "target": "Climactic airfall · 354 sites including 15 Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/deschutes-provenance.json",
+      "file": "inputs/mazama-paulina-fitting.csv",
+      "audit": "audits/Mazama/paulina-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-paulina-fitting.csv",
+          "reported_file": "replay/mazama-pre-paulina-reported.csv",
+          "audit": "audits/Mazama/deschutes-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall · 345 sites including six Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-paulina-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "a29d8469367bf987aa4d47c18e10277cce977490ad207ce516133dc91b96850f",
+          "reported_sha256": "a46a5b989b9e8a943957100f6e8b5377b9d73eac27feccd9759b91b4cf6383ed"
+        },
         {
           "file": "replay/mazama-pre-deschutes-fitting.csv",
           "reported_file": "replay/mazama-pre-deschutes-reported.csv",
@@ -231,7 +248,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-expanded-reported.csv",
+      "reported_file": "inputs/mazama-paulina-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -1381,12 +1398,29 @@
         "target": "Preserved fallout · 306 sites including the Chitose logs",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-expanded-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/chitose-provenance.json",
+      "file": "inputs/shikotsu-1-outcrops-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-outcrops-reported.csv",
+      "audit": "audits/shikotsu-1/outcrops-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-outcrops-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-outcrops-reported.csv",
+          "audit": "audits/shikotsu-1/chitose-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 306 sites including the Chitose logs",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-outcrops-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "90834eb2b423b1ad90d1f26678b3594febf7fbf3c2be828014bab5f8b0824db6",
+          "reported_sha256": "d0c01d94db816dff5b634a1b8d78924fab7a2ea42ac8d173adca0130a9fefe80"
+        },
         {
           "file": "replay/shikotsu-1-pre-chitose-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-chitose-reported.csv",
@@ -1646,16 +1680,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 83 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 85 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-expanded-fitting.csv",
-      "reported_file": "inputs/toya-expanded-reported.csv",
-      "audit": "audits/toya/higashino-provenance.json",
+      "file": "inputs/toya-outcrops-fitting.csv",
+      "reported_file": "inputs/toya-outcrops-reported.csv",
+      "audit": "audits/toya/outcrops-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-outcrops-fitting.csv",
+          "reported_file": "replay/toya-pre-outcrops-reported.csv",
+          "audit": "audits/toya/higashino-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 83 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-outcrops-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "5e8c803b96af86177c2a884f31e12e01a9bdffb42430b8dd1d33fb2367ea4491",
+          "reported_sha256": "a9e7bcef74aa501453bb20235c40654dfa6a7fdafe9139773df0e295e5c208fd"
+        },
         {
           "file": "replay/toya-pre-higashino-fitting.csv",
           "reported_file": "replay/toya-pre-higashino-reported.csv",
@@ -1800,15 +1851,36 @@
       "presentation": {
         "title": "Somma–Vesuvius, Pollena eruption",
         "age": "5 November 472 CE",
-        "target": "Main fallout sequence and late ash",
+        "target": "Main fallout sequence and late ash including the distal Italian sections",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions"
       },
-      "file": "inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv",
-      "reported_file": "inputs/vesuvius-pollena-472-di-vito-2024-reported.csv",
+      "file": "inputs/vesuvius-pollena-472-irpinia-fitting.csv",
+      "reported_file": "inputs/vesuvius-pollena-472-irpinia-reported.csv",
       "phases_file": "inputs/vesuvius-pollena-472-phases.csv",
-      "audit": "audits/vesuvius-pollena-472/provenance.json",
+      "audit": "audits/vesuvius-pollena-472/irpinia-provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/vesuvius-pollena-472/archive-sites.json"
+      "archive_evidence": "audits/vesuvius-pollena-472/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "replay/vesuvius-pollena-472-pre-irpinia-fitting.csv",
+          "reported_file": "replay/vesuvius-pollena-472-pre-irpinia-reported.csv",
+          "audit": "audits/vesuvius-pollena-472/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/vesuvius-pollena-472/archive-sites.json",
+          "presentation": {
+            "title": "Somma–Vesuvius, Pollena eruption",
+            "age": "5 November 472 CE",
+            "target": "Main fallout sequence and late ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions"
+          },
+          "phases_file": "replay/vesuvius-pollena-472-pre-irpinia-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "8f4a996ee32fca3b9fbf7804c5f63ddecc0799256e8052d067d6e14590e72535",
+          "reported_sha256": "0ac8319c9adb39379ac6d9669fc2912f81f50b666bb0a6dc8283a67c0ce93234",
+          "wrapped_archive": true,
+          "phase_baseline": true
+        }
+      ]
     },
     {
       "name": "Mount Fuji Hōei eruption",
@@ -2538,13 +2610,30 @@
         "target": "Episodes I–III, island ash and Katmai soil profiles",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
-      "file": "inputs/novarupta-1912-expanded-fitting.csv",
-      "reported_file": "inputs/novarupta-1912-expanded-reported.csv",
+      "file": "inputs/novarupta-1912-pike-fitting.csv",
+      "reported_file": "inputs/novarupta-1912-pike-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/swan-provenance.json",
+      "audit": "audits/novarupta-1912/pike-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-pike-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-pike-reported.csv",
+          "audit": "audits/novarupta-1912/swan-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Episodes I–III, island ash and Katmai soil profiles",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-pike-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "48827c912e2e5fadd770fee11b31e5483f0d6bf82e872a9b879ee8f9d9448a00",
+          "reported_sha256": "81bf489f71a2457dd1dd9c23051a5666643562f7e8b620ac5f584d372185243e"
+        },
         {
           "file": "replay/novarupta-1912-pre-swan-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-swan-reported.csv",
@@ -2902,14 +2991,31 @@
         "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
         "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
       },
-      "file": "inputs/reclus-r1-fitting.csv",
-      "reported_file": "inputs/reclus-r1-reported.csv",
+      "file": "inputs/reclus-r1-uribe-fitting.csv",
+      "reported_file": "inputs/reclus-r1-uribe-reported.csv",
       "phases_file": "inputs/reclus-r1-phases.csv",
-      "audit": "audits/reclus-r1/skyring-provenance.json",
+      "audit": "audits/reclus-r1/uribe-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/reclus-r1/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/reclus-r1-pre-uribe-fitting.csv",
+          "reported_file": "replay/reclus-r1-pre-uribe-reported.csv",
+          "audit": "audits/reclus-r1/skyring-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/reclus-r1/archive-sites.json",
+          "presentation": {
+            "title": "Reclús R1 (southern Patagonia, Chile and Argentina)",
+            "age": "~14.9 cal ka BP",
+            "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
+            "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
+          },
+          "phases_file": "replay/reclus-r1-pre-uribe-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "4c07b858fa4e50ec5579010db66d8402cc096c40d45d18b815b50f12cf68659d",
+          "reported_sha256": "d50054726f464e3fafff3497bf159c2b2adaa6f10b81fa13dc4e240248aa01f0"
+        },
         {
           "file": "replay/reclus-r1-pre-skyring-fitting.csv",
           "reported_file": "replay/reclus-r1-pre-skyring-reported.csv",
@@ -2936,17 +3042,34 @@
       "presentation": {
         "title": "Monte Burney MB2 (southern Patagonia, Chile)",
         "age": "~4.2 cal ka BP",
-        "target": "MB2 fallout · 32 sites including Isla Escarpada and two 2004 fjord cores",
+        "target": "MB2 fallout · 33 sites including Lake Stewart and two 2004 fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
-      "file": "inputs/monte-burney-mb2-fitting.csv",
-      "reported_file": "inputs/monte-burney-mb2-reported.csv",
+      "file": "inputs/monte-burney-mb2-stewart-fitting.csv",
+      "reported_file": "inputs/monte-burney-mb2-stewart-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/escarpada-provenance.json",
+      "audit": "audits/monte-burney-mb2/stewart-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-stewart-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-stewart-reported.csv",
+          "audit": "audits/monte-burney-mb2/escarpada-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "MB2 fallout · 32 sites including Isla Escarpada and two 2004 fjord cores",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-stewart-phases.csv",
+          "revision": "249ce780bcf1d332772f42a193146e7992c42eb2",
+          "sha256": "39634e56af525cdbbcb71a98cf454b5dcc25afb760edfa3cd61445bad00d17b1",
+          "reported_sha256": "5fd78d8f2c7b7caf9cb3578d0fec4c007f8241ce1daa243b55db720b84d97de0"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-escarpada-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-escarpada-reported.csv",

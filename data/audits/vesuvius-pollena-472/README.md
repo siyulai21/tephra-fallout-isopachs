@@ -1,6 +1,47 @@
 # Somma–Vesuvius · Pollena, 472 CE
 
-## Local section coverage
+## Irpinia and Monticchio · 27 December 2026
+
+The [127-site survey](../../inputs/vesuvius-pollena-472-irpinia-reported.csv) adds four distal constraints to Di Vito's 123 stations. The [fitting table](../../inputs/vesuvius-pollena-472-irpinia-fitting.csv) uses 89 minima at threshold, 37 measurements and one range. The [184 bed readings](../../inputs/vesuvius-pollena-472-phases.csv) describe 128 sections. Pozzonuovo US1 remains a component record outside the principal fit. The [crosswalk](irpinia.csv) and [receipt](irpinia-provenance.json) are reproducible with `python -m benchmarks.mediterranean_airfall --verify`. The workbook ledger below retains its original scope.
+
+### Atripalda and Mirabella Eclano
+
+* **ABE-IIa, Via Cesinali, 35.3 km from Vesuvius.** [Colucci Pescatori (1986)](https://doi.org/10.4000/books.pcjb.2446), p. 123, §§9 and 14–15 and [plate LXXV, Fig. 6](https://books.openedition.org/pcjb/2479), shows greenish pumice IV directly on the last use surface V in the southern necropolis of Abellinum. Compact ash III closes the preserved primary stack. Disturbed, sand-streaked II and the abandonment soil I overlie it. [De Simone & Russell (2019)](https://doi.org/10.1017/S1047759419000187), [manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/97763833/De_Simone_and_Russell_Text_Updated.pdf#page=13) p. 12 nn. 98–100, give IV **28–35 cm** and III **19–26 cm**. In the 724 × 782 scan the ruler spans roughly 196 px/m. The boundaries near y 253, 302 and 364 are consistent with those ranges. Use their **47–61 cm** envelope once at IIa. The extremes need not occur at the same point on the wall. Exclude the 44 cm of redeposited material.
+* The two IIa contacts and the continuous bands in Fig. 6 support a complete local primary stack. This interpretation assumes no stripping of III during reworking above it. The local lapilli and ash labels remain ambiguous relative to Di Vito's two packages. The second exposure along that wall, IIb (p. 124, §§16–19, Fig. 7), has 24–27 cm of lapilli and 7–39 cm of compact ash beneath destructive alluvium. Use it as a sensitivity substitution only. Section I lacks a comparable quantitative pair. Within the city (§§26–27), a depression concentrates 40–60 cm pumice, 45 cm compact ash and 35 cm sandy material under 2.1 m alluvium. The 1.5 m vallum deposit also has uncertain primary position. Neither setting establishes net retention or an independent local fallout thickness. Keep the regional 30 cm summary outside the fit.
+* **AEC-B10 and AEC-T5b, 55.6 and 55.7 km.** The same manuscript, p. 14, Figs. 12–13, distinguishes an open courtyard from the outer cavea. Preserve 10–12 cm fine stratified ash at the baths, with the paving or 1–2 mm of silt below it. Later redeposition and an uncertain upper contact leave **≥10 cm** for primary airfall. At the theatre, 8–11 cm coarse ash plus 18 cm fine ash beneath remnants of an eroded third layer give **≥26 cm**. Omit drain and pool fills. Retain the two partial sections and the three local bed labels independently of the unresolved regional correlation.
+
+### Location checks and lake evidence
+
+Positions use [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright), checked 27 December. Take bounding-box centres in WGS84. The [baths](https://www.openstreetmap.org/way/260840145/history/3) at 15.009453 E, 41.055262 N and [theatre](https://www.openstreetmap.org/way/1470273141/history/1) at 15.011272 E, 41.054909 N are 158 m apart. Maximum vertex distances are 55 and 21 m. These are structure proxies. Room and trench pins remain unavailable. The nearby amphitheatre is a separate feature. Retire the common town proxy for these beds.
+
+For the IACP rescue excavation, use a street proxy near Atripalda at 14.826299 E, 40.914308 N. The named Via Cesinali segments span 14.8244302–14.8281669 E and 40.9108158–40.9178000 N. Allow about 0.5 km along the street. Ways and versions are 157619275/7, 158014761/4, 158014763/4, 158014765/5, 158014766/2, 158016073/3, 1283610766/2, 1283610767/2 and 1293291753/1. The Roman town centre would move the station north of the necropolis. Across all 573 workbook localities the nearest to IIa is Monteforte Irpino (162) at 13.0 km. The nearest to the baths and theatre is Ariano (307) at 7.4 and 7.3 km respectively.
+
+**LGM-BDEJ, 100.2 km.** The [IntChron major-element record](https://intchron.org/ref/wulf2007dts), series TM-2b_Majors, preserves Wulf's Pollena correlation, ash-fall origin, composite depth 1.1355 m and span 0.035 m. The [2026 chronology](https://doi.org/10.1016/j.quascirev.2026.110116), [Table B-1](https://ars.els-cdn.com/content/image/1-s2.0-S0277379126003252-mmc2.xlsx), row 12, cites the older TM-2b correlation without a separate MON16 reading. The preceding 16–20.3 cm interval belongs to AD 512. Use **one 3.5 cm marker** from the B/D/E/J composite at the lake proxy, 46.9 km from Ariano. Preserve the marker measurement and undifferentiated distal attribution. Treat it as a provisional minimum on the eruption assuming no net concentration. Lake focusing would invalidate this assumption. The four distal rows are distinct from the 1631 reworked horizon and from each other.
+
+Rechecked Italian and English excavation reports, the older exclusions and the Monticchio supplement. The Quindici summary and the conflicting Lauro villa localities still lack independent matched sections. Neither an eastern Aeclanum regional range nor a current-bearing package supplies another local thickness. The original GFZ article copy was unavailable for a new byte check. The Edinburgh manuscript used here has SHA-256 `4bf3630e4536ff0de3edd464cce9c7f0ac5dffb019e1b3fec166276198808f9c`. The chronology supplement has SHA-256 `57bf8feac10d7b537f519bdc140fddf4f4f1319a9298c3d2cedd543a6d155d3d`.
+
+### Sensitivity of the distal extension
+
+The [primary SPS fit](../../../eruptions/vesuvius-pollena-472/results/steered-phase-shapes/README.md) gives **0.8552 km³**, up from 0.6250. Measured log loss worsens for geographic blocks (0.445 to 0.515) and quadrants (1.214 to 1.412), and improves on the outer band (0.843 to 0.825). Withheld minima are scored separately. The new observations can change the splits. The grid gives only 37.0 cm at IIa, 17.8 at the theatre and 1.76 at the lake. Local topography, loss and focusing remain consequential.
+
+For these exploratory checks, subset the revised fitting data by ID before refitting native SPS. Use the segmented estimate with 1,440 angles and 385 radial samples. Rebuild the fitting data from the reported constraints for substitutions. The full calculation gives 0.855 km³ at this resolution.
+
+| Alternative | Bulk fallout (km³) |
+|---|---:|
+| Omit all four | 0.625 |
+| Keep only TM-2b of the four | 0.720 |
+| Omit TM-2b | 0.778 |
+| Omit both Aeclanum sites | 0.830 |
+| Omit theatre | 0.762 |
+| Omit baths | 0.920 |
+| Omit IIa | 0.772 |
+| Substitute IIb envelope 31–66 cm | 0.833 |
+| Use only the IIa lapilli as ≥28 cm | 0.771 |
+| Halve all four new constraints as a stress test for enrichment | 0.593 |
+
+The last alternative is hypothetical. The survey uses the published bed readings. The earlier analyses below refer to the workbook edition.
+
+## Original local section coverage
 
 **vesuvius-pollena-472** · Of the previously undecided sections, 1 were judged complete and 3 partial. DV472-101 preserves primary fall and overlying ash together. The single primary or fine beds at DV472-146 and AEC-B10 select only one part. Treat the disputed lake interval as partial given uncertain recovery and attribution.
 
@@ -18,7 +59,7 @@ The [Zenodo definitions](../../sources/vesuvius-pollena-472/zenodo-10814860.json
 
 ## Phase evidence · 23 December 2026
 
-The [phase table](../../inputs/vesuvius-pollena-472-phases.csv) preserves **182 observations at 127 sections**. The 123 sections of the published survey account for 177 rows. Five additional readings come from four sections at three additional positions. The primary map still uses the 123 survey constraints. Never add those totals to these components.
+The [23 December phase table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/vesuvius-pollena-472-phases.csv) preserved **182 observations at 127 sections**. The 123 sections of the published survey account for 177 rows. Five additional readings come from four sections at three additional positions. The earlier primary map used the 123 survey constraints. Never add those totals to these components.
 
 * **Di Vito et al.** Re-read all 573 IDs and 19 lahar continuations in the [CC BY 4.0 source](../../sources/vesuvius-pollena-472/README.md). E and F are the two units resolved by this survey. The 106 main-sequence entries retain interbedded ash within `472_PRIM`. The 72 `472_ASH` entries describe the separately logged late fall. Keep single-component depths even where the other field is blank. `complete` refers to the named package, subject to preservation. Treat each component at M = Y as a minimum because loss is possible. The F zero at T38 yields no numerical bound. Retain the **18 cm** main bed at Pozzonuovo US1 (E152) as an alternative to US2. Leave the disputed 1 m ash cell out and do not pool these excavation units. The contradictory Nola record stays out.
 * **Aeclanum**, about 55.6 km ENE. [De Simone & Russell (2019)](https://doi.org/10.1017/S1047759419000187), [author manuscript](https://www.research.ed.ac.uk/files/97763833/De_Simone_and_Russell_Text_Updated.pdf#page=15), p. 14, Figs. 12–13 and n. 117. The open baths Room 10 has **10–12 cm** of fine ash on paving or thin silt. Exclude the silt and later fill. Trench 5b outside the theatre has **8–11 cm** of coarse ash overlain by **18 cm** of fine ash. The eroded third bed adds no quantified thickness. The two measured beds thus establish a **26 cm minimum** there, with no defensible ceiling. Omit the drain fill. Keep the local units separate from the E/F codes because grain size alone does not resolve the eruptive stage. The two structures share the [DARE 21759](https://imperium.ahlfeldt.se/places/21759.html) gazetteer position (2 km precision) but have distinct section keys. [Russell et al. (2024)](https://doi.org/10.1525/sla.2024.8.3.336), Figs. 4 and 9–10, revisit the same excavations.
@@ -28,7 +69,7 @@ The expanded search covered *eruzione di Pollena*, *ceneri*, *spessore*, *scavi*
 
 Run `python -m benchmarks.mediterranean_airfall --verify` to check the workbook conversion, section transcription and [digest](provenance.json). The 2019 and 2024 Edinburgh manuscripts checked have SHA-256 `3b39998a8b8398b3554265bb548476ffb9ce56b19b58090605ccd128db0b9624` and `1b31f638107c6e11149207ef721837e4ca2b2ced728c596efd519f7384a6f45a`, respectively.
 
-The published survey reports 86 minima. The fit treats each as a point measurement at its stated minimum, flagged by `Reported_lower_limit_cm`. Held-out minima are scored separately as one-sided exceedances. The two Aeclanum ranges keep both endpoints in the companion.
+The original workbook survey reports 86 minima. The fit treats each as a point measurement at its stated minimum, flagged by `Reported_lower_limit_cm`. Held-out minima are scored separately as one-sided exceedances. The two Aeclanum ranges keep both endpoints in the companion.
 
 ### How much do the new distal sections matter?
 
@@ -59,7 +100,7 @@ The [workbook transcription](workbook-rows.csv) preserves all 592 data rows, inc
 | Conflicting or overlapping numerical entries | 2 | IDs 146 and 288 reviewed below |
 | No numerical primary reading | 448 | No original-thickness likelihood |
 
-Column M flags erosion at a primary contact **or within the lahar**. A positive flag permits loss without proving that every underlying bed was truncated. A blank component can reflect absence, incomplete recording or loss. In the principal input each incomplete section supplies only the preserved minimum. The 86 minima enter the wrapped fit and maps at their reported values and are scored as one-sided events in field validation. All 123 accepted coordinates are distinct. [Reported input](../../inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting input](../../inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv)
+Column M flags erosion at a primary contact **or within the lahar**. A positive flag permits loss without proving that every underlying bed was truncated. A blank component can reflect absence, incomplete recording or loss. In the principal input each incomplete section supplies only the preserved minimum. The 86 minima enter the wrapped fit and maps at their reported values and are scored as one-sided events in field validation. All 123 accepted coordinates are distinct. [Reported input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/249ce780bcf1d332772f42a193146e7992c42eb2/data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv)
 
 ## Checks on unusual sections and missing beds
 
@@ -69,7 +110,7 @@ Column M flags erosion at a primary contact **or within the lahar**. A positive 
 - The ledger retains all 448 blank primary records. These comprise 238 without an erosion assessment, 149 labelled missing, 51 with no visible fallout, seven marked eroded and three in anthropic fill. The [60 archive positions](archive-sites.json) cover 50 distinct no-visible-fallout positions, seven erosion records, two contradictions involving lahars and one disputed numerical attribution. No calibrated bed-recognition threshold, preserved host ceiling or intact surface is demonstrated for those positions. Transported ash cannot establish a local minimum. Blank entries elsewhere supply no evidence of zero deposition.
 - At Vergine_castello, ID 240, 3.8 m in E at 4.19 km is the largest recorded main package. Sond_Palma and Stir boreholes also record several decimetres to more than a metre in E. The same source distinguishes lahars separately. The records remain minima subject to the compiler's facies attribution. The relatively thick ash at T36, Terzigno and Sant'Anastasia (33, 40 and 28 cm) is recorded in F. In particular T36 exceeds C3's representative 1–4 cm. The regional description supplies no defensible replacement for the site measurement. Closely spaced Stir, Saviano and Nola_Croce profiles keep distinct coordinates and profile numbers, although their preservation and mapping errors may be correlated.
 
-## Geographic support
+## Geographic support of the workbook
 
 The accepted sites span 3.54–62.99 km. Of 123 positions, 122 lie within 25 km. Only ARIANO_2.14, ID 307, reaches the distal northeast. It has 5 cm in E, 7 cm in F, a separate 10 cm lahar in G and no erosion flag. This 12 cm point has disproportionate influence over a long unsampled interval. The measured-bed subset is confined to northeast and east sectors, with the north and northwest represented only by minima. No quantitative stations bracket the southern or western continuation. Sensitivity to removing the minima and to the distal point should be interpreted in light of this changing spatial support. [Coverage](coverage.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472)
 

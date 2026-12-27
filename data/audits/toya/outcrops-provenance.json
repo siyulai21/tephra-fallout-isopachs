@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "0fc092758ac555c43522588505d52927ebe1a8f0e6703d721e7e8cf59be4c788",
+      "definition": "Add two Tōya intervals read from separate terrace columns and check the basal pumice in the Shimokita bed and the Hachinohe locality."
+    }
+  },
+  "accounts": "audits/toya/outcrops.md",
+  "previous_audit": "audits/toya/higashino-provenance.json",
+  "phase_register": "inputs/toya-phases.csv",
+  "phase_sha256": "18f34b6705b44a0843a1cac55986bd483b5819d8e9d564c3ee51532917867a77",
+  "fitting_sha256": "cb6653d7fccc062ec5c0ced06e7f33e461b3466ef6d46e3db7534806d297510b",
+  "rows_fitted": 85,
+  "reported_events": {
+    "measurement": 51,
+    "lower_limit": 7,
+    "upper_limit": 9,
+    "interval": 18
+  },
+  "ledger": "audits/toya/outcrops.csv",
+  "ledger_sha256": "f9cd1d2336a3920decfd89e5b9101a5d5a50f5891bf6f003e556b098cb380153",
+  "principal_limits": [
+    {
+      "evidence_id": "T021",
+      "interpreted_upper_cm": 10.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T022",
+      "interpreted_upper_cm": 20.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T058",
+      "interpreted_upper_cm": 1.0,
+      "derivation": "At 2657.5 cmbsf the table reports very fine sand, spot, max 1 cm. A conditional ceiling on locally retained ash. Kakuwa Fig. 1b and the station paper place the core on Unnamed Ridge, away from the compiler pin on Umitaka Spur.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "NGA-1",
+      "interpreted_upper_cm": 65.0,
+      "derivation": "Two contacts enclose 65 cm of pale silty to fine sandy ash in peat; one internal sample has Tōya glass. The local peatland and separately recognizable ash support a conditional ceiling if deposition retained the local inventory and compaction or erosion did not hide a larger fall. Admixture and concentration can enlarge the host. The nearby 24.4 m ash is distinct. Test omission, a weaker cap and 65 cm as a complete bed.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "MI18-11",
+      "interpreted_upper_cm": 14,
+      "derivation": "At Uge, 11-05 is the augered ash interval above terrace sediment. The largest span supported by the plotted contacts in Miyazaki and Ishimura (2018) Fig. 4 is 14 cm. Table 1 sample 73 has 28% glass.",
+      "qualifications": "Conditional ceiling on the locally retained bed if the host preserves the full fallout with comparable packing. Loss, export or auger disturbance can invalidate this transfer."
+    },
+    {
+      "evidence_id": "NH01-02",
+      "interpreted_upper_cm": 9.0,
+      "derivation": "Nakamura & Hirakawa (2001), doi:10.4116/jaqua.40.373, pp. 375–378, Figs. 1–2, Loc. 2. Conditional ceiling from thin ash above sample 2-1. Map estimate.",
+      "qualifications": "Conditional ceiling assuming the symbol spans the retained ash. Scale and contact errors are detailed in the Tokachi audit."
+    },
+    {
+      "evidence_id": "NH01-05",
+      "interpreted_upper_cm": 9.0,
+      "derivation": "Nakamura & Hirakawa (2001), doi:10.4116/jaqua.40.373, pp. 375–378, Figs. 1–2, Loc. 5. Conditional ceiling from thin ash above 5-1. Map estimate.",
+      "qualifications": "Conditional ceiling assuming the symbol spans the retained ash. Scale and contact errors are detailed in the Tokachi audit."
+    }
+  ],
+  "source_sha256": {
+    "fall-points.zip": "c7aa01dea9ab742ea170ba36366ed72a24a1a34ffc024e895c91867e51c626e3"
+  },
+  "guide_base": "https://docs.ikgm.net/Tephras_in_Japan_1996_corrected/",
+  "guide_sha256": {
+    "tephras_1996_ja.html": "92d028e5457fe82ac67812a729a66084d4674e41de0dfaec36fd1413b3deb083",
+    "tephras_1996_en.html": "39979a5dab2862557af6fb28e516d1f1880faa300a879d2566450f97a96168bf",
+    "images/p72_110.png": "233b0ea08a80472814c92810d0f419b26a1e395d87bebe3e0832f038e15a667d",
+    "images/p84_135.png": "6b018d5ccefa27c0f953c3fe9c2893a90b164a4870c11147f2dc836fdb8caf3a",
+    "images/p85_136.png": "9cf1169b27e446078488705a85459988cdd1e8d7fef7e18e4b19b8c0e5a85c08",
+    "images/p132_225.png": "5bb796c16f7273dc84e9e3ae8cc818a62cdd05f74f2a9d3d3e2ff4177273f026",
+    "images/p139_236.png": "155fda254488bf53ecf7f6382bbc7ce2e1fb522f533b9f1b3374034f8797bcff",
+    "images/p139_237.png": "b759993b4d835452ef343cd3c64a4e48179765cc67446b575aa31ed99a39b3b7",
+    "images/p141_241.png": "f20c517c9035d79c6f6bae4f58dd33af44fdde018363cbe53dba4adb0174689d",
+    "images/p143_244.png": "85b314a58af11367d7bef43ae29a1011dd4bb08cb66150c056d9a3823766ade2",
+    "images/p144_246.png": "d8e173049b07ae638b5aea0726a1a68384f487bba460e77986b6dcd05ee184d3",
+    "images/p162_276.png": "aa30ef2ea8c907b7288d78c60c07979acfaaaefa3b837d09e4d35a011bbd7278",
+    "images/p162_277.png": "7aaebaba0bb3286a736dd3b8dc59368b8a743cfe4119ba7f8d74e57c6bee57aa",
+    "images/p168_290.png": "1f2c940fd6bfc652664f8893c113eb9bb31a8f33d462f0005ba6f4343eb3afde"
+  }
+}
