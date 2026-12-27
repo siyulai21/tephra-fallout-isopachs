@@ -1,0 +1,153 @@
+{
+  "input": "data/inputs/cape-thera-fitting.csv",
+  "input_sha256": "822c012555d9bad5055fc8d2d63535e11dbd3b18fd604b6d0501b90d1a26d1f2",
+  "presentation": {
+    "title": "Cape Thera (Santorini, Greece)",
+    "age": "156.9 \u00b1 2.3 ka",
+    "target": "Opening ash and CTR-A pumice fall, with undifferentiated marine ash",
+    "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+  },
+  "projection": "+proj=laea +lat_0=36.44 +lon_0=25.39 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.39,
+    36.44
+  ],
+  "reported_counts": {
+    "Lower limit": 24,
+    "Measured": 4,
+    "Range": 1
+  },
+  "n_rows": 29,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -21.18591599666797,
+    -196.84149009255236,
+    191.12561580749386,
+    32.4541178389263
+  ],
+  "colour_limits_cm": [
+    0.2,
+    130.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        171.8026028814716,
+        -181.1872068934338,
+        175.4713326083753,
+        -177.51847716653012
+      ],
+      "input_rows": [
+        27
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -4.582233739419024,
+        -10.06435546584583,
+        4.883052700106159,
+        -2.3313739413271044
+      ],
+      "input_rows": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -1.3363176338997547,
+        2.2325205789496425,
+        -0.18164666920412376,
+        2.6174109005148525
+      ],
+      "input_rows": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        0.4032618431249164,
+        13.131104912904066,
+        4.071991570028575,
+        16.799834639807724
+      ],
+      "input_rows": [
+        30
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        45.12720060780573,
+        -96.95785656088745,
+        118.81830690622095,
+        21.42016174195946
+      ],
+      "input_rows": [
+        25,
+        26,
+        28,
+        29
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/cape-thera-reported.csv",
+  "reported_input_sha256": "3ea2f367fa051e254976e7426c6faf98a6f0f69d355750a22ca59adcb2e4ac87",
+  "audit": "data/audits/cape-thera/provenance.json",
+  "audit_sha256": "1146e879b25d73c83c15b07a81608c14a3388e8169fc334e8a27c917e03faa3d",
+  "files_sha256": {
+    "overview.png": "de0abf42415801141555f164030a828758958c3c01dbd7ac0b94558649e0be10",
+    "detail-01.png": "6d030b038f47e89564ee974039bbd455b47f26c13d6816b9e2779c2c4f37c935",
+    "detail-02.png": "138620c776160d2d414f3cba3f36b89769406ff84e66d31f57005993f109a586",
+    "detail-03.png": "64b7ae6800390fc01fc547003f1a8fa88164a2b526da0a06cdb08dba8ae4ce4f",
+    "detail-04.png": "c53767316d335e851e8430ac5603a87473751e78f528741a6a824d5ec74a15d8",
+    "detail-05.png": "65877c26df12a70faa795cefa7841e429742ceee86741f842d38f11bdb07a9d1",
+    "sites.csv": "c31e814410ac224a671d586323a69572d369e87970e9667a68601fefa5850f4a",
+    "README.md": "6a9d941065492b25e55bdd64be29372372348d032ad751826ef56a9224072f30"
+  }
+}

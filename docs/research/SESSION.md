@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Discovery, Pelée P1
-
-[Pelée P1](../../data/audits/pelee-p1/README.md) adds 68 sites in Martinique, bringing the catalogue to 6,945 observations from 66 eruptions. Two pumice falls and local ceilings for basal ash give 82 readings. Of the 68 sections, 63 are minima. Seek original basal-bed logs, the mark at 8 and marine correlations. Check disputed eastern P2 assignments before extending the map.
-
 ## Handover on 27 December 2026 UTC · Expansion
 
 The 66 surveys now contain 6,957 observations. Check the [Brazo Rincón](../../data/audits/cordon-caulle-2011/RINCON.md) graded 1 cm T4 against replicate cores and the 2 cm T5 against surface recovery. [Calbuco](../../data/audits/calbuco-2015/TEPU.md) keeps bed B separate where measured because its pulse is disputed. Seek a metric reading for [HT118](../../data/audits/hunga-2022/PHASES.md). The inferred millimetre floor materially affects the volume. Check Aso-4 on the [Tokachi columns](../../data/audits/toya/tokachi.md) for repeats against the mapped stations. Seek original notebook positions for the inland fan and Satsunai. Three Oregon soil ceilings assume retention.
+
+## Handover on 27 December 2026 UTC · Discovery, Cape Thera
+
+[Cape Thera](../../data/audits/cape-thera/README.md) adds 29 sections and 30 readings, bringing the catalogue to 6,986 sites in 67 eruptions. Land minima omit unquantified opening ash. Seek original Phira contact logs and verify the 42 cm LC21 correlation. Only four exact measurements test coverage. The long southeast tail makes the Earth integral particularly uncertain.
 
 ## Session cadence
 

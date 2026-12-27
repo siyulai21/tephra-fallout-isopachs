@@ -1,0 +1,48 @@
+# Cape Thera (Santorini, Greece)
+
+**Eruption age** 156.9 ± 2.3 ka · **Mapped fallout** Opening ash and CTR-A pumice fall, with undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+## Primary reconstruction
+
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 29 observations · **0.7816 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.217 km³ (27.8%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.8408 km³.
+
+[Reported CSV](../../data/inputs/cape-thera-reported.csv) · [Fitting CSV](../../data/inputs/cape-thera-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cape-thera/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-thera/README.md)
+
+[Phase observations](../../data/inputs/cape-thera-phases.csv) · [29 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 24 partial
+
+The 2 cm contour encloses 28 of 29 sites, with KL51 beyond the full view. The intermediate view captures the ESE extension and U1593B. The proximal contours smooth the Phira cluster and miss the two largest northern minima at 128 cm. The 42 cm LC21 bed sits by the 2 cm line. Its tentative attribution and sparse marine control undermine the long SE tail. About 89% of the direct integral lies outside the site hull. Inspect the 123° SW–NW gap and compare the land-only fit in the audit.
+
+![Cape Thera (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
+
+The 2 cm outer contour encloses 28 of 29 accepted records. The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.199 km³ (3.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 300 cm at the vent. The nearest accepted site is 2.39 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Geographic blocks | 4 | 1.903 | 83.3% | 24 | 0.775 | 1.163 |
+| Quadrants | 4 | 2.375 | 83.3% | 24 | 1.017 | 1.917 |
+| Outer distance band | 4 | 2.780 | 75.0% | 3 | 1.073 | 3.189 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 5.517 | 0.8841 | 14.93 | 0.8132 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.97 and 19 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
