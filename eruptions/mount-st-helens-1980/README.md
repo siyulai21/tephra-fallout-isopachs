@@ -4,34 +4,34 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 269 observations · **0.9353 km³ of bulk fallout** includes 0.8801 km³ inside the 0.0186 cm isopach and 0.05516 km³ (5.9%) in the segmented exponential tail. The extended-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9245 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9353 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 271 observations · **0.9046 km³ of bulk fallout** includes 0.8479 km³ inside the 0.0186 cm isopach and 0.05663 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8934 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9046 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-cutler-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-cutler-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/cutler-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/cutler.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-bilderback-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-bilderback-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/bilderback-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/bilderback.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [271 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 84 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [273 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 189 complete, 84 partial
 
-The 0.5 cm contour encloses 192 of 269 sites. The elongated east-northeast field misses some of the local thickening near Ritzville. R02 preserves 4.4 cm against 2.06 cm mapped. UA 3187 retains 0.8 cm in the distal lobe against 0.77 cm mapped. The perimeter required extension. Later soil records assume no net enrichment. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 192/269 records.**
+The 0.5 cm floor encloses 190 of 271 stations. The main lobe trends ENE with weak distal flank control. The northeastern Idaho control falls outside this loop but the field gives 0.216 cm against less than 0.01. The southern stand maps at 0.85 cm against about 1. Both positions are proxies. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 190/271 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 192 of 269 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0164 km³ (1.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 190 of 271 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0169 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 13.9 cm at the vent. The nearest accepted site is 2.59 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 13.6 cm at the vent. The nearest accepted site is 2.59 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 3 (3) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 2 (2) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 182 | 1.679 | 92.9% | 81 | 0.948 | 1.010 |
-| Quadrants | 182 | 2.534 | 93.4% | 81 | 1.842 | 3.042 |
-| Outer distance band | 58 | 2.500 | 74.1% | 10 | 1.434 | 1.846 |
+| Geographic blocks | 183 | 1.677 | 92.5% | 81 | 0.970 | 0.998 |
+| Quadrants | 183 | 2.530 | 93.4% | 81 | 1.837 | 3.028 |
+| Outer distance band | 57 | 2.588 | 71.9% | 10 | 1.363 | 1.706 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.9489 | 0.9248 | 1.66 | 0.9055 |
+| 0.918 | 0.8936 | 1.728 | 0.8753 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.71 and 1.43 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.684 and 1.4 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -50,7 +50,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/D) | 0.1638 | 22.8% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.594 | 9.9% |
 
-All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The western marine remainder could include ash lofted by pyroclastic currents or broader fallout from C. The sharp join with the mapped beds warrants caution.
+All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Five South China Sea cores separate a coarse unit plausibly tied to C from finer ash of uncertain origin. Neither contact resolves C1 and C2. Offshore fallout lofted by pyroclastic currents may contribute to the remainder. Distal section errors are large.
 
 The soft volume range is 3.363–13.45 km³, based on the published single field (6.727 km³). It applies once to the sum.
 

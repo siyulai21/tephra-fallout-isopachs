@@ -1,6 +1,6 @@
 # Novarupta ash at Pike Lake
 
-**SWAN-PIKE** adds one **6.5 cm** observation to the [83-station survey](SWAN.md). The [revised survey](../../inputs/novarupta-1912-pike-reported.csv) now has 84 stations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 168 observations at 109 physical sections.
+**SWAN-PIKE** adds one **6.5 cm** observation to the [83-station survey](SWAN.md). The [revised survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/novarupta-1912-pike-reported.csv) now has 84 stations. The [phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/novarupta-1912-phases.csv) has 168 observations at 109 physical sections.
 
 ## Identifying the bed
 

@@ -552,14 +552,31 @@
       "presentation": {
         "title": "Youngest Toba Tuff eruption (YTT)",
         "age": "73.88 ± 0.32 ka",
-        "target": "Primary YTT airfall",
+        "target": "Primary YTT airfall including two Unit 2 ash beds",
         "age_source": "https://doi.org/10.1073/pnas.1208178109"
       },
-      "file": "inputs/ytt-marine-fitting.csv",
-      "audit": "audits/YTT/marine-provenance.json",
+      "file": "inputs/ytt-unit2-fitting.csv",
+      "audit": "audits/YTT/unit2-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/ytt-marine-reported.csv",
+      "reported_file": "inputs/ytt-unit2-reported.csv",
       "previous_inputs": [
+        {
+          "phase_baseline": true,
+          "file": "replay/ytt-pre-unit2-fitting.csv",
+          "reported_file": "replay/ytt-pre-unit2-reported.csv",
+          "audit": "audits/YTT/marine-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Youngest Toba Tuff eruption (YTT)",
+            "age": "73.88 ± 0.32 ka",
+            "target": "Primary YTT airfall",
+            "age_source": "https://doi.org/10.1073/pnas.1208178109"
+          },
+          "phases_file": "replay/ytt-pre-unit2-phases.csv",
+          "revision": "21b711e583f92485311db9a3957161a497ab3cd6",
+          "sha256": "75cb5bd5b1cfeed0fe37051a77a1d0147350592e21b7141d0fef24be53c96639",
+          "reported_sha256": "ff746de5cb1c1c3a53a18c4ae75af6316767ee411870c7a1aba5242fa1e060f2"
+        },
         {
           "file": "eruptions/YTT_second_review_minimum_fit.csv",
           "reported_file": "eruptions/YTT_second_review.csv",
@@ -1277,16 +1294,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 158 of 218 sites give minima",
+        "target": "Ōsumi and later airborne ash · 160 of 230 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-yamato-fitting.csv",
-      "reported_file": "inputs/aira-osumi-yamato-reported.csv",
+      "file": "inputs/aira-osumi-outcrops-fitting.csv",
+      "reported_file": "inputs/aira-osumi-outcrops-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/yamato-provenance.json",
+      "audit": "audits/aira-osumi/outcrops-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-outcrops-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-outcrops-reported.csv",
+          "audit": "audits/aira-osumi/yamato-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 158 of 218 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-outcrops-phases.csv",
+          "revision": "21b711e583f92485311db9a3957161a497ab3cd6",
+          "sha256": "f0b21d23952262f69083c89b4c6d47d0a2b70755bd259176225ec7350fe22d60",
+          "reported_sha256": "85f4c64873c8395ac1328a3f20fe1b571db69158ed0f15d5bac666f7adf9be61"
+        },
         {
           "file": "replay/aira-osumi-pre-yamato-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-yamato-reported.csv",
@@ -1562,16 +1596,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 108 sites including Brazo Rincón and Cardenal Samoré",
+        "target": "Preserved fallout · 109 sites including Brazo Rincón and Route 215",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
-      "file": "inputs/cordon-caulle-2011-samore-fitting.csv",
-      "reported_file": "inputs/cordon-caulle-2011-samore-reported.csv",
+      "file": "inputs/cordon-caulle-2011-ruta215-fitting.csv",
+      "reported_file": "inputs/cordon-caulle-2011-ruta215-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/samore-provenance.json",
+      "audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-ruta215-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-ruta215-reported.csv",
+          "audit": "audits/cordon-caulle-2011/samore-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 108 sites including Brazo Rincón and Cardenal Samoré",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-ruta215-phases.csv",
+          "revision": "21b711e583f92485311db9a3957161a497ab3cd6",
+          "sha256": "61afb745da91bdad091845706fd36a49484de4addfe1baa8c94af8aebcf0a965",
+          "reported_sha256": "88770f6fdc148300fcae72ff0bb70842fd94718304b8c306a719ab4c1bf05e3f"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-samore-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-samore-reported.csv",
@@ -1953,13 +2004,30 @@
         "target": "May 18 fallout · field survey, lake beds and preserved ash",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-cutler-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-cutler-reported.csv",
+      "file": "inputs/mount-st-helens-1980-bilderback-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-bilderback-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/cutler-provenance.json",
+      "audit": "audits/mount-st-helens-1980/bilderback-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-bilderback-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-bilderback-reported.csv",
+          "audit": "audits/mount-st-helens-1980/cutler-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-bilderback-phases.csv",
+          "revision": "21b711e583f92485311db9a3957161a497ab3cd6",
+          "sha256": "90cb902c0bdfdd46e322c3a92043f6aa74dc9949169b771531e0c250969e43b9",
+          "reported_sha256": "59258a0e6292e0d09816ae64d149c4fee789fc9b685fe090958512039970195d"
+        },
         {
           "file": "replay/mount-st-helens-1980-pre-cutler-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-pre-cutler-reported.csv",
@@ -2645,13 +2713,30 @@
         "target": "Episodes I–III, island ash and Katmai soil profiles",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
-      "file": "inputs/novarupta-1912-pike-fitting.csv",
-      "reported_file": "inputs/novarupta-1912-pike-reported.csv",
+      "file": "inputs/novarupta-1912-fenner-fitting.csv",
+      "reported_file": "inputs/novarupta-1912-fenner-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/pike-provenance.json",
+      "audit": "audits/novarupta-1912/fenner-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-fenner-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-fenner-reported.csv",
+          "audit": "audits/novarupta-1912/pike-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Episodes I–III, island ash and Katmai soil profiles",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-fenner-phases.csv",
+          "revision": "21b711e583f92485311db9a3957161a497ab3cd6",
+          "sha256": "f1d7ccc5ffa0cba771e459a1e8fa4acc769443bbfb296d35d283e14aad3dddc2",
+          "reported_sha256": "947f23057513520bfc1c8e9a0951f31e4b2a7a183461c083aaf734b46d2fd2cb"
+        },
         {
           "file": "replay/novarupta-1912-pre-pike-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-pike-reported.csv",

@@ -1,7 +1,9 @@
 # Youngest Toba Tuff in separate drill holes
 
-The [phase register](../../inputs/ytt-phases.csv) now retains 116 sections.
-The [regional survey](../../inputs/ytt-marine-reported.csv) still has 109 observations.
+[Current 111-site edition with Unit 2 ash](unit2.md)
+
+The [phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/ytt-phases.csv) now retains 116 sections.
+The [regional survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/ytt-marine-reported.csv) still has 109 observations.
 Seven additional recoveries constrain the stratigraphy at existing stations.
 They add no independent regional weights. A user working with the cores should
 allow for dependence within station and should never stack nearby holes.

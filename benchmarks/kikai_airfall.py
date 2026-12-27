@@ -9,7 +9,7 @@ import re
 
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import GEOD, publication_files
-from benchmarks.phase_sources import phase_bytes, phase_row
+from benchmarks.phase_sources import phase_bytes, phase_row, reported_bed
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
 
@@ -306,6 +306,8 @@ def distal_beds(profiles):
     for r in read_csv(SOURCE / SLUG / "hokuriku.csv"):
         yield marker(r["EvidenceID"], r["Site"], r["Lon"], r["Lat"], r["amount_cm"],
                      r["Reference"], r["Kind"])
+    for r in read_csv(ROOT / "data/audits/kikai-akahoya/outcrops.csv"):
+        yield dict(reported_bed(r, VENT, r["Reference"]), SectionCompleteness=r["SectionCompleteness"])
 
 
 def miyawaki_beds(site):

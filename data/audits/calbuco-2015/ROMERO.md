@@ -1,6 +1,6 @@
 # Calbuco 2015 · Station totals and individual layers
 
-**Eleven additional sections and two revised logs** bring the survey to 269 stations. The [346 phase records](../../inputs/calbuco-2015-phases.csv) give [200 measured or estimated totals, 54 intervals, eight minima and seven ceilings](../../inputs/calbuco-2015-field-review-reported.csv). The [fitting input](../../inputs/calbuco-2015-field-review-fitting.csv) uses each minimum at its stated value. The two new distal points are 0.05 cm in Chile and 0.1 cm in Argentina. All other new observations lie on Calbuco's northeast flank or farther north near the lakes.
+**Eleven additional sections and two revised logs** brought the survey to 269 stations. After [rechecking the crosswind profiles](#crosswind-profiles), the [347 phase records](../../inputs/calbuco-2015-phases.csv) give [200 measured or estimated totals, 54 intervals, eight minima and seven ceilings](../../inputs/calbuco-2015-field-review-reported.csv). The [fitting input](../../inputs/calbuco-2015-field-review-fitting.csv) uses each minimum at its stated value. The two new distal points are 0.05 cm in Chile and 0.1 cm in Argentina. All other new observations lie on Calbuco's northeast flank or farther north near the lakes.
 
 [Case and scores](../../../eruptions/calbuco-2015/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Station key](romero-key.svg) · [Proximal and medial ledger](romero-units.csv) · [Distal ledger](romero-distal.csv) · [Provenance](romero-provenance.json)
 
@@ -18,7 +18,7 @@ Use the `RO-` prefix. Each listed total checks one physical section. Never add a
 |---|---:|---|
 | DF01 | 45 | Orange 45.0 in 5B. On 5C–F the labels 10, 15, 25 and 5 sum to 55. Keep a single A–D package. The mark is north of DF10 and distinct from green KAL20. |
 | DF04 | 24 | Orange 24.0 south of DF02. A–D read 5, 8, about 8 and 2. A crossing line obscures C. Prefer the direct 24 over the uncertain sum of 23. |
-| DF05 | 13 | Table 2 gives A 2, two thicknesses 3 and 6 under the BC group, and D 2. Keep BC together at 9. Fig. 3 and the **orange** 13.0 in 5B confirm the total. A nearby orange D reading of 1 in 5F conflicts. Prefer the tabulated section. |
+| DF05 | 13 | Table 2 gives A 2, B 3 and C 6 under the BC group, and D 2. Fig. 3 and the **orange** 13.0 in 5B confirm the total. A nearby orange D reading of 1 in 5F conflicts. Prefer the tabulated section. |
 | DF07 | 19 | Replace the previous single package by A 3, B 5, C 8 and D 3 in 5C–F. B includes the thin internal B1. Fig. 3B and the crosswind account in §4.1 agree with 5B. The earlier 19 for A alone conflicts. Preserve the original published distance and bearing. |
 | DF08 | 6.5 | Section 4.1 explicitly gives B 1.5, C 4.5 and D about 0.5. The unboxed 6.5 by the northeast orange point in 5B, plus 1.5 in 5D and 4.5 in 5E, support that account. The mapped values leave 0.5, independently described in the text. No D point is visible in 5F. Table 2 assigns 1.5 to BC and 4.5 to D, and Fig. 3A gives 6. The earlier 6 cm package remains an alternative. |
 | DF09 | 5 | Northern orange station between DF09-1 and DF08. B 2 and C 3 in 5D–E account for all 5 in 5B. Keep the separate 0.5 cm at DF09-1. |
@@ -31,6 +31,41 @@ Use the `RO-` prefix. Each listed total checks one physical section. Never add a
 | CB26 | 0.05 | Red station south of the Concepción pair. The numeral is directly above the dot in 5A. The nominal trace code in §4.1 is 0.1 **mm** or 0.01 **cm**. CB26 records five times that amount. |
 
 J41 and G14 are ledger names. Neither is a newly assigned published station code. The three CB additions are total survey readings with unknown pulse shares. At the other four previously fitted Romero stations, keep DF02 and DF10 as tabulated, DF09-1 undivided and DF06 at 6 cm. At DF06 the B, C and D labels read 2, 4 and 2 cm. The sum of 8 conflicts with the explicit 6 in §4.1 and Figs. 3B and 5B. There is no basis for dropping one positive layer to force agreement.
+
+### Crosswind profiles
+
+On 27 December 2026 UTC we rechecked the [published pages](https://hdl.handle.net/11336/60946)
+against the [Manchester manuscript](https://pure.manchester.ac.uk/ws/files/40545537/Romero_et_al_2016_JVGR.pdf).
+The [346-row register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21b711e583f92485311db9a3957161a497ab3cd6/data/inputs/calbuco-2015-phases.csv)
+combined B and C at DF05 and left DF09-1 undifferentiated. The two
+revisions retain the positions, observed totals and local coverage.
+
+* **DF05.** Table 2, p. 18, prints four thicknesses in order, 2, 3,
+  6 and 2 cm. The BC label sits beside 3. The grain-size statistics
+  straddle the 3 and 6 rows. Section 4.3 and Fig. 6B analyse BC
+  together. Section 4.1 explicitly describes four measurable layers
+  here. Both logs in Fig. 3, p. 19, place B below C, between A and D.
+  The orange mark on the B panel (Fig. 5D, p. 22, x 1141, y 1595,
+  [mark 4](romero-units.csv)) has an unboxed 3.0 on its upper right.
+  This corroborates the order of the two tabulated measurements.
+  No separate orange point confirms C in Fig. 5E. Keep C at the second
+  printed value. Do not measure the schematic log or use the neighbouring
+  green marks. The 9 cm group still appears in the survey citation as
+  3 + 6. With B in the first or second pulse, respectively, the two
+  pulse totals are 5 and 8 cm or 2 and 11 cm. Neither interpretation
+  changes the 13 cm local bed.
+* **DF09-1.** The leftmost log of Fig. 3B, distinct from DF09, labels
+  the lower package B+C and the top D. Section 4.1 reports a diffuse
+  bed under 1 cm and suggests D from the grey top. Retain one 0.5 cm
+  measurement with alternatives `B+C|B+C+D`. The base assignment follows
+  the log and the uncertain cap has no independent thickness. Section
+  coverage refers to the total across the logged fall.
+
+For inspection extract the second JPEG on PDF page 5 with
+`pdfimages -j -f 5 -l 5 paper.pdf three`. In `three-001.jpg` (object 14,
+2126 × 1627), the DF05 columns lie near (1060, 300) and (830, 1200)
+and DF09-1 near (360, 1260). The [receipt](romero-provenance.json)
+identifies the source and figure. See the [additional searches](SEARCH_AND_GAPS.md#crosswind-and-offshore-checks).
 
 ### Possible duplicates
 
@@ -114,7 +149,7 @@ PY
 python -m benchmarks.phase_sources --verify-companions
 ```
 
-The [preceding survey](RINCON.md) at `8f0c97e134a3935d5bf023a91ef84248ce45144f` remains reproducible from its [phase](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-phases.csv), [reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-field-review-reported.csv) and [fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-field-review-fitting.csv) files. The [earlier receipt](rincon-provenance.json) verifies those three hashes. The 11 new sections supply 17 records and the two previously undivided logs supply seven in place of two. The remaining 322 observations agree in every field. In the complete survey 260 of 269 sections have inferred or observed full coverage. Retain the [earlier attribution and licence notes](TEPU.md), including data supplied by UKRI.
+The [preceding survey](RINCON.md) at `8f0c97e134a3935d5bf023a91ef84248ce45144f` remains reproducible from its [phase](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-phases.csv), [reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-field-review-reported.csv) and [fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-field-review-fitting.csv) files. The [earlier receipt](rincon-provenance.json) verifies those three hashes. After the crosswind checks the 11 new sections supply 18 records. DF07 and DF08 supply seven in place of two. DF09-1 has revised attribution at the same depth. The other 321 observations agree in every field. In the complete survey 260 of 269 sections have inferred or observed full coverage. Retain the [earlier attribution and licence notes](TEPU.md), including data supplied by UKRI.
 
 ## Influence of site decisions
 

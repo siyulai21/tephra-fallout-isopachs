@@ -980,6 +980,11 @@ def aira_phases(reported):
                         scope="undifferentiated_distal", attribution="unknown")
 
 
+    for r in rows(DATA / "audits/aira-osumi/outcrops.csv"):
+        yield dict(reported_bed(r, vent, r["Reference"], r["Phases"], attribution=r["PhaseAttribution"]),
+                   SectionCompleteness=r["SectionCompleteness"])
+
+
 def ulleung_at(path, vent):
     # GHP reports decimal minutes, Chen degrees, minutes and seconds.
     # Subtract the two contacts within each core in centimetres.
@@ -1197,6 +1202,20 @@ def pinatubo_phases(reported):
                 or float(link["water_competitor_px"]) <= float(link["water_gap_px"])):
             raise ValueError(f"Check Paladio-Melosantos registration at {key}")
         readings[key] = dict(item, **{k: anchor[k] for k in ("SectionID", "Site", "Lon", "Lat")})
+    # Table 1 distinguishes two settling units. Only the lower one has a
+    # proposed C equivalent. Neither contact distinguishes terrestrial C1/C2.
+    for core in rows(SOURCE / "wiesner-2004-table-1.csv"):
+        if not core["unit_i_mm"]:
+            continue
+        bed = readings["W04-" + core["station"]]
+        lower, upper = core["unit_i_mm"], core["unit_ii_mm"]
+        if (int(lower) + int(upper) != int(core["bulk_mm"])
+                or 10 * Decimal(bed["Thickness"] or bed["Upper_cm"]) != Decimal(core["bulk_mm"])
+                or any(Decimal(bed[a]) != Decimal(core[b]) for a, b in (("Lat", "latitude"), ("Lon", "longitude")))):
+            raise ValueError(f"Reconcile submarine contacts at {core['station']}")
+        bed["PhaseAttribution"] = "ambiguous"
+        bed["Reference"] += (f". Marine correlation: Wiesner et al. (2004), Table 1, units I and II {lower} and "
+                             f"{upper} mm. Possible C and later fine fallout, pp. 233–234, doi:10.1007/s00445-003-0306-x.")
     return list(readings.values())
 
 
@@ -1216,6 +1235,9 @@ def pinatubo_survey(phases):
             visit = r["Reference"].split(", ")[2]
             if visit not in {"June", "December"} or seasons.setdefault(key, visit) != visit:
                 raise ValueError(f"Inconsistent Koyaguchi survey date at {key}")
+        if key.startswith("W04-"):
+            # The single-field edition cites the bulk measurement or grouped range.
+            r = dict(r, Reference=r["Reference"].partition(". Marine correlation: ")[0])
         selected.append(r)
     return list(section_survey(selected))
 
@@ -1725,6 +1747,25 @@ def hudson_survey(phases):
         yield r
 
 
+def package_sources(beds):
+    """Cite the original survey columns once while summing the finer partition."""
+    ids = {r["EvidenceID"] for r in beds}
+    for r in beds:
+        key = r["SectionID"]
+        field = r["EvidenceID"].removeprefix(key + "-")
+        if r["EvidenceID"] == "RO-DF05-C" and "RO-DF05-B" in ids:
+            continue  # DF05-B already cites both values from Table 2.
+        if key.startswith("PC-"):
+            if ((field == "C-D" and key + "-E-F" in ids)
+                    or (field in {"K1", "K2"} and key + "-K3-K5" in ids)
+                    or (key == "PC-070" and field == "K2" and "PC-070-K3" in ids)):
+                continue
+            if field in {"E-F", "K3-K5"} or r["EvidenceID"] == "PC-070-K3":
+                yield r["Reference"].split(" (cm). ", 1)[0] + " (cm)"
+                continue
+        yield r["Reference"]
+
+
 def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=False,
                    bed_bounds=(), interim=()):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
@@ -1765,7 +1806,7 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
             continue
         low = sum(Decimal(r["Thickness"] or r["Lower_cm"] or r["Limit_cm"]) for r in positive)
         row.update(Thickness="", Lower_cm="", Upper_cm="", Kind="lower_limit", Limit_cm=str(low),
-                   Reference="Minimum from " + " / ".join(r["Reference"] for r in positive))
+                   Reference="Minimum from " + " / ".join(package_sources(positive)))
         # With audited coverage the union of recorded parts can exhaust
         # the local sequence even when some eruptive units never arrived.
         if use_coverage:
@@ -1778,8 +1819,7 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
             whole = set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"})
         if whole or key in retained:
             high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
-            row.update(Limit_cm="", Reference="Retained package from " + " / ".join(
-                r["Reference"] for r in group))
+            row.update(Limit_cm="", Reference="Retained package from " + " / ".join(package_sources(group)))
             if key == "SER-HOSB":
                 # Prefer the authors' direct package range over rounded component sums.
                 low, high = 12, 14
@@ -1935,6 +1975,9 @@ def expanded_phase_bytes(slug, phases, survey):
     minima = {r["EvidenceID"] for r in survey if r["Kind"] == "lower_limit"}
     complete, partial = set(), set()
     for key, beds in groups.items():
+        if slug == "aira-osumi" and key.startswith("AT-J96-"):
+            {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
+            continue
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
@@ -2045,6 +2088,24 @@ ASO_POSITIONS = {
 }
 
 
+def expedition_totals(phases):
+    """Use one Ukak Camp offset for the adjacent profiles. Keep FEN1 in the register."""
+    for key in ("FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19"):
+        beds = [r for r in phases if r["SectionID"] == key]
+        if len({(r["Lon"], r["Lat"], r["SectionCompleteness"]) for r in beds}) != 1:
+            raise ValueError(f"Reconcile the log at {key}")
+        lo, hi = (sum(Decimal(r["Thickness"] or r[field]) for r in beds)
+                  for field in ("Lower_cm", "Upper_cm"))
+        row = {k: beds[0][k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat")}
+        row.update(EvidenceID=key, Thickness="", Limit_cm="", Lower_cm="", Upper_cm="",
+                   Reference=beds[0]["Reference"].split(" Local ")[0])
+        if beds[0]["SectionCompleteness"] == "partial":
+            row.update(Kind="lower_limit", Limit_cm=format(lo.normalize(), "f"))
+        else:
+            row.update(Kind="interval", Lower_cm=format(lo.normalize(), "f"), Upper_cm=format(hi.normalize(), "f"))
+        yield row
+
+
 def novarupta_survey(reported, phases):
     """Carry forward the 72 original sections, correcting the shaved B2 contact."""
     profiles = ("FKB-IST", "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE")
@@ -2068,7 +2129,24 @@ def novarupta_survey(reported, phases):
         raise ValueError("Recheck the whole-centimetre minimum at S5")
     mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
     mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
+    survey.extend(expedition_totals(phases))
     return survey
+
+
+def ytt_survey(reported, phases):
+    """Keep the marine ranges. Either Unit 2 interbed alone bounds its local total."""
+    markers = index(phases, "EvidenceID")
+    for loc in rows(DATA / "audits/YTT/unit2.csv"):
+        if not loc["reading"]:
+            continue
+        bed = markers[loc["record_id"]]
+        if (loc["longitude"], loc["latitude"], loc["reading"], loc["source"]) != (
+                bed["Lon"], bed["Lat"], "~" + bed["Thickness"] + " cm", bed["Reference"]):
+            raise ValueError(f"Check Unit 2 at {loc['record_id']}")
+        row = {field: bed[field] for field in reported[0]}
+        row.update(Kind="lower_limit", Limit_cm=bed["Thickness"], Thickness="")
+        reported.append(row)
+    return reported
 
 
 def verify_companions():
@@ -2095,6 +2173,7 @@ def verify_companions():
                                ("shikotsu-1", None),
                                ("hunga-2022", None),
                                ("novarupta-1912", None),
+                               ("ytt", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / baseline(record)["reported_file"])
@@ -2102,6 +2181,7 @@ def verify_companions():
         phases = list(build_phases(reported)) if build_phases else rows(register)
         if build_phases is None:
             survey = (novarupta_survey(reported, phases) if slug == "novarupta-1912"
+                      else ytt_survey(reported.copy(), phases) if slug == "ytt"
                       else preserved_survey(slug, phases))
             if slug in {"shikotsu-1", "toya"}:
                 check_outcrops(slug, phases, survey)

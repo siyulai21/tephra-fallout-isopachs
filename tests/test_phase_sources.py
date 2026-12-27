@@ -144,7 +144,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (177, 18, 18), 236, 49, 218),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 248, 57, 230),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -250,6 +250,13 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert len(p) == 467 and len({r["SectionID"] for r in p.values()}) == 292
     assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 290
     assert all(r["Reference"] and r["Phases"] != "ALL" for r in p.values())
+    for station, lower, upper in (("140-25", 72, 16), ("132-41", 47, 14), ("132-37", 14, 27),
+                                  ("132-29", 36, 16), ("132-28", 33, 14)):
+        r = p["W04-SO-" + station]
+        assert (r["SequenceScope"], r["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
+        assert f"units I and II {lower} and {upper} mm" in r["Reference"]
+        assert int(round(10 * float(r["Thickness"] or r["Upper_cm"]))) == lower + upper
+    assert p["W04-SO-132-13"]["PhaseAttribution"] == "unknown"
     assert p["KB-31"]["Thickness"] == "1.5" and "P6-087" not in p
     assert p["K-39-C2"]["Limit_cm"] == "5.5" and "K-03-C2" not in p
     assert p["K-26-C1"]["SectionID"] != p["K-26-C2"]["SectionID"]

@@ -41,7 +41,20 @@ DRIFTWOOD_EDITION = "815f20d49435d62e877b513f346eacced81519de"
 # Earlier editions can use identical paths but contain different observations.
 IRPINIA_EDITION = "249ce780bcf1d332772f42a193146e7992c42eb2"
 BAIKOVO_EDITION = "200b75524666b9193bc31258cbb6a37900d64d4e"
+FENNER_EDITION = "21b711e583f92485311db9a3957161a497ab3cd6"
 SURVEY_PATHS = {
+    FENNER_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("aira-osumi", "-yamato", "outcrops"),
+            ("cordon-caulle-2011", "-samore", "ruta215"),
+            ("mount-st-helens-1980", "-cutler", "bilderback"),
+            ("novarupta-1912", "-pike", "fenner"),
+            ("ytt", "-marine", "unit2"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     BAIKOVO_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

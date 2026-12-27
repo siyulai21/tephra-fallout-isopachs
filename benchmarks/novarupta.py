@@ -403,6 +403,29 @@ def swan_profiles():
         yield phase(observation(site, cm), key, "undifferentiated", scope="undifferentiated_distal")
 
 
+def expedition_beds():
+    """Keep the original local correlations separate from the regional A–H scheme."""
+    for site in read_csv(AUDIT / "fenner.csv"):
+        key = site["SectionID"]
+        xy = float(site["Lon"]), float(site["Lat"])
+        for item in site["Beds_in"].split():
+            bed, inches = item.split("=")
+            cm = "-".join(format((sum(map(Decimal, part.split("+"))) * Decimal("2.54")).normalize(), "f")
+                          for part in inches.split("-"))
+            local = bed.rstrip("?")
+            units = ("FenG+FenH+FenI+FenJ+FenK" if local == "G-K" else "Fen" + local
+                     if key.startswith("FEN") else "Ship-" + local)
+            ref = f"{site['Reference']} Local {bed}, {inches} in. Regional correlation unresolved."
+            rec = record(f"{key}-{local}", site["Site"], xy, ref, cm, "Local fall")
+            yield dict(phase(observation(rec, cm), key, units), PhaseAttribution="ambiguous",
+                       SectionCompleteness=site["SectionCompleteness"])
+    ref = ("Hildreth and Fierstein (2012), PP1791 pp. 141–142 Fig. 106, ~1.5 m A through B2 "
+           "on ice beneath explosion breccia. NW rim proxy, B1 unresolved.")
+    rec = record("PP106-AB2", "Northwest rim of Katmai caldera", (-155.0018424, 58.2749346),
+                 ref, "150", "Pre-breccia fall only")
+    yield dict(phase(observation(rec, "150"), "PP106", "A+B2|A+B1+B2"), SectionCompleteness="partial")
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -470,7 +493,7 @@ def build():
     recovered = {"646K1", "647K2", "649K2"}
     if not recovered <= partial:
         raise ValueError("Recheck Shelikof contact pairs")
-    current_parts = parts + swan
+    current_parts = parts + swan + list(expedition_beds())
     tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")

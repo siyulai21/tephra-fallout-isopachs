@@ -106,6 +106,22 @@ The 2 cm contour reaches 325 km at 247.5° and misses three of ten qualifying me
 
 **Exploratory checks after inspection.** Weakening Marella to C alone by omitting P4B- rows gives 7.504 km³ (pointwise surfaces 4.224 and 14.48). Its 1 cm reach stays at 451 km. Measured losses are 1.431 / 1.529 / 3.886 with coverage 100% / 100% / 50%. Separately drop the conflicting 17923 and both 17953 casts, SO140B-03, W08-, W09- and SO95- rows. The remaining 323 positions give 7.330 km³ (3.937 and 14.93). The outer displayed contour becomes 2 cm, reaching 323 km. Losses are 3.933 / 1.704 / 3.865 and coverage 54.5% / 100% / 54.5% on only eleven measurements. The poor distal check persists.
 
+## South China Sea settling units · 27 December 2026
+
+[Wiesner et al. (2004), Table 1 p. 231](https://doi.org/10.1007/s00445-003-0306-x) distinguish two submarine units at five stations. The basal, normally graded unit I plausibly corresponds to climactic C. The authors relate its base to the onset of C and discuss a possible contribution to the fine upper unit II from a later plume above the flows (Figs. 3 and 6, pp. 233–234). They consider substantial D input unlikely. Settling and aggregation also separate these fractions. Neither boundary identifies C1 versus C2. The Marella sequence in [Rosi et al. (2001)](https://doi.org/10.1007/s004450000118) includes surge deposits and does not resolve this correlation.
+
+| SONNE station | Lower I + upper II, mm | Survey constraint, cm |
+|---|---:|---:|
+| SO-140-25 | 72 + 16 | 8.8 |
+| SO-132-41 | 47 + 14 | 6.1 |
+| SO-132-37 | 14 + 27 | 4.1 |
+| SO-132-29 | 36 + 16 | 5.0–5.2 |
+| SO-132-28 | 33 + 14 | 4.7 |
+
+Each sum matches one bulk reading in the [station crosswalk](../../sources/pinatubo-1991/wiesner-2004-table-1.csv). SO-132-29 supplies the high end of the Hess group 8 interval. Keep the low end and the two studies' original reporting scopes. Use `ambiguous` for the five plausible but non-unique correlations. Keep one undifferentiated distal observation per station and the existing complete local coverage. The measurements in millimetres belong in the citation, without extra marine layers alongside the bulk bed or an assumed split into onshore pulses.
+
+At SO-132-13 the 1 mm coarse layer (Fig. 6 caption) and 29 mm fine layer (p. 230) leave 1 mm unaccounted for relative to the 31 mm bulk. Table 1 gives only bulk thickness. Keep this station and the five more distant Table 1 stations unresolved. No survey, fitting or volume change follows from this review.
+
 ## Replaying the current survey
 
 Run `python -m benchmarks.phase_sources --verify-companions` to check the phase register, paired field CSVs and map digest from the repository root. The [tests](../../../tests/test_phase_sources.py) check component membership, date splits, qualifiers, coordinates and omission choices. Source images and numerical field comparisons were checked in this review. No independent validation is implied.

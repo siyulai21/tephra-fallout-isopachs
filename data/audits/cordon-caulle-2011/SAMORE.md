@@ -1,6 +1,6 @@
 # Forest soils at Cardenal Samoré
 
-[Reported observations](../../inputs/cordon-caulle-2011-samore-reported.csv) · [Fitting input](../../inputs/cordon-caulle-2011-samore-fitting.csv) · [Phase register](../../inputs/cordon-caulle-2011-phases.csv) · [Checksums](samore-provenance.json)
+[Current edition](RUTA215.md) · [Reported observations](../../inputs/cordon-caulle-2011-ruta215-reported.csv) · [Fitting input](../../inputs/cordon-caulle-2011-ruta215-fitting.csv) · [Phase register](../../inputs/cordon-caulle-2011-phases.csv) · [Earlier checksums](samore-provenance.json)
 
 On 27 December 2026 UTC we checked [Moguilevsky et al. (2018)](https://doi.org/10.4067/S0718-95162018005001502),
 pp. 487, 489–490, §2.1, Table 1 and Fig. 1. The authors attribute
