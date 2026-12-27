@@ -46,14 +46,14 @@ The single-field and joint fits use different observation groupings. Add only in
 | [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.586 | 11.3% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 28.37 | 16.4% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. ULST is the only independently mapped phase. Whole-deposit sections constrain the joint sum and can support a separate unassigned excess where observed thickness exceeds ULST.
+All 49 complete sections constrained unassigned fallout. 33 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. ULST is the only independently mapped phase. Whole-deposit sections constrain the joint sum and can support a separate unassigned excess where observed thickness exceeds ULST.
 
 The soft volume range is 11.19–44.76 km³, based on the published single field (22.38 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 10 / 32 | 0.797 | 1.162 |
-| Outer quarter | 3 / 3 | 0.500 | 0.317 |
+| Spatial blocks | 10 / 32 | 0.791 | 1.162 |
+| Outer quarter | 3 / 3 | 0.536 | 0.317 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

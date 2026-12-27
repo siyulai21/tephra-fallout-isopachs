@@ -35,6 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Joint) | 0.6832 | 65.1% |
+| [US1-L](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/US1-L) | 0.6832 | 65.1% |
+
+No separate excess map is supported. A subtotal can omit fallout. The lower US1-L bed alone has spatial support. The other fall and undifferentiated ash remain unresolved. The subtotal is about 5% of the single-field estimate and badly underpredicts measured sections.
+
+The soft volume range is 6.406–25.62 km³, based on the published single field (12.81 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 0.05 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 5 / 5 | 9.962 | 2.311 |
+| Outer quarter | 5 / 5 | 10.025 | 8.143 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |

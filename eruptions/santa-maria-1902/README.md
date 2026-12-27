@@ -35,6 +35,28 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 9.789 | 6.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5814 | 37.9% |
+| [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5814 | 37.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 9.208 | 4.9% |
+
+All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
+
+The soft volume range is 2.87–11.48 km³, based on the published single field (5.74 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 36 / 36 | 1.108 | 1.041 |
+| Outer quarter | 17 / 17 | 1.000 | 1.557 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |

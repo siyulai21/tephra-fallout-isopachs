@@ -35,6 +35,26 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2 | 33.3% |
+| [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2 | 33.3% |
+
+No separate excess map is supported. A subtotal can omit fallout. The OT field describes the Orange Tuff as one package. Complete logs supply no initial positive differences for another component.
+
+The soft volume range is 0.9744–3.897 km³, based on the published single field (1.949 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 69 / 69 | 0.794 | 0.745 |
+| Outer quarter | 19 / 19 | 0.397 | 0.395 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |

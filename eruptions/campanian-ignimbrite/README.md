@@ -49,7 +49,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 6.069 | 89.3% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 445.6 | 32.3% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
+All 161 complete sections constrained unassigned fallout. 147 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
 
 Only one bracket constrains the extrapolation for B, C, D.
 

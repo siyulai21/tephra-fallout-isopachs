@@ -48,7 +48,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 20.12 | 56.4% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 43.38 | 78.2% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
+All 75 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
 
 Only one bracket constrains the extrapolation for A.
 
@@ -56,8 +56,8 @@ The soft volume range is 23.73–94.94 km³, based on the published single field
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 63 / 63 | 2.111 | 1.272 |
-| Outer quarter | 30 / 30 | 1.402 | 0.627 |
+| Spatial blocks | 63 / 63 | 2.142 | 1.272 |
+| Outer quarter | 30 / 30 | 1.410 | 0.627 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -70,6 +70,8 @@ footer { font-weight: 600; }
 .selected .vent { width: 19px; height: 19px; border: 3px solid white; box-shadow: 0 0 0 2px #9a3416; }
 .station { text-align: center; font-size: 15px; line-height: 16px; color: #102c37; text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white; }
 .station span { -webkit-text-stroke: .4px #203d47; }
+.station .constraint { display: block; width: 16px; height: 16px; border-radius: 50%;
+  background: #fffd; box-shadow: 0 0 0 1px #203d47; }
 .leaflet-popup-content, .leaflet-tooltip { font: 14px/1.4 system-ui, sans-serif; }
 .leaflet-popup-content > * { display: block; margin: 4px 0; overflow-wrap: anywhere; }
 .leaflet-popup-content { max-height: 210px; overflow-y: auto; }

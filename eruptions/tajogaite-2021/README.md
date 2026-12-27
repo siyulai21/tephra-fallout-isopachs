@@ -49,13 +49,13 @@ The single-field and joint fits use different observation groupings. Add only in
 | [LU2.1+LU2.2+LU2.3+LU2.4](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU2.1%2BLU2.2%2BLU2.3%2BLU2.4) | 0.001052 | 10.6% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02716 | 41.4% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Overlapping pulses and distal fine ash could contribute. Measurements stop at the coastline, leaving the inferred southwest spread largely untested.
+All 265 complete sections constrained unassigned fallout. 265 supplied positive differences for the initial shape. The initial footprint was stationary. Overlapping pulses and distal fine ash could contribute. Measurements stop at the coastline, leaving the inferred southwest spread largely untested.
 
 The soft volume range is 0.01563–0.06252 km³, based on the published single field (0.03126 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 263 / 263 | 0.600 | 0.529 |
+| Spatial blocks | 263 / 263 | 0.597 | 0.529 |
 | Outer quarter | 72 / 72 | 1.056 | 0.752 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
