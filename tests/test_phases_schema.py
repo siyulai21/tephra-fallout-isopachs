@@ -643,6 +643,27 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
             assert all(beds[0][k] == r[k] for k in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"))
 
 
+def test_laacher_hesse_pit_midpoint_and_two_transects():
+    from pyproj import Transformer
+
+    case = TABLES["laacher-see"]
+    archive = json.loads((DATA / case["archive_evidence"]).read_text())
+    probes = {s["id"]: s for s in archive["sites"]}
+    groups = sections("laacher-see")
+    assert len(probes) == 495 and probes.keys().isdisjoint(groups)
+    assert "ZWI-B" not in groups and probes["ZWI-B"]["reading"] == "occurrence_only"
+    grid = Transformer.from_crs(4326, 31467, always_xy=True)
+    for key, cm, east, north in (
+            ("LST-240", "15", 3464600 - 244 * 60 / 198, 5556600 - 239 * 60 / 198),
+            ("LST-361", "2", 3469850, 5507880)):
+        bed, = groups[key]
+        assert (bed["Thickness"], bed["SectionCompleteness"]) == (cm, "complete")
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert grid.transform(float(bed["Lon"]), float(bed["Lat"])) == pytest.approx((east, north), abs=5)
+    b = probes["ZWI-B"]
+    assert grid.transform(b["longitude"], b["latitude"]) == pytest.approx((3470020, 5508030), abs=5)
+
+
 def test_laacher_pit_and_distinct_core_qualifiers():
     groups = sections("laacher-see")
     ledger = read(DATA / "audits/Laacher-See/second-review/localities.csv")
@@ -652,8 +673,8 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     assert retired == {"LST-518", "LST-551"}
     roesch = read(DATA / "audits/Laacher-See/second-review/roesch.csv")
     cores = {r["section"] for r in roesch}
-    assert len(added) == 15 and len(cores) == 4 and len(groups) == 166
-    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores
+    assert len(added) == 15 and len(cores) == 4 and len(groups) == 168
+    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | {"LST-240", "LST-361"}
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -787,14 +808,14 @@ def test_reclus_fall_and_section_evidence():
     groups = sections(slug)
     ledger = read(DATA / "audits" / slug / "ledger.csv")
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(ledger) == len(groups) == len(reported) == 31
+    assert len(ledger) == len(groups) == len(reported) == 32
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     lc, = (r for r in inventory["sites"] if r["id"] == "LC")
     assert (lc["longitude"], lc["latitude"]) == (-64.339083333, -54.76425)
     assert lc["reading"] == "attribution_uncertain" and "LC" not in reported
     assert (reported["SK1"]["Thickness"], reported["SK1"]["Lat"]) == ("0.2", "-52.617529753")
     assert set(groups) == set(reported) == {r["SectionID"] for r in ledger}
-    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 31
+    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 32
     for item in ledger:
         key = item["SectionID"]
         beds, total = groups[key], reported[key]
@@ -823,7 +844,7 @@ def test_reclus_fall_and_section_evidence():
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in reported.items()
             if r["Kind"] == "interval"} == {
                 "CR": ("2", "3"), "PCH": ("2", "3"), "EO-2": ("1", "2"), "RTB-2": ("1", "3"),
-                "PA": ("5", "8")}
+                "PA": ("5", "8"), "BP": ("10", "14")}
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     assert not set(groups).intersection(r["id"] for r in archive["sites"])
 
@@ -1376,7 +1397,12 @@ def test_monte_burney_mb2_sections_and_registration():
         assert survey["SK1"][field] == sections("reclus-r1")["SK1"][0][field]
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     held = {s["id"] for s in inventory["sites"]}
-    before = json.loads((DATA / case["previous_inputs"][1]["archive_evidence"]).read_text())
+    assert positions["-72.929361111", "-52.810333333"] == {"GC2"}
+    assert positions["-70.931388889", "-53.605833333"] == {"PH"}
+    assert (survey["PH"]["Lon"], survey["PH"]["Lat"]) == tuple(
+        sections("reclus-r1")["PH"][0][axis] for axis in ("Lon", "Lat"))
+    earlier, = (r for r in case["previous_inputs"] if "pre-escarpada" in r["file"])
+    before = json.loads((DATA / earlier["archive_evidence"]).read_text())
     assert {s["id"] for s in before["sites"]} == held | {"ES1"}
     assert {"RTB-1", "PMG"} <= held and len(held) == 13
     assert held.isdisjoint(survey)
@@ -1463,7 +1489,7 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 85
+    assert len(toya) == len(survey) == 88
     assert endpoints(toya["HK96-18"][0]) == (6, 11)
     assert endpoints(toya["HK96-22"][0]) == (3, 13)
     higashino, = toya["T040"]
@@ -1514,7 +1540,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
-    assert len(survey) == 306 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 333 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")

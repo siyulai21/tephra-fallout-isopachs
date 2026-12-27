@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall · 354 sites including 15 Oregon soil profiles",
+        "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-paulina-fitting.csv",
-      "audit": "audits/Mazama/paulina-provenance.json",
+      "file": "inputs/mazama-blues-fitting.csv",
+      "audit": "audits/Mazama/blues-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-blues-fitting.csv",
+          "reported_file": "replay/mazama-pre-blues-reported.csv",
+          "audit": "audits/Mazama/paulina-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall · 354 sites including 15 Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-blues-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "2036560cc81d467c6935d904299e8ff0c879ed97f07b1899561e4166c52f40b5",
+          "reported_sha256": "e623fa8c820555a0371c15344423232ffddb10e343fbd6f3058d2f20fc9731a0"
+        },
         {
           "file": "replay/mazama-pre-paulina-fitting.csv",
           "reported_file": "replay/mazama-pre-paulina-reported.csv",
@@ -248,7 +265,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-paulina-reported.csv",
+      "reported_file": "inputs/mazama-blues-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -1053,19 +1070,36 @@
         "target": "Lower, middle and upper Laacher See Tephra airfall",
         "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
       },
-      "file": "inputs/laacher-see-nussbaumer-fitting.csv",
-      "audit": "audits/Laacher-See/second-review/nussbaumer-provenance.json",
+      "file": "inputs/laacher-see-hesse-fitting.csv",
+      "audit": "audits/Laacher-See/second-review/hesse-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/laacher-see-nussbaumer-reported.csv",
+      "reported_file": "inputs/laacher-see-hesse-reported.csv",
       "phases_file": "inputs/laacher-see-phases.csv",
       "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/laacher-see-pre-hesse-fitting.csv",
+          "reported_file": "replay/laacher-see-pre-hesse-reported.csv",
+          "audit": "audits/Laacher-See/second-review/nussbaumer-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "replay/laacher-see-pre-hesse-probes.json",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "phases_file": "replay/laacher-see-pre-hesse-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "198fcf408814d73daafb42265d9bf416bf1c16392227c0cf17662842ed6a7cca",
+          "reported_sha256": "de169c0b06b1e78c8d6d953f40b443e89923112dadb685a26a2ae2ed8206f2bd"
+        },
         {
           "file": "replay/laacher-see-second-review-fitting.csv",
           "reported_file": "replay/laacher-see-second-review-reported.csv",
           "audit": "audits/Laacher-See/second-review/core-provenance.json",
           "audit_case": "principal",
-          "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
+          "archive_evidence": "replay/laacher-see-pre-hesse-probes.json",
           "presentation": {
             "title": "Laacher See eruption",
             "age": "13,006 ± 9 cal yr BP",
@@ -1447,15 +1481,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout · 306 sites including the Chitose logs",
+        "target": "Preserved fallout including the Chitose and Taishō sections",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-outcrops-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-outcrops-reported.csv",
-      "audit": "audits/shikotsu-1/outcrops-provenance.json",
+      "file": "inputs/shikotsu-1-terraces-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-terraces-reported.csv",
+      "audit": "audits/shikotsu-1/terraces-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-terraces-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-terraces-reported.csv",
+          "audit": "audits/shikotsu-1/outcrops-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 306 sites including the Chitose logs",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-terraces-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "80f7733380df7daf191953af59653fc52f7f73048821f5d5e5dd1f50c15fa083",
+          "reported_sha256": "9e998c9fa2113b53ab178737559068e8c4a44758686aa3e59e7d3ee084668422"
+        },
         {
           "file": "replay/shikotsu-1-pre-outcrops-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-outcrops-reported.csv",
@@ -1749,16 +1800,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 85 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout, including the Rikuchū-Ōno sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-outcrops-fitting.csv",
-      "reported_file": "inputs/toya-outcrops-reported.csv",
-      "audit": "audits/toya/outcrops-provenance.json",
+      "file": "inputs/toya-terraces-fitting.csv",
+      "reported_file": "inputs/toya-terraces-reported.csv",
+      "audit": "audits/toya/terraces-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-terraces-fitting.csv",
+          "reported_file": "replay/toya-pre-terraces-reported.csv",
+          "audit": "audits/toya/outcrops-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 85 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-terraces-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "cb6653d7fccc062ec5c0ced06e7f33e461b3466ef6d46e3db7534806d297510b",
+          "reported_sha256": "0fc092758ac555c43522588505d52927ebe1a8f0e6703d721e7e8cf59be4c788"
+        },
         {
           "file": "replay/toya-pre-outcrops-fitting.csv",
           "reported_file": "replay/toya-pre-outcrops-reported.csv",
@@ -3038,18 +3106,35 @@
       "presentation": {
         "title": "Sunset Crater (Arizona, USA)",
         "age": "c. 1085 CE",
-        "target": "Preserved fallout at 101 sites including two surveyed soil profiles",
+        "target": "Preserved fallout at 104 sites including five surveyed soil profiles",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
       },
-      "file": "inputs/sunset-crater-1085-fitting.csv",
-      "reported_file": "inputs/sunset-crater-1085-reported.csv",
+      "file": "inputs/sunset-crater-1085-prairie-fitting.csv",
+      "reported_file": "inputs/sunset-crater-1085-prairie-reported.csv",
       "phases_file": "inputs/sunset-crater-1085-phases.csv",
-      "audit": "audits/sunset-crater-1085/soil-provenance.json",
+      "audit": "audits/sunset-crater-1085/prairie-provenance.json",
       "transport_trend_revision": "e80092141134641d874957f472ab85b236bd8137",
       "audit_case": "principal",
       "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/sunset-crater-1085-pre-prairie-fitting.csv",
+          "reported_file": "replay/sunset-crater-1085-pre-prairie-reported.csv",
+          "audit": "audits/sunset-crater-1085/soil-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
+          "presentation": {
+            "title": "Sunset Crater (Arizona, USA)",
+            "age": "c. 1085 CE",
+            "target": "Preserved fallout at 101 sites including two surveyed soil profiles",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
+          },
+          "phases_file": "replay/sunset-crater-1085-pre-prairie-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "26235a2c62407ee332b94e9414eb6dd9579af2a0f30f3fed297f1578add6ffea",
+          "reported_sha256": "000e065acde0a4eeda4e8dd24840111c259d5b6a2a0e77eae502da23344d3117"
+        },
         {
           "file": "replay/sunset-crater-1085-pre-soil-fitting.csv",
           "reported_file": "replay/sunset-crater-1085-pre-soil-reported.csv",
@@ -3130,14 +3215,31 @@
         "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
         "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
       },
-      "file": "inputs/reclus-r1-uribe-fitting.csv",
-      "reported_file": "inputs/reclus-r1-uribe-reported.csv",
+      "file": "inputs/reclus-r1-hambre-fitting.csv",
+      "reported_file": "inputs/reclus-r1-hambre-reported.csv",
       "phases_file": "inputs/reclus-r1-phases.csv",
-      "audit": "audits/reclus-r1/uribe-provenance.json",
+      "audit": "audits/reclus-r1/hambre-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/reclus-r1/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/reclus-r1-pre-hambre-fitting.csv",
+          "reported_file": "replay/reclus-r1-pre-hambre-reported.csv",
+          "audit": "audits/reclus-r1/uribe-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/reclus-r1/archive-sites.json",
+          "presentation": {
+            "title": "Reclús R1 (southern Patagonia, Chile and Argentina)",
+            "age": "~14.9 cal ka BP",
+            "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
+            "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
+          },
+          "phases_file": "replay/reclus-r1-pre-hambre-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "9e1341640608430277e8dcc79cd3f7cafb5ae8091e7d2f55ede07007cfe2ed86",
+          "reported_sha256": "abd55a8313842330ef84f82a7d0505e1b934ee2c016a916a8b776755322b43c5"
+        },
         {
           "file": "replay/reclus-r1-pre-uribe-fitting.csv",
           "reported_file": "replay/reclus-r1-pre-uribe-reported.csv",
@@ -3181,17 +3283,34 @@
       "presentation": {
         "title": "Monte Burney MB2 (southern Patagonia, Chile)",
         "age": "~4.2 cal ka BP",
-        "target": "MB2 fallout · 33 sites including Lake Stewart and two 2004 fjord cores",
+        "target": "MB2 fallout in Patagonia including Lake Stewart and the fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
-      "file": "inputs/monte-burney-mb2-stewart-fitting.csv",
-      "reported_file": "inputs/monte-burney-mb2-stewart-reported.csv",
+      "file": "inputs/monte-burney-mb2-bahamondes-fitting.csv",
+      "reported_file": "inputs/monte-burney-mb2-bahamondes-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/stewart-provenance.json",
+      "audit": "audits/monte-burney-mb2/bahamondes-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-bahamondes-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-bahamondes-reported.csv",
+          "audit": "audits/monte-burney-mb2/stewart-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "MB2 fallout · 33 sites including Lake Stewart and two 2004 fjord cores",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-bahamondes-phases.csv",
+          "revision": "087d0e69beea28c2211b87bc95275f6eda10cbf6",
+          "sha256": "1ee4bbc87f706f9d531beab2c74a004b4bbad55d9f183892efe3ed362eede7da",
+          "reported_sha256": "724d3b551b8b88156242d704d601e4d5ea3ae596d198dcfa5086940393d6d4e9"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-stewart-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-stewart-reported.csv",

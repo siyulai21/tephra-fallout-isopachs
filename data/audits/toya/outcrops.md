@@ -1,8 +1,8 @@
 # Tōya in the 1996 field inventory
 
-Two outcrops add **6–11 cm at Takushin** and **3–13 cm at Hayakita** to the [85-site survey](../../inputs/toya-outcrops-reported.csv). Both are intervals read from drawn contacts. The authors give no numerical thickness in the corresponding accounts. These two dedicated logs describe different terraces and repeat the same sites as **Shikotsu** S067 and S069 respectively, at much older horizons. Only the Tōya beds enter this survey.
+Two outcrops add **6–11 cm at Takushin** and **3–13 cm at Hayakita** to the [85-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/toya-outcrops-reported.csv). Both are intervals read from drawn contacts. The authors give no numerical thickness in the corresponding accounts. These two dedicated logs describe different terraces and repeat the same sites as **Shikotsu** S067 and S069 respectively, at much older horizons. Only the Tōya beds enter this survey.
 
-[Changes and source readings](outcrops.csv) · [Fitting table](../../inputs/toya-outcrops-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Hashes](outcrops-provenance.json) · [Previous edition](higashino-provenance.json)
+[Changes and source readings](outcrops.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/toya-outcrops-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Hashes](outcrops-provenance.json) · [Previous edition](higashino-provenance.json)
 
 ## Two terrace sections
 

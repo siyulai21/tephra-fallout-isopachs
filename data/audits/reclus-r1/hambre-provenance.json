@@ -1,0 +1,136 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "37b514ab93865b6bfce59f25249e6c7622d1968cf4b5017d2b15f6826ec4fb7d",
+      "definition": "Reclús R1, southern Patagonia. Whole primary fallout. One disjoint three-bed stack at Lago Dorotea and undifferentiated R1 elsewhere. Include sediment archives with site-specific qualifications. Exclude redistributed ash and sheltered deposits. The eastern Skyring record uses the discrete 2 mm marker in SK1. At PA retain the 5–8 cm local range in Uribe (1982) once. Place PH at the logged mire. Include the inferred 10–14 cm bed at PAT18-BP."
+    }
+  },
+  "accounts": "audits/reclus-r1/README.md",
+  "previous_audit": "audits/reclus-r1/uribe-provenance.json",
+  "phase_register": "inputs/reclus-r1-phases.csv",
+  "phase_sha256": "4985166e04b2bee2849065c5f1abaab303bcce46f52f7fd3115fdeaca7031a68",
+  "fitting_sha256": "d48e3c85f8f6573bce66a70004bfd73dbc6c7d8ecc255830e5b4e3d1b76b58cd",
+  "rows_fitted": 32,
+  "reported_events": {
+    "measurement": 25,
+    "lower_limit": 1,
+    "interval": 6
+  },
+  "source_sha256": {
+    "S08 Table 1": "b33f834bcdf78355d72c4f398e38dd9125ba40ea7513d81bd2daddce407c556a",
+    "S08 Table 2": "fdf61f7ca0e88806f81d28a2fa2f36c4bbf2249adbfb56bb8060efb22135fe07",
+    "S08 Table 3": "4ca831fa0ecfe802414fe119473e29f06a80e1ff011983473f3ac33f15c22932",
+    "S08 Figure 5": "fd420851f633233c61ead12f8ed06a3f6d1b3d8074439f3e77d04a78acbe5c66",
+    "S08 Figure 6": "6b1499f7989240ed64eb752011149d976d629bd63990bb3f52d3da80e4f61cf7",
+    "S11": "6682d1d08a3e1e1b83534d583e1b40d61533ac761c80a73bf6269db29910c70b",
+    "H89": "bb8e85efd820e2df53b679605814e74cb4e369d2ff3e35b18f0ca27398c4701b",
+    "S92": "6edceb3c554ee68a3f45ec71320cd929071e992dcc1ee0035c4478b45818a246",
+    "D18": "ab9c4b46262e06abaf91d50b8c28827e98bf0a7823b41984b3add9cc1cfd2b58",
+    "S19": "edd75e9b2d7d18c1d4a2a9587e55583a99fae1972c727ebffe0747e27e110558",
+    "S19 Supplementary File 2": "ee6fd52d8b5904dcb53bd5cadc7859e7d0a27187c506fe746943ec0f11ec3b5e",
+    "M21 Stirling": "e9605adad3188df4b307ad4aac50609f3f3431cc527a9609e3f7dadf947d630c",
+    "M15": "8a649d9ca65f9c9c66feb3eb5a38977ac1897b0943c454551ced899aa9af39e9",
+    "M24 Stirling": "6c9704ad6a80bfbdc5811ac2d3a0f0d678a10524f473dbb2ec7c9cadb90fd79f",
+    "PANGAEA.901831": "2a5f3c6956d769f0e8988bbcfb36f0281ccca880f6936572f73281f743a43b73",
+    "Zhu 2014": "7025eeeec6aedf6cd155ab35806b099021e0e6e97b2ccc3997a4281e41c55dc4",
+    "Isla de los Estados": "5ca225e017b38aef4e2737ba1e08b9b719bca99758cb4f4b6f42967b549f57cc",
+    "M23 Stirling": "b662559cdab8a2d4d5ff389e7fc152c124d214a5d1b797b0950211ad9a859d4c",
+    "Hooker’s Point": "ea418348cda6a3609aaca7b3aeadf5c3f6f73abd5bfc67b9526a2ac285ebfe6f",
+    "BOOM": "2122dfd29c9aad78f7e71a5f68a85373de9c28af243dd282d5cf80305e8c1dd0",
+    "Baeza Urrea (2005)": "d60cc5be06d387afcfadea9e33683dcb135f1e1e7d03dcd532bd46119f46e142",
+    "K13, Kilian et al. (2013)": "104c856d20ee5765cc76eaec6d4ad7e75a1d39a37bcd083ababbf9869f8efa64",
+    "U82, Uribe (1982)": "2d1ceb1ab541b8e533777f1b538235eabb460f87b6aba47bd4b88b322acf5c1d",
+    "M24 Edinburgh": "a88758b60e1f154375033ee26d436ad00d93ab42368364471b9cc54e67a5a7ee",
+    "Heusser (1999)": "2e138fac3d14b992129b8586982f1446b06a09a82aee0d6e5937477b025d0c69",
+    "Fesq-Martin (2003) DNB 967657121": "7480313917b18dc0bceccb0b4de6cad3b5dacc2e5f33a439c59c4902a559f2bc",
+    "Panaretos et al. (2025) NORA": "98b9a4b2dfc010e35af85f36efa0c3fda78d1a0d55d8ef99015ef8d6c3fed163",
+    "Bunsen (2020)": "0224aa5dc60d102f31d492ce30bfeca357bd71542adabd89390616d77adf4c33",
+    "Rabel (2022)": "8104723af3cbc9c96396d264b98baba580d784ab17cd218e8e0d65bbc9e5e058",
+    "Loisel & Bunsen (2020) Supplement": "8306a2151716621ce3f7e91d173dffc41c15f7b3ea9ae64811d60f48567c321a",
+    "Loisel & Bunsen (2020) XML": "5ec480978aea8902eaa02d5fa3d005847f4115823215619aa88bdd9e14b2828c",
+    "BL21 PANGAEA.928144": "9a64f38905f614d17bdf18f5a36b56d1ca4a8fab3ca425a5fadc13ad0916c3ba",
+    "Lamy et al. (2010)": "041168451496c15312756b13bc7f77b7adafe2970fd235db4ff13b5cb5d7f0d2",
+    "PANGAEA.760024": "4adc20eda90fa149079787e693b517512190176a30d02bce140dc3e4bc73a462",
+    "PANGAEA.760025": "f47e15fc85c4f8287131453bef7900248a2c70aa6189380370919ab8d997132d",
+    "PANGAEA.760026": "dd464b941a436a7de4b306862987dc5ae53ca69df24b0e41b4f8283142ccea11",
+    "PANGAEA.760027": "edb4e1a4f29b5e6b9f168dbb12b166bca0b8e2d3e1d5fbff587b666240d61a8b",
+    "PANGAEA.760028": "2ca7a9b323d36c21911a5bcd74a88818d8cc7b32b269f72637efef7494caafad"
+  },
+  "vent_basis": "GVP 358063, modern Reclús position as proxy for the late-glacial source. See audits/andes-boom/origins.csv.",
+  "unit": "cm",
+  "vent_lonlat": [
+    -73.5802,
+    -50.9395
+  ],
+  "bed_sums": {
+    "components": 3,
+    "incomplete_sections": [],
+    "direct_totals": [
+      "ESA",
+      "DL",
+      "JA",
+      "VB",
+      "LA",
+      "PD",
+      "SE",
+      "CB",
+      "LPA",
+      "EO-2",
+      "RTB-2",
+      "CC",
+      "BF",
+      "PA",
+      "PU",
+      "POR",
+      "ORO",
+      "CAB",
+      "CR",
+      "RT",
+      "PH",
+      "CV1",
+      "ES",
+      "CM",
+      "PCH",
+      "RG",
+      "PY",
+      "LL",
+      "PU98",
+      "SK1",
+      "BP"
+    ],
+    "phase_events": {
+      "measurement": 27,
+      "lower_limit": 1,
+      "interval": 6
+    }
+  },
+  "archive_records": 10,
+  "section_completeness": {
+    "sections": {
+      "complete": 30,
+      "partial": 2
+    },
+    "phase_rows": {
+      "complete": 32,
+      "partial": 2
+    }
+  },
+  "distinct_fitted_coordinates": 32,
+  "files": {
+    "inputs/reclus-r1-phases.csv": "4985166e04b2bee2849065c5f1abaab303bcce46f52f7fd3115fdeaca7031a68",
+    "audits/reclus-r1/archive-sites.json": "2b3e9c54d28b238df5e748ead47d85dbaf0d011ee793563b041f4d5e2868c9ca",
+    "audits/reclus-r1/ledger.csv": "48e0519e18d5eb9ea3d6041c2ec57f5d9baeb70eeb7956ff900dc6fe34439ff3",
+    "audits/reclus-r1/stern/locations.csv": "c5d45ff13267d0945a1349f357dac165c00dae9b3094d271c4cd59451a836b65",
+    "sources/reclus-r1/S11-T1.csv": "1908b4258a128e0ca6aebc812cda30072d4aa171ce771dfd66b55ec2d6462f34",
+    "sources/reclus-r1/S11-T2.csv": "e70319be92fb4b066e05c35fb6b85bc8b295ea1fca9047b63b3257e810e31103",
+    "sources/reclus-r1/D18-sites.csv": "3b31809ed846297915b8586ff384004244c6583d3bbcec714cd8a42e15138ecb",
+    "sources/reclus-r1/D18-layers.csv": "6f8c51830f49adde695c905ba48ae5fe886ba04e4f008748c70406cbd1d52a2a",
+    "sources/reclus-r1/benitez/positions.csv": "411a857df6669acb782ee1c3c00222a79ddd4761e49d99979067abd49475d9c3",
+    "sources/reclus-r1/benitez/M21-levels.csv": "4bcca7a9d67fb2f86f54794f786906c44e9a1df470cdbd3c24c2fe19da5c327c",
+    "audits/reclus-r1/provenance.json": "949c3a762d1bdc7d9254fa59b12daa74b1f19d1b238d6d7091ce174ce695300f",
+    "audits/reclus-r1/boom-crosswalk.csv": "88e90fb4f0e13136b333dcdb3db0695e50d4ab8e8276877fc93f5b512f5122b1",
+    "audits/reclus-r1/skyring-provenance.json": "580458402833cd19b5439e09eae79d9c6d850b27f72b5b5fe4105691e39c386b",
+    "inputs/reclus-r1-hambre-reported.csv": "37b514ab93865b6bfce59f25249e6c7622d1968cf4b5017d2b15f6826ec4fb7d",
+    "audits/reclus-r1/uribe-provenance.json": "7af446beb1f73fb4d5d87b9fc16c7967abbdf71e0a83c2e116db3b30c3c15d19"
+  }
+}

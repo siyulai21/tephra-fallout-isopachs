@@ -1,6 +1,6 @@
 # Mazama field evidence
 
-The [current fit](../../../eruptions/mazama/README.md) uses **345 sites**. The [phase register](PHASES.md) covers 558 readings at 354 sections. See [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
+The [current fit](../../../eruptions/mazama/README.md) uses **374 sites**. The [phase register](PHASES.md) covers 587 readings at 383 sections. See the [Blue Mountains and Oregon upland profiles](BLUES.md), [Paulina area](PAULINA.md), [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
 
 The 324-site survey removes the [30 m fen minimum](PHASES.md#round-meadow-pumice-and-the-excluded-fen-boring) and adds two Saanich drill sites, the Twin Lakes trench, five conditional [Montana limits](PHASES.md#montana-ash-beds) and 13 conditional [Idaho limits](PHASES.md#idaho-ash-beds) to the earlier climactic reconstruction. Each ceiling depends on local retention of fallout.
 

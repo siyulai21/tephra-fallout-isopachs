@@ -461,6 +461,19 @@ def mazama_retained(reported):
     return retained
 
 
+def blue_mountains():
+    """Recompute mineral-mantle ceilings and retain the field order after the glacier bogs."""
+    for field in rows(DATA / "sources/mazama/blues-soils.csv"):
+        scale = {"inches": Decimal("2.54"), "cm": Decimal(1)}[field["unit"]]
+        cm = (Decimal(field["base"]) - Decimal(field["top"])) * scale
+        if (cm <= 0 or cm != Decimal(field["upper_cm"]) or cm != Decimal(field["Limit_cm"])
+                or field["Kind"] != "upper_limit"):
+            raise ValueError(f"Check the mantle at {field['EvidenceID']}")
+        yield {key: field[key] for key in (
+            "Lon", "Lat", "Thickness", "Kind", "Limit_cm", "Lower_cm", "Upper_cm",
+            "EvidenceID", "Site", "Reference", "Evidence", "Qualification")}
+
+
 def mazama_phases(reported):
     """Preserve Young's wider stratigraphic window separately from the climactic fit."""
     from .mazama_window import MARKERS, read_sections
@@ -589,6 +602,8 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
     yield from mazama_glacier_bogs(vent)
+    for row in blue_mountains():
+        yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1")
@@ -2226,6 +2241,10 @@ def verify_companions():
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
+            for row in blue_mountains():
+                site = dict.fromkeys(survey[0], "")
+                site.update(row, Pseudo="No")
+                survey.append(site)
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":

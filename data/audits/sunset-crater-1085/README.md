@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](soil-provenance.json) · [Prior survey](provenance.json)
+[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Reported CSV](../../inputs/sunset-crater-1085-prairie-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-prairie-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](prairie-provenance.json) · [Prior survey](soil-provenance.json)
 
 ## What the sections measure
 
@@ -14,7 +14,7 @@ The eruption opened on a southeast fissure, shifted to the central cone and prod
 
 The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and [USGS account](https://www.usgs.gov/volcanoes/san-francisco-volcanic-field/science/sunset-crater) support an approximate late eleventh-century date. Searches included the traditional 1064 date and 1050–1100 range. The [Global Volcanism Program landform register](https://volcano.si.edu/volcano.cfm?vn=329020) places Sunset Crater at 35°21′51″ N, 111°30′10″ W. This is the central vent used for every fit. Early activity extended southeast toward Gyp Crater and Vent 512. The vent proxy does not resolve that moving source.
 
-| Record | Locations checked | Fitted sections | Phase rows | Contribution |
+| Record | Registered locations | Fitted sections | Phase rows | Contribution |
 |---|---:|---:|---:|---|
 | [Alfano, T](stations.csv) | 68 | 49 | 134 | Observed unit depths, summed as minima |
 | [Hooten & Ort, H](pits.csv) | 37 | 30 | 31 | Pit minima including one two-bed section |
@@ -22,13 +22,14 @@ The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and
 | [Pasdeloup, SC](columns.csv) | 9 | 8 | 52 | Measured columns from base through the last primary contact drawn |
 | [Hooten & Ort, Appendix D](pits.csv) | 2 | 2 | 2 | One primary basal unit and one bedded interval, both preserved minima |
 | [NRCS & NPS, Sunsetcrater pedons](pits.csv) | 2 | 2 | 2 | Unweathered cinders above an older soil, preserved minima |
-| **Total** | **128** | **101** | **231** | **93 minima and eight measured sections** |
+| [NRCS & NPS, Wupatki uplands](wupatki-pedons.csv) | 3 | 3 | 3 | Dark surface horizons only, conditional minima |
+| **Total in station register** | **131** | **104** | **234** | **96 minima and eight measured sections** |
 
 [Section preservation](#preservation-by-physical-section) · [Station maps](#station-maps) · [Sensitivity and holdouts](#sensitivity-and-holdouts)
 
-The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 189 component entries give 59 sections and the remaining 42 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
+The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 189 component entries give 59 sections and the remaining 45 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
 
-Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 231 readings, 186 have named units and 45 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 45 unresolved.
+Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 234 readings, 186 have named units and 48 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 48 unresolved.
 
 ### Measured units at T stations
 
@@ -80,6 +81,24 @@ Both sites have low reported runoff and coarse, cinder-rich cover on a shoulder 
 
 The 26 December 2026 review covered the survey’s map units 20–30 and NRCS series records. The other profiles lack this marked boundary to an earlier eruption. Cone construction, rafted cinders, wind accumulation and lava crevice fill complicate the other units. Neither the [Wupatki](https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WUPATKI.html) nor the [Wukoki](https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WUKOKI.html) series assigns its deeper cinders to this eruption. In the [archaeological survey](https://www.academia.edu/11686253/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Environmental_Analyses), the control pit at AR-03-04-02-2572 has a stated 42 cm cover but Table 3.5 puts the older Av top at 40 cm. The runoff setting and lack of a precise pit position prevent a separate constraint. [Site NA:1920B](https://nmgs.nmt.edu/publications/guidebooks/downloads/9/9_p0186_p0190.pdf) preserves two ash layers with windblown sediment between them and no individual depths.
 
+### Wupatki upland pits · 27 December 2026 UTC
+
+The [2015 NRCS and NPS survey](https://archive.org/details/usda-soil-survey-of-wupatki-national-monument-arizona) describes **27 distinct typical pedons in 22 map units**. Most fieldwork was complete by 2012. The [survey ledger](wupatki-pedons.csv) reconciles all 27 printed UTM positions, with one decision per exposure. Three enter the station register. The other 24 remain in the search ledger because transport, source mixing or the lack of a discrete ash layer precludes a local primary reading.
+
+The park survey identifies fresh black material as Sunset tephra, oxidized red cinders as Doney material, and older carbonate-coated cinders in Big Hawk Valley (pp. 219–220 and 244, Fig. 246). It specifically relates volcanic upland cover to Sunset (pp. 167–168) and names Sunset above the Kaibab Limestone (p. 238, Fig. 240). This is a field correlation at the landscape scale. There is no independent date or chemical analysis at these three pits. Use the metric depths printed alongside 0–1 inch, following the earlier pedon convention.
+
+| Map unit and pages | Zone 12N east, north (m) | Preserved cap and lower contact | Nearest previous fitted station |
+|---|---|---|---|
+| 103 Flaco, pp. 32–37 | 451999, 3933159 | Black C1, 0–3 cm, 60% cinders, abrupt smooth base on C2 with 17% clay. The summary calls it C and gives the same 3 cm. | H38 at 4.01 km |
+| 104 Flaco, pp. 40–44 | 456474, 3933159 | Black C1, 0–3 cm, 20% cinders and 20% stones, clear smooth contact with brown C2. | H31 at 1.89 km |
+| 115 Peshlaki, pp. 120–124 | 459137, 3933788 | Very dark gray C, 0–3 cm, 65% cinders, abrupt smooth contact on brown carbonate-bearing Bk. Fig. 128 also shows the contrast. | H24 at 2.15 km |
+
+Use NAD83 as on the survey sheets and convert as for MU29–30. The identical Flaco northings accompany different eastings 4.475 km apart, different slopes and contrasting sediment. Keep both. The [Peshlaki series](https://soilseries.sc.egov.usda.gov/OSD_Docs/P/PESHLAKI.html) repeats the same horizons at 35°32′48.8″ N, 111°27′03.0″ W, within 2 m of MU115. Count once. Its 18 cm refers to bedrock. Neither the remaining Bk nor the Flaco C2 horizons have a secure primary depth despite cinders in each.
+
+These three undivided distal minima assume that local surface remnants have lost at least as much bulk as they gained. Wind winnowing and sheet wash can remove fines. Added sediment, slope concentration, trapping in the level MU103 surface (Fig. 234) and stones in MU104 can invalidate the transfer. No phase assignment to U1–U5, intervening beds or waning fall is possible. Treat each as partial. Omission removes the transfer assumption. A nearby comparison is the 2 cm C1 at MU120 (pp. 153–154). Its high runoff on the toeslope below older lava, the fault-bounded valley fill and possible transport into that low make a minimum unreliable. The Miburn and Heiser dunes represent substantial later wind deposition (pp. 220–223). Neither park-wide 5–10 cm nor soil-series ranges enter as readings.
+
+Searches for Sunset Crater, Wupatki, Cinder Lake, ash cores, the 1064 and 1085 dates, and `ceniza del volcán Sunset Crater` covered the [park bibliography](https://npshistory.com/publications/wupa/), Internet Archive, official Arizona soil series, Crossref and a paper collection. OpenAlex rate limiting and USGS catalogue access prevented complete query returns. The [1971 soil and range survey](https://archive.org/details/soilsurveyranges00depa) text search supplied no additional Sunset-specific section. The [SoilWeb](https://github.com/ncss-tech/SoilWeb-data/tree/main/files) search used the soil series, parent material and MLRA indices identified in the [Oregon survey](../Mazama/PAULINA.md#search-and-reproducibility--27-december-2026-utc). It covered 26 Arizona series on volcanic parent materials in MLRAs 35, 38 and 39 and four more with ashy or cindery classifications. Twenty-nine descriptions were accessible. The Kana’a type description was unavailable. The NRCS search linked Peshlaki to the park survey. The Blackash and Cinderhill type sections extend to 152 cm in tephra without establishing a primary base. The earlier Wupatki and Wukoki exclusions stand. No new primary measurement emerged for the H pits without recorded tephra or the missing Alfano unit depths. Reopen the other upland remnants with direct evidence separating fallout from subsequent transport. [Survey and profile hashes](prairie-provenance.json) identify the original files.
+
 ### Transect of measured columns
 
 [Pasdeloup et al. (2026)](https://doi.org/10.1007/s00445-026-02042-z) · [Figure 1c](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig1_HTML.jpg) · [Figure 2](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig2_HTML.png) · [Figure 4a](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig4_HTML.png) · [Sampling workbook](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM1_ESM.xlsx) · [Second supplement](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM2_ESM.pdf)
@@ -103,9 +122,10 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 | H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
 | D-060904, D-1609 | partial | 2 | The preserved primary thicknesses are minima under chapter 6, p. 83. Neither the bedded interval nor the boundary with wind cover proves an intact roof. |
 | NRCS-29, NRCS-30 | partial | 2 | Cinders end at the older soil. The rooted surface records neither the original top nor the individual falls. |
+| NRCS-103, NRCS-104, NRCS-115 | partial | 3 | Only the dark surficial cap has an assignable thickness. Wind stripping and mixing cannot be quantified. |
 | AA–AJ | partial | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
 
-Thus 8 sections are complete and 93 partial, with 52 and 179 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
+Thus 8 sections are complete and 96 partial, with 52 and 182 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
 
 ## Station maps
 
@@ -148,7 +168,7 @@ On 23 December 2026 I checked source and receiving records for **Sunset Crater V
 
 ## Rechecking the readings
 
-This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](soil-provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.
+This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](prairie-provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.
 
 To see every pick on a privately obtained copy of the images, run the following from the repository root with `SOURCE` set to a private directory containing the named originals and the extracted JPEG. This writes only into that directory. The unmarked pixel crops preserve the original line work. Each number on the companion page uses the ID in the adjacent CSV.
 
@@ -196,13 +216,21 @@ marked.save(source / "contacts.png")
 
 `python -m pytest -q tests/test_minimum_fitting.py -k sunset` replays the station transform, minutes, UTM controls, log arithmetic, phase identities, joins, archive split and file digests. `python -m benchmarks.minimum_fit_inputs --bed-sums sunset-crater-1085` checks the declared sums and derived fitting bytes.
 
-## Influence of the two soil profiles
+## Survey sensitivity · 27 December 2026
+
+The three additional preserved minima lower the published Steered Phase Shapes estimate from 0.4325 to **0.4142 km³**. The field gives 2.81, 4.57 and 5.00 cm at NRCS-103, 104 and 115. The 3 cm minima enter the fit as points. The diagnostic estimate shifts from 0.4323 to 0.4140 km³. Omitting the three new pits individually gives 0.4145, 0.4186 and 0.4224 km³ in survey order.
+
+[Measured geographic loss](../../../eruptions/sunset-crater-1085/results/steered-phase-shapes/README.md) improves from 1.053 to 1.032. Quadrant loss rises from 1.145 to 1.194 and distal loss from 0.783 to 0.843. Only eight sites give exact thicknesses.
+
+Diagnostic refits use the same SPS policy and segmented thinning on 1,440 angles and 385 radii. They test sensitivity to field choices. Survey revisions can also change the holdout groups. Lower loss is better.
+
+## Earlier 101-site survey with the first two soil profiles
 
 The volume changes from 0.69798 to **0.69784 km³**. Exploratory regional-flanks fits omitting NRCS-29 and NRCS-30 in turn give 0.6993 and 0.6953 km³. Geographic measured loss increases from 0.688 to 0.909 across just eight beds. The new sites are minima. T05 joins the outer holdout, which retains five measurements.
 
 ## Sensitivity and holdouts
 
-The following checks describe the earlier 97-site survey before the Appendix D and soil survey additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 101-site fit.
+The following checks describe the earlier 97-site survey before the Appendix D and soil survey additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 104-site fit.
 
 [Diagnostic fits](sensitivity.csv) · [Fold scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/folds.csv) · [Station predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/sites.csv)
 
