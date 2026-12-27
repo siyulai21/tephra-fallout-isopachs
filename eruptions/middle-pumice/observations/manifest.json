@@ -1,0 +1,170 @@
+{
+  "input": "data/inputs/middle-pumice-fitting.csv",
+  "input_sha256": "1208d655009247cd6709663690ac036cccdc801683ba8b5d5a5fea10da966ebb",
+  "presentation": {
+    "title": "Middle Pumice (Santorini, Greece)",
+    "age": "141.0 \u00b1 2.6 ka",
+    "target": "MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash",
+    "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+  },
+  "projection": "+proj=laea +lat_0=36.414 +lon_0=25.42 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.42,
+    36.414
+  ],
+  "reported_counts": {
+    "Lower limit": 30,
+    "Measured": 2,
+    "Range": 2
+  },
+  "n_rows": 34,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -24.16334059531352,
+    -194.01497099651465,
+    188.38550763467347,
+    35.343786959031675
+  ],
+  "colour_limits_cm": [
+    1.0,
+    1070.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        169.0571729811993,
+        -178.3563764703292,
+        172.72691310848802,
+        -174.68663634304048
+      ],
+      "input_rows": [
+        34
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -5.9312069694904155,
+        -7.235834213466052,
+        1.1551201571978065,
+        -3.697683115780407
+      ],
+      "input_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -7.63630466322325,
+        -3.697683115780407,
+        -5.353473672525917,
+        2.9114165817905424
+      ],
+      "input_rows": [
+        28,
+        29
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        0.27643879191004855,
+        -3.697683115780407,
+        1.9374609350606404,
+        1.1962823267620801
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        30,
+        31
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -2.2823957593552446,
+        16.015452305557503,
+        1.387344367933496,
+        19.685192432846243
+      ],
+      "input_rows": [
+        35
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        66.23051382102057,
+        -68.4274630118372,
+        91.73543827839254,
+        8.08731036027869
+      ],
+      "input_rows": [
+        32,
+        33
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/middle-pumice-reported.csv",
+  "reported_input_sha256": "70f7bb4d9df15492da1be5ce130b11c5a1f029ed6efeeb20fc756ffe7e127d85",
+  "audit": "data/audits/middle-pumice/provenance.json",
+  "audit_sha256": "4772e014cb096053524ca7011f656da4adb15fd44c6277d3950ac63f34aa60c6",
+  "files_sha256": {
+    "overview.png": "79277d2b7341630e7e1f33e80a9d62dd69b8314f494b1b629eb6fcaf82b8b986",
+    "detail-01.png": "b8654e1b555b8509f528da820a80ca1afe731cee413f87ac2c0c1aea055ba409",
+    "detail-02.png": "df2a8e02ff31e0aeee91e35d438bed777be0cc5c1adefec24586dcbfd2c22c0a",
+    "detail-03.png": "1c5ee5758a246b2395b368d0c7f8ecea034f10152c5e5b65028718c27447ea8f",
+    "detail-04.png": "22490ea81d2a986c6aea264af234d53bfb5fd0c21bf68ab078c4fc0b20a2b394",
+    "detail-05.png": "a9987f518284514eb3dbca1b21f4ab793a452a6a36f3ba35bd638140c121e0b5",
+    "detail-06.png": "2619fd23e3708df17f98620a34db99f1c2aac1c33d165477f5e4921fd5ad3bc3",
+    "sites.csv": "a7b341ae36ae8ea928add9e3346e0f40a0f3d0bc5d2cedadfe3f29bc53de23b7",
+    "README.md": "1dc51f2cc7ab234a8f81c00db196d81ab3e4f98dac26f7e3b8f7c53600b2acba"
+  }
+}

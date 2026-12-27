@@ -18,7 +18,7 @@ Reject nonpositive areas, contours reaching the antipodal rim and changes of mor
 
 | Support tier | Perimeter within survey hull | Distinct sites on each side | Minimum consecutive levels | Cases |
 |---|---:|---:|---:|---:|
-| quarter-perimeter | 25% | 3 | 5 | 56 |
+| quarter-perimeter | 25% | 3 | 5 | 57 |
 | limited-perimeter | 10% | 2 | 5 | 6 |
 | sparse-brackets | unrestricted | 1 | 5 | 4 |
 | short-brackets | unrestricted | 1 | 3 | 1 |
@@ -49,9 +49,9 @@ Contour limits, station enclosure, gap volumes and bend checks use the continued
 
 **Check the distal measurements.** Matching the volume curve can worsen local agreement. At [Kurile Lake](../../eruptions/kurile-lake-ko/README.md) the 1 cm loop has 54% less area. It misses 24 of 42 measured beds at least 1 cm thick, up from four on the native grid. The 20 additional misses cluster across the Sea of Okhotsk. Two lake cores may reflect [sediment focusing](../../data/audits/kurile-lake-ko/README.md), but 18 other beds measure 1–4 cm. At [Veiðivötn](../../eruptions/veidivotn-1477/README.md) the 1 cm loop misses five of 21 such beds, up from zero. These are in-sample checks. Compare `mapped_sps_cm` with `interpolated_median_cm` in each station table. The mapped values govern enclosure.
 
-## What changes across 67 surveys
+## What changes across 68 surveys
 
-The segmented estimate exceeds the native median integral in 8 surveys. In 18 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.
+The segmented estimate exceeds the native median integral in 8 surveys. In 19 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.
 
 | Bulk km³ | Direct SPS | Join (cm) | Core | Segmented tail | Primary | One doubling |
 |---|---:|---:|---:|---:|---:|---:|
@@ -80,6 +80,6 @@ Distal upper-limit loss **worsens** from 0.337 to 0.450 on 141 events. Distal mi
 
 The earlier 65-survey comparison found no inward turns of at least 20° or outward turns of at least 90° at the 2% chord scale across 195 thin levels, against 13 and 3 for Regional Reach.
 
-The [current three-scale reviews](../../eruptions/map-reviews.csv) cover 67 surveys. Of 403 displayed contours, 59 across 41 surveys lie outside the supported anchor. All 403 and the 201 separate checks at 0.1, 0.25 and 0.5 cm resolve as single loops with neither bend flag. The largest relative area discrepancy across 188 extrapolated doubling levels is 0.00020%. Integrating the mapped fields reproduces all 67 segmented volumes within 0.00013%. These checks concern the continuous field before rendering and simplification.
+The [current three-scale reviews](../../eruptions/map-reviews.csv) cover 68 surveys. Of 409 displayed contours, 60 across 42 surveys lie outside the supported anchor. All 409 and the 204 separate checks at 0.1, 0.25 and 0.5 cm resolve as single loops with neither bend flag. The largest relative area discrepancy across 193 extrapolated doubling levels is 0.00020%. Integrating the mapped fields reproduces all 68 segmented volumes within 0.00013%. These checks concern the continuous field before rendering and simplification.
 
-Recomputing enclosure on the mapped surface moves five outer limits down one doubling step. Fourteen surveys use the 0.5 cm floor. In nine of the 67 surveys even that line falls short of 90% enclosure. Smoothness can conceal excess width, as at Spurr, or unresolved secondary directions, as at Laacher See. Mount St. Helens retains a narrow 1 cm tongue but only 141 of 216 modeled records lie within the 0.5 cm contour.
+Recomputing enclosure on the mapped surface moves five outer limits down one doubling step. Fourteen surveys use the 0.5 cm floor. In nine of the 68 surveys even that line falls short of 90% enclosure. Smoothness can conceal excess width, as at Spurr, or unresolved secondary directions, as at Laacher See. Mount St. Helens retains a narrow 1 cm tongue but only 141 of 216 modeled records lie within the 0.5 cm contour.
