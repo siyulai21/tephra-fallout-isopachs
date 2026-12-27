@@ -524,7 +524,7 @@ def mazama_phases(reported):
     # with subset scope. Keep local names on the near-field packages.
     partial = {"B2020-026": "upland_fall", "B2020-033": "upland_fall", "B2020-038": "upland_fall",
                "B2020-021": "C1", "B2020-103": "C1", "B2020-072": "lower_ash",
-               "C2014-SEC5": "residual_pumice", "B2023-GOLD": "coarse_tephra",
+               "B2023-GOLD": "coarse_tephra",
                "SW1995-GLB": "pumiceous_tephra", "J2025-NTL": "coarse_tephra",
                "SC2020-RS16": "discrete_base"}
     for row in mazama_retained(reported):
@@ -552,6 +552,13 @@ def mazama_phases(reported):
                 "Young (1990) pp. 94, 131, sand beneath vitric cap, possible co-Plinian and early co-ignimbrite mix",
                 scope="phase_subset", attribution="ambiguous")
             yield reported_bed(row, vent, ref + " pp. 94, 130–132, vitric cap", "CIA")
+        elif key == "C2014-SEC5":
+            # Both local divisions belong to Young's UPU. Erosion limits the retained thickness.
+            yield reported_bed(
+                row, vent,
+                "Cummings et al. (2014), doi:10.4236/jwarp.2014.619158, §2.1 p. 1764 and pp. 1769–1770, Fig. 9. "
+                "Section 5 piezometer, approximately 150 cm after erosion. Both local pumice units correlate to "
+                "Young UPU. Conditional minimum. [reported C2014-SEC5]", "UPU")
         elif key == "C2014-WIL":
             yield reported_bed(row, vent, ref + " local lower subunit within Young UPU", "UPU")
         elif key.startswith("W2015-RM-"):

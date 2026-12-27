@@ -4,6 +4,8 @@
 
 [Three Oregon soil profiles](OREGON-SOILS.md) add conditional ceilings. The phase register now has 555 readings at 351 sections.
 
+Assigning the Section 5 residual bed to UPU changes the [joint sum](../../../eruptions/mazama/README.md#joint-sps-by-phase) from 181.97 to 182.09 km³. Measured package loss over 282 held-out predictions falls from 0.830 to 0.828. The 49 measured section predictions retain block loss of 1.444. The principal survey and single-field estimate are unchanged.
+
 [Eleven Glacier National Park logs](GLACIER-BOGS.md) extend the distal survey with two measured beds and nine conditional ceilings.
 
 The [Mount Rainier logs](RAINIER.md) add five layer O localities and relocate the McNeeley section. Use the 5–6 cm field interval there. That edition of the [phase register](../../inputs/mazama-phases.csv) had 552 rows.
@@ -30,13 +32,13 @@ The [phase table](../../inputs/mazama-phases.csv) has **541 readings at 337 sect
 
 | Observation | Count | Treatment |
 |---|---:|---|
-| BAB, LPU, DAB, UPU | 56, 98, 49, 117 | Each constrains its own field, including eight ash ceilings. |
+| BAB, LPU, DAB, UPU | 56, 98, 49, 118 | Each constrains its own field, including eight ash ceilings. |
 | Joined LPU+UPU | 6 | A single observation of the two pumices. Both ash units and the later cap remain separate. |
 | CIA | 2 | Newberry supplies a conditional minimum. The Mount Bachelor contact is disputed. |
 | Unseparated distal fallout | 189 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. A complete local bed does not establish the presence of all five units. |
-| Other local components | 19 | The Newberry sand has two possible contributors. The other 18 correlations remain unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave out of assumed totals. See the [site ledger](LOCALITIES.md). |
+| Other local components | 18 | The Newberry sand has two possible contributors. The other 17 correlations remain unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave out of assumed totals. See the [site ledger](LOCALITIES.md). |
 
-For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 327 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
+For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 328 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
 
 ## Reading the sections
 
@@ -44,7 +46,7 @@ For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five label
 * Of 138 sections, 115 contribute 314 rows. Sections 79, 84 and 102 add 1, 7 and 13 cm of basal ash. Sections 86, 135, 136, 146, 147 and 149 add joined pumices of ≥1,200, 1,000, 60, ≥500, 550 and ≥300 cm. Section 135 also has 7 cm of basal ash. Count J once even if repeated in both tables. Twenty sections have no usable Th reading in these four units. Retain the duplicate safeguards on 47, 103 and 128.
 * [Buckland S1](../../sources/mazama/buckland2024-s1.xlsx), samples MZ18061, 065 and 088, supplies 44 cm UPU and 12 cm LPU at Mount Bachelor and 35–40 cm UPU at Upper Kirk Road. The latter excludes 20 cm of slope cover. The [2020 photograph](https://doi.org/10.1007/s00445-020-1362-1), Fig. 3a, gives 7.6 cm of fine ash at Bachelor. Keep its assignment ambiguous given the [contact discrepancy](../../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor). No additional 64 cm total enters.
 * At Newberry, Young pp. 94, 130–131 describes 30–40 cm of underlying pumice across the three medial exposures, then 7 cm of dark sand and 3 cm of vitric ash at this exposure. Young identifies both co-Plinian and early co-ignimbrite material as possible contributors to the sand. Keep the local name and mark its attribution ambiguous. Only the cap with 33% mafic scoria constrains CIA. The coordinate locates the caldera. Do not copy the shared range to a different Bachelor pit or a guessed Fort Rock station. The Fort Rock cap (1.5 cm) and Elkhorn homogeneous ash (20–22 cm) still lack unique locations in the [other sections](additional-localities.csv).
-* [Cummings et al.](https://doi.org/10.4236/jwarp.2014.619158), pp. 1764–1766, place the local lower pumice at Wilshire within UPU. Retain ≥87 cm. No such tie is assumed for the residual Section 5 bed, Gold Lake, North Twin or the [other local components](BOUND_REVIEW.md). The [Kootenai section](DATED_SECTIONS.md) preserves BCV1 and BCV2 separately at 1.5–2 and 0.5–1 cm. BCV3 has no thickness. The 2 cm minimum on the combined target stays in the principal survey only.
+* [Cummings et al.](https://doi.org/10.4236/jwarp.2014.619158), pp. 1764–1766, place the local lower pumice at Wilshire within UPU. Retain ≥87 cm. Section 2.1 (p. 1764) correlates both local divisions with Young’s UPU. The Section 5 piezometer in Fig. 9 (pp. 1769–1770) preserves approximately 150 cm after erosion of most of the local upper unit. Keep C2014-SEC5 as one UPU minimum in a partial section. No such tie is assumed for Gold Lake, North Twin or the [other local components](BOUND_REVIEW.md). The [Kootenai section](DATED_SECTIONS.md) preserves BCV1 and BCV2 separately at 1.5–2 and 0.5–1 cm. BCV3 has no thickness. The 2 cm minimum on the combined target stays in the principal survey only.
 
 ### Young’s sampled horizons and the reworked cap at section 104
 

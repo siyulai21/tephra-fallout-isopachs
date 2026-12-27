@@ -955,12 +955,44 @@
         "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
       },
       "file": "inputs/laacher-see-second-review-fitting.csv",
-      "audit": "audits/Laacher-See/second-review/provenance.json",
+      "audit": "audits/Laacher-See/second-review/core-provenance.json",
       "audit_case": "principal",
       "reported_file": "inputs/laacher-see-second-review-reported.csv",
       "phases_file": "inputs/laacher-see-phases.csv",
-      "archive_evidence": "audits/Laacher-See/second-review/archive-probes.json",
+      "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
       "previous_inputs": [
+        {
+          "file": "eruptions/Laacher_See_second_review_fit.csv",
+          "reported_file": "eruptions/Laacher_See_second_review.csv",
+          "audit": "audits/Laacher-See/second-review/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Laacher-See/second-review/archive-probes.json",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "phases_file": "replay/laacher-see-pre-cores-phases.csv",
+          "revision": "d389c6acdfff0b674939f22e17a25764d9977261",
+          "wrapped_archive": true,
+          "phase_baseline": true,
+          "sha256": "70f22d9e64eaedb9073c98888842c2ffe3935e58ec5bf512ba4c9fceeb3fff73",
+          "reported_sha256": "fbc5009c3d574176bac9e5a24b6ef0776b8a8c4f564ab66ee85e2f26c3682549"
+        },
+        {
+          "audit": "audits/Laacher-See/second-review/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "revision": "d389c6acdfff0b674939f22e17a25764d9977261",
+          "file": "eruptions/Laacher_See_second_review.csv",
+          "sha256": "fbc5009c3d574176bac9e5a24b6ef0776b8a8c4f564ab66ee85e2f26c3682549"
+        },
         {
           "audit": "audits/Laacher-See/provenance.json",
           "audit_case": "principal",
@@ -980,11 +1012,7 @@
           "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "previous_inputs": []
         }
-      ],
-      "published_paths": {
-        "file": "eruptions/Laacher_See_second_review_fit.csv",
-        "reported_file": "eruptions/Laacher_See_second_review.csv"
-      }
+      ]
     },
     {
       "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",

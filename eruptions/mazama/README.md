@@ -41,14 +41,14 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 182 | 30.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 31.71 | 27.5% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 182.1 | 30.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 31.81 | 27.5% |
 | [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2578 | 38.0% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1631 | 48.5% |
 | [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.117 | 0.0% |
-| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.779 | 5.8% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.778 | 5.8% |
 | [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.662 | 13.9% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 22.51 | 35.7% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 22.61 | 35.7% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 150.3 | 30.7% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed.

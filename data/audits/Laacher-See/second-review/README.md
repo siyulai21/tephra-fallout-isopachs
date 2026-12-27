@@ -1,12 +1,22 @@
-# Laacher See airfall · second field review
+# Laacher See airfall
 
-## Local section coverage
+## Current field review
+
+[Lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](core-provenance.json) · [Observation atlas](../../../../eruptions/laacher-see/observations/README.md)
+
+The [reported](../../../inputs/laacher-see-second-review-reported.csv) and [fitting](../../../inputs/laacher-see-second-review-fitting.csv) tables have 162 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 165 constraints at the same 162 sections. Forty-nine sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
+
+The [second review](localities.csv) and its [source probes](archive-probes.json) preserve the evidence behind 149 earlier observations. Apply [these changes](decisions.csv) before using the records below. In particular, LST-630 now has a ceiling, LST-518 and LST-551 give way to individual core logs, and LST-527 uses HZM-B/C. An occurrence in the earlier probe inventory adds no independent measurement.
+
+## Second review archive
+
+### Previous local coverage assessment
 
 **laacher-see** · Of the previously undecided sections, 26 were judged complete and 109 partial. The LLST, MLST and ULST component surveys generally isolate one or more members. Treat those selections and unassigned units as partial. LST-565 spans lower through upper members. Use that span and the undivided distal marker inventories as the local deposit.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**149 principal observations at 149 positions**, up from 136. The target combines the lower, middle and upper Laacher See airborne sequence. The reference age of [13,006 ± 9 cal yr BP](https://doi.org/10.1038/s41586-021-03608-x) identifies the eruption. It is not an independent dating result for each archive.
+**149 earlier observations at 149 positions**, up from 136. The target combines the lower, middle and upper Laacher See airborne sequence. The reference age of [13,006 ± 9 cal yr BP](https://doi.org/10.1038/s41586-021-03608-x) identifies the eruption. It is not an independent dating result for each archive.
 
 [Reported events](../../../eruptions/Laacher_See_second_review.csv) · [Fitting input](../../../eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Numbered observation atlas](../../../../eruptions/laacher-see/observations/README.md)
 
@@ -64,7 +74,7 @@ At Nahe the 2 cm peak bin supplies 320 shard·cm/g. Conversion to shards per are
 
 ## Lower, middle and upper fallout
 
-The [phase table](../../../inputs/laacher-see-phases.csv) covers the 149 survey positions and one additional pit. It contains 153 constraints. The 24 December 2026 review traced Laacher See, Laacher Bims, LST, Britzbänke, Nickenich, the named soil profiles and lake series through the [649 decisions](localities.csv), German logs and field literature. A reported site range, core group or settlement proxy remains one record. It cannot link beds at different coordinates.
+The [earlier phase table](../../../replay/laacher-see-pre-cores-phases.csv) covered those 149 positions and one additional pit in 153 rows. The 24 December 2026 review traced Laacher See, Laacher Bims, LST, Britzbänke, Nickenich, the named soil profiles and lake series through the [649 decisions](localities.csv), German logs and field literature. A reported site range, core group or settlement proxy remains one record. It cannot link beds at different coordinates.
 
 Use [Riede’s original LSTbase](https://doi.org/10.5281/zenodo.13732535), column I, with the literal label in the reference. LLST and ULST name the lower and upper units. MLST spans A, B and C, with C1–C3 kept distinct where known. A combined label on one row describes one package. A question mark, competing B/C2 assignments or an unresolved slash grouping keeps attribution ambiguous. Kruft has an explicit joint attribution. A selected 240 cm LLST at Geilen and 600 cm LLST plus MLST-B at Kruft are measurements of those components and minima on the principal target. Keep nearby unassigned quarry packages separate from undifferentiated distal ash. No full local sequence follows from the label alone.
 
@@ -74,10 +84,10 @@ Use [Riede’s original LSTbase](https://doi.org/10.5281/zenodo.13732535), colum
 |---|---|
 | LST-143, LST-624 | [Birks & Lotter (1994), Figs. 2–3](https://doi.org/10.1007/BF00677991). RO-6 contains 10 mm within fine-detritus gyttja. RL-250 has 5 mm in lake marl at 776.5 cm. |
 | LST-481 | [Chen’s LUTTERS2 log](https://doi.org/10.1594/PANGAEA.56808) brackets the ash at 845–870 cm in a 10.67 m profile of muds and peat. Its internal correlation remains tentative. |
-| LST-527 | [Lotter et al. (1995), Tables 1 and 3](https://doi.org/10.1007/BF00682592) show the homogeneous bed between laminated gyttjas in overlapping HZM-B/C cores. The 941.5–949.3 cm interval gives 7.8 cm. Rounded contacts give 8 cm, also reported for HZM by Birks & Lotter. Use 7.8–8 cm once at the lake proxy. The principal 9 cm refers to a wider B/E/F/D/C/P/H/Q/G group with no unique drive. Check that group before revising the survey. |
+| LST-527 | [Lotter et al. (1995), Tables 1 and 3](https://doi.org/10.1007/BF00682592) show the homogeneous bed between laminated gyttjas in overlapping HZM-B/C cores. The 941.5–949.3 cm interval gives 7.8 cm. Rounded contacts give 8 cm, also reported for HZM by Birks & Lotter. Use 7.8–8 cm once at the lake proxy. The earlier 9 cm described the wider B/E/F/D/C/P/H/Q/G group without a unique drive. |
 | LST-535 | [Brauer et al. (2000), Meerfelder Maar](https://doi.org/10.1017/S0033822200030307) report 7 cm of dark coarse sand at 8.40 m within the lake profile, separate from the younger 0.3 mm Ulmener marker. Phase unknown. |
 
-**Why 135 coverage decisions remain unknown.** The [locality ledger](localities.csv) still leaves 74 measurements, 53 ranges and eight ceilings without a secure whole-section interpretation. Only 45 of these have any entry in depth column L. Thirteen give a hyphenated depth range. Stratigraphic windows can be broader than the named bed (Sawallisches Luch and Schwanensee), include a hiatus or secondary sediment (Rotes Moor and Hohe Wurzel), or combine exposures (Brey). Even where the endpoints agree arithmetically, check the original contacts before promoting them. Priority follow-ups are Strahl’s BRE-D and WIT E profiles and Enters et al.’s SAC05/15. The catalogue’s primary-fall classification concerns emplacement.
+**Earlier limitations on contact evidence.** The [locality ledger](localities.csv) still leaves 74 measurements, 53 ranges and eight ceilings without a secure whole-section interpretation. Only 45 of these have any entry in depth column L. Thirteen give a hyphenated depth range. Stratigraphic windows can be broader than the named bed (Sawallisches Luch and Schwanensee), include a hiatus or secondary sediment (Rotes Moor and Hohe Wurzel), or combine exposures (Brey). Even where the endpoints agree arithmetically, check the original contacts before promoting them. Priority follow-ups are Strahl’s BRE-D and WIT E profiles and Enters et al.’s SAC05/15. The catalogue’s primary-fall classification concerns emplacement.
 
 ### NU01 · Nickenich pit
 
@@ -102,10 +112,10 @@ convert lst.png -crop 130x120+280+575 +repage -scale 400% NU01-detail.png
 
 The only pit dot rereads at (345,633) px from the top left, about 6 px across. With north up and 102 px per 5 km, the offset from the town centre (340,612) is 245 m east and 1,029 m south. Apply that vector on WGS84 to [GeoNames](https://download.geonames.org/export/dump/DE.zip) 2863732 (7.32728 E, 50.41421 N), giving 7.331 E, 50.405 N. Independent checks at Kruft (350,675, 2883471), Laacher See (249,610, 2882146) and Plaidt (437,667, 2853471) give pit estimates of (7.330,50.402), (7.337,50.402) and (7.329,50.408). Allow roughly kilometre-scale uncertainty in this sketch. GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a repeat reading by one reviewer.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `0564aeb285128c6864815017f13301a06ed8d84d60749cec1cf7e25a02abe7ae`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Current phase table SHA-256 `71e25eda9337c146f26adf610e44e739201ed263aca38eab3dfdf532e33d8150`.
 
 ## Coverage and reproducibility
 
-The [sector deletion checks](coverage.csv) describe sampling from 50.41667° N, 7.26667° E. Seventy observations are northeast of the vent. The farthest positive site there is Vallensgård Mose at 736 km. The only NW positive is 2.36 km away. The five conditional ceilings may test thickness locally but add no positive reach. Refit with the ceilings omitted and weakened, and test deletion of local envelopes, shared-source ranges, shelter complexes and proximal minima. Existing [model results](../../../../eruptions/laacher-see/README.md) use the previous input.
+The [sector deletion checks](coverage.csv) describe sampling from 50.41667° N, 7.26667° E. Seventy observations are northeast of the vent. The farthest positive site there is Vallensgård Mose at 736 km. The only NW positive is 2.36 km away. The five conditional ceilings may test thickness locally but add no positive reach. Refit with the ceilings omitted and weakened, and test deletion of local envelopes, shared-source ranges, shelter complexes and proximal minima. For the updated reconstruction see the [current case](../../../../eruptions/laacher-see/README.md).
 
 Run `python -m benchmarks.european_airfall --verify` and `python -m pytest -q tests/test_european_airfall.py`. See [input identities](provenance.json), [source inspections](sources.csv), [first review](../README.md) and [first ledger](../localities.csv).

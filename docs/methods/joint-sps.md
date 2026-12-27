@@ -6,7 +6,9 @@ Use **Single field** for the catalogue’s main estimate of the named target. Us
 
 ## Reading the map
 
-The first release covers 26 eruptions, 115 named packages and 7,151 source readings. The 177 available layers include individual fields, pooled Mazama lower pumice, named subtotals and, for 17 eruptions, inferred excess and a sum including it. The other nine have a subtotal only. This leaves open how much additional ash is present. Never add a subtotal to a constituent or add the single field to the joint fit.
+The current catalogue offers joint maps for 25 eruptions. The [Laacher See field review](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage) leaves only ULST independently mappable. Its whole-eruption map and all measured beds remain available. The original comparisons below describe the [first release](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/comparisons/joint-volumes.csv).
+
+The first release covered 26 eruptions, 115 named packages and 7,151 source readings. The 177 available layers include individual fields, pooled Mazama lower pumice, named subtotals and, for 17 eruptions, inferred excess and a sum including it. The other nine have a subtotal only. This leaves open how much additional ash is present. Never add a subtotal to a constituent or add the single field to the joint fit.
 
 Choose **Layer evidence** to see the associated constraints. A marker on a summed map can represent a whole section or a lower bound from a partial stack. A hollow circle on an excess map shows a positive initial discrepancy. Choose **All reported beds** and select any site to recover the original measurements, limits, ranges, attribution, completeness and source. A cross marks mixed observations. Colour indicates a thickness bracket. Keep the extent fixed to compare geometry. The [interpretations](../../eruptions/phase-interpretations.json) identify plausible sources of unresolved thickness in each case.
 
@@ -74,7 +76,7 @@ These are development checks using four spatial blocks and a separate outer quar
 
 The [previous comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1863c03a33da8f67c2cf7a4b63a599b7dbd36dd0/comparisons/joint-scores.csv) used the stricter screen and a factor of three. All four measured means improve, though the native controls still predict better, especially at distal sections. For bounds the CSV gives log distance to the permitted set, zero inside it. Some results worsen. The spatial-block mean for section minima rises from 0.372 to 0.380. The distal package mean for 18 intervals rises from 1.113 to 1.156. Scores exclude rows without matched predictions and report coverage separately.
 
-Fuji 1707 and Laacher See remain outside the soft range at 8.84 and 2.75 times their respective single-field volumes. In Fuji about 84% of the sum depends on extrapolation. Keep these estimates exploratory. None of these checks validates an unseen tail, independent phase attribution or a joint volume interval.
+In the first release, Fuji 1707 and Laacher See fell outside the soft range at 8.84 and 2.75 times their respective single-field volumes. In Fuji about 84% of the sum depends on extrapolation. Keep these estimates exploratory. None of these checks validates an unseen tail, independent phase attribution or a joint volume interval.
 
 ## Reproduction
 

@@ -27,12 +27,14 @@ The article landing page and SSRN delivery links did not return the full manuscr
 | [Machida and Arai 1978, regional sections](https://www.jstage.jst.go.jp/article/jaqua1957/17/3/17_3_143/_pdf/-char/ja) | `247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d` |
 | [Haruta and Maeno 2024, climactic ash](https://www.jstage.jst.go.jp/article/vsj/2024/0/2024_215/_pdf/-char/ja) | `94b613f2567d76ddc5b3dc44ed94677641a1e8425b9547a2bf5b9687328ba684` |
 | Moriwaki et al. (2011), accepted manuscript, Fig. 2 | `4761c3f7c245328cdd8279ac3419a66b79725b60f9d2cfd48fd595f11836c19b` |
+| [Ishimura et al. (2010), MK09 log and map](https://doi.org/10.5026/jgeography.119.775) | `eedb65cf8c62164c5051642f7f153ccbc9e2000ef0f9fc28cc7084716c2519fc` |
+| [Takemura et al. (1994), Lake Mikata MK comparison](https://doi.org/10.5026/jgeography.103.233) | `7c9b233cfcaf6472ca59ddc897f029440790675c93614a2511a06a4064952393` |
 | IODP 346, U1428 visual core descriptions | `a0aa54e1098b54bb8e57c10832361a64a1ac46023fd42c4ff697ef7d0fc23348` |
 | IODP 346, U1429 visual core descriptions | `27c5a33174eb120bf1010497af1dedf00b817ee0977a24097e3b18fce05f799e` |
 | Sagawa et al. (2018), supplementary tephra table | `00cf90fb237ca1618847a7b3f5e676947601dc01537111dc39f0cf2321a19012` |
 | Albert et al. (2019), manuscript, Table 1 | `d4df712c31b54da1950b2bd6425ebe90767d6b40b128ac1281d6e073f8c888ce` |
 | Maruyama et al. (2019), SG93 and SG06 | `d21a40dc5dd622702d780ab81da519447b418db12ead30ce10d6649f071e027b` |
 
-The [additional K-Ah sections](../../audits/kikai-akahoya/README.md#additional-k-ah-sections) document primary references, position checks and conversions for the four manual station readings in the replay. The other 23 additional readings come directly from column AA above.
+The [additional K-Ah sections](../../audits/kikai-akahoya/README.md#additional-k-ah-sections) document primary references, position checks and conversions, including the Lake Mikata MK09 core. The 23 Nishihara readings come directly from column AA above.
 
 To check the local evidence, run `python -m benchmarks.kikai_airfall --verify` at the repository root. Without the flag, the program regenerates the reported, fitting and phase files, the section, locality, alias, neighbour and comparison tables, and the archive and provenance records. The human-reviewed source transcription and narrative are retained separately.
