@@ -41,6 +41,12 @@ On the 21 previously skipped folds, 456 of 478 measurements are directional. Rad
 
 **Keep the adverse evidence.** On common folds distal upper-limit loss is 0.458 against Regional’s 0.342. Santa María quadrant loss weighted by measured readings is 7.09 against 3.51. On four new distal Macá measurements the revision scores 3.167 against 2.979. Rotating buffered quadrants by 37° gives MAE 1.388 against the proposal’s 1.389 over 3,133 paired readings. Repeated use of these surveys makes this a sensitivity check. External validation remains open.
 
+### Additional survey after model development
+
+Okmok II entered the catalogue in [#395](https://github.com/siyulai21/tephra-fallout-isopachs/pull/395). The final nine rows replay the original proposal and revised SPS on the same observations and buffered partitions as Regional Reach. The 529-fold summary above predates this addition. No coefficients or screening rules changed for Okmok.
+
+Geographic loss on three measured beds drops from Regional’s 2.356 to 2.161. For 23 minima the corresponding exceedance loss drops from 0.972 to 0.839. Both comparisons reverse for withheld quadrants (3.048 to 3.453 and 1.053 to 1.089). Only one of three quadrant measurements falls in the nominal 95% interval. The sole distal measurement scores 2.051 against 1.975. The distal split repeats geographic block 3 and provides no additional independent test. The near-vent loops are smooth but the offshore northwest and southeast closures remain weakly constrained.
+
 ## Geological review
 
 Across 64 surveys, check 0.1 and 0.25 cm and doublings from 0.5 cm to each peak. All 702 revised rings close around the vent. The [2% perimeter screen](../ADDING_METHOD.md#quantifying-contour-shape) found no inward 20° or outward 90° bends on either proposal-matched or refined grids. Regional had 35 and 9. At 5%, outward turns increased from 29 in original SPS to 42, including 14 at Askja, 11 at St. Helens and 8 at Millennium. Tajogaite’s 0.5 cm contour has a broad inward turn. These are prompts for visual inspection.
