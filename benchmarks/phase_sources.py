@@ -973,7 +973,7 @@ def aira_phases(reported):
                     "Position from doi:10.1594/PANGAEA.794912. Repeat Oki Ridge station, separate hole.",
                     scope="undifferentiated_distal", attribution="unknown")
 
-    for r in rows(folder / "yamato-at.csv"):
+    for r in rows(DATA / "audits/aira-osumi/yamato-at.csv"):
         yield phase_row(r["EvidenceID"], r["EvidenceID"], r["Site"], r["Lon"], r["Lat"], vent,
                         "undifferentiated", r["Thickness"], r["Reference"],
                         scope="undifferentiated_distal", attribution="unknown")

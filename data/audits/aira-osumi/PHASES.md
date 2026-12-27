@@ -2,7 +2,7 @@
 
 ## Yamato Bank, Oki Trough and two land sections
 
-On 27 December 2026, [four more AT records](../../sources/aira-osumi/yamato-at.csv) brought the [phase register](../../inputs/aira-osumi-phases.csv) to **268 readings in 236 sections**. The [reported survey](../../inputs/aira-osumi-yamato-reported.csv) and [fitting input](../../inputs/aira-osumi-yamato-fitting.csv) represent 218 stations, with 45 measurements, 158 minima, 12 intervals and three ceilings. [Input checksums](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
+On 27 December 2026, [four more AT records](yamato-at.csv) brought the [phase register](../../inputs/aira-osumi-phases.csv) to **268 readings in 236 sections**. The [reported survey](../../inputs/aira-osumi-yamato-reported.csv) and [fitting input](../../inputs/aira-osumi-yamato-fitting.csv) represent 218 stations, with 45 measurements, 158 minima, 12 intervals and three ceilings. [Input checksums](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
 
 In all four sections the identifiable AT bed has sediment above and below. Infer complete local preservation at the scale of the logged bed. None of the logs resolves the proportions of AT1, AT3 or AT4. Use one undifferentiated reading per section. The local sedimentary record can differ from original deposition through compaction, mixing or loss, especially offshore.
 
