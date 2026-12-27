@@ -1,5 +1,6 @@
 """Regression checks on synthetic thickness data and the frozen Mazama input."""
 import csv
+from decimal import Decimal
 
 import numpy as np
 import pytest
@@ -96,11 +97,6 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
         paulina = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
     assert len(paulina) == 354 and paulina.keys() - bogs.keys() == ceilings.keys()
     assert {key: latest[key] for key in paulina} == paulina
-    with (data_directory() / "sources/mazama/blues-soils.csv").open(newline="") as stream:
-        mantles = {row["EvidenceID"]: row["upper_cm"] for row in csv.DictReader(stream)}
-    assert len(mantles) == 20 and latest.keys() - paulina.keys() == mantles.keys()
-    ceilings.update(mantles)
-    assert latest.keys() - bogs.keys() == ceilings.keys()
     for key, limit in ceilings.items():
         assert (latest[key]["Kind"], latest[key]["Limit_cm"]) == ("upper_limit", limit)
     assert {key: bogs[key] for key in rainier} == rainier
@@ -121,6 +117,26 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     previous, old = audited_data(data_directory() / edition["file"])
     assert len(previous.xy) == 271 and old["input_sha256"] != meta["input_sha256"]
     assert old["input_sha256"] == "1554141b67af566055595624bb7295c40c6da4500f95bc78c912e9d8b07a1b29"
+
+
+def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
+    from src.empirical_isopach.core.catalog import data_directory
+
+    root = data_directory()
+    with (root / "sources/mazama/blues-soils.csv").open(newline="") as stream:
+        soils = list(csv.DictReader(stream))
+    with resolve_dataset("Mazama").open(newline="") as stream:
+        current = list(csv.DictReader(stream))
+    with (root / "replay/mazama-pre-blues-fitting.csv").open(newline="") as stream:
+        previous = list(csv.DictReader(stream))
+    assert current[:len(previous)] == previous
+    assert len(soils) == 20
+    for log, row in zip(soils, current[len(previous):], strict=True):
+        assert log["EvidenceID"] == row["EvidenceID"]
+        assert log["Kind"] == row["Kind"] == "upper_limit"
+        scale = {"inches": Decimal("2.54"), "cm": Decimal(1)}[log["unit"]]
+        cm = (Decimal(log["base"]) - Decimal(log["top"])) * scale
+        assert 0 < cm == Decimal(log["upper_cm"]) == Decimal(row["Limit_cm"])
 
 
 def test_young_overprinted_sections_keep_their_own_coordinates_and_readings():

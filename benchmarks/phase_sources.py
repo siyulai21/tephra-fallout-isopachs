@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "comparisons/phase-fields/sources"
 MAZAMA = DATA / "audits/Mazama"
+BLUE_MOUNTAINS = DATA / "sources/mazama/blues-soils.csv"
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
 SOURCE = DATA / "sources/pinatubo-1991"
@@ -461,19 +462,6 @@ def mazama_retained(reported):
     return retained
 
 
-def blue_mountains():
-    """Recompute mineral-mantle ceilings and retain the field order after the glacier bogs."""
-    for field in rows(DATA / "sources/mazama/blues-soils.csv"):
-        scale = {"inches": Decimal("2.54"), "cm": Decimal(1)}[field["unit"]]
-        cm = (Decimal(field["base"]) - Decimal(field["top"])) * scale
-        if (cm <= 0 or cm != Decimal(field["upper_cm"]) or cm != Decimal(field["Limit_cm"])
-                or field["Kind"] != "upper_limit"):
-            raise ValueError(f"Check the mantle at {field['EvidenceID']}")
-        yield {key: field[key] for key in (
-            "Lon", "Lat", "Thickness", "Kind", "Limit_cm", "Lower_cm", "Upper_cm",
-            "EvidenceID", "Site", "Reference", "Evidence", "Qualification")}
-
-
 def mazama_phases(reported):
     """Preserve Young's wider stratigraphic window separately from the climactic fit."""
     from .mazama_window import MARKERS, read_sections
@@ -602,7 +590,7 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
     yield from mazama_glacier_bogs(vent)
-    for row in blue_mountains():
+    for row in rows(BLUE_MOUNTAINS):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
@@ -2241,9 +2229,9 @@ def verify_companions():
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
-            for row in blue_mountains():
-                site = dict.fromkeys(survey[0], "")
-                site.update(row, Pseudo="No")
+            for row in rows(BLUE_MOUNTAINS):
+                site = {key: row.get(key, "") for key in survey[0]}
+                site["Pseudo"] = "No"
                 survey.append(site)
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
