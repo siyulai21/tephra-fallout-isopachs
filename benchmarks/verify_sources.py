@@ -56,6 +56,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums lower-pumice-2", ("lower-pumice-2",)),
     Check("minimum_fit_inputs --phase-sums okmok-ii", ("okmok-ii",)),
     Check("minimum_fit_inputs --phase-sums akutan-1600", ("akutan-1600",)),
+    Check("minimum_fit_inputs --phase-sums fuji-omuro", ("fuji-omuro",)),
     Check("minimum_fit_inputs --phase-sums makushin-driftwood", ("makushin-driftwood",)),
     Check("minimum_fit_inputs --phase-sums pelee-p1", ("pelee-p1",)),
     Check("minimum_fit_inputs --direct-sections mentolat-men1", ("mentolat-men1",)),

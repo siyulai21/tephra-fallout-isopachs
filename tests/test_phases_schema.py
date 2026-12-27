@@ -3045,3 +3045,81 @@ def test_akutan_logged_sections_and_sampling_windows():
     assert (totals["A2324"]["Lower_cm"], totals["A2324"]["Upper_cm"]) == ("65", "66")
     assert (beds["FB"][0]["Lower_cm"], beds["FB"][0]["Upper_cm"]) == ("150", "180")
     assert (totals["FB"]["Limit_cm"], totals["LV"]["Limit_cm"]) == ("150", "20")
+
+
+def test_fuji_omuro_whole_outcrops_and_unit_stacks():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from benchmarks.pacific_fuji_sources import coordinate, source_hashes, table, workbook
+
+    slug = "fuji-omuro"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    beds = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
+    assert len(totals) == len(beds) == len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 39
+    assert sum(map(len, beds.values())) == 44
+    audit = DATA / "audits" / slug
+    sites = read(audit / "localities.csv")
+    hashes = source_hashes()
+    register = table(hashes, "702_1")
+    assert len(sites) == 233
+    assert sum(bool(r["O_cm"]) for r in sites) == 34
+    for k, site in enumerate(sites, 1):
+        raw = register[k + 3]
+        assert site["Loc"] == raw["A"] == str(k)
+        assert site["O_cm"] == raw.get("O", "")
+        size = raw.get("P", "")
+        assert site["P_clast_cm"] == (coordinate(size) if size[:1].isdigit() else size)
+        if not site["O_cm"]:
+            assert site["SectionID"] == ("TKZ" if k == 175 else "")
+            continue
+        row = totals[site["SectionID"]]
+        assert row["Site"] == (raw["C"].zfill(8) if k == 169 else raw["C"])
+        for field, col in (("Lon", "F"), ("Lat", "E")):
+            assert Decimal(row[field]) == Decimal(coordinate(raw[col]))
+        assert raw["O"] == (row["Thickness"] or ">" + row["Limit_cm"])
+
+    profiles = workbook(hashes, "gsj_openfile_732_3.xlsx")
+    for key in ("FJ702-067", "FJ702-068"):
+        log = profiles[totals[key]["Site"]]
+        assert [b["Thickness"] for b in beds[key]] == [log[15]["B"], log[14]["B"]]
+        assert all("大室山" in log[j]["C"] for j in (14, 15))
+    assert profiles["181113-2"][30]["B"] == totals["TKZ"]["Thickness"] == "10"
+    assert beds["TKZ"][0]["PhaseAttribution"] == "ambiguous"
+    assert [(b["Phases"], b["Thickness"]) for b in beds["OM705"]] == [
+        ("I", "260"), ("II", "220"), ("III", "120"), ("IV", "105")]
+    assert totals["OM705"]["Thickness"] == "705"
+    assert {k: r["Limit_cm"] for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
+        "FJ702-164": "50", "FJ702-196": "376", "NE54p": "10", "NE56": "18", "NE325": "40"}
+    assert endpoints(beds["NE56"][0]) == (18, 30)
+
+
+def test_fuji_omuro_nakano_station_transform():
+    import numpy as np
+
+    marks = read(DATA / "audits" / "fuji-omuro" / "stations.csv")
+    totals = {r["EvidenceID"]: r for r in read(DATA / TABLES["fuji-omuro"]["reported_file"])}
+    assert len(marks) == 12
+    assert {r["SectionID"] for r in marks if r["Use"] == "map"} == {"NE54p", "NE56", "NE325", ""}
+
+    def design(mark):
+        x, y = int(mark["X_px"]), int(mark["Y_px"])
+        return np.array([[1, 0, x, y], [0, 1, -y, x]])
+
+    def metres(mark):
+        r = totals[mark["SectionID"]]
+        return [(float(r["Lon"]) - 138.79) * 90780, (float(r["Lat"]) - 35.45) * 110950]
+
+    controls = [m for m in marks if m["Use"] == "control"]
+    params = np.linalg.lstsq(np.vstack(list(map(design, controls))),
+                             np.ravel(list(map(metres, controls))), rcond=None)[0]
+    for mark in marks:
+        estimate = design(mark) @ params
+        if mark["Use"] == "map":
+            if mark["SectionID"]:
+                np.testing.assert_allclose(estimate, metres(mark), atol=0.01)
+        else:
+            residual = np.linalg.norm(estimate - metres(mark))
+            assert round(residual) == int(mark["Residual_m"])
+            if mark["Use"] == "held":
+                assert residual < 40
