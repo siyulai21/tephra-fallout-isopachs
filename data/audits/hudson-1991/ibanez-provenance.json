@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "b220f0a3054f4916d92628a202279d5be2cfa6e6ea53f15630f9a2acb03ce83c",
+      "definition": "Both August 1991 falls. The Río Ibáñez southeast package is 110–130 cm and supplies a 110 cm minimum on the eruption."
+    }
+  },
+  "accounts": "audits/hudson-1991/IBANEZ.md",
+  "previous_audit": "audits/hudson-1991/magdalena-provenance.json",
+  "phase_register": "inputs/hudson-1991-phases.csv",
+  "phase_sha256": "9a620dedd35ba4574216773caf075050fe06a3a43f526fbd9515f513cdf14bc6",
+  "fitting_sha256": "0e5d7c94059e22d5b9f3761786862768512c3c43e023c9246a31e1319d25e74d",
+  "rows_fitted": 133,
+  "distinct_fitted_coordinates": 133,
+  "reported_events": {
+    "measurement": 100,
+    "interval": 5,
+    "lower_limit": 28
+  },
+  "section_completeness": {
+    "sections": {
+      "complete": 97,
+      "partial": 41
+    },
+    "phase_rows": {
+      "complete": 97,
+      "partial": 58
+    }
+  },
+  "archive_records": 79,
+  "source_sha256": {
+    "audits/hudson-1991/Deruelle-1993.csv": "8b436ccd4f8c8a00edaa4ceebfba9d93170cd341e1cc6d72fd4ef48ad7e10ac7",
+    "audits/hudson-1991/magdalena-provenance.json": "3d73450b96c0b50d2df50e14d8522f2fc1cf71129dddcc491acca02ecd80c99b",
+    "replay/hudson-1991-pre-ibanez-reported.csv": "26bba8728c1e010406e382509bf28ee11055f88ba4f7d62e3cfd9f1bc21aedd0",
+    "replay/hudson-1991-pre-ibanez-fitting.csv": "f6525a9a46a9f64a1c717098e0d576f5c2cf30ab81b45a82284a5f6efb8db822"
+  },
+  "files": {
+    "inputs/hudson-1991-ibanez-reported.csv": "b220f0a3054f4916d92628a202279d5be2cfa6e6ea53f15630f9a2acb03ce83c",
+    "inputs/hudson-1991-phases.csv": "9a620dedd35ba4574216773caf075050fe06a3a43f526fbd9515f513cdf14bc6",
+    "audits/hudson-1991/archive-magdalena.json": "564f67c515b074c11456794e80e046a4807c03a1fac38d2495f45bfc8e74333b"
+  }
+}

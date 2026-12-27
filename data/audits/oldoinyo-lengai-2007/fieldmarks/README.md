@@ -1,10 +1,10 @@
 # Field observations on the vegetation study map
 
-[Whole source figure](figure-9.png) · [Every candidate numbered](numbered.png) · [Survey overlay](overlay.png) · [Candidate ledger](marks.csv) · [Control points](registration.csv) · [Case audit](../README.md) · [Hashes](../fieldmarks-provenance.json)
+[Whole source figure](figure-9.png) · [Every candidate numbered](numbered.png) · [Survey overlay](overlay.png) · [Candidate ledger](marks.csv) · [Control points](registration.csv) · [Case audit](../README.md) · [Hashes](../naiyobi-provenance.json)
 
 Read by mark number on the [001–032](cards-1.png), [033–064](cards-2.png), [065–096](cards-3.png) and [097–127](cards-4.png) sheets. Each card pairs the unmarked native crop at top right with a 6× nearest-neighbour enlargement. Blue pointers align with the selected centre. The original legend is at the upper right of the [numbered panel](numbered.png).
 
-**24 additional local thickness constraints** come from De Schutter et al. (2015), Fig. 9e, printed p. 14. Each represents a separately visible field station without a matching accepted section. They enter the [reported survey](../../../inputs/oldoinyo-lengai-2007-fieldmarks-reported.csv) and [phase register](../../../inputs/oldoinyo-lengai-2007-phases.csv) once each, with IDs prefixed `OL-D`. Numbers belong to this review. The source gives no individual field codes here.
+**24 additional local thickness constraints** come from De Schutter et al. (2015), Fig. 9e, printed p. 14. Each represents a separately visible field station without a matching accepted section. They enter the [reported survey](../../../inputs/oldoinyo-lengai-2007-naiyobi-reported.csv) and [phase register](../../../inputs/oldoinyo-lengai-2007-phases.csv) once each, with IDs prefixed `OL-D`. Numbers belong to this review. The source gives no individual field codes here.
 
 | Legend in cm | Symbols adopted | Marks | Use |
 |---|---|---|---|
@@ -19,7 +19,7 @@ The circles and diamonds distinguish positive and negative vegetation recovery. 
 
 On 27 December 2026 UTC we checked the [article](https://doi.org/10.1186/s13617-015-0032-z), [ETH copy](https://doi.org/10.3929/ethz-b-000107583), cited field work, [thesis register](https://doi.org/10.3929/ethz-a-010474108) and the [search for the USGS and de Moor records](../README.md#search-beyond-table-a1). The article's field validation section (p. 8) and analysis (pp. 10–12) describe 144 observations. There were 20 from Sherrod in 2009–10 (personal communication), 19 from de Moor in 2009 (means of about five or six holes) and 105 from Bosshard-Stadlin in 2010–13. A single local average counts once. No complete coordinate and depth register for the pooled survey or key joining the symbols to the three parties surfaced in the article, references or repository records. The 146 numbered rows in Stadlin Appendix A.3 cover a different selection. We use the original field table wherever a repeat is plausible. Reopen the map-derived rows if the underlying sheets become available.
 
-The target is preserved thickness of the 2007–08 fall at the post-eruption visits. The authors describe a layer measured at each locality. We infer local aggregate coverage for 17 closed or upper-bounded readings. This interpretation permits erosion, leaching and unrecorded redistribution. For seven open-ended readings only a minimum is used, with partial coverage. No class dates an explosion or establishes that every pulse reached that site. The phase table uses the undifferentiated local category even at short range. The [fit](../../../inputs/oldoinyo-lengai-2007-fieldmarks-fitting.csv) retains ranges and ceilings and uses the seven minimum thresholds as points under the [minimum rule](../../../../docs/methods/reported-minimum-fitting.md).
+The target is preserved thickness of the 2007–08 fall at the post-eruption visits. The authors describe a layer measured at each locality. We infer local aggregate coverage for 17 closed or upper-bounded readings. This interpretation permits erosion, leaching and unrecorded redistribution. For seven open-ended readings only a minimum is used, with partial coverage. No class dates an explosion or establishes that every pulse reached that site. The phase table uses the undifferentiated local category even at short range. The [fit](../../../inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv) retains ranges and ceilings and uses the seven minimum thresholds as points under the [minimum rule](../../../../docs/methods/reported-minimum-fitting.md).
 
 ## Which marks survived review?
 
@@ -30,11 +30,11 @@ We swept the entire field panel by cluster, starting at the isolated northern ma
 * **Overprinting.** Withhold 008 behind the identifiable yellow 009, 013 near 130–131, 019 behind 020, 069 behind 070 and 079 among the southern logs. Residual colour in such an aperture can belong to a foreground mark. At 097 the exposed orange cap, 14 matching pixels and repeat centre on the southeastern traverse support a separate station. At 076 the purple ellipse grazes the lower tip. The magenta diamond has 20 matching pixels.
 * **Crater.** Withhold 043–046 within 300 m of the northern vent proxy. Two centres almost coincide. The tephra ring around the growing crater and redistribution on steep ground make an independent intact fallout layer uncertain (Stadlin pp. 5, 25, 49–50). At South Crater 047 agrees with OL-S. The second mark 048 lacks an independent profile or identity apart from the two observer accounts of that locality.
 * **Northeast.** Exclude both dark diamonds 002–003. De Schutter et al. pp. 10–11 flag two Sherrod observations over 20 cm more than 7 km northeast as possible redistribution or wrong-layer identifications. The two plotted thick NE marks are about 4.1 and 4.3 km away by registration. The distances disagree. Neither the identity nor a primary origin can be verified. Do not import the larger textual threshold.
-* **West.** The [January 2009 account](https://doi.org/10.5479/si.GVP.BGVN200902-222120) reports 17 cm at about 4 km west and 5–6 cm with conflicting bearings near Naiyobi. The red 033 at 3.86 km west and orange 001 at 5.53 km northwest are compatible with those thicknesses. The reports lack unique station ties. Retain only the two figure classes.
+* **West.** The [January 2009 account](https://doi.org/10.5479/si.GVP.BGVN200902-222120) reports 17 cm at about 4 km west and 5–6 cm with conflicting bearings near Naiyobi. The red 033 at 3.86 km west and orange 001 at 5.53 km northwest are compatible with those thicknesses. The [Naiyobi skyline](../NAIYOBI.md) places the 5–6 cm reading well southwest of 001. Retain that interval separately. The unlocated western maximum does not supply a second reading at 033.
 
 ## Registration
 
-The unaltered [figure](figure-9.png) is the native 974 × 661 image in the ETH edition of `s13617-015-0032-z.pdf` with cover. Extract PDF page 15 with PyMuPDF using `doc.extract_image(doc[14].get_images()[0][0])["image"]` (xref 774). The file and embedded image have separate SHA-256 records in the [provenance file](../fieldmarks-provenance.json). The repository cover can vary.
+The unaltered [figure](figure-9.png) is the native 974 × 661 image in the ETH edition of `s13617-015-0032-z.pdf` with cover. Extract PDF page 15 with PyMuPDF using `doc.extract_image(doc[14].get_images()[0][0])["image"]` (xref 774). The file and embedded image have separate SHA-256 records in the [provenance file](../naiyobi-provenance.json). The repository cover can vary.
 
 Use full-image pixels, x right and y down. The first pixel centre is (0.5, 0.5). For a card crop take the 23 × 23 pixels starting at (floor(x) − 11, floor(y) − 11). The numbered map and overlay use columns [555,939) and rows [340,652). Their respective scales and top-left offsets are 8× at (65,192) and 5× at (64,170). The [ledger](marks.csv) provides full-figure coordinates to a tenth of a pixel and the corresponding sheet for every mark. For the 10-pixel grid use the preceding top and left ticks. For example, 001 lies in the 590,370 square and is on sheet 1.
 
@@ -76,11 +76,11 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 assert digest("marks.csv") == "52db43017052ecd302997a87cd625fc826569f511c38607d3dff18cdebf4f381"
-receipt = json.loads(Path("../fieldmarks-provenance.json").read_text())
+receipt = json.loads(Path("../naiyobi-provenance.json").read_text())
 for name, checksum in receipt["files"].items():
     assert digest(Path("../../..") / name) == checksum
 stem = "../../../inputs/oldoinyo-lengai-2007-"
-assert digest(stem + "fieldmarks-fitting.csv") == receipt["fitting_sha256"]
+assert digest(stem + "naiyobi-fitting.csv") == receipt["fitting_sha256"]
 marks = read("marks.csv")
 assert [r["mark"] for r in marks] == [f"{i:03}" for i in range(1, 128)]
 fit = [r for r in read("registration.csv") if r["use"] == "fit"]
@@ -123,7 +123,7 @@ for n,row in enumerate(marks):
         assert legend == row["legend"]
         observations[row["accepted_id"]] = (lon, lat, *bounds[legend])
 assert len(observations) == 24
-for name in ["fieldmarks-reported", "phases"]:
+for name in ["naiyobi-reported", "phases"]:
     rows = [r for r in read(stem+name+".csv") if r["EvidenceID"].startswith("OL-D")]
     assert len(rows) == len(observations)
     keys = ["Lon", "Lat", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"]

@@ -1,37 +1,37 @@
 # Cerro Hudson eruption
 
-**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, five ranges and 100 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
+**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 28 minima, five ranges and 100 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 132 observations · **3.171 km³ of bulk fallout** includes 1.862 km³ inside the 2 cm isopach and 1.31 km³ (41.3%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.165 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.171 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 133 observations · **3.819 km³ of bulk fallout** includes 2.122 km³ inside the 2 cm isopach and 1.697 km³ (44.4%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.805 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.819 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/hudson-1991-magdalena-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-magdalena-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991) · [Field provenance](../../data/audits/hudson-1991/magdalena-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
+[Reported CSV](../../data/inputs/hudson-1991-ibanez-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-ibanez-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991) · [Field provenance](../../data/audits/hudson-1991/ibanez-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/IBANEZ.md)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [137 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 97 complete, 40 partial
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [138 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 97 complete, 41 partial
 
-The 2 cm contour encloses 125 of 132 stations. The southeast lobe extends beyond the last measured sections. The two nearby Magdalena pits overlap at map scale. Each maps at about 6.93 cm against 3.8 and 4.8 cm in soil-mixed coarse beds. **Sparse training data required radial predictions in 1 held-out fold.**
+Six nested loops extend southeast across the lakes. The map gives 79.5 cm at the approximate Río Ibáñez site against a minimum of 110 cm. The long 2 cm projection beyond the eastern stations remains weakly supported. **Sparse training data required radial predictions in 1 held-out fold.**
 
 ![Cerro Hudson eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 125 of 132 accepted records. The largest gap between station bearings spans 192.7° clockwise from 169.1°. It accounts for **0.121 km³ (3.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 126 of 133 accepted records. The largest gap between station bearings spans 192.7° clockwise from 169.1°. It accounts for **0.137 km³ (3.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 371 cm at the vent. The nearest accepted site is 35.8 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 451 cm at the vent. The nearest accepted site is 30.2 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 100 | 0.589 | 94.8% | 27 | 1.469 | 0.345 |
-| Quadrants | 100 | 3.166 | 64.0% | 27 | 2.176 | 3.168 |
-| Outer distance band | 25 | 1.019 | 76.0% | 5 | 1.238 | 0.436 |
+| Geographic blocks | 100 | 0.593 | 94.7% | 28 | 1.539 | 0.349 |
+| Quadrants | 100 | 3.166 | 64.0% | 28 | 2.218 | 3.168 |
+| Outer distance band | 26 | 0.927 | 80.8% | 5 | 1.295 | 0.424 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,21 +41,23 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 8.501 | 82.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 2.924 | 63.1% |
-| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 2.924 | 63.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 5.577 | 92.1% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 10.86 | 86.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.277 | 15.3% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.277 | 15.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 9.588 | 96.1% |
 
-All 97 complete sections constrained unassigned fallout. 95 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped package combines Phase II beds. Phase I fallout and incomplete separation of the two August falls may contribute to the difference. About 82% of the joint estimate depends on the tails. The sum exceeds twice the single-field estimate.
+All 97 complete sections constrained unassigned fallout. 93 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The Río Ibáñez interval constrains Phase II alone. Phase I and unresolved overlap may contribute to the remainder. About 87% of the joint volume comes from extrapolated tails. The total exceeds twice the single-field estimate.
 
-The soft volume range is 1.586–6.343 km³, based on the published single field (3.171 km³). It applies once to the sum.
+Only one bracket constrains the extrapolation for Unassigned.
 
-**Extrapolation warning.** The sum is 2.68 times the reference and falls outside this range.
+The soft volume range is 1.91–7.638 km³, based on the published single field (3.819 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 2.84 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 92 / 92 | 0.387 | 0.322 |
-| Outer quarter | 19 / 19 | 0.404 | 0.343 |
+| Spatial blocks | 92 / 92 | 0.446 | 0.328 |
+| Outer quarter | 19 / 19 | 0.458 | 0.339 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -63,9 +65,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 7.544 | 3.413 | 10.94 | 10.94 |
+| 8.26 | 3.883 | 13.65 | 13.65 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 2.99 and 29.2 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 3.31 and 30.1 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

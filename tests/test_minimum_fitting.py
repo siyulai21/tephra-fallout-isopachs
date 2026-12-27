@@ -128,7 +128,7 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     marks = {f"OL-D{i:03}" for i in (1, 5, 7, 9, 15, 16, 17, 18, 25, 28, 29, 30, 33, 34, 35, 36,
                                       37, 38, 39, 50, 51, 76, 84, 97)}
     assert set(rows) == {f"OL-{i:03}" for i in range(1, 147) if i not in {109, 141, 146}} | {
-        "OL-W", "OL-S", "OL-E"} | marks
+        "OL-W", "OL-S", "OL-E", "OL-N"} | marks
     assert sum(rows[i]["Limit_cm"] == "10" and rows[i]["Kind"] == "lower_limit" for i in marks) == 7
     assert sum(rows[i]["Limit_cm"] == "3" and rows[i]["Kind"] == "upper_limit" for i in marks) == 5
     assert sum((rows[i]["Lower_cm"], rows[i]["Upper_cm"]) == ("3", "10") for i in marks) == 12
@@ -140,8 +140,11 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert rows["OL-E"]["Limit_cm"] == "1"
     with (data_directory() / record["phases_file"]).open(newline="", encoding="utf-8") as f:
         phases = {p["EvidenceID"]: p for p in csv.DictReader(f)}
-    assert len(phases) == 455
-    for key in marks:
+    assert len(phases) == 456
+    near = phases["OL-N"]
+    assert (near["Lower_cm"], near["Upper_cm"]) == ("5", "6")
+    assert (near["SequenceScope"], near["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
+    for key in marks | {"OL-N"}:
         assert phases[key]["SectionID"] == key
         for field in ("Lat", "Lon", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
             assert rows[key][field] == phases[key][field]

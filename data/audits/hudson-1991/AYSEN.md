@@ -1,6 +1,6 @@
 # Hudson 1991 at Aysén Fjord
 
-[Survey](PHASES.md) · [Phase register](../../inputs/hudson-1991-phases.csv) · [Current observations](../../inputs/hudson-1991-magdalena-reported.csv) · [Current fitting input](../../inputs/hudson-1991-magdalena-fitting.csv)
+[Survey](PHASES.md) · [Phase register](../../inputs/hudson-1991-phases.csv) · [Current observations](../../inputs/hudson-1991-ibanez-reported.csv) · [Current fitting input](../../inputs/hudson-1991-ibanez-fitting.csv)
 
 **H91-AY20** adds one marine gravity core at 72.949° W, 45.435° S. Use **1.5–2.5 cm** for the preserved 1991 bed, inferred graphically from the marked interval in [Wils et al. (2020), Fig. 9](https://biblio.ugent.be/publication/8679183/file/8679184.pdf#page=13). The authors identify the layer and plot its extent. They give no numerical thickness. The range allows for reading the figure. The original amount delivered through the air may fall outside it.
 

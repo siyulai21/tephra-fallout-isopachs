@@ -1,10 +1,50 @@
 # Kurile Lake KO airfall across Kamchatka and northeast Siberia
 
-[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko) · [Reported](../../inputs/kurile-lake-ko-baikovo-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-baikovo-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](baikovo-provenance.json)
+[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko) · [Reported](../../inputs/kurile-lake-ko-lavrentyev-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-lavrentyev-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](lavrentyev-provenance.json)
 
-## Effect of the Shumshu and Magadan additions
+## Lavrentyev station 43, Sea of Okhotsk
 
-The [published fit](../../../eruptions/kurile-lake-ko/README.md) changes from **81.28 to 83.45 km³**. Outer measured log loss changes from 1.714 to 1.645. The 95% interval covers 10 of 14 outer measurements, previously 9 of 13. The map remains low at Jack London Lake (1.06 versus 3 cm) and Kamenushka (1.70 versus 5–10 cm). The Sea of Okhotsk remains sparsely sampled.
+**LV28-43-5 supplies an interpreted minimum of 3 cm.** The [previous edition](baikovo-provenance.json) recorded a K0 occurrence because the study did not print both contact depths. On 27 December 2026 UTC the archived drawing recovered from PANGAEA tape resolved the boundaries independently of the sample width. We infer a partial section. The gravity core recovered 76% and the sediment beneath the ash contains reworked lenses. The minimum assumes that the continuous white layer represents retained primary ash. Local focusing or a schematic exaggeration of the layer could invalidate even this minimum. Its thickness cannot distinguish ash from phases I, II and III. Fit one undifferentiated distal record at the minimum. Compare omission and the nominal plotted separation of about 7 cm.
+
+**Station and correlation.** [Biebow and Hütten (2002), event 98854](https://doi.pangaea.de/10.1594/PANGAEA.68102?format=metainfo_xml), 22 August 1998, 21:32, R/V M.A. Lavrentyev 28, 839 m water depth. The header 51°53.757′ N, 152°18.052′ E agrees with the register at 51.895950000° N, 152.300866667° E. [Sakhno et al. (2010), pp. 1157–1161](https://doi.org/10.1134/S1028334X10090047) give four KL samples. Their first, Lv-28-43 at 343–345 cm, fits the white sandy silt explicitly tagged K0. Their historical 7.7 ka assignment locates the marker in that paper. The other three KL sample decisions remain [below](#sea-of-okhotsk-transect). Station 43 also has a separate K2 identification at 534–536 cm in the table on p. 1158. Do not use either analytical slice as a thickness.
+
+**Deployment check.** [LV28-43-4](https://doi.org/10.1594/PANGAEA.68101), 51°53.909′ N, 152°17.264′ E in its header, is about 947 m WNW. Its [position register](https://doi.pangaea.de/10.1594/PANGAEA.68101?format=metainfo_xml) agrees. It logs lenses at 306–315 cm, a separate deeper sandy ash and K2 lenses at 524–526. None establishes a second intact K0 bed. The nearest previously fitted station is LV29-108-5, about 89 km away. This check changes no proximal components or older lake decisions.
+
+[Original GIF](../../sources/kurile-lake-ko/LV28-43-5_descr.gif) · [Original PICT](../../sources/kurile-lake-ko/LV28-43-5_descr.pict) · [Archived core legend](../../sources/kurile-lake-ko/LV28-43_Legend.gif) · [Source, rights and event](https://doi.org/10.1594/PANGAEA.68102) · [File hashes](lavrentyev-provenance.json)
+
+![Station 43 gravity core with two numbered ash layers and native-pixel enlargements](lavrentyev.png)
+
+Nicole Biebow and E. Hütten (2002), *Documentation of sediment core LV28-43-5*, PANGAEA, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The original log files and legend are unchanged. The reading sheet adds numbered pointers, nearest-neighbour enlargements and our interpretation. Source pixels use a zero-based upper-left origin, increasing downward. Crop half-open boxes (0,246,104,296) at 6× and (208,374,508,406) at 2×.
+
+**Calibration and reread.** In the 532 × 767 GIF, the depth ticks at 0, 1, 2, 3, 4, 5 and 6 m lie at rows 74, 132, 189, 247, 304, 362 and 420. At 340 and 350 cm the ticks are at 270 and 276. Trace the horizontal lines across both the lithology and description columns. K0 lies between 272 and 276, approximately 343 to 350 cm. K2 lies between 382 and 388. A second reading by the same reviewer from native PICT v1 line coordinates gives K0 at 299 and 303 and K2 at 409 and 415. Subtract 27 for the GIF origin. These are two encodings of the same log. The end of the 635 cm core at row 441 independently gives 0.578 px/cm. Allow a full row on either side of each one-pixel contact for rounding and drawing. The smallest separation is 2 px. Using the finer 0.60 px/cm local scale gives 3.33 cm, rounded down to 3 cm. The largest graphical separation, 6 px, cannot cap the original fallout given possible loss. The [shipboard legend](https://hs.pangaea.de/Images/Cores/LV/LV28/LV28-43/LV28-43_Legend.gif) keys continuous lines to sharp boundaries and SS to smear slides. Ignore adjacent lenses, slide levels and the separate K2 bed.
+
+Run from the repository root to verify the line records and minimum independently of image rendering. The offsets are zero-based file bytes including the 512-byte header.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+log = Path("data/sources/kurile-lake-ko/LV28-43-5_descr.pict").read_bytes()
+for offset, y in [(4175,74), (5881,272), (6380,276), (7384,382), (7683,388), (5536,441)]:
+    op, top, left, bottom, right = unpack_from(">Bhhhh", log, offset)
+    assert (op, top - 27, bottom - 27) == (32, y, y)
+    assert left <= 242 and right >= 535
+assert ((276 - 1) - (272 + 1)) * 10 // (276 - 270) == 3
+```
+
+**Search limits.** We followed `Gorbarenko`, `Kurile Lake`, `Kamchatka tephra`, `пепел Курильского озера Камчатка торф`, `Kurile Lake tephra KO Sea Okhotsk`, K0, KL and the deployment identifiers through the available paper library, Crossref, DataCite and the [station archive](https://www.pangaea.de/helpers/Cores.php?B=LV&C=LV28&S=LV28-43&ID=68102). The paper library led back to Sakhno and the Kuril surveys. The [cruise report](https://doi.org/10.3289/GEOMAR_REP_82_1999) timed out at the GEOMAR archive. The PANGAEA data files supplied the log and symbol key. OpenAlex rate limiting, DataCite timeouts and unavailable KSCNET pages left the eastern and southern searches incomplete. The paired source drawings add a controlled width for 43-5 alone. Reopen with an original numerical log, core photograph or evidence of thickness exaggeration in the cruise drawings. The K0 detection itself survives rejection of this transfer.
+
+### Effect on the reconstruction
+
+The 3 cm minimum lowers the [primary estimate](../../../eruptions/kurile-lake-ko/README.md) from 83.45 to 79.22 km³. Geographic measured log loss rises from 1.693 to 1.930 and 95% coverage falls from 91.7% to 86.7%. The outer-band score improves slightly, from 1.645 to 1.629. The map gives 3.93 cm at the core.
+
+In the sensitivity runs the volume is 83.44 km³ without this log, 79.21 at the conservative minimum and 86.77 at a nominal 7 cm minimum. The direction of change depends on reading a few pixels. Recovering the original contacts would be more useful than further map interpolation.
+
+Sensitivity runs refit Steered Phase Shapes with 1,440 angles, 385 radii and the segmented volume estimator. Their common grid differs from the publication grid.
+
+## Earlier effect of the Shumshu and Magadan additions
+
+The [66-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d763f775184f7421e044f7c6899a9d7f4da1599c/eruptions/kurile-lake-ko) changed from **81.28 to 83.45 km³**. Outer measured log loss changes from 1.714 to 1.645. The 95% interval covers 10 of 14 outer measurements, previously 9 of 13. The map remains low at Jack London Lake (1.06 versus 3 cm) and Kamenushka (1.70 versus 5–10 cm). The Sea of Okhotsk remains sparsely sampled.
 
 An exploratory SPS refit at 1,440 angles and 385 radial samples gives 83.44 km³, versus 81.27 for the earlier edition on this mesh. Omitting all eight G14 stations gives 81.52, omitting just their five maxima gives 81.71 and dropping the Jack London proxy gives 82.90. Omitting Baikovo gives 84.81. Replacing its 19 cm reading with a hypothetical 14 cm gives 84.15. The latter is a sensitivity case only. A local maximum bounds the preserved bed if it represents the same exposure. Erosion could invalidate its use for primary deposition.
 
@@ -14,7 +54,7 @@ The caldera-forming eruption at Kurile Lake (Курильское озеро, Ku
 
 The caldera reference is 51.45° N, 157.12° E ([GVP 300023](https://volcano.si.edu/volcano.cfm?vn=300023)). A moving vent within the depression is possible. [Paine et al. (2026)](https://doi.org/10.1594/PANGAEA.995594), Kurile_Lake, CF, give the same position and an IntCal20 median of 8.40 ± 0.02 cal ka BP for the 7,618 ± 14 radiocarbon yr BP determination. We use those calibration fields. The trailing ice-core selection fields in that export are inconsistent with the stratigraphy.
 
-The **66 fitted locations** comprise 11 mapped sections, two further Kamchatka localities, 33 lake records, [six soil sections and one peat pit](#magadan-and-the-upper-kolyma), three marine cores, [Onekotan locality 48](#onekotan--kbp08-48), [eight Paramushir outcrops](PARAMUSHIR.md) and [Baikovo on Shumshu](#baikovo-on-shumshu). There are 50 measurements, six intervals, five maxima and five minima. Eighteen additional lake cores share published locations with selected cores. The 90 phase rows describe 84 physical sections, 77 complete and seven partial. The fitted subset has 61 complete and five partial. The phase table SHA-256 is `e046dd8e882b492282df784c94ea28ceb03199361b37b068c285693d453edc6b`.
+The **67 fitted locations** comprise 11 mapped sections, two further Kamchatka localities, 33 lake records, [six soil sections and one peat pit](#magadan-and-the-upper-kolyma), four marine cores, [Onekotan locality 48](#onekotan--kbp08-48), [eight Paramushir outcrops](PARAMUSHIR.md) and [Baikovo on Shumshu](#baikovo-on-shumshu). There are 50 measurements, six intervals, five maxima and six minima. Eighteen additional lake cores share published locations with selected cores. The 91 phase rows describe 85 physical sections, 77 complete and eight partial. The fitted subset has 61 complete and six partial. The phase table SHA-256 is `1322286c6e515ffb1684cd469bdf67e846c6165881949db9e9d22a5ed2f223eb`.
 
 The observations span very different spatial scales. Treat positions as localities with the support given below. Decimal places retain the transform or coordinate conversion. Co-located cores never add thickness to one another. Distal layers remain undifferentiated even when their likely contributors are known.
 
@@ -168,7 +208,7 @@ We checked all 32 fitted lake locators against imagery. Names, plate positions, 
 
 ### Sea of Okhotsk transect
 
-[Sakhno et al. (2010), pp. 1157–1161](https://doi.org/10.1134/S1028334X10090047) identify four KL samples using their 7.7 ka age label. For the catalogue age use the calibrated value above. Their p. 1158 chemistry table gives sample intervals. To find bed contacts and match deployments, compare each interval with the original core descriptions in the PANGAEA registers. Use the coordinates for each deployment in its PANGAEA event register. The three accepted beds are undifferentiated distal ash. Retain only the surviving coherent thickness, conditional on primary settling without focusing or redistribution into the bed.
+[Sakhno et al. (2010), pp. 1157–1161](https://doi.org/10.1134/S1028334X10090047) identify four KL samples using their 7.7 ka age label. For the catalogue age use the calibrated value above. Their p. 1158 chemistry table gives sample intervals. To find bed contacts and match deployments, compare each interval with the original core descriptions in the PANGAEA registers. Use the coordinates for each deployment in its PANGAEA event register. The four accepted beds are undifferentiated distal ash. Retain only the surviving coherent thickness, conditional on primary settling without focusing or redistribution into the bed.
 
 | Logged core | Contact evidence, cm below seafloor | Decision |
 |---|---|---|
@@ -176,13 +216,13 @@ We checked all 32 fitted lake locators against imagery. Names, plate positions, 
 | [LV29-108-5](https://doi.org/10.1594/PANGAEA.126508), 52°01.330′ N, 153°35.006′ E, 627 m | Lembke, II-97, identifies K0 after Gorbarenko. The 393–403.5 interval includes a nodule, a continuous 2 mm layer at 395.5 and a large lens. | **≥0.2 cm** from the continuous layer alone, assuming a surviving primary lamina. Exclude the mixed transition at 382.5–395.5, nodule and lens. Correlation here comes from the core log itself. |
 | [LV29-112-2](https://doi.org/10.1594/PANGAEA.126510), 50°13.497′ N, 154°17.369′ E, 1,309 m | Derkachev and Nikolayeva, II-100. A single 494–510 massive ash layer grades from a sharp sandy base into silt with pumice. The authors log bioturbation at 494–499 and gas cracks near the base. Sakhno et al. identify the thick bed by its 507–510 sample and rare earth composition. | **≥11 cm** from 499 to 510. Neither the 3 cm chemistry window nor the full 16 cm including the disturbed top enters as an exact thickness. |
 | [LV29-106-2](https://doi.org/10.1594/PANGAEA.126505) and [106-5](https://doi.org/10.1594/PANGAEA.126506) | The 54–56 KL sample matches 106-2. Its ash survives as lenses shaped by burrowing with admixture above and ash-filled burrows below. The adjacent 106-5 log lacks the same horizon at this depth. | Occurrence only. No continuous bed measures 2 cm here. |
-| [LV28-43-5](https://doi.org/10.1594/PANGAEA.68102) and [43-4](https://doi.org/10.1594/PANGAEA.68101) | 43-5 labels white sandy silt K0 near the 343–345 sample, above strongly bioturbated silt. The deeper 534–536 sample is K2. 43-4 shows ash lenses at 306–315. | Occurrence only. The graphic lacks precise contact depths and the analytical cut cannot establish the original thickness. |
+| [LV28-43-5](https://doi.org/10.1594/PANGAEA.68102) and [43-4](https://doi.org/10.1594/PANGAEA.68101) | 43-5 labels white sandy silt K0 near the 343–345 sample, above strongly bioturbated silt. The deeper 534–536 sample is K2. 43-4 shows ash lenses at 306–315. | [≥3 cm in 43-5 from scaled log lines](#lavrentyev-station-43-sea-of-okhotsk). Keep 43-4 outside the fit. |
 
 The [108-4 register](https://doi.pangaea.de/10.1594/PANGAEA.126507?format=metainfo_xml) gives 153.58431667° E. The header on II-96 instead repeats the longitude printed on II-97, 153°35.006′ E, about 61 m west. Preserve the register coordinates for both deployments, about 70 m apart. Their different logs and separate depths preclude summation. The large difference in preserved thickness at short range warrants testing these cores separately. Neither has a demonstrated complete section.
 
-The [audit receipt](komex-provenance.json) pins all seven log files. These stations are separate from the four mixed intervals below. Neither a regional thickness maximum nor a map contour supplies a point.
+The [KOMEX receipt](komex-provenance.json) pins the seven earlier files. The [Lavrentyev receipt](lavrentyev-provenance.json) adds the native vector drawing and shipboard legend. These stations are separate from the four mixed intervals below. Neither a regional thickness maximum nor a map contour supplies a point.
 
-### Marine sensitivity
+### Marine sensitivity before LV28-43-5
 
 Adding the three Sea of Okhotsk cores changes the integrated median from 71.23 to **65.31 km³**. The 108-4 and 108-5 deployments sample the same neighbourhood with very different degrees of preservation. The map gives 1.75 cm at both 108 sites. It gives only 5.61 cm against the 11 cm minimum at 112-2. The 1 cm contour encloses 40 of 48 sites. The southern reach remains weakly constrained. The fit uses the stated minimum thickness at each site. For holdouts, they test one-sided exceedance separately from measured loss.
 
@@ -262,7 +302,7 @@ The 1 m bar at x = 279 spans y ≈ 952–1046. Allow 92–96 pixels for the rule
 
 ## Validation design for the earlier 45-site survey
 
-The following sensitivity runs and map assessment describe the [pre-KOMEX survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 66-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
+The following sensitivity runs and map assessment describe the [pre-KOMEX survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 67-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
 
 We first assembled 38 locations. During a coordinate check on Elikchan, the earlier archived logs came to light. We stopped the preliminary runs after inspecting some coarse results and holdouts. We replaced CKB-2 with the better located EK4 and added seven observations based on primary reports. That decision concerned field evidence. We applied the same model, comparison thresholds and validation rules to the revised data. The new results are a replay with prior exposure to overlapping observations.
 

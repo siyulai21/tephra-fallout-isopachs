@@ -1,8 +1,99 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+## Kyoto excavations and the western Ulleung Basin
+
+The [reported survey](../../inputs/aira-osumi-basin-reported.csv) now has **240 stations** with 57 measurements, 18 intervals, 160 minima and five ceilings. The [phase register](../../inputs/aira-osumi-phases.csv) has 290 readings from 258 sections, 73 complete and 185 partial. On 27 December 2026 UTC we added [nine Okazaki excavations](kyoto-at.csv) and [one marine core](basin-at.csv). [Fitting input](../../inputs/aira-osumi-basin-fitting.csv) · [Checksums](basin-provenance.json) · [Previous receipt](outcrops-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
+
+These additions record preserved AT from the Aira caldera-forming eruption. We retain the existing Ōsumi and Tarumizu fall constraints and later airborne units. Each new record describes one local ash package. Use `undifferentiated_distal` with unknown contributions from AT1, AT3 and AT4. The reports do not separate these or a Tsumaya-related fall. The host sediment and field inventories support inferred complete local marker beds. Redistribution, compaction and truncation may still affect their transfer to primary fall. No regional thickness, contour or missing layer enters the input.
+
+### Kyoto · Heian Jingū ash and the Shirakawa fan
+
+[Kyoto City Archaeological Research Institute, report 2005-4, pp. 123–125](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=139) collates eight excavations. [Table 4 and the original numbered Fig. 94](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=140) assign AT (平安神宮火山灰) at each. Seven of eight AT rows carry thickness. Four additional entries concern different ashes. The text on p. 125 describes AT between peat beds except at site 6 where it rests on clay. A second visual read by the same reviewer used a 1.6× enlargement of (118,921,918,1351) on the page below. It confirmed seven thickness entries, including about 18 cm at no. 8 and the blank at no. 5. We treat the local inventory as covering the preserved marker. At site 6 the overlying contact is uncertain. The estimates inherit the compiler's survey identity, with original logs for sites 1–7 still worth seeking.
+
+![Locations of the eight sites and two subsequent Kyoto excavations](figures/kyoto.png)
+
+| AT-KYO suffix | AT in Table 4, cm | Decision and section support |
+|---|---:|---|
+| 1 | 10–17 | 1970, elevation about 48.1–48.3 m, 1.7–1.9 m below surface. Use one local range in the garden. |
+| 2 | 10 | 1982, 48.1–48.2 m. Separate dot just south of the street. |
+| 3 | 10–15 | 1989, 47.75 m. The [2014 zoo report](https://www.kyoto-arc.or.jp/news/chousahoukoku/2014-06.pdf) recalls animal tracks in AT at this earlier excavation. The 2014 trench lies about 208 m east. |
+| 4 | 8–26 | 1991, 48.0 m. Large excavation, one range. U-Oki (2–4 cm) and K-Ah (20 cm) belong to other events in channel blocks. |
+| 5 | blank | 1992, 44.8 m. The 4.5–6.0 m is depth below ground. Occurrence only, about 135.781111° E, 35.012937° N. |
+| 6 | 6 | 1997, about 54.7 m and 0.6 m burial. Use one reading despite the different substrate. |
+| 7 | about 20 | 1998, about 44 m and 5.2 m burial. Exclude the separate approximately 5 cm Daisen ash at 45.4 m. |
+| 8 | about 18 | 2005, Well 75 in Area 1 at 52.7 m. The table gives the more specific estimate. The [text, p. 125](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=141) gives about 20 cm for the same five-part graded package above wavy peat and below about 0.5 cm of peat. Flat bubble-wall glass supports AT. The 5 cm in Area 2 at 53.6 m, Fig. 90, is Daisen ash. |
+
+**Two 2014 trenches.** [Ono et al. (2016)](https://doi.org/10.14866/ajg.2016a.0_100002), [full Japanese abstract](https://cir.nii.ac.jp/crid/1390001205696166784), report five identification analyses across four excavations and AT in all four. Sites ② and ③ correspond to the two reports below. No separate site thickness follows for ① 法勝寺跡 or ④ 円勝寺跡・成勝寺跡・白河街区跡・岡崎遺跡. Their general comment about occasional 10 cm single beds cannot be attributed to either. The authors describe interbedding and debris flows. Local contacts govern inclusion.
+
+* **AT-KYO-14-1**, [Ono and Kawasumi, report 2014-1, pp. 32–33, Fig. 28 and Table 5](https://www.kyoto-arc.or.jp/news/chousahoukoku/2014-01.pdf#page=42). The one-metre north wall at the northeast of Area 2 shows 0.05–0.10 m of upward-fining ash above silt and below sands. Keep **5–10 cm**. Geological layer ⑤ corresponds to the approximately 0.1 m at 43.7 m elevation in archaeological layer 8. The local thinning under gravel and the large age gap above suggest possible scour. Wood at 2200 ± 30 and 2450 ± 30 radiocarbon yr BP dates the overlying sand ⑦. Correlation was tentative in the field, strengthened by the later survey. [Excavation synopsis](https://www.kyoto-arc.or.jp/news/chousahoukoku/2014-01.pdf#page=59) gives 35°00′47″ N, 135°46′47″ E. This is an excavation proxy for the wall.
+* **AT-KYO-14-6**, [Ono and Kawasumi, report 2014-6, pp. 26–27](https://www.kyoto-arc.or.jp/news/chousahoukoku/2014-06.pdf#page=36). North face of the southwestern trench at 35°00′47.79″ N, 135°47′14.03″ E. These agree with the [rounded excavation position](https://www.kyoto-arc.or.jp/news/chousahoukoku/2014-06.pdf#page=49). Use **about 8 cm** of normally graded ash over organic silt. The general summary rounds a bed to about 0.1 m. A further 7 cm ash contains abundant sand and lies above 3 cm of organic sandy mud and 2 cm of mud. Infer likely redistribution and omit this upper ash. Plant remains at elevations 48.20, 48.42 and 48.58 m give 29,650–29,185, 29,465–28,945 and 29,305–28,795 cal BP respectively (IntCal13). These dates concern the substrate, interbed and overlying coarse sand. They are younger than the nominal eruption age. The field correlation and subsequent identification study support conditional inclusion, with a risk of secondary deposition even in the basal bed.
+
+Both 2014 reports specify world geodetic coordinates in preliminary note 8. Treat them as WGS84 at excavation precision. Keep the nine new sites separate by year, excavation footprint and host section. Their closest pair is about 80 m apart (6 and 8). The nearest earlier station, AT-BIW07-6, is 33.8–34.5 km away. Omit the Kyoto cluster together to check the influence of adjacent sections. Check the alternative 20 cm for no. 8 separately.
+
+### Position check on Figure 94
+
+The 2005 report's Table 4 has years, stratigraphic positions and readings but no coordinates. The three earlier investigations in Table 1 on p. 3 have a different numbering system. Use the Fig. 94 excavation areas for 1–7. Number 8 has [published coordinates](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=147) at 35°00′48″ N, 135°47′22″ E. The [datum note 8](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=8) specifies the pre-revision Japan datum. The Tokyo conversion in the [1996 inventory check](#position-and-transfer-checks-for-the-1996-inventory) gives 135.7865787° E, 35.0165474° N. In Tokyo zone VI (EPSG:30166), about Y −19,214 and X −109,428 m fall within the northern Area 1 rectangle in [Fig. 4](https://www.kyoto-arc.or.jp/news/chousahoukoku/2005-4honbun.pdf#page=19). Use the excavation fix as a proxy for the well.
+
+Reproduce the unrotated page from a local copy of the report. Keep the original numbered map and close-ups with the reader, as redistribution rights for the city report are unconfirmed. The [position ledger](kyoto-at.csv) uses top-left pixel (0,0), x right and y down. No. 7 uses the eastern arm of the L and no. 8 the northern rectangle. No. 5 is included below for verification.
+
+```sh
+pdftoppm -f 140 -l 140 -scale-to 1520 -jpeg -singlefile 2005-4honbun.pdf kyoto94
+```
+
+For the [GSI standard map](https://maps.gsi.go.jp/#17/35.0143/135.7839/) take u,v from the upper left of tile 114971,51909, zoom 17, 256 pixels per tile. Six street junctions west and east of the shrine and park give source x,y → map u,v. Northern pair (214,186) → (285,154), (621,208) → (689,183). Middle pair (214,454) → (282,430), (624,452) → (692,427). Southern pair (211,610) → (282,581), (623,612) → (692,584). The affine least-squares fit has a maximum residual of 4.6 m. Held-out canal crossings (626,790) → (696,767) and (430,791) → (506,766) miss by 2.7 and 6.7 m. The mapped position of no. 8 misses the independent fix by 8.9 m. No. 1 maps to (635.56,396.68). Its distances from nos. 8 and 7 are 267 and 307 m against about 250 and 350 m in the paper. The 100 m scale spans about 102 pixels. Allow tens of metres for the footprint, up to roughly 75 m in the larger areas, especially beyond the controls at 6–8. The following local check preserves the original pixels around every site before enlarging.
+
+```python
+import math
+from PIL import Image
+page = Image.open("kyoto94.jpg")
+assert page.size == (1075, 1520)
+for i,(x,y) in enumerate([(567,423),(492,475),(647,628),(558,535),
+                          (287,689),(748,212),(397,689),(790,274)],1):
+    chip = page.crop((x-78,y-78,x+78,y+78))
+    chip.save(f"kyoto94-{i}.png")
+    chip.resize((624,624),0).save(f"kyoto94-{i}-4x.png")
+    u = .995913699*x + .000432333012*y + 70.6923355
+    v = .00566798134*x + 1.00180431*y - 30.2933501
+    lon = (114971 + u/256) * 360/131072 - 180
+    lat = math.degrees(math.atan(math.sinh(math.pi*(1-(51909+v/256)/65536))))
+    print(i, round(lon,7), round(lat,7))
+```
+
+### Reopened Korean core 01GHP-07
+
+[Park et al. (2005), pp. 336–338, Table 1, Figs. 1–2 and §4](https://koreascience.kr/article/JAKO200502637411392.pdf#page=2) selected three well-preserved piston cores from eight. On rereading the Korean text across the column break on p. 338, the authors list three horizons in each of the three cores and identify the succession in order as U-Oki, Aira-Tanzawa and U-Yamato. In 01GHP-7 these occur at 176–179, **442–443** and 655–656 cm. The middle ash at the contact between homogeneous and laminated mud also has a dashed tie to AT at 548–549 cm in 01GHP-6. The slump above ends near 4 m. A second slump is deeper than 5 m. Neither extends through the selected ash. Preserve the local **1 cm** conditionally. The reported 25.1 radiocarbon ka is the historical marker age.
+
+[Kim et al. (2007), pp. 607–609, Figs. 1–2, Table 1 and §4.1](https://koreascience.kr/article/JAKO200735822443506.pdf#page=3) repeat 4.42–4.43 m for 01GHP-07. Both registers give 37°03.02′ N, 130°14.55′ E, water depth 2,154 m and recovery 732 cm. This westernmost of the three is 4.50 km from the separate 13PT-P4. Their plotted AT tie stops at 01GHP-06. The [prior review](#ulleung-basin-piston-cores) also found a different graphic tie near 400 cm in [Park et al. (2007)](https://doi.org/10.1016/j.margeo.2007.06.006). Prefer the two repeated numerical contacts and explicit three-core stratigraphy to that graphic. Identity remains uncertain without a depth-specific glass analysis. Test omission.
+
+Of Kim's eight cores, 01GHP-05 and 06 and 03GHP-02, 03 and 05 repeat the [existing measurements](ulleung-at.csv). 03GHP-01 lists U-Oki alone. In 03GHP-04, several ash lines cluster around the dashed tie. On the 3,500-pixel-long-edge render of leaf 4, in a crop from (1320,1760), zero and 3 m lie around rows 145 and 527. The tie lies near 478 (262 cm) and a separate AL line near 494 (274 cm). The 274–275 cm interval cannot safely inherit the shallower tie. [Park et al. (2003), pp. 228–229](https://koreascience.kr/article/JAKO200311921710667.pdf#page=4) question the 464–465.5 cm assignment at 02GHP-02 amid multiple ash beds. Keep those two outside the fit.
+
+### Search and source verification
+
+The CiNii searches included `大隅降下軽石 露頭`, `姶良Tn火山灰 層厚`, `AT火山灰 層厚`, `姶良Tn 泥炭`, `姶良Tn ボーリング`, `姶良Tn トレンチ` and the Shirakawa fan title. The [Kasanohara terrace study](https://cir.nii.ac.jp/crid/1390001288141880064) distinguishes A-Os and A-Ito without a new opening-fall dimension in the description. Regional Takakuma slope averages combine deposits. [Iwato and Tsuru](https://cir.nii.ac.jp/crid/1390850475731111552) give a depth and a patchy host interval. Neither yields a bed thickness. The [Kyoto report index](https://www.kyoto-arc.or.jp/news/chousahoukoku.html) yielded the 2005 and 2014 series. Text checks of 2004-17, 2005-09 and 2007-09 added no separate AT measurement. The larger 2014-13, 2015-17, 2016-17 and 2017-16 reports remain leads for site ④. Reopen with a site-specific log, the earlier individual reports for Fig. 94 or an elevation tie for no. 5.
+
+Crossref, CiNii and the available paper library searches included `Ulleung Basin`, `01GHP`, `울릉분지 화산재 테프라 시추`, `03GHP-04`, `Aira-Tn` and `Gorbarenko`. [Lim et al. (2013), Table 2](https://doi.org/10.1016/j.yqres.2013.04.002) give sample levels 134, 245, 153 and 192 cm for GH99-1259 and GH89-2-25, 26 and 28. These corroborate AT identity without contact pairs. [Ikehara et al. (2004), p. 203](https://doi.org/10.4116/jaqua.43.201) also place AT at GH89-2-27 and GH90-511. Their focus is the older ashes. J-STAGE PDF failures for the Biwa and Korean soil leads and OpenAlex rate limits preclude negative field conclusions.
+
+| Archived primary record | SHA-256 |
+|---|---|
+| 2005-4honbun.pdf | `53b429b334c885aabb8fd068b92d3285015cc12a54c77c29b55caccd4497ecbd` |
+| 2014-01.pdf | `09cbf291105085fc2478faa6404657eceb13b2626f51e8005a12e0f25b3bf111` |
+| 2014-06.pdf | `c2308bbc34fdf5d898ebe5e391899c102f9d1dffd6d6b6134160e575b19a70f9` |
+| JAKO200502637411392.pdf | `197f291d14a6e5f1a20595ea454fca0f8c801d5a97f4e55fd745df70ceeb6b25` |
+| JAKO200735822443506.pdf | `9a8680f50e7748ad3b96dab2b9244170e9bfdd559b8f363ad056465db2f62d81` |
+| JAKO200311921710667.pdf | `f9a288e7d2c65516533dd9f2626c15dc208ad4191da83f517afbac8dfe4b4310` |
+
+
+### Effect on the reconstruction
+
+The [primary estimate](../../../eruptions/aira-osumi/README.md) rises from 284.81 to 285.59 km³. Geographic measured log loss falls from 1.805 to 1.697. Outer-band loss falls from 1.347 to 1.332, though measured coverage there falls from 100% to 95.1%. Extrapolation supplies over half of the volume.
+
+The two groups pull in opposite directions. The sensitivity runs give 284.78 km³ before either addition, 281.29 with the core alone, 289.12 with Kyoto alone and 285.56 with both. Changing Okazaki 8 from 18 to 20 cm gives 285.75. Omitting the two 2014 excavations gives 285.73. The map predicts about 9.1 cm across the cluster but 3.8 cm at 01GHP-07, well above the tentative 1 cm bed.
+
+Sensitivity runs refit Steered Phase Shapes with 1,440 angles, 385 radii and the segmented volume estimator. Their common grid differs from the publication grid.
+
 ## Japanese field inventory
 
-On 27 December 2026 [twelve additional sections](outcrops.csv) brought the [phase register](../../inputs/aira-osumi-phases.csv) to **280 readings in 248 sections**, 63 complete and 185 partial. The [reported survey](../../inputs/aira-osumi-outcrops-reported.csv) now has **230 stations** with 51 measurements, 160 minima, 14 intervals and five ceilings. [Fitting input](../../inputs/aira-osumi-outcrops-fitting.csv) · [Checksums](outcrops-provenance.json) · [Earlier audit](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
+On 27 December 2026 [twelve additional sections](outcrops.csv) brought the [previous phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/aira-osumi-phases.csv) to **280 readings in 248 sections**, 63 complete and 185 partial. The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/aira-osumi-outcrops-reported.csv) had **230 stations** with 51 measurements, 160 minima, 14 intervals and five ceilings. [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/aira-osumi-outcrops-fitting.csv) · [Checksums](outcrops-provenance.json) · [Earlier audit](yamato-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)
 
 **Influence of the new sections.** The published SPS estimate falls from 322.38 to 284.81 km³. Geographic measured log loss falls from 1.874 to 1.805 and distal loss from 1.390 to 1.347. The field gives 6.64 cm at Itō against 1 cm, and 2.82 cm at Dekijima against 2 cm. About half of the total lies in the extrapolated tail.
 
@@ -169,7 +260,7 @@ The [Expedition 346 site description](https://publications.iodp.org/proceedings/
 
 At KH94-3 LM8, [Aoki and Arai (2000), pp. 109–110, 113](https://doi.org/10.4116/jaqua.39.107) infer AT near 263 cm from low-index shards in a mixture with material from tephra 4. The 244–268 cm search interval, 2.4 cm sampling step and concentration peak around 260–263 cm give no bed width. The deeper visible tephra 5 belongs to [Shikotsu S192](../shikotsu-1/PHASES.md).
 
-In the Korean `울릉분지` logs, [Park et al. (2005), Fig. 2 and §4](https://koreascience.kr/article/JAKO200502637411392.pdf#page=3) give a dashed tie to 01GHP-07 at 442–443 cm, beneath a slump. [Kim et al. (2007), pp. 607–609](https://koreascience.kr/article/JAKO200735822443506.pdf#page=3) list this interval and 274–275 cm at 03GHP-04. Their Fig. 2 stops the western AT tie at 01GHP-06. The eastern dashed tie reaches 03GHP-04 around 260 cm, above the 274–275 cm interval in the text. [Park et al. (2003), Fig. 2, p. 228](https://koreascience.kr/article/JAKO200311921710667.pdf#page=4) place a question mark on the tie toward 464–465.5 cm at 02GHP-02. Keep these contacts as unresolved leads pending a depth-specific identification. The 01GHP-05 and 01GHP-06 sections repeat the existing 392–393 and 548–549 cm contacts.
+In the Korean `울릉분지` logs, [Park et al. (2005), Fig. 2 and §4](https://koreascience.kr/article/JAKO200502637411392.pdf#page=3) give a dashed tie to 01GHP-07 at 442–443 cm, beneath a slump. [Kim et al. (2007), pp. 607–609](https://koreascience.kr/article/JAKO200735822443506.pdf#page=3) list this interval and 274–275 cm at 03GHP-04. Their Fig. 2 stops the western AT tie at 01GHP-06. The eastern dashed tie reaches 03GHP-04 around 260 cm, above the 274–275 cm interval in the text. [Park et al. (2003), Fig. 2, p. 228](https://koreascience.kr/article/JAKO200311921710667.pdf#page=4) place a question mark on the tie toward 464–465.5 cm at 02GHP-02. The [new review](#reopened-korean-core-01ghp-07) admits 01GHP-07 provisionally. The other two remain unresolved. The 01GHP-05 and 01GHP-06 sections repeat the existing 392–393 and 548–549 cm contacts.
 
 | Source checked | SHA-256 |
 |---|---|
@@ -329,7 +420,7 @@ d3b4cb4772891c79ed67f1561310dc16a9330bb56ca0805925131b4ac7b9fd51
 
 ## Ulleung Basin piston cores
 
-The [core register](ulleung-at.csv) records nine AT beds, each once. The top and base are centimetres below the seafloor. Subtract within one core. GHP positions use degrees and decimal minutes. Chen's position uses degrees, minutes and seconds. The shipboard tables take precedence over symbols on small-scale maps. These sites span 160 km from 01GHP-02 on the western slope to 03GHP-02 in the east. The nearest approach to an earlier AT station is 9.3 km between 01GHP-01 and P103. They have different identifiers, locations and contacts.
+The [earlier core register](ulleung-at.csv) records nine AT beds, each once. The [tenth record](basin-at.csv) follows the [rereading of 01GHP-07](#reopened-korean-core-01ghp-07). The top and base are centimetres below the seafloor. Subtract within one core. GHP positions use degrees and decimal minutes. Chen's position uses degrees, minutes and seconds. The shipboard tables take precedence over symbols on small-scale maps. These sites span 160 km from 01GHP-02 on the western slope to 03GHP-02 in the east. The nearest approach to an earlier AT station is 9.3 km between 01GHP-01 and P103. They have different identifiers, locations and contacts.
 
 | Core | AT contacts (cm) | Bed (cm) | Evidence for the local bed |
 |---|---:|---:|---|
@@ -351,11 +442,11 @@ The [core register](ulleung-at.csv) records nine AT beds, each once. The top and
 
 **Scope.** Each log brackets the visible bed with surrounding sediment. Infer a complete local section from those contacts. Preserve `undifferentiated_distal` with unknown membership in AT1, AT3 and AT4. No sequence of named phases or separately measurable opening pumice is demonstrated at these sites. The thicknesses describe preserved beds and may include marine redistribution or compaction.
 
-**Unresolved correlations.** In 01GHP-07, [Park et al. (2005)](https://koreascience.kr/article/JAKO200502637411392.pdf), Fig. 2 and p. 338, tentatively link the 442–443 cm bed to AT. Park et al. (2007) draw the tie at about 400 cm beside a slump. Kim et al. (2007) list the 442–443 cm interval without a clear AT tie. At 03GHP-04 the 274–275 cm interval conflicts with the plotted tie near 260 cm, marked AT(?) in Kim et al. (2014). Retain both outside the thickness survey pending a depth-specific glass match. No verified AT contacts were located for 01GHP-03. The 02GHP-02 tie is questioned in Park et al. (2003), and the documented bed at 03GHP-01 is U-Oki. A missing match gives no zero or ceiling.
+**Unresolved correlations.** In 01GHP-07, [Park et al. (2005)](https://koreascience.kr/article/JAKO200502637411392.pdf), Fig. 2 and p. 338, tentatively link the 442–443 cm bed to AT. Park et al. (2007) draw the tie at about 400 cm beside a slump. Kim et al. (2007) list the 442–443 cm interval without a clear AT tie. At 03GHP-04 the 274–275 cm interval conflicts with the plotted tie near 260 cm, marked AT(?) in Kim et al. (2014). Both were previously outside the survey. See the [new decision on 01GHP-07](#reopened-korean-core-01ghp-07). No verified AT contacts were located for 01GHP-03. The 02GHP-02 tie is questioned in Park et al. (2003), and the documented bed at 03GHP-01 is U-Oki. A missing match gives no zero or ceiling.
 
 ## How much of the airborne deposit does one field recover?
 
-The [reported survey](../../inputs/aira-osumi-outcrops-reported.csv) uses one location per station. Omit U1426D, AT-ODP798C, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-outcrops-fitting.csv) uses 160 minima at their thresholds, 51 measurements, 14 ranges and five ceilings. These are different constraints from the original Ōsumi edition.
+The [230-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/aira-osumi-outcrops-reported.csv) used one location per station. Omit U1426D, AT-ODP798C, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/aira-osumi-outcrops-fitting.csv) uses 160 minima at their thresholds, 51 measurements, 14 ranges and five ceilings. These are different constraints from the original Ōsumi edition.
 
 ### Effect of the Ulleung cores
 

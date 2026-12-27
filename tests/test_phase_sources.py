@@ -148,7 +148,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 248, 57, 230),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 258, 67, 240),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -206,7 +206,7 @@ def test_aira_ulleung_ash_contacts():
         if "GHP-" in row["Site"] or row["Site"] == "13PT-P4"
     }
     expected = {"01GHP-01": "1.5", "01GHP-02": "2.5", "01GHP-04": "0.4",
-                "01GHP-05": "1", "01GHP-06": "1", "03GHP-02": "9", "03GHP-03": "8",
+                "01GHP-05": "1", "01GHP-06": "1", "01GHP-07": "1", "03GHP-02": "9", "03GHP-03": "8",
                 "03GHP-05": "7.5", "13PT-P4": "3"}
     assert {core: r["Thickness"] for core, r in table.items()} == expected
     assert float(table["01GHP-02"]["Lon"]) == pytest.approx(129 + 52.76 / 60, abs=1e-9)
@@ -547,13 +547,13 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 154 and len({r["SectionID"] for r in p.values()}) == 137
+    assert len(p) == 155 and len({r["SectionID"] for r in p.values()}) == 138
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
     assert tuple(strict.direct(i).sum() for i in range(5)) == (2, 7, 6, 4, 4)
-    assert strict.operators.count(((1, 2, 3, 4),)) == 18
+    assert strict.operators.count(((1, 2, 3, 4),)) == 19
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
     interim = {f"H91-I0{i}" for i in range(1, 6)}
@@ -567,8 +567,11 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 132
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 5, "measurement": 100}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 133
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 28, "interval": 5, "measurement": 100}
+    bed = p["H91-DB93"]
+    assert (bed["Lower_cm"], bed["Upper_cm"], bed["SectionCompleteness"]) == ("110", "130", "partial")
+    assert survey["H91-DB93"]["Limit_cm"] == fit["H91-DB93"]["Reported_lower_limit_cm"] == "110"
     ay = p["H91-AY20"]
     assert (ay["SequenceScope"], ay["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
     for row in (ay, survey["H91-AY20"], fit["H91-AY20"]):

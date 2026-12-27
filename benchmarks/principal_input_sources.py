@@ -269,6 +269,8 @@ def provenance_reader(slug):
                 label = "Hasegawa et al. (2011) · Fig. 6, YA"
             elif identity == "KBP08-48":
                 label = "Nakagawa et al. (2008) · Fig. 3, locality 48"
+            elif identity == "LV28-43-5":
+                label = "Biebow & Hütten (2002) · K0 and Sakhno et al. (2010)"
             elif identity == "LV29-108-5":
                 label = "Lembke · LV29 II-97, K0"
             elif identity.startswith("LV29-"):

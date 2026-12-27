@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "578d03adf0cb66683ae55bb4c3a886175fe914f71c55f6af4ba7807d71b6e8da",
+      "definition": "Calbuco 22–23 April 2015 main falls including the 13 cm EN02 shore section. No separate 30 April reading."
+    }
+  },
+  "accounts": "audits/calbuco-2015/ENSENADA.md",
+  "previous_audit": "audits/calbuco-2015/romero-provenance.json",
+  "phase_register": "inputs/calbuco-2015-phases.csv",
+  "phase_sha256": "97adf3f7487eaa50355472be99b71969f323c027842256e12317c816ca1ae228",
+  "fitting_sha256": "de56672b0ecde0d719c3a2ba5cd0e7916903740a6117fcaeab06e11419449e7e",
+  "rows_fitted": 270,
+  "distinct_fitted_coordinates": 270,
+  "reported_events": {
+    "interval": 54,
+    "measurement": 201,
+    "lower_limit": 8,
+    "upper_limit": 7
+  },
+  "acknowledgement": "Contains data supplied by UKRI.",
+  "section_completeness": {
+    "sections": {
+      "complete": 261,
+      "partial": 9
+    },
+    "phase_rows": {
+      "complete": 339,
+      "partial": 9
+    }
+  },
+  "archive_records": 30,
+  "source_document_sha256": {
+    "McNamara et al. (2019), doi:10.1007/s00445-019-1270-4, Bristol version": "3308bd0e4ef4e8e2a1e1dbe6b3c675b04e1e343dbe3a71a1caf2a87d10302092"
+  },
+  "source_sha256": {
+    "sources/calbuco-2015/McNamara-T1.csv": "0e7c7bfe04af32a1cc03c7c9ae871ccfb040b19299ac60d38817bbf36d850d47",
+    "sources/calbuco-2015/lakes/lake-grids.json": "096d2797848bdacf39955618c2c7503057a0d3ac17c71f539b0a5daee994cef1",
+    "sources/calbuco-2015/lakes/lake-windows.npz": "48e88f3ef044cff1f45cd29cbd6c4d46c1b6720272699dd0c502494ef8e2d40f",
+    "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e",
+    "replay/calbuco-2015-pre-ensenada-reported.csv": "d1ce24d9c5c6376be01fa6c4053c8407bd69f1911f1820876d19b25cc10a4a9a",
+    "replay/calbuco-2015-pre-ensenada-fitting.csv": "1b085b3b06f3d4786f59e0eef05da5a258eb8992a01e8f4cd0af69faefa41be2"
+  },
+  "files": {
+    "inputs/calbuco-2015-ensenada-reported.csv": "578d03adf0cb66683ae55bb4c3a886175fe914f71c55f6af4ba7807d71b6e8da",
+    "inputs/calbuco-2015-phases.csv": "97adf3f7487eaa50355472be99b71969f323c027842256e12317c816ca1ae228",
+    "audits/calbuco-2015/primary/archive-sites.json": "6b5c660335a4e4f509b7cb0c050f57829b25e0935c4a60973e236c19f9c2b2fc"
+  }
+}
