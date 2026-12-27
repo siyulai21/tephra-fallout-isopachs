@@ -29,6 +29,7 @@ SHORELINE_LIMITS = {"f": .3, "h": 1.5}
 # Local crops for the observation plates only. Locators keep the global relief.
 SURVEY_RELIEF = {
     "okmok-ii": ROOT / "data/audits/okmok-ii/terrain.json",
+    "pelee-p1": ROOT / "data/audits/pelee-p1/terrain.json",
     "al-madinah-1256": ROOT / "data/audits/al-madinah-1256/terrain.json",
     "cerro-negro-1995": ROOT / "data/audits/cerro-negro-1995/terrain.json",
     "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
@@ -52,7 +53,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "cotopaxi-layer-3": (1,), "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "okmok-ii": (1, 3), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
+                   "cotopaxi-layer-3": (1,), "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "pelee-p1": (1,), "okmok-ii": (1, 3), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
                    "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
@@ -123,6 +124,8 @@ def shoreline_provenance():
         sources["monticchio"] = hunga_geography.provenance(ATLAS_CASE.get())
     if ATLAS_CASE.get() == "sii-aks-1700":
         sources["freshwater_atlas"] = sii_aks_lakes()[1]
+    if ATLAS_CASE.get() == "pelee-p1":
+        sources["martinique"] = "Local maps use GLO-30 positive relief at the sea edge. GSHHG on locators."
     return sources
 
 
@@ -152,7 +155,7 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         if tile is None:
             raise ValueError(f"Extend the {ATLAS_CASE.get()} survey relief")
         rgb = shade(z, mask, x, y)
-    elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
+    elif ATLAS_CASE.get() in {"pelee-p1", "al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
                               "cotopaxi-layer-3", "cotopaxi-layer-5", "sii-aks-1700", "kelud-2014", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() in {"corbetti-wkyp", "kelud-2014"} else ((1, 30),)
@@ -160,6 +163,10 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
                                 survey_tiles(ATLAS_CASE.get()), tiers)
         if tile is None:
             raise ValueError(f"Extend the local relief to cover the {ATLAS_CASE.get()} survey")
+        if ATLAS_CASE.get() == "pelee-p1":
+            # GSHHG is displaced on the west coast relative to the field map
+            # and the GLO-30 water edge. Keep the relief and shoreline together.
+            mask[mask >= 0] = z[mask >= 0] > .5
         if ATLAS_CASE.get() == "corbetti-wkyp":
             hunga_geography.apply(lon, lat, mask, z, case=ATLAS_CASE.get())
         rgb = shade(z, mask, x, y)

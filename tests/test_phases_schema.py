@@ -2214,3 +2214,77 @@ def test_okmok_station_overlay_and_censored_phase_sums():
     assert endpoints(totals["OK-A09"]) == (Decimal("44.5"), Decimal("44.9"))
     assert totals["OK-B06"]["Limit_cm"] == "1.5" and totals["OK-C15"]["Limit_cm"] == "19.9"
     assert totals["OK-A16"]["Limit_cm"] == "3" and totals["OK-C20"]["Limit_cm"] == "2.5"
+
+
+def test_pelee_p1_registration_and_local_fallout():
+    import numpy as np
+
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    case = TABLES["pelee-p1"]
+    audit = DATA / Path(case["audit"]).parent
+    verify_phase_sums(case)
+    groups = sections(case["slug"])
+    ledger = {r["SectionID"]: r for r in read(audit / "ledger.csv")}
+    assert len(groups) == len(ledger) == 68 and groups.keys() == ledger.keys()
+    for filename, checksum in json.loads((DATA / case["audit"]).read_bytes())["files"].items():
+        assert sha256((DATA / filename).read_bytes()).hexdigest() == checksum
+
+    def point(row, prefix):
+        return np.array([int(row[prefix + axis]) for axis in "xy"])
+
+    def field(key, lon, lat):
+        row = groups[key][0]
+        assert row["Lon"] == ledger[key]["Lon"] and row["Lat"] == ledger[key]["Lat"]
+        np.testing.assert_allclose([float(row["Lon"]), float(row["Lat"])], [lon, lat], atol=5.1e-7, rtol=0)
+
+    # Re-estimate both panel registrations from the non-fallout controls.
+    ties = read(audit / "ties.csv")
+    design = np.array([[*point(t, "Fig1_"), 1] for t in ties])
+    marks = read(audit / "marks.csv")
+    assert len(marks) == len({m["Mark"] for m in marks}) == 57
+    assert [m["Mark"] for m in marks if not m["SectionID"]] == ["A8"]
+    offsets = defaultdict(dict)
+    for panel in ("A", "C"):
+        transform = np.linalg.lstsq(design, [point(t, panel + "_") for t in ties], rcond=None)[0]
+        for m in marks:
+            if m["Panel"] != "P1" + panel:
+                continue
+            raw = ([int(m["X"]), int(m["Y"])] - transform[2]) @ np.linalg.inv(transform[:2])
+            x, y = point(m, "Fig1_")
+            assert np.linalg.norm(raw - [x, y]) < 3.5
+            key = m["SectionID"]
+            if not key:
+                continue
+            offsets[key][panel] = raw
+            field(key, -61 - 10/60 + ((x - 644) * 5000/387 + 137) / 107620,
+                  14 + 50/60 - (y - 404) / (12 * 714) + 442 / 110648)
+            bed, = (b for b in groups[key] if b["Phases"] == m["Panel"])
+            literal = m["Literal_cm"].removesuffix("?")
+            assert literal == (bed["Thickness"] or ">" + bed["Limit_cm"])
+            if m["AC_offset_m"]:
+                assert abs(np.linalg.norm(raw - offsets[key]["A"]) * 12.92 - float(m["AC_offset_m"])) < .051
+    assert len(offsets) == 48 and sum(len(pair) == 2 for pair in offsets.values()) == 8
+    assert {b["Phases"] for b in groups["MP-12"]} == {"P1A", "P1C", "BU1"}
+    assert {b["Phases"] for b in groups["MP-12a"]} == {"P1A"}
+    assert ledger["MP-10"]["Event_cm"] == "268-282"
+    assert ledger["MP-101"]["Event_cm"] == "203"
+
+    # The two 1989 papers share samples. Use the numbered survey only
+    # once and preserve the mixed-age and mixed-facies exclusions.
+    old = {r["Mark"]: r for r in read(audit / "legacy.csv")}
+    assert len(old) == 92 and sum(bool(r["SectionID"]) for r in old.values()) == 20
+    anchors = "T21 T20 T45 T25 T26 T17 T13 T12 T58".split()
+    xy = {i: np.array([int(r["X"]), int(r["Y"])]) for i, r in old.items()}
+    transform = np.linalg.lstsq([[*xy[k], 1] for k in anchors],
+                                [xy[old[k]["Crosswalk"]] for k in anchors], rcond=None)[0]
+    for key, row in old.items():
+        if not row["SectionID"]:
+            continue
+        assert not row["Crosswalk"] and float(row["Distance_km"]) > 4.5
+        uv = xy[key] if key.startswith("B") else [*xy[key], 1] @ transform
+        x, y = (uv - [453, 239]) * 2000/71
+        field(row["SectionID"], -61.166474 + x/107620, 14.810134 - y/110648)
+        bed, = groups[row["SectionID"]]
+        assert bed["SectionCompleteness"] == "partial" and bed["Phases"] == "undifferentiated"
+        assert row["Literal_cm"] == (bed["Thickness"] or ">" + bed["Limit_cm"])

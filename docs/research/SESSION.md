@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Macá MAC1
-
-[MAC1](../../data/audits/maca-mac1/README.md) adds 13 sections, bringing the catalogue to 6,837 observations from 64 eruptions. Both ash and pumice are in the two cut totals. The lake correlation has conflicting ages, El Toro is a minimum and the Aysén band gives a conditional ceiling. Seek original LLT0115A and LEs11A positions and proximal sections. Treat the gap outside the southeast sector as extrapolation.
-
 ## Handover on 26 December 2026 UTC · Discovery, Okmok II
 
 [Okmok II](../../data/audits/okmok-ii/README.md) adds 34 sites to the fit, bringing the catalogue to 6,871 observations from 65 eruptions. The seven mapped units yield 140 readings at 41 sections, including seven with phase ceilings only. Seek the original field coordinates and check A against B and C, particularly the two southeast stations. Treat the north and east lobes and offshore extrapolation cautiously.
+
+## Handover on 27 December 2026 UTC · Discovery, Pelée P1
+
+[Pelée P1](../../data/audits/pelee-p1/README.md) adds 68 sites in Martinique, bringing the catalogue to 6,939 observations from 66 eruptions. Two pumice falls and local ceilings for basal ash give 82 readings. Of the 68 sections, 63 are minima. Seek original basal-bed logs, the mark at 8 and marine correlations. Check disputed eastern P2 assignments before extending the map.
 
 ## Session cadence
 

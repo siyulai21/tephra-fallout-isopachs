@@ -52,6 +52,7 @@ LEDGERS = {
     "sakurajima-satsuma": "Sakurajima-Satsuma/selection.csv",
     "ytt": "YTT/second-review/sites.csv",
     "okmok-ii": "okmok-ii/ledger.csv",
+    "pelee-p1": "pelee-p1/ledger.csv",
 }
 PINATUBO_SOURCES = {
     "P2": "Paladio-Melosantos et al., Table 2",
@@ -129,7 +130,7 @@ def provenance_reader(slug):
     if slug == "calbuco-2015":
         from benchmarks.phase_sources import calbuco_survey
         keyed = lookup(calbuco_survey(rows), "EvidenceID")
-    elif slug == "okmok-ii":
+    elif slug in {"okmok-ii", "pelee-p1"}:
         keyed = lookup(rows, "SectionID")
     elif slug in SURVEY_LABELS or slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
         keyed = lookup(rows, "id")
@@ -203,6 +204,13 @@ def provenance_reader(slug):
             }[identity[0]]
         elif slug in ("hudson-ho", "maca-mac1", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
+        elif slug == "pelee-p1":
+            row = keyed[identity]
+            check_position(raw, row, "Lat", "Lon")
+            if identity.startswith("MP-"):
+                label = "Carazzo et al. (2012) · site " + identity.removeprefix("MP-")
+            else:
+                label = source.split(",", 1)[0] + " · " + identity.removeprefix("P1-")
         elif slug == "okmok-ii":
             row = keyed[identity]
             check_position(raw, row, "Latitude", "Longitude")
