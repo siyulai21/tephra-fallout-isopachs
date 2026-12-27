@@ -139,7 +139,7 @@ def catalogue_page(records, rows):
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
         "**What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the "
         "map area. A volume for one layer covers only that part of the eruption. Even a combined target "
-        "can include partial sections. [Which phases are represented?](../comparisons/phase-fields/sources/README.md)", "",
+        "can include partial sections. [Which phases are represented?](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/README.md)", "",
         "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites "
         "and where [beds thinner than 1 cm](../comparisons/survey-extent.md#is-thin-fallout-always-far-away) contribute most. "
         "A [distal field test](../comparisons/distal-tails/README.md) compares the direct map with exponential "
@@ -215,7 +215,7 @@ def input_page(records):
         info = record["presentation"]
         lines.append(f"| [{info['title']}]({case})<br>{info['target']} | {files} | {evidence} |")
     lines.extend(["", "[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · "
-                  "[Field audits](../audits/README.md) · [Earlier editions](../eruptions/README.md)"])
+                  "[Field audits](../audits/README.md) · [Earlier editions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/README.md)"])
     return "\n".join(lines) + "\n"
 
 
