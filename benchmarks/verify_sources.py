@@ -57,6 +57,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums okmok-ii", ("okmok-ii",)),
     Check("minimum_fit_inputs --phase-sums akutan-1600", ("akutan-1600",)),
     Check("minimum_fit_inputs --phase-sums taupo-oruanui", ("taupo-oruanui",)),
+    Check("minimum_fit_inputs --phase-sums fuji-futatsuzuka", ("fuji-futatsuzuka",)),
     Check("minimum_fit_inputs --phase-sums fuji-aramaki", ("fuji-aramaki",)),
     Check("minimum_fit_inputs --phase-sums whakamaru-rangitawa", ("whakamaru-rangitawa",)),
     Check("minimum_fit_inputs --phase-sums aguilera-a1", ("aguilera-a1",)),

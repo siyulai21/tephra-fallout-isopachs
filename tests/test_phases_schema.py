@@ -3457,3 +3457,37 @@ def test_aramaki_summit_identification_and_flank_stacks():
     assert endpoints(groups["FJ702-058"][0]) == (0, 50)
     assert [b["Thickness"] for b in groups["FJ702-071"]] == ["4", "3"]
     assert [b["Thickness"] for b in groups["FJ702-124"]] == ["7", "11"]
+
+
+def test_futatsuzuka_fall_partition_and_revised_correlations():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "fuji-futatsuzuka"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    ledger = read(DATA / "audits" / slug / "localities.csv")
+    assert len(ledger) == 233
+    assert {r["SectionID"] for r in ledger if r["BI_cm"]} == set(groups)
+    assert len(groups) == 12
+    assert all(f"FJ702-{n}" not in groups for n in (115, 120, 125, 126, 127))
+
+    # Two primary beds under the flood deposit. The 167 cm total is a check only.
+    assert [(r["Phases"], r["Thickness"]) for r in groups["FJ702-071"]] == [
+        ("Tbase", "135"), ("Ttop", "32")
+    ]
+    ash, = groups["FJ702-124"]
+    assert (ash["Thickness"], ash["SequenceScope"], ash["PhaseAttribution"]) == (
+        "12", "undifferentiated_distal", "ambiguous"
+    )
+    minimum, = groups["FJ702-141"]
+    assert (minimum["Kind"], minimum["Limit_cm"], minimum["SectionCompleteness"]) == (
+        "lower_limit", "80", "partial"
+    )
+    # GS-FJ-23 also has a 4 cm clast diameter and a separate 4 cm Nft bed.
+    assert endpoints(groups["FJ702-186"][0]) == (8, 8)
+    for r in ledger:
+        if r["BI_cm"]:
+            bed = groups[r["SectionID"]][0]
+            assert bed["Site"].endswith(r["SourceID"])
+            for field in ("Lon", "Lat"):
+                assert Decimal(bed[field]) == Decimal(r["Printed" + field])
