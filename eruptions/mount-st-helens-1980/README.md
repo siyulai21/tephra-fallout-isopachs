@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 217 observations · **0.9701 km³ of bulk fallout** includes 0.9094 km³ inside the 0.0186 cm isopach and 0.06075 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9581 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9701 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-chatcolet-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-chatcolet-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/chatcolet-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-chatcolet-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-chatcolet-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/chatcolet-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
 
 [Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [219 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 32 partial
 
@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The 1980 survey combines local depths and some thickness equivalents inferred from loading. The revision adds 26 sites from [USGS Professional Paper 1250](https://doi.org/10.3133/pp1250), including the first section within 10 km. We screened 294 records and checked 561 map symbols for station links. A section through just one airborne component supplies a minimum for the combined fall. The six ranges bracket readings of illustrated stacks. The audit separates fallout from the material emplaced directly by the blast, flows and mudflows.
 
-[Reported CSV](../../data/replay/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/replay/mount-st-helens-1980-reinspection-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/reinspection/README.md) · [Sources](../../data/sources/mount-st-helens-1980/reinspection/README.md) · [Observation atlas and site index](observations/README.md) · [Marked logs](../../data/audits/mount-st-helens-1980/reinspection/VISUAL-CHECK.md)
+[Reported CSV](../../data/replay/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/replay/mount-st-helens-1980-reinspection-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/reinspection/README.md) · [Sources](../../data/sources/mount-st-helens-1980/reinspection/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Marked logs](../../data/audits/mount-st-helens-1980/reinspection/VISUAL-CHECK.md)
 
 ## Volumes and geographic prediction
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 123 observations · **0.625 km³ of bulk fallout** includes 0.3869 km³ inside the 13.5 cm isopach and 0.2381 km³ (38.1%) in the segmented exponential tail. The quarter-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5459 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.625 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
+[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
 
 [Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [127 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 37 complete, 90 partial
 
@@ -80,7 +80,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Di Vito et al. list 573 localities. The complete fall combines the main sequence and late primary ash. At 86 sites only a preserved portion is quantified. The spreadsheet lacks thickness units. The metre interpretation is checked against section descriptions in the audit.
 
-[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Field audit](../../data/audits/vesuvius-pollena-472/README.md) · [Sources](../../data/sources/vesuvius-pollena-472/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Field audit](../../data/audits/vesuvius-pollena-472/README.md) · [Sources](../../data/sources/vesuvius-pollena-472/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472)
 
 ## Volumes and geographic prediction
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **6.431 km³ of bulk fallout** includes 4.274 km³ inside the 1.68 cm isopach and 2.156 km³ (33.5%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.754 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.431 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mentolat-men1-reported.csv) · [Fitting CSV](../../data/inputs/mentolat-men1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mentolat-men1/provenance.json) · [Field audit and sensitivity](../../data/audits/mentolat-men1/README.md)
+[Reported CSV](../../data/inputs/mentolat-men1-reported.csv) · [Fitting CSV](../../data/inputs/mentolat-men1-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1) · [Field provenance](../../data/audits/mentolat-men1/provenance.json) · [Field audit and sensitivity](../../data/audits/mentolat-men1/README.md)
 
 [Phase observations](../../data/inputs/mentolat-men1-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 16 complete, 1 partial
 

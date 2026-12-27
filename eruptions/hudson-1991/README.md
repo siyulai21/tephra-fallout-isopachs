@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 130 observations · **3.172 km³ of bulk fallout** includes 1.866 km³ inside the 2 cm isopach and 1.306 km³ (41.2%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.168 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.172 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/aysen-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
+[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991) · [Field provenance](../../data/audits/hudson-1991/aysen-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
 
 [Phase observations](../../data/inputs/hudson-1991-phases.csv) · [135 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 95 complete, 40 partial
 
@@ -85,7 +85,7 @@ The phase II reconstruction combines measured sections, lake cores, mapped field
 
 The [Argentine review](../../data/audits/hudson-1991/argentina/README.md) adds the 8 cm section at Los Antiguos and a lower-confidence 3–4 cm documentary range for Perito Moreno. The coordinates represent the two settlements. Three coherent beds between them share a reported 2.2–6 cm preserved range. The individual readings and original surface conditions remain unresolved. The coastal 1–2 cm report still has no station assignment.
 
-[Reported CSV](../../data/replay/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/replay/hudson-1991-phase-ii-fitting.csv) · [Field audit](../../data/audits/hudson-1991/README.md) · [Sources](../../data/sources/hudson-1991/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/replay/hudson-1991-phase-ii-fitting.csv) · [Field audit](../../data/audits/hudson-1991/README.md) · [Sources](../../data/sources/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
 ## Volumes and geographic prediction
 
@@ -103,7 +103,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 4 cm outer contour encloses 114 of 123 sites (92.7%). The 32 cm innermost contour encloses the vent and 6 sites in one footprint. The 123 sites span 35.8–175.3 km at bearings of 111–169°. Two small clusters contain 96 sites. Neither the ice-covered inner 35 km nor the reported secondary maximum around 500 km in Argentina has a fitted measurement. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hudson-1991/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/hudson-1991/coverage.csv)
 
-The contour panel frames the 4 cm isopach. Four accepted observations lie outside that frame, including Perito Moreno. The [wider evidence map](../../data/audits/hudson-1991/argentina/field-context.png) shows all fitted locations and the Argentine survey. [Perito Moreno atlas detail](observations/detail-05.png) · [Source figure and readings](../../data/audits/hudson-1991/argentina/readings.md)
+The contour panel frames the 4 cm isopach. Four accepted observations lie outside that frame, including Perito Moreno. The [wider evidence map](../../data/audits/hudson-1991/argentina/field-context.png) shows all fitted locations and the Argentine survey. [Perito Moreno atlas detail](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/eruptions/hudson-1991/observations/detail-05.png) · [Source figure and readings](../../data/audits/hudson-1991/argentina/readings.md)
 
 **Geological review. Use this feature with caution.** Eight southeast sections constrain the 32 cm rim, but 4–16 cm sweep across the unsampled northwest and 4–8 cm leave the frame. The 16–32 cm loops follow the southeast transect, but 8 cm encloses the 5 cm Villa Cerro Castillo bed and 4 cm exits east. The 4–32 cm lines close southeast, but 7–8 cm beds near Los Antiguos lie outside 4 cm and four sites fall beyond the frame. Check the Chile Chico to Perito Moreno transect on a wider frame and compare these readings with the southern flank around Lake Jeinimeni.
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 82 observations · **37.47 km³ of bulk fallout** includes 25.32 km³ inside the 2.38 cm isopach and 12.14 km³ (32.4%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.19 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 37.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/tokachi-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/tokachi.md)
+[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya) · [Field provenance](../../data/audits/toya/tokachi-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/tokachi.md)
 
 [Phase observations](../../data/inputs/toya-phases.csv) · [82 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 9 partial
 
@@ -57,7 +57,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 60 | 45 | 3 | 6 | 6 |
 
-The 62 GSJ ash localities are reconciled with original sections and core logs. The field guide adds a 5 cm bed. Three additional boreholes contribute 1.5 cm at GH99-1246, about 1 cm at BT1, and a conditional ≤65 cm at NGA-1. At C9001C the 6.5 cm continuous bed replaces the 12 cm compiled value. Dispersed ash, trace occurrences and mixed proximal deposits have separate field decisions. [Reported CSV](../../data/replay/toya-field-review-reported.csv) · [Fitting CSV](../../data/replay/toya-field-review-fitting.csv) · [Field audit](../../data/audits/toya/README.md) · [Observation atlas and site index](observations/README.md)
+The 62 GSJ ash localities are reconciled with original sections and core logs. The field guide adds a 5 cm bed. Three additional boreholes contribute 1.5 cm at GH99-1246, about 1 cm at BT1, and a conditional ≤65 cm at NGA-1. At C9001C the 6.5 cm continuous bed replaces the 12 cm compiled value. Dispersed ash, trace occurrences and mixed proximal deposits have separate field decisions. [Reported CSV](../../data/replay/toya-field-review-reported.csv) · [Fitting CSV](../../data/replay/toya-field-review-fitting.csv) · [Field audit](../../data/audits/toya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya)
 
 ## Volumes and geographic prediction
 

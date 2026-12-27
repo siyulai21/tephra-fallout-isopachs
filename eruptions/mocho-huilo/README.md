@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **1.893 km³ of bulk fallout** includes 1.4 km³ inside the 22.6 cm isopach and 0.4922 km³ (26.0%) in the segmented exponential tail. The extended-perimeter screen retains 13 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.797 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.893 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-huilo/provenance.json)
+[Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo) · [Field provenance](../../data/audits/mocho-huilo/provenance.json)
 
 [Phase observations](../../data/inputs/mocho-huilo-phases.csv) · [39 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 37 partial
 
@@ -79,7 +79,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The MC9A target is the principal pumice bed. The site audit separates the later scoria and retains the original 5–10 m interval and the <40 cm ceiling. The Liquiñe terrace supplies a 10 cm pumice observation.
 
-[Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Field audit](../../data/audits/mocho-huilo/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Field audit](../../data/audits/mocho-huilo/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo)
 
 ## Volumes and geographic prediction
 

@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **0.2779 km³ of bulk fallout** includes 0.1438 km³ inside the 4 cm isopach and 0.1341 km³ (48.3%) in the segmented exponential tail. The quarter-perimeter screen retains 8 ranks. The outermost 8 set the initial slope. A single exponential fitted over one doubling gives 0.2505 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2779 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/okmok-ii-reported.csv) · [Fitting CSV](../../data/inputs/okmok-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/okmok-ii/provenance.json) · [Field audit and sensitivity](../../data/audits/okmok-ii/README.md)
+[Reported CSV](../../data/inputs/okmok-ii-reported.csv) · [Fitting CSV](../../data/inputs/okmok-ii-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii) · [Field provenance](../../data/audits/okmok-ii/provenance.json) · [Field audit and sensitivity](../../data/audits/okmok-ii/README.md)
 
 [Phase observations](../../data/inputs/okmok-ii-phases.csv) · [41 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 30 partial
 

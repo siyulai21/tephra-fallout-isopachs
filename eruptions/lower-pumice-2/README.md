@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 19 observations · **1.991 km³ of bulk fallout** includes 1.129 km³ inside the 38.1 cm isopach and 0.8627 km³ (43.3%) in the segmented exponential tail. The extended-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.951 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.991 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/lower-pumice-2-reported.csv) · [Fitting CSV](../../data/inputs/lower-pumice-2-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/lower-pumice-2/provenance.json) · [Field audit and sensitivity](../../data/audits/lower-pumice-2/README.md)
+[Reported CSV](../../data/inputs/lower-pumice-2-reported.csv) · [Fitting CSV](../../data/inputs/lower-pumice-2-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2) · [Field provenance](../../data/audits/lower-pumice-2/provenance.json) · [Field audit and sensitivity](../../data/audits/lower-pumice-2/README.md)
 
 [Phase observations](../../data/inputs/lower-pumice-2-phases.csv) · [19 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 18 complete, 1 partial
 

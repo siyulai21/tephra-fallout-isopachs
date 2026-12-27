@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **3.532 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 3.042 km³ (86.1%) in the segmented exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 set the initial slope. A single exponential fitted over one doubling gives 2.409 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.532 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/nomuka-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
+[Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022) · [Field provenance](../../data/audits/hunga-2022/nomuka-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
 
 [Phase observations](../../data/inputs/hunga-2022-phases.csv) · [65 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 9 partial
 
@@ -61,7 +61,7 @@ The median thickness map gives **2.06 km³ of bulk airfall**. Treat this as a pr
 
 The target combines primary fallout from the 15 January plume across its successive stages. Rain, wind, tsunami scour and uneven shelter may have removed or concentrated ash. The observations cannot resolve all stages separately. We use 58 island locations from [Kelly et al. (2024)](https://doi.org/10.1007/s00445-024-01744-6) and one western seabed location, the surface layer of [Tahi Moana core TM-6](https://doi.org/10.1029/2024GC011629). The western interpretation is uncertain. Using land alone gives 2.14 km³. We exclude precursor activity, tsunami sands and submarine current deposits. The estimate concerns the bulk fall deposit and excludes the rest of the erupted material.
 
-[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/replay/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/replay/hunga-2022-airfall-fitting.csv) · [Field audit and omitted stations](../../data/audits/hunga-2022/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022) · [Reported CSV](../../data/replay/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/replay/hunga-2022-airfall-fitting.csv) · [Field audit and omitted stations](../../data/audits/hunga-2022/README.md)
 
 ## Volumes and geographic prediction
 
@@ -77,7 +77,7 @@ With equal weight per populated geographic block, the mean negative log score is
 
 ![Hunga airfall with two resolved principal contours around the Tonga islands](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm contour encloses about 49,310 km² and all stations. The 2 cm footprint includes 52 stations. The regional maps use generalized shorelines. Use the [island close-ups](observations/README.md#island-detail-indexes) to locate the field sections. The three views share the same stations because the entire survey occupies a narrow distance band. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/support.json.gz)
+The 1 cm contour encloses about 49,310 km² and all stations. The 2 cm footprint includes 52 stations. The regional maps use generalized shorelines. Use the [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022) to locate the field sections. The three views share the same stations because the entire survey occupies a narrow distance band. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/support.json.gz)
 
 **Geological review. Defer interpreting the affected feature.** Only fragments of 1 cm show, and 2 cm clips east while enclosing the conditional 1.5 cm ceiling on Tongatapu. The 2 cm loop passes between Tongatapu and thinner beds on ʻEua, while 1 cm clips east and south with only provisional core TM-6 to the west. The 1–2 cm ovals span a 147° northern sampling gap and 1 cm reaches 164 km east despite a 100 km survey radius. Check seabed records along the eastern and southern 1 cm rim and verify how the Neiafu roof dusting was measured.
 

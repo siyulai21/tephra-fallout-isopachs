@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
+from benchmarks.principal_input_sources import phase_provenance, provenance_reader
 from scripts import phase_catalogue as joint
 
 import contourpy
@@ -35,6 +36,8 @@ DATA = ROOT / "data"
 MASTER = DATA / "all-observations.csv"
 SUMMARY = ROOT / "docs/catalogue.geojson"
 ISOPACHS = ROOT / "docs/isopachs.geojson"
+REFERENCES = ROOT / "docs/site-sources.json"
+PHASE_TABLES = ROOT / "docs/phase-tables.json"
 COLUMNS = ("eruption_slug", "site_id", "lat", "lon", "thickness_cm", "qualifier",
            "source_doi", "lower_cm", "upper_cm", "site_name", "source_row")
 KINDS = ("measurement", "lower_limit", "upper_limit", "interval")
@@ -83,6 +86,31 @@ def observations(record, accepted, sources):
     ids = {row["site_id"] for row in result}
     if len(ids) != len(result) or len(result) != len(accepted) or overrides.keys() - ids:
         raise ValueError(f"Unmatched references, missing or repeated sites in {slug}")
+    return result
+
+
+def site_sources(record, rows, data):
+    """Join citations and actual fit events by source row, independent of fit order."""
+    if any(e.get("phase_baseline") for e in record.get("previous_inputs", [])):
+        _, lookup = phase_provenance(DATA / record["phases_file"])
+    else:
+        _, lookup = provenance_reader(record["slug"])
+    with record["path"].open(newline="", encoding="utf-8-sig") as stream:
+        fitting = dict(enumerate(csv.DictReader(stream), 2))
+    result = []
+    for row, i in zip(rows, np.argsort(data.row_ids), strict=True):
+        number = int(data.row_ids[i])
+        raw = fitting[number]
+        key, citation, _ = lookup(raw, number)
+        if (not citation or key != row["site_id"] or number != row["source_row"]
+                or (raw["Lat"], raw["Lon"]) != (row["lat"], row["lon"])):
+            raise ValueError(f"Unmatched site or source at {record['slug']} row {number}")
+        event = "Point"
+        if data.interval[i]:
+            event = "Range"
+        elif data.censored[i]:
+            event = "Lower limit" if data.lower_censored[i] else "Upper limit"
+        result.append([key, row["lat"], row["lon"], event, citation])
     return result
 
 
@@ -286,11 +314,17 @@ def compile_catalogue():
     writer = csv.DictWriter(output, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
     sites, lines = [], []
+    references, phase_tables = {}, {}
     for record in cases:
         data, meta = audited_data(record["path"])
         rows = observations(record, set(data.row_ids), sources)
         writer.writerows(rows)
         vent, stations, *paths = map_features(record, meta, rows, coverage[record["slug"]])
+        slug = record["slug"]
+        references[slug] = site_sources(record, rows, data)
+        # Joint layers already carry all original phase rows, including citations.
+        if "joint" not in vent["properties"] and record.get("phases_file"):
+            phase_tables[slug] = (DATA / record["phases_file"]).read_text(encoding="utf-8-sig")
         sites.extend([vent, stations])
         lines.extend(paths)
 
@@ -300,7 +334,13 @@ def compile_catalogue():
         return json.dumps(collection, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
 
     grids = {v["properties"]["slug"]: v["properties"]["median_grid_sha256"] for v in sites[::2]}
-    return output.getvalue().encode(), encode(sites, columns=COLUMNS, qualifiers=KINDS), encode(lines, grids=grids)
+    def bundle(content):
+        return (json.dumps(content, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+
+    refs, phases = bundle(references), bundle(phase_tables)
+    summary = encode(sites, columns=COLUMNS, qualifiers=KINDS,
+                     sources_sha256=sha256(refs).hexdigest(), phase_tables_sha256=sha256(phases).hexdigest())
+    return output.getvalue().encode(), summary, encode(lines, grids=grids), refs, phases
 
 
 def same_atlas(published, rebuilt):
@@ -335,13 +375,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
     args = parser.parse_args()
-    table, geo, lines = compile_catalogue()
-    if len(table) >= 2_000_000 or max(len(geo), len(lines)) >= 1_000_000:
-        raise ValueError(f"Catalogue exceeds size limit ({len(table)}, {len(geo)}, {len(lines)} bytes)")
-    for path, content in [(MASTER, table), (SUMMARY, geo), (ISOPACHS, lines)]:
+    paths = (MASTER, SUMMARY, ISOPACHS, REFERENCES, PHASE_TABLES)
+    for path, content in zip(paths, compile_catalogue(), strict=True):
+        geo = path in (SUMMARY, ISOPACHS)
+        if len(content) >= (1_000_000 if geo else 2_000_000):
+            raise ValueError(f"Catalogue exceeds size limit ({path.name}, {len(content)} bytes)")
         if args.verify:
             saved = path.read_bytes()
-            if saved != content and (path == MASTER or not same_atlas(saved, content)):
+            if saved != content and (not geo or not same_atlas(saved, content)):
                 raise SystemExit(f"Stale export: {path}")
         else:
             path.write_bytes(content)

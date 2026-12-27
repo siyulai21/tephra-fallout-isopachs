@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 214 observations · **331.9 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 170.6 km³ (51.4%) in the segmented exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 294.9 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 331.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/taguchi-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
+[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi) · [Field provenance](../../data/audits/aira-osumi/taguchi-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [232 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 52 complete, 180 partial
 
@@ -85,7 +85,7 @@ The opening fall of Aira’s VEI 7 eruption left at least 40 m of pumice at two 
 |---:|---:|---:|---:|---:|
 | 178 | 136 | 17 | 23 | 2 |
 
-The 499 source entries include a phase-resolved 2 cm bed at Uwa, a 5 mm lens in Wakasa Bay, basal opening glass in Lake Suigetsu, and a provisional 3–5 mm bed at Hikone. The lens and lake package supply conditional upper bounds. A separate 10.25 m core through the buried Kasanohara pumice supplies both contacts. Four additional archive records have predictions only. [Field interpretations and source sections](../../data/audits/aira-osumi/distal-review.md) · [Reported CSV](../../data/eruptions/Aira_Osumi.csv) · [Fitting CSV](../../data/eruptions/Aira_Osumi_fit.csv) · [Field audit](../../data/audits/aira-osumi/README.md) · [Observation atlas and site index](observations/README.md)
+The 499 source entries include a phase-resolved 2 cm bed at Uwa, a 5 mm lens in Wakasa Bay, basal opening glass in Lake Suigetsu, and a provisional 3–5 mm bed at Hikone. The lens and lake package supply conditional upper bounds. A separate 10.25 m core through the buried Kasanohara pumice supplies both contacts. Four additional archive records have predictions only. [Field interpretations and source sections](../../data/audits/aira-osumi/distal-review.md) · [Reported CSV](../../data/eruptions/Aira_Osumi.csv) · [Fitting CSV](../../data/eruptions/Aira_Osumi_fit.csv) · [Field audit](../../data/audits/aira-osumi/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi)
 
 ## Volumes and geographic prediction
 

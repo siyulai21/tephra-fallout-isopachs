@@ -1,6 +1,6 @@
 # Reproduce the current evidence
 
-Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Angular Reach + regional flanks. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
+Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Steered Phase Shapes. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
 
 The [legacy release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves historical studies. The [last comparison tree](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e089e855ebfebc36828be804f9df4eeaeec69ff4/comparisons/wrapped-angular-covariance) includes later documentation fixes. Tests and source replay restore the signed comparison fixtures to an ignored directory. To prepare them manually from full local history, run `python -m scripts.wrapped_archive --offline --comparisons`. Shallow clones can omit `--offline`. Older one-off commands run at the [pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks).
 
@@ -19,7 +19,7 @@ python -m benchmarks.wrapped_angular.survey_extent --verify
 python -m benchmarks.research_status --verify
 ```
 
-The source replay checks cover the reported inputs, bounds, observation atlases and field decisions. Use `python -m benchmarks.verify_sources --list` for the exact commands. Select a case with `--case SLUG`. This includes shared source checks and verifies the catalogue-wide minimum policy. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md) · [Research priorities and recovery](../docs/research/README.md)
+The source replay checks cover the reported inputs, bounds and field decisions. Use `python -m benchmarks.verify_sources --list` for the exact commands. Select a case with `--case SLUG`. This includes shared source checks and verifies the catalogue-wide minimum policy. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md) · [Research priorities and recovery](../docs/research/README.md)
 
 The [source audits](../data/audits/README.md) also include commands that rebuild files. Check the edition and arguments before running a builder on existing outputs.
 

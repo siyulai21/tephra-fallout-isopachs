@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 115 observations · **0.6968 km³ of bulk fallout** includes 0.5173 km³ inside the 3.36 cm isopach and 0.1795 km³ (25.8%) in the segmented exponential tail. The extended-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.672 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6968 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/matsumoto-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/matsumoto.md)
+[Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei) · [Field provenance](../../data/audits/Sakurajima-historical/matsumoto-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/matsumoto.md)
 
 [Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [116 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 3 partial
 
@@ -59,7 +59,7 @@ The P3 pumice-fall sections extend northeast onto Kyushu. The incomplete 250 cm 
 |---:|---:|---:|---:|---:|
 | 113 | 104 | 1 | 3 | 5 |
 
-[Reported CSV](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei)
 
 ## Volumes and geographic prediction
 

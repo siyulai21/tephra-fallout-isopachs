@@ -6,7 +6,7 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **1.365 km³ of bulk fallout** includes 1.04 km³ inside the 16 cm isopach and 0.3259 km³ (23.9%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.285 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.365 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mocho-pirehueico-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-pirehueico-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-pirehueico/provenance.json)
+[Reported CSV](../../data/inputs/mocho-pirehueico-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-pirehueico-field-sections-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico) · [Field provenance](../../data/audits/mocho-pirehueico/provenance.json)
 
 [Phase observations](../../data/inputs/mocho-pirehueico-phases.csv) · [31 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 29 complete, 2 partial
 
@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The MC5 audit reconciles 31 workbook entries and 14 further section checks. At type column E the four pumice beds sum to 220 cm. Two possible fall interbeds bring the upper endpoint to 239 cm.
 
-[Reported CSV](../../data/replay/mocho-pirehueico-pre-column-f-reported.csv) · [Fitting CSV](../../data/replay/mocho-pirehueico-pre-column-f-fitting.csv) · [Field audit](../../data/audits/mocho-pirehueico/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Current observation atlas](observations/README.md)
+[Reported CSV](../../data/replay/mocho-pirehueico-pre-column-f-reported.csv) · [Fitting CSV](../../data/replay/mocho-pirehueico-pre-column-f-fitting.csv) · [Field audit](../../data/audits/mocho-pirehueico/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico)
 
 ## Volumes and geographic prediction
 
