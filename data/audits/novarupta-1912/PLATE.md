@@ -1,8 +1,8 @@
 # Reading the nine Novarupta sections
 
-[Unmarked USGS plate](../../sources/novarupta-1912/figure-20.png) · [Numbered plate](logs/numbered.png) · [All contacts](../../sources/novarupta-1912/contacts.csv) · [Vector paths](picks.csv) · [Episode sums](episodes.csv) · [Site decisions](localities.csv) · [Source search and rights](../../sources/novarupta-1912/README.md)
+[Unmarked USGS plate](../../sources/novarupta-1912/figure-20.png) · [Numbered plate](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/novarupta-1912/logs/numbered.png) · [All contacts](../../sources/novarupta-1912/contacts.csv) · [Vector paths](picks.csv) · [Episode sums](episodes.csv) · [Site decisions](localities.csv) · [Source search and rights](../../sources/novarupta-1912/README.md)
 
-![Nine measured sections, original scale, inset and legend with IDs below each log](logs/numbered.png)
+![Nine measured sections, original scale, inset and legend with IDs below each log](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/novarupta-1912/logs/numbered.png)
 
 Read left to right. The first two logs reverse numeric order. The seven red dots are locations of the first seven profiles. The last two lie beyond the inset. Each card is a twofold nearest-neighbour enlargement of original pixels with an added margin. On the **margin bar only**, blue denotes A+B, orange C+D+E, green F+G+H and grey a skipped interval. Bar length follows the drawing, including breaks. Use the printed depth at each break. White space outside the bar contributes nothing. The original colours distinguish units and lithologies. See the original caption above for symbols. The card prefix `>` denotes an interpreted minimum, scored as ≥.
 

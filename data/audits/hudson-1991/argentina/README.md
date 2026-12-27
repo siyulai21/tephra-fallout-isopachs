@@ -4,7 +4,7 @@
 
 The 13 December 2026 review adds **two fitted locations and 27 unfitted locality records**. Fifteen further entries track overlapping reports, regional observations and a shared range. The Argentine evidence extends well beyond the fitted network. It still leaves a gap between the inner survey and the Atlantic coast.
 
-![Two fitted towns and the Argentine preservation transects in their regional context](field-context.png)
+![Two fitted towns and the Argentine preservation transects in their regional context](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/hudson-1991/argentina/field-context.png)
 
 The [map builder](../../../../benchmarks/hudson_argentina.py) plots the locality ledger in the vent-centred equal-area projection. Purple symbols show selected distant field reports. The three La María sections share one locality coordinate. The black and grey source symbols appear as dark and light blue here. Close inspection of the original overlapping markers is possible on the [reading cards](readings.md).
 

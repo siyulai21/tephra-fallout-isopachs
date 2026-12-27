@@ -1,6 +1,6 @@
 # Eyewitnesses and the first hours of fallout
 
-[Map with original numbers](figures/observers.jpg) · [Close-ups](figures/observer-sites.png) · [All accounts](../../../sources/mount-st-helens-1980/reinspection/observer-sites.csv) · [Five reported depths](observer-depths.csv) · [Map checks](field-observers.csv)
+[Map with original numbers](figures/observers.jpg) · [Close-ups](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/mount-st-helens-1980/reinspection/figures/observer-sites.png) · [All accounts](../../../sources/mount-st-helens-1980/reinspection/observer-sites.csv) · [Five reported depths](observer-depths.csv) · [Map checks](field-observers.csv)
 
 Two accounts just north of the blast zone suggest that both maps reverse a local thickness contrast. Two others describe ash high on the volcanoes to the east and north. Keep these observations as checks on the first hours of fallout. The [two surveys](README.md) fit a longer event window.
 

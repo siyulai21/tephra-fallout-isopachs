@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from benchmarks.pinatubo import AUDIT, INPUT, SOURCE, products
+from scripts.wrapped_archive import plate_link
 
 
 def rows(path):
@@ -262,7 +263,7 @@ def test_numbered_full_maps_locate_every_reading_card_on_the_original_pixels():
     ]
     for stem, tag, ids, names in figures:
         image_path = f"visual/{stem}-numbered.png"
-        assert f"]({image_path})" in guide
+        assert f"]({plate_link(AUDIT, image_path)})" in guide
         index = {r["evidence_id"]: r for r in cards if r["source"] == tag}
         assert set(index) == set(ids)
         with Image.open(AUDIT / image_path) as image, Image.open(SOURCE / (stem + ".gif")) as source:

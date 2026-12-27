@@ -1,10 +1,14 @@
-"""Offline NOAA ETOPO terrain for the observation atlas."""
+"""Packaged terrain and verified regional grids for fallout maps."""
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import lru_cache
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import tempfile
+import time
+from urllib.request import urlopen
 
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -164,21 +168,105 @@ def relief_provenance():
     return source
 
 
-def verify_assets():
+# The tag retains the original inventory paths in GitHub's source archive.
+RELEASE = "v0-regional-relief"
+REGIONAL_URL = (
+    "https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/"
+    f"refs/tags/{RELEASE}/src/empirical_isopach/assets/relief/"
+)
+REGIONAL_BYTES = {
+    "askja-dyngjufjoll.npz": 4_420_199,
+    "calbuco-2015-lake-cores.npz": 6_452_980,
+    "calbuco-2015-rio-negro.npz": 5_000_277,
+    "calbuco-2015-volcanic-arc.npz": 4_526_064,
+    "chaiten-2008-gulf.npz": 3_908_092,
+    "chichon-chiapas.npz": 3_299_663,
+    "chichon-mexico.npz": 2_490_999,
+    "cordon-caulle-2011-andean-sections.npz": 3_082_404,
+    "cordon-caulle-2011-patagonia.npz": 4_055_419,
+    "ecuador-survey.npz": 3_428_362,
+    "fine-8.npz": 2_166_429,
+    "fuji-summit.npz": 3_177_980,
+    "hudson-aysen.npz": 3_962_850,
+    "hudson-lakes.npz": 7_716_862,
+    "isopach-mazama-full.npz": 2_933_052,
+    "laacher-see.npz": 2_677_066,
+    "mocho-outcrops.npz": 3_622_465,
+    "mount-st-helens-cascades.npz": 3_356_107,
+    "mount-st-helens-washington.npz": 4_911_592,
+    "shikotsu-1-field-area.npz": 2_872_937,
+    "taupo-lakes.npz": 5_085_270,
+}
+
+
+def _hashes():
     tiles = inventory()["tiles"] + european_inventory()["tiles"] + isopach_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"]
     tiles += survey_inventory()["tiles"] + mexico_inventory()["tiles"] + iceland_inventory()["tiles"]
     tiles += coastal_inventory()["tiles"] + alaska_inventory()["tiles"] + ecuador_inventory()["tiles"]
     tiles += st_vincent_inventory()["tiles"]
-    hashes = {tile["file"]: tile["sha256"] for tile in tiles}
-    for name, expected in hashes.items():
-        path = ASSETS / name
-        if sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Elevation tile differs from the source receipt: {path.name}")
+    hashes = {}
+    for tile in tiles:
+        if hashes.setdefault(tile["file"], tile["sha256"]) != tile["sha256"]:
+            raise ValueError(f"Conflicting terrain receipts for {tile['file']}")
+    return hashes
+
+
+def _check(data, expected, name):
+    if sha256(data).hexdigest() != expected:
+        raise ValueError(f"Elevation tile differs from the source receipt: {name}")
+
+
+def _download(name, expected):
+    # Bound the response even when the server omits Content-Length.
+    for delay in (0, 1, 3):
+        try:
+            if delay:
+                time.sleep(delay)
+            with urlopen(REGIONAL_URL + name, timeout=45) as response:
+                data = response.read(REGIONAL_BYTES[name] + 1)
+            _check(data, expected, name)
+            return data
+        except OSError as exc:
+            if delay == 3:
+                raise OSError(f"Could not download {name} from {RELEASE}") from exc
+
+
+def tile_path(name, *, offline=False):
+    """Verify a registered grid before use. Never replace edited or corrupt files."""
+    expected = _hashes()[name]
+    path = ASSETS / name
+    if name in REGIONAL_BYTES and not path.exists() and not path.is_symlink():
+        cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+        cache = Path(os.environ.get("TEPHRA_RELIEF_CACHE", cache / "tephra-fallout-isopachs" / RELEASE))
+        path = cache / name
+        if not path.exists() and not path.is_symlink():
+            if offline or os.environ.get("TEPHRA_OFFLINE") == "1":
+                raise FileNotFoundError(f"Missing regional elevation tile in offline mode: {path}")
+            data = _download(name, expected)
+            cache.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=cache) as tmp:
+                tmp.write(data)
+                tmp.flush()
+                try:
+                    os.link(tmp.name, path)
+                except FileExistsError:
+                    pass  # A concurrent reader won. Verify its bytes below.
+    if path.is_symlink():
+        raise ValueError(f"Refusing redirected elevation tile: {path}")
+    _check(path.read_bytes(), expected, name)
+    return path
+
+
+def verify_assets(*, offline=False):
+    for name in _hashes():
+        tile_path(name, offline=offline)
 
 
 @lru_cache(maxsize=24)
 def grid(name, key):
-    with np.load(ASSETS / name) as data:
+    # The geographic benchmark supplies already verified absolute terrain paths.
+    path = name if isinstance(name, Path) and name.is_absolute() else tile_path(name)
+    with np.load(path, allow_pickle=False) as data:
         return data[key]
 
 

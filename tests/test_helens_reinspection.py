@@ -11,6 +11,7 @@ from benchmarks import helens_reinspection as h
 from benchmarks import helens_reinspection_layers as layers
 from benchmarks import helens_volume_check as volume
 from benchmarks.european_airfall import read_csv
+from scripts.wrapped_archive import plate_link
 
 
 def ledger(name):
@@ -270,7 +271,8 @@ def test_station_cards_and_numbered_overlays():
             assert im.size == (int(row["width"]), int(row["height"]))
     for key, row in plates.items():
         assert row["sheet"] in receipts and row["numbered"] in receipts
-        assert f"[{key}](figures/{row['sheet']})" in guide
+        sheet = plate_link(h.AUDIT, "figures/" + row["sheet"])
+        assert f"[{key}]({sheet})" in guide
         for axis, offset, field in [("x", 67, "left"), ("y", 181, "top")]:
             transformed = (int(row[axis])-int(row[field])+.5)*int(row["scale"]) - .5 + offset
             assert abs(int(row[f"overlay_{axis}"])-transformed) <= .5

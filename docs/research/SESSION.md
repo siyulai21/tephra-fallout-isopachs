@@ -1,22 +1,16 @@
 # Direct one research session
 
-Start with the [mandatory startup override](../../AGENTS.md) and [charter](CHARTER.md). Check active work, branch, remote base and open reviews. Respect ownership and role-tagged directives.
+Follow the [startup instructions](../../AGENTS.md) and [charter](CHARTER.md). Check the base, branch, open reviews and assigned directives.
+
+Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for your assignment.
 
 ## Open first readings
 
-No shared request is open in this edition. If authorized, also check `results/research/READINGS.md` without listing neighbouring files. A missing copy cannot establish current status.
+No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-Before summaries, give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer separately and record prior exposure. Informed critique and replay cannot establish independent validation. Keep restricted requests private.
+## Handover on 27 December 2026 UTC · Expansion
 
-## Start from what is actually available
-
-Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
-
-## Handover on 27 December 2026 UTC · Publication and integration
-
-Checked [71 primary deposits](../../eruptions/README.md), 38 wrapped archive receipts and live schedules. Expansion and Discovery run on the hour and half hour respectively. Other research jobs are paused. The [atlas](../index.html) replaces static observation folders. Browser downloads match all 7,126 sites and 10,840 phase rows. Preserve the Mocho-Enco draw warning. Use historical links for numbered panels.
-
-Of 44 joint maps, 19 show one package and 22 show a named sum alone. The groups overlap in 13 cases. Another 27 eruptions have phase tables only. See the [cross-check](../methods/joint-sps.md). Use the [interactive checks](../NEW_ERUPTION.md#observation-maps-after-an-input-change) after survey changes.
+Reproduce the retired surveys and wrapped checks with [archive restoration](../../scripts/README.md#regional-grids-and-historic-review-plates). Verified all 21 regional grids and 89 review plates against their release downloads. Chaitén remains in active evidence tests. The [Reventador](../../data/audits/reventador-2002/ROSTER.md) reported and fitting tables are identical. Its fresh SPS fit reproduced the grid and all scores. [Mount St. Helens A3](../../data/audits/mount-st-helens-1980/README.md#joint-sps-eligibility) has only two point constraints. Preserve the other eleven intervals.
 
 ## Handover on 27 December 2026 UTC · Discovery, Makushin
 
@@ -24,7 +18,7 @@ Of 44 joint maps, 19 show one package and 22 show a named sum alone. The groups 
 
 ## Session cadence
 
-Check live schedules and pauses. Skip overlapping starts and never replay them. The assigned researcher handles the matching directive first.
+Check schedules and pauses. Skip overlapping starts. Handle assigned directives first.
 
 | Review | Last completed UTC | Next due UTC |
 |---|---|---|

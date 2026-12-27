@@ -92,6 +92,8 @@ Run `python scripts/release_artifacts.py` from the repository root to recover th
 
 For historical benchmarks and superseded survey inputs run `python -m scripts.wrapped_archive --comparisons`. Source verification and pytest restore those files automatically. Primary publication runs directly from the current catalogue.
 
+Maps load larger regional elevation grids on demand. Before offline work run `python -m scripts.release_artifacts --relief` and check the [terrain cache and plate restoration instructions](scripts/README.md#regional-grids-and-historic-review-plates). The global background remains in the package.
+
 Use `python scripts/release_artifacts.py --case b-tm` for one historical posterior. Add `--offline` to restrict recovery to local files and Git objects. The complete set of 38 posterior files and the atlas occupies about 527 MB. The [replay commands](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md) also restore the files they need.
 
 The [benchmark and comparison archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves both trees at `f9da69d0`. Download the tarball and SHA256SUMS together, verify with `sha256sum -c SHA256SUMS` and extract in a separate empty directory. The active verification modules and linked scientific comparisons remain available here.

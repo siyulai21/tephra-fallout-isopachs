@@ -1,6 +1,6 @@
 # El Reventador fit roster
 
-The [design](DESIGN.md) precedes the following list. The [registry](../../datasets.json) uses `reventador-2002-survey-observations.csv`, SHA-256 `56e9dbcdcd5e7f9776d864a22c07cc1b522f86519c72792e7f90779775b960dd`. The single file preserves reported semantics. No lower-only observations require conversion.
+The [design](DESIGN.md) precedes the following list. The [registry](../../datasets.json) pairs the [reported survey](../../inputs/reventador-2002-survey-reported.csv) with the [fitting table](../../inputs/reventador-2002-survey-observations.csv). Both reproduce the 68 accepted rows from [the survey builder](../../../benchmarks/reventador.py), SHA-256 `56e9dbcdcd5e7f9776d864a22c07cc1b522f86519c72792e7f90779775b960dd`. The 65 measurements, two upper limits and one interval require no minimum conversion. Use the same output bytes for both tables.
 
 | Runs | Inputs |
 | --- | --- |

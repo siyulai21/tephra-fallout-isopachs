@@ -6,6 +6,12 @@
 
 The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions) assigns **VEI 5 to 18 May** and records subsequent explosions separately. The target is the **1980 survey of 18 May airborne fallout**, including the blast cloud, sustained column and co-ignimbrite plumes. Ground-hugging blast, flow and lahar deposits and the separate May 25, June and later tephras are outside that definition. The source assigns thickness to the combined fall. It cannot resolve each airborne phase at each station. Date of sampling and date of fallout differ.
 
+## Joint SPS eligibility
+
+The [phase table](../../inputs/mount-st-helens-1980-phases.csv) has 13 distinct, certainly attributed A3 locations spanning 12.39–72.36 km. Eleven readings are intervals, including all four in complete sections. Only Randle’s 1.7 cm measurement and UA 3180’s conditional 0.5 cm minimum, fitted at its threshold, supply point values. The two positions have centered rank 1. The [geometry check](../../../src/empirical_isopach/core/validation.py) requires at least six point readings at four or more distinct positions with rank 2. The 13 tentative Fig. 247 correlations remain ambiguous.
+
+B, C and D have five, two and three certain locations respectively, all intervals. No named package qualifies, so the [phase publisher](../../../scripts/publish_phases.py) stops before fitting. Complete sections still constrain the local totals. Their interval endpoints remain bounds.
+
 ## Reconciliation
 
 [Engwell et al. (2015)](https://doi.org/10.1007/s00445-015-0942-y) describe 235 records from IAVCEI. The original flat file has **235 distinct sites**, one separate vent and trailing empty lines. Two stations have no thickness, leaving 233 numerical entries, consistent with the count in [Cutler et al. (2018), Online Resource 1](https://doi.org/10.1007/s00445-018-1251-z). The numerical entries comprise 180 positive values, five transect zeros and 48 other zeros. We use the actual entries throughout. Engwell's narrative mentions 47 zero values and Cutler et al. (2020) tabulate 55. Neither count supersedes the station fields.

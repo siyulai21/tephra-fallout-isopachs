@@ -1,6 +1,6 @@
 # Askja layer C field dots
 
-[Decisions](../PHASES.md) · [Full page and caption](../../../sources/askja-1875/sparks-figure-10.png) · [Numbered panel](numbered.png) · [Registration](controls.png) · [Transcript](sparks-figure-10b.csv) · [Ledger](localities.csv)
+[Decisions](../PHASES.md) · [Full page and caption](../../../sources/askja-1875/sparks-figure-10.png) · [Numbered panel](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/layer-c/numbered.png) · [Registration](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/layer-c/controls.png) · [Transcript](sparks-figure-10b.csv) · [Ledger](localities.csv)
 
 Blue rings mark accepted dots and red rings mark exclusions. The numbers use prefix ASK-C-. The fourfold copy shows the whole lower panel, y = 790–1499. Cards and 100 px grid squares use the uncropped scan with A1 at upper left. Click an ID for the original and marked views.
 

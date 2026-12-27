@@ -24,7 +24,7 @@ Layer D overlies the finer C succession. The latter includes proximal surge depo
 
 ## Whole-plate reconciliation
 
-[Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Every close-up](visual-check.md) · [Both readings](../../sources/askja-1875/sparks-figure-10a.csv) · [Registration overlay](controls.png)
+[Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Every close-up](visual-check.md) · [Both readings](../../sources/askja-1875/sparks-figure-10a.csv) · [Registration overlay](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/controls.png)
 
 The [source search](../../sources/askja-1875/README.md) located no field register for these stations. The paper has no original station numbers. IDs beginning `ASK-D-` identify figure dots in order of increasing image y, then x, within each map. The large dark patch represents the source. Small stipples within the lake, italic contour values, dashes, numbers on scale bars, and positions digitized from isopachs carry no station reading. Panel b belongs to a separate bed.
 
@@ -49,7 +49,7 @@ A connected-component screen located isolated dark marks. I swept each map for j
 
 ## Coordinates and vent
 
-[Printed controls](../../sources/askja-1875/controls.csv) · [Coefficients](registration.json) · [East-coast residuals](coastal-checks.csv) · [Overlay](controls.png)
+[Printed controls](../../sources/askja-1875/controls.csv) · [Coefficients](registration.json) · [East-coast residuals](coastal-checks.csv) · [Overlay](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/controls.png)
 
 Coordinates are corner-based pixels of the native 1,240 × 1,683 page. The top left pixel centre is (0.5, 0.5). Columns increase rightward, rows downward. The registration uses the full scan without a crop offset. The original map gives no graticule, projection, datum or north arrow. I used **ISN93 / Lambert 1993 (EPSG:3057)** as the local working plane and assumed the common orientation of the three nested diagrams. This is a reconstruction of the geographic positions.
 
@@ -65,7 +65,7 @@ The complex slope in [the replay](../../../benchmarks/askja_airfall.py) has real
 
 The [archived observation atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b01123b6012d84069d6b41f193b294de0761e90/eruptions/askja-1875/observations/README.md) and contour maps use GSHHG 2.3.7. Its full-resolution inland water layer omits Öskjuvatn, so the proximal relief appears flat and lacks a water outline at the submerged vent. The [IS 50V reference outline](../../sources/askja-1875/oskjuhydrology.geojson) locates the lake independently.
 
-In the [overlay](controls.png), rings at station positions come from projecting the reported WGS84 locations back onto the original. Green lines are the reference lake and coast. Orange squares mark bounds and scale bars. The large orange ring surrounds the layer D source. Red-brown control letters denote fitted coastal ties. Purple letters mark the withheld checks. Short segments connect each printed pick to its reference location.
+In the [overlay](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/controls.png), rings at station positions come from projecting the reported WGS84 locations back onto the original. Green lines are the reference lake and coast. Orange squares mark bounds and scale bars. The large orange ring surrounds the layer D source. Red-brown control letters denote fitted coastal ties. Purple letters mark the withheld checks. Short segments connect each printed pick to its reference location.
 
 - Typical 4–5 pixel dots span about 100–125 m, 310–385 m and 730–910 m in order of increasing map extent. These widths alone understate registration uncertainty. The two insets have no independent geographic check. They extrapolate from a schematic outline and a printed scale across the full reach of their observations.
 - The six fitted east-coast controls have root-mean-square residual 1.66 km and maximum 2.41 km at L. The five withheld controls C, E, G, I and K give 1.07 km and maximum 1.30 km at K. The largest differences occur near the ends of the coast. The nominal 15 km bar implies 180.723 m per pixel. That scale is used in a coherent alternative for all 68 regional observations. The controls do not quantify errors in the original field plotting.
