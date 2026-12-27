@@ -3384,3 +3384,35 @@ def test_whakamaru_field_contacts_and_drill_registers():
             cap = row["SectionID"] in {"RC9-113", "1124D"}
             assert beds[0]["Kind"] == ("upper_limit" if cap else "measurement")
             assert (beds[0]["Limit_cm"] or beds[0]["Thickness"]) == row["Published_cm"]
+
+
+def test_aramaki_summit_identification_and_flank_stacks():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "fuji-aramaki"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    ledger = read(DATA / "audits" / slug / "localities.csv")
+    profiles = {r["page"]: r for r in read(DATA / "sources/fuji-holocene/summit-sections.csv")}
+    assert len(ledger) == 233
+    assert {r["SectionID"] for r in ledger if r["AO_cm"]} == set(groups) - {"FJ626-09", "FJ626-11"}
+    assert all(not r["SectionID"] for r in ledger if r["AM_S20_cm"])
+    for page, key in [("9", "FJ626-09"), ("11", "FJ626-11"), ("19", "FJ626-19")]:
+        for bed in groups[key]:
+            assert bed["Site"].endswith(profiles[page]["site_id"])
+            assert Decimal(bed["Lat"]) == Decimal(profiles[page]["latitude"])
+            assert Decimal(bed["Lon"]) == Decimal(profiles[page]["longitude"])
+
+    # The 230/180 pair belongs to p. 19. Page 20 reports only a clast size.
+    mixed, = (r for r in ledger if r["Loc"] == "93")
+    assert (mixed["AO_cm"], mixed["AP_clast_cm"], mixed["SourceID"]) == ("230", "180", "020730-4")
+    base, top = groups[mixed["SectionID"]]
+    assert base["Thickness"] == "80" and top["Limit_cm"] == "150"
+    assert top["ThicknessCompleteness"] == "minimum"
+    station, = json.loads((DATA / TABLES[slug]["archive_evidence"]).read_text())["sites"]
+    assert station["id"] not in groups and station["reading"] == "occurrence_only"
+    assert station["name"].endswith(profiles["20"]["site_id"])
+    assert endpoints(groups["FJ626-11"][0]) == (70, 80)
+    assert endpoints(groups["FJ702-058"][0]) == (0, 50)
+    assert [b["Thickness"] for b in groups["FJ702-071"]] == ["4", "3"]
+    assert [b["Thickness"] for b in groups["FJ702-124"]] == ["7", "11"]

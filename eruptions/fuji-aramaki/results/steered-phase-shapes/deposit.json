@@ -1,0 +1,570 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v2",
+  "model": "steered-phase-shapes",
+  "model_label": "Steered Phase Shapes",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "385227d1833e49e406c3ae4f7879710fb9229a17b91898ae18ceae0be907fd8e",
+  "median_map_volume_km3": 0.024828459583738437,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      0.009766932170086404,
+      0.024828459583738437,
+      0.14572299888932866
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 2048,
+        "km3": [
+          [
+            0.009746902372108271,
+            0.024789345507780853,
+            0.14547381954502134
+          ],
+          [
+            0.009757285930131612,
+            0.024792133054676528,
+            0.14552940503577966
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            0.009799104854227008,
+            0.024880027385576743,
+            0.14522964746887257
+          ],
+          [
+            0.0097637597178379,
+            0.024789673355440182,
+            0.14548702577156497
+          ]
+        ],
+        "relative_change": [
+          0.0030083933212583513,
+          0.0017793373880210517,
+          0.000984701598328419
+        ],
+        "earlier_trials": [
+          {
+            "points_per_scramble": 1024,
+            "km3": [
+              [
+                0.009799104854227008,
+                0.024880027385576743,
+                0.14522964746887257
+              ],
+              [
+                0.0097637597178379,
+                0.024789673355440182,
+                0.14548702577156497
+              ]
+            ],
+            "half_grid_km3": [
+              [
+                0.009974503121407073,
+                0.024954348628685365,
+                0.1420165896074428
+              ],
+              [
+                0.00978974427486849,
+                0.025112572895585602,
+                0.14766655801852732
+              ]
+            ],
+            "relative_change": [
+              0.010294137827760785,
+              0.007997245349336657,
+              0.003555095767116989
+            ]
+          }
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      0.0012269222108047817,
+      0.0,
+      0.002754215958589157
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0
+  ],
+  "median_grid_sha256": "918d9489c05ca6fec2a145920edbbcc435e7148c0331ca1326e3c07420d29a87",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 2048,
+      "km3": [
+        0.024789345507780853,
+        0.024792133054676528
+      ],
+      "half_grid_km3": [
+        0.024880027385576743,
+        0.024789673355440182
+      ],
+      "relative_change": 0.0017793373880210517
+    }
+  ],
+  "coarse_grid_volume_km3": 0.02487271815285507,
+  "lower_quadrature_order_volume_km3": 0.024828461852364977,
+  "field_replay_relative_difference": 0.0015215481104391415,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 3.0602739555932073,
+  "antipodal_ring_maximum_cm": 1.1603415286662956e-08,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      2.3335708477797468
+    ],
+    [
+      0.025331061084251018,
+      0.04470582666441994,
+      2.297859495085667
+    ],
+    [
+      0.1362230209502873,
+      0.08012200132088396,
+      2.2732777419251144
+    ],
+    [
+      0.48588013319420065,
+      0.004233897443360843,
+      2.1988608453873066
+    ],
+    [
+      1.299744579078466,
+      -0.734265052092901,
+      1.8190529724150548
+    ],
+    [
+      2.3294085950683705,
+      -3.9486622073049467,
+      0.4145385343022266
+    ],
+    [
+      0.1230932444598354,
+      -14.084084362836087,
+      -1.8623592730467802
+    ],
+    [
+      -21.347486273507617,
+      -37.6753669295703,
+      -4.049089070610938
+    ],
+    [
+      -114.80052336536299,
+      -67.5219769797535,
+      -5.868547047523832
+    ],
+    [
+      -409.470390499433,
+      -3.568072701533013,
+      -7.373609298797555
+    ],
+    [
+      -1095.3461234276547,
+      618.7941779673384,
+      -8.58592860170395
+    ],
+    [
+      -1963.0846826045213,
+      3327.6936954515622,
+      -9.460195738466826
+    ],
+    [
+      -103.73554182068928,
+      11869.214503513027,
+      -10.01978753806757
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "quarter-perimeter",
+    "rate_per_km": 0.48261837838601535,
+    "distal_km3": 0.007023088944396195,
+    "volume_km3": 0.014739049718333737,
+    "ranks": 9,
+    "inner_cm": 76.10925536017415,
+    "rank_fit_rmse_log_cm": 0.021896793502232916,
+    "one_octave_km3": 0.01298597842872611,
+    "outer_cm": 19.027313840043536,
+    "outer_sqrt_area_km": 4.2049611117000545,
+    "mapped_core_km3": 0.0077159607739375425,
+    "bracketed_ranks": 12,
+    "thicker_sites": 12,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.3931855612705474,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 0.014739043986478628,
+    "tail_levels": 6,
+    "max_area_relative_error": 3.3960045375813763e-07
+  },
+  "outer_contour": {
+    "level_cm": 4.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 16,
+    "accepted_rows": 17,
+    "inside": 17,
+    "target_met": true,
+    "next_level_inside": 14,
+    "row_ids": [
+      2,
+      16,
+      17,
+      6,
+      12,
+      3,
+      5,
+      9,
+      4,
+      18,
+      10,
+      8,
+      13,
+      11,
+      15,
+      7,
+      14
+    ],
+    "mapped_log10_cm": [
+      1.4473141389685642,
+      1.7014326061134888,
+      2.106202631983638,
+      1.7858378242489272,
+      0.8424354366233403,
+      2.1827478398583957,
+      2.1859505027848702,
+      2.05320357322388,
+      2.248358479645044,
+      2.207432333892145,
+      1.9062878038844224,
+      1.8691539828393553,
+      1.5303733788857778,
+      1.8982420166374232,
+      1.5543790850155874,
+      0.6794162938968983,
+      0.6251357724531456
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 128.0,
+    "inside": 4,
+    "row_ids": [
+      3,
+      5,
+      4,
+      18
+    ]
+  },
+  "full_bounds_km": [
+    -1.572677782763126,
+    -4.219383977764128,
+    10.773702704332155,
+    4.365895488649553
+  ],
+  "near_bounds_km": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+  ],
+  "reached_antipodal_rim": false,
+  "thickness_area_sha256": "5cc8e1a0cddcc8a55082dc4a339da9fc04642d463b7ca8817b544de340b2d297",
+  "eruption": "Fuji Aramaki",
+  "observation_policy": {
+    "name": "lower-only-at-reported-minimum-v1",
+    "fitted_points": 15,
+    "reported_minima_shown_as_points": [
+      18
+    ],
+    "upper_limits": 1,
+    "intervals": 1,
+    "reported_source_sha256": "a4b9219e2983d8c345e1620757b3e51bca211c786217ec14e779b7e55d47f7aa"
+  },
+  "presentation": {
+    "title": "Fuji, Aramaki eruption (Japan)",
+    "age": "c. 400 cal BCE",
+    "target": "Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits",
+    "age_source": "https://doi.org/10.9795/bullgsj.71.517"
+  },
+  "near_half_width_km": 1.0,
+  "near_visible_levels_cm": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0
+  ],
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -1.572677782763126,
+        -4.219383977764128,
+        10.773702704332155,
+        4.365895488649553
+      ],
+      "sites_in_frame": 17,
+      "dem": {
+        "source": "Copernicus GLO-90",
+        "arcseconds": 3,
+        "file": "fuji-summit.npz",
+        "key": "elevation",
+        "sha256": "4a7c9cfe3961c233bad0e84953a121fa6145ae25cb9575aa5a81c4be62523909"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.024692760974190563,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            7.110734130826636,
+            3.0707752985858257
+          ],
+          "angle_deg": -22.714802133014615
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            3.521801500403681,
+            2.8742563861210897
+          ],
+          "angle_deg": -1.3437874496104862
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            2.5615401265446547,
+            2.188763046279476
+          ],
+          "angle_deg": -0.07022854135820947
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            1.7411281606937763,
+            1.4718250353649758
+          ],
+          "angle_deg": -0.9104554956142712
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            1.6345384014577817,
+            0.6520088532101447
+          ],
+          "angle_deg": -28.0376705926276
+        }
+      ]
+    },
+    "proximal": {
+      "bounds_km": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "sites_in_frame": 11,
+      "dem": {
+        "source": "Copernicus GLO-90",
+        "arcseconds": 3,
+        "file": "fuji-summit.npz",
+        "key": "elevation",
+        "sha256": "4a7c9cfe3961c233bad0e84953a121fa6145ae25cb9575aa5a81c4be62523909"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.004,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            -0.3923455591242755,
+            -0.6051898593922798
+          ],
+          "angle_deg": -68.46417070525668
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -0.34135505114203113,
+            -0.4393798142957208
+          ],
+          "angle_deg": -70.41325852799575
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            -0.1506839621662821,
+            -0.6100753311746676
+          ],
+          "angle_deg": -60.85120055971274
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            -0.13325960702549766,
+            -0.39664038680701896
+          ],
+          "angle_deg": -63.18518107733066
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            0.06227866881315114,
+            0.5749572070323512
+          ],
+          "angle_deg": 41.26954776519435
+        },
+        {
+          "thickness_cm": 128.0,
+          "xy_km": [
+            0.5014848212100587,
+            -0.30616450315626764
+          ],
+          "angle_deg": 13.97860601502965
+        }
+      ]
+    },
+    "intermediate": {
+      "bounds_km": [
+        -3.2823319003921823,
+        -3.2823319003921823,
+        3.2823319003921823,
+        3.2823319003921823
+      ],
+      "sites_in_frame": 14,
+      "dem": {
+        "source": "Copernicus GLO-90",
+        "arcseconds": 3,
+        "file": "fuji-summit.npz",
+        "key": "elevation",
+        "sha256": "4a7c9cfe3961c233bad0e84953a121fa6145ae25cb9575aa5a81c4be62523909"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.013129327601568729,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            0.23498774600507844,
+            2.1317841180407857
+          ],
+          "angle_deg": 46.87319876960855
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            1.288111043350387,
+            -2.1409968320806154
+          ],
+          "angle_deg": -27.941805881924367
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            1.789028197496016,
+            2.1204703216742047
+          ],
+          "angle_deg": 10.296360203424722
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            1.7024804007423313,
+            1.4722930617638443
+          ],
+          "angle_deg": -0.17788732680965694
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            1.627100737486007,
+            0.6558247527949295
+          ],
+          "angle_deg": -27.617450570355775
+        }
+      ]
+    }
+  },
+  "full_sites": 17,
+  "near_sites": 11,
+  "near_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "tier": "f",
+    "resolution": "full",
+    "km_per_display_pixel": 0.004,
+    "raster_long_side": 901
+  },
+  "full_levels_cm": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0
+  ],
+  "figure_sha256": "5cbbaf58bd3e6234818ba0d4d7f0646df3d1ae77420c11f0eda0faceb48286cb"
+}

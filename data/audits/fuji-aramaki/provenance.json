@@ -1,0 +1,65 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "All primary Aramaki fallout including basal lapilli and upper bomb-bearing scoria.",
+      "sha256": "a4b9219e2983d8c345e1620757b3e51bca211c786217ec14e779b7e55d47f7aa"
+    }
+  },
+  "fitting_sha256": "385227d1833e49e406c3ae4f7879710fb9229a17b91898ae18ceae0be907fd8e",
+  "rows_fitted": 17,
+  "distinct_fitted_coordinates": 17,
+  "reported_events": {
+    "upper_limit": 1,
+    "measurement": 14,
+    "interval": 1,
+    "lower_limit": 1
+  },
+  "vent_lonlat": [
+    138.730920105,
+    35.362832811
+  ],
+  "vent_basis": "GSJ OFR 777 C036, centroid of summit inner rim 56.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 16,
+      "partial": 1
+    },
+    "phase_rows": {
+      "complete": 20,
+      "partial": 2
+    }
+  },
+  "phase_units": [
+    "Dbase",
+    "Dtop",
+    "Lower",
+    "Tbase",
+    "Ttop",
+    "Upper"
+  ],
+  "ambiguous_phase_rows": [],
+  "source_sha256": {
+    "GSJ 71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
+    "GSJ map 12, 2016": "6253f2fc9bb96040b0451f44f3ba46a93853d6f707c41e2642e3f8cfd542a9c0",
+    "GSJ 62.405": "bc9f06df657b9339e70bbaf2c9c2366a07f16e0881d468e6496e7e0978811cf3",
+    "GSJ OFR 626": "85ded76016e0cccb54e2e3366a70cbadf3ad6e9f19f9f6060fa10290e450aaa0",
+    "GSJ OFR 691 File 2": "7c68044696411dd17becb62217c895e87d982015f7784febc9ae00824e316ed0",
+    "summit-sections.csv": "b9aea126eb843948040ee1df846dbec97d6773b4be0603531cedae4bab011bba",
+    "Fuji_craters.zip": "12d52a5417e2c8a2d9c3ee0212992d54f7dde665d2f9fee7bddff320817bfa95",
+    "OpenFile_Fuji_Craters_Eruptions.xlsx": "a968e6164333073cdc1a1b222945f37c8f0143434bc016cdc9a8ad8244a04123",
+    "gsj_openfile_601.xlsx": "80021cec33df369075ab28ea69caf50c02c9e7876d6613b3c9d95b0071605d56",
+    "gsj_openfile_702_1.xlsx": "8576dd7e086a1fbf7ad30673fd9651a5bd2577f1997e460013b7a9786516f9aa",
+    "gsj_openfile_702_3.xlsx": "27b13a1467f75561f118d6d9a1a5f597b7e98a34519d80a7e30d9575d3b339ff",
+    "gsj_openfile_702_4.xlsx": "5b32f5d799a6eb77348bd8d2900ae9cf287de6e755626c8d7fcb9030ffdf0c2f",
+    "gsj_openfile_732_1.xlsx": "f13aadca613a56a013a4ff69ad40f4ddd9e271568a0999d32e5865b7864863c1",
+    "gsj_openfile_732_2.xlsx": "d91c943d79d178e7cf2adc574ec65663273f01c903d5253e4190696df5f42341",
+    "gsj_openfile_732_3.xlsx": "012c58542e75d85f95e1f28121eac0cfa91376ba983f3aed1324057aae649cfd"
+  },
+  "files": {
+    "inputs/fuji-aramaki-reported.csv": "a4b9219e2983d8c345e1620757b3e51bca211c786217ec14e779b7e55d47f7aa",
+    "inputs/fuji-aramaki-phases.csv": "86068a0d796514d79bc010981604c19b119a0230f5dce08010238a9446606368",
+    "audits/fuji-aramaki/localities.csv": "73dcc2bf4a5abf66716e110ad62763bfe74efaef91415603a015335390e8644c",
+    "audits/fuji-aramaki/archive-sites.json": "700b47092590110890049a469ce6b7eef17dedf2cd4039260281dc2aa4d133b3"
+  }
+}
