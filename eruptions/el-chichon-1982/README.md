@@ -83,7 +83,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The survey has 69 B-fall stations, including six zero entries without a quantified recognition threshold. The 63 positive readings are distinct. [Carey and Sigurdsson (1986)](https://doi.org/10.1007/BF01046547) give the B-phase timing in UTC.
 
-[Reported CSV](../../data/replay/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/replay/el-chichon-1982-carey-1986-fitting.csv) · [Field audit](../../data/audits/el-chichon-1982/README.md) · [Sources](../../data/sources/el-chichon-1982/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/el-chichon-1982-carey-1986-fitting.csv) · [Field audit](../../data/audits/el-chichon-1982/README.md) · [Sources](../../data/sources/el-chichon-1982/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982)
 
 ## Volumes and geographic prediction
 

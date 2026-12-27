@@ -12,7 +12,7 @@ The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC06
 
 The first fall went north-northeast. The much larger second fall went southeast. **Two ports are the only numerical constraints here on the first fall.** The 128-position map fits one thickness field across both falls. It cannot separate their volumes. Treat it as a sensitivity study, especially east of Perito Moreno, where vegetation and wind may have strongly modified the observed ash.
 
-Starting from the [123 Phase II observations](../../replay/hudson-1991-phase-ii-reported.csv) at `79ec438b3c7162bbfc79413dcffeb2680d381b04`, add the two ports and three Argentine field areas plus the [LS01 lake estimate](#laguna-serena-ls01-hudson) and the [Anónima bog](COCHRANE.md), replace one Chilean mean with a range and omit one reworked deposit. The 123-site and 127-site editions remain available for replay.
+Starting from the [123 Phase II observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/hudson-1991-phase-ii-reported.csv) at `79ec438b3c7162bbfc79413dcffeb2680d381b04`, add the two ports and three Argentine field areas plus the [LS01 lake estimate](#laguna-serena-ls01-hudson) and the [Anónima bog](COCHRANE.md), replace one Chilean mean with a range and omit one reworked deposit. The 123-site and 127-site editions remain available for replay.
 
 * The 151 readings have 134 section IDs at 130 positions. Splitting seven columns adds 17 rows. Five interim reports have distinct IDs, four at positions also used by the final reports. The other is a Chile Chico town proxy. The register preserves 145 measurements, five ranges and one ceiling. Whole local beds can have unresolved contributions from the two falls.
 * For joint work use `I`, `II-A`, `II-B`, `II-C`, `II-late` in order. Direct counts are 2, 7, 6, 4 and 4. Three additional readings span subsets of II and 18 span all of II. The five `II-in-progress` reports have ambiguous early contributions. Keep them outside the resolved phase design. The strict design also sets aside 102 `undifferentiated_distal` beds. Treating these as totals is an assumption in the [joint fit](../../../docs/methods/joint-phases.md). “Complete” describes the local reading within its stated scope.
@@ -175,7 +175,7 @@ The [Lawson et al. field register](https://research-portal.st-andrews.ac.uk/p/fi
 * [LS06](https://doi.org/10.58052/IERTS0002), 6.7 m away, explicitly lacks a thickness in both the registration and Table 2. LS05 has no bed. The nearest included drive LS04 is 20.8 m from LS01. Keep the LS01 fix and a single undifferentiated bed. Infer complete local coverage from the protocol requiring a visible basal contact and collection between the visual boundaries. Section 3.2 reports 0.5–2 cm of cover and the coring protocol typically recovers 5–15 cm of substrate. No individual LS01 contact log or pulse split is available.
 
 
-The [revised archive register](archive-serena.json) removes LS01 from the occurrence-only list. The [previous survey](../../replay/hudson-1991-two-falls-reported.csv) permits an omission check.
+The [revised archive register](archive-serena.json) removes LS01 from the occurrence-only list. The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/hudson-1991-two-falls-reported.csv) permits an omission check.
 
 ### Effect of LS01
 

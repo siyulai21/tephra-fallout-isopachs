@@ -81,7 +81,7 @@ Sparks, Wilson and Sigurdsson mapped 136 field stations across three scales. Two
 
 Two [later rim sections](../../data/audits/askja-1875/sections/README.md) add a 179–200 cm interval at Carey’s X1 and 290 cm at Meara’s 07-61. Both positions come from maps. X1 and Sparks 011 are closer than the registration uncertainty. The sensitivity runs test possible overlap and alternative positions.
 
-[Reported CSV](../../data/replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/replay/askja-1875-sparks-layer-d-fitting.csv) · [Field audit](../../data/audits/askja-1875/README.md) · [Sources](../../data/sources/askja-1875/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/askja-1875-sparks-layer-d-fitting.csv) · [Field audit](../../data/audits/askja-1875/README.md) · [Sources](../../data/sources/askja-1875/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875)
 
 ## Volumes and geographic prediction
 

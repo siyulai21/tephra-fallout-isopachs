@@ -198,35 +198,3 @@ def test_paired_benchmark_snapshot():
     pd.testing.assert_series_equal(distal.loc["sparse-flank", METRICS],
                                    distal.loc["wrapped-angular-covariance", METRICS],
                                    check_names=False, check_exact=True)
-
-
-def test_angular_reach_snapshot():
-    # Frozen at 38 editions, with St Vincent and the expanded Tambora table.
-    table = pd.read_csv("comparisons/angular-reach.csv")
-    parent = "wrapped-angular-covariance"
-    check_paired_snapshot(table, 38, 320, {parent, "angular-reach"})
-    assert table.checks.all()
-    assert (table.groupby("model").withheld.sum() == 10461).all()
-    result = summary(table).measured_nll.unstack()
-    for name, expected in [(parent, [1.357208, 1.826885, 1.782532]),
-                           ("angular-reach", [1.362468, 1.876746, 1.752136])]:
-        np.testing.assert_allclose(result.loc[["geographic", "quadrants", "distal"], name], expected,
-                                   rtol=0., atol=1.e-6)
-    palm = table[table.eruption == "tajogaite-2021"].set_index(["model", "design", "fold"])
-    pd.testing.assert_frame_equal(palm.loc[parent], palm.loc["angular-reach"], check_exact=True)
-    # The apparent distal gain reverses without El Reventador.
-    distal = summary(table[table.eruption != "reventador-2002"]).loc["distal", "measured_nll"]
-    assert distal[parent] < distal["angular-reach"]
-
-
-def test_log_radius_snapshot_against_frozen_wrapped():
-    ref = pd.read_csv("comparisons/angular-reach.csv")
-    parent = "wrapped-angular-covariance"
-    table = pd.concat([ref[ref.model == parent], pd.read_csv("comparisons/log-radius-gp.csv")])
-    check_paired_snapshot(table, 38, 320, {parent, "log-radius-gp"})
-    assert table.checks.all()
-    result = summary(table).xs("log-radius-gp", level="model")
-    np.testing.assert_allclose(result.loc[["geographic", "quadrants", "distal"], "measured_nll"],
-                               [1.300418, 1.679591, 1.597576], rtol=0., atol=1.e-6)
-    # The improvement in aggregate loss coexists with poor distal coverage.
-    assert result.loc["distal", "coverage95"] == pytest.approx(.849591, abs=1.e-6)

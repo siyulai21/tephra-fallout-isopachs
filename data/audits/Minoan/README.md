@@ -26,7 +26,7 @@ The earlier PANGAEA catalogue is only a cross-check. It contains differences in 
 
 | Input | Exact thicknesses | Lower bounds | Purpose |
 |---|---:|---:|---|
-| [Main](../../eruptions/Minoan_tephra.csv) | 92 | 9 | All accepted fallout fans together |
+| [Main](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Minoan_tephra.csv) | 92 | 9 | All accepted fallout fans together |
 | [Exact only](exact_only.csv) | 92 | 0 | Sensitivity to incomplete cores |
 | [Component sums](component_conflicts.csv) | 94 | 9 | Include conflicting rows using their component sums |
 | [Reported totals](total_conflicts.csv) | 94 | 9 | Include conflicting rows using the total column |

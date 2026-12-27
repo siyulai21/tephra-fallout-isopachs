@@ -82,7 +82,7 @@ At `e7c071f5`, 5 of 40 catalogue entries declare a `phases_file` (990 rows). All
 
 ## Development comparison
 
-Use the registers at the revision above. Prior [phase studies](../../comparisons/phase-fields/README.md) and knowledge of these surveys informed the experiment. None of these results establishes independent validation.
+Use the registers at the revision above. Prior [phase studies](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/README.md) and knowledge of these surveys informed the experiment. None of these results establishes independent validation.
 
 ### Can distal totals help when their component labels are hidden?
 

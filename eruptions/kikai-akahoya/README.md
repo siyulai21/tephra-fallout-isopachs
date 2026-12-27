@@ -86,7 +86,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 187 | 159 | 18 | 0 | 10 |
 
-The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](../../comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Of 186 fitted outcrops in the survey, 110 have component entries only for A4b and nine have no component entry. Missing entries do not establish absence.
+The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Of 186 fitted outcrops in the survey, 110 have component entries only for A4b and nine have no component entry. Missing entries do not establish absence.
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya)
 

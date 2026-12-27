@@ -91,7 +91,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 76 | 75 | 1 | 0 | 0 |
 
-The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm minimum from a partial section. Nineteen zeros and one blank total have no quantified local detection threshold. [Reported CSV](../../data/replay/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/replay/cordon-caulle-2011-unit-i-fitting.csv) · [Field audit](../../data/audits/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
+The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm minimum from a partial section. Nineteen zeros and one blank total have no quantified local detection threshold. [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/cordon-caulle-2011-unit-i-fitting.csv) · [Field audit](../../data/audits/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
 
 ## Volumes and geographic prediction
 

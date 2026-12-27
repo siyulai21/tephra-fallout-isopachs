@@ -1,6 +1,6 @@
 # B-Tm: recovered source table and observation meanings
 
-[Geometry review](../../README.md) · [Original input](../../../../data/eruptions/B-Tm_tephra.csv) · [Current source audit](../../../../data/audits/B-Tm/README.md)
+[Geometry review](../../README.md) · [Original input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_tephra.csv) · [Current source audit](../../../../data/audits/B-Tm/README.md)
 
 The published supporting workbook for [Yang et al. (2021)](https://doi.org/10.1007/s00445-021-01487-8) supplies **76 uniquely corresponding sites** in the original 84-observation B-Tm table. Every source coordinate agrees with its counterpart to the original table's 0.001-degree rounding. This recovers names, reference labels and observation qualifications; it is not an independent verification of all underlying publications or their surveyed locations.
 

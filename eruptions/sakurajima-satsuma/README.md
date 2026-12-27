@@ -82,7 +82,7 @@ The P14 survey combines outcrop, excavation and core records. Five incomplete se
 |---:|---:|---:|---:|---:|
 | 57 | 50 | 5 | 2 | 0 |
 
-[Reported CSV](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma)
 
 ## Volumes and geographic prediction
 

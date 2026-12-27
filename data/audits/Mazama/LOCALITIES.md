@@ -1,6 +1,6 @@
 # Mazama locality register
 
-All 872 evidence records appear below. This input edition uses 300 distinct localities. A range enters as one observation with both endpoints. The ledger records the original readings, preservation assumptions, coordinate precision and reasons for each decision. [Full locality decisions](principal-ranges/locality-decisions.csv) · [Model input](../../eruptions/Mazama_primary_ranges.csv) · [Field audit](principal-ranges/README.md)
+All 872 evidence records appear below. This input edition uses 300 distinct localities. A range enters as one observation with both endpoints. The ledger records the original readings, preservation assumptions, coordinate precision and reasons for each decision. [Full locality decisions](principal-ranges/locality-decisions.csv) · [Model input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Mazama_primary_ranges.csv) · [Field audit](principal-ranges/README.md)
 
 ## Records 1–50
 

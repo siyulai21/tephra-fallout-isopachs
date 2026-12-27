@@ -59,7 +59,7 @@ The November 1779 P2 fall is recorded in pumice sections on Sakurajima, archaeol
 |---:|---:|---:|---:|---:|
 | 97 | 84 | 5 | 1 | 7 |
 
-Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/replay/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/replay/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei)
+Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei)
 
 ## Volumes and geographic prediction
 

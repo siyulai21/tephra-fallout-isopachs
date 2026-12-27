@@ -215,7 +215,7 @@ The 1 m bar at x = 279 spans y ≈ 952–1046. Allow 92–96 pixels for the rule
 
 ## Validation design for the earlier 45-site survey
 
-The following sensitivity runs and map assessment describe the [pre-KOMEX survey](../../replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 57-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
+The following sensitivity runs and map assessment describe the [pre-KOMEX survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kurile-lake-ko-pre-komex-reported.csv). See the [updated 57-site fit and holdouts](../../../eruptions/kurile-lake-ko/README.md) for the published model.
 
 We first assembled 38 locations. During a coordinate check on Elikchan, the earlier archived logs came to light. We stopped the preliminary runs after inspecting some coarse results and holdouts. We replaced CKB-2 with the better located EK4 and added seven observations based on primary reports. That decision concerned field evidence. We applied the same model, comparison thresholds and validation rules to the revised data. The new results are a replay with prior exposure to overlapping observations.
 

@@ -204,25 +204,6 @@ def test_standalone_training_and_volume_do_not_fit_regional_reach(monkeypatch):
     np.testing.assert_allclose(fitted.distribution(points).quantile(.5), fitted.median(points), atol=1e-10)
 
 
-def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
-    keys = ["eruption", "design", "fold"]
-    trend = pd.read_csv("comparisons/transport-trend.csv").set_index(keys).sort_index()
-    smooth = pd.read_csv("comparisons/smooth-narrow.csv").set_index(keys).sort_index()
-    assert trend.index.is_unique and smooth.index.is_unique
-    assert len(trend) == len(smooth) == 320
-    assert set(trend.model) == {TRANSPORT_TREND} and set(smooth.model) == {SMOOTH_NARROW}
-    fields = ["input_sha256", "split_sha256", "training", "withheld", "measured", "minimum", "upper", "interval"]
-    pd.testing.assert_frame_equal(trend[fields], smooth[fields])
-    assert trend.checks.all() and smooth.checks.all()
-    for scores, target in ((trend, 1.583), (smooth, 1.707)):
-        distal = scores.xs("distal", level="design")
-        assert distal.measured.sum() == 886
-        assert distal.measured_nll.mean() == pytest.approx(target, abs=5e-4)
-    crosswind = ["mount-st-helens-1980", "calbuco-2015"]
-    pd.testing.assert_frame_equal(trend.xs("distal", level="design").loc[crosswind].drop(columns="model"),
-                                  smooth.xs("distal", level="design").loc[crosswind].drop(columns="model"))
-
-
 def test_published_volumes_from_rank_tables_and_independent_quadrature():
     """Reconstruct the fitted slope, units and outer integral without the area-law code."""
     for record in datasets():

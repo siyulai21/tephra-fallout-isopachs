@@ -24,7 +24,7 @@ For a [revised field survey](../data/README.md#publishing-an-expanded-survey), p
 
 For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. The publication tools preserve their checks, receipts and page sections. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
 
-Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](../benchmarks/wrapped_angular/README.md) for wrapped products only. A competing Regional Reach fit uses its own identity and output folder. Its scores never fill a missing primary test.
+Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md) for wrapped products only. A competing Regional Reach fit uses its own identity and output folder. Its scores never fill a missing primary test.
 
 ## Public observations and web atlas
 

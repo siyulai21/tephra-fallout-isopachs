@@ -57,7 +57,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 |---:|---:|---:|---:|---:|
 | 60 | 45 | 3 | 6 | 6 |
 
-The 62 GSJ ash localities are reconciled with original sections and core logs. The field guide adds a 5 cm bed. Three additional boreholes contribute 1.5 cm at GH99-1246, about 1 cm at BT1, and a conditional ≤65 cm at NGA-1. At C9001C the 6.5 cm continuous bed replaces the 12 cm compiled value. Dispersed ash, trace occurrences and mixed proximal deposits have separate field decisions. [Reported CSV](../../data/replay/toya-field-review-reported.csv) · [Fitting CSV](../../data/replay/toya-field-review-fitting.csv) · [Field audit](../../data/audits/toya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya)
+The 62 GSJ ash localities are reconciled with original sections and core logs. The field guide adds a 5 cm bed. Three additional boreholes contribute 1.5 cm at GH99-1246, about 1 cm at BT1, and a conditional ≤65 cm at NGA-1. At C9001C the 6.5 cm continuous bed replaces the 12 cm compiled value. Dispersed ash, trace occurrences and mixed proximal deposits have separate field decisions. [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-field-review-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-field-review-fitting.csv) · [Field audit](../../data/audits/toya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya)
 
 ## Volumes and geographic prediction
 

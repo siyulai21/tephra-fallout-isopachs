@@ -80,7 +80,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’s site positions registers 358 cm at section 95, 75 cm at 134 and a minimum of 2,000 cm at 150. Sections 97 and 116 retain their own readings at the reviewed positions. [Bolan Lake audit](../../data/audits/Mazama/principal-ranges/README.md#bolan-lake-addition)
 
-**Which pumice counts?** All 106 sites retained directly from [Young’s Appendix 1](../../comparisons/phase-fields/sources/README.md#mazama) use the upper pumice alone as a minimum. Parts of the lower pumice may predate the climax. In a [sensitivity test](../../comparisons/phase-fields/mazama/README.md#how-far-does-changing-the-inputs-reach), adding the lower pumice at 97 paired sections shifted the fitted median by at least 10% at 35 of the other 207 sites. At [Mount Bachelor](../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor) the accepted minimum is 44 cm. Counting the overlying ash would give 51.6 cm if the contact and attribution hold.
+**Which pumice counts?** All 106 sites retained directly from [Young’s Appendix 1](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/README.md#mazama) use the upper pumice alone as a minimum. Parts of the lower pumice may predate the climax. In a [sensitivity test](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/mazama/README.md#how-far-does-changing-the-inputs-reach), adding the lower pumice at 97 paired sections shifted the fitted median by at least 10% at 35 of the other 207 sites. At [Mount Bachelor](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor) the accepted minimum is 44 cm. Counting the overlying ash would give 51.6 cm if the contact and attribution hold.
 
 ## Principal thickness dataset
 
@@ -88,7 +88,7 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 |---:|---:|---:|---:|---:|
 | 304 | 47 | 132 | 96 | 29 |
 
-[Reported CSV](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
 
 ## Volumes and geographic prediction
 

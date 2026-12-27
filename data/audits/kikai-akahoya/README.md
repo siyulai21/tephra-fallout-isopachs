@@ -162,7 +162,7 @@ The 188-site Unit A map gives **4.101 km³**. At the approximate KY location the
 
 ### Earlier sensitivity tests
 
-The following tests use the [187-site edition](../../replay/kikai-akahoya-pre-ky-reported.csv) before KY.
+The following tests use the [187-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kikai-akahoya-pre-ky-reported.csv) before KY.
 
 Omitting the ten mixed A2 sections changes the median integral from 4.278 to 4.347 km³. Removing the three Iwojima minima gives 4.725 km³. Removing three readings reconstructed from preserved components gives 4.914 km³. Weaker single-component minima at four locations give 4.272 km³. The Miyawaki excavation has little effect on that integral (4.274 km³ when omitted). The contrast between removing sections and weakening their evidence is important for the proximal footprint.
 

@@ -8,9 +8,9 @@ The [previous Steered Phase Shapes reconstruction](https://github.com/siyulai21/
 
 ### Earlier surveys
 
-Before the Ritzville update, the 213 stations comprised the [206 original field constraints](../../replay/mount-st-helens-1980-reinspection-reported.csv) and seven additional locations. The field release is the control for excluding all later surveys. Later sampling introduces preservation bias. Interpret the five soil limits conditionally and the two waterlain beds as local sediment thicknesses.
+Before the Ritzville update, the 213 stations comprised the [206 original field constraints](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mount-st-helens-1980-reinspection-reported.csv) and seven additional locations. The field release is the control for excluding all later surveys. Later sampling introduces preservation bias. Interpret the five soil limits conditionally and the two waterlain beds as local sediment thicknesses.
 
-An earlier method applied to the 216-site survey gave 0.79697 km³, compared with 0.79651 km³ for the [213-site survey](../../replay/mount-st-helens-1980-pre-ritzville-reported.csv). At fields A, D and E the regional medians of 1.98, 1.02 and 0.58 cm all fell short of the conditional minima. The outer band was unchanged, with 48 of 51 measured beds inside the 95% intervals and log loss moving from 1.931 to 1.927. Quadrant coverage was 59%.
+An earlier method applied to the 216-site survey gave 0.79697 km³, compared with 0.79651 km³ for the [213-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mount-st-helens-1980-pre-ritzville-reported.csv). At fields A, D and E the regional medians of 1.98, 1.02 and 0.58 cm all fell short of the conditional minima. The outer band was unchanged, with 48 of 51 measured beds inside the 95% intervals and log loss moving from 1.931 to 1.927. Quadrant coverage was 59%.
 
 ## Two deep Lake Coeur d’Alene profiles
 

@@ -62,7 +62,7 @@ python -m benchmarks.wrapped_angular.tambora_minima
 python -m benchmarks.wrapped_angular.tambora_minima --joint
 ```
 
-To regenerate the 22 point profiles, choose a fresh private output directory. The [driver](../../../../benchmarks/wrapped_angular/tambora_trenches.py) reuses each matching completed calculation on interruption. The combined file is written only once. Compare the evidence columns exactly, numeric outputs to rounding and every decision with the [published fits](fits.csv).
+To regenerate the 22 point profiles, choose a fresh private output directory. The [driver](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/tambora_trenches.py) reuses each matching completed calculation on interruption. The combined file is written only once. Compare the evidence columns exactly, numeric outputs to rounding and every decision with the [published fits](fits.csv).
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -70,4 +70,4 @@ out=$(mktemp -d)
 python -m benchmarks.wrapped_angular.tambora_trenches --output "$out" --workers 3
 ```
 
-The 22 fits used 248 seconds elapsed and 649 CPU seconds on this machine. The two posterior checks took about 5 and 7 seconds in the first runs. See the [source comparison](../../../../benchmarks/tambora_trenches.py) for portable reconstruction of the likelihood fingerprints from published doubles, the [marginal code](../../../../benchmarks/wrapped_angular/tambora_minima.py) and the [joint calculation](../../../../benchmarks/wrapped_angular/tambora_joint.py).
+The 22 fits used 248 seconds elapsed and 649 CPU seconds on this machine. The two posterior checks took about 5 and 7 seconds in the first runs. See the [source comparison](../../../../benchmarks/tambora_trenches.py) for portable reconstruction of the likelihood fingerprints from published doubles, the [marginal code](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/tambora_minima.py) and the [joint calculation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/tambora_joint.py).

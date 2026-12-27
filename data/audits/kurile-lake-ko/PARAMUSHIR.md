@@ -1,6 +1,6 @@
 # Kurile Lake ash on southwestern Paramushir
 
-[Eight readings](paramushir.csv) · [Numbered locations 51–58](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/observations/detail-01.png) · [Phase register](../../inputs/kurile-lake-ko-phases.csv) · [Earlier survey](../../replay/kurile-lake-ko-pre-paramushir-reported.csv) · [Checksums](paramushir-provenance.json)
+[Eight readings](paramushir.csv) · [Numbered locations 51–58](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/observations/detail-01.png) · [Phase register](../../inputs/kurile-lake-ko-phases.csv) · [Earlier survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kurile-lake-ko-pre-paramushir-reported.csv) · [Checksums](paramushir-provenance.json)
 
 ## Change in the regional reconstruction
 

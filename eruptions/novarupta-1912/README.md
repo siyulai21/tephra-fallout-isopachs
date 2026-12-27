@@ -90,7 +90,7 @@ We combine all three explosive episodes and delayed settling, excluding ignimbri
 
 The survey joins 55 land locations, including 17 soil profiles, to 12 shelf cores and five Gulf of Alaska stations. Fresh estimates, compacted soil horizons and seabed deposits retain differences in preservation. Primary origin, location and the completeness of some published totals remain uncertain. At [Hidden Harbor](../../data/audits/novarupta-1912/README.md#the-printed-stations) the printed 26 cm could represent only the upper fall package.
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Reported CSV](../../data/replay/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/replay/novarupta-1912-airfall-fitting.csv) · [Source register](../../data/sources/novarupta-1912/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/novarupta-1912-airfall-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/novarupta-1912-airfall-fitting.csv) · [Source register](../../data/sources/novarupta-1912/README.md)
 
 ## Volumes and geographic prediction
 
@@ -100,7 +100,7 @@ With equal weight per populated geographic block, nominal 95% intervals cover 95
 
 A separate stress test exposes a weakness near the vent. Withhold sections S5–8 together and all four predictions fall short by more than half. Adding isolated E and H samples as though their depths were usable cumulative endpoints worsens the typical error factor from 4.8 to 16.4. [Compare the inputs and predictions](../../data/audits/novarupta-1912/RESULTS.md).
 
-**What if each ash depth informs only its own layer?** The [three-field study](../../comparisons/phase-fields/novarupta/README.md) added 13 locations in a separate near-vent test. Layer H became easier to predict nearby. Typical error for cumulative depth at 12 sites fell only from a factor of 2.02 to 1.97. Across the four-section gap it rose from 2.92 to 3.09. The [station audit](../../data/audits/novarupta-1912/LAYERS.md) explains why the two Katmai River section numbers remain separate and why the Mount Cerberus column awaits a scale check.
+**What if each ash depth informs only its own layer?** The [three-field study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/novarupta/README.md) added 13 locations in a separate near-vent test. Layer H became easier to predict nearby. Typical error for cumulative depth at 12 sites fell only from a factor of 2.02 to 1.97. Across the four-section gap it rose from 2.92 to 3.09. The [station audit](../../data/audits/novarupta-1912/LAYERS.md) explains why the two Katmai River section numbers remain separate and why the Mount Cerberus column awaits a scale check.
 
 ![How the same observations affect near-vent prediction and volume by distance](../../data/audits/novarupta-1912/comparison.png)
 

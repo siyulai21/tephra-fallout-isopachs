@@ -2,7 +2,7 @@
 
 **Original 4 cm edition.** For the current data, see the [Speedway correction](speedway/README.md). It supersedes one reading in the survey documented here. The original files remain available for replay.
 
-The **69 fitted localities** record the opening pale Plinian pumice on **16 December 1707**. Unit A lasted about 1.5 hours and forms the basal part of Ho-I. The VEI 5 classification belongs to the full eruption. A model volume for A excludes the upper Ho-I pumice (B), the later explosive phases C–Q, and redistributed deposits. The 101 whole-sequence stations reported by Magill et al. cover a different target. [Field sources and search](../../sources/fuji-1707/README.md) · [Reported readings](../../replay/fuji-1707-unit-a-reported.csv) · [Fitting data](../../replay/fuji-1707-unit-a-fitting.csv)
+The **69 fitted localities** record the opening pale Plinian pumice on **16 December 1707**. Unit A lasted about 1.5 hours and forms the basal part of Ho-I. The VEI 5 classification belongs to the full eruption. A model volume for A excludes the upper Ho-I pumice (B), the later explosive phases C–Q, and redistributed deposits. The 101 whole-sequence stations reported by Magill et al. cover a different target. [Field sources and search](../../sources/fuji-1707/README.md) · [Reported readings](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-fitting.csv)
 
 ## Reconciliation
 

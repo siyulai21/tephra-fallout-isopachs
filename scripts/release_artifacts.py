@@ -1,6 +1,7 @@
 """Restore the published fits and atlas without replacing local work."""
 import argparse
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
@@ -136,10 +137,43 @@ def ensure_artifacts(*, offline=False, case=None):
     return len(records)
 
 
+def render_atlas(records, destination, *, replacement=None):
+    """Render only the primary plates, optionally substituting a new fit."""
+    from matplotlib import pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    from scripts.publish_catalogue import folder_for
+    from src.empirical_isopach.publication import LABELS, MODEL
+
+    title = f"{LABELS[MODEL]} isopach atlas"
+    with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
+        for record in records:
+            folder = replacement[1] if replacement and record["slug"] == replacement[0] else folder_for(record)
+            receipt = json.loads((folder / "deposit.json").read_text())
+            outer, inner = receipt["outer_contour"], receipt["inner_contour"]
+            caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
+            if not outer["target_met"]:
+                caption += " (below the 90% target)"
+            if inner["level_cm"] is not None:
+                noun = "record" if inner["inside"] == 1 else "records"
+                caption += f"  ·  {inner['level_cm']:g} cm inner level contains the vent and {inner['inside']} modeled {noun}"
+            raster = plt.imread(folder / "deposit.png")
+            height, width = raster.shape[:2]
+            page_height = height / 170 + 0.30
+            margin = 0.30 / page_height
+            fig = plt.figure(figsize=(width / 170, page_height))
+            try:
+                ax = fig.add_axes((0, margin, 1, 1 - margin))
+                ax.imshow(raster, interpolation="none")
+                ax.set_axis_off()
+                fig.text(0.075, margin * 0.62, caption, fontsize=8, color="#203d47", va="center")
+                pdf.savefig(fig)
+            finally:
+                plt.close(fig)
+
+
 def build_case(slug, output):
     """Stage release assets and their review inputs. Atlas-only builds reuse published plates."""
-    import json
-    from benchmarks.wrapped_angular.catalogue import render_atlas
     from src.empirical_isopach.core.catalog import datasets
     from src.empirical_isopach.core.audit import audited_data
     from src.empirical_isopach.core.numerics import using_numerics
@@ -180,7 +214,7 @@ def build_case(slug, output):
         if receipt["presentation"] != record["presentation"] or checksum != receipt["figure_sha256"]:
             raise ValueError(f"Review the map for {record['slug']}")
         figures[record["slug"]] = checksum
-    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement, primary=True)
+    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement)
     if atlas_only:
         (packet / "atlas-figures.json").write_text(json.dumps(figures, indent=2) + "\n")
     manifest = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(assets.iterdir()))

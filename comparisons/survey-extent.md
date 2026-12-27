@@ -38,7 +38,7 @@ The hull is a generous description of survey extent. It can bridge seas, inacces
 
 ## Calculation and replay
 
-The [calculation](../benchmarks/wrapped_angular/survey_extent.py) verifies the input and median-grid hashes against the map receipt. It interpolates log thickness bilinearly in radius and bearing. On each ray the half-planes defining a hull give a lower and an upper radius, allowing an empty interval or a hull that excludes the vent. It integrates $r\exp(a+br)$ analytically between radial knots and at clipped endpoints, including the flat-slope limit.
+The [calculation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/survey_extent.py) verifies the input and median-grid hashes against the map receipt. It interpolates log thickness bilinearly in radius and bearing. On each ray the half-planes defining a hull give a lower and an upper radius, allowing an empty interval or a hull that excludes the vent. It integrates $r\exp(a+br)$ analytically between radial knots and at clipped endpoints, including the flat-slope limit.
 
 Angular Gauss–Legendre quadrature splits at both map bearings and hull vertices. It refines from order 3 to 6, 12, 24 or 48 until each volume changes by less than $10^{-5}$ of the total and both hull areas agree with the polygon calculation to that relative tolerance. The total must independently agree with the published map integral within $10^{-5}$ relative.
 

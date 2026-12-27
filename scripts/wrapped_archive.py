@@ -1,7 +1,8 @@
-"""Restore the signed Wrapped maps and optional historical comparison fixtures."""
+"""Restore signed Wrapped maps, their historical surveys and the numerical replay."""
 
 import argparse
 from contextlib import contextmanager
+from hashlib import sha1
 import os
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -13,6 +14,13 @@ REPOSITORY = "https://github.com/siyulai21/tephra-fallout-isopachs"
 EDITION = "c00cc436ec2b43e17f998d075ac5e4f38ca95a0f"
 # Last change to the comparison tree, including subsequent documentation fixes.
 COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
+# Last replay compatible with the published archive links. The older benchmark
+# release predates some surveys and cannot reproduce the current receipts.
+REPLAY_EDITION = "15ddfac177b02ea5a233d791fbbda6ffe7fff860"
+REPLAY_PATHS = (
+    "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
+    "data/audits/chaiten-2008/teo/PLAN.md", "comparisons/phase-fields",
+)
 WRAPPED = "wrapped-angular-covariance"
 CAMPANIAN = frozenset((
     "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
@@ -68,16 +76,16 @@ def _source(root, offline, revision):
 
 
 def _entries(repo, revision, slugs):
-    comparisons = revision == COMPARISON_EDITION
-    folder = f"comparisons/{WRAPPED}" if comparisons else "eruptions"
-    listing = _git(repo, "ls-tree", "-r", "-z", revision, "--", folder).stdout
+    folders = {EDITION: ("eruptions",), COMPARISON_EDITION: (f"comparisons/{WRAPPED}",),
+               REPLAY_EDITION: REPLAY_PATHS}[revision]
+    listing = _git(repo, "ls-tree", "-r", "-z", revision, "--", *folders).stdout
     entries = {}
     for record in listing.split(b"\0"):
         if not record:
             continue
         info, path = record.decode().split("\t", 1)
         mode, kind, oid = info.split()
-        if not comparisons and (not is_archived(path) or (slugs is not None and path.split("/")[1] not in slugs)):
+        if revision == EDITION and (not is_archived(path) or (slugs is not None and path.split("/")[1] not in slugs)):
             continue
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError(f"Unexpected archived file type for {path}")
@@ -93,6 +101,8 @@ def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=Fa
     output = Path(output).resolve() if output is not None else root
     slugs = set(slugs) if slugs is not None else None
     count = _restore_tree(root, output, offline, EDITION, slugs)
+    if slugs is None or comparisons:
+        count += _restore_tree(root, output, offline, REPLAY_EDITION, None)
     if comparisons:
         count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
     return count
@@ -104,10 +114,17 @@ def _restore_tree(root, output, offline, revision, slugs):
         missing = {}
         for name, oid in all_entries.items():
             dst = output / name
-            if not dst.resolve().is_relative_to(output) or dst.is_symlink():
+            if dst.resolve() != dst:
                 raise ValueError(f"Archive path escapes the output directory: {name}")
             if not dst.is_file():
                 missing[name] = oid
+            elif revision == REPLAY_EDITION:
+                # The historical commands import Python from this tree. Require
+                # the exact published Git blob on every reuse, even offline.
+                data = dst.read_bytes()
+                expected = sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+                if expected != oid:
+                    raise ValueError(f"Local replay file differs from {revision}: {name}")
         if not missing:
             return 0
         if partial:

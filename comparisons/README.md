@@ -80,7 +80,7 @@ At [Corbetti](../eruptions/corbetti-wkyp/README.md), the median integral decreas
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
-[Angular Reach + smooth narrow](smooth-narrow.csv) was the second choice in the earlier comparison. Against this comparator, the [earlier transport trend](transport-trend.csv) improves measured distal loss from 1.707 to 1.583 and nominal 95% coverage from 83.9% to 88.1%. Mean quadrant loss worsens from 1.877 to 1.882. Neither fit shows inward turns ≥45° on the standard comparison levels at the 2% scale. Four such bends remain across three sub-centimetre levels. These 38 surveys informed development.
+[Angular Reach + smooth narrow](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/smooth-narrow.csv) was the second choice in the earlier comparison. Against this comparator, the [earlier transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/transport-trend.csv) improves measured distal loss from 1.707 to 1.583 and nominal 95% coverage from 83.9% to 88.1%. Mean quadrant loss worsens from 1.877 to 1.882. Neither fit shows inward turns ≥45° on the standard comparison levels at the 2% scale. Four such bends remain across three sub-centimetre levels. These 38 surveys informed development.
 
 ### Effect on bulk volume
 
@@ -90,11 +90,11 @@ Compare the [new estimates](principal-volumes.csv) with the [previous wrapped es
 
 The catalogue statistics and published controls below refer to the earlier wrapped field.
 
-[Log-radius Gaussian process](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
+[Log-radius Gaussian process](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) reduces average measured loss in all three designs on [320 matched holdouts](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
 
 [Localized transport](../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. [Revised narrow transport for Angular Reach](../docs/methods/angular-reach.md#results-across-38-surveys) retains 40/52 distal St. Helens beds at nominal 95% coverage. The number of levels with inward turns ≥45° falls from 92 to zero across 233 levels, but mean distal loss rises from 1.547 to 1.707 against early narrow. Keep localized transport and early narrow experimental.
 
-[Original Angular Reach](../docs/methods/angular-reach.md#original-angular-reach) tested shorter regional distance scales across large gaps on [320 paired holdouts](angular-reach.csv). Keep it experimental. Geographic measured loss rises from 1.357 to 1.362 and quadrant loss from 1.827 to 1.877. The southern Vesuvius 4 cm radius shortens by 14 km but the 16 cm contour loses its last station.
+[Original Angular Reach](../docs/methods/angular-reach.md#original-angular-reach) tested shorter regional distance scales across large gaps on [320 paired holdouts](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/angular-reach.csv). Keep it experimental. Geographic measured loss rises from 1.357 to 1.362 and quadrant loss from 1.827 to 1.877. The southern Vesuvius 4 cm radius shortens by 14 km but the 16 cm contour loses its last station.
 
 The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps between stations can explain fast thinning. [Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
 
@@ -180,7 +180,7 @@ The [matched comparison on 17 eruptions](https://github.com/siyulai21/tephra-fal
 
 [Aniakchak’s opening fall](../data/audits/aniakchak-1931/reconstruction/README.md) shows how a few near-source measurements affect distant extrapolation. Removing six incomplete sections raises the median-map integral by 94%. About 70% of the increase lies beyond the farthest original station. The [ash assignments](../data/audits/aniakchak-1931/ash/FIELD.md) also affect the main bearing.
 
-[When do separate phases constrain the whole deposit?](phase-fields/README.md) A synthetic comparison with known thinning shapes shows how a second phase reading can fix total volume, and how a wrong label can still fit every reading. The [field proposal](phase-fields/FIELD.md) distinguishes this example from predictions for real eruptions.
+[When do separate phases constrain the whole deposit?](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/README.md) A synthetic comparison with known thinning shapes shows how a second phase reading can fix total volume, and how a wrong label can still fit every reading. The [field proposal](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/FIELD.md) distinguishes this example from predictions for real eruptions.
 
 | Eruption | What the study tests |
 |---|---|
@@ -223,7 +223,7 @@ All 306 measured fold scores for wrapped reproduce archived predictions within 1
 
 ### What a missing sector means
 
-**Aira follow-up after visual inspection.** The plume extends 4 cm due west to 59 km versus 31 km wrapped. At Eguchihama, [G025](../data/eruptions/Aira_Osumi_fit.csv) is 2 cm. Wrapped maps 2.9 cm and the plume 34.9 cm. At the five measurements within 45° of west the median plume prediction divided by observation is 4.26 across fitted sites, 7.96 when geographically withheld and 12.83 when withheld by quadrant. Wrapped gives 1.15, 1.73 and 0.56. These are descriptive ratios of paired site values. The models were frozen before this check.
+**Aira follow-up after visual inspection.** The plume extends 4 cm due west to 59 km versus 31 km wrapped. At Eguchihama, [G025](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Aira_Osumi_fit.csv) is 2 cm. Wrapped maps 2.9 cm and the plume 34.9 cm. At the five measurements within 45° of west the median plume prediction divided by observation is 4.26 across fitted sites, 7.96 when geographically withheld and 12.83 when withheld by quadrant. Wrapped gives 1.15, 1.73 and 0.56. These are descriptive ratios of paired site values. The models were frozen before this check.
 
 **[Vesuvius 1631](../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout).** Main transport turned from ESE to ENE. Late ash also reached north. West is plausibly upwind for the main fall, south could be crosswind, and ash was reported in Naples. The 214° gap cannot establish an ash-free sector. The workbook's 502 sites lacking primary readings have no reliable detection thresholds. The plume extrapolates an impossible grid peak of about 5 billion cm some 910 km south, 902 km from the nearest fitted site. Even wrapped misses 16 of 17 readings ≥16 cm.
 

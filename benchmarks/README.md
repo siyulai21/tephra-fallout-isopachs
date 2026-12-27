@@ -2,6 +2,8 @@
 
 Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Steered Phase Shapes. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
 
+For standalone historical commands, run `python -m scripts.wrapped_archive --comparisons` first. The source verifier and pytest restore the archived code and inputs automatically. These ignored files come from the last compatible [replay revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/15ddfac177b02ea5a233d791fbbda6ffe7fff860). The original Lago Teo plan accompanies its two frozen survey controls. To inspect the old model scores use the pinned links in the [comparison index](../comparisons/README.md).
+
 The [legacy release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves historical studies. The [last comparison tree](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e089e855ebfebc36828be804f9df4eeaeec69ff4/comparisons/wrapped-angular-covariance) includes later documentation fixes. Tests and source replay restore the signed comparison fixtures to an ignored directory. To prepare them manually from full local history, run `python -m scripts.wrapped_archive --offline --comparisons`. Shallow clones can omit `--offline`. Older one-off commands run at the [pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks).
 
 Keep the two terrain grids in `data/sources` available for live verification. The [Spurr geodesy checks](spurr_1992_geodesy.py) read `spurr-elevation.npy` and [Novarupta terrain](novarupta_terrain.py) reads `relief.npz`. Both supply [principal input maps](principal_input_geography.py).
@@ -19,7 +21,7 @@ python -m benchmarks.wrapped_angular.survey_extent --verify
 python -m benchmarks.research_status --verify
 ```
 
-The source replay checks cover the reported inputs, bounds and field decisions. Use `python -m benchmarks.verify_sources --list` for the exact commands. Select a case with `--case SLUG`. This includes shared source checks and verifies the catalogue-wide minimum policy. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md) · [Research priorities and recovery](../docs/research/README.md)
+The source replay checks cover the reported inputs, bounds and field decisions. Use `python -m benchmarks.verify_sources --list` for the exact commands. Select a case with `--case SLUG`. This includes shared source checks and verifies the catalogue-wide minimum policy. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md) · [Research priorities and recovery](../docs/research/README.md)
 
 The [source audits](../data/audits/README.md) also include commands that rebuild files. Check the edition and arguments before running a builder on existing outputs.
 
@@ -34,7 +36,7 @@ Use a clone with the cited revisions in its history. Each study includes command
 - [Separate the exponential tail from beds thinner than 1 cm on the same maps](../comparisons/novarupta-1912/EXPONENTIAL.md#calculation-and-checks)
 - [Compare rain corrections, near-vent observations and outer predictions for El Reventador](../data/audits/reventador-2002/DISTAL.md#reproduction)
 - [Recheck Cotopaxi section links and the two transects](../data/audits/cotopaxi/README.md#replay)
-- [Check Novarupta’s three additive thickness fields, sector exclusions and integration over unknown shares](../comparisons/phase-fields/novarupta/README.md#reproduce)
+- [Check Novarupta’s three additive thickness fields, sector exclusions and integration over unknown shares](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/novarupta/README.md#reproduce)
 - [Compare Novarupta layer integrals, coherent draws and survey omissions](../comparisons/novarupta-1912/README.md#reproduce-the-comparison)
 - [Reconstruct geographic partitions and refit the Hudson clusters](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
 - [Test spatial quadrature on analytic contours and circular-lens overlaps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).
@@ -67,7 +69,7 @@ python -m benchmarks.mocho_airfall --verify
 python -m benchmarks.wrapped_angular.survey_sensitivity --verify
 ```
 
-The [sensitivity definitions](wrapped_angular/survey_sensitivity.py) identify the exact rows, alternative interpretations and fixed prediction sites. Verification reconstructs every variant input and checks its hash and numerical diagnostics. To repeat the fits, omit `--verify` and provide a case slug. For an existing signed reference fit, the following command reuses the checked posterior and its whole-Earth quadrature and refits each alternative.
+The [sensitivity definitions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/survey_sensitivity.py) identify the exact rows, alternative interpretations and fixed prediction sites. Verification reconstructs every variant input and checks its hash and numerical diagnostics. To repeat the fits, omit `--verify` and provide a case slug. For an existing signed reference fit, the following command reuses the checked posterior and its whole-Earth quadrature and refits each alternative.
 
 ```sh
 python -m benchmarks.wrapped_angular.survey_sensitivity askja-1875 \

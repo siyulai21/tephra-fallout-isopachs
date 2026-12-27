@@ -78,4 +78,4 @@ The mapped fallout identifies the reconstruction target. Check the field evidenc
 | [Vourvoulos (Santorini, Greece)](../../eruptions/vourvoulos/README.md)<br>V-A pumice fall and probable undifferentiated LC21 ash | [Reported CSV](vourvoulos-reported.csv) · [Fitting CSV](vourvoulos-fitting.csv) · [Phase CSV](vourvoulos-phases.csv) | [Field audit](../audits/vourvoulos/README.md) |
 | [Youngest Toba Tuff eruption (YTT)](../../eruptions/ytt/README.md)<br>Primary YTT airfall | [Reported CSV](ytt-marine-reported.csv) · [Fitting CSV](ytt-marine-fitting.csv) · [Phase CSV](ytt-phases.csv) | [Field audit](../audits/YTT/marine.md) |
 
-[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · [Field audits](../audits/README.md) · [Earlier editions](../eruptions/README.md)
+[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · [Field audits](../audits/README.md) · [Earlier editions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/README.md)

@@ -3,13 +3,13 @@
 import argparse
 from collections import Counter
 import csv
+import json
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from benchmarks.wrapped_angular import has_wrapped_archive
-from benchmarks.wrapped_angular.catalogue import ARCHIVE_HEADING, INPUTS, input_page, split_archive
 from scripts.release_artifacts import RELEASE
 from scripts import phase_catalogue as joint
 from src.empirical_isopach.core.audit import audited_data
@@ -27,12 +27,68 @@ from src.empirical_isopach.visualization.style import case_summary
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eruptions"
 INDEX = CASES / "README.md"
+INPUTS = ROOT / "data/inputs/README.md"
+ARCHIVE_HEADING = "## Wrapped angular covariance archive"
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
 ATLAS_URL = RELEASE + "three-scale-atlas.pdf"
 GAP_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
              "6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md")
 TREND_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
                "a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md")
+
+
+def has_wrapped_archive(record):
+    """Earlier editions require a wrapped packet, even if its files are missing."""
+    archived = record.get("wrapped_archive", True)
+    if not isinstance(archived, bool):
+        raise ValueError(f"{record['slug']}: wrapped_archive must be a boolean")
+    return archived
+
+
+def split_archive(page):
+    """Require an unambiguous boundary before changing a mixed-edition page."""
+    before, after = page.split(f"\n{ARCHIVE_HEADING}\n")
+    return before + "\n", ARCHIVE_HEADING + "\n" + after
+
+
+def input_page(records):
+    lines = [
+        "# Accepted datasets", "",
+        "Download the observations as reported in the field or as used in the fit. "
+        "The fitting table treats a reported minimum as a point at that value. "
+        "The two tables share the same site order. Where one table serves both roles, it appears once.", "",
+        "The mapped fallout identifies the reconstruction target. Check the field evidence for "
+        "incomplete sections and later beds before combining thicknesses.", "",
+        "| Eruption and mapped fallout | Download | Field evidence |", "|---|---|---|",
+    ]
+    for record in records:
+        slug = record["slug"]
+        fitting = os.path.relpath(ROOT / "data" / record["file"], INPUTS.parent)
+        if source := record.get("reported_file"):
+            reported = os.path.relpath(ROOT / "data" / source, INPUTS.parent)
+            files = f"[Reported CSV]({Path(reported).as_posix()}) · [Fitting CSV]({Path(fitting).as_posix()})"
+        else:
+            files = f"[Reported and fitting CSV]({Path(fitting).as_posix()})"
+        if phases := record.get("phases_file"):
+            phases_path = os.path.relpath(ROOT / "data" / phases, INPUTS.parent)
+            files += f" · [Phase CSV]({Path(phases_path).as_posix()})"
+        case = f"../../eruptions/{slug}/README.md"
+        if audit := record.get("audit"):
+            folder = (ROOT / "data" / audit).parent
+            audits = ROOT / "data/audits"
+            page = next((p / "README.md" for p in (folder, *folder.parents)
+                         if p != audits and p.is_relative_to(audits) and (p / "README.md").is_file()),
+                        ROOT / "data" / audit)
+            if notes := json.loads((ROOT / "data" / audit).read_bytes()).get("accounts"):
+                page = ROOT / "data" / notes
+            evidence = f"[Field audit](../{page.relative_to(ROOT / 'data').as_posix()})"
+        else:
+            evidence = f"[Inclusion flags]({case}#principal-thickness-dataset) · Source audit pending"
+        info = record["presentation"]
+        lines.append(f"| [{info['title']}]({case})<br>{info['target']} | {files} | {evidence} |")
+    lines.extend(["", "[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · "
+                  "[Field audits](../audits/README.md) · [Earlier editions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/README.md)"])
+    return "\n".join(lines) + "\n"
 
 
 def folder_for(record):
