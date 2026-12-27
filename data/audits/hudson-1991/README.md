@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Source inventory](../../sources/hudson-1991/README.md) · [Locality ledger](localities.csv) · [Figure readings](figures/README.md) · [Reported observations](../../replay/hudson-1991-phase-ii-reported.csv) · [Fitting input](../../replay/hudson-1991-phase-ii-fitting.csv) · [Checksums](provenance.json)
+[Source inventory](../../sources/hudson-1991/README.md) · [Locality ledger](localities.csv) · [Figure readings](figures/README.md) · [Reported observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/hudson-1991-phase-ii-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/hudson-1991-phase-ii-fitting.csv) · [Checksums](provenance.json)
 
 **Edition note.** The [8–15 August register and expanded survey](PHASES.md) add the northern fall and three Argentine field areas. For new work use the revised interval at LLP_W02 and omit the reworked LS_G04. The figures and counts below document the original Phase II edition.
 

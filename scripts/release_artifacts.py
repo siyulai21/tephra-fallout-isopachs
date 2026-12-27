@@ -1,6 +1,7 @@
 """Restore the published fits and atlas without replacing local work."""
 import argparse
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
@@ -16,7 +17,7 @@ MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
 ARCHIVE_RELEASE = DOWNLOADS + "atlas-contour-bands/"
-RELEASE = DOWNLOADS + "atlas-nussbaumer-anei/"
+RELEASE = DOWNLOADS + "atlas-makushin-driftwood/"
 # Each earlier posterior stays on its original release when the atlas gains a plate.
 POSTERIORS = {
     "vesuvius-1631-posterior.npz": DOWNLOADS + "artifacts-vesuvius-1631/",
@@ -123,6 +124,14 @@ def _restore(name, digest, offline):
                 raise
 
 
+def ensure_relief(*, offline=False):
+    """Prefetch terrain for the source checkout and installed package cache."""
+    from src.empirical_isopach.visualization import relief
+
+    relief.verify_assets(offline=offline)
+    return len(relief.REGIONAL_BYTES)
+
+
 def ensure_artifacts(*, offline=False, case=None):
     """Restore and verify a single posterior or the complete publication."""
     records = manifest()
@@ -136,10 +145,43 @@ def ensure_artifacts(*, offline=False, case=None):
     return len(records)
 
 
+def render_atlas(records, destination, *, replacement=None):
+    """Render only the primary plates, optionally substituting a new fit."""
+    from matplotlib import pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    from scripts.publish_catalogue import folder_for
+    from src.empirical_isopach.publication import LABELS, MODEL
+
+    title = f"{LABELS[MODEL]} isopach atlas"
+    with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
+        for record in records:
+            folder = replacement[1] if replacement and record["slug"] == replacement[0] else folder_for(record)
+            receipt = json.loads((folder / "deposit.json").read_text())
+            outer, inner = receipt["outer_contour"], receipt["inner_contour"]
+            caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
+            if not outer["target_met"]:
+                caption += " (below the 90% target)"
+            if inner["level_cm"] is not None:
+                noun = "record" if inner["inside"] == 1 else "records"
+                caption += f"  ·  {inner['level_cm']:g} cm inner level contains the vent and {inner['inside']} modeled {noun}"
+            raster = plt.imread(folder / "deposit.png")
+            height, width = raster.shape[:2]
+            page_height = height / 170 + 0.30
+            margin = 0.30 / page_height
+            fig = plt.figure(figsize=(width / 170, page_height))
+            try:
+                ax = fig.add_axes((0, margin, 1, 1 - margin))
+                ax.imshow(raster, interpolation="none")
+                ax.set_axis_off()
+                fig.text(0.075, margin * 0.62, caption, fontsize=8, color="#203d47", va="center")
+                pdf.savefig(fig)
+            finally:
+                plt.close(fig)
+
+
 def build_case(slug, output):
     """Stage release assets and their review inputs. Atlas-only builds reuse published plates."""
-    import json
-    from benchmarks.wrapped_angular.catalogue import render_atlas
     from src.empirical_isopach.core.catalog import datasets
     from src.empirical_isopach.core.audit import audited_data
     from src.empirical_isopach.core.numerics import using_numerics
@@ -180,7 +222,7 @@ def build_case(slug, output):
         if receipt["presentation"] != record["presentation"] or checksum != receipt["figure_sha256"]:
             raise ValueError(f"Review the map for {record['slug']}")
         figures[record["slug"]] = checksum
-    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement, primary=True)
+    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement)
     if atlas_only:
         (packet / "atlas-figures.json").write_text(json.dumps(figures, indent=2) + "\n")
     manifest = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(assets.iterdir()))
@@ -190,11 +232,18 @@ def build_case(slug, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--relief", action="store_true", help="Verify all terrain and cache regional grids only")
     parser.add_argument("--offline", action="store_true", help="Use only existing files and local Git history")
     parser.add_argument("--case", help="Restore only this eruption's posterior, for example b-tm")
     parser.add_argument("--build-case", help="Stage a fresh fit, or pass atlas-only to use the published figures")
     parser.add_argument("--output", type=Path, help="New directory for a build")
     args = parser.parse_args()
+    if args.relief:
+        if args.case or args.build_case or args.output:
+            parser.error("Use --relief alone or with --offline")
+        sys.path.insert(0, str(ROOT))
+        print(f"Regional elevation archives verified: {ensure_relief(offline=args.offline)}")
+        raise SystemExit
     if args.build_case is not None or args.output is not None:
         if not args.build_case or not args.output or args.offline or args.case:
             parser.error("Use --build-case SLUG --output NEW_DIRECTORY alone")

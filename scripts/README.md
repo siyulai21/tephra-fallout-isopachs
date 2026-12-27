@@ -24,7 +24,7 @@ For a [revised field survey](../data/README.md#publishing-an-expanded-survey), p
 
 For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. The publication tools preserve their checks, receipts and page sections. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
 
-Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](../benchmarks/wrapped_angular/README.md) for wrapped products only. A competing Regional Reach fit uses its own identity and output folder. Its scores never fill a missing primary test.
+Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md) for wrapped products only. A competing Regional Reach fit uses its own identity and output folder. Its scores never fill a missing primary test.
 
 ## Public observations and web atlas
 
@@ -52,6 +52,21 @@ python -m scripts.build_catalogue
 The [phase publisher](publish_phases.py) fits and scores the preferred disjoint packages, checks each spatial integral and writes one JSON per eruption. Build the single-field packets first. The catalogue verifies the source hash, the segmented volume reference, the factor of two and additive totals. Where a primary map covers only part of the registered sequence, record its narrower target in `scripts.phase_catalogue.PARTIAL_TARGETS` so the single field fitted to all section constraints supplies the joint prior. Check the site logs, missing assignments and [scope of the sums](../docs/methods/joint-sps.md) before release. A joint map is an additional view of the evidence.
 
 The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
+
+### Regional grids and historic review plates
+
+The package includes the global fallback and smaller regional grids. Opening a larger grid downloads just that file from the [regional release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-regional-relief). The loader checks the original [terrain receipts](../src/empirical_isopach/assets/relief/README.md) before accepting a download or reusing a file. It refuses altered local data. The 21 files total about 83 MB.
+
+Prepare for work without a network connection by running both commands in order.
+
+```sh
+python -m scripts.release_artifacts --relief
+python -m scripts.release_artifacts --relief --offline
+```
+
+The default cache is `$XDG_CACHE_HOME/tephra-fallout-isopachs/v0-regional-relief` with `~/.cache` as the fallback base. Set `TEPHRA_RELIEF_CACHE` to select a different directory. Set `TEPHRA_OFFLINE=1` to disable terrain downloads during plotting. The installed package and checkout share the cache.
+
+The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) indexes 89 large review plates. Both releases use GitHub’s tagged source archives with direct links for individual files. Download links in audit guides preserve the original pixels. Run `python -m scripts.wrapped_archive --comparisons` for historical source checks. This restores [the signed plates](audit-plates.sha256) from the pinned replay commit and places verified terrain copies at the paths expected by the archived verifier. Restored files stay outside the Git index and wheel. For the earlier raw scans, download the separately attached `heavy-data-sources-archive-*.tar.gz` from the source release. Extract it at the repository root in a clean checkout as in the [verification workflow](../.github/workflows/tests.yml).
 
 ## Research packets
 

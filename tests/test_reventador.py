@@ -11,6 +11,8 @@ from benchmarks import reventador_sensitivity as runs
 def test_survey_and_position_decisions():
     for file, data in sites.build().items():
         assert data == file.read_bytes()
+    reported = sites.INPUT.with_name("reventador-2002-survey-reported.csv")
+    assert reported.read_bytes() == sites.INPUT.read_bytes()
     ledger = pd.read_csv(sites.LEDGER).set_index("id")
     assert set(ledger[ledger.accepted_id.isna()].index) == {"S4", "S5", "ANT"}
     near = ledger.loc[["S1", "S2", "S3"]]

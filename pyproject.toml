@@ -34,7 +34,7 @@ empirical_isopach = [
     "assets/shorelines/index.json", "assets/shorelines/*.gz", "assets/shorelines/shore-*.zip",
 ]
 "empirical_isopach._data" = [
-    "datasets.json", "all-observations.csv", "observation-dois.json", "README.md", "inputs/*.csv", "replay/*.csv", "eruptions/*.csv",
+    "datasets.json", "all-observations.csv", "observation-dois.json", "README.md", "inputs/*.csv",
     "audits/**/*provenance.json", "audits/**/archive-*.json",
     "audits/**/cryptotephra-*.json", "audits/**/input.csv",
     "sources/*/upstream.json", "sources/*/field-records.csv",
@@ -43,3 +43,29 @@ empirical_isopach = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
+
+# A wrapped replay may have restored original paths in the checkout.
+[tool.setuptools.exclude-package-data]
+empirical_isopach = [
+    "assets/relief/askja-dyngjufjoll.npz",
+    "assets/relief/calbuco-2015-lake-cores.npz",
+    "assets/relief/calbuco-2015-rio-negro.npz",
+    "assets/relief/calbuco-2015-volcanic-arc.npz",
+    "assets/relief/chaiten-2008-gulf.npz",
+    "assets/relief/chichon-chiapas.npz",
+    "assets/relief/chichon-mexico.npz",
+    "assets/relief/cordon-caulle-2011-andean-sections.npz",
+    "assets/relief/cordon-caulle-2011-patagonia.npz",
+    "assets/relief/ecuador-survey.npz",
+    "assets/relief/fine-8.npz",
+    "assets/relief/fuji-summit.npz",
+    "assets/relief/hudson-aysen.npz",
+    "assets/relief/hudson-lakes.npz",
+    "assets/relief/isopach-mazama-full.npz",
+    "assets/relief/laacher-see.npz",
+    "assets/relief/mocho-outcrops.npz",
+    "assets/relief/mount-st-helens-cascades.npz",
+    "assets/relief/mount-st-helens-washington.npz",
+    "assets/relief/shikotsu-1-field-area.npz",
+    "assets/relief/taupo-lakes.npz",
+]

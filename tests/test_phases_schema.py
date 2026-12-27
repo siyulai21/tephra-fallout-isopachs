@@ -2341,6 +2341,55 @@ def test_maca_mac1_fall_and_distal_core_crosswalk():
             assert row["Limit_cm"] == fit["Reported_lower_limit_cm"] == fit["Thickness"] == "7"
 
 
+def test_driftwood_station_register_and_disjoint_fall():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "makushin-driftwood"
+    case = TABLES[slug]
+    verify_phase_sums(case)
+    beds = sections(slug)
+    reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(reported) == len(beds) == 66
+    assert sum(len(group) for group in beds.values()) == 82
+    assert sum(group[0]["SectionCompleteness"] == "complete" for group in beds.values()) == 17
+
+    src = DATA / "sources" / "unalaska-holocene"
+    layers = {r["row"]: r for r in read(src / "layers.csv")}
+    gps = {r["row"]: r for r in read(src / "stations.csv")}
+    ledger = read(DATA / "audits" / slug / "layers.csv")
+    candidates = {k for k, r in layers.items()
+                  if "drift" in (r["tephra_guess"] + r["stratlayer_desc"]).lower()}
+    assert {r["Layers"] for r in ledger} == candidates | {"1274"}
+    assert len(ledger) == len(candidates) + 1
+    sums = defaultdict(Decimal)
+    for mark in ledger:
+        source = layers[mark["Layers"]]
+        assert mark["Layer"] == source["stratlayer_name"]
+        key = mark["SectionID"]
+        if not key:
+            continue
+        assert source["layer_type"] == ("soil" if mark["Layers"] == "1274" else "tephra fall")
+        assert "reworked" not in (source["contact_lower"], source["contact_upper"]) or mark["Layers"] == "1654"
+        station = gps[mark["Stations"]]
+        assert station["StationID"].upper() == mark["GPS"] == reported[key]["Site"]
+        for axis in ("Lon", "Lat"):
+            coord = station["Long_nad83" if axis == "Lon" else "Lat_nad83"]
+            assert float(reported[key][axis]) == pytest.approx(float(coord), abs=5e-8)
+        # Only the centimetre of ash at the base of 1274 enters the stack.
+        value = source["thickness_typical"] or source["thickness_min"]
+        factor = {"meters": 100, "centimeters": 1}[source["thickness_units"]]
+        sums[key] += 1 if mark["Layers"] == "1274" else Decimal(value) * factor
+    assert len(sums) == 45
+    for key, cm in sums.items():
+        row = reported[key]
+        assert cm == Decimal(row["Limit_cm"] or row["Thickness"] or row["Lower_cm"]), key
+    assert reported["D1654"]["Limit_cm"] == "265"
+    assert reported["D1687"]["Lower_cm"] == "1.8"
+    assert reported["D1687"]["Upper_cm"] == "2.3"
+    assert reported["D0150"]["Thickness"] == "100" and "B03" not in beds
+    assert reported["B06"]["Limit_cm"] == "250"
+
+
 def test_okmok_station_overlay_and_censored_phase_sums():
     from benchmarks.minimum_fit_inputs import verify_phase_sums
 

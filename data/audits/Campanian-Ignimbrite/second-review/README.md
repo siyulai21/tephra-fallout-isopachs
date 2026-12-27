@@ -4,7 +4,7 @@ The subsequent northern-flank review preserves these 194 observations and adds t
 
 **194 accepted observations at 192 positions**, up from 128 at 125. The target is primary Plinian and co-ignimbrite fallout from Campi Flegrei, including the distal Y-5 horizon. The reference age, 39.85 ± 0.14 ka, dates the eruption. A local glass match, a stratigraphic correlation and an independent local age carry different evidential weight. The [age study](https://doi.org/10.1038/srep45940) and the [first audit](../README.md) give the chronology and original compilation.
 
-[Reported evidence](../../../eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting input](../../../eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [236 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Original field maps and marker checks](figures/README.md)
+[Reported evidence](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [236 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Original field maps and marker checks](figures/README.md)
 
 | Reported event | Count | Treatment in the principal fit |
 |---|---:|---|

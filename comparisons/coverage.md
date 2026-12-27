@@ -2,7 +2,7 @@
 
 **At Toba, 70 of 74 held-out point readings fall inside their nominal 95% intervals.** That is 94.59% of the records. Mean coverage across the four geographic blocks is **90.53%**. Three misses occurred in a block with only nine point records. It contributes one quarter of the block mean but only 9/74 of the pooled calculation.
 
-[Counts for every block](coverage-counts.csv) · [Field scores](field-validation.csv) · [Predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ytt/results/wrapped-angular-covariance/heldout.csv.gz) · [Recalculation](../benchmarks/wrapped_angular/coverage_weights.py)
+[Counts for every block](coverage-counts.csv) · [Field scores](field-validation.csv) · [Predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ytt/results/wrapped-angular-covariance/heldout.csv.gz) · [Recalculation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/coverage_weights.py)
 
 ## Which average?
 
@@ -15,7 +15,7 @@ These quantities describe the survey and the particular partitions. Neither esti
 
 ## Which observations?
 
-All 3,275 measurements have an explicit role in the [reported inventory](phase-fields/sources/README.md). The new [Tambora survey](../eruptions/tambora/README.md) contributes 12 measured depths, 55 minima and one range. The earlier 26-point edition is excluded from these counts.
+All 3,275 measurements have an explicit role in the [reported inventory](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/README.md). The new [Tambora survey](../eruptions/tambora/README.md) contributes 12 measured depths, 55 minima and one range. The earlier 26-point edition is excluded from these counts.
 
 The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **records scored as measurements** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
 

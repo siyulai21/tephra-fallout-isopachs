@@ -4,18 +4,18 @@
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|
-| 1 | FK00-01 | 600 cm | External 600 cm point near the same 1983 reading. | [View](fukushima-01-12.png) |
-| 2 | FK00-02 | (3000+) cm | Parenthesized minimum paired with the 1450 cm symbol as on the older map. K83-63 already refers to G017. | [View](fukushima-01-12.png) |
-| 3 | FK00-03 | 1450 cm | Same unusually labeled 3000+/1450 pair as the earlier map. The generalized coastline displaces both marks. | [View](fukushima-01-12.png) |
-| 4 | FK00-04 | 300 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 5 | FK00-05 | 1500 cm | Outside the current deposit. The older K83-65 has the same 1500 cm reading about 0.7 km away and is already represented by a surveyed exposure. | [View](fukushima-01-12.png) |
-| 6 | FK00-06 | 75 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 7 | FK00-07 | 80 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 8 | FK00-08 | 200+ cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 9 | FK00-09 | 200 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 10 | FK00-10 | 140+ cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 11 | FK00-11 | 250+ cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
-| 12 | FK00-12 | 260 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-01-12.png) |
+| 1 | FK00-01 | 600 cm | External 600 cm point near the same 1983 reading. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 2 | FK00-02 | (3000+) cm | Parenthesized minimum paired with the 1450 cm symbol as on the older map. K83-63 already refers to G017. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 3 | FK00-03 | 1450 cm | Same unusually labeled 3000+/1450 pair as the earlier map. The generalized coastline displaces both marks. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 4 | FK00-04 | 300 cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 5 | FK00-05 | 1500 cm | Outside the current deposit. The older K83-65 has the same 1500 cm reading about 0.7 km away and is already represented by a surveyed exposure. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 6 | FK00-06 | 75 cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 7 | FK00-07 | 80 cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 8 | FK00-08 | 200+ cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 9 | FK00-09 | 200 cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 10 | FK00-10 | 140+ cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 11 | FK00-11 | 250+ cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
+| 12 | FK00-12 | 260 cm | Use separately identified Ōsumi fall layers. | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/fukushima-01-12.png) |
 | 13 | FK00-13 | 550 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-13-19.png) |
 | 14 | FK00-14 | 800 cm | Use separately identified Ōsumi fall layers. | [View](fukushima-13-19.png) |
 | 15 | FK00-15 | 300+ cm | Use separately identified Ōsumi fall layers. | [View](fukushima-13-19.png) |

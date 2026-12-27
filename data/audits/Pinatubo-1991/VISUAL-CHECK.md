@@ -58,7 +58,7 @@ The mapped coordinate on each card comes from the C1 panel. Compare it with the 
 
 [Original image](../../sources/pinatubo-1991/paladio-figure-7.gif)
 
-Look up any ID below, then follow its teal number to the open ring on the map. **P7-040** is in column **C**, row **4**. All 172 indexed locations appear, including copied readings, place names and unresolved entries. The printed thicknesses are in centimetres. [Open the full-resolution map](visual/paladio-figure-7-numbered.png)
+Look up any ID below, then follow its teal number to the open ring on the map. **P7-040** is in column **C**, row **4**. All 172 indexed locations appear, including copied readings, place names and unresolved entries. The printed thicknesses are in centimetres. [Open the full-resolution map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Pinatubo-1991/visual/paladio-figure-7-numbered.png)
 
 <details>
 <summary>Find any P7 ID by map square</summary>
@@ -90,7 +90,7 @@ Look up any ID below, then follow its teal number to the open ring on the map. *
 
 </details>
 
-[![Paladio-Melosantos, Figure 7 with every audit location numbered](visual/paladio-figure-7-numbered.png)](visual/paladio-figure-7-numbered.png)
+[![Paladio-Melosantos, Figure 7 with every audit location numbered](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Pinatubo-1991/visual/paladio-figure-7-numbered.png)](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Pinatubo-1991/visual/paladio-figure-7-numbered.png)
 
 [Review of 32 Figure 7 entries with original crops and fitting decisions](paladio-figure-7-review.md)
 

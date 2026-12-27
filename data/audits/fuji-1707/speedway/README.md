@@ -22,7 +22,7 @@ Only eight sections give whole-deposit measurements. The outer holdout contains 
 
 The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 3 displayed levels. The pointwise quartile maps integrate to 0.2047 and 0.7501 km³. Segmented exponential, power law and Weibull extrapolations give 0.2863, 17.54 and 0.2648 km³ respectively.
 
-**Adopt 3.5 cm once at HO-A-028.** On 18 December 2026 we corrected the opening Unit A reading at Fuji Speedway, maintaining all 69 stations, the reference vent, 27 archive probes and the seven validation splits. The [previous survey](../README.md) remains the source for all other decisions. [Current map and volumes](../../../../eruptions/fuji-1707/README.md) · [Reported data](../../../replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting data](../../../replay/fuji-1707-unit-a-speedway-fitting.csv) · [Localities](localities.csv) · [Receipt](provenance.json)
+**Adopt 3.5 cm once at HO-A-028.** On 18 December 2026 we corrected the opening Unit A reading at Fuji Speedway, maintaining all 69 stations, the reference vent, 27 archive probes and the seven validation splits. The [previous survey](../README.md) remains the source for all other decisions. [Current map and volumes](../../../../eruptions/fuji-1707/README.md) · [Reported data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-speedway-fitting.csv) · [Localities](localities.csv) · [Receipt](provenance.json)
 
 ## Phase register for the Hōei sequence
 
@@ -171,7 +171,7 @@ Only thickness and citation change in the two input rows. The [east sector](sect
 
 ## What changed in the reconstruction?
 
-The control uses the [previous 4 cm input](../../../replay/fuji-1707-unit-a-fitting.csv) with the same reference engine as the new fit. It reproduces the [earlier release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/03ab85fc0ffcedf40027d333d0c6ead04f1fcde5/eruptions/fuji-1707) at the precision below. Both map integrals use the same whole-Earth domain.
+The control uses the [previous 4 cm input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-fitting.csv) with the same reference engine as the new fit. It reproduces the [earlier release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/03ab85fc0ffcedf40027d333d0c6ead04f1fcde5/eruptions/fuji-1707) at the precision below. Both map integrals use the same whole-Earth domain.
 
 | Result | 4 cm | 3.5 cm |
 |---|---:|---:|

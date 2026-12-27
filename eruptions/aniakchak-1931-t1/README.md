@@ -82,7 +82,7 @@ The median map gives **0.0460 km³ of bulk T1**. Treat this reconstruction as pr
 
 Nicholson (2003), Figure 10 and Appendix A, supplies the opening unit. Distances from the reconstructed Main Crater vent span 1.22–15.53 km. Six incomplete beds enter the fit at their reported minima. At station 62 the mapped 1 cm represents a local 0–2 cm range. Even within that locality it cannot bound every thickness. The [field audit](../../data/audits/aniakchak-1931/README.md) explains the three repaired positions.
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Reported CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Evidence checks](../../data/audits/aniakchak-1931/reconstruction/READINGS.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Evidence checks](../../data/audits/aniakchak-1931/reconstruction/READINGS.md)
 
 ## Volumes and geographic prediction
 

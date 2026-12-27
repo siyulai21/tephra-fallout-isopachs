@@ -18,7 +18,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **149 earlier observations at 149 positions**, up from 136. The target combines the lower, middle and upper Laacher See airborne sequence. The reference age of [13,006 ± 9 cal yr BP](https://doi.org/10.1038/s41586-021-03608-x) identifies the eruption. It is not an independent dating result for each archive.
 
-[Reported events](../../../eruptions/Laacher_See_second_review.csv) · [Fitting input](../../../eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
+[Reported events](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Laacher_See_second_review.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
 
 | Reported event | Count | Fitting treatment |
 |---|---:|---|
@@ -74,7 +74,7 @@ At Nahe the 2 cm peak bin supplies 320 shard·cm/g. Conversion to shards per are
 
 ## Lower, middle and upper fallout
 
-The [earlier phase table](../../../replay/laacher-see-pre-cores-phases.csv) covered those 149 positions and one additional pit in 153 rows. The 24 December 2026 review traced Laacher See, Laacher Bims, LST, Britzbänke, Nickenich, the named soil profiles and lake series through the [649 decisions](localities.csv), German logs and field literature. A reported site range, core group or settlement proxy remains one record. It cannot link beds at different coordinates.
+The [earlier phase table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/laacher-see-pre-cores-phases.csv) covered those 149 positions and one additional pit in 153 rows. The 24 December 2026 review traced Laacher See, Laacher Bims, LST, Britzbänke, Nickenich, the named soil profiles and lake series through the [649 decisions](localities.csv), German logs and field literature. A reported site range, core group or settlement proxy remains one record. It cannot link beds at different coordinates.
 
 Use [Riede’s original LSTbase](https://doi.org/10.5281/zenodo.13732535), column I, with the literal label in the reference. LLST and ULST name the lower and upper units. MLST spans A, B and C, with C1–C3 kept distinct where known. A combined label on one row describes one package. A question mark, competing B/C2 assignments or an unresolved slash grouping keeps attribution ambiguous. Kruft has an explicit joint attribution. A selected 240 cm LLST at Geilen and 600 cm LLST plus MLST-B at Kruft are measurements of those components and minima on the principal target. Keep nearby unassigned quarry packages separate from undifferentiated distal ash. No full local sequence follows from the label alone.
 

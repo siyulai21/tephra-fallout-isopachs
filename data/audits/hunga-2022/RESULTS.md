@@ -58,4 +58,4 @@ python -m benchmarks.hunga_comparison "$work/hunga-comparison.png"
 python -m pytest -q tests/test_hunga.py
 ```
 
-[Published inputs and posterior](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/README.md) · [Comparison code](../../../benchmarks/hunga_sensitivity.py) · [Shared quadrature and area calculations](../../../benchmarks/wrapped_angular/median_field.py)
+[Published inputs and posterior](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/README.md) · [Comparison code](../../../benchmarks/hunga_sensitivity.py) · [Shared quadrature and area calculations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/median_field.py)

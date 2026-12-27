@@ -15,6 +15,7 @@ from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, 
 from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.nz_airfall import font, numbered_map, png
 from benchmarks.sakurajima_satsuma import csv_bytes
+from scripts.wrapped_archive import PLATES, plate_links
 from src.empirical_isopach.visualization.shorelines import geometry
 
 SLUG = "askja-1875"
@@ -331,11 +332,11 @@ def visual_review(image, rows, receipt, controls, lake, coast, render, layer="D"
             plate_hashes[p.name] = sha256(p.read_bytes()).hexdigest()
         else:
             print(f"{p.name}: absent locally (archived in v0-data-sources-archive); bytes not verified live.")
-            plate_hashes[p.name] = archived_plates[p.name]
+            plate_hashes[p.name] = (PLATES.get(p.relative_to(ROOT).as_posix()) or archived_plates[p.name])
     outputs[folder / "plates.json"] = json_bytes(dict(
         source_manifest_sha256=SOURCE_DIGEST,
         plates=plate_hashes))
-    outputs[folder / "visual-check.md"] = ("\n".join(index)+"\n").encode()
+    outputs[folder / "visual-check.md"] = plate_links(folder, "\n".join(index)+"\n").encode()
     return outputs
 
 

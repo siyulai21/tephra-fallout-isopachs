@@ -59,7 +59,7 @@ The P3 pumice-fall sections extend northeast onto Kyushu. The incomplete 250 cm 
 |---:|---:|---:|---:|---:|
 | 113 | 104 | 1 | 3 | 5 |
 
-[Reported CSV](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Sakurajima_Bunmei_fit.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei)
 
 ## Volumes and geographic prediction
 

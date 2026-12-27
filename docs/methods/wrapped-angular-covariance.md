@@ -77,7 +77,7 @@ tephra-isopachs fit mazama --model wrapped-angular-covariance --output results/m
 tephra-isopachs volumes mazama --fit results/mazama
 ```
 
-[Result files](../OUTPUTS.md) · [Numerical replay](../../benchmarks/wrapped_angular/README.md)
+[Result files](../OUTPUTS.md) · [Numerical replay](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md)
 
 ### Numerical implementation
 

@@ -90,7 +90,7 @@ Outer measured coverage rises from 8/30 to 32/33 and log loss falls from 4.261 t
 
 ## Earlier 206-site survey
 
-The [pre-Biwa register](../../replay/aira-osumi-pre-biwa-phases.csv) underlies the figures below.
+The [pre-Biwa register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-biwa-phases.csv) underlies the figures below.
 
 **[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
 
@@ -104,7 +104,7 @@ Only eight of the 30 measured outer beds fall inside the 95% prediction interval
 
 The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all seven displayed levels. The pointwise quartile maps integrate to 162.0 and 501.6 km³. Neither is a joint volume bound. The segmented exponential, power law and Weibull estimates are 197.0, 1559.8 and 1559.8 km³. The latter two extrapolate far beyond the mapped core.
 
-The [pre-Biwa register](../../replay/aira-osumi-pre-biwa-phases.csv) contains **254 readings from 223 physical sections**, including all 178 original sites. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) covers only the opening fall. The [206-site survey](../../replay/aira-osumi-pre-biwa-reported.csv) includes later airborne ash and the [nine Ulleung Basin beds](#ulleung-basin-piston-cores).
+The [pre-Biwa register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-biwa-phases.csv) contains **254 readings from 223 physical sections**, including all 178 original sites. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) covers only the opening fall. The [206-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-biwa-reported.csv) includes later airborne ash and the [nine Ulleung Basin beds](#ulleung-basin-piston-cores).
 
 ## Interpreting the strata
 
@@ -206,12 +206,12 @@ All four runs use Angular Reach with regional flanks. Coverage counts measured s
 
 | Input | Sites | Median km³ | Outer measured log loss | Outer coverage | Radius (km) |
 |---|---:|---:|---:|---:|---:|
-| [Before Ulleung](../../replay/aira-osumi-pre-ulleung-reported.csv) | 197 | 279.950 | 5.3718 | 2/24 | 1079 |
+| [Before Ulleung](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-ulleung-reported.csv) | 197 | 279.950 | 5.3718 | 2/24 | 1079 |
 | Omit three western beds | 203 | 280.722 | 4.2838 | 6/28 | 1087 |
 | Treat those three as ceilings | 206 | 270.269 | 4.4238 | 6/27 | 1105 |
 | Nine beds as logged | 206 | 277.346 | 4.2608 | 8/30 | 1100 |
 
-The two sensitivity runs use the [206-site survey](../../replay/aira-osumi-pre-biwa-reported.csv) with AT-01GHP-01, AT-01GHP-02 and AT-01GHP-04 removed together or recoded as upper limits at the logged widths. The latter asks how the estimate changes if transported material thickened each bed. No measurement has been edited to match the map. All nine new sites enter the outer band and seven older sites leave. The geographic holdout also changes, with measured coverage falling from 85.5% to 73.1%. The scores compare survey editions with different test sets.
+The two sensitivity runs use the [206-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-biwa-reported.csv) with AT-01GHP-01, AT-01GHP-02 and AT-01GHP-04 removed together or recoded as upper limits at the logged widths. The latter asks how the estimate changes if transported material thickened each bed. No measurement has been edited to match the map. All nine new sites enter the outer band and seven older sites leave. The geographic holdout also changes, with measured coverage falling from 85.5% to 73.1%. The scores compare survey editions with different test sets.
 
 The 4 cm line contains 191 of 206 stations. The [station medians](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/results/angular-reach+regional-flanks/sites.csv) smooth the west-to-east contrast. At 01GHP-04 the median is 3.14 cm against 0.4 cm logged. At 03GHP-02 it is 4.63 cm against 9 cm. The intermediate lobe extends east across Kyushu into sparsely sampled Pacific waters. Close to the vent the model gives 4.25 and 5.31 m at G016 and G017, well below their 40 m minima. The 8 cm contour misses ten of the 15 measurements at least that thick. The [published fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) retains the support warnings.
 

@@ -1,6 +1,6 @@
 # B-Tm source audit
 
-The revised input for the 946 CE Millennium eruption of Paektu / Changbaishan has **64 measured thicknesses, three lower bounds and one upper bound**. The target is the combined bulk airfall from both eruptive phases, including ash that settled from pyroclastic clouds. Thicknesses are in centimetres. Core depth, ignimbrite thickness, lahar thickness and the dimensions of ash pockets have separate meanings in the evidence ledger. [Reviewed input](../../eruptions/B-Tm_reviewed.csv) · [Updated estimates, maps and geographic tests](../../../eruptions/b-tm/README.md)
+The revised input for the 946 CE Millennium eruption of Paektu / Changbaishan has **64 measured thicknesses, three lower bounds and one upper bound**. The target is the combined bulk airfall from both eruptive phases, including ash that settled from pyroclastic clouds. Thicknesses are in centimetres. Core depth, ignimbrite thickness, lahar thickness and the dimensions of ash pockets have separate meanings in the evidence ledger. [Reviewed input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_reviewed.csv) · [Updated estimates, maps and geographic tests](../../../eruptions/b-tm/README.md)
 
 ## Which records enter the fit?
 
@@ -13,7 +13,7 @@ The revised input for the 946 CE Millennium eruption of Paektu / Changbaishan ha
 
 Seven flagged artificial points and six extra triplets outside the original CSV schema supplied no field observations. Lake centres locate the two new Megata sites. Some proximal coordinates locate approximate exposures. The fits condition on those positions.
 
-[Main ledger](evidence.csv) · [Supplemental ledger](additional-evidence.csv) · [Costa crosswalk](costa-table-crosswalk.csv) · [Yang crosswalk](yang-workbook-review/source-crosswalk.csv) · [Original CSV](../../eruptions/B-Tm_tephra.csv)
+[Main ledger](evidence.csv) · [Supplemental ledger](additional-evidence.csv) · [Costa crosswalk](costa-table-crosswalk.csv) · [Yang crosswalk](yang-workbook-review/source-crosswalk.csv) · [Original CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_tephra.csv)
 
 ![Locations of measured beds, bounds and qualified B-Tm evidence in East Asia and around the vent](evidence-map.png)
 

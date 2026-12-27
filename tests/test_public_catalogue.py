@@ -61,12 +61,13 @@ def test_registered_package_data():
     patterns = packages["package-data"]["empirical_isopach._data"]
     bundled = {p.relative_to(data).as_posix() for glob in patterns for p in data.glob(glob)}
     assert {"datasets.json", "all-observations.csv"} <= bundled
-    for record in datasets():
-        for row in [record, *record.get("previous_inputs", [])]:
-            for key in ("file", "audit", "reported_file", "archive_evidence", "phases_file"):
-                if row.get(key):
-                    assert row[key] in bundled
-            assert set(row.get("published_paths", {}).values()) <= bundled
+    assert not any(name.startswith(("replay/", "eruptions/")) for name in bundled)
+    for row in datasets():
+        assert row["file"] and row["reported_file"] and row["file"] != row["reported_file"]
+        for key in ("file", "audit", "reported_file", "archive_evidence", "phases_file"):
+            if row.get(key):
+                assert row[key] in bundled
+        assert set(row.get("published_paths", {}).values()) <= bundled
 
 
 def test_only_registered_current_csv_files_in_inputs():

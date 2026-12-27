@@ -1,6 +1,6 @@
 # Aso-4 source-workbook comparison
 
-[Targeted input review](../README.md) · [Accepted observations](../../../../data/eruptions/Aso-4_tephra.csv)
+[Targeted input review](../README.md) · [Accepted observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Aso-4_tephra.csv)
 
 This is a read-only comparison with the user-held [2021 source workbook](https://docs.google.com/spreadsheets/d/1aYtW7v6AOdAyALz_ZWbQzetms28sIfXO/edit). It improves the provenance inventory without claiming a completed audit of every primary paper. **No accepted coordinate, thickness, bound, reference label or fitting input changed.**
 

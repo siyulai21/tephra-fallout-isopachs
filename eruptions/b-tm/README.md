@@ -82,7 +82,7 @@ The principal dataset combines fallout from both phases, including the regional 
 |---:|---:|---:|---:|---:|
 | 150 | 75 | 34 | 13 | 28 |
 
-[Reported CSV](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm)
 
 ## Volumes and geographic prediction
 

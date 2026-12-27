@@ -42,7 +42,7 @@ At AS10042, Vineberg et al. describe 3.0 m of pumice fall (p. 9) and a sharp ero
 
 ## Previous regional-flanks fit at 119 sites
 
-The [Shirouma and Adachi review](shirouma.md) adds the trench mean of 3 cm and reclassifies Adachi’s 4 cm as a preserved minimum. The point used for fitting at Adachi stays at 4 cm. The [119-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8af3ff8b39705088df5e388d0064d2056bb07c56/eruptions/aso-4/README.md) gives 571.48 km³. Measured outer-band coverage remains 19/26. Geographic coverage falls to 93.9%. Compare the [118-site survey](../../../replay/aso-4-pre-shirouma-reported.csv) below with the [119-site inputs](../../../replay/aso-4-pre-4x-reported.csv). Its measured set included Adachi and excluded Shirouma.
+The [Shirouma and Adachi review](shirouma.md) adds the trench mean of 3 cm and reclassifies Adachi’s 4 cm as a preserved minimum. The point used for fitting at Adachi stays at 4 cm. The [119-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8af3ff8b39705088df5e388d0064d2056bb07c56/eruptions/aso-4/README.md) gives 571.48 km³. Measured outer-band coverage remains 19/26. Geographic coverage falls to 93.9%. Compare the [118-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aso-4-pre-shirouma-reported.csv) below with the [119-site inputs](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aso-4-pre-4x-reported.csv). Its measured set included Adachi and excluded Shirouma.
 
 ## Previous regional-flanks fit at 118 sites
 
@@ -88,7 +88,7 @@ The register carries each [accepted locality](localities.csv) once, without the 
 
 ## Revised station locations
 
-Keep the [116-site input](../../../eruptions/Aso-4_occurrence_review.csv) as the earlier edition. Use the following north and east positions in the phase register and expanded survey. The [station checks](../../../../benchmarks/phase_sources.py) pin both editions by identifier. Distances use the WGS84 ellipsoid. The precision of the decimal conversion does not describe the footprint of a composite core.
+Keep the [116-site input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Aso-4_occurrence_review.csv) as the earlier edition. Use the following north and east positions in the phase register and expanded survey. The [station checks](../../../../benchmarks/phase_sources.py) pin both editions by identifier. Distances use the WGS84 ellipsoid. The precision of the decimal conversion does not describe the footprint of a composite core.
 
 | Station | Earlier degrees N, E | Revised degrees N, E | Movement | Primary register |
 |---|---|---|---:|---|

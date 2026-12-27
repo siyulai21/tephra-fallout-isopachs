@@ -1,5 +1,7 @@
 # Field audits
 
+Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
+
 An audit traces a published measurement or bound to a site, records its units and explains why it enters the eruption dataset. The accepted dataset index links each fitting table to its audit. [Accepted datasets](../inputs/README.md) · [Source collections](../sources/README.md) · [Map digitization protocol](../../docs/methods/map-digitization.md)
 
 | Eruption | Field decisions and evidence |
@@ -40,6 +42,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |
 | Minoan | Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
+| Makushin, Driftwood | [Unalaska field audit](makushin-driftwood/README.md) · [Layer decisions](makushin-driftwood/layers.csv) · [Bean GPS ties](makushin-driftwood/bean.csv) |
 | Mocho-Choshuenco, Enco | MC15C scoria fall separated from later currents, erosion and mixed lake tephra. [Field audit](mocho-enco/README.md) |
 | Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
