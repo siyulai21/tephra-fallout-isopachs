@@ -2722,3 +2722,56 @@ def test_lower_pumice_2_map_quarry_and_marine_bed():
     assert (core["SequenceScope"], core["Thickness"], core["SectionCompleteness"]) == (
         "undifferentiated_distal", "6", "complete")
     assert (core["Lon"], core["Lat"]) == ("27.28770", "34.80830")
+
+
+def test_cerro_blanco_station_matches_and_disjoint_fall_logs():
+    import numpy as np
+    from pyproj import Geod
+
+    slug = "cerro-blanco"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(groups) == 18 and groups.keys() == totals.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 18
+    samples = read(audit / "register.csv")
+    assert len({r["Register"] for r in samples}) == len(samples) == 61
+    for key, total in totals.items():
+        refs = [r for r in samples if r["Station"] == key]
+        assert refs and all(r["Register"] in total["Reference"] for r in refs)
+        assert {(r["Lon"], r["Lat"]) for r in refs} == {(total["Lon"], total["Lat"])}
+    marks = read(audit / "marks.csv")
+    assert [r["Mark"] for r in marks] == [f"M{i:02d}" for i in range(1, 25)]
+    grid = np.array([[float(r["X"]), float(r["Y"]), 1.] for r in marks])
+    controls = [i for i, r in enumerate(marks) if r["Role"] == "fit"]
+    assert len(controls) == 10
+    fixes = [[float(marks[i][k]) for k in ("RegisterLon", "RegisterLat")] for i in controls]
+    mapped = grid @ np.linalg.lstsq(grid[controls], fixes, rcond=None)[0]
+    geod = Geod(ellps="WGS84")
+    for r, point in zip(marks, mapped, strict=True):
+        if r["Offset_km"]:
+            offset = geod.inv(*point, float(r["RegisterLon"]), float(r["RegisterLat"]))[2]
+            assert abs(offset - float(r["Offset_km"]) * 1000) < .6
+            assert offset < (800 if r["Station"] == "CB38" else 30)
+    excluded = {"CB34", "CB44", "CB45", "CB46", "CB47", "CB50"}
+    assert not excluded.intersection(groups)
+    beds = defaultdict(dict)
+    for r in read(audit / "logs.csv"):
+        height = float(r["Base"]) - float(r["Top"])
+        assert abs(height - float(r["Height_pt"])) < .011
+        assert round(height * 100 / 54.31) == int(r["Read_cm"])
+        if r["Section"] not in excluded:
+            beds[r["Section"]][r["Symbol"]] = int(r["Read_cm"])
+    for r in marks:
+        if r["Decision"] == "Use mapped package":
+            key = r["Station"]
+            assert key not in beds
+            beds[key]["ALL"] = int(Decimal(r["Label_m"]) * 100)
+    assert beds == {k: {b["Phases"]: int(b["Thickness"]) for b in v} for k, v in groups.items()}
+    assert beds["CB37"] == {"CB21": 5, "CB22": 40}
+    assert beds["CB38"] == {"CB21": 5, "CB22": 13}
+    for k, units in beds.items():
+        partial = k in {"CB01", "CB116", "CB118"}
+        assert {b["SectionCompleteness"] for b in groups[k]} == ({"partial"} if partial else {"complete"})
+        assert int(totals[k]["Limit_cm" if partial else "Thickness"]) == sum(units.values())

@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Cerro Blanco caldera-forming CB2 fall, basal CB21 and sustained CB22. Excludes CB23, later CB3 activity and suspect remobilization.",
+      "sha256": "6c2a5d0e8975281cd647912757f4154153f427609b1e1bb435992884de30c971"
+    }
+  },
+  "fitting_sha256": "446d532ecfea113dda5e1896835a224ab6ee68df141efa99d9c28d3a9b8f7aa7",
+  "rows_fitted": 18,
+  "distinct_fitted_coordinates": 18,
+  "reported_events": {
+    "measurement": 15,
+    "lower_limit": 3
+  },
+  "vent_lonlat": [
+    -67.76061941,
+    -26.78881023
+  ],
+  "vent_basis": "Fernández-Turiel et al. (2019), Table S3, 623200 E 7036355 N. WGS84 UTM zone 19S inferred.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 15,
+      "partial": 3
+    },
+    "phase_rows": {
+      "complete": 20,
+      "partial": 3
+    }
+  },
+  "ambiguous_single_phase_sections": [
+    "CB116",
+    "CB118"
+  ],
+  "source_sha256": {
+    "10.3989/egeol.43438.515": "844b41f59faf87d067ff5e14f320ce185413e042437cae60a51de9fa1ddc2192",
+    "10.20350/digitalCSIC/8629 supplementary tables PDF": "65a1777cd36c43f1b180c4a539b594554ed9f1eb1552ecfcd494e3bf65a3556f",
+    "10.20350/digitalCSIC/8553 samples": "23ed6f0c5ea432c3e9c3669d6b31b9247719f2ba0883145cc3ddd8ae50b2ddb6",
+    "10.20350/digitalCSIC/8554 samples": "c46e5e2ea8e29a036634c4a7d091cc5d72c43a74232d73cf73ed4c8d822f9901",
+    "10.5027/andgeov53n3-3853": "af43ec41a8586a0db5dbc2cc9f58e4100c777cabdd1a0468ca49c6490c988cc2",
+    "10.1016/j.jsames.2023.104745": "0209bf13fe2050a3e6e0f9e362e83eedb40eb2cd3893d0fd31f6da85f518cc95",
+    "10.5194/egusphere-egu23-862 abstract record": "66449dc0d071f5109ada7c0b4a13573c922b79965488beaf358573f186431187",
+    "10.1017/qua.2019.78 supplement": "58ddd95eafe3a6f979c48e6a4197065cdb1e5ee94e231bd6a4a7783daa6dc73f"
+  },
+  "files": {
+    "inputs/cerro-blanco-reported.csv": "6c2a5d0e8975281cd647912757f4154153f427609b1e1bb435992884de30c971",
+    "inputs/cerro-blanco-phases.csv": "61b63b81f6f3fca9e6ffd38cd84ee24b6e45dc964afaedc983ec0500d3a1b4cd",
+    "audits/cerro-blanco/marks.csv": "d1652e97b7b5bb4c069a808ba540c1fe68ad1d913ba45fbda01bd88e93e231ab",
+    "audits/cerro-blanco/register.csv": "3278dcf8f089bb5bde6fc56fb7a19639394fa23a69d8e794c9165cf6ea1899a8",
+    "audits/cerro-blanco/logs.csv": "fa64f982f8d41e979823b6a1e0e677b51ebff3e1efaa667264b801f96705a212"
+  }
+}

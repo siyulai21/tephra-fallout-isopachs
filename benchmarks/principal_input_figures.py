@@ -48,6 +48,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
     "upper-scoriae-1": ("Santorini caldera and quarry sections", (-7., -8., 5., 4.)),
+    "cerro-blanco": ("Caldera and southern sections", (-18., -35., 22., 27.)),
     "lower-pumice-2": ("Thera caldera rim and Akrotiri", (-6., -8., 6., 9.)),
     "santa-maria-1902": ("Santa María and the north flank", (-4., -1., 5.5, 7.8)),
     "kelud-2014": ("Kelud and the flank sections", (-11.02, -11., 9., 11.61)),
@@ -162,6 +163,14 @@ def align_detail_panels(slug, xy, panels):
             (13.0, -3.091, 54.982, 12.0),
             (0.208, -3.083, 5.542, 8.645),
         ]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
+    if slug == "cerro-blanco":
+        # Isolate the two adjacent measured logs at 155 km from the valley transect.
+        frames = [(-6., 2., 14., 22.), (-10., -30., 9., .5),
+                  (24., -52., 113., 66.), (149., -28., 156., -21.),
+                  (157., -19., 181., 7.), (180., 85., 240., 146.),
+                  (268., -131., 374., -57.)]
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "lower-pumice-2":
