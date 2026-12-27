@@ -3,6 +3,7 @@
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.textpath import TextToPath
 from ..visualization.style import case_subtitle
 
 COLORS = ("#b34f16", "#685299", "#14786d")
@@ -18,7 +19,13 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
         )
         title = presentation["title"] if presentation else name
         subtitle = case_subtitle(presentation) if presentation else "Median thickness and isopach area"
-        fig.suptitle(f"{title}\n{subtitle}", fontsize=13, linespacing=1.35)
+        heading = fig.suptitle(f"{title}\n{subtitle}", fontsize=13, linespacing=1.35)
+        # Constrained layout reserves height only. Measure both lines in points.
+        measure = TextToPath().get_text_width_height_descent
+        width = max(measure(line, heading.get_fontproperties(), False)[0] for line in (title, subtitle))
+        available = fig.get_figwidth() * 72 * .96
+        if width > available:
+            heading.set_fontsize(heading.get_fontsize() * available / width)
         finite = ranks[ranks.sqrt_area_km > 0]
         band = ranks[ranks[screen]] if screen else ranks.iloc[:0]
         valid = (profile.direct_area_km2 > 0) & (profile.thickness_cm > 0)

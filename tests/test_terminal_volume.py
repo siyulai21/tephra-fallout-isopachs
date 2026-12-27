@@ -53,3 +53,19 @@ def test_unbracketed_or_flat_areas_never_produce_a_volume():
     table = ranks()
     table["thinner_sites"] = 0
     assert terminal_estimate(table, 500.) is None
+
+
+def test_long_survey_subtitle_stays_inside_volume_chart(tmp_path):
+    from matplotlib.image import imread
+    from src.empirical_isopach.thickness_area.plots import plate
+
+    target = "Main pumice and overlying fine ash recorded across the peninsula and the distal marine cores"
+    presentation = dict(title="A long survey", age="Late Pleistocene", target=target)
+    table = ranks()
+    profile = table.rename(columns={"area_km2": "direct_area_km2"})
+    path = tmp_path / "volume.png"
+    plate("test", table, None, [], 500., profile, pd.Series([1.]), path, presentation=presentation)
+    pixels = imread(path)
+    header = pixels[:pixels.shape[0] // 8, :, :3]
+    assert header.min() < .5
+    assert header[:, :8].min() > .95 and header[:, -8:].min() > .95
