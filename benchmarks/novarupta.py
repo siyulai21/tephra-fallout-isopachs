@@ -460,8 +460,19 @@ def build():
     # profiles have their own source digests and both local contacts.
     historical = REPORTED.with_name(f"{SLUG}-pre-swan-phases.csv")
     swan = list(swan_profiles())
-    current = phase_bytes(parts + swan, complete=complete | {r["SectionID"] for r in swan},
-                          partial=partial)
+    # Apply the linked core/plate review only to the current register.
+    # Earlier signed tables above retain the old coverage and attribution.
+    recovered = {"646K1", "647K2", "649K2"}
+    if not recovered <= partial:
+        raise ValueError("Recheck Shelikof contact pairs")
+    current_parts = parts + swan
+    tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
+    if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
+        raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")
+    tentative["PhaseAttribution"] = "ambiguous"
+    current = phase_bytes(current_parts,
+                          complete=complete | recovered | {r["SectionID"] for r in swan},
+                          partial=partial - recovered)
     return {REPORTED: reported, FITTING: fitting, historical: phases, PHASES: current,
             AUDIT / "archive-sites.json": inventory,
             AUDIT / "localities.csv": csv_bytes(list(ledger[0]), ledger),

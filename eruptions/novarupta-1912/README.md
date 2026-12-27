@@ -8,9 +8,9 @@
 
 [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Field provenance](../../data/audits/novarupta-1912/swan-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/SWAN.md)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [108 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 64 complete, 44 partial
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [108 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 67 complete, 41 partial
 
-Smooth nested loops extend southeast from the near-vent cluster. The distal pair sits north of the main axis. The wide marine tip has little direct control and combines several episodes. **Limited contour support (extended-perimeter).**
+The 2 cm contour contains 75 of 83 sites. The long southeast lobe crosses unsurveyed water and closes beyond Kodiak. The three Shelikof intervals constrain local totals without resolving individual episodes. The Baked Mountain reassessment leaves the primary field unchanged. **Limited contour support (extended-perimeter).**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -41,22 +41,22 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 29.39 | 44.2% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.656 | 63.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4166 | 49.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 1.007 | 69.5% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1296 | 58.9% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 28.46 | 43.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.64 | 63.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4126 | 49.7% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.995 | 69.5% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1297 | 58.9% |
 | [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.1027 | 67.4% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 27.74 | 43.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 26.82 | 42.3% |
 
-All 64 complete sections constrained unassigned fallout. 61 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped beds capture only part of episodes I–III. Unresolved island ash and fine ash from pyroclastic currents could contribute to the southeast blanket.
+All 67 complete sections constrained unassigned fallout. 64 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped beds capture only part of episodes I–III. Unresolved island ash and fine ash from pyroclastic currents could contribute to the southeast blanket.
 
 The soft volume range is 13.63–54.54 km³, based on the published single field (27.27 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 57 / 57 | 1.033 | 1.068 |
-| Outer quarter | 25 / 25 | 1.645 | 0.863 |
+| Spatial blocks | 60 / 60 | 1.048 | 1.040 |
+| Outer quarter | 25 / 25 | 1.635 | 0.863 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Chitose measured columns](chitose.md) · Eight newly recovered local beds and the open 150 cm minimum at Karumai bring the survey to 306 sites. The earlier field inventory below retains its original scope.
+
 ## Local section coverage
 
 **shikotsu-1** · Of the previously undecided sections, 239 were judged complete and 43 partial. Treat the GSJ Spfa-1 point inventory, the Y00 logs and coherent marker beds as local fallout. Allow for loss in open minima and guide subunits. In Aoki, Yamamoto and Yamauchi (2000, pp. 50–55, NDL 8792211), S188 has a sorted interval, S189 has a disturbed top, S190 has stretching and S191 has a suspect upper 7 cm. Treat the latter three, the clast-bearing S192 and the uncertain upper boundary at S201 as partial. The lake and marine beds at S195–197 and S199–200 appear enclosed.

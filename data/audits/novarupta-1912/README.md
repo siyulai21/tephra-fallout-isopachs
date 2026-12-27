@@ -4,9 +4,9 @@
 
 ## Local section coverage
 
-**novarupta-1912** · Of the previously undecided sections, 19 were judged complete and 8 partial. Treat field totals and buried ash intervals as local deposits. At Hidden Harbor the end of FGH may be the only sampled part. Allow for incomplete exposure at the two P localities and DR14 and uncertain recovered margins in the composite or mixed marine sections 646K1, 647K2, 649K2 and 657K1.
+The [Shelikof and Baked Mountain review](LAYERS.md#shelikof-contacts-and-baked-mountain) identifies both local ash contacts in cores 646K1, 647K2 and 649K2. Of the 27 previously undecided sections, 22 are now judged complete and five partial. At Hidden Harbor the end of FGH may be the only sampled part. Allow for incomplete exposure at P-SHUYAK, P-YUKUK and DR14 and the omitted mixed cap at 657K1.
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+These judgments include inferences from survey context. The F and G correlation at Baked Mountain is tentative. No thickness or measurement bound changed.
 
 [Reconstruction](../../../eruptions/novarupta-1912/README.md) · [Source register](../../sources/novarupta-1912/README.md) · [Station decisions](localities.csv) · [Log cards](PLATE.md) · [Sensitivity and prediction](RESULTS.md)
 

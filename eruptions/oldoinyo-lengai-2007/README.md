@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/oldoinyo-lengai-2007-phases.csv) · [146 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 132 complete, 14 partial
 
-The local peak grades into a broad southwest oval. The densely sampled southeast traverse constrains the flank but leaves much of the western 2 cm arc unsupported. **More than half of the estimate depends on extrapolation.**
+The 2 cm contour contains 132 of 146 sites. The oval extends southwest beyond the western traverse. Most of the bulk estimate depends on extrapolation. Assigning the April 5 cap does not change the cumulative survey. **More than half of the estimate depends on extrapolation.**
 
 ![Oldoinyo Lengai (Tanzania) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

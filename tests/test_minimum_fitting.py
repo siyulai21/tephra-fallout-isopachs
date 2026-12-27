@@ -147,11 +147,18 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert phases["OL-013-B03"]["Limit_cm"] == "1.4"
     assert phases["OL-112-B02"]["Upper_cm"] == "0.7"
     assert all(p["PhaseAttribution"] == "unknown" for p in phases.values()
-               if p["SequenceScope"] == "phase_subset" and p["EvidenceID"] != "OL-W-B01")
+               if p["SequenceScope"] == "phase_subset")
     cap = phases["OL-W-B01"]
-    assert (cap["Thickness"], cap["Phases"], cap["PhaseAttribution"]) == ("0.05", "Apr05", "ambiguous")
+    assert (cap["Thickness"], cap["Phases"], cap["PhaseAttribution"], cap["SequenceScope"]) == (
+        "0.05", "Apr05", "certain", "single_phase")
     west = [p for p in phases.values() if p["SectionID"] == "OL-W"]
-    assert len(west) == 8 and sum(Decimal(p["Thickness"]) for p in west) == 51
+    assert all(p["SectionCompleteness"] == "partial" for p in west)
+    assert all(p["PhaseAttribution"] == "unknown" for p in west[1:])
+    # de Moor (2013), Table A10. Depth contacts, in centimetres from the surface.
+    depth = Decimal(0)
+    for bed, base in zip(west, ("0.05", "8", "17", "23.5", "26.5", "35.5", "43", "51"), strict=True):
+        depth += Decimal(bed["Thickness"])
+        assert depth == Decimal(base)
 
 
 def test_corbetti_station_crosswalk_and_original_qualifiers():

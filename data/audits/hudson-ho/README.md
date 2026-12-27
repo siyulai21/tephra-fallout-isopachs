@@ -49,6 +49,12 @@ The [2014 study](https://doi.org/10.1007/s00445-014-0831-9) provides field table
 
 Supplementary library searches for Hudson tephra, Weller, Shaman, Castor, Pollux and Cisnes produced no additional primary paper. OpenAlex rate-limited forward citation requests. Failed requests and blanks imply no field absence. Reopen on a mapped proximal exposure, an independently tied drive register, the Élida original log, dated Shaman correlation evidence or a new western or offshore section. More chemical replicates at the present coordinates would not resolve these gaps.
 
+## Drive and archive review · 27 December 2026 UTC
+
+Recomputing the widths across the [17 drive records](drives.csv) reproduced 15 of the 16 numerical readings. PC1001C is deformed. I checked the map and the seven illustrated cores against fresh copies of W14 Figs. 2–4 matching the [recorded hashes](unco-provenance.json). The map confirms all seven lake ranges or single values from the ledger, including 18 cm at Élida. The image of PC1105B in Fig. 4 shows the ash between lake sediments but has no depth scale to resolve 12 versus 18 cm. The 32 cm Z2 summary at El Toro still lacks a drive assignment and falls outside the 35–50 cm on Fig. 2. The map names Pollux without a bed width. Fig. 3 brackets the Unco bed across T8 and T9 without identifying an internal pulse contact. Keep all nine sections and their present coverage judgments. The publisher table pages were unavailable on this pass.
+
+Crossref searches by core, lake and catchment included `Lago Shaman PC0604 lake Patagonia`, `Elida Tranquilo Pollux Ho Hudson tefra sedimentos` and `Aysen Coyhaique lagos turberas tardiglacial desembocadura Río Cisnes`. The [Coyhaique deglaciation study](https://doi.org/10.1016/j.quascirev.2019.105976) cites W14 and W15. Its reference list supplies no new station reading. Check the full logs if available. DataCite searches for `Coyhaique lake Weller` and `Hudson Patagonia tephra` yielded no additional tied width. The [Lake Esponja study](https://doi.org/10.25384/sage.c.6425573) concerns the last few millennia. A library search by the Élida core code and W14 identifier gave no additional log. The marine Crossref search hit a rate limit and OpenAlex requests failed. The western flank, offshore record and outlying Shaman correlation remain open.
+
 ## Reproduction and spatial checks
 
 The validation design and comparisons below describe the original survey before the [Unco position check](UNCO.md). See the [case page](../../../eruptions/hudson-ho/README.md) for the current reconstruction.

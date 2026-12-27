@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall · 342 sites including three Oregon soil profiles",
+        "target": "Climactic airfall · 345 sites including six Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/oregon-soils-provenance.json",
+      "audit": "audits/Mazama/deschutes-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-deschutes-fitting.csv",
+          "reported_file": "replay/mazama-pre-deschutes-reported.csv",
+          "audit": "audits/Mazama/oregon-soils-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall · 342 sites including three Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-deschutes-phases.csv",
+          "revision": "8f0c97e134a3935d5bf023a91ef84248ce45144f",
+          "sha256": "b8a7c9add0c2011027447f6626d40243a03f4daa2da99438ab5699f551354a22",
+          "reported_sha256": "5a1677ecd2c4b58dc9a06914d43cc0411d5af9a87e786ef443a7bdde1e176165"
+        },
         {
           "file": "replay/mazama-pre-oregon-soils-fitting.csv",
           "reported_file": "replay/mazama-pre-oregon-soils-reported.csv",
@@ -1344,15 +1361,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout · 297 sites including the Satsunai section",
+        "target": "Preserved fallout · 306 sites including the Chitose logs",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
       "file": "inputs/shikotsu-1-expanded-fitting.csv",
       "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/satsunai-provenance.json",
+      "audit": "audits/shikotsu-1/chitose-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-chitose-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-chitose-reported.csv",
+          "audit": "audits/shikotsu-1/satsunai-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 297 sites including the Satsunai section",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-chitose-phases.csv",
+          "revision": "8f0c97e134a3935d5bf023a91ef84248ce45144f",
+          "sha256": "62e28986eff396a5ef38a91687b65a0d8262f1964625e3c3dee7178882d3b2d3",
+          "reported_sha256": "08cc9f42fc5b0e8bb97ae15b9b44b6d6e95ec15257356a88f126509ca6a2ae48"
+        },
         {
           "file": "replay/shikotsu-1-pre-satsunai-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-satsunai-reported.csv",
@@ -1578,16 +1612,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 82 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 83 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
       "file": "inputs/toya-expanded-fitting.csv",
       "reported_file": "inputs/toya-expanded-reported.csv",
-      "audit": "audits/toya/tokachi-provenance.json",
+      "audit": "audits/toya/higashino-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-higashino-fitting.csv",
+          "reported_file": "replay/toya-pre-higashino-reported.csv",
+          "audit": "audits/toya/tokachi-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 82 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-higashino-phases.csv",
+          "revision": "8f0c97e134a3935d5bf023a91ef84248ce45144f",
+          "sha256": "72f43963306c506003e3d39a945f22c39ebcdb265dd730be467ca04e6c6bbd72",
+          "reported_sha256": "34cb3c2bcd3c3dd2a9b18f18b36a238b94a2979141629d523a5975906d131d30"
+        },
         {
           "file": "replay/toya-pre-tokachi-fitting.csv",
           "reported_file": "replay/toya-pre-tokachi-reported.csv",
@@ -2172,16 +2223,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "April fallout · 258 sites including Brazo Rincón and Bahía Craft",
+        "target": "April fallout · 269 sites including the Romero transects",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
       "file": "inputs/calbuco-2015-field-review-fitting.csv",
       "reported_file": "inputs/calbuco-2015-field-review-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/rincon-provenance.json",
+      "audit": "audits/calbuco-2015/romero-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-romero-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-romero-reported.csv",
+          "audit": "audits/calbuco-2015/rincon-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "April fallout · 258 sites including Brazo Rincón and Bahía Craft",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-romero-phases.csv",
+          "revision": "8f0c97e134a3935d5bf023a91ef84248ce45144f",
+          "sha256": "62fd6935fe6f78493319aa0ec9c97f6dbf94367a9e3596860ffb335bba42e94f",
+          "reported_sha256": "bbab3f9123a03cde7d58e98d9c7320e49c8b05859de082791d0c1115e7a79f37"
+        },
         {
           "file": "replay/calbuco-2015-pre-rincon-fitting.csv",
           "reported_file": "replay/calbuco-2015-pre-rincon-reported.csv",
