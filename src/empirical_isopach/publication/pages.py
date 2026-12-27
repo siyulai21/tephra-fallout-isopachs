@@ -9,6 +9,22 @@ def fmt(v, spec=".3g"):
 
 def caution(receipt, report):
     notes = []
+    if steered := report["fit"].get("steered"):
+        if steered["minimum_support"]:
+            notes.append("Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown.")
+        missing = sum(row.get("radial_folds", 0) for row in report["validation"].values())
+        if missing:
+            notes.append(f"Sparse training data required radial predictions in {missing} held-out "
+                         f"fold{'s' if missing != 1 else ''}.")
+    if "terminal" in receipt:
+        t = receipt["terminal"]
+        if t is None:
+            notes.append("Too few bracketed contours for a terminal volume.")
+        else:
+            if t["screen"] != "quarter-perimeter":
+                notes.append(f"Limited contour support ({t['screen']}).")
+            if t["distal_km3"] > .5*t["volume_km3"]:
+                notes.append("More than half of the estimate depends on extrapolation.")
     if gap := report["fit"].get("gap_thinning"):
         notes.append(f"The {gap['width_deg']:.1f}° survey gap activates an upwind-thinning prior. "
                      "Wind direction remains uncertain.")
@@ -17,31 +33,35 @@ def caution(receipt, report):
                      "A survey boundary could also explain the empty flank.")
     if not report["fit"]["numerical_checks_passed"] or not all(
             row["checks"] for row in report["validation"].values()):
-        notes.append("At least one mixture fit failed a numerical check.")
+        notes.append("At least one full fit or training fold needs numerical review.")
     if not receipt["integration_passed"]:
         notes.append("The median integral needs further numerical refinement.")
     if not receipt["thickness_band"]["passed"]:
         notes.append("The pointwise quartile integrals are sensitive to integration resolution.")
     outer = receipt["outer_contour"]
     if not outer["target_met"]:
-        notes.append(f"The 1 cm line encloses only {outer['inside']}/{outer['accepted_rows']} records.")
+        notes.append(f"The {outer['level_cm']:g} cm line encloses only {outer['inside']}/{outer['accepted_rows']} records.")
     return " ".join(notes)
 
 
 def performance(report):
-    lines = [
-        "| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |",
-        "|---|---:|---:|---:|---:|---:|",
-    ]
+    absolute = any("measured_absolute_log_error" in row for row in report["validation"].values())
+    title = "| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |"
+    rule = "|---|---:|---:|---:|---:|---:|"
+    if absolute:
+        title += " Mean absolute log error ↓ |"
+        rule += "---:|"
+    lines = [title, rule]
     for design, title in (("geographic", "Geographic blocks"), ("quadrants", "Quadrants"),
                           ("distal", "Outer distance band")):
         row = report["validation"].get(design)
         if row is None:
-            lines.append(f"| {title} | No eligible split | — | — | — | — |")
+            lines.append(f"| {title} | No eligible split | — | — | — | — |" + (" — |" if absolute else ""))
         else:
             lines.append(f"| {title} | {row['measured']} | {fmt(row['measured_nll'], '.3f')} | "
                          f"{fmt(row['coverage95'], '.1%')} | {row['minimum']} | "
-                         f"{fmt(row['minimum_nll'], '.3f')} |")
+                         f"{fmt(row['minimum_nll'], '.3f')} |" +
+                         (f" {fmt(row['measured_absolute_log_error'], '.3f')} |" if absolute else ""))
     return "\n".join(lines)
 
 
@@ -57,17 +77,32 @@ def bends(support):
     return "\n".join(lines)
 
 
+def volume_note(receipt):
+    t = receipt.get("terminal")
+    if not t:
+        return ""
+    return (f"**{t['volume_km3']:.4g} km³ of bulk fallout** includes {t['mapped_core_km3']:.4g} km³ "
+            f"inside the {t['outer_cm']:.3g} cm isopach and {t['distal_km3']:.4g} km³ "
+            f"({t['distal_km3']/t['volume_km3']:.1%}) in the exponential tail. "
+            f"The {t['screen']} screen retains {t['bracketed_ranks']} ranks. "
+            f"The outermost {t['ranks']} determine the slope. Limiting that fit to one doubling "
+            f"gives {t['one_octave_km3']:.4g} km³. ")
+
+
 def packet_page(report, receipt, support):
     identity = report["identity"]
     q25, median, q75 = receipt["thickness_band"]["volumes_km3"]
     review = caution(receipt, report)
     description = receipt.get("presentation") or {}
     target = " · ".join(filter(None, [description.get("age"), description.get("target")]))
+    calibration = ("The pointwise uncertainty and withheld event probabilities use a spatial covariance reference "
+                   "and its disagreement with the fitted median. "
+                   if report["fit"].get("steered") else "")
     return f"""# {identity['name']}
 
 **{receipt['model_label']}** · {report['observations']} accepted observations{(' · ' + target) if target else ''}
 
-The whole-Earth median map integrates to **{median:.4g} km³**. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. The model supplies no joint volume interval.
+{volume_note(receipt)}The whole-Earth median map integrates directly to {median:.4g} km³. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. {calibration}The model supplies no joint volume interval.
 
 {('**Check before use.** ' + review) if review else 'Numerical stability does not establish geological accuracy.'} Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -93,9 +128,9 @@ Counts give distinct bends across all resolved loops, with affected levels in pa
 
 ![Bulk volume sensitivity to thinning law](volume-methods/thickness-area.png)
 
-[Four volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Doubling levels](thickness-area.csv)
+[Volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Doubling levels](thickness-area.csv)
 
-The three thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
+The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
 [Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
 """

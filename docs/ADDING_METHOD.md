@@ -4,7 +4,7 @@ Document the proposed geometry or observation change, affected inputs and why th
 
 ## Visual and geological review of isopachs
 
-Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + gap and flank thinning](methods/regional-flanks.md). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
+Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The primary single-field model is [Steered Phase Shapes](methods/steered-single-field.md). Compare it first with [Regional Reach](methods/regional-flanks.md), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
 
 Apply these checks to existing and new methods for every eruption. Judge each isopach on its own and as part of the complete set.
 
@@ -36,15 +36,24 @@ Open `results/review-original/mount-st-helens-1980/comparison.png` beside `suppo
 3. **Check shape and topology.** Report the number of loops and levels with multiple loops. A second boundary can enclose a hole or a detached patch. For each loop with area $A$ and perimeter $P$, compactness $4\pi A/P^2$ approaches one for a circle and falls for long or irregular outlines. The area fraction missing from its convex hull, $1-A/A_{\rm hull}$, measures concavity. Compare changes between successive levels with station support, directional reach and the share of volume in the widest survey gap. A highly elongated lobe can have strong field support.
 4. **Report denominators.** In `geometry.by_scale.2pct.inward_45`, `bends` counts runs over all loops, `levels` counts affected thickness levels once each and `main_levels` restricts the level count to the largest loop by area. Repeat with `inward_20` and `outward_90`. Use `thin_geometry` for sub-centimetre levels. Report unresolved levels separately. A missing line gives an empty list. An unclosed or non-simple outline gives null. Both exclude the level from the resolved count.
 
-### Two bends on one contour
+### Current single-field maps
+
+Inspect the [65 SPS maps](../eruptions/README.md) and each `support.json`. All 387 displayed levels resolve as single loops. The 195 diagnostic levels also resolve, with some overlap at 0.5 cm. All counts at 1% and 2% are zero for the three flags below. At 5% the broader chord detects the waist of Tajogaite and several elongated tips. Neither a tight nose at the end of a narrow plume nor a smooth unsupported shoulder can be judged by threshold alone. [Case table](../comparisons/principal-volumes.csv) · [Paired prediction and shape review](methods/steered-single-field.md#prediction-and-geological-review)
+
+| Levels at 5% | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|
+| Displayed | 1 / 1 | 0 / 0 | 24 / 15 |
+| 0.1, 0.25 and 0.5 cm | 1 / 1 | 0 / 0 | 20 / 13 |
+
+### Two bends on one contour in the earlier transport trend
 
 ![Two inward turns above the 45° threshold on the 0.1 cm St. Helens contour. The profile shows two separate runs.](methods/contour-bends.png)
 
 At Mount St. Helens, the outer 0.1 cm contour turns inward by 85.3° on the northern flank and 52.2° on the southern flank. Thirteen of the 500 samples meet the threshold in two groups. Record two bends and one affected level. The deepest turn lies 25.8 km from the nearest accepted station. The [1 cm publication line](../eruptions/mount-st-helens-1980/README.md#primary-reconstruction) has no comparable inward bend. The more distant 0.1 cm line tests extrapolation outside the displayed footprint.
 
-### Published contours across 38 eruptions
+### Archived contours across 38 eruptions
 
-The [primary maps](../eruptions/README.md) show 224 distinct eruption–level pairs and 225 closed loops. The extra loop is the 4 cm patch at Mount St. Helens. The three thinner checks per eruption add 114 levels and 115 loops, including a separate 0.5 cm loop at Calbuco. All levels resolved. Each entry counts **distinct bends / affected levels**. Measure each chord over the indicated fraction of its own loop, on each side of the point.
+The [transport trend maps](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions) show 224 distinct eruption–level pairs and 225 closed loops. The extra loop is the 4 cm patch at Mount St. Helens. The three thinner checks per eruption add 114 levels and 115 loops, including a separate 0.5 cm loop at Calbuco. All levels resolved. Each entry counts **distinct bends / affected levels**. Measure each chord over the indicated fraction of its own loop, on each side of the point.
 
 | Contours | Arc per side | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|
@@ -55,7 +64,7 @@ The [primary maps](../eruptions/README.md) show 224 distinct eruption–level pa
 | 0.1, 0.25 and 0.5 cm | 2% | 18 / 13 | 4 / 3 | 10 / 9 |
 | 0.1, 0.25 and 0.5 cm | 5% | 20 / 15 | 2 / 2 | 26 / 19 |
 
-The [case table](../comparisons/principal-volumes.csv) gives 2% counts per eruption. Each case links all three scales in `support.json`. The short indentations at St. Helens register at 1% and 2% but vanish at 5%. The broad waist at Taupō on the 0.25 cm line first exceeds 45° at 5%. Read the scales separately. A single feature can register at several scales.
+The [archived case table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/comparisons/principal-volumes.csv) gives 2% counts per eruption. Each case links all three scales in `support.json`. The short indentations at St. Helens register at 1% and 2% but vanish at 5%. The broad waist at Taupō on the 0.25 cm line first exceeds 45° at 5%. Read the scales separately. A single feature can register at several scales.
 
 **Check borderline flags.** Keep the same outlines and chord fractions. Shift the starting point by half of one sample interval, then separately repeat from the original start with 1,000 and 2,000 samples per loop. Across all 340 loops, every displayed count held at all three scales. Only the [Laacher See 0.25 cm line](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/laacher-see/results/angular-reach+transport-trend/support.json) changed classification. Its maximum inward turn at the 2% scale rose from 19.98° to 20.09° in each repeat. This adds one flag to the 18 thin inward bends ≥20° in the table. Inspect the curve and its nearby measurements before interpreting a small difference in counts.
 

@@ -4,45 +4,45 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 31 observations · **11.22 km³** of bulk fallout on the median map.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **13.06 km³ of bulk fallout** includes 8.919 km³ inside the 4 cm isopach and 4.137 km³ (31.7%) in the exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 13.42 km³.
 
 [Reported CSV](../../data/inputs/reclus-r1-reported.csv) · [Fitting CSV](../../data/inputs/reclus-r1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a1187a5dc632c401d663555e5641e27e019895be/eruptions/reclus-r1/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/reclus-r1/skyring-provenance.json) · [Field audit and sensitivity](../../data/audits/reclus-r1/README.md)
 
 [Phase observations](../../data/inputs/reclus-r1-phases.csv) · [31 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 29 complete, 2 partial
 
-The field fans southeast through the Chilean and Argentine sections. The new 0.2 cm Sky-E1 bed is far thinner than the 3.69 cm median at its position. Roughly 318 degrees of bearings remain unsampled. All 31 sites lie inside the 1 cm outline and quadrants lack an eligible split. Inspect the mapped width and offshore reach as extrapolations. **The 318.3° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The nested lobe points east-southeast. The southern lake cluster lies to one side of the axis. The 1 cm closure stretches far beyond the shore. **Limited contour support (limited-perimeter).**
 
-![Reclús R1 (southern Patagonia, Chile and Argentina) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
+![Reclús R1 (southern Patagonia, Chile and Argentina) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 31 of 31 accepted records. The largest gap between station bearings spans 318.3° clockwise from 149.5°. It accounts for **5.75 km³ (51.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 31 of 31 accepted records. The largest gap between station bearings spans 318.3° clockwise from 149.5°. It accounts for **10.2 km³ (37.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 99.9 cm 4.87 km from the vent at 129.0° clockwise from north. The nearest accepted site is 86.7 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 65.7 cm at the vent. The nearest accepted site is 91.5 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
-| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
-|---|---:|---:|---:|---:|---:|
-| Geographic blocks | 26 | 1.359 | 96.4% | 1 | 1.309 |
-| Quadrants | No eligible split | — | — | — | — |
-| Outer distance band | 6 | 0.906 | 100.0% | 0 | — |
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Geographic blocks | 26 | 1.479 | 96.4% | 1 | 2.620 | 0.778 |
+| Quadrants | No eligible split | — | — | — | — | — |
+| Outer distance band | 6 | 0.900 | 100.0% | 0 | — | 0.399 |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
 ### How much depends on the thinning law?
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 11.22 | 9.649 | 20.63 | 9.852 |
+| 26.91 | 13.37 | 110.7 | 16.09 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 5.88 and 24.2 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 11.6 and 83.5 km³. The model supplies no joint volume interval. The three alternatives use the **limited-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+regional-flanks/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+regional-flanks/median-grid.npz) · [Reconstruction files](results/angular-reach+regional-flanks/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

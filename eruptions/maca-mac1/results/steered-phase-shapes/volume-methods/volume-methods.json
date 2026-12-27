@@ -1,0 +1,92 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v2-thickness-area",
+  "algorithm_sha256": "e2bce77cb057ec755912a9a716eb322c3d1c8add67d7a6126dda44a0c23625f2",
+  "input_sha256": "3a755c7f46e4d7c8cfbf62e7ff7cf48e84008e950f0bb229e85aeeb6ca9eb61d",
+  "native_manifest_sha256": "3fbb98059d1c349c015b697150e35eb9c4083f49ce235cac16e7d9ab5525ef4c",
+  "native_median_grid_sha256": "9c138e03ee53fb68dbcfe6ee9df63991974c5e3df92a0f7897ee35afb382749e",
+  "observation_model": "all-site",
+  "training_rows": [
+    14,
+    3,
+    2,
+    4,
+    5,
+    6,
+    10,
+    7,
+    13,
+    9,
+    12,
+    11,
+    8
+  ],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 2.9723083423305794,
+  "principal_screen": "sparse-brackets",
+  "terminal": {
+    "method": "terminal exponential",
+    "screen": "sparse-brackets",
+    "rate_per_km": 0.014068877020884532,
+    "distal_km3": 1.0775498299128599,
+    "volume_km3": 2.077912037878609,
+    "ranks": 5,
+    "inner_cm": 8.0,
+    "rank_fit_rmse_log_cm": 0.006246422450163838,
+    "one_octave_km3": 2.077912037878609,
+    "outer_cm": 4.0,
+    "outer_sqrt_area_km": 118.42007203984126,
+    "mapped_core_km3": 1.0003622079657493,
+    "bracketed_ranks": 5,
+    "thicker_sites": 7,
+    "thinner_sites": 4,
+    "perimeter_in_hull": 0.06749357283294988
+  },
+  "fits": {
+    "sparse-brackets": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.009228582976827271
+      },
+      "identifiable_counts": [
+        1,
+        2
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            68.49290033269602
+          ],
+          "log_thickness": [
+            2.087241597729101
+          ],
+          "rates": [
+            0.01395414359312709
+          ],
+          "counts": [
+            5
+          ]
+        },
+        "power law": {
+          "reference": 92.19862398592605,
+          "log_thickness": 1.7328679513998628,
+          "exponent": 1.2658421992061568
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 92.19862398592605,
+          "log_thickness": 1.7624997236289017,
+          "rate": 0.9615848312828245,
+          "shape": 1.6841104639251199,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "38389f377388b7c2515d7aa0dbf0e1368503e3ff7da7eb8fb065c09d787cc5e0",
+    "profiles.csv": "bfdd495205d0e04e07743a0132d3fbcdfbe9721122aabdc89cf7abb48701cbf5",
+    "thickness-area.png": "4a06c7f3bbd696e301dd31d9832b37102bc71aa7ac85f05ccb85a7b2ee345d08",
+    "volume-methods.csv": "678ead4467ad239b9c8baedf7a05e6cc7bb17a1cc858677d03558e136a8b9f5e"
+  },
+  "model": "steered-phase-shapes"
+}

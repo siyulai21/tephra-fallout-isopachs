@@ -1,0 +1,53 @@
+# Cerro Negro, 1995
+
+**Steered Phase Shapes** · 83 accepted observations · 29 May–6 December 1995 · Primary ash and scoria fall across the full 1995 sequence
+
+**0.003252 km³ of bulk fallout** includes 0.002615 km³ inside the 0.21 cm isopach and 0.0006376 km³ (19.6%) in the exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.0034 km³. The whole-Earth median map integrates directly to 0.006609 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.003284 and 0.0222 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+
+**Check before use.** Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown. The 0.5 cm line encloses only 71/83 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+
+![Median isopachs at three scales](deposit.png)
+
+## Withheld field observations
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Geographic blocks | 0 | — | — | 83 | 0.893 | — |
+| Quadrants | 0 | — | — | 83 | 0.781 | — |
+| Outer distance band | 0 | — | — | 21 | 0.580 | — |
+
+Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
+
+[Training and test IDs](partitions.json) · [Direct and mapped medians at stations](sites.csv) · [Archive probes](archive-probes.json) · [Fit diagnostics](report.json)
+
+## Shape and field support
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
+
+The largest gap between station bearings spans 151.7° clockwise from 14.1°. It accounts for **0.000123 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 15 km | 254.0° | — | 4/74 | 0 | 0 |
+| 1 | 10.8 km | 254.0° | — | 7/62 | 0 | 0 |
+| 2 | 8.15 km | 254.0° | — | 3/46 | 0 | 0 |
+| 4 | 6.04 km | 254.0° | — | 0/34 | 0 | 0 |
+| 8 | 4.09 km | 254.5° | — | 2/25 | 0 | 0 |
+| 16 | 2.33 km | 256.0° | — | 2/14 | 0 | 0 |
+
+## Thickness and area
+
+![Bulk volume sensitivity to thinning law](volume-methods/thickness-area.png)
+
+[Volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Doubling levels](thickness-area.csv)
+
+The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
+
+[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)

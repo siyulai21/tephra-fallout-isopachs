@@ -1,5 +1,6 @@
 """Buffered evaluation of the primary fit, retaining the identity of every withheld row."""
 
+from dataclasses import replace
 from hashlib import sha256
 import json
 
@@ -9,7 +10,9 @@ import pandas as pd
 from ..core.earth import EarthDomain
 from ..models.benchmark import DESIGNS, KINDS, METRICS, partitions, scores
 from ..models.wrapped_angular.gap_thinning import Gap, NAME as GAP_THINNING
-from ..models.wrapped_angular.parsimonious import RegionalFlanks
+from ..models.footprints import supported
+from ..models import STEERED
+from ..models.wrapped_angular.parsimonious import NAME as REGIONAL, RegionalFlanks
 from . import MODEL, predictor
 
 
@@ -17,7 +20,7 @@ def folds(path, data, meta, slug, *, signed=None, method=MODEL):
     """Fit fresh folds, or verify a complete, previously benchmarked set for this edition."""
     model = predictor(method)
     latitude = meta["vent_lonlat"][1]
-    domain = EarthDomain.wgs84(latitude) if method in (MODEL, GAP_THINNING) else None
+    domain = EarthDomain.wgs84(latitude) if method in (REGIONAL, GAP_THINNING) else None
     groups = {}
     rows = []
     for design in DESIGNS:
@@ -34,26 +37,38 @@ def folds(path, data, meta, slug, *, signed=None, method=MODEL):
                        split_sha256=sha256(json.dumps(ids, sort_keys=True).encode()).hexdigest())
             if domain is not None:
                 row["gap_thinning_active"] = Gap.from_training(train.xy, domain) is not None
-            if method == MODEL:
+            if method == REGIONAL:
                 prior = RegionalFlanks.from_training(train, latitude)
                 row["flank_bands"] = len(prior.bands)
                 row["flank_test_positions"] = int(np.count_nonzero(prior.pressure(test.xy) > 0.))
+            measured = ~test.censored & ~test.reported_minimum
+            masks = (measured, test.reported_minimum, test.censored & ~test.lower_censored, test.interval)
+            if method == STEERED:
+                row["radial_only"] = not supported(replace(train, reported_minimum=None))
+                row["minimum_support"] = not row["radial_only"] and not supported(train)
             if signed is None:
                 fit = model.fit(train, latitude)
                 row.update(checks=model.check(fit), **scores(fit, test))
+                if method == STEERED:
+                    row["measured_absolute_log_error"] = (
+                        float(abs(fit.median(test.xy[measured])-test.log_value[measured]).mean())
+                        if measured.any() else None)
                 del fit
             else:
                 selection = signed[(signed.design == design) & (signed.fold == k)]
                 if len(selection) != 1 or any(selection.iloc[0][key] != v for key, v in row.items()):
                     raise ValueError(f"Forecast edition or partition mismatch at {slug} {design}-{k}")
                 row = selection.iloc[0].to_dict()
-                masks = (~test.censored & ~test.reported_minimum, test.reported_minimum,
-                         test.censored & ~test.lower_censored, test.interval)
                 for kind, mask in zip(KINDS, masks, strict=True):
                     if row[kind] != mask.sum() or np.isfinite(row[kind + "_nll"]) != mask.any():
                         raise ValueError("Forecast observation classes do not match")
+                if method == STEERED:
+                    loss = row["measured_absolute_log_error"]
+                    if np.isfinite(loss) != measured.any() or (np.isfinite(loss) and loss < 0.):
+                        raise ValueError("Invalid absolute log error")
                 for key in ("coverage50", "coverage95"):
-                    if masks[0].any() and not 0 <= row[key] <= 1:
+                    if np.isfinite(row[key]) != measured.any() or (
+                            np.isfinite(row[key]) and not 0 <= row[key] <= 1):
                         raise ValueError("Invalid measured coverage")
             rows.append(row)
     if not rows or (signed is not None and len(signed) != len(rows)):
@@ -67,10 +82,14 @@ def summarize(frame):
     """Average scores only over folds with the corresponding type of observation."""
     result = {}
     for design, block in frame.groupby("design"):
-        values = block[METRICS].mean()
+        metrics = METRICS + (["measured_absolute_log_error"] if "measured_absolute_log_error" in block else [])
+        values = block[metrics].mean()
         result[design] = {
             **{k: int(block[k].sum()) for k in KINDS},
             **{k: float(v) if np.isfinite(v) else None for k, v in values.items()},
             "checks": bool(block.checks.all()),
         }
+        if "radial_only" in block:
+            result[design].update(radial_folds=int(block.radial_only.sum()),
+                                  minimum_support=int(block.minimum_support.sum()))
     return result

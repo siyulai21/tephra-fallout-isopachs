@@ -1,6 +1,6 @@
 # Thickness–area and whole-deposit volume
 
-The [primary model](angular-reach.md) and the wrapped archive apply the same contour selection and three thinning laws to their respective median grids. Use the [primary numerical rules](../OUTPUTS.md#numerical-checks-for-the-two-preferred-models) for Angular Reach. The posterior and joint draw calculations below apply only to wrapped angular covariance. Near-vent and distal observations both inform the same field. The volumes describe bulk fallout. Conversion to dense-rock equivalent requires an independent density model. [Current plots and maps](../../eruptions/README.md)
+The [current SPS method](steered-single-field.md#terminal-exponential) uses a tiered screen and anchored terminal exponential. The older selection rules below remain available as sensitivity checks. Regional Reach and the wrapped archive apply these rules to their respective median grids. Use the [primary numerical rules](../OUTPUTS.md#numerical-checks-for-the-two-preferred-models) for Angular Reach. The posterior and joint draw calculations below apply only to wrapped angular covariance. Near-vent and distal observations both inform the same field. The volumes describe bulk fallout. Conversion to dense-rock equivalent requires an independent density model. [Current plots and maps](../../eruptions/README.md)
 
 ## Selecting contours before fitting a tail
 

@@ -57,7 +57,7 @@ def render_deposit(folder, data, meta, name):
     latitude = meta["vent_lonlat"][1]
     field, band = checked_band(view, data, latitude)
     levels = doubling_levels(10.**max(field.log10_cm.max(), data.log_value.max() / np.log(10.)))
-    border = outer_contour(field, data)
+    border = outer_contour(field, data, archived=True)
     inner = inner_contour(field, data, border)
     bounds, _, rim = frames(field, data, border["level_cm"])
     near = max(near_frame([field], data, limits=[(border["level_cm"], inner["level_cm"])]),

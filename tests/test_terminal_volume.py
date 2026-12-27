@@ -1,0 +1,55 @@
+"""Field support and the boundary between mapped and extrapolated columns."""
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy.integrate import quad
+
+from src.empirical_isopach.thickness_area.terminal import terminal_estimate, terminal_band
+
+
+def ranks(n=13):
+    rank = np.arange(n)
+    x = 100. - rank * 5.
+    return pd.DataFrame(dict(rank=rank, area_km2=x**2, sqrt_area_km=x, thickness_cm=2.**(rank/4),
+                             enclosed_km3=1., thicker_sites=3, thinner_sites=3,
+                             area_refinement=.01, perimeter_in_hull=.3, reaches_earth_rim=False))
+
+
+def test_anchor_replaces_the_tail_and_recovers_known_exponential_on_finite_earth():
+    table = ranks()
+    v = terminal_estimate(table, 500.)
+    rate = np.log(2)/20
+    expected = quad(lambda x: 2e-5*x*np.exp(-rate*(x-100.)), 100., 500.)[0]
+    assert v["outer_cm"] == 1. and v["ranks"] == 9
+    assert v["rate_per_km"] == pytest.approx(rate)
+    assert v["volume_km3"] == pytest.approx(1.+expected)
+    assert v["one_octave_km3"] == pytest.approx(v["volume_km3"])
+    # No leverage from proximal points outside the terminal window.
+    table.loc[9:, "thickness_cm"] *= 100
+    assert terminal_estimate(table, 500.) == v
+
+
+def test_terminal_prefers_first_qualified_run_and_cannot_cross_disconnected_ranks():
+    table = ranks()
+    table.loc[5, "reaches_earth_rim"] = True
+    assert terminal_band(table)[1].tolist() == list(range(5))
+    table.loc[2, "area_refinement"] = .051
+    assert terminal_band(table)[1].tolist() == list(range(6, 13))
+    table.loc[6:, "perimeter_in_hull"] = .12
+    assert terminal_band(table)[0] == "limited-perimeter"
+    table.loc[6:, "perimeter_in_hull"] = 0.
+    assert terminal_band(table)[0] == "sparse-brackets"
+    table.loc[9:, "thinner_sites"] = 0
+    assert terminal_estimate(table, 500.)["screen"] == "short-brackets"
+    table.loc[8, "thicker_sites"] = 0
+    assert terminal_estimate(table, 500.) is None
+
+
+def test_unbracketed_or_flat_areas_never_produce_a_volume():
+    table = ranks()
+    table["area_km2"] = 300.
+    assert terminal_estimate(table, 500.) is None
+    table = ranks()
+    table["thinner_sites"] = 0
+    assert terminal_estimate(table, 500.) is None

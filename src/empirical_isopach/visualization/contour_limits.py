@@ -6,7 +6,7 @@ from shapely.affinity import translate
 from shapely.geometry import Polygon
 
 
-def outer_contour(field, data):
+def outer_contour(field, data, *, archived=False):
     """Select the thickest doubling level enclosing at least 90% of accepted rows."""
     predicted = field.central(data.xy) if hasattr(field, "central") else field.at_xy(*data.xy.T)
     if not len(predicted) or not np.isfinite(predicted).all():
@@ -14,7 +14,8 @@ def outer_contour(field, data):
     required = (9 * len(predicted) + 9) // 10
     cutoff = np.sort(predicted)[-required]
     exponent = int(np.floor(cutoff/np.log10(2.) + 1e-12))
-    chosen = 2.**max(0, exponent)
+    # The independently signed Wrapped atlas retains its original 1 cm floor.
+    chosen = 2.**max(0 if archived else -1, exponent)
     inside = predicted >= np.log10(chosen)-1e-12
     return dict(level_cm=chosen, target_fraction=.90, minimum_enclosed=required,
                 accepted_rows=len(inside), inside=int(inside.sum()), target_met=bool(inside.sum()>=required),

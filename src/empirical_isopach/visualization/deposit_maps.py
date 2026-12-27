@@ -255,8 +255,16 @@ def plate(path, field, data, meta, name, receipt):
     if presentation:
         fig.text(.075, .934, case_subtitle(presentation), color=INK, fontsize=10)
     volume = receipt["median_map_volume_km3"]
+    terminal = receipt.get("terminal")
+    if terminal:
+        volume = terminal["volume_km3"]
     volume_text = f"{volume:,.0f}" if volume >= 1000 else f"{volume:,.3g}"
     caption = f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall"
+    if terminal:
+        caption = (f"Median thickness (cm)  ·  {volume_text} km³  ·  "
+                   f"exponential tail from {terminal['outer_cm']:.3g} cm")
+    elif "terminal" in receipt:
+        caption = "Median thickness (cm)  ·  insufficient contour support for volume"
     if receipt.get("model_label"):
         caption += "  ·  " + receipt["model_label"]
     fig.text(.075, .910 if presentation else .915, caption, color=INK, fontsize=10)

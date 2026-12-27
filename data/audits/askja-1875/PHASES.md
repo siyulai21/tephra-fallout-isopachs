@@ -1,6 +1,6 @@
 # Askja · Airfall of 28–29 March 1875
 
-**Current primary survey** · [208 sites and holdout scores](../../../eruptions/askja-1875/README.md) · [Three-scale map](../../../eruptions/askja-1875/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [208 sites and holdout scores](../../../eruptions/askja-1875/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/askja-1875/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

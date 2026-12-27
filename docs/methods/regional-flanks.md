@@ -1,15 +1,15 @@
 # Angular Reach with gap and flank thinning
 
-**Regional Reach** is the short name for this method. **Primary model for the [eruption catalogue](../../eruptions/README.md).**
+**Regional Reach** is the short name for this method. It is the second choice after [Steered Phase Shapes](steered-single-field.md).
 `angular-reach+regional-flanks` keeps the [wide-gap prior](gap-thinning.md) and steepens thinning
 along unsampled flanks when the survey continues forward. A changing axis can support different
 flanks at different distances. If forward evidence also ends, the method adds no further penalty.
 Empty sectors can reflect field access, erosion or a coastline. Treat the smaller footprint as
 a conservative extrapolation. The method does not identify the wind or impose zero thickness.
 
-The default `fit` produces one field for the registered fallout target. It also uses the gradual
+The Regional Reach `fit` produces one field for the registered fallout target. It also uses the gradual
 [broad-to-narrow transition](crosswind.md) to reduce protrusions on thin contours.
-Keep [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
+Regional Reach is the second-choice single-field predictor. Use `--model angular-reach+regional-flanks` to run it.
 Phase allocation, proposed lobe splits and the separate near-vent experiment remain development options.
 
 ```sh
@@ -22,7 +22,7 @@ tephra-isopachs joint mazama --phases BAB LPU DAB UPU CIA --from-sections --regi
 
 ## Publication comparison
 
-The [52 current reconstructions](../../comparisons/principal-volumes.csv) and the
+The [first 52 Regional Reach reconstructions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/comparisons/principal-volumes.csv) and the
 [gap-only edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/comparisons/principal-volumes.csv)
 use the same 5,961 observations. The reason to adopt flank thinning is to limit unsupported spread
 while preserving the sampled lobe. Give the prediction losses below equal weight when judging a

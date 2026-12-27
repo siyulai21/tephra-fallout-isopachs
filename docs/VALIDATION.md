@@ -1,6 +1,6 @@
 # Validation
 
-Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare [transport trend](../comparisons/transport-trend.csv) to [smooth narrow](../comparisons/smooth-narrow.csv) with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
+For [Steered Phase Shapes](methods/steered-single-field.md), start with the [matching holdouts](../comparisons/steered-survey.csv) and the [mapped and extrapolated volumes](../comparisons/principal-volumes.csv). Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare [transport trend](../comparisons/transport-trend.csv) to [smooth narrow](../comparisons/smooth-narrow.csv) with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
 
 ## Archived controls
 

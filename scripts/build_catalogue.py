@@ -161,13 +161,12 @@ def map_features(record, meta, rows, coverage):
         raise ValueError(f"Missing geological review for {slug}")
     report = json.loads((base / "report.json").read_bytes())
     support = json.loads((base / "support.json").read_bytes())
-    gap_thinning = report["fit"]["gap_thinning"] is not None
-    flanks = len(report["fit"]["regional_flanks"])
-    gradual = report["fit"]["branch"] == "crosswind"
+    shape = report["fit"]["steered"]
+    shape_flags = dict(phase_steering=shape["transport"], narrow_crest=shape["narrow_crest"],
+                 steered_minimum_support=shape["minimum_support"])
     if (any(r["model"] != MODEL or r["input_sha256"] != meta["input_sha256"]
             for r in (report["identity"], support))
-            or coverage["gap_thinning_active"] != str(gap_thinning)
-            or coverage["flank_bands"] != str(flanks) or coverage["gradual_transport"] != str(gradual)
+            or any(coverage[key] != str(value) for key, value in shape_flags.items())
             or support["median_grid_sha256"] != deposit["median_grid_sha256"]):
         raise ValueError(f"Stale review or validation for {slug}")
     with np.load(grid, allow_pickle=False) as arrays:
@@ -186,13 +185,21 @@ def map_features(record, meta, rows, coverage):
         corners = meta["transform_inv"].transform(
             [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
         views[name] = np.column_stack(corners).round(5).tolist()
+    terminal = deposit["terminal"]
+    for key, field in (("principal_volume_km3", "volume_km3"), ("terminal_cm", "outer_cm"),
+                       ("tail_km3", "distal_km3")):
+        value = coverage[key]
+        if (bool(value) != bool(terminal) or (value and not np.isclose(
+                float(value), terminal[field], rtol=1e-10, atol=0))):
+            raise ValueError(f"Stale terminal volume for {slug}")
     metrics = {}
-    for key in ("multi_segment_exponential_km3", "power_law_km3", "weibull_km3"):
+    for key in ("principal_volume_km3", "terminal_cm", "tail_km3", "multi_segment_exponential_km3", "power_law_km3", "weibull_km3"):
         metrics[key] = float(coverage[key]) if coverage[key] else None
     for design in ("geographic", "distal"):
         validation = report["validation"].get(design, {})
         metrics[f"{design}_measured_negative_log_score"] = validation.get("measured_nll")
         metrics[f"{design}_measured_coverage95"] = validation.get("coverage95")
+        metrics[f"{design}_measured_absolute_log_error"] = validation.get("measured_absolute_log_error")
         if validation.get("minimum") and not validation.get("measured"):
             metrics[f"{design}_minimum_nll"] = validation["minimum_nll"]
     if phases := record.get("phases_file"):
@@ -208,7 +215,7 @@ def map_features(record, meta, rows, coverage):
                   provisional=coverage["source_audit_pending"] == "True",
                   median_map_km3=deposit["median_map_volume_km3"], **metrics,
                   contour_screen=coverage["contour_screen"],
-                  gap_thinning_active=gap_thinning, flank_bands=flanks, gradual_transport=gradual,
+                  **shape_flags,
                   gap_deg=round(float(coverage["gap_width_deg"]), 1),
                   gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
                   views=views, observation_bands=bands, sites=len(rows),

@@ -1,1 +1,1 @@
-"""Whole-Earth tephra fallout reconstruction with wrapped angular covariance."""
+"""Tephra fallout reconstruction with Steered Phase Shapes and comparison models."""

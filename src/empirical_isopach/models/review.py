@@ -36,7 +36,7 @@ class Median:
 
     def central(self, xy):
         def median(points):
-            if isinstance(self.field, (TransportTrend, GapThinning, Crosswind)):
+            if hasattr(self.field, "median"):
                 return self.field.median(points)
             return self.field.distribution(points).quantile(.5)
 

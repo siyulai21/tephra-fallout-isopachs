@@ -62,7 +62,7 @@ Used the current `angular-reach+regional-flanks` fit and its default partitions.
 | Omit BEL-T6 and all five KIA rows | 60.96 | 1.696 | 1.646 | 3.573 | 8/12 |
 | Omit SWS2 | 61.91 | 1.796 | 1.663 | 1.962 | 17/17 |
 
-Lower measured log loss is better. Geographic and quadrant coverage stay at 100%. The set of held-out sites changes, especially at the outer boundary. The lower outer loss does not establish better extrapolation. The [three-scale map](../../../../eruptions/tambora/results/angular-reach+regional-flanks/README.md) shows the 4 cm outline extending far over open water. The 8 and 16 cm lines cross the closer views, with limited control on the flanks. Keep the estimate provisional.
+Lower measured log loss is better. Geographic and quadrant coverage stay at 100%. The set of held-out sites changes, especially at the outer boundary. The lower outer loss does not establish better extrapolation. The [three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/tambora/results/angular-reach+regional-flanks/README.md) shows the 4 cm outline extending far over open water. The 8 and 16 cm lines cross the closer views, with limited control on the flanks. Keep the estimate provisional.
 
 ## Local section coverage · earlier review
 

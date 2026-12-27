@@ -2,7 +2,7 @@
 
 ## Current reconstruction · 26 December 2026
 
-The [revised survey](../../../eruptions/toya/README.md) has 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **40.127 km³**, compared with [40.204 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../eruptions/toya/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../eruptions/toya/results/angular-reach+regional-flanks/report.json)
+The [revised survey](../../../eruptions/toya/README.md) has 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **40.127 km³**, compared with [40.204 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/results/angular-reach+regional-flanks/report.json)
 
 The [T-H2 section on Ōnodai](#takanosu-basin-high-terraces) adds the 15–20 cm range once. The median at its proxy is 8.73 cm. The 90% threshold shifts from 4 to 2 cm. Only the 2 cm level now meets the connected display rule, with 76 of 77 sites inside. The change in the plotted outline accompanies a small volume difference. Much of the offshore reach remains unconstrained.
 

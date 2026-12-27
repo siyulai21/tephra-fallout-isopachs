@@ -1,6 +1,6 @@
 # Steered Phase Shapes
 
-**Experimental.** A fallout field can turn as it thins. [Phase Shapes with flank thinning](phase-flanks.md) can miss a long narrow distal deposit or spread too far across a changing dispersal axis. This variant lets the direction of peak thickness vary smoothly with radius. Use it to compare hypotheses. Keep [Regional Reach](regional-flanks.md) for publication.
+**Experimental.** A fallout field can turn as it thins. [Phase Shapes with flank thinning](phase-flanks.md) can miss a long narrow distal deposit or spread too far across a changing dispersal axis. This variant lets the direction of peak thickness vary smoothly with radius. Use it to compare joint phase hypotheses. The [standalone single-field method](steered-single-field.md) uses the same steering mechanism for publication.
 
 ```sh
 tephra-isopachs joint b-tm --phases P1 P2 --from-sections --phase-shapes \

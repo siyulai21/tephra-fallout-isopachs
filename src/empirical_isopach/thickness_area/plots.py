@@ -8,7 +8,7 @@ from ..visualization.style import case_subtitle
 COLORS = ("#b34f16", "#685299", "#14786d")
 
 
-def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentation=None):
+def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentation=None, terminal=None):
     def volume_label(value):
         return f"{value:,.0f}" if value >= 1000 else f"{value:,.3g}"
 
@@ -63,6 +63,15 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
                 for ax in (local, global_):
                     ax.plot(u, np.where(tail >= floor, tail, np.nan), color=color, ls="--", lw=1.5)
                 global_.plot(x, np.exp(law.predict_log(x)), color=color, lw=1.3)
+            if terminal:
+                x = np.linspace(band.sqrt_area_km.iloc[terminal["ranks"]-1], x1, 120)
+                color = "#981448"
+                for ax in (local, global_):
+                    ax.plot(x, t1*np.exp((x1-x)*terminal["rate_per_km"]), color=color, lw=2,
+                            label=f"Terminal exponential  {volume_label(terminal['volume_km3'])} km³")
+                    tail = t1*np.exp((x1-u)*terminal["rate_per_km"])
+                    ax.plot(u, np.where(tail >= floor, tail, np.nan), color=color, ls="--", lw=2)
+                local.set_title(f"Terminal contour at {t1:.3g} cm")
             local.set_xlim(0, 1.26 * x1)
             local.set_ylim(t1 / 2.5, band.thickness_cm.iloc[-1] * 2.5)
             global_.set_xlim(max(0.1, x0 * 0.045), stop * 1.12)
