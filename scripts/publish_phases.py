@@ -142,10 +142,10 @@ def publish(record):
     # The first scenario is the preferred nomenclature. Never include two
     # possibly overlapping historical classifications in one reconstruction.
     options = next(iter(scenarios(slug).values()))
-    if len(templates.packages(t, exclude=options.get("exclude", ()))) < 2:
+    if len(templates.packages(t, exclude=options.get("exclude", ()))) < 1:
         return
     prepared = templates.prepare(t, resolution=(289, 480), **options)
-    if len({c.owner for c in prepared[3]}) < 2:
+    if len({c.owner for c in prepared[3]}) < 1:
         return
     _, model = fit.assemble(t, *prepared, published_km3=publication_reference(record))
     write(build(record, t, prepared[0], model, scores(t, options)))
