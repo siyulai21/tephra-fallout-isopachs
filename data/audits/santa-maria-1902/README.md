@@ -116,7 +116,7 @@ Published curves and regional estimates serve as context only. This is a search 
 
 These tests describe the [earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/santa-maria-1902/README.md). See the [current case](../../../eruptions/santa-maria-1902/README.md) for the added flank thinning and the comparison below for both estimates at 1 mm.
 
-![Observations over the fitted field with local terrain and the Chiapas station returns](terrain-check.png)
+![Observations over the fitted field with local terrain and the Chiapas station returns](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/santa-maria-1902/terrain-check.png)
 
 [Diagnostic refits](sensitivity.csv) use the same cm convention, lower-limit translation, accelerated gap-thinning predictor and a 193-radius × 60-bearing grid throughout. Refit each dataset from scratch, integrate the median with `within_cells` at 1, 2 and 5 cm and evaluate the centre and cardinal points at 1 km. The reference is 7.095 km³ on this diagnostic grid. The publication grid has 240 bearings and gives 7.127 km³. These comparisons explore the field evidence. They do not propagate location, preservation or source uncertainty into the model intervals. The checks column records the numerical fit check.
 

@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 from benchmarks.european_airfall import read_csv
 from benchmarks.helens_reinspection_layers import CHANNELS, PLATES
 from benchmarks.sakurajima_satsuma import csv_bytes
+from scripts.wrapped_archive import plate_links
 
 # Native source crop (left, top, right, bottom), exclusive right and bottom.
 # The numbered maps are enlarged twice. The numbered columns remain at 1:1.
@@ -512,7 +513,7 @@ def render(source_folder, audit_folder):
     yield "observers.jpg", observer_map(source_folder, audit_folder)
     yield "observer-sites.png", extra_cards(source_folder, 35)
     yield "plate-index.csv", csv_bytes(list(refs[0]), refs)
-    yield "VISUAL-CHECK.md", guide(refs, contents, ledger).encode()
+    yield "VISUAL-CHECK.md", plate_links(audit_folder, guide(refs, contents, ledger)).encode()
 
 
 def guide(refs, contents, ledger):

@@ -53,6 +53,21 @@ The [phase publisher](publish_phases.py) fits and scores the preferred disjoint 
 
 The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
 
+### Regional grids and historic review plates
+
+The package includes the global fallback and smaller regional grids. Opening a larger grid downloads just that file from the [regional release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-regional-relief). The loader checks the original [terrain receipts](../src/empirical_isopach/assets/relief/README.md) before accepting a download or reusing a file. It refuses altered local data. The 21 files total about 83 MB.
+
+Prepare for work without a network connection by running both commands in order.
+
+```sh
+python -m scripts.release_artifacts --relief
+python -m scripts.release_artifacts --relief --offline
+```
+
+The default cache is `$XDG_CACHE_HOME/tephra-fallout-isopachs/v0-regional-relief` with `~/.cache` as the fallback base. Set `TEPHRA_RELIEF_CACHE` to select a different directory. Set `TEPHRA_OFFLINE=1` to disable terrain downloads during plotting. The installed package and checkout share the cache.
+
+The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) indexes 89 large review plates. Both releases use GitHub’s tagged source archives with direct links for individual files. Download links in audit guides preserve the original pixels. Run `python -m scripts.wrapped_archive --comparisons` for historical source checks. This restores [the signed plates](audit-plates.sha256) from the pinned replay commit and places verified terrain copies at the paths expected by the archived verifier. Restored files stay outside the Git index and wheel. For the earlier raw scans, download the separately attached `heavy-data-sources-archive-*.tar.gz` from the source release. Extract it at the repository root in a clean checkout as in the [verification workflow](../.github/workflows/tests.yml).
+
 ## Research packets
 
 The [packet builder](research_packet.py) exports the [research agenda](../docs/research/README.md) by default. Add `--methods` for portable synthetic examples and their checks. Use a full checkout for field examples.

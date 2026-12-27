@@ -23,11 +23,11 @@ Exclude A₀–A₂, C and C′, basal surges, valley fills, the mixed summit pi
 
 ## Station maps
 
-[Full survey key](survey.png) · [Four enlargements](districts.png) · [Section positions and depth stacks](columns.png) · [128 mark and section records](marks.csv)
+[Full survey key](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kelud-2014/survey.png) · [Four enlargements](districts.png) · [Section positions and depth stacks](columns.png) · [128 mark and section records](marks.csv)
 
 These keys identify the observations used for transcription. Click through to the originals below for unmarked figures. Image coordinates run right and down from the upper left, in native pixels unless indicated. The N and G drawings are keyed by factual measurements and source positions. The M2 enlargement supplies the repeated survey for visual comparison. Line contours, bold labels, isopleths, simulated loads and empty areas supply **no observations**.
 
-![Numbered Kelud station map](survey.png)
+![Numbered Kelud station map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kelud-2014/survey.png)
 
 ### U01–U81 · Initial deposit survey
 
@@ -117,7 +117,7 @@ The UGM fields come from Williams et al. under the [article's open terms](https:
 
 ## Sensitivity and holdouts
 
-![The full receiving area and two closer views of the same median grid](terrain-check.png)
+![The full receiving area and two closer views of the same median grid](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kelud-2014/terrain-check.png)
 
 The full survey reaches Borobudur, 234 km from the vent. The public map zooms to the 1 cm outline, so the panel above also shows the nine western stations outside that frame. The 1, 2 and 4 cm contours reach 53, 29 and 16 km west-northwest. Their direction agrees with the high plume. The 8 and 16 cm contours reach about 8.5 and 5.1 km to the northeast, compatible with the D ash over B. The 16 cm loop lies across ridges and the mapped grid peak is 1.8 km from the nearest station. No measured thickness anchors its exact position. Although all five displayed levels give one smooth loop apiece, the model misses 12 of the 87 measurements of at least 1 cm and encloses six thinner measurements. The median overshoots GF2 (14.5 against 3 cm) and misses the M217 minimum by about 18 cm.
 

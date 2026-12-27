@@ -124,6 +124,14 @@ def _restore(name, digest, offline):
                 raise
 
 
+def ensure_relief(*, offline=False):
+    """Prefetch terrain for the source checkout and installed package cache."""
+    from src.empirical_isopach.visualization import relief
+
+    relief.verify_assets(offline=offline)
+    return len(relief.REGIONAL_BYTES)
+
+
 def ensure_artifacts(*, offline=False, case=None):
     """Restore and verify a single posterior or the complete publication."""
     records = manifest()
@@ -224,11 +232,18 @@ def build_case(slug, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--relief", action="store_true", help="Verify all terrain and cache regional grids only")
     parser.add_argument("--offline", action="store_true", help="Use only existing files and local Git history")
     parser.add_argument("--case", help="Restore only this eruption's posterior, for example b-tm")
     parser.add_argument("--build-case", help="Stage a fresh fit, or pass atlas-only to use the published figures")
     parser.add_argument("--output", type=Path, help="New directory for a build")
     args = parser.parse_args()
+    if args.relief:
+        if args.case or args.build_case or args.output:
+            parser.error("Use --relief alone or with --offline")
+        sys.path.insert(0, str(ROOT))
+        print(f"Regional elevation archives verified: {ensure_relief(offline=args.offline)}")
+        raise SystemExit
     if args.build_case is not None or args.output is not None:
         if not args.build_case or not args.output or args.offline or args.case:
             parser.error("Use --build-case SLUG --output NEW_DIRECTORY alone")

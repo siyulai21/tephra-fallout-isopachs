@@ -4,7 +4,7 @@
 
 [All readings and joins](marks.csv) · [Terrain controls](controls.csv) · [Source and input hashes](provenance.json) · [Phases](../../inputs/cotopaxi-layer-5-phases.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5) · [Fit and limitations](../../../eruptions/cotopaxi-layer-5/README.md)
 
-![Numbered 2019 outcrops on modern relief, with the 2011 readings, 2019 transects and the 27 accepted values. Number 1 has no thickness.](stations.png)
+![Numbered 2019 outcrops on modern relief, with the 2011 readings, 2019 transects and the 27 accepted values. Number 1 has no thickness.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cotopaxi-layer-5/stations.png)
 
 ## What belongs to this eruption?
 
@@ -53,7 +53,7 @@ All page coordinates are points east and down from the top left of the unrotated
 
 ## Check any original mark
 
-Use the [numbered redrawing](stations.png) and [ledger](marks.csv) to locate an ID. The journal originals and original-pixel cards stay local. The 2019 paper carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), but its map cites the earlier survey. We reproduce our measurements and relief rendering, without assuming rights over the 2011 artwork. For the [other PDF editions](../cotopaxi/README.md#replay) use the matching page numbers and hashes. The following replay uses PyMuPDF 1.26.6, NumPy and Pillow at the repository root. Set `BB` and `BBH` to local paths for the two PDFs identified in [provenance.json](provenance.json). Each unmarked 576 dpi panel has a numbered counterpart and ID-specific crops beside 3× nearest-neighbour enlargements. Keep these private.
+Use the [numbered redrawing](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cotopaxi-layer-5/stations.png) and [ledger](marks.csv) to locate an ID. The journal originals and original-pixel cards stay local. The 2019 paper carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), but its map cites the earlier survey. We reproduce our measurements and relief rendering, without assuming rights over the 2011 artwork. For the [other PDF editions](../cotopaxi/README.md#replay) use the matching page numbers and hashes. The following replay uses PyMuPDF 1.26.6, NumPy and Pillow at the repository root. Set `BB` and `BBH` to local paths for the two PDFs identified in [provenance.json](provenance.json). Each unmarked 576 dpi panel has a numbered counterpart and ID-specific crops beside 3× nearest-neighbour enlargements. Keep these private.
 
 <details>
 <summary>Check the two page geometries, generate the reading cards and reconcile every accepted depth</summary>

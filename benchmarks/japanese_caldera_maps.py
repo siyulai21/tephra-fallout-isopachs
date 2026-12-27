@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 from matplotlib.font_manager import findfont
 
 from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, read_csv
+from scripts.wrapped_archive import plate_links
 
 INK = "#173340"
 MARK = "#a72855"
@@ -57,7 +58,7 @@ def review(slug, image_name, candidates, crop, prefix, index="README.md", review
             draw.text((col+10,row+8),f"{first+j+1:02d}  {key}   {label}",font=font,fill=INK)
             lines.append(f"| {first+j+1} | {key} | {label} | {decision} | [View]({name}) |")
         page.save(home/name, optimize=True)
-    (home/index).write_text("\n".join(lines)+"\n",encoding="utf-8")
+    (home/index).write_text(plate_links(home, "\n".join(lines)+"\n"), encoding="utf-8")
 
 
 def yamagata_maps():

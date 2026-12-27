@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **196 quantitative sites** span the summit of Kīlauea and the Kaʻū road. The deposit consists of ash and lapilli from more than 50 explosions at Halemaʻumaʻu, 11–27 May. Only **10** sites have adopted point thicknesses. Another **157** have positive intervals, **22** have upper bounds and **7** have lower bounds.
 
-[Station key](key-D.png) · [South rim detail](key-rim.png) · [Historical locations](road.png) · [Transcription](field-marks.csv) · [Site index and 22 detail plates](https://github.com/siyulai21/tephra-fallout-isopachs/blob/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/observations/README.md)
+[Station key](key-D.png) · [South rim detail](key-rim.png) · [Historical locations](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kilauea-1924/road.png) · [Transcription](field-marks.csv) · [Site index and 22 detail plates](https://github.com/siyulai21/tephra-fallout-isopachs/blob/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/observations/README.md)
 
 [As reported](../../inputs/kilauea-1924-reported.csv) · [For fitting](../../inputs/kilauea-1924-fitting.csv) · [Phase register](../../inputs/kilauea-1924-phases.csv) · [Unquantified occurrences](archive-sites.json) · [Source and input checksums](provenance.json)
 
@@ -42,7 +42,7 @@ The closest pair of accepted centres is about 23 m apart. D035/036, D044/045, D0
 
 ## The 1924 depths
 
-[Jaggar & Finch (1924), pp. 372–373](https://doi.org/10.2475/ajs.s5-8.47.353) · [Page scans](https://ajsonline.org/api/v1/articles/135601-the-explosive-eruption-of-kilauea-in-hawaii-1924.pdf) · [Period map extracts](road.png)
+[Jaggar & Finch (1924), pp. 372–373](https://doi.org/10.2475/ajs.s5-8.47.353) · [Page scans](https://ajsonline.org/api/v1/articles/135601-the-explosive-eruption-of-kilauea-in-hawaii-1924.pdf) · [Period map extracts](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kilauea-1924/road.png)
 
 | ID | Source reading | Decision and location |
 |---|---|---|
@@ -92,7 +92,7 @@ Use the centre (1387, 1364) of the inner dashed vent area, (−155.283359, 19.40
 
 Run `python -m pytest -q tests/test_minimum_fitting.py -k kilauea` to replay the registrations and check classes, endpoints and phase identity. Run `python -m benchmarks.verify_sources --case kilauea-1924` for the accepted input, atlas and phase checks. [Checksums](provenance.json) identify the exact source files. [Local relief](terrain.json) comes from the Copernicus DEM GLO-30 N19 W156 tile. Its modern topography includes major later changes at the summit.
 
-The numbered maps are new drawings of factual station data. [The road extracts](road.png) use USGS public-domain topography. No journal images or workbooks are redistributed. With a lawful copy of the original Fig. 7 JPEG, place it next to `field-marks.csv` and `provenance.json` in a private directory. Run the following with Pillow to generate a full overlay, unmarked crops, marked enlargements and the legend. Read the unmarked crop before comparing with the transcription. The overlay points back to the same pixel centres as both station keys.
+The numbered maps are new drawings of factual station data. [The road extracts](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kilauea-1924/road.png) use USGS public-domain topography. No journal images or workbooks are redistributed. With a lawful copy of the original Fig. 7 JPEG, place it next to `field-marks.csv` and `provenance.json` in a private directory. Run the following with Pillow to generate a full overlay, unmarked crops, marked enlargements and the legend. Read the unmarked crop before comparing with the transcription. The overlay points back to the same pixel centres as both station keys.
 
 <details>
 <summary>Local reading cards for D001–D193</summary>
@@ -152,7 +152,7 @@ The model gives no joint volume interval. For gap thinning the convex hull cover
 
 [Thickness–area comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/kilauea-1924/results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) uses 12 consecutive levels from 2.828 to 19.027 cm. These pass the site and refinement tests with at least half the perimeter inside the hull. The shared inner volume is 0.001323 km³. The multi-segment exponential and Weibull continuations give totals of 0.002063 and 0.002068 km³. The Earth-limited power law gives 0.2166 km³ and diverges on an infinite plane. The large disagreement is almost entirely in the thin continuation.
 
-![Median isopachs on local summit relief at three scales](terrain-check.png)
+![Median isopachs on local summit relief at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/kilauea-1924/terrain-check.png)
 
 - **Proximal.** The innermost 16 cm contour contains 14 sites. At D081 the median is 21.3 cm against 43. The grid maximum of 30.27 cm near the vent falls short of all six >50 cm profiles. The crater interior has no direct thickness control within 489 m of the origin.
 - **Intermediate.** The 16 cm loop misses 29 of the 39 stations with a point depth, minimum or lower endpoint of at least 16 cm. Several thick profiles straddle the southern rim. D127, D128 and D132 exceed 50 cm but the median there is 9–11 cm. The western D125 reads 20 cm where the model gives 3.65 cm. Modern relief helps locate the groups. It includes later collapses and lava filling.

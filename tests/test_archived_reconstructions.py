@@ -62,3 +62,15 @@ def test_replay_refuses_to_use_local_edits_or_redirects(tmp_path, monkeypatch):
     local.symlink_to(tmp_path / "original")
     with pytest.raises(ValueError, match="Archive path"):
         wrapped_archive._restore_tree(*args)
+
+
+def test_review_plate_edition_and_local_pixels_match():
+    from hashlib import sha256
+
+    for name, checksum in wrapped_archive.PLATES.items():
+        path = ROOT / name
+        assert name.startswith("data/audits/") and path.suffix == ".png"
+        assert sha256(path.read_bytes()).hexdigest() == checksum
+        link = wrapped_archive.plate_link(path.parent, path.name)
+        assert link.startswith("https://raw.githubusercontent.com/")
+        assert f"/{wrapped_archive.REPLAY_EDITION}/" in link

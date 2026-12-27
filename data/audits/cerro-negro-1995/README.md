@@ -57,7 +57,7 @@ The source checksums refer to the retrieved numerical files, comparison index, G
 
 ## Map and volume review
 
-![All 83 locations, K59 and the main western fan on modern relief](terrain-check.png)
+![All 83 locations, K59 and the main western fan on modern relief](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cerro-negro-1995/terrain-check.png)
 
 The **1, 2 and 4 cm** loops follow the western fan. Their longest radii are 8.16, 4.86 and 2.23 km at bearings 249°, 250.5° and 253.5°. The 1 cm contour encloses 58 sites against a target of 75. It misses six of 62 qualifying minima. The 2 cm contour misses five of 46, the 4 cm contour 11 of 34. The latter encloses 27 observations including K12 southeast of the vent. At the 2% chord scale the three displayed loops and the 0.1, 0.25 and 0.5 cm checks have no inward turns ≥20° or outward turns ≥90°.
 

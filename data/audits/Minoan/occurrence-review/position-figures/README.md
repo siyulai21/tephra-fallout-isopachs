@@ -6,6 +6,6 @@ The field articles supply thicknesses in text. Stock et al. give both ERF98 coor
 |---|---|---|---|
 | Lake Belevi | [Fig. 1](belevi-source.png) | [Both holes](belevi-numbered.png) | [Eph 269, Eph 375](belevi-detail.png) |
 | Megalochori | [Fig. 1](megalochori-source.png) | [Quarry](megalochori-numbered.png) | [Quarry marker](megalochori-detail.png) |
-| Lake Marmara | [Fig. 5](marmara-source.png) | [Three holes](marmara-numbered.png) | [GM-12, GM-6, GM-3](marmara-detail.png) |
+| Lake Marmara | [Fig. 5](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Minoan/occurrence-review/position-figures/marmara-source.png) | [Three holes](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Minoan/occurrence-review/position-figures/marmara-numbered.png) | [GM-12, GM-6, GM-3](marmara-detail.png) |
 
 The University of Rhode Island cruise reports preserve degrees and decimal minutes. TR171 includes both a piston-core series and a separate gravity-core numbering scheme. Check the cruise and device before matching an ID. [TR171 table](tr171-table1.png) · [TR172 table](tr172-table1.png) · [Transcribed station positions](../trident-stations.csv)
