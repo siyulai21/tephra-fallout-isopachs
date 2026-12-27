@@ -13,6 +13,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Calbuco 2015 | Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [211-site primary edition](calbuco-2015/TEPU.md) · [205-site control](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
+| Cape Thera | [Opening ash, pumice and marine ash](cape-thera/README.md) · [Rim stations](cape-thera/rim.png) · [POS513 inventory](cape-thera/stations.csv) |
 | Cape Tripiti | [Therasia pumice and marine ash](cape-tripiti/README.md) · [POS513 core inventory](cape-tripiti/stations.csv) |
 | Cerro Negro, 1995 | [May–December fall](cerro-negro-1995/README.md) across 81 [survey points](cerro-negro-1995/utm.csv), the WSW section and Malpaisillo. |
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |

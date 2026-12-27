@@ -139,6 +139,11 @@ def verify_phase_sums(record):
     assert len(totals) == len(rows) == audit["rows_fitted"]
     assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
     assert totals.keys() <= sections.keys()
+    # A mapped unit can have uncertain correlation with the eruption.
+    ambiguous = set(audit.get("ambiguous_single_phase_sections", []))
+    assert ambiguous <= sections.keys()
+    assert all(len(sections[key]) == 1 and sections[key][0]["SequenceScope"] == "single_phase"
+               for key in ambiguous)
     for key, beds in sections.items():
         complete = beds[0]["SectionCompleteness"]
         assert complete in {"complete", "partial"} and key
@@ -150,7 +155,8 @@ def verify_phase_sums(record):
                 assert len(beds) == 1 and bed["SequenceScope"] == "undifferentiated_distal"
                 assert bed["PhaseAttribution"] in {"ambiguous", "unknown"}
             else:
-                assert bed["SequenceScope"] == "single_phase" and bed["PhaseAttribution"] == "certain"
+                assert bed["SequenceScope"] == "single_phase"
+                assert bed["PhaseAttribution"] == ("ambiguous" if key in ambiguous else "certain")
             assert re.fullmatch(r"[^+|\s]+", bed["Phases"])
             assert all(bed[k] == totals.get(key, beds[0])[k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat"))
             kind, value, limit, left, right = reading(bed)
