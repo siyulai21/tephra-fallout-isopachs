@@ -1,0 +1,35 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief and local coast proxy for the observation atlas. Regional locators use the packaged ETOPO and GSHHG grids. See the station audit for shoreline checks.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from 1 arcsecond posts. Heights rounded to whole metres, floored at zero. Uncovered ocean filled with zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/pelee-p1/terrain.json --output data/audits/pelee-p1/terrain.json --assets data/audits/pelee-p1",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N14_00_W062_00_DEM.tif",
+      "sha256": "d58a5202b26c2c6368d6fb1f73ab5a6b1c12f916e203b3078b43c22b49caf639",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N14_00_W062_00_DEM/Copernicus_DSM_COG_10_N14_00_W062_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "pelee-p1",
+      "view": "survey",
+      "file": "edifice.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -61.31013888888889,
+        14.66986111111111,
+        -61.03013888888889,
+        14.94986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W062_00_DEM.tif"
+      ],
+      "sha256": "b7e37c4370433714d3f993d792a571a274cd6e485a710416ca93b2e6aac1f065"
+    }
+  ]
+}

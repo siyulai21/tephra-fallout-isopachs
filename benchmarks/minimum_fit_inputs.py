@@ -146,7 +146,11 @@ def verify_phase_sums(record):
         low = high = Decimal(0)
         for bed in beds:
             assert bed["SectionCompleteness"] == complete
-            assert bed["SequenceScope"] == "single_phase" and bed["PhaseAttribution"] == "certain"
+            if bed["Phases"] == "undifferentiated":
+                assert len(beds) == 1 and bed["SequenceScope"] == "undifferentiated_distal"
+                assert bed["PhaseAttribution"] in {"ambiguous", "unknown"}
+            else:
+                assert bed["SequenceScope"] == "single_phase" and bed["PhaseAttribution"] == "certain"
             assert re.fullmatch(r"[^+|\s]+", bed["Phases"])
             assert all(bed[k] == totals.get(key, beds[0])[k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat"))
             kind, value, limit, left, right = reading(bed)
