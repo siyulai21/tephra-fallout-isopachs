@@ -52,6 +52,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums cape-thera", ("cape-thera",)),
     Check("minimum_fit_inputs --phase-sums middle-pumice", ("middle-pumice",)),
     Check("minimum_fit_inputs --phase-sums upper-scoriae-1", ("upper-scoriae-1",)),
+    Check("minimum_fit_inputs --phase-sums misti-sacarosa", ("misti-sacarosa",)),
     Check("minimum_fit_inputs --phase-sums cerro-blanco", ("cerro-blanco",)),
     Check("minimum_fit_inputs --phase-sums lower-pumice-2", ("lower-pumice-2",)),
     Check("minimum_fit_inputs --phase-sums okmok-ii", ("okmok-ii",)),

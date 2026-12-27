@@ -2832,3 +2832,60 @@ def test_cerro_blanco_station_matches_and_disjoint_fall_logs():
         partial = k in {"CB01", "CB116", "CB118"}
         assert {b["SectionCompleteness"] for b in groups[k]} == ({"partial"} if partial else {"complete"})
         assert int(totals[k]["Limit_cm" if partial else "Thickness"]) == sum(units.values())
+
+
+def test_misti_sacarosa_station_registration_and_logged_beds():
+    """Replay the corrected graticule, qualifiers and three UTM columns."""
+    import numpy as np
+    from pyproj import Transformer
+
+    slug = "misti-sacarosa"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(groups) == 40 and groups.keys() == totals.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 40
+    assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 13
+
+    def pixel(r):
+        return [float(r["X_px"]), float(r["Y_px"]), 1.]
+
+    ticks = read(audit / "ticks.csv")
+    axes = []
+    for axis in ("longitude", "latitude"):
+        points = [r for r in ticks if r["Axis"] == axis]
+        axes.append(np.linalg.lstsq([pixel(r) for r in points],
+                                    [float(r["Used"]) for r in points], rcond=None)[0])
+    marks = read(audit / "marks.csv")
+    assert [r["ID"] for r in marks] == [f"H{i:02d}" for i in range(1, 38)] + ["X75"]
+    assert marks[-1]["Kind"] == "unassigned" and "X75" not in groups
+    for r in marks[:-1]:
+        key = r["ID"]
+        bed, = groups[key]
+        assert (bed["Phases"], bed["SequenceScope"]) == ("ALL", "cumulative_all")
+        location = np.asarray(axes) @ pixel(r)
+        partial = r["First_cm"].startswith(">")
+        assert bed["SectionCompleteness"] == ("partial" if partial else "complete")
+        for row in (bed, totals[key]):
+            assert row["Kind"] == r["Kind"] == ("lower_limit" if partial else "measurement")
+            assert row["Limit_cm" if partial else "Thickness"] == r["First_cm"].lstrip(">")
+        fixes = [[float(q["Lon"]), float(q["Lat"])] for q in (r, bed, totals[key])]
+        assert np.allclose(fixes, location, rtol=0, atol=6e-8)
+
+    utm = Transformer.from_crs(32719, 4326, always_xy=True)
+    logs = {r["ID"]: r for r in read(audit / "logs.csv")}
+    assert set(logs) == {"C04", "C06", "C16"}
+    for key, e, n, beds in (("C04", 233454, 8198282, [45, 52]),
+                            ("C06", 231326, 8192392, [45, 65]),
+                            ("C16", 233192, 8189292, [10, 20, 60, 4])):
+        r = logs[key]
+        assert (int(r["E"]), int(r["N"])) == (e, n)
+        assert [int(x) for x in r["Base_to_top_cm"].split("+")] == beds
+        assert int(r["Printed_cm"]) == (101 if key == "C16" else sum(beds))
+        assert int(totals[key]["Thickness"]) == int(r["Used_cm"]) == sum(beds)
+        assert {b["Phases"]: int(b["Thickness"]) for b in groups[key]} == {
+            "Lower": beds[0], "Upper": sum(beds[1:])}
+        for row in [totals[key], *groups[key]]:
+            assert np.allclose([float(row["Lon"]), float(row["Lat"])],
+                               utm.transform(e, n), rtol=0, atol=6e-8)
