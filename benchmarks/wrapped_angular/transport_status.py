@@ -70,7 +70,7 @@ def validate(folder, identity, reference=None):
         return "wrong reference"
     if not verified_release(folder, identity):
         return "invalid fit"
-    if not verified_estimates(folder, folder / "volume-methods"):
+    if not verified_estimates(folder, folder / "volume-methods", archived=True):
         return "invalid volume laws"
     return "verified"
 
