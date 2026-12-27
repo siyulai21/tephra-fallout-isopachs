@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **4.26 km³ of bulk fallout** includes 3.253 km³ inside the 13.5 cm isopach and 1.007 km³ (23.6%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 4.165 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 4.26 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **4.529 km³ of bulk fallout** includes 3.406 km³ inside the 11.3 cm isopach and 1.123 km³ (24.8%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 4.447 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 4.529 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-neltume/provenance.json)
 
 [Phase observations](../../data/inputs/mocho-neltume-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 63 partial
 
-The inner loops feed into a slender northward plume without a circular skirt. The 4 cm tip reaches 182 km, beyond most measurements. Both the 4 and 8 cm contours depend on extrapolation.
+The inner loops feed into a slender northward plume without a circular skirt. The 4 cm tip reaches 196 km, beyond most measurements. Both the 4 and 8 cm contours depend on extrapolation. **Limited contour support (extended-perimeter).**
 
 ![Mocho-Choshuenco, Neltume eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 61 of 63 accepted records. The largest gap between station bearings spans 128.9° clockwise from 132.7°. It accounts for **0.0439 km³ (1.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 61 of 63 accepted records. The largest gap between station bearings spans 128.9° clockwise from 132.7°. It accounts for **0.0467 km³ (1.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 14.24 | 4.287 | 17.75 | 3.935 |
+| 14.24 | 4.755 | 17.18 | 4.202 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.14 and 73.3 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.14 and 73.3 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

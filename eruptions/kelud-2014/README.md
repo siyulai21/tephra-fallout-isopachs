@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 148 observations · **0.3159 km³ of bulk fallout** includes 0.1222 km³ inside the 0.21 cm isopach and 0.1937 km³ (61.3%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3035 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3159 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 148 observations · **0.317 km³ of bulk fallout** includes 0.1738 km³ inside the 0.105 cm isopach and 0.1432 km³ (45.2%) in the segmented exponential tail. The extended-perimeter screen retains 29 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2666 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.317 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/kelud-2014-reported.csv) · [Fitting CSV](../../data/inputs/kelud-2014-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8d20f38b3a117fcfb8bf0214430b62e3e8f83726/eruptions/kelud-2014/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/kelud-2014/provenance.json) · [Field audit and sensitivity](../../data/audits/kelud-2014/README.md)
 
 [Phase observations](../../data/inputs/kelud-2014-phases.csv) · [148 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 142 complete, 6 partial
 
-The westward lobe narrows smoothly toward the vent. The half-centimetre tip extends well beyond the westernmost stations, while many lateral observations lie outside it. **More than half of the estimate depends on extrapolation. The 0.5 cm line encloses only 99/148 records.**
+The westward lobe narrows smoothly toward the vent. The half-centimetre tip extends well beyond the westernmost stations, while many lateral observations lie outside it. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 99/148 records.**
 
 ![Kelud (Indonesia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 99 of 148 accepted records. The largest gap between station bearings spans 41.7° clockwise from 143.6°. It accounts for **0.000518 km³ (0.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 99 of 148 accepted records. The largest gap between station bearings spans 41.7° clockwise from 143.6°. It accounts for **0.000517 km³ (0.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.3257 | 0.3038 | 7.027 | 7.027 |
+| 0.3257 | 0.2783 | 6.041 | 6.041 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.168 and 0.886 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.168 and 0.886 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

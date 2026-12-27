@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 30 observations · **0.1199 km³ of bulk fallout** includes 0.1043 km³ inside the 9.51 cm isopach and 0.01556 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1175 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1199 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 30 observations · **0.1242 km³ of bulk fallout** includes 0.1086 km³ inside the 6.73 cm isopach and 0.01559 km³ (12.6%) in the segmented exponential tail. The extended-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1224 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1242 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/vourvoulos-reported.csv) · [Fitting CSV](../../data/inputs/vourvoulos-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vourvoulos/provenance.json) · [Field audit and sensitivity](../../data/audits/vourvoulos/README.md)
 
 [Phase observations](../../data/inputs/vourvoulos-phases.csv) · [30 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 0 partial
 
-The local rings spread widely east and west across the caldera. Rim outcrops constrain the near field, leaving the width and orientation of the outer marine contours uncertain.
+The local rings spread widely east and west across the caldera. Rim outcrops constrain the near field, leaving the width and orientation of the outer marine contours uncertain. **Limited contour support (extended-perimeter).**
 
 ![Vourvoulos (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 27 of 30 accepted records. The largest gap between station bearings spans 88.9° clockwise from 15.8°. It accounts for **0.0342 km³ (28.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 28 of 30 accepted records. The largest gap between station bearings spans 88.9° clockwise from 15.8°. It accounts for **0.0354 km³ (28.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.6898 | 0.1184 | 0.1374 | 0.125 |
+| 0.6898 | 0.1252 | 0.1404 | 0.1404 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.264 and 2.31 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.264 and 2.31 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

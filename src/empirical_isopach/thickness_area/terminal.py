@@ -31,6 +31,31 @@ def terminal_band(table):
     return None, np.array([], dtype=int)
 
 
+def single_field_band(table):
+    """Extend a screened survey toward thinner, continuously bracketed levels.
+
+    A small hull fraction alone cannot start a new band. Require unambiguous
+    bounds at three distinct locations on either side of each added level.
+    Joint components keep their original screen, as do sparse fallbacks.
+    """
+    screen, ix = terminal_band(table)
+    if screen not in ("quarter-perimeter", "limited-perimeter") or ix[0] == 0:
+        return screen, ix
+    first = ix[0]
+    while first > 0:
+        outer, inner = table.iloc[first - 1], table.iloc[first]
+        if not (outer["rank"] + 1 == inner["rank"]
+                and np.isfinite(outer.area_km2) and outer.area_km2 > inner.area_km2
+                and not outer.reaches_earth_rim and outer.area_refinement <= .05
+                and outer.perimeter_in_hull >= .05 and outer.thicker_sites >= 3
+                and outer.bounded_thinner_sites >= 3):
+            break
+        first -= 1
+    if first == ix[0]:
+        return screen, ix
+    return "extended-perimeter", np.arange(first, ix[-1] + 1)
+
+
 def _continue(band, stop):
     outer = band.iloc[0]
     x, t = float(outer.sqrt_area_km), float(outer.thickness_cm)
@@ -49,7 +74,10 @@ def _continue(band, stop):
 
 def terminal_estimate(table, stop):
     """Keep complete mapped columns inside the anchor. Replace only the outside."""
-    screen, ix = terminal_band(table)
+    return _estimate(table, stop, *terminal_band(table))
+
+
+def _estimate(table, stop, screen, ix):
     if not len(ix):
         return None
     outer = table.iloc[ix[0]]
@@ -59,7 +87,9 @@ def terminal_estimate(table, stop):
                 one_octave_km3=_continue(table.iloc[ix[:5]], stop)["volume_km3"],
                 outer_cm=float(outer.thickness_cm), outer_sqrt_area_km=float(outer.sqrt_area_km),
                 mapped_core_km3=float(outer.enclosed_km3), bracketed_ranks=len(ix),
-                thicker_sites=int(outer.thicker_sites), thinner_sites=int(outer.thinner_sites),
+                thicker_sites=int(outer.thicker_sites),
+                thinner_sites=int(outer.bounded_thinner_sites if screen == "extended-perimeter"
+                                  else outer.thinner_sites),
                 perimeter_in_hull=float(outer.perimeter_in_hull))
 
 
@@ -96,7 +126,7 @@ def segmented_tail(estimate, stop):
 
 def segmented_estimate(table, stop):
     """Use the same observed anchor and initial slope for both SPS products."""
-    single = terminal_estimate(table, stop)
+    single = _estimate(table, stop, *single_field_band(table))
     if single is None:
         return None
     return segmented_tail(single, stop)

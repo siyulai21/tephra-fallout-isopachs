@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.2239 km³ of bulk fallout** includes 0.1062 km³ inside the 13.5 cm isopach and 0.1177 km³ (52.6%) in the segmented exponential tail. The quarter-perimeter screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 0.189 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2239 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.2194 km³ of bulk fallout** includes 0.1151 km³ inside the 11.3 cm isopach and 0.1043 km³ (47.5%) in the segmented exponential tail. The extended-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 0.1893 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2194 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/cotopaxi-layer-5-reported.csv) · [Fitting CSV](../../data/inputs/cotopaxi-layer-5-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cotopaxi-layer-5/provenance.json) · [Field audit and sensitivity](../../data/audits/cotopaxi-layer-5/README.md)
 
 [Phase observations](../../data/inputs/cotopaxi-layer-5-phases.csv) · [27 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 0 partial
 
-The more rounded western lobe retains a steep eastern side. The 8 cm contour bridges a broad southern gap between stations. **More than half of the estimate depends on extrapolation.**
+The more rounded western lobe retains a steep eastern side. The 8 cm contour bridges a broad southern gap between stations. **Limited contour support (extended-perimeter).**
 
 ![Cotopaxi Layer 5 (Ecuador) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 27 of 27 accepted records. The largest gap between station bearings spans 220.3° clockwise from 352.9°. It accounts for **0.0203 km³ (9.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 27 of 27 accepted records. The largest gap between station bearings spans 220.3° clockwise from 352.9°. It accounts for **0.02 km³ (9.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.1822 | 0.1894 | 13.5 | 0.1847 |
+| 0.1822 | 0.1893 | 9.022 | 0.1835 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.113 and 0.378 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.113 and 0.378 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 82 observations · **38.08 km³ of bulk fallout** includes 24.1 km³ inside the 2.83 cm isopach and 13.98 km³ (36.7%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 33.9 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 38.08 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 82 observations · **37.47 km³ of bulk fallout** includes 25.32 km³ inside the 2.38 cm isopach and 12.14 km³ (32.4%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.19 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 37.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/tokachi-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/tokachi.md)
 
 [Phase observations](../../data/inputs/toya-phases.csv) · [82 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 9 partial
 
-The 4 cm loop encloses 78 of 82 sites. The eastern shoulder passes through Tokachi with medians compatible with the five new bounds. Sparse western and southern stations and sensitivity to the two thin symbols limit confidence in closure.
+The 4 cm loop encloses 78 of 82 sites. The eastern shoulder passes through Tokachi with medians compatible with the five new bounds. Sparse western and southern stations and sensitivity to the two thin symbols limit confidence in closure. **Limited contour support (extended-perimeter).**
 
 ![Tōya caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 78 of 82 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **5.93 km³ (15.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 78 of 82 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **5.82 km³ (15.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 56.36 | 33.89 | 399.8 | 30.79 |
+| 56.36 | 34.04 | 309.6 | 31.38 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 24.8 and 328 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 24.8 and 328 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

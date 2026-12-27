@@ -62,6 +62,13 @@ def test_rank_screen_rejects_single_location_ambiguous_bound_and_separated_runs(
     ranks, _, _ = rank_table(field, obs)
     at_one = ranks[ranks.thickness_cm == 1].iloc[0]
     assert (at_one.thicker_sites, at_one.thinner_sites) == (2, 4)
+    assert at_one.bounded_thinner_sites == 4
+    # A positive minimum can bound the thick side. Even a low minimum
+    # outside the loop cannot establish a thin-side bound.
+    obs.reported_minimum[[0, 4]] = True
+    alternative, _, _ = rank_table(field, obs)
+    one = alternative[alternative.thickness_cm == 1].iloc[0]
+    assert (one.thicker_sites, one.thinner_sites, one.bounded_thinner_sites) == (2, 4, 3)
     assert "5" not in at_one.thicker_row_ids.split() and "5" not in at_one.thinner_row_ids.split()
     assert not len(select_ranks(ranks, 0.5))
     table = pd.DataFrame(

@@ -17,7 +17,7 @@ from ..models.wrapped_angular.report import OBSERVATION_MODEL, digest, publicati
 from ..visualization.deposit_field import read_grid
 from .classical_thinning import choose_count, exponential_segments, ordered_ranks, outward_weibull, Power
 from ..models import STEERED
-from .terminal import SEGMENTED, terminal_band, segmented_estimate
+from .terminal import SEGMENTED, single_field_band, segmented_estimate
 from .contours import SCREENS, rank_table, select_ranks, superlevels
 
 PROTOCOL = "wrapped-all-site-thickness-area-v2"
@@ -176,7 +176,7 @@ def write_estimates(fit, stage, data, meta):
     steered = manifest["identity"].get("model") == STEERED
     terminal = None
     if steered:
-        principal, ix = terminal_band(ranks)
+        principal, ix = single_field_band(ranks)
         terminal = segmented_estimate(ranks, stop)
         if (bool(terminal) != bool(native["terminal"]) or (terminal and (
                 terminal.keys() != native["terminal"].keys() or any(

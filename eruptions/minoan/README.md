@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 169 observations · **29.5 km³ of bulk fallout** includes 22.01 km³ inside the 1 cm isopach and 7.496 km³ (25.4%) in the segmented exponential tail. The quarter-perimeter screen retains 35 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 28.12 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 29.5 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 169 observations · **35.25 km³ of bulk fallout** includes 29.08 km³ inside the 0.21 cm isopach and 6.171 km³ (17.5%) in the segmented exponential tail. The extended-perimeter screen retains 44 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.37 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 35.25 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/pulse-overlay-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [192 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 89 partial
 
-The inner eastward lobe broadens over the Aegean. The 2 cm line encloses 155 of 169 records and extends well east of the station network. The segmented continuation starts at 1 cm, below the display limit.
+The inner eastward lobe broadens over the Aegean. The 2 cm line encloses 155 of 169 records and extends well east of the station network. The segmented continuation starts at 0.210 cm, below the display limit. **Limited contour support (extended-perimeter).**
 
 ![Minoan eruption of Santorini (Thera) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 155 of 169 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.471 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 155 of 169 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.675 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -60,9 +60,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 44.83 | 28.46 | 318.8 | 30.43 |
+| 44.83 | 34.46 | 124.8 | 32.58 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 23.8 and 122 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 23.8 and 122 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

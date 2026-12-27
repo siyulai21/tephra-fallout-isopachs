@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 97 observations · **0.283 km³ of bulk fallout** includes 0.2126 km³ inside the 3.36 cm isopach and 0.0704 km³ (24.9%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2763 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.283 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 97 observations · **0.3265 km³ of bulk fallout** includes 0.2344 km³ inside the 2.38 cm isopach and 0.0921 km³ (28.2%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3202 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3265 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/akechi-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/akechi.md)
 
 [Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 91 complete, 6 partial
 
-The sharp local gradient relaxes eastward and the thinner contours widen northward. The western side stays short. Offshore arcs bridge a gap between the island and mainland surveys.
+The sharp local gradient relaxes eastward and the thinner contours widen northward. The western side stays short. Offshore arcs bridge a gap between the island and mainland surveys. **Limited contour support (extended-perimeter).**
 
 ![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 89 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0251 km³ (8.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 92 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0259 km³ (7.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 15.05 | 0.2849 | 0.8454 | 0.8454 |
+| 15.05 | 0.334 | 1.024 | 1.024 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.85 and 45.6 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.85 and 45.6 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

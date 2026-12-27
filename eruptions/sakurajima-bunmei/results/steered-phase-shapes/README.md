@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 115 accepted observations · 1471–1476 CE · P3 fallout · 115 sites including Matsumoto trench 6
 
-**0.5574 km³ of bulk fallout** includes 0.4187 km³ inside the 8 cm isopach and 0.1387 km³ (24.9%) in the segmented exponential tail. The quarter-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5403 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.5574 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 1.502 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.6522 and 4.493 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.6968 km³ of bulk fallout** includes 0.5173 km³ inside the 3.36 cm isopach and 0.1795 km³ (25.8%) in the segmented exponential tail. The extended-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.672 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6968 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 1.502 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.6522 and 4.493 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -29,13 +29,13 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0332 km³ (6.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0448 km³ (6.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 4 | 53.4 km | 79.5° | 3/101 | 0/2 | 1 | 0 |
+| 4 | 62.9 km | 81.0° | 1/101 | 0/2 | 1 | 0 |
 | 8 | 41.8 km | 75.5° | 8/91 | 0/2 | 8 | 0 |
 | 16 | 28.8 km | 68.0° | 9/68 | 0/2 | 8 | 0 |
 | 32 | 20.1 km | 61.5° | 13/43 | 0/2 | 6 | 1 |

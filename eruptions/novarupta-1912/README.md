@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **25.48 km³ of bulk fallout** includes 15.24 km³ inside the 1.68 cm isopach and 10.24 km³ (40.2%) in the segmented exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 23.97 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 25.48 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **27.27 km³ of bulk fallout** includes 16.45 km³ inside the 1.41 cm isopach and 10.81 km³ (39.7%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 25.78 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 27.27 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/swan-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/SWAN.md)
 
 [Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [108 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 64 complete, 44 partial
 
-Smooth nested loops extend southeast from the near-vent cluster. The distal pair sits north of the main axis. The wide marine tip has little direct control and combines several episodes.
+Smooth nested loops extend southeast from the near-vent cluster. The distal pair sits north of the main axis. The wide marine tip has little direct control and combines several episodes. **Limited contour support (extended-perimeter).**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 75 of 83 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.443 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 75 of 83 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.473 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -62,9 +62,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 47.76 | 24.87 | 153.5 | 153.5 |
+| 47.76 | 26.76 | 153.5 | 153.5 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 20.6 and 132 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 20.6 and 132 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

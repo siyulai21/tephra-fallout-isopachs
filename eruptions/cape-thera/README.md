@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 29 observations · **0.8683 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.3037 km³ (35.0%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8408 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.8683 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 29 observations · **0.9691 km³ of bulk fallout** includes 0.6119 km³ inside the 4 cm isopach and 0.3571 km³ (36.9%) in the segmented exponential tail. The extended-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9479 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9691 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/cape-thera-reported.csv) · [Fitting CSV](../../data/inputs/cape-thera-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cape-thera/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-thera/README.md)
 
 [Phase observations](../../data/inputs/cape-thera-phases.csv) · [29 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 24 partial
 
-The 1 cm contour encloses 27 of 29 sites. The intermediate view follows the east-southeast extension past the inner Phira cluster. The line closes about 133 km from the vent. The tentative 42 cm LC21 correlation and sparse marine control make this closure uncertain. Inspect the 123° gap to the west and compare the land-only fit in the audit.
+The 2 cm contour encloses 27 of 29 records. The intermediate view follows the east-southeast extension past the inner Phira cluster. The line closes about 119 km from the vent. A tentative 42 cm LC21 correlation and sparse marine control make this closure uncertain. Inspect the 123° gap to the west and compare the land-only fit in the audit. **Limited contour support (extended-perimeter).**
 
 ![Cape Thera (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 27 of 29 accepted records. The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.0288 km³ (3.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 27 of 29 accepted records. The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.0327 km³ (3.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -22,7 +22,7 @@ The median grid peaks at 300 cm at the vent. The nearest accepted site is 2.39 k
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 7/7 | 7 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 5.517 | 0.8841 | 14.93 | 0.8132 |
+| 5.517 | 1.009 | 14.49 | 0.9296 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.97 and 19 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.97 and 19 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

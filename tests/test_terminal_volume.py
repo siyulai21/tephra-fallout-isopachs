@@ -5,7 +5,9 @@ import pandas as pd
 import pytest
 from scipy.integrate import quad
 
-from src.empirical_isopach.thickness_area.terminal import terminal_estimate, terminal_band
+from src.empirical_isopach.thickness_area.terminal import (
+    segmented_estimate, single_field_band, terminal_band, terminal_estimate,
+)
 
 
 def ranks(n=13):
@@ -69,3 +71,26 @@ def test_long_survey_subtitle_stays_inside_volume_chart(tmp_path):
     header = pixels[:pixels.shape[0] // 8, :, :3]
     assert header.min() < .5
     assert header[:, :8].min() > .95 and header[:, -8:].min() > .95
+
+
+def test_single_field_can_extend_a_strong_band_but_only_contiguously():
+    table = ranks()
+    table["bounded_thinner_sites"] = 3
+    table.loc[:3, "perimeter_in_hull"] = .05
+    # Keep the original selection for joint components. The published single
+    # survey has evidence to continue another octave.
+    assert terminal_estimate(table, 500.)["outer_cm"] == 2.
+    extended = segmented_estimate(table, 500.)
+    assert extended["screen"] == "extended-perimeter"
+    assert extended["outer_cm"] == 1.
+    assert extended["bracketed_ranks"] == 13
+    for key, value in (("bounded_thinner_sites", 2), ("thicker_sites", 2),
+                       ("rank", 0), ("area_km2", 1.), ("perimeter_in_hull", .049),
+                       ("area_refinement", .051), ("reaches_earth_rim", True)):
+        broken = table.copy()
+        broken.loc[2, key] = value
+        assert single_field_band(broken)[1].tolist() == list(range(3, 13)), key
+    table.loc[:, "perimeter_in_hull"] = .05
+    assert single_field_band(table)[0] == "sparse-brackets"
+    table.loc[:, "thicker_sites"] = 0
+    assert segmented_estimate(table, 500.) is None
