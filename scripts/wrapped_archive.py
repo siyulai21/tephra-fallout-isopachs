@@ -42,7 +42,25 @@ DRIFTWOOD_EDITION = "815f20d49435d62e877b513f346eacced81519de"
 IRPINIA_EDITION = "249ce780bcf1d332772f42a193146e7992c42eb2"
 BAIKOVO_EDITION = "200b75524666b9193bc31258cbb6a37900d64d4e"
 FENNER_EDITION = "21b711e583f92485311db9a3957161a497ab3cd6"
+HESSE_EDITION = "087d0e69beea28c2211b87bc95275f6eda10cbf6"
 SURVEY_PATHS = {
+    HESSE_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("laacher-see", "-nussbaumer", "hesse"),
+            ("mazama", "-paulina", "blues"),
+            ("monte-burney-mb2", "-stewart", "bahamondes"),
+            ("reclus-r1", "-uribe", "hambre"),
+            ("shikotsu-1", "-outcrops", "terraces"),
+            ("sunset-crater-1085", "", "prairie"),
+            ("toya", "-outcrops", "terraces"),
+        )
+        for role in ("phases", "reported", "fitting")
+    } | {
+        "data/audits/Laacher-See/second-review/archive-core-probes.json":
+        "data/replay/laacher-see-pre-hesse-probes.json",
+    },
     FENNER_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

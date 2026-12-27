@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "7944872e452aa870eecdb57c9e2283c1392dc58171a0f9a5ac2fde46e1865f3e",
+      "definition": "Lower, middle and upper Laacher See airfall, including two undivided Hessian marker beds."
+    }
+  },
+  "accounts": "audits/Laacher-See/second-review/hesse.md",
+  "previous_audit": "audits/Laacher-See/second-review/nussbaumer-provenance.json",
+  "phase_register": "inputs/laacher-see-phases.csv",
+  "phase_sha256": "1eb39d67da63dc1df8a0520299b96a19a5398c8e972d212015d181c24c91f456",
+  "fitting_sha256": "f949126abb175c655f57e4201b1017bf01e1c707d266cd0d7dff22825d19add0",
+  "rows_fitted": 168,
+  "reported_events": {
+    "interval": 56,
+    "measurement": 90,
+    "upper_limit": 13,
+    "lower_limit": 9
+  },
+  "source_sha256": {
+    "audits/Laacher-See/second-review/eifel.csv": "ac80576dec42fd6cba6c94e52ff37e4f1520771f2c6e8f15585aa5c1cf39b068",
+    "audits/Laacher-See/second-review/swiss.csv": "bc94b90ad2a9b40eb181cdb95ca47b2039b12ee2d23e0d97bcc00410a694e42f",
+    "audits/Laacher-See/second-review/field-sources.csv": "a563e60135d7df94bf28d1766225eb2ff2c756d93a25715757fc2d93e5c22711",
+    "audits/Laacher-See/second-review/decisions.csv": "4f41d3b57d5be099e47b3dc5b67992472a6b6198633ed016fe8c7f26bacb31cd",
+    "audits/Laacher-See/second-review/roesch.csv": "dc05ba99aca0f73bb12b68e399276b52cdf0996f88e8f9436fad428066246e4a",
+    "audits/Laacher-See/second-review/bad-soden.svg": "03df0eff73d2e2bd467a28918b20a794611a9c8d7b49ba10496f97317345d822"
+  },
+  "archive_records": 495,
+  "archive_sha256": "757d3ba91d5b8cb3aeba3703ceb26c8ea219c1516f4a27b5837984a80bb7c6dd",
+  "primary_sources": {
+    "LST-240": {
+      "url": "https://e-docs.geo-leo.de/server/api/core/bitstreams/28d6d848-6f03-498f-a178-f863f2d53fef/content",
+      "sha256": "7162828a505fe4e05497e63dae58151b42f2412ef51a7963464bf7fd42151896",
+      "file": "Geologisches_Jahrbuch_Hessen_1987_Band_115_239_244.pdf"
+    },
+    "LST-361": {
+      "url": "https://e-docs.geo-leo.de/server/api/core/bitstreams/054185b2-4a74-4fa9-81c5-52f0677ae080/content",
+      "sha256": "1701df49a91efe4d3af2380b8bc187a44e3701a58d4eafd6aacd44aa3786bb72",
+      "file": "Geologisches_Jahrbuch_Hessen_1984_Band_112_77_81.pdf"
+    }
+  }
+}

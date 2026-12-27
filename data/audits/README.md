@@ -38,10 +38,11 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) |
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Kurile Lake KO | [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
-| Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
+| Laacher See | LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
-| Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Mazama | Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Monte Burney MB2 | [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |
 | Minoan | Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
@@ -58,17 +59,18 @@ An audit traces a published measurement or bound to a site, records its units an
 | Novarupta 1912 | [Expedition logs](novarupta-1912/FENNER.md) · [Field audit](novarupta-1912/README.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Phase correlations](Pinatubo-1991/PHASES.md) · [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Raluan Scoria | [New Britain survey](raluan-scoria/README.md) · [Station readings](raluan-scoria/marks.csv) · [Registration](raluan-scoria/controls.csv) |
-| Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 30 sites including three beds at Lago Dorotea. |
+| Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Santa María, October 1902 | [Field logs and regional returns](santa-maria-1902/README.md), [map stations](santa-maria-1902/marks.csv) and [place matches](santa-maria-1902/places.csv). |
-| Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
+| Shikotsu | GSJ thickness qualifiers, near-vent logs, [Taishō sections](shikotsu-1/taisho.md) and offshore horizons. [Field audit](shikotsu-1/README.md) |
 | Soufrière St Vincent 2021 | [Preserved sequence](soufriere-st-vincent-2021/AIRFALL.md) · [U1 and U2 studies](soufriere-st-vincent-2021/README.md) · [Sections](soufriere-st-vincent-2021/sequence/README.md) · [Density](soufriere-st-vincent-2021/specimens/README.md) |
 | Sii Aks (Tseax), c. 1700 | [Satellite and main-cone fall](sii-aks-1700/README.md) from [96 table rows](sii-aks-1700/field.csv) and [57 mapped marks](sii-aks-1700/marks.csv). |
 | Spurr, Crater Peak, 1992 | [1992 minimum thicknesses](spurr-1992/README.md#all-phase-reconstruction) · [June, August and September surveys](spurr-1992/README.md#separate-episode-surveys) · [Photographs and archive positions](spurr-1992/archives/README.md) · [Validation design for narrow surveys](spurr-1992/FORECAST-PLAN.md) |
 | Sunset Crater, c. 1085 CE | [Sequence and survey audit](sunset-crater-1085/README.md), [station checks](sunset-crater-1085/stations.csv) and [column contacts](sunset-crater-1085/columns.csv). |
+| Tōya | [Field review](toya/README.md) · [Rikuchū-Ōno logs](toya/rikuchu-ono.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |

@@ -1,8 +1,8 @@
 # Monte Burney, MB2
 
-**Steered Phase Shapes** · 33 accepted observations · ~4.2 cal ka BP · MB2 fallout · 33 sites including Lake Stewart and two 2004 fjord cores
+**Steered Phase Shapes** · 33 accepted observations · ~4.2 cal ka BP · MB2 fallout in Patagonia including Lake Stewart and the fjord cores
 
-**17.73 km³ of bulk fallout** includes 4.225 km³ inside the 2.38 cm isopach and 13.51 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 13.84 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 17.73 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 10.24 km³. The pointwise 25th and 75th percentile surfaces integrate to 5.293 and 26.38 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**17.71 km³ of bulk fallout** includes 4.221 km³ inside the 2.38 cm isopach and 13.48 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 13.83 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 17.71 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 10.24 km³. The pointwise 25th and 75th percentile surfaces integrate to 5.292 and 26.36 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -13,8 +13,8 @@
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
 | Geographic blocks | 29 | 1.014 | 100.0% | 1 | 1.313 | 0.539 |
-| Quadrants | 29 | 1.609 | 100.0% | 1 | 0.417 | 0.909 |
-| Outer distance band | 9 | 0.911 | 100.0% | 0 | — | 0.463 |
+| Quadrants | 29 | 1.609 | 100.0% | 1 | 0.417 | 0.908 |
+| Outer distance band | 9 | 0.912 | 100.0% | 0 | — | 0.463 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 

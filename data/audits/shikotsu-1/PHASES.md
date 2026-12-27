@@ -1,8 +1,10 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [306 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+[Taishō terrace logs](taisho.md) add 24 intact local beds and three minima from a named pumice fall package. The register has 344 readings at 336 sections, including three additional sections outside the quantitative survey.
 
-[The 1996 guide](outcrops.md) identifies the pumice below Spfl at S071 and S072, two measured 15 cm beds in partial sections. [Reported survey](../../inputs/shikotsu-1-outcrops-reported.csv) · [Fitting data](../../inputs/shikotsu-1-outcrops-fitting.csv)
+**Current primary survey** · [333 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+
+[The 1996 guide](outcrops.md) identifies the pumice below Spfl at S071 and S072, two measured 15 cm beds in partial sections. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-fitting.csv)
 
 [The Chitose columns](chitose.md) add eight bounded Spfa-1 beds and one open minimum. The station map supports kilometre-scale positions.
 
@@ -156,7 +158,7 @@ Use full-page `pdftoppm -singlefile -f N -l N -scale-to H -png` renders, with x 
 
 ## Spfa-1 in the original field surveys
 
-For 64 stations, the source explicitly identifies the fall package. `Spfa1_package` with `phase_subset` and `certain` records that level of attribution. Individual B pulses remain unresolved. All amounts, qualifiers and station coordinates stay as published in the [survey](../../inputs/shikotsu-1-outcrops-reported.csv).
+For 64 stations, the source explicitly identifies the fall package. `Spfa1_package` with `phase_subset` and `certain` records that level of attribution. Individual B pulses remain unresolved. All amounts, qualifiers and station coordinates stay as published in the [survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv).
 
 * **59 Y00 stations.** [Yamagata (2000), pp. 447–448, Figs. 3–4](https://juen.repo.nii.ac.jp/record/4757/files/kiyo19_2-04.pdf#page=3) defines Spfa-1 as Unit 4 of eleven, separates Spfl (5–7), and maps the thickness of Unit 4 in the section on pumice fall. Use only the [accepted individual Fig. 4 symbols](map-registration.csv). Fig. 3 shows a current interbed in the idealized column. It supplies no additional fall thickness. The 600 cm Bibi maximum is already represented at S060. Around Noboribetsu (Y00-011, -012, -013) the author considers a possible south-directed fall unit within this distribution. Preserve its reported Spfa-1 membership without assigning the same pulse to both lobes.
 * **Local coverage.** Yamagata restricts other minor units to the caldera surroundings and describes poor exposure under thick current deposits there. At the two rim-area symbols Y00-005 and Y00-009 (about 10 and 14 km from the vent) only the selected Unit 4 bed is established. Mark both sections `partial`. The other 57 accepted symbols are farther afield, where the author's local inventory supports retaining `complete` as an inference. The map alone supplies no observed upper or lower contacts. No missing phase receives a zero.

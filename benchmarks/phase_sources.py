@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "comparisons/phase-fields/sources"
 MAZAMA = DATA / "audits/Mazama"
+BLUE_MOUNTAINS = DATA / "sources/mazama/blues-soils.csv"
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
 SOURCE = DATA / "sources/pinatubo-1991"
@@ -589,6 +590,8 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
     yield from mazama_glacier_bogs(vent)
+    for row in rows(BLUE_MOUNTAINS):
+        yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1")
@@ -2226,6 +2229,10 @@ def verify_companions():
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
+            for row in rows(BLUE_MOUNTAINS):
+                site = {key: row.get(key, "") for key in survey[0]}
+                site["Pseudo"] = "No"
+                survey.append(site)
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":

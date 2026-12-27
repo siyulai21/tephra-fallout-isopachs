@@ -1,6 +1,6 @@
 # Shikotsu beds in the 1996 outcrop guide
 
-The [revised survey](../../inputs/shikotsu-1-outcrops-reported.csv) retains **306 sites**. Eleven anonymous GSJ entries now have field names. Five positions change. At Cape Ranpoge and Kyōgoku the 15 cm readings are measurements of the pumice **below** Spfl. Each supplies a minimum for the full eruption. The [fitting table](../../inputs/shikotsu-1-outcrops-fitting.csv) uses 15 cm at each and preserves its lower-limit field. The [phase table](../../inputs/shikotsu-1-phases.csv) has 317 rows at 309 sections, 246 complete and 63 partial.
+The [revised survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv) retains **306 sites**. Eleven anonymous GSJ entries now have field names. Five positions change. At Cape Ranpoge and Kyōgoku the 15 cm readings are measurements of the pumice **below** Spfl. Each supplies a minimum for the full eruption. The [fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-fitting.csv) uses 15 cm at each and preserves its lower-limit field. The [phase table](../../inputs/shikotsu-1-phases.csv) has 317 rows at 309 sections, 246 complete and 63 partial.
 
 [Field changes](outcrops.csv) · [New receipt](outcrops-provenance.json) · [Previous Chitose receipt](chitose-provenance.json) · [Earlier GSJ ledger](localities.csv) · [Other fall phases](PHASES.md)
 

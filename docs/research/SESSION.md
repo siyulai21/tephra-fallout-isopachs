@@ -8,15 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 27 December 2026 UTC · Seven surveys
+
+Added 56 observations and corrected three coordinates across two sites. [Taishō](../../data/audits/shikotsu-1/taisho.md) gives 24 intervals and three minima. Check Fig. 10 against an independent ruler. [Rikuchū-Ōno](../../data/audits/toya/rikuchu-ono.md) gives three beds. Keep the westward reading at 90 pending independent station evidence.
+
+[Hessen](../../data/audits/Laacher-See/second-review/hesse.md) adds two whole beds without member assignments. Zwingenberg B remains outside the fit. [Oregon](../../data/audits/Mazama/BLUES.md) contributes 20 conditional ceilings, [Wupatki](../../data/audits/sunset-crater-1085/README.md) three minima. For [Reclús](../../data/audits/reclus-r1/README.md), seek a photograph or log of the actual contacts at Beef-Penguin. The conditional interval has more leverage than the PH correction shared with [MB2](../../data/audits/monte-burney-mb2/README.md).
+
 ## Handover on 27 December 2026 UTC · Discovery, Whakamaru
 
 [Rangitawa Tephra](../../data/audits/whakamaru-rangitawa/README.md) adds 36 sections, ten with basal and later ash. Resolve ODP 1124D individual layers against the original AT depths, check the 591 anomaly and recover the Palmer and Manning logs. The four Conrad cores together strongly affect volume.
-
-## Handover on 27 December 2026 UTC · Five revised surveys
-
-Added 24 survey sites across 32 new logged sections and refined 20 existing sections. The two [Toba interbeds](../../data/audits/YTT/unit2.md) strongly affect volume. Seek original locations and check airborne deposition. Verify the thin [Itō bed](../../data/audits/aira-osumi/PHASES.md), [Idaho control stand](../../data/audits/mount-st-helens-1980/bilderback.md) and [Observation Mountain cut](../../data/audits/novarupta-1912/FENNER.md).
-
-For [Cordón Caulle](../../data/audits/cordon-caulle-2011/RUTA215.md), recover Romero et al. (2024) Table S1. Match profiles b–d before adding sites and resolve the 49 vs. 57 cm discrepancy at a. Keep the [Pinatubo marine units](../../data/audits/Pinatubo-1991/PHASES.md) distinct from C1 and C2.
 
 ## Session cadence
 

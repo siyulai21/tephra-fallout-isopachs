@@ -24,14 +24,18 @@ BTM_POSITIONS = {
 OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
           "NRCS-BROWLO", "NRCS-DEADWILMA", "NRCS-KAWAK", "NRCS-KLAWHOP", "NRCS-PITSUA",
-          "NRCS-TOOTHCOMB", "NRCS-KOTZMAN", "NRCS-IPSOOT", "NRCS-CROSSWHITE"}
+          "NRCS-TOOTHCOMB", "NRCS-KOTZMAN", "NRCS-IPSOOT", "NRCS-CROSSWHITE",
+          "NRCS-HARL", "NRCS-REBARROW", "NRCS-SHARPRIDGE", "NRCS-SLAUGHTERHOUSE", "NRCS-STALTER",
+          "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
+          "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
+          "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 162, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 20, 34, 14),
-    ("mazama", 567, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 147),
+    ("mazama", 587, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 167),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -105,7 +109,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 154),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 354)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 374)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -606,7 +610,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 219 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 239 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

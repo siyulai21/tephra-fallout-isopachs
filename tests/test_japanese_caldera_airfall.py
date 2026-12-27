@@ -59,7 +59,19 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     old = {r["EvidenceID"]: r for r in read_csv(original["path"])}
     current = accepted(case["slug"])
     chitose = [f"C80-{i}" for i in (199, 170, 233, 171, 188, 312, 299, 298, 229)]
-    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02", *chitose]
+    logs = read_csv(ROOT / "data/audits/shikotsu-1/taisho.csv")
+    taisho = {r["Candidate"]: r for r in logs if r["Decision"] == "accept"}
+    assert len(logs) == 36 and len(taisho) == 27
+    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02", *chitose, *taisho]
+    for key, log in taisho.items():
+        row = current[key]
+        assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
+        if log["Kind"] == "lower_limit":
+            assert row["Kind"] == "measurement"
+            assert row["Thickness"] == row["Reported_lower_limit_cm"] == log["Limit_cm"]
+        else:
+            assert row["Kind"] == log["Kind"] == "interval"
+            assert (row["Lower_cm"], row["Upper_cm"]) == (log["Lower_cm"], log["Upper_cm"])
     assert current["C80-312"]["Thickness"] == current["C80-312"]["Reported_lower_limit_cm"] == "150"
     assert current["H01-GZ"]["Thickness"] == current["H01-GZ"]["Reported_lower_limit_cm"] == "490"
     assert current["K83-KR"]["Kind"] == "interval"

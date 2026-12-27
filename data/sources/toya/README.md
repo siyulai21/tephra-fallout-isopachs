@@ -13,3 +13,9 @@ The downloaded Machida et al. article has SHA-256 `ee04a5708a1c19bfbe759fc3baf1a
 The G4 shard spike and its geochemical match to Tōya appear in Matsu’ura et al. (2014), Table 1 and §7.1.2. The core reinspection distinguishes the 6.5 cm continuous bed from the lower patches. The field register also includes the authors’ two contact depths for GH99-1246, the original BT1 borehole position and log, and the NGA-1 borehole, sample and ash contacts. Source figures confirm the described facies. All thicknesses and positions used here come from reported quantities. [Original G4 correlation](https://www.sciencedirect.com/science/article/pii/S1871101414000557) · [Core reinspection and field-source receipts](core-review-sources.json)
 
 The [Higashino position check](../../audits/toya/higashino.md) joins row 5f to the mapped locality and documents the correction to the printed longitude. The historical field transcript retains its original decision.
+
+## Rikuchū-Ōno field logs
+
+[Field evidence, extraction and replay](../../audits/toya/rikuchu-ono.md) · [Station ledger](../../audits/toya/rikuchu-ono.csv) · [Checksums](../../audits/toya/terraces-provenance.json)
+
+Source for the [field columns and inset](iwate/rikuchu-ono.png) is 5万分の1地質図幅「陸中大野」, 吉田尚ほか (1987), 産総研地質調査総合センター, [Fig. 35](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05049_1987_D.pdf#page=55). The tephra-fallout-isopachs contributors extracted the original stencil, restored its page polarity and marked the stations in a [second copy](../../audits/toya/figures/rikuchu-ono-numbered.png) under the [GSJ web terms](https://www.gsj.jp/license/license.html). The site decisions are ours.

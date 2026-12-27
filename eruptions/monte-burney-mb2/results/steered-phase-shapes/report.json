@@ -6,15 +6,15 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "411f5ee8fed80843740fa5e9a089a7657f385c6e71ed6738ff7a23f0bb042ca5",
     "name": "Monte Burney, MB2",
-    "input_sha256": "1ee4bbc87f706f9d531beab2c74a004b4bbad55d9f183892efe3ed362eede7da",
+    "input_sha256": "19ca9af6c36b251bcf3c4769957c94104078efc888f5c40528e286aa669e50bf",
     "inventory_sha256": "797cc2e224d148fd14ff643b190a0c4d8d8918025dbe35d17a2d4c507bb37f5d",
     "presentation": {
       "title": "Monte Burney MB2 (southern Patagonia, Chile)",
       "age": "~4.2 cal ka BP",
-      "target": "MB2 fallout \u00b7 33 sites including Lake Stewart and two 2004 fjord cores",
+      "target": "MB2 fallout in Patagonia including Lake Stewart and the fjord cores",
       "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
     },
-    "reported_source_sha256": "724d3b551b8b88156242d704d601e4d5ea3ae596d198dcfa5086940393d6d4e9"
+    "reported_source_sha256": "441645c0ca8fe235892c57ef6a4b049ec9d17034c50c70aabb946a8315963484"
   },
   "observations": 33,
   "training_rows": [
@@ -35,9 +35,9 @@
     14,
     21,
     7,
+    15,
     26,
     9,
-    15,
     22,
     23,
     16,
@@ -55,7 +55,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "1ee4bbc87f706f9d531beab2c74a004b4bbad55d9f183892efe3ed362eede7da",
+    "input_sha256": "19ca9af6c36b251bcf3c4769957c94104078efc888f5c40528e286aa669e50bf",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -65,7 +65,7 @@
       "minimum_support": false,
       "transport": true,
       "narrow_crest": false,
-      "contrast": 0.9937595695322265,
+      "contrast": 0.9937191444651214,
       "radial_weights": [
         0.0,
         0.0,
@@ -81,21 +81,21 @@
         0.0,
         0.0,
         0.0,
-        0.0023188946909080085,
-        0.04999849042986024,
-        0.28797367603080515,
+        0.002316763002915491,
+        0.05006829332494981,
+        0.2906138015865952,
         0.0,
         0.0,
-        0.04612386050388156,
-        0.04537760004418125,
-        0.009298220201780099,
-        0.0018807557427474456,
-        0.00047157712178762414,
-        8.03735006125265e-05
+        0.04591893672913333,
+        0.0453671939841472,
+        0.009299144428825519,
+        0.00188195655551629,
+        0.0004720094674903834,
+        8.04531486292638e-05
       ],
-      "bed_scatter_log": 0.5581402097873283
+      "bed_scatter_log": 0.5581037363302521
     },
-    "station_max_error_log10_cm": 7.679415679251456e-05
+    "station_max_error_log10_cm": 8.884699762357062e-05
   },
   "validation": {
     "distal": {
@@ -103,13 +103,13 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.911428920154522,
+      "measured_nll": 0.9116174625234884,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.6666666666666666,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 0.4633227136508445,
+      "measured_absolute_log_error": 0.46344315897945454,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
@@ -119,13 +119,13 @@
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.013692171247256,
-      "minimum_nll": 1.3131604106547596,
+      "measured_nll": 1.0141534889719834,
+      "minimum_nll": 1.3134095770304994,
       "upper_nll": null,
-      "interval_nll": 1.5054846492403957,
-      "coverage50": 0.5714285714285714,
+      "interval_nll": 1.5052038987098009,
+      "coverage50": 0.5357142857142857,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 0.5391888499463301,
+      "measured_absolute_log_error": 0.5391114710686815,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
@@ -135,13 +135,13 @@
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.6091563702482197,
+      "measured_nll": 1.6087594681510042,
       "minimum_nll": 0.41744946673522226,
       "upper_nll": null,
       "interval_nll": 2.2610113542775614,
       "coverage50": 0.39285714285714285,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 0.9087229937362248,
+      "measured_absolute_log_error": 0.9082525871059466,
       "checks": true,
       "radial_folds": 1,
       "minimum_support": 0

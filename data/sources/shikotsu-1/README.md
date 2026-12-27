@@ -39,3 +39,9 @@ The Hamaatsuma 3, Koinuma 2 and Kagawa excavation reports supply independent arc
 ## Chitose survey
 
 Soya & Satoh (1980), 5万分の1地質図幅「千歳」(曽屋龍典・佐藤博之, 産総研地質調査総合センター), [Fig. 8, pp. 20–21](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_04042_1980_D.pdf#page=27), give centimetre labels and a location inset. The tephra-fallout-isopachs contributors rendered and cropped the figure, annotated the inset and interpreted the readings under the [GSJ web-use terms](https://www.gsj.jp/license/license.html). The [source extracts](chitose/), [13 numbered logs](chitose/chitose-stations.csv), [GSI alignment controls](chitose/chitose-controls.csv) and [review and replay instructions](../../audits/shikotsu-1/chitose.md) document the additions and exclusions.
+
+## Taishō terrace logs
+
+[Field evidence, extraction and replay](../../audits/shikotsu-1/taisho.md) · [Station ledger](../../audits/shikotsu-1/taisho.csv) · [Checksums](../../audits/shikotsu-1/terraces-provenance.json)
+
+Source for the [key and six column panels](taisho/) is 5万分の1地質図幅「大正」, 小坂利幸ほか (1979), 産総研地質調査総合センター, [Figs. 8–12](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02052_1979_D.pdf#page=22). The tephra-fallout-isopachs contributors extracted the original stencils and restored their page polarity under the [GSJ web terms](https://www.gsj.jp/license/license.html). The numerical interpretations are ours.
