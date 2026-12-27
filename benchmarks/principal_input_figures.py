@@ -134,6 +134,34 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "minoan":
+        # Keep the regional core plates and the four caldera plates separate.
+        # Evans's south-coast section falls within plate 14. Splitting the
+        # entire survey by count now cuts across both index frames.
+        frames = [
+            (-142.779, -220.801, 64.334, -36.713),
+            (-29.794, -19.427, -9.357, -12.614),
+            (13.147, -30.599, 17.152, -26.595),
+            (44.408, -26.783, 64.334, -6.033),
+            (-87.888, 12.0, -3.735, 47.947),
+            (20.372, 12.0, 59.297, 37.531),
+            (-42.515, 279.675, -21.766, 300.425),
+            (64.334, -187.926, 177.085, -23.289),
+            (64.334, -23.289, 177.085, 351.516),
+            (177.085, -378.025, 562.072, 40.567),
+            (177.085, 40.567, 406.657, 277.436),
+            (404.204, 528.082, 980.599, 816.392),
+            (-21.035, -9.592, -17.031, -5.588),
+            (-3.657, -6.534, 2.668, -3.11),
+            (20.102, -6.687, 21.921, -4.744),
+            (2.861, -7.803, 6.826, -3.099),
+            (-111.225, -3.091, -34.519, 12.0),
+            (-5.88, 0.284, -1.665, 8.148),
+            (13.0, -3.091, 54.982, 12.0),
+            (0.208, -3.083, 5.542, 8.645),
+        ]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "okmok-ii":
         # Keep the two closely spaced southeastern stations and the two
         # Kettle Cape marks legible without moving them off their survey positions.

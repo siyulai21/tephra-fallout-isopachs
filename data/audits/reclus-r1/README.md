@@ -76,6 +76,24 @@ Full-resolution GSHHG places CAB, PH and CV1 in water. Distances to the nearby m
 
 The [other-site register](archive-sites.json) retains ten localities outside the fit. No visibility limit can be inferred. This includes the three [rock shelters](stern/README.md) and Tres Arroyos. A roof can intercept ash and run-in can concentrate it. The reports do not isolate the direct open-air component. AQ and CV additionally have conflicting widths and [DH](herraduras/README.md) has uncertain excavation context. [Cueva del Medio, Fig. 11](https://doi.org/10.4067/S0718-22442015000100010) shows water reworking. The [El Canal and Grey study](https://doi.org/10.5027/andgeoV42n2-a03) describes glacial transport. Do not turn clast diameters into bed thicknesses. Río Turbio is a [river sample](rivers/README.md) without a measured primary bed. S19 Table 1’s three unknown samples add no located exposure.
 
+**Peninsula Brunswick, PBr-2 (27 December 2026).**
+[Kilian et al. (2003)](https://doi.org/10.4067/S0716-02082003000100002)
+identify late-glacial Reclús ash in the minerogenic lower part of
+a 6.5 m core near Puerto del Hambre. [Fig. 5c](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_11.jpg)
+labels glass at **624 cm**. The quoted 15,384–15,931 cal yr BP
+bracket comes from Stern's earlier work. It is not an independent
+PBr-2 date. [Table 1b](https://www.scielo.cl/fbpe/img/rgch/v30n1/tab4b-pag.28.jpg)
+ends at 480 cm and [Fig. 4](https://www.scielo.cl/fbpe/img/rgch/v30n1/rgchv30n1_img_10.jpg)
+shows a glass and mineral profile without two ash contact depths.
+Use the [PBR bog proxy](../monte-burney-mb2/README.md#peat-bog-positions)
+at 53°38.281′ S, 70°58.029′ W for orientation. The Crossref search
+`Puerto del Hambre peat Brunswick PBr2 Kilian Biester` and DataCite
+search `"Puerto del Hambre"` recovered no further basal log. The
+companion pore-water and peat plots only cover the upper 3 m.
+Retain this occurrence here, outside the numerical archive tests.
+Do not transfer the 3 cm reading from HE98-1C at 230 cm or the
+younger PBr-2 Burney bed.
+
 **Laguna Cascada, Isla de los Estados (LC).** The [Spanish thesis](https://doi.org/10.35537/10915/34395),
 pp. 75, 93 and 119, gives one 523 cm core from the peat fringe at
 54°45′51.3″ S, 64°20′20.7″ W. [Unkel et al. (2010)](https://doi.org/10.1016/j.gloplacha.2010.07.003),

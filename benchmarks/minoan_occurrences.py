@@ -100,7 +100,11 @@ def verify(publisher_workbook=None):
     assert digest(survey) == marine["cases"]["principal"]["sha256"]
     assert digest(current["path"]) == marine["fitting_sha256"]
     assert current["path"].read_bytes() == fitting_bytes(survey)
-    for prior, new in zip(accepted, rows(survey), strict=True):
+    # Replay the original 168, followed by one independently keyed precursor section.
+    principal = rows(survey)
+    extra, = principal[len(accepted):]
+    assert (extra["EvidenceID"], extra["Kind"], extra["Limit_cm"]) == ("EV-S36", "lower_limit", "3.5")
+    for prior, new in zip(accepted, principal[:len(accepted)], strict=True):
         move = shifts.get(prior["EvidenceID"])
         if move:
             assert (prior["Lat"], prior["Lon"]) == (move["old_latitude"], move["old_longitude"])
@@ -145,6 +149,13 @@ def verify(publisher_workbook=None):
         else:
             assert site["source_kind"] == "lower_limit" and site["limit_cm"] == p["figure_cm"]
     precursor = AUDIT / "precursor"
+    for name, value in marine["source_sha256"].items():
+        assert digest(ROOT / "data" / name) == value
+    overlay = rows(precursor / "overlay.csv")
+    selected = [r for r in overlay if r["decision"] != "hold"]
+    assert [r["marker"] for r in selected] == ["EV-P1-36", "EV-P2-37", "EV-P3-39", "EV-P4-56"]
+    assert {r["decision"] for r in selected} == {extra["EvidenceID"]}
+    assert (extra["Lon"], extra["Lat"]) == (selected[0]["source_lon"], selected[0]["source_lat"])
     pulses = rows(precursor / "pulse-markers.csv")
     grain = rows(precursor / "sample-register.csv")
     assert len(pulses) == len({r["id"] for r in pulses}) == 181
