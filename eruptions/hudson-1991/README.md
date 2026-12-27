@@ -35,6 +35,30 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 8.46 | 81.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 2.949 | 63.1% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 2.949 | 63.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 5.511 | 91.7% |
+
+All 95 complete sections constrained unassigned fallout. 93 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The mapped package combines Phase II beds. Phase I fallout and incomplete separation of the two August falls may contribute to the difference. About 82% of the joint estimate depends on the tails. The sum exceeds twice the single-field estimate.
+
+The soft volume range is 1.586–6.344 km³, based on the published single field (3.172 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 2.67 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 90 / 90 | 0.379 | 0.312 |
+| Outer quarter | 18 / 18 | 0.407 | 0.358 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |

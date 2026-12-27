@@ -38,7 +38,7 @@ The builder inverts the segmented curve outside the anchor, then traces each equ
 
 ## Phase layers and relief
 
-From the repository root, update the phase maps after any change to the phase register. Run the following with a slug for a targeted rebuild or omit the slug to process the catalogue. Keep the geological interpretation for each eligible eruption in [phase-interpretations.json](../eruptions/phase-interpretations.json). Review any loss of eligibility explicitly. Remove a superseded map and its note together if the source no longer supports two disjoint packages.
+From the repository root, update the phase maps after any change to the phase register. Run the following with a slug for a targeted rebuild or omit the slug to process the catalogue. Keep the geological interpretation for each eligible eruption in [phase-interpretations.json](../eruptions/phase-interpretations.json). Always keep/publish the joint fit whenever at least one mappable phase package distinguishable from `cumulative_all` (`ALL`/`undifferentiated`) is supported—never retire a joint fit just because another phase becomes unmappable. Remove a superseded map and its note together only if zero independently mappable phases remain.
 
 ```sh
 python -m scripts.publish_phases mazama
