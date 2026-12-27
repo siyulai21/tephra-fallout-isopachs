@@ -19,7 +19,7 @@ tephra-isopachs = "empirical_isopach.cli:main"
 package-dir = {"" = "src", "src" = "src", "empirical_isopach._data" = "data"}
 packages = [
     "empirical_isopach", "empirical_isopach.core", "empirical_isopach.models",
-    "empirical_isopach.publication", "empirical_isopach.models.wrapped_angular", "empirical_isopach.thickness_area",
+    "empirical_isopach.joint_sps", "empirical_isopach.publication", "empirical_isopach.models.wrapped_angular", "empirical_isopach.thickness_area",
     "empirical_isopach.visualization", "empirical_isopach._data", "src",
 ]
 # Limit both wheels and source distributions to runtime resources. Restored

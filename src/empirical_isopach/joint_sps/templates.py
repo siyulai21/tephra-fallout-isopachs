@@ -1,0 +1,151 @@
+"""Training-only SPS shapes for disjoint owners, the survey and conditional excess."""
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+from scipy.special import logsumexp
+
+from ..core.earth import EarthDomain
+from ..core.sections import reduce_sections
+from ..models import footprints, phase_flanks, steered_survey, unresolved_ash
+from ..visualization.deposit_field import PolarField, polar_nodes
+from .continuation import project
+
+
+EXCESS = "Unassigned"
+
+
+def certain(row):
+    return (row.attribution == "certain" and row.scope in {"single_phase", "phase_subset"}
+            and row.phases not in ("ALL", "undifferentiated"))
+
+
+def atoms(label):
+    return frozenset(label.split("+"))
+
+
+def supported(data):
+    # Match SPS fitting at reported thresholds, retaining flags for evaluation.
+    return footprints.supported(replace(data, reported_minimum=None))
+
+
+def packages(table, *, exclude=()):
+    """Prefer separately supported beds. Never add a package to its own members."""
+    options = {}
+    for i, row in enumerate(table.readings):
+        if certain(row) and not atoms(row.phases).intersection(exclude):
+            options.setdefault(atoms(row.phases), []).append(i)
+    candidates = []
+    for units, ix in options.items():
+        data = table.data.subset(ix).canonical()
+        if supported(data):
+            candidates.append((len(units), -len(np.unique(data.xy, axis=0)), "+".join(sorted(units)), data))
+    selected, used = {}, set()
+    for _, _, label, data in sorted(candidates):
+        if not (atoms(label) & used):
+            selected[label] = data
+            used.update(atoms(label))
+    return selected
+
+
+def resolve(label, owners):
+    """Return complete package indices only. Pooled branches always travel together."""
+    parts = atoms(label)
+    ids = [i for i, name in enumerate(owners) if name != EXCESS and atoms(name) <= parts]
+    return tuple(ids) if ids and set.union(*(set(atoms(owners[i])) for i in ids)) == parts else ()
+
+
+@dataclass(frozen=True)
+class Pooled:
+    shapes: tuple
+    pivot: np.ndarray
+
+    def components(self, xy):
+        return np.column_stack([s.log_cm(xy) for s in self.shapes])
+
+    def logs(self, xy):
+        return logsumexp(self.components(xy), axis=1, keepdims=True)
+
+
+def split_unit(data, latitude, bearing, xy):
+    """Two orientation hypotheses. Fit the shared SPS radial correction to their sum."""
+    earth = EarthDomain.wgs84(latitude)
+    base = footprints.infer(data, earth, bisector=bearing)
+    score = np.column_stack([s.log_cm(data.xy) for s in base])
+    memberships = np.exp(score - logsumexp(score, axis=1, keepdims=True))
+    shapes = tuple(replace(s, guard=phase_flanks.learn(data, earth, m))
+                   for s, m in zip(base, memberships.T, strict=True))
+    pooled = Pooled(shapes, np.array([np.median(data.log_value[~data.censored])]))
+    radial = steered_survey._thinning(data, earth, pooled)
+    z = pooled.components(xy)
+    total = logsumexp(z, axis=1)
+    change = radial.apply(total, pooled.pivot[0], earth.rho(xy)) - total
+    log_share = pooled.components(data.xy) - pooled.logs(data.xy)
+    for raw, share in zip(z.T, log_share.T, strict=True):
+        # Conditional shares allocate the rank brackets only. No branch pseudo-sites
+        # are scored. The single measured bed enters calibration via its sum.
+        yield raw + change, replace(data, log_value=data.log_value + share,
+                                    interval_log_upper=data.interval_log_upper + share)
+
+
+class Mesh:
+    def __init__(self, data, latitude, resolution):
+        n, m = resolution
+        if n < 5 or n % 2 != 1 or m < 4 or m % 2:
+            raise ValueError("Use an odd radial and an even angular count for refinement")
+        self.r, xy, self.axis = polar_nodes(data, latitude, n, m)
+        self.xy = np.vstack([np.zeros((1, 2)), xy])
+        self.m = m
+        self.latitude = latitude
+
+    def project(self, label, owner, data, z):
+        values = np.r_[np.repeat(z[0], self.m), z[1:]]
+        if not np.isfinite(values).all():
+            raise ArithmeticError("Nonfinite SPS surface")
+        field = PolarField(self.r, values.reshape(-1, self.m) / np.log(10.), self.axis)
+        return project(label, owner, field, data, allow_short=label != "Survey")
+
+    def one(self, label, data):
+        fit = steered_survey.fit(data, self.latitude)
+        if fit.sparse:
+            return None
+        return self.project(label, label, data, fit.median(self.xy))
+
+
+def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
+    """Fit every owner at its own locations. Withhold an unresolved terminal band."""
+    sections = reduce_sections(table)
+    mesh = Mesh(table.data, table.vent[1], resolution)
+    reference = mesh.one("Survey", sections.data) if supported(sections.data) else None
+    named, failed = [], []
+    for label, data in packages(table, exclude=exclude).items():
+        if split and label == split[0]:
+            _, angle, east, north = split
+            try:
+                pair = list(split_unit(data, mesh.latitude, angle, mesh.xy))
+            except ValueError as err:
+                if "positive support on both sides" not in str(err):
+                    raise
+            else:
+                lobes = [mesh.project(alias, label, obs, z)
+                         for alias, (z, obs) in zip((east, north), pair, strict=True)]
+                if all(lobes):
+                    named.extend(lobes)
+                    continue
+        component = mesh.one(label, data)
+        if component is None:
+            failed.append(label)
+        else:
+            named.append(component)
+    return sections, mesh, reference, tuple(named), tuple(failed)
+
+
+def excess_support(table, sections, named, offsets):
+    """Only intact positive discrepancies with open attribution can seed a map."""
+    owners = tuple(c.owner for c in named)
+    eligible = {r.section for r in table.readings if not certain(r) or not resolve(r.phases, owners)}
+    use = np.array([s in eligible and status == "complete" for s, status in
+                    zip(sections.ids, sections.completeness, strict=True)])
+    data = sections.data.subset(use)
+    background = logsumexp(np.column_stack([c.logs(data.xy) for c in named]) + offsets, axis=1)
+    return unresolved_ash._support(data, background).canonical()
