@@ -954,6 +954,15 @@ def aira_phases(reported):
                     source + "Sample 5, fine fall ash tentatively tied to Tsumaya. Exclude 63 cm Ito.",
                     attribution="ambiguous")
 
+    # Site 798 was revisited at U1426. The graded vitric bed has its own
+    # contacts, distinct from the 18 cm turbidite at Site 799.
+    yield phase_row("AT-ODP798C", "AT-ODP798C", "128-798C-1H-3, Oki Ridge",
+                    "134.7997", "37.0385", vent, "undifferentiated", 78 - 73,
+                    "Pouclet and Scott (1992), doi:10.2973/odp.proc.sr.127128-2.198.1992, pp. 793, 796. "
+                    "ODP 128, 798C-1H section 3, 73–78 cm, core descriptions PDF p. 72. "
+                    "Position from doi:10.1594/PANGAEA.794912. Repeat Oki Ridge station, separate hole.",
+                    scope="undifferentiated_distal", attribution="unknown")
+
 
 def ulleung_at(path, vent):
     # GHP reports decimal minutes, Chen degrees, minutes and seconds.
@@ -1665,6 +1674,16 @@ def hudson_phases(reported):
                     "at 7–8 cm, 1 cm. Table 7 analyses PC0607A, 5–6 cm.",
                     scope="undifferentiated_distal", attribution="unknown")
 
+    # Wils et al. Fig. 9. Bound the red marker at the AY20 depth scale.
+    # The offset to the truncated MD07-3117 top is not a thickness.
+    key = "H91-AY20"
+    yield phase_row(key, key, "Aysén Fjord AY20", "-72.949", "-45.435", vent,
+                    "undifferentiated", "1.5",
+                    "Wils et al. (2020), doi:10.1029/2020JB019405, Figs. 2 and 9, pp. 5–6, 13–14. "
+                    "AY20 gravity core, 1991 Hudson ash at about 19–21 cm. Interpreted 1.5–2.5 cm "
+                    "from the correlation band. Map position. MD07-3117 corroborates the correlation.",
+                    kind="interval", upper="2.5", scope="undifferentiated_distal", attribution="unknown")
+
 
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""
@@ -1676,7 +1695,8 @@ def hudson_survey(phases):
         yield r
 
 
-def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=False):
+def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=False,
+                   bed_bounds=(), interim=()):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
     for r in phases:
@@ -1684,7 +1704,7 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
     fields = ("EvidenceID", "Site", "Lon", "Lat", "Thickness", "Vent Lon", "Vent Lat",
               "Kind", "Limit_cm", "Lower_cm", "Upper_cm", "Reference")
     for key, group in groups.items():
-        if key == "IODP-U1426D":  # retain the independently fingerprinted A hole once
+        if key in {"IODP-U1426D", "AT-ODP798C"}:  # use fingerprinted U1426A once at Oki Ridge
             continue
         if key == "AT-KH79-3-L3":  # prefer the through-going C3 log at cruise station 3
             continue
@@ -1694,12 +1714,14 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
             continue
         row = {k: group[0][k] for k in fields}
         row["EvidenceID"] = key
-        if len(group) == 1 and (group[0]["SequenceScope"] == "undifferentiated_distal"
-                                or (preserve_single and (group[0]["SectionCompleteness"] == "complete"
-                                    or group[0]["Phases"] == "Spfa1_package"))
-                                or key == "PR126A-56"):
-            yield row
-            continue
+        if len(group) == 1 and key not in interim:
+            bed = group[0]
+            preserve = preserve_single and (
+                bed["SectionCompleteness"] == "complete" or bed["Phases"] == "Spfa1_package")
+            if (bed["SequenceScope"] == "undifferentiated_distal" or preserve
+                    or key in bed_bounds or key == "PR126A-56"):
+                yield row
+                continue
         members = [r["Phases"] for r in group]
         # Competing readings of a package can share beds. Independent rows cannot.
         alternatives = [s.split("+") for label in members for s in label.split("|")]
@@ -1797,7 +1819,10 @@ def preserved_survey(slug, phases):
         # At GUIDE-3 only the A2 component is bounded. The 3 m composite
         # includes surge material and a truncated top.
         phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F", "GUIDE-3"}]
-        return list(section_survey(phases, use_coverage=True, preserve_single=True))
+        # These constraints apply to the local marker itself. Resolving possible
+        # sources of its shards does not turn a core interval into a lower limit.
+        return list(section_survey(phases, use_coverage=True, preserve_single=True,
+                                   bed_bounds={"S189", "S190", "S191", "S192", "S201"}))
     if slug == "tajogaite-2021":
         # Biass et al. (2024), Fig. 3a and supplement pp. 10 and 14.
         # The damaged roof log has incompatible component and package totals.
@@ -1832,7 +1857,13 @@ def preserved_survey(slug, phases):
         "cordon-caulle-2011": {"PC-001", "PC-005", "PC-066R", "PC-CC13MV"},
     }
     if slug in published_whole:
-        return list(section_survey(phases, retained=published_whole[slug]))
+        interim = set()
+        if slug == "cordon-caulle-2011":
+            # The January 2012 forest ranges predate the end of fallout.
+            # Use one natural woodland reading at the shared Meliquina fix.
+            interim = {"PC-C14-PU", "PC-C14-PC", "PC-C14-CHA"}
+            phases = [r for r in phases if r["SectionID"] != "PC-B16-MEL-P"]
+        return list(section_survey(phases, retained=published_whole[slug], interim=interim))
     return list(section_survey(phases, use_coverage=True))
 
 
@@ -1924,7 +1955,7 @@ def expanded_phase_bytes(slug, phases, survey):
             whole = key not in {"miy-X", "miy-W", "MORI-4", "Lv53-27"}
         elif slug == "aira-osumi":
             whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
-                            "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5"}
+                            "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5", "AT-ODP798C"}
         elif slug == "hudson-1991":
             # Lawson et al. row 22 records a 40° woodland edge.
             whole = marker and key != "H91-T-LM_W03" and not key.startswith("H91-T-CCL")

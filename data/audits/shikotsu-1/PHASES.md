@@ -18,6 +18,41 @@ The [Pacific core review](README.md#pacific-core-corrections), 360 cm Opoppu min
 
 [Principal survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Expanded survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv)
 
+## Fall packages and offshore glass · 27 December 2026
+
+Eight [phase readings](../../inputs/shikotsu-1-phases.csv) now distinguish a mapped pumice package from unresolved alternatives for distal glass. The bed thicknesses, bounds, positions and section decisions remain unchanged.
+
+**KIM-MINA · 南長沼.** [Kimura et al. (2014), GSJ Open File 590](https://www.gsj.jp/publications/pub/openfile/openfile0590.html), abstract, §3 p. 3, §6 and Table 1, distinguish the lower Spfa-1 from the overlying Spfl in both the glass and orthopyroxene correlation columns. In the 180 m borehole, v-12 samples 8.65–8.75 m of a **41 cm** pumiceous ash bed at 8.34–8.75 m. Its orthopyroxene mode γ = 1.733 differs from 1.726 in the Kt-1 sample v-15 immediately below. A 34 cm sand bed intervenes above the ash before v-10 in Spfl. The recovery gap starts deeper, at 8.82 m. Retain inferred complete local coverage of the logged fall. The 10 cm sample, sand and flow add no increments. The authors use similar optical properties for v-10 and v-12, so their relative positions matter for the assignment.
+
+**CHI-SY · 新吉野.** [Soya and Satoh (1980), Chitose sheet, §IV.3.2.10, text beside Figs. 22–24](https://www.gsj.jp/data/openfile/no0775/04042_1980/index.html) give **35 cm** at Shin-Yoshino and identify the deposit mapped in Fig. 22 as the main pumice fall. The authors describe the finely divided Tokachi pumice and distinguish an upper brown ash above the flow horizon. This supports the named pumice package at the existing station-area proxy. Its local coverage remains inferred from the fall inventory. There is no local measurement of the brown ash or of separate basal units. The cited 30 cm at Shihoro lacks a unique locality. The 1–2, 2–4 and 1.5–4 cm descriptions around Furenai and Hayakita concern units with differing distributions and supply no co-located total. Retain the [existing exclusions](localities.csv).
+
+At both sites, `Spfa1_package` is certain at the scale defined by the source. Neither log resolves the eruptive pulses in the Opoppu sections below.
+
+### Six Pacific beds
+
+[Nagahashi et al. (2018), pp. 66, 70–71](https://doi.org/10.4116/jaqua.57.65) list these core occurrences and discuss the vesicular and flat glass populations observed by the two Aoki studies. They leave three possible contributions to widespread Spfa-1. As at S195–197, record **pumice fall, co-ignimbrite ash or both** as alternatives for each retained marker. This is a source interpretation. Shard shape or similar chemistry alone cannot establish either contribution or split its thickness.
+
+| Site | Primary evidence and scope of the constraint |
+|---|---|
+| S188 · A3 | Well sorted glass-rich 225–237 cm interval, pumice-type and bubble-wall shards. Retain the complete 12 cm bed. |
+| S189 · B4 | Both shard types in the 377–405 cm graded bed. The 23–28 cm interval covers the entire retained marker, allowing some or all of the disturbed upper 5 cm. |
+| S190 · C5 | Both types in the stretched core. Only the graded 563–574.5 cm portion establishes a minimum of 11.5 cm. Table 2 identifies C5 despite the C6 reference in the prose. |
+| S191 · D2 | Both types in the 314–329 cm bed. The upper 7 cm may have moved. Keep the 8 cm minimum. |
+| S192 · LM8 tephra 5 | Fine ash contains bubble-wall and fibrous glass. Rounded 3–5 mm pumice may have drifted. The entire 345–355 cm horizon gives a conditional 10 cm ceiling on local primary ash. |
+| S201 · C9001C G2 | Shards resemble Spfl in SiO₂ and K₂O. The central pumice is 4 cm within 24 cm of pumice-bearing sediment with unclear contacts. Retain the whole-marker 4–24 cm range. The chemical similarity allows a contribution of ash elutriated from the flow. It does not demonstrate flow deposition here. |
+
+[Aoki, Yamamoto and Yamauchi (2000), Tables 1–3, pp. 52–55](https://dl.ndl.go.jp/pid/8792211) give the first four logs. [Aoki and Arai (2000), pp. 110, 113, 116–117](https://doi.org/10.4116/jaqua.39.107) describe LM8. [Matsu’ura and Komatsubara (2018), pp. 8–9, Fig. 3](https://doi.org/10.5918/jamstecr.26.1) describe G2. Continue to mark S189–192 and S201 partial. Their limits apply under the [existing retention assumptions](README.md#pacific-core-corrections). The 11 cm C9001C summary in Nagahashi et al. lies within the re-examined interval. Do not transfer the G2 glass results to the adjacent T11 holes. [Aoike et al. (2010), Table 3](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf) report pumice at C9001A, without a comparable Spfl comparison.
+
+Searches combined OpenAlex `Spfa-1 tephra`, the Mirai cruise and core codes, GSJ `支笏降下火砕堆積物`, `南長沼` and `新吉野`. Rechecking Aoki et al. p. 55 yields positions only for S193 and S194. The GODAC MR00-K05 paper and J-STAGE Tokachi studies [39.33](https://doi.org/10.4116/jaqua.39.33) and [40.373](https://doi.org/10.4116/jaqua.40.373) could not be retrieved for new contact or locality checks.
+
+| Additional source inspected | SHA-256 |
+|---|---|
+| Kimura main PDF inside GSJ 590 | `cb19e0e1125fd23258a34c54e7e38f698c661819d22ddbaaef565bdc1c61f5aa` |
+| Chitose sheet HTML | `cd6af2a4c8b7b05e0fac1965718a11ebbd14f357e53cf43d5c9eed16bdfdff95` |
+| Mirai PDF | `d4d4af8e3446753b1183bdd954c1e8cea3ef19304fb526d0620094efb15739a9` |
+| LM8 PDF | `ccd949a108415c30c52aaf0de36d813ccdd09788070334a04e32c7dc39a1f90b` |
+| C9001C PDF | `0c2d070b425b2fde81ea8f83053c1d857e933338737acbfe67cf68fbf5a732b3` |
+
 ## 覚生川 · what can be added at Opoppu
 
 [Nakagawa et al. (2018), pp. 250–263, Figs. 2–9 and 15](https://doi.org/10.5026/jgeography.127.247) distinguish phreatomagmatic A, Plinian B, the main flow sequence C, later D–E flows and terminal F. Section IV describes Loc. 3 as the type exposure supplemented by nearby faces. The [earlier review](distal-review.md) uses one approximate S009 locator for the reach. Use that same proxy for the logs below. Do not infer three independently positioned sites or join the logs by coordinates.

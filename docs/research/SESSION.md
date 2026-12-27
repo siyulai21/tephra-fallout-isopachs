@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Macá MAC1
-
-[MAC1](../../data/audits/maca-mac1/README.md) adds 13 sections, bringing the catalogue to 6,837 observations from 64 eruptions. Both ash and pumice are in the two cut totals. The lake correlation has conflicting ages, El Toro is a minimum and the Aysén band gives a conditional ceiling. Seek original LLT0115A and LEs11A positions and proximal sections. Treat the gap outside the southeast sector as extrapolation.
-
 ## Handover on 26 December 2026 UTC · Discovery, Okmok II
 
 [Okmok II](../../data/audits/okmok-ii/README.md) adds 34 sites to the fit, bringing the catalogue to 6,871 observations from 65 eruptions. The seven mapped units yield 140 readings at 41 sections, including seven with phase ceilings only. Seek the original field coordinates and check A against B and C, particularly the two southeast stations. Treat the north and east lobes and offshore extrapolation cautiously.
+
+## Handover on 27 December 2026 UTC · Expansion
+
+The catalogue now has 6,877 sites in 65 cases. [Macá](../../data/audits/maca-mac1/README.md) includes LLT0115A at a lake proxy. Seek its GPS fix and keep the volume provisional. [Hudson](../../data/audits/hudson-1991/AYSEN.md) adds the AY20 interval. [Cordón Caulle](../../data/audits/cordon-caulle-2011/FOREST.md) adds four forest minima. Check the Meliquina plot offsets before using the plantation independently. Aira keeps 798C as a repeat log. Shikotsu, Calbuco, St. Helens and Campanian have 39 newly constrained phase assignments. Seek Schindlbeck’s glass analyses for [U1436](../../data/audits/Aso-4/occurrence-review/PHASES.md) before moving or changing the Aso-4 reading.
 
 ## Session cadence
 

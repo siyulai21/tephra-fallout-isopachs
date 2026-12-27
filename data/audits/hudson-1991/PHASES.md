@@ -1,8 +1,10 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [129 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-1991/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [130 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
 
-The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC0607B. The 129-site survey counts the corroborating A core and B core only once. The two further lake records remain outside the fit. Earlier comparisons below retain their original targets and methods.
+The [Aysén Fjord core audit](AYSEN.md) adds one 1.5–2.5 cm interval for the 1991 marker in AY20. MD07-3117 corroborates the correlation. The 130 sections now comprise 98 measurements, five ranges and 27 field minima. Each of the 152 phase readings belongs to one of 135 sections. The five interim reports remain outside the survey.
+
+The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC0607B. That 129-site edition counted the corroborating A core and B core only once. The two further lake records remain outside the fit. Earlier comparisons below retain their original targets and methods.
 
 [Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-expanded-reported.csv) · [Fitting input](../../inputs/hudson-1991-expanded-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
 

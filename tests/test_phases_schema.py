@@ -94,10 +94,11 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
     for key, beds in sections(slug).items():
         if beds[0]["SectionCompleteness"] != "complete":
             continue
-        if slug == "aira-osumi" and key == "IODP-U1426D":
-            # 346-U1426D-1H-3 is a second hole, deliberately omitted from the fit.
+        if slug == "aira-osumi" and key in {"IODP-U1426D", "AT-ODP798C"}:
+            # Separate Oki Ridge holes. The survey uses U1426A once.
             assert key not in totals and "IODP-U1426A" in totals
-            assert len(beds) == 1 and endpoints(beds[0]) == (Decimal("11.5"),) * 2
+            thickness = Decimal("11.5" if key == "IODP-U1426D" else "5")
+            assert len(beds) == 1 and endpoints(beds[0]) == (thickness,) * 2
             continue
         total = totals[key]
         for coord in ("Lon", "Lat"):
@@ -172,14 +173,21 @@ def test_campanian_medial_layers():
             assert (b["Limit_cm"] or b["Thickness"]) == label.lstrip(">")
 
 
+# Martí Table 1 resolves two source populations with a different sum
+# from the logged bed at these four cores.
+CI_UNSPLIT = {"TR172-42", "TR171-21", "RC9-189", "RC9-190"}
+
+
 def test_campanian_only_partitions_matching_beds():
     groups = sections("campanian-ignimbrite")
     for r in read(DATA / "sources/campanian-ignimbrite/Marti-Table1.csv"):
         beds = groups["T1-" + r["Sample"]]
         pair = [r["Thickness Plinian (cm)"], r["Thickness Co-ignimbrite (cm)"]]
-        if r["Sample"] in {"TR172-42", "TR171-21", "RC9-189", "RC9-190"}:
+        if r["Sample"] in CI_UNSPLIT:
             single, = beds
             assert single["Phases"] == "undifferentiated"
+            assert (single["SequenceScope"], single["PhaseAttribution"]) == (
+                "undifferentiated_distal", "ambiguous")
             assert sum(map(Decimal, pair)) != Decimal(single["Thickness"])
         else:
             assert [b["Phases"] for b in beds] == ["A+B+C+D+E", "Coignimbrite"]
@@ -815,7 +823,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
-                             "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM")} | {"L24-PIE1-10422-T6"}),
+                             "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
+                             "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P")} | {"L24-PIE1-10422-T6"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -866,6 +875,14 @@ def test_caulle_station_columns_and_limits():
         bed, = groups.pop("PC-S23-" + code)
         assert endpoints(bed) == (Decimal(lo), Decimal(hi))
         assert bed["Kind"] == ("upper_limit" if lo == "0" else "interval")
+    for site, lo, hi in (("PU", "15", "30"), ("PC", "5", "10"), ("CHA", "0.2", "1")):
+        bed, = groups.pop("PC-C14-" + site)
+        assert bed["Kind"] == "interval" and endpoints(bed) == (Decimal(lo), Decimal(hi))
+        assert (bed["SectionCompleteness"], bed["SequenceScope"]) == ("partial", "undifferentiated_distal")
+    for site, depth in (("W", "4.76"), ("P", "2.04")):
+        bed, = groups.pop("PC-B16-MEL-" + site)
+        assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", depth, "partial")
+        assert (bed["Lon"], bed["Lat"]) == ("-71.216666667", "-40.433333333")
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -925,6 +942,9 @@ def test_calbuco_segura_locations_and_disjoint_totals():
         assert (float(site["Lon"]), float(site["Lat"])) == pytest.approx(pos, abs=0.00002)
         beds = groups[key]
         assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(site["Thickness"]) == Decimal(r["total_cm"])
+        if int(r["station"].split("-")[1]) in {3, 4, 5, 6, 11, 34, 45, 51, 52, 53}:
+            whole, = beds
+            assert (whole["Phases"], whole["PhaseAttribution"]) == ("P2|P1+P2", "ambiguous")
         if len(beds) == 2:
             assert [b["Phases"] for b in beds] == ["P1", "P2"]
             assert Decimal(beds[0]["Thickness"]) == Decimal(r["level0_cm"])
@@ -1090,12 +1110,16 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 101, 9), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 105, 9), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / ed["file"])}
     groups = sections(slug)
+    if slug == "cordon-caulle-2011":
+        # One site fix for the two Meliquina plots. Keep the plantation as a companion log.
+        groups.pop("PC-B16-MEL-P")
+        assert survey["PC-B16-MEL-W"]["Limit_cm"] == "4.76"
     assert fit.keys() == survey.keys() == groups.keys()
     assert len(survey) == surveys
     assert sum(r["Kind"] == "measurement" for r in survey.values()) == totals
@@ -1785,6 +1809,10 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
             seen = set()
             for orig, row in zip(read(DATA / archive[table]), read(DATA / case[table]), strict=True):
                 key = row[field]
+                if (slug == "campanian-ignimbrite" and table == "phases_file"
+                        and key in {"T1-" + name for name in CI_UNSPLIT}):
+                    assert orig["PhaseAttribution"] == "unknown"
+                    orig = dict(orig, PhaseAttribution="ambiguous")
                 if key not in shifts:
                     assert orig == row
                     continue
@@ -2123,13 +2151,15 @@ def test_maca_mac1_fall_and_distal_core_crosswalk():
     fitted = read(DATA / case["file"])
     groups = sections(slug)
     ledger = read(DATA / Path(case["audit"]).parent / "ledger.csv")
-    assert len(records) == len(groups) == len({(r["Lon"], r["Lat"]) for r in records}) == 13
+    assert len(records) == len(groups) == len({(r["Lon"], r["Lat"]) for r in records}) == 14
     totals = {"T-35": ("10", "15"), "T-36": ("12", "15")}
     measured = {"LEs14": "10", "PC1003A": "2", "PC1001D": "2", "PC1201A": "1",
                 "PC1103E": "1", "PC1106A": "8", "PC1203A": "8",
                 "CAS-T3": "2", "ESC-T3": "5.5"}
+    distal_ranges = {"LLT0115A": ("3", "4")}
     ceilings = {"MD07-3117": "14"}
-    assert groups.keys() == totals.keys() | measured.keys() | ceilings.keys() | {"PC1002A"}
+    assert groups.keys() == (totals.keys() | measured.keys() | distal_ranges.keys()
+                             | ceilings.keys() | {"PC1002A"})
     for row, fit, entry in zip(records, fitted, ledger, strict=True):
         key = row["EvidenceID"]
         bed, = groups[key]
@@ -2144,6 +2174,11 @@ def test_maca_mac1_fall_and_distal_core_crosswalk():
         else:
             assert (bed["Phases"], bed["SequenceScope"]) == (
                 "undifferentiated", "undifferentiated_distal")
+        if key in distal_ranges:
+            assert bed["PhaseAttribution"] == "unknown" and bed["ThicknessCompleteness"] == "range"
+            for event in (row, fit):
+                assert event["Kind"] == "interval" and not event["Thickness"]
+                assert (event["Lower_cm"], event["Upper_cm"]) == distal_ranges[key]
         if key in measured:
             assert row["Kind"] == fit["Kind"] == "measurement"
             assert row["Thickness"] == fit["Thickness"] == measured[key]

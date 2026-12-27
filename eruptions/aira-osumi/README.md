@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/taguchi-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [231 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 51 complete, 180 partial
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [232 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 52 complete, 180 partial
 
 The tight Kyushu core opens eastward and the outer arcs turn northeast. Much of the 4 cm loop lies offshore. Many sites give only minima, so the eastern width is uncertain.
 
