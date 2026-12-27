@@ -8,7 +8,7 @@ Pixels refer to the complete source rendering, measured from its top left. The u
 
 Ch. 6 Table 1 coordinates take priority. For remaining crosses x=550/886 at 128°/128°30′ E and y=776/551 at 42°/42°15′ N.
 
-[Original pixels](miy-map-source.png) · [Numbered plate](miy-map-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/miy-map-source.png) · [Numbered plate](miy-map-numbered.jpg)
 
 - [Readings 1–8](miy-map-detail-01.jpg) · A, B, C, D, E, F, G, H
 - [Readings 9–16](miy-map-detail-09.jpg) · I, J, K, L, M, N, O, P
@@ -19,7 +19,7 @@ Ch. 6 Table 1 coordinates take priority. For remaining crosses x=550/886 at 128�
 
 Column-specific 50 cm bars. Record each bounding contact in column-contacts.csv. The E and D summit columns have a different scale.
 
-[Original pixels](miy-cols-source.png) · [Numbered plate](miy-cols-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/miy-cols-source.png) · [Numbered plate](miy-cols-numbered.jpg)
 
 - [Readings 1–8](miy-cols-detail-01.jpg) · A, B, C, D, E, F, G, H
 - [Readings 9–16](miy-cols-detail-09.jpg) · I, J, K, L, M, N, O, P
@@ -29,7 +29,7 @@ Column-specific 50 cm bars. Record each bounding contact in column-contacts.csv.
 
 Open circles with black numerals are measurements. x=525/910 at 128°/128°30′ E and y=883.5/622 at 42°/42°15′ N. White contour labels carry no station thickness.
 
-[Original pixels](miy-b-source.png) · [Numbered plate](miy-b-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/miy-b-source.png) · [Numbered plate](miy-b-numbered.jpg)
 
 - [Readings 1–8](miy-b-detail-01.jpg) · B01, B02, B03, B04, B05, B06, B07, B08
 - [Readings 9–16](miy-b-detail-09.jpg) · B09, B10, B11, B12, B13, B14, B15, B16
@@ -39,7 +39,7 @@ Open circles with black numerals are measurements. x=525/910 at 128°/128°30′
 
 Open D and gray E symbols. x=419/857 at 128°/128°30′ E and y=585.5/286 at 42°/42°15′ N. Dense road transect marks lack printed station IDs.
 
-[Original pixels](miy-de-source.png) · [Numbered plate](miy-de-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/miy-de-source.png) · [Numbered plate](miy-de-numbered.jpg)
 
 - [Readings 1–8](miy-de-detail-01.jpg) · D01, D02, D03, D04, D05, D06, D07, D08
 - [Readings 9–16](miy-de-detail-09.jpg) · D09, D10, D11, D12, D13, D14, D15, D16
@@ -50,7 +50,7 @@ Open D and gray E symbols. x=419/857 at 128°/128°30′ E and y=585.5/286 at 42
 
 Use only named or arrowed field values. Latitude 42°/42°10′ at y=952.3/749.7. Longitude anchored by Pan/Costa trench positions at x=866.8/905.6 and 128.376°/128.420°. Longitude and the scale check share controls.
 
-[Original pixels](pan-source.png) · [Numbered plate](pan-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/pan-source.png) · [Numbered plate](pan-numbered.jpg)
 
 - [Readings 1–6](pan-detail-01.jpg) · 1, 2, 3, 4, 5, 6
 
@@ -58,7 +58,7 @@ Use only named or arrowed field values. Latitude 42°/42°10′ at y=952.3/749.7
 
 Use red H/Y, not unlabelled black stations. x=499/956 at 128°/128°20′ E; y=1089/854 at 42°/42°10′ N. Approximate kilometre-scale positions. Independent caldera and Costa comparisons in position-checks.csv.
 
-[Original pixels](pan-stations-source.png) · [Numbered plate](pan-stations-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/pan-stations-source.png) · [Numbered plate](pan-stations-numbered.jpg)
 
 - [Readings 1–3](pan-stations-detail-01.jpg) · T, H, Y
 
@@ -100,7 +100,7 @@ Only site dots, attached numeric values and published facies flags are used. Pan
 
 Each right-hand depth axis belongs to the adjacent expanded panel. Pixel calibration and the separate unscaled column in peat-profiles.csv. Positions come from Table S1.
 
-[Original pixels](peat-source.png) · [Numbered plate](peat-numbered.jpg)
+[Original pixels](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/B-Tm/two-phase/figures/peat-source.png) · [Numbered plate](peat-numbered.jpg)
 
 - [Readings 1–8](peat-detail-01.jpg) · QSH2, QB1, CHL1, CSL1, DFHN1, SDBH2, DFH6, YLW1
 

@@ -28,8 +28,8 @@ Read labelled metres bottom up, multiply by 100 and sum disjoint components at t
 
 | Section and later location | Printed readings and contacts | Reported cm |
 |---|---|---:|
-| [BP11 · 19, Belbaşhanı Quarry](visual/BP11.png) | Fig. 3d (p. 7), checked against Fig. 10a. Above the paleosol, PSK-261-A is 10 m, B is 0.2 m. Within b2, C (0.4) and E (1) are separate pumice falls. D (0.3) alternates pumice and surge. G (1.2) and I (0.8) each include lapilli tuff. Above is tuff capped by soil. | 1,160–1,390 |
-| [BP06 · 7, Yenipınar Quarry](visual/BP06.png) | Fig. 5e (p. 9). PSK-130 (2.5) plus PSK-133 (0.2). Soil over the older 0.6 m package, then fall sealed by 0.7 m of current deposits. Channels cut higher current beds. Pumice lenses in the tuffs do not establish a separate fall. | 270 |
+| [BP11 · 19, Belbaşhanı Quarry](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/belbashani/visual/BP11.png) | Fig. 3d (p. 7), checked against Fig. 10a. Above the paleosol, PSK-261-A is 10 m, B is 0.2 m. Within b2, C (0.4) and E (1) are separate pumice falls. D (0.3) alternates pumice and surge. G (1.2) and I (0.8) each include lapilli tuff. Above is tuff capped by soil. | 1,160–1,390 |
+| [BP06 · 7, Yenipınar Quarry](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/belbashani/visual/BP06.png) | Fig. 5e (p. 9). PSK-130 (2.5) plus PSK-133 (0.2). Soil over the older 0.6 m package, then fall sealed by 0.7 m of current deposits. Channels cut higher current beds. Pumice lenses in the tuffs do not establish a separate fall. | 270 |
 | [BP05 · 6, Shepherd Trench](visual/ash-contacts.png) | Fig. 10e (p. 13). The lower 2 is bedded pumice above soil. The 0.2 stippled bed caps it as at location 7. The upper 2 is ignimbrite per §4.1.2. The later section supplies the top contact despite erosion elsewhere in Çömlekçi. | 220 |
 | [BP03 · 3, Kitreli](visual/ash-contacts.png) | Fig. 10a, above buried soil and Yenipınar. The 2 m fall may be capped by another 0.3 m terminal ash before the first 1 m current. This exceeds the usual 0.2 m cap, and the 2024 Fig. 2 correlation excludes the upper ash. Leave it optional. Do not repeat the lower 0.3 from the old drawing. | 200–230 |
 
@@ -103,8 +103,8 @@ On 26 December 2026 the same reader rechecked the station maps and the high-reso
 
 | Figure and original dimensions | Label positions (x, y) in pixels | Initial and repeated reading, metres |
 |---|---|---|
-| [3d · 1894 × 2318](visual/BP11.png) | x ≈ 1360, y = 1171, 884, 819, 721, 562, 414, 303 | Both 10, 0.2, 0.4, 0.3, 1, 1.2, 0.8 in A, B, C, D, E, G, I. D, G and I are gross. |
-| [5e · 1657 × 2381](visual/BP06.png) | (174, 2056), (173, 1973) | Both 2.5, 0.2. Exclude 0.6 below. |
+| [3d · 1894 × 2318](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/belbashani/visual/BP11.png) | x ≈ 1360, y = 1171, 884, 819, 721, 562, 414, 303 | Both 10, 0.2, 0.4, 0.3, 1, 1.2, 0.8 in A, B, C, D, E, G, I. D, G and I are gross. |
+| [5e · 1657 × 2381](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/belbashani/visual/BP06.png) | (174, 2056), (173, 1973) | Both 2.5, 0.2. Exclude 0.6 below. |
 | [10a and 10e · 1657 × 2549](visual/ash-contacts.png) | (611, 814), (607, 731) and (1115, 1426), (1115, 1337) | Both 2, 0.3 and 2, 0.2 respectively. The identity of the 0.3 m ash remains open. |
 
 The authors’ original numbered figures, captions and legends are in the two open copies linked above. The map panels, log extracts and numerical transcriptions here are credited to Rengin Özsoy and coauthors (2024, 2025) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes comprise cropping, map overlays, marginal notes, conversion to centimetres and the field judgments described here. Source hashes identify the copies used.

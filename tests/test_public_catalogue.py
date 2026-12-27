@@ -63,6 +63,7 @@ def test_registered_package_data():
     assert {"datasets.json", "all-observations.csv"} <= bundled
     assert not any(name.startswith(("replay/", "eruptions/")) for name in bundled)
     for row in datasets():
+        assert row["file"] and row["reported_file"] and row["file"] != row["reported_file"]
         for key in ("file", "audit", "reported_file", "archive_evidence", "phases_file"):
             if row.get(key):
                 assert row[key] in bundled

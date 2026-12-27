@@ -174,7 +174,7 @@ Each populated fold receives equal weight. Log loss is negative log predictive d
 
 ### Reading the three map scales
 
-[Median contours on local 30 m terrain](terrain-check.png) · [Relief sources and terms](terrain.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256)
+[Median contours on local 30 m terrain](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/al-madinah-1256/terrain-check.png) · [Relief sources and terms](terrain.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256)
 
 The standard map uses coarse 120″ relief. For a topographic check the companion plate uses the identical median grid, frames, breaks, symbols and line weights on the local Copernicus GLO-30 surface. Neither relief nor the road restricts the fitted area.
 

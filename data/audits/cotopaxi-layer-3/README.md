@@ -4,7 +4,7 @@
 
 [Field ledger](marks.csv) · [Phase table](../../inputs/cotopaxi-layer-3-phases.csv) · [Source and input hashes](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3) · [Fit and limits](../../../eruptions/cotopaxi-layer-3/README.md)
 
-![Field locations and thicknesses on modern relief. The sole purple point, CP013, has a lithic sample but lacks a thickness.](stations.png)
+![Field locations and thicknesses on modern relief. The sole purple point, CP013, has a lithic sample but lacks a thickness.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cotopaxi-layer-3/stations.png)
 
 ## Which fall does a reading cover?
 
@@ -42,7 +42,7 @@ The source is the 18-page journal PDF of Biass and Bonadonna, locally called `co
 
 ## Checking the source figures locally
 
-[Original Fig. 2](https://link.springer.com/article/10.1007/s00445-010-0404-5/figures/2) · [Original Fig. 3](https://link.springer.com/article/10.1007/s00445-010-0404-5/figures/3) · [Numbered field key](stations.png) · [Earlier edition replay](../cotopaxi/README.md#replay)
+[Original Fig. 2](https://link.springer.com/article/10.1007/s00445-010-0404-5/figures/2) · [Original Fig. 3](https://link.springer.com/article/10.1007/s00445-010-0404-5/figures/3) · [Numbered field key](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cotopaxi-layer-3/stations.png) · [Earlier edition replay](../cotopaxi/README.md#replay)
 
 The publication contains the factual readings and our own map, with [Copernicus attribution and licence](terrain.json). We have no redistribution clearance for the 2011 artwork. Keep the article and reading cards private. Set `BB` to the local PDF matching the hash above. Run this from the repository root with PyMuPDF 1.26.6, Pillow and NumPy. It produces both original and numbered 576 dpi panels, unmarked crops and nearest-neighbour enlargements by CP code. Match the numbers to the field key above and the labels and decisions in the ledger.
 

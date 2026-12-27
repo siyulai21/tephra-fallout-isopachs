@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/aira-osumi/nagaoka-fig17.png) · [Numbered full map](nagaoka-numbered.png)
+[Original pixels](../../../sources/aira-osumi/nagaoka-fig17.png) · [Numbered full map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/nagaoka-numbered.png)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|

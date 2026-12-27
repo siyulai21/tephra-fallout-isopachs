@@ -1,6 +1,6 @@
 # Checking the Campanian source markers
 
-[Italian field numbers](fig1.jpg) · [Cumulative Plinian panel](fig4.png) · [Numbered overlay](sections.png) · [52 paired marker centres, readings and IDs](profiles.csv) · [Registration checks in kilometres](registration.csv)
+[Italian field numbers](fig1.jpg) · [Cumulative Plinian panel](fig4.png) · [Numbered overlay](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Campanian-Ignimbrite/second-review/figures/sections.png) · [52 paired marker centres, readings and IDs](profiles.csv) · [Registration checks in kilometres](registration.csv)
 
 ## Italian exposure map
 
@@ -14,7 +14,7 @@ The S2 correspondences use thickness, neighbouring labels and map geometry. Fit 
 
 ## Lakes Ohrid and Prespa
 
-[Original inset](ohrid.png) · [Numbered inset](lakes.png) · [Five marker close-ups](lakes-1.jpg) · [Pixel coordinates and control stations](lake.csv)
+[Original inset](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Campanian-Ignimbrite/second-review/figures/ohrid.png) · [Numbered inset](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/Campanian-Ignimbrite/second-review/figures/lakes.png) · [Five marker close-ups](lakes-1.jpg) · [Pixel coordinates and control stations](lake.csv)
 
 [Sulpizio et al., Fig. 1](https://doi.org/10.5194/bg-7-3273-2010) locates Co1200 and Co1201 together. The original logs and PANGAEA records yielded four direct sites, but no separate numerical position for the shelf pair. Digitize only the position of the shared marker. The inset starts at (3890, 527) on PDF page 2 rendered at 600 dpi. The four controls are [Co1202](https://doi.org/10.1594/PANGAEA.770106), [Lz1120](https://doi.org/10.1594/PANGAEA.760956) and [Co1204/Co1216](https://doi.org/10.1594/PANGAEA.804717). JO2004 is an open reference marker without a measured CI site value here. Leave-one-out errors reach 11 km because two controls nearly coincide. Use the shelf range once and test omission. Its precise position remains uncertain.
 

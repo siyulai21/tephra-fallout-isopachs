@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/shikotsu-1/kakuwa-fig1b.png) · [Numbered full map](md179-numbered.png)
+[Original pixels](../../../sources/shikotsu-1/kakuwa-fig1b.png) · [Numbered full map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/shikotsu-1/figures/md179-numbered.png)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|

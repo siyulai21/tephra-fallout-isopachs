@@ -8,13 +8,13 @@ A station number belongs to its survey. The section labels in the figures are th
 
 | Source | Unmarked | Marked | Detail |
 |---|---|---|---|
-| Scolamacchia & Macías, Fig. 1b | [Survey map](stations.png) | [Station numbers](stations-key.png) | Location by section ID |
-| Fig. 4a–c | [Foldout](east.png) | [01–31](east-key.png) | [01–09](logs-01.png) · [10–18](logs-10.png) · [19–27](logs-19.png) · [28–31](logs-28.png) |
+| Scolamacchia & Macías, Fig. 1b | [Survey map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/el-chichon-1982/sections/stations.png) | [Station numbers](stations-key.png) | Location by section ID |
+| Fig. 4a–c | [Foldout](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/el-chichon-1982/sections/east.png) | [01–31](east-key.png) | [01–09](logs-01.png) · [10–18](logs-10.png) · [19–27](logs-19.png) · [28–31](logs-28.png) |
 | Fig. 4d–e | [South and crater](south.png) | [32–49](south-key.png) | [32–40](logs-32.png) · [41–49](logs-41.png) |
 | Table 2 | [Contacts](contacts.png) | [72, 26, 73](contacts-key.png) | [Notes aligned to section and map](contacts-cards.png) |
 | Scolamacchia Ruffino, Fig. 3.21 | [Thesis](https://hdl.handle.net/20.500.14330/TES01000345305) | Original numbered columns | Links below open each source page. No thesis artwork redistributed. |
 | Sánchez-Rubio, Figs. 1, 3 | [March profiles](march.png) | [I–III](march-key.png) | [Measured dots](outlying-cards.png) |
-| Nooren et al., Fig. 2b | [Delta](delta.png) | [Pozpetr and controls](delta-key.png) | [Core identifier](outlying-cards.png) |
+| Nooren et al., Fig. 2b | [Delta](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/el-chichon-1982/sections/delta.png) | [Pozpetr and controls](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/el-chichon-1982/sections/delta-key.png) | [Core identifier](outlying-cards.png) |
 
 The readings were checked on 23 December 2026 by rereading the plotted labels at larger scale and comparing the Spanish profiles with the journal sections. This is a same-reader check. In the index, A means the single printed A1/2 or A1–2 package. All thicknesses are in cm. A dash means no usable number. The last column separates uncertain first readings from the decision after enlargement. The [ledger](logs.csv) gives individual exclusions and map picks. Only values labelled as fall enter the register. The profiles do not share a vertical scale.
 

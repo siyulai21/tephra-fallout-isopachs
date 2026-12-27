@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/aira-osumi/kobayashi-fig3.png) · [Numbered full map](kobayashi-numbered.png)
+[Original pixels](../../../sources/aira-osumi/kobayashi-fig3.png) · [Numbered full map](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-numbered.png)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|
@@ -52,18 +52,18 @@
 | 46 | K83-46 | 21 cm | Represented at R010 | [View](kobayashi-37-48.png) |
 | 47 | K83-47 | 21 cm | Represented at R011 | [View](kobayashi-37-48.png) |
 | 48 | K83-48 | 7 cm | Represented at R012 | [View](kobayashi-37-48.png) |
-| 49 | K83-49 | 19 cm | Use field point | [View](kobayashi-49-60.png) |
-| 50 | K83-50 | 31 cm | Use field point | [View](kobayashi-49-60.png) |
-| 51 | K83-51 | 70 cm | Use field point | [View](kobayashi-49-60.png) |
-| 52 | K83-52 | 150 cm | Use field point | [View](kobayashi-49-60.png) |
-| 53 | K83-53 | 170 cm | Use field point | [View](kobayashi-49-60.png) |
-| 54 | K83-54 | 170 cm | Use field point | [View](kobayashi-49-60.png) |
-| 55 | K83-55 | 180 cm | Use field point | [View](kobayashi-49-60.png) |
-| 56 | K83-56 | 172 cm | Represented at G013 | [View](kobayashi-49-60.png) |
-| 57 | K83-57 | 180 cm | Represented at G030 | [View](kobayashi-49-60.png) |
-| 58 | K83-58 | 205 cm | Use field point | [View](kobayashi-49-60.png) |
-| 59 | K83-59 | 170 cm | Use field point | [View](kobayashi-49-60.png) |
-| 60 | K83-60 | 103 cm | Represented at R013 | [View](kobayashi-49-60.png) |
+| 49 | K83-49 | 19 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 50 | K83-50 | 31 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 51 | K83-51 | 70 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 52 | K83-52 | 150 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 53 | K83-53 | 170 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 54 | K83-54 | 170 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 55 | K83-55 | 180 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 56 | K83-56 | 172 cm | Represented at G013 | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 57 | K83-57 | 180 cm | Represented at G030 | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 58 | K83-58 | 205 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 59 | K83-59 | 170 cm | Use field point | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
+| 60 | K83-60 | 103 cm | Represented at R013 | [View](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/aira-osumi/figures/kobayashi-49-60.png) |
 | 61 | K83-61 | 600 cm | Use field point | [View](kobayashi-61-72.png) |
 | 62 | K83-62 | 560+ cm | Use field point | [View](kobayashi-61-72.png) |
 | 63 | K83-63 | 3000+ cm | Represented at G017 | [View](kobayashi-61-72.png) |

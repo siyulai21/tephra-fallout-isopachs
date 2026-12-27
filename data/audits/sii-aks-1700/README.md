@@ -138,7 +138,7 @@ At each zero, evaluate the primary fit's local predictive distribution including
 
 **The volume depends mostly on unobserved ground.** The outermost pit, T63, is 2.72 km from the main vent at 52°. The 1 cm line runs 18.94 km at 36°. Within 7.5° of that axis the farthest control is T84, a 58 cm minimum just 1.30 km from the vent. The field evidence supports dispersal northeast, but gives little control over the length or width of that lobe. [Osman et al., pp. 5–7](https://doi.org/10.1007/s00445-026-01941-5) report about 3 km to the northeast and 2.5–3.4 million m³ for the blanket. Agreement near their high end is weak evidence given the shared observations. Cone and rampart volumes fall outside this comparison.
 
-![Median contours, local topography, excavation sites and the two lakes](terrain-check.png)
+![Median contours, local topography, excavation sites and the two lakes](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/sii-aks-1700/terrain-check.png)
 
 The [three-scale reconstruction](../../../eruptions/sii-aks-1700/README.md) shows the full extrapolation. Here the same signed median grid is drawn over GLO-30 and the provincial lake polygons to resolve the survey area. The western pits follow a steep margin. T62 and T63 lie east of the longest axis. No pits sample the lake bed. Contours crossing water imply a predicted fall surface without any test of underwater preservation.
 

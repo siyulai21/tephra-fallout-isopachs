@@ -2,11 +2,14 @@
 
 import argparse
 from contextlib import contextmanager
-from hashlib import sha1
+from hashlib import sha1, sha256
 import os
+import posixpath
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import tempfile
+import sys
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +20,13 @@ COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
 # Last replay compatible with the published archive links. The older benchmark
 # release predates some surveys and cannot reproduce the current receipts.
 REPLAY_EDITION = "15ddfac177b02ea5a233d791fbbda6ffe7fff860"
+PLATES = {
+    path: checksum for checksum, path in (
+        line.split("  ", 1) for line in Path(__file__).with_name("audit-plates.sha256").read_text().splitlines()
+    )
+}
 REPLAY_PATHS = (
+    *PLATES,
     "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
     "data/audits/chaiten-2008/teo/PLAN.md", "comparisons/phase-fields",
 )
@@ -26,6 +35,19 @@ CAMPANIAN = frozenset((
     "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
     "wrapped-two-reach",
 ))
+
+
+def plate_link(folder, name):
+    """Keep the same audit link in a clean checkout and a restored workspace."""
+    relative = Path(folder).relative_to(ROOT).as_posix()
+    path = posixpath.normpath(posixpath.join(relative, name))
+    if path not in PLATES:
+        return name
+    return f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{REPLAY_EDITION}/{quote(path)}"
+
+
+def plate_links(folder, text):
+    return re.sub(r"(?<=\]\()[^()\s]+\.png(?=\))", lambda m: plate_link(folder, m[0]), text)
 
 
 def is_archived(path):
@@ -105,7 +127,29 @@ def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=Fa
         count += _restore_tree(root, output, offline, REPLAY_EDITION, None)
     if comparisons:
         count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
+        if root == output == ROOT:
+            _legacy_terrain(offline)
     return count
+
+
+def _legacy_terrain(offline):
+    # The frozen verifier hashes literal package paths. Only an explicit
+    # historical replay needs those copies. Wheels always exclude them.
+    from src.empirical_isopach.visualization.relief import ASSETS, REGIONAL_BYTES, tile_path
+
+    for name in REGIONAL_BYTES:
+        path = tile_path(name, offline=offline)
+        target = ASSETS / name
+        if path == target:
+            continue
+        with tempfile.NamedTemporaryFile(dir=ASSETS) as tmp:
+            tmp.write(path.read_bytes())
+            tmp.flush()
+            try:
+                os.link(tmp.name, target)
+            except FileExistsError:
+                pass
+            tile_path(name, offline=True)
 
 
 def _restore_tree(root, output, offline, revision, slugs):
@@ -125,6 +169,8 @@ def _restore_tree(root, output, offline, revision, slugs):
                 expected = sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
                 if expected != oid:
                     raise ValueError(f"Local replay file differs from {revision}: {name}")
+        if revision == REPLAY_EDITION and not PLATES.keys() <= all_entries.keys():
+            raise ValueError("Missing review plates in the historical revision")
         if not missing:
             return 0
         if partial:
@@ -145,6 +191,8 @@ def _restore_tree(root, output, offline, revision, slugs):
                     data = batch.stdout.read(size)
                     if len(data) != size or batch.stdout.read(1) != b"\n":
                         raise OSError(f"Incomplete archive object for {name}")
+                    if name in PLATES and sha256(data).hexdigest() != PLATES[name]:
+                        raise ValueError(f"Review plate differs from the release: {name}")
                     dst = output / name
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     with tempfile.NamedTemporaryFile(dir=dst.parent) as tmp:
@@ -167,6 +215,7 @@ def main():
     parser.add_argument("--offline", action="store_true", help="Use local Git history only")
     parser.add_argument("--comparisons", action="store_true", help="Include legacy numerical test fixtures")
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT))
     count = restore(output=args.output, slugs=args.case, offline=args.offline, comparisons=args.comparisons)
     print(f"Restored {count} archived files")
 

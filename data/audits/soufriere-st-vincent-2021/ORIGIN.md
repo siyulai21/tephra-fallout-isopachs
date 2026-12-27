@@ -40,7 +40,7 @@ We therefore keep the rounded alternatives separate. Fitting relative to either 
 
 ## Optical cross-check after the prefit decisions
 
-[Unannotated windows](origin/summit-tci.png) · [Annotated SVG](origin/summit.svg) · [JPEG preview](origin/summit.jpg) · [Position checks](origin/position-check.csv)
+[Unannotated windows](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/soufriere-st-vincent-2021/origin/summit-tci.png) · [Annotated SVG](origin/summit.svg) · [JPEG preview](origin/summit.jpg) · [Position checks](origin/position-check.csv)
 
 ![St Vincent summit before and after April 2021, with proposed source positions](origin/summit.jpg)
 
