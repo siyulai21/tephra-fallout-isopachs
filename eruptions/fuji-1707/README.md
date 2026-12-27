@@ -41,34 +41,36 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.831 | 84.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.762 | 85.7% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.04936 | 28.7% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.03078 | 38.2% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.4163 | 96.9% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.0856 | 94.4% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1329 | 77.4% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1273 | 95.3% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01218 | 48.0% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.3821 | 97.9% |
-| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1356 | 89.3% |
-| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.07352 | 60.0% |
-| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.04022 | 74.8% |
-| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.1007 | 65.6% |
-| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.08583 | 89.3% |
-| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.0901 | 65.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.0682 | 60.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.712 | 83.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.647 | 84.8% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.04933 | 28.7% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.0319 | 37.2% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.3747 | 96.9% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.08239 | 94.4% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1283 | 77.4% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1214 | 95.3% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01213 | 48.0% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.3373 | 97.9% |
+| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1283 | 89.3% |
+| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.07193 | 60.0% |
+| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.03953 | 74.8% |
+| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.09948 | 61.4% |
+| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.08297 | 89.3% |
+| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.08768 | 65.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.06472 | 56.1% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Some Hōei beds lack individual maps. The main volume concern is the extrapolation of C and H offshore, even before adding the small remainder.
 
 Only one bracket constrains the extrapolation for C, F, D, H.
 
-**Extrapolation warning.** The sum is 9.35 times the separate section reference and falls outside the soft volume range.
+The soft volume range is 0.09679–0.3872 km³, based on the published single field (0.1936 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 8.84 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 53 / 53 | 0.764 | 0.844 |
-| Outer quarter | 12 / 12 | 0.744 | 0.561 |
+| Spatial blocks | 53 / 53 | 0.755 | 0.844 |
+| Outer quarter | 12 / 12 | 0.720 | 0.561 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

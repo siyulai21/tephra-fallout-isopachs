@@ -6,12 +6,32 @@ from math import isclose
 from pathlib import Path
 from urllib.parse import quote
 
+from src.empirical_isopach.joint_sps.fit import VOLUME_FACTOR
+from src.empirical_isopach.publication import MODEL
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = "https://siyulai21.github.io/tephra-fallout-isopachs/"
 NOTES = ROOT / "eruptions/phase-interpretations.json"
 FILES = ROOT / "docs/phases"
+
+
+# Catalogue targets narrower than their phase register cannot anchor a whole sequence.
+PARTIAL_TARGETS = {"kikai-akahoya": "Unit A"}
+
+
+def publication_reference(record):
+    """Use the signed single field when the deposit scopes match."""
+    slug = record["slug"]
+    if slug in PARTIAL_TARGETS:
+        return None
+    path = ROOT / "eruptions" / slug / "results" / MODEL / "deposit.json"
+    estimate = json.loads(path.read_bytes())["terminal"]
+    if estimate is None:
+        return None
+    if estimate["method"] != SEGMENTED or not estimate["volume_km3"] > 0:
+        raise ValueError(f"Invalid single-field volume for {slug}")
+    return estimate["volume_km3"]
 
 
 def load(record):
@@ -28,6 +48,12 @@ def load(record):
     if (p["method"] != SEGMENTED or p["slug"] != slug
             or p["sha256"] != sha256(source.read_bytes()).hexdigest()):
         raise ValueError(f"Stale phase input or product for {slug}")
+    principal = publication_reference(record)
+    source = "catalogue" if principal is not None else "sections"
+    expected_volume = principal if source == "catalogue" else p["section_reference_km3"]
+    if (p["reference_source"] != source or p["reference_km3"] != expected_volume
+            or p["prior_factor"] != (VOLUME_FACTOR if expected_volume is not None else None)):
+        raise ValueError(f"Stale single-field volume prior for {slug}")
     components, layers = p["components"], p["layers"]
     named = set(components) - {"Unassigned"}
     if len({components[k]["owner"] for k in named}) < 2:
@@ -65,7 +91,9 @@ def field_rows(p):
                    join_cm=c["anchor_cm"] if c else None, screen=c["screen"] if c else None,
                    estimator=SEGMENTED, included=" | ".join(layer["members"]),
                    excess_mapped="Unassigned" in p["components"], positive_locations=p["positives"],
-                   training_reference_km3=p["reference_km3"], phase_sha256=p["sha256"],
+                   training_reference_km3=p["section_reference_km3"], prior_km3=p["reference_km3"],
+                   prior_source=p["reference_source"], prior_factor=p["prior_factor"],
+                   phase_sha256=p["sha256"],
                    product_sha256=p["digest"])
 
 
@@ -94,10 +122,20 @@ def case_section(p):
     warnings = [k for k, c in p["components"].items() if c["screen"] == "model-slope"]
     if warnings:
         lines.extend(["Only one bracket constrains the extrapolation for " + ", ".join(warnings) + ".", ""])
-    x = p["reference_km3"]
-    if x and not 1/3 <= fields["Joint"]["km3"]/x <= 3:
-        lines.extend([f"**Extrapolation warning.** The sum is {fields['Joint']['km3']/x:.2f} times the "
-                      "separate section reference and falls outside the soft volume range.", ""])
+    x, factor = p["reference_km3"], p["prior_factor"]
+    if x:
+        source = "the published single field"
+        if p["reference_source"] == "sections":
+            source = "one SPS field fitted to the phase register’s section totals and bounds"
+            if unit := PARTIAL_TARGETS.get(p["slug"]):
+                lines.extend([f"The primary map covers only {unit}. The joint fit covers a wider sequence.", ""])
+        lines.extend([f"The soft volume range is {x/factor:.4g}–{x*factor:.4g} km³, based on "
+                      f"{source} ({x:.4g} km³). It applies once to the sum.", ""])
+        if not x/factor <= fields["Joint"]["km3"] <= x*factor:
+            lines.extend([f"**Extrapolation warning.** The sum is {fields['Joint']['km3']/x:.2f} times the "
+                          "reference and falls outside this range.", ""])
+    else:
+        lines.extend(["No supported single-field reference. The joint fit has no volume penalty.", ""])
     lines.extend(["| Measured sections | Scored / eligible | Joint error | Single-field error |",
                   "|---|---:|---:|---:|"])
     for design, name in (("block", "Spatial blocks"), ("distal", "Outer quarter")):

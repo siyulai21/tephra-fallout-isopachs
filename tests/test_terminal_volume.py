@@ -6,7 +6,7 @@ import pytest
 from scipy.integrate import quad
 
 from src.empirical_isopach.thickness_area.terminal import (
-    segmented_estimate, single_field_band, terminal_band, terminal_estimate,
+    segmented_estimate, sps_band, terminal_band, terminal_estimate,
 )
 
 
@@ -73,13 +73,13 @@ def test_long_survey_subtitle_stays_inside_volume_chart(tmp_path):
     assert header[:, :8].min() > .95 and header[:, -8:].min() > .95
 
 
-def test_single_field_can_extend_a_strong_band_but_only_contiguously():
+def test_all_sps_fields_can_extend_a_strong_band_but_only_contiguously():
     table = ranks()
     table["bounded_thinner_sites"] = 3
     table.loc[:3, "perimeter_in_hull"] = .05
-    # Keep the original selection for joint components. The published single
-    # survey has evidence to continue another octave.
-    assert terminal_estimate(table, 500.)["outer_cm"] == 2.
+    # Both tail laws and every SPS field must use the same extended join.
+    assert table.iloc[terminal_band(table)[1][0]].thickness_cm == 2.
+    assert terminal_estimate(table, 500.)["outer_cm"] == 1.
     extended = segmented_estimate(table, 500.)
     assert extended["screen"] == "extended-perimeter"
     assert extended["outer_cm"] == 1.
@@ -89,8 +89,8 @@ def test_single_field_can_extend_a_strong_band_but_only_contiguously():
                        ("area_refinement", .051), ("reaches_earth_rim", True)):
         broken = table.copy()
         broken.loc[2, key] = value
-        assert single_field_band(broken)[1].tolist() == list(range(3, 13)), key
+        assert sps_band(broken)[1].tolist() == list(range(3, 13)), key
     table.loc[:, "perimeter_in_hull"] = .05
-    assert single_field_band(table)[0] == "sparse-brackets"
+    assert sps_band(table)[0] == "sparse-brackets"
     table.loc[:, "thicker_sites"] = 0
     assert segmented_estimate(table, 500.) is None

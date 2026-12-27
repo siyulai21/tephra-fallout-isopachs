@@ -50,10 +50,12 @@ No separate excess map is supported. A subtotal can omit fallout. Three positive
 
 Only one bracket constrains the extrapolation for C.
 
+The soft volume range is 0.08377–0.3351 km³, based on the published single field (0.1675 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 3.974 | 1.178 |
-| Outer quarter | 1 / 1 | 2.836 | 1.534 |
+| Spatial blocks | 1 / 1 | 3.815 | 1.178 |
+| Outer quarter | 1 / 1 | 3.100 | 1.534 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

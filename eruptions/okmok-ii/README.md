@@ -41,19 +41,21 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 0.203 | 47.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 0.2024 | 47.2% |
 | [B1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B1) | 0.01195 | 26.6% |
 | [B2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B2) | 0.03691 | 27.6% |
 | [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C1) | 0.06804 | 50.3% |
-| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C2) | 0.01353 | 64.3% |
+| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C2) | 0.01288 | 58.0% |
 | [C3](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C3) | 0.07257 | 55.8% |
 
 No separate excess map is supported. A subtotal can omit fallout. Some early A units lack separate fields. Four positive locations cannot resolve their footprint independently of the B and C units.
 
+The soft volume range is 0.139–0.5558 km³, based on the published single field (0.2779 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 3 / 3 | 0.970 | 1.561 |
-| Outer quarter | 1 / 1 | 1.069 | 1.706 |
+| Spatial blocks | 3 / 3 | 0.941 | 1.561 |
+| Outer quarter | 1 / 1 | 1.063 | 1.706 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -1,4 +1,4 @@
-"""Evidence tiers and anchored terminal exponential for single-field SPS."""
+"""Evidence tiers and anchored terminal exponential for all SPS fields."""
 
 import numpy as np
 
@@ -31,12 +31,12 @@ def terminal_band(table):
     return None, np.array([], dtype=int)
 
 
-def single_field_band(table):
-    """Extend a screened survey toward thinner, continuously bracketed levels.
+def sps_band(table):
+    """Extend a screened SPS field toward thinner, continuously bracketed levels.
 
     A small hull fraction alone cannot start a new band. Require unambiguous
     bounds at three distinct locations on either side of each added level.
-    Joint components keep their original screen, as do sparse fallbacks.
+    Apply to surveys, individual phases and residuals. Sparse fallbacks stay put.
     """
     screen, ix = terminal_band(table)
     if screen not in ("quarter-perimeter", "limited-perimeter") or ix[0] == 0:
@@ -74,7 +74,7 @@ def _continue(band, stop):
 
 def terminal_estimate(table, stop):
     """Keep complete mapped columns inside the anchor. Replace only the outside."""
-    return _estimate(table, stop, *terminal_band(table))
+    return _estimate(table, stop, *sps_band(table))
 
 
 def _estimate(table, stop, screen, ix):
@@ -126,7 +126,7 @@ def segmented_tail(estimate, stop):
 
 def segmented_estimate(table, stop):
     """Use the same observed anchor and initial slope for both SPS products."""
-    single = _estimate(table, stop, *single_field_band(table))
+    single = terminal_estimate(table, stop)
     if single is None:
         return None
     return segmented_tail(single, stop)

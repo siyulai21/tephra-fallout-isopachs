@@ -41,22 +41,26 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 130.9 | 52.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.045 | 12.5% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4373 | 17.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 122.2 | 37.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.099 | 11.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4317 | 12.7% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04137 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.705 | 7.2% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.861 | 13.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 124.9 | 53.9% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.687 | 5.5% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.94 | 12.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 116.1 | 38.6% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. The offshore Akahoya ash blanket could include substantial co-ignimbrite fallout beyond the mapped A beds. Marine preservation and uncertain distal correlations matter.
 
 Only one bracket constrains the extrapolation for A3.
 
+The primary map covers only Unit A. The joint fit covers a wider sequence.
+
+The soft volume range is 49.08–196.3 km³, based on one SPS field fitted to the phase register’s section totals and bounds (98.15 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 38 / 38 | 1.050 | 1.101 |
-| Outer quarter | 30 / 30 | 4.580 | 2.329 |
+| Spatial blocks | 38 / 38 | 1.085 | 1.101 |
+| Outer quarter | 30 / 30 | 4.541 | 2.329 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

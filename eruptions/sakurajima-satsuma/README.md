@@ -49,6 +49,8 @@ The single-field and joint fits use different observation groupings. Add only in
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
 
+The soft volume range is 4.128–16.51 km³, based on the published single field (8.257 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 34 / 61 | 0.554 | 0.456 |

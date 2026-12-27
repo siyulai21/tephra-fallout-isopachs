@@ -47,6 +47,8 @@ The single-field and joint fits use different observation groupings. Add only in
 
 No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
 
+The soft volume range is 0.1151–0.4605 km³, based on the published single field (0.2303 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 4 / 4 | 0.722 | 0.672 |

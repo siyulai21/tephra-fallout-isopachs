@@ -41,21 +41,23 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 68.86 | 72.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 17.69 | 55.9% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.7205 | 90.6% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.371 | 58.4% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 16.6 | 54.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 51.17 | 78.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 64.59 | 71.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 21.21 | 57.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.7216 | 90.6% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3705 | 58.4% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 20.12 | 56.4% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 43.38 | 78.2% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
 
 Only one bracket constrains the extrapolation for A.
 
+The soft volume range is 23.73–94.94 km³, based on the published single field (47.47 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 63 / 63 | 2.143 | 1.272 |
-| Outer quarter | 30 / 30 | 1.564 | 0.627 |
+| Spatial blocks | 63 / 63 | 2.111 | 1.272 |
+| Outer quarter | 30 / 30 | 1.402 | 0.627 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

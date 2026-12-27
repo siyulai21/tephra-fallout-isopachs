@@ -47,10 +47,12 @@ The single-field and joint fits use different observation groupings. Add only in
 
 No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
 
+The soft volume range is 0.3125–1.25 km³, based on the published single field (0.625 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 0.394 | 0.270 |
-| Outer quarter | 10 / 10 | 0.810 | 0.581 |
+| Spatial blocks | 37 / 37 | 0.396 | 0.270 |
+| Outer quarter | 10 / 10 | 0.809 | 0.581 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

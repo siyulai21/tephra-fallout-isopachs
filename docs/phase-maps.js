@@ -119,7 +119,6 @@ function describePhase(data, key, all, note) {
   } else {
     info = "Markers show directly attributed readings for this package. Other sections can constrain its scale through the sum.";
   }
-  byId("phase-info").textContent = info;
   byId("excess-note").textContent = note;
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
     : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
@@ -129,8 +128,19 @@ function describePhase(data, key, all, note) {
   if (c && c.screen === "model-slope") warnings.push("Only one bracket supports this tail.");
   if (field.members.some(k => data.components[k].screen === "model-slope") && !c)
     warnings.push("At least one component has only one supporting bracket.");
-  if (data.reference_km3 && (total > 3*data.reference_km3 || total < data.reference_km3/3))
-    warnings.push("The combined volume falls outside the soft range. Check extrapolation.");
+  if (field.members.some(k => data.components[k].screen === "extended-perimeter"))
+    warnings.push("Some outer contours rely on limited station coverage.");
+  if (data.reference_km3) {
+    const x = data.reference_km3, factor = data.prior_factor;
+    const source = data.reference_source === "catalogue" ? "published single field" : "single field from the phase register";
+    info += " The soft range for the sum is " + Number((x/factor).toPrecision(4)) + "–" +
+      Number((x*factor).toPrecision(4)) + " km³ (" + source + " · " + Number(x.toPrecision(4)) + " km³).";
+    if (total > factor*x || total < x/factor)
+      warnings.push("The combined volume falls outside the soft range. Check extrapolation.");
+  } else {
+    warnings.push("No single-field reference. The sum has no volume penalty.");
+  }
+  byId("phase-info").textContent = info;
   if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
     field.enclosed + " of " + field.stations + " supporting records.");
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");

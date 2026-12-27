@@ -41,12 +41,14 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.4743 | 47.5% |
-| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.03376 | 25.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.5325 | 49.8% |
+| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.03909 | 36.3% |
 | [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1755 | 36.7% |
-| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.2651 | 57.5% |
+| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.3179 | 58.8% |
 
 No separate excess map is supported. A subtotal can omit fallout. The June, August and September observations supply minima. These cannot establish a positive residual of known thickness.
+
+The soft volume range is 0.3314–1.325 km³, based on the published single field (0.6627 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|

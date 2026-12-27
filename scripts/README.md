@@ -47,7 +47,7 @@ python -m scripts.publish_catalogue
 python -m scripts.build_catalogue
 ```
 
-The [phase publisher](publish_phases.py) fits and scores the preferred disjoint packages, checks each spatial integral and writes one JSON per eruption. The catalogue verifies the source hash and additive totals. Check the site logs, missing assignments and [scope of the sums](../docs/methods/joint-sps.md) before release. A joint map is an additional view of the evidence.
+The [phase publisher](publish_phases.py) fits and scores the preferred disjoint packages, checks each spatial integral and writes one JSON per eruption. Build the single-field packets first. The catalogue verifies the source hash, the segmented volume reference, the factor of two and additive totals. Where a primary map covers only part of the registered sequence, record its narrower target in `scripts.phase_catalogue.PARTIAL_TARGETS` so the single field fitted to all section constraints supplies the joint prior. Check the site logs, missing assignments and [scope of the sums](../docs/methods/joint-sps.md) before release. A joint map is an additional view of the evidence.
 
 The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
 

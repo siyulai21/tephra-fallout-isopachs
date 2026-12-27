@@ -45,6 +45,7 @@ def export(folder, case, result, maps):
     if model is None:
         return dict(**row, status="no resolved named map"), [], []
     row.update(free_km3=free.volume_km3, joint_km3=model.volume_km3,
+               prior_km3=model.prior_km3, prior_factor=model.factor,
                named_km3=model.named_km3, excess_km3=model.volumes.get(EXCESS),
                positives=model.positives, omitted=" ".join(model.omitted),
                status=model.reason or "conditional excess", **review.check(model))

@@ -41,15 +41,17 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Joint) | 0.2706 | 58.6% |
-| [late_ash](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/late_ash) | 0.06276 | 58.8% |
-| [main](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/main) | 0.2079 | 58.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Joint) | 0.2727 | 44.4% |
+| [late_ash](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/late_ash) | 0.06228 | 58.8% |
+| [main](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/main) | 0.2104 | 40.1% |
 
 No separate excess map is supported. A subtotal can omit fallout. Two positive sections cannot separate additional ash from the main southeastward fall and later ash. West and southwest coverage remains limited.
 
+The soft volume range is 0.1165–0.4661 km³, based on the published single field (0.233 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 22 / 22 | 0.472 | 0.457 |
+| Spatial blocks | 22 / 22 | 0.476 | 0.457 |
 | Outer quarter | 8 / 8 | 0.587 | 0.684 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

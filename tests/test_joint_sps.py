@@ -37,8 +37,13 @@ def test_segmented_primitive_matches_maps_at_joins_and_inside_last_segment():
 
 def test_prior_is_flat_in_range_and_differentiates_total_mass():
     def evaluate(a):
-        return fit.penalty(np.log([2., 1.]), a, 3., 3.)
-    assert evaluate(np.zeros(2))[0] == 0.
+        return fit.penalty(np.log([2., 1.]), a, 3., fit.VOLUME_FACTOR)
+    for scale in (.5, 1., 2.):
+        loss, grad = evaluate(np.full(2, np.log(scale)))
+        assert loss == pytest.approx(0., abs=1e-20)
+        np.testing.assert_allclose(grad, 0., atol=1e-12)
+    for scale in (.49, 2.01):
+        assert evaluate(np.full(2, np.log(scale)))[0] > 0.
     for x in (-2., 2.):
         start = np.repeat(x, 2)
         assert check_grad(lambda v: evaluate(v)[0], lambda v: evaluate(v)[1], start) < 1.e-5
@@ -95,6 +100,8 @@ def test_joint_sps_conserves_volume_and_point_thickness_under_both_laws():
     for segmented in (False, True):
         free, j = fit.assemble(table, *prepared, segmented=segmented)
         assert set(j.owners) == {"P1", "P2", templates.EXCESS}
+        assert j.prior_km3 == j.reference.volume() and j.factor == 2.
+        assert free.prior_km3 is None
         trace = list(validation.evidence(table, prepared[0], j))
         assert len(trace) == len(table.readings)
         assert any(r["operator"] == "mixture" for r in trace)
@@ -154,3 +161,26 @@ def test_package_hinges_preserve_intervals_and_do_not_pull_a_feasible_sum():
     assert floor(np.log([3.]))[0] == 0.
     assert floor(np.log([1.]))[1][0] < 0.
     assert d.interval[0] and d.log_value[0] == np.log(2.)
+
+
+def test_component_and_section_joins_match_single_field_before_joint_calibration():
+    from src.empirical_isopach.thickness_area.contours import rank_table
+    from src.empirical_isopach.thickness_area.terminal import segmented_estimate
+
+    table = case("mazama")
+    args = templates.prepare(table, resolution=(161, 240), **scenarios("mazama")["split"])
+    free, joint = fit.assemble(table, *args, published_km3=10.)
+    assert joint.prior_km3 == 10. and joint.prior_km3 != joint.reference.volume()
+    assert 2. * joint.prior_km3 < joint.volume_km3 < free.volume_km3
+    assert templates.EXCESS in joint.owners
+    extended = set()
+    for c in (joint.reference, *joint.components):
+        ranks, _, _ = rank_table(c.field, c.observations)
+        ref = segmented_estimate(ranks, np.sqrt(np.pi) * c.field.radii[-1])
+        if ref is None:
+            assert c.terminal["screen"] == "model-slope"
+            continue
+        if ref["screen"] == "extended-perimeter":
+            extended.add(c.name)
+        assert c.terminal == ref
+    assert templates.EXCESS in extended and len(extended - {templates.EXCESS, "Survey"}) > 0

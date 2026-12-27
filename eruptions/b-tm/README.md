@@ -41,18 +41,20 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 31.78 | 40.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 2.592 | 68.3% |
-| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.361 | 67.8% |
-| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.231 | 68.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 29.19 | 37.4% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 31.71 | 34.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.046 | 70.8% |
+| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.817 | 72.0% |
+| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.23 | 68.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 28.66 | 30.9% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Distal ash beyond the mapped P1 and P2 deposits could include co-ignimbrite ash or fine fallout from either plume. The residual follows the eastern blanket.
 
+The soft volume range is 15.44–61.77 km³, based on the published single field (30.88 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 70 / 76 | 0.625 | 0.750 |
-| Outer quarter | 23 / 23 | 0.515 | 0.548 |
+| Spatial blocks | 70 / 76 | 0.663 | 0.750 |
+| Outer quarter | 23 / 23 | 0.512 | 0.548 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

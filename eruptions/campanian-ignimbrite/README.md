@@ -41,22 +41,24 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 451.3 | 42.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.35 | 87.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 3.598 | 77.6% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.444 | 91.0% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.265 | 92.7% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 6.043 | 89.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 435 | 41.2% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 462 | 34.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.39 | 87.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 3.603 | 77.6% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.456 | 91.0% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.266 | 92.7% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 6.069 | 89.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 445.6 | 32.3% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
 
 Only one bracket constrains the extrapolation for B, C, D.
 
+The soft volume range is 207.7–830.8 km³, based on the published single field (415.4 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 120 / 141 | 1.203 | 1.656 |
-| Outer quarter | 51 / 51 | 0.599 | 0.953 |
+| Spatial blocks | 120 / 141 | 1.225 | 1.656 |
+| Outer quarter | 51 / 51 | 0.617 | 0.953 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

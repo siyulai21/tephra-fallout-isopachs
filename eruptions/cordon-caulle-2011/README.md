@@ -60,10 +60,12 @@ Excess is inferred from positive differences in complete sections. Its origin is
 
 Only one bracket constrains the extrapolation for E, C, D.
 
+The soft volume range is 1.244–4.974 km³, based on the published single field (2.487 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 43 / 43 | 0.832 | 0.663 |
-| Outer quarter | 9 / 9 | 0.847 | 0.526 |
+| Spatial blocks | 43 / 43 | 0.831 | 0.663 |
+| Outer quarter | 9 / 9 | 0.832 | 0.526 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

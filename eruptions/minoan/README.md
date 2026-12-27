@@ -41,18 +41,20 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 34.77 | 49.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.37 | 79.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 7.012 | 61.2% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 12.35 | 90.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 15.4 | 10.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 34.69 | 50.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 21.37 | 78.8% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 8.265 | 61.0% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 13.1 | 90.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 13.33 | 5.5% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. The CIA unit already represents mapped co-ignimbrite ash. Further excess could reflect missed fine ash, marine redistribution or underestimated spread of A and CIA.
 
+The soft volume range is 17.63–70.5 km³, based on the published single field (35.25 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 89 / 89 | 1.067 | 1.072 |
-| Outer quarter | 35 / 35 | 0.813 | 1.016 |
+| Spatial blocks | 89 / 89 | 1.057 | 1.072 |
+| Outer quarter | 35 / 35 | 0.719 | 1.016 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

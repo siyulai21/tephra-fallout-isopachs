@@ -41,22 +41,24 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 64.28 | 53.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 36.94 | 89.6% |
-| [MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/MLST_A%2BMLST_B%2BMLST_C1%2BMLST_C2%2BMLST_C3) | 33.96 | 96.0% |
-| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.985 | 16.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 27.34 | 4.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 62.05 | 52.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 35.17 | 89.3% |
+| [MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/MLST_A%2BMLST_B%2BMLST_C1%2BMLST_C2%2BMLST_C3) | 32.31 | 96.0% |
+| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.866 | 13.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 26.88 | 4.7% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Lower Laacher See ash and unresolved middle beds may contribute. Sparse control of the middle package allows a broad southern fan that also changes the residual.
 
 Only one bracket constrains the extrapolation for MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3.
 
-**Extrapolation warning.** The sum is 3.48 times the separate section reference and falls outside the soft volume range.
+The soft volume range is 11.29–45.16 km³, based on the published single field (22.58 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 2.75 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 15 / 22 | 1.101 | 1.168 |
-| Outer quarter | 4 / 4 | 0.369 | 0.238 |
+| Spatial blocks | 15 / 22 | 1.087 | 1.168 |
+| Outer quarter | 4 / 4 | 0.336 | 0.238 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

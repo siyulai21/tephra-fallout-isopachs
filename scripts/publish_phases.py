@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.build_catalogue import ROOT, DATA, contours
+from scripts.phase_catalogue import publication_reference
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import read_phases
 from src.empirical_isopach.core.projection import make_laea_transform
@@ -116,7 +117,10 @@ def build(record, table, sections, model, frame):
     paired = json.loads(frame[cols].to_json(orient="records", double_precision=10))
     return dict(slug=slug, method=SEGMENTED, sha256=table.sha256, components=components,
                 layers=layers, scores=paired, positives=model.positives, omitted=model.omitted,
-                reference_km3=model.reference.volume() if model.reference else None, **evidence)
+                reference_km3=model.prior_km3, prior_factor=model.factor,
+                section_reference_km3=model.reference.volume() if model.reference else None,
+                reference_source="catalogue" if publication_reference(record) is not None else "sections",
+                **evidence)
 
 
 def write(result):
@@ -143,7 +147,7 @@ def publish(record):
     prepared = templates.prepare(t, resolution=(289, 480), **options)
     if len({c.owner for c in prepared[3]}) < 2:
         return
-    _, model = fit.assemble(t, *prepared)
+    _, model = fit.assemble(t, *prepared, published_km3=publication_reference(record))
     write(build(record, t, prepared[0], model, scores(t, options)))
 
 

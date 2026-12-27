@@ -41,20 +41,22 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Joint) | 0.03245 | 37.7% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Subtotal) | 0.005615 | 21.7% |
-| [LU1.1+LU1.2](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.1%2BLU1.2) | 0.001845 | 2.5% |
-| [LU1.3+LU1.4+LU1.5](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.3%2BLU1.4%2BLU1.5) | 0.0008432 | 35.2% |
-| [LU1.6](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.6) | 0.001872 | 39.8% |
-| [LU2.1+LU2.2+LU2.3+LU2.4](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU2.1%2BLU2.2%2BLU2.3%2BLU2.4) | 0.001055 | 12.4% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02684 | 41.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Joint) | 0.03273 | 37.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Subtotal) | 0.005572 | 16.5% |
+| [LU1.1+LU1.2](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.1%2BLU1.2) | 0.001848 | 2.5% |
+| [LU1.3+LU1.4+LU1.5](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.3%2BLU1.4%2BLU1.5) | 0.0008441 | 35.2% |
+| [LU1.6](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.6) | 0.001828 | 25.5% |
+| [LU2.1+LU2.2+LU2.3+LU2.4](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU2.1%2BLU2.2%2BLU2.3%2BLU2.4) | 0.001052 | 10.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02716 | 41.4% |
 
 Excess is inferred from positive differences in complete sections. Its origin is uncertain. Overlapping pulses and distal fine ash could contribute. Measurements stop at the coastline, leaving the inferred southwest spread largely untested.
 
+The soft volume range is 0.01563–0.06252 km³, based on the published single field (0.03126 km³). It applies once to the sum.
+
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 263 / 263 | 0.607 | 0.529 |
-| Outer quarter | 72 / 72 | 1.077 | 0.752 |
+| Spatial blocks | 263 / 263 | 0.600 | 0.529 |
+| Outer quarter | 72 / 72 | 1.056 | 0.752 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

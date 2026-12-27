@@ -41,14 +41,16 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4637 | 43.0% |
-| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04212 | 46.0% |
-| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04814 | 53.4% |
-| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1192 | 45.6% |
-| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1313 | 37.2% |
-| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.123 | 41.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4458 | 29.1% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04225 | 42.3% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04433 | 27.9% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1158 | 30.3% |
+| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1325 | 31.3% |
+| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.1109 | 20.4% |
 
 No separate excess map is supported. A subtotal can omit fallout. Changes in dispersal among U1–U5 leave only three positive residual locations, too few to establish another footprint.
+
+The soft volume range is 0.2162–0.8649 km³, based on the published single field (0.4325 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|

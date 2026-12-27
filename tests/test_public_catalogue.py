@@ -297,6 +297,14 @@ def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_
         if not p:
             continue
         assert p["method"] == SEGMENTED and p["note"].strip()
+        reference = phase_catalogue.publication_reference(record)
+        if reference is None:
+            assert p["reference_source"] == "sections"
+            reference = p["section_reference_km3"]
+        else:
+            assert p["reference_source"] == "catalogue"
+        assert p["reference_km3"] == reference
+        assert p["prior_factor"] == (2. if reference is not None else None)
         path = data_directory() / record["phases_file"]
         with path.open(encoding="utf-8-sig", newline="") as f:
             header, *rows = csv.reader(f)
@@ -321,6 +329,12 @@ def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_
             for key in ("eruption", "layer", "estimator", "product_sha256", "phase_sha256"):
                 assert row[key] == public[key]
             assert float(public["volume_km3"]) == pytest.approx(row["volume_km3"], rel=1e-12)
+            assert public["prior_source"] == row["prior_source"]
+            for key in ("prior_factor", "prior_km3", "training_reference_km3"):
+                if row[key] is None:
+                    assert not public[key]
+                else:
+                    assert float(public[key]) == pytest.approx(row[key], rel=1e-12)
 
 
 def test_atlas_relief_files_and_mercator_registration():

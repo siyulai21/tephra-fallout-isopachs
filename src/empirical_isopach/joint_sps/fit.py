@@ -11,6 +11,9 @@ from ..models.footprints import event
 from .templates import EXCESS, atoms, certain, excess_support, prepare, resolve, supported
 
 
+VOLUME_FACTOR = 2.
+
+
 def alternatives(row, owners):
     """Require all interpretations to be evaluable, including every pooled lobe."""
     if not certain(row) and not (row.attribution == "ambiguous" and "|" in row.phases):
@@ -138,7 +141,7 @@ def penalty(log_volume, offsets, target, factor):
     return .5 * precision * gap**2, precision * gap * np.exp(z - total)
 
 
-def calibrate(table, sections, components, target=None, factor=3.):
+def calibrate(table, sections, components, target=None, factor=VOLUME_FACTOR):
     if target is not None and (not np.isfinite(target) or target <= 0. or
                                not np.isfinite(factor) or factor < 1.):
         raise ValueError("Need a positive reference volume and factor of at least one")
@@ -173,6 +176,8 @@ class Joint:
     positives: int
     omitted: tuple
     reason: str
+    prior_km3: float | None = None
+    factor: float | None = None
 
     @property
     def owners(self):
@@ -211,8 +216,13 @@ class Joint:
         return replace(field, log10_cm=total / np.log(10.))
 
 
-def assemble(table, sections, mesh, reference, named, omitted, *, factor=3., segmented=True):
-    """Profile the excess geometry once, then re-estimate all amplitudes together."""
+def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_FACTOR,
+             segmented=True, published_km3=None):
+    """Profile excess once and re-estimate all amplitudes together.
+
+    Only full-data publication may supply a matching single-field estimate.
+    Holdouts always use the single field fitted to the training sections.
+    """
     if not named:
         raise ValueError("No named phase with a resolved terminal contour")
     if segmented:
@@ -233,13 +243,16 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=3., seg
             reason = ""
     free = calibrate(table, sections, components) if not reason else initial
     joint = Joint(components, free, reference, count, omitted, reason)
-    if reference is None or factor is None:
+    target = published_km3
+    if target is None and reference is not None:
+        target = reference.volume()
+    if target is None or factor is None:
         return joint, joint
-    scaled = calibrate(table, sections, components, reference.volume(), factor)
-    return joint, replace(joint, offsets=scaled)
+    scaled = calibrate(table, sections, components, target, factor)
+    return joint, replace(joint, offsets=scaled, prior_km3=target, factor=factor)
 
 
-def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=3., segmented=True):
+def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR, segmented=True):
     """Return (unconstrained, regularized). No prior is applied without a reference."""
     return assemble(table, *prepare(table, resolution=resolution, split=split, exclude=exclude),
                     factor=factor, segmented=segmented)
