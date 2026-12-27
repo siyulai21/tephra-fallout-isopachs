@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [106 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [108 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+
+[Cardenal Samoré forest sites](SAMORE.md) add two separate approximate 50 cm beds. The Cerro Otto control has conflicting accounts.
 
 [The Brazo Rincón core](RINCON.md) adds the 1 cm graded T4 bed. Its low thickness and diffuse upper boundary warrant caution.
 

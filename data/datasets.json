@@ -1242,16 +1242,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 158 of 214 sites give minima",
+        "target": "Ōsumi and later airborne ash · 158 of 218 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-ulleung-fitting.csv",
-      "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
+      "file": "inputs/aira-osumi-yamato-fitting.csv",
+      "reported_file": "inputs/aira-osumi-yamato-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/taguchi-provenance.json",
+      "audit": "audits/aira-osumi/yamato-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-yamato-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-yamato-reported.csv",
+          "audit": "audits/aira-osumi/taguchi-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 158 of 214 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-yamato-phases.csv",
+          "revision": "815f20d49435d62e877b513f346eacced81519de",
+          "sha256": "090d06f4295982a4390bbaf1059a4216fc4923956ae60f838fa31410b787dc1f",
+          "reported_sha256": "7cc1f1c4d36af390b000db689a209cd67921eec98a9f90aacf26ee1b8e282453"
+        },
         {
           "file": "replay/aira-osumi-pre-taguchi-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-taguchi-reported.csv",
@@ -1493,16 +1510,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 106 sites including Brazo Rincón",
+        "target": "Preserved fallout · 108 sites including Brazo Rincón and Cardenal Samoré",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
-      "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
-      "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
+      "file": "inputs/cordon-caulle-2011-samore-fitting.csv",
+      "reported_file": "inputs/cordon-caulle-2011-samore-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/rincon-provenance.json",
+      "audit": "audits/cordon-caulle-2011/samore-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-samore-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-samore-reported.csv",
+          "audit": "audits/cordon-caulle-2011/rincon-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 106 sites including Brazo Rincón",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-samore-phases.csv",
+          "revision": "815f20d49435d62e877b513f346eacced81519de",
+          "sha256": "46a4ca834a32b47aca105945408832bcc46f5a3ab070529521a5bdbe020811f6",
+          "reported_sha256": "62d4096bc2f5f076f6cbbfec31fd46a71179c6ce1a07569253899be21037435d"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-rincon-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-rincon-reported.csv",
@@ -1829,13 +1863,30 @@
         "target": "May 18 fallout · field survey, lake beds and preserved ash",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-chatcolet-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-chatcolet-reported.csv",
+      "file": "inputs/mount-st-helens-1980-cutler-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-cutler-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/chatcolet-provenance.json",
+      "audit": "audits/mount-st-helens-1980/cutler-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-cutler-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-cutler-reported.csv",
+          "audit": "audits/mount-st-helens-1980/chatcolet-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-cutler-phases.csv",
+          "revision": "815f20d49435d62e877b513f346eacced81519de",
+          "sha256": "8a996fb3e73f0e608920a6b00d066ce1df6539e8f297925e5ad5e817bac67bd7",
+          "reported_sha256": "893f801cc1d8dbf4090a4afd88a8c9d6aaccab8fccb38d312b8c1b1c21a66caf"
+        },
         {
           "file": "replay/mount-st-helens-1980-expanded-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-expanded-reported.csv",
@@ -3354,12 +3405,30 @@
         "target": "Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)",
         "age_source": "https://doi.org/10.14509/32059"
       },
-      "file": "inputs/makushin-driftwood-fitting.csv",
-      "reported_file": "inputs/makushin-driftwood-reported.csv",
-      "phases_file": "inputs/makushin-driftwood-phases.csv",
-      "audit": "audits/makushin-driftwood/provenance.json",
+      "file": "inputs/makushin-driftwood-lerner-fitting.csv",
+      "reported_file": "inputs/makushin-driftwood-lerner-reported.csv",
+      "phases_file": "inputs/makushin-driftwood-lerner-phases.csv",
+      "audit": "audits/makushin-driftwood/lerner-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/makushin-driftwood-pre-lerner-fitting.csv",
+          "reported_file": "replay/makushin-driftwood-pre-lerner-reported.csv",
+          "audit": "audits/makushin-driftwood/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Makushin, Driftwood Pumice (Unalaska, Alaska)",
+            "age": "c. 7.9 cal ka BP",
+            "target": "Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)",
+            "age_source": "https://doi.org/10.14509/32059"
+          },
+          "phases_file": "replay/makushin-driftwood-pre-lerner-phases.csv",
+          "revision": "815f20d49435d62e877b513f346eacced81519de",
+          "sha256": "26f2a80a9ad9f197e59bc97718bec232717d30aa56e8aa4bf5d0f4c2223956fe",
+          "reported_sha256": "3e266d4d84fa4464b213b022c733f6589d5987019be98a05dab90fde53e263bb"
+        }
+      ]
     },
     {
       "name": "Akutan 1600 BP",

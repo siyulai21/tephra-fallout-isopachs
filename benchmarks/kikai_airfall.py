@@ -303,6 +303,9 @@ def distal_beds(profiles):
     yield marker("KA-MK09-8", "Lake Mikata east shore MK09-8", "135.89942", "35.56078", 7,
                  "Ishimura et al. (2010), doi:10.5026/jgeography.119.775, pp. 780, 783–785, Table 3. "
                  "K-Ah at 7.74–7.81 m. Fig. 2 position proxy.")
+    for r in read_csv(SOURCE / SLUG / "hokuriku.csv"):
+        yield marker(r["EvidenceID"], r["Site"], r["Lon"], r["Lat"], r["amount_cm"],
+                     r["Reference"], r["Kind"])
 
 
 def miyawaki_beds(site):
@@ -338,6 +341,8 @@ def phase_register(rows, groups, profiles):
                   "KA-1A-16", "KA-1A-21", "KA-1A-24",
                   "KA-TAG-G14", "KA-TAG-B6", "KA-TAG-D3", "KA-TAG-D7", "KA-TAG-A7"})
     whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19", "KA-B5-3U", "KA-MK09-8"})
+    for r in read_csv(SOURCE / SLUG / "hokuriku.csv"):
+        {"complete": whole, "partial": partial}[r["coverage"]].add(r["EvidenceID"])
     whole.update(r["SectionID"] for r in beds
                  if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"
                  and r["SectionID"] not in partial)

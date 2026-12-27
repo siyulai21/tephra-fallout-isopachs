@@ -973,6 +973,11 @@ def aira_phases(reported):
                     "Position from doi:10.1594/PANGAEA.794912. Repeat Oki Ridge station, separate hole.",
                     scope="undifferentiated_distal", attribution="unknown")
 
+    for r in rows(DATA / "audits/aira-osumi/yamato-at.csv"):
+        yield phase_row(r["EvidenceID"], r["EvidenceID"], r["Site"], r["Lon"], r["Lat"], vent,
+                        "undifferentiated", r["Thickness"], r["Reference"],
+                        scope="undifferentiated_distal", attribution="unknown")
+
 
 def ulleung_at(path, vent):
     # GHP reports decimal minutes, Chen degrees, minutes and seconds.
@@ -1941,7 +1946,8 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
-                "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1"}:
+                "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
+                "AT-KUSADANIHARA", "MK09-20"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):

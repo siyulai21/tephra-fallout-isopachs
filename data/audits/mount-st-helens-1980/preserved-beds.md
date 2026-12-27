@@ -1,6 +1,8 @@
 # May 18 fallout preserved in lake and soil sections
 
-[Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](../../inputs/mount-st-helens-1980-chatcolet-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
+[Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](../../inputs/mount-st-helens-1980-cutler-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
+
+This audit records the 217-site edition. The [subsequent resurvey audit](cutler.md) adds 52 sites, including five more locations identified from the typography of Table A.1.
 
 The 217-site survey adds [one conditional minimum at Chatcolet Lake](#the-deep-chatcolet-lake-bed) to the 216-site Ritzville edition. The [receipt](chatcolet-provenance.json) records the input hashes.
 
