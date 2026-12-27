@@ -1,6 +1,8 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [297 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [306 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+
+[The Chitose columns](chitose.md) add eight bounded Spfa-1 beds and one open minimum. The station map supports kilometre-scale positions.
 
 [The Satsunai log](#inland-tokachi--satsunai-valley) adds the 17–24 cm Spfa-1 bed.
 

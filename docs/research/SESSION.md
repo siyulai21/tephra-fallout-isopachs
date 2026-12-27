@@ -8,13 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 27 December 2026 UTC · Expansion
-
-Reproduce the retired surveys and wrapped checks with [archive restoration](../../scripts/README.md#regional-grids-and-historic-review-plates). Verified all 21 regional grids and 89 review plates against their release downloads. Chaitén remains in active evidence tests. The [Reventador](../../data/audits/reventador-2002/ROSTER.md) reported and fitting tables are identical. Its fresh SPS fit reproduced the grid and all scores. [Mount St. Helens A3](../../data/audits/mount-st-helens-1980/README.md#joint-sps-eligibility) has only two point constraints. Preserve the other eleven intervals.
-
 ## Handover on 27 December 2026 UTC · Discovery, Makushin
 
 [Driftwood](../../data/audits/makushin-driftwood/README.md) adds 66 sections and 82 readings. Northern valley minima control the Bering Sea lobe. The joint map resolves pooled PL+PM+PU. Ten positive differences support an unassigned field, with worse holdout errors than the single field. Seek the Lerner field register and JV logs to check ash contacts and repeated stations. Retain the age conflict and the NAD27 conversion.
+
+## Handover on 27 December 2026 UTC · Survey expansion
+
+Recovered 24 sections after the archive directives. See [Calbuco](../../data/audits/calbuco-2015/ROMERO.md) for 11 sites and the DF07/08 splits, [Shikotsu](../../data/audits/shikotsu-1/chitose.md) for nine logs and [Mazama](../../data/audits/Mazama/DESCHUTES.md) for three conditional soil ceilings. [Tōya 5f](../../data/audits/toya/higashino.md) has district precision. Check the original table if available.
+
+Six SPS fits and four joint maps refreshed. [Atlas](../index.html) downloads match 7,216 sites and 10,957 phase rows. Restore the four earlier surveys from the pinned replay revision. Keep the Mocho-Enco draw warning and historical links for numbered plates.
 
 ## Session cadence
 

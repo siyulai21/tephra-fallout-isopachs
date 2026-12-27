@@ -1,8 +1,32 @@
 # What does a thin ash sample represent?
 
-**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Current map](../../../eruptions/novarupta-1912/results/steered-phase-shapes/deposit.png)
 
 [Four new Katmai soil pits](SWAN.md) contribute three measured horizons and one upper limit. The 79-site comparison below preserves the earlier results.
+
+## Shelikof contacts and Baked Mountain
+
+27 December 2026 UTC · [Phase register](../../inputs/novarupta-1912-phases.csv) · [Source and table hashes](swan-provenance.json)
+
+**Three vibrocores penetrate the retained bed.** The [NOAA interval export and Hampton report](../../sources/novarupta-1912/README.md#cores) match their published digests. Select D181EG by SAMPLE and IMLGS, then read DEPTH_TOP, DEPTH_BOT, TEXT1, TEXT2 and INT_COMMENTS in INTERVAL order. D181WG repeats station information. Hampton (1983), PDF pp. 4–5, distinguishes split geological cores from companion geotechnical casts. Appendix A shows the low specific gravities within these intervals and higher values on either side. Use the [logged contacts](../../sources/novarupta-1912/shelikof.csv) for thickness.
+
+| Cast and IMLGS | Intervals | Cover (cm) | Ash (cm) | Mud below (cm) | Hampton PDF page |
+|---|---|---|---|---|---|
+| 646K1 · 0162858 | 1–3 | Mud 0–65 | 65–95 | 95–172 | 109 |
+| 647K2 · 0162861 | 1–4 | Mud 0–32, sandy mud 32–61 | 61–102 | 102–174 | 110 |
+| 649K2 · 0162865 | 1–3 | Burrowed mud 0–54 | 54–74 | 74–154 | 111 |
+
+646K1 grades from coarse to fine to coarse again. 647K2 contains several layers. Neither log reports intervening mud or a mixed ash margin. At 649K2 the burrowing comment applies to interval 1, above the siliceous ash. Burrowing may have disturbed that contact. The 77, 72 and 80 cm of underlying mud demonstrate recovery beyond each base. Use one complete local interval per cast, keeping the companions 646K2, 647K1/K3 and 649K1 separate. At 657K1 the excluded 76–84 cm cap explicitly mixes ash with mud. At 656K2 recovery ends in ash. Both stay partial.
+
+The [burial check](README.md#tracing-the-1912-horizon) supports a provisional 1912 correlation. Keep all three intervals undifferentiated. The 30 and 41 cm beds exceed Hampton's regional estimate of about 20 cm. Older ash or redeposition may contribute to their thickness. Retain the omission check for anomalously thick beds. A complete section here means that both edges of the local deposit were recovered. It does not establish lossless preservation or identify the three explosive episodes.
+
+**Tentative F and G.** Checked all nine sections in Hildreth and Fierstein (2012), p. 50, [Fig. 20](../../sources/novarupta-1912/figure-20.png), against the [contact register](../../sources/novarupta-1912/contacts.csv). At [Baked Mountain](logs/S1.png), 1.7 km at 350°, the beds between E and H carry three question marks, F₁? 100 cm, F₂? 80 cm and G? 300 cm. Keep their 480 cm sum once as S1-FG with ambiguous attribution. Exclude the beds marked pf. S1 remains partial with a minimum on C. At [Knife Creek](logs/S2.png) the F and G labels support the existing assignment.
+
+**Other leads.** [AVO station 5967931](https://avo.alaska.edu/geochem/station/5967931) gives one 37 cm total at a Kodiak site mapped from Fig. 1. The [sample descriptions](https://avo.alaska.edu/geochem/sample/161641) for 161641–161721 identify four major colour units (cuts 1–2, 3–4, 5–6, 8–9) and one minor unit ([cut 7](https://avo.alaska.edu/geochem/sample/161701)). Samples 161731–161761 include [grouped](https://avo.alaska.edu/geochem/sample/161731) and intermediate material. The account describes apparently preserved stratigraphy but gives no contact pair establishing coverage of the original sequence from A through H. Keep FED locally complete and undifferentiated. Count the reported thickness once. The [Brown Bear records](../../sources/novarupta-1912/gulf.csv) confirm the existing 1–2 cm values at BB4, BB5 and BB16–18. The [BB20 low](https://avo.alaska.edu/geochem/sample/161631) remains susceptible to focusing. In the NOAA export, S878WG 354-54G2 and 357-57G1 describe ash without paired contacts. S1078WG 1A-1A05 has several thin beds without a secure 1912 identification.
+
+The register retains 167 readings at 108 sections. The number judged complete rises from 64 to 67 and partial falls from 44 to 41. The supported phase groups remain H (18), E (11), A (8) and C (8). All 83 reported and fitting rows retain their prior values.
+
+## Earlier island comparison
 
 **[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
 
@@ -198,7 +222,12 @@ The [register](../../inputs/novarupta-1912-phases.csv) now identifies **23 more 
 | SPIRIDON | 8–21 | Oe / C1–2 / 2A | Clear smooth, abrupt smooth |
 | TONKI | 11–34 | Oe / C1 / 2A | Both abrupt smooth |
 
-These decisions concern local coverage. Compaction, roots and possible focusing in the peat depressions or swale remain sources of uncertainty. The two clear boundaries at SHUYAK span only 3 cm of strongly rooted ash on a shoulder. The transition zones could occupy much of the bed. Leave it unknown, as well as YUKUK on a floodplain where early washing cannot be ruled out. KIZHUYAK remains excluded for [alluvial accumulation](README.md#soils).
+These decisions concern local coverage. Compaction, roots and possible focusing in the peat depressions or swale remain sources of uncertainty. The [June 2025 descriptions](../../sources/novarupta-1912/soils.csv) of two other profiles still match the stored source hashes. Keep both partial as a preservation judgment.
+
+* At [Shuyak](https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SHUYAK.html), typical pedon 11TD 05304, the clear boundaries of the 1912 C horizon lie at 2 and 5 cm between Oi and 2A. Roots penetrate the entire thin bed. On this mountaintop shoulder, with high to very high runoff reported for the series, loss and mixing at the contacts could affect much of the 3 cm.
+* At [Yukuk](https://soilseries.sc.egov.usda.gov/OSD_Docs/Y/YUKUK.html), typical pedon 10MM 00202, both boundaries are abrupt and smooth. The profile captures 17 cm of C from 2 to 19 cm, between Oa and 2A. This floodplain series includes frequently flooded soils and the log cannot exclude early washing. No flood at this specific pit has been established.
+
+Checked associated Alaska series including Tungalara, Tlikakila, Ciimaq, Katkitos, Treen and Ayakulik. Their descriptions supply no additional interval explicitly assigned to the 1912 eruption. KIZHUYAK remains excluded for [alluvial accumulation](README.md#soils).
 
 At [KAL](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KALSIN.html), the root mat ends abruptly at zero and the four ash horizons end at 1½, 5, 8 and 11 inches. The last has an abrupt wavy contact with 2Ab1. Use the one existing Rieger and Wunderlich profile. The NRCS text explicitly ties the ash to 1912. The HTML SHA-256 is `0f9fed89aa462b7825904317fe4c0873b0c8964fb4ae6cf0b5e7c6b7386b7ac4`. Also checked UGAK and 15 associated or competing series, including Pasagshak, Salonie, Rezanof and Terror Lake. The UGAK road locator remains approximate and its description does not independently tie both volcanic units to 1912. The other descriptions supply no new explicit 1912 local interval.
 
@@ -214,7 +243,7 @@ At [KAL](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KALSIN.html), the root m
 | 640G1 | 0162846 | Sandy clay 0–23 | 23–28, sandy base | Sandy mud to 87 |
 | 662K1 | 0162888 | Mud 0–32 | 32–34 | Sandy mud to 41 |
 
-At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns about failure to penetrate dense ash (PDF p. 19). The sediment below these five beds distinguishes them from 656K2, which ends in ash and stays partial. Keep 649K2 unresolved because of burrowing in the cover and 657K1 because of the mixed cap. The four deposits thicker than the reported regional maximum retain the [published warnings](README.md#tracing-the-1912-horizon). No new identification from a second cast, a surface interval or a nearby log.
+At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns about failure to penetrate dense ash (PDF p. 19). The sediment below these five beds distinguishes them from 656K2, which ends in ash and stays partial. See the [contact review](#shelikof-contacts-and-baked-mountain) for 649K2 and 657K1. The four deposits thicker than the reported regional maximum retain the [published warnings](README.md#tracing-the-1912-horizon). No new identification from a second cast, a surface interval or a nearby log.
 
 ## Island survey and prediction checks
 

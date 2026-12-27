@@ -96,6 +96,8 @@ def test_observation_sources():
     assert rows["laacher-see", "LST-007"]["source_doi"] == "10.5281/zenodo.13732535"
     assert rows["mazama", "B2020-042"]["source_doi"] == "10.3389/feart.2024.1391441"
     assert rows["mazama", "L2024-JEN13-2E"]["source_doi"] == "10.1016/j.quascirev.2016.02.024"
+    for station in ("T001", "T040"):
+        assert rows["toya", station]["source_doi"] == "10.4116/jaqua.26.2_129"
     assert not rows["shikotsu-1", "ODP1150A"]["source_doi"]
     assert not rows["shikotsu-1", "CHI-SY"]["source_doi"]
     assert export.source_doi({"Reference": "DOI: 10.1130/2018.2536(03)."}, {}) == "10.1130/2018.2536(03)"

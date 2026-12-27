@@ -1,14 +1,14 @@
 # Calbuco 2015 · the two main falls
 
-**Current primary survey** · [258 sites and holdout scores](../../../eruptions/calbuco-2015/README.md) · [Three-scale map](../../../eruptions/calbuco-2015/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [Romero field review](ROMERO.md) · [269 sites and holdout scores](../../../eruptions/calbuco-2015/README.md) · [Three-scale map](../../../eruptions/calbuco-2015/results/steered-phase-shapes/deposit.png)
 
-[The Brazo Rincón core](RINCON.md) adds a partial surface section.
+The [Romero review](ROMERO.md#new-and-revised-sections) supersedes the decisions here for DF05, DF07, DF08 and additional plotted stations. The 258-site edition below included [the Brazo Rincón core](RINCON.md) as a partial surface section.
 
 [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
 ## Bed measurements and the disputed pulse boundary
 
-**27 December 2026 UTC.** The [phase register](../../inputs/calbuco-2015-phases.csv) now records **324 rows at 258 sites**. It preserves 88 individual beds in 23 sections plus the opening bed at the Tepu tree. In the earlier register the position of the boundary between the two pulses depended on the paper. A nominal P1 measurement could include B at one site and stop below B at another. Use the same four stratigraphic units throughout. The two timing hypotheses remain available for comparison. The earlier P1 and P2 encodings described below document the previous edition.
+**27 December 2026 UTC.** The [preceding phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/data/inputs/calbuco-2015-phases.csv) recorded **324 rows at 258 sites**. It preserved 88 individual beds in 23 sections plus the opening bed at the Tepu tree. In the earlier register the position of the boundary between the two pulses depended on the paper. A nominal P1 measurement could include B at one site and stop below B at another. Use the same four stratigraphic units throughout. The two timing hypotheses remain available for comparison. The earlier P1 and P2 encodings described below document the previous edition.
 
 | Unit | Segura level | Gutiérrez layer | Romero layer | Pulse under the two interpretations |
 |---|---|---|---|---|

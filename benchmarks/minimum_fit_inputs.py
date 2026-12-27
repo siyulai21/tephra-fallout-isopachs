@@ -73,12 +73,17 @@ def component_register(record, audit, rows):
             }[part["Kind"]]
         if len(parts) > 1:
             scopes = {p["SequenceScope"] for p in parts}
-            if scopes == {"single_phase"}:
-                # A resolved stack needs a distinct, certain unit for each bed.
-                labels = {p["Phases"] for p in parts}
-                assert len(labels) == len(parts) and not labels & {"ALL", "undifferentiated"}
-                assert all(p["PhaseAttribution"] == "certain" for p in parts)
+            if "single_phase" in scopes:
+                # A dated bed can sit above older, individually undated beds.
+                named = [p for p in parts if p["SequenceScope"] == "single_phase"]
+                labels = {p["Phases"] for p in named}
+                assert len(labels) == len(named) and not labels & {"ALL", "undifferentiated"}
+                assert all(p["PhaseAttribution"] == "certain" for p in named)
                 assert all(re.fullmatch(r"[^+|\s]+", label) for label in labels)
+                for p in parts:
+                    if p["SequenceScope"] != "single_phase":
+                        assert (p["SequenceScope"], p["Phases"], p["PhaseAttribution"]) == (
+                            "phase_subset", "undifferentiated", "unknown")
             else:
                 assert scopes == {"phase_subset"}
 
