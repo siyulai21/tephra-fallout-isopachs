@@ -1,5 +1,7 @@
 # Bahía Craft, Las Piedritas prodelta
 
+The [KAL station review](TEPU.md#layer-identifications-at-ten-undivided-kal-sections) identifies a second-pulse contribution to ten land totals. All measured amounts and the T7 interpretation remain unchanged.
+
 ## A buried 2015 fall in PIE1-10422
 
 [Losano et al. (2024)](https://doi.org/10.1002/dep2.274), pp. 5–6, 8

@@ -1,24 +1,24 @@
 # Cordón Caulle 2011 eruption
 
-**Eruption age** June 2011 · **Mapped fallout** Preserved fallout · 101 sites including three stream banks and five ports. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
+**Eruption age** June 2011 · **Mapped fallout** Preserved fallout · 105 sites including four forest locations, three stream banks and five ports. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **1.884 km³ of bulk fallout** includes 1.021 km³ inside the 1.41 cm isopach and 0.8627 km³ (45.8%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 2.394 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 105 observations · **2.047 km³ of bulk fallout** includes 1.122 km³ inside the 1.19 cm isopach and 0.925 km³ (45.2%) in the exponential tail. The quarter-perimeter screen retains 22 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 2.372 km³.
 
-[Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/riparian-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/RIPARIAN.md)
+[Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/forest-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/FOREST.md)
 
-[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [101 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 47 complete, 54 partial
+[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [106 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 47 complete, 59 partial
 
-The tight western end passes into a long southeast lobe. Most sites constrain its first half. The smooth 1 cm closure extends far beyond the last eastern points.
+The 1 cm outline encloses 100 of 105 sites, with 87 inside 2 cm. The 64 cm loop closes southeast of the vent and the intermediate 4 cm loop crosses the lake district. The eastern tail extends far beyond dense shore control. The median falls below the Paso Córdoba and Meliquina minima. Only two measured beds support distal coverage. A one-doubling tail raises volume to 2.37 km³.
 
 ![Cordón Caulle 2011 eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 97 of 101 accepted records. The largest gap between station bearings spans 129.9° clockwise from 183.2°. It accounts for **0.0181 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 100 of 105 accepted records. The largest gap between station bearings spans 129.9° clockwise from 183.2°. It accounts for **0.0165 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 313 cm at the vent. The nearest accepted site is 3.29 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 308 cm at the vent. The nearest accepted site is 3.29 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 9 | 1.424 | 93.8% | 88 | 1.302 | 0.868 |
-| Quadrants | 9 | 2.063 | 75.0% | 88 | 1.482 | 1.505 |
-| Outer distance band | 2 | 1.531 | 100.0% | 22 | 1.936 | 1.094 |
+| Geographic blocks | 9 | 1.223 | 100.0% | 92 | 1.235 | 0.772 |
+| Quadrants | 9 | 1.869 | 87.5% | 92 | 1.444 | 1.329 |
+| Outer distance band | 2 | 1.169 | 100.0% | 23 | 1.454 | 0.761 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 4.968 | 2.504 | 9.418 | 9.418 |
+| 4.502 | 2.357 | 13.49 | 13.49 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.03 and 18.7 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.9 and 16.1 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

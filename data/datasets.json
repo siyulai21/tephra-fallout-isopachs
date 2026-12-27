@@ -1302,16 +1302,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 101 sites including three stream banks and five ports",
+        "target": "Preserved fallout · 105 sites including four forest locations, three stream banks and five ports",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
       "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/riparian-provenance.json",
+      "audit": "audits/cordon-caulle-2011/forest-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-forest-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-forest-reported.csv",
+          "audit": "audits/cordon-caulle-2011/riparian-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 101 sites including three stream banks and five ports",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-forest-phases.csv",
+          "revision": "c494a31a826e40affeac36cdbec86d88bb882677",
+          "sha256": "fafa33194f748d021b3703808989a03290e4d327ac6636275f6230d34eac6d0a",
+          "reported_sha256": "d75f960705c86f27505ed85163dd9c7079d0f29e46e23637b0bf78eeb481f672"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-riparian-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-riparian-reported.csv",
@@ -1718,16 +1735,33 @@
       "presentation": {
         "title": "Cerro Hudson eruption",
         "age": "8–15 August 1991",
-        "target": "Both August falls · 27 minima, four ranges and 98 measured beds",
+        "target": "Both August falls · 27 minima, five ranges and 98 measured beds",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
       },
       "file": "inputs/hudson-1991-expanded-fitting.csv",
       "reported_file": "inputs/hudson-1991-expanded-reported.csv",
       "phases_file": "inputs/hudson-1991-phases.csv",
-      "audit": "audits/hudson-1991/cochrane-provenance.json",
+      "audit": "audits/hudson-1991/aysen-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-1991/archive-serena.json",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-1991-pre-aysen-fitting.csv",
+          "reported_file": "replay/hudson-1991-pre-aysen-reported.csv",
+          "audit": "audits/hudson-1991/cochrane-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-1991/archive-serena.json",
+          "presentation": {
+            "title": "Cerro Hudson eruption",
+            "age": "8–15 August 1991",
+            "target": "Both August falls · 27 minima, four ranges and 98 measured beds",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+          },
+          "phases_file": "replay/hudson-1991-pre-aysen-phases.csv",
+          "revision": "c494a31a826e40affeac36cdbec86d88bb882677",
+          "sha256": "310738464d207b92853eb31c9b20213f9fa19d5a407addbd46617a82e6a70318",
+          "reported_sha256": "ea23062c1ac3e510210959bd63721bed074c3f6b126f6eb29d2fb080b8486de3"
+        },
         {
           "file": "replay/hudson-1991-pre-cochrane-fitting.csv",
           "reported_file": "replay/hudson-1991-pre-cochrane-reported.csv",
@@ -2835,10 +2869,28 @@
       "file": "inputs/maca-mac1-fitting.csv",
       "reported_file": "inputs/maca-mac1-reported.csv",
       "phases_file": "inputs/maca-mac1-phases.csv",
-      "audit": "audits/maca-mac1/provenance.json",
+      "audit": "audits/maca-mac1/llt-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
-      "validation_design": "wrapped-outer-only-v1"
+      "validation_design": "wrapped-outer-only-v1",
+      "previous_inputs": [
+        {
+          "file": "replay/maca-mac1-pre-llt-fitting.csv",
+          "reported_file": "replay/maca-mac1-pre-llt-reported.csv",
+          "audit": "audits/maca-mac1/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Macá MAC1 (Chile)",
+            "age": "1,440 ± 60 cal yr BP",
+            "target": "Entire MAC1 fall from basal dark ash through light pumice, including distal D3",
+            "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+          },
+          "phases_file": "replay/maca-mac1-pre-llt-phases.csv",
+          "revision": "2b5c35a513d98d10cece4d68c74206a5a8f945e3",
+          "sha256": "3a755c7f46e4d7c8cfbf62e7ff7cf48e84008e950f0bb229e85aeeb6ca9eb61d",
+          "reported_sha256": "991abf71df1cc181e123bfde0af36ee610f0a7da2a979dd69f808bdc4c38eaa6"
+        }
+      ]
     },
     {
       "name": "Okmok II",

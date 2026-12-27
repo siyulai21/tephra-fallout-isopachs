@@ -1,5 +1,26 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+## Oki Ridge · 27 December 2026
+
+**AT-ODP798C.** [Pouclet and Scott (1992), pp. 793, 796](https://doi.org/10.2973/odp.proc.sr.127128-2.198.1992) identify a **5 cm** graded Aira-Tn layer in section 128-798C-1H-3. They attribute normal grading to settling through seawater. The [shipboard description, PDF leaf 72](https://www-odp.tamu.edu/publications/128_IR/VOLUME/CHAPTERS/cor_0798.pdf#page=72) gives the same 5 cm of normally graded vitric ash at 73–78 cm within section 3. The [core photograph](https://www-odp.tamu.edu/publications/128_IR/VOLUME/CORES/IMAGES/798C1H.PDF) shows surrounding sediment. The separate 1 cm vitric layer at 35–36 cm in section 4 has no such assignment. The [shipboard coring summary, pp. 136–137, Table 3](https://doi.org/10.2973/odp.proc.ir.128.105.1990) records 6.33 m recovered for the 0–6.3 m run. Infer a complete local bed despite burrowing in the host clay. No component is separately tied to AT1, AT3 or AT4. Keep the whole marker undifferentiated. The 22 ka age used in the 1992 comparison is historical.
+
+**One station, three holes.** Use 37.0385° N, 134.7997° E from [Ingle, Suyehiro and Shipboard Scientific Party (2005), Sample corelog of ODP Hole 128-798C](https://doi.org/10.1594/PANGAEA.794912), PANGAEA, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The shipboard header on p. 121 prints 37°03846′ N, 134°07991′ E. Its longitude field is inconsistent with the site map in Fig. 94, p. 218, and the nearby holes. The registry resolves that ambiguity and locates the samples in the same core. JANUS places sample 1–3 cm in section 3 at 3.01 m below seafloor. The 73–78 cm contacts imply 3.73–3.78 m. Sample widths give no additional thickness.
+
+The [Expedition 346 site description](https://publications.iodp.org/proceedings/346/107/107_.htm) explicitly identifies U1426 with the earlier ODP Site 798. The register coordinates place the 1989 hole about 576 m from U1426A and 575 m from U1426D. Keep distinct coordinates and section IDs. The contrast between 5, 12 and 11.5 cm may reflect recovery or local sedimentation. Keep the fingerprinted U1426A as the one regional constraint. The [phase register](../../inputs/aira-osumi-phases.csv) now contains **264 readings in 232 sections**. The [214-station survey](../../inputs/aira-osumi-ulleung-reported.csv) and its fit are unchanged.
+
+**Other ocean records checked.** OpenAlex searches for `Ulleung basin Aira tephra` and `"798C" Aira Tn` led to the ODP site chapter and the ash inventory. The [companion analyses](https://doi.org/10.2973/odp.proc.sr.127128-2.196.1992) provide no second named AT bed to add. At 128-799A-2H-2, Pouclet and Scott p. 796 identify 18 cm of AT in a turbidite. Their p. 793 distinguishes such redeposition from normal settling. There is no separate primary interval or evidence that this transported deposit retained all the local fall. Exclude it from thickness constraints. The stratigraphically distinct Yamato ash and Aso-4 horizons supply no AT readings.
+
+At KH94-3 LM8, [Aoki and Arai (2000), pp. 109–110, 113](https://doi.org/10.4116/jaqua.39.107) infer AT near 263 cm from low-index shards in a mixture with material from tephra 4. The 244–268 cm search interval, 2.4 cm sampling step and concentration peak around 260–263 cm give no bed width. The deeper visible tephra 5 belongs to [Shikotsu S192](../shikotsu-1/PHASES.md).
+
+In the Korean `울릉분지` logs, [Park et al. (2005), Fig. 2 and §4](https://koreascience.kr/article/JAKO200502637411392.pdf#page=3) give a dashed tie to 01GHP-07 at 442–443 cm, beneath a slump. [Kim et al. (2007), pp. 607–609](https://koreascience.kr/article/JAKO200735822443506.pdf#page=3) list this interval and 274–275 cm at 03GHP-04. Their Fig. 2 stops the western AT tie at 01GHP-06. The eastern dashed tie reaches 03GHP-04 around 260 cm, above the 274–275 cm interval in the text. [Park et al. (2003), Fig. 2, p. 228](https://koreascience.kr/article/JAKO200311921710667.pdf#page=4) place a question mark on the tie toward 464–465.5 cm at 02GHP-02. Keep these contacts as unresolved leads pending a depth-specific identification. The 01GHP-05 and 01GHP-06 sections repeat the existing 392–393 and 548–549 cm contacts.
+
+| Source checked | SHA-256 |
+|---|---|
+| Pouclet and Scott | `b504358b426bb9d548aedeabf78e7506e046b5248790219c73e559077602d491` |
+| Site 798 chapter | `8f12bab0fdf7500cb777811c331897d8a5b15b0d9a200caa61a1496ed02471e9` |
+| Site 798 core descriptions | `0ab6a50e75c9236850ceabfc5aa978819392519399145e91c164435855a54c4e` |
+| 798C-1H photograph | `947fc25e157f1e32cb15a3e414fac50b4fc0aa5ffa2bd035c8a668ccbd218f58` |
+
 ## Current reconstruction · 26 December 2026
 
 The [revised survey](../../../eruptions/aira-osumi/README.md) has 214 stations. Angular Reach with regional flanks gives a median-map bulk volume of **276.787 km³**, compared with [276.233 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json)
@@ -28,7 +49,7 @@ The tables give negative log loss by observation type and nominal 95% coverage f
 
 **Current primary survey** · [214 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
 
-The [phase register](../../inputs/aira-osumi-phases.csv) now has 263 readings in 231 sections. [Tōji Taguchi A](../Sakurajima-Satsuma/uenohara.md) adds 17 cm of AT1 and 6 cm of airborne ash of uncertain Tsumaya affinity at one H-16 section. Use a single 23 cm minimum for the fit. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan.
+The 26 December edition included 263 readings in 231 sections. [Tōji Taguchi A](../Sakurajima-Satsuma/uenohara.md) adds 17 cm of AT1 and 6 cm of airborne ash of uncertain Tsumaya affinity at one H-16 section. Use a single 23 cm minimum for the fit. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan.
 
 ## Kita-Yamato Trough · 20EEZ-1
 

@@ -140,7 +140,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (177, 18, 18), 231, 44, 214),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (177, 18, 18), 232, 45, 214),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -213,7 +213,10 @@ def test_aira_holes_and_disjoint_fall():
     assert r["KM99-10-AT3"]["Lon"] == "131.503341"
     assert "WB6-T4" in r["WAK-WB6"]["Reference"] and r["WAK-WB6"]["Limit_cm"] == "3"
     s = inv.index(list(inv.section_survey(p)), "EvidenceID")
-    assert "IODP-U1426D" not in s and s["IODP-U1426A"]["Thickness"] == "12"
+    assert {"IODP-U1426D", "AT-ODP798C"}.isdisjoint(s) and s["IODP-U1426A"]["Thickness"] == "12"
+    oki = r["AT-ODP798C"]
+    assert (oki["Lon"], oki["Lat"], oki["Thickness"]) == ("134.7997", "37.0385", "5")
+    assert "73–78 cm" in oki["Reference"] and oki["SequenceScope"] == "undifferentiated_distal"
     assert "AT-KH79-3-L3" not in s and s["AT-KH79-3-C3"]["Thickness"] == "1.5"
     assert r["AT-KH79-3-L3"]["Limit_cm"] == "20" and r["AT-KH79-3-L3"]["SectionCompleteness"] == "partial"
     assert s["AT-P124"]["Thickness"] == "7.5" and s["AT-CSH1"]["Thickness"] == "12"
@@ -522,7 +525,7 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 151 and len({r["SectionID"] for r in p.values()}) == 134
+    assert len(p) == 152 and len({r["SectionID"] for r in p.values()}) == 135
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
@@ -534,7 +537,7 @@ def test_hudson_two_falls_and_partial_columns():
     interim = {f"H91-I0{i}" for i in range(1, 6)}
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     assert set(design(table, phases).unresolved) == interim
-    assert len(strict.unresolved) == 107
+    assert len(strict.unresolved) == 108
     assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
@@ -542,8 +545,13 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 129
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 98}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 130
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 5, "measurement": 98}
+    ay = p["H91-AY20"]
+    assert (ay["SequenceScope"], ay["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
+    for row in (ay, survey["H91-AY20"], fit["H91-AY20"]):
+        assert (row["Lon"], row["Lat"]) == ("-72.949", "-45.435")
+        assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", "1.5", "2.5")
     assert not interim & survey.keys()
     assert {r["EvidenceID"] for r in original} - survey.keys() == {"H91-T-LS_G04"}
     for r in original:

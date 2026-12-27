@@ -1,24 +1,24 @@
 # Cerro Hudson eruption
 
-**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, four ranges and 98 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
+**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, five ranges and 98 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 129 observations · **2.82 km³ of bulk fallout** includes 1.876 km³ inside the 1.68 cm isopach and 0.9439 km³ (33.5%) in the exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 3.215 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 130 observations · **2.773 km³ of bulk fallout** includes 1.866 km³ inside the 2 cm isopach and 0.9074 km³ (32.7%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 3.168 km³.
 
-[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/cochrane-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
+[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/aysen-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [134 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 94 complete, 40 partial
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [135 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 95 complete, 40 partial
 
-The core and outer contours align southeast. The northwest side stays tight. The few distal readings leave considerable uncertainty in the width and length of the 2 cm tip. **Sparse training data required radial predictions in 1 held-out fold.**
+The 2 cm outline encloses 123 of 130 sites along a southeast axis. The proximal view places AY20 outside at 0.67 cm against 1.5–2.5 cm. In the intermediate view the thick core follows the southern flank of the main station cluster. Only 35% of the 2 cm perimeter falls within the station hull. Distal measured loss rises and quadrant coverage remains low. A one-doubling tail gives 3.17 km³. **Sparse training data required radial predictions in 1 held-out fold.**
 
 ![Cerro Hudson eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 122 of 129 accepted records. The largest gap between station bearings spans 204.9° clockwise from 169.1°. It accounts for **0.198 km³ (2.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 123 of 130 accepted records. The largest gap between station bearings spans 192.7° clockwise from 169.1°. It accounts for **0.243 km³ (3.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 325 cm at the vent. The nearest accepted site is 35.8 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 371 cm at the vent. The nearest accepted site is 35.8 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 98 | 0.582 | 96.0% | 27 | 1.406 | 0.343 |
-| Quadrants | 98 | 3.296 | 55.1% | 27 | 2.245 | 3.280 |
-| Outer distance band | 25 | 1.004 | 76.0% | 5 | 1.273 | 0.438 |
+| Geographic blocks | 98 | 0.572 | 96.0% | 27 | 1.409 | 0.337 |
+| Quadrants | 98 | 3.180 | 63.3% | 27 | 2.176 | 3.183 |
+| Outer distance band | 25 | 1.027 | 76.0% | 5 | 1.233 | 0.437 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 6.724 | 3.451 | 11.04 | 11.04 |
+| 7.529 | 3.419 | 10.82 | 10.82 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.72 and 26.2 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 3 and 29.2 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

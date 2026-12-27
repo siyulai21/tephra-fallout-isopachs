@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [101 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [105 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+
+[Forest soils](FOREST.md) add four localities measured before activity ended. The two Meliquina stands share one position. Only the natural woodland enters the survey.
 
 [Three riparian profiles](RIPARIAN.md) and [five port deposits](PORTS.md) add independent thickness constraints. Locations at ports and stream reaches are approximate.
 
