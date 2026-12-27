@@ -21,8 +21,8 @@ To rebuild the pinned assets, put the named GeoTIFFs from the receipt in one dir
 
 ```sh
 python -m benchmarks.build_observation_relief /path/to/geotiffs
-python -m benchmarks.principal_input_figures
-python -m benchmarks.principal_input_figures --verify
+python -m scripts.build_relief ERUPTION_SLUG
+python -m scripts.build_catalogue --verify
 ```
 
 For a new frame outside the packaged crops, project its perimeter back to WGS84 and round the bounding box outward to the target grid with interpolation padding. Add the source GeoTIFF filenames, URLs and digests to `geotiffs` in the receipt. NOAA’s 15-arc-second filenames identify the tile’s **northwest** corner. Add the new window to `tiles` using the desired arc-second spacing, a unique array key and the affected plate names. Rebuild from the pinned sources, then check the actual output against the coastline, insets and site symbols. Keep the global fallback for frames that extend beyond the regional crops.

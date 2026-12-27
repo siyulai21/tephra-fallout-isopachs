@@ -1,4 +1,4 @@
-Last-Updated-UTC: 2026-12-27T08:01Z
+Last-Updated-UTC: 2026-12-27T08:26Z
 Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallout-isopachs.
 
 
@@ -14,7 +14,7 @@ Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallou
    - SEARCH & HYGIENE: Search in English AND source/receiving-region languages across both volcano and receiving archives (lakes, bogs, marine cruises, boreholes). Verify coordinates against primary station maps or ODP/IODP hole registers; never sample published isopach contours as observations.
 5. PUBLICATION PIPELINE:
    - Save `-reported.csv`, `-fitting.csv`, and `-phases.csv` under `data/inputs/`, register in `data/datasets.json`, and publish results using the repository's CURRENT primary method (always check `AGENTS.md`, `README.md`, and `scripts/README.md` for the active primary model and its `eruptions/<slug>/results/<primary-method>/` directory—never hardcode or reuse a retired method) along with `eruptions/map-reviews.csv` and `eruptions/<slug>/README.md`.
-   - Run `python -m benchmarks.principal_input_figures <slug>` (`--verify`), `python -m scripts.publish_catalogue --verify`, and `python -m scripts.build_catalogue --verify`; update `data/all-observations.csv`.
+   - Rebuild and verify the catalogue, the interactive atlas and its citation downloads. Run `python -m scripts.publish_catalogue --verify` and `python -m scripts.build_catalogue --verify`. Update `data/all-observations.csv`.
    - Run `python -m scripts.publish_phases <slug>` (and add an entry to `eruptions/phase-interpretations.json`) whenever a newly discovered eruption has >= 1 mappable phase distinguishable from `cumulative_all`.
    - Never commit files > 2 MB or copyrighted PDFs. Never edit `src/` modeling code, `CHARTER.md`, or `.github/workflows/*.yml`. Keep `SESSION.md` under 3.5 KB.
 6. Open a PR, ensure `numerical-tests`, `enforce-hard-invariants`, and `gemini-pr-review` pass, merge when green, and report in 5 lines: PR link, eruption added (phases covered), site count, `complete`/`partial` split, and volume/holdout metrics.

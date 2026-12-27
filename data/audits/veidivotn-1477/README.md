@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **43 sites in four field sources support a provisional reconstruction of the basaltic fall across units.** The evidence includes five missing tops and two discontinuous deposits. Treat the thickness as preserved primary fallout. Wind redistribution and incomplete preservation can make it differ from deposition during the eruption. Neither the silicic segment at Torfajökull nor reworked ash is included.
 
-[Published reconstruction](../../../eruptions/veidivotn-1477/README.md) · [Site index and maps](../../../eruptions/veidivotn-1477/observations/README.md) · [Sources and replay](../../sources/veidivotn-1477/README.md) · [Field decisions](localities.csv) · [Search beyond the four sources](SEARCH.md) · [Experimental results](RESULTS.md)
+[Published reconstruction](../../../eruptions/veidivotn-1477/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Sources and replay](../../sources/veidivotn-1477/README.md) · [Field decisions](localities.csv) · [Search beyond the four sources](SEARCH.md) · [Experimental results](RESULTS.md)
 
 | Field evidence | Quantitative sites | What enters once per site |
 |---|---:|---|
@@ -17,7 +17,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 | [Hartley et al. (2016)](https://doi.org/10.1007/s00445-016-1022-7) | 3 | Two ranges and one upper limit |
 | [Friðriksson (2009)](https://fornleif.is/is/reports/fs412/report.pdf#page=8) | 1 | Upper limit from an excavation |
 
-The [48-record ledger](localities.csv) covers all S.1 outcrops, five southern soils, six explicit V1477 records in the Askja logs and the northern excavation. [Five other readings](archive-sites.json) remain outside the likelihood. No calibrated visibility scenario is available. All 43 accepted coordinate pairs are distinct and on land under the full GSHHG mask. Site numbers in the [atlas](../../../eruptions/veidivotn-1477/observations/sites.csv) are CSV line numbers. For instance, line 6 represents **section 5**.
+The [48-record ledger](localities.csv) covers all S.1 outcrops, five southern soils, six explicit V1477 records in the Askja logs and the northern excavation. [Five other readings](archive-sites.json) remain outside the likelihood. No calibrated visibility scenario is available. All 43 accepted coordinate pairs are distinct and on land under the full GSHHG mask. The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) lists each CSV line as the source row. Row 6 represents **section 5** (V1477-05).
 
 ## What can be summed?
 

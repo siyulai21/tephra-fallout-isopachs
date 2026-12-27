@@ -71,10 +71,10 @@ def verify_leg_127_positions(case):
     site = case["ODP-795A"]
     assert (float(site["latitude"]), float(site["longitude"])) == position
     assert (site["source_kind"], site["limit_cm"]) == ("upper_limit", "5")
-    atlas = read_csv(ROOT / "eruptions/aso-4/observations/sites.csv")
-    plotted, = [r for r in atlas if r["evidence_id"] == site["id"]]
-    assert (float(plotted["latitude"]), float(plotted["longitude"])) == position
-    assert (plotted["fit_event"], float(plotted["reported_value_cm"])) == ("Upper limit", 5)
+    master = read_csv(ROOT / "data/all-observations.csv")
+    plotted, = [r for r in master if r["eruption_slug"] == "aso-4" and r["site_id"] == site["id"]]
+    assert (float(plotted["lat"]), float(plotted["lon"])) == position
+    assert (plotted["qualifier"], float(plotted["thickness_cm"])) == ("upper_limit", 5)
 
 
 def verify():

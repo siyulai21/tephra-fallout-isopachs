@@ -1,6 +1,6 @@
 # Kurile Lake ash on southwestern Paramushir
 
-[Eight readings](paramushir.csv) · [Numbered locations 51–58](../../../eruptions/kurile-lake-ko/observations/detail-01.png) · [Phase register](../../inputs/kurile-lake-ko-phases.csv) · [Earlier survey](../../replay/kurile-lake-ko-pre-paramushir-reported.csv) · [Checksums](paramushir-provenance.json)
+[Eight readings](paramushir.csv) · [Numbered locations 51–58](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/observations/detail-01.png) · [Phase register](../../inputs/kurile-lake-ko-phases.csv) · [Earlier survey](../../replay/kurile-lake-ko-pre-paramushir-reported.csv) · [Checksums](paramushir-provenance.json)
 
 ## Change in the regional reconstruction
 
@@ -90,7 +90,7 @@ The 155°20′ E and 155°30′ E ticks are near x = 464.5 and 872.5 at y = 35. 
 
 ## Private visual replay
 
-The article is copyrighted. Use the [original PDF](https://repository.geologyscience.ru/server/api/core/bitstreams/1ffa255d-cba2-4bd8-bee4-8b8a9dd28100/content) to regenerate the full numbered panels and unmarked close-ups locally. Place it as `ko.pdf` with the ledger in a working directory. The code uses Python, Poppler and Pillow. The file numbers match the [case index](../../../eruptions/kurile-lake-ko/observations/sites.csv). Check the eight original crops for each figure against the numbered overlay. Run `python -m benchmarks.minimum_fit_inputs --bed-sums kurile-lake-ko` and `python -m pytest tests/test_phases_schema.py -k kurile` from the repository root for the section and coordinate checks.
+The article is copyrighted. Use the [original PDF](https://repository.geologyscience.ru/server/api/core/bitstreams/1ffa255d-cba2-4bd8-bee4-8b8a9dd28100/content) to regenerate the full numbered panels and unmarked close-ups locally. Place it as `ko.pdf` with the ledger in a working directory. The code uses Python, Poppler and Pillow. The file numbers match the [archived site index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kurile-lake-ko/observations/README.md). Check the eight original crops for each figure against the numbered overlay. Run `python -m benchmarks.minimum_fit_inputs --bed-sums kurile-lake-ko` and `python -m pytest tests/test_phases_schema.py -k kurile` from the repository root for the section and coordinate checks.
 
 ```python
 from pathlib import Path

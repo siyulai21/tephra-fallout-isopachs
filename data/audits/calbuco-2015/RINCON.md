@@ -14,7 +14,7 @@ The thesis PDF has SHA-256 `99657fd8b5114b008ad1ea142feceec679ae4ae11aeea4d1e84d
 
 The [published reconstruction](../../../eruptions/calbuco-2015/README.md) uses one observation per accepted position and the terminal exponential. Omitting the new observations reproduces the preceding volume of **0.29262 km³**. With them it is **0.29482 km³**.
 
-[Detail 14](../../../eruptions/calbuco-2015/observations/detail-14.png) separates the core from the bank stations. The local fitted median of 0.74 cm is below the retained T5 thickness. Treating 2 cm as a minimum under a loss assumption leaves the surface unchanged because minima enter at their reported value. It would change the validation event. Excluding the core altogether tests the alternative of focusing. The bed partition revision at the other 257 positions preserves every numerical constraint.
+[Detail 14](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a3bd5d164ec05b123dfa44b267868143706c9d5f/eruptions/calbuco-2015/observations/detail-14.png) separates the core from the bank stations. The local fitted median of 0.74 cm is below the retained T5 thickness. Treating 2 cm as a minimum under a loss assumption leaves the surface unchanged because minima enter at their reported value. It would change the validation event. Excluding the core altogether tests the alternative of focusing. The bed partition revision at the other 257 positions preserves every numerical constraint.
 
 Measured negative log loss for geographic blocks, quadrants and the distal band, in that order, changes as follows.
 

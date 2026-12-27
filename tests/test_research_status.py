@@ -5,7 +5,7 @@ import csv
 import pytest
 
 from benchmarks.research_status import (
-    atlas_files, check_extent, check_files, check_rows, check_sources, check_summary, digest, status,
+    check_extent, check_files, check_rows, check_sources, check_summary, digest, status,
 )
 from benchmarks.verify_sources import CHECKS, SENSITIVITY, plan, validate
 from benchmarks.wrapped_angular import wrapped_records
@@ -43,7 +43,7 @@ def test_source_plan_covers_registered_editions_and_all_modules_exist():
 
 def test_case_plan_keeps_shared_checks():
     commands = [c.command for c in plan(datasets(), ["hudson-1991", "mocho-enco"])]
-    assert commands[1] == "principal_input_figures --verify hudson-1991 mocho-enco"
+    assert commands[0] == "minimum_fit_inputs"
     assert commands.count("wrapped_angular.survey_sensitivity --verify") == 1
     assert "hudson_airfall --verify" in commands
     assert "mocho_airfall --verify" in commands
@@ -126,20 +126,15 @@ def _sources(tmp_path):
     record = dict(file="fit.csv", archive_evidence="stations.json")
     stations = data / "stations.json"
     stations.write_text('{"sites":[{"id":"s","latitude":34}],"scenarios":[]}')
-    (data / "fit.csv").write_text("test")
-    (data / "row.csv").write_text("section")
-    obs = dict(input="data/fit.csv", input_sha256=digest(data / "fit.csv"),
-               row_sources="data/row.csv", row_sources_sha256=digest(data / "row.csv"))
-    return record, data, obs, dict(inventory_sha256=digest(stations))
+    return record, data, dict(inventory_sha256=digest(stations))
 
 
-@pytest.mark.parametrize("alter", ["position", "reformat", "missing", "deregister", "identity", "probe",
-                                   "ledger", "lost report", "lost audit", "another file", "redirect"])
-def test_archive_and_atlas_sources_are_bound_to_both_receipts(tmp_path, alter):
-    record, data, obs, identity = _sources(tmp_path)
+@pytest.mark.parametrize("alter", ["position", "reformat", "missing", "deregister", "identity", "probe", "redirect"])
+def test_archive_inventory_is_bound_to_both_receipts(tmp_path, alter):
+    record, data, identity = _sources(tmp_path)
     probe = identity.copy()
     stations = data / record["archive_evidence"]
-    assert check_sources(record, data, obs, identity, probe) == digest(stations)
+    assert check_sources(record, data, identity, probe) == digest(stations)
     if alter == "position":
         stations.write_text(stations.read_text().replace("34", "35"))
     elif alter == "reformat":
@@ -152,41 +147,20 @@ def test_archive_and_atlas_sources_are_bound_to_both_receipts(tmp_path, alter):
         identity["inventory_sha256"] = None
     elif alter == "probe":
         probe["inventory_sha256"] = None
-    elif alter == "ledger":
-        (data / "row.csv").write_text("corrected")
-    elif alter == "lost report":
-        obs["reported_input_sha256"] = obs["input_sha256"]
-    elif alter == "lost audit":
-        obs["audit"] = "data/current.json"
-    elif alter == "another file":
-        obs["input"] = "data/other.csv"
     else:
         (data / "second").symlink_to(data, target_is_directory=True)
         record["archive_evidence"] = "second/stations.json"
     with pytest.raises((ValueError, OSError)):
-        check_sources(record, data, obs, identity, probe)
+        check_sources(record, data, identity, probe)
 
 
 def test_no_inventory_requires_both_receipts_to_say_so(tmp_path):
-    record, data, obs, _ = _sources(tmp_path)
+    record, data, _ = _sources(tmp_path)
     del record["archive_evidence"]
     empty = dict(inventory_sha256=None)
-    assert check_sources(record, data, obs, empty, empty) is None
+    assert check_sources(record, data, empty, empty) is None
     with pytest.raises(KeyError):
-        check_sources(record, data, obs, empty, {})
-
-
-def test_receipt_must_cover_every_declared_plate():
-    plates = ["overview.png", "sites.csv", "README.md", "detail.png", "index.png", "near.png", "basin.png"]
-    obs = dict(details=[dict(file="detail.png")], catchment_indexes=[dict(file="basin.png")],
-               regional_index=dict(file="index.png", near_vent=dict(file="near.png")),
-               files_sha256=dict.fromkeys(plates, "0" * 64))
-    atlas_files(obs)
-    for name in plates:
-        hashes = obs["files_sha256"].copy()
-        del hashes[name]
-        with pytest.raises(ValueError, match="plate"):
-            atlas_files(dict(obs, files_sha256=hashes))
+        check_sources(record, data, empty, {})
 
 
 @pytest.mark.parametrize("change", [
@@ -245,56 +219,27 @@ def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch, publ
     assert len(report["cases"]) + 1 == len(archived)
 
 
-@pytest.mark.parametrize("change", ["reorder", "substitute", "lost panel", "repeat", "swap", "true", "index"])
-def test_station_counts_cannot_hide_a_missing_or_misplaced_row(tmp_path, change):
-    a = dict(file="detail-01.png", input_rows=[3, 7])
-    b = dict(file="detail-02.png", input_rows=[1])
-    obs = dict(n_rows=3, details=[a, b])
+@pytest.mark.parametrize("change", ["reorder", "substitute", "count", "repeat", "true", "survey"])
+def test_archived_survey_has_exactly_the_fitted_rows(change):
+    accepted = {1, 3, 7}
     fit = dict(fit=dict(training_rows=[7, 1, 3]), observations=dict(sites=3))
     laws = dict(training_rows=[7, 1, 3])
     extent = dict(sites="3")
-    index = tmp_path / "sites.csv"
-    index.write_text("input_row,panel\n1,2\n7,1\n3,1\n")
-    check_rows(tmp_path, obs, fit, laws, extent)
+    check_rows(accepted, fit, laws, extent)
     if change == "reorder":
         laws["training_rows"].reverse()
     elif change == "substitute":
         laws["training_rows"][0] = 4
-    elif change == "lost panel":
-        obs["details"].pop()
+    elif change == "count":
+        extent["sites"] = "2"
     elif change == "repeat":
-        b["input_rows"] = [7]
-    elif change == "swap":
-        a["input_rows"], b["input_rows"] = b["input_rows"], a["input_rows"]
+        fit["fit"]["training_rows"][1] = laws["training_rows"][1] = 7
     elif change == "true":
         laws["training_rows"][1] = True
     else:
-        index.write_text("input_row,panel\n1,2\n7,1\n7,1\n")
+        accepted = {1, 3, 8}
     with pytest.raises(ValueError):
-        check_rows(tmp_path, obs, fit, laws, extent)
-
-
-def test_archived_fit_and_atlas_use_their_own_input_rows(tmp_path):
-    obs = dict(n_rows=3, details=[dict(file="detail-01.png", input_rows=[3, 2, 4])])
-    fit = dict(fit=dict(training_rows=[3, 2]), observations=dict(sites=2))
-    laws = dict(training_rows=[3, 2])
-    extent = dict(sites="2")
-    index = tmp_path / "sites.csv"
-    index.write_text("input_row,panel,evidence_id\n3,1,B\n2,1,A\n4,1,C\n")
-
-    def check(current, archived=None):
-        editions = (archived or {2: "B", 3: "D"}, dict(enumerate(current, 2)))
-        check_rows(tmp_path, obs, fit, laws, extent, editions=editions)
-
-    check(["A", "B", "C"])
-    with pytest.raises(ValueError):
-        check(["A", "B", "C"], {2: "B", 4: "D"})
-    for changed in (["A", "C", "B"], ["A", "B", "B"], ["A", "B", "D"], ["A", "B"]):
-        with pytest.raises(ValueError):
-            check(changed)
-    obs["details"][0]["input_rows"].pop()
-    with pytest.raises(ValueError):
-        check(["A", "B", "C"])
+        check_rows(accepted, fit, laws, extent)
 
 
 @pytest.mark.parametrize("failure", [

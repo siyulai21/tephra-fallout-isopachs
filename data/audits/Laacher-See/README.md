@@ -1,6 +1,6 @@
 # Laacher See primary airfall
 
-The ca. 13 ka VEI 6 eruption in the East Eifel produced lower, middle and upper Laacher See Tephra. This edition follows the total local airborne sequence. It includes 136 observations at 136 locations, spanning 2.36 km from the reference vent at Glees to 736 km at Vallensgård Mose on Bornholm. The reference is 50.41666667° N, 7.266666667° E. [Eruption catalogue, event 156](https://vogripa.org/searchVOGRIPA.cfc?id=156&method=detail) · [Numbered observation atlas](../../../eruptions/laacher-see/observations/README.md)
+The ca. 13 ka VEI 6 eruption in the East Eifel produced lower, middle and upper Laacher See Tephra. This edition follows the total local airborne sequence. It includes 136 observations at 136 locations, spanning 2.36 km from the reference vent at Glees to 736 km at Vallensgård Mose on Bornholm. The reference is 50.41666667° N, 7.266666667° E. [Eruption catalogue, event 156](https://vogripa.org/searchVOGRIPA.cfc?id=156&method=detail) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
 
 ## Which records constrain thickness
 

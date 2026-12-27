@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **Adopt 68 localities for the ash layer seen during 3–6 November.** They include 65 site depths, two upper limits and a facility range. The layer can include several falls. Weather and elapsed time vary across the survey. Use the map as a provisional reconstruction of preserved thickness during the emergency. A full-event or uniform dry volume would need better evidence near the cone, under the eastern cloud and through time.
 
-[Case](../../../eruptions/reventador-2002/README.md) · [Observation maps](../../../eruptions/reventador-2002/observations/README.md) · [Ledger](localities.csv) · [Source and credit](../../sources/reventador-2002/README.md) · [Design](DESIGN.md) · [Fit roster](ROSTER.md) · [Results](RESULTS.md)
+[Case](../../../eruptions/reventador-2002/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002) · [Ledger](localities.csv) · [Source and credit](../../sources/reventador-2002/README.md) · [Design](DESIGN.md) · [Fit roster](ROSTER.md) · [Results](RESULTS.md)
 
 ## Survey
 

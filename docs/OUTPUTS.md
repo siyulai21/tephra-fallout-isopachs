@@ -32,7 +32,7 @@ Upper limits use downward triangles on both the isopach and observation maps. An
 
 Marker fills on the isopach maps follow the displayed contour breaks. For contours at 2, 4 and 8 cm, the key reads <2, 2–<4, 4–<8 and ≥8 cm. A value exactly at a break enters the thicker band. Bounds use the stated limit and ranges use their lower endpoint. All three scales and the interactive atlas share the same key for an eruption.
 
-The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
+The interactive atlas uses upward triangles for reported minima and diamonds for ranges. Site popups retain the ≥ qualifier and show the fitting event separately. [Observation and fitting policy](methods/reported-minimum-fitting.md)
 
 The diagnostic `median_map_km3` integrates the original SPS median over Earth before tail replacement, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The two preferred models supply marginal distributions. Integrating local quartiles describes the spread in thickness across the mapped region. **No joint volume interval is available.** Only the archived wrapped model provides coherent spatial draws. All values are bulk volume.
 

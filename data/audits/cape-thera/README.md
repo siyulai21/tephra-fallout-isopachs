@@ -2,7 +2,7 @@
 
 The Cape Thera eruption fills a gap between Vourvoulos and the 400 ka cases in the previous catalogue. The age **156.9 ± 2.3 ka** comes from sapropel interpolation at KL51, conditional on the ash correlation. The distal assignment, the proportion of fine ash lost and the actual vent remain uncertain.
 
-[Reported constraints](../../inputs/cape-thera-reported.csv) · [Fitting input](../../inputs/cape-thera-fitting.csv) · [Phase readings](../../inputs/cape-thera-phases.csv) · [Source digests](provenance.json) · [All stations](../../../eruptions/cape-thera/observations/README.md) · [Reconstruction](../../../eruptions/cape-thera/README.md)
+[Reported constraints](../../inputs/cape-thera-reported.csv) · [Fitting input](../../inputs/cape-thera-fitting.csv) · [Phase readings](../../inputs/cape-thera-phases.csv) · [Source digests](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera) · [Reconstruction](../../../eruptions/cape-thera/README.md)
 
 ![Measured pumice at 22 numbered marks and one logged section, in centimetres](rim.png)
 
@@ -50,7 +50,7 @@ Projecting the quarry onto Fig. 11 puts it at (448.39, 357.72), 2.28 pixels or 6
 
 ### Inspect the original marks
 
-The [station drawing](rim.png), [point key](marks.csv) and numbered [rim](../../../eruptions/cape-thera/observations/detail-02.png) and [northern](../../../eruptions/cape-thera/observations/detail-03.png) details show all interpreted dots. With an authorized copy of the 1989 paper, set the environment variable `PAPER` to its path. From the repository root the following produces an annotated original and one crop per mark in the ignored results directory. Keep those images local.
+The [station drawing](rim.png), [point key](marks.csv) and numbered [rim](https://github.com/siyulai21/tephra-fallout-isopachs/blob/abe2a14a01b18dbe673bf39549f150f535e572df/eruptions/cape-thera/observations/detail-02.png) and [northern](https://github.com/siyulai21/tephra-fallout-isopachs/blob/abe2a14a01b18dbe673bf39549f150f535e572df/eruptions/cape-thera/observations/detail-03.png) details show all interpreted dots. With an authorized copy of the 1989 paper, set the environment variable `PAPER` to its path. From the repository root the following produces an annotated original and one crop per mark in the ignored results directory. Keep those images local.
 
 ```python
 import csv, hashlib, json, os, subprocess
@@ -181,7 +181,7 @@ Deleting individual land sites gives terminal volumes of 0.776–0.802 km³ and 
 
 ## Map review and prediction limits
 
-The displayed outer line encloses 28 of 29 sites and about 14,772 km² at 2 cm. KL51 falls beyond the main frame but appears in [detail 01](../../../eruptions/cape-thera/observations/detail-01.png). The 24-site intermediate frame captures the eastward elongation. In the 16-site close-up the Phira points overlap and the northern sites sit inside the thickest displayed line (64 cm). The actual 128 cm level misses D01 and D02. The vent peak near 300 cm is unobserved. The 4 cm contour misses P40-1 and LC21. Only U1593B tests the northern lobe beyond the rim. The 123° sector clockwise from 210° is empty. Its 3.6% share of the direct integral understates the uncertainty at distance. **88.6%** of that integral lies outside the site hull and **68.8%** beyond the most distant observation.
+The displayed outer line encloses 28 of 29 sites and about 14,772 km² at 2 cm. KL51 falls beyond the main frame but appears in [detail 01](https://github.com/siyulai21/tephra-fallout-isopachs/blob/abe2a14a01b18dbe673bf39549f150f535e572df/eruptions/cape-thera/observations/detail-01.png). The 24-site intermediate frame captures the eastward elongation. In the 16-site close-up the Phira points overlap and the northern sites sit inside the thickest displayed line (64 cm). The actual 128 cm level misses D01 and D02. The vent peak near 300 cm is unobserved. The 4 cm contour misses P40-1 and LC21. Only U1593B tests the northern lobe beyond the rim. The 123° sector clockwise from 210° is empty. Its 3.6% share of the direct integral understates the uncertainty at distance. **88.6%** of that integral lies outside the site hull and **68.8%** beyond the most distant observation.
 
 At 4.76 cm the mapped core contributes 0.565 km³. The outer nine of 18 ranks give a 0.217 km³ exponential tail (27.8%) and **0.782 km³** total. Restricting the slope to one doubling gives 0.841 km³. The [thinning alternatives](../../../eruptions/cape-thera/results/steered-phase-shapes/volume-methods/volume-methods.csv) keep the mapped core for each support choice and continue the thickness–√area relation. Require a stable, decreasing area sequence of at least five quarter-octave ranks, with three distinct sites on each side, and the specified share of perimeter inside the survey hull.
 

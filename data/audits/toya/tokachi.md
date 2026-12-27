@@ -74,7 +74,7 @@ The least-squares similarity takes (x,y) to (0.580844x + 0.017055y − 178.882, 
 
 The [published reconstruction](../../../eruptions/toya/README.md) uses one observation per accepted position and the terminal exponential. Omitting the new observations reproduces the preceding volume of **32.65048 km³**. With them it is **34.22559 km³**.
 
-[Detail 10](../../../eruptions/toya/observations/detail-10.png) locates all five sections. The medians for NH01-02 through NH01-05 and N00-03 are 7.16, 6.64, 6.68, 6.47 and 7.03 cm. All satisfy their bounds. Removing the two thin symbols gives 36.891 km³. Removing both Nozuka sections gives 32.075 km³. Widening each new range by 2 cm on either end and raising both ceilings to 11 cm gives 33.395 km³. These are sensitivity tests for symbol width and local concentration of evidence.
+[Detail 10](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a3bd5d164ec05b123dfa44b267868143706c9d5f/eruptions/toya/observations/detail-10.png) locates all five sections. The medians for NH01-02 through NH01-05 and N00-03 are 7.16, 6.64, 6.68, 6.47 and 7.03 cm. All satisfy their bounds. Removing the two thin symbols gives 36.891 km³. Removing both Nozuka sections gives 32.075 km³. Widening each new range by 2 cm on either end and raising both ceilings to 11 cm gives 33.395 km³. These are sensitivity tests for symbol width and local concentration of evidence.
 
 Measured negative log loss for geographic blocks, quadrants and the distal band, in that order, changes as follows.
 

@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 Nine lake sections preserve 2–88 cm of ash. Eight are near Coyhaique, 85–107 km from the modern caldera. The only more distant constraint is a contested correlation at Lago Shaman, 215 km away. **The ground thickness near the vent and the width of the deposit west of the Andes remain unconstrained.**
 
-[Station ledger](ledger.csv) · [Repeated drives](drives.csv) · [Map checks](positions.csv) · [Analysis crosswalk](analyses.csv) · [Observation atlas](../../../eruptions/hudson-ho/observations/README.md) · [Reported beds](../../inputs/hudson-ho-reported.csv) · [Phase records](../../inputs/hudson-ho-phases.csv) · [Source hashes](unco-provenance.json)
+[Station ledger](ledger.csv) · [Repeated drives](drives.csv) · [Map checks](positions.csv) · [Analysis crosswalk](analyses.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho) · [Reported beds](../../inputs/hudson-ho-reported.csv) · [Phase records](../../inputs/hudson-ho-phases.csv) · [Source hashes](unco-provenance.json)
 
 ## Which fallout is included
 

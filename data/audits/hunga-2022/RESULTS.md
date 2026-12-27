@@ -50,7 +50,7 @@ Use the [tested stack](../../../requirements-tested.txt) with one BLAS thread. T
 ```sh
 work=$(mktemp -d)
 python -m benchmarks.hunga
-python -m benchmarks.principal_input_figures --verify hunga-2022
+python -m scripts.build_catalogue --verify
 tephra-isopachs fit --model wrapped-angular-covariance hunga-2022 --numerics accelerated --output "$work/hunga-fit/wrapped-angular-covariance"
 python -m benchmarks.hunga_sensitivity "$work/hunga-tests"
 python -m benchmarks.hunga_sensitivity "$work/hunga-tests" --export

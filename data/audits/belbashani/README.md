@@ -1,6 +1,6 @@
 # Belbaşhanı fallout at Hasandağ, central Türkiye
 
-[Reported sections](../../inputs/belbashani-reported.csv) · [Fit input](../../inputs/belbashani-fitting.csv) · [Phase readings](../../inputs/belbashani-phases.csv) · [Station crosswalk](stations.csv) · [Observation atlas](../../../eruptions/belbashani/observations/README.md) · [Reconstruction](../../../eruptions/belbashani/README.md)
+[Reported sections](../../inputs/belbashani-reported.csv) · [Fit input](../../inputs/belbashani-fitting.csv) · [Phase readings](../../inputs/belbashani-phases.csv) · [Station crosswalk](stations.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani) · [Reconstruction](../../../eruptions/belbashani/README.md)
 
 ## Which eruption?
 
@@ -114,7 +114,7 @@ Reconcile the printed values with the crosswalk, then replay the bed sums, repor
 ```sh
 python -m benchmarks.verify_sources --case belbashani
 python -m pytest -q tests/test_phases_schema.py -k belbashani
-python -m benchmarks.principal_input_figures belbashani --verify
+python -m scripts.build_catalogue --verify
 ```
 
 ## Sensitivity to interpretation and coverage

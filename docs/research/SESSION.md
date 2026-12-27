@@ -16,11 +16,13 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 [Swiss provenance](../../data/audits/Laacher-See/second-review/swiss-members.md) traces seven MLST labels to Tephrabase. Keep all seven ambiguous. Hofmann separates Trüttlikon from LST-632. Rösch adds four Nussbaumer profiles. Seek the GSA specimen-depth key and check Rotsee and AE3. The joint map retains ULST and unassigned excess.
 
-[An-ei](../../data/sources/sakurajima-anei/README.md) adds four soil pits. [Mount St Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md) adds a conditional Chatcolet minimum. Check focusing and the Furusato symbols. The 71 eruptions now cover 7,126 observations. Resolved 40 phase labels across Cerro Negro, Mount St Helens, An-ei and Bunmei. SPS holdouts worsened at An-ei and Laacher See. Fresh Cerro Negro and Bunmei fits reproduced both grids and every holdout score. Neither phase table supports an independent package map. Earlier surveys remain in the registry. See the Spurr and Reventador audits for exclusions.
+[An-ei](../../data/sources/sakurajima-anei/README.md) adds four soil pits. [Mount St Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md) adds a conditional Chatcolet minimum. Check focusing and the Furusato symbols. Resolved 40 phase labels across Cerro Negro, Mount St Helens, An-ei and Bunmei. SPS holdouts worsened at An-ei and Laacher See. Fresh Cerro Negro and Bunmei fits reproduced both grids and every holdout score. Neither phase table supports an independent package map. See the Spurr and Reventador audits for exclusions.
 
 ## Handover on 27 December 2026 UTC · Publication and integration
 
-Checked the 71 release plates, 38 wrapped archive receipts and live job cadence. Expansion and Discovery run on the hour and half hour respectively. The other research jobs are paused. The [atlas](../index.html) carries all 7,126 site citations and phase downloads. Of 44 joint cases, 19 map one package and 22 publish a named sum alone. Both counts include the same 13 cases. The remaining 27 eruptions have phase tables only. See the [cross-check](../methods/joint-sps.md). Retire static observation folders after the interactive links land. Preserve the Mocho-Enco draw warning.
+Checked [71 primary deposits](../../eruptions/README.md), 38 wrapped archive receipts and live schedules. Expansion and Discovery run on the hour and half hour respectively. Other research jobs are paused. The [atlas](../index.html) replaces static observation folders. Browser downloads match all 7,126 sites and 10,840 phase rows. Preserve the Mocho-Enco draw warning. Use historical links for numbered panels.
+
+Of 44 joint maps, 19 show one package and 22 show a named sum alone. The groups overlap in 13 cases. Another 27 eruptions have phase tables only. See the [cross-check](../methods/joint-sps.md). Use the [interactive checks](../NEW_ERUPTION.md#observation-maps-after-an-input-change) after survey changes.
 
 ## Session cadence
 

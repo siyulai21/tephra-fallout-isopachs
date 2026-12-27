@@ -1,6 +1,6 @@
 # Macá MAC1 in Aysén, Chile
 
-[Case and map](../../../eruptions/maca-mac1/README.md) · [Reported](../../inputs/maca-mac1-reported.csv) · [Fitting](../../inputs/maca-mac1-fitting.csv) · [Phases](../../inputs/maca-mac1-phases.csv) · [Station ledger](ledger.csv) · [Observation atlas](../../../eruptions/maca-mac1/observations/README.md) · [Hashes](llt-provenance.json)
+[Case and map](../../../eruptions/maca-mac1/README.md) · [Reported](../../inputs/maca-mac1-reported.csv) · [Fitting](../../inputs/maca-mac1-fitting.csv) · [Phases](../../inputs/maca-mac1-phases.csv) · [Station ledger](ledger.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#maca-mac1) · [Hashes](llt-provenance.json)
 
 ## Which fall is this?
 
@@ -169,7 +169,7 @@ Use the three registered CSVs, the [ledger](ledger.csv) and [manifest](llt-prove
 ```sh
 python -m benchmarks.verify_sources --case maca-mac1
 python -m pytest -q tests/test_phases_schema.py -k maca_mac1
-python -m benchmarks.principal_input_figures maca-mac1 --verify
+python -m scripts.build_catalogue --verify
 tephra-isopachs fit maca-mac1 --output results/mac1-replay
 ```
 

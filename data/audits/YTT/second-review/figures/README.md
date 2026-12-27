@@ -1,6 +1,6 @@
 # Source maps used for missing field positions
 
-The source text and tables provide the identities and descriptions of Haranggaol and the seven Lakshadweep stations. Figure 1 of the piston-core survey also identifies inspected stations through its legend. Pixels are numbered from the upper left of the original PDF page rendered at 132 dpi for Haranggaol and 150 dpi for Lakshadweep and 240 dpi for the piston-core survey. Each JSON record gives the source PDF hash, crop, marker centroids, control coordinates, affine transform and error with each control removed in turn. The fitted log coordinates in the observation atlas retain these IDs. [Field ledger](../sites.csv) · [Observation atlas](../../../../../eruptions/ytt/observations/README.md)
+The source text and tables provide the identities and descriptions of Haranggaol and the seven Lakshadweep stations. Figure 1 of the piston-core survey also identifies inspected stations through its legend. Pixels are numbered from the upper left of the original PDF page rendered at 132 dpi for Haranggaol and 150 dpi for Lakshadweep and 240 dpi for the piston-core survey. Each JSON record gives the source PDF hash, crop, marker centroids, control coordinates, affine transform and error with each control removed in turn. The fitted log coordinates in the observation atlas retain these IDs. [Field ledger](../sites.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt)
 
 ## Haranggaol locality 27
 

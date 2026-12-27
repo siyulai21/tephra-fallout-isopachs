@@ -2,7 +2,7 @@
 
 The last Plinian eruption of Pelée left two main pumice falls separated by a current. A much thinner ash fall opened the sequence. The main difficulty in recovering the total is preservation. The younger pumice can be missing even where the older bed is metres thick.
 
-[Case and reconstruction](../../../eruptions/pelee-p1/README.md) · [Observation atlas](../../../eruptions/pelee-p1/observations/README.md) · [Section ledger](ledger.csv) · [Phase table](../../inputs/pelee-p1-phases.csv) · [Reported](../../inputs/pelee-p1-reported.csv) · [Fitting](../../inputs/pelee-p1-fitting.csv) · [Hashes](provenance.json)
+[Case and reconstruction](../../../eruptions/pelee-p1/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1) · [Section ledger](ledger.csv) · [Phase table](../../inputs/pelee-p1-phases.csv) · [Reported](../../inputs/pelee-p1-reported.csv) · [Fitting](../../inputs/pelee-p1-fitting.csv) · [Hashes](provenance.json)
 
 **68 sections, 82 disjoint readings.** The 2012 survey supplies 48 sections with 46 P1A, 11 P1C and five local upper bounds on basal ash. Earlier fieldwork supplies another 20 unresolved Plinian packages. Four inferred local totals and one range count as complete. The other 63 sites supply minima. The fit takes each minimum at its reported endpoint. In particular, a map that follows the thin outer observations can understate the original deposit after erosion.
 

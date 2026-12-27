@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**Principal edition.** [Preserved sequence and inclusion decisions](AIRFALL.md) · [All 73 observations](../../../eruptions/soufriere-st-vincent-2021/observations/README.md) · [Reconstruction and limits](../../../eruptions/soufriere-st-vincent-2021/README.md)
+**Principal edition.** [Preserved sequence and inclusion decisions](AIRFALL.md) · [All 73 observations](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021) · [Reconstruction and limits](../../../eruptions/soufriere-st-vincent-2021/README.md)
 
 ## Phase register
 

@@ -10,7 +10,6 @@ import pytest
 
 from benchmarks.andes_calbuco_water import TABLE, run
 from benchmarks.wrapped_angular import wrapped_records
-from benchmarks.principal_input_figures import packet, readable_ticks
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.relief import atlas_terrain, coastal_inventory, elevation, sample
@@ -18,8 +17,10 @@ from src.empirical_isopach.visualization.shorelines import (
     IGN,
     WATER_BOX,
     island_mask,
+    island_provenance,
     lake_mask,
     local_mask,
+    water_provenance,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,25 +39,6 @@ def case(slug):
 
 def release(slug):
     return ROOT / "eruptions" / slug / "results/wrapped-angular-covariance"
-
-
-def test_narrow_transect_keeps_adjacent_negative_tick_labels_separate():
-    from matplotlib import pyplot as plt
-
-    with atlas_terrain(PALMA):
-        _, _, _, meta, _ = packet(case(PALMA))
-    x0, y0, x1, y1 = meta["details"][23]["bounds_km"]
-    fig = plt.figure(figsize=(15, 9.5), dpi=160)
-    try:
-        ax = fig.add_axes([.073, .323, .423, .544])
-        ax.set(xlim=(x0, x1), ylim=(y0, y1), aspect="equal")
-        ax.tick_params(labelsize=8)
-        assert readable_ticks(ax)[0] < 6
-        labels = [t.get_window_extent(fig.canvas.get_renderer()) for t in ax.get_xticklabels()]
-        assert len(labels) >= 2
-        assert all(b.x0 - a.x1 >= 4 * fig.dpi / 72 for a, b in zip(labels, labels[1:]))
-    finally:
-        plt.close(fig)
 
 
 def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
@@ -131,26 +113,15 @@ def test_coastal_detail_resolution(slug, lon, lat, span, seconds):
     np.testing.assert_allclose(z, sample(tile, x, y), atol=0.001)
 
 
-@pytest.mark.parametrize("slug,count,key", [(PALMA, 192, "la_palma"), (CALBUCO, 113, "calbuco")])
-def test_distinct_map_layers_and_coverage(slug, count, key):
-    record = case(slug)
-    with atlas_terrain(slug):
-        xy, _, panels, manifest, _ = packet(record)
-    region = manifest["regional_index"]
-    visible = np.flatnonzero(((xy >= region["bounds_km"][:2]) & (xy <= region["bounds_km"][2:])).all(axis=1))
-    children = np.concatenate([panels[n - 1].indices for n in region["detail_numbers"]])
-    assert len(children) == count
-    np.testing.assert_array_equal(visible, np.sort(children))
-    if slug == CALBUCO:
-        # The five stations south of Lago Rupanco fall north of the inset.
-        ids = [r["EvidenceID"] for r in rows(record["path"])]
-        outside = set(ids) - {ids[i] for i in visible}
-        assert {k for k in outside if k.startswith("SA-KAL-")} == {
-            f"SA-KAL-{i}" for i in range(39, 44)}
-    maps = json.loads((release(slug) / "deposit.json").read_bytes())["map_views"]
-    local = manifest["basemap_shoreline"][key]
-    for view in maps.values():
-        assert view["shoreline"][key] == local
+@pytest.mark.parametrize("slug,key,provenance", [
+    (PALMA, "la_palma", island_provenance),
+    (CALBUCO, "calbuco", water_provenance),
+])
+def test_archived_map_views_retain_local_shoreline_sources(slug, key, provenance):
+    views = json.loads((release(slug) / "deposit.json").read_bytes())["map_views"]
+    assert set(views) == {"full", "proximal", "intermediate"}
+    for view in views.values():
+        assert view["shoreline"][key] == provenance()
 
 
 def test_measured_coverage_excludes_ranges_and_minima_and_discloses_large_calbuco_fold():

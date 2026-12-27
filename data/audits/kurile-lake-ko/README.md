@@ -1,6 +1,6 @@
 # Kurile Lake KO airfall across Kamchatka and northeast Siberia
 
-[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Observation atlas](../../../eruptions/kurile-lake-ko/observations/README.md) · [Reported](../../inputs/kurile-lake-ko-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](paramushir-provenance.json)
+[Reconstruction](../../../eruptions/kurile-lake-ko/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko) · [Reported](../../inputs/kurile-lake-ko-reported.csv) · [Fitting](../../inputs/kurile-lake-ko-fitting.csv) · [Phases](../../inputs/kurile-lake-ko-phases.csv) · [Provenance and checksums](paramushir-provenance.json)
 
 ## Deposit and sampling
 

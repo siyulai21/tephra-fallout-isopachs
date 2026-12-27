@@ -51,6 +51,6 @@ Anchor residuals span 0.052–0.417 km. Eight separate check stations differ by 
 
 ## Spatial support and sensitivity
 
-Accepted sites span 4.2–672.7 km from the adopted vent. The northeast, east and southeast sectors contain 129 of 178 sites, with one due west and four northwest. Several of the most distal sites constrain a few millimetres of ash outside the plotted 4 cm footprint. Marine continuation beyond the southeast lobe remains poorly bracketed. [Coverage by radius and bearing](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
+Accepted sites span 4.2–672.7 km from the adopted vent. The northeast, east and southeast sectors contain 129 of 178 sites, with one due west and four northwest. Several of the most distal sites constrain a few millimetres of ash outside the plotted 4 cm footprint. Marine continuation beyond the southeast lobe remains poorly bracketed. [Coverage by radius and bearing](coverage.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi)
 
 The principal median map integrates to 30.6 km³. Omitting the tentative Hikone range gives 28.8 km³, and omitting the Wakasa lens gives 30.9 km³. The Suigetsu ceiling identifies the lake's preserved opening component but is loose relative to the fitted field. Substituting the full 35.1 cm package has negligible numerical effect. The sensitivity table includes predictions at the individual distal sites. [Evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/aira-osumi/README.md)
