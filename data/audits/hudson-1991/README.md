@@ -1,5 +1,7 @@
 # Cerro Hudson · 12–15 August 1991
 
+This audit covers the historical 12–15 August fit. The [current survey](PHASES.md) covers both August falls. Its [Laguna Magdalena review](PHASES.md#laguna-magdalena-grass-and-shrub-pits) revises the exclusions of LM_G05 and LM_G06 below.
+
 ## Local section coverage
 
 **hudson-1991** · [The section review](PHASES.md#southern-shrub-sections-and-the-magdalena-repeat-core) now finds 33 complete and eight partial sections among the 41 originally undecided. The survey avoided exposed ash between shrubs. The remaining partial sections are the steep CCL2_S06 and LM_W03 faces and six CCL3 meadow pits. Keep PM and the SD reports as local totals or ranges without assigning pulses.

@@ -261,7 +261,11 @@ def provenance_reader(slug):
             else:
                 label = "Biass & Bonadonna (2011) · Fig. 2B"
         elif slug == "kurile-lake-ko":
-            if identity.startswith("H11-"):
+            if identity == "IKIP00-SUM1":
+                label = "Ishizuka · IKIP 2000, Fig. 2a"
+            elif identity.startswith("G14-"):
+                label = "Glushkova et al. (2014) · Table 1, " + identity[4:]
+            elif identity.startswith("H11-"):
                 label = "Hasegawa et al. (2011) · Fig. 6, YA"
             elif identity == "KBP08-48":
                 label = "Nakagawa et al. (2008) · Fig. 3, locality 48"

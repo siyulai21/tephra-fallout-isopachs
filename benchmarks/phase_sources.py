@@ -1700,6 +1700,20 @@ def hudson_phases(reported):
                     "from the correlation band. Map position. MD07-3117 corroborates the correlation.",
                     kind="interval", upper="2.5", scope="undifferentiated_distal", attribution="unknown")
 
+    # The two grass pits have a distinct coarse layer despite soil admixture.
+    # Use the published whole-mm means across four faces at each station.
+    for n, pit in enumerate(rows(source / "terrestrial_measurements.csv"), 2):
+        code = pit["Sample_ID"]
+        if code not in {"LM_G05", "LM_G06"}:
+            continue
+        key = f"H91-T-{code}"
+        yield phase_row(key, key, f"Laguna Magdalena {code}", pit["E"], pit["N"], vent,
+                        "undifferentiated", f"{int(pit['Mean_T (mm)']) / 10:g}",
+                        f"Lawson et al. (2024), terrestrial_measurements.csv row {n}, {code}. "
+                        "Distinct coarse bed with soil admixture. "
+                        "Streeter et al. (2024), §§2.4, 3.2–3.3, 4.1 and Fig. 5A.",
+                        scope="undifferentiated_distal", attribution="unknown")
+
 
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""

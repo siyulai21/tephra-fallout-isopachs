@@ -8,15 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 27 December 2026 UTC · Four revised surveys
+
+Added 35 constraints and revised three. [Lengai](../../data/audits/oldoinyo-lengai-2007/fieldmarks/README.md) gains 24 field marks. Check isolated NW station OL-D001, which strongly affects volume. [Kurile Lake](../../data/audits/kurile-lake-ko/README.md) gains Baikovo and eight Magadan sections. Seek glass confirmation for Shumshu and a Jack London Lake core fix. Two [Hudson 1991](../../data/audits/hudson-1991/AYSEN.md) pits contain soil.
+
+For [Minoan](../../data/audits/Minoan/occurrence-review/README.md), check the two flow-head core IDs in Sparks et al. (1983) against TR172-9 and V10-50. Their 4 and 80 cm basal readings are conditional on the 1980 Plinian interpretation. Keep TR172-25 as an occurrence only. See the audits for sensitivities and open leads.
+
 ## Handover on 27 December 2026 UTC · Discovery, Aguilera A1
 
 [Aguilera A1](../../data/audits/aguilera-a1/README.md) adds 19 distal sections. Seek proximal icefield records, the Paine core register and separate widths for Kilian’s three 3300-T marks. Keep the deeper Escarpada bed out of A1. Lago Cardiel controls the northeast reach.
-
-## Handover on 27 December 2026 UTC · Seven surveys
-
-Added 17 survey constraints and revised 14 records. [Pollena](../../data/audits/vesuvius-pollena-472/README.md) rises from 0.625 to 0.855 km³ with four distal sites. Check the theatre truncation and TM-2b focusing. [Shikotsu](../../data/audits/shikotsu-1/outcrops.md) has five relocations and two basal minima. [Tōya](../../data/audits/toya/outcrops.md) adds two graphical ranges.
-
-Check the [Mazama](../../data/audits/Mazama/PAULINA.md) Kotzman land parcel against a pit fix and [Pike Lake](../../data/audits/novarupta-1912/PIKE.md) against the adjacent plot. [Monte Burney](../../data/audits/monte-burney-mb2/README.md) still depends heavily on extrapolation. [Reclús](../../data/audits/reclus-r1/README.md) PA now spans 5–8 cm. Keep survey versions and joint scores distinct.
 
 ## Session cadence
 

@@ -1,12 +1,31 @@
 # Oldoinyo Lengai, Tanzania, 2007–08
 
-[Reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) · [Reported CSV](../../inputs/oldoinyo-lengai-2007-sequence-reported.csv) · [Fitting CSV](../../inputs/oldoinyo-lengai-2007-sequence-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007) · [Source hashes](provenance.json)
+[Reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) · [Reported CSV](../../inputs/oldoinyo-lengai-2007-fieldmarks-reported.csv) · [Fitting CSV](../../inputs/oldoinyo-lengai-2007-fieldmarks-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007) · [Source hashes](fieldmarks-provenance.json) · [Field symbol review](fieldmarks/README.md)
 
 The target is the entire explosive sequence. Ash first fell to the north during the night of 3–4 September 2007. Activity intensified in late September and again in February–March 2008. Renewed April explosions and the minor ash emissions later in 2008 also count. The main activity ended in April. Reports differ on when intermittent emissions ceased, before effusion resumed late in the year. See [Kervyn et al. (2010)](https://doi.org/10.1007/s00445-010-0360-0), [De Schutter et al. (2015), pp. 3–4](https://doi.org/10.1186/s13617-015-0032-z) and the [2008 observations](https://doi.org/10.5479/si.GVP.BGVN200808-222120).
 
-**146 constraints** comprise 104 measurements, 28 intervals and 14 minima. Post-eruption sections integrate the local ash and lapilli fall, including any late ash retained there. The number of beds records changes in grain size. A local bed cannot generally be assigned to a particular explosion or traced across the cone. A complete section at one site does not imply complete preservation elsewhere. There is no separate measured thickness for the late minor emissions.
+**170 constraints** comprise 104 measurements, 40 intervals, 21 minima and five upper limits. The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-sequence-reported.csv) contributed 146. The [review of De Schutter et al. Fig. 9e](fieldmarks/README.md) adds 24 field stations, including a cluster of western minima and a northwestern range 5.53 km from the vent. See the [numbered source](fieldmarks/numbered.png), [survey overlay](fieldmarks/overlay.png), [ledger](fieldmarks/marks.csv) and [replay](fieldmarks/README.md#reading-and-replay).
 
-The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) carries the 429 beds plus the two direct constraints. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, the west cap has a published date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+Post-eruption sections integrate the local ash and lapilli fall, including any late ash retained there. The number of beds records changes in grain size. A local bed cannot generally be assigned to a particular explosion or traced across the cone. A complete section at one site does not imply complete preservation elsewhere. There is no separate measured thickness for the late minor emissions.
+
+The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) has 455 records. The 429 beds and two direct constraints in the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-phases.csv) retain their bounds and phase judgments. Each of the 24 added map stations contributes one undifferentiated local reading. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, the west cap has a published date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+
+## Effect of mapped classes on the reconstruction
+
+The [primary reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) gives **0.01581 km³** against 0.01312 previously. Mean geographic-block log loss on measurements falls from 1.139 to 0.932. The outer measured set changes from 14 to 15 and loss from 0.570 to 0.559. The western outline is poorly constrained. OL-D001, 1.72 km from the nearest prior log, maps at 0.70 cm against a 3–10 cm field class. Its position is outside the control hull. The isolated point should be revisited in the field.
+
+For exploratory comparisons, refit SPS on a common 1,440-angle, 385-radius mesh, with the same segmented volume estimator and all components of the 1 cm superlevel area. Move only the 24 new [marks](fieldmarks/marks.csv). The two-pixel translations correspond to about 73 m and exceed the withheld registration residuals. Apply ±(0.00065477°, −0.00000102°) for image x or ±(−0.00000139°, −0.00065193°) for y, in longitude and latitude respectively.
+
+| Survey | Bulk km³ | 1 cm area, km² |
+|---|---:|---:|
+| All 170 | 0.01580 | 998 |
+| Previous 146 | 0.01311 | 876 |
+| Omit seven new minima | 0.01506 | 995 |
+| Omit OL-D001 | 0.01219 | 652 |
+| Image x +2 / −2 px | 0.01560 / 0.01602 | 983 / 1,015 |
+| Image y +2 / −2 px | 0.01579 / 0.01580 | 1,004 / 993 |
+
+The presence of the northwest observation matters much more than the registration shifts. Much of the 1 cm area lies beyond the displayed 2 cm outline and beyond the field network.
 
 ## Field grain codes
 
@@ -44,6 +63,19 @@ Table 2.1 calls a, b and c top, middle and bottom. Appendix A, p. 147, orders th
 | 7, 46, 68 | 5, 10, 12 | No suffix at a multi-bed section. Keep the link at section level. |
 
 LA07_13 and STOP3 in Table 2.1 lack exact position matches in A.1. STOP3 lies about 18 m from section 4. The close spacing and similar beds there do not identify the same exposure. LA07_14 in C.1 has no location in 2.1. Neither the later entries 19–21 nor J42 in A.1 have the corresponding position and analysis in Tables 2.1 and 3.1. The investigator explicitly could not date the 2011 samples within the eruption (§3.4.2, p. 54). The dated collection of a loose fraction does not identify an eruptive pulse. The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) retains the timing uncertainty.
+
+### Sieve fractions and section ties
+
+We rechecked all 23 columns of Table C.1 against A.1 on 27 December 2026 UTC. The phase references now give the percentage passing 0.063 mm by mass of **sieved loose material** for the 16 identifiable beds. Use the printed <0.063 row, with total sieved mass as denominator. For example LA07_1a has 3.15 g of 38.32 g, or 8.2%, in bed 1 of section 1. This fraction excludes solidified material. It cannot establish the proportion of fines in the entire deposit or identify a dated event.
+
+| Section with several beds | Sample | Mass below 0.063 mm |
+|---|---|---:|
+| 7 | LA07_5 | 16.4% |
+| 46 | LA07_10 | 7.8% |
+| 68 | LA07_12 | 3.3% |
+| 131 | LA07_19 | 2.1% |
+
+These four values refer to samples at section level. Their notes follow the 19 constituent beds to preserve the ambiguity. Each sample was counted once. LA07_9c has no certain bed among the five at 37. STOP3 and LA07_14 still lack an exact log match. A.1 and Fig. 3.2 (p. 51) associate LA07_19 and LA07_20 with 131 and 132 in the 2011 survey. A.1 also identifies LA07-J42 at 125 and LA07_21 at 144. These identifiers add no depths. The amendments to 40 existing records concern references alone.
 
 The [west profile](https://volcano.si.edu/gallery/bulletin/222120/3308odl2.jpg) gives a separate set of samples OL 4-7-08.1 through .8. Beds 2–8 now carry their field descriptions. The gradational base of bed 3, cement in bed 5, poor sorting of bed 7 and basal relief under bed 8 qualify the partition. None dates a separate explosion. The April 7 visit still predates the end of fallout.
 
@@ -96,7 +128,7 @@ On 22 December 2026 we searched ETH Research Collection, the University of New M
 
 [January 2009 field report, Figs. 117–121](https://doi.org/10.5479/si.GVP.BGVN200902-222120) gives a western maximum of 17 cm at 4 km with no unique station. The 5–6 cm measurement near Naiyobi is 5.6 km NW in the text, NNW in the caption, with the volcano reported 6.5 km NE. These descriptions do not identify a reliable common position. The USGS pamphlet repeats the interval. The direct USGS download returned HTTP 403. The [archived GIS check](#checking-the-january-2009-reports-against-the-usgs-field-files) follows below.
 
-De Schutter et al. report 105 Bosshard-Stadlin locations, 20 Sherrod observations shared privately and 19 de Moor control sites averaging five or six holes each. Their 144 points overlap the field surveys. Fig. 9e gives classes without a unique crosswalk. Two thick northeastern points have disputed origins. The 84 cm summit assignment, vegetation mask, imposed outer boundaries, interpolated map and contour lines add no observations. The authors' interpolated ash volume of 0.0152 km³ is a comparison only. Reopen if station IDs with the original measurement sheets or coordinates emerge, especially west of the cone where sampling is sparse.
+De Schutter et al. report 105 Bosshard-Stadlin locations, 20 Sherrod observations shared privately and 19 de Moor control sites averaging five or six holes each. Their 144 points overlap the field surveys. The previous edition withheld the map for lack of a unique station key. The [new registration and visual comparison](fieldmarks/README.md#which-marks-survived-review) resolve 24 distinct field classes. Remaining overlaps and unresolved marks stay outside the additions. Two thick northeastern points have disputed origins. The 84 cm summit assignment, vegetation mask, imposed outer boundaries, interpolated map and contour lines add no observations. The authors' interpolated ash volume of 0.0152 km³ is a comparison only. Reopen if station IDs with the original measurement sheets or coordinates emerge, especially west of the cone where sampling is sparse.
 
 ### Checking the January 2009 reports against the USGS field files
 
@@ -108,7 +140,13 @@ On 27 December 2026 we recovered the [OFR 2013-1306 pamphlet, map, GIS and metad
 
 OpenAlex searches for “Oldonyo Lengai mlipuko majivu unene 2007”, “Lengai 2007 ash recent Natron Lake 2008 cores sediment” and “Oldoinyo Lengai tephra ash thickness 2007 2008” yielded no additional site depth verified for this sequence. The [hazard scenarios](https://doi.org/10.14195/1647-7723_28-2_6), Fig. 9, model hypothetical deposition. Reopen with the original USGS–GST field positions or a dated core log. No contour values entered the register.
 
-## How much of the volume has field support?
+### Other archive checks on 27 December 2026 UTC
+
+Crossref and DataCite queries included “Oldoinyo Lengai ash”, “Oldonyo Lengai tephra ash 2007 2008 Lake Natron core”, “Naiyobi Ngorongoro Lengai ash thickness Sherrod 2009” and “mlipuko mlima Oldonyo Lengai majivu unene kijiji”. We also checked HAL title records and the ETH thesis archive. [Balashova (2017)](https://doi.org/10.3929/ethz-b-000179317), §§3.3–3.4 and Table 3.2, reports School and OL836 material without a measured site thickness. Balashova p. 64 assigns two mixed ash samples to 7 September 2007. Stadlin Table 2.1 lists OL-SCHOOL as collected on that day and OL836–837 on 7 December from the active ash cone. Neither the reported eruption date nor the later collection identifies a separate measured bed. The Emakat core E4 was recovered in 2000. Chapter 5 and Table 5.1 concern older buried tephras, including 7 cm of E30 at 153–160 cm depth. No newly attributable core top or dated individual increment was identified. Field notes for the unsampled west and distal deposits remain priorities.
+
+## Earlier 146-station fit and coverage
+
+The following volume, contour and section tests apply to the [previous survey](provenance.json). See the [current reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) for results after adding the map stations.
 
 The [transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/oldoinyo-lengai-2007/results/angular-reach+transport-trend/README.md) integrates to **0.08778 km³**. Only 6.1% lies inside the convex hull of the 146 stations. Beyond the farthest station radius (~16.4 km) lies 80.6%, and 69.2% of the total falls where the median thickness is below 1 cm. These overlapping fractions come from integrating the signed grid with `benchmarks.wrapped_angular.survey_extent.case_result`, passing the primary result directory explicitly. Sparse distal sampling leaves a much larger area open to extrapolation than the impression given by 146 readings. The earlier, spatially bounded 0.0152 km³ interpolation has a different domain.
 
@@ -126,7 +164,7 @@ The 16 and 8 cm loops close on the proximal view. The 4 cm contour crosses the s
 
 The three [thinning laws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/oldoinyo-lengai-2007/results/angular-reach+transport-trend/volume-methods/volume-methods.csv) fit a short, relatively thick range. The 5.006 km³ power-law result puts 5.002 km³ in the tail and diverges on an infinite plane. The alternative site-bracket screen also leaves the Weibull scale unidentified. These results warn against interpreting the distal extrapolation as a measured deposit.
 
-## Sensitivity to the section choices
+### Sensitivity to the earlier section choices
 
 We fixed the evidence decisions, tests and comparisons before fitting. For these local checks only, refit the standard accelerated predictor to each modified table after applying the same minimum rule. Use `sample_field` on the median at 193 radii and 60 bearings with `within_cells` at 1 cm. The publication grid uses 240 bearings. Each refit passed its numerical check. No alternative replaced the registered data or changed the holdouts.
 
@@ -157,4 +195,4 @@ On 22 December 2026 we reran both fits with the model code at [e089e855](https:/
 
 Run `python -m benchmarks.verify_sources --case oldoinyo-lengai-2007` for the recorded file digests, bed arithmetic, source-to-fit translation and atlas receipts. For source replay, extract Table A.1 from the ETH file (printed pp. 150–155, PDF pp. 171–176 with repository cover) with Poppler in layout mode. Match each S/E pair to its row number, then read only the seven numbered thickness columns. A second extraction grouped words by PDF baseline and checked all 424 numeric fields against the conversions and exclusions. The repository cover can change the PDF digest on download. In two retrievals the complete layout text had the same SHA-256, `b1b77988537d9641a5bba9638d620b92d8677d4ec85a96a470f73af37edb3cc0`.
 
-The ETH copy is in copyright with noncommercial use permitted. This edition cites the investigators and uses independently tabulated numerical facts, unit conversions and derived constraints. The source documents, prose, maps and photos remain with their publishers. See the [terrain receipt and attribution](terrain.json) for the separate observation basemap.
+The Stadlin thesis at ETH is in copyright with noncommercial use permitted. The separate De Schutter article and published figure are [CC BY 4.0 with attribution and changes recorded here](fieldmarks/README.md#credit-and-rights). This edition cites the investigators and uses independently tabulated numerical facts, unit conversions and derived constraints. The other source documents, prose, maps and photos remain with their rights holders. See the [terrain receipt and attribution](terrain.json) for the separate observation basemap.

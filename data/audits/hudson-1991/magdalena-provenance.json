@@ -1,0 +1,41 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "26bba8728c1e010406e382509bf28ee11055f88ba4f7d62e3cfd9f1bc21aedd0",
+      "definition": "Both August 1991 falls, including the discrete mixed-soil ash beds at Laguna Magdalena LM_G05 and LM_G06."
+    }
+  },
+  "accounts": "audits/hudson-1991/PHASES.md",
+  "previous_audit": "audits/hudson-1991/aysen-provenance.json",
+  "phase_register": "inputs/hudson-1991-phases.csv",
+  "phase_sha256": "b0696cebae48e1532be9cae38f7c170d5ef0b28be0618188cf79a85f097f6792",
+  "fitting_sha256": "f6525a9a46a9f64a1c717098e0d576f5c2cf30ab81b45a82284a5f6efb8db822",
+  "rows_fitted": 132,
+  "distinct_fitted_coordinates": 132,
+  "reported_events": {
+    "measurement": 100,
+    "interval": 5,
+    "lower_limit": 27
+  },
+  "section_completeness": {
+    "sections": {
+      "complete": 97,
+      "partial": 40
+    },
+    "phase_rows": {
+      "complete": 97,
+      "partial": 57
+    }
+  },
+  "archive_records": 79,
+  "source_sha256": {
+    "sources/hudson-1991/terrestrial_measurements.csv": "28048f7436aa3f5fff04f6ad1461894b7d0b326ff7054667d6170029577eb15c",
+    "audits/hudson-1991/archive-serena.json": "bdccd1b2d835e48d539b2705f6477da76ec5916c5eaed711981b0dd60491ab38",
+    "audits/hudson-1991/archive-cochrane.json": "99f17c8c49f6e6d6d330cc5380c274607c3a1f0fb3e7a356eacb7abb06bd136d"
+  },
+  "files": {
+    "inputs/hudson-1991-magdalena-reported.csv": "26bba8728c1e010406e382509bf28ee11055f88ba4f7d62e3cfd9f1bc21aedd0",
+    "inputs/hudson-1991-phases.csv": "b0696cebae48e1532be9cae38f7c170d5ef0b28be0618188cf79a85f097f6792",
+    "audits/hudson-1991/archive-magdalena.json": "564f67c515b074c11456794e80e046a4807c03a1fac38d2495f45bfc8e74333b"
+  }
+}

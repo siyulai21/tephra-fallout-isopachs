@@ -66,3 +66,29 @@ The publisher's Appendix A1 reproduced all 69 stations and the crater. A2 (p. 2)
 [Leonard et al., pp. 17–19](https://www.c4e.dr.civildefence.govt.nz/assets/Uploads/documents/research/GNS-SR2005-20-Ecuador-volcano-impacts.pdf) describe aircraft cleaning after 12–48 hours and disagree internally on the number of cleanups in 2002. The 4 mm airport account cannot date a separate fall. [Demoraes, chapter 5 ¶34](https://books.openedition.org/ifea/5121) discusses millimetric city impacts from 1999 and 2002 together. OPS p. 31 explicitly describes the 3–4 cm figure as a city average. Its photographs of Cayambe park and the Cangagua de Larcachaca access road supply no point depth.
 
 Archive and catalogue searches included *Reventador 2002*, *Oyacachi*, *Antisana*, *Antizana*, *Glaciar 15*, *ceniza*, *sediment core* and *Ecuador*. The IRD glacier report still returned an access page. The [offshore study](https://doi.org/10.1029/2022GC010466) identifies four other volcanic sources in its abstract. The [Amadeus and Atacames cruise inventory](https://doi.org/10.5281/zenodo.7016623) lists depths of ash layers, but the files were inaccessible. No named 2002 bed emerged. Reopen if a dated core-top record, the pit log or station-specific collection endpoints become available.
+
+### Rain exposure and observation times by site
+
+The 27 December 2026 field review joined the [archived A1 transcription](../../sources/reventador-2002/survey.csv) to the [phase register](../../inputs/reventador-2002-phases.csv) by station, checking the visit day and raw mm at all 67 fitted survey records. The reference for each row now records the reported fraction affected by rain. This percentage describes the deposit at inspection. It supplies neither an elapsed exposure duration nor a split into separate ashfalls. All quantities, phase attributions, bounds and section judgments remain unchanged.
+
+| Visit in November 2002 | 0% affected | 10–33% affected | 100% affected |
+|---|---:|---:|---:|
+| 3 | 6 | 0 | 0 |
+| 4 | 12 | 14 | 2 |
+| 5 | 0 | 0 | 11 |
+| 6 | 0 | 0 | 22 |
+| Total | 18 | 14 | 35 |
+
+S14 and S15 each carry 20% and a visit-specific ceiling. S35–36 were already fully affected on the fourth. The 0% reports include S1–3 from outside observers. The timing of the S8 mean remains unresolved despite the dated samples in A2. A3 paired observations are linked in the relevant references. The 22 stations visited on the sixth retain inferred coverage of the local paroxysm sheet. An unmeasured later fall at those stations remains possible.
+
+**SEQU is separate.** [Hall et al. (2004), p. 354](https://www.andeangeology.cl/index.php/revista1/article/download/V31n2-a10/619) report official airport closure at 12:45 on 3 November and onset across different parts of the Interandean Valley from 13:00 to 16:00. Further pulses at 14:15, 16:15–17:15 and 20:05–01:00 prevent attribution from the calendar day alone. Closure does not date the 3–5 mm observation. The lower cloud moved WSW and SW. The cloud above 16 km moved east toward Colombia and Brazil with no identified site depth in that report. Its 1–5 mm Quito regional summary and the Oyacachi town maximum lack independent station ties.
+
+**Spanish operational records.** [OPS (2004)](https://www.paho.org/sites/default/files/2020-03/EfectVolcRev.pdf) gives 3 mm for metropolitan Quito and up to 2 cm on the western foothills of the Cordillera Oriental (p. 17). These regional estimates and the Cayambe city mean on p. 31 remain outside the survey. Cuadro D-1 (p. 81) describes deposited ash and rain-related problems on 4 November at Santa Rosa, Eplicachima, Eugenio Espejo, El Quinche, Sangolquí, Tumbaco and Cumbayá substations. Cuadro 7 dates water service disruptions including Puengasí. Neither gives a collector exposure interval or point thickness. Cuadro C-2 (p. 78) locates rainwater pH observations only.
+
+This last join used the previously verified transcription. Direct reaccess to the publisher appendix and [HAL paper](https://hal.science/hal-05594466) was denied in this pass. The [Archimer PDF](https://archimer.ifremer.fr/doc/01010/112149/135193.pdf) is the Table 3 correction. The IRD report 010044648 again led to an access page. The [Antizana glacier record](https://hal.science/insu-01387555) did not supply an accessible replacement pit log. Searches of Crossref, HAL and DataCite included “espesor ceniza Reventador 2002 Cayambe Oyacachi Antisana”, “Antizana” and “Glaciar 15”. No measured increment or extra locality passed the checks.
+
+| SHA-256 checked in this review | File |
+|---|---|
+| `278b5517034a66cc274679679c2da335c194f32809bc49fee01cf5de7e36db2a` | A1 station CSV |
+| `ff34435727574c379404a0e751d947a7372256dc53a01218e9bfef56c547a06a` | Hall et al. journal PDF |
+| `3d115f7a4a9a644dd20f228bf058d0f92367f3e4c4f10a88f75bd56231098227` | OPS report PDF |
