@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "59258a0e6292e0d09816ae64d149c4fee789fc9b685fe090958512039970195d",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Includes later preserved ash as conditional minima assuming no net enrichment at the sampled locations."
+    }
+  },
+  "accounts": "audits/mount-st-helens-1980/cutler.md",
+  "previous_audit": "audits/mount-st-helens-1980/chatcolet-provenance.json",
+  "phase_register": "inputs/mount-st-helens-1980-phases.csv",
+  "phase_sha256": "3f1f2cbc9d3f302327ab46b1a170c68be5bd92d861c0f830d85de60fc4ea9d66",
+  "fitting_sha256": "90cb902c0bdfdd46e322c3a92043f6aa74dc9949169b771531e0c250969e43b9",
+  "rows_fitted": 269,
+  "reported_events": {
+    "measurement": 182,
+    "lower_limit": 81,
+    "interval": 6
+  },
+  "source_sha256": {
+    "audits/mount-st-helens-1980/cutler-sites.csv": "674a0ed9d5b74afc4bc7941a8c909d933e1af536aaaa4e7827ba2e595f63f2e0",
+    "audits/mount-st-helens-1980/cutler-review.csv": "8bb4cdfb12022db2c35bb14b1f509cebd830afdb6ea4c7f534ebfe382fc221e9",
+    "sources/mount-st-helens-1980/Cutler-thickness.xlsx": "54e848d5316156552419310b719cbaf370269815b18cc0eb92652995abbc3c03"
+  }
+}

@@ -10,9 +10,9 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 27 December 2026 UTC · Survey expansion
 
-Recovered 24 sections after the archive directives. See [Calbuco](../../data/audits/calbuco-2015/ROMERO.md) for 11 sites and the DF07/08 splits, [Shikotsu](../../data/audits/shikotsu-1/chitose.md) for nine logs and [Mazama](../../data/audits/Mazama/DESCHUTES.md) for three conditional soil ceilings. [Tōya 5f](../../data/audits/toya/higashino.md) has district precision. Check the original table if available.
+Added 77 sites and ten [Kikai](../../data/audits/kikai-akahoya/README.md) companion beds. Corrected D1517 from ≥11.7 to ≥6.5 cm. [Driftwood](../../data/audits/makushin-driftwood/README.md) now resolves four packages. Check the two thick eastern logs against the Dutch Harbor thin markers. [Aira](../../data/audits/aira-osumi/PHASES.md) P-11 is tentative. Check Kusadanihara against the Toyofusa cut. Seek GPS for 32 [Cordón Caulle](../../data/audits/cordon-caulle-2011/SAMORE.md) forest plots.
 
-Six SPS fits and four joint maps refreshed. [Atlas](../index.html) downloads match 7,216 sites and 10,957 phase rows. Restore the four earlier surveys from the pinned replay revision. Keep the Mocho-Enco draw warning and historical links for numbered plates.
+The [Mount St. Helens resurvey](../../data/audits/mount-st-helens-1980/cutler.md) uses conditional minima. Distal prediction worsens there and at Makushin. Four single-field and four joint maps refreshed. The 73 cases have 7,308 sites and 11,107 phase readings. Restore the signed earlier inputs with `python -m scripts.wrapped_archive --comparisons`.
 
 ## Handover on 27 December 2026 UTC · Discovery, Akutan
 

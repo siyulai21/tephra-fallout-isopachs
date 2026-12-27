@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/ky-provenance.json)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [242 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 45 complete, 197 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [252 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 52 complete, 200 partial
 
 The nested northeast plume passes through the southern Kyushu cluster. The offshore apex of the 2 cm loop and the proximal crosswind gradient have weak station support. **Limited contour support (extended-perimeter).**
 
@@ -41,26 +41,26 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 133.2 | 42.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.1 | 11.1% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4317 | 12.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 102.2 | 19.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.099 | 11.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4316 | 12.7% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04137 | 83.8% |
 | [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.687 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.94 | 12.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 127.1 | 44.4% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.939 | 12.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 96.13 | 19.8% |
 
-All 45 complete sections constrained unassigned fallout. 45 supplied positive differences for the initial shape. The initial footprint was stationary. The offshore Akahoya ash blanket could include substantial co-ignimbrite fallout beyond the mapped A beds. Marine preservation and uncertain distal correlations matter.
+All 52 complete sections constrained unassigned fallout. 49 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Hokuriku cores constrain undivided K-Ah ash, including six ceilings. The remainder may include co-ignimbrite fallout beyond the mapped A beds. Secondary concentration and weak distal prediction limit the interpretation.
 
 Only one bracket constrains the extrapolation for A3.
 
 The primary map covers only Unit A. The joint fit covers a wider sequence.
 
-The soft volume range is 53.47–213.9 km³, based on one SPS field fitted to the phase register’s section totals and bounds (106.9 km³). It applies once to the sum.
+The soft volume range is 36.57–146.3 km³, based on one SPS field fitted to the phase register’s section totals and bounds (73.15 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 39 / 39 | 1.026 | 1.054 |
-| Outer quarter | 31 / 31 | 4.655 | 2.350 |
+| Spatial blocks | 43 / 43 | 1.199 | 1.322 |
+| Outer quarter | 29 / 29 | 5.527 | 2.174 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

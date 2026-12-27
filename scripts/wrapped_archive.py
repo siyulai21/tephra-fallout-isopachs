@@ -28,10 +28,23 @@ for _slug, _survey, _edition in (
     ("calbuco-2015", "field-review", "romero"),
     ("shikotsu-1", "expanded", "chitose"),
     ("toya", "expanded", "higashino"),
+    ("aira-osumi", "ulleung", "yamato"),
+    ("mount-st-helens-1980", "chatcolet", "cutler"),
+    ("cordon-caulle-2011", "expanded", "samore"),
 ):
     for _role in ("phases", "reported", "fitting"):
         _key = _slug if _role == "phases" else f"{_slug}-{_survey}"
         PRIOR_SURVEYS[f"data/inputs/{_key}-{_role}.csv"] = f"data/replay/{_slug}-pre-{_edition}-{_role}.csv"
+# Driftwood first entered the catalogue after the historical replay closed.
+DRIFTWOOD_EDITION = "815f20d49435d62e877b513f346eacced81519de"
+SURVEY_PATHS = {
+    REPLAY_EDITION: PRIOR_SURVEYS,
+    DRIFTWOOD_EDITION: {
+        f"data/inputs/makushin-driftwood-{role}.csv":
+        f"data/replay/makushin-driftwood-pre-lerner-{role}.csv"
+        for role in ("phases", "reported", "fitting")
+    },
+}
 PLATES = {
     path: checksum for checksum, path in (
         line.split("  ", 1) for line in Path(__file__).with_name("audit-plates.sha256").read_text().splitlines()
@@ -110,8 +123,12 @@ def _source(root, offline, revision):
 
 
 def _entries(repo, revision, slugs):
+    remap = SURVEY_PATHS.get(revision, {})
     folders = {EDITION: ("eruptions",), COMPARISON_EDITION: (f"comparisons/{WRAPPED}",),
-               REPLAY_EDITION: (*REPLAY_PATHS, *PRIOR_SURVEYS)}[revision]
+               REPLAY_EDITION: REPLAY_PATHS}.get(revision, ())
+    folders = (*folders, *remap)
+    if not folders:
+        raise ValueError(f"Unknown archive revision {revision}")
     listing = _git(repo, "ls-tree", "-r", "-z", revision, "--", *folders).stdout
     entries = {}
     for record in listing.split(b"\0"):
@@ -123,12 +140,11 @@ def _entries(repo, revision, slugs):
             continue
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError(f"Unexpected archived file type for {path}")
-        if revision == REPLAY_EDITION:
-            path = PRIOR_SURVEYS.get(path, path)
+        path = remap.get(path, path)
         if path in entries:
             raise ValueError(f"Duplicate archive destination for {path}")
         entries[path] = oid
-    if revision == REPLAY_EDITION and not set(PRIOR_SURVEYS.values()) <= entries.keys():
+    if not set(remap.values()) <= entries.keys():
         raise ValueError("Missing survey inputs in the historical revision")
     if not entries:
         raise ValueError("No wrapped archive files for the requested eruptions")
@@ -142,7 +158,8 @@ def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=Fa
     slugs = set(slugs) if slugs is not None else None
     count = _restore_tree(root, output, offline, EDITION, slugs)
     if slugs is None or comparisons:
-        count += _restore_tree(root, output, offline, REPLAY_EDITION, None)
+        for revision in SURVEY_PATHS:
+            count += _restore_tree(root, output, offline, revision, None)
     if comparisons:
         count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
         if root == output == ROOT:
@@ -180,7 +197,7 @@ def _restore_tree(root, output, offline, revision, slugs):
                 raise ValueError(f"Archive path escapes the output directory: {name}")
             if not dst.is_file():
                 missing[name] = oid
-            elif revision == REPLAY_EDITION:
+            elif revision in SURVEY_PATHS:
                 # The historical commands import Python from this tree. Require
                 # the exact published Git blob on every reuse, even offline.
                 data = dst.read_bytes()
