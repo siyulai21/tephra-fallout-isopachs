@@ -151,7 +151,10 @@ def verify_phase_sums(record):
         low = high = Decimal(0)
         for bed in beds:
             assert bed["SectionCompleteness"] == complete
-            if bed["Phases"] == "undifferentiated":
+            if bed["Phases"] == "ALL":
+                assert len(beds) == 1 and bed["SequenceScope"] == "cumulative_all"
+                assert bed["PhaseAttribution"] == "certain"
+            elif bed["Phases"] == "undifferentiated":
                 assert len(beds) == 1 and bed["SequenceScope"] == "undifferentiated_distal"
                 assert bed["PhaseAttribution"] in {"ambiguous", "unknown"}
             else:

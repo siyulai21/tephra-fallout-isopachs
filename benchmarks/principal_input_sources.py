@@ -215,9 +215,11 @@ def provenance_reader(slug):
             row = keyed[identity]
             check_position(raw, row, "Latitude", "Longitude")
             label = "Burgisser (2005) · " + row["Marks"]
-        elif slug in {"upper-scoriae-1", "upper-scoriae-2", "cape-thera", "middle-pumice"}:
+        elif slug in {"lower-pumice-2", "upper-scoriae-1", "upper-scoriae-2", "cape-thera", "middle-pumice"}:
             if identity.startswith("D"):
                 label = "Druitt et al. (1989) · Fig. 11"
+            elif identity == "PHI":
+                label = "Wulf et al. (2020) · Table S1-1"
             elif identity.startswith("P"):
                 label = "Kutterolf et al. (2021) · Table 3"
             else:
