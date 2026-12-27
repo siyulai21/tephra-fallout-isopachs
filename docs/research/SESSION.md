@@ -20,7 +20,7 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 [Swiss provenance](../../data/audits/Laacher-See/second-review/swiss-members.md) traces seven MLST labels to Tephrabase. Keep all seven ambiguous. Hofmann separates Trüttlikon from LST-632. Rösch adds four Nussbaumer profiles. Seek the GSA specimen-depth key and check Rotsee and AE3. The joint map retains ULST and unassigned excess.
 
-[An-ei](../../data/sources/sakurajima-anei/README.md) adds four soil pits. [Mount St Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md) adds a conditional Chatcolet minimum. Check focusing and the Furusato symbols. The 71 eruptions now cover 7,126 observations. Resolved 40 phase labels across Cerro Negro, Mount St Helens, An-ei and Bunmei. SPS holdouts worsened at An-ei and Laacher See. Earlier surveys remain in the registry. See the Spurr and Reventador audits for exclusions.
+[An-ei](../../data/sources/sakurajima-anei/README.md) adds four soil pits. [Mount St Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md) adds a conditional Chatcolet minimum. Check focusing and the Furusato symbols. The 71 eruptions now cover 7,126 observations. Resolved 40 phase labels across Cerro Negro, Mount St Helens, An-ei and Bunmei. SPS holdouts worsened at An-ei and Laacher See. Fresh Cerro Negro and Bunmei fits reproduced both grids and every holdout score. Neither phase table supports an independent package map. Earlier surveys remain in the registry. See the Spurr and Reventador audits for exclusions.
 
 ## Session cadence
 
