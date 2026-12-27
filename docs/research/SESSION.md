@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Discovery, Cape Thera
-
-[Cape Thera](../../data/audits/cape-thera/README.md) adds 29 sections and 30 readings, bringing the catalogue to 6,986 sites in 67 eruptions. Land minima omit unquantified opening ash. Seek original Phira contact logs and verify the 42 cm LC21 correlation. Only four exact measurements test coverage. The long southeast tail makes the Earth integral particularly uncertain.
-
 ## Handover on 27 December 2026 UTC · Expansion
 
 The 67 surveys contain 6,991 observations. Seek original station IDs for the [five unresolved Evans clusters](../../data/audits/Minoan/occurrence-review/precursor/README.md) and confirm the [Skyring bog position and ES1 correlation](../../data/audits/monte-burney-mb2/README.md). Check the two thin Aso-4 symbols against measured thicknesses. Revisit YTT SO93-51KL for primary contacts and Ilopango S3 for possible older flow material.
+
+## Handover on 27 December 2026 UTC · Discovery, Middle Pumice
+
+[Middle Pumice](../../data/audits/middle-pumice/README.md) adds 34 sites and 35 phase records, bringing the catalogue to 7,025 sites in 68 eruptions. Aspronisi includes the basal 144 cm. Keep the two Phira faces separate. Seek MP-C logs, TR172 W-2 bed contacts and better KB28 correlations. Only two exact measurements test coverage. Recheck the distal tail against new cores.
 
 ## Session cadence
 

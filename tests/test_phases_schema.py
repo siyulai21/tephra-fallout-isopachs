@@ -2493,3 +2493,71 @@ def test_cape_thera_marks_quarry_and_marine_contacts():
             assert bed["Kind"] == "lower_limit" and bed["Limit_cm"] == value
         else:
             assert bed["Thickness"] == value
+
+
+def test_middle_pumice_fall_partition_and_core_contacts():
+    import numpy as np
+
+    slug = "middle-pumice"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    rows = read(DATA / case["reported_file"])
+    totals = {r["EvidenceID"]: r for r in rows}
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 34
+    assert totals.keys() == groups.keys()
+    assert {k for k, beds in groups.items() if len(beds) > 1} == {"D27"}
+    assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "complete"} == {
+        "P37-1", "P40-1", "KL51", "U1593B",
+    }
+
+    controls = read(audit / "controls.csv")
+    pixels = np.array([[float(c["MapX"]), float(c["MapY"]), 1.] for c in controls])
+    shore = np.array([[25 + int(c["DEMCol"]) / 3600, 37 - int(c["DEMRow"]) / 3600] for c in controls])
+    fit = np.array([c["Role"] == "fit" for c in controls])
+    assert (sum(fit), sum(~fit)) == (10, 9)
+    affine = np.linalg.lstsq(pixels[fit], shore[fit], rcond=None)[0]
+    residual = np.linalg.norm((pixels @ affine - shore) * [89580, 110970], axis=1)
+    np.testing.assert_allclose(residual, [float(c["Offset_m"]) for c in controls], atol=.051)
+    marks = read(audit / "marks.csv")
+
+    assert [int(m["Read_cm"]) for m in marks] == [
+        1070, 875, 600, 450, 350, 360, 270, 250, 260, 258, 280, 260, 250, 190,
+        150, 365, 420, 500, 360, 300, 240, 280, 250, 260, 220, 275, 144, 18,
+    ]
+    for i, mark in enumerate(marks, 1):
+        key = mark["Mark"]
+        assert mark["EvidenceID"] == key == f"D{i:02d}"
+        xy = [float(mark["MapX"]), float(mark["MapY"]), 1.]
+        ll = xy @ affine
+        original = [float(mark["AffineLon"]), float(mark["AffineLat"])]
+        np.testing.assert_allclose(ll, original, atol=5.1e-8, rtol=0)
+        if key == "D27":
+            # Use the islet's own centre to translate the local measurement.
+            ll += [25 + 1252 / 3600, 37 - 2220 / 3600] - np.array([185.5, 482.5, 1.]) @ affine
+        np.testing.assert_allclose(ll, [float(mark["Lon"]), float(mark["Lat"])], atol=5.1e-8, rtol=0)
+        assert float(mark["Elevation_m"]) > 0
+        bed = groups[key][-1]
+        assert (bed["Lon"], bed["Lat"], bed["Thickness"]) == (mark["Lon"], mark["Lat"], mark["Read_cm"])
+        assert bed["Phases"] == "MP-A" and bed["ThicknessCompleteness"] == "complete"
+        assert totals[key]["Kind"] == "lower_limit"
+        assert totals[key]["Limit_cm"] == ("288" if key == "D27" else bed["Thickness"])
+
+    assert [(b["Phases"], b["Thickness"]) for b in groups["D27"]] == [("MP-A0", "144"), ("MP-A", "144")]
+    for key, phase, cm in [("SAN15-03", "MP-A", "200"), ("SAN15-09", "MP-C", "70")]:
+        bed, = groups[key]
+        assert bed["Phases"] == phase and bed["Thickness"] == totals[key]["Limit_cm"] == cm
+        assert bed["SectionCompleteness"] == "partial"
+    casts = read(audit / "stations.csv")
+    assert len(casts) == 60 and sum(int(c["TableRows"]) for c in casts) == 159
+    assert {c["Event"] for c in casts if c["EvidenceID"]} == {"POS513_37-1", "POS513_40-1"}
+    dispersed, = [c for c in casts if c["Event"] == "POS513_28-1"]
+    assert dispersed["Source_cm"] == "9.0" and dispersed["Decision"] == "occurrence only"
+    for key in ("P37-1", "P40-1", "KL51", "U1593B"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["Phases"]) == ("undifferentiated_distal", "undifferentiated")
+        assert all(bed[k] == v for k, v in totals[key].items())
+    for key, low, high in [("P37-1", "13", "14"), ("U1593B", "21", "24")]:
+        row = totals[key]
+        assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", low, high)
+    assert totals["P40-1"]["Thickness"] == "1" and totals["KL51"]["Thickness"] == "2.5"
