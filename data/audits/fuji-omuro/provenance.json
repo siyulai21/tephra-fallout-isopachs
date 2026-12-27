@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "All primary Om fall from the Ōmuroyama–Katabutayama eruption including units I to IV.",
+      "sha256": "6e8640599183d37b0d5cd4219db2238886786058f445e6ae4ae184e75ace3017"
+    }
+  },
+  "fitting_sha256": "56682dc68e0f59484953530b3a3b13b94665e936e1f730060bfb206a6892cbce",
+  "rows_fitted": 39,
+  "distinct_fitted_coordinates": 39,
+  "reported_events": {
+    "measurement": 34,
+    "lower_limit": 5
+  },
+  "vent_lonlat": [
+    138.65194613,
+    35.439162184
+  ],
+  "vent_basis": "GSJ OFR 777 C044, centroid of main Ōmuroyama rim 155.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 34,
+      "partial": 5
+    },
+    "phase_rows": {
+      "complete": 39,
+      "partial": 5
+    }
+  },
+  "phase_units": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "Nbase",
+    "Ntop"
+  ],
+  "ambiguous_phase_rows": [
+    "TKZ-U"
+  ],
+  "source_sha256": {
+    "GSJ 71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
+    "GSJ 57.357": "1bf9e84f89fd4c737c34badae5a055cda18b6448f3b7731be5603834362b34c2",
+    "GSJ 57.377": "fa284336775dc9e74065aa50a423452bcca564a3b15a41278deea31c09e9508f",
+    "GSJ 57.387": "f6b0b9ab187f44e1d8b8adc76cc7c1c52133b9874af504a2f518db4c62f10c51",
+    "VSJ 2017 P090": "4a9e5094df10c09af478645eed5f9763d32336678e2fca0f9c999550d0161c1a",
+    "VSJ 2018 P100": "d20f66615f841527a7e3b00dfa8bc9d1758d407b15a1357b6b54c2c7d2e42d65",
+    "VSJ 2020 p. 84": "3c92ee28906ccec978508a8f955b49ca35da31ad9dd02f493b5b4e4c063f83fe",
+    "JGS 2021 p. 194": "601c4e3e5980a803579b053e4b4c5f2b256975e53a12b1c0a8742bab42ae1d16",
+    "Lamair et al. 2018": "8389449f0edd03a0ac3471b231292a0c545f0001e708418b37a4cecad62abbbd",
+    "gsj_openfile_702_1.xlsx": "8576dd7e086a1fbf7ad30673fd9651a5bd2577f1997e460013b7a9786516f9aa",
+    "gsj_openfile_732_3.xlsx": "012c58542e75d85f95e1f28121eac0cfa91376ba983f3aed1324057aae649cfd",
+    "gsj_openfile_732_2.xlsx": "d91c943d79d178e7cf2adc574ec65663273f01c903d5253e4190696df5f42341",
+    "Fuji_craters.zip": "12d52a5417e2c8a2d9c3ee0212992d54f7dde665d2f9fee7bddff320817bfa95",
+    "OpenFile_Fuji_Craters_Eruptions.xlsx": "a968e6164333073cdc1a1b222945f37c8f0143434bc016cdc9a8ad8244a04123"
+  },
+  "files": {
+    "inputs/fuji-omuro-reported.csv": "6e8640599183d37b0d5cd4219db2238886786058f445e6ae4ae184e75ace3017",
+    "inputs/fuji-omuro-phases.csv": "89c5fcb01e0d83555e0b4fabcad0fb6e38be90e3cb8a98d8505f82013b30b8f6",
+    "audits/fuji-omuro/localities.csv": "bf52f3ffe129f07422862bd7aa1886a19d8c55ebcb00755d75a1e09cb059cc2a",
+    "audits/fuji-omuro/stations.csv": "b8735b178a81b48fb6de50b5260c96269579ac838f807f9e4639564516b11954"
+  }
+}
