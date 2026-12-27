@@ -1,0 +1,258 @@
+"""Joint amplitude inference on spatially independent SPS templates."""
+
+from collections import Counter
+from dataclasses import dataclass, replace
+
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import logsumexp
+
+from ..models.footprints import event
+from .templates import EXCESS, atoms, certain, excess_support, prepare, resolve, supported
+
+
+VOLUME_FACTOR = 2.
+
+
+def alternatives(row, owners):
+    """Require all interpretations to be evaluable, including every pooled lobe."""
+    if not certain(row) and not (row.attribution == "ambiguous" and "|" in row.phases):
+        return ()
+    groups = tuple(resolve(group, owners) for group in row.phases.split("|"))
+    return groups if all(groups) else ()
+
+
+def operator(row, owners, data, i):
+    """Return a sum, a mixture, or a guaranteed one-sided package constraint."""
+    direct = alternatives(row, owners)
+    if direct:
+        return ("mixture" if len(direct) > 1 else "package"), direct
+    if not certain(row) and not (row.attribution == "ambiguous" and "|" in row.phases):
+        return "section", ()
+    groups = [atoms(label) for label in row.phases.split("|")]
+    if any("ALL" in group for group in groups):
+        return "section", ()
+    common, union = frozenset.intersection(*groups), frozenset.union(*groups)
+    parts = [(j, atoms(name)) for j, name in enumerate(owners) if name != EXCESS]
+    # A reported A+B(+...) caps A even if B is missing. Conversely a
+    # reading of A puts a floor on an inseparable A+B map.
+    inside = tuple(j for j, p in parts if p <= common)
+    if inside and not data.reported_minimum[i]:
+        return "cap", (inside,)
+    covering = tuple(j for j, p in parts if p & union)
+    if (covering and (not data.censored[i] or data.interval[i])
+            and union <= frozenset.union(*(atoms(owners[j]) for j in covering))):
+        return "floor", (covering,)
+    return "section", ()
+
+
+def _term(data, groups, components, weight, *, direction=None):
+    """Composite log discrepancy and its gradient in the log multipliers."""
+    counts = np.array(list(map(len, groups)))
+    at = np.repeat(np.arange(len(counts)), counts)
+    first = counts.cumsum() - counts
+    mask = np.full((len(at), len(components)), -np.inf)
+    for i, group in enumerate(g for row in groups for g in row):
+        mask[i, list(group)] = 0.
+    base = mask + np.column_stack([c.logs(data.xy) for c in components])[at]
+    expanded = data.subset(at)
+    side = None if direction is None else np.asarray(direction)[at]
+
+    def evaluate(offsets):
+        z = base + offsets
+        mu = logsumexp(z, axis=1)
+        loss, grad = event(expanded, mu, robust=1.5)
+        if side is not None:
+            # Positive for a floor, negative for a cap. Neither pushes an
+            # already feasible sum towards the threshold.
+            satisfied = (side != 0) & (side * (mu - expanded.log_value) >= 0.)
+            loss[satisfied] = grad[satisfied] = 0.
+        logp = np.logaddexp.reduceat(-loss, first)
+        factor = weight[at] * grad * np.exp(-loss - logp[at])
+        jac = np.exp(z - mu[:, None]).T @ factor
+        return weight @ (np.log(counts) - logp), jac
+
+    return evaluate
+
+
+def _evidence(table, sections, components):
+    owners = tuple(c.owner for c in components)
+    rows, groups, labels, sides = [], [], [], []
+    open_sections = set()
+    for i, r in enumerate(table.readings):
+        method, options = operator(r, owners, table.data, i)
+        if method in {"section", "cap", "floor"}:
+            open_sections.add(r.section)
+        if options:
+            sides.append({"cap": -1, "floor": 1}.get(method, 0))
+            rows.append(i)
+            groups.append(options)
+            labels.append(r.section)
+
+    # A complete log supplies a total even when attribution is uncertain.
+    # When no unassigned field can be fitted, an unresolved stack can only
+    # bound the subtotal from above. Never turn a partial stack into a cap.
+    d = sections.data
+    caps = np.array([s in open_sections and EXCESS not in owners for s in sections.ids])
+    keep = (~caps & (~d.reported_minimum | np.isin(sections.ids, list(open_sections))))
+    keep |= caps & ~d.reported_minimum
+    selected = d.subset(keep)
+    cap = caps[keep]
+    selected.log_value[cap & selected.interval] = selected.interval_log_upper[cap & selected.interval]
+    selected.interval_log_upper[cap] = np.nan
+    selected.censored[cap] = True
+    selected.lower_censored[cap] = False
+
+    # Share one unit per location across visits. A log with both components
+    # and their derived total divides its weight evenly between the two views.
+    coords = {r.section: tuple(xy) for r, xy in zip(table.readings, table.data.xy, strict=True)}
+    totals = [s for s, use in zip(sections.ids, keep, strict=True) if use]
+    used = set(labels) | set(totals)
+    n = Counter(coords[s] for s in used)
+    visits = {s: 1./n[coords[s]] for s in used}
+    both = set(labels) & set(totals)
+    for s in both:
+        visits[s] *= .5
+    if rows:
+        count = Counter(labels)
+        weight = np.array([visits[s] / count[s] for s in labels])
+        obs = table.data.subset(rows)
+        side = np.asarray(sides)
+        high = (side == -1) & obs.interval
+        obs.log_value[high] = obs.interval_log_upper[high]
+        obs.interval_log_upper[side != 0] = np.nan
+        obs.censored[side != 0] = obs.lower_censored[side != 0] = False
+        yield _term(obs, groups, components, weight, direction=side)
+    if totals:
+        all_parts = (tuple(range(len(components))),)
+        weight = np.array([visits[s] for s in totals])
+        yield _term(selected, [all_parts] * len(totals), components, weight,
+                    direction=selected.reported_minimum.astype(int))
+
+
+def penalty(log_volume, offsets, target, factor):
+    """Soft box, flat inside. The volume derivative is the component mass share."""
+    z = log_volume + offsets
+    total = logsumexp(z)
+    deviation = total - np.log(target)
+    edge = np.log(factor)
+    gap = deviation - np.clip(deviation, -edge, edge)
+    precision = np.log(1.25)**-2
+    return .5 * precision * gap**2, precision * gap * np.exp(z - total)
+
+
+def calibrate(table, sections, components, target=None, factor=VOLUME_FACTOR):
+    if target is not None and (not np.isfinite(target) or target <= 0. or
+                               not np.isfinite(factor) or factor < 1.):
+        raise ValueError("Need a positive reference volume and factor of at least one")
+    terms = list(_evidence(table, sections, components))
+    volumes = np.log([c.volume() for c in components])
+    precision = np.array([1. if c.name == EXCESS else np.log(1.5)**-2 for c in components])
+
+    def objective(a):
+        value, gradient = .5 * (a * a) @ precision, a * precision
+        for term in terms:
+            loss, grad = term(a)
+            value += loss
+            gradient += grad
+        if target is not None:
+            loss, grad = penalty(volumes, a, target, factor)
+            value += loss
+            gradient += grad
+        return value, gradient
+
+    result = minimize(objective, np.zeros(len(components)), method="L-BFGS-B", jac=True,
+                      options={"ftol": 1.e-12, "maxiter": 500, "maxls": 50})
+    if not result.success or not np.isfinite(result.fun):
+        raise ArithmeticError(result.message)
+    return result.x
+
+
+@dataclass(frozen=True)
+class Joint:
+    components: tuple
+    offsets: np.ndarray
+    reference: object
+    positives: int
+    omitted: tuple
+    reason: str
+    prior_km3: float | None = None
+    factor: float | None = None
+
+    @property
+    def owners(self):
+        return tuple(c.owner for c in self.components)
+
+    @property
+    def volumes(self):
+        return {c.name: c.volume(a) for c, a in zip(self.components, self.offsets, strict=True)}
+
+    @property
+    def volume_km3(self):
+        return sum(self.volumes.values())
+
+    @property
+    def named_km3(self):
+        return sum(v for key, v in self.volumes.items() if key != EXCESS)
+
+    def log_components(self, xy):
+        return np.column_stack([c.logs(xy) for c in self.components]) + self.offsets
+
+    def log_total(self, xy, *, named_only=False):
+        logs = self.log_components(xy)
+        if named_only:
+            logs = logs[:, np.array(self.owners) != EXCESS]
+        return logsumexp(logs, axis=1)
+
+    def grids(self):
+        return {c.name: c.grid(a) for c, a in zip(self.components, self.offsets, strict=True)}
+
+    def total_grid(self, *, named_only=False):
+        grids = self.grids()
+        if named_only:
+            grids.pop(EXCESS, None)
+        field = next(iter(grids.values()))
+        total = logsumexp([g.log10_cm * np.log(10.) for g in grids.values()], axis=0)
+        return replace(field, log10_cm=total / np.log(10.))
+
+
+def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_FACTOR,
+             segmented=True, published_km3=None):
+    """Profile excess once and re-estimate all amplitudes together.
+
+    Only full-data publication may supply a matching single-field estimate.
+    Holdouts always use the single field fitted to the training sections.
+    """
+    if not named:
+        raise ValueError("No named phase with a resolved terminal contour")
+    if segmented:
+        if reference is not None:
+            reference = reference.segmented()
+        named = tuple(c.segmented() for c in named)
+    initial = calibrate(table, sections, named)
+    positive = excess_support(table, sections, named, initial)
+    count = len(np.unique(positive.xy, axis=0))
+    reason = "Insufficient distinct positive excesses" if count else "No supported positive excess"
+    components = tuple(named)
+    if supported(positive):
+        excess = mesh.one(EXCESS, positive)
+        if excess is None:
+            reason = "No resolved excess anchor"
+        else:
+            components += (excess.segmented() if segmented else excess,)
+            reason = ""
+    free = calibrate(table, sections, components) if not reason else initial
+    joint = Joint(components, free, reference, count, omitted, reason)
+    target = published_km3
+    if target is None and reference is not None:
+        target = reference.volume()
+    if target is None or factor is None:
+        return joint, joint
+    scaled = calibrate(table, sections, components, target, factor)
+    return joint, replace(joint, offsets=scaled, prior_km3=target, factor=factor)
+
+
+def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR, segmented=True):
+    """Return (unconstrained, regularized). No prior is applied without a reference."""
+    return assemble(table, *prepare(table, resolution=resolution, split=split, exclude=exclude),
+                    factor=factor, segmented=segmented)

@@ -19,6 +19,7 @@ from src.empirical_isopach.models.wrapped_angular import gap_thinning, parsimoni
 from src.empirical_isopach.models import footprints, steered_survey
 from src.empirical_isopach.publication import MODEL, packet, predictor
 from src.empirical_isopach.publication.maps import thickness_band
+from src.empirical_isopach.publication.segmented import displayed, target_root
 from src.empirical_isopach.publication.surface import quantile_integrals
 from src.empirical_isopach.visualization.deposit_field import read_grid
 from src.empirical_isopach.visualization.deposit_integrals import within_cells
@@ -167,6 +168,10 @@ def test_primary_publication_matches_each_map_and_case():
         np.testing.assert_array_equal(sites.row_id, data.row_ids)
         mapped = field.at_xy(*data.xy.T)
         np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
+        np.testing.assert_allclose(sites.mapped_sps_cm,
+                                   10.**np.asarray(receipt["outer_contour"]["mapped_log10_cm"]), rtol=1.e-9)
+        gap = support["largest_gap"]
+        assert gap["gap_km3"] + gap["remainder_km3"] == pytest.approx(receipt["terminal"]["volume_km3"], rel=1.e-4)
         report = json.loads((folder / "report.json").read_bytes())
         details = report["fit"]["steered"]
         assert report["fit"]["branch"] == "steered"
@@ -233,8 +238,51 @@ def test_published_volumes_from_rank_tables_and_independent_quadrature():
         t = band.thickness_cm.to_numpy()
         k, = np.linalg.lstsq((x[0] - x)[:, None], np.log(t / t[0]), rcond=None)[0]
         assert k == pytest.approx(estimate["rate_per_km"]), record["slug"]
-        # Use e-folding units so a narrow tail is resolved even on the planet-wide domain.
-        stop = min(80., k * (np.sqrt(earth) - x[0]))
-        tail, _ = quad(lambda u: 2 * (x[0] + u / k) * np.exp(-u), 0., stop)
-        total = band.enclosed_km3.iloc[0] + 1e-5 * t[0] * tail / k
+        assert estimate["method"] == "anchored segmented exponential"
+        table = pd.read_csv(folder / "thickness-area.csv")
+        for row in table.itertuples():
+            if row.thickness_cm >= estimate["outer_cm"]:
+                assert row.native_threshold_cm == row.thickness_cm
+                assert row.area_km2 == row.native_area_km2
+                continue
+            edge, height, slope = x[0], t[0], k
+            while row.thickness_cm < height/4:
+                edge += np.log(4.)/slope
+                height /= 4
+                slope /= np.sqrt(2.)
+            area = (edge + np.log(height/row.thickness_cm)/slope)**2
+            assert row.area_km2 == pytest.approx(min(earth, area), rel=1.e-4)
+        # Integrate each interval independently, including the final partial segment.
+        edge, height, total = x[0], t[0], band.enclosed_km3.iloc[0]
+        while edge < np.sqrt(earth):
+            end = min(np.sqrt(earth), edge + np.log(4.)/k)
+            value, _ = quad(lambda u: 2*u*height*np.exp(-k*(u-edge)), edge, end)
+            total += 1e-5 * value
+            edge, height, k = end, height/4, k/np.sqrt(2.)
         assert total == pytest.approx(estimate["volume_km3"], rel=1e-8), record["slug"]
+
+def test_segmented_map_preserves_native_order_and_all_patches():
+    from src.empirical_isopach.thickness_area.terminal import SEGMENTED, segmented_drop
+    from src.empirical_isopach.visualization.deposit_field import PolarField
+
+    # An off-axis island separated from the vent by a trough, with a north seam.
+    r = np.linspace(0., 140., 141)
+    y, x = np.outer(r, np.cos(np.arange(120)*np.pi/60)), np.outer(r, np.sin(np.arange(120)*np.pi/60))
+    surface = np.maximum(1.5 - np.hypot(x, y)/25, .6 - np.hypot(x-70., y-10.)/10)
+    native = PolarField(r, surface, 1.)
+    start = within_cells(native, [10.])[1][0]**.5
+    law = dict(method=SEGMENTED, rate_per_km=.08, outer_cm=10., outer_sqrt_area_km=start)
+    assert displayed(native, None) is native
+    mapped = displayed(native, law)
+    np.testing.assert_array_equal(mapped.log10_cm[surface >= 1], surface[surface >= 1])
+    assert mapped.native_cm(10.) == 10. and mapped.native_cm(15.) == 15.
+    values = 10./4.**np.arange(0, 3.5, .5)
+    roots = target_root(values, law)
+    np.testing.assert_allclose(segmented_drop(.08*(roots-start)), np.log(10./values), atol=1.e-12)
+    np.testing.assert_allclose(within_cells(mapped, values)[1], roots**2, rtol=1.e-4)
+    cm = 1.
+    assert mapped.at_xy(70., 10.) > 0 > mapped.at_xy(54., 8.)
+    np.testing.assert_array_equal(mapped.outer_crossings(cm), native.outer_crossings(mapped.native_cm(cm)))
+    assert mapped.area(1.e-12) == pytest.approx(np.pi * r[-1]**2)
+    with pytest.raises(ValueError, match="another surface"):
+        displayed(native, dict(law, outer_sqrt_area_km=start*1.1))

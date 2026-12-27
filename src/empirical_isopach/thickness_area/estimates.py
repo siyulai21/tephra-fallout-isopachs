@@ -17,7 +17,7 @@ from ..models.wrapped_angular.report import OBSERVATION_MODEL, digest, publicati
 from ..visualization.deposit_field import read_grid
 from .classical_thinning import choose_count, exponential_segments, ordered_ranks, outward_weibull, Power
 from ..models import STEERED
-from .terminal import TERMINAL, terminal_band, terminal_estimate
+from .terminal import SEGMENTED, sps_band, segmented_estimate
 from .contours import SCREENS, rank_table, select_ranks, superlevels
 
 PROTOCOL = "wrapped-all-site-thickness-area-v2"
@@ -176,11 +176,12 @@ def write_estimates(fit, stage, data, meta):
     steered = manifest["identity"].get("model") == STEERED
     terminal = None
     if steered:
-        principal, ix = terminal_band(ranks)
-        terminal = terminal_estimate(ranks, stop)
-        if (bool(terminal) != bool(native["terminal"]) or (terminal and any(
+        principal, ix = sps_band(ranks)
+        terminal = segmented_estimate(ranks, stop)
+        if (bool(terminal) != bool(native["terminal"]) or (terminal and (
+                terminal.keys() != native["terminal"].keys() or any(
                 terminal[k] != v if isinstance(v, str) else not np.isclose(terminal[k], v, rtol=1e-9, atol=0)
-                for k, v in native["terminal"].items()))):
+                for k, v in native["terminal"].items())))):
             raise ValueError("Inconsistent terminal estimate for the published map")
         if terminal:
             bands[principal] = ix
@@ -202,7 +203,7 @@ def write_estimates(fit, stage, data, meta):
     if steered:
         # Separate the single headline volume from matched sensitivities.
         frame["selected_band"] = frame["principal"]
-        frame["principal"] = frame["method"] == TERMINAL
+        frame["principal"] = frame["method"] == SEGMENTED
     frame.to_csv(stage / "volume-methods.csv", index=False)
     ranks.to_csv(stage / "contour-selection.csv", index=False)
     # Sample the complete direct profile separately from the observation-defined fit candidates.

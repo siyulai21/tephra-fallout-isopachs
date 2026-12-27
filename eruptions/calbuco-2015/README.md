@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 258 observations · **0.2948 km³ of bulk fallout** includes 0.2529 km³ inside the 0.0625 cm isopach and 0.0419 km³ (14.2%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.3054 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 258 observations · **0.3105 km³ of bulk fallout** includes 0.2529 km³ inside the 0.0625 cm isopach and 0.05755 km³ (18.5%) in the segmented exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3054 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3105 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/calbuco-2015-field-review-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/rincon-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/RINCON.md)
 
@@ -14,7 +14,7 @@ The northeast tongue bends away from the inner fan. At the 0.5 cm drawing floor 
 
 ![Calbuco 2015 eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 160 of 258 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0237 km³ (3.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 160 of 258 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0142 km³ (4.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,17 +35,41 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3642 | 26.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.06381 | 32.1% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01687 | 14.4% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02198 | 34.3% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02495 | 42.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.3004 | 25.5% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Bed B lacks a separate mapped field and its pulse attribution is disputed. Mixed distal measurements may also include contributions from A, C and D that their maps miss.
+
+The soft volume range is 0.1552–0.6209 km³, based on the published single field (0.3105 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 188 / 188 | 0.696 | 0.660 |
+| Outer quarter | 35 / 35 | 0.934 | 0.897 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.6321 | 0.3137 | 0.8647 | 0.8647 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.364 and 1.51 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.364 and 1.51 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

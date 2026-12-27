@@ -11,6 +11,7 @@ import pandas as pd
 from benchmarks.wrapped_angular import has_wrapped_archive
 from benchmarks.wrapped_angular.catalogue import ARCHIVE_HEADING, INPUTS, input_page, split_archive
 from scripts.release_artifacts import RELEASE
+from scripts import phase_catalogue as joint
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
@@ -96,9 +97,10 @@ def row_for(record, report, deposit, support, review):
     volume = table.query("selected_band").set_index("method")
     t = deposit["terminal"]
     primary = table.query("principal")
-    if t and (list(primary.method) != [t["method"]] or t["screen"] != primary.screen.iloc[0]
+    if t and (t["method"] != joint.SEGMENTED or list(primary.method) != [t["method"]]
+              or t["screen"] != primary.screen.iloc[0]
               or not np.isclose(t["volume_km3"], primary.volume_km3.iloc[0], rtol=1e-10, atol=0)):
-        raise ValueError(f"Missing or stale terminal estimate for {record['slug']}")
+        raise ValueError(f"Missing or stale segmented estimate for {record['slug']}")
     q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
     if (not volume.index.is_unique or not (q25 <= centre <= q75 and centre == deposit["median_map_volume_km3"])
             or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-9, atol=0)
@@ -177,7 +179,7 @@ def evidence(record):
     return text
 
 
-def case_page(record, row, report, deposit, support):
+def case_page(record, row, report, deposit, support, phases=None):
     p = record["presentation"]
     screen = row["contour_screen"]
     law_note = ("There are too few consecutive supported contours for the three extrapolations."
@@ -219,17 +221,17 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions]({home}/folds.csv) · [Fit diagnostics]({home}/report.json) · [Map checks]({home}/deposit.json)
 
-### How much depends on the thinning law?
+{joint.case_section(phases)}### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | {fmt(row['median_map_km3'], '.4g')} | {fmt(row['multi_segment_exponential_km3'], '.4g')} | {fmt(row['power_law_km3'], '.4g')} | {fmt(row['weibull_km3'], '.4g')} |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to {fmt(row['q25_map_km3'])} and {fmt(row['q75_map_km3'])} km³. The model supplies no joint volume interval. {law_note}
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to {fmt(row['q25_map_km3'])} and {fmt(row['q75_map_km3'])} km³. The model supplies no joint volume interval. {law_note}
 
 ![Thickness and square root of area for the primary reconstruction]({volumes}/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens]({volumes}/volume-methods.csv) · [Median grid]({home}/median-grid.npz) · [Reconstruction files]({home}/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens]({volumes}/volume-methods.csv) · [Native median grid]({home}/median-grid.npz) · [Reconstruction files]({home}/README.md)
 
 """
 
@@ -246,11 +248,11 @@ def index_page(records, frame):
              f"[Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · "
              f"[Earlier gap-thinning edition]({GAP_INDEX}) · [Transport-trend edition]({TREND_INDEX})", "",
              f"**{len(frame)} eruptions · {frame.observations.sum():,} accepted records.** "
-             "Bulk volume combines the mapped core with an exponential tail beyond the terminal supported contour. Read the named unit before comparing "
+             "The primary single-field volume includes a segmented exponential tail. See [joint volumes by phase](../comparisons/joint-volumes.csv) and [matched scores](../comparisons/joint-scores.csv) for eligible deposits. Read the named unit before comparing "
              "eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, "
              "field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).", "",
              "Field audits retain the sensitivity estimates for their original models. "
-             "Map gap is the share of the direct median integral between the two most widely separated adjacent station bearings. "
+             "Map gap is the share of the mapped single-field volume between the two most widely separated adjacent station bearings. "
              "It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds "
              "in geographic blocks and in the outer distance band. Each populated fold and then each eruption "
              f"gets equal weight. Mean log losses are {geo:.3f} and {distal:.3f} respectively. "
@@ -289,6 +291,7 @@ def build():
     records = sorted(datasets(), key=lambda r: r["slug"])
     reviews = read_reviews(records)
     rows, outputs = [], {}
+    layers, scores = [], []
     for record in records:
         folder = folder_for(record)
         page = folder.parents[1] / "README.md"
@@ -297,12 +300,18 @@ def build():
         report, deposit, support = checked(record, review)
         row = row_for(record, report, deposit, support, review["review"])
         rows.append(row)
-        primary = case_page(record, row, report, deposit, support)
+        phases = joint.load(record)
+        if phases:
+            layers.extend(joint.field_rows(phases))
+            scores.extend(dict(eruption=record["slug"], **r) for r in phases["scores"])
+        primary = case_page(record, row, report, deposit, support, phases)
         outputs[page] = primary + archive if archive else primary.rstrip() + "\n"
     frame = pd.DataFrame(rows)
     for i, record in enumerate(records):
         outputs[folder_for(record).parent / SUMMARY.name] = frame.iloc[[i]].to_csv(index=False, lineterminator="\n")
     outputs[SUMMARY] = frame.to_csv(index=False, lineterminator="\n")
+    for name, table in (("volumes", layers), ("scores", scores)):
+        outputs[SUMMARY.with_name(f"joint-{name}.csv")] = pd.DataFrame(table).to_csv(index=False, lineterminator="\n")
     outputs[INPUTS] = input_page(records)
     outputs[INDEX] = index_page(records, frame) + split_archive(INDEX.read_text(encoding="utf-8"))[1]
     return outputs
@@ -320,7 +329,7 @@ def main():
                 raise ValueError(f"Stale primary publication {path.relative_to(ROOT)}")
         else:
             path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Checked {(len(outputs) - 3)//2} primary reconstructions and their reviews")
+    print(f"Checked {(len(outputs) - 5)//2} primary reconstructions and their reviews")
 
 
 if __name__ == "__main__":

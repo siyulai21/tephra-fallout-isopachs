@@ -221,8 +221,8 @@
       -0.1755067054835563,
       -0.5025344521758616,
       -0.5042489508022945,
-      -0.5860525506319605,
-      -0.5398112136607633,
+      -0.610833059393936,
+      -0.5447135184491539,
       -0.17272073688399517,
       -0.5103578014594659,
       -0.44866340294807433,
@@ -350,7 +350,7 @@
       -0.013716174156553637,
       -0.04413700435121462,
       -0.4715366102397734,
-      -0.6353869976982927,
+      -0.6857868217410545,
       -0.05914611745918108,
       -0.30652759149757525,
       -0.027738730681193396,
@@ -366,7 +366,7 @@
       -0.08475406685189171,
       -0.0910990982950811,
       -0.10343461025497962,
-      -0.5904321069068396
+      -0.6173091552516494
     ]
   },
   "inner_contour": {
@@ -410,7 +410,7 @@
     512.0
   ],
   "median_grid_sha256": "0d8a6fbb6648dcc20e8b14252649ec2ece6cd9562c992a788198bd0871194e91",
-  "thickness_area_sha256": "ed0ea08e9b602161478958eeb2d77efe08d849cb0d325f7d96532670fb99c008",
+  "thickness_area_sha256": "8ead9d83eeb54078fec218866e47168d9118f8ebe91483263fcf735cad20ac0f",
   "grid_shape": [
     193,
     720
@@ -503,22 +503,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0033986178572514877,
-    "distal_km3": 2.0735205618510286,
-    "volume_km3": 21.277213106946263,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.00303009555908427,
+    "distal_km3": 3.01867480480575,
+    "volume_km3": 22.57821768796409,
     "ranks": 9,
-    "inner_cm": 1.4142135623730951,
-    "rank_fit_rmse_log_cm": 0.07704372295410905,
-    "one_octave_km3": 21.749587583500222,
-    "outer_cm": 0.3535533905932738,
-    "outer_sqrt_area_km": 702.3737482781482,
-    "mapped_core_km3": 19.203692545095233,
-    "bracketed_ranks": 39,
-    "thicker_sites": 103,
-    "thinner_sites": 10,
-    "perimeter_in_hull": 0.2872031766338126
+    "inner_cm": 1.189207115002721,
+    "rank_fit_rmse_log_cm": 0.07275257978822468,
+    "one_octave_km3": 22.19936504948284,
+    "outer_cm": 0.29730177875068026,
+    "outer_sqrt_area_km": 776.7035898626759,
+    "mapped_core_km3": 19.55954288315834,
+    "bracketed_ranks": 40,
+    "thicker_sites": 109,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.12584080453454288,
+    "segmented": true
   },
   "eruption": "Laacher See (ca. 13 ka), primary airfall",
   "observation_policy": {
@@ -830,5 +831,10 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "5671a306a85941512fcf2626be717ea0ee8e5705e9ace1a229c0be8413801d02"
+  "figure_sha256": "728c1e74235fcb1d96fb23fabef826a65cea3e63a77ce89a45d0a40fca75759c",
+  "segmented_map": {
+    "quadrature_km3": 22.57821691294555,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

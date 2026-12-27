@@ -534,7 +534,7 @@
       0.1333660364346544,
       -1.4562694419909612,
       0.30252712583843083,
-      -2.237821717475638,
+      -2.3406626860275157,
       -1.1766447262613406,
       -0.3913298185191053,
       -0.493539858174923,
@@ -565,7 +565,7 @@
       -1.156577361904272,
       -1.505831336301747,
       -0.14412544510580882,
-      -1.8067686761423105,
+      -1.8155436181152753,
       -1.6030359972517074,
       -1.4424795660110614,
       -1.3029377580346364,
@@ -594,10 +594,10 @@
       -1.0806782934942922,
       -1.664575709421935,
       -0.9220901203498428,
-      -1.733248798363856,
+      -1.7334874829058902,
       -0.7045483278855397,
-      -1.7883568267239274,
-      -1.802377899145803,
+      -1.7948137128952106,
+      -1.8105914282437359,
       -1.6437546623934458
     ]
   },
@@ -630,7 +630,7 @@
     16.0
   ],
   "median_grid_sha256": "b8b767de9bd8d2e2535dc05a48bcc0d69f0c7d257e3215b54d865ad0b4631917",
-  "thickness_area_sha256": "be97e607b371a7b9e1d76cc1df49210afdbaed2851919c8e9f90626ec5b272d5",
+  "thickness_area_sha256": "544c4080d62516e73007bd8e675689321411ed16182b0c08cfedb5360ef046c0",
   "grid_shape": [
     385,
     1440
@@ -723,22 +723,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.006941359084220094,
-    "distal_km3": 0.060150020954493434,
-    "volume_km3": 0.9489130304546629,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.006256830154038201,
+    "distal_km3": 0.0605733823567135,
+    "volume_km3": 0.9733403665787795,
     "ranks": 9,
-    "inner_cm": 0.125,
-    "rank_fit_rmse_log_cm": 0.024061577267525846,
-    "one_octave_km3": 0.9528055816542509,
-    "outer_cm": 0.03125,
-    "outer_sqrt_area_km": 523.9726245224379,
-    "mapped_core_km3": 0.8887630095001695,
-    "bracketed_ranks": 31,
-    "thicker_sites": 201,
-    "thinner_sites": 8,
-    "perimeter_in_hull": 0.3286715630983196
+    "inner_cm": 0.07432544468767006,
+    "rank_fit_rmse_log_cm": 0.02200570371037707,
+    "one_octave_km3": 0.9613549275018979,
+    "outer_cm": 0.018581361171917516,
+    "outer_sqrt_area_km": 611.6554735572104,
+    "mapped_core_km3": 0.912766984222066,
+    "bracketed_ranks": 34,
+    "thicker_sites": 207,
+    "thinner_sites": 4,
+    "perimeter_in_hull": 0.13821113477928157,
+    "segmented": true
   },
   "eruption": "Mount St. Helens eruption",
   "observation_policy": {
@@ -998,5 +999,10 @@
     4.0,
     8.0
   ],
-  "figure_sha256": "5685f3a302274e13156bece822a63a08c68dfff883e1e1e171f2dfff040ef7e4"
+  "figure_sha256": "76a4eddd00bc5246c107b7eb3b3a98c0e79ae97bfd0a657838b9f89b0fa555f2",
+  "segmented_map": {
+    "quadrature_km3": 0.9733403209036983,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

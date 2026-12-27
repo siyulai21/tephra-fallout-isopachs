@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 124 accepted observations · 1256 CE · Composite scoria lapilli and ash fall from the Harrat Rahat fissure
 
-**0.006938 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.001474 km³ (21.2%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.007255 km³. The whole-Earth median map integrates directly to 0.02312 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.0106 and 0.06375 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.0075 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.002035 km³ (27.1%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.007255 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.0075 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.02312 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.0106 and 0.06375 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -29,13 +29,13 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 32.3° clockwise from 326.1°. It accounts for **0.000759 km³ (3.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 32.3° clockwise from 326.1°. It accounts for **0.000261 km³ (3.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 6.75 km | 243.0° | 0/110 | 0/9 | 0 | 0 |
+| 2 | 5.68 km | 243.5° | 2/110 | 0/9 | 0 | 0 |
 | 4 | 4.24 km | 245.5° | 6/103 | — | 2 | 1 |
 | 8 | 2.98 km | 247.5° | 13/86 | — | 3 | 1 |
 | 16 | 2.08 km | 250.5° | 11/53 | — | 5 | 0 |
@@ -51,4 +51,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)

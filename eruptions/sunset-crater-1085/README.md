@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3933 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1016 km³ (25.8%) in the exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.4067 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.4325 km³ of bulk fallout** includes 0.2918 km³ inside the 13.5 cm isopach and 0.1407 km³ (32.5%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4067 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.4325 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/soil-provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
@@ -14,7 +14,7 @@ The near-circular vent loops broaden eastward. The northern traverse gives some 
 
 ![Sunset Crater (Arizona, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 98 of 101 accepted records. The largest gap between station bearings spans 35.4° clockwise from 308.4°. It accounts for **0.0404 km³ (4.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 97 of 101 accepted records. The largest gap between station bearings spans 35.4° clockwise from 308.4°. It accounts for **0.0174 km³ (4.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,14 +35,38 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4458 | 29.1% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04225 | 42.3% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04433 | 27.9% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1158 | 30.3% |
+| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1325 | 31.3% |
+| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.1109 | 20.4% |
+
+No separate excess map is supported. A subtotal can omit fallout. Changes in dispersal among U1–U5 leave only three positive residual locations, too few to establish another footprint.
+
+The soft volume range is 0.2162–0.8649 km³, based on the published single field (0.4325 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 8 / 8 | 0.406 | 0.302 |
+| Outer quarter | 5 / 5 | 0.508 | 0.208 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.006 | 0.4083 | 3.856 | 0.4475 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.47 and 3.27 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.47 and 3.27 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

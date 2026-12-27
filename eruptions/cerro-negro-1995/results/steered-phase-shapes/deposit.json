@@ -152,16 +152,16 @@
       84
     ],
     "mapped_log10_cm": [
-      -0.74242827767453,
+      -0.7700106432047797,
       -0.6659815494607734,
-      -0.704707770589878,
+      -0.7153681228377643,
       -0.485858009088992,
       -0.47350650095177094,
       -0.5875451974659369,
       -0.5233176650117299,
       -0.39823358934327235,
       -0.4557502570870215,
-      -0.6782996818558304,
+      -0.6786622454921241,
       -0.31375530282980163,
       -0.2167379986062125,
       -0.12183897489218798,
@@ -234,7 +234,7 @@
       1.291517992728485,
       -0.07027471033475377,
       0.3048109835725078,
-      -1.4196469898955686
+      -2.055875398806597
     ]
   },
   "inner_contour": {
@@ -280,7 +280,7 @@
     32.0
   ],
   "median_grid_sha256": "8babaad5d7e057bbe38bcb8cde33cf8b610839c535d5e5d0777e6087d55348bb",
-  "thickness_area_sha256": "8903cb4f39e6f0333926b391a8461cf14300848ee3baf192b5fb54f7a9f701f7",
+  "thickness_area_sha256": "a2c1d98d66c040d57654a05d6e31fa8169554bf315d3025104c0ab3741860a3a",
   "grid_shape": [
     193,
     720
@@ -373,11 +373,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.14656183867376832,
-    "distal_km3": 0.000637646293631236,
-    "volume_km3": 0.003252319448013636,
+    "distal_km3": 0.0008932357581213431,
+    "volume_km3": 0.0035079089125037433,
     "ranks": 9,
     "inner_cm": 0.8408964152537145,
     "rank_fit_rmse_log_cm": 0.0780277999725936,
@@ -388,7 +388,8 @@
     "bracketed_ranks": 28,
     "thicker_sites": 77,
     "thinner_sites": 4,
-    "perimeter_in_hull": 0.33617753286223334
+    "perimeter_in_hull": 0.33617753286223334,
+    "segmented": true
   },
   "eruption": "Cerro Negro, 1995",
   "observation_policy": {
@@ -748,5 +749,10 @@
     8.0,
     16.0
   ],
-  "figure_sha256": "83c9714b241d5df4ac3913afb7b5cc89355995198ad15cd62954421daaf84ba9"
+  "figure_sha256": "8a063122d2caefc4636e58b4718e39b9f34f6464e303931029becc38a9cea852",
+  "segmented_map": {
+    "quadrature_km3": 0.0035079072335085083,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

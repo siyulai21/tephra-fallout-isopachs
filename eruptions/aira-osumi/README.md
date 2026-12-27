@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 214 observations · **281.7 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 120.5 km³ (42.8%) in the exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 294.9 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 214 observations · **331.9 km³ of bulk fallout** includes 161.2 km³ inside the 3.36 cm isopach and 170.6 km³ (51.4%) in the segmented exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 294.9 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 331.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/taguchi-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [232 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 52 complete, 180 partial
 
-The tight Kyushu core opens eastward and the outer arcs turn northeast. Much of the 4 cm loop lies offshore. Many sites give only minima, so the eastern width is uncertain.
+The tight Kyushu core opens eastward and the outer arcs turn northeast. Much of the 4 cm loop lies offshore. Many sites give only minima, so the eastern width is uncertain. **More than half of the estimate depends on extrapolation.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 203 of 214 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.78 km³ (1.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 203 of 214 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.57 km³ (1.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,17 +35,41 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 361.9 | 57.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 216 | 61.1% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 38.11 | 20.9% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 48.47 | 45.1% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 129.5 | 79.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 145.8 | 50.9% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. Some distal ash may belong to units outside AT1, AT3 and AT4, including ash lofted from pyroclastic currents. The long AT4 tail also affects the remainder.
+
+The soft volume range is 165.9–663.7 km³, based on the published single field (331.9 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 42 / 42 | 3.763 | 1.363 |
+| Outer quarter | 36 / 36 | 6.050 | 1.118 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 353.6 | 292.8 | 1566 | 1566 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 187 and 813 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 187 and 813 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

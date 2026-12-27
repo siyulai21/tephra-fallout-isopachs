@@ -1,8 +1,8 @@
 {
   "protocol": "steered-phase-shapes-single-field-v2-thickness-area",
-  "algorithm_sha256": "9f77e1d1da6189c0a0b82ae5cb97a13fdd79b2c69861842cce40c9a57515108f",
+  "algorithm_sha256": "0d34bcf88270c6451b22fdf5a9116b4db114a6236c7c8e95bbdad072cbf26c5c",
   "input_sha256": "571a7c3d3cd7ff086008370b17311db16d6915d96f095273e80b3e0e1e40f052",
-  "native_manifest_sha256": "c4bb621727506d9de0dcaf151b321970f135eab7917e07782c34a007d9bfc69a",
+  "native_manifest_sha256": "f6282f32b2c07a00b1fbd8bb14b55a1f7537a2d140f156a19ec7dfb61c0a389e",
   "native_median_grid_sha256": "bb7c9a9e3af062394273e76d86d01f21d08bb1142ba9d03498d4538ab9cd4f03",
   "observation_model": "all-site",
   "training_rows": [
@@ -157,11 +157,11 @@
   "direct_km3": 0.36792507335897545,
   "principal_screen": "quarter-perimeter",
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.1513797163145738,
-    "distal_km3": 0.004665007833122231,
-    "volume_km3": 0.01100843415318363,
+    "distal_km3": 0.006780676460841162,
+    "volume_km3": 0.013124102780902563,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.126411371965364,
@@ -172,7 +172,8 @@
     "bracketed_ranks": 10,
     "thicker_sites": 108,
     "thinner_sites": 10,
-    "perimeter_in_hull": 0.31134656883031275
+    "perimeter_in_hull": 0.31134656883031275,
+    "segmented": true
   },
   "fits": {
     "survey-majority": {
@@ -326,10 +327,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "aaad037ac0ac3f4bd373cc10f7fb40e886054edbe0a2688fb45503c92a33fe26",
+    "contour-selection.csv": "400a215d9c62b80fcf01c86306a6790fac8b7523dfae04810b6878f2da0b8e0f",
     "profiles.csv": "d35cb554b345967e2da55afeefd1a683e83abf62f5c83d1be4bb7bfe180a6ddf",
-    "thickness-area.png": "ff99eefd5f87422908f9ba204982db04b15d4e3cd284ec183162fcdf957655b2",
-    "volume-methods.csv": "ac802508d0435d20a0b59708f1c1ceae95e08676ac56c715f367ff70480e46ef"
+    "thickness-area.png": "4a8cdfe07a700640421df2652f22e8e08dd843c0d9042ddf6915476fd67fe4f0",
+    "volume-methods.csv": "d1d1a2f9b079a0f6110e1624ced51b392d66d77c6cca26973b8225c449a5d0c2"
   },
   "model": "steered-phase-shapes"
 }

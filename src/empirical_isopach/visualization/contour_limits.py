@@ -62,7 +62,8 @@ def inner_contour(field, data, outer):
     top = int(np.floor(maximum / np.log10(2.) + 1e-12))
     bottom = int(round(np.log2(outer["level_cm"])))
     angles = np.r_[field.angles, 2 * np.pi]
-    z = np.column_stack((field.log10_cm, field.log10_cm[:, 0]))
+    raw = getattr(field, "native", field).log10_cm
+    z = np.column_stack((raw, raw[:, 0]))
     contours = contourpy.contour_generator(x=angles, y=field.radii, z=z, fill_type="OuterOffset")
     x, y = data.xy[:, 0] / field.axis, data.xy[:, 1] * field.axis
     stations = points(np.arctan2(x, y) % (2 * np.pi), np.hypot(x, y))
@@ -71,7 +72,7 @@ def inner_contour(field, data, outer):
         level = 2.0**rank
         eligible = primary >= np.log10(level) - 1e-12
         inside = np.zeros(len(stations), dtype=bool)
-        for part in vent_component(contours, level):
+        for part in vent_component(contours, field.native_cm(level)):
             inside[eligible] |= covers(part, stations[eligible])
         if inside.any():
             return dict(level_cm=level, inside=int(inside.sum()), row_ids=data.row_ids[inside].tolist())

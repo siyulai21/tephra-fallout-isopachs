@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 125 observations · **530.7 km³ of bulk fallout** includes 278.9 km³ inside the 2.38 cm isopach and 251.8 km³ (47.4%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 636.2 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 125 observations · **628.1 km³ of bulk fallout** includes 278.9 km³ inside the 2.38 cm isopach and 349.2 km³ (55.6%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 636.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 628.1 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/hiroo-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [125 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 117 complete, 8 partial
 
-The 2 cm line encloses 122 of 125 observations. The broad northeast lobe reaches Tokachi, where the median of 3.4 cm fits the two ceilings but lies below the 7–14 cm Nozuka band. Only two proximal sites constrain the core. The offshore margins remain extrapolations. **Sparse training data required radial predictions in 1 held-out fold.**
+The 2 cm line encloses 122 of 125 observations. The broad northeast lobe reaches Tokachi, where the median of 3.4 cm fits the two ceilings but lies below the 7–14 cm Nozuka band. Only two proximal sites constrain the core. The offshore margins remain extrapolations. **Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 122 of 125 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **23.2 km³ (4.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 122 of 125 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **37.6 km³ (6.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,15 +37,15 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 494.8 | 667.5 | 1628 | 1628 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 297 and 985 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 297 and 985 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

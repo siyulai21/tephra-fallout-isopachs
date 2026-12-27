@@ -239,8 +239,8 @@
     "mapped_log10_cm": [
       0.3942964222294063,
       0.4023562943134441,
-      0.3272478398915033,
-      0.3701955190317511,
+      0.29912895054784006,
+      0.367022920008146,
       0.44599062504454035,
       0.5021009933664582,
       0.562675830409242,
@@ -399,12 +399,12 @@
       1.0334181830970925,
       0.8023180977495888,
       0.9406671726451507,
-      0.2799045766490764,
+      0.21884806553873046,
       0.8175714679661572,
       0.816523722879628,
       0.7643727344110962,
       0.6712678140671728,
-      0.0833508704277115
+      -0.18184077915712296
     ]
   },
   "inner_contour": {
@@ -449,7 +449,7 @@
     512.0
   ],
   "median_grid_sha256": "1cb175240990c340057a98cd925ca0b2660952d71c7ddb9cd2bdcc7a3a673973",
-  "thickness_area_sha256": "f94ef7c2df347cf18195fdb9141e70580b4ae7605b605bae70ad2c3ab74275cb",
+  "thickness_area_sha256": "9dd6e33346bbf04b1d79671ddf696725ee0681d1809e071abb826b25324c7307",
   "grid_shape": [
     193,
     720
@@ -542,11 +542,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.002841478816012153,
-    "distal_km3": 16.54365214732344,
-    "volume_km3": 40.28772113268816,
+    "distal_km3": 23.72478850110934,
+    "volume_km3": 47.468857486474064,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.09534209513442288,
@@ -557,7 +557,8 @@
     "bracketed_ranks": 25,
     "thicker_sites": 156,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.2838913336036898
+    "perimeter_in_hull": 0.2838913336036898,
+    "segmented": true
   },
   "eruption": "Ilopango TBJ (total primary airfall)",
   "observation_policy": {
@@ -878,5 +879,10 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "d19f89635099aecb635cfe99e9464fbd0f786fd08da331bbe504e4254a0a3194"
+  "figure_sha256": "af4fd00ef52510aa4b304eeeae5de7efe8b62d050d66170fefc96cec31cd1318",
+  "segmented_map": {
+    "quadrature_km3": 47.468868450988616,
+    "tail_levels": 3,
+    "max_area_relative_error": 1.5477056947155177e-07
+  }
 }

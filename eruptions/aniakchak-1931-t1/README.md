@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.1464 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.03406 km³ (23.3%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.1564 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.16 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.04759 km³ (29.8%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1564 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.16 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
 
@@ -14,7 +14,7 @@ The tightly spaced southwest contours open into a broad northern oval. Most loca
 
 ![Aniakchak, 1931 at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 54 of 58 accepted records. The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.0379 km³ (4.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 54 of 58 accepted records. The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.00742 km³ (4.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,17 +35,38 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.2406 | 25.1% |
+| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.08852 | 23.7% |
+| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.1521 | 26.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. A single positive section cannot establish a third footprint beyond the northward T1 fall and more rounded T2.
+
+The soft volume range is 0.07998–0.3199 km³, based on the published single field (0.16 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 1 / 1 | 0.145 | 0.311 |
+| Outer quarter | 1 / 1 | 1.315 | 0.642 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.7942 | 0.1694 | 0.8149 | 0.1658 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.274 and 4.22 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.274 and 4.22 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

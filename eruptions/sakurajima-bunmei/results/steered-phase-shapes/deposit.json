@@ -291,14 +291,14 @@
       0.8725318773019765,
       0.7700742458976624,
       0.835545049475408,
-      0.5188708615255119,
+      0.5163413322512678,
       0.7111251641947858,
       0.6679327451350222,
-      0.3140949559253327,
-      0.3588633004713257,
-      0.19522058794025535,
-      0.3756641640680157,
-      0.3697695806388365
+      0.218370757470573,
+      0.28828393114809236,
+      0.017944052726222418,
+      0.3138217794028089,
+      0.3049025693682457
     ]
   },
   "inner_contour": {
@@ -348,7 +348,7 @@
     512.0
   ],
   "median_grid_sha256": "8f4838f05d6636da0db513cc33ff9bfbf58c31f2b926d6ee7e12995807699cfc",
-  "thickness_area_sha256": "1e51baa88cb5ac8b99deaa88b5ce301d218f2f22b8dc5263000d4d03182c7879",
+  "thickness_area_sha256": "d75f1ebb5211e83a2c202e0bcc2008679bfa6dbf8da56352e0b064798ffbf71f",
   "grid_shape": [
     193,
     720
@@ -371,7 +371,7 @@
   "lower_quadrature_order_volume_km3": 1.5019668526065277,
   "field_replay_relative_difference": 0.0007197886407773746,
   "integration_passed": true,
-  "maximum_display_edge_cm": 3.3080120379657014,
+  "maximum_display_edge_cm": 3.2905061174751715,
   "antipodal_ring_maximum_cm": 8.965110579344331e-06,
   "check_points_x_y_km_log10_cm": [
     [
@@ -441,22 +441,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.07512348125596105,
-    "distal_km3": 0.10037948640637892,
-    "volume_km3": 0.519067415569393,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.04175139604657206,
+    "distal_km3": 0.17947609214446855,
+    "volume_km3": 0.6967730018352507,
     "ranks": 9,
-    "inner_cm": 32.0,
-    "rank_fit_rmse_log_cm": 0.06925295889224162,
-    "one_octave_km3": 0.5403025817177134,
-    "outer_cm": 8.0,
-    "outer_sqrt_area_km": 33.818935716427205,
-    "mapped_core_km3": 0.418687929163014,
-    "bracketed_ranks": 23,
-    "thicker_sites": 88,
-    "thinner_sites": 6,
-    "perimeter_in_hull": 0.2670754585678744
+    "inner_cm": 13.454342644059432,
+    "rank_fit_rmse_log_cm": 0.06917709020529048,
+    "one_octave_km3": 0.6720221411991328,
+    "outer_cm": 3.363585661014858,
+    "outer_sqrt_area_km": 55.87615347534645,
+    "mapped_core_km3": 0.5172969096907821,
+    "bracketed_ranks": 28,
+    "thicker_sites": 107,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.15137351321539794,
+    "segmented": true
   },
   "eruption": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
   "observation_policy": {
@@ -748,5 +749,10 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "4e0d57068a597bad3d011d8208edd51f01d18a3ecbd0922a8bd54e726db60ab4"
+  "figure_sha256": "3f4c65bf632444f09021eac4f7f64bfeb226d188753995e27eb1ec4d720e1373",
+  "segmented_map": {
+    "quadrature_km3": 0.6967727629070933,
+    "tail_levels": 3,
+    "max_area_relative_error": 5.2830636754208626e-08
+  }
 }

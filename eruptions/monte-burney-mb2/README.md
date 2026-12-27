@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 32 observations · **13.1 km³ of bulk fallout** includes 2.797 km³ inside the 3.36 cm isopach and 10.3 km³ (78.7%) in the exponential tail. The limited-perimeter screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 13.1 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 32 observations · **19.03 km³ of bulk fallout** includes 2.797 km³ inside the 3.36 cm isopach and 16.24 km³ (85.3%) in the segmented exponential tail. The limited-perimeter screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 13.1 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 19.03 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/monte-burney-mb2-reported.csv) · [Fitting CSV](../../data/inputs/monte-burney-mb2-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/monte-burney-mb2/escarpada-provenance.json) · [Field audit and sensitivity](../../data/audits/monte-burney-mb2/README.md)
 
 [Phase observations](../../data/inputs/monte-burney-mb2-phases.csv) · [32 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 31 complete, 1 partial
 
-The southeast lobe encloses all 32 records at 2 cm. Three bog positions now fall on land. The 5.25 cm median at Escarpada exceeds the 2 cm fjord bed. The limited-perimeter tail and lack of controls north and west make the closure uncertain. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation.**
+Both contours spread southeast across the fjords. The 2 cm contour encloses all 32 sites and extends about 529 km. The marine core improves southern control, but about 85% of the volume depends on extrapolation. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation.**
 
 ![Monte Burney MB2 (southern Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 32 of 32 accepted records. The largest gap between station bearings spans 263.9° clockwise from 199.6°. It accounts for **1.16 km³ (11.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 32 of 32 accepted records. The largest gap between station bearings spans 263.9° clockwise from 199.6°. It accounts for **2.16 km³ (11.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 9.897 | 12.83 | 2857 | 9.946 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.98 and 26.8 km³. The model supplies no joint volume interval. The three alternatives use the **limited-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 4.98 and 26.8 km³. The model supplies no joint volume interval. The three alternatives use the **limited-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

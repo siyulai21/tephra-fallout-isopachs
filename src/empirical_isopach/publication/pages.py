@@ -19,7 +19,7 @@ def caution(receipt, report):
     if "terminal" in receipt:
         t = receipt["terminal"]
         if t is None:
-            notes.append("Too few bracketed contours for a terminal volume.")
+            notes.append("Too few bracketed contours for a segmented volume.")
         else:
             if t["screen"] != "quarter-perimeter":
                 notes.append(f"Limited contour support ({t['screen']}).")
@@ -81,12 +81,18 @@ def volume_note(receipt):
     t = receipt.get("terminal")
     if not t:
         return ""
+    mapped = ""
+    if check := receipt.get("segmented_map"):
+        mapped = (f"Outside that anchor each line follows the native SPS contour enclosing the area "
+                  f"required by the segmented law. Integrating the mapped field gives "
+                  f"{check['quadrature_km3']:.4g} km³. The station table separates the native fit "
+                  "from this continuation. Withheld scores evaluate the native fit. ")
     return (f"**{t['volume_km3']:.4g} km³ of bulk fallout** includes {t['mapped_core_km3']:.4g} km³ "
             f"inside the {t['outer_cm']:.3g} cm isopach and {t['distal_km3']:.4g} km³ "
-            f"({t['distal_km3']/t['volume_km3']:.1%}) in the exponential tail. "
+            f"({t['distal_km3']/t['volume_km3']:.1%}) in the segmented exponential tail. "
             f"The {t['screen']} screen retains {t['bracketed_ranks']} ranks. "
-            f"The outermost {t['ranks']} determine the slope. Limiting that fit to one doubling "
-            f"gives {t['one_octave_km3']:.4g} km³. ")
+            f"The outermost {t['ranks']} set the initial slope. A single exponential fitted over one doubling "
+            f"gives {t['one_octave_km3']:.4g} km³. " + mapped)
 
 
 def packet_page(report, receipt, support):
@@ -102,7 +108,7 @@ def packet_page(report, receipt, support):
 
 **{receipt['model_label']}** · {report['observations']} accepted observations{(' · ' + target) if target else ''}
 
-{volume_note(receipt)}The whole-Earth median map integrates directly to {median:.4g} km³. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. {calibration}The model supplies no joint volume interval.
+{volume_note(receipt)}The native SPS grid integrates directly to {median:.4g} km³. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. {calibration}The model supplies no joint volume interval.
 
 {('**Check before use.** ' + review) if review else 'Numerical stability does not establish geological accuracy.'} Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -132,5 +138,5 @@ Counts give distinct bends across all resolved loops, with affected levels in pa
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
 """

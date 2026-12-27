@@ -223,7 +223,7 @@
       0.1951904970998487,
       0.1814555661173721,
       0.31120951570362987,
-      0.09762124807106769,
+      0.07274338631928735,
       1.4713231068729622,
       1.3274104134591125,
       0.922529347030891,
@@ -236,7 +236,7 @@
       0.8966721567927048,
       0.7784397272078154,
       1.0886787589250377,
-      0.05555329028843505,
+      0.005670265292080392,
       1.0558791484867638,
       0.9459256953425554,
       1.0468540062089364,
@@ -268,7 +268,7 @@
       0.4464063522708657,
       0.47301205356401416,
       0.4899441450030614,
-      -0.3399904059746667
+      -0.7790805503878991
     ]
   },
   "inner_contour": {
@@ -306,7 +306,7 @@
     1024.0
   ],
   "median_grid_sha256": "435f1d5fdbff40daab734a004d982682a91b6c417d3e02a45ecf15cfe231ad90",
-  "thickness_area_sha256": "b87735134b07b421b89cbe9745db9da3d49f511c406278342ca1854c2b16b3ef",
+  "thickness_area_sha256": "687606146459dd1787dfa641e30ef0e8d6c068b745629793e45804176d9b6d98",
   "grid_shape": [
     193,
     720
@@ -399,22 +399,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.003765854179394326,
-    "distal_km3": 7.244252148817569,
-    "volume_km3": 22.48361795928875,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.00336466829089584,
+    "distal_km3": 10.814311752153975,
+    "volume_km3": 27.267523640614897,
     "ranks": 9,
-    "inner_cm": 6.727171322029716,
-    "rank_fit_rmse_log_cm": 0.06542134892226287,
-    "one_octave_km3": 23.974842147705438,
-    "outer_cm": 1.681792830507429,
-    "outer_sqrt_area_km": 545.5189495343573,
-    "mapped_core_km3": 15.239365810471183,
-    "bracketed_ranks": 33,
-    "thicker_sites": 71,
-    "thinner_sites": 4,
-    "perimeter_in_hull": 0.2734424182824011
+    "inner_cm": 5.656854249492381,
+    "rank_fit_rmse_log_cm": 0.06939135213674151,
+    "one_octave_km3": 25.775140766251194,
+    "outer_cm": 1.4142135623730951,
+    "outer_sqrt_area_km": 613.5789548851039,
+    "mapped_core_km3": 16.453211888460924,
+    "bracketed_ranks": 34,
+    "thicker_sites": 74,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.1994456460921797,
+    "segmented": true
   },
   "eruption": "Novarupta (Katmai), 6\u20138 June 1912",
   "observation_policy": {
@@ -697,5 +698,10 @@
     512.0,
     1024.0
   ],
-  "figure_sha256": "17138c6a144d9e56af1261eabfccbad0adfcbcd4a339c795a80bb6a55f858369"
+  "figure_sha256": "79a83ec31236221db3edba42687e1f0df53f6edc54b69ff76146a0f3ebe93d53",
+  "segmented_map": {
+    "quadrature_km3": 27.267526971668325,
+    "tail_levels": 2,
+    "max_area_relative_error": 1.1655978615632279e-07
+  }
 }

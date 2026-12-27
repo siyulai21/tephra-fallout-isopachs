@@ -2,7 +2,9 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Single-field Steered Phase Shapes](../docs/methods/steered-single-field.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, the terminal exponential estimate and four alternatives, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-middle-pumice/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Single-field Steered Phase Shapes](../docs/methods/steered-single-field.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, the anchored segmented exponential estimate and four alternatives, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-sps-middle-pumice/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+
+[Joint SPS](../docs/methods/joint-sps.md) gives [component, subtotal and summed volumes](joint-volumes.csv) with [paired prediction errors and coverage](joint-scores.csv). Only rows marked `additive=True` enter a sum. A fitted excess has no unique stratigraphic interpretation.
 
 The primary catalogue has 68 cases and 7,025 observations. [Compare the maps and prediction scores](../docs/methods/steered-single-field.md#prediction-and-geological-review). The field audits below retain the sensitivity tests for their original models.
 

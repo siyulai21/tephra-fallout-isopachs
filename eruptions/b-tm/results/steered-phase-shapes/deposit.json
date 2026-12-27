@@ -257,7 +257,7 @@
       153
     ],
     "mapped_log10_cm": [
-      -0.7473264843358897,
+      -0.8669326623377481,
       0.2116657293364868,
       2.9704249895511006,
       2.6559645355752988,
@@ -335,7 +335,7 @@
       0.644717903628882,
       0.34212011070998766,
       0.33834106418751153,
-      -0.8885419114917243,
+      -1.0153534494005256,
       0.43796562520892934,
       0.4819155573176175,
       0.570483396611908,
@@ -360,7 +360,7 @@
       0.16987077529667477,
       0.15056857156123685,
       0.14394029503623768,
-      -0.435718981659961,
+      -0.46399504249105616,
       0.4419250783188225,
       0.2638766403655451,
       0.2874182219756447,
@@ -449,7 +449,7 @@
     1024.0
   ],
   "median_grid_sha256": "6e960698684925f6a17da7cdb6539dcb7324b363f865eb23d1c3de8f48f54a40",
-  "thickness_area_sha256": "c84b8801d2180a39b67cdea2c96012ddde4451810a24c30ccbd69b6a8249b8f3",
+  "thickness_area_sha256": "5b434610fba3bee63bf1f0138a589ab7508c2f6f5d9af15b33e91899c62dfe64",
   "grid_shape": [
     193,
     720
@@ -542,11 +542,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.002807887428798601,
-    "distal_km3": 5.073119850480106,
-    "volume_km3": 29.096886288398444,
+    "distal_km3": 6.859795126401061,
+    "volume_km3": 30.8835615643194,
     "ranks": 9,
     "inner_cm": 2.0,
     "rank_fit_rmse_log_cm": 0.02820001322358759,
@@ -557,7 +557,8 @@
     "bracketed_ranks": 40,
     "thicker_sites": 136,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.26659278718431734
+    "perimeter_in_hull": 0.26659278718431734,
+    "segmented": true
   },
   "eruption": "B-Tm",
   "observation_policy": {
@@ -888,5 +889,10 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "366aa1d78b5fa0ddac2632e0d6d50b3a26edcb98e1f6de63974668de9f32d85d"
+  "figure_sha256": "0218a388c8892349a8726ffd7839b042daebbd062d63d8d7696a7e2286c8cef0",
+  "segmented_map": {
+    "quadrature_km3": 30.883547481332,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

@@ -178,12 +178,12 @@
       9
     ],
     "mapped_log10_cm": [
-      -1.5615894756498503,
-      -1.4441710097662899,
-      -0.4590031055748461,
-      -0.35001216196737867,
-      -0.3497934253596222,
-      -0.339742304560684,
+      -2.083157066052247,
+      -1.93961950935211,
+      -0.5178436337205284,
+      -0.36339701733264074,
+      -0.36310871899880665,
+      -0.3499718961049567,
       -0.03597188259428354,
       -0.03626618472057602,
       -0.03753209557585354,
@@ -192,8 +192,8 @@
       0.07363189045920894,
       0.022926966189517388,
       0.15983051153627958,
-      -0.4014200312779421,
-      -0.39233576688428723,
+      -0.43326171862734353,
+      -0.420489626886022,
       0.39147262518287024,
       0.24233822253810014,
       0.017173635497374485,
@@ -321,7 +321,7 @@
     128.0
   ],
   "median_grid_sha256": "9eaf70e8a909c74b26e7edd79d2967f8191c4ebe6332cff1883890a1ed5fcf17",
-  "thickness_area_sha256": "4ae81d86dfe804ba64c1f672c6f3e97facc126555c8294bea45d37fe5ebc46e3",
+  "thickness_area_sha256": "9d45e681ebf5c6077580d9328feeacb96f23a104bf5f3b74ea2aafb8715f6d9b",
   "grid_shape": [
     193,
     720
@@ -344,7 +344,7 @@
   "lower_quadrature_order_volume_km3": 1540.9249403728793,
   "field_replay_relative_difference": 7.569833925891167e-05,
   "integration_passed": true,
-  "maximum_display_edge_cm": 0.305693443707454,
+  "maximum_display_edge_cm": 0.24748161463209534,
   "antipodal_ring_maximum_cm": 0.003815395866291073,
   "check_points_x_y_km_log10_cm": [
     [
@@ -414,22 +414,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0008453245715503636,
-    "distal_km3": 104.75236497111639,
-    "volume_km3": 1408.4900529862155,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.0007626694262564141,
+    "distal_km3": 114.12659646328359,
+    "volume_km3": 1450.429190920886,
     "ranks": 9,
-    "inner_cm": 2.8284271247461903,
-    "rank_fit_rmse_log_cm": 0.023029560633045204,
-    "one_octave_km3": 1415.3812419613982,
-    "outer_cm": 0.7071067811865476,
-    "outer_sqrt_area_km": 5078.44406430972,
-    "mapped_core_km3": 1303.7376880150991,
-    "bracketed_ranks": 20,
+    "inner_cm": 2.0,
+    "rank_fit_rmse_log_cm": 0.03528871837987267,
+    "one_octave_km3": 1435.865764397607,
+    "outer_cm": 0.5,
+    "outer_sqrt_area_km": 5592.978923146876,
+    "mapped_core_km3": 1336.3025944576023,
+    "bracketed_ranks": 22,
     "thicker_sites": 85,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.2629734734178802
+    "perimeter_in_hull": 0.23643155640466343,
+    "segmented": true
   },
   "eruption": "YTT",
   "observation_policy": {
@@ -677,5 +678,10 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "89cf3aae7a76f7cd647e6fd7a4654be71da5343d25f0886551850151dad60051"
+  "figure_sha256": "459810fe058a9d3c012b33c2e89bcfff0d6b35453e62c0d38b17478a17a0636a",
+  "segmented_map": {
+    "quadrature_km3": 1450.4294299678759,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

@@ -322,7 +322,7 @@
       1.4905649446274536,
       1.6241593022440415,
       1.282372204633115,
-      0.24908473011137994,
+      0.1796485624190967,
       1.598914686446319,
       1.5955493697420646,
       0.4767586150878221,
@@ -377,12 +377,12 @@
       0.4843296382557559,
       0.46607466033479283,
       0.41817275154256994,
-      0.3532998585279427,
-      0.1957348224033214,
-      0.13903479037403202,
-      0.10508583036806542,
-      -0.27170478083020416,
-      -0.25769129859423545
+      0.3446101321454713,
+      0.07657361831090231,
+      -0.052577059351185035,
+      -0.14189422971977433,
+      -1.3569516425979977,
+      -1.302632053298347
     ]
   },
   "inner_contour": {
@@ -431,7 +431,7 @@
     256.0
   ],
   "median_grid_sha256": "ad2a00de460e6c5872bc0584e4e3f0c4a14a660ae88ea858eda7e40af3c24c35",
-  "thickness_area_sha256": "2b51cf41f771e7d94f1b7e98fb7878d7816dad23fa60619c838beaa474d2b8f2",
+  "thickness_area_sha256": "fae901fc979d67fc0f3104c23cc3185c78266ae0fffc70378561dfd6789decdf",
   "grid_shape": [
     193,
     720
@@ -524,11 +524,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.10521690252176898,
-    "distal_km3": 0.01969826890760538,
-    "volume_km3": 0.18706581348159917,
+    "distal_km3": 0.0262221381927383,
+    "volume_km3": 0.1935896827667321,
     "ranks": 9,
     "inner_cm": 9.513656920021768,
     "rank_fit_rmse_log_cm": 0.04875398381969237,
@@ -539,7 +539,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 120,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.5423783619086485
+    "perimeter_in_hull": 0.5423783619086485,
+    "segmented": true
   },
   "eruption": "Mount Fuji H\u014dei eruption",
   "observation_policy": {
@@ -919,5 +920,10 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "551e361b4a993efc931250ac160ff056c5d4dd258bcd8c30118f999d17dab7e2"
+  "figure_sha256": "281317c3987fa37f10f352f6f084509dac77e8173add1c29b0eb610ba814ed0c",
+  "segmented_map": {
+    "quadrature_km3": 0.19358961413607026,
+    "tail_levels": 3,
+    "max_area_relative_error": 2.3624759848406285e-07
+  }
 }

@@ -73,4 +73,4 @@ from empirical_isopach.models import benchmark, steered_survey
 print(benchmark.benchmark([steered_survey.candidate()], "survey-folds.csv", reference="eruptions"))
 ```
 
-For a map, call [steered_survey.fit](../../src/empirical_isopach/models/steered_survey.py) on the audited fitting observations and vent latitude. Check `not field.sparse` before evaluating `field.median(xy)` in natural-log cm. Apply the same [geological review](../ADDING_METHOD.md) and [terminal support rules](steered-single-field.md#terminal-exponential) to each survey.
+For a map, call [steered_survey.fit](../../src/empirical_isopach/models/steered_survey.py) on the audited fitting observations and vent latitude. Check `not field.sparse` before evaluating `field.median(xy)` in natural-log cm. Apply the same [geological review](../ADDING_METHOD.md) and [terminal support rules](steered-single-field.md#anchored-segmented-exponential) to each survey.

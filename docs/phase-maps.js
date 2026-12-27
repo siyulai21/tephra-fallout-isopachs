@@ -1,0 +1,157 @@
+"use strict";
+
+// Use source beds for inspection, even when a section supplied a bound on a sum.
+// A residual is a conditional difference at initialization, never a measured bed.
+function phaseLabel(key, data) {
+  const special = {
+    Joint: data.components.Unassigned ? "Named sum + excess" : "Named subtotal",
+    Subtotal: "Named phases only", Unassigned: "Unassigned excess",
+    ELPU: "Eastern lower pumice · inferred", NLPU: "Northern lower pumice · inferred",
+    LPU: "Lower pumice · pooled sum"
+  };
+  return special[key] || key.replaceAll("+", " + ");
+}
+
+function preparePhases(data, event) {
+  if (data.slug !== event.slug || data.sha256 !== event.joint.sha256 ||
+      data.method !== "anchored segmented exponential") throw Error("Different phase edition");
+  const records = data.readings.map(row => Object.fromEntries(data.columns.map((col, i) => [col, row[i]])));
+  const logs = new Map();
+  for (const row of records) {
+    const key = row.SectionID.trim();
+    if (!logs.has(key)) logs.set(key, []);
+    logs.get(key).push(row);
+  }
+  const fields = Object.keys(data.layers).filter(k => !["Joint", "Subtotal", "Unassigned"].includes(k));
+  fields.sort((a, b) => a.localeCompare(b, "en", {numeric: true}));
+  const keys = ["Joint", "Subtotal", "Unassigned", ...fields].filter(k => data.layers[k]);
+  return {...data, records, logs, keys};
+}
+
+function sourceValue(r) {
+  if (r.Kind === "interval") return r.Lower_cm + "–" + r.Upper_cm;
+  if (r.Kind === "measurement") return r.Thickness;
+  return (r.Kind === "upper_limit" ? "≤ " : "≥ ") + r.Limit_cm;
+}
+
+function logPopup(site) {
+  const box = element("div", "");
+  box.append(element("b", site.site_name + " · " + site.site_id));
+  const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
+  const text = site.qualifier === "interval" ? fmt(site.lower_cm) + "–" + fmt(site.upper_cm)
+    : ({measurement: "", lower_limit: "≥ ", upper_limit: "≤ "})[site.qualifier] + fmt(site.thickness_cm);
+  box.append(element("div", site.origin + " · " + text + " cm"));
+  for (const r of site.log) {
+    const part = element("article", "");
+    const lit = site.selected.includes(r);
+    const phase = r.Phases === "ALL" ? "Whole sequence" : r.Phases;
+    part.append(element(lit ? "strong" : "b", phase + " · " + sourceValue(r) + " cm"));
+    part.append(element("div", r.PhaseAttribution + " attribution · " + r.SectionCompleteness + " section"));
+    const op = {package: "Named constraint", mixture: "Alternatives", floor: "Floor on",
+                cap: "Ceiling on", section: "Section only"}[r.operator];
+    part.append(element("small", [op, r.mapped, r.section_use].filter(Boolean).join(" · ")));
+    const link = element("a", r.EvidenceID + " · row " + r.source_row);
+    link.href = byId("phases").href + "#L" + r.source_row;
+    link.target = "_blank";
+    link.rel = "noopener";
+    const source = element("small", "");
+    source.append(link, document.createElement("br"), r.Reference);
+    part.append(source);
+    box.append(part);
+  }
+  return box;
+}
+
+function phaseRows(data, key, all) {
+  const comp = data.components[key];
+  const owner = comp ? comp.owner : key;
+  const sum = key === "Subtotal" || key === "Joint";
+  const rows = [];
+  function ends(r) {
+    if (r.Kind === "interval") return [+r.Lower_cm, +r.Upper_cm];
+    if (r.Kind === "lower_limit") return [+r.Limit_cm, Infinity];
+    if (r.Kind === "upper_limit") return [0, +r.Limit_cm];
+    return [+r.Thickness, +r.Thickness];
+  }
+  const parts = label => label.split("+").sort().join("+");
+  for (const [id, log] of data.logs) {
+    const first = log[0];
+    const add = (lo, hi, origin, selected) => {
+      if (lo === 0 && !Number.isFinite(hi)) return;
+      const kind = lo === hi ? "measurement" : lo === 0 ? "upper_limit"
+        : Number.isFinite(hi) ? "interval" : "lower_limit";
+      rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
+        log, origin, selected, qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
+    };
+    if (all) {
+      for (const r of log) add(...ends(r), r.Phases, [r]);
+    } else if (sum) {
+      const totals = log.map(ends);
+      const lo = totals.reduce((v, r) => v + r[0], 0);
+      const hi = first.SectionCompleteness === "partial" ? Infinity : totals.reduce((v, r) => v + r[1], 0);
+      add(lo, hi, "Reported section", log);
+    } else if (key === "Unassigned") {
+      if (Object.hasOwn(data.residual, id)) add(...data.residual[id], "Inferred excess", log);
+    } else {
+      for (const r of log) {
+        if (r.operator === "package" && parts(r.Phases) === parts(owner)) {
+          add(...ends(r), owner === key ? "Reported " + owner : "Pooled " + owner, [r]);
+        }
+      }
+    }
+  }
+  return rows;
+}
+
+function describePhase(data, key, all, note) {
+  const field = data.layers[key];
+  const c = data.components[key];
+  const sum = ["Joint", "Subtotal"].includes(key);
+  let info;
+  if (sum) {
+    info = key === "Joint" && data.components.Unassigned
+      ? "The named fields and conditional excess add at every location."
+      : "This sum covers the named packages only. Other fallout may be missing.";
+  } else if (key === "Unassigned") {
+    info = "Hollow symbols mark inferred differences at complete sections. They are estimates, with no unique source.";
+  } else if (key === "LPU" || c?.owner === "LPU") {
+    info = "Both lobes use the pooled lower pumice readings. Each marker gives the whole bed, never a measured lobe share.";
+  } else {
+    info = "Markers show directly attributed readings for this package. Other sections can constrain its scale through the sum.";
+  }
+  byId("excess-note").textContent = note;
+  byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
+    : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
+    : "Select a marker to inspect its section, assignment and source.";
+  const warnings = [];
+  const total = data.layers.Joint.km3;
+  if (c && c.screen === "model-slope") warnings.push("Only one bracket supports this tail.");
+  if (field.members.some(k => data.components[k].screen === "model-slope") && !c)
+    warnings.push("At least one component has only one supporting bracket.");
+  if (field.members.some(k => data.components[k].screen === "extended-perimeter"))
+    warnings.push("Some outer contours rely on limited station coverage.");
+  if (data.reference_km3) {
+    const x = data.reference_km3, factor = data.prior_factor;
+    const source = data.reference_source === "catalogue" ? "published single field" : "single field from the phase register";
+    info += " The soft range for the sum is " + Number((x/factor).toPrecision(4)) + "–" +
+      Number((x*factor).toPrecision(4)) + " km³ (" + source + " · " + Number(x.toPrecision(4)) + " km³).";
+    if (total > factor*x || total < x/factor)
+      warnings.push("The combined volume falls outside the soft range. Check extrapolation.");
+  } else {
+    warnings.push("No single-field reference. The sum has no volume penalty.");
+  }
+  byId("phase-info").textContent = info;
+  if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
+    field.enclosed + " of " + field.stations + " supporting records.");
+  if (!field.lines.length) warnings.push("No supported contour at the display levels.");
+  const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
+  const messages = ["Exploratory fit. Errors compare the joint total with single-field SPS on matched measured sections. Individual components lack independent validation."];
+  for (const d of ["block", "distal"]) {
+    const s = errors.find(r => r.design === d);
+    const label = d === "block" ? "Spatial blocks" : "Outer quarter";
+    messages.push(label + (s?.available ? " · " + s.joint.toFixed(3) + " vs " + s.survey.toFixed(3) +
+      " mean absolute log error (" + s.available + "/" + s.eligible + " scored)." : " · No matched measured sections."));
+  }
+  byId("joint-error").textContent = messages.join(" ");
+  return warnings.join(" ");
+}

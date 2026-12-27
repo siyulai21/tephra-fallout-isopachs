@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 17 accepted observations · ca. 400 ka · Plinian pumice, terminal ash and intercalated pumice falls
 
-**1.504 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 0.9271 km³ (61.6%) in the exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 determine the slope. Limiting that fit to one doubling gives 1.715 km³. The whole-Earth median map integrates directly to 6.946 km³. The pointwise 25th and 75th percentile surfaces integrate to 2.251 and 42.21 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**1.969 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 1.392 km³ (70.7%) in the segmented exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 1.715 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.969 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 6.946 km³. The pointwise 25th and 75th percentile surfaces integrate to 2.251 and 42.21 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -29,14 +29,14 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 174.9° clockwise from 197.6°. It accounts for **0.755 km³ (10.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 174.9° clockwise from 197.6°. It accounts for **0.25 km³ (12.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 64 | 31.7 km | 69.5° | 0/8 | 0/5 | 0 | 0 |
-| 128 | 17.6 km | 70.0° | 2/8 | 0/3 | 0 | 0 |
+| 64 | 24.8 km | 70.0° | 0/8 | 0/5 | 0 | 0 |
+| 128 | 16.5 km | 70.0° | 3/8 | 0/3 | 0 | 0 |
 | 256 | 6.72 km | 70.0° | 0/1 | 0/1 | 0 | 0 |
 | 512 | 2.87 km | 70.5° | — | — | 0 | 0 |
 
@@ -48,4 +48,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)

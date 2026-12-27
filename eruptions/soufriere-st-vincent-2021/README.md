@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.02131 km³ of bulk fallout** includes 0.01692 km³ inside the 1.68 cm isopach and 0.004394 km³ (20.6%) in the exponential tail. The quarter-perimeter screen retains 16 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.02157 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.02341 km³ of bulk fallout** includes 0.01817 km³ inside the 1.19 cm isopach and 0.005238 km³ (22.4%) in the segmented exponential tail. The extended-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.02241 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.02341 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/soufriere-st-vincent-2021/provenance.json)
 
 [Phase observations](../../data/inputs/soufriere-st-vincent-2021-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 67 partial
 
-The central oval follows the crater region and opens northeast. Coastal sites constrain the inner flanks, leaving the seaward ends of the thinner contours poorly sampled.
+The central oval follows the crater region and opens northeast. Coastal sites constrain the inner flanks, leaving the seaward ends of the thinner contours poorly sampled. **Limited contour support (extended-perimeter).**
 
 ![La Soufrière, St Vincent, April 2021 at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 69 of 73 accepted records. The largest gap between station bearings spans 115.2° clockwise from 263.6°. It accounts for **0.00739 km³ (14.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 68 of 73 accepted records. The largest gap between station bearings spans 115.2° clockwise from 263.6°. It accounts for **0.00359 km³ (15.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,17 +35,40 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Joint) | 0.0389 | 35.7% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U1) | 0.01124 | 20.4% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U2) | 0.0121 | 25.4% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U3) | 0.005208 | 32.1% |
+| [U4_7](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U4_7) | 0.01035 | 66.3% |
+
+No separate excess map is supported. A subtotal can omit fallout. Island coverage and overlapping April pulses limit separation of fine offshore ash. No eligible section yields a positive discrepancy.
+
+The soft volume range is 0.0117–0.04682 km³, based on the published single field (0.02341 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 8 / 8 | 0.569 | 0.764 |
+| Outer quarter | 2 / 2 | 0.340 | 0.525 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.05213 | 0.02174 | 1.028 | 0.02046 |
+| 0.05213 | 0.02287 | 0.5285 | 0.02126 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0229 and 0.177 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.0229 and 0.177 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

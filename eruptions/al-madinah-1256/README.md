@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 124 observations · **0.006938 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.001474 km³ (21.2%) in the exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.007255 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 124 observations · **0.0075 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.002035 km³ (27.1%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.007255 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.0075 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/al-madinah-1256-reported.csv) · [Fitting CSV](../../data/inputs/al-madinah-1256-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/24f7d19c09258a77cb5ee225395da5cc4bc0d52f/eruptions/al-madinah-1256/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/al-madinah-1256/provenance.json) · [Field audit and sensitivity](../../data/audits/al-madinah-1256/README.md)
 
@@ -14,7 +14,7 @@ The compact vent rings broaden to the southwest. Stations concentrate around the
 
 ![Al Madinah (Saudi Arabia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 124 of 124 accepted records. The largest gap between station bearings spans 32.3° clockwise from 326.1°. It accounts for **0.000759 km³ (3.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 121 of 124 accepted records. The largest gap between station bearings spans 32.3° clockwise from 326.1°. It accounts for **0.000261 km³ (3.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.02312 | 0.007472 | 0.2205 | 0.006991 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.0106 and 0.0637 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.0106 and 0.0637 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

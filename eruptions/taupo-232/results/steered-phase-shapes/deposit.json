@@ -331,13 +331,13 @@
       261
     ],
     "mapped_log10_cm": [
-      0.06383198346643436,
-      0.09391696020941129,
-      0.13576439673868426,
-      0.13726027384885767,
-      0.13723721216713733,
-      0.13976185817247724,
-      0.2671316868369399,
+      -0.29392876338650015,
+      -0.23113139165222246,
+      -0.11836582705353693,
+      -0.11444503535241635,
+      -0.11450539940959235,
+      -0.1079094099930887,
+      0.18364337512275847,
       0.5780775022933401,
       0.606021705757001,
       0.5502453638777139,
@@ -557,7 +557,7 @@
       1.2743676252379283,
       1.474850048550708,
       1.3272829643209643,
-      0.3729997945432128,
+      0.37116294672573175,
       1.4795970498546374,
       1.480414934461376,
       1.3909916105851436,
@@ -635,7 +635,7 @@
     256.0
   ],
   "median_grid_sha256": "d45d7618ca74d9b9fe4be6348214790fb8eb9f49f4c281a106b2c33dc1024bb8",
-  "thickness_area_sha256": "4e9f0221f1a6d5f5f40e8f150251d2877b884b7516eb58ad38f3d8f59330bd62",
+  "thickness_area_sha256": "1200bc9c4ca866a8be7516d9ed3a389f92842bfe2a1166f8dbde3a4a67822971",
   "grid_shape": [
     193,
     720
@@ -728,22 +728,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0031337041318672187,
-    "distal_km3": 16.290115132187253,
-    "volume_km3": 26.86484722389428,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.002284631054596316,
+    "distal_km3": 32.96159630614108,
+    "volume_km3": 49.53874767108821,
     "ranks": 9,
-    "inner_cm": 13.454342644059432,
-    "rank_fit_rmse_log_cm": 0.10404346279605715,
-    "one_octave_km3": 32.10842873990554,
-    "outer_cm": 3.363585661014858,
-    "outer_sqrt_area_km": 439.7278498779791,
-    "mapped_core_km3": 10.574732091707029,
-    "bracketed_ranks": 19,
-    "thicker_sites": 198,
-    "thinner_sites": 9,
-    "perimeter_in_hull": 0.3006909748357198
+    "inner_cm": 9.513656920021768,
+    "rank_fit_rmse_log_cm": 0.08957838064171933,
+    "one_octave_km3": 45.70148548521429,
+    "outer_cm": 2.378414230005442,
+    "outer_sqrt_area_km": 639.450397827732,
+    "mapped_core_km3": 16.577151364947127,
+    "bracketed_ranks": 21,
+    "thicker_sites": 208,
+    "thinner_sites": 6,
+    "perimeter_in_hull": 0.07796815210111033,
+    "segmented": true
   },
   "eruption": "Taup\u014d eruption",
   "observation_policy": {
@@ -1204,5 +1205,10 @@
     32.0,
     64.0
   ],
-  "figure_sha256": "a9908ed73ddff2e7ab538341fc821b8d04fb0b5c675e9e48b3dafb22681b4449"
+  "figure_sha256": "196f1399e69775a8df3b5cbc46b57f7e03f88bb923ce4491b32c606670eaea76",
+  "segmented_map": {
+    "quadrature_km3": 49.538734581198995,
+    "tail_levels": 3,
+    "max_area_relative_error": 1.1053527404492058e-07
+  }
 }

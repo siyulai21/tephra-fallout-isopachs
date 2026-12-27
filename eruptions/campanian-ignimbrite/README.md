@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 220 observations · **358.6 km³ of bulk fallout** includes 217.3 km³ inside the 2.83 cm isopach and 141.3 km³ (39.4%) in the exponential tail. The quarter-perimeter screen retains 32 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 362.3 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 220 observations · **415.4 km³ of bulk fallout** includes 279.6 km³ inside the 1.41 cm isopach and 135.8 km³ (32.7%) in the segmented exponential tail. The extended-perimeter screen retains 36 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 386 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 415.4 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 161 complete, 59 partial
 
-The rounded inner rings smooth large differences among rim sites. Farther out the axis swings northeast. The Black Sea and eastern Mediterranean flanks rely heavily on extrapolation.
+The rounded inner rings smooth large differences among rim sites. Farther out the axis swings northeast. The Black Sea and eastern Mediterranean flanks rely heavily on extrapolation. The extended screen increases absolute log error in the exploratory quadrant holdouts. **Limited contour support (extended-perimeter).**
 
 ![Campanian Ignimbrite eruption (Campi Flegrei) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 208 of 220 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **6.32 km³ (1.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 208 of 220 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **6.62 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -35,17 +35,44 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
+### Joint SPS by phase
+
+The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 462 | 34.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.39 | 87.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 3.603 | 77.6% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.456 | 91.0% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.266 | 92.7% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 6.069 | 89.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 445.6 | 32.3% |
+
+Excess is inferred from positive differences in complete sections. Its origin is uncertain. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
+
+Only one bracket constrains the extrapolation for B, C, D.
+
+The soft volume range is 207.7–830.8 km³, based on the published single field (415.4 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 120 / 141 | 1.225 | 1.656 |
+| Outer quarter | 51 / 51 | 0.617 | 0.953 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 442.6 | 356.5 | 2386 | 2386 |
+| 442.6 | 384.6 | 1682 | 1682 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 237 and 1.01e+03 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 237 and 1.01e+03 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

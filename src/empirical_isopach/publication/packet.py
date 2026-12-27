@@ -84,7 +84,7 @@ def verified_volumes(folder, output):
 
 
 def _volumes(folder, output, data, meta):
-    # Keep the original comparisons alongside the SPS terminal estimate.
+    # Keep the original comparisons alongside the SPS segmented estimate.
     # Give the result its own protocol, even when the two maps happen to agree.
     output.mkdir(parents=True, exist_ok=True)
     method = read_json(folder / "artifacts.json")["identity"]["model"]
@@ -135,9 +135,12 @@ def publish(folder, edition, data, meta, surface, validation):
     write_json(folder / "partitions.json", groups)
     write_json(folder / "archive-probes.json", details["archive"])
     station_column = "fitted_median_cm" if edition["model"] == STEERED else "regional_median_cm"
-    pd.DataFrame({"row_id": data.row_ids, station_column: 10.**station,
-                  "interpolated_median_cm": 10.**field.at_xy(*data.xy.T)}).to_csv(folder / "sites.csv", index=False)
     receipt, geometry = render(folder, data, meta, edition["name"], field, details)
+    sites = pd.DataFrame({"row_id": data.row_ids, station_column: 10.**station,
+                          "interpolated_median_cm": 10.**field.at_xy(*data.xy.T)})
+    if "segmented_map" in receipt:
+        sites["mapped_sps_cm"] = 10.**np.array(receipt["outer_contour"]["mapped_log10_cm"])
+    sites.to_csv(folder / "sites.csv", index=False)
     report = dict(identity=edition, observations=len(station), training_rows=data.row_ids.tolist(),
                   fit={k: v for k, v in details.items() if k not in ("archive", "quantile_integrals")},
                   validation=summarize(frame), conditional_interval95_km3=None,

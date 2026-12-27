@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 208 observations · **0.2542 km³ of bulk fallout** includes 0.1569 km³ inside the 1.19 cm isopach and 0.09727 km³ (38.3%) in the exponential tail. The quarter-perimeter screen retains 34 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.2741 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 208 observations · **0.2973 km³ of bulk fallout** includes 0.1569 km³ inside the 1.19 cm isopach and 0.1404 km³ (47.2%) in the segmented exponential tail. The quarter-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2741 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2973 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/askja-1875/PHASES.md)
 
@@ -14,7 +14,7 @@ The proximal nest elongates east and gradually turns north. The narrow line of d
 
 ![Askja eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 198 of 208 accepted records. The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.0217 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 197 of 208 accepted records. The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.00861 km³ (2.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,15 +37,15 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 1.29 | 0.2763 | 3.76 | 3.76 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.5 and 4.26 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.5 and 4.26 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

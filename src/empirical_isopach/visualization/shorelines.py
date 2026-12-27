@@ -158,8 +158,13 @@ def local_mask(x,y,vent,tier,*,la_palma=False,calbuco=False,st_vincent=False):
     xx,yy = np.meshgrid(x,y)
     _,inverse,_ = make_laea_transform(*vent)
     lon,lat = inverse.transform(xx,yy)
+    return geographic_mask(lon, lat, tier, la_palma=la_palma, calbuco=calbuco, st_vincent=st_vincent)
+
+
+def geographic_mask(lon, lat, tier, *, la_palma=False, calbuco=False, st_vincent=False):
+    """Sample identical shoreline masks on projected plates and web maps."""
     ok = np.isfinite(lon)&np.isfinite(lat)
-    mask = np.full(xx.shape,-1,dtype=np.int8)
+    mask = np.full(lon.shape,-1,dtype=np.int8)
     if not ok.any():
         return mask
     lng = (lon[ok]+180.)%360.-180.

@@ -233,25 +233,25 @@
       129
     ],
     "mapped_log10_cm": [
-      -0.17139961122659533,
-      -0.12585527375337852,
+      -0.7820703114125066,
+      -0.6600844993655954,
       1.422535662555765,
-      -0.04272457350553008,
+      -0.45880373349662784,
       1.6378104334415606,
-      -0.20438682668272035,
+      -0.8710075423623411,
       1.6749515136610635,
-      0.1844639487915135,
+      0.07562821256625497,
       0.42947317838557497,
       1.7555345036536594,
       1.7898361980505442,
       0.3250335677380151,
-      -0.2184999567436276,
+      -0.9067085994555022,
       1.7268911787422074,
       1.6330607101123105,
       1.5290432044399467,
       0.33322842186743684,
       0.6129173665563666,
-      -0.10584720664941316,
+      -0.6090022503158132,
       0.6523550319118895,
       0.9059635863277741,
       1.0749953654275877,
@@ -404,7 +404,7 @@
     256.0
   ],
   "median_grid_sha256": "35e31ffca3b961d568783716474610718a4f0632d49af97f0e754f2ea09cb55d",
-  "thickness_area_sha256": "ce870f78e4c7cb06a214bd3d4cf1bad11eca8b4a3775f977615436674e64b5fa",
+  "thickness_area_sha256": "889f0c70b55040a98320439baeebe875234382f5aaf90f147c99c462a29416b6",
   "grid_shape": [
     193,
     720
@@ -427,7 +427,7 @@
   "lower_quadrature_order_volume_km3": 7.529082737272811,
   "field_replay_relative_difference": 0.0014482413410052963,
   "integration_passed": true,
-  "maximum_display_edge_cm": 1.7951838475468185,
+  "maximum_display_edge_cm": 1.6451938412955724,
   "antipodal_ring_maximum_cm": 0.00034185015776903453,
   "check_points_x_y_km_log10_cm": [
     [
@@ -497,11 +497,11 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.011122516986571317,
-    "distal_km3": 0.9073509182100008,
-    "volume_km3": 2.773346797141281,
+    "distal_km3": 1.305847429433279,
+    "volume_km3": 3.1718433083645587,
     "ranks": 9,
     "inner_cm": 8.0,
     "rank_fit_rmse_log_cm": 0.133577511179758,
@@ -512,7 +512,8 @@
     "bracketed_ranks": 19,
     "thicker_sites": 120,
     "thinner_sites": 5,
-    "perimeter_in_hull": 0.3494110070662157
+    "perimeter_in_hull": 0.3494110070662157,
+    "segmented": true
   },
   "eruption": "Cerro Hudson eruption",
   "observation_policy": {
@@ -771,5 +772,10 @@
     16.0,
     32.0
   ],
-  "figure_sha256": "c5d1d1ed42e96a91a00bf7b3e257432a60435fd22fff47ce8cf19106fbe459f3"
+  "figure_sha256": "512c05afae6dc82375bb9736cd78b4fb759d104306c08677d669fb6283d3c941",
+  "segmented_map": {
+    "quadrature_km3": 3.1718424996255417,
+    "tail_levels": 2,
+    "max_area_relative_error": 1.1804072519439046e-07
+  }
 }

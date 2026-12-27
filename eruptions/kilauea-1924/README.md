@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 196 observations · **0.002492 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0005853 km³ (23.5%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.00269 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 196 observations · **0.002727 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0008198 km³ (30.1%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.00269 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.002727 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/kilauea-1924-reported.csv) · [Fitting CSV](../../data/inputs/kilauea-1924-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/kilauea-1924/provenance.json) · [Field audit and sensitivity](../../data/audits/kilauea-1924/README.md)
 
@@ -14,7 +14,7 @@ The inner rings cross the dense arc around the crater. The wider northeast oval 
 
 ![Kīlauea (Hawaiʻi, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 194 of 196 accepted records. The largest gap between station bearings spans 24.7° clockwise from 331.7°. It accounts for **0.000404 km³ (3.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 191 of 196 accepted records. The largest gap between station bearings spans 24.7° clockwise from 331.7°. It accounts for **0.00013 km³ (4.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 0.0109 | 0.002835 | 0.01141 | 0.01141 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.00458 and 0.0347 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.00458 and 0.0347 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

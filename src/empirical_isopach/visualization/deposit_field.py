@@ -51,6 +51,10 @@ class PolarField:
     def angles(self):
         return np.arange(self.log10_cm.shape[1]) * (2*np.pi/self.log10_cm.shape[1])
 
+    def native_cm(self, cm):
+        """Threshold on the stored grid corresponding to a displayed thickness."""
+        return cm
+
     def outer_crossings(self, cm):
         """Outermost exceedance on each bearing, retaining detections beyond gaps."""
         t = np.log10(cm)

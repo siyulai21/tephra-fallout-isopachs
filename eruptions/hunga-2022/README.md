@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **2.409 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 1.919 km³ (79.6%) in the exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 determine the slope. Limiting that fit to one doubling gives 2.409 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **3.532 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 3.042 km³ (86.1%) in the segmented exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 set the initial slope. A single exponential fitted over one doubling gives 2.409 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.532 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/nomuka-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
 
 [Phase observations](../../data/inputs/hunga-2022-phases.csv) · [65 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 9 partial
 
-Provisional. Only the 1 and 2 cm contours are supported, with 62 of 63 sites inside 1 cm. Island clusters leave the ocean poorly sampled. HT118 measures a late remnant. Its leverage on the short terminal fit warrants caution. **Limited contour support (short-brackets). More than half of the estimate depends on extrapolation.**
+Provisional. The 2 cm line hugs the main island cluster. The extrapolated 1 cm line encloses 62 of 63 sites and covers a wide ocean area. HT118 measures a late remnant. Its leverage on the short supported band warrants caution. **Limited contour support (short-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Hunga Tonga–Hunga Haʻapai at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 62 of 63 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.213 km³ (4.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 62 of 63 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.171 km³ (4.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,15 +37,15 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 4.814 | 2.412 | 446.4 | 1.72 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.45 and 28.9 km³. The model supplies no joint volume interval. The three alternatives use the **short-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.45 and 28.9 km³. The model supplies no joint volume interval. The three alternatives use the **short-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

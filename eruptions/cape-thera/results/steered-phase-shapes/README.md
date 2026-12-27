@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 29 accepted observations · 156.9 ± 2.3 ka · Opening ash and CTR-A pumice fall, with undifferentiated marine ash
 
-**0.7816 km³ of bulk fallout** includes 0.5646 km³ inside the 4.76 cm isopach and 0.217 km³ (27.8%) in the exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.8408 km³. The whole-Earth median map integrates directly to 5.517 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.974 and 19.03 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.9691 km³ of bulk fallout** includes 0.6119 km³ inside the 4 cm isopach and 0.3571 km³ (36.9%) in the segmented exponential tail. The extended-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9479 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9691 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 5.517 km³. The pointwise 25th and 75th percentile surfaces integrate to 1.974 and 19.03 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -29,13 +29,13 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.199 km³ (3.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.0327 km³ (3.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 153 km | 114.0° | 0/3 | 0/24 | 0 | 0 |
+| 2 | 119 km | 114.0° | 1/3 | 0/24 | 0 | 0 |
 | 4 | 91.9 km | 114.0° | 1/1 | 1/24 | 0 | 0 |
 | 8 | 58.1 km | 113.0° | 1/1 | 0/22 | 0 | 0 |
 | 16 | 39.5 km | 112.5° | 1/1 | 0/17 | 0 | 0 |
@@ -50,4 +50,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)

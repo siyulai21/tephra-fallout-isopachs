@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **2.611 km³ of bulk fallout** includes 1.465 km³ inside the 16 cm isopach and 1.145 km³ (43.9%) in the exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 2.971 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **3.123 km³ of bulk fallout** includes 1.465 km³ inside the 16 cm isopach and 1.658 km³ (53.1%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.971 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.123 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/middle-pumice-reported.csv) · [Fitting CSV](../../data/inputs/middle-pumice-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/middle-pumice/provenance.json) · [Field audit and sensitivity](../../data/audits/middle-pumice/README.md)
 
 [Phase observations](../../data/inputs/middle-pumice-phases.csv) · [34 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 30 partial
 
-The 8 cm line encloses 31 of 34 sites and extends 111 km SSW into unsampled water. It misses the 13–14 cm bed east at POS513-37. The intermediate 16 cm line misses U1593B to the north. The close view smooths the Phira extremes, with no observation inside 512 cm. Six minima fall outside 256 cm. Only two exact beds test coverage. Four offshore sites strongly affect reach and 96.5% of the direct integral lies outside the site hull. Compare the omission tests and the mapped MP-A and MP-C sections in the audit.
+The 8 cm line encloses 31 of 34 sites and reaches 90 km SSW into unsampled water. Three marine sites lie beyond the full map frame. The line misses the 13–14 cm bed to the east at POS513-37. The 16 cm loop misses U1593B to the north. The close view smooths the Phira extremes. No observation lies inside 512 cm and six minima fall outside 256 cm. Four offshore sites strongly influence reach. Only two exact beds test coverage. At M40/4-KL51 the mapped thickness falls from 1.50 to 0.08 cm against 2.5 cm observed. See the omission tests and MP-A and MP-C sections in the audit. **More than half of the estimate depends on extrapolation.**
 
 ![Middle Pumice (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 31 of 34 accepted records. The largest gap between station bearings spans 69.7° clockwise from 288.8°. It accounts for **0.603 km³ (2.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 31 of 34 accepted records. The largest gap between station bearings spans 69.7° clockwise from 288.8°. It accounts for **0.0977 km³ (3.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 28.97 | 3.021 | 150 | 150 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 9.66 and 117 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 9.66 and 117 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

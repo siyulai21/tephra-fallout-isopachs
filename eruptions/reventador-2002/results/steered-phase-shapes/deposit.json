@@ -203,9 +203,9 @@
       3
     ],
     "mapped_log10_cm": [
-      -1.4294776408454353,
-      -1.4141315532366663,
-      -1.4184040375759077,
+      -1.5153176014734084,
+      -1.489042815441208,
+      -1.4963151817392315,
       -1.1282224946560993,
       -1.2330797258919017,
       -0.833356734818351,
@@ -310,7 +310,7 @@
     4.0
   ],
   "median_grid_sha256": "0958e2d94f586ea6d05f52f2f3057ca5369fe4169758f01f2c2ea8e14df6cdb9",
-  "thickness_area_sha256": "d49847c0a437cddb93b5422004563dbc901885358b4eb5967aa7597f593ac76a",
+  "thickness_area_sha256": "5a47b3e8d9c9bbee4fa1187959c4e779c452f524e3df3ac819e9b9bf06f725e1",
   "grid_shape": [
     193,
     720
@@ -403,22 +403,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0540537593236335,
-    "distal_km3": 0.0034255690262342594,
-    "volume_km3": 0.08494337324663544,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.04102851558599853,
+    "distal_km3": 0.0042146395331053525,
+    "volume_km3": 0.08758762293330893,
     "ranks": 9,
-    "inner_cm": 0.3535533905932738,
-    "rank_fit_rmse_log_cm": 0.04197110206224856,
-    "one_octave_km3": 0.08534334582777117,
-    "outer_cm": 0.08838834764831845,
-    "outer_sqrt_area_km": 86.24497504413432,
-    "mapped_core_km3": 0.08151780422040118,
-    "bracketed_ranks": 20,
-    "thicker_sites": 62,
-    "thinner_sites": 4,
-    "perimeter_in_hull": 0.25141959577007317
+    "inner_cm": 0.21022410381342863,
+    "rank_fit_rmse_log_cm": 0.06298335177080702,
+    "one_octave_km3": 0.08715455395695994,
+    "outer_cm": 0.052556025953357156,
+    "outer_sqrt_area_km": 100.95546275790575,
+    "mapped_core_km3": 0.08337298340020358,
+    "bracketed_ranks": 23,
+    "thicker_sites": 64,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.06103424718858277,
+    "segmented": true
   },
   "eruption": "El Reventador, 3 November 2002",
   "presentation": {
@@ -615,5 +616,10 @@
     1.0,
     2.0
   ],
-  "figure_sha256": "3c29ec5dadcc1726e74656b3b36a99d9e08a6e0300be85de3b60d6b33e8f604f"
+  "figure_sha256": "23d4d7661aa0e80bf57ff69a4b057d2b09724846389885284483ffd4203e5e69",
+  "segmented_map": {
+    "quadrature_km3": 0.08758760593070165,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

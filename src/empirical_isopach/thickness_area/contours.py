@@ -75,6 +75,9 @@ def rank_table(field, data):
     measured = ~data.censored
     lower = np.where(measured | data.interval, data.log_value, -np.inf)
     upper = np.where(data.interval, data.interval_log_upper, data.log_value)
+    # A reported minimum enters the fit at its threshold. It cannot establish
+    # that the deposit outside a proposed extension is thinner than the line.
+    bounded = ~data.reported_minimum & (~data.lower_censored | data.interval)
     finite = np.r_[lower[np.isfinite(lower)], upper[np.isfinite(upper)]]
     ranks = np.arange(np.floor(finite.min() / np.log(2.0) * 4), np.ceil(finite.max() / np.log(2.0) * 4) + 1)
     levels = 2.0 ** (ranks / 4.0)
@@ -104,6 +107,7 @@ def rank_table(field, data):
                 reaches_earth_rim=bool((field.log10_cm[-1] >= np.log10(level)).any()),
                 thicker_sites=len(np.unique(data.xy[thicker], axis=0)),
                 thinner_sites=len(np.unique(data.xy[thinner], axis=0)),
+                bounded_thinner_sites=len(np.unique(data.xy[thinner & bounded], axis=0)),
                 thicker_row_ids=" ".join(map(str, data.row_ids[thicker])),
                 thinner_row_ids=" ".join(map(str, data.row_ids[thinner])),
             )

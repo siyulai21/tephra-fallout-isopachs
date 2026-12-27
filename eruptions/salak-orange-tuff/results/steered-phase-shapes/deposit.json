@@ -177,7 +177,7 @@
       2.058790907538478,
       2.0753193129726797,
       1.652662463927594,
-      1.4546655444761667,
+      1.4509796910410981,
       2.1301877462426777,
       2.1367213346875027,
       2.115207824745284,
@@ -258,21 +258,21 @@
       1.5961305035888933,
       1.7572047220607776,
       2.005057549045522,
-      1.4119309962394802,
+      1.4041277012603444,
       1.570760921692718,
       1.544961254710191,
       1.948685767924501,
       1.8117959584762122,
       1.6491548215137821,
-      1.4900762536744199,
+      1.4890952146555227,
       1.60052717874077,
-      1.3665560392554519,
+      1.353242713169628,
       1.6465201695117029,
       1.5648193414201266,
       1.535234197252651,
-      1.426807349945104,
-      1.3084602680733672,
-      1.285912499789564
+      1.420543928106719,
+      1.2861588951568257,
+      1.2594633923823497
     ]
   },
   "inner_contour": {
@@ -350,7 +350,7 @@
     256.0
   ],
   "median_grid_sha256": "520e3adf077523c8e3f5093a7b6448d2d72c47c67f13b9211f1cb6befd600e78",
-  "thickness_area_sha256": "20d9db848ae70a2ccbeca94409cb8708228396e3b2ecb63dbe392a54e2d10f79",
+  "thickness_area_sha256": "118377f84493e566dc437a221c819ded3c8052dd0146df5ac676ba9278a3d1ea",
   "grid_shape": [
     193,
     720
@@ -373,7 +373,7 @@
   "lower_quadrature_order_volume_km3": 2.8032654631863374,
   "field_replay_relative_difference": 0.0011442863932586977,
   "integration_passed": true,
-  "maximum_display_edge_cm": 24.287388740549364,
+  "maximum_display_edge_cm": 23.685858964450414,
   "antipodal_ring_maximum_cm": 9.033394855251952e-07,
   "check_points_x_y_km_log10_cm": [
     [
@@ -443,22 +443,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.07091145650522393,
-    "distal_km3": 0.5914969531940819,
-    "volume_km3": 1.755765561484665,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.07005016649340824,
+    "distal_km3": 0.6493986635093192,
+    "volume_km3": 1.9487109873418174,
     "ranks": 9,
-    "inner_cm": 181.01933598375618,
-    "rank_fit_rmse_log_cm": 0.004525183962198468,
-    "one_octave_km3": 1.752028014577713,
-    "outer_cm": 45.254833995939045,
-    "outer_sqrt_area_km": 32.23981811070939,
-    "mapped_core_km3": 1.164268608290583,
-    "bracketed_ranks": 10,
-    "thicker_sites": 78,
-    "thinner_sites": 13,
-    "perimeter_in_hull": 0.26174866278293085
+    "inner_cm": 128.0,
+    "rank_fit_rmse_log_cm": 0.0067909695804699455,
+    "one_octave_km3": 1.7812485884821245,
+    "outer_cm": 32.0,
+    "outer_sqrt_area_km": 37.34371651078388,
+    "mapped_core_km3": 1.2993123238324982,
+    "bracketed_ranks": 12,
+    "thicker_sites": 87,
+    "thinner_sites": 5,
+    "perimeter_in_hull": 0.15904695914337988,
+    "segmented": true
   },
   "eruption": "Salak, Orange Tuff",
   "observation_policy": {
@@ -687,5 +688,10 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "86552e58078866f35a17c8d14eb96714091322bf5b381d01128310def9c56131"
+  "figure_sha256": "d420fa83f8631f329aba226b35dada58e7e3c4268443bb30cf2db422afd31bc4",
+  "segmented_map": {
+    "quadrature_km3": 1.948711191424817,
+    "tail_levels": 6,
+    "max_area_relative_error": 4.92082619762968e-07
+  }
 }

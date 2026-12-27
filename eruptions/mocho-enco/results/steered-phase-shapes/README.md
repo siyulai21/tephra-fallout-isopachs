@@ -2,9 +2,9 @@
 
 **Steered Phase Shapes** · 42 accepted observations · 1,695–1,465 cal yr BP · Sub-Plinian scoria fall, MC15C
 
-**0.5041 km³ of bulk fallout** includes 0.3923 km³ inside the 13.5 cm isopach and 0.1118 km³ (22.2%) in the exponential tail. The limited-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.5082 km³. The whole-Earth median map integrates directly to 0.9407 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.4169 and 3.496 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.5578 km³ of bulk fallout** includes 0.4366 km³ inside the 8 cm isopach and 0.1212 km³ (21.7%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5345 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.5578 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.9407 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.4169 and 3.496 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-**Check before use.** Limited contour support (limited-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -29,13 +29,13 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.185 km³ (19.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.116 km³ (20.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 4 | 76.7 km | 115.5° | 1/40 | 0/1 | 0 | 0 |
+| 4 | 69 km | 115.5° | 1/40 | 0/1 | 0 | 0 |
 | 8 | 56.4 km | 115.5° | 1/36 | 0/1 | 1 | 0 |
 | 16 | 43 km | 116.0° | 2/23 | 0/1 | 5 | 0 |
 | 32 | 31.6 km | 116.0° | 1/12 | 1/1 | 3 | 0 |
@@ -49,4 +49,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)

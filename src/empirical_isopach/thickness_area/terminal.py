@@ -1,4 +1,4 @@
-"""Evidence tiers and anchored terminal exponential for single-field SPS."""
+"""Evidence tiers and anchored terminal exponential for all SPS fields."""
 
 import numpy as np
 
@@ -31,6 +31,31 @@ def terminal_band(table):
     return None, np.array([], dtype=int)
 
 
+def sps_band(table):
+    """Extend a screened SPS field toward thinner, continuously bracketed levels.
+
+    A small hull fraction alone cannot start a new band. Require unambiguous
+    bounds at three distinct locations on either side of each added level.
+    Apply to surveys, individual phases and residuals. Sparse fallbacks stay put.
+    """
+    screen, ix = terminal_band(table)
+    if screen not in ("quarter-perimeter", "limited-perimeter") or ix[0] == 0:
+        return screen, ix
+    first = ix[0]
+    while first > 0:
+        outer, inner = table.iloc[first - 1], table.iloc[first]
+        if not (outer["rank"] + 1 == inner["rank"]
+                and np.isfinite(outer.area_km2) and outer.area_km2 > inner.area_km2
+                and not outer.reaches_earth_rim and outer.area_refinement <= .05
+                and outer.perimeter_in_hull >= .05 and outer.thicker_sites >= 3
+                and outer.bounded_thinner_sites >= 3):
+            break
+        first -= 1
+    if first == ix[0]:
+        return screen, ix
+    return "extended-perimeter", np.arange(first, ix[-1] + 1)
+
+
 def _continue(band, stop):
     outer = band.iloc[0]
     x, t = float(outer.sqrt_area_km), float(outer.thickness_cm)
@@ -49,7 +74,10 @@ def _continue(band, stop):
 
 def terminal_estimate(table, stop):
     """Keep complete mapped columns inside the anchor. Replace only the outside."""
-    screen, ix = terminal_band(table)
+    return _estimate(table, stop, *sps_band(table))
+
+
+def _estimate(table, stop, screen, ix):
     if not len(ix):
         return None
     outer = table.iloc[ix[0]]
@@ -59,5 +87,46 @@ def terminal_estimate(table, stop):
                 one_octave_km3=_continue(table.iloc[ix[:5]], stop)["volume_km3"],
                 outer_cm=float(outer.thickness_cm), outer_sqrt_area_km=float(outer.sqrt_area_km),
                 mapped_core_km3=float(outer.enclosed_km3), bracketed_ranks=len(ix),
-                thicker_sites=int(outer.thicker_sites), thinner_sites=int(outer.thinner_sites),
+                thicker_sites=int(outer.thicker_sites),
+                thinner_sites=int(outer.bounded_thinner_sites if screen == "extended-perimeter"
+                                  else outer.thinner_sites),
                 perimeter_in_hull=float(outer.perimeter_in_hull))
+
+
+SEGMENTED = "anchored segmented exponential"
+# Two octaves per exponential segment. Area scales as the square of
+# length, so the asymptotic mass ratio between segments is 2/4 = 1/2.
+STEP = np.log(4.)
+GROWTH = np.sqrt(2.)
+
+
+def segmented_drop(distance):
+    """Continuous log drop as a function of distance in initial e-fold lengths."""
+    i = np.floor(np.log1p((GROWTH - 1.) * distance / STEP) / np.log(GROWTH))
+    stretch = GROWTH**i
+    left = STEP * (stretch - 1.) / (GROWTH - 1.)
+    return i * STEP + (distance - left) / stretch
+
+
+def segmented_tail(estimate, stop):
+    """Use exactly the same breakpoints as segmented_drop for the volume."""
+    x = estimate["outer_sqrt_area_km"]
+    log_t = np.log(estimate["outer_cm"])
+    rate = estimate["rate_per_km"]
+    tail = 0.
+    while x < stop:
+        end = min(x + STEP / rate, stop)
+        if end <= x:
+            raise ArithmeticError("Unresolved exponential segment")
+        tail += exponential_integral(log_t, x, end, rate)
+        x, log_t, rate = end, log_t - STEP, rate / GROWTH
+    return dict(estimate, segmented=True, method=SEGMENTED, distal_km3=tail,
+                volume_km3=estimate["mapped_core_km3"] + tail)
+
+
+def segmented_estimate(table, stop):
+    """Use the same observed anchor and initial slope for both SPS products."""
+    single = terminal_estimate(table, stop)
+    if single is None:
+        return None
+    return segmented_tail(single, stop)

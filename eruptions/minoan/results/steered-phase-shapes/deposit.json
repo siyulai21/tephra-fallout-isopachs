@@ -403,10 +403,10 @@
       -0.5702396635173629,
       -0.5703151678741102,
       0.17722726116175938,
-      -0.9520817332531153,
-      -0.8652791116266121,
-      -0.8527424615089488,
-      -0.9566007884169858
+      -1.113994646190203,
+      -0.9579686447944755,
+      -0.9369021383443946,
+      -1.1226287386905742
     ]
   },
   "inner_contour": {
@@ -452,7 +452,7 @@
     1024.0
   ],
   "median_grid_sha256": "3f1e4cbb948f46121301d43705709ae749ec9b5b344edc3919f2fe63aedbd96f",
-  "thickness_area_sha256": "8f12a433ada9255e467a9efe2519f18a6ba428378fee4de11d68875fdf288027",
+  "thickness_area_sha256": "c077947462a5a49a9f27a1a0dd9d473ea5f3ca6175d7d1ff23445dc79a092a48",
   "grid_shape": [
     193,
     720
@@ -545,22 +545,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0037150968413740973,
-    "distal_km3": 5.493619708273538,
-    "volume_km3": 27.501864309046468,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.001877148021895091,
+    "distal_km3": 6.171354873554652,
+    "volume_km3": 35.25223626064491,
     "ranks": 9,
-    "inner_cm": 4.0,
-    "rank_fit_rmse_log_cm": 0.038074688878756716,
-    "one_octave_km3": 28.119541042100664,
-    "outer_cm": 1.0,
-    "outer_sqrt_area_km": 751.2944739432844,
-    "mapped_core_km3": 22.00824460077293,
-    "bracketed_ranks": 35,
-    "thicker_sites": 158,
-    "thinner_sites": 5,
-    "perimeter_in_hull": 0.25505313780254363
+    "inner_cm": 0.8408964152537145,
+    "rank_fit_rmse_log_cm": 0.05521942082075241,
+    "one_octave_km3": 34.367359492760556,
+    "outer_cm": 0.21022410381342863,
+    "outer_sqrt_area_km": 1498.338825360621,
+    "mapped_core_km3": 29.08088138709025,
+    "bracketed_ranks": 44,
+    "thicker_sites": 160,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.06816541998166205,
+    "segmented": true
   },
   "eruption": "Minoan",
   "observation_policy": {
@@ -866,5 +867,10 @@
     128.0,
     256.0
   ],
-  "figure_sha256": "c430bbbb9cda39d5eeaff076ea6d32ec901bab60e2d271da753c752b5c7ac152"
+  "figure_sha256": "98f4db4936d218efba032ca8f6f430a8562735bc7e1a93f4fb5edd0fc0b81537",
+  "segmented_map": {
+    "quadrature_km3": 35.25223982404471,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

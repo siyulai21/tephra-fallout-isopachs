@@ -1,8 +1,8 @@
 {
   "protocol": "steered-phase-shapes-single-field-v2-thickness-area",
-  "algorithm_sha256": "9f77e1d1da6189c0a0b82ae5cb97a13fdd79b2c69861842cce40c9a57515108f",
+  "algorithm_sha256": "0d34bcf88270c6451b22fdf5a9116b4db114a6236c7c8e95bbdad072cbf26c5c",
   "input_sha256": "c49e2b1da55c84265087b0b7ab0fd30e859a9fc31a7539e5d6ed0107896adfd5",
-  "native_manifest_sha256": "1df79d8413ebe6ddcf1eff497ef949295fb03983413686dddd110c3ad61977d8",
+  "native_manifest_sha256": "b45c909276b999a0e9ff2ea05e68552b56059bfb9e6a2ca81c063c31e8901769",
   "native_median_grid_sha256": "9775f99cd606a28d76f42bb16d7283cc9b07cf7e06c7f037860be8a1e51fcf6a",
   "observation_model": "all-site",
   "training_rows": [
@@ -84,11 +84,11 @@
   "direct_km3": 7.942241345104026,
   "principal_screen": "quarter-perimeter",
   "terminal": {
-    "method": "terminal exponential",
+    "method": "anchored segmented exponential",
     "screen": "quarter-perimeter",
     "rate_per_km": 0.005375522608368293,
-    "distal_km3": 0.3736265171774511,
-    "volume_km3": 5.612938012966074,
+    "distal_km3": 0.5009178278120906,
+    "volume_km3": 5.740229323600714,
     "ranks": 9,
     "inner_cm": 0.5,
     "rank_fit_rmse_log_cm": 0.03642773941759058,
@@ -99,7 +99,8 @@
     "bracketed_ranks": 40,
     "thicker_sites": 62,
     "thinner_sites": 3,
-    "perimeter_in_hull": 0.44248586615116414
+    "perimeter_in_hull": 0.44248586615116414,
+    "segmented": true
   },
   "fits": {
     "survey-majority": {
@@ -490,10 +491,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "2cbdc9f61d61b75cc95e157101e1b3d5062610aaf3d143e5991abc6cfcec24cd",
+    "contour-selection.csv": "afaa0699b3f7630607d77780559c3d3423fc0db63791a941921cc7c1e332ee45",
     "profiles.csv": "300a2349f36b7aefe01eb15423dc3d39ec60620bf92c84399720dd81a50367b7",
-    "thickness-area.png": "1ab7f1eb70fd059104b5792e3f02c5dae9d16489dba0817d8beb103ce4db194f",
-    "volume-methods.csv": "0d8b9ca17440c21de77c7c07aa858c326888a2ca0b5a1776b9f7bda53f5517ce"
+    "thickness-area.png": "0784f1be51b6d632a5eea910dcafbc51060530888b0ab2d9dc7beef2a822ed83",
+    "volume-methods.csv": "c41d3dbc0789800574f32b78211aabab3940786f6140a22a2f95876732805100"
   },
   "model": "steered-phase-shapes"
 }

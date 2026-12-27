@@ -257,7 +257,7 @@
       85
     ],
     "mapped_log10_cm": [
-      0.03342215081328605,
+      -0.3154083131789059,
       1.6783122203743346,
       1.7076211554277436,
       1.9180403836336049,
@@ -266,10 +266,10 @@
       2.2790561681573838,
       2.3355633312293187,
       2.350118077659303,
-      0.1880524027513456,
+      0.08517516295047489,
       2.190261090320801,
       2.189043084653458,
-      0.23409647133913133,
+      0.18076663810490068,
       2.189240623863963,
       2.187948169853538,
       2.1874413907624883,
@@ -286,7 +286,7 @@
       2.1648990760481412,
       2.1643739216600126,
       0.3122551764749037,
-      0.27147123889265523,
+      0.250503019110133,
       0.30491978655391583,
       0.4284851101102792,
       0.48153402367541354,
@@ -500,7 +500,7 @@
     512.0
   ],
   "median_grid_sha256": "c82013453e955dee2f75173eeacb2a96a776ccd5e62ad5a16f39b1582bdc89ca",
-  "thickness_area_sha256": "19fd69f0cbcaa512a6cdf0ab6eb22d80d73f1f9211167796953f62ad8bcc2ce7",
+  "thickness_area_sha256": "8229c34f9e9ccc963db26d0fd422a49150aa1c42553a4f731b568cd71357274b",
   "grid_shape": [
     193,
     720
@@ -523,7 +523,7 @@
   "lower_quadrature_order_volume_km3": 7.158965883972159,
   "field_replay_relative_difference": 0.0037833808032927685,
   "integration_passed": true,
-  "maximum_display_edge_cm": 1.688191777675638,
+  "maximum_display_edge_cm": 1.4709673502645022,
   "antipodal_ring_maximum_cm": 2.071137778208003e-05,
   "check_points_x_y_km_log10_cm": [
     [
@@ -593,22 +593,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.022781498619233308,
-    "distal_km3": 0.4677815421245373,
-    "volume_km3": 4.61739095057284,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.01678636508535533,
+    "distal_km3": 0.7523589108797346,
+    "volume_km3": 5.109392980887821,
     "ranks": 9,
-    "inner_cm": 11.313708498984761,
-    "rank_fit_rmse_log_cm": 0.0704223235493863,
-    "one_octave_km3": 4.714649440186955,
-    "outer_cm": 2.8284271247461903,
-    "outer_sqrt_area_km": 144.4914935206037,
-    "mapped_core_km3": 4.149609408448303,
-    "bracketed_ranks": 25,
-    "thicker_sites": 171,
-    "thinner_sites": 12,
-    "perimeter_in_hull": 0.29664735834650324
+    "inner_cm": 8.0,
+    "rank_fit_rmse_log_cm": 0.09338443194411683,
+    "one_octave_km3": 5.065385154817343,
+    "outer_cm": 2.0,
+    "outer_sqrt_area_km": 172.3381609961907,
+    "mapped_core_km3": 4.357034070008087,
+    "bracketed_ranks": 27,
+    "thicker_sites": 180,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.07903711893428549,
+    "segmented": true
   },
   "eruption": "Kikai\u2013Akahoya eruption",
   "observation_policy": {
@@ -902,5 +903,10 @@
     64.0,
     128.0
   ],
-  "figure_sha256": "c76761fe23af1fbbcad430347348a18c782da4ae55d180112062e9261b365e9e"
+  "figure_sha256": "858ad1c6b786d207d98cd261c05709d2da177c292eb7d7a3305f3033399e4291",
+  "segmented_map": {
+    "quadrature_km3": 5.109393053558842,
+    "tail_levels": 2,
+    "max_area_relative_error": 2.801176373079528e-07
+  }
 }

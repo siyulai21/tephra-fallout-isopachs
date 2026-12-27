@@ -493,22 +493,22 @@
       0.304133842688233,
       0.31227833450053305,
       0.17949560182523724,
-      0.0776857087787954,
+      0.06912860415105382,
       0.2333573721986736,
       0.6247265377282711,
       0.2952177744973915,
       0.532089768123999,
-      0.132418252538955,
+      0.1305407894016792,
       0.197987197669232,
       0.3340982151477193,
       0.5893375017931772,
       0.24747467294940434,
       0.342259280575795,
-      0.0013550363189251467,
+      -0.019131070648996065,
       0.3740950859345374,
       0.3219715693896671,
-      -0.08793211112143412,
-      -0.05784401262696867
+      -0.12652917168745492,
+      -0.08982803293412987
     ]
   },
   "inner_contour": {
@@ -549,7 +549,7 @@
     1024.0
   ],
   "median_grid_sha256": "225ecd26536ec3eeee000648a5ca54906c6cfd165d2d21b265ae96fbb32c5205",
-  "thickness_area_sha256": "6d7f69b208fd6ce7f47d889ff210c69ab0ee38b4300fe3315cf262982ee8564b",
+  "thickness_area_sha256": "43bb5e2df1381eefa2319c566c9a2f096af44a7a268534ddba7a2d744654d1b6",
   "grid_shape": [
     193,
     720
@@ -642,22 +642,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0010940392551066261,
-    "distal_km3": 141.26003944007172,
-    "volume_km3": 358.57680597497347,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.000995450698466356,
+    "distal_km3": 135.7924838779934,
+    "volume_km3": 415.39693106202645,
     "ranks": 9,
-    "inner_cm": 11.313708498984761,
-    "rank_fit_rmse_log_cm": 0.007943641012779418,
-    "one_octave_km3": 362.30340963476726,
-    "outer_cm": 2.8284271247461903,
-    "outer_sqrt_area_km": 1817.9342791529139,
-    "mapped_core_km3": 217.31676653490177,
-    "bracketed_ranks": 32,
-    "thicker_sites": 152,
-    "thinner_sites": 31,
-    "perimeter_in_hull": 0.3132679219615471
+    "inner_cm": 5.656854249492381,
+    "rank_fit_rmse_log_cm": 0.019300256501384,
+    "one_octave_km3": 386.00154096877714,
+    "outer_cm": 1.4142135623730951,
+    "outer_sqrt_area_km": 2537.503542583378,
+    "mapped_core_km3": 279.60444718403306,
+    "bracketed_ranks": 36,
+    "thicker_sites": 186,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.05733630203918811,
+    "segmented": true
   },
   "eruption": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
   "observation_policy": {
@@ -962,5 +963,10 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "0551aa7b0b879f14a41f71aae0cda64a809f0368d319af8a42bcd29f0b5585b9"
+  "figure_sha256": "90240892d1573e26f77e97c217c794dcb56133ee0ceb864ed30b2ae1604e93c1",
+  "segmented_map": {
+    "quadrature_km3": 415.3968142280608,
+    "tail_levels": 2,
+    "max_area_relative_error": 3.110744384304809e-08
+  }
 }

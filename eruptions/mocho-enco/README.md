@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 42 observations · **0.5041 km³ of bulk fallout** includes 0.3923 km³ inside the 13.5 cm isopach and 0.1118 km³ (22.2%) in the exponential tail. The limited-perimeter screen retains 12 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.5082 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 42 observations · **0.5578 km³ of bulk fallout** includes 0.4366 km³ inside the 8 cm isopach and 0.1212 km³ (21.7%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.5345 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.5578 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/mocho-enco-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-enco-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-enco/provenance.json)
 
 [Phase observations](../../data/inputs/mocho-enco-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 42 partial
 
-Closely spaced western contours open into a southeast lobe. Most observations are proximal. The tip and southern flank of the 4 cm line extend past the measured transects. **Limited contour support (limited-perimeter).**
+Closely spaced western contours open into a southeast lobe. Most observations are proximal. The tip and southern flank of the 4 cm line extend past the measured transects. **Limited contour support (extended-perimeter).**
 
 ![Mocho-Choshuenco, Enco eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 40 of 42 accepted records. The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.185 km³ (19.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 40 of 42 accepted records. The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.116 km³ (20.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,15 +37,15 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.9407 | 0.5143 | 4.011 | 0.4951 |
+| 0.9407 | 0.5453 | 2.128 | 0.5222 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.417 and 3.5 km³. The model supplies no joint volume interval. The three alternatives use the **limited-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.417 and 3.5 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
 
 ## Wrapped angular covariance archive
 

@@ -400,10 +400,10 @@
       188
     ],
     "mapped_log10_cm": [
-      -0.7560244461538366,
-      -0.7559023897707053,
-      -0.7491639803500529,
-      -0.5693617337438944,
+      -0.7835991716208789,
+      -0.7834603699512521,
+      -0.7758078511173523,
+      -0.576848930893753,
       -0.403285243474438,
       -0.20568420287773997,
       0.5509061461112809,
@@ -736,7 +736,7 @@
     1024.0
   ],
   "median_grid_sha256": "f06d2e2b3e0668e41c49cb9324f27b7f18db09e4487b25087ea90e12473eb048",
-  "thickness_area_sha256": "ba075750cee277bc9a2866de23dcdee78a3c6d0686bb7e3ecfeed952fe87f68d",
+  "thickness_area_sha256": "df05245cfd1c6aa279df3482514c2f3064ed97bb0b93cd077b4cc48d5806bf9b",
   "grid_shape": [
     193,
     720
@@ -829,22 +829,23 @@
     ]
   ],
   "terminal": {
-    "method": "terminal exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0017370183512790648,
-    "distal_km3": 78.45399622559242,
-    "volume_km3": 205.5688792465217,
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.0011517547357966244,
+    "distal_km3": 32.018912186386665,
+    "volume_km3": 258.91474953468014,
     "ranks": 9,
-    "inner_cm": 16.0,
-    "rank_fit_rmse_log_cm": 0.03430848827863129,
-    "one_octave_km3": 214.1220144548028,
-    "outer_cm": 4.0,
-    "outer_sqrt_area_km": 1127.7512329900853,
-    "mapped_core_km3": 127.11488302092927,
-    "bracketed_ranks": 29,
-    "thicker_sites": 280,
-    "thinner_sites": 8,
-    "perimeter_in_hull": 0.25423501058158315
+    "inner_cm": 1.4142135623730951,
+    "rank_fit_rmse_log_cm": 0.008927581351173162,
+    "one_octave_km3": 251.9573739171622,
+    "outer_cm": 0.3535533905932738,
+    "outer_sqrt_area_km": 3114.177455983091,
+    "mapped_core_km3": 226.89583734829347,
+    "bracketed_ranks": 43,
+    "thicker_sites": 286,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.05197966763020342,
+    "segmented": true
   },
   "eruption": "Shikotsu caldera-forming eruption",
   "observation_policy": {
@@ -1158,5 +1159,10 @@
     256.0,
     512.0
   ],
-  "figure_sha256": "607896ba108b71826368bb103049fdb6fe388a1708741e9768d716929ffdeff9"
+  "figure_sha256": "2f967543fbaf27156527732df312298c4eaff8535cd66f06237c22465d65a196",
+  "segmented_map": {
+    "quadrature_km3": 258.9147499692301,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  }
 }

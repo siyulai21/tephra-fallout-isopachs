@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 14 observations · **1.984 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.015 km³ (51.2%) in the exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 determine the slope. Limiting that fit to one doubling gives 1.984 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 14 observations · **2.442 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.473 km³ (60.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 1.984 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 2.442 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/maca-mac1-reported.csv) · [Fitting CSV](../../data/inputs/maca-mac1-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/maca-mac1/llt-provenance.json) · [Field audit and sensitivity](../../data/audits/maca-mac1/README.md)
 
 [Phase observations](../../data/inputs/maca-mac1-phases.csv) · [14 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 1 partial
 
-Provisional. All 14 sites lie inside the 2 cm loop. The three nested contours extend east across the lakes, with little western control at either closer scale. The median at La Trapananda is 4.44 cm against 3–4 cm. Only 9.3% of the terminal 4 cm perimeter lies within the station hull. Sparse brackets and a conditional fjord ceiling leave the tail, 51% of the volume, poorly constrained. Distal coverage is 2/4. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
+Provisional. All 14 sites lie inside the 2 cm loop. The three nested contours extend east across the lakes, with little western control at either closer scale. The median at La Trapananda is 4.44 cm against 3–4 cm. Only 9.3% of the terminal 4 cm perimeter lies within the station hull. Sparse brackets and a conditional fjord ceiling leave the tail, 60% of the volume, poorly constrained. Distal coverage is 2/4. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Macá MAC1 (Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 14 of 14 accepted records. The largest gap between station bearings spans 300.9° clockwise from 154.6°. It accounts for **1.11 km³ (39.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 14 of 14 accepted records. The largest gap between station bearings spans 300.9° clockwise from 154.6°. It accounts for **1 km³ (41.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -37,12 +37,12 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 ### How much depends on the thinning law?
 
-| Median map | Exponential segments | Power law | Weibull |
+| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
 | 2.799 | 1.998 | 64.26 | 1.676 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.34 and 7.4 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.34 and 7.4 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
