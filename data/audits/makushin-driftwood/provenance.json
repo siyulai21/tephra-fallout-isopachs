@@ -1,0 +1,78 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Driftwood fallout across PL, PM, PU and Mcap. Preserve incomplete local sequences as minima. Exclude flows, older ash and reworking.",
+      "sha256": "3e266d4d84fa4464b213b022c733f6589d5987019be98a05dab90fde53e263bb"
+    }
+  },
+  "fitting_sha256": "26f2a80a9ad9f197e59bc97718bec232717d30aa56e8aa4bf5d0f4c2223956fe",
+  "rows_fitted": 66,
+  "distinct_fitted_coordinates": 66,
+  "reported_events": {
+    "measurement": 13,
+    "lower_limit": 49,
+    "interval": 4
+  },
+  "vent_lonlat": [
+    -166.93202,
+    53.88707
+  ],
+  "vent_basis": "Alaska Volcano Observatory Makushin summit proxy",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 17,
+      "partial": 49
+    },
+    "phase_rows": {
+      "complete": 25,
+      "partial": 57
+    }
+  },
+  "phase_units": [
+    "PL",
+    "PM",
+    "PU",
+    "Mcap"
+  ],
+  "ambiguous_phase_rows": [
+    "D0016-U",
+    "D0077-PL",
+    "D0077-PM",
+    "D0077-PU",
+    "D0097-Mcap",
+    "D0250-P",
+    "D0250-Mcap",
+    "D0437-U",
+    "D0510-PU",
+    "D0530-Mcap",
+    "D0822-P",
+    "D0822-Mcap",
+    "D1009-P",
+    "D1275-Mcap",
+    "D1303-P",
+    "D1377-PU",
+    "D1517-P",
+    "D1517-Mcap",
+    "D1687-Mcap",
+    "D1730-Mcap",
+    "D2079-P",
+    "D2165-U",
+    "D2255-PU"
+  ],
+  "source_sha256": {
+    "10.14509/32059 data ZIP": "bdb160d2c1da75c32e385664ba8150cd0c17fc8ebc980081b822a125453adf5f",
+    "10.14509/32059 report": "c6cbcc71ecfef214e4e5889571ab98823e4eaec5b5ece34a19f80e528fcd77ee",
+    "Bean 1999 AVO 655": "7b63ca284dec1284caa6459216323fb9a39423ea8e2188e51f3db8ff5ade6b80",
+    "Lerner 2010 AVO 5032": "ff272db919f1503e90147abf5e759a6dd8e4e5e6194f5d7fd627fa1768f5eeb1",
+    "10.14509/29847 report": "68146b1b1830dee2c6ba5acfc08df33e37b63cd8742833e08a4f891e6fbde4bd",
+    "AVO Makushin": "8f331a6701872858dd0bb542c3e727ad3bd62e31728904036b5aa7b5bc2690d4",
+    "AVO Driftwood Pumice": "2d913080d0e8bc0ab1f0258b134497b8c840b4a7d95a7951e19bc97a2601bee2"
+  },
+  "files": {
+    "inputs/makushin-driftwood-reported.csv": "3e266d4d84fa4464b213b022c733f6589d5987019be98a05dab90fde53e263bb",
+    "inputs/makushin-driftwood-phases.csv": "e541f8159109693e301e86294ec1aae9783810d5350338eeef38eba4d4c0059e",
+    "audits/makushin-driftwood/layers.csv": "723f36de073d03ce69f5a653d1670f04c0902db5e4d5a585500753d8f950d766",
+    "audits/makushin-driftwood/bean.csv": "46bfa8e70cb83dd2f43505ace06348521f4f2930aeaa20773c4539c2944945b2"
+  }
+}

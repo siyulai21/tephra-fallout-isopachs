@@ -12,17 +12,15 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 27 December 2026 UTC · Expansion
-
-[Swiss provenance](../../data/audits/Laacher-See/second-review/swiss-members.md) traces seven MLST labels to Tephrabase. Keep all seven ambiguous. Hofmann separates Trüttlikon from LST-632. Rösch adds four Nussbaumer profiles. Seek the GSA specimen-depth key and check Rotsee and AE3. The joint map retains ULST and unassigned excess.
-
-[An-ei](../../data/sources/sakurajima-anei/README.md) adds four soil pits. [Mount St Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md) adds a conditional Chatcolet minimum. Check focusing and the Furusato symbols. Resolved 40 phase labels across Cerro Negro, Mount St Helens, An-ei and Bunmei. SPS holdouts worsened at An-ei and Laacher See. Fresh Cerro Negro and Bunmei fits reproduced both grids and every holdout score. Neither phase table supports an independent package map. See the Spurr and Reventador audits for exclusions.
-
 ## Handover on 27 December 2026 UTC · Publication and integration
 
 Checked [71 primary deposits](../../eruptions/README.md), 38 wrapped archive receipts and live schedules. Expansion and Discovery run on the hour and half hour respectively. Other research jobs are paused. The [atlas](../index.html) replaces static observation folders. Browser downloads match all 7,126 sites and 10,840 phase rows. Preserve the Mocho-Enco draw warning. Use historical links for numbered panels.
 
 Of 44 joint maps, 19 show one package and 22 show a named sum alone. The groups overlap in 13 cases. Another 27 eruptions have phase tables only. See the [cross-check](../methods/joint-sps.md). Use the [interactive checks](../NEW_ERUPTION.md#observation-maps-after-an-input-change) after survey changes.
+
+## Handover on 27 December 2026 UTC · Discovery, Makushin
+
+[Driftwood](../../data/audits/makushin-driftwood/README.md) adds 66 sections and 82 readings. Northern valley minima control the Bering Sea lobe. The joint map resolves pooled PL+PM+PU. Ten positive differences support an unassigned field, with worse holdout errors than the single field. Seek the Lerner field register and JV logs to check ash contacts and repeated stations. Retain the age conflict and the NAD27 conversion.
 
 ## Session cadence
 

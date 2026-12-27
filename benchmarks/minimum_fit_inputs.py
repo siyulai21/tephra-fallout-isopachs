@@ -144,7 +144,11 @@ def verify_phase_sums(record):
     assert ambiguous <= sections.keys()
     assert all(len(sections[key]) == 1 and sections[key][0]["SequenceScope"] == "single_phase"
                for key in ambiguous)
+    units = set(audit.get("phase_units", []))
+    uncertain = set(audit.get("ambiguous_phase_rows", []))
+    assert uncertain <= {p["EvidenceID"] for p in phases if p["PhaseAttribution"] == "ambiguous"}
     for key, beds in sections.items():
+        used = set()
         complete = beds[0]["SectionCompleteness"]
         assert complete in {"complete", "partial"} and key
         assert len({b["Phases"] for b in beds}) == len(beds)
@@ -158,9 +162,16 @@ def verify_phase_sums(record):
                 assert len(beds) == 1 and bed["SequenceScope"] == "undifferentiated_distal"
                 assert bed["PhaseAttribution"] in {"ambiguous", "unknown"}
             else:
-                assert bed["SequenceScope"] == "single_phase"
-                assert bed["PhaseAttribution"] == ("ambiguous" if key in ambiguous else "certain")
-            assert re.fullmatch(r"[^+|\s]+", bed["Phases"])
+                # A pumice package can be resolved at one outcrop and lumped elsewhere.
+                parts = bed["Phases"].split("+")
+                assert all(re.fullmatch(r"[^+|\s]+", p) for p in parts)
+                assert len(parts) == len(set(parts)) and used.isdisjoint(parts)
+                used.update(parts)
+                if units or len(parts) > 1:
+                    assert used <= units and used.isdisjoint({"ALL", "undifferentiated"})
+                assert bed["SequenceScope"] == ("phase_subset" if len(parts) > 1 else "single_phase")
+                tentative = key in ambiguous or bed["EvidenceID"] in uncertain
+                assert bed["PhaseAttribution"] == ("ambiguous" if tentative else "certain")
             assert all(bed[k] == totals.get(key, beds[0])[k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat"))
             kind, value, limit, left, right = reading(bed)
             if kind == "measurement":
@@ -265,7 +276,7 @@ if __name__ == "__main__":
     mode.add_argument("--bed-sums", metavar="SLUG", choices=[r["slug"] for r in records],
                       help="Replay bed arithmetic for a reported table with a bed_sums audit")
     mode.add_argument("--phase-sums", metavar="SLUG", choices=[r["slug"] for r in records],
-                      help="Reconcile disjoint single-phase measurements and bounds with local totals")
+                      help="Reconcile disjoint phase and package measurements and bounds with local totals")
     mode.add_argument("--direct-sections", metavar="SLUG", choices=[r["slug"] for r in records],
                       help="Replay direct fall and unresolved distal records against the phase register")
     args = parser.parse_args()
