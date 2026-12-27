@@ -6,6 +6,7 @@ An audit traces a published measurement or bound to a site, records its units an
 
 | Eruption | Field decisions and evidence |
 |---|---|
+| Aguilera A1 | [Southern Patagonia](aguilera-a1/README.md) · [Stern stations](aguilera-a1/stern.csv) · [Fjord and lake cores](aguilera-a1/cores.csv) |
 | Aira | GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
 | Akutan, younger caldera | [Eastern Aleutian fallout](akutan-1600/README.md) · [Section and contact decisions](akutan-1600/layers.csv) |
 | Al Madinah 1256 | [Composite fall from the Harrat Rahat fissure](al-madinah-1256/README.md) in Saudi Arabia. [Crosswalk](al-madinah-1256/field-marks.csv) between two field maps. |
