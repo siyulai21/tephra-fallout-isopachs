@@ -46,7 +46,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/B) | 0.02596 | 69.0% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Unassigned) | 0.2995 | 65.9% |
 
-All 142 complete sections constrained unassigned fallout. 115 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The B pumice map leaves earlier and later fine ash unresolved. Ash from column collapse and uncertainty in the B footprint could both contribute to the excess. The 1 cm B contour alone reverses the west–north contrast in whole sections. The joint sum recovers it.
+All 142 complete sections constrained unassigned fallout. 115 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The B pumice map leaves earlier and later fine ash unresolved. Ash from column collapse and uncertainty in the B footprint could both contribute to the excess. The 1 cm joint contour reaches two thick western sites missed by B alone. It also covers N81, U67 and U68 to the north, where only 0.1–0.5 cm was reported. B alone is already too thick at these three sites.
 
 The soft volume range is 0.1585–0.6339 km³, based on the published single field (0.317 km³). It applies once to the sum.
 
