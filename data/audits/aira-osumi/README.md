@@ -29,7 +29,7 @@ The target is the opening Ōsumi Plinian pumice fall in southern Kyushu, about 3
 | Mikata, Kurota and Takashima-oki AT cores | 5 | 0 | Individually logged AT horizons with unresolved opening-phase content |
 | **Total** | **499** | **178** | **136 measurements, 17 reported minima, 23 upper bounds and 2 ranges** |
 
-The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 4 located archive records have predictions only. [All 499 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
+The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 4 located archive records have predictions only. [All 499 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Aira_Osumi.csv)
 
 The second review recovered twelve prefectural museum sections, twelve fall-layer sums from the Tarumizu field survey and two independent Shibushi sheet localities. The audit traces source values, positional proxies and unresolved exposures individually. [Second field review](second-review.md) · [Tarumizu Figure 8 inventory](figures/fukushima.md)
 

@@ -90,7 +90,7 @@ The position is 528 m from KAL-28, the closest retained station. Keep the GPS fi
 
 ### Reconstruction with the additional sections
 
-The 256-site regional-flank median integrates to **0.38252 km³**. The [previous survey](../../replay/calbuco-2015-pre-segura-reported.csv) gave 0.39429 km³. Only 110 sites lie inside the 1 cm outline. The fitted medians at KAL-39 through 43 are 0.42, 0.60, 0.87, 1.14 and 1.21 cm. Thus the fit overestimates the two thinnest western beds and understates the two thicker eastern beds. The 239° gap leaves a substantial sector unsurveyed.
+The 256-site regional-flank median integrates to **0.38252 km³**. The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/calbuco-2015-pre-segura-reported.csv) gave 0.39429 km³. Only 110 sites lie inside the 1 cm outline. The fitted medians at KAL-39 through 43 are 0.42, 0.60, 0.87, 1.14 and 1.21 cm. Thus the fit overestimates the two thinnest western beds and understates the two thicker eastern beds. The 239° gap leaves a substantial sector unsurveyed.
 
 Outer measured coverage rises from 27/32 to 35/35 and log loss falls from 1.945 to 1.589. The outer band grows from 53 to 64 stations. It adds 11 existing sites and leaves the new KAL records in training. Geographic coverage falls from 96.2% to 94.8%. Quadrant coverage is 74.4%. These are development checks with updated partitions.
 

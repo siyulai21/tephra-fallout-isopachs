@@ -4,7 +4,7 @@ The **[primary single-field model](methods/steered-single-field.md)** is `steere
 
 The eruption catalogue, case pages and figures use the registered full eruption name and age. Each case and figure identifies the mapped fallout unit or phases. The case page links the age reference, observations, field audit, geographic predictions and volume calculations. [Eruption catalogue](../eruptions/README.md)
 
-In the [volume and validation table](../comparisons/principal-volumes.csv) and each case CSV, `mapped_fallout` gives the unit or phases targeted by the fit. A whole-Earth integral of one layer still represents just that layer. `source_audit_pending` is true when the registry has no accepted audit for the fitting table. A false value says that an audit is registered. Check its evidence for incomplete sections, uncertain correlations and alternative readings. The [phase inventory](../comparisons/phase-fields/sources/README.md) illustrates these distinctions at a specific revision.
+In the [volume and validation table](../comparisons/principal-volumes.csv) and each case CSV, `mapped_fallout` gives the unit or phases targeted by the fit. A whole-Earth integral of one layer still represents just that layer. `source_audit_pending` is true when the registry has no accepted audit for the fitting table. A false value says that an audit is registered. Check its evidence for incomplete sections, uncertain correlations and alternative readings. The [phase inventory](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/README.md) illustrates these distinctions at a specific revision.
 
 ## Read the map and its volume
 

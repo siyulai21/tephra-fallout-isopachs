@@ -18,7 +18,7 @@ The review command writes `geological_screen` for each field. **Withhold** the f
 
 ### Can these rules preserve real lobes?
 
-We used the [analytical calibration fields](../../benchmarks/wrapped_angular/calibration_design.py) at 1, 2, 4, …, 64 cm. Single, forked, secondary and diffuse deposits × three orientations × seven survey designs give 84 dependent controls. A single ≥45° inward bend at 2% would flag 42/84, as would a recurring 5% hull deficit. Multiple loops alone would flag 21. The combined screen withheld **0/84** intact fields and **84/84** fields distorted by evaluating thickness at $r(1+0.25\cos(12\theta))$.
+We used the [analytical calibration fields](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/calibration_design.py) at 1, 2, 4, …, 64 cm. Single, forked, secondary and diffuse deposits × three orientations × seven survey designs give 84 dependent controls. A single ≥45° inward bend at 2% would flag 42/84, as would a recurring 5% hull deficit. Multiple loops alone would flag 21. The combined screen withheld **0/84** intact fields and **84/84** fields distorted by evaluating thickness at $r(1+0.25\cos(12\theta))$.
 
 Rotating the field 180° against unchanged observations caught 53/84 reversals with point measurements alone. Allowing informative bounds raised detection to **70/84**. All 12 surveys missing the central sector and two count controls escaped. Decisions held on both 193 × 240 and 385 × 480 polar grids, using zero plus log-spaced radii from 0.01 km to the Earth chart rim. These development challenges include an exploratory refinement. Performance on new eruptions remains unknown. The width of a data gap cannot recover the missing wind evidence.
 

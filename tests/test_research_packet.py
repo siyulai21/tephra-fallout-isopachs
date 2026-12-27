@@ -231,10 +231,6 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("report_extension", "51 -24427606897/1273526100000000 124527707/3405150000000 True True"),
         ("target_robustness", "Fewest unrestricted edits for both masks 2"),
         ("target_tradeoffs", "Exact comparisons verified on the grid 948"),
-        ("wrapped_angular/instrument_audit", "0.870226"),
-        ("wrapped_angular/volume_detection", "shifts · 54 rows"),
-        ("wrapped_angular/volume_effort", "surveys · 270 rows"),
-        ("wrapped_angular/lattice_loss", "+0.011972 +0.011646 0.795813 0.804579 -0.008766"),
     ]:
         name = "benchmarks/" + script + ".py"
         flags = {"paired_check": ["--quick"], "visit_order": ["2/3", "7/18", "1/2"]}.get(script, [])
@@ -366,7 +362,7 @@ def test_review_warning_precedes_director_activity_and_excludes_private_material
     [
         {"benchmarks/paired_visits.py"},
         set(packet.PAIRS),
-        {"benchmarks/wrapped_angular/volume_effort.py"},
+        {"benchmarks/polar_area.py"},
         {"benchmarks/paired_check.py"},
     ],
 )

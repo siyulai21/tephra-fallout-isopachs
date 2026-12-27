@@ -12,7 +12,7 @@ The [original workbook](YTT_thickness_audit.xlsx) remains byte-for-byte unchange
 
 | Historical case | Records | Purpose |
 |---|---:|---|
-| [Principal](../../eruptions/YTT_tephra.csv) | 46 | Accepted observations, including Maninjau and U1445B |
+| [Principal](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/YTT_tephra.csv) | 46 | Accepted observations, including Maninjau and U1445B |
 | [Without Maninjau](sensitivity/without_maninjau.csv) | 44 | Tests approximate-position primary beds; retains U1445B |
 | [Without U1445B](sensitivity/without_u1445b.csv) | 45 | Isolates the newly added hole; identical to the previous principal input |
 | [Without MD161](sensitivity/without_md161.csv) | 41 | Removes five already accepted, bioturbated beds |

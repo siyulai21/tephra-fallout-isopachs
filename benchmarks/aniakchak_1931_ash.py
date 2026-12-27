@@ -23,7 +23,7 @@ from src.empirical_isopach.models.wrapped_angular.geometry import BANDS, directi
 
 DEST = AUDIT / "ash"
 PREFIT = "f23e466339a5e1bda1bc8ee58cb2fa39ee093bdbe12def20872dcfd0c6a96d0c"
-PLAN = "0994a909356d36a379191d3b7f0bb9232659cb0383d66d4acc83caf3fce18d7d"
+PLAN = "82ef55886c9dd868463ae00804f28d79c483b439d891815985675179c7f4cf7a"
 FITTING = ROOT / "data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv"
 ASH = ("66", "AC-02", "AC-03", "AC-04", "AC-05")
 REPAIRS = ("47", "52", "66")

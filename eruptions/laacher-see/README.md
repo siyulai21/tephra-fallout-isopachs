@@ -81,7 +81,7 @@ The eruption dispersed ash from the East Eifel. The second review reconciles LST
 |---:|---:|---:|---:|---:|
 | 149 | 79 | 9 | 8 | 53 |
 
-[Reported CSV](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Field audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/data/audits/Laacher-See/second-review/README.md) · [Observation atlas and site index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/eruptions/laacher-see/observations/README.md)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Laacher_See_second_review_fit.csv) · [Field audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/data/audits/Laacher-See/second-review/README.md) · [Observation atlas and site index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/eruptions/laacher-see/observations/README.md)
 
 ## Volumes and geographic prediction
 

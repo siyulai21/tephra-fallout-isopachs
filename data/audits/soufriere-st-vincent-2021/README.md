@@ -49,13 +49,13 @@ The two surveys reconstruct **different early fallout units of one explosive seq
 | Loading only, depth printed as a dash | 0 | 2 |
 | Possible repeats linked to retained rows | 4 | 4 |
 | Positive with disputed position, S1-73 | 1 | 1 |
-| Accepted measurements at distinct positions | [59](../../replay/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | [71](../../replay/soufriere-st-vincent-2021-u2-table-s1-observations.csv) |
+| Accepted measurements at distinct positions | [59](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | [71](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/soufriere-st-vincent-2021-u2-table-s1-observations.csv) |
 | Additional archive records, no likelihood term | [21](u1/archive-sites.json) | [8](u2/archive-sites.json) |
 | Source alternatives fixed before fitting | [14](u1/scenarios.json) | [18](u2/scenarios.json) |
 
 ## What the table counts mean
 
-The [early-unit prediction study](../../../comparisons/phase-fields/st-vincent/README.md) matches 58 accepted pairs by S1 ID. It uses different masks on the same sections to test forecasts of U1 + U2 across gaps. The [source checks](../../../comparisons/phase-fields/st-vincent/CHECKS.md) trace the distinction between that subtotal and a whole section, including the influence of the disputed U1 reading at 28. This study leaves the separate unit fits unchanged.
+The [early-unit prediction study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/st-vincent/README.md) matches 58 accepted pairs by S1 ID. It uses different masks on the same sections to test forecasts of U1 + U2 across gaps. The [source checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/st-vincent/CHECKS.md) trace the distinction between that subtotal and a whole section, including the influence of the disputed U1 reading at 28. This study leaves the separate unit fits unchanged.
 
 [Constantinescu et al.](https://doi.org/10.1144/SP539-2023-38) §4 reports 64 and 78 measurements. The [supplement](https://doi.org/10.6084/m9.figshare.23507363.v1) Table S1 caption says 64 and 79 and Figure S2 says 14 sites identified only U2. We use the [literal cells](../../sources/soufriere-st-vincent-2021/constantinescu-s1.csv). Among the 77 St Vincent coordinates, 63 have positive depths for both units, one for U1 only (69), and 13 for U2 only. Two more rows in Barbados supply positive **loadings** for U2, without measured depths. Thus 78 is the number of positive U2 mass records, 79 is the table length, and neither is the number of U2 thickness measurements. The 14-site statement is not reproduced by the positive cells. No reassignment was made to force agreement.
 

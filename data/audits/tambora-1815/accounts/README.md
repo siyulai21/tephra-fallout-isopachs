@@ -32,9 +32,9 @@ Rebuild the tables with the standard library from the repository root.
 python -S -m benchmarks.wrapped_angular.tambora_account_review
 ```
 
-The [verification code](../../../../benchmarks/wrapped_angular/tambora_account_review.py) reconstructs the evidence fingerprints, checks [accounts.json](accounts.json) against 14 new checkpoints and two [earlier profiles](../legacy/surveys.csv), and verifies every comparison. [Tests](../../../../tests/test_tambora_accounts.py) also check the arithmetic independently. All posterior and integration checks passed. All fits assign 99.24–99.53% of the local scale weight to 192 km. The largest relative change between the 72- and 144-bearing rules was less than 2.4 × 10⁻⁷. These are numerical checks, with no guarantee of geological accuracy or predictive calibration.
+The [verification code](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/tambora_account_review.py) reconstructs the evidence fingerprints, checks [accounts.json](accounts.json) against 14 new checkpoints and two [earlier profiles](../legacy/surveys.csv), and verifies every comparison. [Tests](../../../../tests/test_tambora_accounts.py) also check the arithmetic independently. All posterior and integration checks passed. All fits assign 99.24–99.53% of the local scale weight to 192 km. The largest relative change between the 72- and 144-bearing rules was less than 2.4 × 10⁻⁷. These are numerical checks, with no guarantee of geological accuracy or predictive calibration.
 
-For a **cache-only replay** in the [reference environment](../../../../requirements-tested.txt), use the [driver](../../../../benchmarks/wrapped_angular/tambora_accounts.py) at the linked revision. Keep the [legacy checkpoints](../legacy/README.md#model-and-replay) in place.
+For a **cache-only replay** in the [reference environment](../../../../requirements-tested.txt), use the [driver](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/tambora_accounts.py) at the linked revision. Keep the [legacy checkpoints](../legacy/README.md#model-and-replay) in place.
 
 ```sh
 a=data/audits/tambora-1815

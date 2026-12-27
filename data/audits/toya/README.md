@@ -50,7 +50,7 @@ The [Naganuma gravel pit](naganuma.md) and [Aomori terrace logs](aomori-terraces
 
 At MB-5 the authors interpret the 19.50 m sample as redeposited. At SB-1 the logged humic ash (32.20–32.15 m) and the sample used for identification (32.00 m) have different depths. Keep both outside the survey. In the [Nakanuma investigation, Sagayama et al. (2021), Table 2 and Fig. 5](https://doi.org/10.15080/agcjchikyukagaku.75.1_3), H29B-2 sample v-7 spans 21.90–21.85 m and contains 2% volcanic glass, with refractive index 1.495–1.499. This 5 cm sampling window does not measure a discrete ash layer. The neighbouring H29B-1 cannot inherit it.
 
-### Sensitivity to basal minima in the previous [65-site survey](../../replay/toya-kamikita-reported.csv)
+### Sensitivity to basal minima in the previous [65-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-kamikita-reported.csv)
 
 At the same regional-flanks settings, removing only G18-03, G18-04 and G18-05 from the reported CSV leaves 62 sites. The median integral rises from **41.52 to 44.33 km³**. The grid peak shifts from 98.1 km to 6.2 km from the caldera centre and increases from 23.0 to 33.6 cm. Contours enclosing the vent and at least one observation then extend through 16 cm, compared with just 2 cm in the full fit. The three measurements describe opening ash beneath currents. Fitting each preserved minimum as a point can suppress the modeled thickness of later fallout near the caldera.
 
@@ -66,7 +66,7 @@ GSJ LVI 5 dates the Tōya caldera-forming eruption in Hokkaido to 109 ± 3 ka, a
 
 ## Locality reconciliation
 
-All 62 features of the V03 ash-point layer are present in the ledger. Machida et al. provide 46 of these, with original station codes in Table 1. The additional eight proximal entries from that table describe either flows or combined packages. The separately measured TH-7 exposure adds one fitted station, and the original MD179 core table adds an unsized offshore patch. Three further cores add two measured beds and one conditional ceiling. Of the 75 ledger entries, 60 have independent numerical constraints. Eleven located records receive archive predictions. Three flow-only sections and the unresolved Fukaura location remain in the ledger. [Locality ledger](localities.csv) · [Reported measurements and limits](../../replay/toya-field-review-reported.csv) · [Archive sites](archive-sites.json) · [Source and input hashes](provenance.json)
+All 62 features of the V03 ash-point layer are present in the ledger. Machida et al. provide 46 of these, with original station codes in Table 1. The additional eight proximal entries from that table describe either flows or combined packages. The separately measured TH-7 exposure adds one fitted station, and the original MD179 core table adds an unsized offshore patch. Three further cores add two measured beds and one conditional ceiling. Of the 75 ledger entries, 60 have independent numerical constraints. Eleven located records receive archive predictions. Three flow-only sections and the unresolved Fukaura location remain in the ledger. [Locality ledger](localities.csv) · [Reported measurements and limits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-field-review-reported.csv) · [Archive sites](archive-sites.json) · [Source and input hashes](provenance.json)
 
 | Stations | Evidence and decision |
 |---|---|

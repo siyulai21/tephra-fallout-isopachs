@@ -61,40 +61,7 @@ BASE_METHODS = METHOD_NOTES | {
     "benchmarks/report_selection.py",
     "benchmarks/target_robustness.py",
     "benchmarks/target_tradeoffs.py",
-    "benchmarks/wrapped_angular/instrument_audit.py",
-    "benchmarks/wrapped_angular/lattice_loss.py",
-    "benchmarks/wrapped_angular/ordinal_audit.py",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/README.md",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/UNCERTAINTY.md",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/lattice/areas.csv",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/resolution.csv",
-    "comparisons/wrapped-angular-covariance/calibration/instrument/units.csv",
 }
-# A portable survey replay uses only the two exposed synthetic profiles.
-SURVEY = frozenset(
-    {
-        "benchmarks/wrapped_angular/volume_detection.py",
-        "benchmarks/wrapped_angular/volume_effort.py",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/PLAN.md",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/README.md",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/caps.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/gains.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/gaps.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/surveys.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/PLAN.md",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/rings.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/shifts.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/stations.csv",
-        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/receipt.json",
-    }
-)
 PAIRS = frozenset(
     {
         "benchmarks/paired_certificate.py",
@@ -104,7 +71,7 @@ PAIRS = frozenset(
         "docs/methods/visit-order.md",
     }
 )
-METHODS = BASE_METHODS | SURVEY | PAIRS
+METHODS = BASE_METHODS | PAIRS
 # A small text handover must not grow into a source or results archive.
 MAX_PATHS = 160
 MAX_MEMBER = 512 * 1024
@@ -215,11 +182,6 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/report_extension.py\n"
             "  python -IS benchmarks/target_robustness.py\n"
             "  python -IS benchmarks/target_tradeoffs.py\n"
-            "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
-            "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
-            "  python -IS benchmarks/wrapped_angular/volume_detection.py\n"
-            "  python -IS benchmarks/wrapped_angular/volume_effort.py --controls\n"
-            "  python -IS benchmarks/wrapped_angular/volume_effort.py\n"
             "  python -IS benchmarks/paired_visits.py\n"
             "  python -IS benchmarks/paired_certificate.py\n"
             "  python -IS benchmarks/visit_order.py 2/3 7/18 1/2\n"

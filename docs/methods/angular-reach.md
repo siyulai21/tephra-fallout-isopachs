@@ -8,7 +8,7 @@ An earlier publication model, `angular-reach+transport-trend`, supplies the star
 
 ### Second choice, smooth narrow
 
-Use `angular-reach+smooth-narrow` as the second candidate. Its crosswind test requires replicated transverse contrasts. Where that evidence is absent it retains original Angular Reach. The revision removed the severe bends of the early narrow method. Transport trend leads on mean distal and geographic loss in the 38-survey comparison. Smooth narrow has a small advantage on quadrant loss and lower distal loss in 14 surveys, including the Youngest Toba Tuff. [Paired smooth-narrow folds](../../comparisons/smooth-narrow.csv) · [Transport-trend folds](../../comparisons/transport-trend.csv)
+Use `angular-reach+smooth-narrow` as the second candidate. Its crosswind test requires replicated transverse contrasts. Where that evidence is absent it retains original Angular Reach. The revision removed the severe bends of the early narrow method. Transport trend leads on mean distal and geographic loss in the 38-survey comparison. Smooth narrow has a small advantage on quadrant loss and lower distal loss in 14 surveys, including the Youngest Toba Tuff. [Paired smooth-narrow folds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/smooth-narrow.csv) · [Transport-trend folds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/transport-trend.csv)
 
 ### Prediction beyond the survey
 
@@ -99,7 +99,7 @@ tephra-isopachs review mount-st-helens-1980 --model angular-reach \
 
 ## Original Angular Reach
 
-The first Angular Reach experiment stretched distances in wide survey gaps to shorten the scale of projected fallout. At Vesuvius in 1631 it shortened the southern 4 cm radius by 14 km and lost the only station within the 16 cm line. It was retained as an experimental method. [Original revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/600da09a47cb6dc519d5946307625c9cbdf429e7) · [Paired scores](../../comparisons/angular-reach.csv)
+The first Angular Reach experiment stretched distances in wide survey gaps to shorten the scale of projected fallout. At Vesuvius in 1631 it shortened the southern 4 cm radius by 14 km and lost the only station within the 16 cm line. It was retained as an experimental method. [Original revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/600da09a47cb6dc519d5946307625c9cbdf429e7) · [Paired scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/angular-reach.csv)
 
 ## What the model assumes
 

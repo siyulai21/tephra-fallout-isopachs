@@ -82,7 +82,7 @@ The principal dataset includes the measured pumice-fall sections on Santorini an
 |---:|---:|---:|---:|---:|
 | 168 | 89 | 63 | 4 | 12 |
 
-[Reported CSV](../../data/eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Minoan_occurrence_review_fit.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Minoan_occurrence_review_fit.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan)
 
 Of the 48 sites in Bond and Sparks’ Figure 1b, 46 enter the fit. Two deposits thickened by downslope movement remain documented as phase-specific accumulations. At Akrotiri the fall has a 120 cm minimum with local thickening against walls. At Megalochori about 250 cm of basal fall lies beneath about 7 m of later deposits. [Numbered original map and close-ups](../../data/audits/Minoan/occurrence-review/bond-1976/README.md) · [Santorini and Therasia observation map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8f0c97e134a3935d5bf023a91ef84248ce45144f/eruptions/minoan/observations/near-vent.png)
 

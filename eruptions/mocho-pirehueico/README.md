@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The MC5 audit reconciles 31 workbook entries and 14 further section checks. At type column E the four pumice beds sum to 220 cm. Two possible fall interbeds bring the upper endpoint to 239 cm.
 
-[Reported CSV](../../data/replay/mocho-pirehueico-pre-column-f-reported.csv) · [Fitting CSV](../../data/replay/mocho-pirehueico-pre-column-f-fitting.csv) · [Field audit](../../data/audits/mocho-pirehueico/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mocho-pirehueico-pre-column-f-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mocho-pirehueico-pre-column-f-fitting.csv) · [Field audit](../../data/audits/mocho-pirehueico/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico)
 
 ## Volumes and geographic prediction
 
@@ -77,7 +77,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 ![Median thickness isopachs of Mocho-Choshuenco, Pirehueico eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/deposit.png)
 
-The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/replay/mocho-pirehueico-pre-column-f/coverage.csv)
+The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mocho-pirehueico-pre-column-f/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** The 128 cm loop reaches the eastern pumice sections, but all western turns are extrapolated and the 16–64 cm arcs exit east. The 64 cm loop closes in a gap 35 km east, while the clipped 16–32 cm band contains 6–9 cm readings on its northern side. The 64 cm line misses 75–80 cm beds 50–56 km east, the 16 cm tip reaches 97 km east, and thin LT-1A0 lies off-panel to the north. Recheck the eastern beds at 130207-12 and Cu15-1 against the northern sections before interpreting the smooth eastward taper.
 
@@ -127,4 +127,4 @@ Each refit uses the same wrapped model. The table integrates the median field by
 | Use only a 1.5 cm ceiling at LT-1A0 | 30 | 2.35 | 160 | 165 |
 | Add the disputed 14 m reading | 31 | 3.3 | 130 | 190 |
 
-[All sensitivity refits](../../data/audits/mocho-pirehueico/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/replay/mocho-pirehueico-pre-column-f/localities.csv) · [Omitted site inventory](../../data/audits/mocho-pirehueico/archive-sites.json)
+[All sensitivity refits](../../data/audits/mocho-pirehueico/wrapped-sensitivity.csv) · [Locality-by-locality decisions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/mocho-pirehueico-pre-column-f/localities.csv) · [Omitted site inventory](../../data/audits/mocho-pirehueico/archive-sites.json)

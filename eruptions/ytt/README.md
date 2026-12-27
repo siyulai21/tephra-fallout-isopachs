@@ -59,7 +59,7 @@ The second review retains 109 observations from 257 reviewed site, sample and co
 |---:|---:|---:|---:|---:|
 | 109 | 71 | 3 | 19 | 16 |
 
-[Reported CSV](../../data/eruptions/YTT_second_review.csv) · [Fitting CSV](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Field audit](../../data/audits/YTT/second-review/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt)
+[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/YTT_second_review.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/YTT_second_review_minimum_fit.csv) · [Field audit](../../data/audits/YTT/second-review/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt)
 
 ## Volumes and geographic prediction
 

@@ -95,7 +95,7 @@ Use the [GSI district result](https://msearch.gsi.go.jp/address-search/AddressSe
 
 ## Testing the two indirect constraints
 
-For each check, drop one key from the [70-site reported CSV](../../replay/toya-pre-kamikita-reported.csv) and fit the reduced CSV with `tephra-isopachs fit` and `--model angular-reach+regional-flanks`. Minima enter at the floor. The upper limit remains censored. Folds regenerate for each survey. Scores are measured-bed mean log losses, lower is better.
+For each check, drop one key from the [70-site reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-pre-kamikita-reported.csv) and fit the reduced CSV with `tephra-isopachs fit` and `--model angular-reach+regional-flanks`. Minima enter at the floor. The upper limit remains censored. Folds regenerate for each survey. Scores are measured-bed mean log losses, lower is better.
 
 | Sites retained | Median map km³ | Geographic | Quadrant | Outer |
 |---|---:|---:|---:|---:|
@@ -103,4 +103,4 @@ For each check, drop one key from the [70-site reported CSV](../../replay/toya-p
 | Omit G18-14, quarry proxy | 40.84 | 1.466 | 1.609 | 1.135 |
 | Omit MI18-11, auger ceiling | 40.29 | 1.547 | 1.696 | 1.151 |
 
-The 1 cm quarry minimum has the larger effect. The median at that position is 7.15 cm. At MI18-11 it is 9.67 cm, within the 14 cm ceiling. Outer 95% coverage is 12/12 for each case, but quadrant coverage is 85%, down from 97.5% in the [65-site edition](../../replay/toya-kamikita-reported.csv). Neither omission recovers that score. These are local diagnostics. Only the full survey supplies the published map.
+The 1 cm quarry minimum has the larger effect. The median at that position is 7.15 cm. At MI18-11 it is 9.67 cm, within the 14 cm ceiling. Outer 95% coverage is 12/12 for each case, but quadrant coverage is 85%, down from 97.5% in the [65-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/toya-kamikita-reported.csv). Neither omission recovers that score. These are local diagnostics. Only the full survey supplies the published map.

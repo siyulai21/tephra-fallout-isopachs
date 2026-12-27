@@ -2,7 +2,7 @@
 
 **The 3 cm observation changes the regional median near the lake by a few percent. The integral of the median map changes by about one part in ten thousand.** The [record audit](../README.md) prefers the 3 cm tabulation on stratigraphic grounds. The fit alone would give little reason to choose between that and the 2 cm drawing.
 
-The [comparison plan](../PLAN.md), recorded at `e565c19b33b03195e92a90142028147f7cefc508`, specifies all three fields, predictive checks, nearby sites, angular sampling and both production checks. The 329-site omission control already contains Chumildén. The two 330-site variants change only the one additional lake value. Neither includes the [reconstructed β loads](../../loads/README.md).
+The [comparison plan](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/audits/chaiten-2008/teo/PLAN.md), recorded at `e565c19b33b03195e92a90142028147f7cefc508`, specifies all three fields, predictive checks, nearby sites, angular sampling and both production checks. The 329-site omission control already contains Chumildén. The two 330-site variants change only the one additional lake value. Neither includes the [reconstructed β loads](../../loads/README.md).
 
 ## Before the site entered the fit
 

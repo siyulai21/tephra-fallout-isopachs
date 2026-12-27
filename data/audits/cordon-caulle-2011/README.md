@@ -187,8 +187,8 @@ published expanded survey. No Unit I reading changes.
 
 ## Earlier 86-section reconstruction of Units I–III
 
-[Reported survey](../../replay/cordon-caulle-2011-pre-lakes-reported.csv) ·
-[Fitting input](../../replay/cordon-caulle-2011-pre-lakes-fitting.csv) ·
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/cordon-caulle-2011-pre-lakes-reported.csv) ·
+[Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/cordon-caulle-2011-pre-lakes-fitting.csv) ·
 [Three-scale transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/cordon-caulle-2011/results/expanded-transport-trend.png)
 
 The expanded field retains all 76 opening locations, raises the recorded
