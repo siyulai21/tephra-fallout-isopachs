@@ -586,16 +586,17 @@ def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
-    assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 117, 1]
+    assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 207 and len(fields.unresolved) == 21
+    assert len(fields.assumed_totals) == 207 and len(fields.unresolved) == 20
+    assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
     assert "S2023-CONNLEY2" not in {r.evidence for r in table.readings}
     assert {"B2020-026", "B2020-033", "B2020-038"} <= set(fields.unresolved)
     assert {"B2020-046-CIA", "V2023-T1", "Y1990-C-NEW-fall",
             "Y1990-C-NEW-sand"} <= set(fields.unresolved)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 327
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 328
     assert sum(r.phases == "LPU+UPU" for r in table.readings) == 6
     assert [r.reported_cm for r in table.readings if r.section == "Y1990-A086"] == [(1200,)]
     r = inv.index(inv.rows(path), "EvidenceID")

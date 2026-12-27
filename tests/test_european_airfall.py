@@ -16,7 +16,7 @@ def test_raw_sources_reproduce_every_registered_row():
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 149, CI: 220}[slug]
+        assert len(observations.xy) == {LST: 162, CI: 220}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -92,7 +92,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (220, 128, 194, 195, 200, 201)), (LST, (136,))):
+    for case, counts in ((CI, (220, 128, 194, 195, 200, 201)), (LST, (149, 136))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):

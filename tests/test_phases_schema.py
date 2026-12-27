@@ -382,7 +382,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 53
+    assert len(groups.keys() - original) == 54
     for key, cm in (("KA-1A-20", "10"), ("KA-1B-04", "20")):
         bed, = groups[key]
         assert key not in original and bed["Thickness"] == cm
@@ -390,6 +390,9 @@ def test_kikai_components_and_distal_markers():
     assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
     assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
     assert groups["KA-MW97"][0]["Thickness"] == "20"
+    mikata, = groups["KA-MK09-8"]
+    assert mikata["Thickness"] == "7" and "KA-MK09-8" not in original
+    assert (mikata["Lon"], mikata["Lat"]) == ("135.89942", "35.56078")
     assert groups["KA-KY"][0]["Thickness"] == "21"
     for key, low, high in (("BIW07-1", 2, 2), ("BIW07-2", 3, 3),
                            ("BIW07-4", 4.5, 4.5), ("HK19", 1, 2), ("B5-3U", Decimal("1.5"), Decimal("1.8"))):
@@ -512,6 +515,10 @@ def test_mazama_glacier_bogs_keep_disjoint_holes_and_bulk_ceilings():
 
 def test_mazama_bounded_sections_exclude_reworked_caps():
     groups = sections("mazama")
+    piezometer, = groups["C2014-SEC5"]
+    assert (piezometer["Phases"], piezometer["PhaseAttribution"]) == ("UPU", "certain")
+    assert piezometer["SectionCompleteness"] == "partial" and piezometer["Kind"] == "lower_limit"
+    assert Decimal(piezometer["Limit_cm"]) == 150
     logged = {
         "169S-1033B": (2, 2), "169S-1034B": (2, 2), "M2018-OVERLAND": (8, 8),
         "M2018-SOLDIER": (4, 4), "S2022-GOOSE": (1, 1), "D2025-LOST": (2, 2),
@@ -585,10 +592,11 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
         if key == "EV-S36":
             assert r["Kind"] == "lower_limit"
             assert sum(endpoints(b)[0] for b in beds) == Decimal(r["Limit_cm"]) == Decimal("3.5")
+        elif key == "NU01":
+            assert r["Kind"] == "lower_limit"
+            assert sum(endpoints(b)[0] for b in beds) == Decimal(r["Limit_cm"]) == 419
         elif len(beds) > 1:
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
-        elif key == "LST-527":
-            assert r["Thickness"] == "9" and endpoints(beds[0]) == (Decimal("7.8"), 8)
         elif r["Kind"] == "lower_limit" and beds[0]["Kind"] == "measurement":
             assert key.startswith("BS76-") or key in {"LST-517", "LST-533", "T13-MEG", "W20-PHIRA"}
             assert beds[0]["Thickness"] == r["Limit_cm"] and beds[0]["SectionCompleteness"] == "partial"
@@ -599,9 +607,15 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
 def test_laacher_pit_and_distinct_core_qualifiers():
     groups = sections("laacher-see")
     ledger = read(DATA / "audits/Laacher-See/second-review/localities.csv")
-    assert set(groups) == {r["id"] for r in ledger if r["kind"]} | {"NU01"}
+    decisions = read(DATA / "audits/Laacher-See/second-review/decisions.csv")
+    added = {r["section"] for r in decisions if not r["previous_cm"]}
+    retired = {r["section"] for r in decisions if not r["current_cm"]}
+    assert retired == {"LST-518", "LST-551"}
+    assert len(added) == 15 and len(groups) == 162
+    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added
+    assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
-        if row["kind"] and (label := row["phase"]):
+        if row["kind"] and row["id"] not in retired and (label := row["phase"]):
             bed, = groups[row["id"]]
             assert f"[LSTbase I: {label}]" in bed["Reference"]
             if label.endswith("?"):
@@ -2561,6 +2575,42 @@ def test_middle_pumice_fall_partition_and_core_contacts():
         row = totals[key]
         assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", low, high)
     assert totals["P40-1"]["Thickness"] == "1" and totals["KL51"]["Thickness"] == "2.5"
+
+
+def test_laacher_lake_contacts_and_swiss_boreholes():
+    groups = sections("laacher-see")
+    folder = DATA / "audits/Laacher-See/second-review"
+    contacts = read(folder / "eifel.csv")
+    assert len(contacts) == 13
+    for core in contacts:
+        cm = 100 * (Decimal(core["base_m"]) - Decimal(core["top_m"]))
+        assert cm == Decimal(core["gross_cm"]) > 0
+        key = core["accepted_id"]
+        if not key:
+            assert core["core"] in {"SM2", "JW3"}
+            assert "ELSA-" + core["core"] not in groups
+            continue
+        row, = groups[key]
+        assert (row["Lon"], row["Lat"]) == (core["lon"], core["lat"])
+        if core["core"] == "DE3":
+            assert endpoints(row) == (1, 1) and row["SectionCompleteness"] == "partial"
+        else:
+            assert endpoints(row)[1] == cm
+        if core["core"].startswith("AU") or core["core"] == "DE4":
+            assert row["Kind"] == "upper_limit"
+    swiss = {r["id"]: r for r in read(folder / "swiss.csv")}
+    assert len(swiss) == 8
+    assert (swiss["LST-638"]["east"], swiss["LST-638"]["north"]) == ("677780", "239060")
+    for key, log in swiss.items():
+        row, = groups[key]
+        assert (row["Lon"], row["Lat"]) == (log["lon"], log["lat"])
+        assert row["SectionCompleteness"] == "complete"
+        if key == "LST-630":
+            assert endpoints(row) == (0, Decimal("0.5"))
+        else:
+            mm = [Decimal(x) for x in log["mm"].lstrip("~").split("–")]
+            assert endpoints(row) == (mm[0] / 10, mm[-1] / 10)
+            assert row["PhaseAttribution"] == "ambiguous"
 
 
 def test_upper_scoriae_1_falls_share_only_the_photographed_face():

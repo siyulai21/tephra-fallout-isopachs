@@ -5,3 +5,5 @@ Felix Riede’s 2024 release of LSTbase contains 643 locality entries. The nativ
 The field review links individual spreadsheet rows to independent core descriptions, original contacts or explicit limits. It also identifies unresolved multi-profile readings, reworked material and repeated positions. The source workbook preserves every original reference and literal. [Field review](field-review.csv) · [Principal audit](../../audits/Laacher-See/README.md)
 
 The [second field review](../../audits/Laacher-See/second-review/README.md) supersedes the original selection and preserves the earlier source files.
+
+The [lake and borehole review](../../audits/Laacher-See/second-review/cores.md) revisits sections in the earlier selection and adds new profiles from ELSA, Switzerland and northeast Germany. The [source list](../../audits/Laacher-See/second-review/field-sources.csv) identifies each edition used for the calculations. The published logs and source images remain with their hosts.

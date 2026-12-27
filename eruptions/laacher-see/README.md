@@ -4,21 +4,21 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 149 observations · **22.58 km³ of bulk fallout** includes 19.56 km³ inside the 0.297 cm isopach and 3.019 km³ (13.4%) in the segmented exponential tail. The extended-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 22.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 22.58 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 162 observations · **22.38 km³ of bulk fallout** includes 19.24 km³ inside the 0.297 cm isopach and 3.138 km³ (14.0%) in the segmented exponential tail. The extended-perimeter screen retains 41 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 21.97 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 22.38 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/laacher-see-second-review-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Laacher-See/second-review/provenance.json)
+[Reported CSV](../../data/inputs/laacher-see-second-review-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Laacher-See/second-review/core-provenance.json) · [Field audit and sensitivity](../../data/audits/Laacher-See/second-review/cores.md)
 
-[Phase observations](../../data/inputs/laacher-see-phases.csv) · [150 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 31 complete, 119 partial
+[Phase observations](../../data/inputs/laacher-see-phases.csv) · [162 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 49 complete, 113 partial
 
-The contours stretch northeast from a rounded core. The outer southwest shoulder is poorly sampled. The southern Alpine sites form a separate trend that this fit misses. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 111/149 records.**
+The 0.5 cm line encloses 123 of 162 records. The main lobe trends northeast, but the Swiss beds extend south of the outline and control to the northwest remains sparse. At Nickenich the fitted 357 cm falls below the 419 cm minimum. Holzmaar HM3 and HM4 share a prediction of 12.3 cm despite readings of 13 and 5 cm. Treat adjacent drives as correlated. The 0.297 cm join has only 12% of its perimeter inside the sampling hull. Seven Swiss beds have uncertain middle-member attribution, leaving only ULST independently mappable. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 123/162 records.**
 
 ![Laacher See eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 111 of 149 accepted records. The largest gap between station bearings spans 56.1° clockwise from 311.9°. It accounts for **0.665 km³ (2.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 123 of 162 accepted records. The largest gap between station bearings spans 56.1° clockwise from 311.9°. It accounts for **0.747 km³ (3.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 624 cm at the vent. The nearest accepted site is 2.36 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 633 cm at the vent. The nearest accepted site is 2.36 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,46 +29,19 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 79 | 1.571 | 94.1% | 9 | 0.964 | 0.918 |
-| Quadrants | 79 | 1.672 | 94.9% | 9 | 1.551 | 1.167 |
-| Outer distance band | 15 | 1.157 | 93.3% | 0 | — | 0.654 |
+| Geographic blocks | 84 | 1.516 | 96.1% | 9 | 0.875 | 0.812 |
+| Quadrants | 84 | 1.683 | 93.9% | 9 | 1.673 | 1.140 |
+| Outer distance band | 16 | 1.163 | 93.8% | 0 | — | 0.640 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 62.05 | 52.6% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 35.17 | 89.3% |
-| [MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/MLST_A%2BMLST_B%2BMLST_C1%2BMLST_C2%2BMLST_C3) | 32.31 | 96.0% |
-| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.866 | 13.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 26.88 | 4.7% |
-
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Lower Laacher See ash and unresolved middle beds may contribute. Sparse control of the middle package allows a broad southern fan that also changes the residual.
-
-Only one bracket constrains the extrapolation for MLST_A+MLST_B+MLST_C1+MLST_C2+MLST_C3.
-
-The soft volume range is 11.29–45.16 km³, based on the published single field (22.58 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 2.75 times the reference and falls outside this range.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 15 / 22 | 1.087 | 1.168 |
-| Outer quarter | 4 / 4 | 0.336 | 0.238 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 36.38 | 22.44 | 35.14 | 20.77 |
+| 36.78 | 22.22 | 37.29 | 20.47 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 18.4 and 81.8 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 18.3 and 84.4 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
@@ -86,7 +59,7 @@ The eruption dispersed ash from the East Eifel. The second review reconciles LST
 |---:|---:|---:|---:|---:|
 | 149 | 79 | 9 | 8 | 53 |
 
-[Reported CSV](../../data/inputs/laacher-see-second-review-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-second-review-fitting.csv) · [Field audit](../../data/audits/Laacher-See/second-review/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Field audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/data/audits/Laacher-See/second-review/README.md) · [Observation atlas and site index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d389c6acdfff0b674939f22e17a25764d9977261/eruptions/laacher-see/observations/README.md)
 
 ## Volumes and geographic prediction
 
