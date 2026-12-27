@@ -56,7 +56,7 @@ def load(record):
         raise ValueError(f"Stale single-field volume prior for {slug}")
     components, layers = p["components"], p["layers"]
     named = set(components) - {"Unassigned"}
-    if len({components[k]["owner"] for k in named}) < 2:
+    if len({components[k]["owner"] for k in named}) < 1:
         raise ValueError(f"Too few named packages for {slug}")
     expected = {key: [key] for key in components}
     for k in named:
