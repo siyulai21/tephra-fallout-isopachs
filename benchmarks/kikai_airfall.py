@@ -320,7 +320,32 @@ def miyawaki_beds(site):
                         VENT, unit, layers[layer]["average_cm"], ref, scope=scope)
 
 
-def phase_register(rows, groups, profiles):
+YANAGISAKO = ("Kagoshima Prefectural Archaeological Center (2024), report 227, "
+              "doi:10.24484/sitereports.142176, Table 2, p. 11, photo 4. ")
+POSITION_NOTE = " Longitude corrected by 1′ west using Figs. 1–2 and GSI."
+
+
+def kumano_beds():
+    """Nishida & Harada, Table 1. Use bed widths separately from core depths."""
+    for row in read_csv(SOURCE / SLUG / "gh82-2.csv"):
+        key, station = row["EvidenceID"], row["Station"]
+        minutes = row["N_min"]
+        note = "Visible marine bed, possible settling loss."
+        if station == "70":
+            minutes = "40.9"
+            note = "Latitude 40.9′ from Figs. 1 and 4 in place of 49.9′. Possible settling loss."
+        elif row["Sample"] == "N025":
+            note = "Minor foreign glass likely (p. 34). Possible settling loss."
+        lon = Decimal(row["E_deg"]) + Decimal(row["E_min"]) / 60
+        lat = Decimal(row["N_deg"]) + Decimal(minutes) / 60
+        ref = (f"Nishida & Harada (1987), hdl:10105/2058, Tables 1–2, pp. 31–32. "
+               f"GH82-2 station {station}, {row['Sample']}, K-Ah at {row['AshDepth_cm']} cm. {note}")
+        yield phase_row(key, key, f"Kumano Basin · GH82-2 station {station}", f"{lon:.7f}", f"{lat:.7f}",
+                        VENT, "undifferentiated", row["Thickness_cm"], ref,
+                        scope="undifferentiated_distal", attribution="unknown")
+
+
+def phase_register(rows, groups, profiles, yana):
     beds, partial = [], set()
     for site in rows:
         if not site["kind"]:
@@ -328,6 +353,9 @@ def phase_register(rows, groups, profiles):
         key = site["id"]
         if key == "KA-MIY88":
             beds.extend(miyawaki_beds(site))
+        elif key == "KA-YANA":
+            # The Unit A field holds VIIb only. Register both local beds below.
+            continue
         elif key == "KA-KY":
             partial.add(key)
             beds.append(phase_row(key, key, site["site"], site["longitude"], site["latitude"], VENT,
@@ -348,6 +376,16 @@ def phase_register(rows, groups, profiles):
     whole.update(r["SectionID"] for r in beds
                  if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"
                  and r["SectionID"] not in partial)
+    key = yana["id"]
+    place = key, yana["site"], yana["longitude"], yana["latitude"], VENT
+    beds.append(phase_row(key + "-VIIb", *place, UNIT_A, yana["value_cm"], yana["reference"],
+                          kind="upper_limit", scope="phase_subset"))
+    beds.append(phase_row(key + "-VIIa", *place, "D", "30", YANAGISAKO +
+                          "VIIa Akahoya ash over VIIb, assigned to D by superposition." + POSITION_NOTE))
+    whole.add(key)
+    for bed in kumano_beds():
+        whole.add(bed["SectionID"])
+        beds.append(bed)
     return phase_bytes(beds, complete=whole, partial=partial)
 
 
@@ -458,23 +496,33 @@ def build():
                 "K-KyP 18.82–19.03 m")
     accept(ky, "measurement", "21", "Kōya pumice fall only. Exclude pumice-bearing sand above.")
     rows.append(ky)
+    yana = record("KA-YANA", "Yanagisako · 柳迫遺跡, Sōo", "131.0066667", "31.6986111", "6",
+                  "VIIb host thickness", YANAGISAKO + "VIIb contains initial Akahoya fall pumice. "
+                  "Conditional host ceiling." + POSITION_NOTE, "Table 2, VIIb below VIIa")
+    accept(yana, "upper_limit", "6", "The light-brown pumice unit contains initial fallout. "
+           "The ceiling assumes local retention within VIIb without substantial compaction. "
+           "Exclude the overlying 30 cm ash.")
+    rows.append(yana)
     for r in rows:
         for field in ("component_cm", "field_note", "survey_note"):
             r.setdefault(field, "")
     files = publication_files(SLUG, VENT, DEFINITION, rows,
-                              inputs / f"{SLUG}-unit-a-reported.csv", inputs / f"{SLUG}-unit-a-fitting.csv")
+                              inputs / f"{SLUG}-kagoshima-reported.csv", inputs / f"{SLUG}-kagoshima-fitting.csv")
     files[audit / "sections.csv"] = csv_bytes(list(components[0]), components)
     files[audit / "numbered-locations.csv"] = csv_bytes(list(crosswalk[0]), crosswalk)
     profiles = list(comparison_profiles(groups))
     for filename, records in (("neighbours.csv", nearby_sites(rows)), ("nishihara.csv", profiles)):
         data = list(records)
         files[audit / filename] = csv_bytes(list(data[0]), data)
-    phases = phase_register(rows, groups, profiles)
+    phases = phase_register(rows, groups, profiles, yana)
     files[inputs / f"{SLUG}-phases.csv"] = phases
     receipt = audit / "provenance.json"
-    files[audit / "ky-provenance.json"] = json_bytes(dict(
+    files[audit / "kagoshima-provenance.json"] = json_bytes(dict(
         json.loads(files.pop(receipt)), phases_sha256=sha256(phases).hexdigest(),
-        previous_audit="audits/kikai-akahoya/provenance.json"))
+        previous_audit="audits/kikai-akahoya/ky-provenance.json",
+        accounts="audits/kikai-akahoya/kumano.md",
+        principal_limits=[dict(evidence_id=yana["id"], interpreted_upper_cm=int(yana["value_cm"]),
+                               derivation=yana["reference"], qualifications=yana["decision"])]))
     return files
 
 

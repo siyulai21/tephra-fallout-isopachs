@@ -396,12 +396,42 @@ def test_mocho_type_logs_and_cores():
     assert k["MC15-CT53"][0]["Thickness"] == "19.5"
 
 
+def test_kumano_cruise_keeps_bed_widths_separate_from_burial_depths():
+    groups = sections("kikai-akahoya")
+    survey = expanded_rows("kikai-akahoya")
+    stations = read(DATA / "sources/kikai-akahoya/gh82-2.csv")
+    assert len(stations) == len({r["Station"] for r in stations}) == 29
+    assert {r["EvidenceID"] for r in stations} == {k for k in groups if k.startswith("KA-GH82-2-")}
+    for r in stations:
+        key = r["EvidenceID"]
+        bed, = groups[key]
+        assert key not in survey and bed["Thickness"] == r["Thickness_cm"]
+        assert bed["SectionCompleteness"] == "complete" and bed["PhaseAttribution"] == "unknown"
+        minutes = Decimal(r["N_min"])
+        if r["Station"] == "70":
+            assert minutes == Decimal("49.9") and r["Sample"] == "N023"
+            minutes = Decimal("40.9")  # Figs. 1 and 4
+        assert abs(Decimal(bed["Lat"]) - Decimal(r["N_deg"]) - minutes / 60) < Decimal("5e-8")
+        assert abs(Decimal(bed["Lon"]) - Decimal(r["E_deg"]) - Decimal(r["E_min"]) / 60) < Decimal("5e-8")
+
+
+def test_soo_excavations_distinguish_bunmei_and_akahoya():
+    survey = expanded_rows("sakurajima-bunmei")
+    p3 = survey["P3-YANA"]
+    host = expanded_rows("kikai-akahoya")["KA-YANA"]
+    assert (host["Lon"], host["Lat"]) == (p3["Lon"], p3["Lat"]) == ("131.0066667", "31.6986111")
+    assert p3["Thickness"] == "5"
+    assert endpoints(survey["P3-KARI"]) == (10, 20)
+    assert endpoints(survey["P3-SEKI"]) == (20, 30)
+    assert (survey["P3-ODOR"]["Kind"], survey["P3-ODOR"]["Limit_cm"]) == ("lower_limit", "2")
+
+
 def test_kikai_components_and_distal_markers():
     groups = sections("kikai-akahoya")
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 70
+    assert len(groups.keys() - original) == 99
     guide = read(DATA / "audits/kikai-akahoya/outcrops.csv")
     assert len(guide) == 6
     for r in guide:
@@ -440,7 +470,12 @@ def test_kikai_components_and_distal_markers():
     opening = "A0+A1+A2+A3+A4a+A4b"
     assert [(r["Phases"], r["Thickness"], r["SectionCompleteness"]) for r in groups["KA-MIY88"]] == [
         (opening, "10", "complete"), ("D", "30", "complete")]
-    for key in original - {"KA-MIY88"}:
+    host, ash = groups["KA-YANA"]
+    assert (host["Phases"], host["Kind"], host["Limit_cm"]) == (opening, "upper_limit", "6")
+    assert (ash["Phases"], ash["Thickness"]) == ("D", "30")
+    assert {bed["SectionCompleteness"] for bed in (host, ash)} == {"complete"}
+    assert expanded_rows("kikai-akahoya")["KA-YANA"]["Limit_cm"] == "6"
+    for key in original - {"KA-MIY88", "KA-YANA"}:
         beds = groups[key]
         assert all(r["SectionCompleteness"] == "partial" for r in beds)
         phases = [unit for r in beds for unit in r["Phases"].split("+")]
@@ -1778,7 +1813,7 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert read(DATA / case["file"]) == list(survey.values())
-    assert len(groups) == len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 9
+    assert len(groups) == len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 11
     ledger = read(folder / "ledger.csv")
     assert groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     for record in ledger:
@@ -1787,10 +1822,14 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
             "undifferentiated", "undifferentiated_distal", "unknown")
-        assert bed["ThicknessCompleteness"] == "complete"
+        assert bed["ThicknessCompleteness"] == QUALIFIERS[bed["Kind"]]
         assert bed["SectionCompleteness"] == record["SectionCompleteness"]
         assert record["contact_basis"].strip()
-        assert record["record_cm"] == bed["Thickness"]
+        if key == "LLT0115A":
+            assert record["record_cm"] == "19-23" and endpoints(bed) == (19, 23)
+        else:
+            assert record["record_cm"] == bed["Thickness"]
+    assert int(survey["MPOLLUX"]["Thickness"]) == 1151 - 1109
     assert (survey["PC1103E"]["Lon"], survey["PC1103E"]["Lat"]) == ("-71.718888000", "-45.574722000")
     assert groups["PC1106A"][0]["SectionCompleteness"] == "partial"
     assert groups["PC1105B"][0]["SectionCompleteness"] == "complete"
@@ -1798,7 +1837,7 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
     principal = {r["core"]: r for r in drives if r["decision"] == "principal"}
     assert len(drives) == 17 and len(principal) == 7
     assert principal.keys() == {r["station_representative"] for r in drives}
-    assert principal.keys() == survey.keys() - {"CAST01", "LS0604A"}
+    assert principal.keys() == survey.keys() - {"CAST01", "LS0604A", "MPOLLUX", "LLT0115A"}
     assert all(survey[k]["Thickness"] == r["Ho_cm"] for k, r in principal.items())
     assert [(r["core"], r["span_cm"], r["Ho_cm"]) for r in drives
             if r["span_cm"] and r["span_cm"] != r["Ho_cm"]] == [("PC1105B", "12", "18")]
@@ -1841,7 +1880,9 @@ def test_mentolat_men1_local_totals_and_distal_beds():
     assert [survey[k]["Thickness"] for k in ("T-03", "T-36", "LLM0115B", "LJU0115B")] == ["18", "15", "1", "0.5"]
     assert float(survey["T-36"]["Lat"]) == pytest.approx(-(45 + 23.7 / 60))
     assert float(survey["T-36"]["Lon"]) == pytest.approx(-(72 + 29 / 60))
-    assert [r["record_cm"] for r in ledger if r["source"] == "S16"] == list("433222112")
+    assert [r["record_cm"] for r in ledger if r["source"] == "S16"] == [
+        "4", "2-3", "3", "2", "2", "2", "1", "1", "2"]
+    assert endpoints(survey["PC0902A"]) == (630 - 628, 3)
     marine, diffuse = survey["MD07-3117"], survey["LS0604A"]
     assert (marine["Kind"], marine["Lower_cm"], marine["Upper_cm"]) == ("interval", "7", "9")
     assert (diffuse["Kind"], diffuse["Limit_cm"]) == ("upper_limit", "5")

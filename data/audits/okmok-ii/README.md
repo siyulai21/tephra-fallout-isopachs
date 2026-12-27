@@ -1,5 +1,7 @@
 # Okmok II · eastern Aleutians, Alaska
 
+**27 December 2026** · [Reindeer Point field check](FIELD.md). Sample 00JLOK42B gives ≥134 cm. Its overlap with OK-A01 remains unresolved. The field check updates the Appendix C screen and tests substitution.
+
 [Case and maps](../../../eruptions/okmok-ii/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii) · [Section decisions](ledger.csv) · [All map marks](marks.csv) · [Additional stations](other-stations.csv) · [Hashes and counts](provenance.json)
 
 The 43 BCE eruption adds a caldera collapse in the Aleutian island arc. The catalogue already had Alaskan mainland and peninsula deposits. The useful contrast here is within the deposit. The initial pumice spread mainly NNW, while the later falls crossed Umnak Pass to Unalaska. A common vent and one reconstructed surface necessarily simplify both the change of source and the change of wind.

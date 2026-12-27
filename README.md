@@ -6,7 +6,7 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 
 [Mentolat MEN1, Chile](eruptions/mentolat-men1/README.md) left a graded bed of grey pumice and red scoria at Río Mañiguales. Its tentative correlation joins sections from the Aysén fjord to lake and bog records more than 300 km south of the vent.
 
-[Hudson Ho, Chile](eruptions/hudson-ho/README.md) survives in nine lake cores east and northeast of the volcano. Eight lie within 107 km of the caldera. A 2 cm bed at [Lago Shaman](data/audits/hudson-ho/README.md) extends the record to 215 km, although its local age estimate is older than the eruption.
+[Hudson Ho, Chile](eruptions/hudson-ho/README.md) survives in ten lake cores and a fen core. A [42 cm bed at Mallín Pollux](data/audits/hudson-ho/POLLUX.md) is linked by age and thickness. Lago Shaman records 2 cm at 215 km. Without this site the sensitivity fit lacks an outer anchor for volume.
 
 [Monte Burney MB2, Chile](eruptions/monte-burney-mb2/README.md) traces the 4,200-year-old ash from Patagonian bogs and lakes to a [marine core](data/audits/monte-burney-mb2/README.md) in the Strait of Magellan. The 32 sections leave the southern and offshore arcs poorly constrained. More than half of the estimated volume comes from exponential extrapolation.
 

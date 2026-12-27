@@ -1,24 +1,24 @@
 # Sakurajima Bunmei eruption
 
-**Eruption age** 1471–1476 CE · **Mapped fallout** P3 fallout · 115 sites including Matsumoto trench 6. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1471–1476 CE · **Mapped fallout** P3 fallout at 119 sites including four excavations in Sōo. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 115 observations · **0.6968 km³ of bulk fallout** includes 0.5173 km³ inside the 3.36 cm isopach and 0.1795 km³ (25.8%) in the segmented exponential tail. The extended-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.672 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6968 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 119 observations · **0.6851 km³ of bulk fallout** includes 0.5081 km³ inside the 3.36 cm isopach and 0.177 km³ (25.8%) in the segmented exponential tail. The extended-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.6621 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6851 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei) · [Field provenance](../../data/audits/Sakurajima-historical/matsumoto-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/matsumoto.md)
+[Reported CSV](../../data/inputs/sakurajima-bunmei-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei) · [Field provenance](../../data/audits/Sakurajima-historical/kagoshima-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/bunmei/kagoshima.md)
 
-[Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [116 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 3 partial
+[Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [120 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 4 partial
 
-Nested contours narrow sharply west of the vent and widen eastward through the mainland cluster. The 4 cm closure goes beyond the easternmost stations. **Limited contour support (extended-perimeter).**
+The 4 cm outline contains 113 of 119 sites and projects well beyond the eastern excavations. The field gives 15.2 cm within the 10–20 cm Karimata range, 15.8 cm below the 20–30 cm Sekiyama-nishi range and 10.1 cm against 5 cm at Yanagisako. Local preservation varies. **Limited contour support (extended-perimeter).**
 
 ![Sakurajima Bunmei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 109 of 115 accepted records. The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0448 km³ (6.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 113 of 119 accepted records. The largest gap between station bearings spans 182.1° clockwise from 117.9°. It accounts for **0.0432 km³ (6.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 782 cm at the vent. The nearest accepted site is 2.41 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 770 cm at the vent. The nearest accepted site is 2.41 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 105 | 1.638 | 92.4% | 2 | 1.256 | 1.234 |
-| Quadrants | 105 | 2.029 | 88.5% | 2 | 0.754 | 1.602 |
-| Outer distance band | 24 | 1.196 | 100.0% | 0 | — | 0.588 |
+| Geographic blocks | 106 | 1.724 | 88.1% | 3 | 1.187 | 1.280 |
+| Quadrants | 106 | 2.048 | 88.5% | 3 | 0.620 | 1.636 |
+| Outer distance band | 25 | 1.202 | 100.0% | 0 | — | 0.611 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 1.502 | 0.6752 | 3.281 | 0.7633 |
+| 1.507 | 0.6655 | 3.059 | 0.746 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.652 and 4.49 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.653 and 4.53 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

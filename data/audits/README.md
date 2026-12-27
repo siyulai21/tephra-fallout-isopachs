@@ -10,7 +10,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Aira | GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
 | Akutan, younger caldera | [Eastern Aleutian fallout](akutan-1600/README.md) · [Section and contact decisions](akutan-1600/layers.csv) |
 | Al Madinah 1256 | [Composite fall from the Harrat Rahat fissure](al-madinah-1256/README.md) in Saudi Arabia. [Crosswalk](al-madinah-1256/field-marks.csv) between two field maps. |
-| Aniakchak 1931 | [Opening T1 survey](aniakchak-1931/README.md) with 37 measurements, ranges and minima. [Provisional reconstruction](../../eruptions/aniakchak-1931-t1/README.md) · [Sensitivity and field checks](aniakchak-1931/reconstruction/README.md) · [Vent and station checks](aniakchak-1931/POSITION.md) · [Why T2 stays separate](aniakchak-1931/T2.md) |
+| Aniakchak 1931 | [1931 survey](aniakchak-1931/README.md) · [59 sections and the minima at 15 and 38](aniakchak-1931/FIELD.md) [Provisional reconstruction](../../eruptions/aniakchak-1931-t1/README.md) · [Sensitivity and field checks](aniakchak-1931/reconstruction/README.md) · [Vent and station checks](aniakchak-1931/POSITION.md) · [Why T2 stays separate](aniakchak-1931/T2.md) |
 | Askja | 136 Sparks readings, two later rim sections and position checks. [Field audit](askja-1875/README.md) |
 | Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
 | Belbaşhanı | [Plinian and intermittent falls](belbashani/README.md) · [Section and station crosswalk](belbashani/stations.csv) |
@@ -31,18 +31,20 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
+| Hudson Ho | [Eleven sections](hudson-ho/README.md) · [Mallín Pollux and La Trapananda](hudson-ho/POLLUX.md) |
 | Hudson | Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) · [Both August falls](hudson-1991/PHASES.md) · [Aysén Fjord](hudson-1991/AYSEN.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
 | Katla | [1918 tephra in 2019 soil sections](katla-1918/README.md). Site positions, within-section variation and sampling design for preserved deposits. |
 | Kelud, February 2014 | [Full airfall sequence](kelud-2014/README.md), [UGM field data](kelud-2014/field.csv), [station marks and columns](kelud-2014/marks.csv) and [dune sites](kelud-2014/dunes.csv). |
 | Kīlauea, May 1924 | [Halemaʻumaʻu ash and lapilli](kilauea-1924/README.md). [Profile classes, ring labels and four historical readings](kilauea-1924/field-marks.csv). |
-| Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) |
+| Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) · [Kumano marine transect and Yanagisako](kikai-akahoya/kumano.md) |
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Kurile Lake KO | [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) |
 | Monte Burney MB2 | [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |
@@ -54,7 +56,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
 | Mount St. Helens | 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Idaho stands](mount-st-helens-1980/bilderback.md) · [Field audit](mount-st-helens-1980/README.md) |
 | Pelée, 1902 and P5 | [Historical estimates](pelee-1902-may-2/GEOGRAPHY.md) · [Shoreline](pelee-1902-may-2/SHORE.md) · [Outcrop candidates](pelee-1902-may-2/OUTCROPS.md) · [P5 station ranges](pelee-p5-a/RANGES.md) · [Origin-independent test](pelee-p5-a/AFFINE.md) · [Terrain discrepancies](pelee-p5-a/TERRAIN.md) |
-| Okmok II | [Station maps and section decisions](okmok-ii/README.md) · [Seven mapped units at 41 sections](okmok-ii/ledger.csv) |
+| Okmok II | [Station maps and section decisions](okmok-ii/README.md) · [Seven mapped units at 41 sections](okmok-ii/ledger.csv) · [Reindeer Point](okmok-ii/FIELD.md) |
 | Oldoinyo Lengai 2007–08 | [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
 | Pelée P1 | [Basal ash, two pumice falls and earlier surveys](pelee-p1/README.md) · [Station registration and field readings](pelee-p1/READINGS.md) |
 | Novarupta 1912 | [Expedition logs](novarupta-1912/FENNER.md) · [Field audit](novarupta-1912/README.md) |
@@ -62,7 +64,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Raluan Scoria | [New Britain survey](raluan-scoria/README.md) · [Station readings](raluan-scoria/marks.csv) · [Registration](raluan-scoria/controls.csv) |
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
-| Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
+| Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Santa María, October 1902 | [Field logs and regional returns](santa-maria-1902/README.md), [map stations](santa-maria-1902/marks.csv) and [place matches](santa-maria-1902/places.csv). |
@@ -82,5 +84,5 @@ An audit traces a published measurement or bound to a site, records its units an
 | Veiðivötn 1477 | [43 field sites and five separate records](veidivotn-1477/README.md) from the 1477 basaltic fall. [Provisional reconstruction](../../eruptions/veidivotn-1477/README.md). |
 | Vesuvius, 1631 | [Field audit](vesuvius-1631/README.md) · [Section and core positions](../sources/vesuvius-1631/README.md). Main fallout, late ash and the tentative Monticchio bed. |
 | Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |
-| Whakamaru | [Rangitawa Tephra](whakamaru-rangitawa/README.md) · [Land sections](whakamaru-rangitawa/sections.csv) · [Marine holes](whakamaru-rangitawa/cores.csv) |
+| Whakamaru | [Rangitawa Tephra](whakamaru-rangitawa/README.md) · [Land sections](whakamaru-rangitawa/sections.csv) · [Marine holes](whakamaru-rangitawa/cores.csv) · [1124D glass intervals](whakamaru-rangitawa/README.md#checking-the-1124d-sample-intervals) |
 | Youngest Toba Tuff | [Unit 2 ash beds](YTT/unit2.md) · [Marine positions](YTT/marine.md) · [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |

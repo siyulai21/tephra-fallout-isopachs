@@ -1,5 +1,7 @@
 # Aniakchak 1931 · the opening T1 fall
 
+**27 December 2026** · [Field edition at 59 sections](FIELD.md) · [Catalogue maps](../../../eruptions/aniakchak-1931-t1/README.md). The earlier survey and diagnostics below preserve the preceding interpretation.
+
 ## Local section coverage
 
 **aniakchak-1931-t1** · The [contact review](CONTACTS.md) distinguishes the complete 1.8 cm marker at PR126A-127 from the conditional ceiling at PR126A-56. The minimum at Site 10 excludes the disputed upper 5 cm.

@@ -149,7 +149,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
     ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 248, 57, 230),
-    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
+    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
     record = inv.index(datasets(), "slug")[slug]
@@ -169,8 +169,15 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
 
 def test_aniakchak_bomb_screen_and_log_positions():
     rows = inv.index(inv.rows(inv.DATA / "inputs/aniakchak-1931-t1-phases.csv"), "EvidenceID")
-    assert not {"N03-38-T2", "N03-36-T3", "N03-52-T2"} & rows.keys()
-    for n, low in {"1": 12, "2": 23, "15": 23, "30": 27.5, "31": 61.5, "44": 25.2,
+    assert not {"N03-36-T3", "N03-52-T2"} & rows.keys()
+    basal = rows["N03-15-T2"]
+    assert (basal["Phases"], basal["SequenceScope"], basal["PhaseAttribution"]) == (
+        "T2|T1+T2", "phase_subset", "ambiguous")
+    assert sum(r["SectionID"] == "N03-15" for r in rows.values()) == 1
+    wall = rows["N03-38-T2"]
+    assert wall["Phases"] == "T2" and wall["SectionCompleteness"] == "partial"
+    assert int(wall["Limit_cm"]) == 3 + 5 + 6  # F, K and BB only
+    for n, low in {"1": 12, "2": 23, "15": 33, "38": 14, "30": 27.5, "31": 61.5, "44": 25.2,
                    "47": 1, "53": 6.8, "59": 9.7, "66": 27.5, "AC-01": 166.7}.items():
         r = rows[f"N03-{n}-T2"]
         assert r["Kind"] == "lower_limit" and float(r["Limit_cm"]) == low

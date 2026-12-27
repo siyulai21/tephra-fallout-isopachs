@@ -1,24 +1,24 @@
 # Aniakchak, 1931
 
-**Eruption age** May 1931 · **Mapped fallout** Preserved T1, T2 and T3 fallout · 56 of 58 sites give minima. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
+**Eruption age** May 1931 · **Mapped fallout** Preserved T1, T2 and T3 fallout including the Site 38 ash beds. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 58 observations · **0.16 km³ of bulk fallout** includes 0.1124 km³ inside the 2 cm isopach and 0.04759 km³ (29.8%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1564 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.16 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 59 observations · **0.1488 km³ of bulk fallout** includes 0.108 km³ inside the 2 cm isopach and 0.04083 km³ (27.4%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1449 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1488 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Field provenance](../../data/audits/aniakchak-1931/main-crater-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/CONTACTS.md)
+[Reported CSV](../../data/inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-field-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Field provenance](../../data/audits/aniakchak-1931/field-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/FIELD.md)
 
-[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 57 partial
+[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [59 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 58 partial
 
-The tightly spaced southwest contours open into a broad northern oval. Most localities lie near the caldera, with little leverage on the northern closure. **Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown.**
+The 2 cm outline encloses 55 of 59 sites and extends far north of most logs. The 64 cm line encloses the Main Crater cluster. The field gives 89.8 cm at Site 38 against 14 cm of isolated ash and 45.9 cm at Site 15 against a 33 cm minimum. The minima leave total fallout weakly constrained. **Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown.**
 
 ![Aniakchak, 1931 at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 54 of 58 accepted records. The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.00742 km³ (4.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 55 of 59 accepted records. The largest gap between station bearings spans 47.0° clockwise from 170.3°. It accounts for **0.00664 km³ (4.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 129 cm at the vent. The nearest accepted site is 0.256 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 91.5 cm at the vent. The nearest accepted site is 0.222 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 1 | 1.219 | 100.0% | 56 | 1.191 | 0.270 |
-| Quadrants | 1 | 1.390 | 100.0% | 56 | 1.165 | 0.431 |
-| Outer distance band | 1 | 1.465 | 100.0% | 14 | 0.764 | 0.628 |
+| Geographic blocks | 1 | 1.212 | 100.0% | 57 | 1.169 | 0.246 |
+| Quadrants | 1 | 1.548 | 100.0% | 57 | 1.161 | 0.661 |
+| Outer distance band | 1 | 1.496 | 100.0% | 14 | 0.733 | 0.673 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,18 +41,18 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.2406 | 25.1% |
-| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.08852 | 23.7% |
-| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.1521 | 26.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.2115 | 29.4% |
+| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.08827 | 23.7% |
+| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.1233 | 33.5% |
 
-No separate excess map is supported. A subtotal can omit fallout. A single positive section cannot establish a third footprint beyond the northward T1 fall and more rounded T2.
+No separate excess map is supported. A subtotal can omit fallout. Two nearby Main Crater minima cannot establish a separate T3 footprint. Bed A at Site 15 could belong to T1 or T2. Its thickness counts once in the surviving fall.
 
-The soft volume range is 0.07998–0.3199 km³, based on the published single field (0.16 km³). It applies once to the sum.
+The soft volume range is 0.0744–0.2976 km³, based on the published single field (0.1488 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 0.145 | 0.311 |
-| Outer quarter | 1 / 1 | 1.315 | 0.642 |
+| Spatial blocks | 1 / 1 | 0.275 | 0.339 |
+| Outer quarter | 1 / 1 | 0.738 | 0.599 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -60,9 +60,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.7942 | 0.1694 | 0.8149 | 0.1658 |
+| 0.8024 | 0.1553 | 1.084 | 0.1381 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.274 and 4.22 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.264 and 4.76 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

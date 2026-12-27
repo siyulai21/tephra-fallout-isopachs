@@ -1,8 +1,10 @@
 # Kikai–Akahoya sources for Unit A and later ash
 
-[Field decisions](../../audits/kikai-akahoya/README.md) · [Field and input hashes](../../audits/kikai-akahoya/provenance.json) · [Offline replay](../../../benchmarks/kikai_airfall.py)
+[Field decisions](../../audits/kikai-akahoya/README.md) · [Field and input hashes](../../audits/kikai-akahoya/kagoshima-provenance.json) · [Offline replay](../../../benchmarks/kikai_airfall.py)
 
 ## Reproduction inputs
+
+The [Yanagisako and Kumano Basin audit](../../audits/kikai-akahoya/kumano.md) documents the paired excavation layers and [29 GH82-2 core observations](gh82-2.csv). The latter records printed station positions, depths, thicknesses and linked analytical sample IDs from [Nishida and Harada (1987), Tables 1–2](https://nara-edu.repo.nii.ac.jp/records/7982). The [navigation check](../../audits/kikai-akahoya/kumano.md#navigation-check) places station 70 at 33°40.9′ N, resolving a conflict with the printed 33°49.9′ N. The accompanying articles and figures remain at their source repositories.
 
 [Hokuriku coastal cores](hokuriku.csv) record nine boreholes from [Higashino et al. (2014)](https://kanazawa-u.repo.nii.ac.jp/records/29481) and a separate [Kahoku core from Arai et al. (1992)](https://kanazawa-u.repo.nii.ac.jp/records/11589). The [audit](../../audits/kikai-akahoya/README.md#hokuriku-coastal-cores) records the contact checks, map controls and file hashes. The reported thickness field follows the table where it conflicts with the text. The amount and kind fields contain the interpreted constraint.
 

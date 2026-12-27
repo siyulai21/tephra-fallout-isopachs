@@ -1,6 +1,8 @@
 # Two historical Sakurajima sequences at Kurokami
 
-**Current primary survey** · [115 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [119 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Earlier three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
+
+[Four further excavations in Sōo](bunmei/kagoshima.md) add 5 cm at Yanagisako, 10–20 cm at Karimata, 20–30 cm at Sekiyama-nishi and a conditional minimum of 2 cm at Odoriba. The [receipt](kagoshima-provenance.json) records the new input hashes.
 
 [Matsumoto and the GSJ site notes](matsumoto.md) replace the 1 cm ceiling with the 0.3 cm T-6 bed. A second 0.2 cm exposure at 17-E is retained separately for phase analysis. Eight other P3 readings are scaled section estimates.
 
@@ -8,7 +10,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 The same excavation preserves five measurable Bunmei beds with a damaged top and three An-ei units between soils. Keep the beds separate within each eruption. The older maps describe undivided deposits at most other localities.
 
-[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](../../inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
+[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](../../inputs/sakurajima-bunmei-kagoshima-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-kagoshima-fitting.csv) · [Archived map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
 
 ## Shirahama and the bounded P3 sections
 
@@ -18,7 +20,7 @@ The same excavation preserves five measurable Bunmei beds with a damaged top and
 * At Shimayama (pp. 91–92, Fig. 1b), SY3 and SY3CT, No. 3 and SY4 are separate holes within about 30 m. SY3 lies about 0.22 km from P3-L01, inside the 0.31 km registration allowance. Reworked upper material and unresolved overlap with the mapped limit preclude an independent transfer. The SH3 and Shimayama correlations supply no An-ei thickness.
 * [Araya et al. (2024), §3.1](https://doi.org/10.1029/2023JB028558) and [supplement, p. 2, Fig. S1a–b](https://assets-eu.researchsquare.com/files/rs-2138256/v1/21c25f6ef8cc3663d91f65ff.pdf) show the 1471 pumice fall between soils at both outcrops. Use one verified total for the P3 target at each, **210 cm at Yunohira and 10 cm at Nagasakibana**. At Yunohira the four local divisions A–D span about 204 cm by the graphic scale (127.68 PDF points against 62.46 points per metre). Keep the printed 210 cm. The drawing cannot support both that exact total and separate component readings. At Nagasakibana the thin basal bed lies below the 1779 sequence. Neither station is a second face of KURP. The supplement SHA-256 is `f67de6daae2ccb6e971fb21570ce4f64558ef787f9bfd2379facd5bb703c68bf`.
 
-The revised [115-site survey](../../../eruptions/sakurajima-bunmei/README.md) contains 105 measured beds, two minima, five ranges and three upper limits. The [phase register](../../inputs/sakurajima-bunmei-phases.csv) has 120 rows in 113 complete and three partial sections. The [older 114-site file](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/sakurajima-bunmei-kurp-fitting.csv) and [receipt](kurp-provenance.json) retain the pre-Shirahama comparison. SH3-1 appears on [detail 7](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1288b28b0bd04fa2ba11ef36fe0e48f23637f23b/eruptions/sakurajima-bunmei/observations/detail-07.png).
+The revised [119-site survey](../../../eruptions/sakurajima-bunmei/README.md) contains 106 measured beds, three minima, seven ranges and three upper limits. The [phase register](../../inputs/sakurajima-bunmei-phases.csv) has 124 rows in 116 complete and four partial sections. The [older 114-site file](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/sakurajima-bunmei-kurp-fitting.csv) and [receipt](kurp-provenance.json) retain the pre-Shirahama comparison. SH3-1 appears on [detail 7](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1288b28b0bd04fa2ba11ef36fe0e48f23637f23b/eruptions/sakurajima-bunmei/observations/detail-07.png).
 
 ### Influence of Shirahama before the Matsumoto revision
 

@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **6.431 km³ of bulk fallout** includes 4.274 km³ inside the 1.68 cm isopach and 2.156 km³ (33.5%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.754 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.431 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **6.383 km³ of bulk fallout** includes 4.226 km³ inside the 1.68 cm isopach and 2.157 km³ (33.8%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.705 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.383 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mentolat-men1-reported.csv) · [Fitting CSV](../../data/inputs/mentolat-men1-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1) · [Field provenance](../../data/audits/mentolat-men1/provenance.json) · [Field audit and sensitivity](../../data/audits/mentolat-men1/README.md)
+[Reported CSV](../../data/inputs/mentolat-men1-edita-reported.csv) · [Fitting CSV](../../data/inputs/mentolat-men1-edita-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1) · [Field provenance](../../data/audits/mentolat-men1/edita-provenance.json) · [Field audit and sensitivity](../../data/audits/mentolat-men1/EDITA.md)
 
 [Phase observations](../../data/inputs/mentolat-men1-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 16 complete, 1 partial
 
-The narrow proximal nest broadens southeast. The long axis passes east of the southern cluster. The half-centimetre line continues well beyond the measured transects. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (extended-perimeter).**
+The 0.5 cm line encloses 16 of 17 sites. The lobe extends far southeast beyond the land records. At Laguna Edita the field gives 2.46 cm within the 2–3 cm contact range. The broad southern margin has little independent support. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (extended-perimeter).**
 
 ![Mentolat MEN1 (Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 16 of 17 accepted records. The largest gap between station bearings spans 267.0° clockwise from 172.8°. It accounts for **1.01 km³ (15.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 16 of 17 accepted records. The largest gap between station bearings spans 267.0° clockwise from 172.8°. It accounts for **0.999 km³ (15.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 15 | 1.143 | 100.0% | 0 | — | 0.815 |
-| Quadrants | 15 | 2.585 | 91.7% | 0 | — | 2.395 |
-| Outer distance band | 5 | 0.729 | 100.0% | 0 | — | 0.353 |
+| Geographic blocks | 14 | 1.131 | 100.0% | 0 | — | 0.806 |
+| Quadrants | 14 | 2.588 | 90.9% | 0 | — | 2.391 |
+| Outer distance band | 5 | 0.701 | 100.0% | 0 | — | 0.344 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 6.05 | 5.783 | 24.09 | 5.408 |
+| 5.995 | 5.734 | 24.62 | 5.359 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 3.35 and 14.9 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 3.32 and 14.8 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
