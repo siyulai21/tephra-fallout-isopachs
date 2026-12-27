@@ -3313,3 +3313,48 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert endpoints(logs["S936"][0]) == (2, 4)
     assert logs["Q585"][0]["Limit_cm"] == "0.5"
     assert logs["U950"][0]["Thickness"] == "6"
+
+
+def test_whakamaru_field_contacts_and_drill_registers():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "whakamaru-rangitawa"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    audit = DATA / "audits" / slug
+    field = read(audit / "sections.csv")
+    cores = read(audit / "cores.csv")
+    assert len(field) == 28 and len(cores) == 8
+    assert set(groups) == {r["SectionID"] for r in field + cores}
+    assert sum(map(len, groups.values())) == 46
+    assert sum(b[0]["SectionCompleteness"] == "partial" for b in groups.values()) == 7
+
+    # Protect the paired local readings and the cuts below reworked tops.
+    cuts = {"CUR": 20, "GAL": 10, "RAN": 18, "OTA": 90, "HUT": 6, "NAP": 60}
+    paired = [r for r in field if r["Basal_cm"] != "-"]
+    assert len(paired) == 10
+    for row in paired:
+        basal, later = groups[row["SectionID"]]
+        assert (basal["Phases"], later["Phases"]) == ("Basal", "Later")
+        assert basal["Thickness"] == row["Basal_cm"]
+        cut = cuts.get(row["SectionID"].removeprefix("M26-"), 0)
+        assert later["Kind"] == ("lower_limit" if cut else "measurement")
+        assert int(basal["Thickness"]) + int(later["Limit_cm"] or later["Thickness"]) == (
+            int(row["Published_cm"]) - cut
+        )
+
+    def degrees(value):
+        main, *parts = map(Decimal, value.split())
+        offset = sum(part / 60**i for i, part in enumerate(parts, 1))
+        return main - offset if main < 0 else main + offset
+
+    for row in field + cores:
+        beds = groups[row["SectionID"]]
+        for axis, key in (("Lon", "Longitude"), ("Lat", "Latitude")):
+            raw = row[key] if key in row else row["Archive_" + axis.lower()]
+            assert abs(Decimal(beds[0][axis]) - degrees(raw)) <= Decimal("1e-9")
+        if row in cores:
+            assert beds[0]["SequenceScope"] == "undifferentiated_distal"
+            cap = row["SectionID"] in {"RC9-113", "1124D"}
+            assert beds[0]["Kind"] == ("upper_limit" if cap else "measurement")
+            assert (beds[0]["Limit_cm"] or beds[0]["Thickness"]) == row["Published_cm"]

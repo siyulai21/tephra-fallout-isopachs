@@ -6,7 +6,7 @@ Use **Single field** for the primary estimate and **Joint phases** to explore co
 
 ## Reading the map
 
-One independently mappable package distinct from `cumulative_all` or undifferentiated ash qualifies. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage) only ULST qualifies. Of 46 joint maps, 20 have one independently mappable package, including 19 added under the one-package rule. The 22 maps showing only the named sum include 13 of those 20 and nine with multiple packages.
+One independently mappable package distinct from `cumulative_all` or undifferentiated ash qualifies. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage) only ULST qualifies. Of 47 joint maps, 20 have one independently mappable package, including 19 added under the one-package rule. The 22 maps showing only the named sum include 13 of those 20 and nine with multiple packages.
 
 The [development edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/9253d56b49eb23d0159ab9cd3507843d1eddc693/docs/phases) underlies the counts and scores below. Its 222 layers comprise 133 named fields for 132 packages (two Mazama lower pumice lobes), one pooled pumice map, 22 unassigned fields, 22 subtotals and 44 joint maps. A lone package and its subtotal differ only in overlays. Count each component once.
 
