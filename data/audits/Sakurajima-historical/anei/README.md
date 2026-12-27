@@ -1,6 +1,12 @@
 # An-ei P2 field audit
 
-**Current survey.** [Akechi](akechi.md) now contributes a partial 0.03–0.04 cm range. The 97 sections include 91 complete and six partial local records. The earlier field audit below retains the original map reading.
+The [four eastern soil pits](../../../sources/sakurajima-anei/README.md) add 210, 15, 20 and 6 cm readings to the [Akechi edition](akechi.md). The 101 sites yield 87 measurements, eight ranges, five minima and one upper bound. The [phase review](../PHASES.md) records 92 complete and nine partial sections. The 97-site comparison below retains its original thickness counts and omission experiments.
+
+### Effect of the four soil pits
+
+The [101-site reconstruction](../../../../eruptions/sakurajima-anei/README.md) uses the [reported depths](../../../inputs/sakurajima-anei-soil-pits-reported.csv) and [fitting table](../../../inputs/sakurajima-anei-soil-pits-fitting.csv) recorded in the [receipt](soil-pits-provenance.json). The new Steered Phase Shapes estimate is **0.3115 km³**. The 2.38 cm join leaves 0.0934 km³ in the extrapolated tail. Omit all four pits and the [previous 97-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/55a87ae54dbfaaa4a94cbeec35e0421b6a03d554/eruptions/sakurajima-anei/results/steered-phase-shapes) gives 0.3265 km³ including 0.0921 km³ beyond the same join. Using the alternative symbol for pit 18, 161 m away, gives 0.3132 km³. The sparse offshore sector still limits the reconstruction.
+
+At Arimura the mapped depth is 229 cm against 210 cm. At Furusato it is 48 and 53 cm against 15 and 20 cm. At Kōmen it is 19 cm against 6 cm. The latter three pits may have lost upper material. The geographic and outer-band measured log losses increased from 1.551 to 1.691 and from 1.848 to 2.112. The outer test now has 18 measured beds, up from 17. The change mixes fit and test membership.
 
 ## Local section coverage
 

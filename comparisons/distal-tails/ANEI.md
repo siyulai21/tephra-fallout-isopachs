@@ -1,6 +1,6 @@
 # Why four An-ei accounts matter so much
 
-[1779 P2 reconstruction](../../eruptions/sakurajima-anei/README.md) · [Field decisions](../../data/audits/Sakurajima-historical/anei/README.md) · [Reported readings](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Distal comparison](README.md)
+[1779 P2 reconstruction](../../eruptions/sakurajima-anei/README.md) · [Field decisions](../../data/audits/Sakurajima-historical/anei/README.md) · [Reported readings](../../data/replay/sakurajima-anei-second-review-reported.csv) · [Distal comparison](README.md)
 
 The 25 farthest stations are held out together. They include all five quantitative reports beyond Kyushu. The 72 training observations support a final exponential starting at **16 cm** and halving every **4.68 km of square root of area**. The first of the five reports is about 382 km away. Square root of area and distance from the vent are different coordinates. The complete survey can support a different slope.
 

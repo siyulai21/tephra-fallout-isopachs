@@ -915,16 +915,46 @@
       "presentation": {
         "title": "Sakurajima An-ei eruption",
         "age": "1779–1782 CE",
-        "target": "P2 airfall · 97 sites including the Akechi volume per area range",
+        "target": "P2 airfall · 101 sites including four mapped soil pits and the Akechi range",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-anei-second-review-fitting.csv",
-      "reported_file": "inputs/sakurajima-anei-second-review-reported.csv",
+      "file": "inputs/sakurajima-anei-soil-pits-fitting.csv",
+      "reported_file": "inputs/sakurajima-anei-soil-pits-reported.csv",
       "phases_file": "inputs/sakurajima-anei-phases.csv",
-      "audit": "audits/Sakurajima-historical/anei/akechi-provenance.json",
+      "audit": "audits/Sakurajima-historical/anei/soil-pits-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-anei-second-review-fitting.csv",
+          "reported_file": "replay/sakurajima-anei-second-review-reported.csv",
+          "audit": "audits/Sakurajima-historical/anei/akechi-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima An-ei eruption",
+            "age": "1779–1782 CE",
+            "target": "P2 airfall · 97 sites including the Akechi volume per area range",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-anei-second-review-phases.csv",
+          "revision": "55a87ae54dbfaaa4a94cbeec35e0421b6a03d554",
+          "sha256": "2e805e75f0cd7610a37aa5fe5dd2e2fca8e2edad5ed944c4ff1e8eed8e65bcb8",
+          "reported_sha256": "36b632d3b8f272a0d3b1b07f9ef8afcb489d3ef02cfb47327a9adf2e96f674c5"
+        },
+        {
+          "audit": "audits/Sakurajima-historical/anei/akechi-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Sakurajima An-ei eruption",
+            "age": "1779–1782 CE",
+            "target": "P2 airfall · 97 sites including the Akechi volume per area range",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "revision": "55a87ae54dbfaaa4a94cbeec35e0421b6a03d554",
+          "file": "replay/sakurajima-anei-second-review-reported.csv",
+          "sha256": "36b632d3b8f272a0d3b1b07f9ef8afcb489d3ef02cfb47327a9adf2e96f674c5"
+        },
         {
           "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
           "audit": "audits/Sakurajima-historical/anei/provenance.json",
@@ -954,13 +984,43 @@
         "target": "Lower, middle and upper Laacher See Tephra airfall",
         "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
       },
-      "file": "inputs/laacher-see-second-review-fitting.csv",
-      "audit": "audits/Laacher-See/second-review/core-provenance.json",
+      "file": "inputs/laacher-see-nussbaumer-fitting.csv",
+      "audit": "audits/Laacher-See/second-review/nussbaumer-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/laacher-see-second-review-reported.csv",
+      "reported_file": "inputs/laacher-see-nussbaumer-reported.csv",
       "phases_file": "inputs/laacher-see-phases.csv",
       "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/laacher-see-second-review-fitting.csv",
+          "reported_file": "replay/laacher-see-second-review-reported.csv",
+          "audit": "audits/Laacher-See/second-review/core-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "phases_file": "replay/laacher-see-second-review-phases.csv",
+          "revision": "bbfb93a929b2e9d63d2a1b15f17fc6024c56d702",
+          "sha256": "ac5be637accd28ac0b15c720809e128dfc6e86733017fb402710aecf4f1db486",
+          "reported_sha256": "cf0044cd62868f9cdb8b951ccf2917845cc50a0f86f430c7af29bda6b5c5aae7"
+        },
+        {
+          "audit": "audits/Laacher-See/second-review/core-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "revision": "bbfb93a929b2e9d63d2a1b15f17fc6024c56d702",
+          "file": "replay/laacher-see-second-review-reported.csv",
+          "sha256": "cf0044cd62868f9cdb8b951ccf2917845cc50a0f86f430c7af29bda6b5c5aae7"
+        },
         {
           "file": "eruptions/Laacher_See_second_review_fit.csv",
           "reported_file": "eruptions/Laacher_See_second_review.csv",
@@ -1718,13 +1778,43 @@
         "target": "May 18 fallout · field survey, lake beds and preserved ash",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-expanded-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-expanded-reported.csv",
+      "file": "inputs/mount-st-helens-1980-chatcolet-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-chatcolet-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/ritzville-provenance.json",
+      "audit": "audits/mount-st-helens-1980/chatcolet-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-expanded-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-expanded-reported.csv",
+          "audit": "audits/mount-st-helens-1980/ritzville-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-expanded-phases.csv",
+          "revision": "55a87ae54dbfaaa4a94cbeec35e0421b6a03d554",
+          "sha256": "c0664762c86c37dc54e436cf28fe89c635fde149d405b2c842163acb95ab8880",
+          "reported_sha256": "869ca19ab3822c69b86043541e89be96e6d1c3fe9e7efceef179dcf57a478bc4"
+        },
+        {
+          "audit": "audits/mount-st-helens-1980/ritzville-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "revision": "55a87ae54dbfaaa4a94cbeec35e0421b6a03d554",
+          "file": "replay/mount-st-helens-1980-expanded-reported.csv",
+          "sha256": "869ca19ab3822c69b86043541e89be96e6d1c3fe9e7efceef179dcf57a478bc4"
+        },
         {
           "file": "replay/mount-st-helens-1980-pre-ritzville-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-pre-ritzville-reported.csv",

@@ -1,0 +1,25 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "260c6216741c17e66507ab19ae6eb25d31b6f224fa0482a3e31c260deab5ad04",
+      "definition": "P2 fallout with the original Akechi accumulation range and four numbered soil pits from Kobayashi and Shinagawa (1964). Count each locality or section once."
+    }
+  },
+  "accounts": "audits/Sakurajima-historical/anei/README.md",
+  "previous_audit": "audits/Sakurajima-historical/anei/akechi-provenance.json",
+  "phase_register": "inputs/sakurajima-anei-phases.csv",
+  "phase_sha256": "6f43e13605720e242d9376e39f5294aa485e8833e052c541c4169b59c7d64c1b",
+  "fitting_sha256": "29b86e5b9ef2fd5e41f22447c39d2dd9353da76ecf4bef73f9842da7683450f1",
+  "rows_fitted": 101,
+  "reported_events": {
+    "measurement": 87,
+    "interval": 8,
+    "lower_limit": 5,
+    "upper_limit": 1
+  },
+  "source_sha256": {
+    "sources/sakurajima-anei/soil-pits.csv": "2238d6b9c0e4b6d16811cacaa4c503f737ee2824f4a7d17645ec7ffc94e7f2cc",
+    "sources/sakurajima-anei/registration.json": "184727275698af686515f3a4a6e33c2c2dbc17d8a948785ddb20902571b20382",
+    "sources/sakurajima-anei/table-5.csv": "47e4b1cfe419bdf4ff51c7a60c18be0e8873e43a1cd438249a1e98e751e94b59"
+  }
+}

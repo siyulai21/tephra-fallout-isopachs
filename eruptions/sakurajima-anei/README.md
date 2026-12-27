@@ -1,24 +1,24 @@
 # Sakurajima An-ei eruption
 
-**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall · 97 sites including the Akechi volume per area range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 97 observations · **0.3265 km³ of bulk fallout** includes 0.2344 km³ inside the 2.38 cm isopach and 0.0921 km³ (28.2%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3202 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3265 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3115 km³ of bulk fallout** includes 0.2181 km³ inside the 2.38 cm isopach and 0.09343 km³ (30.0%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3056 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3115 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/akechi-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/akechi.md)
+[Reported CSV](../../data/inputs/sakurajima-anei-soil-pits-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-soil-pits-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/soil-pits-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/README.md)
 
-[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 91 complete, 6 partial
+[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [101 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 9 partial
 
-The sharp local gradient relaxes eastward and the thinner contours widen northward. The western side stays short. Offshore arcs bridge a gap between the island and mainland surveys. **Limited contour support (extended-perimeter).**
+The 2 cm outline encloses 96 of 101 sites. The lobe widens northeast across the bay. Near the southern shore the field reaches 229 cm at Arimura (210 cm reported) but overpredicts both Furusato pits by more than a factor of two. Offshore contours bridge unsampled water. Outer-band loss rose as the test set changed. **Limited contour support (extended-perimeter).**
 
 ![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 92 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0259 km³ (7.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 96 of 101 accepted records. The largest gap between station bearings spans 104.2° clockwise from 205.5°. It accounts for **0.0166 km³ (5.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 886 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 933 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 83 | 1.551 | 93.2% | 5 | 0.480 | 1.082 |
-| Quadrants | 83 | 1.525 | 98.5% | 5 | 0.251 | 1.038 |
-| Outer distance band | 17 | 1.848 | 82.4% | 3 | 0.413 | 1.802 |
+| Geographic blocks | 87 | 1.691 | 92.6% | 5 | 0.579 | 1.168 |
+| Quadrants | 87 | 1.726 | 98.5% | 5 | 0.354 | 1.321 |
+| Outer distance band | 18 | 2.112 | 83.3% | 3 | 0.442 | 1.731 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 15.05 | 0.334 | 1.024 | 1.024 |
+| 14.71 | 0.3201 | 1.059 | 1.059 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.85 and 45.6 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.77 and 43.8 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
@@ -59,7 +59,7 @@ The November 1779 P2 fall is recorded in pumice sections on Sakurajima, archaeol
 |---:|---:|---:|---:|---:|
 | 97 | 84 | 5 | 1 | 7 |
 
-Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Observation atlas and site index](observations/README.md)
+Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/replay/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/replay/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

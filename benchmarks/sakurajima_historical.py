@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
@@ -95,6 +96,45 @@ def source_rows(unit):
     return rows
 
 
+def read_soil_pits(base):
+    """Verify the four tabulated beds and recover their mapped positions."""
+    registration = json.loads((base / "registration.json").read_text())
+    for name, digest in registration["artifact_sha256"].items():
+        if sha256((base / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Changed soil pit evidence {name}")
+    with (base / "table-5.csv").open(encoding="utf-8") as stream:
+        ledger = list(csv.DictReader(stream))
+    with (base / "soil-pits.csv").open(encoding="utf-8") as stream:
+        records = list(csv.DictReader(stream))
+    selected = [row for row in ledger if row["EvidenceID"]]
+    pits = {row["EvidenceID"]: row["Pit"] for row in selected}
+    if len(ledger) != 180 or len({row["Pit"] for row in ledger}) != 180:
+        raise ValueError("Check Table 5 pit identifiers")
+    if len(pits) != len(selected) or len(pits) != len(records) or set(pits) != {r["EvidenceID"] for r in records}:
+        raise ValueError("Check the match between soil pits and accepted observations")
+    mapped = {}
+    m_lon, m_lat = registration["metres_per_degree"]
+    for sheet in registration["sheets"]:
+        east, north, scale, angle = sheet["parameters"]
+        for pit in sheet["sites"]:
+            key = pit["id"]
+            if key in mapped:
+                raise ValueError(f"Duplicate mapped soil pit {key}")
+            axes = zip(pit["xy"], registration["registration_px"],
+                       registration["native_px"], sheet["center"], strict=True)
+            x, y = [(v * new / old - offset) * scale for v, new, old, offset in axes]
+            lon = sheet["origin"][0] + (east + x * math.cos(angle) + y * math.sin(angle)) / m_lon
+            lat = sheet["origin"][1] + (north + x * math.sin(angle) - y * math.cos(angle)) / m_lat
+            mapped[key] = (f"{lon:.6f}", f"{lat:.6f}", str(pit["base_cm"] - pit["top_cm"]))
+    if mapped.keys() != pits.keys():
+        raise ValueError("Check mapped soil pit identifiers")
+    for row in records:
+        key = row["EvidenceID"]
+        if key != f"KS64-{int(pits[key]):03}" or mapped[key] != (row["Lon"], row["Lat"], row["Thickness"]):
+            raise ValueError(f"Reconsider the location and contacts at {key}")
+    return records
+
+
 def build(unit, verify):
     name = CASES[unit][0]
     case_dir = AUDIT / name.lower()
@@ -133,9 +173,18 @@ def build(unit, verify):
                       Reference="Tsukui (2011), Appendix 15, pp. 90–91, 93. Akechi, 6–7 gō "
                                 "per square of side 6 shaku up to dusk. Appendix 16 reports "
                                 "fall into the evening. Local accumulation only.")
-        survey = canonical / "sakurajima-anei-second-review-reported.csv"
+        previous = ROOT / "data/replay"
+        survey = previous / "sakurajima-anei-second-review-reported.csv"
         publish(survey, csv_bytes(FIELDS, current))
-        publish(canonical / "sakurajima-anei-second-review-fitting.csv", fitting_bytes(survey))
+        publish(previous / "sakurajima-anei-second-review-fitting.csv", fitting_bytes(survey))
+
+        # Numbered soil pits are separate from the unnumbered Table 3 profiles.
+        current.extend(read_soil_pits(ROOT / "data/sources/sakurajima-anei"))
+        if len({r["EvidenceID"] for r in current}) != len(current):
+            raise ValueError("Duplicate An-ei soil pit")
+        survey = canonical / "sakurajima-anei-soil-pits-reported.csv"
+        publish(survey, csv_bytes(FIELDS, current))
+        publish(canonical / "sakurajima-anei-soil-pits-fitting.csv", fitting_bytes(survey))
     provenance = dict(cases={"principal": dict(definition=f"{name} ({unit}) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
             sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
             rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),

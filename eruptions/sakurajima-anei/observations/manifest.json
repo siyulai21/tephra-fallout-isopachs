@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/sakurajima-anei-second-review-fitting.csv",
-  "input_sha256": "2e805e75f0cd7610a37aa5fe5dd2e2fca8e2edad5ed944c4ff1e8eed8e65bcb8",
+  "input": "data/inputs/sakurajima-anei-soil-pits-fitting.csv",
+  "input_sha256": "29b86e5b9ef2fd5e41f22447c39d2dd9353da76ecf4bef73f9842da7683450f1",
   "presentation": {
     "title": "Sakurajima An-ei eruption",
     "age": "1779\u20131782 CE",
-    "target": "P2 airfall \u00b7 97 sites including the Akechi volume per area range",
+    "target": "P2 airfall \u00b7 101 sites including four mapped soil pits and the Akechi range",
     "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
   },
   "projection": "+proj=laea +lat_0=31.577222222222222 +lon_0=130.6588888888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 5,
-    "Measured": 83,
+    "Measured": 87,
     "Range": 8,
     "Upper limit": 1
   },
-  "n_rows": 97,
+  "n_rows": 101,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -62.12439901166083,
@@ -55,8 +55,8 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -2.2173736783114593,
-        -10.559134184439685,
+        -2.462252904669622,
+        -10.584390786261379,
         11.910517612235282,
         -0.2574581113966097
       ],
@@ -81,7 +81,10 @@
         89,
         90,
         91,
-        92
+        92,
+        99,
+        100,
+        101
       ]
     },
     {
@@ -100,10 +103,10 @@
     {
       "file": "detail-03.png",
       "bounds_km": [
-        -0.2064442186877476,
-        0.1601650147121657,
+        -0.28530063322632654,
+        0.08130860017358676,
         3.051984002131603,
-        5.53906330666833
+        6.303627673716291
       ],
       "input_rows": [
         5,
@@ -116,7 +119,8 @@
         46,
         47,
         48,
-        82
+        82,
+        102
       ]
     },
     {
@@ -146,7 +150,7 @@
       "file": "detail-05.png",
       "bounds_km": [
         3.3444830210089584,
-        7.395922548426236,
+        6.92743012994913,
         11.910517612235282,
         15.984277232376973
       ],
@@ -257,26 +261,26 @@
       6,
       7
     ],
-    "observations": 92
+    "observations": 96
   },
   "row_sources": "data/audits/Sakurajima-historical/anei/localities.csv",
   "row_sources_sha256": "e7284c9b3d44b7a2040c8f7d6cada25d383b53513ab140398cdd020fa087ba60",
-  "reported_input": "data/inputs/sakurajima-anei-second-review-reported.csv",
-  "reported_input_sha256": "36b632d3b8f272a0d3b1b07f9ef8afcb489d3ef02cfb47327a9adf2e96f674c5",
-  "audit": "data/audits/Sakurajima-historical/anei/akechi-provenance.json",
-  "audit_sha256": "e87932e500468e3890020adeb8203a2ff32dc4f52362bfbb8b8d4b60c61855ae",
+  "reported_input": "data/inputs/sakurajima-anei-soil-pits-reported.csv",
+  "reported_input_sha256": "260c6216741c17e66507ab19ae6eb25d31b6f224fa0482a3e31c260deab5ad04",
+  "audit": "data/audits/Sakurajima-historical/anei/soil-pits-provenance.json",
+  "audit_sha256": "b43ca535848fd7d7cf49ca44b66c4e5e08342078299bb2b6460e3b1af230c51d",
   "files_sha256": {
-    "overview.png": "e7ccb96dfbede9bf35eb0145eade394513d7a0d0685e464af656b1359d5f6834",
-    "detail-01.png": "7064f9260dd58bd4d86a32b1d8ef72f4b5dd535e6782b7f1c3b23e79e9cea483",
-    "detail-02.png": "3f0bc9489b9680307a22b141449a481684597e5b3510f68b1dec04483df6978f",
-    "detail-03.png": "1dfdb13cfffd0d3000d60c518379d3732fc18fd77a5979245ff0a68c9b929f11",
-    "detail-04.png": "e2987e9abe35df827c16ba6d140d025cda2414631a83cdfd1e27ae725edaf0cc",
-    "detail-05.png": "e0987dd5b79b7cc995d30ded851e7414579b3416a0886d2ab5d2d2d368d6ac31",
-    "detail-06.png": "561410a1da8cae81af9ef631cc573eb41a40c02abac3320d6bf38112f2f4d687",
-    "detail-07.png": "ca75ab8ad79bd190fece02e52b054b51d8907fda23c363b502c0e32633ad9913",
-    "detail-08.png": "1717fe65d5f4dadee13f4a39fa19dfeefe3e2fcdb943a600a2e33e342d93a520",
-    "near-vent.png": "494ef1ec766dc0002d16428441fe560a16922d0d45cd0a96471958c88fcd76cc",
-    "sites.csv": "049b738e34eeb5da280824486a76d1851bc683f64dadb7303662c9fc9b86a639",
-    "README.md": "54a3944790ce40cdb86a09db9965919729e671a195e2190973e9eded4f7e685a"
+    "overview.png": "6603416619192ae7df57a92b3b4d9763e9a174c76c004fb817a69b32ac9588d0",
+    "detail-01.png": "21d5669e1c7cf04057a4971f9881402995bd4c6d6207cf66eb53b8ca48a7c5e1",
+    "detail-02.png": "15d921cac96ed251545547935ac9431cad80a362c5391c8ad1f8cab0a4e9c213",
+    "detail-03.png": "9cba6e3f743c42bdcfddaf7b6d74255114fe2d489bcefc848f6b5030610bc36e",
+    "detail-04.png": "3d76884db466655cbdc1171211bb9f557cf5cac80d18e62960227360763bb775",
+    "detail-05.png": "f9558ac86ca62d85100145c26abb7b256edf1724561e868aa3d384213edb47e4",
+    "detail-06.png": "a56bef3ac44ae6f83e708c814f5df5ebf56fbfb571c388f2ad2664e3d4d9893f",
+    "detail-07.png": "1114573951d5abbf76beb6550ff85cad91d3eee7abca6c07eb40e53a7d96892a",
+    "detail-08.png": "f5fa8413a79068bc755e0ff0ca9b514926d09d7a193f89bdf130628f972ba121",
+    "near-vent.png": "c5c7bfa94680aabe5b2bb9a2505a942aa243ff44f7c3227560764653e441a539",
+    "sites.csv": "84f9db785f1ba5430d8e1f7be0dcac7e0a3f02be0bfd7f33cd4942d134d378ba",
+    "README.md": "f632741d3ba5e5b96205b2c1ef0913f63c22695af2f55e9a3f5c2423da66c390"
   }
 }

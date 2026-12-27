@@ -324,6 +324,25 @@ def test_kurokami_excavation_uses_separate_horizons():
     assert [r["Thickness"] for r in p2] == ["40", "30", "30"]
 
 
+def test_sakurajima_pit_depths_and_bounded_packages():
+    slug = "sakurajima-anei"
+    survey = expanded_rows(slug)
+    groups = sections(slug)
+    before = read(DATA / TABLES[slug]["previous_inputs"][0]["reported_file"])
+    assert list(survey.values())[:97] == before
+    pits = read(DATA / "sources/sakurajima-anei/soil-pits.csv")
+    assert list(survey.values())[97:] == pits
+    for number, top, base in [(1, 20, 230), (17, 45, 60), (18, 30, 50), (165, 40, 46)]:
+        key = f"KS64-{number:03d}"
+        bed, = groups[key]
+        assert Decimal(survey[key]["Thickness"]) == Decimal(bed["Thickness"]) == base - top
+        assert (bed["Lon"], bed["Lat"]) == (survey[key]["Lon"], survey[key]["Lat"])
+        assert bed["SectionCompleteness"] == ("complete" if number == 1 else "partial")
+    for bed, in (groups["I16-2701"], sections("sakurajima-bunmei")["S2-I11"]):
+        assert (bed["SequenceScope"], bed["SectionCompleteness"], bed["PhaseAttribution"]) == (
+            "cumulative_all", "complete", "certain")
+
+
 def test_hunga_preserved_stages_and_marine_caps():
     groups = sections("hunga-2022")
     survey = expanded_rows("hunga-2022")
@@ -611,8 +630,10 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     added = {r["section"] for r in decisions if not r["previous_cm"]}
     retired = {r["section"] for r in decisions if not r["current_cm"]}
     assert retired == {"LST-518", "LST-551"}
-    assert len(added) == 15 and len(groups) == 162
-    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added
+    roesch = read(DATA / "audits/Laacher-See/second-review/roesch.csv")
+    cores = {r["section"] for r in roesch}
+    assert len(added) == 15 and len(cores) == 4 and len(groups) == 166
+    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -873,7 +894,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
-                              "MSH-G81-A", "MSH-G81-D", "MSH-G81-E"}),
+                              "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
@@ -1166,7 +1187,8 @@ def test_helens_section_intervals_and_interim_observations():
                 assert (b["Kind"], b["Thickness"]) == ("measurement", "1.7")
     for key, cm in (("20N", "2.54"), ("22N", "5.08")):
         b, = groups["MSH-OBS-" + key]
-        assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
+        assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "ambiguous")
+        assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
 @pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 106, 10), ("fuji-1707", 140, 8)])
@@ -1503,10 +1525,11 @@ def test_ytt_companion_recoveries_are_not_extra_regional_stations():
 
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
-    editions = TABLES[slug]["previous_inputs"]
-    prior = read(DATA / editions[1]["reported_file"])
+    editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
+    prior = read(DATA / editions[2]["reported_file"])
     current = expanded_rows(slug)
-    assert list(current.values())[:213] == read(DATA / editions[0]["reported_file"])
+    for count, edition in zip((216, 213), editions[:2], strict=True):
+        assert list(current.values())[:count] == read(DATA / edition["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
     for suffix, mm in {"3166": "20", "3167": "5", "3168": "0.25", "3180": "5", "3186": "7"}.items():
@@ -1533,7 +1556,18 @@ def test_helens_preserved_beds():
     for suffix in ("JD1", "JD10", "JD14", "JD17", "JD21", "TB12", "UA3166", "UA3167", "UA3168", "UA3186"):
         bed, = groups["MSH-" + suffix]
         assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "ambiguous"
-    assert len(current) == 216
+    for key in ("MSH-MORTON", "MSH-MOSSYROCK"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
+    key = "MSH-SK83-CL"
+    bed, = groups[key]
+    lake, = (r for r in read(DATA / "sources/mount-st-helens-1980/reinspection/skille-1983.csv")
+             if r["place"] == "Chatcolet Lake" and r["site_type"] == "deep")
+    assert lake["overburden_mm_autumn_1982"] == "12.7"
+    assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
+    assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
+        "lower_limit", "undifferentiated_distal", "partial")
+    assert len(current) == 217
 
 
 def test_bounded_distal_beds_and_interim_ash():
@@ -2611,6 +2645,29 @@ def test_laacher_lake_contacts_and_swiss_boreholes():
             mm = [Decimal(x) for x in log["mm"].lstrip("~").split("–")]
             assert endpoints(row) == (mm[0] / 10, mm[-1] / 10)
             assert row["PhaseAttribution"] == "ambiguous"
+
+
+def test_nussbaumer_cores_have_distinct_logs_and_no_inherited_member():
+    groups = sections("laacher-see")
+    original, = groups["LST-632"]
+    assert "Trüttlikon" not in original["Site"]
+    assert original["PhaseAttribution"] == "ambiguous"
+    assert original["Thickness"] == "0.5"
+    coords = {(original["Lon"], original["Lat"])}
+    logs = read(DATA / "audits/Laacher-See/second-review/roesch.csv")
+    mm = {"Nu 1": 5, "Nu 4": 3, "Nu 8": 10, "Nu 10": 2}
+    assert {log["core"] for log in logs} == set(mm)
+    for log in logs:
+        bed, = groups[log["section"]]
+        position = log["lon"], log["lat"]
+        assert (bed["Lon"], bed["Lat"]) == position and position not in coords
+        coords.add(position)
+        thickness = Decimal(log["base_cm"]) - Decimal(log["top_cm"])
+        assert thickness * 10 == mm[log["core"]]
+        assert endpoints(bed) == (thickness, thickness)
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+        assert bed["PhaseAttribution"] == "unknown" and bed["Phases"] == "undifferentiated"
 
 
 def test_upper_scoriae_1_falls_share_only_the_photographed_face():

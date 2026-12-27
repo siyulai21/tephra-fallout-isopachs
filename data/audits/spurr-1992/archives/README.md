@@ -56,6 +56,8 @@ The [MP 164 sample extract](mp164-samples.csv) joins the December 2017 GeoDIVA s
 | 443 and 452–453 | `920924-4` at 4,600 ft on Kidazgeni Glacier, linked to Stop 35. August material `92AMm111` has the same position. | Harbin and colleagues' Stop 35, p. 140, is a September andesite at 1,402 m (4,600 ft). August survey field 35 is a different context at a reported 2,300 ft. A number or shared coordinates cannot unite these samples across eruptions. |
 | 449–451 | `92AMm102` collected August 21. The archive questions the airfall interpretation. | The positions describe material classified as Other. No bed depth or event assignment accompanies those analyses. |
 
+The USGS [field tables](../../../sources/spurr-1992/samples.csv) distinguish published station numbers from field identifiers. In OFR 01-370 table 3, **field 35 is station A1**. The 5,792 g collected from 0.0225 m² yield 257,422 g/m². The thickness cell is empty. Table 5 gives **field 56N for S3**, with 50–110 mm. The “3” in Gardner’s identifier cannot by itself tie the September samples to that field stop or the photographed bed.
+
 The workbook includes years and numerical date serials in the same column. Both the original value and the calendar rendering are retained. A January 1 date could encode only the year. Collection dates alone cannot assign eruption dates.
 
 ## An annual bed at pit CP5
@@ -65,6 +67,12 @@ Kristi Wallace's [2003 thesis](https://avo.alaska.edu/explore/reference/3405), [
 [Table 1 GPS values](wallace-table-1.csv) and the [archived station positions](mp164-wallace.csv) allow a check on the pit location. Wallace does not specify a datum there. [Using NAD83](wallace-checks.csv) puts CP5 just 2.4 m from the archive point and 7.387 km from the mapped vent. NAD27 with the survey shift gives a 131 m gap and range 7.302 km. Both exceed the quoted 6 km. The other three thesis locations also exceed their stated ranges by 1.37–2.26 km for either GPS interpretation. Datum choice alone cannot resolve the differences. The archived position gives 3,061 ft in the [modern elevation grid](../../../sources/spurr-1992/), with 2,948–3,178 ft within 250 m, compared with the 2,500 ft bench description on PDF p. 43.
 
 August deposition fits the broad geography. The archived pit is 493 m from A4 (4–5 cm) and 815 m from A5 (3 cm). However, similarity to the measured thickness cannot decide the event and also serve as independent verification. The later vegetated surface, bioturbation and variable thickness reported by Wallace are additional cautions. Compare the three `CP5-annual` rows as alternative associations of one pit. A forward check would combine predictions from all three eruptions once at CP5, explicitly allowing uncertain preservation. No phase is assigned from an interpreted footprint.
+
+### Can the glass analyses date the 5 cm bed?
+
+Wallace (PDF p. 40) attributes the CP5 deposits to fallout from the eruption cloud. Table 6d (PDF pp. 61–62) distinguishes two glass populations **within AT 210**. A and B average 61.37 and 76.70 wt% SiO₂. The plus sign marks analysis of glass in a juvenile lapillus. The prose on p. 69 describes a single rhyolitic composition in a clast, while §4.2.1.a.4 describes bimodal populations at CP5 and Fig. 18a compares 14 andesitic analyses within AT 210. These observations give no vertical boundary or separate depth for either population.
+
+The [thesis comparison](https://avo.alaska.edu/pdfs/Wallace.thesis_reduced.pdf#page=165) of independently dated material illustrates the ambiguity. Andesite glass from June and August proximal lapilli (92JBS01 and 92AMm111B) has a similarity coefficient of 0.93. The August and September distal samples (AVO-PAT and 19B) give 0.97. Neither pair includes CP5. Keep [CP92-CP5](../../../inputs/spurr-1992-phases.csv) once as an incomplete 1992 record. The minimum assumes local preservation without net concentration in tundra. The pit log and chemistry leave both the month and the number of eruptions represented unresolved.
 
 ## Sources, transformations and verification
 

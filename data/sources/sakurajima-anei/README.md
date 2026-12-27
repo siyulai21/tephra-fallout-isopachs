@@ -1,0 +1,44 @@
+# Four An-ei pumice beds in eastern Sakurajima
+
+**27 December 2026** · [Four observations](soil-pits.csv) · [All 180 Table 5 pit identifiers](table-5.csv) · [Coordinates and hashes](registration.json) · [Published reconstruction](../../../eruptions/sakurajima-anei/README.md)
+
+[Kobayashi & Shinagawa (1964), 桜島の土壌に関する研究](https://ir.kagoshima-u.ac.jp/records/6589) surveyed eastern Sakurajima in October 1960 through March 1961. The [earlier audit](../../audits/Sakurajima-historical/anei/README.md) used their grain-size samples. **Table 5 separately records numbered soil pits.** Join the pit and horizon columns on each left page to the aligned remarks on the right. The pairs below give depths below ground in centimetres. Subtract the shallower depth once per pit.
+
+| Pit and map check | Depths | Preserved bed | Section evidence |
+|---|---|---|---|
+| [KS64-001](KS64-001-review.png) · [pixels](KS64-001.png) · Arimura | 20–230 | **210 cm** | Pp. 108–109. Uncultivated land. Horizon 2 is gravel, between the 20 cm surface soil and buried soil from 230 cm. Tables 1 and 4 repeat these boundaries on pp. 100 and 106. |
+| [KS64-017](KS64-017-review.png) · [pixels](KS64-017.png) · Furusato | 45–60 | **15 cm** | Pp. 108–109. Orchard. Horizon 1 ends at 45 cm and 3 begins at 60 cm. Remarks supply both gravel boundaries. |
+| [KS64-018](KS64-018-review.png) · [pixels](KS64-018.png) · Furusato | 30–50 | **20 cm** | Pp. 108–109. Field soil to 30 cm. The remarks give both depths. The following 65 cm entry belongs to pit 19 and gives only its pumice top. |
+| [KS64-165](KS64-165-review.png) · [pixels](KS64-165.png) · Kōmen | 40–46 | **6 cm** | Pp. 114–115. The remarks specifically name 安永ボラ層 and underlying buried soil. Table 1 p. 102 independently aligns samples above 40 and below 46 cm at this cultivated pit. |
+
+### What these intervals represent
+
+All four belong to the **Arimura soil series** (有村統), including the one in the Kōmen district. The authors describe its one older pumice bed, horizon II, as An-ei on pp. 87–89, Fig. 1. Younger Taishō material in the surface horizon can have been mixed by cultivation or removed. The description of 1–3 m is a typical profile. It does not set a minimum for any site. Pits 1, 17 and 18 say ボラ層, so their age assignments rely on the logged soil series. Pit 165 gives the eruption explicitly. The single pumice-gravel bed over older soil and the district descriptions on pp. 103–104 support a fall interpretation. These correlations predate modern glass checks. They do not resolve the internal P2 pulses.
+
+At pit 1 the log follows the continuous gravel through both contacts to older soil. Use it as one complete local P2 package. The paper describes no intervening bed or missing upper unit there. [Imura (1998)](https://www.jstage.jst.go.jp/article/kazan/43/5/43_KJ00001052599/_pdf) distinguishes fall above earlier current deposits in this sector. No historical mixed burial depth enters the calculation. At 17, 18 and 165 the thin preserved bands occur in worked ground. Given the surface disturbance described on p. 87, the regional contrast in thickness and the possibility of upper-bed loss, treat each as a **partial section**. The measured quantities remain the two-contact gravel thicknesses. No estimate of missing ash or pulse membership enters the measurements.
+
+### Table coverage and comparison with previous sites
+
+The review followed 桜島, 安永ボラ, 有村統, 浮石礫層 and 埋没土 through the university record, text, tables, soil maps and [Nishihara et al. supplementary register](../sakurajima-satsuma/nishihara-2022-tables.xlsx). Table 5, pp. 108–117, has 180 different printed pit identifiers including primes. The [ledger](table-5.csv) groups repeated horizons within each identifier. Four yield both contacts. At the other 176 the P2 base remains open or the listed depths concern soil, ash, Taishō gravel, lava or other facies. In particular, 90 and 80 cm at pits 92 and 119 locate the top of P2. Neither bounds its thickness. Tables 1 and 4 also list Kurokami-series 68, 69, 73, 81 and 83 at Shioyagamoto without a bounded P2 thickness. Tables 2 and 6 give aggregate properties.
+
+The seven accepted Table 3 stations on p. 104 lack matching pit IDs. Arimura's 300 cm column supplies grain sizes from its upper and middle levels. The Kōmen 300 cm sample comes from a middle level. Neither corresponds to the numbered pit samples. Lettered gravel marks on the maps lack a printed Table 3 key. Retain the original approximate positions of those two records. The Table 3 Yunojiri entry assigns An-ei to the underlying lava and Taishō to the sampled gravel.
+
+[Nishihara et al. (2022)](https://doi.org/10.3389/feart.2022.988373), Table S3, lists Iwamatsu and Kobayashi (1984), Kobayashi (1986a), Kobayashi and Ezaki (1996) and Moriwaki (1994, additions 2010) for the literature P2 compilation. It omits the 1964 soil survey. Nearest preceding stations by WGS84 distance are P2-L27 (200 cm, 365 m from pit 1), P2-L26 (85 cm, 512 m and 287 m from 17 and 18) and KS64-KO (300 cm, 815 m from 165). KS64-AR is 506 m from pit 1. Map errors allow geographic overlap, especially near pits 1 and 18. Distinct sampling records, depths and sources support separate observations. An original station crosswalk, field notebooks or a revised age assignment could change this decision.
+
+### Where the pits were dug
+
+No station coordinates surfaced in the paper, university record or supplementary register. Use only the positions from the maps. Numbered dots are sampling pits. Bare dots show trial pits and lettered dots mark gravel sampling. Four bounded rows needed geolocation. The original [Fig. 6, printed p. 125](https://ir.kagoshima-u.ac.jp/record/6589/files/KJ00000067550.pdf#page=41) and [Fig. 9, p. 128](https://ir.kagoshima-u.ac.jp/record/6589/files/KJ00000067550.pdf#page=44) show all the symbols. The indexes and small original-pixel quotations here identify and check those four readings.
+
+![Figure 6 with numbered pointers to pits 1, 17 and 18 and shoreline registration](figure-6.jpg)
+
+![Figure 9 with a numbered pointer to pit 165 and shoreline registration](figure-9.jpg)
+
+Rereading the scans at native size and fourfold enlargement on 27 December was a self-check. The picks for 1 and 165 remained immediately above their labels. For 17 the upper symbol is next to plain 17. The lower one beside the road appears primed. Substituting that symbol would move the site 280 m to 130.648383° E, 31.551780° N. For 18 the first pick was the conspicuous dot lower left at 130.646153° E, 31.555939° N. Enlargement revealed another dot intersecting a hatch directly over 18, much closer to its number, as for neighbouring 19 and 20. Use the latter. The alternatives differ by 161 m. The cards retain both options. None creates a second pit observation.
+
+### Reproducing the location check
+
+[Registration data](registration.json) give the two PDF image frames, shoreline samples and corresponding reference positions, native symbol centres, crop boxes, parameters and checksums. Rotate the first embedded monochrome image on PDF pages 41 and 44 clockwise by 90°. The origin is at top left. For each native centre multiply x by 1769/4047 and y by 1250/2848 to match the rotated full-page 2.1-pixel-per-point render. Subtract the sheet centre in the file. Multiply x by the fitted scale and y by its negative, rotate counterclockwise through the fitted angle, then add the east and north offsets. Divide by 94,900 and 110,880 metres per degree respectively and add the sheet's origin. For example (3183, 1845) gives 130.670893° E, 31.555866° N. On the northern sheet (1151, 697) gives 130.678068° E, 31.628825° N.
+
+Each independent similarity fit uses the listed coastal arcs of the [2020 MAFF agricultural boundaries processed by CODH, CC BY 4.0](https://geoshape.ex.nii.ac.jp/ma/resource/46201.html). Decode and concatenate in the indicated order, project locally as above and interpolate by arc length every 3 m. Minimize mean √(1 + (d/30)²) over nearest shore distances d in metres with SciPy differential evolution, seed 91, population multiplier 16, 130 iterations and default polishing. The two reduced plates show different scales despite their identical printed ratios. The fitted native scales are about 2.34 and 1.08 m per pixel. Dots span roughly 10–12 pixels.
+
+On Fig. 6 the 32 fitted shoreline distances have median 27 m and maximum 106 m. Ten points on the less consistent western shore outside the pit area were omitted after inspection and differ by up to 200 m. On Fig. 9 the 44 fitted distances have median 12 m and maximum 90 m. No independent pit fixes were found. Shoreline change and inland extrapolation, especially around Furusato, limit accuracy. Allow roughly 0.1–0.3 km. The CSV decimals permit replay. No site uncertainty was converted into a thickness error.

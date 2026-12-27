@@ -2,11 +2,11 @@
 
 ## Current field review
 
-[Lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](core-provenance.json) · [Observation atlas](../../../../eruptions/laacher-see/observations/README.md)
+[Swiss member audit and four new cores](swiss-members.md) · [Earlier lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](nussbaumer-provenance.json) · [Observation atlas](../../../../eruptions/laacher-see/observations/README.md)
 
-The [reported](../../../inputs/laacher-see-second-review-reported.csv) and [fitting](../../../inputs/laacher-see-second-review-fitting.csv) tables have 162 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 165 constraints at the same 162 sections. Forty-nine sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
+The [reported](../../../inputs/laacher-see-nussbaumer-reported.csv) and [fitting](../../../inputs/laacher-see-nussbaumer-fitting.csv) tables have 166 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 169 constraints at the same 166 sections. Fifty-three sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
 
-The [second review](localities.csv) and its [source probes](archive-probes.json) preserve the evidence behind 149 earlier observations. Apply [these changes](decisions.csv) before using the records below. In particular, LST-630 now has a ceiling, LST-518 and LST-551 give way to individual core logs, and LST-527 uses HZM-B/C. An occurrence in the earlier probe inventory adds no independent measurement.
+The [second review](localities.csv) and its [source probes](archive-probes.json) preserve the evidence behind 149 earlier observations. Apply [the core review](decisions.csv), remove the Trüttlikon alias from LST-632 and add [four Rösch sections](roesch.csv) to reproduce the present survey. In particular, LST-630 now has a ceiling, LST-518 and LST-551 give way to individual core logs, and LST-527 uses HZM-B/C. An occurrence in the earlier probe inventory adds no independent measurement.
 
 ## Second review archive
 
@@ -112,7 +112,7 @@ convert lst.png -crop 130x120+280+575 +repage -scale 400% NU01-detail.png
 
 The only pit dot rereads at (345,633) px from the top left, about 6 px across. With north up and 102 px per 5 km, the offset from the town centre (340,612) is 245 m east and 1,029 m south. Apply that vector on WGS84 to [GeoNames](https://download.geonames.org/export/dump/DE.zip) 2863732 (7.32728 E, 50.41421 N), giving 7.331 E, 50.405 N. Independent checks at Kruft (350,675, 2883471), Laacher See (249,610, 2882146) and Plaidt (437,667, 2853471) give pit estimates of (7.330,50.402), (7.337,50.402) and (7.329,50.408). Allow roughly kilometre-scale uncertainty in this sketch. GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a repeat reading by one reviewer.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Current phase table SHA-256 `71e25eda9337c146f26adf610e44e739201ed263aca38eab3dfdf532e33d8150`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Current phase table SHA-256 `4b16d36fbd7b06deed18d21eff5332836b00229af1f1f7bdde8a70a2cc6a197c`.
 
 ## Coverage and reproducibility
 
