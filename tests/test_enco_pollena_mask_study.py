@@ -34,15 +34,15 @@ def test_original_paired_rows_and_known_exceptions():
     np.testing.assert_array_equal(main+ash, table.total_cm)
     np.testing.assert_array_equal((main > 0) & (ash > 0) & (table.erosion_flag != "Y"), table.group == "complete")
     np.testing.assert_array_equal(table.reported_kind == "measurement", table.group == "complete")
-    # The replay binds to 61df518f. Check the matching on-disk fitting edition when present.
+    # The signed original survey is restored alongside the expanded field edition.
     path = ROOT / "data/replay/vesuvius-pollena-472-pre-irpinia-fitting.csv"
-    if path.is_file() and sha256(path.read_bytes()).hexdigest() == INPUT:
-        fit = pd.read_csv(path)
-        by_row = table.sort_values("fitting_row")
-        np.testing.assert_array_equal(fit.EvidenceID, by_row.evidence_id)
-        np.testing.assert_array_equal(fit.Thickness, by_row.total_cm)
-        np.testing.assert_allclose(fit.Lon, by_row.longitude, atol=1.e-9, rtol=0.)
-        np.testing.assert_allclose(fit.Lat, by_row.latitude, atol=1.e-9, rtol=0.)
+    assert sha256(path.read_bytes()).hexdigest() == INPUT
+    fit = pd.read_csv(path)
+    by_row = table.sort_values("fitting_row")
+    np.testing.assert_array_equal(fit.EvidenceID, by_row.evidence_id)
+    np.testing.assert_array_equal(fit.Thickness, by_row.total_cm)
+    np.testing.assert_allclose(fit.Lon, by_row.longitude, atol=1.e-9, rtol=0.)
+    np.testing.assert_allclose(fit.Lat, by_row.latitude, atol=1.e-9, rtol=0.)
 
 
 def test_held_predictions_and_both_nonspatial_benchmarks():

@@ -18,7 +18,7 @@ from benchmarks.wrapped_angular.volume_trial import geometry, ROSTER, sample, SI
 from benchmarks.wrapped_angular.volume_proposal import Contrast
 
 
-def test_complete_grid_and_pinned_cases():
+def test_complete_grid_and_pinned_cases(di_vito_replay):
     assert N_SHAPE == 882 and N_LABEL == 225792
     attrs = attributes(np.arange(N_LABEL))
     assert attrs["extreme"].sum() == 16 * 3 * 64

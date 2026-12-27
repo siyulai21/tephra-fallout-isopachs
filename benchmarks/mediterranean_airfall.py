@@ -15,6 +15,7 @@ from benchmarks.phase_sources import phase_bytes, phase_row
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
 SLUG = "vesuvius-pollena-472"
+STEM = f"{SLUG}-di-vito-2024"
 VENT = (14.426, 40.821)
 DEFINITION = ("Somma–Vesuvius, 472 CE Pollena eruption. Primary fallout including "
               "the main sequence and late ash, excluding current and lahar deposits.")
@@ -144,7 +145,7 @@ def field_database():
 
 
 # Structure midpoints at Aeclanum and street midpoint at Atripalda.
-# See IRPINIA.md for the site ties, uncertainty and overlap decisions.
+# See the Pollena audit README for the site ties, uncertainty and overlap decisions.
 IRPINIA = {
     "ABE-IIa": ("Abellinum · Via Cesinali IIa", "14.826299", "40.914308"),
     "AEC-B10": ("Aeclanum · Baths Room 10", "15.009453", "41.055262"),

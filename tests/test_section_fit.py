@@ -110,8 +110,11 @@ def test_section_fit_keeps_unnamed_beds_and_one_constraint_per_log(tmp_path, mon
     from src.empirical_isopach.visualization import deposit_field
 
     def fit(data, latitude):
-        assert len(data.xy) == 126
+        assert len(data.xy) == 127
         assert data.reported_minimum.sum() == 89
+        # One bounded section for both beds of Abellinum IIa.
+        np.testing.assert_allclose(np.exp(data.log_value[data.interval]), [47.])
+        np.testing.assert_allclose(np.exp(data.interval_log_upper[data.interval]), [61.])
         return SimpleNamespace(base=None)
 
     def sample(view, data, latitude, n_angles):
