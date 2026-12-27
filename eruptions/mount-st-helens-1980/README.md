@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 216 observations · **0.9733 km³ of bulk fallout** includes 0.9128 km³ inside the 0.0186 cm isopach and 0.06057 km³ (6.2%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9614 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9733 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 217 observations · **0.9701 km³ of bulk fallout** includes 0.9094 km³ inside the 0.0186 cm isopach and 0.06075 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9581 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9701 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/ritzville-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-chatcolet-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-chatcolet-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/chatcolet-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [218 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 31 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [219 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 32 partial
 
-The narrow east-northeast axis bends gradually east. The 1 cm line reaches the far transect and the half-centimetre line closes smoothly beyond it. Many thin flank sites remain outside. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 141/216 records.**
+The narrow east-northeast lobe turns east. The 0.5 cm line encloses only 142 of 217 sites. Thin flank stations lie outside and the eastern closure extends beyond the last transect. At deep Chatcolet Lake the mapped 1.23 cm is consistent with the conditional 0.63 cm minimum. Sediment focusing could invalidate that bound. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 142/217 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 141 of 216 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.016 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 142 of 217 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.016 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 182 | 1.669 | 93.1% | 28 | 0.856 | 1.022 |
-| Quadrants | 182 | 2.523 | 92.6% | 28 | 1.179 | 3.000 |
-| Outer distance band | 51 | 1.825 | 96.1% | 3 | 0.821 | 0.884 |
+| Geographic blocks | 182 | 1.666 | 93.1% | 29 | 0.817 | 1.022 |
+| Quadrants | 182 | 2.522 | 92.6% | 29 | 1.216 | 2.999 |
+| Outer distance band | 51 | 1.825 | 96.1% | 4 | 0.746 | 0.884 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.9866 | 0.9617 | 2.101 | 0.9402 |
+| 0.9835 | 0.9584 | 2.107 | 0.9372 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.725 and 1.51 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.723 and 1.51 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -1,10 +1,10 @@
 # Mount St. Helens eruption
 
-**Steered Phase Shapes** · 216 accepted observations · 18 May 1980 · May 18 fallout · field survey, lake beds and preserved ash
+**Steered Phase Shapes** · 217 accepted observations · 18 May 1980 · May 18 fallout · field survey, lake beds and preserved ash
 
-**0.9733 km³ of bulk fallout** includes 0.9128 km³ inside the 0.0186 cm isopach and 0.06057 km³ (6.2%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9614 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9733 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.9866 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.725 and 1.514 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.9701 km³ of bulk fallout** includes 0.9094 km³ inside the 0.0186 cm isopach and 0.06075 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9581 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9701 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.9835 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.7231 and 1.51 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
-**Check before use.** Limited contour support (extended-perimeter). The 0.5 cm line encloses only 141/216 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** Limited contour support (extended-perimeter). The 0.5 cm line encloses only 142/217 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 182 | 1.669 | 93.1% | 28 | 0.856 | 1.022 |
-| Quadrants | 182 | 2.523 | 92.6% | 28 | 1.179 | 3.000 |
-| Outer distance band | 51 | 1.825 | 96.1% | 3 | 0.821 | 0.884 |
+| Geographic blocks | 182 | 1.666 | 93.1% | 29 | 0.817 | 1.022 |
+| Quadrants | 182 | 2.522 | 92.6% | 29 | 1.216 | 2.999 |
+| Outer distance band | 51 | 1.825 | 96.1% | 4 | 0.746 | 0.884 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,11 +35,11 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 0.5 | 555 km | 74.0° | 4/110 | 2/24 | 4 | 0 |
-| 1 | 466 km | 72.2° | 6/89 | 3/18 | 8 | 0 |
-| 2 | 329 km | 69.0° | 2/52 | 3/9 | 14 | 2 |
-| 4 | 61.3 km | 66.2° | 10/30 | 1/1 | 4 | 0 |
-| 8 | 3.58 km | 70.2° | 11/11 | — | 0 | 1 |
+| 0.5 | 551 km | 74.0° | 4/110 | 2/25 | 4 | 0 |
+| 1 | 461 km | 72.0° | 5/89 | 3/18 | 8 | 0 |
+| 2 | 326 km | 69.0° | 3/52 | 3/9 | 14 | 2 |
+| 4 | 61.2 km | 66.2° | 11/30 | 1/1 | 4 | 0 |
+| 8 | 3.57 km | 70.2° | 11/11 | — | 0 | 1 |
 
 ## Thickness and area
 

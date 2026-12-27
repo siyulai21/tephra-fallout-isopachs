@@ -1,6 +1,6 @@
 {
-  "input": "data/inputs/laacher-see-second-review-fitting.csv",
-  "input_sha256": "ac5be637accd28ac0b15c720809e128dfc6e86733017fb402710aecf4f1db486",
+  "input": "data/inputs/laacher-see-nussbaumer-fitting.csv",
+  "input_sha256": "198fcf408814d73daafb42265d9bf416bf1c16392227c0cf17662842ed6a7cca",
   "presentation": {
     "title": "Laacher See eruption",
     "age": "13,006 \u00b1 9 cal yr BP",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 9,
-    "Measured": 84,
+    "Measured": 88,
     "Range": 56,
     "Upper limit": 13
   },
-  "n_rows": 162,
+  "n_rows": 166,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -210.31631223459866,
@@ -103,7 +103,11 @@
         146,
         147,
         148,
-        149
+        149,
+        164,
+        165,
+        166,
+        167
       ]
     },
     {
@@ -394,15 +398,15 @@
     ]
   },
   "row_sources": "data/inputs/laacher-see-phases.csv",
-  "row_sources_sha256": "71e25eda9337c146f26adf610e44e739201ed263aca38eab3dfdf532e33d8150",
-  "reported_input": "data/inputs/laacher-see-second-review-reported.csv",
-  "reported_input_sha256": "cf0044cd62868f9cdb8b951ccf2917845cc50a0f86f430c7af29bda6b5c5aae7",
-  "audit": "data/audits/Laacher-See/second-review/core-provenance.json",
-  "audit_sha256": "63a2c6f8923886c5745333ce68864c3b07392d96a4be2a60f5133c731db04860",
+  "row_sources_sha256": "4b16d36fbd7b06deed18d21eff5332836b00229af1f1f7bdde8a70a2cc6a197c",
+  "reported_input": "data/inputs/laacher-see-nussbaumer-reported.csv",
+  "reported_input_sha256": "de169c0b06b1e78c8d6d953f40b443e89923112dadb685a26a2ae2ed8206f2bd",
+  "audit": "data/audits/Laacher-See/second-review/nussbaumer-provenance.json",
+  "audit_sha256": "efa119d9d8ce929ab04f7c8a73750d3bb61370af0fe826bdf1c9b9c416307041",
   "files_sha256": {
-    "overview.png": "27170bcf05909ebf2c45e969b28f0ac78ccfabd00713396ca8c73fe5cf9895fa",
+    "overview.png": "7a2f8122240ec12eeb0a0c2c08055dd7b52c798ca19d6b8155261dcc90171e48",
     "detail-01.png": "2084081247c65ce803a746310928fe2aff75764c10a8119b38e867bb5c5d289c",
-    "detail-02.png": "1a6b2d6d89ec644c710995c9ac8cfe69c49874f6b9adf85a79fbce909a0ada68",
+    "detail-02.png": "c09e168822fd13aa54476942ba70d0297a6f4561b618944cf4f838031d404e60",
     "detail-03.png": "e2d62cdadc7abcf24c1cd267776e508d3a787183a9f4d46896f36ef606058554",
     "detail-04.png": "bd7191119dd29a46f3728ffb93b2ebe22b14b5d3e324dcf7740072b9b6e94453",
     "detail-05.png": "0a3d8fa70d9c80ee2b31cb79123ba35a0e8ea8a2ac55f0a7430c9077ed8d5ec6",
@@ -416,7 +420,7 @@
     "detail-13.png": "e8f371b2527c415a4b79b0e4a2d948a06c83d22dcc9641233a822cb0fd2f15e1",
     "detail-14.png": "6984f38624862a8d48ae8fde9c8813e9236019c53d6a644aaeb838484041b861",
     "near-vent.png": "732d40dd47b8e79e7d187cc3a74ed25f8afabc3784e249f4d52ffe8b333c5b82",
-    "sites.csv": "2d70c0461aecd3595c610f1dc76d467e8658a2ea283559d8017057dbdd9c68ef",
-    "README.md": "5e1d40448ce56859da308bf4360ae8ba299db972ebc2594adaaa49aeef7236b0"
+    "sites.csv": "62432291b4a9afb7b1963d7322ceb8ed9b2b34bd3ed8341baaf226eb6f2b7693",
+    "README.md": "b3273a75edba0c5aa681a533274d5cd278deb190e1043ba9ceb90ebdbd639ebb"
   }
 }

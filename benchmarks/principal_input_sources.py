@@ -147,6 +147,8 @@ def provenance_reader(slug):
         keyed = lookup(rows, "evidence_id", accepted="accepted_csv_row")
     elif slug == "sakurajima-anei":
         keyed = lookup(rows, "EvidenceID", accepted="accepted_csv_row")
+        with (AUDITS.parent / "sources/sakurajima-anei/soil-pits.csv").open(encoding="utf-8", newline="") as stream:
+            pits = lookup(csv.DictReader(stream), "EvidenceID")
     elif slug in {"b-tm", "ilopango-tbj", "pinatubo-1991-layer-c"}:
         keyed = lookup(rows, "EvidenceID" if slug == "pinatubo-1991-layer-c" else "id")
 
@@ -395,6 +397,12 @@ def provenance_reader(slug):
             if family == "GSJ":
                 label = f'{citation}, site {identity.removeprefix("GSJ-")}'
         elif slug == "sakurajima-anei":
+            if identity in pits:
+                pit = pits[identity]
+                check_position(raw, pit, "Lat", "Lon")
+                if source != pit["Reference"] or raw["Thickness"] != pit["Thickness"]:
+                    raise ValueError(f"An-ei depth or citation differs from soil survey: {identity}")
+                return identity, source, "Kobayashi & Shinagawa (1964), Table 5"
             row = keyed[identity]
             check_position(raw, row, "Lat", "Lon")
             if int(row["accepted_csv_row"]) != number:

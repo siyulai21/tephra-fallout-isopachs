@@ -343,10 +343,13 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
     assert len(table.readings) == 85
     assert {r.phases for r in table.readings if r.section == "WSW"} == {"A", "B", "M"}
     assert {r.phases for r in table.readings if r.section == "MP"} == {"P"}
-    assert sum(r.scope == "phase_subset" for r in table.readings) == 47
-    assert sum(r.scope == "undifferentiated_distal" for r in table.readings) == 34
+    survey = [r for r in table.readings if r.section.startswith("K")]
+    assert len(survey) == 81
+    assert {(r.scope, r.attribution, r.phases) for r in survey} == {
+        ("phase_subset", "ambiguous", "A+B+M|A+M|B+M|M")
+    }
     op = design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)
-    assert len(op.operators) == 51 and len(op.unresolved) == 34
+    assert len(op.operators) == 85 and not op.unresolved
 
 
 def test_sii_aks_reconcile_survey_positions_and_fall_qualifiers():
