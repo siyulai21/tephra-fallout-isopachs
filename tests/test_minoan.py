@@ -66,7 +66,7 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     fitting, _ = audited_data(record["path"])
     minima = reported.lower_censored & ~reported.interval
     row_ids = reported.row_ids[minima]
-    assert len(row_ids) == 64 and reported.interval.sum() == 12
+    assert len(row_ids) == 66 and reported.interval.sum() == 12
     survey = pd.read_csv(home / "data" / record["reported_file"])
     precursor, = survey.index[survey.EvidenceID == "EV-S36"] + 2
     assert precursor in row_ids and survey.loc[precursor - 2, "Limit_cm"] == 3.5
@@ -77,7 +77,11 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     earlier = next(r for r in record["previous_inputs"] if "pre-pulse-overlay" in r["file"])
     prior, _ = read_observations(home / "data" / earlier["reported_file"])
     original = prior.row_ids[prior.lower_censored & ~prior.interval]
-    assert len(original) == 63 and set(row_ids) == set(original) | {precursor}
+    previous = pd.read_csv(home / "data" / earlier["reported_file"])
+    old_minima = set(previous.EvidenceID.iloc[original - 2])
+    assert len(original) == 63
+    assert set(survey.EvidenceID.iloc[row_ids - 2]) == old_minima | {"EV-S36", "K23-041", "K23-057"}
+    assert "K23-049" in set(previous.EvidenceID) - set(survey.EvidenceID)
     assert (sites.set_index("row_id").loc[original, "kind"] == "point").all()
     current = pd.read_csv(home / "eruptions/minoan/results/steered-phase-shapes/sites.csv")
     assert current.row_id.is_unique and set(current.row_id) == set(fitting.row_ids)

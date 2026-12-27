@@ -593,14 +593,32 @@
       "presentation": {
         "title": "Minoan eruption of Santorini (Thera)",
         "age": "17th–16th century BCE",
-        "target": "Precursory, Plinian and co-ignimbrite airfall · 169 sites",
+        "target": "Precursory, Plinian and co-ignimbrite airfall · 168 sites",
         "age_source": "https://doi.org/10.1371/journal.pone.0274835",
         "proximal_min_half_width_km": 15
       },
-      "file": "inputs/minoan-occurrence-review-fitting.csv",
-      "audit": "audits/Minoan/occurrence-review/pulse-overlay-provenance.json",
+      "file": "inputs/minoan-aegean-fitting.csv",
+      "audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/minoan-pre-aegean-fitting.csv",
+          "reported_file": "replay/minoan-pre-aegean-reported.csv",
+          "audit": "audits/Minoan/occurrence-review/pulse-overlay-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Minoan eruption of Santorini (Thera)",
+            "age": "17th–16th century BCE",
+            "target": "Precursory, Plinian and co-ignimbrite airfall · 169 sites",
+            "age_source": "https://doi.org/10.1371/journal.pone.0274835",
+            "proximal_min_half_width_km": 15
+          },
+          "phases_file": "replay/minoan-pre-aegean-phases.csv",
+          "revision": "200b75524666b9193bc31258cbb6a37900d64d4e",
+          "sha256": "60a2df5d5b7fa7eb5ac4e1c7cd8ecdf44ea464139c5eafeba3dc004db3651846",
+          "reported_sha256": "694e6813b20874cc11169abe87f7989a9ceef9ffce59b632748a06148e3f46c0"
+        },
         {
           "file": "replay/minoan-pre-pulse-overlay-fitting.csv",
           "reported_file": "replay/minoan-pre-pulse-overlay-reported.csv",
@@ -670,9 +688,9 @@
           "reported_sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
         }
       ],
-      "reported_file": "inputs/minoan-occurrence-review-reported.csv",
+      "reported_file": "inputs/minoan-aegean-reported.csv",
       "phases_file": "inputs/minoan-phases.csv",
-      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json"
+      "archive_evidence": "audits/Minoan/occurrence-review/archive-aegean.json"
     },
     {
       "name": "Ilopango TBJ (total primary airfall)",
@@ -2130,16 +2148,33 @@
       "presentation": {
         "title": "Cerro Hudson eruption",
         "age": "8–15 August 1991",
-        "target": "Both August falls · 27 minima, five ranges and 98 measured beds",
+        "target": "Both August falls · 27 minima, five ranges and 100 measured beds",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
       },
-      "file": "inputs/hudson-1991-expanded-fitting.csv",
-      "reported_file": "inputs/hudson-1991-expanded-reported.csv",
+      "file": "inputs/hudson-1991-magdalena-fitting.csv",
+      "reported_file": "inputs/hudson-1991-magdalena-reported.csv",
       "phases_file": "inputs/hudson-1991-phases.csv",
-      "audit": "audits/hudson-1991/aysen-provenance.json",
+      "audit": "audits/hudson-1991/magdalena-provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/hudson-1991/archive-serena.json",
+      "archive_evidence": "audits/hudson-1991/archive-magdalena.json",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-1991-pre-magdalena-fitting.csv",
+          "reported_file": "replay/hudson-1991-pre-magdalena-reported.csv",
+          "audit": "audits/hudson-1991/aysen-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-1991/archive-serena.json",
+          "presentation": {
+            "title": "Cerro Hudson eruption",
+            "age": "8–15 August 1991",
+            "target": "Both August falls · 27 minima, five ranges and 98 measured beds",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+          },
+          "phases_file": "replay/hudson-1991-pre-magdalena-phases.csv",
+          "revision": "200b75524666b9193bc31258cbb6a37900d64d4e",
+          "sha256": "d254ba996fa4b9d9d91852cccfa200a9ea2f16251483e3d1752454afa90a2681",
+          "reported_sha256": "eff25a96a67b549c4eabcb4beaf07abebedb12196b8694938b876c9c4dcabc42"
+        },
         {
           "file": "replay/hudson-1991-pre-aysen-fitting.csv",
           "reported_file": "replay/hudson-1991-pre-aysen-reported.csv",
@@ -2760,13 +2795,32 @@
         "target": "Cumulative ash and lapilli fall across all explosive phases",
         "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
       },
-      "file": "inputs/oldoinyo-lengai-2007-sequence-fitting.csv",
-      "reported_file": "inputs/oldoinyo-lengai-2007-sequence-reported.csv",
+      "file": "inputs/oldoinyo-lengai-2007-fieldmarks-fitting.csv",
+      "reported_file": "inputs/oldoinyo-lengai-2007-fieldmarks-reported.csv",
       "phases_file": "inputs/oldoinyo-lengai-2007-phases.csv",
-      "audit": "audits/oldoinyo-lengai-2007/provenance.json",
+      "audit": "audits/oldoinyo-lengai-2007/fieldmarks-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/oldoinyo-lengai-2007/archive-sites.json",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/oldoinyo-lengai-2007-pre-fieldmarks-fitting.csv",
+          "reported_file": "replay/oldoinyo-lengai-2007-pre-fieldmarks-reported.csv",
+          "audit": "audits/oldoinyo-lengai-2007/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/oldoinyo-lengai-2007/archive-sites.json",
+          "presentation": {
+            "title": "Oldoinyo Lengai (Tanzania)",
+            "age": "2007–08 CE",
+            "target": "Cumulative ash and lapilli fall across all explosive phases",
+            "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
+          },
+          "phases_file": "replay/oldoinyo-lengai-2007-pre-fieldmarks-phases.csv",
+          "revision": "200b75524666b9193bc31258cbb6a37900d64d4e",
+          "sha256": "571a7c3d3cd7ff086008370b17311db16d6915d96f095273e80b3e0e1e40f052",
+          "reported_sha256": "770020f0dc68d87fc9f4f849ec81af103f17d9a0b6b83804bc1c15d6696ec785"
+        }
+      ]
     },
     {
       "name": "Corbetti, Wendo Koshe Younger Pumice",
@@ -3248,16 +3302,32 @@
       "presentation": {
         "title": "Kurile Lake KO (Kamchatka, Russia)",
         "age": "8.40 ± 0.02 cal ka BP",
-        "target": "Kurile Lake airfall · 57 sites including eight on Paramushir",
+        "target": "Kurile Lake airfall including the northern Kurils and Magadan",
         "age_source": "https://doi.org/10.1594/PANGAEA.995594"
       },
-      "file": "inputs/kurile-lake-ko-fitting.csv",
-      "reported_file": "inputs/kurile-lake-ko-reported.csv",
+      "file": "inputs/kurile-lake-ko-baikovo-fitting.csv",
+      "reported_file": "inputs/kurile-lake-ko-baikovo-reported.csv",
       "phases_file": "inputs/kurile-lake-ko-phases.csv",
-      "audit": "audits/kurile-lake-ko/paramushir-provenance.json",
+      "audit": "audits/kurile-lake-ko/baikovo-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/kurile-lake-ko-pre-baikovo-fitting.csv",
+          "reported_file": "replay/kurile-lake-ko-pre-baikovo-reported.csv",
+          "audit": "audits/kurile-lake-ko/paramushir-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Kurile Lake KO (Kamchatka, Russia)",
+            "age": "8.40 ± 0.02 cal ka BP",
+            "target": "Kurile Lake airfall · 57 sites including eight on Paramushir",
+            "age_source": "https://doi.org/10.1594/PANGAEA.995594"
+          },
+          "phases_file": "replay/kurile-lake-ko-pre-baikovo-phases.csv",
+          "revision": "200b75524666b9193bc31258cbb6a37900d64d4e",
+          "sha256": "6d8641a57ce9945520be5f3eb50aada8c279a4b52cc50bf25e943109bc2406d8",
+          "reported_sha256": "279dbcabfef6b10f56c5340cb74b533c4d1cebb197400db686fa94d28b97e8a5"
+        },
         {
           "file": "replay/kurile-lake-ko-pre-paramushir-fitting.csv",
           "reported_file": "replay/kurile-lake-ko-pre-paramushir-reported.csv",

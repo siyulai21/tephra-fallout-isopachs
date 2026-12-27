@@ -629,7 +629,8 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
         elif len(beds) > 1:
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
         elif r["Kind"] == "lower_limit" and beds[0]["Kind"] == "measurement":
-            assert key.startswith("BS76-") or key in {"LST-517", "LST-533", "T13-MEG", "W20-PHIRA"}
+            assert key.startswith("BS76-") or key in {"LST-517", "LST-533", "T13-MEG", "W20-PHIRA",
+                                                       "K23-041", "K23-057"}
             assert beds[0]["Thickness"] == r["Limit_cm"] and beds[0]["SectionCompleteness"] == "partial"
         else:
             assert all(beds[0][k] == r[k] for k in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"))
@@ -679,6 +680,16 @@ def test_minoan_logged_facies_and_component_qualifiers():
         else:
             assert [(b["Phases"], b["Thickness"]) for b in groups[key]] == [
                 (phase, cm) for phase, cm in [("A", a), ("CIA", cia)] if cm]
+    for key, cm in (("K23-041", "4"), ("K23-057", "80")):
+        bed, = groups[key]
+        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("A", cm, "partial")
+        assert bed["Kind"] == "measurement" and bed["ThicknessCompleteness"] == "complete"
+        assert "Fig. 2a" in bed["Reference"]
+    inventory = json.loads((DATA / TABLES["minoan"]["archive_evidence"]).read_text())
+    assert "K23-049" not in groups
+    assert next(r for r in inventory["sites"] if r["id"] == "K23-049")["reading"] == "occurrence_only"
+    mixed, = groups["K23-050"]
+    assert (mixed["Phases"], mixed["PhaseAttribution"], mixed["Thickness"]) == ("A|A+CIA", "ambiguous", "12")
     assert endpoints(groups["K23-008"][0]) == (2, 4)
     assert groups["K23-088"][0]["SequenceScope"] == "undifferentiated_distal"
     for r in read(audit / "bond-1976/readings.csv"):
@@ -703,7 +714,7 @@ def test_minoan_join_only_isolated_four_pulse_exposure():
     assert {k for k in groups if k.startswith("EV-P")} == eligible.keys() - joined
     survey = expanded_rows("minoan")
     assert {k for k in survey if k.startswith("EV-")} == {"EV-S36"}
-    assert len(survey) == 169 and len(groups) == 192
+    assert len(survey) == 168 and len(groups) == 191
     anchor = eligible["EV-P1-36"]
     geod = Geod(ellps="WGS84")
     overlay = read(src / "overlay.csv")
@@ -2036,7 +2047,10 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
             seen = set()
             current = read(DATA / case[table])
             if slug == "minoan":
-                marine = read(DATA / case["previous_inputs"][0][table])
+                overlay = next(x for x in case["previous_inputs"] if "pre-aegean" in x["file"])
+                before_pulses = next(x for x in case["previous_inputs"] if "pre-pulse-overlay" in x["file"])
+                current = read(DATA / overlay[table])
+                marine = read(DATA / before_pulses[table])
                 if table == "reported_file":
                     assert current[:-1] == marine and current[-1]["EvidenceID"] == "EV-S36"
                 else:
@@ -2086,7 +2100,28 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 75 and len(survey) == 57 and fits.keys() == survey.keys()
+    assert len(groups) == 84 and len(survey) == 66 and fits.keys() == survey.keys()
+    cliff, = read(folder / "shumshu.csv")
+    assert int(cliff["Base_cm"]) - int(cliff["Top_cm"]) == 19
+    assert (cliff["Lon"], cliff["Lat"]) == ("156.1951500", "50.7201500")
+    assert survey["IKIP00-SUM1"]["Thickness"] == cliff["Reported_cm"] == "19"
+    ledger = read(folder / "magadan.csv")
+    repeats = {r["EvidenceID"] for r in ledger if r["Decision"] == "overlap"}
+    assert repeats == {"GOLUBOY", "PRY", "EK4", "ALUT"} and repeats <= survey.keys()
+    magadan = {r["EvidenceID"]: r for r in ledger if r["Adopted_cm"]}
+    assert set(magadan) == {f"G14-{n:02d}" for n in (1, 4, 6, 8, 9, 10, 12, 13)}
+    assert set(magadan) == {key for key in survey if key.startswith("G14-")}
+    for key in (*magadan, "IKIP00-SUM1"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
+        for field in ("Lon", "Lat", "Thickness", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
+            assert bed[field] == survey[key][field] == fits[key][field]
+        if key in {"G14-04", "G14-06", "G14-08", "G14-09", "G14-10"}:
+            assert bed["Kind"] == "upper_limit"
+            assert Decimal(bed["Limit_cm"]) == 100 * Decimal(magadan[key]["Maximum_m"].replace(",", "."))
+    assert endpoints(survey["G14-12"]) == (1, Decimal("1.5"))
+    assert endpoints(survey["G14-13"]) == (5, 10)
+    assert survey["G14-01"]["Thickness"] == "3"
     # Figure 6 gives YA / GA in cm. The first field alone belongs to KO.
     marks = read(folder / "paramushir.csv")
     expected = {"B06": "10/6", "B11": "8/5", "B15": "8/4", "B14": "10/1+",

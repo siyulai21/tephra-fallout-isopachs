@@ -100,8 +100,31 @@ def verify(publisher_workbook=None):
     assert digest(survey) == marine["cases"]["principal"]["sha256"]
     assert digest(current["path"]) == marine["fitting_sha256"]
     assert current["path"].read_bytes() == fitting_bytes(survey)
-    # Replay the original 168, followed by one independently keyed precursor section.
-    principal = rows(survey)
+    # The station and precursor edits precede the sedimentological reassessment.
+    overlay = next(r for r in current["previous_inputs"] if "pre-aegean" in r["file"])
+    principal = rows(ROOT / "data" / overlay["reported_file"])
+    changes = {r["EvidenceID"]: r for r in rows(AUDIT / "aegean.csv")}
+    assert changes.keys() == {"K23-041", "K23-049", "K23-050", "K23-057"}
+    latest = {r["EvidenceID"]: r for r in rows(survey)}
+    assert len(latest) == len(rows(survey)) == len(principal) - 1
+    for original_row in principal:
+        key = original_row["EvidenceID"]
+        if key not in changes:
+            assert latest[key] == original_row
+            continue
+        core = changes[key]
+        assert (original_row["Site"], original_row["Thickness"]) == (core["Core"], core["Prior_cm"])
+        if key == "K23-049":
+            assert key not in latest
+            continue
+        expected = dict(original_row, Refs=latest[key]["Refs"], Thickness_basis=latest[key]["Thickness_basis"])
+        if core["Plinian_cm"]:
+            scale = (float(core["Scale_base_cm"]) - float(core["Scale_top_cm"])) / (
+                float(core["Axis_base_px"]) - float(core["Axis_top_px"]))
+            span = float(core["Bed_base_px"]) - float(core["Bed_top_px"])
+            assert round(span * scale) == int(core["Plinian_cm"])
+            expected.update(Kind="lower_limit", Limit_cm=core["Plinian_cm"], Thickness="")
+        assert latest[key] == expected and "Sparks & Huang" in latest[key]["Refs"]
     extra, = principal[len(accepted):]
     assert (extra["EvidenceID"], extra["Kind"], extra["Limit_cm"]) == ("EV-S36", "lower_limit", "3.5")
     for prior, new in zip(accepted, principal[:len(accepted)], strict=True):

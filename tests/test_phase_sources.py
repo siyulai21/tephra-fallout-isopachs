@@ -529,7 +529,7 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 152 and len({r["SectionID"] for r in p.values()}) == 135
+    assert len(p) == 154 and len({r["SectionID"] for r in p.values()}) == 137
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
@@ -541,7 +541,7 @@ def test_hudson_two_falls_and_partial_columns():
     interim = {f"H91-I0{i}" for i in range(1, 6)}
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     assert set(design(table, phases).unresolved) == interim
-    assert len(strict.unresolved) == 108
+    assert len(strict.unresolved) == 110
     assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
@@ -549,8 +549,8 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 130
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 5, "measurement": 98}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 132
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 5, "measurement": 100}
     ay = p["H91-AY20"]
     assert (ay["SequenceScope"], ay["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
     for row in (ay, survey["H91-AY20"], fit["H91-AY20"]):
@@ -579,6 +579,14 @@ def test_hudson_two_falls_and_partial_columns():
     assert (fit["H91-SD4"]["Lower_cm"], fit["H91-SD4"]["Upper_cm"]) == ("4", "11")
     land = inv.index(inv.rows(inv.DATA / "sources/hudson-1991/terrestrial_measurements.csv"), "Sample_ID")
     assert "re-working" in land["LS_G04"]["Notes"]
+    for code, cm in (("LM_G05", "3.8"), ("LM_G06", "4.8")):
+        key, pit = f"H91-T-{code}", land[code]
+        assert key not in {r["id"] for r in archive["sites"]}
+        assert (p[key]["Lon"], p[key]["Lat"]) == (pit["E"], pit["N"])
+        assert p[key]["Thickness"] == survey[key]["Thickness"] == fit[key]["Thickness"] == cm
+        assert (p[key]["PhaseAttribution"], p[key]["SectionCompleteness"]) == ("unknown", "complete")
+        assert abs(sum(int(pit[f"Thickness measurement {i} (mm)"]) for i in range(1, 5))
+                   - 4 * int(pit["Mean_T (mm)"])) <= 2
     total = sum(int(land["LLP_W02"][f"Thickness measurement {i} (mm)"]) for i in range(1, 5))
     bracket = fit["H91-T-LLP_W02"]
     assert bracket["Kind"] == "interval"
