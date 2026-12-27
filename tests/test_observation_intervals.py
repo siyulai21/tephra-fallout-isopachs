@@ -49,7 +49,7 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (339, 184, 31, 0, 124)
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (342, 184, 31, 0, 127)
     assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
@@ -79,8 +79,18 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     assert rainier["B2020-104"]["Kind"] == "interval"
     with resolve_dataset("Mazama").open(newline="") as stream:
         latest = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
-    assert {key: latest[key] for key in rainier} == rainier
-    assert latest.keys() - rainier.keys() == {
+    pre_soils, = (item for item in record["previous_inputs"]
+                  if item["file"] == "replay/mazama-pre-oregon-soils-fitting.csv")
+    with (data_directory() / pre_soils["file"]).open(newline="") as stream:
+        bogs = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
+    assert len(bogs) == 339 and sum(r["Kind"] == "upper_limit" for r in bogs.values()) == 124
+    assert {key: latest[key] for key in bogs} == bogs
+    ceilings = {"NRCS-STEIGER": "124.46", "NRCS-SHUKASH": "99.06", "NRCS-DEEPDISH": "259.08"}
+    assert latest.keys() - bogs.keys() == ceilings.keys()
+    for key, limit in ceilings.items():
+        assert (latest[key]["Kind"], latest[key]["Limit_cm"]) == ("upper_limit", limit)
+    assert {key: bogs[key] for key in rainier} == rainier
+    assert bogs.keys() - rainier.keys() == {
         "C1989-" + code for code in ("BOW", "NUM", "MCG", "EMG", "GR7", "BEN",
                                      "SNY", "MFK", "CBB", "CL1", "CL4")}
     montana, = (item for item in record["previous_inputs"] if item["file"] == "replay/mazama-montana-fitting.csv")
