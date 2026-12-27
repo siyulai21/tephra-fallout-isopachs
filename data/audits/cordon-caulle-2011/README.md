@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [105 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [106 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+
+[The Brazo Rincón core](RINCON.md) adds the 1 cm graded T4 bed. Its low thickness and diffuse upper boundary warrant caution.
 
 [Forest soils](FOREST.md) add four localities measured before activity ended. The two Meliquina stands share one position. Only the natural woodland enters the survey.
 

@@ -1,10 +1,10 @@
 # Shikotsu caldera-forming eruption · Observation atlas
 
-**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 297 sites including the Satsunai section. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
-All 296 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 297 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Audit provenance](../../../data/audits/shikotsu-1/kagawa-provenance.json) · [Source ledger](../../../data/inputs/shikotsu-1-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Audit provenance](../../../data/audits/shikotsu-1/satsunai-provenance.json) · [Source ledger](../../../data/inputs/shikotsu-1-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -46,18 +46,18 @@ Sites previously grouped in [Detail 22](detail-22.png) now have a separate [Deta
 | [20](detail-20.png) · A | 5 | 14 × 9.66 km |
 | [21](detail-21.png) | 3 | 0.32 × 0.96 km |
 | [22](detail-22.png) | 1 | 0.0041 × 0.0041 km |
-| [23](detail-23.png) | 1 | 17.7 × 23.5 km |
+| [23](detail-23.png) | 1 | 18.9 × 23.5 km |
 | [24](detail-24.png) | 2 | 12 × 8.84 km |
-| [25](detail-25.png) | 15 | 32.4 × 60.3 km |
+| [25](detail-25.png) | 16 | 33.5 × 63.2 km |
 | [26](detail-26.png) | 3 | 47.1 × 135 km |
 | [27](detail-27.png) | 6 | 21.3 × 17.8 km |
 | [28](detail-28.png) | 13 | 28.2 × 27.9 km |
-| [29](detail-29.png) | 10 | 22.8 × 13.7 km |
+| [29](detail-29.png) | 10 | 22 × 13.7 km |
 | [30](detail-30.png) | 3 | 0.75 × 1.08 km |
-| [31](detail-31.png) | 6 | 12.1 × 23.8 km |
-| [32](detail-32.png) | 5 | 8.93 × 14 km |
-| [33](detail-33.png) | 14 | 86.7 × 46.1 km |
-| [34](detail-34.png) | 12 | 196 × 175 km |
+| [31](detail-31.png) | 7 | 11.9 × 25.5 km |
+| [32](detail-32.png) | 4 | 7.66 × 12.4 km |
+| [33](detail-33.png) | 14 | 86.7 × 46.5 km |
+| [34](detail-34.png) | 12 | 194 × 176 km |
 | [35](detail-35.png) | 4 | 295 × 382 km |
 | [36](detail-36.png) · A | 18 | 46.1 × 50.4 km |
 | [37](detail-37.png) · A | 17 | 38.5 × 128 km |

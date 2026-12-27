@@ -1,8 +1,8 @@
 # Tōya caldera-forming eruption
 
-**Steered Phase Shapes** · 77 accepted observations · 109 ± 3 ka · Widespread Tōya ash and basal Unit 1 fallout · 77 sites
+**Steered Phase Shapes** · 82 accepted observations · 109 ± 3 ka · Widespread Tōya ash and basal Unit 1 fallout · 82 sites
 
-**32.65 km³ of bulk fallout** includes 23.14 km³ inside the 2.83 cm isopach and 9.508 km³ (29.1%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 32.36 km³. The whole-Earth median map integrates directly to 54.02 km³. The pointwise 25th and 75th percentile surfaces integrate to 23.44 and 329.3 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**34.23 km³ of bulk fallout** includes 24.1 km³ inside the 2.83 cm isopach and 10.13 km³ (29.6%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 33.9 km³. The whole-Earth median map integrates directly to 56.36 km³. The pointwise 25th and 75th percentile surfaces integrate to 24.81 and 327.8 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 50 | 1.450 | 96.2% | 7 | 0.473 | 1.420 |
-| Quadrants | 50 | 1.562 | 97.5% | 7 | 0.491 | 1.020 |
-| Outer distance band | 12 | 0.919 | 100.0% | 1 | 0.091 | 0.389 |
+| Geographic blocks | 50 | 1.469 | 96.0% | 7 | 0.461 | 1.439 |
+| Quadrants | 50 | 1.558 | 97.5% | 7 | 0.483 | 1.018 |
+| Outer distance band | 12 | 0.933 | 100.0% | 1 | 0.136 | 0.412 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,15 +29,15 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 46.0° clockwise from 98.2°. It accounts for **7.98 km³ (14.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **9.03 km³ (16.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 4 | 459 km | 182.0° | 0/46 | 0/2 | 2 | 1 |
-| 8 | 317 km | 184.0° | 7/42 | 0/2 | 2 | 1 |
-| 16 | 130 km | 191.0° | 15/22 | — | 0 | 1 |
+| 4 | 460 km | 180.5° | 0/46 | 0/2 | 2 | 1 |
+| 8 | 315 km | 183.0° | 7/42 | 0/2 | 2 | 1 |
+| 16 | 127 km | 191.5° | 15/22 | — | 0 | 1 |
 
 ## Thickness and area
 

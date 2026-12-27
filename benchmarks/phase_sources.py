@@ -440,7 +440,9 @@ def mazama_retained(reported):
     # Mullineaux (1974), measured sections A–D, and the two Rainier
     # pedons. D is the primary log for the compiled McNeeley reading.
     sites = index(retained, "EvidenceID")
-    for field in rows(DATA / "audits/Mazama/rainier.csv"):
+    # Bound the Oregon ash mantles using the reported mineral horizons.
+    for field in [*rows(DATA / "audits/Mazama/rainier.csv"),
+                  *rows(DATA / "audits/Mazama/oregon-soils.csv")]:
         key = field["EvidenceID"]
         if key == "B2020-104":
             if sites[key]["Thickness"] != "6":
@@ -1789,6 +1791,9 @@ def calbuco_survey(phases):
                 # CAL112 has a separate original estimate. The surviving range
                 # supplies only a floor for the complete airfall in this edition.
                 basis = "preserved"
+        elif key == "D18-TOT90217-T5":
+            basis, date = "Lake core after extrusion", "February 2017"
+            qualifier = "0–2 cm gray ash at the core top. Surface recovery uncertain."
         elif key == "L24-PIE1-10422-T7":
             basis, date = "Scaled core radiograph and plotted band", "April 2022"
             qualifier = "Inferred reading range. No separate pulse contacts."
@@ -1886,6 +1891,7 @@ def expanded_phase_bytes(slug, phases, survey):
         if slug == "mazama" and key in {
                 "169S-1033B", "169S-1034B", "M2018-OVERLAND", "M2018-SOLDIER",
                 "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
+                "NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
                 "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
                 "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
                 "B2020-182", "B2020-183", "B2020-184",

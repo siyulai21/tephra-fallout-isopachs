@@ -1,24 +1,24 @@
 # Tōya caldera-forming eruption
 
-**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 77 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
+**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout · 82 sites. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 77 observations · **32.65 km³ of bulk fallout** includes 23.14 km³ inside the 2.83 cm isopach and 9.508 km³ (29.1%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 32.36 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 82 observations · **34.23 km³ of bulk fallout** includes 24.1 km³ inside the 2.83 cm isopach and 10.13 km³ (29.6%) in the exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 33.9 km³.
 
-[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/onodai-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/README.md)
+[Reported CSV](../../data/inputs/toya-expanded-reported.csv) · [Fitting CSV](../../data/inputs/toya-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/tokachi-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/tokachi.md)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [77 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 68 complete, 9 partial
+[Phase observations](../../data/inputs/toya-phases.csv) · [82 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 9 partial
 
-The inner oval stretches northeast to southwest across the strait. The western arc and the southern end of the 4 cm outline are weakly sampled.
+The 4 cm loop encloses 78 of 82 sites. The eastern shoulder passes through Tokachi with medians compatible with the five new bounds. Sparse western and southern stations and sensitivity to the two thin symbols limit confidence in closure.
 
 ![Tōya caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 73 of 77 accepted records. The largest gap between station bearings spans 46.0° clockwise from 98.2°. It accounts for **7.98 km³ (14.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 78 of 82 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **9.03 km³ (16.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 21.3 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 21.4 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 50 | 1.450 | 96.2% | 7 | 0.473 | 1.420 |
-| Quadrants | 50 | 1.562 | 97.5% | 7 | 0.491 | 1.020 |
-| Outer distance band | 12 | 0.919 | 100.0% | 1 | 0.091 | 0.389 |
+| Geographic blocks | 50 | 1.469 | 96.0% | 7 | 0.461 | 1.439 |
+| Quadrants | 50 | 1.558 | 97.5% | 7 | 0.483 | 1.018 |
+| Outer distance band | 12 | 0.933 | 100.0% | 1 | 0.136 | 0.412 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 54.02 | 32.33 | 370.9 | 29.4 |
+| 56.36 | 33.89 | 399.8 | 30.79 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.4 and 329 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 24.8 and 328 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

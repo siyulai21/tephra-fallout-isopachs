@@ -21,13 +21,14 @@ BTM_POSITIONS = {
 }
 
 
+OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 162, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 20, 34, 14),
-    ("mazama", 552, set(inv.MAZAMA_ADDITIONS) | RAINIER |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 132),
+    ("mazama", 555, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 135),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -101,7 +102,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 154),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER, 339)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 342)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -586,7 +587,8 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 117, 1]
-    assert len(fields.assumed_totals) == 204 and len(fields.unresolved) == 21
+    assert OREGON.issubset(fields.assumed_totals)
+    assert len(fields.assumed_totals) == 207 and len(fields.unresolved) == 21
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
     assert "S2023-CONNLEY2" not in {r.evidence for r in table.readings}

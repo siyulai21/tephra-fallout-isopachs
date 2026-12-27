@@ -1,0 +1,27 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "6fd692ab5339152b7014121de362287128eb445b41e72934c67b9717c5681acd",
+      "definition": "Stage 9 at HT118 provides an interpreted floor on local airfall. Scattered Stage 3 particles supply no additional bed depth."
+    }
+  },
+  "accounts": "audits/hunga-2022/PHASES.md",
+  "previous_audit": "audits/hunga-2022/phase-provenance.json",
+  "phase_register": "inputs/hunga-2022-phases.csv",
+  "phase_sha256": "bdcb709846ad9064f5c61dca02dd474999e5998edb0ab756bf478ced29051ff6",
+  "fitting_sha256": "df033c7bef023fcf69a9623912338cd67750f0a398623e1156b841a8c1fd045a",
+  "rows_fitted": 63,
+  "reported_events": {
+    "measurement": 51,
+    "interval": 4,
+    "upper_limit": 1,
+    "lower_limit": 7
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "HT76",
+      "interpreted_upper_cm": 1.5,
+      "interpretation": "Overthickening. Conditional ceiling under net addition."
+    }
+  ]
+}

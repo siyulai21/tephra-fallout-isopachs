@@ -324,12 +324,17 @@ def test_hunga_preserved_stages_and_marine_caps():
     groups = sections("hunga-2022")
     survey = expanded_rows("hunga-2022")
     assert groups.keys() - survey.keys() == {"BC01", "BC07"}
-    assert len(survey) == 62
+    assert len(survey) == 63
+    late, = groups["HT118"]
+    assert late["Phases"] == "S9" and endpoints(late) == (Decimal("0.1"), 1)
+    assert (late["Lon"], late["Lat"]) == ("-174.805374", "-20.280582")
+    assert survey["HT118"]["Kind"] == "lower_limit"
     for key in ("BC01", "BC07"):
         cap, = groups[key]
         assert cap["SectionCompleteness"] == "partial" and endpoints(cap) == (0, 3)
     assert [b["Phases"] for b in groups["HT117_tot"]] == ["S6", "S7", "S8"]
-    for key, floor in (("HT117_tot", "1.5"), ("HT87A", "0.5"), ("HT32", "0.5"), ("HT35", "1")):
+    for key, floor in (("HT117_tot", "1.5"), ("HT87A", "0.5"), ("HT32", "0.5"),
+                       ("HT35", "1"), ("HT118", "0.1")):
         beds = groups[key]
         assert {r["SectionCompleteness"] for r in beds} == {"partial"}
         assert sum(endpoints(b)[0] for b in beds) == Decimal(survey[key]["Limit_cm"]) == Decimal(floor)
@@ -815,7 +820,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 @pytest.mark.parametrize("slug,extra", [
     ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
-                       "GA-CALRO-2", "L24-PIE1-10422-T7"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
+                       "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
@@ -824,7 +829,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
-                             "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P")} | {"L24-PIE1-10422-T6"}),
+                             "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -844,7 +849,7 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
                 for field in ("Lon", "Lat", "Vent Lon", "Vent Lat"):
                     assert Decimal(bed[field]) == Decimal(reported[key][field])
         if slug == "calbuco-2015" and key == "M-KAL-49":
-            assert [r["Thickness"] for r in beds] == ["1", "5"]
+            assert [r["Thickness"] for r in beds] == ["1", "2", "2", "1"]
             assert reported[key]["Thickness"] == "6"
         elif slug == "calbuco-2015" and key in reported:
             bed, = beds
@@ -883,6 +888,8 @@ def test_caulle_station_columns_and_limits():
         bed, = groups.pop("PC-B16-MEL-" + site)
         assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", depth, "partial")
         assert (bed["Lon"], bed["Lat"]) == ("-71.216666667", "-40.433333333")
+    rincon, = groups.pop("D18-TOT90217-T4")
+    assert rincon["Kind"] == "measurement" and rincon["Thickness"] == "1"
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -944,14 +951,17 @@ def test_calbuco_segura_locations_and_disjoint_totals():
         assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(site["Thickness"]) == Decimal(r["total_cm"])
         if int(r["station"].split("-")[1]) in {3, 4, 5, 6, 11, 34, 45, 51, 52, 53}:
             whole, = beds
-            assert (whole["Phases"], whole["PhaseAttribution"]) == ("P2|P1+P2", "ambiguous")
-        if len(beds) == 2:
-            assert [b["Phases"] for b in beds] == ["P1", "P2"]
-            assert Decimal(beds[0]["Thickness"]) == Decimal(r["level0_cm"])
-            assert Decimal(beds[1]["Thickness"]) == sum(
-                Decimal(r[f"level{i}_cm"] or "0") for i in (1, 2, 3))
-            assert all(b["PhaseAttribution"] == "ambiguous" for b in beds)
-    assert [b["Thickness"] for b in groups["GA-CALRO-2"]] == ["7", "36"]
+            assert whole["Phases"] == "B+D|A+B+D|B+C+D|A+B+C+D"
+            assert whole["PhaseAttribution"] == "ambiguous"
+        if r["level1_cm"] and key != "SA-KAL-43":
+            expected = [(unit, Decimal(r[f"level{i}_cm"])) for i, unit in enumerate("ABCD")
+                        if r[f"level{i}_cm"]]
+            assert [(b["Phases"], Decimal(b["Thickness"])) for b in beds] == expected
+            for b in beds:
+                assert b["PhaseAttribution"] == ("ambiguous" if b["Phases"] == "B" else "certain")
+    assert sum(len(groups[r["SectionID"]]) > 1 for r in stations if r["decision"] != "hold") == 20
+    assert [b["Phases"] for b in groups["GA-CALRO-2"]] == list("ABCD")
+    assert [b["Thickness"] for b in groups["GA-CALRO-2"]] == ["7", "13", "12", "11"]
     assert reported["GA-CALRO-2"]["Thickness"] == "43"
 
 
@@ -960,14 +970,14 @@ def test_calbuco_cores_and_preservation():
     for site in ("LQ02", "LQ03", "LPT01", "LPT05", "LPT06", "TLS03"):
         bed, = groups["M-" + site]
         assert bed["SectionCompleteness"] == "complete"
-        assert bed["Phases"] == ("P1+P2" if site.startswith("LQ") else "undifferentiated")
+        assert bed["Phases"] == ("A+B+C+D" if site.startswith("LQ") else "undifferentiated")
     assert {"M-LPT07", "M-LPT08", "M-EN02"}.isdisjoint(groups)
     assert groups["V-CAL112"][0]["SectionCompleteness"] == "partial"
     assert groups["V-CAL112bis"][0]["SectionCompleteness"] == "complete"
     for key in ("RO-DF06", "RO-DF08"):
         bed, = groups[key]
-        assert (bed["Phases"], bed["PhaseAttribution"], bed["Thickness"]) == ("P2|P1+P2", "ambiguous", "6")
-    assert groups["RO-DF07"][0]["Phases"] == "P1+P2"
+        assert (bed["Phases"], bed["PhaseAttribution"], bed["Thickness"]) == ("B+C+D", "ambiguous", "6")
+    assert groups["RO-DF07"][0]["Phases"] == "A+B+C+D"
 
 
 def test_calbuco_tepu_tree_and_preservation_basis():
@@ -975,13 +985,13 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     phases = sections(case["slug"])
     beds = phases["TEPU-T5"]
     assert [(r["EvidenceID"], r["Phases"], r["Thickness"]) for r in beds] == [
-        ("TEPU-T5-A", "P1", "16"), ("TEPU-T5-BCD", "P2", "40")]
-    assert {(r["SectionCompleteness"], r["PhaseAttribution"]) for r in beds} == {
-        ("complete", "ambiguous")}
+        ("TEPU-T5-A", "A", "16"), ("TEPU-T5-BCD", "B+C+D", "40")]
+    assert [(r["SectionCompleteness"], r["PhaseAttribution"]) for r in beds] == [
+        ("complete", "certain"), ("complete", "ambiguous")]
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 257
+    assert len(rows) == len(survey) == len(phases) == 258
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -990,7 +1000,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
-    assert sum(bool(r["Measurement_date"]) for r in rows) == 205
+    assert sum(bool(r["Measurement_date"]) for r in rows) == 206
     assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
     assert survey["V-CAL073"]["Thickness"] == "0.05"
     assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
@@ -1029,8 +1039,7 @@ def test_calbuco_romero_station_positions_and_fall_beds():
         lon = -72 - 37/60 + (x - 76.5) * scale
         lat = -41 - 20/60 - (y - 643.5) * scale
         assert {(b["Lon"], b["Lat"]) for b in beds} == {(f"{lon:.5f}", f"{lat:.5f}")}
-        assert {(b["SectionCompleteness"], b["PhaseAttribution"]) for b in beds} == {
-            ("complete", "ambiguous")}
+        assert all(b["SectionCompleteness"] == "complete" for b in beds)
         log = logs[site]
         components = list(map(Decimal, log["T2_components_cm"].split()))
         values = [Decimal(b["Thickness"]) for b in beds]
@@ -1039,10 +1048,11 @@ def test_calbuco_romero_station_positions_and_fall_beds():
         if log["F3_total_cm"]:
             assert sum(values) == Decimal(log["F3_total_cm"])
         if log["T2_layers"] == "A B C D":
-            assert [b["Phases"] for b in beds] == ["P1", "P2"]
-            assert values == [sum(components[:2]), sum(components[2:])]
+            assert [b["Phases"] for b in beds] == list("ABCD")
+            assert [b["PhaseAttribution"] for b in beds] == ["certain", "ambiguous", "certain", "certain"]
+            assert values == components
         else:
-            assert len(values) == 1
+            assert len(values) == 1 and beds[0]["PhaseAttribution"] == "ambiguous"
 
 
 def test_calbuco_workbook_qualifiers_and_units():
@@ -1110,7 +1120,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 105, 9), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 106, 10), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1277,7 +1287,12 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 77
+    assert len(toya) == len(survey) == 82
+    for key, bounds in (("NH01-02", (0, 9)), ("NH01-03", (5, 13)), ("NH01-04", (6, 14)),
+                        ("NH01-05", (0, 9)), ("N00-03", (7, 14))):
+        ash, = toya[key]
+        assert endpoints(ash) == endpoints(survey[key]) == bounds
+        assert ash["PhaseAttribution"] == ("unknown" if key == "N00-03" else "ambiguous")
     assert endpoints(survey["O91-D"]) == (15, 20)
     assert toya["K04-02"][0]["Thickness"] == "9"
     for key, interval in (("N08-E", (20, 36)), ("W08-01", (7, 13)), ("W08-02", (4, 11)),
@@ -1317,7 +1332,8 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Lon"], fumonke["Lat"]) == ("141.781666667", "42.777222222")
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
-    assert len(survey) == 296 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
+    assert len(survey) == 297 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     a2, = groups["GUIDE-3"]
     assert (a2["Phases"], a2["SectionCompleteness"]) == ("A2a_fall+A2b_fall", "partial")
     assert a2["Kind"] == "upper_limit" and a2["Limit_cm"] == "10"
@@ -2014,6 +2030,17 @@ def test_raluan_scoria_original_labels_and_adelaide_sections():
         else:
             assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
             assert (bed["Kind"], bed["Thickness"], point["Reported_lower_limit_cm"]) == ("measurement", cm, "")
+
+
+def test_rincon_two_distinct_eruptions_at_one_core():
+    for slug, unit, cm, coverage in (("cordon-caulle-2011", "T4", "1", "complete"),
+                                     ("calbuco-2015", "T5", "2", "partial")):
+        key = "D18-TOT90217-" + unit
+        bed, = sections(slug)[key]
+        assert (bed["Lon"], bed["Lat"]) == ("-71.774066667", "-40.732650000")
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+        assert bed["SectionCompleteness"] == coverage
+        assert bed["Thickness"] == expanded_rows(slug)[key]["Thickness"] == cm
 
 
 def test_bahia_craft_two_dated_beds():

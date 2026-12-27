@@ -1,8 +1,34 @@
 # Calbuco 2015 · the two main falls
 
-[Two-pulse map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
+**Current primary survey** · [258 sites and holdout scores](../../../eruptions/calbuco-2015/README.md) · [Three-scale map](../../../eruptions/calbuco-2015/results/steered-phase-shapes/deposit.png)
 
-## Lago Nahuel Huapi
+[The Brazo Rincón core](RINCON.md) adds a partial surface section.
+
+[Station maps](../../../eruptions/calbuco-2015/observations/README.md) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
+
+## Bed measurements and the disputed pulse boundary
+
+**27 December 2026 UTC.** The [phase register](../../inputs/calbuco-2015-phases.csv) now records **324 rows at 258 sites**. It preserves 88 individual beds in 23 sections plus the opening bed at the Tepu tree. In the earlier register the position of the boundary between the two pulses depended on the paper. A nominal P1 measurement could include B at one site and stop below B at another. Use the same four stratigraphic units throughout. The two timing hypotheses remain available for comparison. The earlier P1 and P2 encodings described below document the previous edition.
+
+| Unit | Segura level | Gutiérrez layer | Romero layer | Pulse under the two interpretations |
+|---|---|---|---|---|
+| A | 0 | a | A | P1 in both |
+| B | 1 | b | B including B1 where present | P1 in Romero 2016, P2 in Segura and Romero 2023 |
+| C | 2 | c | C | P2 in both |
+| D | 3 | d | D | P2 in both |
+
+[Segura Acevedo (2016)](https://hdl.handle.net/2250/142799), §4.2, pp. 59–64, fixes levels 0, 2 and 3 in Fig. 37 and explicitly compares the two alternatives for level 1 in Table 19. The preferred interpretation places 1 in P2. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027), abstract and §§4.1–4.2, put the first paroxysm B in P1 and C and D in P2. [Romero et al. (2023)](https://doi.org/10.5027/andgeoV50n3-3650), p. 326, §3.1, assume B through D in P2. The crosswalk uses order, the two paroxysmal beds between the opening and waning deposits and these explicit correlations. [Gutiérrez Astorga (2020)](https://hdl.handle.net/2250/176975), Fig. 56, pairs levels 0–3 with a–d in sequence. The crosswalk is a correlation across sections. It does not imply synchronous contacts at every site.
+
+**B is measured once.** Its label identifies the material. Its ambiguous attribution preserves the timing dispute. C and D belong to P2 under either reading. To compare pulse shares where a section permits it, group A versus B+C+D or A+B versus C+D within that section. Never duplicate B or split an undivided package. The register contains neither a measurement for an unreported bed nor an added total beside its components.
+
+* [Table 31, p. 91](Segura-KAL.csv) supplies **76 beds at 20 sites**. Read positive level columns in order as suffixes L0 to L3. KAL-17, 23–30, 38, 44, 48–50 and 55–57 have all four. KAL-17 has 9, 15, 18 and 10 cm, so the two possible P1/P2 splits are 9/43 and 24/28 cm. Retain M-KAL-49 for the shared station. KAL-33 has B 2, C 2 and D 0.7 cm. KAL-41 has B 0.3 and D 0.5 cm. KAL-42 has A 0.1, B 0.6 and D 0.8 cm. For KAL-43 keep only the direct 1.5 cm total across the four identified levels. The component conflict and censored cap remain in the crosswalk.
+* [Romero Table 2](../../sources/calbuco-2015/Romero-sections.csv) gives DF02 at 4, 7, 5 and 2 cm and DF10 at 10, 14, 25 and 8 cm. DF02 therefore permits 4/14 or 11/7 cm. CALRO 2 adds 7, 13, 12 and 11 cm from Gutiérrez §4.3.2, pp. 81–82, Fig. 58. Use suffixes A to D. These 12 beds complete the 89 individual records together with the separately measured 16 cm A at the Tepu tree.
+* Keep the 40 cm tree cap intact as B+C+D. DF06 and DF08 also keep single B+C+D packages. At DF08 Table 2 and §4.1 disagree about the division and total. Do not infer individual contacts from the preferred 6 cm. Keep DF07 and cores LQ02 and LQ03 as full A+B+C+D packages. The DF07 total already includes B1.
+* At the [ten KAL stations with level 3 evidence](#layer-identifications-at-ten-undivided-kal-sections), all alternatives contain B and D. Allow A and C independently. At KAL-1, 2, 7–10, 12–16 and 32, Table 32, p. 92, supplies MP(1) alone. Keep all eight combinations containing B. The 22 totals each occupy one row. Alternatives express what the samples leave open, with no probabilities or thicknesses assigned from clast diameters. KAL-37, 39, 40 and 46 lack this evidence and remain ALL.
+
+Of the 257 sections in revision `a9e46673`, 52 have revised phase evidence and 205 are unchanged. All existing site IDs, positions, qualifiers, bounds, coverage and summed thicknesses agree. References follow the new partitions. With the new T5 reading the register contains 249 complete and nine partial sections.
+
+## Lago Nahuel Huapi in the preceding edition
 
 The [Bahía Craft core audit](BAHIA_CRAFT.md) adds T7, a buried Calbuco
 fall in the Las Piedritas prodelta. The inferred 0.3–1 cm reading

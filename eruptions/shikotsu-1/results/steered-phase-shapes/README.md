@@ -1,8 +1,8 @@
 # Shikotsu caldera-forming eruption
 
-**Steered Phase Shapes** · 296 accepted observations · ca. 45–46 ka · Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui
+**Steered Phase Shapes** · 297 accepted observations · ca. 45–46 ka · Preserved fallout · 297 sites including the Satsunai section
 
-**205.8 km³ of bulk fallout** includes 127.2 km³ inside the 4 cm isopach and 78.63 km³ (38.2%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 214.4 km³. The whole-Earth median map integrates directly to 258.6 km³. The pointwise 25th and 75th percentile surfaces integrate to 137.1 and 548.3 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**205.6 km³ of bulk fallout** includes 127.1 km³ inside the 4 cm isopach and 78.45 km³ (38.2%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 214.1 km³. The whole-Earth median map integrates directly to 258.5 km³. The pointwise 25th and 75th percentile surfaces integrate to 137.2 and 547.4 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 229 | 1.197 | 96.6% | 50 | 0.897 | 0.597 |
-| Quadrants | 229 | 1.736 | 98.3% | 50 | 1.208 | 1.142 |
-| Outer distance band | 63 | 1.354 | 96.8% | 3 | 1.692 | 0.821 |
+| Geographic blocks | 229 | 1.198 | 96.6% | 50 | 0.896 | 0.598 |
+| Quadrants | 229 | 1.738 | 98.3% | 50 | 1.217 | 1.144 |
+| Outer distance band | 64 | 1.341 | 96.9% | 3 | 1.662 | 0.801 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -36,10 +36,10 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
 | 8 | 1.08e+03 km | 105.0° | 5/214 | 1/50 | 7 | 0 |
-| 16 | 605 km | 106.5° | 8/177 | 0/48 | 26 | 3 |
-| 32 | 213 km | 117.5° | 17/144 | 0/44 | 16 | 1 |
+| 16 | 605 km | 107.0° | 8/177 | 0/48 | 26 | 3 |
+| 32 | 213 km | 117.5° | 17/144 | 0/44 | 15 | 1 |
 | 64 | 132 km | 118.0° | 5/102 | 1/42 | 7 | 0 |
-| 128 | 88.7 km | 116.5° | 17/84 | 0/31 | 11 | 0 |
+| 128 | 88.8 km | 117.0° | 17/84 | 0/31 | 11 | 0 |
 | 256 | 56.4 km | 113.5° | 18/50 | 4/21 | 8 | 3 |
 | 512 | 28.9 km | 108.5° | 13/16 | 2/2 | 0 | 0 |
 

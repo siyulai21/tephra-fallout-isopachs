@@ -1,10 +1,12 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [339 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [342 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
+
+[Three Oregon soil profiles](OREGON-SOILS.md) add conditional ceilings. The phase register now has 555 readings at 351 sections.
 
 [Eleven Glacier National Park logs](GLACIER-BOGS.md) extend the distal survey with two measured beds and nine conditional ceilings.
 
-The [Mount Rainier logs](RAINIER.md) add five layer O localities and relocate the McNeeley section. Use the 5–6 cm field interval there. The [phase register](../../inputs/mazama-phases.csv) has 552 rows.
+The [Mount Rainier logs](RAINIER.md) add five layer O localities and relocate the McNeeley section. Use the 5–6 cm field interval there. That edition of the [phase register](../../inputs/mazama-phases.csv) had 552 rows.
 
 The earlier comparisons below retain their original targets and methods.
 
