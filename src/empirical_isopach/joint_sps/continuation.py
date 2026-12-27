@@ -109,7 +109,7 @@ def _short_band(field, table, stop):
                 mapped_core_km3=a.enclosed_km3, distal_km3=tail, volume_km3=a.enclosed_km3 + tail)
 
 
-def project(name, owner, field, data, *, allow_short=True):
+def project(name, owner, field, data, *, allow_short=True, bounds=False):
     """Change the marginal distribution of thickness below a supported anchor.
 
     At any native log thickness z, x(z) is the square root of the area above
@@ -117,6 +117,8 @@ def project(name, owner, field, data, *, allow_short=True):
     of each transformed isopach without drawing a new spatial boundary.
     """
     table, direct, _ = rank_table(field, data)
+    if bounds:
+        table = table.assign(thinner_sites=table.bounded_thinner_sites)
     stop = np.sqrt(np.pi) * field.radii[-1]
     estimate = terminal_estimate(table, stop)
     if estimate is None and allow_short:
