@@ -7,6 +7,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Eruption | Field decisions and evidence |
 |---|---|
 | Aira | GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
+| Akutan, younger caldera | [Eastern Aleutian fallout](akutan-1600/README.md) · [Section and contact decisions](akutan-1600/layers.csv) |
 | Al Madinah 1256 | [Composite fall from the Harrat Rahat fissure](al-madinah-1256/README.md) in Saudi Arabia. [Crosswalk](al-madinah-1256/field-marks.csv) between two field maps. |
 | Aniakchak 1931 | [Opening T1 survey](aniakchak-1931/README.md) with 37 measurements, ranges and minima. [Provisional reconstruction](../../eruptions/aniakchak-1931-t1/README.md) · [Sensitivity and field checks](aniakchak-1931/reconstruction/README.md) · [Vent and station checks](aniakchak-1931/POSITION.md) · [Why T2 stays separate](aniakchak-1931/T2.md) |
 | Askja | 136 Sparks readings, two later rim sections and position checks. [Field audit](askja-1875/README.md) |

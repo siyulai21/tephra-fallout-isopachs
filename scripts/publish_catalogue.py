@@ -364,6 +364,10 @@ def build():
         primary = case_page(record, row, report, deposit, support, phases)
         outputs[page] = primary + archive if archive else primary.rstrip() + "\n"
     frame = pd.DataFrame(rows)
+    # A missing outer band must leave a blank without changing earlier integer counts.
+    for column in frame:
+        if column.startswith("distal_") and column.endswith(("_n", "_radial_folds")):
+            frame[column] = frame[column].astype("Int64")
     for i, record in enumerate(records):
         outputs[folder_for(record).parent / SUMMARY.name] = frame.iloc[[i]].to_csv(index=False, lineterminator="\n")
     outputs[SUMMARY] = frame.to_csv(index=False, lineterminator="\n")

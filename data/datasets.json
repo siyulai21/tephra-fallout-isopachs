@@ -3360,6 +3360,23 @@
       "audit": "audits/makushin-driftwood/provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false
+    },
+    {
+      "name": "Akutan 1600 BP",
+      "slug": "akutan-1600",
+      "presentation": {
+        "title": "Akutan, younger caldera eruption (Aleutian Islands, Alaska)",
+        "age": "c. 1.6 cal ka BP",
+        "target": "Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash",
+        "age_source": "https://doi.org/10.1007/s004450050268"
+      },
+      "file": "inputs/akutan-1600-fitting.csv",
+      "reported_file": "inputs/akutan-1600-reported.csv",
+      "phases_file": "inputs/akutan-1600-phases.csv",
+      "audit": "audits/akutan-1600/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false,
+      "validation_design": "wrapped-outer-only-v1"
     }
   ]
 }
