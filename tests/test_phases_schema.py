@@ -2923,3 +2923,59 @@ def test_cerro_blanco_station_matches_and_disjoint_fall_logs():
         partial = k in {"CB01", "CB116", "CB118"}
         assert {b["SectionCompleteness"] for b in groups[k]} == ({"partial"} if partial else {"complete"})
         assert int(totals[k]["Limit_cm" if partial else "Thickness"]) == sum(units.values())
+
+
+def test_akutan_logged_sections_and_sampling_windows():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "akutan-1600"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    beds = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
+    assert len(beds) == len(totals) == 15
+    assert sum(map(len, beds.values())) == 27
+    assert {k for k, v in beds.items() if v[0]["SectionCompleteness"] == "partial"} == {
+        "A1952", "A2320", "FB", "LV"}
+    src = DATA / "sources" / "unalaska-holocene"
+    layers = {r["row"]: r for r in read(src / "layers.csv")}
+    gps = {r["row"]: r for r in read(src / "stations.csv")}
+    ledger = read(DATA / "audits" / slug / "layers.csv")
+    mentions = {k for k, r in layers.items() if "akutan" in
+                (r["tephra_guess"] + r["stratlayer_desc"]).lower()}
+    assert len(mentions) == 29
+    assert {m["Layers"] for m in ledger} == mentions | {"465", "467", "1954", "2140", "2177", "2178"}
+    bounds = defaultdict(list)
+    for mark in ledger:
+        r = layers[mark["Layers"]]
+        assert mark["Layer"] == r["stratlayer_name"]
+        key = mark["SectionID"]
+        if not key:
+            continue
+        st = gps[mark["Stations"]]
+        assert st["StationID"].upper() == mark["GPS"] == totals[key]["Site"]
+        assert mark["Layer"].upper().startswith(mark["GPS"])
+        for field, col in (("Lon", "Long_nad83"), ("Lat", "Lat_nad83")):
+            assert float(totals[key][field]) == pytest.approx(float(st[col]), abs=5e-8)
+        assert r["layer_type"] == "tephra fall" and r["thickness_units"] == "centimeters"
+        assert r["contact_lower"] != "reworked" or mark["Layers"] == "2321"
+        bounds[key].append(tuple(Decimal(r["thickness_typical"] or r["thickness_" + end])
+                                 for end in ("min", "max")))
+    assert set(bounds) == set(beds) - {"FB", "LV"}
+    for key, values in bounds.items():
+        # Soil divides alternative whole beds at two sites. Elsewhere sum in log order.
+        if key in {"A1916", "A2174"}:
+            values = [(min(v[0] for v in values), max(v[1] for v in values))]
+        assert len(values) == len(beds[key])
+        for row, (lo, hi) in zip(beds[key], reversed(values), strict=True):
+            assert Decimal(row["Thickness"] or row["Lower_cm"]) == lo
+            assert Decimal(row["Thickness"] or row["Upper_cm"]) == hi
+    assert layers["2139"]["layer_type"] == "soil"
+    assert layers["2139"]["stratlayer_sample"] == "23MKJFL580B"
+    assert totals["A2140"]["Thickness"] == "1"
+    assert totals["A1952"]["Limit_cm"] == "10"
+    assert totals["A2320"]["Limit_cm"] == "22"
+    assert totals["A2290"]["Thickness"] == "65"
+    assert (totals["A2324"]["Lower_cm"], totals["A2324"]["Upper_cm"]) == ("65", "66")
+    assert (beds["FB"][0]["Lower_cm"], beds["FB"][0]["Upper_cm"]) == ("150", "180")
+    assert (totals["FB"]["Limit_cm"], totals["LV"]["Limit_cm"]) == ("150", "20")
