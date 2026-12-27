@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/cordon-caulle-2011-expanded-fitting.csv",
-  "input_sha256": "2ae561b662fd57f6f980bac08a2b7ec7fe73409d97337909fb75fd34cbfbe191",
+  "input_sha256": "46a4ca834a32b47aca105945408832bcc46f5a3ab070529521a5bdbe020811f6",
   "presentation": {
     "title": "Cord\u00f3n Caulle 2011 eruption",
     "age": "June 2011",
-    "target": "Preserved fallout \u00b7 105 sites including four forest locations, three stream banks and five ports",
+    "target": "Preserved fallout \u00b7 106 sites including Brazo Rinc\u00f3n",
     "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
   },
   "projection": "+proj=laea +lat_0=-40.533333333 +lon_0=-72.133333333 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 92,
-    "Measured": 9,
+    "Measured": 10,
     "Range": 2,
     "Upper limit": 2
   },
-  "n_rows": 105,
+  "n_rows": 106,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -28.734497439097392,
@@ -132,7 +132,8 @@
         68,
         69,
         94,
-        95
+        95,
+        107
       ]
     },
     {
@@ -297,7 +298,7 @@
       9,
       11
     ],
-    "observations": 67,
+    "observations": 68,
     "split_details": [
       {
         "original_detail": 1,
@@ -314,26 +315,26 @@
     ]
   },
   "row_sources": "data/inputs/cordon-caulle-2011-phases.csv",
-  "row_sources_sha256": "c5b89879c4fc4ea16fb3272c28a9a9ef94289c2412f11c43c3e1dd79704b3f18",
+  "row_sources_sha256": "14120259c654fd44243bd3442a8deb347ea6c795a0812a7300fb2f380d02c4c0",
   "reported_input": "data/inputs/cordon-caulle-2011-expanded-reported.csv",
-  "reported_input_sha256": "d487f4a0e19de408b5b522aa19245bf3a14b8c9a37121a611a616adf590eaa72",
-  "audit": "data/audits/cordon-caulle-2011/forest-provenance.json",
-  "audit_sha256": "800050ff26ac6134089085730c7d3a48ef2b3539daf15fdbd4155853a98fa120",
+  "reported_input_sha256": "62d4096bc2f5f076f6cbbfec31fd46a71179c6ce1a07569253899be21037435d",
+  "audit": "data/audits/cordon-caulle-2011/rincon-provenance.json",
+  "audit_sha256": "1067c224c95f372f8bd2d8b89e8f1c875de69f5b45f1e705da733ad1cab36d35",
   "files_sha256": {
-    "overview.png": "71ca7dbb03b530c81f18d6997769b6a40ccd006d8746a094b95425051d3e1c55",
-    "detail-01.png": "19ffe002828fabb0b239fb026d65bb6a615eb47735bac1b72a4fcc7fa9666b5e",
-    "detail-02.png": "896ce1695402ecf781bbe9aa9fb16230d89aed4514c6c3e395f673b8e2044968",
-    "detail-03.png": "aa114cf4a70811fcab896a71f06cf904a3bffe857bea666894455ce8c688d310",
-    "detail-04.png": "e85eacbdf515213c15f1ebf0ccd45fb40eb099e3beba9a33e1b3c1e77e6f3ee1",
-    "detail-05.png": "32629914e65df432d01612cbea776afcaf6a996f74165160c5793af9e48dfd1a",
-    "detail-06.png": "a573b78a422835fa1354d6987be6acaaef75072908453536e2946a408d974952",
-    "detail-07.png": "a1b594814607981d4e7fd9b1932ea802210bf2dba135d4e6f87501b0a4d34468",
-    "detail-08.png": "356c453ac183bbeb2892c3ddb9395397658d6a51fe4c3028c22e90b994f2826c",
-    "detail-09.png": "a9f9593abe021a109ca878f2337ec151909a70f0d6b95c5a5170993e872bbb66",
-    "detail-10.png": "5f4febd4ea53dc7d3a39018db10661d6c7741fed7a87a30239583b614c54731a",
-    "detail-11.png": "263b01b629cddefbab82b3c9ed91b37d8bc866921f92cf22ad6a8a6117b809ab",
-    "near-vent.png": "a87d009fd2628c9a883832845925cd4749e23d1c6f94f7e911342bd011b9f67d",
-    "sites.csv": "cb42972ddf22ae41f474bee0ad25dc2a7d10138ce78451ef86b8795990e43b8b",
-    "README.md": "c0a6c91f7b8eeca9c54dde547d598945d6b5dfca93017711111df1def185f4a5"
+    "overview.png": "95d4d6a3d4aab90d0e86562ff2fdf8ffe7647bcbf2b6e30dd44eee15cd5ec40d",
+    "detail-01.png": "378fece2064d2b9e7f2966f6fa17eb7e9de2fb1930d830082b14e822ffbe2511",
+    "detail-02.png": "98da91f06ee52ee3899f7102a062c6cc6a1404dda6cc9fa2d69206d3da134e45",
+    "detail-03.png": "31137398242d1167fea0a726c10007bb199a0867a18522ae62106f3e61aee756",
+    "detail-04.png": "dce8516018646683ac2d86a188bd7cce0401b8ec0c9ef54af39e2249cb43f96f",
+    "detail-05.png": "22c9b9f9ad88c50ba913ce54a88b6fff20f1844910fd40bbc6deac1223c081c3",
+    "detail-06.png": "753c64b2baab9dc9a0227b32c33dca93839d8fcdbba8e188616f6aa50879c55f",
+    "detail-07.png": "8e37641c46c467a30ae15bfc024b0162f015a051551bb91ee152f9b0e00994fc",
+    "detail-08.png": "be2b92befe5f340f09a58cd37d527796be8873eafe188814a8a50ce5e0f7e755",
+    "detail-09.png": "d584c586ff4cb3d30322ea732ddc1deeb69848492a1fc9432935935a7e958b9f",
+    "detail-10.png": "2bdd91f7ca5e72b04726ef2b42cf88f000e40c17ff749e3a6bea0843470eb605",
+    "detail-11.png": "137542aa02bd2341b9373fb43eec5388e578c995ca1c97aa1680cabdd7e289f6",
+    "near-vent.png": "f3378f49540120ef99bd4dab25f241bd6c6d3f43f0bc6026d5901771f0da2812",
+    "sites.csv": "3ed8520bb2de7d0dc4882256301332fdafc38a68b2dbc8c0c9380d500bdf8a9c",
+    "README.md": "8150c6d921c8b153b830de08e06ec447b7908af552a714e6399f8e8effba49aa"
   }
 }

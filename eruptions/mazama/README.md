@@ -1,20 +1,20 @@
 # Mount Mazama climactic eruption
 
-**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 339 sites including eleven Glacier National Park profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
+**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall · 342 sites including three Oregon soil profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 339 observations · **103.5 km³ of bulk fallout** includes 79.59 km³ inside the 1.19 cm isopach and 23.89 km³ (23.1%) in the exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 106.2 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 342 observations · **103.3 km³ of bulk fallout** includes 79.48 km³ inside the 1.19 cm isopach and 23.86 km³ (23.1%) in the exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 106 km³.
 
-[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/glacier-bogs-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/GLACIER-BOGS.md)
+[Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/oregon-soils-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/OREGON-SOILS.md)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [348 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 202 complete, 146 partial
+[Phase observations](../../data/inputs/mazama-phases.csv) · [351 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 205 complete, 146 partial
 
-The tight vent nest opens into a broad northeast lobe, with little westward extension. The single surface merges distinct pumice trends and leaves the eastern flank weakly constrained.
+Nested proximal contours open northeast, enclosing 334 of 342 positions at 1 cm. The three Oregon profiles lie below their conditional ceilings. A single field smooths distinct pumice axes and the eastern limb has little control.
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 331 of 339 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **3.37 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 334 of 342 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **3.34 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 53 | 1.851 | 89.1% | 131 | 0.648 | 1.339 |
-| Quadrants | 53 | 1.956 | 95.1% | 131 | 1.152 | 1.695 |
-| Outer distance band | 21 | 1.522 | 95.2% | 1 | 0.050 | 0.968 |
+| Geographic blocks | 53 | 1.844 | 89.3% | 131 | 0.654 | 1.335 |
+| Quadrants | 53 | 1.957 | 95.1% | 131 | 1.152 | 1.693 |
+| Outer distance band | 21 | 1.509 | 95.2% | 2 | 0.306 | 0.975 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 127.3 | 105.5 | 402.7 | 402.7 |
+| 127.1 | 105.4 | 403.3 | 403.3 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 76.2 and 238 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 76.1 and 238 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

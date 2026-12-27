@@ -1,24 +1,24 @@
 # Calbuco 2015 eruption
 
-**Eruption age** 22–23 April 2015 · **Mapped fallout** April fallout · 257 sites including the Bahía Craft T7 interval. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
+**Eruption age** 22–23 April 2015 · **Mapped fallout** April fallout · 258 sites including Brazo Rincón and Bahía Craft. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 257 observations · **0.2926 km³ of bulk fallout** includes 0.2511 km³ inside the 0.0625 cm isopach and 0.04154 km³ (14.2%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.303 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 258 observations · **0.2948 km³ of bulk fallout** includes 0.2529 km³ inside the 0.0625 cm isopach and 0.0419 km³ (14.2%) in the exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 0.3054 km³.
 
-[Reported CSV](../../data/inputs/calbuco-2015-field-review-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/craft-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/BAHIA_CRAFT.md)
+[Reported CSV](../../data/inputs/calbuco-2015-field-review-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/rincon-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/RINCON.md)
 
-[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [257 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 249 complete, 8 partial
+[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [258 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 249 complete, 9 partial
 
-The narrow northeast tongue curves smoothly out of the inner fan. Many thin sites on either side sit outside the half-centimetre line. The anchor lies well below the display limit. **Sparse training data required radial predictions in 1 held-out fold. The 0.5 cm line encloses only 159/257 records.**
+The northeast tongue bends away from the inner fan. At the 0.5 cm drawing floor only 160 of 258 positions fall inside. Thin flank deposits extend farther. The median at Brazo Rincón is below the core-top reading. The terminal fit extends below the plotted levels. **Sparse training data required radial predictions in 1 held-out fold. The 0.5 cm line encloses only 160/258 records.**
 
 ![Calbuco 2015 eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 159 of 257 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0232 km³ (3.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 160 of 258 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0237 km³ (3.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 88.6 cm at the vent. The nearest accepted site is 4.95 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 87.6 cm at the vent. The nearest accepted site is 4.95 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 188 | 1.370 | 92.6% | 8 | 1.951 | 0.728 |
-| Quadrants | 188 | 1.636 | 94.7% | 8 | 2.034 | 1.155 |
-| Outer distance band | 35 | 1.558 | 88.6% | 2 | 2.033 | 0.886 |
+| Geographic blocks | 189 | 1.370 | 92.7% | 8 | 1.954 | 0.722 |
+| Quadrants | 189 | 1.632 | 94.7% | 8 | 2.034 | 1.151 |
+| Outer distance band | 35 | 1.570 | 88.6% | 2 | 2.016 | 0.891 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.6275 | 0.3213 | 0.8604 | 0.8604 |
+| 0.6321 | 0.3137 | 0.8647 | 0.8647 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.362 and 1.49 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.364 and 1.51 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -1,8 +1,10 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [296 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [297 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
 
-Correcting the source page for S129 changes only the input citation. The new run reproduces every value in the median field, the **155.047 km³** bulk volume and all three holdout results. The median at S129 is 48.6 cm, above the logged 10–40 cm. Earlier comparisons below retain their original targets and methods.
+[The Satsunai log](#inland-tokachi--satsunai-valley) adds the 17–24 cm Spfa-1 bed.
+
+**Earlier reconstruction.** Correcting the source page for S129 changes only the input citation. The new run reproduces every value in the median field, the **155.047 km³** bulk volume and all three holdout results. The median at S129 is 48.6 cm, above the logged 10–40 cm. Earlier comparisons below retain their original targets and methods.
 
 **[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
 
@@ -194,3 +196,27 @@ The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sample
 | Outer distance band | 1.619 (63) | 98.4% | 3.787 (3) | 0.839 (3) | 3.011 (5) |
 
 Measured negative log loss before and after the change, in table order, was 1.277 → 1.277 · 1.717 → 1.714 · 1.622 → 1.619. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Membership unchanged. [Predictions by fold](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/folds.csv).
+
+## Inland Tokachi · Satsunai valley
+
+**N00-02** adds one 17–24 cm interval to the [phase register](../../inputs/shikotsu-1-phases.csv). [Nakamura et al. (2000), pp. 37–38, Figs. 3–4 and Table 1](https://doi.org/10.4116/jaqua.39.33) analysed medium sand-sized Spfa-1 at Loc. 2. The 42 px bed spans y = 309.5–351.5 at x = 729 in the [calibrated Tokachi logs](../toya/tokachi.md#inland-tokachi). The lower adjacent bed is Kt-1. Keep the bounded fall bed as locally complete. The fibre and sponge glass and the ash-fall classification do not establish a specific eruptive pulse. Allow about 3 km for the mapped position. With the nearest previous station about 4.4 km away and recording 49 cm, treat the new column as a distinct section.
+
+The cached survey and [Nakamura & Hirakawa (2001), pp. 375–378](https://doi.org/10.4116/jaqua.40.373) resolve the Tokachi retrieval gap described above. The [joint site review](../toya/tokachi.md) records both source hashes and the Nozuka crosswalk. Retain S031 and S032 once each. The small map cannot establish an additional independent Nozuka coastal face. The glacial deposits in the 2000 paper have detrital or redistributed tephra without isolated primary fall contacts.
+
+## Steered Phase Shapes check · 27 December 2026
+
+The [published reconstruction](../../../eruptions/shikotsu-1/README.md) uses one observation per accepted position and the terminal exponential. Omitting the new observations reproduces the preceding volume of **205.80705 km³**. With them it is **205.56888 km³**.
+
+[Detail 31](../../../eruptions/shikotsu-1/observations/detail-31.png) separates N00-02 from Y00-108. The 28.56 cm median is above the graphical 17–24 cm interval. Widening the interval to 15–26 cm gives 205.567 km³. The surveyed Kt-1 bed remains excluded in every fit. Nearby stations and the coarse location warrant rechecking against the original field notebook.
+
+Measured negative log loss for geographic blocks, quadrants and the distal band, in that order, changes as follows.
+
+1.197 → 1.198 · 1.736 → 1.738 · 1.354 → 1.341
+
+Distal test membership compared with `a9e46673`. Added `Y00-083`. The table gives the new scores by observation type and the nominal 95% interval coverage for measurements. Sample counts appear in parentheses.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.198 (229) | 96.6% | 0.896 (50) | 0.624 (6) | 1.981 (12) |
+| Quadrants | 1.738 (229) | 98.3% | 1.217 (50) | 0.325 (6) | 2.143 (12) |
+| Outer distance band | 1.341 (64) | 96.9% | 1.662 (3) | 1.051 (3) | 2.202 (5) |

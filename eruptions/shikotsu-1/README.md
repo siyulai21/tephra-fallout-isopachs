@@ -1,24 +1,24 @@
 # Shikotsu caldera-forming eruption
 
-**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout · 297 sites including the Satsunai section. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 296 observations · **205.8 km³ of bulk fallout** includes 127.2 km³ inside the 4 cm isopach and 78.63 km³ (38.2%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 214.4 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 297 observations · **205.6 km³ of bulk fallout** includes 127.1 km³ inside the 4 cm isopach and 78.45 km³ (38.2%) in the exponential tail. The quarter-perimeter screen retains 29 ranks. The outermost 9 determine the slope. Limiting that fit to one doubling gives 214.1 km³.
 
-[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/kagawa-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
+[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/satsunai-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
 
-[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [299 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 60 partial
+[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [300 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 240 complete, 60 partial
 
-The steep western edge and nested proximal contours open east-southeast. A few remote marine points have strong leverage on the width and length of the outer Pacific arc.
+Steep western nesting gives way to an east-southeast lobe with 280 of 297 sites inside 8 cm. The median at Satsunai exceeds the logged interval. Few offshore points control the long Pacific arc.
 
 ![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 279 of 296 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.1 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 280 of 297 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.1 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 962 cm at the vent. The nearest accepted site is 9.93 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 959 cm at the vent. The nearest accepted site is 9.93 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 229 | 1.197 | 96.6% | 50 | 0.897 | 0.597 |
-| Quadrants | 229 | 1.736 | 98.3% | 50 | 1.208 | 1.142 |
-| Outer distance band | 63 | 1.354 | 96.8% | 3 | 1.692 | 0.821 |
+| Geographic blocks | 229 | 1.198 | 96.6% | 50 | 0.896 | 0.598 |
+| Quadrants | 229 | 1.738 | 98.3% | 50 | 1.217 | 1.144 |
+| Outer distance band | 64 | 1.341 | 96.9% | 3 | 1.662 | 0.801 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 258.6 | 215.5 | 1379 | 1379 |
+| 258.5 | 215.2 | 1376 | 1376 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 137 and 548 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 137 and 547 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/shikotsu-1-expanded-fitting.csv",
-  "input_sha256": "63d5615e801498aa1375c916826e09be9c60bc10c0bcd10270e0a1781e787ffc",
+  "input_sha256": "62e28986eff396a5ef38a91687b65a0d8262f1964625e3c3dee7178882d3b2d3",
   "presentation": {
     "title": "Shikotsu caldera-forming eruption",
     "age": "ca. 45\u201346 ka",
-    "target": "Preserved fallout \u00b7 296 sites including Shizukawa, Karumai and Gozensui",
+    "target": "Preserved fallout \u00b7 297 sites including the Satsunai section",
     "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
   },
   "projection": "+proj=laea +lat_0=42.74822 +lon_0=141.33339 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 50,
     "Measured": 229,
-    "Range": 11,
+    "Range": 12,
     "Upper limit": 6
   },
-  "n_rows": 296,
+  "n_rows": 297,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -406.61691744600654,
@@ -467,7 +467,7 @@
       "bounds_km": [
         122.37186954212463,
         -254.08167095915388,
-        140.11062077971854,
+        141.22643734999204,
         -230.60521251442128
       ],
       "input_rows": [
@@ -491,9 +491,9 @@
       "file": "detail-25.png",
       "bounds_km": [
         107.67693893739295,
-        -16.84541795399504,
-        140.11062077971854,
-        43.44594752490217
+        -17.11689035862718,
+        141.22643734999204,
+        46.07804953503119
       ],
       "input_rows": [
         4,
@@ -505,6 +505,7 @@
         123,
         126,
         259,
+        260,
         267,
         268,
         278,
@@ -571,7 +572,7 @@
     {
       "file": "detail-29.png",
       "bounds_km": [
-        140.4345430164248,
+        141.22643734999204,
         -21.68567809777675,
         163.23554770350336,
         -7.990805587241958
@@ -606,10 +607,10 @@
     {
       "file": "detail-31.png",
       "bounds_km": [
-        140.86163676435208,
-        -4.543367334464238,
-        152.9966087957099,
-        19.26068824060588
+        141.22643734999204,
+        -6.0523692455366565,
+        153.1002110142585,
+        19.416325209012452
       ],
       "input_rows": [
         29,
@@ -617,19 +618,19 @@
         207,
         273,
         276,
-        284
+        284,
+        298
       ]
     },
     {
       "file": "detail-32.png",
       "bounds_km": [
-        140.11062077971854,
-        27.500879075419032,
-        149.03765515641734,
-        41.476216813134045
+        141.22643734999204,
+        27.65015157964646,
+        148.8883826521899,
+        40.02892253301593
       ],
       "input_rows": [
-        260,
         261,
         262,
         263,
@@ -640,7 +641,7 @@
       "file": "detail-33.png",
       "bounds_km": [
         153.1002110142585,
-        -6.439396798339479,
+        -6.896878341893734,
         239.8222601602712,
         39.620552164178775
       ],
@@ -664,8 +665,8 @@
     {
       "file": "detail-34.png",
       "bounds_km": [
-        140.11062077971854,
-        47.99710304541516,
+        141.22643734999204,
+        47.348092157469814,
         335.6655916826496,
         223.4870785921135
       ],
@@ -800,52 +801,52 @@
     ]
   },
   "row_sources": "data/inputs/shikotsu-1-phases.csv",
-  "row_sources_sha256": "d139c3c22488fa9ab8b4e57acd1f15098cfec12dbb30c595cee76af493b6f586",
+  "row_sources_sha256": "85f26bce0744bf1bc52137047e4f2c9d04c8ff07fb9676d2b7ab07fe7e3e356e",
   "reported_input": "data/inputs/shikotsu-1-expanded-reported.csv",
-  "reported_input_sha256": "c20ad62a706fc14c2c02c6009953be09eb03745f60924075f1fed57ebf976e00",
-  "audit": "data/audits/shikotsu-1/kagawa-provenance.json",
-  "audit_sha256": "bf9ee1c346facfbdcd191271f11a5e213b13c79df737081c5ff8c5c843208fe1",
+  "reported_input_sha256": "08cc9f42fc5b0e8bb97ae15b9b44b6d6e95ec15257356a88f126509ca6a2ae48",
+  "audit": "data/audits/shikotsu-1/satsunai-provenance.json",
+  "audit_sha256": "76ce41c9664a3e4177fa3edc139fd1794173e6f1c36599021a30a393e0a2a506",
   "files_sha256": {
-    "overview.png": "52ea5fd8379bf133405ab37b8eab5c7b65ae4df236334cb92ac9ded9bd267279",
-    "detail-01.png": "e938ded159fcf4a77051564dc09e0a0d9834e77a744c676da716a91b91d2b8fe",
-    "detail-02.png": "3f54ee8d8410678d30d472c00cb1bd52c5e9c783e57be5fa798dd169702e69e3",
-    "detail-03.png": "ede07a134fdfd10c707f409a72b26a557dc76eff2288c2920855a50e6b4f005c",
-    "detail-04.png": "041bd2ad95b52ad8f8237df36b808a073a00ce6b8fa373c1516b332ee1cdc4cc",
-    "detail-05.png": "999b3fe0ac4dbacf5392b348710a99533231797702a0393c30a56db538268456",
-    "detail-06.png": "b88f2ab07b3d4ae3b2b7b048f54a8cdee1f33b86b0bd9236340ba10772df717f",
-    "detail-07.png": "891def63c14769e515aac808795b3a6b3b2d022d16a10c41d58ce99d6bdd2334",
-    "detail-08.png": "62f911ac3585ff03ddf4a1768f320dc321a31324998bbe57066e3a5327e001ea",
-    "detail-09.png": "ff9a4adb7fd77297c0e70874f933f7ee26d8dbe98f514c11a0743fa796315659",
-    "detail-10.png": "8c848ed7ef806ac945f8e558effb8749f8c97cb61bff1799f3ac2558f2bc6876",
-    "detail-11.png": "a6b2eed3a530f8bbfa312af01082790dd0779ce65d041f9fd1bdc5d06596b9c7",
-    "detail-12.png": "b3f31e13fcd88dc1c711f160857b5268ebcc982c6046baa6b8058e1d5679874e",
-    "detail-13.png": "0df7724aec0368b705c17a48ad060dfb2de0bc106a3fc1d451670c756b31c759",
-    "detail-14.png": "058b7f2342f39b487d572a10d7318f4f31f1b77454b728112871d2a7d1a0b978",
-    "detail-15.png": "633288e7ce40e10d34b0e7539713a51bfb2a79e525db71e9ed87cff732bc8ba8",
-    "detail-16.png": "9d96cba4455ddec0f8b50103c0e130ae47e512bdf07d9edeb34de67c07b59294",
-    "detail-17.png": "84fbbea09b95be2e3e7558d34a7dc55ac518427d6bab903b509fbcf927d77527",
-    "detail-18.png": "c82d85e75a978015200bcf9f0a96eef76b3d3a7bdfed7ac02fc25c7190ab8bda",
-    "detail-19.png": "a49687168d4555dd7143cde4e416536ea6576823cfd704fb03679dfbd1ef8a09",
-    "detail-20.png": "270ff4e0e0de00740e70344b527a782ef44d26bdb44b0061541bbc792d33a978",
-    "detail-21.png": "e1c592c889fb03cf44bdc58b04f0d3cecf29de3ff7ec39b387eaade021ed4bfe",
-    "detail-22.png": "61f3c3f4c20620b209f9acfabd9e4ebee1db886ee655ca9917cb98f4dbdcb0ef",
-    "detail-23.png": "eef86bf24249795b8b585fcefc505252840fcbfde6d42b274a47e92295fcea45",
-    "detail-24.png": "46e96c86b8c9b2e85cc8cd84da79da6d00527cf8227863587e482d60995603d1",
-    "detail-25.png": "1ef79d9250444d984569de11d2a20b25319e9a19decd6282c90be40f149a3e75",
-    "detail-26.png": "47a1dbad4cff7aea5a276659d720b40d5c4636dd66daa1f30b963e99fe51424d",
-    "detail-27.png": "e6384fa9d61b1352f6e1afbcc687808afd662bb031ce348931db430f597bb930",
-    "detail-28.png": "dcfedde85b034efc8f2851dd75c764c29eedab91bf94153337dc978cf1415c66",
-    "detail-29.png": "a4f5c591404359c757484a851b0487f5788652c9533019e2209f98aa9279e2b6",
-    "detail-30.png": "0a2d9081d257d18d1188174d3aa0cab21cf532df4f6cb8c0e9c02613cc056c22",
-    "detail-31.png": "7cb3a3c5e0aac9e7eca2fdd91be31470b960c539c519b635856642a4d3c30eb9",
-    "detail-32.png": "c15746f9184a83da7599da3ce321d19fc4ad80a61ada2283c3f9e0afe7de5384",
-    "detail-33.png": "441488cf0c90c581651e1fa312620d17a72a1c5f51f6aa0039e264383a238089",
-    "detail-34.png": "5b9abe196e8538f1399a331e8dd409690622bf7459417dda1298459110c50ea6",
-    "detail-35.png": "37e0bf48cb9893f499501445d753d5c513b134ebcf29339205ecf3ae062da509",
-    "detail-36.png": "be9d671f8d4deb519c837eb9418502415d51f0ff64725fef9d580a90e47fb250",
-    "detail-37.png": "61f9abf8882e17345862d75aa336eef1fa39272a3e8f171197bf036bb09cfdc1",
-    "near-vent.png": "9e35739a408333493bae793877c5e9f7670cac7b6f9b3f4596568a555fe941ba",
-    "sites.csv": "3e6dd23bf002faee8e48cea1e99c4dc76006e0fdaf6f53bfc1606c1ac4ea6272",
-    "README.md": "92091a58b4a83a3556f8ea7f372df5f6f9574402f87445eff93ca3bb18e78698"
+    "overview.png": "221abe5e1be6b3522373804497591478de08eca78c54d4952d70a7d101090a4f",
+    "detail-01.png": "fb58f80bed1b2e8b24af84062ea1440edcb3e92f9683260d98e77baa1a2facd6",
+    "detail-02.png": "4b25e606512db42871dece4647aa9c53e836d8f0e20d0e1bcc6810e6805aec3c",
+    "detail-03.png": "bcccbb354eee6e86dace64368e15c919411dea3719d9c668863d1f35dbfc846b",
+    "detail-04.png": "a1e65c0ae29a258172d9e92eb7df31b4de3095b23c2ef3ab52303f7905305818",
+    "detail-05.png": "06495c555c079d7680a553846e2519766e3a0b857b853f02ed46958099104c15",
+    "detail-06.png": "9f391b3408a57f1c2e7b9d7de022dbc19fc6ce7123d0a5547f83e9c9e83f9d64",
+    "detail-07.png": "82e139b6242e24279d3dce40159553122e407b32f48aff52128dd48dcdaebf5a",
+    "detail-08.png": "108f1b22abe35c0eb9724f6b209bece2d7bcb569c666491b809d062fda32d0f1",
+    "detail-09.png": "aa0a9281a20a71499ef41e10945b679ff75eac4cb6cab7bc7416730adf9f61ad",
+    "detail-10.png": "38a443d4a5252394e729e1920135637763526f761ab258f5f8973ee4fb5e566e",
+    "detail-11.png": "87a3ed02aae0abf6d673817c5db8806dbeba63465fe9432c31532021c69d709c",
+    "detail-12.png": "39a48df4c0d3fc67ce80b3d638fea7c878af8c7ebae0f6ab5728ffc865c45a1d",
+    "detail-13.png": "d397c5a27546ee85e8866b45a48a5f94739d946b8c49f9d7f27a7059b4685e6d",
+    "detail-14.png": "0c8ed6ec4960e8d98fb97a6347f67aa56e118f9581811492851d90ea1388244a",
+    "detail-15.png": "47fd06ebc960785e7b1e495accbe5a8d9b5cea25d025c15b17eda25f87466a9d",
+    "detail-16.png": "2921144b60d03f5424c2b432a36fafb1587ad402e9c4ec465da92a70b92462ac",
+    "detail-17.png": "7ade536c296d0f19ac623fec477d35729fc399b1d9994287325c38e8928c06b1",
+    "detail-18.png": "df56536c7699710b2fa139dbfc428fc899e4b2ed04611b2395387dbdc70ec223",
+    "detail-19.png": "2eead7e2b66376ac215ccdbffb128537af16c3a56366201fe7c789edb5b2acdb",
+    "detail-20.png": "2849b04e16ad1f589b3ba6c07bddd6048706675ef163ba3740da4b7e9452ed77",
+    "detail-21.png": "b7c77d9a1e50087cfbe4c11ef6f83da65387e8c454ef65431eddc5d1a5c8d771",
+    "detail-22.png": "b241c5a8875ac819bfd3758f4a90ef3c31136ef5c8074d97db72a1e437a2eeca",
+    "detail-23.png": "6e5b3f085ff7109b23e199369c0f28d40fb9bdb2c87459534ee7be3a32058c2c",
+    "detail-24.png": "07548e1e9d2d8cf7410d64118daf6d157825c5b0c6a971d9b9f3a836106ad33f",
+    "detail-25.png": "3bec02c27a0e593cf19b55b0e42a3a771326cd92e24e4da85d27679019212223",
+    "detail-26.png": "c1410381d32a4ea588b612cc322d943c32c8fbf109564333f26bbdd89edf3f60",
+    "detail-27.png": "5a0199324f333bcf5180ba8e023b87ddaf71a01a31b38ec752418fee80ba6d3d",
+    "detail-28.png": "54fa84e2748e36ca2640d837c1fb2b3944dd32838251ee933e4463df47e9c40a",
+    "detail-29.png": "4cd55650d03d94b7a59ef204a46ec8e00f62787d4b5fcb90ed238b51bd76a989",
+    "detail-30.png": "19f4b76199035dd61aef2a0e3ab8c171072076df2989d4ff224682110ea0e46b",
+    "detail-31.png": "7ee74404d04ea33f0c892f66f92bfea683bc88e9cd351c73f4bafe0de0a05013",
+    "detail-32.png": "edab8e8bcef9c51714eec2dd4878d7cb3926cd7f5a2eb125710aae949ab2ac6c",
+    "detail-33.png": "9772ed8217215fb15fcd6e663f99783ee22ac9d62ded7ae757ce86a189a84f43",
+    "detail-34.png": "b1d6601597310fe894221144d5843075be08beb566cca33172faeb77bad9a7f9",
+    "detail-35.png": "ca9e0b5542820a0a31ccdb0cc3992c604cb5a3fc4258310f946a7465956d360f",
+    "detail-36.png": "f1f91f1d0e29e1418ec1c22db05096f84309e98b66d46468233784a256b166b4",
+    "detail-37.png": "2b94034bc14534f4e75756eaf97c55f67f2bf73c3816b71bbb3e60a2b9044d71",
+    "near-vent.png": "55031e6e7ed31af3abee9110a8be4b1cc8005cc72a4739c2d4cfaf37b096d225",
+    "sites.csv": "d55daa0134d6141f506ca64d2c8a5e72c1b4b0fe5fb87a5f319c8052d7636897",
+    "README.md": "b6f6b8bc2d2f68bd4d553040354b2181ee4f0f7fb225903976c051d0d54d9ae6"
   }
 }

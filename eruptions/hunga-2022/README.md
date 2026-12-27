@@ -1,24 +1,24 @@
 # Hunga Tonga–Hunga Haʻapai
 
-**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 62 positions including partial stages and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 62 observations · **2.105 km³ of bulk fallout** includes 0.5444 km³ inside the 1.41 cm isopach and 1.561 km³ (74.1%) in the exponential tail. The short-brackets screen retains 4 ranks. The outermost 4 determine the slope. Limiting that fit to one doubling gives 2.105 km³.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **2.409 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 1.919 km³ (79.6%) in the exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 determine the slope. Limiting that fit to one doubling gives 2.409 km³.
 
-[Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
+[Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/nomuka-provenance.json) · [Field audit and sensitivity](../../data/audits/hunga-2022/PHASES.md)
 
-[Phase observations](../../data/inputs/hunga-2022-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 8 partial
+[Phase observations](../../data/inputs/hunga-2022-phases.csv) · [65 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 9 partial
 
-Only two doubling levels are visible. The southern island cluster and a few northern readings leave the broad marine closure uncertain. Four bracketed ranks span less than a doubling. **Limited contour support (short-brackets). More than half of the estimate depends on extrapolation.**
+Provisional. Only the 1 and 2 cm contours are supported, with 62 of 63 sites inside 1 cm. Island clusters leave the ocean poorly sampled. HT118 measures a late remnant. Its leverage on the short terminal fit warrants caution. **Limited contour support (short-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Hunga Tonga–Hunga Haʻapai at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 61 of 62 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.15 km³ (5.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 62 of 63 accepted records. The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.213 km³ (4.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 3.89 cm at the vent. The nearest accepted site is 57 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 3.31 cm at the vent. The nearest accepted site is 57 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 51 | 0.816 | 100.0% | 6 | 0.941 | 1.655 |
-| Quadrants | 51 | 2.631 | 100.0% | 6 | 1.616 | 4.365 |
-| Outer distance band | 15 | 0.528 | 100.0% | 0 | — | 0.356 |
+| Geographic blocks | 51 | 0.921 | 100.0% | 7 | 0.930 | 1.802 |
+| Quadrants | 51 | 2.706 | 100.0% | 7 | 1.479 | 4.493 |
+| Outer distance band | 15 | 0.621 | 100.0% | 0 | — | 0.468 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 2.966 | 2.102 | 371.7 | 1.619 |
+| 4.814 | 2.412 | 446.4 | 1.72 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.15 and 12.8 km³. The model supplies no joint volume interval. The three alternatives use the **short-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.45 and 28.9 km³. The model supplies no joint volume interval. The three alternatives use the **short-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

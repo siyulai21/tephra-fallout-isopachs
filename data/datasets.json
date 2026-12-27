@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall · 339 sites including eleven Glacier National Park profiles",
+        "target": "Climactic airfall · 342 sites including three Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/glacier-bogs-provenance.json",
+      "audit": "audits/Mazama/oregon-soils-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-oregon-soils-fitting.csv",
+          "reported_file": "replay/mazama-pre-oregon-soils-reported.csv",
+          "audit": "audits/Mazama/glacier-bogs-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall · 339 sites including eleven Glacier National Park profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-oregon-soils-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "917cb34c9704ee0146f6b4f680b3ed88a0263aceb680291e97f0979b1e5ed88d",
+          "reported_sha256": "104270e98eed6cad4de16cb632962452bed84002cddbb673609bab6b7c2774e3"
+        },
         {
           "file": "replay/mazama-pre-glacier-bogs-fitting.csv",
           "reported_file": "replay/mazama-pre-glacier-bogs-reported.csv",
@@ -1204,15 +1221,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui",
+        "target": "Preserved fallout · 297 sites including the Satsunai section",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
       "file": "inputs/shikotsu-1-expanded-fitting.csv",
       "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/kagawa-provenance.json",
+      "audit": "audits/shikotsu-1/satsunai-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-satsunai-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-satsunai-reported.csv",
+          "audit": "audits/shikotsu-1/kagawa-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-satsunai-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "63d5615e801498aa1375c916826e09be9c60bc10c0bcd10270e0a1781e787ffc",
+          "reported_sha256": "c20ad62a706fc14c2c02c6009953be09eb03745f60924075f1fed57ebf976e00"
+        },
         {
           "file": "replay/shikotsu-1-pre-kagawa-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-kagawa-reported.csv",
@@ -1302,16 +1336,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 105 sites including four forest locations, three stream banks and five ports",
+        "target": "Preserved fallout · 106 sites including Brazo Rincón",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
       "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/forest-provenance.json",
+      "audit": "audits/cordon-caulle-2011/rincon-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-rincon-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-rincon-reported.csv",
+          "audit": "audits/cordon-caulle-2011/forest-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 105 sites including four forest locations, three stream banks and five ports",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-rincon-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "2ae561b662fd57f6f980bac08a2b7ec7fe73409d97337909fb75fd34cbfbe191",
+          "reported_sha256": "d487f4a0e19de408b5b522aa19245bf3a14b8c9a37121a611a616adf590eaa72"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-forest-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-forest-reported.csv",
@@ -1404,16 +1455,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 77 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 82 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
       "file": "inputs/toya-expanded-fitting.csv",
       "reported_file": "inputs/toya-expanded-reported.csv",
-      "audit": "audits/toya/onodai-provenance.json",
+      "audit": "audits/toya/tokachi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-tokachi-fitting.csv",
+          "reported_file": "replay/toya-pre-tokachi-reported.csv",
+          "audit": "audits/toya/onodai-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 77 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-tokachi-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "61f8f429bd3dc0939ab5efd5de3f5c534456d63687741a711407ad8af81dd808",
+          "reported_sha256": "aef8774b333bf105bbe73ba071699fc0d3c76551857d2b69d7ac6e4bb6e1956a"
+        },
         {
           "file": "replay/toya-pre-onodai-fitting.csv",
           "reported_file": "replay/toya-pre-onodai-reported.csv",
@@ -1951,16 +2019,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "April fallout · 257 sites including the Bahía Craft T7 interval",
+        "target": "April fallout · 258 sites including Brazo Rincón and Bahía Craft",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
       "file": "inputs/calbuco-2015-field-review-fitting.csv",
       "reported_file": "inputs/calbuco-2015-field-review-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/craft-provenance.json",
+      "audit": "audits/calbuco-2015/rincon-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-rincon-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-rincon-reported.csv",
+          "audit": "audits/calbuco-2015/craft-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "April fallout · 257 sites including the Bahía Craft T7 interval",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-rincon-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "738aff3c55ec4b825c06b7d1f13372ba01c0019b7491fd9a5c66edd9dce0c29c",
+          "reported_sha256": "90d0a5ca9234aed8a29900ab7eb15d3819947e85722a74c27579b5decdf72b10"
+        },
         {
           "file": "replay/calbuco-2015-pre-craft-fitting.csv",
           "reported_file": "replay/calbuco-2015-pre-craft-reported.csv",
@@ -2127,16 +2212,33 @@
       "presentation": {
         "title": "Hunga Tonga–Hunga Haʻapai",
         "age": "15 January 2022",
-        "target": "Airfall · 62 positions including partial stages and a provisional western cap",
+        "target": "Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap",
         "age_source": "https://doi.org/10.1007/s00445-024-01744-6"
       },
       "file": "inputs/hunga-2022-expanded-fitting.csv",
       "reported_file": "inputs/hunga-2022-expanded-reported.csv",
       "phases_file": "inputs/hunga-2022-phases.csv",
-      "audit": "audits/hunga-2022/phase-provenance.json",
+      "audit": "audits/hunga-2022/nomuka-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hunga-2022/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/hunga-2022-pre-nomuka-fitting.csv",
+          "reported_file": "replay/hunga-2022-pre-nomuka-reported.csv",
+          "audit": "audits/hunga-2022/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hunga-2022/archive-sites.json",
+          "presentation": {
+            "title": "Hunga Tonga–Hunga Haʻapai",
+            "age": "15 January 2022",
+            "target": "Airfall · 62 positions including partial stages and a provisional western cap",
+            "age_source": "https://doi.org/10.1007/s00445-024-01744-6"
+          },
+          "phases_file": "replay/hunga-2022-pre-nomuka-phases.csv",
+          "revision": "a9e46673387211ea550898e8cd18594a2263e8ed",
+          "sha256": "4fb6f7f6ec757d9c0b01a95fd4428033f730df6c55a7916f5044ee6874c841cd",
+          "reported_sha256": "43c431244b3961d9a8911685d6cc2f1a565760306d95dc537c221cb91b3ad65b"
+        },
         {
           "file": "replay/hunga-2022-airfall-fitting.csv",
           "reported_file": "replay/hunga-2022-airfall-reported.csv",
