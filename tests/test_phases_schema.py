@@ -3134,3 +3134,49 @@ def test_fuji_omuro_nakano_station_transform():
             assert round(residual) == int(mark["Residual_m"])
             if mark["Use"] == "held":
                 assert residual < 40
+
+
+def test_aguilera_a1_stern_inventory_and_southern_markers():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from pyproj import Transformer
+
+    slug = "aguilera-a1"
+    verify_phase_sums(TABLES[slug])
+    survey = sections(slug)
+    assert len(survey) == 19
+    assert all(len(v) == 1 for v in survey.values())
+    beds = {k: v[0] for k, v in survey.items()}
+    assert {(r["SequenceScope"], r["SectionCompleteness"]) for r in beds.values()} == {
+        ("undifferentiated_distal", "complete")
+    }
+    audit = DATA / "audits" / slug
+    inventory = read(audit / "stern.csv")
+    assert len(inventory) == 17
+    assert {r["Key"] for r in inventory if r["Decision"] != "use"} == {"ES283", "90-01", "LR-1"}
+    used = {r["Key"] for r in inventory if r["Decision"] == "use"}
+    assert used == set(beds) - {"CH1", "SK1", "BW2", "ES1", "OTW2"}
+    for entry in inventory:
+        if entry["Key"] not in used:
+            continue
+        bed = beds[entry["Key"]]
+        assert bed["Thickness"] == entry["Width_cm"]
+        if entry["Key"] in ("VN108", "LG1508"):
+            continue
+        parts = re.findall(r"(\d+)°([\d.]+)", entry["Printed"])
+        expected = [-int(deg) - float(minutes) / 60 for deg, minutes in parts]
+        assert [float(bed["Lat"]), float(bed["Lon"])] == pytest.approx(expected, abs=1e-9)
+    assert beds["VN108"]["Lat"] != beds["LG1508"]["Lat"]
+    assert beds["SK1"]["Thickness"] == "0.5"
+    for key in ("CH1", "ES1", "BW2", "OTW2"):
+        assert beds[key]["Lower_cm"] == ("0.15" if key == "CH1" else "0.1")
+        assert beds[key]["Upper_cm"] == "0.2"
+    grid = json.loads((audit.parent / "monte-burney-mb2" / "registration.json").read_text())
+    east, dx, north, dy = grid["E0_sx_N0_sy"]
+    project = Transformer.from_crs(32718, 4326, always_xy=True)
+    for core in read(audit / "cores.csv"):
+        bed = beds[core["SectionID"]]
+        if core["Basis"] == "B05":
+            xy = float(core["B05E"]), float(core["B05N"])
+        else:
+            xy = east + dx * float(core["Fig2x"]), north - dy * float(core["Fig2y"])
+        assert (float(bed["Lon"]), float(bed["Lat"])) == pytest.approx(project.transform(*xy), abs=1e-9)

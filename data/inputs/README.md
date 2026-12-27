@@ -6,6 +6,7 @@ The mapped fallout identifies the reconstruction target. Check the field evidenc
 
 | Eruption and mapped fallout | Download | Field evidence |
 |---|---|---|
+| [Aguilera, A1 eruption (Chile)](../../eruptions/aguilera-a1/README.md)<br>Aguilera A1, whole primary fall in southern Patagonia | [Reported CSV](aguilera-a1-reported.csv) · [Fitting CSV](aguilera-a1-fitting.csv) · [Phase CSV](aguilera-a1-phases.csv) | [Field audit](../audits/aguilera-a1/README.md) |
 | [Aira caldera-forming eruption](../../eruptions/aira-osumi/README.md)<br>Ōsumi and later airborne ash · 158 of 218 sites give minima | [Reported CSV](aira-osumi-yamato-reported.csv) · [Fitting CSV](aira-osumi-yamato-fitting.csv) · [Phase CSV](aira-osumi-phases.csv) | [Field audit](../audits/aira-osumi/PHASES.md) |
 | [Akutan, younger caldera eruption (Aleutian Islands, Alaska)](../../eruptions/akutan-1600/README.md)<br>Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash | [Reported CSV](akutan-1600-reported.csv) · [Fitting CSV](akutan-1600-fitting.csv) · [Phase CSV](akutan-1600-phases.csv) | [Field audit](../audits/akutan-1600/README.md) |
 | [Al Madinah (Saudi Arabia)](../../eruptions/al-madinah-1256/README.md)<br>Composite scoria lapilli and ash fall from the Harrat Rahat fissure | [Reported CSV](al-madinah-1256-reported.csv) · [Fitting CSV](al-madinah-1256-fitting.csv) · [Phase CSV](al-madinah-1256-phases.csv) | [Field audit](../audits/al-madinah-1256/README.md) |
