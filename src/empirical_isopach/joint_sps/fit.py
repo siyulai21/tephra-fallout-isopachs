@@ -1,4 +1,4 @@
-"""Joint amplitude inference on spatially independent SPS templates."""
+"""Calibrate disjoint SPS components and constrain excess with intact sections."""
 
 from collections import Counter
 from dataclasses import dataclass, replace
@@ -141,7 +141,7 @@ def penalty(log_volume, offsets, target, factor):
     return .5 * precision * gap**2, precision * gap * np.exp(z - total)
 
 
-def calibrate(table, sections, components, target=None, factor=VOLUME_FACTOR):
+def calibration_objective(table, sections, components, target, factor):
     if target is not None and (not np.isfinite(target) or target <= 0. or
                                not np.isfinite(factor) or factor < 1.):
         raise ValueError("Need a positive reference volume and factor of at least one")
@@ -161,6 +161,11 @@ def calibrate(table, sections, components, target=None, factor=VOLUME_FACTOR):
             gradient += grad
         return value, gradient
 
+    return objective
+
+
+def calibrate(table, sections, components, target=None, factor=VOLUME_FACTOR):
+    objective = calibration_objective(table, sections, components, target, factor)
     result = minimize(objective, np.zeros(len(components)), method="L-BFGS-B", jac=True,
                       options={"ftol": 1.e-12, "maxiter": 500, "maxls": 50})
     if not result.success or not np.isfinite(result.fun):
@@ -178,6 +183,7 @@ class Joint:
     reason: str
     prior_km3: float | None = None
     factor: float | None = None
+    reach: dict | None = None
 
     @property
     def owners(self):
@@ -218,7 +224,7 @@ class Joint:
 
 def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_FACTOR,
              segmented=True, published_km3=None):
-    """Profile excess once and re-estimate all amplitudes together.
+    """Seed excess from positive differences and refine its segmented reach.
 
     Only full-data publication may supply a matching single-field estimate.
     Holdouts always use the single field fitted to the training sections.
@@ -246,10 +252,20 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
     target = published_km3
     if target is None and reference is not None:
         target = reference.volume()
+
+    def finish(model):
+        if not segmented or reason:
+            return model
+        from .section_geometry import refine
+
+        return refine(table, sections, model)
+
+    unconstrained = finish(joint)
     if target is None or factor is None:
-        return joint, joint
+        return unconstrained, unconstrained
+    # The constrained and free fits must each start from their own amplitudes.
     scaled = calibrate(table, sections, components, target, factor)
-    return joint, replace(joint, offsets=scaled, prior_km3=target, factor=factor)
+    return unconstrained, finish(replace(joint, offsets=scaled, prior_km3=target, factor=factor))
 
 
 def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR, segmented=True):

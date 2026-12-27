@@ -299,6 +299,17 @@ function start(atlas, terrain) {
     byId("download").textContent = joint ? "Download all phase readings · CSV ↓" : "Download sites · CSV ↓";
     if (joint) download(byId("download"), phase.columns, phase.records, active.slug + "-phase-evidence.csv");
     else download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
+    const fitLink = byId("section-download");
+    fitLink.hidden = !(joint && phase.section_fit);
+    if (!fitLink.hidden) {
+      const fits = phaseRows(phase, "Unassigned", false).map(r => ({
+        SectionID: r.site_id, Lon: r.lon, Lat: r.lat, Kind: r.qualifier,
+        lower_cm: r.lower_cm || "", upper_cm: Number.isFinite(r.upper_cm) ? r.upper_cm : "",
+        initial_positive: Boolean(r.seed), fitted_named_cm: r.fit[0],
+        fitted_unassigned_cm: r.fit[1], fitted_sum_cm: r.fit[0] + r.fit[1]
+      }));
+      download(fitLink, Object.keys(fits[0]), fits, active.slug + "-complete-sections.csv");
+    }
     const bands = selected.observation_bands;
     byId("thickness-bands").replaceChildren(...bands.map(band => {
       const item = element("li", bandLabel(band));
@@ -322,7 +333,7 @@ function start(atlas, terrain) {
       byId("levels").append(button);
     });
     const unit = !joint ? " observations" : raw ? " reported readings" :
-      key === "Unassigned" ? " inferred residuals" : " evidence records";
+      key === "Unassigned" ? " complete sections" : " evidence records";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
     const groups = new Map();
     for (const row of selected.rows) {
@@ -334,7 +345,9 @@ function start(atlas, terrain) {
       const site = rows[0];
       const sameBand = rows.every(row => row.band === site.band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
-      const glyph = element("span", joint && !raw && key === "Unassigned" ? "◯" : mixed ? "✚" : symbols[site.qualifier]);
+      const glyph = element("span", mixed ? "✚" : symbols[site.qualifier]);
+      if (joint && !raw && key === "Unassigned" && rows.some(row => !row.seed))
+        glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
       const icon = L.divIcon({html: glyph, className: "station", iconSize: [16, 16]});
       const description = sameBand ? bandLabel(site.band) + " cm" : "multiple thickness bands";

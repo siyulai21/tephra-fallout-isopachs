@@ -48,13 +48,13 @@ The single-field and joint fits use different observation groupings. Add only in
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02495 | 42.1% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.3004 | 25.5% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Bed B lacks a separate mapped field and its pulse attribution is disputed. Mixed distal measurements may also include contributions from A, C and D that their maps miss.
+All 249 complete sections constrained unassigned fallout. 234 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Bed B lacks a separate mapped field and its pulse attribution is disputed. Mixed distal measurements may also include contributions from A, C and D that their maps miss.
 
 The soft volume range is 0.1552–0.6209 km³, based on the published single field (0.3105 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 188 / 188 | 0.696 | 0.660 |
+| Spatial blocks | 188 / 188 | 0.690 | 0.660 |
 | Outer quarter | 35 / 35 | 0.934 | 0.897 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

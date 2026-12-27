@@ -4,7 +4,7 @@
 
 [Single-field Steered Phase Shapes](../docs/methods/steered-single-field.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, the anchored segmented exponential estimate and four alternatives, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-cerro-blanco/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-[Joint SPS](../docs/methods/joint-sps.md) gives [component, subtotal and summed volumes](joint-volumes.csv) with [paired prediction errors and coverage](joint-scores.csv). Only rows marked `additive=True` enter a sum. A fitted excess has no unique stratigraphic interpretation.
+[Joint SPS](../docs/methods/joint-sps.md) gives [component, subtotal and summed volumes](joint-volumes.csv) with [paired prediction errors and coverage](joint-scores.csv). Only rows marked `additive=True` enter a sum. For an inferred excess, compare `complete_sections_for_reach` with `positive_locations`. The former counts logs used to constrain the footprint and the latter counts distinct locations that seeded it. See [how the fit uses complete sections](../docs/methods/joint-sps.md#how-complete-sections-constrain-the-footprint) for `reach_decision`. A fitted excess has no unique stratigraphic interpretation.
 
 The primary catalogue has 71 cases and 7,117 observations. [Compare the maps and prediction scores](../docs/methods/steered-single-field.md#prediction-and-geological-review). The field audits below retain the sensitivity tests for their original models.
 

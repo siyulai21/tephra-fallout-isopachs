@@ -313,6 +313,14 @@ def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_
         assert [r[-4] for r in p["readings"]] == list(range(2, 2 + len(rows)))
         complete = {r[header.index("SectionID")].strip() for r in rows
                     if r[header.index("SectionCompleteness")] == "complete"}
+        if "Unassigned" in p["components"]:
+            assert set(p["section_fit"]) == complete
+            assert p["reach"]["sections"] == len(complete)
+            assert all(a >= 0 and b >= 0 and np.isfinite(a + b)
+                       for a, b in p["section_fit"].values())
+            assert (p["reach"]["status"] == "updated") == (p["reach"].get("gain", 0) > 0.)
+        else:
+            assert "reach" not in p and "section_fit" not in p
         assert set(p["residual"]) <= complete
         assert all(0 < lo <= hi for lo, hi in p["residual"].values())
         assert bool(p["residual"]) == ("Unassigned" in p["components"])

@@ -58,6 +58,15 @@ def load(record):
     named = set(components) - {"Unassigned"}
     if len({components[k]["owner"] for k in named}) < 1:
         raise ValueError(f"Too few named packages for {slug}")
+    if "Unassigned" in components:
+        cols = p["columns"]
+        complete = {r[cols.index("SectionID")].strip() for r in p["readings"]
+                    if r[cols.index("SectionCompleteness")] == "complete"}
+        reach = p.get("reach", {})
+        if (set(p.get("section_fit", {})) != complete or reach.get("sections") != len(complete)
+                or not p["residual"].keys() <= complete
+                or reach.get("status") not in {"updated", "retained", "stationary", "lost anchor"}):
+            raise ValueError(f"Stale complete-section fit for {slug}")
     expected = {key: [key] for key in components}
     for k in named:
         owner = components[k]["owner"]
@@ -91,6 +100,8 @@ def field_rows(p):
                    join_cm=c["anchor_cm"] if c else None, screen=c["screen"] if c else None,
                    estimator=SEGMENTED, included=" | ".join(layer["members"]),
                    excess_mapped="Unassigned" in p["components"], positive_locations=p["positives"],
+                   complete_sections_for_reach=len(p.get("section_fit", {})),
+                   reach_decision=p.get("reach", {}).get("status", "no map"),
                    training_reference_km3=p["section_reference_km3"], prior_km3=p["reference_km3"],
                    prior_source=p["reference_source"], prior_factor=p["prior_factor"],
                    phase_sha256=p["sha256"],
@@ -116,8 +127,16 @@ def case_section(p):
                  "LPU": "Pooled LPU sum", "ELPU": "ELPU (inferred)", "NLPU": "NLPU (inferred)"}.get(key, key)
         f = fields[key]
         lines.append(f"| [{label}]({root}{quote(key, safe='')}) | {f['km3']:.4g} | {f['tail_km3']/f['km3']:.1%} |")
-    reason = ("Excess is inferred from positive differences in complete sections. Its origin is uncertain."
-              if has else "No separate excess map is supported. A subtotal can omit fallout.")
+    reason = "No separate excess map is supported. A subtotal can omit fallout."
+    if has:
+        outcome = {
+            "updated": "The fit adjusted the initial footprint.",
+            "stationary": "The initial footprint was stationary.",
+            "retained": "The proposed change did not improve the regularized joint fit.",
+            "lost anchor": "The proposed footprint lost its supported contour.",
+        }[p["reach"]["status"]]
+        reason = (f"All {len(p['section_fit'])} complete sections constrained unassigned fallout. "
+                  f"{len(p['residual'])} supplied positive differences for the initial shape. {outcome}")
     lines.extend(["", f"{reason} {p['note']}", ""])
     warnings = [k for k, c in p["components"].items() if c["screen"] == "model-slope"]
     if warnings:

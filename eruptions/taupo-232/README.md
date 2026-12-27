@@ -61,7 +61,7 @@ The single-field and joint fits use different observation groupings. Add only in
 | [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 1.618 | 90.0% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 36.88 | 52.7% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Unresolved late ash, including possible fallout from pyroclastic currents, could extend east. Few complete sections separate it from the many mapped beds.
+All 13 complete sections constrained unassigned fallout. 13 supplied positive differences for the initial shape. The initial footprint was stationary. Unresolved late ash, including possible fallout from pyroclastic currents, could extend east. Few complete sections separate it from the many mapped beds.
 
 Only one bracket constrains the extrapolation for Y5main.
 

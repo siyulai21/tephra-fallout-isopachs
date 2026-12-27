@@ -184,3 +184,69 @@ def test_component_and_section_joins_match_single_field_before_joint_calibration
             extended.add(c.name)
         assert c.terminal == ref
     assert templates.EXCESS in extended and len(extended - {templates.EXCESS, "Survey"}) > 0
+
+
+def test_section_warp_orders_every_ray_and_respects_the_angular_seam():
+    from src.empirical_isopach.joint_sps import section_geometry as geo
+
+    angles = np.linspace(0., 2*np.pi, 121)
+    shift = geo._shift(geo._basis(angles) @ [1., 5., -4., 3., 1.])
+    assert np.max(abs(shift)) <= np.log(2.)
+    r = np.linspace(0., 10., 51)[:, None]
+    shifted = geo._radius(r, 10., shift)
+    assert (np.diff(shifted, axis=0) > 0.).all()
+    np.testing.assert_allclose(shifted[:, 0], shifted[:, -1])
+    np.testing.assert_allclose(shifted[[0, -1]], np.tile([[0.], [10.]], len(angles)))
+
+
+def test_geometry_uses_intact_limits_and_ranges_without_inventing_zeroes():
+    from types import SimpleNamespace
+    from src.empirical_isopach.joint_sps import section_geometry as geo
+
+    ix = np.arange(6)
+    data = Observations(np.c_[[0, 0, 1, 2, 3, 4], ix*0], np.log([5., 5., 2., 6., 4., 3.]),
+                        np.isin(ix, [1, 2, 3]), ix*0, ix,
+                        lower_censored=np.isin(ix, [2, 3]),
+                        interval_log_upper=np.where(np.isin(ix, [2, 3]), np.log(8.), np.nan),
+                        reported_minimum=ix == 4)
+    rows = tuple(Reading(str(i), str(i), "A" if i == 3 else "ALL",
+                         "single_phase" if i == 3 else "cumulative_all", "certain", (1.,),
+                         "partial" if i == 5 else "complete") for i in ix)
+    t = PhaseTable(data, rows, (0., 0.), "test")
+    sec = reduce_sections(t)
+    model = SimpleNamespace(owners=("A", templates.EXCESS))
+    obs, w, assigned = geo._intact(t, sec, model)
+    np.testing.assert_array_equal(obs.row_ids, ix[:5])
+    np.testing.assert_allclose(w, [.5, .5, 1., .5, 1.])
+    np.testing.assert_array_equal(assigned, ix[:5] == 3)
+    assert obs.censored[1] and not obs.interval[1]
+    assert obs.interval[2] and obs.interval_log_upper[2] == np.log(8.)
+    assert obs.censored[3] and not obs.interval[3] and obs.log_value[3] == np.log(8.)
+    assert obs.reported_minimum[4] and sec.data.interval[3]
+    np.testing.assert_allclose(np.exp(obs.log_value), [5., 5., 2., 8., 4.])
+
+
+def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set():
+    from src.empirical_isopach.joint_sps import section_geometry as geo
+
+    t = case("mazama")
+    args = templates.prepare(t, resolution=(161, 240), **scenarios("mazama")["split"])
+    sections, mesh, _, named, _ = args
+    fixed = tuple(c.segmented() for c in named)
+    initial = fit.calibrate(t, sections, fixed)
+    seeds = templates.excess_support(t, sections, fixed, initial)
+    original = mesh.one(templates.EXCESS, seeds).segmented()
+    _, result = fit.assemble(t, *args)
+    assert result.reach["sections"] == sections.completeness.count("complete") > len(seeds.xy)
+    assert result.reach["status"] == "updated" and result.reach["gain"] > 0.
+    assert not np.allclose(result.components[-1].field.log10_cm, original.field.log10_cm)
+    np.testing.assert_array_equal(result.components[-1].observations.row_ids, seeds.row_ids)
+    for a, b in zip(result.components[:-1], fixed, strict=True):
+        assert a.field is b.field
+    # Centring removes pressure to move if the training logs are all seeds.
+    start = replace(result, components=fixed + (original,), reach=None)
+    delta = geo._proposal(sections.data.subset(np.isin(sections.data.row_ids, seeds.row_ids)),
+                          np.ones(len(seeds.xy)), np.zeros(len(seeds.xy), bool), start)
+    np.testing.assert_array_equal(delta, 0.)
+    with pytest.raises(ValueError, match="initial"):
+        geo.refine(t, sections, result)

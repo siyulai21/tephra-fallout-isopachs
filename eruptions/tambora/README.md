@@ -41,21 +41,21 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 110.4 | 69.3% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 119.1 | 74.8% |
 | [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.585 | 52.0% |
 | [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07337 | 2.8% |
 | [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.3867 | 24.6% |
 | [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.3692 | 59.0% |
-| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.755 | 58.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 107.8 | 69.7% |
+| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.756 | 58.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 116.5 | 75.3% |
 
-Excess is inferred from positive differences in complete sections. Its origin is uncertain. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. Most of this residual volume relies on extrapolation.
+All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
 
 The soft volume range is 31.78–127.1 km³, based on the published single field (63.57 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 19 / 19 | 1.038 | 0.837 |
+| Spatial blocks | 19 / 19 | 1.033 | 0.837 |
 | Outer quarter | 15 / 15 | 4.174 | 1.831 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
