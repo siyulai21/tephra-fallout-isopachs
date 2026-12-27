@@ -49,7 +49,7 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (354, 184, 31, 0, 139)
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (374, 184, 31, 0, 159)
     assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
@@ -90,6 +90,16 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
                 "NRCS-BROWLO": "68", "NRCS-DEADWILMA": "62", "NRCS-KAWAK": "41",
                 "NRCS-KLAWHOP": "33", "NRCS-PITSUA": "61", "NRCS-TOOTHCOMB": "75",
                 "NRCS-KOTZMAN": "17", "NRCS-IPSOOT": "76.2", "NRCS-CROSSWHITE": "38.1"}
+    pre_blues, = (item for item in record["previous_inputs"]
+                  if item["file"] == "replay/mazama-pre-blues-fitting.csv")
+    with (data_directory() / pre_blues["file"]).open(newline="") as stream:
+        paulina = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
+    assert len(paulina) == 354 and paulina.keys() - bogs.keys() == ceilings.keys()
+    assert {key: latest[key] for key in paulina} == paulina
+    with (data_directory() / "sources/mazama/blues-soils.csv").open(newline="") as stream:
+        mantles = {row["EvidenceID"]: row["upper_cm"] for row in csv.DictReader(stream)}
+    assert len(mantles) == 20 and latest.keys() - paulina.keys() == mantles.keys()
+    ceilings.update(mantles)
     assert latest.keys() - bogs.keys() == ceilings.keys()
     for key, limit in ceilings.items():
         assert (latest[key]["Kind"], latest[key]["Limit_cm"]) == ("upper_limit", limit)
