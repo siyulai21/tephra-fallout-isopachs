@@ -6,11 +6,11 @@
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 189 observations · **5.106 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7487 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.062 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.106 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/kagoshima-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/kumano.md)
+[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/honshu-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/honshu.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [290 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 90 complete, 200 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [292 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 200 partial
 
-The 2 cm outline encloses 184 of 189 sites and extends east over unmeasured water. The field gives 1.86 cm at Yanagisako against a conditional ceiling of 6 cm. The overlying 30 cm ash and the Kumano core markers constrain the wider eruption separately from this Unit A fit. **Limited contour support (extended-perimeter).**
+The 2 cm Unit A outline encloses 184 of 189 sites and extends east over unmeasured water. At Yanagisako the field gives 1.86 cm against the 6 cm ceiling. Only eight sites constrain the inner panel. The overlying ash and the Kumano, Nojiri and Naka-ikemi markers constrain the wider eruption. Assigning the two thin Honshu beds to Unit A would overstate evidence for its distal reach. **Limited contour support (extended-perimeter).**
 
 ![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
@@ -41,26 +41,26 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 156.4 | 13.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.104 | 11.1% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4322 | 12.7% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04139 | 83.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 156.9 | 10.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.103 | 11.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.432 | 12.7% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04138 | 83.8% |
 | [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.689 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.942 | 12.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 150.3 | 13.4% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.941 | 12.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 150.8 | 10.9% |
 
-All 90 complete sections constrained unassigned fallout. 87 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Kumano, Hokuriku and Okinawa Trough cores record undivided K-Ah ash. Currents may have concentrated ash in PC-5. The WB6 patch establishes presence alone. The large remainder may include co-ignimbrite fallout beyond the mapped Unit A beds. Distal predictions remain weak.
+All 92 complete sections constrained unassigned fallout. 89 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The separate Nojiri and Naka-ikemi beds constrain undivided K-Ah alongside marine records from Kumano, Hokuriku and the Okinawa Trough. They cannot isolate the opening Unit A. Currents may have concentrated ash in PC-5. The WB6 patch supports occurrence only.
 
 Only one bracket constrains the extrapolation for A3.
 
 The primary map covers only Unit A. The joint fit covers a wider sequence.
 
-The soft volume range is 55.97–223.9 km³, based on one SPS field fitted to the phase register’s section totals and bounds (111.9 km³). It applies once to the sum.
+The soft volume range is 51.38–205.5 km³, based on one SPS field fitted to the phase register’s section totals and bounds (102.8 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 77 / 77 | 0.918 | 1.305 |
-| Outer quarter | 51 / 51 | 6.482 | 1.760 |
+| Spatial blocks | 79 / 79 | 1.027 | 1.380 |
+| Outer quarter | 53 / 53 | 6.379 | 1.970 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

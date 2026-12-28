@@ -1,0 +1,37 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "b4d2d90de7e4234f0b8bec2f618bdd338b35f6f1f0d45a80b30165eb75080bb6",
+      "definition": "Aso-4 primary fallout including revised LM8 contacts and a conditional 25 cm host bound at NJ88. Retain the Nozuka interval and Hiroo ceilings."
+    }
+  },
+  "accounts": "audits/Aso-4/occurrence-review/nojiri.md",
+  "previous_audit": "audits/Aso-4/occurrence-review/hiroo-provenance.json",
+  "previous_revision": "6fbcc53afae1814123b9690014b47303861fa506",
+  "phase_register": "inputs/aso-4-phases.csv",
+  "phase_sha256": "5a9c1c6edff09c3cba7f76305d806c7becec1f30d794c81098f154a15d98e94f",
+  "fitting_sha256": "b07b959fe39d6c653f89d9f02069c7415f8eb0c2769fd8a3d9d02b9c4641e7ff",
+  "rows_fitted": 125,
+  "reported_events": {
+    "measurement": 88,
+    "lower_limit": 6,
+    "interval": 17,
+    "upper_limit": 14
+  },
+  "distinct_fitted_coordinates": 125,
+  "phase_rows": 125,
+  "section_counts": {
+    "complete": 116,
+    "partial": 9
+  },
+  "prior_phase_sha256": "eee427ec836c996d80c4c35e11121767a084bc533f70856cd3555c873e0f45c1",
+  "source_sha256": {
+    "NJ88 position, Kumon et al. (2003)": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48"
+  },
+  "files": {
+    "audits/Aso-4/occurrence-review/hiroo-provenance.json": "9e2e97d15c7ab8e89f3ca8f49b30a6239a84613cfd8650a0d222b561d70b8711",
+    "inputs/aso-4-nojiri-reported.csv": "b4d2d90de7e4234f0b8bec2f618bdd338b35f6f1f0d45a80b30165eb75080bb6",
+    "inputs/aso-4-nojiri-fitting.csv": "b07b959fe39d6c653f89d9f02069c7415f8eb0c2769fd8a3d9d02b9c4641e7ff",
+    "inputs/aso-4-phases.csv": "5a9c1c6edff09c3cba7f76305d806c7becec1f30d794c81098f154a15d98e94f"
+  }
+}

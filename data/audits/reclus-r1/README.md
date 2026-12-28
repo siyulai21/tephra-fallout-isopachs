@@ -51,6 +51,56 @@ We infer one continuous visible ash package from the authors' event assignments,
 - [Lamy et al. (2010), Sk1](https://doi.org/10.1594/PANGAEA.760026) tie R1 to 3.39 m on a corrected chronology. The 62 m water depth, marker sequence and 0.50 km separation support the existing Sky-E1 match. Retain the 2 mm in the primary log. At GC-2 the dark band at 206–210 cm failed a tephra check and may be an erosion event ([Fesq-Martin 2003](https://d-nb.info/967657121/34), pp. 52, 101). It gives no R1 constraint.
 - Parallel locality searches on 27 December covered OpenAIRE and Crossref for Reclús, Puerto del Hambre, Seno Otway, Fagnano and tephra, UMAG for `tefra`, `turbera ceniza` and `Seno Otway ceniza`, and PANGAEA and Texas A&M for Patagonian bogs, Bunsen, BP and Mercedes. The [companion MB2 search](../monte-burney-mb2/README.md#additional-age-markers) checks all nine thesis profiles and fjord archives. No additional site logs surfaced in Drive. Stirling copies of the McCulloch and Bentley (1998), McCulloch and Davies (2001) and 2005 papers returned sign-in pages. Their inaccessible material supplies no new observation.
 
+### Río Rubens locality check · 28 December 2026
+
+**Keep BF at the S08 locality, 52°02′ S, 71°57′ W.** Neither of
+the two additional datasets below links a piston drive to the 15 cm
+at 636 cm in Barking Fox. Two coordinate conflicts matter here.
+
+* [Francois (2014)](https://d-nb.info/107037136X/34), Table 1, p. 9,
+  places the Río Rubens pollen record at 52.04° S, 71.87° W, 5.54 km
+  from BF. Section 4.2.2.4.2, p. 68, prints 52°48.62′ S, 72°55.77′ W,
+  109.16 km from BF. The latter pair repeats the Gran Campo Nevado
+  coordinates on p. 66 to both decimal places of the minutes, within
+  10 m of the [GC2 borehole](../monte-burney-mb2/README.md#the-bahamondes-drill-site-and-puerto-del-hambre).
+  The 220 m steppe margin bog and 70 m fjord bog have different
+  environments. Treat the repeated position as a likely copying error.
+  Appendix Fig. 14, pp. 134–135, is a pollen diagram on an age axis.
+  The Rub1–Rub2 transition gives no contacts for the ash.
+* Huber and Markgraf's [1995 Río Rubens Bog core](https://doi.org/10.25921/kwbs-qt77),
+  archived by NOAA NCEI in the International Multiproxy Paleofire
+  Database and Latin American Pollen Database, gives 52.08.15S,
+  71.52.53W at 220 m. Reading the fields as degrees, minutes and
+  seconds agrees approximately with the NOAA landing page but falls
+  12.51 km from BF and 11.17 km from the centre of the
+  [Neotoma 15303](https://api.neotomadb.org/v2.0/data/downloads/15303)
+  footprint. Collection unit 11483 also names Huber and Markgraf,
+  a 1995 Livingstone piston core and the same vegetation, but lists
+  195 m and no GPS fix. The 634.5 cm entry (NSRL-114-2 as archived)
+  dates humic acid. It cannot identify the top of the BF bed.
+
+In the [NOAA file](https://www.ncei.noaa.gov/pub/data/paleo/firehistory/charcoal/southamerica/clrrb001.txt)
+the header at lines 71–72 identifies the missing coarse tephra that
+fell from the barrel. Across 714 data rows the only `n` run is at
+350.5, 351.5 and 352.5 cm (lines 438–440), assigned 9,632–9,662
+cal yr BP. This loss is much younger than R1. The zeros at 575.5 cm
+(14,900 cal yr BP) and 636.5 cm (15,799 cal yr BP) are charcoal
+observations. They provide no ash thickness or detection threshold.
+Neither the lost interval nor the separately sampled BP peatland
+changes BF. Reopen with a drive log matching both S08 Table 3
+sample brackets, 579–582 and 650–653 cm.
+
+OpenAIRE and DataCite searches included `Huber Rio Rubens`,
+`Barking Fox Bog`, `Rio Rubens tephra`, `Reclus ceniza Patagonia`
+and `Tefras Laguna Otway Chile`. The NOAA record and the
+[pollen analysis](https://doi.org/10.1007/0-387-21710-x_13) index
+led back to the Huber survey. No further ash log emerged. The
+[Tamar review](../monte-burney-mb2/TAMAR.md) records the Francois
+fingerprint. SHA-256 for `clrrb001.txt` is
+`f21e1e35acad059729efcbaffcdda9d48fa6e83147ee40db16dfc90b194f5e40`
+and for the Neotoma download
+`07dcded4ea023e8f00a755953807ada9a2a5f8b95bc945ab9a6b6aa3e3f879aa`.
+
 ## Finding and joining the observations
 
 The 24 December 2026 search used English and Spanish, including Reclús, Reclus, R1, Recluse and named receiving sections. OpenAlex, Crossref and DataCite were checked against the [earlier regional survey](../andes-boom/README.md), author manuscripts, university repositories, the journal tables and the drilling records. Some long queries were rate limited. Repeated names, shorter queries and reference lists led to additional primary records. A search of the available paper library yielded no additional R1 log.

@@ -1017,7 +1017,8 @@ def aira_phases(reported):
                    SectionCompleteness=r["SectionCompleteness"])
 
     yield from ulleung_at(DATA / "audits/aira-osumi/basin-at.csv", vent)
-    for r in rows(DATA / "audits/aira-osumi/kyoto-at.csv"):
+    for r in chain(rows(DATA / "audits/aira-osumi/kyoto-at.csv"),
+                   rows(DATA / "audits/aira-osumi/joetsu-at.csv")):
         yield dict(reported_bed(r, vent, r["Reference"], "undifferentiated", attribution="unknown"),
                    SectionCompleteness=r["SectionCompleteness"])
 
@@ -2043,7 +2044,9 @@ def expanded_phase_bytes(slug, phases, survey):
     minima = {r["EvidenceID"] for r in survey if r["Kind"] == "lower_limit"}
     complete, partial = set(), set()
     for key, beds in groups.items():
-        if slug == "aira-osumi" and key.startswith(("AT-J96-", "AT-KYO-")):
+        if slug == "aira-osumi" and (
+                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-"))
+                or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue
         units = {r["Phases"] for r in beds}
@@ -2145,9 +2148,11 @@ def expanded_phase_bytes(slug, phases, survey):
     return phase_bytes(phases, complete=complete, partial=partial)
 
 
-# Aso-4 occurrence-review/PHASES.md. Only these four station ties change
+# Aso-4 occurrence-review/PHASES.md and nojiri.md. These station ties change
 # between the historical 116-site edition and the expanded survey (lon, lat).
 ASO_POSITIONS = {
+    "ASO-LEGACY-042": (("143.365", "38.895"), ("143.3685", "38.892")),
+    "ASO-LEGACY-063": (("138.217353", "36.830197"), ("138.2132419", "36.8294562")),
     "BIWA-BT22": (("136.05", "35.25"), ("136.0509918", "35.2481940")),
     "ASO-LEGACY-021": (("135.883", "35.583"), ("135.8825", "35.58555556")),
     "ASO-LEGACY-030": (("143.367", "39.182"), ("143.331925", "39.1819117")),
@@ -2198,9 +2203,9 @@ def novarupta_survey(reported, phases):
     mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
     mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
     survey.extend(expedition_totals(phases))
-    # Each Kodiak soil pit reports one retained 1912 layer, including two minima.
+    # The Kodiak pits and two Griggs sites each report one 1912 constraint.
     survey.extend({field: bed[field] for field in reported[0]}
-                  for bed in phases if bed["EvidenceID"].startswith("RW-"))
+                  for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-")))
     return survey
 
 

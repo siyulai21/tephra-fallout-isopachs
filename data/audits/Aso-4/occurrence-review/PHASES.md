@@ -60,7 +60,7 @@ The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all
 
 ## Survey history
 
-[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [121-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
+[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [121-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/aso-4-expanded-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
 
 The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. The earlier comparison below isolates the two additions before the position changes.
 

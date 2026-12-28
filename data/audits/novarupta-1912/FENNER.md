@@ -1,6 +1,6 @@
 # Ashfall around Three Forks and Observation Mountain
 
-The [current survey](../../inputs/novarupta-1912-rieger-reported.csv) includes [seven further Kodiak profiles](RIEGER.md) for a total of 98 positions.
+The [current survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/novarupta-1912-rieger-reported.csv) includes [seven further Kodiak profiles](RIEGER.md) for a total of 98 positions.
 
 Seven expedition sections brought the [Pike survey](PIKE.md) to 91 positions, with 67 measurements, eight ranges, 15 minima and one upper bound. The [phase register](../../inputs/novarupta-1912-phases.csv) gained 67 readings at nine sections, bringing that edition to 235 readings at 118 sections. FEN1 and PP106 are phase evidence only. All seven new survey values come from the registered beds. Never count both.
 

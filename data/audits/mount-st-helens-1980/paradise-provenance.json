@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "60107914172d0f18492e3f4f01d460fb91958de32a8fbea55340d25f1e92db6d",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash."
+    }
+  },
+  "accounts": "audits/mount-st-helens-1980/PARADISE.md",
+  "previous_audit": "audits/mount-st-helens-1980/steward-provenance.json",
+  "previous_revision": "6fbcc53afae1814123b9690014b47303861fa506",
+  "phase_register": "inputs/mount-st-helens-1980-phases.csv",
+  "phase_sha256": "9100d135d96f979192350a865907603874f1a8eb91bb2405ececac2423509923",
+  "fitting_sha256": "ac5c281d0b8d0ff402cdc19e09a663fcb5da3ae8434469013a98e401b079fa9a",
+  "rows_fitted": 274,
+  "reported_events": {
+    "measurement": 183,
+    "lower_limit": 84,
+    "interval": 6,
+    "upper_limit": 1
+  },
+  "distinct_fitted_coordinates": 274,
+  "phase_rows": 286,
+  "section_counts": {
+    "complete": 189,
+    "partial": 87
+  },
+  "prior_phase_sha256": "3ce653ace18b8e07a8df185051cded563141e6f626b163f2d682e2af3903a44d",
+  "source_sha256": {},
+  "files": {
+    "audits/mount-st-helens-1980/steward-provenance.json": "6d4cc239070488b46964fd0d308f82c55b966ea3eca56e088ce7b204852d96f7",
+    "audits/mount-st-helens-1980/paradise.csv": "dd6ac6ca6559537adb81fa6ee64ee39fec8f421a494e890781a086207ee93db0",
+    "inputs/mount-st-helens-1980-paradise-reported.csv": "60107914172d0f18492e3f4f01d460fb91958de32a8fbea55340d25f1e92db6d",
+    "inputs/mount-st-helens-1980-paradise-fitting.csv": "ac5c281d0b8d0ff402cdc19e09a663fcb5da3ae8434469013a98e401b079fa9a",
+    "inputs/mount-st-helens-1980-phases.csv": "9100d135d96f979192350a865907603874f1a8eb91bb2405ececac2423509923"
+  }
+}

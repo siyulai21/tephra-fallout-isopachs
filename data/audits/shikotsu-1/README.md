@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Obihiro field columns](obihiro.md) · Twenty-one additional intervals and one printed minimum bring the survey to 355 sites. [Reported survey](../../inputs/shikotsu-1-obihiro-reported.csv) · [Fitting survey](../../inputs/shikotsu-1-obihiro-fitting.csv) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Receipt](obihiro-provenance.json)
+[Chūrui field columns](churui.md) · 27 beds bring the survey to 382 sites. [Reported](../../inputs/shikotsu-1-churui-reported.csv) · [Fitting](../../inputs/shikotsu-1-churui-fitting.csv) · [Ledger](churui.csv) · [Provenance](churui-provenance.json)
+
+[Obihiro field columns](obihiro.md) · Twenty-one additional intervals and one printed minimum bring the survey to 355 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/shikotsu-1-obihiro-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/shikotsu-1-obihiro-fitting.csv) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Receipt](obihiro-provenance.json)
 
 [Taishō terrace logs](taisho.md) · The 333-site survey includes 24 new intervals and three preserved minima in central Tokachi. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-terraces-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-terraces-fitting.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-phases.csv) · [Receipt](terraces-provenance.json)
 

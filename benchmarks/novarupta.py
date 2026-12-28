@@ -444,6 +444,22 @@ def kodiak_profiles():
                    SectionCompleteness="partial" if limited else "complete")
 
 
+def griggs_beds():
+    """Retain the inch qualifier independently of local section coverage."""
+    for row in read_csv(AUDIT / "griggs.csv"):
+        key = row["EvidenceID"]
+        inches = row["Original_in"]
+        cm = Decimal(inches.removeprefix("<")) * Decimal("2.54")
+        value = ("<" if inches.startswith("<") else "") + str(cm)
+        xy = float(row["Lon"]), float(row["Lat"])
+        rec = record(key, row["Site"], xy, row["Reference"], value, row["Location_proxy"])
+        obs = observation(rec, value)
+        if any(row[k] != obs[k] for k in ("Kind", "Thickness", "Limit_cm")):
+            raise ValueError(f"Check Griggs inch conversion at {key}")
+        yield dict(phase(obs, key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness="complete")
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -512,6 +528,7 @@ def build():
     if not recovered <= partial:
         raise ValueError("Recheck Shelikof contact pairs")
     current_parts = parts + swan + list(expedition_beds()) + list(kodiak_profiles())
+    current_parts.extend(griggs_beds())
     tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")
