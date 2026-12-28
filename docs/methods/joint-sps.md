@@ -16,16 +16,18 @@ For example, [Tambora](https://siyulai21.github.io/tephra-fallout-isopachs/#tamb
 
 ## Which deposits qualify?
 
-- Prefer certainly attributed beds with direct support, then disjoint groups of beds (packages). A label such as A+B can constrain their sum or supply one inseparable map. It cannot do both as independent fields. Require at least eight distinct positive or interval stations, six point rows at four or more positions with two-dimensional spread, and radial variation. Reported minima enter the SPS fit at their thresholds.
+- Prefer certainly attributed beds with direct support, then disjoint groups of beds (packages). A label such as A+B can constrain their sum or supply one inseparable map. It cannot do both as independent fields. Require at least eight distinct positive or interval stations, six point rows at four or more positions with two-dimensional spread, and radial variation. Initialize at reported thresholds. Restore minima as one-sided events in the final update.
 - The [Ilopango field audit](../../data/audits/Ilopango-TBJ/field-logs/README.md) gives no general crosswalk between historical T2 and modern units. The atlas uses the modern classification. Historical logs still contribute section constraints. At Shikotsu the basal fall may belong to the pumice package. Map the pumice package without a second basal map.
 - Mazama LPU is one observed package. The existing 67.5° directional partition initializes two latent lobes. Fit the shared SPS radial correction to the pooled bed and use their conditional shares only for branch support and rank selection. Score the pooled sum once. If a training split cannot support both lobes, fit the pooled bed. Neither lobe has its own independent measurements.
 - Each named shape uses its own training data. The single field can inform the volume of the sum. Its geometry never steers the components. Fit a preliminary set of named multipliers. Use positive discrepancies at **complete**, attribution-open sections to fit an additional SPS shape if it independently meets spatial and contour requirements. Subtract in linear cm, requiring a positive lower endpoint. Exclude lower-only, upper-only and partial stacks from residual seeding. Never encode an omitted bed or a negative difference as a measured zero. Recompute residual support for each tail law and split.
 
 ## How complete sections constrain the footprint
 
+The following geometry step and multiplier calibration **initialize** the current method. Counts and comparisons here describe that development edition. For the final pass see [conditional fitting](section-evidence.md#conditional-fit) and [current volumes](../../comparisons/joint-volumes.csv).
+
 The initial joint fit uses **all complete sections** to refine the geometry of a supported unassigned field. Positive differences still determine whether that field can be fitted. Across 22 such eruptions, 1,747 complete logs supply positive differences for the initial map. The other 471 logs include 243 measurements, 29 intervals and 199 upper limits. They can constrain the reach even where subtraction would give a negative result.
 
-If named beds predict 14 cm at a complete 10 cm section, adding ash worsens the error. Calibration may reduce named amounts. Retain 10 cm and report errors. Never infer a zero. Partial stacks supply floors but cannot cap totals or steer adjustment. Among 156 complete logs initially over their ceilings, shared geometry reduces unassigned ash at 91, leaves 40 unchanged and raises it at 25.
+If named beds predict 14 cm at a complete 10 cm section, adding ash worsens the error. Calibration may reduce named amounts. Retain 10 cm and report errors. Never infer a zero. Partial stacks cannot cap totals or steer this initial geometry step. Their valid floors can affect the final conditional update. Among 156 complete logs initially over their ceilings, shared geometry reduces unassigned ash at 91, leaves 40 unchanged and raises it at 25.
 
 1. Start at the calibrated sum. Hold the named fields fixed during a single [geometry step](../../src/empirical_isopach/joint_sps/section_geometry.py). Evaluate the original events on the **sum** in log thickness. For a fully allocated stack, only a finite ceiling can push the excess down in this step. Such a log cannot demand a new component because the named fields fall short. Use the high end of an allocated interval. Keep both endpoints for unresolved intervals and the lower side alone for unresolved minima. Share weight across co-located complete visits and halve it when a package constraint shares the log.
 2. Positive differences already shaped the starting field. For those logs centre each loss as \(L(\mu)-L(\mu_0)-L'(\mu_0)(\mu-\mu_0)\), where \(\mu_0\) is the starting log total. This resists departures without a second initial pull. The other complete logs contribute their ordinary losses. A temporary log amplitude absorbs common changes in scale.
@@ -66,37 +68,24 @@ Use the segmented single-field volume \(X\) as a soft prior **once on the sum**.
 
 Compared with the [previous publication](https://github.com/siyulai21/tephra-fallout-isopachs/blob/55a87ae54dbfaaa4a94cbeec35e0421b6a03d554/comparisons/joint-volumes.csv), Mazama falls from 182.09 to 170.57 km³. Tambora rises from 110.43 to 119.05 km³. At Tambora the added constraints reduce inferred ash locally, yet the extrapolated unassigned volume rises from 75.21 to 87.67 km³ as the supported contour and thinning rate respond. The improvement in penalized fit is only 0.018. Treat that volume as especially sensitive to extrapolation.
 
+### Final section update
+
+Re-evaluate observed beds and section totals jointly, including undifferentiated complete logs with zero or negative initial excess. Apply a one-sided survival score to observed minima. Reserve the lower endpoints of directly resolved packages before evaluating a finite section ceiling. Update amounts and smooth directional reaches together, rebuild segmented maps and test objective, budget, volume and shape safeguards. A rejected step retains the initial fit. The production model allows **zero or one** unassigned field.
+
 ## Using the phase register
 
 The [18 register attributes](../NEW_ERUPTION.md#phase-table-columns) locate vents, sites, logs (SectionID) and readings (EvidenceID). The phase download links rows to operators, fields, section roles and sources. Site and Reference carry no weights. Check Kind against ThicknessCompleteness before using bounds. SequenceScope, Phases and PhaseAttribution set membership. SectionCompleteness governs sums, bounds and residuals.
 
-Among the 8,673 readings, 5,515 supply direct package constraints, 28 supply explicit mixtures, 108 provide ceilings and 36 provide floors. The remaining 2,986 have no package operator. They retain any defensible section role. A measured A+B+C can cap a represented A+B even without a C map. Measured A can supply a floor for inseparable A+B. Use only a guaranteed intersection for a ceiling or a mapped superset covering every interpretation for a floor. Prefer the ceiling if both apply. Use the high interval endpoint for a ceiling and the low endpoint for a floor. A minimum supplies no ceiling and an upper limit supplies no floor.
+A pooled A+B+C reading can cap mapped A+B. An observed A can supply a floor for an inseparable A+B package. Use only the common represented subset for a ceiling and a represented superset covering every interpretation for a floor. The [operator and event rules](section-evidence.md#what-one-log-can-tell-us) explain the distinction between a structural constraint and a reported lower limit.
 
 ## Contour review
 
-Review the full deposit, regional extent and vent together for every layer. The [naturalness checks](contour-naturalness.md) cover 658 displayed levels across 155 additive fields, plus 465 checks at 0.1, 0.25 and 0.5 cm. Every component loop contains the vent. At the 2% perimeter scale no individual field turns inward by 20° or more. The elongated tip of Askja D turns outward by 97.9° at 16 cm under both methods and remains above 95° on two finer grids. Kelud’s 1 cm B subtotal fails the directional check against whole sections. It passes against B measurements. The joint 1 cm contour reaches N100 and U26 in the west, clearing the flag. It still includes three thin northern sites. At N81 the estimate falls from 2.15 to 1.99 cm against 0.1–0.2 cm measured. B alone gives 1.50 cm there. Changing the unassigned footprint cannot correct that overprediction.
-
-The [Millennium eruption](../../eruptions/b-tm/README.md) unassigned field retains one outward flag at the eastern tip of the 4 cm contour. The turn is 90.4° on the published mesh. At 433 by 720 and 577 by 960 nodes it measures 89.0° and 89.2°. Total volume changes by less than 0.12%. Keep the warning. Wider 5% chords also flag elongated tips. Among the 497 displayed and 201 additional checks on combined fields, inspect Askja D, the Millennium tip, Pinatubo at 1 cm and below and Spurr at 0.1 and 0.25 cm. Summing lobes with different axes can create shoulders. Smoothness alone cannot establish the right footprint.
+Inspect each named or unassigned lobe at proximal, intermediate and full extents. Use [turns and topology](contour-naturalness.md) to locate features and check against bearings, thickness and sampling. A shoulder where smooth lobes intersect can be natural. Review the sum for physical consistency and report its features separately. An intersection alone does not disqualify the individual lobes.
 
 ## Predictive limits
 
-Refit shapes, support, excess and calibration within four spatial folds and a separate overlapping outer-quarter split by distinct radius. Hold locations together. Compare mean absolute natural-log errors on matched measurements. Controls use training-section SPS or native package SPS before tail replacement and calibration.
-
-| Measured target | Holdout | Scored / eligible | Previous joint | Updated joint | Native control |
-|---|---|---:|---:|---:|---:|
-| Section | Spatial blocks | 1,936 / 2,067 | 1.00513 | 1.00407 | 0.80575 |
-| Section | Outer quarter | 672 / 672 | 1.81798 | 1.81194 | 1.04838 |
-| Package | Spatial blocks | 4,376 / 5,118 | 0.85613 | 0.85595 | 0.78883 |
-| Package | Outer quarter | 761 / 828 | 0.71854 | 0.71824 | 0.61677 |
-
-The [previous model](https://github.com/siyulai21/tephra-fallout-isopachs/tree/55a87ae54dbfaaa4a94cbeec35e0421b6a03d554/src/empirical_isopach/joint_sps) fitted amounts from complete sections and excess geometry from positive differences alone. Both runs cover 44 eruptions. Without Mazama, spatial section error rises 0.0011. For 25 multiple-package cases it changes from 1.06409 to 1.06362 spatially and 1.86709 to 1.86428 distally. Evidence of general improvement is weak.
-
-For bounds the CSV gives log distance to the permitted set, zero inside it. Spatial section error improves for intervals (1.30305 to 1.29036) and worsens for upper limits (0.11036 to 0.11915) and minima (0.38288 to 0.38325). Scores exclude unmatched rows and report coverage separately.
-
-Fuji and Hudson reach 8.82 and 2.67 times their single-field estimates. More than 80% of each sum is extrapolated. The named subtotals for Corbetti, Upper Scoriae 1 and 2, Cape Thera and Middle Pumice fall below half their references. Use the single field for their broader targets. These checks cannot validate an unseen tail, phase attribution or a joint volume interval.
+Refit geometry, support, segmented tails, the single-field reference and excess within each of four spatial folds and a separate overlapping distal split. Move all visits to a position together. Report matched counts and errors by evidence type. The [section study](section-evidence.md#development-comparison) gives the conditional fit comparison. Read the [live component scores](../../comparisons/joint-scores.csv) for the current edition. Scores on measured sections do not independently validate attribution or unassigned geometry.
 
 ## Reproduction
 
-Use [the current section workflow](section-evidence.md#reproduce) for the published estimates. The earlier comparison below documents the development baseline.
-
-Run `python -m scripts.publish_phases mazama` at the repository root for the preferred phase interpretation, component integrals, spatial checks and fold scores. Omit the slug for the full catalogue. Follow the [publication commands](../../scripts/README.md#phase-layers-and-relief) to rebuild summaries and the interactive map. The research command `python -m empirical_isopach.joint_sps mazama --output results/joint-sps --validate --maps` also exports the grids. Each polar grid stores log10 cm at common radii in km and clockwise bearings from north. Use `Joint.log_total` for arbitrary points.
+Use the [section workflow](section-evidence.md#reproduce) for the published estimates. The [earlier calibration study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/docs/methods/joint-sps.md#using-the-phase-register) preserves the old register counts, contour flags, prediction tables, adverse results and replay instructions.

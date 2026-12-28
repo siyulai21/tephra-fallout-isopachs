@@ -1,6 +1,6 @@
 # Reading contour support
 
-Two screens answer different questions. Both use the same fitted field. A reported minimum enters both at its fitted point value. [Observation rules](reported-minimum-fitting.md)
+Two screens answer different questions. Both use the same fitted field. These signed survey diagnostics use the reported threshold. In [section SPS](section-evidence.md) a minimum can support the thick side of a rank extension and cannot prove the thin side. [Observation rules](reported-minimum-fitting.md)
 
 | File in a case result | Question | Evidence |
 |---|---|---|

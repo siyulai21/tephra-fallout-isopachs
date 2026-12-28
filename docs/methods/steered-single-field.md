@@ -4,15 +4,17 @@ Use `tephra-isopachs sections aso-4 --output results/aso` for the primary [whole
 
 ## What the surface represents
 
-The [single-survey SPS fit](steered-survey.md) uses the accepted fitting table for the named target. That target can be a single layer or a composite. No unmeasured phase is added. The [joint reconstruction](joint-sps.md) provides additional maps for eruptions with multiple supported packages. Regional Reach stays available with `--model angular-reach+regional-flanks`.
+The primary **Single field** targets the whole sequence. Reduce the phase register by physical section. Fit one [SPS template](steered-survey.md), without phase decomposition, then apply the [conditional amount update](section-evidence.md#conditional-fit) to the segmented field. A partial section supplies at most a floor. Only explicit observations or bounds constrain missing material. Compare [Joint phases](joint-sps.md) where the register supports components.
 
-Steering allows the axis and angular width to change with distance. The shape fit penalizes unsampled flanks where forward evidence continues. A single monotone radial adjustment and a positive log contrast preserve the angular order at any given radius. Neither the previous map nor a published volume enters the fit. Reported minima enter at threshold and count separately as exceedance events in testing. The likelihood retains upper limits and ranges. A fold too sparse for a directional shape gets a radial prediction and a flag. A full survey this sparse cannot produce a directional map.
+The signed **Source survey** uses the original fitting table. Its target can be a single layer or a composite. The survey comparisons and case diagnostics below retain that target. Regional Reach stays available with `--model angular-reach+regional-flanks`.
 
-The [map rule](../OUTPUTS.md) chooses the thickest doubling contour enclosing at least 90% of modeled records, with a floor of **0.5 cm**. All three frames show the same family of levels. This display choice has no influence on the volume estimate. For example, Aso-4 shows a 2 cm outline but its volume changes from mapped to extrapolated thickness at 2.378 cm.
+Steering allows the axis and angular width to change with distance. The shape fit penalizes unsampled flanks where forward evidence continues. A single monotone radial adjustment and a positive log contrast preserve the angular order at any given radius. Neither the previous map nor a published volume enters the fit. Use minima at threshold for the initial template. In the primary section update they contribute an exceedance probability. Report held-out log distances separately by kind. The signed survey keeps point fitting and reports separate exceedance scores. Both preserve upper limits and ranges. A survey fold too sparse for a directional shape gets a radial prediction and a flag. A full survey this sparse cannot produce a directional map.
+
+The [map rule](../OUTPUTS.md) chooses the thickest doubling contour enclosing at least 90% of modeled records, with a floor of **0.5 cm**. All three frames show the same family of levels. This display choice has no influence on the volume estimate. For example, the Aso-4 source survey shows a 2 cm outline but its volume changes from mapped to extrapolated thickness at 2.378 cm.
 
 ## Anchored segmented exponential
 
-Use the fitted median on the WGS84 equal-area grid. For each quarter-octave level within the observed range, find the complete superlevel area including every component. Count distinct station coordinates whose fitted and observed values agree on the side of the contour. An upper bound can establish the thin side, a range must put both endpoints on the same side, and reported minima use the accepted point-at-threshold convention. These are fitting brackets. A reported minimum below a level cannot establish that the original deposit was thinner.
+Use the fitted median on the WGS84 equal-area grid. For each quarter-octave level within the observed range, find the complete superlevel area including every component. Count distinct station coordinates whose fitted and observed values agree on the side of the contour. An upper bound can establish the thin side, a range must put both endpoints on the same side, and the **initial** bracket uses a minimum at threshold. Keep this separate from extension support and conditional fitting. A reported minimum below a level cannot establish that the original deposit was thinner.
 
 Reject nonpositive areas, contours reaching the antipodal rim and changes of more than 5% when the grid is coarsened in both directions. First establish a continuous band. Apply the following tiers in order. The counts describe this initial selection, before extending it. Within the first tier that works, take the run starting at the thinnest eligible level. Each quarter-octave step must be present and area must strictly decrease toward thicker contours.
 
@@ -77,37 +79,12 @@ For 5% versus the original screen, minimum violations change from 1,475 to 1,473
 
 We retained 5% for the single-field publication because it preserves more supported native geometry and gave the smallest mean error of the three segmented options in each design. Eliminating the hull minimum changed only two more joins and did not recover additional missed bed–contour pairs in the full surveys. These checks cannot verify offshore extent or the integrated volume.
 
-## What changes across 68 surveys
+## Interpreting the estimates
 
-The segmented estimate exceeds the native median integral in 9 surveys. In 16 cases more than half the estimate comes from the extrapolation. Neither quantity is a physical bound.
-
-| Bulk km³ | Direct SPS | Join (cm) | Core | Segmented tail | Primary | One doubling |
-|---|---:|---:|---:|---:|---:|---:|
-| [Aso-4](../../eruptions/aso-4/README.md) | 494.8 | 2.378 | 278.9 | 349.2 | 628.1 | 636.2 |
-| [Taupō](../../eruptions/taupo-232/README.md) | 298.2 | 2.378 | 16.58 | 32.96 | 49.54 | 45.70 |
-| [Satsuma](../../eruptions/sakurajima-satsuma/README.md) | 50.03 | 4.757 | 4.402 | 3.855 | 8.257 | 7.845 |
-| [Tambora](../../eruptions/tambora/README.md) | 132.5 | 3.364 | 24.29 | 39.28 | 63.57 | 53.15 |
-| [Hunga](../../eruptions/hunga-2022/README.md) | 4.814 | 1.414 | 0.4904 | 3.042 | 3.532 | 2.409 |
-| [Monte Burney MB2](../../eruptions/monte-burney-mb2/README.md) | 9.897 | 3.364 | 2.797 | 16.24 | 19.03 | 13.10 |
-
-For Aso-4 a majority-perimeter screen previously selected a run starting at 13.45 cm and gave about 151 km³ by segmented exponential. The new anchor captures the broader footprint through the turn toward the northeast. The initial slope of the extrapolation matters substantially even with 125 records. The western closure of the Hunga survey and the Pacific flank of Aso-4 warrant independent evidence. None of the volume comparisons establishes ground truth.
+Read the [current volumes](../../comparisons/principal-volumes.csv) with the [column definitions](../OUTPUTS.md). For a section fit, subtract `section_tail_km3` from `principal_volume_km3` to recover the mapped core. The [68-survey comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/docs/methods/steered-single-field.md#what-changes-across-68-surveys) gives historical examples including Aso-4 and Tambora. Its primary column refers to those signed survey targets.
 
 ## Prediction and geological review
 
-The following comparison covers the original 65-survey edition.
+Use the [current section comparison](section-evidence.md#development-comparison) and the case-specific reviews. Compare measured errors, minima, ceilings and ranges separately. Recompute every fitted field from training data in each split. Check individual contours at all three scales and note unsupported reaches even on smooth maps.
 
-The [paired evidence](../../comparisons/steered-survey.csv) covers all 538 populated folds with identical input and partition hashes. Twenty-one use radial forecasts. These development comparisons weight each **measured bed** equally within each design. Separate events retain their own scores. Each case page instead averages eligible folds equally, then the catalogue averages cases.
-
-| Design | Beds | Regional loss → SPS | Regional 95% coverage → SPS | SPS mean absolute log error |
-|---|---:|---:|---:|---:|
-| Geographic | 3,502 | 1.367 → 1.348 | 93.1% → 95.8% | 0.867 |
-| Quadrant | 3,451 | 1.967 → 1.852 | 88.6% → 94.2% | 1.425 |
-| Distal | 1,006 | 1.530 → 1.394 | 93.8% → 94.6% | 0.838 |
-
-Distal upper-limit loss **worsens** from 0.337 to 0.450 on 141 events. Distal minimum loss is essentially unchanged at 1.210. Averaging by case, quadrant loss worsens in 32 surveys and improves in 28. Santa María has the largest deterioration. These tests assess prediction at sites. They cannot validate the terminal slope or unseen deposit volume.
-
-The earlier 65-survey comparison found no inward turns of at least 20° or outward turns of at least 90° at the 2% chord scale across 195 thin levels, against 13 and 3 for Regional Reach.
-
-The [current three-scale reviews](../../eruptions/map-reviews.csv) cover 68 surveys. Of 407 displayed contours, 44 across 37 surveys lie outside the supported anchor. All 407 and the 204 separate checks at 0.1, 0.25 and 0.5 cm resolve as single loops with neither bend flag. The largest relative area discrepancy across 175 extrapolated doubling levels is 0.00168%. Integrating the mapped fields reproduces all 68 segmented volumes within 0.00013%. These checks concern the continuous field before rendering and simplification.
-
-Recomputing enclosure on the mapped surface moves three outer limits down one doubling step. Thirteen surveys use the 0.5 cm floor. In eight of the 68 surveys even that line falls short of 90% enclosure. Smoothness can conceal excess width, as at Spurr, or unresolved secondary directions, as at Laacher See. Mount St. Helens retains a narrow 1 cm tongue but only 141 of 216 modeled records lie within the 0.5 cm contour.
+The [earlier survey review](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/docs/methods/steered-single-field.md#prediction-and-geological-review) records geographic, quadrant and distal scores against Regional Reach, including worse distal upper-limit loss. The [paired survey forecasts](../../comparisons/steered-survey.csv) and [survey map reviews](../../eruptions/map-reviews.csv) retain those evidence definitions.

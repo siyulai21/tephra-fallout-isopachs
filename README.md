@@ -4,6 +4,8 @@ How thick was the fallout, how far did it spread, and how much material fell? We
 
 The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) opens on **Joint phases** where multiple components are available. Select **Single field** for a separate SPS fit to all usable sections. At [Kikai–Akahoya](eruptions/kikai-akahoya/README.md), both reconstructions now include distal blanket evidence. The original Unit A survey remains available for comparison.
 
+Read the [observation rules](docs/methods/reported-minimum-fitting.md) before interpreting minima. In both current fits the threshold initializes the shape and the final conditional score uses the probability of exceeding that threshold. Signed source surveys preserve the earlier point convention.
+
 [Mentolat MEN1, Chile](eruptions/mentolat-men1/README.md) left a graded bed of grey pumice and red scoria at Río Mañiguales. Its tentative correlation joins sections from the Aysén fjord to lake and bog records more than 300 km south of the vent.
 
 [Hudson Ho, Chile](eruptions/hudson-ho/README.md) survives in ten lake cores and a fen core. A [42 cm bed at Mallín Pollux](data/audits/hudson-ho/POLLUX.md) is linked by age and thickness. Lago Shaman records 2 cm at 215 km. Without this site the sensitivity fit lacks an outer anchor for volume.

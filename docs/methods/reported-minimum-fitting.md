@@ -1,18 +1,28 @@
 # Fitting reported minima, upper limits and ranges
 
-The [whole-section and joint SPS products](section-evidence.md) use this threshold convention for initialization. Their final fit models the probability of exceeding a lower limit. The signed source surveys and historical comparisons below retain threshold fitting throughout.
+Follow the input and target through to the final score. The same numerical thickness can be a starting value, a reporting threshold or a measurement.
 
-Use the survey fitting rule at every distance and bearing, including the training set of every holdout fold. Score those forecasts separately according to the field evidence. A source can describe the base of an ash bed and report only its exposed thickness. Fitting that minimum as a point lets residuals increase on either side of the reported value. This can control very thick extrapolations around a cluster of minima. It can also underestimate total fallout where the missing section was thick.
+## Primary single field and joint phases
 
-The [comparison of four reporting assumptions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/partial-exposure/README.md) tests the consequences on three development surveys. A threshold model raised the whole-Earth median map integrals by 16–25% but gave conflicting results on measured beds across different holdouts. The physical reason a section was incomplete matters to the interpretation.
+Use `tephra-isopachs sections SLUG` and the registered `phases_file`. Read the [section equations and checks](section-evidence.md) and [joint component construction](joint-sps.md). Preserve the original inequality in the register. For a continuous thickness model, strict and inclusive endpoints have the same probability.
 
-| Field report | Principal fit | Model map |
+| Field report | Contribution when the modeled quantity matches the observation | Held-out absolute log distance |
 |---|---|---|
-| A measured thickness `t` | Point likelihood at `t`, including any documented observation error | Point symbol coloured at `t` |
-| Only a lower limit `>L` or `≥L` | Same point likelihood as a measurement of `L` | Same point symbol and thickness colour as a measurement at `L` |
-| Only an upper limit `<U` or `≤U` | Probability of thickness below `U` | Downward triangle at the reporting threshold, including interpreted limits |
-| A range `[L,U]` | Probability between both endpoints, including both in every fold | Square, with the lower edge used for the colour scale and both endpoints in the data |
-| Occurrence without a defensible thickness | Retain its source record and evidence status | Identify separately in source or occurrence maps |
+| Measured `t` | Robust log residual in the conditional update | Absolute difference from ln t |
+| Only `>L` or `≥L` | −ln Φ((μ − ln L)/σ) | max(0, ln L − μ) |
+| Only `<U` or `≤U` | −ln Φ((ln U − μ)/σ) | max(0, μ − ln U) |
+| Range [L,U] | Negative log of the difference between upper and lower normal CDFs | Distance to [ln L, ln U] |
+| Presence without a thickness bound | Preserve occurrence and source for interpretation | No thickness score |
+
+Here μ is the log of **summed linear thickness** for the relevant fields and σ combines ln 2 and reported log error in quadrature. A minimum still rewards extra thickness just above the threshold, with diminishing influence. In validation the distance is already zero there. A structural bound inferred by containment has a one-sided penalty only on violation.
+
+- Sum disjoint bed bounds once per physical section. A partial log can establish a floor on the sequence even when every observed bed is measured exactly. A ceiling on one bed cannot cap an incomplete sequence.
+- SPS uses thresholds as points for initial geometry and amount calibration. The marker survives this conversion. It matters to the thin-side support test and the conditional fit. For the single field with minima the final update estimates one regularized multiplier. For the joint fit the original events constrain component amounts and eligible reaches together. Rejected updates retain the initial solution. No amount of lower-only evidence identifies a finite upper scale on its own.
+- In the interactive atlas, upward triangles indicate minima. The signed survey's `fit_event` and static isopach symbols describe a separate fit. A plotted point alone cannot establish an intact deposit.
+
+## Signed source surveys and historical comparisons
+
+For `tephra-isopachs fit SLUG` the point assumption persists in training, including within each holdout. It can suppress extrapolation around clusters of minima and underestimate missing material. The [comparison of four reporting assumptions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/partial-exposure/README.md) found conflicting effects on measured beds in three development surveys. The remaining instructions on this page apply to this survey workflow.
 
 ### Preparing and revising a dataset
 
@@ -20,7 +30,7 @@ Preserve the source row, site identifier, printed qualifier, units and original 
 
 After a source revision, regenerate the registered fitting files with `python -m benchmarks.minimum_fit_inputs --write` and verify them with `python -m benchmarks.minimum_fit_inputs`. An unregistered CSV passed to the normal fit command gets the same conversion. Archive the previous map edition and replay historical results with its own input identity.
 
-### Changing a method or figure
+### Reproducing a survey method or figure
 
 Use the registered fitting table for training, tuning, posterior integration and model-map overlays. Pass custom paths through `model_input`. Keep the fitting input hash in caches, figures and predictions. Source checksums alone cannot identify the observation policy.
 
