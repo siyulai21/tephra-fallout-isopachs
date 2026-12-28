@@ -63,7 +63,7 @@ def test_speedway_replaces_only_the_thickness_and_its_citation():
 
     data = ROOT / "data"
     current = next(r for r in datasets() if r["slug"] == "fuji-1707")
-    previous, = (r for r in current["previous_inputs"] if not r.get("phase_baseline"))
+    previous, = (r for r in current["previous_inputs"] if r["file"].endswith("unit-a-fitting.csv"))
     current = baseline(current)
     for edition in (current, previous):
         obs, meta = audited_data(data / edition["file"])

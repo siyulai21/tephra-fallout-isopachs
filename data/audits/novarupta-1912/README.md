@@ -107,3 +107,21 @@ Rechecked the 104-row ledger, previous [exclusions](LAYERS.md#other-sections-wor
 * The [marine review](#gulf-of-alaska) resolves the Kodiak station references but gives no additional defensible primary endpoint. No accepted site requires a change of position, thickness or attribution. All earlier provisional warnings stand.
 
 Run `python -m benchmarks.novarupta` to rebuild and compare the ledger, phase register, input files, episode sums and archive. See the [plate replay](PLATE.md), [source files](../../sources/novarupta-1912/README.md) and [results](RESULTS.md) for the other checks.
+
+## The mission at Wood Island and the Kaflia letter
+
+Checked 28 December 2026 UTC. [Mrs. G. A. Learn, “Return to Wood Island”, The News Letter, XIII(6), September 1912, p. 1, right column](https://archive.org/download/per_news-letter_1912-09/per_news-letter_1912-09-01.pdf#page=1), describes ground around the Kodiak Baptist Orphanage as covered with “nearly a foot of ashes”. She had returned after a long absence, looked across from St Paul's Harbor and noted gullies cut by hard rain, dust blowing off the islands and ash leaving the trees. This is her estimate of residual cover near the mission after the June eruption. The phrase places that cover just under 30.48 cm, conditional on the estimate. It gives no exact depth or lower endpoint. The gullies and unknown retention undermine a ceiling on primary fallout. Keep this observation separate from the fit. Its scope is an undifferentiated distal remnant, partial by inference. No exposed upper and basal contacts are reported.
+
+[1912 agricultural report pp. 41 and 70](https://archive.org/download/reportofalaskaag1912alas/reportofalaskaag1912alas.pdf) ties Rev. Learn to the orphanage and distinguishes the oat trial at the neighboring mission. Its 26–30 inches measures oat height. [Griggs (1922), p. 13](https://archive.org/download/valleyoftenthous00grig/valleyoftenthous00grig.pdf) also distinguishes Wood Island from the town. Use [Alaska GNIS](https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_AK_Text.zip) Woody Island 1412271, −152.3286111°, 57.7847222°, as an island proxy, uncertain by several kilometres. The adjacent channel is 1412273. The unnamed lake in the account need not be Mission Lake. [Kodiak relief](../../sources/novarupta-1912/relief.npz), row 198 column 337, gives 42 m and eight positive neighbours. Among 252 prior phase rows at 135 sections and 108 survey positions, the nearest is KOD 4.70 km away by great circle on a 6,371.0088 km sphere. Do not combine the two reports.
+
+[Orloff's letter, same issue p. 4](https://archive.org/download/per_news-letter_1912-09/per_news-letter_1912-09-01.pdf#page=4), translated from Russian and dated June 9 at Kafla Bay, gives 6 ft and 10 ft “in some places” (182.88 and 304.8 cm). This corroborates the wording reprinted in reverse order by Griggs pp. 19–21. Neither location is identified. These are not bounds on a single reading at KAF. Retain Thompson’s fishing village observation once.
+
+Internet Archive searches for Kodiak 1912, Wood Island, Woody Island, Baptist Orphanage and Katmai led to the June–December 1912 issues. January and March 1913 also returned searchable text. The remaining 1913 OCR requests returned 503. No second explicit depth surfaced at the mission. Reopen with a measured profile or evidence for representative ungullied depth.
+
+| Source | SHA-256 |
+|---|---|
+| September 1912 PDF | `c3f32dac395143e9eb10e2f78173558e50122693db9440381768f955fe5a76a9` |
+| Agricultural report PDF | `75049b562482bc5a807e52c28edfa65ba6f437f5509acd06c0e91bfbf095f2bc` |
+| Griggs PDF | `85280f563dac07e0ea4ed0658937d37fc02bfdd9b5970bdce64442522823f86b` |
+| GNIS ZIP | `f955feecacd4e62edb1b86f55cf490daba3c70c4433b191e5136f567483322ff` |
+| Relief NPZ | `bcea85f39bdd3b5101d1454c9f897ad962fcef79edb79982e677fd519a112b44` |

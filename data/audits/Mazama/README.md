@@ -1,5 +1,9 @@
 # Mazama field evidence
 
+[Mount Mazama climactic eruption field update](palmer.md) · [Source ledger](palmer.csv) · [Provenance](palmer-provenance.json)
+
+The current survey uses 381 observations. The 594-row phase register has SHA-256 `0b4866c07978f0b874f56608a4a52ea7dbd4dac86cccd770e3800012339e2a05`. Earlier counts and hashes below refer to their respective editions.
+
 The [current fit](../../../eruptions/mazama/README.md) uses **380 sites**. The [phase register](PHASES.md) covers 593 readings at 389 sections. See [Two Rivers and Killarney Lake](TWO-RIVERS.md), the [Washington and Alberta cores](PEAT-CORES.md), [Kweo pit](KWEO.md), [Blue Mountains and Oregon upland profiles](BLUES.md), [Paulina area](PAULINA.md), [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
 
 The 324-site survey removes the [30 m fen minimum](PHASES.md#round-meadow-pumice-and-the-excluded-fen-boring) and adds two Saanich drill sites, the Twin Lakes trench, five conditional [Montana limits](PHASES.md#montana-ash-beds) and 13 conditional [Idaho limits](PHASES.md#idaho-ash-beds) to the earlier climactic reconstruction. Each ceiling depends on local retention of fallout.

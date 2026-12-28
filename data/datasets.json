@@ -27,11 +27,28 @@
         "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-two-rivers-fitting.csv",
-      "audit": "audits/Mazama/two-rivers-provenance.json",
+      "file": "inputs/mazama-palmer-fitting.csv",
+      "audit": "audits/Mazama/palmer-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-palmer-fitting.csv",
+          "reported_file": "replay/mazama-pre-palmer-reported.csv",
+          "audit": "audits/Mazama/two-rivers-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall including qualified limits from Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-palmer-phases.csv",
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "sha256": "89b99ffe3d51dbb1d43fa7ac8fc63aad398cafaecd454f296050dd688c38bbd5",
+          "reported_sha256": "c1e63be92543fb2d38edd607f9b75abcdabea7025e152982e82bbd223abc90bf"
+        },
         {
           "file": "replay/mazama-pre-two-rivers-fitting.csv",
           "reported_file": "replay/mazama-pre-two-rivers-reported.csv",
@@ -322,7 +339,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-two-rivers-reported.csv",
+      "reported_file": "inputs/mazama-palmer-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -569,14 +586,31 @@
       "presentation": {
         "title": "Changbaishan (Paektu) Millennium Eruption",
         "age": "946 CE",
-        "target": "Preserved fallout · 158 sites including four new Japanese sections",
+        "target": "Preserved Millennium fallout including the Shimokita Peninsula",
         "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
       },
-      "file": "inputs/b-tm-transect-fitting.csv",
-      "audit": "audits/B-Tm/two-phase/transect-provenance.json",
+      "file": "inputs/b-tm-shimokita-fitting.csv",
+      "audit": "audits/B-Tm/two-phase/shimokita-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
       "previous_inputs": [
+        {
+          "file": "replay/b-tm-pre-shimokita-fitting.csv",
+          "reported_file": "replay/b-tm-pre-shimokita-reported.csv",
+          "audit": "audits/B-Tm/two-phase/transect-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
+          "presentation": {
+            "title": "Changbaishan (Paektu) Millennium Eruption",
+            "age": "946 CE",
+            "target": "Preserved fallout · 158 sites including four new Japanese sections",
+            "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
+          },
+          "phases_file": "replay/b-tm-pre-shimokita-phases.csv",
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "sha256": "9259f8fc6dc8fd97080f5afdfd87f55343ee131757dd0cc8613cdd61bc8a3c96",
+          "reported_sha256": "f41a34ae7086d1879cee2036e8f5b242e088b9b0553c83e726050b8778514ae7"
+        },
         {
           "file": "replay/b-tm-pre-transect-fitting.csv",
           "reported_file": "replay/b-tm-pre-transect-reported.csv",
@@ -668,7 +702,7 @@
           "sha256": "c7698d6b6ecbe7d0fe18b5ccc4a6cb180f78bcb61f168dce3bda8e1a51ba928a"
         }
       ],
-      "reported_file": "inputs/b-tm-transect-reported.csv",
+      "reported_file": "inputs/b-tm-shimokita-reported.csv",
       "phases_file": "inputs/b-tm-phases.csv"
     },
     {
@@ -1280,13 +1314,43 @@
         "target": "Lower, middle and upper Laacher See Tephra airfall",
         "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
       },
-      "file": "inputs/laacher-see-hesse-fitting.csv",
-      "audit": "audits/Laacher-See/second-review/hesse-provenance.json",
+      "file": "inputs/laacher-see-buchholz-fitting.csv",
+      "audit": "audits/Laacher-See/second-review/buchholz-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/laacher-see-hesse-reported.csv",
+      "reported_file": "inputs/laacher-see-buchholz-reported.csv",
       "phases_file": "inputs/laacher-see-phases.csv",
-      "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
+      "archive_evidence": "audits/Laacher-See/second-review/archive-buchholz.json",
       "previous_inputs": [
+        {
+          "file": "replay/laacher-see-pre-buchholz-fitting.csv",
+          "reported_file": "replay/laacher-see-pre-buchholz-reported.csv",
+          "audit": "audits/Laacher-See/second-review/hesse-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Laacher-See/second-review/archive-core-probes.json",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "phases_file": "replay/laacher-see-pre-buchholz-phases.csv",
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "sha256": "f949126abb175c655f57e4201b1017bf01e1c707d266cd0d7dff22825d19add0",
+          "reported_sha256": "7944872e452aa870eecdb57c9e2283c1392dc58171a0f9a5ac2fde46e1865f3e"
+        },
+        {
+          "audit": "audits/Laacher-See/second-review/hesse-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Laacher See eruption",
+            "age": "13,006 ± 9 cal yr BP",
+            "target": "Lower, middle and upper Laacher See Tephra airfall",
+            "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+          },
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "file": "replay/laacher-see-pre-buchholz-reported.csv",
+          "sha256": "7944872e452aa870eecdb57c9e2283c1392dc58171a0f9a5ac2fde46e1865f3e"
+        },
         {
           "file": "replay/laacher-see-pre-hesse-fitting.csv",
           "reported_file": "replay/laacher-see-pre-hesse-reported.csv",
@@ -2210,13 +2274,30 @@
         "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-tsugaru-fitting.csv",
-      "reported_file": "inputs/toya-tsugaru-reported.csv",
-      "audit": "audits/toya/tsugaru-provenance.json",
+      "file": "inputs/toya-nopporo-fitting.csv",
+      "reported_file": "inputs/toya-nopporo-reported.csv",
+      "audit": "audits/toya/nopporo-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-nopporo-fitting.csv",
+          "reported_file": "replay/toya-pre-nopporo-reported.csv",
+          "audit": "audits/toya/tsugaru-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-nopporo-phases.csv",
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "sha256": "18045660dbf8610cebc5548f1bf7b55e881a7e3f3df14332a0f1e666bb58aa06",
+          "reported_sha256": "612fa4c2095ff7257442d627d4e533cc3358c0950084594dc28e7fec452975ca"
+        },
         {
           "file": "replay/toya-pre-tsugaru-fitting.csv",
           "reported_file": "replay/toya-pre-tsugaru-reported.csv",
@@ -2483,16 +2564,33 @@
       "presentation": {
         "title": "Mount Fuji Hōei eruption",
         "age": "1707–1708",
-        "target": "Hōei fallout · 8 whole sections and 132 minima",
+        "target": "Hōei fallout including Tsuya’s acidic and basaltic layers",
         "age_source": "https://doi.org/10.1007/s00445-015-0967-2"
       },
-      "file": "inputs/fuji-1707-expanded-fitting.csv",
-      "reported_file": "inputs/fuji-1707-expanded-reported.csv",
+      "file": "inputs/fuji-1707-tsuya-fitting.csv",
+      "reported_file": "inputs/fuji-1707-tsuya-reported.csv",
       "phases_file": "inputs/fuji-1707-phases.csv",
-      "audit": "audits/fuji-1707/speedway/phase-provenance.json",
+      "audit": "audits/fuji-1707/speedway/tsuya-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/fuji-1707/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/fuji-1707-pre-tsuya-fitting.csv",
+          "reported_file": "replay/fuji-1707-pre-tsuya-reported.csv",
+          "audit": "audits/fuji-1707/speedway/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/fuji-1707/archive-sites.json",
+          "presentation": {
+            "title": "Mount Fuji Hōei eruption",
+            "age": "1707–1708",
+            "target": "Hōei fallout · 8 whole sections and 132 minima",
+            "age_source": "https://doi.org/10.1007/s00445-015-0967-2"
+          },
+          "phases_file": "replay/fuji-1707-pre-tsuya-phases.csv",
+          "revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
+          "sha256": "6fd8d3f53224b79907eae8cef9eee1bd416742edfb0a9203e8f099ad90dcd745",
+          "reported_sha256": "f9906237534d9507bd5bc377685bf08b176ad2762e2f29206007b7325f5f395a"
+        },
         {
           "file": "replay/fuji-1707-unit-a-speedway-fitting.csv",
           "reported_file": "replay/fuji-1707-unit-a-speedway-reported.csv",

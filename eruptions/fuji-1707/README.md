@@ -1,22 +1,22 @@
 # Mount Fuji Hōei eruption
 
-**Eruption age** 1707–1708 · **Mapped fallout** Hōei fallout · 8 whole sections and 132 minima. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
+**Eruption age** 1707–1708 · **Mapped fallout** Hōei fallout including Tsuya’s acidic and basaltic layers. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Single) · **0.2936 km³** · 140 sections, including 54 complete logs and 86 lower bounds. The segmented exponential beyond 3.57 cm contributes 13.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Single) · **0.3308 km³** · 162 sections, including 63 complete logs and 99 lower bounds. The segmented exponential beyond 3.57 cm contributes 11.7%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 53 / 53 | 0.865 | 0.758 |
-| Spatial blocks · minimum | 86 / 86 | 0.371 | 0.293 |
-| Spatial blocks · range | 1 / 1 | 0.895 | 0.490 |
-| Outer quarter · measured | 12 / 12 | 0.615 | 0.615 |
-| Outer quarter · minimum | 23 / 23 | 0.320 | 0.320 |
+| Spatial blocks · measured | 61 / 61 | 0.844 | 0.750 |
+| Spatial blocks · minimum | 99 / 99 | 0.368 | 0.257 |
+| Spatial blocks · range | 2 / 2 | 0.983 | 0.983 |
+| Outer quarter · measured | 15 / 15 | 0.757 | 0.502 |
+| Outer quarter · minimum | 26 / 26 | 0.403 | 0.277 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
 
@@ -26,63 +26,63 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.531 | 84.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.475 | 85.1% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.0427 | 28.7% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.02931 | 37.2% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.3343 | 96.9% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.0771 | 94.4% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1127 | 77.4% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1167 | 95.3% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01166 | 48.0% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.3019 | 97.9% |
-| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1166 | 89.3% |
-| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.06104 | 60.0% |
-| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.03618 | 74.8% |
-| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.08328 | 61.4% |
-| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.07723 | 89.3% |
-| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.07436 | 65.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.05558 | 57.1% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.658 | 81.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.56 | 85.3% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.04279 | 28.7% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.02919 | 37.2% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.36 | 96.9% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.07964 | 94.4% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1184 | 77.4% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1208 | 95.3% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01183 | 48.0% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.3239 | 97.9% |
+| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1225 | 89.3% |
+| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.0651 | 60.0% |
+| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.03745 | 74.8% |
+| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.08896 | 61.4% |
+| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.07995 | 89.3% |
+| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.0794 | 65.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.0981 | 28.2% |
 
-All 54 complete sections constrained unassigned fallout. 32 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Some Hōei beds lack individual maps. The main volume concern is the extrapolation of C and H offshore, even before adding the small remainder.
+All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Tsuya’s acidic and basaltic layers constrain eight local sums and twelve minima. Their contacts do not resolve the A–Q boundaries. The volumes of C and H depend on extrapolation offshore.
 
 The joint section fit adjusted amounts only. Select section totals on a phase map to see each contribution.
 
 Only one bracket constrains the extrapolation for C, F, D, H.
 
-The soft volume range is 0.1468–0.5872 km³, based on the whole-section single field (0.2936 km³). It applies once to the sum.
+The soft volume range is 0.1654–0.6616 km³, based on the whole-section single field (0.3308 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 5.21 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 5.01 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 53 / 53 | 0.774 | 0.758 |
-| Outer quarter | 12 / 12 | 0.691 | 0.615 |
+| Spatial blocks | 61 / 61 | 0.737 | 0.750 |
+| Outer quarter | 15 / 15 | 0.676 | 0.502 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Survey) · Hōei fallout · 8 whole sections and 132 minima
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Survey) · Hōei fallout including Tsuya’s acidic and basaltic layers
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 140 observations · **0.1936 km³ of bulk fallout** includes 0.1674 km³ inside the 2.38 cm isopach and 0.02622 km³ (13.5%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1899 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1936 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 162 observations · **0.2186 km³ of bulk fallout** includes 0.1934 km³ inside the 2.38 cm isopach and 0.02521 km³ (11.5%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2154 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2186 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707) · [Field provenance](../../data/audits/fuji-1707/speedway/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/README.md)
+[Reported CSV](../../data/inputs/fuji-1707-tsuya-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-tsuya-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707) · [Field provenance](../../data/audits/fuji-1707/speedway/tsuya-provenance.json) · [Field audit and sensitivity](../../data/audits/fuji-1707/speedway/tsuya.md)
 
-[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 54 complete, 86 partial
+[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [162 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 63 complete, 99 partial
 
-The proximal loops follow a compact eastward fan and open northward at the thin end. Many constraints are minima. The 4 cm tip extends beyond the densest transects.
+The 4 cm outline encloses 151 of 162 sites. The narrow eastern lobe smooths the steep proximal gradient. At Shishiga-hana the survey predicts 78 cm against a preserved 810 cm. The southern Akatsuka interval is 24–32 cm against 83 cm mapped. Offshore continuation is poorly constrained.
 
 ![Mount Fuji Hōei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 129 of 140 accepted records. The largest gap between station bearings spans 247.8° clockwise from 138.3°. It accounts for **0.0174 km³ (9.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 151 of 162 accepted records. The largest gap between station bearings spans 247.8° clockwise from 138.3°. It accounts for **0.0178 km³ (8.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 76.9 cm at the vent. The nearest accepted site is 1.87 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 97 cm at the vent. The nearest accepted site is 1.87 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -93,9 +93,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 8 | 2.200 | 66.7% | 132 | 0.865 | 1.587 |
-| Quadrants | 8 | 2.287 | 85.7% | 132 | 1.283 | 1.791 |
-| Outer distance band | 1 | 2.461 | 100.0% | 34 | 0.609 | 2.550 |
+| Geographic blocks | 16 | 1.699 | 100.0% | 145 | 0.783 | 1.211 |
+| Quadrants | 16 | 2.064 | 92.3% | 145 | 1.193 | 1.660 |
+| Outer distance band | 3 | 1.766 | 100.0% | 38 | 0.674 | 1.466 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -103,9 +103,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.3791 | 0.1917 | 0.331 | 0.1826 |
+| 0.4211 | 0.2174 | 0.3495 | 0.2068 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.183 and 1.68 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.209 and 1.71 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

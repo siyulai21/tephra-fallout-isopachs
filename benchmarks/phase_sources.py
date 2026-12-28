@@ -20,6 +20,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/kweo-soil.csv",
     DATA / "sources/mazama/peat-cores.csv",
     DATA / "sources/mazama/two-rivers.csv",
+    DATA / "sources/mazama/palmer.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -600,7 +601,7 @@ def mazama_phases(reported):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
-JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10")
+JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -625,7 +626,7 @@ def btm_phases(raw, sites, *, northeast_p2=True):
     directly. Keep the lower layer and YLW fen range unresolved in that case.
     """
     vent, = {(r['Vent Lon'], r['Vent Lat']) for r in raw if r['Vent Lon']}
-    japan = index(rows(BTM / "japan.csv"), "EvidenceID")
+    japan = index(rows(BTM / "japan.csv") + rows(BTM / "shimokita.csv"), "EvidenceID")
     contacts = {r['id']: r for r in rows(BTM / 'column-contacts.csv')}
     pairs = {
         'old-002': (35, 115, 'Costa24 Table S1 P77'),
@@ -2038,6 +2039,12 @@ def preserved_survey(slug, phases):
     }
     if slug in published_whole:
         interim = set()
+        if slug == "fuji-1707":
+            # Two measured lithologies at one Table II station, or the bounded
+            # Akatsuka profile. Do not reinterpret the older signed minima.
+            published_whole[slug].update(r["SectionID"] for r in phases
+                                         if r["SectionID"].startswith(("TS55-", "TK07-"))
+                                         and r["SectionCompleteness"] == "complete")
         if slug == "cordon-caulle-2011":
             # The January 2012 forest ranges predate the end of fallout.
             # Use one natural woodland reading at the shared Meliquina fix.

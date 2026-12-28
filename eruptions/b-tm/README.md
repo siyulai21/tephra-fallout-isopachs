@@ -1,12 +1,12 @@
 # Changbaishan (Paektu) Millennium Eruption
 
-**Eruption age** 946 CE · **Mapped fallout** Preserved fallout · 158 sites including four new Japanese sections. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
+**Eruption age** 946 CE · **Mapped fallout** Preserved Millennium fallout including the Shimokita Peninsula. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Single) · **33.74 km³** · 157 sections, including 120 complete logs and 37 lower bounds. The segmented exponential beyond 0.5 cm contributes 20.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Single) · **27.39 km³** · 159 sections, including 122 complete logs and 37 lower bounds. The segmented exponential beyond 0.5 cm contributes 19.5%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
@@ -14,13 +14,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 76 / 76 | 0.735 | 0.735 |
-| Spatial blocks · minimum | 37 / 37 | 0.591 | 0.591 |
-| Spatial blocks · range | 31 / 31 | 0.373 | 0.373 |
-| Spatial blocks · upper | 13 / 13 | 0.033 | 0.033 |
-| Outer quarter · measured | 21 / 21 | 0.531 | 0.531 |
-| Outer quarter · range | 12 / 12 | 0.165 | 0.165 |
-| Outer quarter · upper | 7 / 7 | 0.003 | 0.003 |
+| Spatial blocks · measured | 78 / 78 | 0.838 | 0.838 |
+| Spatial blocks · minimum | 37 / 37 | 0.597 | 0.597 |
+| Spatial blocks · range | 31 / 31 | 0.430 | 0.430 |
+| Spatial blocks · upper | 13 / 13 | 0.036 | 0.036 |
+| Outer quarter · measured | 21 / 21 | 0.635 | 0.635 |
+| Outer quarter · range | 12 / 12 | 0.178 | 0.178 |
+| Outer quarter · upper | 7 / 7 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
 
@@ -30,47 +30,47 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 29.08 | 35.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.418 | 70.6% |
-| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.888 | 72.0% |
-| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.53 | 68.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 25.66 | 30.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 25.43 | 36.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.814 | 70.9% |
+| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 2.038 | 72.7% |
+| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.776 | 68.8% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 21.62 | 30.2% |
 
-All 120 complete sections constrained unassigned fallout. 95 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The four northern Japanese logs and the 2–3 cm Tomakomai range constrain undivided fallout. Distal ash could include fine fallout from either pulse or co-ignimbrite ash. The eastward continuation is poorly sampled beyond Hokkaido. Neither the mapped extent nor the residual identifies a source pulse.
+All 122 complete sections constrained unassigned fallout. 97 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The two Shimokita dunes preserve undivided ash. Dune transport and poor offshore control beyond Hokkaido limit interpretation. The joint residual cannot identify a pulse.
 
-The joint section fit adjusted amounts only. Select section totals on a phase map to see each contribution.
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 16.87–67.48 km³, based on the whole-section single field (33.74 km³). It applies once to the sum.
+The soft volume range is 13.69–54.78 km³, based on the whole-section single field (27.39 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 76 / 76 | 0.698 | 0.735 |
-| Outer quarter | 21 / 21 | 0.511 | 0.531 |
+| Spatial blocks | 78 / 78 | 0.774 | 0.838 |
+| Outer quarter | 21 / 21 | 0.680 | 0.635 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Survey) · Preserved fallout · 158 sites including four new Japanese sections
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Survey) · Preserved Millennium fallout including the Shimokita Peninsula
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 158 observations · **33.94 km³ of bulk fallout** includes 27.47 km³ inside the 0.5 cm isopach and 6.468 km³ (19.1%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 32.83 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 33.94 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 160 observations · **31.27 km³ of bulk fallout** includes 24.5 km³ inside the 0.5 cm isopach and 6.763 km³ (21.6%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 29.88 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 31.27 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/b-tm-transect-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-transect-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm) · [Field provenance](../../data/audits/B-Tm/two-phase/transect-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/japan.md)
+[Reported CSV](../../data/inputs/b-tm-shimokita-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-shimokita-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm) · [Field provenance](../../data/audits/B-Tm/two-phase/shimokita-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/shimokita.md)
 
-[Phase observations](../../data/inputs/b-tm-phases.csv) · [158 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 120 complete, 38 partial
+[Phase observations](../../data/inputs/b-tm-phases.csv) · [160 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 122 complete, 38 partial
 
-The eastward 1 cm outline contains 148 of 158 stations but misses Biruwa. The field gives 2.46 cm at Tazawa against 4 cm and 1.15 cm at Tomakomai against 2–3 cm. The extension east of Japan has little control. Omitting any one of the four new Japanese sections moves the segmented estimate down to about 28.5 km³.
+The 1 cm contour encloses 149 of 160 stations. Both dune sections lie inside the eastern lobe, which predicts about 2.5 cm against 5 and roughly 10 cm recorded. Wind redistribution may affect both. The distal and spatial block errors increase. The narrow vent loops remain sensitive to sparse proximal control.
 
 ![Changbaishan (Paektu) Millennium Eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 148 of 158 accepted records. The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.292 km³ (0.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 149 of 160 accepted records. The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.287 km³ (0.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 1.22e+03 cm at the vent. The nearest accepted site is 1.22 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 1.61e+03 cm at the vent. The nearest accepted site is 1.22 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -81,9 +81,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 76 | 1.364 | 94.8% | 34 | 1.820 | 0.659 |
-| Quadrants | 76 | 1.693 | 88.3% | 34 | 1.792 | 0.752 |
-| Outer distance band | 21 | 1.129 | 95.2% | 0 | — | 0.535 |
+| Geographic blocks | 78 | 1.565 | 91.9% | 34 | 1.838 | 0.757 |
+| Quadrants | 78 | 1.960 | 86.7% | 34 | 1.789 | 0.831 |
+| Outer distance band | 21 | 1.320 | 90.5% | 0 | — | 0.639 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -91,9 +91,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 35.75 | 32.9 | 203.6 | 32.49 |
+| 32.65 | 29.23 | 171.2 | 60.14 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 22.7 and 65.2 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 21.9 and 56.6 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

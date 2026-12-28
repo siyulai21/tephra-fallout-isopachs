@@ -1,5 +1,9 @@
 # Fuji Speedway and the 1707 opening fall
 
+[Mount Fuji Hōei eruption field update](tsuya.md) · [Source ledger](tsuya.csv) · [Provenance](tsuya-provenance.json)
+
+The current survey uses 162 observations. The 515-row phase register has SHA-256 `8e8e679f70587158cd98c4fca5ae2637f58c914a24f729f750c156f5a1fbbb5f`. Earlier counts and hashes below refer to their respective editions.
+
 **Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
@@ -217,8 +221,8 @@ Compare the table with [refinement.csv](refinement.csv) and the diagnostics with
 
 ## Expanded reconstruction of Hōei airfall
 
-[Reported survey](../../../inputs/fuji-1707-expanded-reported.csv) ·
-[Fitting input](../../../inputs/fuji-1707-expanded-fitting.csv) ·
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/fuji-1707-expanded-reported.csv) ·
+[Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/fuji-1707-expanded-fitting.csv) ·
 [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/fuji-1707/results/expanded-transport-trend.png)
 
 The 140 positions include all 69 opening survey sites, of which 46 gain

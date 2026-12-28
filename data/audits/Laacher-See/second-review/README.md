@@ -1,10 +1,14 @@
 # Laacher See airfall
 
+[Laacher See eruption field update](buchholz.md) · [Source ledger](buchholz.csv) · [Provenance](buchholz-provenance.json)
+
+The current survey uses 171 observations. The 174-row phase register has SHA-256 `ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c`. Earlier counts and hashes below refer to their respective editions.
+
 ## Current field review
 
 [Bad Soden and Zwingenberg](hesse.md) · [Swiss member audit and four cores](swiss-members.md) · [Earlier lake and borehole evidence](cores.md) · [Section changes](decisions.csv) · [Survey identity](hesse-provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see)
 
-The [reported](../../../inputs/laacher-see-hesse-reported.csv) and [fitting](../../../inputs/laacher-see-hesse-fitting.csv) tables have 168 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 171 constraints at the same 168 sections. Fifty-five sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
+The [reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/laacher-see-hesse-reported.csv) and [fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/laacher-see-hesse-fitting.csv) tables have 168 observations. The [phase register](../../../inputs/laacher-see-phases.csv) holds 171 constraints at the same 168 sections. Fifty-five sections record a complete local deposit. The remaining 113 constrain part of it. The 419 cm Nickenich minimum uses the lower ends of three intervals in one pit. Read the additional MLST-A ceiling separately.
 
 The [second review](localities.csv) and its [source probes](archive-probes.json) preserve the evidence behind 149 earlier observations. Apply [the core review](decisions.csv), remove the Trüttlikon alias from LST-632 and add [four Rösch sections](roesch.csv) to recover the [166-site survey](nussbaumer-provenance.json). The two [Hessian field logs](hesse.md) now support independent measurements at LST-240 and LST-361. The second Zwingenberg transect remains an occurrence only. In particular, LST-630 now has a ceiling, LST-518 and LST-551 give way to individual core logs, and LST-527 uses HZM-B/C. An occurrence in the earlier probe inventory adds no independent measurement.
 

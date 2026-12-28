@@ -1,6 +1,6 @@
 # Two Hessian sections of Laacher See Tephra
 
-The German section logs resolve two sites that [the earlier review](localities.csv) held out. Each adds one thickness to the [reported survey](../../../inputs/laacher-see-hesse-reported.csv) and one undivided bed to the [phase register](../../../inputs/laacher-see-phases.csv). The [receipt](hesse-provenance.json) identifies the source files, surveys and remaining [495 probes](archive-core-probes.json). The [previous survey](nussbaumer-provenance.json) used neither thickness.
+The German section logs resolve two sites that [the earlier review](localities.csv) held out. Each adds one thickness to the [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/laacher-see-hesse-reported.csv) and one undivided bed to the [phase register](../../../inputs/laacher-see-phases.csv). The [receipt](hesse-provenance.json) identifies the source files, surveys and remaining [495 probes](archive-core-probes.json). The [previous survey](nussbaumer-provenance.json) used neither thickness.
 
 | Section | Typical preserved bed | Position in WGS84 | Basis |
 | --- | ---: | --- | --- |

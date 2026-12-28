@@ -729,7 +729,7 @@ def test_laacher_hesse_pit_midpoint_and_two_transects():
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     probes = {s["id"]: s for s in archive["sites"]}
     groups = sections("laacher-see")
-    assert len(probes) == 495 and probes.keys().isdisjoint(groups)
+    assert len(probes) == 494 and probes.keys().isdisjoint(groups)
     assert "ZWI-B" not in groups and probes["ZWI-B"]["reading"] == "occurrence_only"
     grid = Transformer.from_crs(4326, 31467, always_xy=True)
     for key, cm, east, north in (
@@ -752,8 +752,9 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     assert retired == {"LST-518", "LST-551"}
     roesch = read(DATA / "audits/Laacher-See/second-review/roesch.csv")
     cores = {r["section"] for r in roesch}
-    assert len(added) == 15 and len(cores) == 4 and len(groups) == 168
-    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | {"LST-240", "LST-361"}
+    assert len(added) == 15 and len(cores) == 4 and len(groups) == 171
+    updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
+    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -1398,7 +1399,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 109, 12), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 109, 12), ("fuji-1707", 162, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1420,7 +1421,7 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
         assert {(r["Lon"], r["Lat"]) for r in beds} == {(obs["Lon"], obs["Lat"])}
         if obs["Kind"] in ("upper_limit", "interval"):
             bed, = beds
-            assert key in {"PC-S23-PP", "PC-S23-CNB", "PC-S23-PSC", "PC-S23-PSM"}
+            assert key in {"PC-S23-PP", "PC-S23-CNB", "PC-S23-PSC", "PC-S23-PSM", "TK07-021124-02"}
             assert fit[key]["Kind"] == obs["Kind"] == bed["Kind"]
             assert endpoints(fit[key]) == endpoints(obs) == endpoints(bed)
             continue
@@ -1433,6 +1434,50 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
             assert obs["Kind"] == "lower_limit" and Decimal(obs["Limit_cm"]) == floor
         assert fit[key]["Kind"] == "measurement" and Decimal(fit[key]["Thickness"]) == floor
         assert fit[key]["Reported_lower_limit_cm"] == obs["Limit_cm"]
+
+
+def test_hoei_lithologies_share_only_their_own_table_station():
+    groups = sections("fuji-1707")
+    survey = expanded_rows("fuji-1707")
+    tsuya = {k: v for k, v in groups.items() if k.startswith("TS55-")}
+    assert len(tsuya) == 20
+    pairs = {3: 810, 10: 256, 11: 310, 14: 205, 15: 105, 20: 103, 25: 160, 27: 105}
+    assert {int(k[-2:]): int(survey[k]["Thickness"]) for k, beds in tsuya.items()
+            if len(beds) == 2} == pairs
+    for key, beds in tsuya.items():
+        assert all(b["PhaseAttribution"] == "unknown" and b["SequenceScope"] == "phase_subset"
+                   for b in beds)
+        if len(beds) == 2:
+            assert {b["Phases"] for b in beds} == {"TS_acidic", "TS_basaltic"}
+        else:
+            assert beds[0]["SectionCompleteness"] == "partial"
+            assert survey[key]["Limit_cm"] == beds[0]["Thickness"]
+    assert tsuya["TS55-06"][0]["Phases"] == "TS_acidic"
+    assert {"TS55-01", "TS55-02", "TS55-09", "TS55-13", "TS55-16", "TS55-21"}.isdisjoint(tsuya)
+    assert endpoints(groups["TK07-GS-FJ-10"][0]) == (16, 21)
+    assert survey["TK07-GS-FJ-10"]["Limit_cm"] == "16"
+    assert endpoints(survey["TK07-021124-02"]) == (24, 32)
+
+
+def test_boreholes_dunes_and_maar_campaigns():
+    toya = expanded_rows("toya")
+    assert [toya[k]["Limit_cm"] for k in ("S16-TU1", "S16-TU2", "K14-NB")] == ["200", "60", "5"]
+    assert toya["K14-NB"]["Kind"] == "lower_limit"
+    assert toya["S07-HU"]["Thickness"] == "10"
+    btm = sections("b-tm")
+    assert [btm[k][0]["Thickness"] for k in ("BT-SH07", "BT-SH01")] == ["5", "10"]
+    # Two independent campaigns have the same lake proxy. Keep the
+    # stricter expanded_rows uniqueness check for surveys without proxies.
+    cores = read(DATA / TABLES["laacher-see"]["reported_file"])
+    lst = {r["EvidenceID"]: r for r in cores}
+    assert len(cores) == len(lst) == 171
+    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 170
+    assert lst["LST-510"]["Limit_cm"] == str(70 - 55)
+    assert lst["MFM84"]["Limit_cm"] == "4" and lst["LST-535"]["Thickness"] == "7"
+    assert all(lst["MFM84"][k] == lst["LST-535"][k] for k in ("Lon", "Lat"))
+    assert endpoints(lst["MFM09"]) == (5, 6)
+    palmer = expanded_rows("mazama")["S1987-PALMER"]
+    assert (palmer["Kind"], palmer["Limit_cm"]) == ("upper_limit", str(412 - 340))
 
 
 def test_monte_burney_mb2_sections_and_registration():
@@ -1600,7 +1645,7 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 120
+    assert len(toya) == len(survey) == 124
     for field in read(DATA / "audits/toya/ichinohe.csv"):
         key = field["Candidate"]
         bed, = toya[key]

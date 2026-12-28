@@ -16,7 +16,24 @@ def test_raw_sources_reproduce_every_registered_row():
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 168, CI: 223}[slug]
+        assert len(observations.xy) == {LST: 171, CI: 223}[slug]
+
+
+def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
+    from src.empirical_isopach.core.catalog import dataset_record
+
+    current = dataset_record(resolve_dataset(LST))
+    sites = read_csv(ROOT / "data/audits/Laacher-See/second-review/buchholz.csv")
+    assert [r["EvidenceID"] for r in sites] == ["LST-510", "MFM84", "MFM09"]
+    for key in ("reported_file", "file"):
+        prior = read_csv(ROOT / "data" / current["previous_inputs"][0][key])
+        expected = [{k: site.get(k, "") for k in prior[0]} for site in sites]
+        if key == "file":
+            for row in expected:
+                if row["Kind"] == "lower_limit":
+                    limit = row["Limit_cm"]
+                    row.update(Kind="measurement", Thickness=limit, Reported_lower_limit_cm=limit, Limit_cm="")
+        assert read_csv(ROOT / "data" / current[key]) == prior + expected
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -101,7 +118,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (221, 220, 220, 128, 194, 195, 200, 201)), (LST, (166, 162, 149, 136))):
+    for case, counts in ((CI, (221, 220, 220, 128, 194, 195, 200, 201)), (LST, (168, 166, 162, 149, 136))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):

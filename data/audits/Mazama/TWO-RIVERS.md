@@ -51,6 +51,6 @@ Checked 867 ledger rows and 591 previous phase rows. Two Rivers corresponds to t
 
 ## Changes to the survey
 
-[Source rows](../../sources/mazama/two-rivers.csv) · [Reported input](../../inputs/mazama-two-rivers-reported.csv) · [Fitting input](../../inputs/mazama-two-rivers-fitting.csv) · [Receipt](two-rivers-provenance.json)
+[Source rows](../../sources/mazama/two-rivers.csv) · [Reported input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/mazama-two-rivers-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/mazama-two-rivers-fitting.csv) · [Receipt](two-rivers-provenance.json)
 
 These readings supersede the earlier exclusion of Buckland ID 89 and the open request for Gibson's log. Neither constrains an individual phase. On the survey grid of 1,440 bearings and 385 radii, with minima initialized at threshold and the segmented continuation, the estimate is 109.64 km³. Omitting both gives 109.42. Omitting only Two Rivers or KD gives 109.45 or 109.55 respectively. Reducing only Two Rivers to 3 cm gives 109.80. Reducing only KD to 1.05 cm gives 109.46. The [whole-section fit](../../../eruptions/mazama/README.md) keeps both minima one-sided.
