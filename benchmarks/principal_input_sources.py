@@ -256,6 +256,8 @@ def provenance_reader(slug):
                     "SAN15-12": "Wulf et al. (2020) · Table S1-1",
                     "U1592A": "Metcalfe et al. (2025) · Tables S1, S2, S4",
                     "U1593A": "Metcalfe et al. · Tables S1, S6",
+                    "ANW": "Keller et al. (2014) · Fig. 6a",
+                    "ANE": "Keller et al. (2014) · Fig. 6a",
                     "KL51": "Wulf et al. (2020) · Table 2",
                     "LC21": "Satow et al. (2015) · Table 2",
                     "SAN15-03": "Wulf et al. (2020) · Table S1-1",

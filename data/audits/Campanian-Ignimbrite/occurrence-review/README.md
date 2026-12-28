@@ -1,12 +1,20 @@
 # Campanian Ignimbrite worldwide occurrence review
 
+## Marine transect across the southern Aegean
+
+The [Expedition 398 logs and glass comparisons](aegean398.md) support a conditional 24 cm ceiling in U1598A and a 12 cm ash bed in U1599A. Both assignments to Y-5 are provisional. Neither resolves an eruptive pulse. The survey now covers 223 observations, with 259 phase rows. The earlier counts and hashes below refer to prior editions.
+
+[Reported observations](../../../inputs/campanian-ignimbrite-aegean398-reported.csv) · [Fitting input](../../../inputs/campanian-ignimbrite-aegean398-fitting.csv) · [Current receipt](aegean398-provenance.json)
+
+Current [phase register](../../../inputs/campanian-ignimbrite-phases.csv) SHA-256 `1f9dd20c9289012e985b688a56234931cb169dd1aa508594f315f0b6844530ff`.
+
 ## Lake Ohrid terrace cores
 
-[Reported thicknesses](../../../inputs/campanian-ignimbrite-ohrid-reported.csv) · [Fitting data](../../../inputs/campanian-ignimbrite-ohrid-fitting.csv) · [Phase register](../../../inputs/campanian-ignimbrite-phases.csv) · [Current provenance](ohrid-provenance.json) · [Ohrid maps, contacts and position checks](ohrid/README.md)
+[Reported thicknesses](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/campanian-ignimbrite-ohrid-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/campanian-ignimbrite-ohrid-fitting.csv) · [Phase register](../../../inputs/campanian-ignimbrite-phases.csv) · [Current provenance](ohrid-provenance.json) · [Ohrid maps, contacts and position checks](ohrid/README.md)
 
 **Co1200 and Co1201 are separate cores about 1.1 km apart.** [Lindhorst et al. (2010), pp. 3533–3535, 3541](https://doi.org/10.5194/bg-7-3531-2010) locate them on different terraces and describe distinct glass-correlated Y-5 beds. Replace the pooled OH-NE range of 16–35 cm with **35 cm** at OH-Co1200 and **16 cm** at OH-Co1201. Both records represent the visible main bed. Shoreline registration places each core to within several hundred metres. Lake transport could affect the lower terrace in particular.
 
-The current edition applies the [two core records](ohrid/stations.csv) after the [marine station corrections](marine-stations.csv) to the [earlier ledger](localities.csv). It retains 281 locality decisions, 221 accepted sections at 219 positions and 60 archive probes. The survey contains 144 measurements, 55 minima, 12 upper limits and 10 two-ended ranges. The phase table has 257 readings in 162 complete and 59 partial sections. No phase subdivision was inferred at Ohrid.
+The Lake Ohrid edition applies the [two core records](ohrid/stations.csv) after the [marine station corrections](marine-stations.csv) to the [earlier ledger](localities.csv). It retains 281 locality decisions, 221 accepted sections at 219 positions and 60 archive probes. The survey contains 144 measurements, 55 minima, 12 upper limits and 10 two-ended ranges. The phase table has 257 readings in 162 complete and 59 partial sections. No phase subdivision was inferred at Ohrid.
 
 Current phase SHA-256 is `c29efa6cebd13ccccef0baa67002f101d4cacc058512eac4eaed6e710b29e74c`. See [the previous tables and figures](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs). The remaining sections describe the preceding reviews and their original sample counts.
 

@@ -50,10 +50,15 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (378, 184, 31, 0, 163)
-    assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (380, 186, 31, 0, 163)
+    assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 133
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
+    pre_rivers = data_directory() / "replay/mazama-pre-two-rivers-fitting.csv"
+    peat, counts = audited_data(pre_rivers)
+    assert (len(peat.xy), counts["n_measurements"], counts["n_intervals"],
+            counts["n_lower_limits"], counts["n_upper_limits"]) == (378, 184, 31, 0, 163)
+    assert counts["n_reported_measurements"] == 53 and peat.reported_minimum.sum() == 131
     pre_paisley, = (item for item in record["previous_inputs"]
                     if item["file"] == "replay/mazama-pre-paisley-fitting.csv")
     with (data_directory() / pre_paisley["file"]).open(newline="") as stream:
@@ -136,11 +141,22 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
     with (root / "replay/mazama-pre-peat-cores-fitting.csv").open(newline="") as stream:
         with_kweo = list(csv.DictReader(stream))
     assert with_kweo[:-1] == blues
-    assert current[:len(with_kweo)] == with_kweo
+    with (root / "replay/mazama-pre-two-rivers-fitting.csv").open(newline="") as stream:
+        with_peat = list(csv.DictReader(stream))
+    assert with_peat[:len(with_kweo)] == with_kweo
+    assert current[:len(with_peat)] == with_peat
+    with (root / "sources/mazama/two-rivers.csv").open(newline="") as stream:
+        beds = list(csv.DictReader(stream))
+    assert [r["EvidenceID"] for r in beds] == ["B2020-089", "B1991-KD"]
+    for bed, row in zip(beds, current[len(with_peat):], strict=True):
+        for key in ("EvidenceID", "Lon", "Lat", "Reference"):
+            assert row[key] == bed[key]
+        assert bed["Kind"] == "lower_limit" and row["Kind"] == "measurement"
+        assert row["Thickness"] == row["Reported_lower_limit_cm"] == bed["Limit_cm"]
     with (root / "sources/mazama/peat-cores.csv").open(newline="") as stream:
         cores = list(csv.DictReader(stream))
     assert len(cores) == 3
-    for log, row in zip(cores, current[len(with_kweo):], strict=True):
+    for log, row in zip(cores, with_peat[len(with_kweo):], strict=True):
         assert log["EvidenceID"] == row["EvidenceID"]
         assert log["unit"] == "cm" and row["Kind"] == "upper_limit"
         assert Decimal(log["base"]) - Decimal(log["top"]) == Decimal(row["Limit_cm"])

@@ -1,0 +1,79 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+      "definition": "Entire regional Aguilera A1 primary airfall, unresolved within each distal bed. Include Laguna Chiquita as a mixed-bed ceiling conditional on retention."
+    }
+  },
+  "accounts": "audits/aguilera-a1/CHIQUITA.md",
+  "previous_audit": "audits/aguilera-a1/provenance.json",
+  "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+  "phase_register": "inputs/aguilera-a1-phases.csv",
+  "phase_sha256": "f3c1154fb7dac9596847750759a4bc46f63a8ff5310e7b768e729d3818c89edf",
+  "fitting_sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+  "rows_fitted": 20,
+  "reported_events": {
+    "measurement": 15,
+    "interval": 4,
+    "upper_limit": 1
+  },
+  "distinct_fitted_coordinates": 20,
+  "phase_rows": 20,
+  "section_counts": {
+    "complete": 20
+  },
+  "prior_phase_sha256": "c73ed2d99d81dd2d2eac8c0b691694f16ad5cba8e335c77af154d21788b3c39b",
+  "source_sha256": {
+    "S08 Table 10": "1ade174f4b7c723cea3f925d529d0c3be72912f6dfaaaea0dacd1d97cbdeb7d6",
+    "S08 Table 11": "10e22c3f5513a3433c960a5d3360eb554eeefc0dafdc189574fef12111435162",
+    "S08 Fig. 1": "1e067fdc273e9a95e45643b5f716bd41ce0bd27dfef131751b27e5f8c892ca6b",
+    "K03": "687db9893c817c09a1710744959169a14cb937485cd2c8ad6a5511988c3eef78",
+    "S92": "6edceb3c554ee68a3f45ec71320cd929071e992dcc1ee0035c4478b45818a246",
+    "K13": "104c856d20ee5765cc76eaec6d4ad7e75a1d39a37bcd083ababbf9869f8efa64",
+    "B05": "d60cc5be06d387afcfadea9e33683dcb135f1e1e7d03dcd532bd46119f46e142",
+    "C22": "b6e213c3690019c9a31812edec99f8a81d261a2ca74f4a863d854f8074f8e3b4",
+    "K22T": "cbf18debcc47651e0b806ca353d6e99e85bb8a7ac254c75e60890ed475bd4f3d",
+    "M21s": "e9605adad3188df4b307ad4aac50609f3f3431cc527a9609e3f7dadf947d630c",
+    "smith": "edd75e9b2d7d18c1d4a2a9587e55583a99fae1972c727ebffe0747e27e110558",
+    "D18": "ab9c4b46262e06abaf91d50b8c28827e98bf0a7823b41984b3add9cc1cfd2b58",
+    "Moreno 2018": "95e6aaebde4124500d26edaad72e49f034a21178547e3994140a1f7cf23d05e1",
+    "Sottile 2020": "6342c8d84ed7de4a1a28dbf6e27c9c12c02b84edb8012f7c2ed15384561f5c70",
+    "BOOM": "2122dfd29c9aad78f7e71a5f68a85373de9c28af243dd282d5cf80305e8c1dd0",
+    "GVP": "7184b413fb3486b133ba3fb95d109761f85b394360bc022bb54712bfb63b2560",
+    "Neotoma 11932": "b3198444edb0d963b2249c1028c86563ffa36ae6ede46abde0357c29f64fcef7",
+    "10.1002/jqs.3638 Merino-Campos et al. (2024) author HTML": "0c6903da5ac7355157345173abcce05f5d04dda9c454b013e5827465601f1211",
+    "10.1007/s10933-019-00088-y accepted PDF": "d8c80fd23c62236e99a72f416b475cca8fbf89049067f7f48f59e003fd42ec4c",
+    "Merino-Campos (2020) CONICET meeting PDF": "65e9ef997da96f0c976d8efbe89d25da27bb4503aec28df181a4de89475279e8"
+  },
+  "files": {
+    "audits/aguilera-a1/provenance.json": "c8a95b246e73c8bf017a35f7e0d5d308b8d943fa9b6c376812c70db90c5eb270",
+    "audits/aguilera-a1/chiquita.csv": "77b66516d48a980b98b0ed1f135788138862318e5a5abc6236ba23048731f9af",
+    "inputs/aguilera-a1-chiquita-reported.csv": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+    "inputs/aguilera-a1-chiquita-fitting.csv": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+    "inputs/aguilera-a1-phases.csv": "f3c1154fb7dac9596847750759a4bc46f63a8ff5310e7b768e729d3818c89edf"
+  },
+  "vent_basis": "Smithsonian GVP 358062, Aguilera, Holocene volcano register.",
+  "unit": "cm",
+  "phase_units": [],
+  "principal_limits": [
+    {
+      "evidence_id": "LCHG",
+      "interpreted_upper_cm": 2,
+      "derivation": "Merino-Campos et al. (2024), DOI 10.1002/jqs.3638, pp. 3–5 and 7–8 of author copy, Table 1. LCH3 glass linked by stratigraphy to the mixed 26–28 cm gravity-core bed. Interpret 2 cm as a ceiling conditional on local retention and packing."
+    }
+  ],
+  "ledger": "audits/aguilera-a1/chiquita.csv",
+  "ledger_sha256": "77b66516d48a980b98b0ed1f135788138862318e5a5abc6236ba23048731f9af",
+  "vent_lonlat": [
+    -73.75,
+    -50.33
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 20
+    },
+    "phase_rows": {
+      "complete": 20
+    }
+  }
+}

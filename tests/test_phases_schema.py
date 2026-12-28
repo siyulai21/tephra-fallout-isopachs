@@ -145,6 +145,37 @@ def test_phase_constraints_trace_to_their_own_logs(slug):
             assert endpoints(groups[key][0]) == endpoints(r)
 
 
+@pytest.mark.parametrize("slug,site,kind,cm", [
+    ("aguilera-a1", "LCHG", "upper_limit", 28 - 26),
+    ("campanian-ignimbrite", "U1598A", "upper_limit", 19 + 5),
+    ("campanian-ignimbrite", "U1599A", "measurement", 12),
+    ("mazama", "B2020-089", "lower_limit", 116 - 110),
+    ("mazama", "B1991-KD", "lower_limit", 2.1),
+])
+def test_distal_beds_keep_original_bounds(slug, site, kind, cm):
+    bed, = sections(slug)[site]
+    survey = read(DATA / TABLES[slug]["reported_file"])
+    reported, = (r for r in survey if r["EvidenceID"] == site)
+    assert sum((r["Lat"], r["Lon"]) == (bed["Lat"], bed["Lon"]) for r in survey) == 1
+    for row in (bed, reported):
+        assert row["Kind"] == kind
+        assert float(row["Thickness"] if kind == "measurement" else row["Limit_cm"]) == cm
+    assert bed["SequenceScope"] == "undifferentiated_distal"
+    assert bed["SectionCompleteness"] == ("partial" if kind == "lower_limit" else "complete")
+
+
+def test_freezer_slab_intervals():
+    slug = "mount-st-helens-1980"
+    groups = sections(slug)
+    reported = expanded_rows(slug)
+    for site in ("MSH-B91-KF", "MSH-B91-BF"):
+        bed, = groups[site]
+        for row in (bed, reported[site]):
+            assert row["Kind"] == "interval" and row["Thickness"] == ""
+            assert (row["Lower_cm"], row["Upper_cm"]) == ("0.2", "0.3")
+        assert bed["SectionCompleteness"] == "complete"
+
+
 def test_campanian_medial_layers():
     groups = sections("campanian-ignimbrite")
     base = DATA / "audits/Campanian-Ignimbrite"
@@ -1004,7 +1035,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80",
+                              "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
@@ -1769,9 +1800,9 @@ def test_ytt_companion_recoveries_are_not_extra_regional_stations():
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
     editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
-    prior = read(DATA / editions[6]["reported_file"])
+    prior = read(DATA / editions[7]["reported_file"])
     current = expanded_rows(slug)
-    for count, edition in zip((273, 271, 269, 217, 216, 213), editions[:6], strict=True):
+    for count, edition in zip((274, 273, 271, 269, 217, 216, 213), editions[:7], strict=True):
         assert list(current.values())[:count] == read(DATA / edition["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
@@ -1810,7 +1841,7 @@ def test_helens_preserved_beds():
     assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
     assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
         "lower_limit", "undifferentiated_distal", "partial")
-    assert len(current) == 274
+    assert len(current) == 276
     for key, inches in (("MSH-ST13A1", "2.5"), ("MSH-ST14A2", "3.75"), ("MSH-PF80", "6")):
         pumice, = groups[key]
         assert (pumice["Phases"], pumice["PhaseAttribution"], pumice["SectionCompleteness"]) == (
@@ -2255,7 +2286,12 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
             seen = set()
             current = read(DATA / case[table])
             if slug == "campanian-ignimbrite":
-                marine = read(DATA / case["previous_inputs"][0][table])
+                editions = {e["file"]: e for e in case["previous_inputs"]}
+                ohrid = read(DATA / editions["replay/campanian-ignimbrite-pre-aegean398-fitting.csv"][table])
+                marine = read(DATA / editions["replay/campanian-ignimbrite-pre-ohrid-fitting.csv"][table])
+                assert current[:-2] == ohrid
+                assert [r[field] for r in current[-2:]] == ["U1598A", "U1599A"]
+                current = ohrid
                 cores = {"OH-Co1200", "OH-Co1201"}
                 assert [r for r in current if r[field] not in cores] == [
                     r for r in marine if r[field] != "OH-NE"]
@@ -3164,8 +3200,8 @@ def test_lower_pumice_2_map_quarry_and_marine_bed():
     audit = (DATA / case["audit"]).parent
     groups = sections(slug)
     totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(groups) == len(totals) == 19 and totals.keys() == groups.keys()
-    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 19
+    assert len(groups) == len(totals) == 21 and totals.keys() == groups.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 21
     controls = read(audit / "controls.csv")
     design = np.array([[float(r["MapX"]), float(r["MapY"]), 1.] for r in controls])
     posts = np.array([[25 + int(r["DEMCol"]) / 3600, 37 - int(r["DEMRow"]) / 3600] for r in controls])
@@ -3191,6 +3227,17 @@ def test_lower_pumice_2_map_quarry_and_marine_bed():
             "ALL", "cumulative_all", "complete")
         assert bed["Thickness"] == mark["Read_cm"] == totals[key]["Thickness"]
         assert (bed["Lon"], bed["Lat"]) == (mark["Lon"], mark["Lat"])
+
+    for site, basal in (("ANW", 5), ("ANE", 4)):
+        beds = groups[site]
+        assert [b["Phases"] for b in beds] == ["LP2-A2-1", "LP2-A2-2", "LP2-A3"]
+        assert [int(b["Thickness"]) for b in beds[:2]] == [basal, 35]
+        assert all(b["SectionCompleteness"] == "complete" for b in beds)
+        assert {(b["Lat"], b["Lon"]) for b in beds} == {(totals[site]["Lat"], totals[site]["Lon"])}
+    top = groups["ANW"][2]
+    assert (top["Lower_cm"], top["Upper_cm"]) == ("80", "100")
+    assert (totals["ANW"]["Lower_cm"], totals["ANW"]["Upper_cm"]) == ("120", "140")
+    assert groups["ANE"][2]["Thickness"] == "65" and totals["ANE"]["Thickness"] == "104"
 
     quarry = groups["PHI"]
     assert [(b["EvidenceID"], b["Phases"], int(b["Thickness"])) for b in quarry] == [
@@ -3397,7 +3444,7 @@ def test_aguilera_a1_stern_inventory_and_southern_markers():
     slug = "aguilera-a1"
     verify_phase_sums(TABLES[slug])
     survey = sections(slug)
-    assert len(survey) == 19
+    assert len(survey) == 20
     assert all(len(v) == 1 for v in survey.values())
     beds = {k: v[0] for k, v in survey.items()}
     assert {(r["SequenceScope"], r["SectionCompleteness"]) for r in beds.values()} == {
@@ -3408,7 +3455,7 @@ def test_aguilera_a1_stern_inventory_and_southern_markers():
     assert len(inventory) == 17
     assert {r["Key"] for r in inventory if r["Decision"] != "use"} == {"ES283", "90-01", "LR-1"}
     used = {r["Key"] for r in inventory if r["Decision"] == "use"}
-    assert used == set(beds) - {"CH1", "SK1", "BW2", "ES1", "OTW2"}
+    assert used == set(beds) - {"LCHG", "CH1", "SK1", "BW2", "ES1", "OTW2"}
     for entry in inventory:
         if entry["Key"] not in used:
             continue

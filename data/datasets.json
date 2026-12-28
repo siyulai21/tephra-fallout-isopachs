@@ -27,11 +27,28 @@
         "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-peat-cores-fitting.csv",
-      "audit": "audits/Mazama/peat-cores-provenance.json",
+      "file": "inputs/mazama-two-rivers-fitting.csv",
+      "audit": "audits/Mazama/two-rivers-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-two-rivers-fitting.csv",
+          "reported_file": "replay/mazama-pre-two-rivers-reported.csv",
+          "audit": "audits/Mazama/peat-cores-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall including qualified limits from Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-two-rivers-phases.csv",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "sha256": "c593f60657862785f6590af525a6d6ea8e769428dfb34443a69a89af809832cc",
+          "reported_sha256": "a7c443c22ab01d643dcd146bc6717f32367e5265e2fe64bb315707505e01c76f"
+        },
         {
           "file": "replay/mazama-pre-peat-cores-fitting.csv",
           "reported_file": "replay/mazama-pre-peat-cores-reported.csv",
@@ -305,7 +322,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-peat-cores-reported.csv",
+      "reported_file": "inputs/mazama-two-rivers-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -1341,13 +1358,37 @@
         "target": "Plinian and co-ignimbrite airfall (Y-5) with separate Lake Ohrid terrace cores",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "inputs/campanian-ignimbrite-ohrid-fitting.csv",
-      "audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
+      "file": "inputs/campanian-ignimbrite-aegean398-fitting.csv",
+      "audit": "audits/Campanian-Ignimbrite/occurrence-review/aegean398-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/campanian-ignimbrite-ohrid-reported.csv",
+      "reported_file": "inputs/campanian-ignimbrite-aegean398-reported.csv",
       "phases_file": "inputs/campanian-ignimbrite-phases.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/campanian-ignimbrite-pre-aegean398-fitting.csv",
+          "reported_file": "replay/campanian-ignimbrite-pre-aegean398-reported.csv",
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
+          "presentation": {
+            "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
+            "age": "39.85 ± 0.14 ka",
+            "target": "Plinian and co-ignimbrite airfall (Y-5) with separate Lake Ohrid terrace cores",
+            "age_source": "https://doi.org/10.1038/srep45940"
+          },
+          "phases_file": "replay/campanian-ignimbrite-pre-aegean398-phases.csv",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "sha256": "98da8a049539c63770f1eaa97a98f984ec9c16f90352f6c6ac6f1a0501956bf6",
+          "reported_sha256": "dd8e62d248cab81653b057ccc65cf33d4e3562fadeff80fe4a32852a3d865152"
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
+          "audit_case": "principal",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "file": "replay/campanian-ignimbrite-pre-aegean398-reported.csv",
+          "sha256": "dd8e62d248cab81653b057ccc65cf33d4e3562fadeff80fe4a32852a3d865152"
+        },
         {
           "file": "replay/campanian-ignimbrite-pre-ohrid-fitting.csv",
           "reported_file": "replay/campanian-ignimbrite-pre-ohrid-reported.csv",
@@ -2404,13 +2445,30 @@
         "target": "May 18 fallout including the conditional Paradise Falls pumice minimum",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-paradise-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-paradise-reported.csv",
+      "file": "inputs/mount-st-helens-1980-freezer-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-freezer-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/paradise-provenance.json",
+      "audit": "audits/mount-st-helens-1980/freezer-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-freezer-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-freezer-reported.csv",
+          "audit": "audits/mount-st-helens-1980/paradise-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout including the conditional Paradise Falls pumice minimum",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-freezer-phases.csv",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "sha256": "ac5c281d0b8d0ff402cdc19e09a663fcb5da3ae8434469013a98e401b079fa9a",
+          "reported_sha256": "60107914172d0f18492e3f4f01d460fb91958de32a8fbea55340d25f1e92db6d"
+        },
         {
           "file": "replay/mount-st-helens-1980-pre-paradise-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-pre-paradise-reported.csv",
@@ -4517,12 +4575,30 @@
         "target": "LP2-A precursor and Plinian falls, with marine V-1 ash",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/lower-pumice-2-fitting.csv",
-      "reported_file": "inputs/lower-pumice-2-reported.csv",
+      "file": "inputs/lower-pumice-2-anafi-fitting.csv",
+      "reported_file": "inputs/lower-pumice-2-anafi-reported.csv",
       "phases_file": "inputs/lower-pumice-2-phases.csv",
-      "audit": "audits/lower-pumice-2/provenance.json",
+      "audit": "audits/lower-pumice-2/anafi-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/lower-pumice-2-pre-anafi-fitting.csv",
+          "reported_file": "replay/lower-pumice-2-pre-anafi-reported.csv",
+          "audit": "audits/lower-pumice-2/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Lower Pumice 2 (Santorini, Greece)",
+            "age": "176.7 ± 0.6 ka",
+            "target": "LP2-A precursor and Plinian falls, with marine V-1 ash",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/lower-pumice-2-pre-anafi-phases.csv",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "sha256": "611ac3a802d6945bf68b455b568c820c4c70601622cc6dc79eb7bbea9600614a",
+          "reported_sha256": "f64f14a7978d4c53cca5823b32e71f22e81c2529259f06435b047dc4d326d725"
+        }
+      ]
     },
     {
       "name": "Cerro Blanco",
@@ -4616,13 +4692,31 @@
         "target": "Aguilera A1, whole primary fall in southern Patagonia",
         "age_source": "https://doi.org/10.1016/j.quascirev.2019.06.001"
       },
-      "file": "inputs/aguilera-a1-fitting.csv",
-      "reported_file": "inputs/aguilera-a1-reported.csv",
+      "file": "inputs/aguilera-a1-chiquita-fitting.csv",
+      "reported_file": "inputs/aguilera-a1-chiquita-reported.csv",
       "phases_file": "inputs/aguilera-a1-phases.csv",
-      "audit": "audits/aguilera-a1/provenance.json",
+      "audit": "audits/aguilera-a1/chiquita-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
-      "validation_design": "wrapped-outer-only-v1"
+      "validation_design": "wrapped-outer-only-v1",
+      "previous_inputs": [
+        {
+          "file": "replay/aguilera-a1-pre-chiquita-fitting.csv",
+          "reported_file": "replay/aguilera-a1-pre-chiquita-reported.csv",
+          "audit": "audits/aguilera-a1/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Aguilera, A1 eruption (Chile)",
+            "age": "c. 3.2 cal ka BP",
+            "target": "Aguilera A1, whole primary fall in southern Patagonia",
+            "age_source": "https://doi.org/10.1016/j.quascirev.2019.06.001"
+          },
+          "phases_file": "replay/aguilera-a1-pre-chiquita-phases.csv",
+          "revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+          "sha256": "c625a29b8ca132b046b8417ab6199e1ae567bb0341d97e4fe76454ad09b17437",
+          "reported_sha256": "c625a29b8ca132b046b8417ab6199e1ae567bb0341d97e4fe76454ad09b17437"
+        }
+      ]
     },
     {
       "name": "Taupō Ōruanui",

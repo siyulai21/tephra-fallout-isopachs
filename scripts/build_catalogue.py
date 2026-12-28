@@ -20,7 +20,7 @@ from scripts import phase_catalogue as joint
 
 import contourpy
 import numpy as np
-from shapely.geometry import MultiLineString
+from shapely.geometry import LinearRing, MultiLineString, Polygon
 from shapely.ops import linemerge
 
 from src.empirical_isopach.core.audit import audited_data
@@ -130,6 +130,26 @@ def split_date_line(points):
     return parts
 
 
+def preserve_ring_area(field, level, raw, line):
+    """Use the grid's own radial crossings if angular interpolation loses a narrow lobe."""
+    high = raw >= np.log10(field.native_cm(level))
+    if not high[0].all() or high[-1].any() or np.any(~high[:-1] & high[1:]):
+        return line
+    # With exactly one crossing per bearing, this is the grid's area quadrature.
+    r = field.outer_crossings(level)
+    area = np.pi * np.mean(r**2)
+    if np.isclose(Polygon(line).area, area, rtol=.01, atol=0):
+        return line
+    xy = np.column_stack((r * np.sin(field.angles) * field.axis,
+                          r * np.cos(field.angles) / field.axis))
+    ring = LinearRing(xy)
+    mid = (xy + np.roll(xy, 1, axis=0)) / 2
+    if (ring.is_ring and np.isclose(Polygon(ring).area, area, rtol=.01, atol=0)
+            and np.all(abs(field.at_xy(*mid.T) - np.log10(level)) < .018)):
+        return ring
+    return line
+
+
 def contours(field, levels, inverse, *, fine_lines=False):
     """March the periodic native grid, keeping detached rings and inner loops."""
     angles = np.append(field.angles, 2 * np.pi)
@@ -150,7 +170,8 @@ def contours(field, levels, inverse, *, fine_lines=False):
                                           r * np.cos(theta) / field.axis)))
         paths = []
         merged = linemerge(MultiLineString(lines))
-        for line in getattr(merged, "geoms", [merged]):
+        rings = getattr(merged, "geoms", [merged])
+        for line in rings:
             if not line.is_ring:
                 raise ValueError(f"Open median contour at {level} cm")
             span = max(np.ptp(line.coords, axis=0))
@@ -162,6 +183,8 @@ def contours(field, levels, inverse, *, fine_lines=False):
                 mid = (xy[:-1] + xy[1:]) / 2
                 if np.max(abs(field.at_xy(*mid.T) - np.log10(level))) < 0.018:
                     break
+            if len(rings) == 1:
+                simplified = preserve_ring_area(field, level, raw, simplified)
             lon, lat = inverse.transform(*simplified.xy, errcheck=True)
             paths.extend(split_date_line(np.column_stack((lon, lat)).round(5).tolist()))
         if not paths:

@@ -16,7 +16,7 @@ def test_raw_sources_reproduce_every_registered_row():
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 168, CI: 221}[slug]
+        assert len(observations.xy) == {LST: 168, CI: 223}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -28,7 +28,14 @@ def test_core_contacts_components_and_table_overlap():
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian
     assert campanian["S16-TRF"]["Reported_lower_limit_cm"] == "885"
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 219
+    prior = read_csv(ROOT / "data/replay/campanian-ignimbrite-pre-aegean398-fitting.csv")
+    assert len({(r["Lat"], r["Lon"]) for r in prior}) == 219
+    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 221
+    cores = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/aegean398.csv")
+    assert [r["EvidenceID"] for r in cores] == ["U1598A", "U1599A"]
+    assert list(campanian.values()) == prior + [
+        {k: core.get(k, "") for k in prior[0]} for core in cores
+    ]
     assert "OH-NE" not in campanian
     assert [campanian[k]["Thickness"] for k in ("OH-Co1200", "OH-Co1201")] == ["35", "16"]
     core = campanian["PRAD-1653"]
@@ -94,7 +101,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (220, 220, 128, 194, 195, 200, 201)), (LST, (166, 162, 149, 136))):
+    for case, counts in ((CI, (221, 220, 220, 128, 194, 195, 200, 201)), (LST, (166, 162, 149, 136))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):

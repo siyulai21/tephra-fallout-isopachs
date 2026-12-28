@@ -52,7 +52,20 @@ OHRID_EDITION = "d9b2fd7a97667dd0424d68138be385a6cad6041d"
 KAMISATSUNAI_EDITION = "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037"
 TAIKI_EDITION = "061d0c0479e127b239055031968db0f29a6a7781"
 ANAFI_EDITION = "35f0601b5848a77fc39baaedd4b3903b13a362a7"
+ISLAND_EDITION = "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226"
 SURVEY_PATHS = {
+    ISLAND_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("aguilera-a1", "", "chiquita"),
+            ("campanian-ignimbrite", "-ohrid", "aegean398"),
+            ("lower-pumice-2", "", "anafi"),
+            ("mazama", "-peat-cores", "two-rivers"),
+            ("mount-st-helens-1980", "-paradise", "freezer"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     ANAFI_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

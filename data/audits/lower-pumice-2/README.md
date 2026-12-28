@@ -1,6 +1,12 @@
 # Lower Pumice 2 at Santorini
 
-[Case and map review](../../../eruptions/lower-pumice-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2) · [Reported](../../inputs/lower-pumice-2-reported.csv) · [Fitting](../../inputs/lower-pumice-2-fitting.csv) · [Phases](../../inputs/lower-pumice-2-phases.csv)
+The [two Anafi columns](anafi.md) add **six fall beds at two sites**. Prassa contributes 120–140 cm and Metochi 104 cm. The revised 21-site survey includes 27 phase readings. The two columns and PHI alone resolve the three named units. Coverage remains too sparse for separate maps.
+
+[Reported totals](../../inputs/lower-pumice-2-anafi-reported.csv) · [Fitting input](../../inputs/lower-pumice-2-anafi-fitting.csv) · [Receipt](anafi-provenance.json) · [New estimates](../../../eruptions/lower-pumice-2/README.md)
+
+## Earlier 19-site survey
+
+[Case and map review](../../../eruptions/lower-pumice-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/lower-pumice-2-reported.csv) · [Fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/lower-pumice-2-fitting.csv) · [Phases](../../inputs/lower-pumice-2-phases.csv)
 
 ## Eruption and scope
 
@@ -28,7 +34,7 @@ On a second enlarged read, all labels matched. D05, D06 and D07 are the three cl
 
 On 27 December 2026 we searched bibliographic indexes (Crossref, OpenAIRE, DataCite and rate-limited OpenAlex), library holdings, linked repositories and expedition records. Queries combined Thera, Santorin, Santorini, Lower Pumice II, LP2-A1, V1/V-1 and Anafi/Anaphi with sections, isopachs, thickness, lake, peat, marine core, borehole and station IDs. Additional terms included Κατώτερη κίσσηρη, Σαντορίνη, Ανάφη, πάχος, τέφρα, λίμνη, πυρήνες, γεωτρήσεις and Τενάγη Φιλίππων, Unterer Bimsstein II and Bohrkerne, kül, karot, sondaj, Gölhisar and turba, and tefra, ceneri and carotaggi.
 
-- [Keller et al. (2014)](https://doi.org/10.1016/j.jvolgeores.2014.04.009) report patches of A2-1, A2-2 and A3 on Anafi 31–38 km east, 1.2–1.5 m thick. The 5 and 4 cm sizes concern clasts. The regional range is a check on the model. It supplies neither a located section nor separate readings for each patch. The accessible records for Keller, Gertisser and Simmons were abstracts. The [Monash thesis](https://doi.org/10.4225/03/58b3699005c5b) was restricted. The most useful follow-up would be the original Anafi station maps and the island logs for A1.
+- The first review treated the 5 and 4 cm annotations as clast sizes. The [full columns and site descriptions](anafi.md) distinguish bed thicknesses from the separate clast measurements. Both profiles now enter the survey.
 - The [POS513 records](https://doi.org/10.1594/PANGAEA.937486) (159 entries), [Part 2, §6.2](https://doi.org/10.1029/2021GC010011), ODP Site 967 chapter 8 and [Expedition 398 supplementary workbooks](https://doi.org/10.1130/GEOL.S.31093381.v5) yielded no additional verified LP2 thickness. In particular U1593A/B mentions LP1. KL49 reaches only about 87 ka. [LC21](https://doi.org/10.1016/j.quascirev.2015.04.005) did not yield a demonstrated V-1 bed. Neither an S6 age match alone nor an unspecified V-1 occurrence in a regional synthesis identifies a new measured section. We found no other land, lake, bog or marine log with an independently locatable thickness attributable to this fall.
 
 ## What the map can support

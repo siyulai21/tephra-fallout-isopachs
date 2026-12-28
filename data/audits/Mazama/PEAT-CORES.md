@@ -1,6 +1,6 @@
 # Mazama ash in two Washington peat records and an Alberta lake
 
-The [reported survey](../../inputs/mazama-peat-cores-reported.csv) adds three conditional ceilings to the [Kweo edition](KWEO.md). Its 378 sites give 53 measurements, 131 minima, 31 intervals and 163 ceilings. The [fitting survey](../../inputs/mazama-peat-cores-fitting.csv) preserves all three new ceilings. The [phase register](../../inputs/mazama-phases.csv) has 591 observations at 387 sections, 241 complete and 146 partial.
+The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/mazama-peat-cores-reported.csv) adds three conditional ceilings to the [Kweo edition](KWEO.md). Its 378 sites give 53 measurements, 131 minima, 31 intervals and 163 ceilings. The [fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/mazama-peat-cores-fitting.csv) preserves all three new ceilings. The [phase register](../../inputs/mazama-phases.csv) has 591 observations at 387 sections, 241 complete and 146 partial.
 
 [Depths, positions and source hashes](../../sources/mazama/peat-cores.csv) · [Provenance](peat-cores-provenance.json) · [Reconstruction and holdouts](../../../eruptions/mazama/README.md)
 
