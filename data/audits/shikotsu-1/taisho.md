@@ -1,6 +1,6 @@
 # Spfa1 in the Taishō terrace sections
 
-The [333-site survey](../../inputs/shikotsu-1-terraces-reported.csv) adds **27 numbered sections** in central Tokachi. The [ledger](taisho.csv) records all 36 columns of Figs. 9–12, contact picks, review readings, map positions and decisions. The [fit](../../inputs/shikotsu-1-terraces-fitting.csv) preserves the 24 intervals and uses three lower limits at 27, 63 and 60 cm. The [phase register](../../inputs/shikotsu-1-phases.csv) has 344 readings at 336 distinct sections, 270 judged complete and 66 partial. [Source and input hashes](terraces-provenance.json) · [Previous edition](outcrops-provenance.json)
+The [333-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-terraces-reported.csv) adds **27 numbered sections** in central Tokachi. The [ledger](taisho.csv) records all 36 columns of Figs. 9–12, contact picks, review readings, map positions and decisions. The [fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-terraces-fitting.csv) preserves the 24 intervals and uses three lower limits at 27, 63 and 60 cm. The [phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/shikotsu-1-phases.csv) has 344 readings at 336 distinct sections, 270 judged complete and 66 partial. [Source and input hashes](terraces-provenance.json) · [Previous edition](outcrops-provenance.json)
 
 ## Field evidence
 

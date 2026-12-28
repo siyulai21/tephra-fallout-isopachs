@@ -105,7 +105,26 @@ def verify(publisher_workbook=None):
     principal = rows(ROOT / "data" / overlay["reported_file"])
     changes = {r["EvidenceID"]: r for r in rows(AUDIT / "aegean.csv")}
     assert changes.keys() == {"K23-041", "K23-049", "K23-050", "K23-057"}
-    latest = {r["EvidenceID"]: r for r in rows(survey)}
+    # Replay the four sedimentological decisions first, then the ship's fixes.
+    aegean = next(r for r in current["previous_inputs"] if "pre-poseidon" in r["file"])
+    latest = {r["EvidenceID"]: r for r in rows(ROOT / "data" / aegean["reported_file"])}
+    casts = rows(AUDIT / "poseidon.csv")
+    assert Counter(r["Device"] for r in casts) == {"GC": 57, "BC": 3}
+    assert len({r["Event"] for r in casts}) == 60 and sum(int(r["SampleRows"]) for r in casts) == 159
+    fixes = {r["RelocatedSection"]: r for r in casts if r["RelocatedSection"]}
+    assert fixes.keys() == {"K23-019", "K23-032"}
+    source = (ROOT / "data/sources/minoan/pangaea_937486.tsv").read_text()
+    for row, before in zip(rows(survey), latest.values(), strict=True):
+        key = before["EvidenceID"]
+        if key not in fixes:
+            assert row == before
+            continue
+        fix = fixes[key]
+        event = fix["Event"]
+        coords = f"{event} * LATITUDE: {fix['DeployLat']} * LONGITUDE: {fix['DeployLon']}"
+        assert coords in source and event in row["Refs"]
+        assert (float(before["Lon"]), float(before["Lat"])) == (float(fix["TableLon"]), float(fix["TableLat"]))
+        assert row == dict(before, Lon=fix["DeployLon"], Lat=fix["DeployLat"], Refs=row["Refs"])
     assert len(latest) == len(rows(survey)) == len(principal) - 1
     for original_row in principal:
         key = original_row["EvidenceID"]

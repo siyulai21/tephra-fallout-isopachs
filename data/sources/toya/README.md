@@ -19,3 +19,7 @@ The [Higashino position check](../../audits/toya/higashino.md) joins row 5f to t
 [Field evidence, extraction and replay](../../audits/toya/rikuchu-ono.md) · [Station ledger](../../audits/toya/rikuchu-ono.csv) · [Checksums](../../audits/toya/terraces-provenance.json)
 
 Source for the [field columns and inset](iwate/rikuchu-ono.png) is 5万分の1地質図幅「陸中大野」, 吉田尚ほか (1987), 産総研地質調査総合センター, [Fig. 35](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05049_1987_D.pdf#page=55). The tephra-fallout-isopachs contributors extracted the original stencil, restored its page polarity and marked the stations in a [second copy](../../audits/toya/figures/rikuchu-ono-numbered.png) under the [GSJ web terms](https://www.gsj.jp/license/license.html). The site decisions are ours.
+
+## Takanosu Basin
+
+[Otsuki (1991)](https://doi.org/10.5026/jgeography.100.7_1077), pp. 1083, 1085–1088, gives the Ōnodai letter locations, high-terrace profiles and identifications. [Registration controls](onodai/onodai-controls.csv) record the contributors’ readings of river bends in Fig. 6 and on the [GSI standard map](https://maps.gsi.go.jp/#13/40.1791/140.3597/). The [replay](../../audits/toya/onodai.md) identifies the image frames, accuracy checks and local inspection procedure. The [station ledger](../../audits/toya/onodai.csv) includes the three lower terraces. The article, its panels and GSI base maps remain with their publishers. [Checksums](../../audits/toya/takanosu-provenance.json)

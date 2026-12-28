@@ -631,10 +631,28 @@
         "age_source": "https://doi.org/10.1371/journal.pone.0274835",
         "proximal_min_half_width_km": 15
       },
-      "file": "inputs/minoan-aegean-fitting.csv",
-      "audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
+      "file": "inputs/minoan-poseidon-fitting.csv",
+      "audit": "audits/Minoan/occurrence-review/poseidon-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/minoan-pre-poseidon-fitting.csv",
+          "reported_file": "replay/minoan-pre-poseidon-reported.csv",
+          "audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Minoan/occurrence-review/archive-aegean.json",
+          "presentation": {
+            "title": "Minoan eruption of Santorini (Thera)",
+            "age": "17th–16th century BCE",
+            "target": "Precursory, Plinian and co-ignimbrite airfall · 168 sites",
+            "age_source": "https://doi.org/10.1371/journal.pone.0274835",
+            "proximal_min_half_width_km": 15
+          },
+          "phases_file": "replay/minoan-pre-poseidon-phases.csv",
+          "revision": "12cc05849f21596559eb24d18d4d1d60aebe6d0d",
+          "sha256": "e5e38fab10c908a30dc3543aa5f15f9ac0f98d1f116ca0022fa9b50178ccd351",
+          "reported_sha256": "3ec447dc3c408a6615c0636a9a5efa2f92f443401ed7184a535d05124d4e4112"
+        },
         {
           "file": "replay/minoan-pre-aegean-fitting.csv",
           "reported_file": "replay/minoan-pre-aegean-reported.csv",
@@ -722,7 +740,7 @@
           "reported_sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
         }
       ],
-      "reported_file": "inputs/minoan-aegean-reported.csv",
+      "reported_file": "inputs/minoan-poseidon-reported.csv",
       "phases_file": "inputs/minoan-phases.csv",
       "archive_evidence": "audits/Minoan/occurrence-review/archive-aegean.json"
     },
@@ -1528,15 +1546,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout including the Chitose and Taishō sections",
+        "target": "Preserved fallout including the Chitose, Taishō and Obihiro sections",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-terraces-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-terraces-reported.csv",
-      "audit": "audits/shikotsu-1/terraces-provenance.json",
+      "file": "inputs/shikotsu-1-obihiro-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-obihiro-reported.csv",
+      "audit": "audits/shikotsu-1/obihiro-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-obihiro-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-obihiro-reported.csv",
+          "audit": "audits/shikotsu-1/terraces-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout including the Chitose and Taishō sections",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-obihiro-phases.csv",
+          "revision": "12cc05849f21596559eb24d18d4d1d60aebe6d0d",
+          "sha256": "751f822b1aac943d4da6594c244d00b8b81434239a13ad603e195f8cf29582d2",
+          "reported_sha256": "468ba279242370442584f2ab6d915d6f196cf0b7b28b73ce60f86f4c85be5e5e"
+        },
         {
           "file": "replay/shikotsu-1-pre-terraces-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-terraces-reported.csv",
@@ -1847,16 +1882,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout, including the Rikuchū-Ōno sections",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout, including seven Ōnodai sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-terraces-fitting.csv",
-      "reported_file": "inputs/toya-terraces-reported.csv",
-      "audit": "audits/toya/terraces-provenance.json",
+      "file": "inputs/toya-takanosu-fitting.csv",
+      "reported_file": "inputs/toya-takanosu-reported.csv",
+      "audit": "audits/toya/takanosu-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-takanosu-fitting.csv",
+          "reported_file": "replay/toya-pre-takanosu-reported.csv",
+          "audit": "audits/toya/terraces-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout, including the Rikuchū-Ōno sections",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-takanosu-phases.csv",
+          "revision": "12cc05849f21596559eb24d18d4d1d60aebe6d0d",
+          "sha256": "19651c0561249838040e46f862d8362dda5753c21199e6a33e39571cd4fff13e",
+          "reported_sha256": "2d0b795a4a31c53df73e1f3c438b32519a3c674e3032fc3a51d2376a55d5d8a9"
+        },
         {
           "file": "replay/toya-pre-terraces-fitting.csv",
           "reported_file": "replay/toya-pre-terraces-reported.csv",
@@ -4119,12 +4171,30 @@
         "target": "Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence",
         "age_source": "https://doi.org/10.1130/B30891.1"
       },
-      "file": "inputs/whakamaru-rangitawa-fitting.csv",
-      "reported_file": "inputs/whakamaru-rangitawa-reported.csv",
+      "file": "inputs/whakamaru-rangitawa-wu-fitting.csv",
+      "reported_file": "inputs/whakamaru-rangitawa-wu-reported.csv",
       "phases_file": "inputs/whakamaru-rangitawa-phases.csv",
-      "audit": "audits/whakamaru-rangitawa/provenance.json",
+      "audit": "audits/whakamaru-rangitawa/wu-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/whakamaru-rangitawa-pre-wu-fitting.csv",
+          "reported_file": "replay/whakamaru-rangitawa-pre-wu-reported.csv",
+          "audit": "audits/whakamaru-rangitawa/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Whakamaru, Rangitawa Tephra (New Zealand)",
+            "age": "349 ± 4 ka",
+            "target": "Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence",
+            "age_source": "https://doi.org/10.1130/B30891.1"
+          },
+          "phases_file": "replay/whakamaru-rangitawa-pre-wu-phases.csv",
+          "revision": "12cc05849f21596559eb24d18d4d1d60aebe6d0d",
+          "sha256": "8dbdf02c44eea0621d7d543590eb6f51cd093eacf87f9055a9304d63139d2e0e",
+          "reported_sha256": "6729e541c63e0bb7da322ce0e53cbb21ac0f7c9b6284b19942af726659ba00eb"
+        }
+      ]
     },
     {
       "name": "Fuji Aramaki",

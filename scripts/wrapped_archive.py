@@ -45,7 +45,19 @@ FENNER_EDITION = "21b711e583f92485311db9a3957161a497ab3cd6"
 HESSE_EDITION = "087d0e69beea28c2211b87bc95275f6eda10cbf6"
 KAGOSHIMA_EDITION = "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70"
 KODIAK_EDITION = "d763f775184f7421e044f7c6899a9d7f4da1599c"
+TOKACHI_EDITION = "12cc05849f21596559eb24d18d4d1d60aebe6d0d"
 SURVEY_PATHS = {
+    TOKACHI_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("minoan", "-aegean", "poseidon"),
+            ("shikotsu-1", "-terraces", "obihiro"),
+            ("toya", "-terraces", "takanosu"),
+            ("whakamaru-rangitawa", "", "wu"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     KODIAK_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

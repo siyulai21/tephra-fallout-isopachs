@@ -219,6 +219,10 @@ def distal_beds(profiles):
                  44 - 32, "Machida & Arai (1988), Table 2, H10 #1 K-Ah, 32–44 cm")
     yield marker("KA-CSH1", "Okinawa Trough CSH1", "128.72333333", "31.22833333", 106 - 74,
                  "Zou et al. (2020), §4.1, Fig. 3a, CSH1 K-Ah, 74–106 cm, tentative correlation")
+    yield marker("KA-KR01-09-PC3", "Okinawa Trough KR01-09 PC-3", "127.61748667", "27.96515500", 103 - 99,
+                 "Kawamura et al. (2007), doi:10.5575/geosoc.113.184, p. 185, Figs. 1–2, PC-3 K-Ah 99–103 cm.")
+    yield marker("KA-KR01-09-PC5", "Okinawa Trough KR01-09 PC-5", "127.33512333", "27.59356000", 15,
+                 "Kawamura et al. (2007), doi:10.5575/geosoc.113.184, p. 185, Figs. 1–2, PC-5 K-Ah 225.5–240.5 cm. Possible focusing.")
 
     yield marker("KA-BIW07-1", "Lake Biwa BIW07-1", number(136 + 5.9/3600),
                  number(35 + 12/60 + 57.5/3600), 2,
@@ -367,6 +371,7 @@ def phase_register(rows, groups, profiles, yana):
     beds.extend(distal_beds(profiles))
     partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-YOKOO"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
+    whole.update({"KA-KR01-09-PC3", "KA-KR01-09-PC5"})
     whole.update({"KA-1A-20", "KA-1B-04", "KA-MW97", "KA-MAT-T5", "KA-UEN-E7",
                   "KA-1A-16", "KA-1A-21", "KA-1A-24",
                   "KA-TAG-G14", "KA-TAG-B6", "KA-TAG-D3", "KA-TAG-D7", "KA-TAG-A7"})
