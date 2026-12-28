@@ -18,12 +18,6 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 [PS75/100-4](../../data/audits/whakamaru-rangitawa/README.md) adds 2 cm with an age discrepancy. [Kikai](../../data/audits/kikai-akahoya/kumano.md) adds two trough beds. WB6 PL05 is patchy. Seek K96-08 B-2 sample JS73 contacts and position before inferring a thickness. Compare the Hudson Ho Z3 intervals in PC1106A and PC1103E with the original X-rays.
 
-## Handover on 27 December 2026 UTC · Kodiak and Ulleung
-
-Seven surveys gained 23 sections. [Aira](../../data/audits/aira-osumi/PHASES.md) includes tentative AT at 442–443 cm in 01GHP-07 and nine Kyoto beds. Check 03GHP-04 against individual ash contacts. [Okhotsk](../../data/audits/kurile-lake-ko/README.md) needs the original LV28-43-5 reading. A 7 cm minimum instead of 3 changes the volume from 79.2 to 86.8 km³.
-
-Seek field coordinates for [Río Ibáñez](../../data/audits/hudson-1991/IBANEZ.md) and [Naiyobi](../../data/audits/oldoinyo-lengai-2007/NAIYOBI.md). Both proxies affect distal extrapolation. [Kodiak](../../data/audits/novarupta-1912/RIEGER.md) lacks episode contacts. Check the [two pumice minima](../../data/audits/mount-st-helens-1980/STEWARD.md) for later ash. [EN02](../../data/audits/calbuco-2015/ENSENADA.md) uses the shore tie.
-
 ## Session cadence
 
 Check schedules and pauses. Skip overlapping starts. Handle assigned directives first.
