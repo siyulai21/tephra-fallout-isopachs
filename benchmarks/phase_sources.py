@@ -15,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "comparisons/phase-fields/sources"
 MAZAMA = DATA / "audits/Mazama"
-OREGON_SOILS = (DATA / "sources/mazama/blues-soils.csv", DATA / "sources/mazama/kweo-soil.csv")
+MAZAMA_FIELD_TABLES = (
+    DATA / "sources/mazama/blues-soils.csv",
+    DATA / "sources/mazama/kweo-soil.csv",
+    DATA / "sources/mazama/peat-cores.csv",
+)
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
 SOURCE = DATA / "sources/pinatubo-1991"
@@ -591,7 +595,7 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
     yield from mazama_glacier_bogs(vent)
-    for row in chain.from_iterable(map(rows, OREGON_SOILS)):
+    for row in chain.from_iterable(map(rows, MAZAMA_FIELD_TABLES)):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
@@ -2321,7 +2325,7 @@ def verify_companions():
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
-            for row in chain.from_iterable(map(rows, OREGON_SOILS)):
+            for row in chain.from_iterable(map(rows, MAZAMA_FIELD_TABLES)):
                 site = {key: row.get(key, "") for key in survey[0]}
                 site["Pseudo"] = "No"
                 survey.append(site)

@@ -6,15 +6,15 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti/Single) · **1.778 km³** · 8 sections, including 6 complete logs and 2 lower bounds. The segmented exponential beyond 3.58 cm contributes 56.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti/Single) · **1.7 km³** · 9 sections, including 7 complete logs and 2 lower bounds. The segmented exponential beyond 3.67 cm contributes 46.9%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 0 / 6 | — | — |
+| Spatial blocks · measured | 0 / 7 | — | — |
 | Spatial blocks · minimum | 0 / 2 | — | — |
-| Outer quarter · measured | 0 / 2 | — | — |
+| Outer quarter · measured | 0 / 3 | — | — |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
 
@@ -25,21 +25,21 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 8 observations · **1.671 km³ of bulk fallout** includes 0.7248 km³ inside the 3.36 cm isopach and 0.9466 km³ (56.6%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.582 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.671 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 9 observations · **1.559 km³ of bulk fallout** includes 0.8274 km³ inside the 3.36 cm isopach and 0.7314 km³ (46.9%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.456 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.559 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/cape-tripiti-reported.csv) · [Fitting CSV](../../data/inputs/cape-tripiti-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti) · [Field provenance](../../data/audits/cape-tripiti/provenance.json) · [Field audit and sensitivity](../../data/audits/cape-tripiti/README.md)
+[Reported CSV](../../data/inputs/cape-tripiti-iodp398-reported.csv) · [Fitting CSV](../../data/inputs/cape-tripiti-iodp398-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti) · [Field provenance](../../data/audits/cape-tripiti/iodp398-provenance.json) · [Field audit and sensitivity](../../data/audits/cape-tripiti/iodp398.md)
 
-[Phase observations](../../data/inputs/cape-tripiti-phases.csv) · [8 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 2 partial
+[Phase observations](../../data/inputs/cape-tripiti-phases.csv) · [9 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 2 partial
 
-The small central loops open east across the Aegean. Eight sites constrain the entire field. The large offshore area between the 4 and 2 cm lines is particularly uncertain. **Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
+The 2 cm outline encloses all nine sites. U1600A constrains the ridge to the northeast but its CA5 correlation remains tentative. The broad southern arc has few controls. Omitting the ridge bed raises the survey estimate by about 7%. **Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets).**
 
 ![Cape Tripiti (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 8 of 8 accepted records. The largest gap between station bearings spans 131.3° clockwise from 152.1°. It accounts for **0.164 km³ (9.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 9 of 9 accepted records. The largest gap between station bearings spans 131.3° clockwise from 152.1°. It accounts for **0.155 km³ (9.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 137 cm at the vent. The nearest accepted site is 4.8 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 153 cm at the vent. The nearest accepted site is 4.8 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -50,9 +50,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 8 | 1.619 | 100.0% | 0 | — | 0.898 |
-| Quadrants | 1 | 1.781 | 100.0% | 0 | — | 1.093 |
-| Outer distance band | 2 | 1.565 | 100.0% | 0 | — | 0.907 |
+| Geographic blocks | 9 | 1.595 | 100.0% | 0 | — | 0.798 |
+| Quadrants | 4 | 1.998 | 100.0% | 0 | — | 1.541 |
+| Outer distance band | 3 | 1.573 | 100.0% | 0 | — | 0.896 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -60,9 +60,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 1.602 | 1.554 | 48.18 | 48.18 |
+| 1.646 | 1.471 | 30.9 | 30.9 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.776 and 4.72 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.806 and 4.83 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

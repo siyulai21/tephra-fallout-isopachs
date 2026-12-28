@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Kamisatsunai](kamisatsunai.md) adds 17 complete local Spfa-1 sections. The [416-site survey](../../inputs/shikotsu-1-kamisatsunai-reported.csv) includes 16 contact intervals and the 65 cm Yamato bed from this sheet. [Station decisions](kamisatsunai.csv) · [Source receipt](kamisatsunai-provenance.json)
+[Taiki and adjacent sections](taiki.md) add 17 Spfa-1 beds to the earlier surveys below, bringing the total to 433 sites.
+
+[Kamisatsunai](kamisatsunai.md) adds 17 complete local Spfa-1 sections. The [416-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/shikotsu-1-kamisatsunai-reported.csv) includes 16 contact intervals and the 65 cm Yamato bed from this sheet. [Station decisions](kamisatsunai.csv) · [Source receipt](kamisatsunai-provenance.json)
 
 [Nukanai and Tokachi-Ikeda](tokachi.md) add 17 observations, including a Route 38 minimum, for [399 survey sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/shikotsu-1-tokachi-reported.csv).
 

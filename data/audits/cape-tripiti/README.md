@@ -1,6 +1,8 @@
 # Cape Tripiti pumice, Santorini
 
-[Case and maps](../../../eruptions/cape-tripiti/README.md) · [POS513 stations](stations.csv) · [Reported CSV](../../inputs/cape-tripiti-reported.csv) · [Fitting CSV](../../inputs/cape-tripiti-fitting.csv) · [Phase CSV](../../inputs/cape-tripiti-phases.csv) · [Checksums](provenance.json)
+[Expedition 398](iodp398.md) adds one tentative CA5 bed on Anhydros Ridge to the eight observations below.
+
+[Case and maps](../../../eruptions/cape-tripiti/README.md) · [POS513 stations](stations.csv) · [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/cape-tripiti-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/cape-tripiti-fitting.csv) · [Phase CSV](../../inputs/cape-tripiti-phases.csv) · [Checksums](provenance.json)
 
 ## Eruption boundary
 

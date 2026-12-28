@@ -99,8 +99,10 @@ function modelRole(text) {
 }
 
 function thickness(row) {
-  if (row.qualifier === "interval") return row.lower_cm + "–" + row.upper_cm;
-  return {measurement: "", lower_limit: "≥", upper_limit: "≤"}[row.qualifier] + row.thickness_cm;
+  // Hide round-off from log-space section totals only in labels and popups.
+  const cm = x => Number.isFinite(x) ? Number(x.toPrecision(14)) : x;
+  if (row.qualifier === "interval") return cm(row.lower_cm) + "–" + cm(row.upper_cm);
+  return {measurement: "", lower_limit: "≥", upper_limit: "≤"}[row.qualifier] + cm(row.thickness_cm);
 }
 
 function coordinates(lat, lon) {
