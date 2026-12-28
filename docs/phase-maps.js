@@ -39,10 +39,10 @@ function logPopup(site) {
   const box = element("div", "");
   box.append(element("b", site.site_name + " · " + site.site_id));
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
-  const text = site.qualifier === "interval" ? fmt(site.lower_cm) + "–" + fmt(site.upper_cm)
-    : ({measurement: "", lower_limit: "≥ ", upper_limit: "≤ "})[site.qualifier] + fmt(site.thickness_cm);
+  const text = thickness(site);
   box.append(element("div", site.origin + " · " + text + " cm"));
-  box.append(element("div", eventNames[site.qualifier]),
+  if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
+  box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
              coordinates(site.log[0].Lat, site.log[0].Lon));
   const role = modelRole();
   if (site.fit) {
@@ -82,7 +82,7 @@ function logPopup(site) {
   return box;
 }
 
-function phaseRows(data, key, all) {
+function phaseRows(data, key, all, constraints = false) {
   const comp = data.components[key];
   const owner = comp ? comp.owner : key;
   const sum = key === "Subtotal" || key === "Joint";
@@ -107,6 +107,18 @@ function phaseRows(data, key, all) {
     };
     if (all) {
       for (const r of log) add(...ends(r), r.Phases, [r]);
+    } else if (key === "Unassigned" && !constraints) {
+      // Only positive initial differences define the excess footprint.
+      // The complete-section fit and CSV also include zero-difference sites.
+      if (!data.residual[id]) continue;
+      add(...data.residual[id], "Inferred initial excess", []);
+      const row = rows.at(-1);
+      row.inferred = true;
+      const totals = log.map(ends);
+      const lower = cleanCm(totals.reduce((sum, pair) => sum + pair[0], 0));
+      const upper = cleanCm(totals.reduce((sum, pair) => sum + pair[1], 0));
+      row.observed = lower === upper ? lower : !lower ? "≤" + upper :
+        Number.isFinite(upper) ? lower + "–" + upper : "≥" + lower;
     } else if (sum || key === "Unassigned") {
       if (key === "Unassigned" && first.SectionCompleteness !== "complete") continue;
       const totals = log.map(ends);
@@ -148,7 +160,7 @@ function describePhase(data, key, all) {
     info = "Markers show directly attributed readings for this package. Section totals constrain phase amounts and reach through their sum. Choose section totals to inspect them.";
   }
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
-    : key === "Unassigned" ? "Marker colours show reported whole-section thickness or bounds. Rings mark sections without an initial positive difference. Select a site to compare fitted amounts."
+    : key === "Unassigned" ? "Squares show inferred positive excess used to build the initial footprint. Choose section totals for all complete constraints."
     : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
@@ -188,10 +200,9 @@ function describePhase(data, key, all) {
 
 function sectionPopup(row, beds) {
   const box = element("article", "");
-  const cm = v => Number(v.toPrecision(5));
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
-    element("div", row.completeness + " section"), modelRole("Modelled thickness · " + cm(row.fitted_cm) + " cm"), coordinates(row.lat, row.lon));
+    element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
   const evidence = row.evidence.split(" | ");
   row.source_rows.split(" | ").forEach((n, i) => {
     const [phase, citation] = beds[Number(n) - 2];

@@ -33,7 +33,9 @@ async function createGlobe(repo) {
       attribution: '<a href="' + service + '">Esri, HERE, Garmin, GIS community</a> · ' + osm},
     street: {type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
       tileSize: 256, maxzoom: 19, attribution: osm},
-    elevation: {type: "raster-dem", encoding: "terrarium", tileSize: 256, minzoom: 7, maxzoom: 15,
+    water: {type: "vector", url: "https://tiles.openfreemap.org/planet",
+      attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · ' + osm},
+    elevation: {type: "raster-dem", encoding: "terrarium", tileSize: 256, minzoom: 4, maxzoom: 15,
       tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
       attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles · Mapzen</a>'}
   };
@@ -45,7 +47,9 @@ async function createGlobe(repo) {
       if (map.getSource(id)) map.removeSource(id);
     } else if (!map.getLayer(id)) {
       map.addSource(id, source);
-      map.addLayer({id, source: id, type, paint}, before);
+      const layer = {id, source: id, type, paint};
+      if (type === "fill") layer["source-layer"] = "water";
+      map.addLayer(layer, before);
     }
   }
   const empty = {type: "FeatureCollection", features: []};
@@ -59,9 +63,14 @@ async function createGlobe(repo) {
     toggle("street", street, remote.street, "raster", "contours");
     toggle("labels", base.value === "labels" && online && !failed.has("labels"),
       remote.labels, "raster", "contours");
-    const before = map.getLayer("labels") ? "labels" : "contours";
+    const above = map.getLayer("labels") ? "labels" : "contours";
+    const water = online && !street && !failed.has("water");
+    toggle("water", water, remote.water, "fill", above, {
+      "fill-color": "#409ccd", "fill-opacity": 0.34
+    });
+    const before = water ? "water" : above;
     // Do not create a DEM source until the camera reaches regional scale.
-    const fine = online && !street && z >= 7 && !failed.has("elevation");
+    const fine = online && !street && z >= 4 && !failed.has("elevation");
     toggle("elevation", fine, remote.elevation, "hillshade", before, {
       "hillshade-exaggeration": 0.65, "hillshade-shadow-color": "#243e4d",
       "hillshade-highlight-color": "#fffbed", "hillshade-accent-color": "#63868a"
