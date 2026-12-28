@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [292 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 200 partial
 
-The 2 cm outline encloses 184 of 189 sites and extends east over unmeasured water. The field gives 1.86 cm at Yanagisako against a conditional ceiling of 6 cm. The overlying 30 cm ash and the Kumano core markers constrain the wider eruption separately from this Unit A fit. **Limited contour support (extended-perimeter).**
+The 2 cm Unit A outline encloses 184 of 189 sites and extends east over unmeasured water. At Yanagisako the field gives 1.86 cm against the 6 cm ceiling. Only eight sites constrain the inner panel. The overlying ash and the Kumano, Nojiri and Naka-ikemi markers constrain the wider eruption. Assigning the two thin Honshu beds to Unit A would overstate evidence for its distal reach. **Limited contour support (extended-perimeter).**
 
 ![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
