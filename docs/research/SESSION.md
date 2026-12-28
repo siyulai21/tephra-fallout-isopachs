@@ -8,15 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 28 December 2026 UTC · Discovery, Akutan Nateekin
+
+[Akutan Nateekin](../../data/audits/akutan-nateekin/README.md) adds 35 sections from Unalaska and Akutan including ten minima. Treat the older caldera tie and the four outlying scoria correlations as conditional. Seek Vallance’s full logs and measurements across the channel before interpreting the broad footprint.
+
 ## Handover on 28 December 2026 UTC · Discovery, Fuji Nishifutatsuzuka
 
 [Fuji Nishifutatsuzuka](../../data/audits/fuji-nishifutatsuzuka/README.md) adds 15 scoria sections, two with graphic bounds. Treat the inferred vent and 40 cm Makuiwa bed as priorities for field checks. Removing this bed roughly doubles the segmented volume. Seek a separate station tie for 021124-02 and a section in the unsurveyed west.
-
-## Handover on 28 December 2026 UTC · Tokachi and marine cores
-
-[Obihiro](../../data/audits/shikotsu-1/obihiro.md) adds 22 logs and [Ōnodai](../../data/audits/toya/onodai.md) six. Check the thicker profiles for local redistribution. [POS513](../../data/audits/Minoan/occurrence-review/poseidon.md) relocates two casts. Seek the cruise log for 51.
-
-[PS75/100-4](../../data/audits/whakamaru-rangitawa/README.md) adds 2 cm with an age discrepancy. [Kikai](../../data/audits/kikai-akahoya/kumano.md) adds two trough beds. WB6 PL05 is patchy. Seek K96-08 B-2 sample JS73 contacts and position before inferring a thickness. Compare the Hudson Ho Z3 intervals in PC1106A and PC1103E with the original X-rays.
 
 ## Session cadence
 

@@ -119,29 +119,35 @@ def test_only_inverse_projected_positions_allow_a_rounding_unit():
 
 
 def test_downloads_and_every_published_level():
-    table, geo, contours, refs, phase_tables = export.compile_catalogue()
+    table, geo, first, second, refs, phase_tables = export.compile_catalogue()
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000
     summary = export.SUMMARY.read_bytes()
-    paths = export.ISOPACHS.read_bytes()
-    assert max(len(summary), len(paths)) < 1_000_000
-    assert export.same_atlas(summary, geo) and export.same_atlas(paths, contours)
-    atlas, layer = json.loads(summary), json.loads(paths)
+    assert len(summary) < 1_000_000 and export.same_atlas(summary, geo)
+    atlas = json.loads(summary)
+    assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
+    grids = {}
+    for path, expected in [(export.ISOPACHS, first), (export.ISOPACHS_M_Z, second)]:
+        paths = path.read_bytes()
+        assert len(paths) < 1_000_000 and export.same_atlas(paths, expected)
+        layer = json.loads(paths)
+        assert atlas["contour_policy"] == layer["contour_policy"] == "segmented-sps-v1"
+        assert atlas["type"] == layer["type"] == "FeatureCollection"
+        assert all(f["geometry"]["type"] == "MultiLineString" for f in layer["features"])
+        assert grids.keys().isdisjoint(layer["grids"])
+        assert all((k >= "m") == (path == export.ISOPACHS_M_Z) for k in layer["grids"])
+        assert all(f["properties"]["slug"] in layer["grids"] for f in layer["features"])
+        grids.update(layer["grids"])
+        atlas["features"].extend(layer["features"])
     assert refs == export.REFERENCES.read_bytes() and len(refs) < 2_000_000
     assert phase_tables == export.PHASE_TABLES.read_bytes() and len(phase_tables) < 2_000_000
     assert atlas["sources_sha256"] == sha256(refs).hexdigest()
     assert atlas["phase_tables_sha256"] == sha256(phase_tables).hexdigest()
     sources, unlayered = json.loads(refs), json.loads(phase_tables)
-    assert atlas["contour_policy"] == layer["contour_policy"] == "segmented-sps-v1"
-    assert atlas["type"] == layer["type"] == "FeatureCollection"
-    assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
-    assert all(f["geometry"]["type"] == "MultiLineString" for f in layer["features"])
-    atlas["features"].extend(layer["features"])
-
     records = {r["slug"]: r for r in datasets()}
     assert sources.keys() == records.keys()
     assert unlayered.keys() == {f["properties"]["slug"] for f in atlas["features"]
                                 if "phases_file" in f["properties"] and "joint" not in f["properties"]}
-    assert layer["grids"].keys() == {f["properties"]["slug"] for f in atlas["features"]} == records.keys()
+    assert grids.keys() == {f["properties"]["slug"] for f in atlas["features"]} == records.keys()
     rows = list(csv.DictReader(StringIO(table.decode())))
     assert set(r["eruption_slug"] for r in rows) == records.keys()
     for slug, record in records.items():
@@ -191,7 +197,7 @@ def test_downloads_and_every_published_level():
         properties = vent["properties"]
         assert properties["model"] == receipt["model"] == export.MODEL
         assert properties["input_sha256"] == receipt["input_sha256"]
-        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == layer["grids"][slug]
+        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == grids[slug]
         assert properties["review"].strip()
         assert properties.get("phases_file") == record.get("phases_file")
         if all(row["qualifier"] == "lower_limit" for row in accepted):

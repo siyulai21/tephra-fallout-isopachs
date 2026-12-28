@@ -36,6 +36,7 @@ DATA = ROOT / "data"
 MASTER = DATA / "all-observations.csv"
 SUMMARY = ROOT / "docs/catalogue.geojson"
 ISOPACHS = ROOT / "docs/isopachs.geojson"
+ISOPACHS_M_Z = ROOT / "docs/isopachs-m-z.geojson"
 REFERENCES = ROOT / "docs/site-sources.json"
 PHASE_TABLES = ROOT / "docs/phase-tables.json"
 COLUMNS = ("eruption_slug", "site_id", "lat", "lon", "thickness_cm", "qualifier",
@@ -340,7 +341,13 @@ def compile_catalogue():
     refs, phases = bundle(references), bundle(phase_tables)
     summary = encode(sites, columns=COLUMNS, qualifiers=KINDS,
                      sources_sha256=sha256(refs).hexdigest(), phase_tables_sha256=sha256(phases).hexdigest())
-    return output.getvalue().encode(), summary, encode(lines, grids=grids), refs, phases
+
+    # Keep whole eruptions together so each layer can verify its own grid editions.
+    def line_layer(second):
+        subset = {slug: digest for slug, digest in grids.items() if (slug >= "m") == second}
+        return encode([f for f in lines if f["properties"]["slug"] in subset], grids=subset)
+
+    return output.getvalue().encode(), summary, line_layer(False), line_layer(True), refs, phases
 
 
 def same_atlas(published, rebuilt):
@@ -375,9 +382,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
     args = parser.parse_args()
-    paths = (MASTER, SUMMARY, ISOPACHS, REFERENCES, PHASE_TABLES)
+    paths = (MASTER, SUMMARY, ISOPACHS, ISOPACHS_M_Z, REFERENCES, PHASE_TABLES)
     for path, content in zip(paths, compile_catalogue(), strict=True):
-        geo = path in (SUMMARY, ISOPACHS)
+        geo = path in (SUMMARY, ISOPACHS, ISOPACHS_M_Z)
         if len(content) >= (1_000_000 if geo else 2_000_000):
             raise ValueError(f"Catalogue exceeds size limit ({path.name}, {len(content)} bytes)")
         if args.verify:
