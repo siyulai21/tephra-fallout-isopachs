@@ -4,12 +4,18 @@
   "coordinate_system": "WGS84 longitude, latitude in decimal degrees",
   "observation_fitting_policy": {
     "id": "lower-only-at-reported-minimum-v1",
-    "applies_to": "all accepted localities, at every distance and bearing",
+    "applies_to": "signed source survey fitting tables (file), at every distance and bearing",
     "measurement": "point at Thickness",
     "lower_limit": "point at Limit_cm",
     "upper_limit": "upper-censored at Limit_cm",
     "interval": "interval-censored between Lower_cm and Upper_cm",
-    "source_qualifier": "provenance only"
+    "source_qualifier": "preserved for source survey scoring and replay"
+  },
+  "section_fitting_policy": {
+    "applies_to": "primary single-field and joint SPS (phases_file)",
+    "lower_limit": "threshold for initialization, one-sided exceedance probability in conditional fitting",
+    "holdout": "absolute log distance to the admissible set by evidence kind",
+    "method": "docs/methods/section-evidence.md"
   },
   "datasets": [
     {

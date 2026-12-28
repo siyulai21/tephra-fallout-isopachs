@@ -1,4 +1,4 @@
-"""Retain reported fallout minima while fitting their numeric thresholds as point values."""
+"""Encode signed survey minima as marked points. Section SPS restores one-sided events."""
 import csv
 from hashlib import sha256
 import io
