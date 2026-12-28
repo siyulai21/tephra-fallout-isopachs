@@ -35,7 +35,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
-| Hudson Ho | [Eleven sections](hudson-ho/README.md) · [Mallín Pollux and La Trapananda](hudson-ho/POLLUX.md) |
+| Hudson Ho | [Eleven sections](hudson-ho/README.md) · [Mallín Pollux and La Trapananda](hudson-ho/POLLUX.md) · [Composite lake profiles](hudson-ho/core-review.md) |
 | Hudson | [Río Ibáñez](hudson-1991/IBANEZ.md) · Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) · [Both August falls](hudson-1991/PHASES.md) · [Aysén Fjord](hudson-1991/AYSEN.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
 | Katla | [1918 tephra in 2019 soil sections](katla-1918/README.md). Site positions, within-section variation and sampling design for preserved deposits. |
@@ -46,9 +46,9 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kurile Lake KO | [Okhotsk station 43](kurile-lake-ko/README.md#lavrentyev-station-43-sea-of-okhotsk) · [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
-| Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
+| Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [El Toro drive boundary](maca-mac1/core-review.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
-| Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) |
+| Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) · [Valley and core assignments](mentolat-men1/core-review.md) |
 | Monte Burney MB2 | [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |

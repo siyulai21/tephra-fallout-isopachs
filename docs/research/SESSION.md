@@ -12,7 +12,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 Locate the two [Tōya cuts](../../data/audits/toya/tsugaru.md) held as possible repeats. Check the [Umagaeshi thickness](../../data/audits/Aso-4/occurrence-review/umagaeshi.md) against independent northeast sections. Offshore extrapolation drives most of the Aso-4 volume change. Find a station key for [Futamata and P3-L48](../../data/audits/Sakurajima-historical/futamata.md), a pulse contact at [Seto](../../data/audits/Sakurajima-historical/anei/seto.md) and a retained ash thickness at [Kōzushima](../../data/audits/aira-osumi/kozushima.md). Reconcile the 20 and 25 cm readings at [Takachihogawara](../../data/audits/kikai-akahoya/boreholes.md).
 
-The [Hudson Ho splice check](../../data/audits/hudson-ho/POLLUX.md), [Macá drive break](../../data/audits/maca-mac1/README.md), [Mentolat core assignments](../../data/audits/mentolat-men1/EDITA.md), [Calbuco timing](../../data/audits/calbuco-2015/SEARCH_AND_GAPS.md) and [Lengai basal limits](../../data/audits/oldoinyo-lengai-2007/NAIYOBI.md) preserve existing readings.
+The [Hudson Ho splice check](../../data/audits/hudson-ho/core-review.md), [Macá drive break](../../data/audits/maca-mac1/core-review.md), [Mentolat core assignments](../../data/audits/mentolat-men1/core-review.md), [Calbuco timing](../../data/audits/calbuco-2015/SEARCH_AND_GAPS.md) and [Lengai basal limits](../../data/audits/oldoinyo-lengai-2007/NAIYOBI.md) preserve existing readings.
 
 ## Handover on 28 December 2026 UTC · Southern Aegean and American sections
 
