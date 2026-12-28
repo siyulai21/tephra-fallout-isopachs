@@ -4,7 +4,7 @@
 
 The [Romero review](ROMERO.md#new-and-revised-sections) supersedes the decisions here for DF05, DF07, DF08 and additional plotted stations. The 258-site edition below included [the Brazo Rincón core](RINCON.md) as a partial surface section.
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Reported field](../../inputs/calbuco-2015-ensenada-reported.csv) · [Fitting table](../../inputs/calbuco-2015-ensenada-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Reported field](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/calbuco-2015-ensenada-reported.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/calbuco-2015-ensenada-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
 ## Bed measurements and the disputed pulse boundary
 

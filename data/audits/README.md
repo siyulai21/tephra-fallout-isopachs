@@ -14,8 +14,8 @@ An audit traces a published measurement or bound to a site, records its units an
 | Askja | 136 Sparks readings, two later rim sections and position checks. [Field audit](askja-1875/README.md) |
 | Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
 | Belbaşhanı | [Plinian and intermittent falls](belbashani/README.md) · [Section and station crosswalk](belbashani/stations.csv) |
-| Calbuco 2015 | [Ensenada shore pit](calbuco-2015/ENSENADA.md) · Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [269-site survey](calbuco-2015/ROMERO.md) · [211-site edition](calbuco-2015/TEPU.md) · [205-site control](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
-| Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
+| Calbuco 2015 | [Three Andean lakes](calbuco-2015/HUECHULAFQUEN.md) · [Ensenada shore pit](calbuco-2015/ENSENADA.md) · Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [269-site survey](calbuco-2015/ROMERO.md) · [211-site edition](calbuco-2015/TEPU.md) · [205-site control](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
+| Changbaishan (B-Tm) | [Shariki to Biruwa](B-Tm/two-phase/japan.md) · The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
 | Cape Thera | [Opening ash, pumice and marine ash](cape-thera/README.md) · [Rim stations](cape-thera/rim.png) · [POS513 inventory](cape-thera/stations.csv) |
 | Cape Tripiti | [Therasia pumice and marine ash](cape-tripiti/README.md) · [POS513 core inventory](cape-tripiti/stations.csv) |
@@ -46,7 +46,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Laacher See | LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
-| Mazama | Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Mazama | [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) |
 | Monte Burney MB2 | [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
@@ -63,11 +63,11 @@ An audit traces a published measurement or bound to a site, records its units an
 | Oldoinyo Lengai 2007–08 | [Naiyobi](oldoinyo-lengai-2007/NAIYOBI.md) · [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
 | Pelée P1 | [Basal ash, two pumice falls and earlier surveys](pelee-p1/README.md) · [Station registration and field readings](pelee-p1/READINGS.md) |
 | Novarupta 1912 | [Kodiak soils](novarupta-1912/RIEGER.md) · [Expedition logs](novarupta-1912/FENNER.md) · [Field audit](novarupta-1912/README.md) |
-| Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Phase correlations](Pinatubo-1991/PHASES.md) · [Field audit](Pinatubo-1991/reaudit/README.md) |
+| Pinatubo | [Bamban and marine cores](Pinatubo-1991/PHASES.md#bamban-marella-and-three-offshore-cores) · Layer C field records, source plates, marine stations and archive searches. [Phase correlations](Pinatubo-1991/PHASES.md) · [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Raluan Scoria | [New Britain survey](raluan-scoria/README.md) · [Station readings](raluan-scoria/marks.csv) · [Registration](raluan-scoria/controls.csv) |
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
-| Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
+| Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Santa María, October 1902 | [Field logs and regional returns](santa-maria-1902/README.md), [map stations](santa-maria-1902/marks.csv) and [place matches](santa-maria-1902/places.csv). |

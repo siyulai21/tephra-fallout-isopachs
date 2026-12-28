@@ -28,14 +28,14 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-HARL", "NRCS-REBARROW", "NRCS-SHARPRIDGE", "NRCS-SLAUGHTERHOUSE", "NRCS-STALTER",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
-          "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT"}
+          "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 162, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 20, 34, 14),
-    ("mazama", 587, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 167),
+    ("b-tm", 166, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
+    ("mazama", 588, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 168),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -63,7 +63,7 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 101
+    assert len(fields.assumed_totals) == 105
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
@@ -108,8 +108,8 @@ def test_millennium_northeast_assignment(tmp_path):
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 154),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 374)):
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 158),
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 375)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -118,14 +118,25 @@ def test_expanded_field_editions():
         assert base.keys() - current.keys() == ({"old-031"} if slug == "b-tm" else {"W2015-RM-30M", "S2023-CONNLEY2"})
         changed = {k for k in base.keys() & current.keys() if current[k] != base[k]}
         if slug == "b-tm":
-            assert changed == BTM_POSITIONS.keys() | {"kase-nakanogawa"}
+            assert changed == BTM_POSITIONS.keys() | {"kase-nakanogawa", "old-052"}
+            port = current["old-052"]
+            assert (port["Kind"], port["Thickness"], port["Lower_cm"], port["Upper_cm"]) == ("interval", "", "2", "3")
+            assert current["BT-HK33"]["Thickness"] == "4"
+            assert current["BT-TH01"]["Lat"] == "40.950145"
+            assert current["BT-HK10"]["Upper_cm"] == "1"
+            assert current["BT-HK24"]["Lower_cm"] == "0.2"
             for key, (lat, lon) in BTM_POSITIONS.items():
-                assert current[key] == dict(base[key], Lat=lat, Lon=lon, Site=current[key]["Site"])
+                expected = dict(base[key], Lat=lat, Lon=lon, Site=current[key]["Site"])
+                if key == "old-052":
+                    expected.update(Kind="interval", Thickness="", Lower_cm="2", Upper_cm="3")
+                assert current[key] == expected
             assert current["tashiro-core"]["Thickness"] == base["old-031"]["Thickness"] == "4"
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
             assert changed == {"Y1990-A104", "B2020-104"}
+            kweo = current["NRCS-KWEO"]
+            assert kweo["Kind"] == "upper_limit" and float(kweo["Limit_cm"]) == (26 - 1) * 2.54
             original, revised = base["B2020-104"], current["B2020-104"]
             assert float(original["Thickness"]) == 6
             assert (revised["Kind"], revised["Lower_cm"], revised["Upper_cm"]) == ("interval", "5", "6")
@@ -255,11 +266,11 @@ def test_pinatubo_field_markers_and_partial_packages():
     names = ("A", "B", "C1", "C2", "D")
     strict = design(t, names, undifferentiated_as_total=False)
     assert tuple(strict.direct(i).sum() for i in range(5)) == (29, 101, 51, 50, 35)
-    assert len(strict.unresolved) == 56 and not strict.assumed_totals
+    assert len(strict.unresolved) == 57 and not strict.assumed_totals
     assert len(design(t, names).assumed_totals) == 45
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 467 and len({r["SectionID"] for r in p.values()}) == 292
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 290
+    assert len(p) == 469 and len({r["SectionID"] for r in p.values()}) == 293
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 291
     assert all(r["Reference"] and r["Phases"] != "ALL" for r in p.values())
     for station, lower, upper in (("140-25", 72, 16), ("132-41", 47, 14), ("132-37", 14, 27),
                                   ("132-29", 36, 16), ("132-28", 33, 14)):
@@ -267,7 +278,11 @@ def test_pinatubo_field_markers_and_partial_packages():
         assert (r["SequenceScope"], r["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
         assert f"units I and II {lower} and {upper} mm" in r["Reference"]
         assert int(round(10 * float(r["Thickness"] or r["Upper_cm"]))) == lower + upper
-    assert p["W04-SO-132-13"]["PhaseAttribution"] == "unknown"
+    for key in ("W04-SO-132-13", "WW-17921-1", "WW-17920-1"):
+        assert p[key]["PhaseAttribution"] == "ambiguous" and p[key]["Phases"] == "undifferentiated"
+    assert p["W04-SO-132-13"]["Thickness"] == "3.1"
+    assert p["P4B-D-July12"]["PhaseAttribution"] == "unknown"
+    assert p["P4B-D-July12"]["Phases"] == "D-July12"
     assert p["KB-31"]["Thickness"] == "1.5" and "P6-087" not in p
     assert p["K-39-C2"]["Limit_cm"] == "5.5" and "K-03-C2" not in p
     assert p["K-26-C1"]["SectionID"] != p["K-26-C2"]["SectionID"]
@@ -292,7 +307,13 @@ def test_pinatubo_field_markers_and_partial_packages():
         inv.pinatubo_survey([p["K-28-C1"], dict(p["KB-28"], Reference="Koyaguchi Fig. 3, K-28 B 50 mm, June")])
     assert p["Q20-P2"]["Limit_cm"] == "6" and p["Q20-P2-c"]["Limit_cm"] == "3"
     assert p["Q20-P3"]["Limit_cm"] == "9" and p["Q20-P3-b"]["Limit_cm"] == "8"
-    assert p["Q20-P2-c"]["Lon"] == "120.539083" and "Q20-P1-b" not in p
+    assert p["Q20-P2-c"]["Lon"] == "120.539083"
+    pit, ash = p["Q20-P1-b"], p["Q20-P1-b-overlying"]
+    assert pit["SectionID"] == ash["SectionID"] != p["Q20-P1"]["SectionID"]
+    assert (pit["Lat"], pit["Lon"]) == ("15.245556", "120.446250")
+    assert (pit["Limit_cm"], ash["Thickness"]) == ("12", "9")
+    assert pit["SectionCompleteness"] == ash["SectionCompleteness"] == "partial"
+    assert pit["SectionID"] not in inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
     assert p["H01-05"]["Lat"] != p["W04-SO-140-25"]["Lat"]
     assert p["H01-05"]["Lower_cm"] == "8.5" and p["W04-SO-140-25"]["Thickness"] == "8.8"
     assert p["WW-17921-1"]["Thickness"] == "6.2" and p["WW-17920-1"]["Lower_cm"] == "6.0"
@@ -620,7 +641,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 239 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 240 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

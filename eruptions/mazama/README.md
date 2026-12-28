@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 374 observations · **109.9 km³ of bulk fallout** includes 76.42 km³ inside the 1.19 cm isopach and 33.46 km³ (30.4%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 103.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 109.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 375 observations · **109.9 km³ of bulk fallout** includes 76.42 km³ inside the 1.19 cm isopach and 33.45 km³ (30.4%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 103.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 109.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mazama-blues-reported.csv) · [Fitting CSV](../../data/inputs/mazama-blues-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/blues-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/BLUES.md)
+[Reported CSV](../../data/inputs/mazama-kweo-reported.csv) · [Fitting CSV](../../data/inputs/mazama-kweo-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/kweo-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/KWEO.md)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [383 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 237 complete, 146 partial
+[Phase observations](../../data/inputs/mazama-phases.csv) · [384 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 238 complete, 146 partial
 
-The 1 cm outline encloses 365 of 374 points. Its northeast end extends beyond most stations. All 20 new Blue Mountains soil ceilings exceed the local map values. Pedogenic mixing makes them weak constraints on primary fallout.
+The northeast 1 cm outline encloses 366 of 375 sites. At Kweo the median reaches 10.6 cm, well below the 63.5 cm ceiling on the cinder-rich mantle. Soil retention on the steep slope remains uncertain. Local limits give little leverage on the long distal tail.
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 365 of 374 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.54 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 366 of 375 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.54 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,7 +29,7 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 53 | 1.748 | 92.4% | 131 | 0.772 | 1.212 |
+| Geographic blocks | 53 | 1.748 | 92.4% | 131 | 0.773 | 1.212 |
 | Quadrants | 53 | 1.958 | 95.1% | 131 | 1.148 | 1.641 |
 | Outer distance band | 22 | 1.488 | 95.5% | 2 | 0.333 | 0.967 |
 
@@ -42,22 +42,22 @@ The single-field and joint fits use different observation groupings. Add only in
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
 | [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 163.2 | 29.7% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 30.02 | 27.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 30.01 | 27.1% |
 | [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2575 | 38.0% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1626 | 48.5% |
-| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.124 | 0.0% |
-| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.731 | 5.8% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.606 | 13.9% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 20.87 | 35.7% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.125 | 0.0% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.729 | 5.8% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.604 | 13.9% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 20.86 | 35.7% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 133.2 | 30.2% |
 
-All 237 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast ash blanket could include co-ignimbrite fallout and fine pumice fallout missed by the proximal maps. The two lower pumice lobes share one measured bed. The inferred 1 cm reach shortens to the northeast and widens to the southeast.
+All 238 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast ash blanket could include co-ignimbrite ash and distal fine pumice. The two lower pumice lobes share one measured bed. The Kweo soil brackets an undivided mineral mantle that contains cinders. Its thickness limits retained ash only under local preservation.
 
-The soft volume range is 54.94–219.8 km³, based on the published single field (109.9 km³). It applies once to the sum.
+The soft volume range is 54.93–219.7 km³, based on the published single field (109.9 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 49 / 49 | 1.373 | 1.232 |
+| Spatial blocks | 49 / 49 | 1.374 | 1.231 |
 | Outer quarter | 22 / 22 | 1.210 | 0.981 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

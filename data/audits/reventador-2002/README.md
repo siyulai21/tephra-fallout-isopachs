@@ -92,3 +92,20 @@ This last join used the previously verified transcription. Direct reaccess to th
 | `278b5517034a66cc274679679c2da335c194f32809bc49fee01cf5de7e36db2a` | A1 station CSV |
 | `ff34435727574c379404a0e751d947a7372256dc53a01218e9bfef56c547a06a` | Hall et al. journal PDF |
 | `3d115f7a4a9a644dd20f228bf058d0f92367f3e4c4f10a88f75bd56231098227` | OPS report PDF |
+
+### Sample times, glacier pits and Quito stations, 28 December 2026 UTC
+
+The [publisher appendix](https://ars.els-cdn.com/content/image/1-s2.0-S0895981126000490-mmc1.pdf) was accessible again and matched its [archived digest](../../sources/reventador-2002/README.md). All nine fields of all 69 A1 stations matched the transcription, including the two inspections without usable limits. A2 (p. 2) lists 18 sample entries at 14 stations. The five S8 collections include two splits, at 15:00 on the third and 07:00 on the fourth.
+
+Appendix B3a (PDF pp. 4–5, clasts 1–81) ties **all 23 S8 particles** to the 07:00 collection on 4 November. The other 58 come from S18 (29), S19 (14) and S53 (15). These are selected particles. Their counts give no bed proportions. The S8 material verifies a collection after the A1 measurement day, without resolving the disputed 09:30 code or dating the cutoff of the 3 mm observation. Keep one interim depth. S53's 33.7 mm likewise remains one rain-affected sheet, even though its particles were analysed separately.
+
+**Glaciar Antisana 15α.** [Basantes-Serrano et al. (2016)](https://doi.org/10.1017/jog.2016.17), Fig. 1a and pp. 126, 128, 133, describe 50 accumulation pits or cores over 1994–2012. Routine measurements used two pits at about 5,400–5,650 m around December–January. The team extrapolated the highest pit's accumulation to the summit. The reanalysis gives no independent summit ash measurement and cannot identify ANT, the 5,740 m pit visited in May 2003. The IRD report still returned an access page. Reopen with the actual pit log and evidence separating ash from snow and melt effects.
+
+**Quito and the valleys.** [Parra (2014)](https://doi.org/10.2495/AIR140031), pp. 30, 32, 34 and Figs. 3, 5, places Car, Cot, Jip, Bel, Cen, Cam, Gua, Tum and Chi on a simulated 2002 field. The network opened in 2003. The 1–5 mm at midnight is model output. The Tumbaco sample attributed to Horwell supplies a mean grain diameter of 44 µm. It has no bed depth in Parra. [OPS](https://www.paho.org/sites/default/files/2020-03/EfectVolcRev.pdf), pp. 67 and 73, dates the Quito report of more than 3 cm³/m² to **1944** and uses a centimetre of ash as a loading example. Neither supplies a 2002 reading.
+
+Searches included “ceniza Reventador noviembre 2002 espesor Cangahua Ecuador Oyacachi” in Crossref, “Reventador” in DataCite (173 records), the [IG-EPN publications list](https://www.igepn.edu.ec/servicios/listado-de-articulos-cientificos) and HAL titles for Reventador, Antisana and Antizana. [BGVN 28(2), Table 2](https://doi.org/10.5479/si.GVP.BGVN200302-352010) records low-level ash on 5 November from satellite observations. The 19 November visit describes lahars and pyroclastic flows near the Marker and Montana rivers. No new site depth or 6 November station endpoint emerged. Parra's references 5–6 (p. 37), Delpit et al. (2008) and Le Pennec et al. (2003), remain leads for the original field chronology. HAL searches for “Morphology of ash particles” and “Magnitud de la Erupción” did not locate these abstracts. The HAL full article and [Horwell paper](https://doi.org/10.1039/b710583p) were inaccessible in this pass.
+
+| PDF | SHA-256 |
+|---|---|
+| Basantes-Serrano et al. | `4ec587876430e88fe455ef22b5047cf4c4e165661899963847a28cca9309eb2f` |
+| Parra | `cf2d70eb6518fb476ed04ca26734ded13bc8d75c22dad232e82c8957bf5f34a6` |

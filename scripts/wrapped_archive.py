@@ -46,7 +46,19 @@ HESSE_EDITION = "087d0e69beea28c2211b87bc95275f6eda10cbf6"
 KAGOSHIMA_EDITION = "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70"
 KODIAK_EDITION = "d763f775184f7421e044f7c6899a9d7f4da1599c"
 TOKACHI_EDITION = "12cc05849f21596559eb24d18d4d1d60aebe6d0d"
+LAKE_EDITION = "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb"
 SURVEY_PATHS = {
+    LAKE_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("b-tm", "-expanded", "transect"),
+            ("calbuco-2015", "-ensenada", "huechulafquen"),
+            ("mazama", "-blues", "kweo"),
+            ("sakurajima-bunmei", "-kagoshima", "oiwata"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     TOKACHI_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"
