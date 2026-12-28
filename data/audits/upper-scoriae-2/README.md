@@ -1,5 +1,9 @@
 # Upper Scoriae 2 fallout on Santorini and in the Aegean
 
+The [Anafi Basin audit](anafi.md) adds a 20 cm bed at U1592A, bringing the survey to **27 sections**. See the [updated estimates and holdouts](../../../eruptions/upper-scoriae-2/README.md). The figures below describe the earlier survey.
+
+## Earlier survey
+
 [Expedition 398](iodp398.md) adds two Anhydros Basin minima to the 24 observations below.
 
 [Reconstruction](../../../eruptions/upper-scoriae-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/upper-scoriae-2-reported.csv) · [Fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/upper-scoriae-2-fitting.csv) · [Phase table](../../inputs/upper-scoriae-2-phases.csv) · [Source hashes](provenance.json)

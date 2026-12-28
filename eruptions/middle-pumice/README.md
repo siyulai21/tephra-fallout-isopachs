@@ -6,18 +6,18 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/Single) · **4.683 km³** · 34 sections, including 4 complete logs and 30 lower bounds. The segmented exponential beyond 24 cm contributes 53.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/Single) · **5.697 km³** · 35 sections, including 5 complete logs and 30 lower bounds. The segmented exponential beyond 12 cm contributes 52.0%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 2 / 2 | 3.680 | 3.275 |
-| Spatial blocks · minimum | 30 / 30 | 0.279 | 0.097 |
-| Spatial blocks · range | 2 / 2 | 4.413 | 4.007 |
-| Outer quarter · measured | 2 / 2 | 6.171 | 5.765 |
-| Outer quarter · minimum | 5 / 5 | 0.230 | 0.042 |
-| Outer quarter · range | 2 / 2 | 7.196 | 6.790 |
+| Spatial blocks · measured | 3 / 3 | 1.745 | 1.610 |
+| Spatial blocks · minimum | 30 / 30 | 0.307 | 0.112 |
+| Spatial blocks · range | 2 / 2 | 4.139 | 3.733 |
+| Outer quarter · measured | 3 / 3 | 6.865 | 6.460 |
+| Outer quarter · minimum | 4 / 4 | 0.028 | 0.000 |
+| Outer quarter · range | 2 / 2 | 7.674 | 7.269 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
 
@@ -27,21 +27,21 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/Joint) | 1.285 | 79.2% |
-| [MP-A](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/MP-A) | 1.285 | 79.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/Joint) | 1.376 | 79.4% |
+| [MP-A](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/MP-A) | 1.376 | 79.4% |
 
-No separate excess map is supported. A subtotal can omit fallout. The MP-A subtotal leaves the contributions of MP-A0, MP-C and the marine blanket uncertain. Only two measured sections are scored in each design and both designs show large errors.
+No separate excess map is supported. A subtotal can omit fallout. The MP-A subtotal omits the separate MP-A0 and MP-C readings and unresolved marine ash. The thin Anafi bed could belong to another eruption. Sparse measured sections limit validation.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 2.342–9.366 km³, based on the whole-section single field (4.683 km³). It applies once to the sum.
+The soft volume range is 2.849–11.39 km³, based on the whole-section single field (5.697 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 0.27 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 0.24 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 2 / 2 | 7.324 | 3.275 |
-| Outer quarter | 2 / 2 | 6.705 | 5.765 |
+| Spatial blocks | 3 / 3 | 6.554 | 1.610 |
+| Outer quarter | 3 / 3 | 5.971 | 6.460 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -52,34 +52,34 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **3.123 km³ of bulk fallout** includes 1.465 km³ inside the 16 cm isopach and 1.658 km³ (53.1%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.971 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.123 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 35 observations · **3.799 km³ of bulk fallout** includes 1.825 km³ inside the 8 cm isopach and 1.974 km³ (52.0%) in the segmented exponential tail. The extended-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.621 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.799 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/middle-pumice-reported.csv) · [Fitting CSV](../../data/inputs/middle-pumice-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice) · [Field provenance](../../data/audits/middle-pumice/provenance.json) · [Field audit and sensitivity](../../data/audits/middle-pumice/README.md)
+[Reported CSV](../../data/inputs/middle-pumice-anafi-reported.csv) · [Fitting CSV](../../data/inputs/middle-pumice-anafi-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice) · [Field provenance](../../data/audits/middle-pumice/anafi-provenance.json) · [Field audit and sensitivity](../../data/audits/middle-pumice/anafi.md)
 
-[Phase observations](../../data/inputs/middle-pumice-phases.csv) · [34 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 30 partial
+[Phase observations](../../data/inputs/middle-pumice-phases.csv) · [35 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 30 partial
 
-The 8 cm line encloses 31 of 34 sites and reaches 90 km SSW into unsampled water. Three marine sites lie beyond the full map frame. The line misses the 13–14 cm bed to the east at POS513-37. The 16 cm loop misses U1593B to the north. The close view smooths the Phira extremes. No observation lies inside 512 cm and six minima fall outside 256 cm. Four offshore sites strongly influence reach. Only two exact beds test coverage. At M40/4-KL51 the mapped thickness falls from 1.50 to 0.08 cm against 2.5 cm observed. See the omission tests and MP-A and MP-C sections in the audit. **More than half of the estimate depends on extrapolation.**
+The 4 cm outline encloses 32 of 35 sites. Thick pumice follows the east rim. The outer lobe runs southwest toward Crete despite sparse offshore control. The tentative 4 cm Anafi assignment shifts the segmented tail anchor. **Limited contour support (extended-perimeter). More than half of the estimate depends on extrapolation.**
 
 ![Middle Pumice (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 8 cm outer contour encloses 31 of 34 accepted records. The largest gap between station bearings spans 69.7° clockwise from 288.8°. It accounts for **0.0977 km³ (3.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 32 of 35 accepted records. The largest gap between station bearings spans 69.7° clockwise from 288.8°. It accounts for **0.0974 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 1.58e+03 cm at the vent. The nearest accepted site is 0.961 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 1.53e+03 cm at the vent. The nearest accepted site is 0.961 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| Displayed | 7/7 | 7 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 2 | 2.062 | 100.0% | 30 | 0.893 | 1.174 |
-| Quadrants | 2 | 2.291 | 100.0% | 30 | 1.155 | 1.727 |
-| Outer distance band | 2 | 2.643 | 100.0% | 5 | 0.900 | 3.225 |
+| Geographic blocks | 3 | 1.624 | 100.0% | 30 | 0.912 | 0.702 |
+| Quadrants | 3 | 1.728 | 100.0% | 30 | 1.167 | 0.817 |
+| Outer distance band | 3 | 2.800 | 100.0% | 4 | 0.678 | 3.698 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -87,9 +87,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 28.97 | 3.021 | 150 | 150 |
+| 26.27 | 3.679 | 91.11 | 91.11 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 9.66 and 117 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 9.12 and 96.7 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

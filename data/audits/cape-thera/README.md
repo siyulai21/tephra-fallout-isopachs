@@ -1,8 +1,12 @@
 # Cape Thera fallout on Santorini and in the eastern Mediterranean
 
+The [Anafi Basin audit](anafi.md) adds a 39 cm bed at U1592A, bringing the survey to **30 sections**. See the [updated estimates and holdouts](../../../eruptions/cape-thera/README.md). The figures below describe the earlier survey.
+
+## Earlier survey
+
 The Cape Thera eruption fills a gap between Vourvoulos and the 400 ka cases in the previous catalogue. The age **156.9 ± 2.3 ka** comes from sapropel interpolation at KL51, conditional on the ash correlation. The distal assignment, the proportion of fine ash lost and the actual vent remain uncertain.
 
-[Reported constraints](../../inputs/cape-thera-reported.csv) · [Fitting input](../../inputs/cape-thera-fitting.csv) · [Phase readings](../../inputs/cape-thera-phases.csv) · [Source digests](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera) · [Reconstruction](../../../eruptions/cape-thera/README.md)
+[Reported constraints](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/cape-thera-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/cape-thera-fitting.csv) · [Phase readings](../../inputs/cape-thera-phases.csv) · [Source digests](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera) · [Reconstruction](../../../eruptions/cape-thera/README.md)
 
 ![Measured pumice at 22 numbered marks and one logged section, in centimetres](rim.png)
 

@@ -254,6 +254,7 @@ def provenance_reader(slug):
                     "KL49": "Wulf et al. (2020) · Table 2",
                     "KAT": "Druitt et al. (1989) · Fig. 13a",
                     "SAN15-12": "Wulf et al. (2020) · Table S1-1",
+                    "U1592A": "Metcalfe et al. (2025) · Tables S1, S2, S4",
                     "U1593A": "Metcalfe et al. · Tables S1, S6",
                     "KL51": "Wulf et al. (2020) · Table 2",
                     "LC21": "Satow et al. (2015) · Table 2",

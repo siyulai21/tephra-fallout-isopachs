@@ -2127,6 +2127,26 @@ def test_belbashani_revised_stratigraphy_and_same_section_sums():
     assert [(p["Lower_cm"], p["Upper_cm"]) for p in groups["BP11"] if p["Phases"] == "B2"] == [("140", "370")]
 
 
+@pytest.mark.parametrize("slug,width,sample", [
+    ("upper-scoriae-2", 147 - 127, 281),
+    ("upper-scoriae-1", 42 - 35, 325),
+    ("middle-pumice", 58 - 54, 337),
+    ("cape-thera", (150 - 134) + 23, 372),
+])
+def test_anafi_discrete_beds(slug, width, sample):
+    case = TABLES[slug]
+    bed, = sections(slug)["U1592A"]
+    for key in ("reported_file", "file"):
+        row, = (r for r in read(DATA / case[key]) if r["EvidenceID"] == "U1592A")
+        assert all(bed[k] == v for k, v in row.items() if k != "Reported_lower_limit_cm")
+    assert float(bed["Lat"]) == pytest.approx(36 + 33.9358 / 60, abs=5e-9)
+    assert float(bed["Lon"]) == pytest.approx(25 + 45.6784 / 60, abs=5e-9)
+    assert (bed["Kind"], bed["Thickness"]) == ("measurement", str(width))
+    assert (bed["SequenceScope"], bed["Phases"]) == ("undifferentiated_distal", "undifferentiated")
+    assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+    assert f"S2 1592A row {sample}" in bed["Reference"]
+
+
 def test_upper_scoriae_2_rim_and_cored_fallout():
     slug = "upper-scoriae-2"
     case = TABLES[slug]
@@ -2134,8 +2154,8 @@ def test_upper_scoriae_2_rim_and_cored_fallout():
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
     groups = sections(slug)
-    assert len(groups) == 26 and groups.keys() == survey.keys() == fits.keys()
-    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 26
+    assert len(groups) == 27 and groups.keys() == survey.keys() == fits.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 27
     for key, span in (("U1593A", 112 - 96), ("U1593B", 121 - 120)):
         bed, = groups[key]
         assert bed["SectionCompleteness"] == "partial"
@@ -2167,7 +2187,7 @@ def test_upper_scoriae_2_rim_and_cored_fallout():
     assert len(ledger) == 60 and sum(int(r["TableRows"]) for r in ledger) == len(source)
     layers = [r for r in source if re.fullmatch(r"Upper *Scoriae? *2", r["Eruption"], re.I)]
     assert len(layers) == len(stations) == 7
-    assert set(groups) == {r["EvidenceID"] for r in marks + list(stations.values())} | {"KL49", "U1593A", "U1593B"}
+    assert set(groups) == {r["EvidenceID"] for r in marks + list(stations.values())} | {"KL49", "U1592A", "U1593A", "U1593B"}
     for layer in layers:
         record = stations[layer["Event"]]
         key = record["EvidenceID"]
@@ -2887,11 +2907,11 @@ def test_cape_thera_marks_quarry_and_marine_contacts():
     groups = sections(slug)
     rows = read(DATA / case["reported_file"])
     totals = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 29
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 30
     assert totals.keys() == groups.keys()
     assert {k for k, beds in groups.items() if len(beds) > 1} == {"SAN15-04"}
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "complete"} == {
-        "P28-1", "KL51", "LC21", "TR172-27", "U1593B",
+        "P28-1", "KL51", "LC21", "TR172-27", "U1593B", "U1592A",
     }
 
     controls = read(audit / "controls.csv")
@@ -2954,11 +2974,11 @@ def test_middle_pumice_fall_partition_and_core_contacts():
     groups = sections(slug)
     rows = read(DATA / case["reported_file"])
     totals = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 34
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 35
     assert totals.keys() == groups.keys()
     assert {k for k, beds in groups.items() if len(beds) > 1} == {"D27"}
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "complete"} == {
-        "P37-1", "P40-1", "KL51", "U1593B",
+        "P37-1", "P40-1", "KL51", "U1593B", "U1592A",
     }
 
     controls = read(audit / "controls.csv")
@@ -3081,11 +3101,11 @@ def test_upper_scoriae_1_falls_share_only_the_photographed_face():
     groups = sections(slug)
     rows = read(DATA / case["reported_file"])
     totals = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 42
+    assert len(rows) == len(groups) == len({(r["Lon"], r["Lat"]) for r in rows}) == 43
     assert totals.keys() == groups.keys()
     assert {k for k, beds in groups.items() if len(beds) > 1} == {"KAT"}
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "complete"} == {
-        "P08-2", "P37-1", "P39-2", "P40-1", "P46-1", "KL49",
+        "P08-2", "P37-1", "P39-2", "P40-1", "P46-1", "KL49", "U1592A",
     }
     assert [(b["Phases"], b["Limit_cm"]) for b in groups["KAT"]] == [("US1-L", "75"), ("US1-U", "25")]
     assert totals["KAT"]["Limit_cm"] == "100"
@@ -3424,8 +3444,8 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 52 and sum(map(len, logs.values())) == 157
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 31
+    assert len(logs) == 55 and sum(map(len, logs.values())) == 160
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 34
     audit = DATA / "audits" / slug
     widths = defaultdict(Decimal)
     last = {}
@@ -3471,6 +3491,11 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert endpoints(logs["S936"][0]) == (2, 4)
     assert logs["Q585"][0]["Limit_cm"] == "0.5"
     assert logs["U950"][0]["Thickness"] == "6"
+    for key, width in {"M12-R006": 8, "ODP-1124B": 144 - 127, "ODP-1125A": 74 - 63}.items():
+        bed, = logs[key]
+        assert (bed["Kind"], bed["Thickness"]) == ("measurement", str(width))
+        assert (bed["Phases"], bed["SectionCompleteness"]) == ("undifferentiated", "complete")
+        assert float(bed["Lat"]) < 0 and float(bed["Lon"]) < -176
 
 
 def test_whakamaru_field_contacts_and_drill_registers():
