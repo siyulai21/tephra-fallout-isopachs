@@ -55,6 +55,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums cerro-blanco", ("cerro-blanco",)),
     Check("minimum_fit_inputs --phase-sums lower-pumice-2", ("lower-pumice-2",)),
     Check("minimum_fit_inputs --phase-sums okmok-ii", ("okmok-ii",)),
+    Check("minimum_fit_inputs --phase-sums akutan-nateekin", ("akutan-nateekin",)),
     Check("minimum_fit_inputs --phase-sums akutan-1600", ("akutan-1600",)),
     Check("minimum_fit_inputs --phase-sums taupo-oruanui", ("taupo-oruanui",)),
     Check("minimum_fit_inputs --phase-sums fuji-nishifutatsuzuka", ("fuji-nishifutatsuzuka",)),

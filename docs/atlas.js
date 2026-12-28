@@ -37,15 +37,19 @@ function latLng([lon, lat], reference) {
   return [lat, lon + 360 * Math.round((reference - lon) / 360)];
 }
 
-function joinLayers(atlas, contours) {
-  // Do not overlay cached isopachs on a different grid edition.
+function joinLayers(atlas, ...layers) {
+  // Each eruption belongs to exactly one layer of the same grid edition.
   const vents = atlas.features.filter(f => f.geometry.type === "Point");
-  if (atlas.contour_policy !== "segmented-sps-v1" || atlas.contour_policy !== contours.contour_policy ||
-      vents.length !== Object.keys(contours.grids).length ||
-      vents.some(({properties: p}) => contours.grids[p.slug] !== p.median_grid_sha256)) {
+  const entries = layers.flatMap(layer => Object.entries(layer.grids));
+  const grids = new Map(entries);
+  if (atlas.contour_policy !== "segmented-sps-v1" ||
+      layers.some(layer => layer.contour_policy !== atlas.contour_policy ||
+        layer.features.some(f => !Object.hasOwn(layer.grids, f.properties.slug))) ||
+      vents.length !== grids.size || entries.length !== grids.size ||
+      vents.some(({properties: p}) => grids.get(p.slug) !== p.median_grid_sha256)) {
     throw new Error("Atlas layers differ. Reload the page.");
   }
-  return {...atlas, features: atlas.features.concat(contours.features)};
+  return {...atlas, features: atlas.features.concat(...layers.map(layer => layer.features))};
 }
 
 function decode(atlas, sources) {
@@ -614,13 +618,14 @@ async function loadLayer(path, digest) {
   return JSON.parse(new TextDecoder().decode(raw));
 }
 
-Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson"), loadLayer("terrain/index.json")])
-  .then(async ([atlas, contours, terrain]) => {
+Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson"),
+             loadLayer("isopachs-m-z.geojson"), loadLayer("terrain/index.json")])
+  .then(async ([atlas, first, second, terrain]) => {
     const [sources, tables] = await Promise.all([
       loadLayer("site-sources.json", atlas.sources_sha256),
       loadLayer("phase-tables.json", atlas.phase_tables_sha256)
     ]);
-    return start(joinLayers(atlas, contours), terrain, sources, tables);
+    return start(joinLayers(atlas, first, second), terrain, sources, tables);
   })
   .catch(error => {
     byId("status").hidden = false;

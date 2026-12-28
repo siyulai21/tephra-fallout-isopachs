@@ -3605,3 +3605,35 @@ def test_fuji_nishifutatsuzuka_whole_scoria_and_shared_makuiwa_section():
     bed, = groups["MY88-230"]
     assert (bed["Phases"], bed["PhaseAttribution"]) == ("Nft", "ambiguous")
     assert groups["MY88-933"][0]["SequenceScope"] == "undifferentiated_distal"
+
+
+def test_akutan_nateekin_sections_contacts_and_sample_windows():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "akutan-nateekin"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    logs = read(DATA / "audits" / slug / "layers.csv")
+    stations = {r["StationID"].upper(): r for r in
+                read(DATA / "sources" / "unalaska-holocene" / "stations.csv")}
+    assert len(groups) == 35 and sum(map(len, groups.values())) == 50
+    assert {r["SectionID"] for r in logs if r["SectionID"]} == set(groups)
+    assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 10
+    totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 35
+    for key, rows in groups.items():
+        station = stations[totals[key]["Site"]]
+        for axis in ("Long", "Lat"):
+            coord = Decimal(station[axis + "_nad83"])
+            assert all(abs(Decimal(row[axis[:3]]) - coord) <= Decimal("0.00000005")
+                       for row in rows)
+    linked = {int(r["Row"]) for r in logs if r["Table"] == "Layers" and r["SectionID"]}
+    assert {931, 933, 1711, 1712, 2217, 2218} <= linked
+    assert linked.isdisjoint({18, 329, 439, 596, 915, 918, 932, 985, 1146, 2127})
+    assert totals["N931"]["Limit_cm"] == "9.5"  # Fall on either side of probable flow.
+    assert totals["N81"]["Kind"] == "upper_limit" and totals["N81"]["Limit_cm"] == "40"
+    assert totals["N1830"]["Thickness"] == "25"  # Already includes the 12 cm base.
+    assert (totals["N2217"]["Lower_cm"], totals["N2217"]["Upper_cm"]) == ("25", "30")
+    assert totals["K209"]["Thickness"] == "45" and len(groups["K209"]) == 1
+    assert totals["K216"]["Kind"] == "lower_limit" and totals["K216"]["Limit_cm"] == "55"
+    assert {r["Phases"] for r in groups["K216"]} == {"Gbase", "Gmiddle", "Gtop"}

@@ -1,0 +1,529 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v2",
+  "model": "steered-phase-shapes",
+  "model_label": "Steered Phase Shapes",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "470d2b07594eccc0bd03778ed67c063f80c86d1d329e8b218af2f22263487c91",
+  "median_map_volume_km3": 1.6970846762697895,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      0.8187609639832654,
+      1.6970846762697895,
+      5.41581972675013
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 1024,
+        "km3": [
+          [
+            0.8196701231042236,
+            1.6967639522833464,
+            5.41958489088956
+          ],
+          [
+            0.8189424829089762,
+            1.699669877018435,
+            5.419272870532263
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            0.8229354268314377,
+            1.6874566571116698,
+            5.390772984958819
+          ],
+          [
+            0.831851994399286,
+            1.7138481506445027,
+            5.446270668930776
+          ]
+        ],
+        "relative_change": [
+          0.009871042831092192,
+          0.0017111622844046654,
+          0.00016737072966166444
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      0.008442246426013433,
+      0.0,
+      0.0017687366392077077
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+  ],
+  "median_grid_sha256": "a121465b76e083bc371b35dead117666c5dda750781f5b69557488fd48d80556",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 1024,
+      "km3": [
+        1.6967639522833464,
+        1.699669877018435
+      ],
+      "half_grid_km3": [
+        1.6874566571116698,
+        1.7138481506445027
+      ],
+      "relative_change": 0.0017111622844046654
+    }
+  ],
+  "coarse_grid_volume_km3": 1.6979808452526268,
+  "lower_quadrature_order_volume_km3": 1.6970847034131016,
+  "field_replay_relative_difference": 0.000666721884191035,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 3.0687415552861745,
+  "antipodal_ring_maximum_cm": 3.8670898951119575e-07,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      1.917573529272627
+    ],
+    [
+      0.47482797297877766,
+      0.8386091934945692,
+      1.8627506888700658
+    ],
+    [
+      1.9590992174227455,
+      1.1531088040846451,
+      1.8019311274869443
+    ],
+    [
+      5.361151447959104,
+      0.046750024554216695,
+      1.657870922240655
+    ],
+    [
+      11.002970758404405,
+      -6.220386604498578,
+      1.352407605483741
+    ],
+    [
+      15.129362462306688,
+      -25.664778030010385,
+      0.869983498846997
+    ],
+    [
+      0.6133836322271001,
+      -70.23266645889768,
+      0.40849786297097634
+    ],
+    [
+      -81.6145738041108,
+      -144.14216476316872,
+      0.11779434036644355
+    ],
+    [
+      -336.7346844939794,
+      -198.19911410177698,
+      -0.9446875891663535
+    ],
+    [
+      -921.4876027197117,
+      -8.035506639147613,
+      -3.075099117508583
+    ],
+    [
+      -1891.217072559467,
+      1069.1750076098438,
+      -6.492916679734799
+    ],
+    [
+      -2600.471201270744,
+      4411.323763332757,
+      -9.262283582384564
+    ],
+    [
+      -105.42985369749452,
+      12071.759597923683,
+      -11.414876881353313
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "limited-perimeter",
+    "rate_per_km": 0.030185911896105026,
+    "distal_km3": 0.8256596852366257,
+    "volume_km3": 1.4765108785544039,
+    "ranks": 6,
+    "inner_cm": 22.627416997969522,
+    "rank_fit_rmse_log_cm": 0.0063134251239547684,
+    "one_octave_km3": 1.2285355382413297,
+    "outer_cm": 9.513656920021768,
+    "outer_sqrt_area_km": 57.392476381722176,
+    "mapped_core_km3": 0.6508511933177782,
+    "bracketed_ranks": 6,
+    "thicker_sites": 15,
+    "thinner_sites": 5,
+    "perimeter_in_hull": 0.2016558049174998,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 1.4765101474643159,
+    "tail_levels": 5,
+    "max_area_relative_error": 1.7507844840558562e-07
+  },
+  "outer_contour": {
+    "level_cm": 4.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 32,
+    "accepted_rows": 35,
+    "inside": 35,
+    "target_met": true,
+    "next_level_inside": 30,
+    "row_ids": [
+      6,
+      7,
+      5,
+      28,
+      25,
+      23,
+      26,
+      9,
+      19,
+      18,
+      30,
+      10,
+      8,
+      27,
+      31,
+      22,
+      15,
+      14,
+      13,
+      20,
+      4,
+      2,
+      3,
+      21,
+      17,
+      24,
+      16,
+      11,
+      29,
+      12,
+      35,
+      33,
+      34,
+      32,
+      36
+    ],
+    "mapped_log10_cm": [
+      0.7648565960371307,
+      0.8664684303036176,
+      0.8775007761998782,
+      0.8841365339055429,
+      0.9197988564717477,
+      0.9309236380210213,
+      0.9559067977189404,
+      0.9559828030176513,
+      0.9549211513608136,
+      0.9586779904011195,
+      0.9700121505902092,
+      1.000111115145909,
+      1.0155851572706436,
+      1.0211243438734177,
+      0.8182261537792545,
+      1.0467571433197793,
+      1.0698406997484415,
+      1.0741027202841105,
+      1.0828950697577713,
+      1.0890956890386467,
+      1.0892358727372247,
+      1.0735388340277585,
+      1.0799561649746494,
+      1.111938640668603,
+      1.1048772979369608,
+      1.1098572621576412,
+      1.1289882479403324,
+      1.1290423550563085,
+      1.129166685325607,
+      1.2106769846901224,
+      1.6951410960421507,
+      1.4101552704462808,
+      1.282762333497758,
+      1.0416730465815494,
+      1.0395866426524003
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 32.0,
+    "inside": 1,
+    "row_ids": [
+      35
+    ]
+  },
+  "full_bounds_km": [
+    -86.88684452079971,
+    -91.99467088295732,
+    29.482748541336885,
+    27.892010160922197
+  ],
+  "near_bounds_km": [
+    -40.0,
+    -40.0,
+    40.0,
+    40.0
+  ],
+  "reached_antipodal_rim": false,
+  "thickness_area_sha256": "23f52e2c1246c30d15f6c13350230874a36926316e0818186eb4f1eaefbac2c8",
+  "eruption": "Akutan Nateekin",
+  "observation_policy": {
+    "name": "lower-only-at-reported-minimum-v1",
+    "fitted_points": 27,
+    "reported_minima_shown_as_points": [
+      2,
+      3,
+      7,
+      11,
+      16,
+      17,
+      21,
+      22,
+      25,
+      35
+    ],
+    "upper_limits": 2,
+    "intervals": 6,
+    "reported_source_sha256": "bb439e28db621d3ef16943ca281642e615c7e9e0fd151074d412f59c648b5846"
+  },
+  "presentation": {
+    "title": "Akutan, Nateekin tephra (Aleutian Islands, Alaska)",
+    "age": "c. 8,700 years ago",
+    "target": "Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines",
+    "age_source": "https://doi.org/10.14509/32059"
+  },
+  "near_half_width_km": 40.0,
+  "near_visible_levels_cm": [
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -86.88684452079971,
+        -91.99467088295732,
+        29.482748541336885,
+        27.892010160922197
+      ],
+      "sites_in_frame": 35,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 120,
+        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.23977336208775904,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            -44.67680421426567,
+            11.850587162182649
+          ],
+          "angle_deg": 26.493842176193336
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -23.548025152602264,
+            -58.246076699112336
+          ],
+          "angle_deg": 0.9902916845639232
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            -11.735110143337494,
+            -35.23579306788014
+          ],
+          "angle_deg": 0.11641951679773198
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            -4.060021351728722,
+            -15.59925485896298
+          ],
+          "angle_deg": -1.1395737547981577
+        }
+      ]
+    },
+    "proximal": {
+      "bounds_km": [
+        -40.0,
+        -40.0,
+        40.0,
+        40.0
+      ],
+      "sites_in_frame": 17,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 120,
+        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.16,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            -17.36627235034195,
+            18.029488468867015
+          ],
+          "angle_deg": -0.10918497580322088
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -12.28852889696563,
+            14.637929422551139
+          ],
+          "angle_deg": 1.1874793007747162
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            -6.617582992295652,
+            10.765746769936172
+          ],
+          "angle_deg": 3.2097475306556205
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            -3.4941510047026583,
+            -15.592367198275724
+          ],
+          "angle_deg": 1.717368948541149
+        }
+      ]
+    },
+    "intermediate": {
+      "bounds_km": [
+        -48.966658257201814,
+        -48.966658257201814,
+        48.966658257201814,
+        48.966658257201814
+      ],
+      "sites_in_frame": 24,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 120,
+        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.19586663302880725,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            -18.554715410323638,
+            18.020836064412762
+          ],
+          "angle_deg": 0.9403816090912447
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -23.14566807487114,
+            13.121504993234524
+          ],
+          "angle_deg": 14.963500273932246
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            -19.048888026384134,
+            6.409903093350366
+          ],
+          "angle_deg": 33.975928784812815
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            -3.4099929349051763,
+            -15.588672286514793
+          ],
+          "angle_deg": 1.9818945094713845
+        }
+      ]
+    }
+  },
+  "full_sites": 35,
+  "near_sites": 17,
+  "near_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "tier": "f",
+    "resolution": "full",
+    "km_per_display_pixel": 0.16,
+    "raster_long_side": 901
+  },
+  "full_levels_cm": [
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "figure_sha256": "76342d3837699de3396a48645b66966b371b0683e6ec2cf2734cbc1f6961b38d"
+}
