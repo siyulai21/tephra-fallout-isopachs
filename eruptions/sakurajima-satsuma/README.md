@@ -2,7 +2,57 @@
 
 **Eruption age** 12.8 cal ka BP · **Mapped fallout** P14 retained fallout · 76 sites after excluding Nakao soil. [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **9.009 km³** · 76 sections, including 70 complete logs and 6 lower bounds. The segmented exponential beyond 5.19 cm contributes 46.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 61 / 61 | 0.839 | 0.826 |
+| Spatial blocks · minimum | 6 / 6 | 1.014 | 0.978 |
+| Spatial blocks · range | 7 / 7 | 0.982 | 0.956 |
+| Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
+| Outer quarter · measured | 16 / 16 | 1.121 | 1.059 |
+| Outer quarter · minimum | 1 / 1 | 0.800 | 0.716 |
+| Outer quarter · range | 2 / 2 | 2.740 | 2.656 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.542 | 56.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.744 | 63.9% |
+| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.8929 | 53.3% |
+| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8514 | 74.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.798 | 54.1% |
+
+All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 4.504–18.02 km³, based on the whole-section single field (9.009 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 34 / 61 | 0.648 | 0.458 |
+| Outer quarter | 16 / 16 | 1.069 | 1.059 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Survey) · P14 retained fallout · 76 sites after excluding Nakao soil
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 76 observations · **8.257 km³ of bulk fallout** includes 4.402 km³ inside the 4.76 cm isopach and 3.855 km³ (46.7%) in the segmented exponential tail. The quarter-perimeter screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 7.845 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 8.257 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,29 +84,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 16 | 1.058 | 100.0% | 1 | 0.596 | 0.406 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.077 | 55.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.959 | 63.1% |
-| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 1.103 | 53.7% |
-| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8558 | 75.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.118 | 52.6% |
-
-All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
-
-The soft volume range is 4.128–16.51 km³, based on the published single field (8.257 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 34 / 61 | 0.561 | 0.456 |
-| Outer quarter | 16 / 16 | 0.935 | 0.400 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

@@ -2,7 +2,33 @@
 
 **Eruption age** 1471–1476 CE · **Mapped fallout** P3 fallout · 119 sites with the Ōiwata log correction. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei/Single) · **0.7096 km³** · 120 sections, including 116 complete logs and 4 lower bounds. The segmented exponential beyond 3.07 cm contributes 22.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 106 / 106 | 1.519 | 1.501 |
+| Spatial blocks · minimum | 4 / 4 | 0.865 | 0.817 |
+| Spatial blocks · range | 7 / 7 | 0.158 | 0.156 |
+| Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
+| Outer quarter · measured | 24 / 24 | 0.533 | 0.533 |
+| Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · range | 2 / 2 | 0.042 | 0.084 |
+| Outer quarter · upper | 3 / 3 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei/Survey) · P3 fallout · 119 sites with the Ōiwata log correction
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 119 observations · **0.6962 km³ of bulk fallout** includes 0.5121 km³ inside the 3.36 cm isopach and 0.1841 km³ (26.4%) in the segmented exponential tail. The extended-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.671 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6962 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

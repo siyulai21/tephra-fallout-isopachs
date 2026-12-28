@@ -2,7 +2,60 @@
 
 **Eruption age** 17th–16th century BCE · **Mapped fallout** Precursory, Plinian and co-ignimbrite airfall · 168 sites. [Dating reference](https://doi.org/10.1371/journal.pone.0274835)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **42.81 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.295 cm contributes 18.1%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+1 section supplies no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 86 / 86 | 1.029 | 0.816 |
+| Spatial blocks · minimum | 90 / 90 | 1.153 | 0.939 |
+| Spatial blocks · range | 11 / 11 | 0.685 | 0.502 |
+| Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
+| Outer quarter · measured | 35 / 35 | 0.841 | 0.937 |
+| Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · range | 8 / 8 | 0.480 | 0.492 |
+| Outer quarter · upper | 3 / 3 | 0.083 | 0.218 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.94 | 53.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 20.13 | 79.1% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 9.028 | 66.0% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 11.1 | 89.8% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.81 | 6.8% |
+
+All 100 complete sections constrained unassigned fallout. 61 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 21.4–85.61 km³, based on the whole-section single field (42.81 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 86 / 86 | 1.126 | 0.816 |
+| Outer quarter | 35 / 35 | 0.815 | 0.937 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Survey) · Precursory, Plinian and co-ignimbrite airfall · 168 sites
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **35.75 km³ of bulk fallout** includes 29.18 km³ inside the 0.21 cm isopach and 6.569 km³ (18.4%) in the segmented exponential tail. The extended-perimeter screen retains 44 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.81 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 35.75 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,29 +87,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 31 | 1.662 | 96.8% | 0 | — | 1.002 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 34.34 | 44.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 18.84 | 75.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 8.93 | 65.9% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 9.91 | 84.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 15.5 | 6.3% |
-
-All 100 complete sections constrained unassigned fallout. 61 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
-
-The soft volume range is 17.87–71.49 km³, based on the published single field (35.75 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 86 / 86 | 1.155 | 1.083 |
-| Outer quarter | 35 / 35 | 0.829 | 0.989 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

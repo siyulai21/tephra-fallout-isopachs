@@ -1,5 +1,7 @@
 """Attach the published thickness–area law to the native SPS level sets."""
 
+from dataclasses import replace
+
 import numpy as np
 
 from ..joint_sps.continuation import _areas
@@ -27,7 +29,7 @@ class SegmentedMap(PolarField):
     For tracing, invert this same transformation and contour the original grid.
     Rescaling coordinates could move an axis or connect separate patches.
     """
-    def __init__(self, field, estimate):
+    def __init__(self, field, estimate, *, ranks=None):
         if estimate["method"] != SEGMENTED:
             raise ValueError("Expected an anchored segmented exponential")
         self.native = field
@@ -41,13 +43,29 @@ class SegmentedMap(PolarField):
         extent = self.top - field.log10_cm.min() * np.log(10.)
         if not np.isfinite(extent) or extent <= 0:
             raise ValueError("Anchor outside the grid range")
-        self.log_levels = self.top - np.expm1(np.linspace(np.log1p(extent), 0., 4097))
-        roots = np.sqrt(_areas(field, self.log_levels))
+        if ranks is None:
+            self.log_levels = self.top - np.expm1(np.linspace(np.log1p(extent), 0., 4097))
+            roots = np.sqrt(_areas(field, self.log_levels))
+        else:
+            self.log_levels, roots = ranks
+            roots = roots.copy()
         if not np.isclose(roots[-1], self.start, rtol=1.e-8):
             raise ValueError("Volume anchor belongs to another surface")
         roots[-1] = self.start
         self.roots = np.maximum.accumulate(roots[::-1])[::-1]
         super().__init__(field.radii, self.transform(field.log10_cm), field.axis)
+
+    @classmethod
+    def from_component(cls, component, offset):
+        """Invert the exact rank table used by the fitted component.
+
+        A global log multiplier moves the join and all native thresholds by
+        the same amount. The area ranks and the exponential rate are fixed.
+        """
+        native = replace(component.field, log10_cm=component.field.log10_cm + offset / np.log(10.))
+        join = component.terminal["outer_cm"] * np.exp(offset)
+        return cls(native, dict(component.terminal, outer_cm=join),
+                   ranks=(component.levels + offset, component.roots))
 
     def transform(self, log10_cm):
         z = np.asarray(log10_cm) * np.log(10.)

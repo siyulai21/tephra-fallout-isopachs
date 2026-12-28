@@ -2,7 +2,61 @@
 
 **Eruption age** 22–23 April 2015 · **Mapped fallout** April fallout · 273 sites including three Andean lake records. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Single) · **0.3097 km³** · 273 sections, including 264 complete logs and 9 lower bounds. The segmented exponential beyond 0.0625 cm contributes 19.4%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+The outer contour encloses 170 of 273 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 201 / 201 | 0.745 | 0.745 |
+| Spatial blocks · minimum | 9 / 9 | 0.700 | 0.700 |
+| Spatial blocks · range | 54 / 54 | 0.596 | 0.596 |
+| Spatial blocks · upper | 9 / 9 | 0.572 | 0.572 |
+| Outer quarter · measured | 38 / 38 | 0.944 | 0.944 |
+| Outer quarter · minimum | 2 / 2 | 1.129 | 1.129 |
+| Outer quarter · range | 24 / 24 | 0.476 | 0.476 |
+| Outer quarter · upper | 5 / 5 | 0.170 | 0.170 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3623 | 35.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05832 | 35.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01546 | 30.7% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02282 | 37.0% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02004 | 38.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.304 | 35.0% |
+
+All 264 complete sections constrained unassigned fallout. 247 supplied positive differences for the initial shape. The fit adjusted the initial footprint. EN02 measures A through D together. DF05 separates B and C, though B timing remains disputed. DF09-1 may include D. The new lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.1549–0.6194 km³, based on the whole-section single field (0.3097 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 201 / 201 | 0.668 | 0.745 |
+| Outer quarter | 38 / 38 | 0.976 | 0.944 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Survey) · April fallout · 273 sites including three Andean lake records
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 273 observations · **0.3098 km³ of bulk fallout** includes 0.2495 km³ inside the 0.0625 cm isopach and 0.06026 km³ (19.5%) in the segmented exponential tail. The quarter-perimeter screen retains 39 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3054 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3098 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,30 +88,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 38 | 1.373 | 100.0% | 2 | 2.273 | 0.792 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.4004 | 36.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.06973 | 41.1% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01704 | 31.6% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02763 | 48.3% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.02506 | 39.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.3306 | 35.1% |
-
-All 264 complete sections constrained unassigned fallout. 247 supplied positive differences for the initial shape. The fit adjusted the initial footprint. EN02 measures A through D together. DF05 separates B and C, though B timing remains disputed. DF09-1 may include D. The new lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
-
-The soft volume range is 0.1549–0.6196 km³, based on the published single field (0.3098 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 201 / 201 | 0.695 | 0.685 |
-| Outer quarter | 38 / 38 | 0.961 | 0.792 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

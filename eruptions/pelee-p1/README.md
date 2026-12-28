@@ -2,7 +2,52 @@
 
 **Eruption age** c. 1300 CE · **Mapped fallout** Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C. [Dating reference](https://doi.org/10.1007/s00445-012-0655-4)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Single) · **0.3453 km³** · 68 sections, including 5 complete logs and 63 lower bounds. The segmented exponential beyond 40.4 cm contributes 43.8%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 4 / 4 | 0.722 | 0.450 |
+| Spatial blocks · minimum | 63 / 63 | 0.316 | 0.157 |
+| Spatial blocks · range | 1 / 1 | 0.475 | 0.070 |
+| Outer quarter · minimum | 17 / 17 | 0.258 | 0.103 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.4384 | 70.2% |
+| [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.4073 | 71.4% |
+| [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03101 | 54.1% |
+
+No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.1726–0.6906 km³, based on the whole-section single field (0.3453 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 4 / 4 | 0.622 | 0.450 |
+| Outer quarter | 0 / 0 | — | — |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Survey) · Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 68 observations · **0.2303 km³ of bulk fallout** includes 0.1293 km³ inside the 26.9 cm isopach and 0.101 km³ (43.8%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2073 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2303 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,27 +79,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 0 | — | — | 17 | 0.774 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.3299 | 63.8% |
-| [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.293 | 65.0% |
-| [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03687 | 54.0% |
-
-No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
-
-The soft volume range is 0.1151–0.4605 km³, based on the published single field (0.2303 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 4 / 4 | 0.722 | 0.672 |
-| Outer quarter | 0 / 0 | — | — |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

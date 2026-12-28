@@ -2,7 +2,35 @@
 
 **Eruption age** 11–27 May 1924 · **Mapped fallout** Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108589)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kilauea-1924/Single) · **0.002481 km³** · 195 sections, including 186 complete logs and 9 lower bounds. The segmented exponential beyond 1.41 cm contributes 27.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+1 section supplies no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 8 / 8 | 0.792 | 0.792 |
+| Spatial blocks · minimum | 9 / 9 | 2.332 | 2.332 |
+| Spatial blocks · range | 157 / 157 | 0.237 | 0.237 |
+| Spatial blocks · upper | 21 / 21 | 0.868 | 0.868 |
+| Outer quarter · measured | 3 / 3 | 0.606 | 0.606 |
+| Outer quarter · minimum | 3 / 3 | 4.512 | 4.512 |
+| Outer quarter · range | 33 / 33 | 0.186 | 0.186 |
+| Outer quarter · upper | 9 / 9 | 0.467 | 0.467 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kilauea-1924/Survey) · Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 196 observations · **0.002727 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0008198 km³ (30.1%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.00269 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.002727 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

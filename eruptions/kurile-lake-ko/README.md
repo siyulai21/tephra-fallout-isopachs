@@ -2,7 +2,56 @@
 
 **Eruption age** 8.40 ± 0.02 cal ka BP · **Mapped fallout** Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk. [Dating reference](https://doi.org/10.1594/PANGAEA.995594)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Single) · **95.96 km³** · 85 sections, including 77 complete logs and 8 lower bounds. The segmented exponential beyond 0.76 cm contributes 16.9%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 66 / 66 | 1.131 | 1.143 |
+| Spatial blocks · minimum | 8 / 8 | 0.805 | 0.812 |
+| Spatial blocks · range | 6 / 6 | 1.698 | 1.707 |
+| Spatial blocks · upper | 5 / 5 | 0.000 | 0.000 |
+| Outer quarter · measured | 21 / 21 | 0.766 | 0.880 |
+| Outer quarter · range | 2 / 2 | 0.951 | 1.071 |
+| Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Joint) | 88.27 | 9.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Subtotal) | 5.222 | 36.1% |
+| [II](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/II) | 5.222 | 36.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Unassigned) | 83.04 | 7.4% |
+
+All 77 complete sections constrained unassigned fallout. 67 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Unit II is the Plinian package. LV28-43-5 supplies a minimum without a unit assignment. The large remainder could include early Unit I, fine ash associated with Unit III and ash inseparable from Unit II.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 47.98–191.9 km³, based on the whole-section single field (95.96 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 38 / 66 | 0.783 | 0.787 |
+| Outer quarter | 21 / 21 | 0.604 | 0.880 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Survey) · Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 67 observations · **79.22 km³ of bulk fallout** includes 52.66 km³ inside the 0.841 cm isopach and 26.56 km³ (33.5%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 72.95 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 79.22 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +83,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 14 | 1.629 | 71.4% | 0 | — | 0.970 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Joint) | 99.99 | 10.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Subtotal) | 5.414 | 35.8% |
-| [II](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/II) | 5.414 | 35.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Unassigned) | 94.58 | 8.6% |
-
-All 77 complete sections constrained unassigned fallout. 67 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Unit II is the Plinian package. LV28-43-5 supplies a minimum without a unit assignment. The large remainder could include early Unit I, fine ash associated with Unit III and ash inseparable from Unit II.
-
-The soft volume range is 39.61–158.4 km³, based on the published single field (79.22 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 38 / 66 | 0.759 | 0.892 |
-| Outer quarter | 21 / 21 | 0.717 | 0.895 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

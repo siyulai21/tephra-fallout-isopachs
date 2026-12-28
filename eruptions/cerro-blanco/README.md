@@ -2,7 +2,28 @@
 
 **Eruption age** ~4.2 ka cal BP · **Mapped fallout** Caldera-forming CB2 fallout, including basal CB21 and sustained CB22. [Dating reference](https://doi.org/10.3989/egeol.43438.515)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-blanco/Single) · **113.6 km³** · 18 sections, including 15 complete logs and 3 lower bounds. The segmented exponential beyond 26.2 cm contributes 88.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 15 / 15 | 0.740 | 0.684 |
+| Spatial blocks · minimum | 3 / 3 | 0.000 | 0.000 |
+| Outer quarter · measured | 5 / 5 | 1.410 | 1.235 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-blanco/Survey) · Caldera-forming CB2 fallout, including basal CB21 and sustained CB22
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **98.21 km³ of bulk fallout** includes 11.45 km³ inside the 22.6 cm isopach and 86.76 km³ (88.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 65.59 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 98.21 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

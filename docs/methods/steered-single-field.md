@@ -1,6 +1,6 @@
 # Steered Phase Shapes for the publication catalogue
 
-Use `tephra-isopachs fit aso-4 --output results/aso` for the primary single field. Use a fresh output directory for each fit. [Browse maps](../../eruptions/README.md) · [Download volumes, diagnostics and reviews](../../comparisons/principal-volumes.csv) · [Earlier Regional Reach edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c494a31a826e40affeac36cdbec86d88bb882677/eruptions)
+Use `tephra-isopachs sections aso-4 --output results/aso` for the primary [whole-section field](section-evidence.md). Use `tephra-isopachs fit aso-4 --output results/survey` to reproduce the signed source survey. Use a fresh output directory for each fit. [Browse maps](../../eruptions/README.md) · [Download volumes, diagnostics and reviews](../../comparisons/principal-volumes.csv) · [Earlier Regional Reach edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c494a31a826e40affeac36cdbec86d88bb882677/eruptions)
 
 ## What the surface represents
 

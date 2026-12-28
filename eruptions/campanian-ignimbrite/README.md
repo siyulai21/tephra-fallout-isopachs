@@ -2,7 +2,63 @@
 
 **Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **411.7 km³** · 217 sections, including 161 complete logs and 56 lower bounds. The segmented exponential beyond 1.41 cm contributes 31.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+3 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 141 / 141 | 1.682 | 1.607 |
+| Spatial blocks · minimum | 56 / 56 | 0.723 | 0.717 |
+| Spatial blocks · range | 11 / 11 | 0.798 | 0.702 |
+| Spatial blocks · upper | 9 / 9 | 0.046 | 0.046 |
+| Outer quarter · measured | 51 / 51 | 1.021 | 1.012 |
+| Outer quarter · range | 1 / 1 | 0.366 | 0.315 |
+| Outer quarter · upper | 3 / 3 | 0.131 | 0.148 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 370.7 | 37.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.11 | 84.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 4.361 | 77.0% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.43 | 85.1% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.195 | 92.6% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 5.125 | 88.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 354.6 | 34.9% |
+
+All 161 complete sections constrained unassigned fallout. 147 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+Only one bracket constrains the extrapolation for B, C, D.
+
+The soft volume range is 205.8–823.3 km³, based on the whole-section single field (411.7 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 120 / 141 | 1.403 | 1.708 |
+| Outer quarter | 51 / 51 | 0.580 | 1.012 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Survey) · Plinian and co-ignimbrite airfall (Y-5)
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 220 observations · **415.4 km³ of bulk fallout** includes 279.6 km³ inside the 1.41 cm isopach and 135.8 km³ (32.7%) in the segmented exponential tail. The extended-perimeter screen retains 36 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 386 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 415.4 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,33 +90,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 51 | 1.600 | 96.1% | 0 | — | 0.927 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 462 | 34.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.39 | 87.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 3.603 | 77.6% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.456 | 91.0% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.266 | 92.7% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 6.069 | 89.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 445.6 | 32.3% |
-
-All 161 complete sections constrained unassigned fallout. 147 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
-
-Only one bracket constrains the extrapolation for B, C, D.
-
-The soft volume range is 207.7–830.8 km³, based on the published single field (415.4 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 120 / 141 | 1.225 | 1.656 |
-| Outer quarter | 51 / 51 | 0.617 | 0.953 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

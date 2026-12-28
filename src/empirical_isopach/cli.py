@@ -40,6 +40,9 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
+    sections = commands.add_parser("sections", help="Reconstruct registered section and joint SPS fields")
+    sections.add_argument("slug", help="Eruption slug in the catalogue")
+    sections.add_argument("--output", type=Path, required=True, help="Empty or new directory")
     joint = commands.add_parser("joint", help="Develop a joint field from a phase register")
     joint.add_argument("source", help="Slug with registered phases_file or source phase CSV")
     joint.add_argument("--phases", required=True, nargs="+", help="Disjoint phase names in the target")
@@ -113,6 +116,15 @@ def main(argv=None):
             models = {key: with_transport(models[key], args.transport) for key in keys}
         except ValueError as exc:
             parser.error(str(exc))
+    if args.command == "sections":
+        from .joint_sps.export import export
+        try:
+            result = export(args.slug, args.output)
+        except (ValueError, FileNotFoundError) as exc:
+            parser.error(str(exc))
+        for key, volume in result["volumes_km3"].items():
+            print(f"{key}  {volume:.6g} km³")
+        return
     if args.command == "joint":
         from .models.joint_review import run
         with using_numerics("accelerated"):

@@ -2,7 +2,51 @@
 
 **Eruption age** 12,393–10,389 cal yr BP · **Mapped fallout** Main pumice fall, MC4C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Single) · **5.953 km³** · 64 sections, including 1 complete log and 63 lower bounds. The segmented exponential beyond 24 cm contributes 25.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · minimum | 63 / 63 | 0.524 | 0.320 |
+| Spatial blocks · range | 1 / 1 | 0.697 | 0.292 |
+| Outer quarter · minimum | 15 / 15 | 1.290 | 0.940 |
+| Outer quarter · range | 1 / 1 | 0.450 | 0.044 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Joint) | 4.709 | 26.0% |
+| [MC4C](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/MC4C) | 4.709 | 26.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. Only the MC4C main pumice is mappable. One complete log cannot resolve the distribution of MC4A and MC4B.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 2.976–11.91 km³, based on the whole-section single field (5.953 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 0 / 0 | — | — |
+| Outer quarter | 0 / 0 | — | — |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Survey) · Main pumice fall, MC4C
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **4.529 km³ of bulk fallout** includes 3.406 km³ inside the 11.3 cm isopach and 1.123 km³ (24.8%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 4.447 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 4.529 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,26 +78,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 15 | 1.261 | 100.0% | 0 | — | 0.599 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Joint) | 4.8 | 25.7% |
-| [MC4C](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/MC4C) | 4.8 | 25.7% |
-
-No separate excess map is supported. A subtotal can omit fallout. Only the MC4C main pumice is mappable. One complete log cannot resolve the distribution of MC4A and MC4B.
-
-The soft volume range is 2.265–9.059 km³, based on the published single field (4.529 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 0 / 0 | — | — |
-| Outer quarter | 0 / 0 | — | — |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

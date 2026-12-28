@@ -2,7 +2,54 @@
 
 **Eruption age** 54 ± 3 ka · **Mapped fallout** US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1). [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Single) · **1.903 km³** · 24 sections, including 11 complete logs and 13 lower bounds. The segmented exponential beyond 10.1 cm contributes 73.8%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 10 / 10 | 3.553 | 3.433 |
+| Spatial blocks · minimum | 13 / 13 | 0.915 | 0.779 |
+| Spatial blocks · range | 1 / 1 | 7.644 | 7.238 |
+| Outer quarter · measured | 5 / 5 | 6.878 | 6.472 |
+| Outer quarter · minimum | 1 / 1 | 5.127 | 4.721 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.3438 | 66.4% |
+| [US2-A](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/US2-A) | 0.3438 | 66.4% |
+
+No separate excess map is supported. A subtotal can omit fallout. The US2-A fit misses much of the inferred wider blanket. Six positive differences, including uncertain attribution offshore, cannot establish another footprint. Use the single field for the broader target.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.9514–3.806 km³, based on the whole-section single field (1.903 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 0.18 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 10 / 10 | 2.724 | 3.433 |
+| Outer quarter | 5 / 5 | 4.585 | 6.472 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Survey) · US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 24 observations · **1.269 km³ of bulk fallout** includes 0.3325 km³ inside the 6.73 cm isopach and 0.9364 km³ (73.8%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.325 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.269 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +81,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 5 | 1.839 | 100.0% | 1 | 1.156 | 1.456 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.2181 | 60.0% |
-| [US2-A](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/US2-A) | 0.2181 | 60.0% |
-
-No separate excess map is supported. A subtotal can omit fallout. The US2-A fit misses much of the inferred wider blanket. Six positive differences, including uncertain attribution offshore, cannot establish another footprint. Use the single field for the broader target.
-
-The soft volume range is 0.6345–2.538 km³, based on the published single field (1.269 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 0.17 times the reference and falls outside this range.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 10 / 10 | 2.763 | 0.841 |
-| Outer quarter | 5 / 5 | 4.846 | 1.455 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

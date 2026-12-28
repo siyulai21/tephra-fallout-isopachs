@@ -2,7 +2,58 @@
 
 **Eruption age** April 1815 CE · **Mapped fallout** Preserved fallout sequence including basal F-1. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Single) · **94.59 km³** · 81 sections, including 20 complete logs and 61 lower bounds. The segmented exponential beyond 5.05 cm contributes 62.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 19 / 19 | 0.881 | 0.807 |
+| Spatial blocks · minimum | 61 / 61 | 0.273 | 0.098 |
+| Spatial blocks · range | 1 / 1 | 1.594 | 1.189 |
+| Outer quarter · measured | 15 / 15 | 3.908 | 3.503 |
+| Outer quarter · minimum | 4 / 4 | 3.384 | 2.978 |
+| Outer quarter · range | 1 / 1 | 5.476 | 5.070 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 98.97 | 69.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.47 | 51.2% |
+| [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07454 | 3.0% |
+| [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.4077 | 24.7% |
+| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.35 | 58.2% |
+| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.638 | 58.4% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 96.5 | 69.5% |
+
+All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 47.29–189.2 km³, based on the whole-section single field (94.59 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 19 / 19 | 0.891 | 0.807 |
+| Outer quarter | 15 / 15 | 4.285 | 3.503 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Survey) · Preserved fallout sequence including basal F-1
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 75 observations · **63.57 km³ of bulk fallout** includes 24.29 km³ inside the 3.36 cm isopach and 39.28 km³ (61.8%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 53.15 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 63.57 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,31 +85,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 17 | 1.846 | 100.0% | 1 | 0.324 | 1.423 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 119.1 | 74.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.585 | 52.0% |
-| [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07337 | 2.8% |
-| [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.3867 | 24.6% |
-| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.3692 | 59.0% |
-| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.756 | 58.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 116.5 | 75.3% |
-
-All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
-
-The soft volume range is 31.78–127.1 km³, based on the published single field (63.57 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 19 / 19 | 1.033 | 0.837 |
-| Outer quarter | 15 / 15 | 4.174 | 1.831 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

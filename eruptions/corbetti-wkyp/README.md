@@ -2,7 +2,55 @@
 
 **Eruption age** 1.2–1.6 ka BP · **Mapped fallout** Wendo Koshe Younger Pumice and its distal ash. [Dating reference](https://doi.org/10.1016/j.quascirev.2025.109685)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Single) · **3.265 km³** · 44 sections, including 31 complete logs and 13 lower bounds. The segmented exponential beyond 2 cm contributes 39.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 29 / 29 | 1.067 | 0.990 |
+| Spatial blocks · minimum | 13 / 13 | 0.088 | 0.088 |
+| Spatial blocks · upper | 2 / 2 | 0.649 | 0.793 |
+| Outer quarter · measured | 5 / 5 | 5.283 | 5.001 |
+| Outer quarter · minimum | 4 / 4 | 0.217 | 0.055 |
+| Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Joint) | 1.038 | 18.3% |
+| [WKYP](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/WKYP) | 1.038 | 18.3% |
+
+No separate excess map is supported. A subtotal can omit fallout. Only the WKYP package is mapped. Four positive differences cannot establish the separate distribution of distal ash. The subtotal is less than half the single-field volume.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 1.633–6.531 km³, based on the whole-section single field (3.265 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 0.32 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 29 / 29 | 1.851 | 0.990 |
+| Outer quarter | 5 / 5 | 5.203 | 5.001 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Survey) · Wendo Koshe Younger Pumice and its distal ash
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 44 observations · **3.267 km³ of bulk fallout** includes 1.985 km³ inside the 2 cm isopach and 1.281 km³ (39.2%) in the segmented exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.093 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.267 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +82,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 9 | 1.697 | 100.0% | 0 | — | 2.272 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Joint) | 1.004 | 18.6% |
-| [WKYP](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/WKYP) | 1.004 | 18.6% |
-
-No separate excess map is supported. A subtotal can omit fallout. Only the WKYP package is mapped. Four positive differences cannot establish the separate distribution of distal ash. The subtotal is less than half the single-field volume.
-
-The soft volume range is 1.633–6.533 km³, based on the published single field (3.267 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 0.31 times the reference and falls outside this range.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 29 / 29 | 1.930 | 0.934 |
-| Outer quarter | 5 / 5 | 5.290 | 4.117 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

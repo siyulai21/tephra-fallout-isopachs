@@ -75,7 +75,8 @@ def _term(data, groups, components, weight, *, direction=None):
     return evaluate
 
 
-def _evidence(table, sections, components):
+def _blocks(table, sections, components):
+    """Share operators and location weights between calibration and geometry."""
     owners = tuple(c.owner for c in components)
     rows, groups, labels, sides = [], [], [], []
     open_sections = set()
@@ -122,12 +123,16 @@ def _evidence(table, sections, components):
         obs.log_value[high] = obs.interval_log_upper[high]
         obs.interval_log_upper[side != 0] = np.nan
         obs.censored[side != 0] = obs.lower_censored[side != 0] = False
-        yield _term(obs, groups, components, weight, direction=side)
+        yield obs, groups, weight, side, None
     if totals:
         all_parts = (tuple(range(len(components))),)
         weight = np.array([visits[s] for s in totals])
-        yield _term(selected, [all_parts] * len(totals), components, weight,
-                    direction=selected.reported_minimum.astype(int))
+        yield selected, [all_parts] * len(totals), weight, selected.reported_minimum.astype(int), totals
+
+
+def _evidence(table, sections, components):
+    for data, groups, weight, side, _ in _blocks(table, sections, components):
+        yield _term(data, groups, components, weight, direction=side)
 
 
 def penalty(log_volume, offsets, target, factor):
@@ -269,6 +274,15 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
 
 
 def fit(table, *, resolution=(289, 480), split=None, exclude=(), factor=VOLUME_FACTOR, segmented=True):
-    """Return (unconstrained, regularized). No prior is applied without a reference."""
+    """Return the initialization control and the evidence-conditioned joint fit.
+
+    Non-segmented or custom-prior experiments retain the historical API.
+    """
+    if segmented and factor == VOLUME_FACTOR:
+        from .evidence import reconstruct
+        _, _, base, result, _ = reconstruct(table, resolution=resolution, split=split, exclude=exclude)
+        if result is None:
+            raise ValueError("No named phase with a resolved terminal contour")
+        return base, result
     return assemble(table, *prepare(table, resolution=resolution, split=split, exclude=exclude),
                     factor=factor, segmented=segmented)

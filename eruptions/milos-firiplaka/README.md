@@ -2,7 +2,28 @@
 
 **Eruption age** c. 37 ka · **Mapped fallout** Undivided primary fallout of the CA7 eruption in the Aegean Sea. [Dating reference](https://doi.org/10.1029/2021GC010011)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#milos-firiplaka/Single) · **1.949 km³** · 14 sections, including 12 complete logs and 2 lower bounds. The segmented exponential beyond 1.19 cm contributes 34.8%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 12 / 12 | 0.700 | 0.702 |
+| Spatial blocks · minimum | 2 / 2 | 0.875 | 0.883 |
+| Outer quarter · measured | 4 / 4 | 0.857 | 0.866 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#milos-firiplaka/Survey) · Undivided primary fallout of the CA7 eruption in the Aegean Sea
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 14 observations · **1.945 km³ of bulk fallout** includes 1.268 km³ inside the 1.19 cm isopach and 0.6767 km³ (34.8%) in the segmented exponential tail. The limited-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.753 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.945 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

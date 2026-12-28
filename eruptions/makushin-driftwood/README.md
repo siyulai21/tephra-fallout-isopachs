@@ -2,7 +2,60 @@
 
 **Eruption age** c. 7.9 cal ka BP · **Mapped fallout** Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap). [Dating reference](https://doi.org/10.14509/32059)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Single) · **0.9696 km³** · 85 sections, including 27 complete logs and 58 lower bounds. The segmented exponential beyond 3.57 cm contributes 42.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 23 / 23 | 0.790 | 0.630 |
+| Spatial blocks · minimum | 58 / 58 | 0.626 | 0.386 |
+| Spatial blocks · range | 4 / 4 | 0.698 | 0.547 |
+| Outer quarter · measured | 6 / 6 | 1.577 | 1.171 |
+| Outer quarter · minimum | 13 / 13 | 1.203 | 0.807 |
+| Outer quarter · range | 3 / 3 | 0.931 | 0.661 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3113 | 65.4% |
+| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.06984 | 75.3% |
+| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02647 | 74.3% |
+| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1647 | 56.9% |
+| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.0503 | 74.9% |
+
+No separate excess map is supported. A subtotal can omit fallout. The Lerner sections resolve PL, PM, PU and Mcap separately. The northern valleys dominate the partition. Thick eastern beds near Dutch Harbor contrast with nearby thin markers. Both blocked and distal errors on measured sections exceed those of the single field.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+Only one bracket constrains the extrapolation for PL.
+
+The soft volume range is 0.4848–1.939 km³, based on the whole-section single field (0.9696 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 0.32 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 23 / 23 | 0.878 | 0.630 |
+| Outer quarter | 6 / 6 | 1.803 | 1.171 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Survey) · Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 85 observations · **0.6466 km³ of bulk fallout** includes 0.3752 km³ inside the 2.38 cm isopach and 0.2714 km³ (42.0%) in the segmented exponential tail. The extended-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.613 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6466 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,33 +87,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 6 | 1.473 | 83.3% | 13 | 1.105 | 0.629 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3156 | 67.5% |
-| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.07911 | 76.0% |
-| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02862 | 74.8% |
-| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1531 | 56.7% |
-| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.0547 | 81.3% |
-
-No separate excess map is supported. A subtotal can omit fallout. The Lerner sections resolve PL, PM, PU and Mcap separately. The northern valleys dominate the partition. Thick eastern beds near Dutch Harbor contrast with nearby thin markers. Both blocked and distal errors on measured sections exceed those of the single field.
-
-Only one bracket constrains the extrapolation for PU, PL.
-
-The soft volume range is 0.3233–1.293 km³, based on the published single field (0.6466 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 0.49 times the reference and falls outside this range.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 23 / 23 | 0.767 | 0.543 |
-| Outer quarter | 6 / 6 | 1.247 | 0.629 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

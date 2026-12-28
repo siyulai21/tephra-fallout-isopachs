@@ -2,7 +2,34 @@
 
 **Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout including the conditional Paradise Falls pumice minimum. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **0.9018 km³** · 276 sections, including 189 complete logs and 87 lower bounds. The segmented exponential beyond 0.0186 cm contributes 6.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+The outer contour encloses 195 of 276 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 183 / 183 | 1.071 | 1.059 |
+| Spatial blocks · minimum | 87 / 87 | 0.416 | 0.404 |
+| Spatial blocks · range | 5 / 5 | 0.884 | 0.884 |
+| Spatial blocks · upper | 1 / 1 | 3.728 | 3.883 |
+| Outer quarter · measured | 58 / 58 | 1.911 | 1.887 |
+| Outer quarter · minimum | 10 / 10 | 0.471 | 0.409 |
+| Outer quarter · upper | 1 / 1 | 4.086 | 4.241 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Survey) · May 18 fallout including the conditional Paradise Falls pumice minimum
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 274 observations · **0.941 km³ of bulk fallout** includes 0.8818 km³ inside the 0.0186 cm isopach and 0.05915 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9295 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.941 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

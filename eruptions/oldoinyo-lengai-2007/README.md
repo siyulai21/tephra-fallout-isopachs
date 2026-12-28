@@ -2,7 +2,32 @@
 
 **Eruption age** 2007–08 CE · **Mapped fallout** Cumulative ash and lapilli fall across all explosive phases. [Dating reference](https://doi.org/10.1186/s13617-015-0032-z)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007/Single) · **0.01821 km³** · 171 sections, including 150 complete logs and 21 lower bounds. The segmented exponential beyond 2.01 cm contributes 55.9%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 104 / 104 | 0.505 | 0.501 |
+| Spatial blocks · minimum | 21 / 21 | 0.787 | 0.763 |
+| Spatial blocks · range | 41 / 41 | 0.335 | 0.337 |
+| Spatial blocks · upper | 5 / 5 | 0.034 | 0.044 |
+| Outer quarter · measured | 15 / 15 | 0.283 | 0.283 |
+| Outer quarter · minimum | 7 / 7 | 0.902 | 0.902 |
+| Outer quarter · range | 21 / 21 | 0.393 | 0.393 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007/Survey) · Cumulative ash and lapilli fall across all explosive phases
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 171 observations · **0.01809 km³ of bulk fallout** includes 0.007981 km³ inside the 2 cm isopach and 0.0101 km³ (55.9%) in the segmented exponential tail. The extended-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.01808 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.01809 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

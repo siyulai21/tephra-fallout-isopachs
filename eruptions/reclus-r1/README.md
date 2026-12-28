@@ -2,7 +2,30 @@
 
 **Eruption age** ~14.9 cal ka BP · **Mapped fallout** Whole primary R1 fall, including three successive beds at Lago Dorotea. [Dating reference](https://doi.org/10.5027/andgeoV38n1-a06)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1/Single) · **14.97 km³** · 32 sections, including 30 complete logs and 2 lower bounds. The segmented exponential beyond 2.04 cm contributes 27.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 24 / 24 | 0.754 | 0.732 |
+| Spatial blocks · minimum | 2 / 2 | 0.735 | 0.716 |
+| Spatial blocks · range | 6 / 6 | 0.245 | 0.246 |
+| Outer quarter · measured | 6 / 6 | 0.380 | 0.380 |
+| Outer quarter · range | 2 / 2 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1/Survey) · Whole primary R1 fall, including three successive beds at Lago Dorotea
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 32 observations · **14.67 km³ of bulk fallout** includes 10.67 km³ inside the 2 cm isopach and 3.993 km³ (27.2%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.72 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.67 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

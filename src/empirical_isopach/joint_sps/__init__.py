@@ -1,1 +1,1 @@
-"""Experimental joint reconstruction on independently supported SPS templates."""
+"""Section-conditioned single-field and joint Steered Phase Shapes."""

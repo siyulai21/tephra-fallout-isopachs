@@ -1,5 +1,7 @@
 # Cross-eruption results
 
+[Primary volumes](principal-volumes.csv) use the [whole-section SPS fit](../docs/methods/section-evidence.md). Read `principal_volume_km3` with the `section_*` fields. The `joint_km3` alternative can be a named subtotal. Check its [components](joint-volumes.csv) and [held-out errors](joint-scores.csv). The original accepted survey has its own `survey_volume_km3`, `mapped_fallout`, grid, tail, quartiles, coverage and site count. Those diagnostics apply only to the source survey.
+
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
 [Single-field Steered Phase Shapes](../docs/methods/steered-single-field.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, the anchored segmented exponential estimate and four alternatives, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-churui-tamar/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)

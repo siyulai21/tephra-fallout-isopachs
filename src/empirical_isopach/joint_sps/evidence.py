@@ -1,0 +1,362 @@
+"""Fit bounds on segmented SPS fields, conditional on the survey or phase templates."""
+from collections import Counter, defaultdict
+from dataclasses import replace
+
+import numpy as np
+from scipy.optimize import minimize, minimize_scalar
+from scipy.special import logsumexp
+
+from ..models.footprints import LOG2, event
+from ..visualization.contour_limits import inner_contour, near_levels, outer_contour
+from . import fit
+from .continuation import project
+from .section_geometry import _radius
+from .templates import certain, resolve
+
+
+def _reserves(table, owners):
+    """Reserve only disjoint, resolved lower endpoints. Never split a pooled map."""
+    result = defaultdict(list)
+    d = table.data.reported_bounds()
+    for i, row in enumerate(table.readings):
+        if not certain(row) or (d.censored[i] and not d.lower_censored[i]):
+            continue
+        ids = resolve(row.phases, owners)
+        if ids:
+            result[row.section].append((ids, d.log_value[i]))
+    return result
+
+
+def _ceiling(labels, reserves, n):
+    """Log of the sum with each directly measured package at least its lower end.
+
+    Gives the largest violation across all complements without treating a
+    derived difference as another observation. Unknown beds stay in the sum.
+    """
+    ii, jj, group, floor = [], [], [], []
+    for i, name in enumerate(labels):
+        for indices, lo in reserves.get(name, ()):
+            group.extend([len(floor)] * len(indices))
+            ii.extend([i] * len(indices))
+            jj.extend(indices)
+            floor.append(lo)
+    ii, jj, group = (np.asarray(a, int) for a in (ii, jj, group))
+    if len(set(zip(ii, jj))) != len(ii):
+        raise ValueError("Overlapping package reservations")
+    first = np.flatnonzero(np.diff(group, prepend=-1))
+
+    def evaluate(z):
+        if z.shape != (len(labels), n):
+            raise ValueError("Unexpected component matrix")
+        values = z.copy()
+        active = np.ones(z.shape, bool)
+        if len(first):
+            low = np.logaddexp.reduceat(z[ii, jj], first) < floor
+            active[ii, jj] = ~low[group]
+            values[~active] = -np.inf
+            k = first[low]
+            values[ii[k], jj[k]] = np.asarray(floor)[low]
+        total = logsumexp(values, axis=1)
+        return total, np.exp(z - total[:, None]) * active
+
+    return evaluate
+
+
+def _block(data, groups, weight, side, labels, owners, reserves, pressure):
+    """One contribution per location shared between stack and bed evidence."""
+    counts = np.array(list(map(len, groups)))
+    at = np.repeat(np.arange(len(counts)), counts)
+    first = counts.cumsum() - counts
+    mask = np.full((len(at), len(owners)), -np.inf)
+    for i, group in enumerate(g for row in groups for g in row):
+        mask[i, list(group)] = 0.
+    obs = data.subset(at).reported_bounds()
+    sign = np.asarray(side)[at]
+    ceiling = _ceiling(labels, reserves, len(owners)) if labels is not None else None
+    high = np.where(data.interval, data.interval_log_upper, data.log_value)
+    finite = ~data.reported_minimum & (~data.lower_censored | data.interval)
+    sd = np.hypot(LOG2, data.log_sd)
+
+    def evaluate(logs):
+        z = logs[at] + mask
+        total = logsumexp(z, axis=1)
+        loss, grad = event(obs, total, robust=1.5)
+        # A structural inequality for a partly resolved package is a hinge.
+        # A reported minimum instead has a smooth survival likelihood.
+        satisfied = (sign != 0) & ~obs.censored & (sign * (total - obs.log_value) >= 0.)
+        loss[satisfied] = grad[satisfied] = 0.
+        logp = np.logaddexp.reduceat(-loss, first)
+        cost = weight @ (np.log(counts) - logp)
+        influence = weight[at] * grad * np.exp(-loss - logp[at])
+        score = np.add.reduceat(influence[:, None] * np.exp(z - total[:, None]), first, axis=0)
+        if ceiling and pressure:
+            budget, shares = ceiling(logs)
+            gap = np.where(finite, np.maximum((budget - high) / sd, 0.), 0.)
+            cost += .5 * pressure * (weight @ (gap * gap))
+            score += (pressure * weight * gap / sd)[:, None] * shares
+        return cost, score
+    return evaluate
+
+
+def _reliability(c):
+    # Shrink reach for thinly sampled phases by one location per parameter.
+    count = len(np.unique(c.observations.xy, axis=0))
+    return count / (count + 8.)
+
+
+def _reach(c, r, angle):
+    x, y = c.observations.xy.T
+    radius = np.hypot(x / c.field.axis, y * c.field.axis)
+    mid = np.median(radius[radius > 0.]) if np.any(radius > 0.) else 1.
+    weight = r / (r + mid)
+    # cos^6((a-b)/2) is positive semidefinite and vanishes on opposing rays.
+    # A score at one bearing therefore has no direct leverage on the opposite
+    # side. A common amplitude and shared observations can still couple them.
+    modes = np.arange(1, 4)
+    theta = angle[..., None] * modes
+    basis = np.concatenate((np.ones_like(theta[..., :1]), np.cos(theta), np.sin(theta)), axis=-1)
+    scales = np.sqrt(np.array([10., 15., 6., 1., 15., 6., 1.]) / 32.)
+    return .55 * _reliability(c) * weight[..., None] * basis * scales
+
+
+def _design(c, xy):
+    """Local response of the final projected map to a smooth change of reach."""
+    axis = c.field.axis
+    x, y = xy.T
+    u, v = x / axis, y * axis
+    r = np.hypot(u, v)
+    eps = 1.e-3
+
+    def logs(step):
+        q = _radius(r, c.field.radii[-1], step)
+        return c.logs(xy * np.divide(q, r, out=np.ones_like(r), where=r > 0.)[:, None])
+
+    slope = (logs(eps) - logs(-eps)) / (2. * eps)
+    if c.observations.reported_minimum.all():
+        slope = np.zeros_like(slope)
+    return np.column_stack((np.full(len(x), .25), slope[:, None] * _reach(c, r, np.arctan2(u, v))))
+
+
+def _flags(grid, levels):
+    """Count the existing review flags separately at every scale and level."""
+    import contourpy
+    from ..models import review
+
+    generator = contourpy.contour_generator(
+        x=np.r_[grid.angles, 2. * np.pi], y=grid.radii,
+        z=np.column_stack((grid.log10_cm, grid.log10_cm[:, 0])))
+    for cm in levels:
+        loops = review._polygons(generator, cm)
+        if not loops or len(loops) != 1 or grid.log10_cm[0, 0] < np.log10(cm):
+            yield None
+            continue
+        counts = review._measure_loop(loops[0], np.empty((0, 2)), np.empty(0, int))["by_scale"]
+        yield np.array([row[key] for row in counts.values()
+                        for key in ("inward_20", "inward_45", "outward_90")])
+
+
+def _safe(old, new, data):
+    """One closed vent-containing loop with no added bends on each reviewed rank."""
+    outer = outer_contour(new, data)
+    inner = inner_contour(new, data, outer)
+    shown = near_levels(new, outer["level_cm"], inner["level_cm"])
+    if not len(shown):
+        before = outer_contour(old, data)
+        if inner_contour(old, data, before)["level_cm"] is not None:
+            return False
+    levels = sorted(set(shown) | {cm for cm in (.1, .25, .5) if np.log10(cm) < new.log10_cm.max()})
+    for a, b in zip(_flags(old, levels), _flags(new, levels), strict=True):
+        if b is None or np.any(b > (a if a is not None else 0)):
+            return False
+    return True
+
+
+def _move(c, beta):
+    if c.observations.reported_minimum.all() or not beta.any():
+        # No finite thin-side evidence. Retain the starting shape and its
+        # assumed tail, and allow only a prior-regularized amount to move.
+        return c
+    f = c.field
+    bound = np.log(4.)
+    delta = bound * np.tanh((_reach(c, f.radii[:, None], f.angles) @ beta) / bound)
+    r = _radius(f.radii[:, None], f.radii[-1], delta)
+    if np.any(np.diff(r, axis=0) <= 0.):
+        return None
+    z = np.column_stack([np.interp(x, f.radii, y)
+                         for x, y in zip(r.T, f.log10_cm.T, strict=True)])
+    moved = project(c.name, c.owner, replace(f, log10_cm=z), c.observations,
+                    allow_short=c.name != "Survey")
+    return moved.segmented() if moved else None
+
+
+def _risk(model, terms, reserves):
+    """Measure excess above finite budgets, with one contribution per location."""
+    rows = [args for args in terms if args[-1] is not None]
+    if not rows:
+        return lambda trial: 0.
+    (d, _, weight, _, labels), = rows
+    use = ~d.reported_minimum & (~d.lower_censored | d.interval)
+    if not use.any():
+        return lambda trial: 0.
+    ceiling = _ceiling(np.asarray(labels)[use], reserves, len(model.components))
+    hi = np.where(d.interval, d.interval_log_upper, d.log_value)[use]
+    w = weight[use] / np.hypot(LOG2, d.log_sd[use])**2
+    xy = d.xy[use]
+
+    def risk(z):
+        positive = np.maximum(ceiling(z)[0] - hi, 0.)
+        return w @ (positive * positive)
+
+    initial = risk(model.log_components(xy))
+
+    def correction(trial):
+        # Project along the common log amplitude only. This preserves shares
+        # at every point. A reserved package never gives back unused room.
+        z = trial.log_components(xy)
+        if risk(z) <= initial + 1.e-12:
+            return 0.
+        lo, high = -LOG2, 0.
+        if risk(z + lo) > initial + 1.e-12:
+            return None
+        for _ in range(28):
+            mid = .5 * (lo + high)
+            if risk(z + mid) <= initial + 1.e-12:
+                lo = mid
+            else:
+                high = mid
+        return lo
+    return correction
+
+
+def refine(model, table, sections, *, pressure=1.):
+    """Penalized conditional update with exact re-screening and a shape veto."""
+    if not np.isfinite(pressure) or pressure < 0.:
+        raise ValueError("Use a finite nonnegative budget weight")
+    if table is None or sections is None:
+        raise ValueError("Supply the phase register and reduced sections for a joint fit")
+    if not all(c.terminal.get("segmented") for c in model.components):
+        raise ValueError("Budget fitting requires segmented SPS templates")
+    reserves = _reserves(table, model.owners)
+    terms = []
+    blocks = list(fit._blocks(table, sections, model.components))
+    correction = _risk(model, blocks, reserves)
+    for args in blocks:
+        xy = args[0].xy
+        jac = np.stack([_design(c, xy) for c in model.components], axis=1)
+        term = _block(*args, model.owners, reserves, pressure)
+        terms.append((xy, model.log_components(xy), jac, term))
+    mass = np.log(list(model.volumes.values()))
+    # First-order homothetic area response at the pivot. The trial uses
+    # the rebuilt volumes, including changes of terminal support and slope.
+    slope = np.zeros((len(mass), 8))
+    slope[:, 0] = .25
+    slope[:, 1] = -.55 * np.sqrt(10. / 32.)
+    for i, c in enumerate(model.components):
+        slope[i, 1] *= 0. if c.observations.reported_minimum.all() else _reliability(c)
+
+    def objective(v, candidate=None):
+        step = v.reshape(-1, 8)
+        cost, grad = .5 * (v @ v), step.copy()
+        for xy, z, jac, term in terms:
+            mu = (z + np.einsum('ijk,jk->ij', jac, step) if candidate is None
+                  else candidate.log_components(xy))
+            loss, score = term(mu)
+            cost += loss
+            grad += np.einsum('ijk,ij->jk', jac, score)
+        if model.prior_km3:
+            logs = mass + np.sum(step * slope, axis=1) if candidate is None else np.log(list(candidate.volumes.values()))
+            extra, score = fit.penalty(logs, np.zeros(len(mass)), model.prior_km3, model.factor)
+            cost += extra
+            grad += score[:, None] * slope
+        return cost, grad.ravel()
+
+    start = np.zeros(8 * len(mass))
+    result = minimize(objective, start, method="L-BFGS-B", jac=True,
+                      bounds=[(-3., 3.)] * len(start), options={"maxls": 50})
+    if not result.success or not np.isfinite(result.fun):
+        raise ArithmeticError(result.message)
+    initial = objective(start)[0]
+    status = "retained"
+    for scale, geometry in ((1., True), (.5, True), (.25, True), (1., False), (.5, False)):
+        v = scale * result.x
+        step = v.reshape(-1, 8)
+        if not geometry:
+            step[:, 1:] = 0.
+        parts = tuple(_move(c, row[1:]) for c, row in zip(model.components, step, strict=True))
+        if not all(parts):
+            status = "no bounded anchor"
+            continue
+        trial = replace(model, components=parts, offsets=model.offsets + .25 * step[:, 0])
+        shift = correction(trial)
+        if shift is None:
+            status = "budget veto"
+            continue
+        step[:, 0] += shift / .25
+        trial = replace(trial, offsets=trial.offsets + shift)
+        log_change = np.log(list(trial.volumes.values())) - mass
+        if np.any(np.abs(log_change) > np.log(1.5)):
+            status = "volume veto"
+            continue
+        gain = initial - objective(v, trial)[0]
+        if not np.isfinite(gain):
+            raise ArithmeticError("Invalid projected budget objective")
+        if gain <= 1.e-7:
+            status = "no gain"
+            continue
+        pairs = zip(model.components, model.offsets, parts, trial.offsets, strict=True)
+        if all(_safe(a.grid(u), b.grid(w), b.observations) for a, u, b, w in pairs):
+            status = "geometry" if any(a is not b for a, b in zip(model.components, parts, strict=True)) else "amount"
+            return trial, dict(scale=scale, gain=float(gain), status=status, shift=shift)
+        status = "shape veto"
+    return model, dict(scale=0., gain=0., status=status, shift=0.)
+
+
+def survey(component):
+    """Condition the amount only, with the same amplitude prior as a named field."""
+    d = component.observations
+    model = fit.Joint((component,), np.zeros(1), None, 0, (), "")
+    stay = dict(status="retained", gain=0.)
+    if not component.terminal.get("segmented"):
+        raise ValueError("Expected a segmented single field")
+    if not d.reported_minimum.any():
+        return model, stay
+    counts = Counter(map(tuple, d.xy))
+    weight = np.array([1. / counts[tuple(p)] for p in d.xy])
+    measured = d.reported_bounds()
+    initial = component.logs(d.xy)
+    width = np.log(1.5)
+
+    def objective(a):
+        return weight @ event(measured, initial + a, robust=1.5)[0] + .5 * (a / width)**2
+
+    # An explicitly reported upper bound must not acquire a larger overrun.
+    upper = d.censored & ~d.lower_censored
+    room = np.min((d.log_value - initial)[upper], initial=width)
+    proposed = minimize_scalar(objective, bounds=(-width, max(0., room)), method="bounded")
+    if not proposed.success or not np.isfinite(proposed.fun):
+        raise ArithmeticError("Nonfinite section amount fit")
+    for step in (1., .5, .25):
+        a = step * proposed.x
+        gain = objective(0.) - objective(a)
+        if gain > 1.e-7 and _safe(component.grid(), component.grid(a), d):
+            return replace(model, offsets=np.array([a])), dict(status="amount", gain=float(gain))
+    return model, stay
+
+
+def reconstruct(table, *, resolution=(289, 480), split=None, exclude=()):
+    """Fit both section products from one training register.
+
+    Return the reduction, single field, pre-update joint fit, final joint fit
+    and decisions. A missing supported field stays absent in held-out folds.
+    """
+    prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude)
+    sections, _, reference, named, _ = prepared
+    single = base = joint = None
+    decisions = {}
+    if reference is not None:
+        single, decisions["single"] = survey(reference.segmented())
+    if named:
+        _, base = fit.assemble(table, *prepared,
+                               published_km3=single.volume_km3 if single else None)
+        joint, decisions["joint"] = refine(base, table, sections)
+    return sections, single, base, joint, decisions

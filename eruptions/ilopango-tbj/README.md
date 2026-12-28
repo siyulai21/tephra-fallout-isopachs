@@ -2,7 +2,61 @@
 
 **Eruption age** 431 ± 2 CE (Smith et al.) · **Mapped fallout** Total primary airfall. [Dating reference](https://doi.org/10.1073/pnas.2003008117)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Single) · **71.02 km³** · 166 sections, including 75 complete logs and 91 lower bounds. The segmented exponential beyond 3.57 cm contributes 49.8%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+17 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 63 / 63 | 1.480 | 1.320 |
+| Spatial blocks · minimum | 91 / 91 | 0.746 | 0.515 |
+| Spatial blocks · range | 12 / 12 | 1.064 | 1.005 |
+| Outer quarter · measured | 30 / 30 | 1.793 | 1.481 |
+| Outer quarter · minimum | 9 / 9 | 2.755 | 2.349 |
+| Outer quarter · range | 2 / 2 | 1.434 | 1.434 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 75.02 | 77.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 16.76 | 55.3% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.5944 | 90.3% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3787 | 56.0% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 15.78 | 54.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 58.27 | 84.0% |
+
+All 75 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+Only one bracket constrains the extrapolation for A.
+
+The soft volume range is 35.51–142 km³, based on the whole-section single field (71.02 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 63 / 63 | 1.557 | 1.320 |
+| Outer quarter | 30 / 30 | 1.393 | 1.481 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Survey) · Total primary airfall
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **47.47 km³ of bulk fallout** includes 23.74 km³ inside the 2.38 cm isopach and 23.72 km³ (50.0%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.34 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 47.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,32 +88,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 31 | 1.335 | 96.8% | 8 | 0.848 | 0.612 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 64.59 | 71.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 21.21 | 57.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.7216 | 90.6% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3705 | 58.4% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 20.12 | 56.4% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 43.38 | 78.2% |
-
-All 75 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
-
-Only one bracket constrains the extrapolation for A.
-
-The soft volume range is 23.73–94.94 km³, based on the published single field (47.47 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 63 / 63 | 2.142 | 1.272 |
-| Outer quarter | 30 / 30 | 1.410 | 0.627 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

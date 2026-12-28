@@ -2,7 +2,30 @@
 
 **Eruption age** 18.46 ± 0.50 cal ka BP · **Mapped fallout** Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano. [Dating reference](https://doi.org/10.1017/qua.2018.81)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho/Single) · **16.2 km³** · 11 sections, including 10 complete logs and 1 lower bound. The segmented exponential beyond 2.55 cm contributes 12.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 7 / 9 | 0.378 | 0.366 |
+| Spatial blocks · minimum | 1 / 1 | 0.466 | 0.466 |
+| Spatial blocks · range | 0 / 1 | — | — |
+| Outer quarter · measured | 0 / 2 | — | — |
+| Outer quarter · range | 0 / 1 | — | — |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho/Survey) · Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 11 observations · **15.09 km³ of bulk fallout** includes 13.27 km³ inside the 2.38 cm isopach and 1.815 km³ (12.0%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 14.74 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 15.09 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

@@ -2,7 +2,33 @@
 
 **Eruption age** c. 8,700 years ago · **Mapped fallout** Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines. [Dating reference](https://doi.org/10.14509/32059)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-nateekin/Single) · **1.907 km³** · 35 sections, including 25 complete logs and 10 lower bounds. The segmented exponential beyond 12.3 cm contributes 55.9%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 12 / 17 | 0.576 | 0.604 |
+| Spatial blocks · minimum | 7 / 10 | 0.161 | 0.071 |
+| Spatial blocks · range | 5 / 6 | 0.317 | 0.150 |
+| Spatial blocks · upper | 2 / 2 | 0.000 | 0.036 |
+| Outer quarter · measured | 3 / 3 | 0.610 | 0.679 |
+| Outer quarter · minimum | 2 / 2 | 0.015 | 0.000 |
+| Outer quarter · range | 2 / 2 | 0.196 | 0.073 |
+| Outer quarter · upper | 2 / 2 | 0.005 | 0.109 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-nateekin/Survey) · Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 35 observations · **1.477 km³ of bulk fallout** includes 0.6509 km³ inside the 9.51 cm isopach and 0.8257 km³ (55.9%) in the segmented exponential tail. The limited-perimeter screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 1.229 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.477 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

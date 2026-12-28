@@ -2,7 +2,30 @@
 
 **Eruption age** ca. 400 ka · **Mapped fallout** Plinian pumice, terminal ash and intercalated pumice falls. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2025.108345)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani/Single) · **2.627 km³** · 17 sections, including 11 complete logs and 6 lower bounds. The segmented exponential beyond 203 cm contributes 70.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 9 / 9 | 1.780 | 1.690 |
+| Spatial blocks · minimum | 6 / 6 | 0.820 | 0.699 |
+| Spatial blocks · range | 2 / 2 | 0.549 | 0.602 |
+| Outer quarter · measured | 4 / 4 | 1.200 | 0.910 |
+| Outer quarter · minimum | 1 / 1 | 1.162 | 0.871 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani/Survey) · Plinian pumice, terminal ash and intercalated pumice falls
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **1.969 km³ of bulk fallout** includes 0.5768 km³ inside the 152 cm isopach and 1.392 km³ (70.7%) in the segmented exponential tail. The limited-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 1.715 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.969 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

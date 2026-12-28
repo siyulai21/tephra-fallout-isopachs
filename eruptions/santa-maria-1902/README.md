@@ -2,7 +2,57 @@
 
 **Eruption age** 1902–1903 · **Mapped fallout** Plinian pumice, alternating sands and late ash. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2020.107167)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Single) · **8.594 km³** · 74 sections, including 42 complete logs and 32 lower bounds. The segmented exponential beyond 0.187 cm contributes 8.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+The outer contour encloses 56 of 74 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 36 / 36 | 1.032 | 0.900 |
+| Spatial blocks · minimum | 32 / 32 | 0.137 | 0.043 |
+| Spatial blocks · range | 2 / 2 | 0.814 | 0.885 |
+| Spatial blocks · upper | 4 / 4 | 0.000 | 0.000 |
+| Outer quarter · measured | 17 / 17 | 0.953 | 1.120 |
+| Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 7.887 | 6.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5494 | 37.1% |
+| [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5494 | 37.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 7.338 | 4.4% |
+
+All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 4.297–17.19 km³, based on the whole-section single field (8.594 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 36 / 36 | 1.181 | 0.900 |
+| Outer quarter | 17 / 17 | 0.998 | 1.120 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Survey) · Plinian pumice, alternating sands and late ash
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **5.74 km³ of bulk fallout** includes 5.239 km³ inside the 0.125 cm isopach and 0.5009 km³ (8.7%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.652 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.74 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +84,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 17 | 2.034 | 88.2% | 0 | — | 1.566 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 9.789 | 6.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5814 | 37.9% |
-| [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5814 | 37.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 9.208 | 4.9% |
-
-All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
-
-The soft volume range is 2.87–11.48 km³, based on the published single field (5.74 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 36 / 36 | 1.108 | 1.041 |
-| Outer quarter | 17 / 17 | 1.000 | 1.557 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

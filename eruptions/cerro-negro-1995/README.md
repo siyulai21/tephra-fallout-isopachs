@@ -2,7 +2,29 @@
 
 **Eruption age** 29 May–6 December 1995 · **Mapped fallout** Primary ash and scoria fall across the full 1995 sequence. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=344070&vtab=Eruptions)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-negro-1995/Single) · **0.00526 km³** · 83 sections, including 0 complete logs and 83 lower bounds. The segmented exponential beyond 0.315 cm contributes 25.5%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+**Only minima are available.** The fit depends on the amount prior.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · minimum | 83 / 83 | 0.396 | 0.203 |
+| Outer quarter · minimum | 21 / 21 | 0.888 | 0.584 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-negro-1995/Survey) · Primary ash and scoria fall across the full 1995 sequence
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 83 observations · **0.003508 km³ of bulk fallout** includes 0.002615 km³ inside the 0.21 cm isopach and 0.0008932 km³ (25.5%) in the segmented exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.0034 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.003508 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

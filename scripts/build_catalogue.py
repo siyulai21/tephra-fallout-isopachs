@@ -130,7 +130,7 @@ def split_date_line(points):
     return parts
 
 
-def contours(field, levels, inverse):
+def contours(field, levels, inverse, *, fine_lines=False):
     """March the periodic native grid, keeping detached rings and inner loops."""
     angles = np.append(field.angles, 2 * np.pi)
     raw = getattr(field, "native", field).log10_cm
@@ -155,7 +155,8 @@ def contours(field, levels, inverse):
                 raise ValueError(f"Open median contour at {level} cm")
             span = max(np.ptp(line.coords, axis=0))
             # Thin lobes close to the vent need finer spacing than broad arcs.
-            for tolerance in (0.0005, 0.00015, 0.00004, 0):
+            tolerances = (0.00015, 0.00004, 0)
+            for tolerance in (tolerances if fine_lines else (0.0005, *tolerances)):
                 simplified = line.simplify(tolerance * span)
                 xy = np.asarray(simplified.coords)
                 mid = (xy[:-1] + xy[1:]) / 2
@@ -221,7 +222,7 @@ def map_features(record, meta, rows, coverage):
     terminal = deposit["terminal"]
     if terminal and terminal["method"] != joint.SEGMENTED:
         raise ValueError(f"Stale segmented estimate for {slug}")
-    for key, field in (("principal_volume_km3", "volume_km3"), ("terminal_cm", "outer_cm"),
+    for key, field in (("survey_volume_km3", "volume_km3"), ("terminal_cm", "outer_cm"),
                        ("tail_km3", "distal_km3")):
         value = coverage[key]
         if (bool(value) != bool(terminal) or (value and not np.isclose(
@@ -229,7 +230,8 @@ def map_features(record, meta, rows, coverage):
             raise ValueError(f"Stale terminal volume for {slug}")
     metrics = {}
     for key in ("principal_volume_km3", "terminal_cm", "tail_km3", "multi_segment_exponential_km3", "power_law_km3", "weibull_km3"):
-        metrics[key] = float(coverage[key]) if coverage[key] else None
+        column = "survey_volume_km3" if key == "principal_volume_km3" else key
+        metrics[key] = float(coverage[column]) if coverage[column] else None
     for design in ("geographic", "distal"):
         validation = report["validation"].get(design, {})
         metrics[f"{design}_measured_negative_log_score"] = validation.get("measured_nll")
@@ -238,7 +240,12 @@ def map_features(record, meta, rows, coverage):
         if validation.get("minimum") and not validation.get("measured"):
             metrics[f"{design}_minimum_nll"] = validation["minimum_nll"]
     if phases := record.get("phases_file"):
-        metrics["phases_file"] = phases
+        single = joint.load_single(record)
+        if (coverage["section_digest"] != single["digest"] or
+                not np.isclose(float(coverage["principal_volume_km3"]), single["km3"], rtol=1.e-10)):
+            raise ValueError(f"Stale whole-section field for {slug}")
+        metrics.update(phases_file=phases, section_digest=single["digest"],
+                       section_count=len(single["rows"]), section_sha256=single["sha256"])
     if payload := joint.load(record):
         metrics["joint"] = joint.metadata(payload)
     levels = deposit["map_views"]["full"]["visible_levels_cm"]

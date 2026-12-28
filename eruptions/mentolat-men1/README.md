@@ -2,7 +2,30 @@
 
 **Eruption age** 7.69 cal ka BP · **Mapped fallout** Whole MEN1 primary fall, including the graded pumice and scoria where preserved. [Dating reference](https://doi.org/10.5027/andgeoV43n1-a01)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Single) · **6.585 km³** · 17 sections, including 16 complete logs and 1 lower bound. The segmented exponential beyond 1.74 cm contributes 33.8%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 13 / 13 | 0.836 | 0.827 |
+| Spatial blocks · minimum | 1 / 1 | 0.251 | 0.251 |
+| Spatial blocks · range | 2 / 2 | 0.456 | 0.455 |
+| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · measured | 5 / 5 | 0.343 | 0.355 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Survey) · Whole MEN1 primary fall, including the graded pumice and scoria where preserved
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **6.383 km³ of bulk fallout** includes 4.226 km³ inside the 1.68 cm isopach and 2.157 km³ (33.8%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.705 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.383 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

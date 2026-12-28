@@ -2,7 +2,53 @@
 
 **Eruption age** 34.3–17.2 cal ka BP · **Mapped fallout** Whole primary Orange Tuff fall at terrain-registered field sites. [Dating reference](https://doi.org/10.1007/s00445-019-1292-y)
 
+The heading describes the source survey. The primary reconstruction uses the full section register.
+
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Single) · **1.948 km³** · 102 sections, including 73 complete logs and 29 lower bounds. The segmented exponential beyond 32 cm contributes 33.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 69 / 69 | 0.798 | 0.798 |
+| Spatial blocks · minimum | 29 / 29 | 0.429 | 0.429 |
+| Spatial blocks · upper | 4 / 4 | 0.059 | 0.059 |
+| Outer quarter · measured | 19 / 19 | 0.396 | 0.396 |
+| Outer quarter · minimum | 6 / 6 | 0.175 | 0.175 |
+| Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2.098 | 33.6% |
+| [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2.098 | 33.6% |
+
+No separate excess map is supported. A subtotal can omit fallout. The OT field describes the Orange Tuff as one package. Complete logs supply no initial positive differences for another component.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.9742–3.897 km³, based on the whole-section single field (1.948 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 69 / 69 | 0.744 | 0.798 |
+| Outer quarter | 19 / 19 | 0.476 | 0.396 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Survey) · Whole primary Orange Tuff fall at terrain-registered field sites
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 102 observations · **1.949 km³ of bulk fallout** includes 1.299 km³ inside the 32 cm isopach and 0.6494 km³ (33.3%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.781 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.949 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,26 +80,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 19 | 0.981 | 94.7% | 6 | 0.659 | 0.389 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2 | 33.3% |
-| [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2 | 33.3% |
-
-No separate excess map is supported. A subtotal can omit fallout. The OT field describes the Orange Tuff as one package. Complete logs supply no initial positive differences for another component.
-
-The soft volume range is 0.9744–3.897 km³, based on the published single field (1.949 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 69 / 69 | 0.794 | 0.745 |
-| Outer quarter | 19 / 19 | 0.397 | 0.395 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 
