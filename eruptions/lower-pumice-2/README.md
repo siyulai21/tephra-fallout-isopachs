@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **3.312 km³** · 21 sections, including 20 complete logs and 1 lower bound. The segmented exponential beyond 49.1 cm contributes 47.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **3.179 km³** · 21 sections, including 20 complete logs and 1 lower bound. The segmented exponential beyond 45.3 cm contributes 47.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 19 / 19 | 0.941 | 0.955 |
+| Spatial blocks · measured | 19 / 19 | 0.604 | 0.956 |
 | Spatial blocks · minimum | 1 / 1 | 0.539 | 0.539 |
-| Spatial blocks · range | 1 / 1 | 0.557 | 0.475 |
-| Outer quarter · measured | 5 / 5 | 4.545 | 4.442 |
-| Outer quarter · range | 1 / 1 | 3.401 | 3.298 |
+| Spatial blocks · range | 1 / 1 | 0.495 | 0.495 |
+| Outer quarter · measured | 5 / 5 | 1.993 | 4.613 |
+| Outer quarter · range | 1 / 1 | 1.832 | 3.492 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

@@ -71,7 +71,9 @@ def test_reduced_register_matches_every_published_section_and_component():
         sec = reduce_sections(read_phases(data_directory() / record["phases_file"]))
         assert tuple(r["site_id"] for r in one["rows"]) == sec.ids
         assert one["unbounded"] == list(sec.unbounded)
-        assert one["km3"] == pytest.approx(one["baseline_km3"] * np.exp(one["log_offset"]))
+        assert one["observation_model"] == evidence.POLICY
+        assert one["km3"] == pytest.approx(one["quadrature_km3"], rel=1.e-4)
+        assert "log_offset" not in one and "baseline_km3" not in one
         for i, r in enumerate(one["rows"]):
             assert r["completeness"] == sec.completeness[i]
             assert r["evidence"] == " | ".join(sec.evidence[i])
@@ -136,3 +138,67 @@ def test_exported_outer_polygons_reproduce_segmented_areas():
                 assert abs(area) == pytest.approx(expected, rel=.001), (record["slug"], key, line["cm"])
                 tested.add(key if key in ("Single", "Unassigned") else "Named")
     assert tested == {"Single", "Unassigned", "Named"}
+
+
+def test_exposure_score_marginalizes_positive_missing_thickness():
+    from scipy.integrate import quad
+    from scipy.stats import halfnorm, norm
+    from src.empirical_isopach.models.footprints import _exposure, LOG2
+
+    # Numerical convolution is independent of the analytic CDF expression.
+    for width in (LOG2, .5 * LOG2):
+        sd = np.hypot(LOG2, .3)
+        z = np.array([-2., 0., 2.])
+        cost, gradient = _exposure(z, sd, width)
+        density = [quad(lambda r: halfnorm.pdf(r, scale=width) * norm.pdf(v-r, scale=sd),
+                        0., np.inf)[0] for v in z]
+        np.testing.assert_allclose(np.exp(-cost), density, rtol=1.e-8)
+        assert check_grad(lambda x: _exposure(x, sd, width)[0].sum(),
+                          lambda x: _exposure(x, sd, width)[1], z) < 1.e-5
+        assert gradient[1] < 0. < gradient[2]
+
+
+def test_floor_survives_reordering_and_joint_calibration():
+    from types import SimpleNamespace
+    from src.empirical_isopach.models.footprints import FieldEvidence, event
+
+    d = replace(points([1., 1., 1.]), reported_minimum=np.array([True, False, True]))
+    sample = FieldEvidence.from_rows(d, [0]).subset([2, 1, 0])
+    assert sample.anchor_weight == pytest.approx(8./9.)
+    derivative = event(sample, np.zeros(3))[1]
+    assert derivative[0] < derivative[2] < derivative[1] == 0.
+    assert sample.subtotals == {0}
+    # A direct lower limit above the threshold must retain a small negative
+    # slope in the joint likelihood, even before any residual is inferred.
+    parts = [SimpleNamespace(logs=lambda xy: np.zeros(len(xy)))]
+    term = fit._term(d.subset([0]), [((0,),)], parts, np.ones(1))
+    assert term(np.array([1.]))[1][0] < 0.
+    assert term(np.array([8.]))[1][0] == pytest.approx(0., abs=1.e-12)
+
+
+def test_interval_support_needs_two_dimensions_and_independent_positions():
+    a = np.arange(8) * np.pi / 4.
+    xy = np.column_stack([np.cos(a), np.sin(a)]) * np.arange(1, 9)[:, None]
+    d = replace(points(np.ones(8)), xy=xy, censored=np.ones(8, bool),
+                lower_censored=np.ones(8, bool), interval_log_upper=np.full(8, np.log(2.)))
+    assert templates.supported(d)
+    assert not templates.supported(d.subset([0, 1, 2, 3, 4, 5, 6, 6]))
+    assert not templates.supported(replace(d, xy=points(np.ones(8)).xy))
+    assert not templates.supported(replace(d, lower_censored=np.zeros(8, bool),
+                                           interval_log_upper=np.full(8, np.nan)))
+
+
+def test_local_minimum_changes_thinning_without_a_uniform_offset():
+    a = np.arange(16) * np.pi / 4.
+    r = np.repeat([2., 8.], 8)
+    xy = np.column_stack([np.cos(a), np.sin(a)]) * r[:, None]
+    amounts = np.repeat([10., 1.], 8)
+    d = replace(points(amounts), xy=xy)
+    mesh = templates.Mesh(d, 0., (161, 240))
+    exact = mesh.one("A", d, [])
+    lower = mesh.one("A", replace(d, reported_minimum=np.arange(16) == 8), [])
+    fitted, _ = evidence.survey(lower.segmented())
+    np.testing.assert_array_equal(fitted.offsets, [0.])
+    change = lower.logs(xy, native=True) - exact.logs(xy, native=True)
+    assert change[8] > change[12] + .01
+    assert np.ptp(change) > .01

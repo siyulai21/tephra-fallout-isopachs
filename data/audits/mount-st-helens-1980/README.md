@@ -8,9 +8,9 @@ The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.ed
 
 ## Joint SPS eligibility
 
-The [phase table](../../inputs/mount-st-helens-1980-phases.csv) has 13 distinct, certainly attributed A3 locations spanning 12.39–72.36 km. Eleven readings are intervals, including all four in complete sections. Only Randle’s 1.7 cm measurement and UA 3180’s conditional 0.5 cm minimum, fitted at its threshold, supply point values. The two positions have centered rank 1. The [geometry check](../../../src/empirical_isopach/core/validation.py) requires at least six point readings at four or more distinct positions with rank 2. The 13 tentative Fig. 247 correlations remain ambiguous.
+The [phase table](../../inputs/mount-st-helens-1980-phases.csv) has 13 distinct, certainly attributed A3 locations spanning 12.39–72.36 km. Eleven readings are intervals, including all four in complete sections. Randle supplies a 1.7 cm measurement and UA 3180 a conditional 0.5 cm minimum. Together with the eleven intervals they give a two-dimensional sample for the [primary phase fit](../../../docs/methods/joint-sps.md#which-deposits-qualify). The previous point-count rule excluded this layer. The 13 tentative Fig. 247 correlations remain ambiguous.
 
-B, C and D have five, two and three certain locations respectively, all intervals. No named package qualifies, so the [phase publisher](../../../scripts/publish_phases.py) stops before fitting. Complete sections still constrain the local totals. Their interval endpoints remain bounds.
+B, C and D have five, two and three certain locations respectively, all intervals. They cannot support separate maps. A3 can be mapped alongside a residual constrained by complete sections. This partition is uncertain, particularly beyond A3's sampled area.
 
 ## Reconciliation
 

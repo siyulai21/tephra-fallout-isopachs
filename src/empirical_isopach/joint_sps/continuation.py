@@ -109,6 +109,11 @@ def _short_band(field, table, stop):
                 mapped_core_km3=a.enclosed_km3, distal_km3=tail, volume_km3=a.enclosed_km3 + tail)
 
 
+def bracketed(table):
+    """Only an observed finite upper endpoint can establish the thin side."""
+    return table.assign(thinner_sites=table.bounded_thinner_sites)
+
+
 def project(name, owner, field, data, *, allow_short=True):
     """Change the marginal distribution of thickness below a supported anchor.
 
@@ -118,9 +123,18 @@ def project(name, owner, field, data, *, allow_short=True):
     """
     table, direct, _ = rank_table(field, data)
     stop = np.sqrt(np.pi) * field.radii[-1]
-    estimate = terminal_estimate(table, stop)
+    observed = bracketed(table)
+    estimate = terminal_estimate(observed, stop)
     if estimate is None and allow_short:
-        estimate = _short_band(field, table, stop)
+        estimate = _short_band(field, observed, stop)
+    if estimate is None and data.reported_minimum.any():
+        # No finite thin-side bracket. Use a conditional model slope within
+        # the sampled extent, and do not claim any measured outside station.
+        estimate = terminal_estimate(table, stop)
+        if estimate is None and allow_short:
+            estimate = _short_band(field, table, stop)
+        if estimate is not None:
+            estimate.update(screen="one-sided scenario", thinner_sites=0, bracketed_ranks=0)
     if estimate is None:
         return None
     top = np.log(estimate["outer_cm"])

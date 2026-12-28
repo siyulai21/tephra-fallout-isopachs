@@ -6,17 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti/Single) · **1.7 km³** · 9 sections, including 7 complete logs and 2 lower bounds. The segmented exponential beyond 3.67 cm contributes 46.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti/Single) · **1.388 km³** · 9 sections, including 7 complete logs and 2 lower bounds. The segmented exponential beyond 4.76 cm contributes 33.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+**Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
+
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 0 / 7 | — | — |
 | Spatial blocks · minimum | 0 / 2 | — | — |
 | Outer quarter · measured | 0 / 3 | — | — |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

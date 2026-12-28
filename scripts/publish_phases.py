@@ -12,7 +12,8 @@ from scripts.build_catalogue import ROOT, DATA, contours
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import read_phases
 from src.empirical_isopach.core.projection import make_laea_transform
-from src.empirical_isopach.joint_sps import evidence, fit, review, templates, validation
+from src.empirical_isopach.joint_sps import evidence, review, templates, validation
+from src.empirical_isopach.joint_sps.evidence import POLICY
 from src.empirical_isopach.joint_sps.surveys import folds, scenarios
 from src.empirical_isopach.models.review import support
 from src.empirical_isopach.publication.segmented import SegmentedMap
@@ -32,25 +33,25 @@ def scores(table, options):
         train = table.select(~mask)
         _, single, base, model, _ = evidence.reconstruct(train, resolution=(161, 240), **options)
         ref = single.components[0] if single else None
-        # Replay the published initializer with the training-only, unadjusted
-        # section reference. It can differ from the new model's volume prior.
-        control = base
-        if model and ref and single.offsets[0] != 0.:
-            control = fit.assemble(train, *templates.prepare(train, resolution=(161, 240), **options))[1]
-        for row in validation.records(table.select(mask), ref, control, model):
-            if "survey_tail" in row:
-                z = row["survey_tail"] + single.offsets[0]
-                row.update(survey=z, survey_error=z - np.clip(z, row["lo"], row["hi"]))
+        for row in validation.records(table.select(mask), ref, base, model):
             rows.append(dict(design=fold.split("-")[0], **row))
-    df = pd.DataFrame(rows)
+    return summarize(pd.DataFrame(rows))
+
+
+def summarize(frame):
+    """Distinguish the native profile from the segmented publication map."""
+    df = frame.copy()
+    for suffix in ("", "_error"):
+        df["profile"+suffix] = df.get("survey"+suffix)
+        df["survey"+suffix] = df.get("survey_tail"+suffix)
     paired = validation.summary(df, ["design"])
     singles = []
     for (design, kind), part in df[df.scope == "section"].groupby(["design", "kind"]):
         new = part.reindex(columns=["survey_error"]).iloc[:, 0].dropna()
-        before = part.reindex(columns=["survey_tail_error"]).iloc[:, 0].loc[new.index]
+        before = part.reindex(columns=["profile_error"]).iloc[:, 0].loc[new.index]
         singles.append(dict(design=design, kind=kind, eligible=len(part), available=len(new),
                             single=new.abs().mean() if len(new) else None,
-                            baseline=before.abs().mean() if len(new) else None))
+                            profile=before.abs().mean() if len(new) else None))
     return singles, paired
 
 
@@ -147,7 +148,8 @@ def build(record, table, sections, model, frame, decision):
         layers[key] = layer
     cols = ["design", "scope", "kind", "eligible", "available", "joint", "joint_bias", "native", "survey", "free"]
     paired = json.loads(frame[cols].to_json(orient="records", double_precision=10))
-    return dict(slug=slug, method=SEGMENTED, sha256=table.sha256, components=components,
+    return dict(slug=slug, observation_model=POLICY, method=SEGMENTED,
+                sha256=table.sha256, components=components,
                 layers=layers, scores=paired, positives=model.positives, omitted=model.omitted,
                 reference_km3=model.prior_km3, prior_factor=model.factor,
                 section_reference_km3=model.prior_km3, update=decision,
@@ -197,7 +199,7 @@ def single_layer(record, table, sections, single, checks, decision):
                          source_rows=" | ".join(str(numbers[k]) for k in ids)))
     band = c.terminal
     return dict(result, slug=record["slug"], sha256=table.sha256, method=SEGMENTED, rows=rows,
-                scores=checks, update=decision, log_offset=offset, baseline_km3=c.volume(),
+                scores=checks, update=decision, observation_model=POLICY,
                 km3=volume, quadrature_km3=integral, unbounded=sections.unbounded,
                 tail_km3=band["distal_km3"]*np.exp(offset), anchor_cm=band["outer_cm"]*np.exp(offset),
                 screen=band["screen"], rate=band["rate_per_km"], outer_sqrt_area_km=band["outer_sqrt_area_km"])

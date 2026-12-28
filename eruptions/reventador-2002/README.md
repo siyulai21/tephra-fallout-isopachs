@@ -6,21 +6,21 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002/Single) · **0.1386 km³** · 66 sections, including 22 complete logs and 44 lower bounds. The segmented exponential beyond 0.158 cm contributes 6.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002/Single) · **0.1139 km³** · 66 sections, including 22 complete logs and 44 lower bounds. The segmented exponential beyond 1.19 cm contributes 41.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 2 sections supply no usable sequence bound.
 
-The outer contour encloses 57 of 66 sections.
+The outer contour encloses 59 of 66 sections.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 22 / 22 | 0.183 | 0.547 |
-| Spatial blocks · minimum | 44 / 44 | 0.354 | 0.163 |
+| Spatial blocks · measured | 22 / 22 | 0.343 | 0.348 |
+| Spatial blocks · minimum | 44 / 44 | 0.158 | 0.159 |
 | Outer quarter · minimum | 15 / 15 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

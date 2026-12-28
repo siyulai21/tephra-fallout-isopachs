@@ -6,26 +6,26 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Single) · **0.03388 km³** · 74 sections, including 8 complete logs and 66 lower bounds. The segmented exponential beyond 3 cm contributes 30.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Single) · **0.03555 km³** · 74 sections, including 8 complete logs and 66 lower bounds. The segmented exponential beyond 4.76 cm contributes 37.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 1 section supplies no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 8 / 8 | 0.868 | 0.525 |
-| Spatial blocks · minimum | 66 / 66 | 0.400 | 0.190 |
-| Outer quarter · measured | 2 / 2 | 0.858 | 0.453 |
-| Outer quarter · minimum | 16 / 16 | 0.414 | 0.139 |
+| Spatial blocks · measured | 8 / 8 | 0.349 | 0.426 |
+| Spatial blocks · minimum | 66 / 66 | 0.099 | 0.130 |
+| Outer quarter · measured | 2 / 2 | 0.281 | 0.439 |
+| Outer quarter · minimum | 16 / 16 | 0.061 | 0.158 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
 | [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Joint) | 0.03743 | 34.3% |
 | [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U1) | 0.0104 | 20.4% |
@@ -37,12 +37,12 @@ No separate excess map is supported. A subtotal can omit fallout. Island coverag
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.01694–0.06775 km³, based on the whole-section single field (0.03388 km³). It applies once to the sum.
+The soft volume range is 0.01778–0.07111 km³, based on the whole-section single field (0.03555 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 8 | 0.483 | 0.525 |
-| Outer quarter | 2 / 2 | 0.327 | 0.453 |
+| Spatial blocks | 8 / 8 | 0.483 | 0.426 |
+| Outer quarter | 2 / 2 | 0.327 | 0.439 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

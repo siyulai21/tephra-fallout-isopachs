@@ -6,50 +6,50 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Single) · **6.662 km³** · 278 sections, including 42 complete logs and 236 lower bounds. The segmented exponential beyond 0.177 cm contributes 22.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Single) · **8.014 km³** · 278 sections, including 42 complete logs and 236 lower bounds. The segmented exponential beyond 0.177 cm contributes 20.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 15 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 18 / 18 | 0.725 | 0.680 |
-| Spatial blocks · minimum | 236 / 236 | 0.330 | 0.286 |
-| Spatial blocks · range | 18 / 18 | 0.590 | 0.596 |
-| Spatial blocks · upper | 6 / 6 | 0.200 | 0.272 |
-| Outer quarter · measured | 18 / 18 | 3.941 | 3.536 |
-| Outer quarter · minimum | 25 / 25 | 0.554 | 0.353 |
-| Outer quarter · range | 18 / 18 | 4.045 | 3.640 |
+| Spatial blocks · measured | 18 / 18 | 0.681 | 0.539 |
+| Spatial blocks · minimum | 236 / 236 | 0.090 | 0.090 |
+| Spatial blocks · range | 18 / 18 | 0.568 | 0.532 |
+| Spatial blocks · upper | 6 / 6 | 0.363 | 0.197 |
+| Outer quarter · measured | 18 / 18 | 1.424 | 3.677 |
+| Outer quarter · minimum | 25 / 25 | 0.196 | 0.366 |
+| Outer quarter · range | 18 / 18 | 1.455 | 3.737 |
 | Outer quarter · upper | 6 / 6 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Joint) | 5.726 | 14.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.515 | 26.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Joint) | 5.715 | 13.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.504 | 25.9% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/A) | 0.01359 | 15.5% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/B) | 0.1106 | 12.2% |
-| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4877 | 25.0% |
-| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C2) | 0.7336 | 31.3% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/D) | 0.1698 | 23.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.21 | 9.7% |
+| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4866 | 24.7% |
+| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C2) | 0.7235 | 29.8% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/D) | 0.1699 | 22.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.211 | 9.2% |
 
 All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Five tabulated core pairs and three further descriptions support possible marine units without resolving terrestrial C1 and C2. SO-132-13 retains the 31 mm bulk reading. The two Bamban pits constrain preserved pumice locally. Only P1-a enters the primary survey. The 12 July photograph cannot cap final D.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 3.331–13.32 km³, based on the whole-section single field (6.662 km³). It applies once to the sum.
+The soft volume range is 4.007–16.03 km³, based on the whole-section single field (8.014 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 18 / 18 | 2.806 | 0.680 |
-| Outer quarter | 18 / 18 | 3.650 | 3.536 |
+| Spatial blocks | 18 / 18 | 1.007 | 0.539 |
+| Outer quarter | 18 / 18 | 3.692 | 3.677 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

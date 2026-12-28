@@ -1,10 +1,10 @@
 # Steered Phase Shapes for a single survey
 
-This is the source survey model and the initial template for [section SPS](section-evidence.md). It fits one accepted thickness table without a target volume. The development comparisons below retain [Regional Reach](regional-flanks.md) as the previous edition. The [joint solver](phase-transport.md) and its treatment of unassigned ash are unchanged.
+This is the source survey model and the initial template for [section SPS](section-evidence.md). It fits one accepted thickness table without a target volume. The development comparisons below retain [Regional Reach](regional-flanks.md) as the previous edition.
 
 ## Fit and prediction
 
-Use the [accepted observation policy](reported-minimum-fitting.md). At this stage fit reported minima at threshold and retain their flags. The signed survey stops with that convention. The primary single and joint fits subsequently use the reported lower bound through an exceedance probability. Upper limits and ranges keep their likelihoods. No station, angle, volume or eruption identifier is supplied from another model.
+Use the [observation policy](reported-minimum-fitting.md) for the product being fitted. The signed survey fits minima at threshold for replay. Primary section fits use the [exposure model](section-evidence.md#conditional-fit) in the shape, steering and thinning objectives. Both retain intervals and upper bounds.
 
 - **Direction.** Keep the existing smooth radial windows, periodic angular basis, narrow transport correction and flank penalty. When the full steering step fails its peak or bend check, try half and quarter coefficients in order. Require the original shape tests, three extra levels within 0.35 log units of the peak, and lower robust training loss than the unsteered shape. Otherwise restore the original shape. Keep the existing St. Helens core test. Calibrate log amplitude and the two monotone slopes on the training survey.
 - **Thinning.** Use one smooth radial function for all distances and all training sets that support a map. Let $z$ be the log thickness above after steering and calibration, $p$ the training median of uncensored log readings, and $r_*$ the median equal-area radius of distinct positions. Fit

@@ -6,38 +6,40 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Single) · **0.3453 km³** · 68 sections, including 5 complete logs and 63 lower bounds. The segmented exponential beyond 40.4 cm contributes 43.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Single) · **0.4128 km³** · 68 sections, including 5 complete logs and 63 lower bounds. The segmented exponential beyond 45.3 cm contributes 44.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+**Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
+
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 4 / 4 | 0.722 | 0.450 |
-| Spatial blocks · minimum | 63 / 63 | 0.316 | 0.157 |
-| Spatial blocks · range | 1 / 1 | 0.475 | 0.070 |
-| Outer quarter · minimum | 17 / 17 | 0.258 | 0.103 |
+| Spatial blocks · measured | 4 / 4 | 0.445 | 0.442 |
+| Spatial blocks · minimum | 63 / 63 | 0.072 | 0.108 |
+| Spatial blocks · range | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · minimum | 17 / 17 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.4384 | 70.2% |
-| [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.4073 | 71.4% |
-| [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03101 | 54.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.7987 | 55.6% |
+| [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.7594 | 55.6% |
+| [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03936 | 55.2% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.1726–0.6906 km³, based on the whole-section single field (0.3453 km³). It applies once to the sum.
+The soft volume range is 0.2064–0.8256 km³, based on the whole-section single field (0.4128 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 4 / 4 | 0.622 | 0.450 |
+| Spatial blocks | 4 / 4 | 0.479 | 0.442 |
 | Outer quarter | 0 / 0 | — | — |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

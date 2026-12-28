@@ -6,51 +6,51 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Single) · **114.1 km³** · 389 sections, including 242 complete logs and 147 lower bounds. The segmented exponential beyond 1.19 cm contributes 30.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Single) · **139.3 km³** · 389 sections, including 242 complete logs and 147 lower bounds. The segmented exponential beyond 1.19 cm contributes 21.7%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 1 section supplies no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 49 / 49 | 1.276 | 1.276 |
-| Spatial blocks · minimum | 147 / 147 | 0.502 | 0.502 |
-| Spatial blocks · range | 30 / 30 | 1.333 | 1.333 |
-| Spatial blocks · upper | 163 / 163 | 0.051 | 0.051 |
-| Outer quarter · measured | 22 / 22 | 1.010 | 1.010 |
-| Outer quarter · minimum | 3 / 3 | 0.064 | 0.064 |
-| Outer quarter · range | 10 / 10 | 0.494 | 0.494 |
-| Outer quarter · upper | 62 / 62 | 0.106 | 0.106 |
+| Spatial blocks · measured | 49 / 49 | 1.261 | 1.304 |
+| Spatial blocks · minimum | 147 / 147 | 0.260 | 0.260 |
+| Spatial blocks · range | 30 / 30 | 1.262 | 1.321 |
+| Spatial blocks · upper | 163 / 163 | 0.064 | 0.063 |
+| Outer quarter · measured | 22 / 22 | 0.968 | 0.968 |
+| Outer quarter · minimum | 3 / 3 | 0.000 | 0.000 |
+| Outer quarter · range | 10 / 10 | 0.423 | 0.423 |
+| Outer quarter · upper | 62 / 62 | 0.133 | 0.133 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 132.2 | 29.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 34.4 | 26.2% |
-| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.252 | 37.5% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 135.7 | 30.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 38.4 | 27.0% |
+| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2521 | 37.6% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1604 | 48.3% |
-| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.032 | 0.0% |
-| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.461 | 5.4% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.429 | 13.3% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 25.52 | 32.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 97.85 | 30.4% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 5.392 | 0.0% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.797 | 5.1% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.405 | 13.1% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 29.19 | 33.4% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 97.26 | 31.7% |
 
 All 242 complete sections constrained unassigned fallout. 77 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The northeast blanket could include co-ignimbrite ash and distal fine pumice. Two Rivers and Killarney supply conditional minima. The tentative Palmer Lake correlation supplies a ceiling if the waterlaid deposit retained local fallout. Most joint volume remains unassigned.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 57.04–228.2 km³, based on the whole-section single field (114.1 km³). It applies once to the sum.
+The soft volume range is 69.67–278.7 km³, based on the whole-section single field (139.3 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 49 / 49 | 1.356 | 1.276 |
-| Outer quarter | 22 / 22 | 1.158 | 1.010 |
+| Spatial blocks | 49 / 49 | 1.332 | 1.304 |
+| Outer quarter | 22 / 22 | 1.173 | 0.968 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

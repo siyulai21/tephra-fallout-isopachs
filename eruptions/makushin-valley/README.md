@@ -6,43 +6,41 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Single) · **1.798 km³** · 34 sections, including 11 complete logs and 23 lower bounds. The segmented exponential beyond 8.49 cm contributes 21.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Single) · **2.431 km³** · 34 sections, including 11 complete logs and 23 lower bounds. The segmented exponential beyond 9.51 cm contributes 17.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 9 / 9 | 0.704 | 0.492 |
-| Spatial blocks · minimum | 23 / 23 | 0.877 | 0.663 |
-| Spatial blocks · range | 2 / 2 | 0.991 | 0.991 |
-| Outer quarter · measured | 4 / 4 | 1.270 | 0.865 |
-| Outer quarter · minimum | 5 / 5 | 0.726 | 0.469 |
+| Spatial blocks · measured | 9 / 9 | 0.349 | 0.677 |
+| Spatial blocks · minimum | 23 / 23 | 0.430 | 0.687 |
+| Spatial blocks · range | 2 / 2 | 1.207 | 1.207 |
+| Outer quarter · measured | 4 / 4 | 0.560 | 1.446 |
+| Outer quarter · minimum | 5 / 5 | 0.155 | 0.987 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Joint) | 0.8697 | 30.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Subtotal) | 0.2721 | 31.0% |
-| [Upper](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Upper) | 0.2721 | 31.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Unassigned) | 0.5977 | 29.6% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Joint) | 1.484 | 30.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Subtotal) | 0.3006 | 26.0% |
+| [Upper](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Upper) | 0.3006 | 26.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Unassigned) | 1.184 | 31.1% |
 
-All 11 complete sections constrained unassigned fallout. 10 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Upper covers the late coarse scoria and bomb fall. Sparse certain readings leave the lower package and terminal ash unresolved. The unassigned field can mix either with other fines. Joint block refits score only 7 of 9 measured sections and no measured package. The joint sum is weakly constrained offshore and lies below half the single-field volume.
+All 11 complete sections constrained unassigned fallout. 10 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Upper covers the late coarse scoria and bomb fall. Sparse certain readings leave the lower package and terminal ash unresolved. The unassigned field can mix either with other fines. Joint block refits score only 7 of 9 measured sections and no measured package. The joint sum is weakly constrained offshore and lies below half the single-field volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.8988–3.595 km³, based on the whole-section single field (1.798 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 0.48 times the reference and falls outside this range.
+The soft volume range is 1.216–4.863 km³, based on the whole-section single field (2.431 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 7 / 9 | 3.395 | 0.504 |
-| Outer quarter | 4 / 4 | 4.010 | 0.865 |
+| Spatial blocks | 7 / 9 | 3.493 | 0.799 |
+| Outer quarter | 4 / 4 | 4.130 | 1.446 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

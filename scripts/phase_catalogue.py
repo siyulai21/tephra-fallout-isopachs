@@ -6,6 +6,7 @@ from math import isclose
 from pathlib import Path
 from urllib.parse import quote
 
+from src.empirical_isopach.joint_sps.evidence import POLICY
 from src.empirical_isopach.joint_sps.fit import VOLUME_FACTOR
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 
@@ -24,7 +25,7 @@ def load_single(record):
     source = ROOT / "data" / record["phases_file"]
     raw = (SINGLES / (slug + ".json")).read_bytes()
     p = json.loads(raw)
-    if (p["method"] != SEGMENTED or p["slug"] != slug or
+    if (p.get("observation_model") != POLICY or p["method"] != SEGMENTED or p["slug"] != slug or
             p["sha256"] != sha256(source.read_bytes()).hexdigest() or
             p["stations"] != len(p["rows"]) or
             len({r["site_id"] for r in p["rows"]}) != len(p["rows"]) or
@@ -50,7 +51,7 @@ def load(record):
     raw = path.read_bytes()
     p = json.loads(raw)
     source = ROOT / "data" / record["phases_file"]
-    if (p["method"] != SEGMENTED or p["slug"] != slug
+    if (p.get("observation_model") != POLICY or p["method"] != SEGMENTED or p["slug"] != slug
             or p["sha256"] != sha256(source.read_bytes()).hexdigest()):
         raise ValueError(f"Stale phase input or product for {slug}")
     principal = publication_reference(record)
@@ -128,7 +129,7 @@ def case_section(p):
     lines = ["### Joint SPS by phase", "",
              "The joint fit uses bed constraints as well as section totals and bounds. "
              "Add only individual components. Summed maps already include their members.", "",
-             "| Interactive layer | Bulk km³ | Beyond the supported contour |",
+             "| Interactive layer | Bulk km³ | Beyond the join |",
              "|---|---:|---:|"]
     for key in ["Joint", "Subtotal", *sorted(set(fields) - {"Joint", "Subtotal", "Unassigned"}), "Unassigned"]:
         if key not in fields:
@@ -152,6 +153,10 @@ def case_section(p):
     action = dict(geometry="adjusted reach and amounts", amount="adjusted amounts only")
     update = action.get(p["update"]["status"], "retained the initial fields")
     lines.extend([f"The joint section fit {update}. Select section totals on a phase map to see each contribution.", ""])
+    conditional = [k for k, c in p["components"].items() if c["screen"] == "one-sided scenario"]
+    if conditional:
+        lines.extend(["**No resolved thin-side band.** These estimates depend on an assumed missing fraction "
+                      "and model slope for " + ", ".join(conditional) + ".", ""])
     warnings = [k for k, c in p["components"].items() if c["screen"] == "model-slope"]
     if warnings:
         lines.extend(["Only one bracket constrains the extrapolation for " + ", ".join(warnings) + ".", ""])
@@ -205,22 +210,28 @@ def single_page(single, row):
              f"The segmented exponential beyond {single['anchor_cm']:.3g} cm contributes "
              f"{single['tail_km3']/single['km3']:.1%}.", "",
              "The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. "
-             "A partial exposure supplies a minimum. Missing beds remain uncertain.", ""]
+             "A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.", ""]
     if row["section_minima"] == row["section_count"]:
-        lines.extend(["**Only minima are available.** The fit depends on the amount prior.", ""])
+        lines.extend(["**Only minima are available.** The data cannot identify a unique deposit volume.", ""])
+    elif row["section_minima"] and sum(r["qualifier"] in {"measurement", "interval"} for r in single["rows"]) < 8:
+        lines.extend(["**Few bounded sections.** Fewer than eight measurements or intervals constrain "
+                      "the sequence. Volume is sensitive to assumptions about missing thickness.", ""])
+    if single["screen"] == "one-sided scenario":
+        lines.extend(["**No resolved thin-side band.** Volume depends on the assumed missing fraction "
+                      "and model slope.", ""])
     if single["unbounded"]:
         count = len(single["unbounded"])
         subject = "1 section supplies" if count == 1 else f"{count} sections supply"
         lines.extend([f"{subject} no usable sequence bound.", ""])
     if single["enclosed"] < .9 * single["stations"]:
         lines.extend([f"The outer contour encloses {single['enclosed']} of {single['stations']} sections.", ""])
-    lines.extend(["| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |",
+    lines.extend(["| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |",
                   "|---|---:|---:|---:|"])
     for r in single["scores"]:
         name = "Spatial blocks" if r["design"] == "block" else "Outer quarter"
-        errors = f"{r['baseline']:.3f} | {r['single']:.3f}" if r["available"] else "— | —"
+        errors = f"{r['profile']:.3f} | {r['single']:.3f}" if r["available"] else "— | —"
         lines.append(f"| {name} · {r['kind']} | {r['available']} / {r['eligible']} | {errors} |")
     lines.extend(["", "Errors average absolute log distance to the measurement or admissible range. "
-                  "The initial field uses the same sections with minima at their thresholds. "
+                  "The two columns compare the same fitted shape before and after area extrapolation. "
                   "These are development comparisons.", ""])
     return "\n".join(lines)

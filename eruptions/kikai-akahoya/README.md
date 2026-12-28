@@ -6,38 +6,38 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **105.6 km³** · 296 sections, including 99 complete logs and 197 lower bounds. The segmented exponential beyond 1 cm contributes 39.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **163.4 km³** · 296 sections, including 99 complete logs and 197 lower bounds. The segmented exponential beyond 0.841 cm contributes 31.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 10 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 84 / 84 | 1.473 | 1.473 |
-| Spatial blocks · minimum | 197 / 197 | 0.611 | 0.611 |
-| Spatial blocks · range | 12 / 12 | 1.443 | 1.443 |
-| Spatial blocks · upper | 3 / 3 | 2.152 | 2.152 |
-| Outer quarter · measured | 54 / 54 | 3.220 | 3.025 |
-| Outer quarter · minimum | 3 / 3 | 1.335 | 1.158 |
-| Outer quarter · range | 9 / 9 | 1.213 | 1.010 |
-| Outer quarter · upper | 3 / 3 | 0.000 | 0.000 |
+| Spatial blocks · measured | 84 / 84 | 1.474 | 1.507 |
+| Spatial blocks · minimum | 197 / 197 | 0.327 | 0.327 |
+| Spatial blocks · range | 12 / 12 | 1.363 | 1.363 |
+| Spatial blocks · upper | 3 / 3 | 2.427 | 2.427 |
+| Outer quarter · measured | 54 / 54 | 1.061 | 2.847 |
+| Outer quarter · minimum | 3 / 3 | 0.692 | 2.163 |
+| Outer quarter · range | 9 / 9 | 0.860 | 1.608 |
+| Outer quarter · upper | 3 / 3 | 1.595 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 143.8 | 10.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.465 | 10.8% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.444 | 12.4% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04141 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.821 | 5.1% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.158 | 12.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 137.3 | 10.4% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 145.3 | 9.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.525 | 10.6% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4475 | 12.4% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04178 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.876 | 5.1% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.159 | 12.1% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 138.7 | 9.7% |
 
 All 99 complete sections constrained unassigned fallout. 96 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Lake Shinji, the Nishikawatsu trenches and the Kyushu beds constrain undivided K-Ah. Only the basal 20 cm at Kokubu supplies a minimum. Partial ceilings cannot bound the whole sequence. The WB6 patch supports occurrence alone. None isolates opening Unit A.
 
@@ -45,12 +45,12 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for A3.
 
-The soft volume range is 52.82–211.3 km³, based on the whole-section single field (105.6 km³). It applies once to the sum.
+The soft volume range is 81.72–326.9 km³, based on the whole-section single field (163.4 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 84 / 84 | 1.116 | 1.473 |
-| Outer quarter | 54 / 54 | 1.910 | 3.025 |
+| Spatial blocks | 84 / 84 | 1.121 | 1.507 |
+| Outer quarter | 54 / 54 | 1.828 | 2.847 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

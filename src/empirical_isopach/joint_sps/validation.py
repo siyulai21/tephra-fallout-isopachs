@@ -11,7 +11,7 @@ from .templates import EXCESS, certain, resolve
 def _target(d, i):
     if d.interval[i]:
         return "range", d.log_value[i], d.interval_log_upper[i]
-    if d.reported_minimum[i]:
+    if d.reported_minimum[i] or d.lower_censored[i]:
         return "minimum", d.log_value[i], np.inf
     if d.censored[i]:
         return "upper", -np.inf, d.log_value[i]
@@ -97,6 +97,8 @@ def evidence(table, sections, model):
             route = "total floor" if sid in unresolved else "covered by package"
         else:
             route = "total " + _target(d, i)[0]
+        if route.startswith("total ") and sid not in unresolved and EXCESS in model.owners:
+            route = "named sum and overall ceiling"
         routes[sid] = route
     for i, (row, (op, groups)) in enumerate(zip(table.readings, decisions, strict=True)):
         names = "|".join("+".join(model.components[j].name for j in g) for g in groups)

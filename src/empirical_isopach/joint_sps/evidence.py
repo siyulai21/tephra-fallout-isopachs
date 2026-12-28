@@ -1,9 +1,10 @@
 """Fit bounds on segmented SPS fields, conditional on the survey or phase templates."""
 from collections import Counter, defaultdict
 from dataclasses import replace
+from functools import lru_cache
 
 import numpy as np
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import minimize
 from scipy.special import logsumexp
 
 from ..models.footprints import LOG2, event
@@ -12,6 +13,9 @@ from . import fit
 from .continuation import project
 from .section_geometry import _radius
 from .templates import certain, resolve
+
+
+POLICY = "sps-section-exposure-v1"
 
 
 def _reserves(table, owners):
@@ -277,15 +281,47 @@ def refine(model, table, sections, *, pressure=1.):
         raise ArithmeticError(result.message)
     initial = objective(start)[0]
     status = "retained"
+    # Backtrack the affected field, so an unstable component cannot
+    # shut down the update for every other bed at an intact section.
+
+    limit = np.log(1.5)
+
+    @lru_cache(None)
+    def proposal(i, scale):
+        row = scale * result.x.reshape(-1, 8)[i]
+        c = model.components[i]
+        part = _move(c, row[1:])
+        if part is None:
+            return None
+        # Project onto the component volume box at its actual (re-screened)
+        # slope. Never spend more than one prior SD reversing an amount.
+        offset = model.offsets[i] + .25*row[0]
+        change = np.log(part.volume(offset)) - mass[i]
+        adjustment = np.clip(change, -limit, limit) - change
+        if abs(adjustment) > .25 or abs(.25*row[0] + adjustment) > .75:
+            return None
+        if not _safe(c.grid(model.offsets[i]), part.grid(offset+adjustment), c.observations):
+            return None
+        return part, adjustment
+
     for scale, geometry in ((1., True), (.5, True), (.25, True), (1., False), (.5, False)):
         v = scale * result.x
         step = v.reshape(-1, 8)
         if not geometry:
             step[:, 1:] = 0.
-        parts = tuple(_move(c, row[1:]) for c, row in zip(model.components, step, strict=True))
-        if not all(parts):
-            status = "no bounded anchor"
-            continue
+        parts = list(model.components)
+        if geometry:
+            for i in range(len(parts)):
+                for local in (scale, scale/2., scale/4.):
+                    candidate = proposal(i, local)
+                    if candidate is not None:
+                        parts[i], adjust = candidate
+                        step[i] *= local/scale
+                        step[i, 0] += adjust/.25
+                        break
+                else:
+                    step[i] = 0.
+        parts = tuple(parts)
         trial = replace(model, components=parts, offsets=model.offsets + .25 * step[:, 0])
         shift = correction(trial)
         if shift is None:
@@ -294,7 +330,7 @@ def refine(model, table, sections, *, pressure=1.):
         step[:, 0] += shift / .25
         trial = replace(trial, offsets=trial.offsets + shift)
         log_change = np.log(list(trial.volumes.values())) - mass
-        if np.any(np.abs(log_change) > np.log(1.5)):
+        if np.any(np.abs(log_change) > limit + 1.e-12):
             status = "volume veto"
             continue
         gain = initial - objective(v, trial)[0]
@@ -304,7 +340,7 @@ def refine(model, table, sections, *, pressure=1.):
             status = "no gain"
             continue
         pairs = zip(model.components, model.offsets, parts, trial.offsets, strict=True)
-        if all(_safe(a.grid(u), b.grid(w), b.observations) for a, u, b, w in pairs):
+        if (geometry and not shift) or all(_safe(a.grid(u), b.grid(w), b.observations) for a, u, b, w in pairs):
             status = "geometry" if any(a is not b for a, b in zip(model.components, parts, strict=True)) else "amount"
             return trial, dict(scale=scale, gain=float(gain), status=status, shift=shift)
         status = "shape veto"
@@ -312,35 +348,11 @@ def refine(model, table, sections, *, pressure=1.):
 
 
 def survey(component):
-    """Condition the amount only, with the same amplitude prior as a named field."""
-    d = component.observations
-    model = fit.Joint((component,), np.zeros(1), None, 0, (), "")
-    stay = dict(status="retained", gain=0.)
+    """The segmented field inherits the full censored geometric fit."""
     if not component.terminal.get("segmented"):
         raise ValueError("Expected a segmented single field")
-    if not d.reported_minimum.any():
-        return model, stay
-    counts = Counter(map(tuple, d.xy))
-    weight = np.array([1. / counts[tuple(p)] for p in d.xy])
-    measured = d.reported_bounds()
-    initial = component.logs(d.xy)
-    width = np.log(1.5)
-
-    def objective(a):
-        return weight @ event(measured, initial + a, robust=1.5)[0] + .5 * (a / width)**2
-
-    # An explicitly reported upper bound must not acquire a larger overrun.
-    upper = d.censored & ~d.lower_censored
-    room = np.min((d.log_value - initial)[upper], initial=width)
-    proposed = minimize_scalar(objective, bounds=(-width, max(0., room)), method="bounded")
-    if not proposed.success or not np.isfinite(proposed.fun):
-        raise ArithmeticError("Nonfinite section amount fit")
-    for step in (1., .5, .25):
-        a = step * proposed.x
-        gain = objective(0.) - objective(a)
-        if gain > 1.e-7 and _safe(component.grid(), component.grid(a), d):
-            return replace(model, offsets=np.array([a])), dict(status="amount", gain=float(gain))
-    return model, stay
+    model = fit.Joint((component,), np.zeros(1), None, 0, (), "")
+    return model, dict(status="field", gain=0.)
 
 
 def reconstruct(table, *, resolution=(289, 480), split=None, exclude=()):

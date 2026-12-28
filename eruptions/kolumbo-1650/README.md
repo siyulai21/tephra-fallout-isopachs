@@ -6,18 +6,18 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kolumbo-1650/Single) · **4.055 km³** · 13 sections, including 11 complete logs and 2 lower bounds. The segmented exponential beyond 2.57 cm contributes 83.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kolumbo-1650/Single) · **3.392 km³** · 13 sections, including 11 complete logs and 2 lower bounds. The segmented exponential beyond 2.38 cm contributes 78.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 11 / 11 | 1.117 | 1.119 |
-| Spatial blocks · minimum | 2 / 2 | 5.653 | 5.618 |
-| Outer quarter · measured | 3 / 3 | 0.854 | 0.866 |
-| Outer quarter · minimum | 1 / 1 | 3.517 | 3.480 |
+| Spatial blocks · measured | 11 / 11 | 1.403 | 1.231 |
+| Spatial blocks · minimum | 2 / 2 | 6.296 | 5.539 |
+| Outer quarter · measured | 3 / 3 | 0.872 | 0.872 |
+| Outer quarter · minimum | 1 / 1 | 2.714 | 3.908 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

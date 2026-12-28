@@ -130,7 +130,7 @@ def _continuation(shape, transport):
     return replace(transport, tail_weight=transport.strength*max(risk, narrow**3))
 
 
-def _slopes(shape, transport):
+def _slopes(shape, transport, *, field=False):
     """Discourage radial reversals while permitting gradual turns and saddles."""
     angles = transport.centre + np.arange(72)*np.pi/36.
     radii = np.geomspace(.02*transport.scale, 2.8*transport.reach, 38)
@@ -140,7 +140,12 @@ def _slopes(shape, transport):
 
     def difference(a):
         return (a[len(angles):]-a[:-len(angles)])/np.log(radii[1]/radii[0])
-    return .85*difference(start), difference(transport.design(points))
+    # Narrowing the angular basis without retaining radial decay lets a
+    # nearly level centreline close in a cusp. Scale the fraction of the
+    # background slope that steering may cancel with the fourth root of
+    # the angular bandwidth. Keep the signed survey convention for replay.
+    fraction = .85 / transport.zoom**.25 if field else .85
+    return fraction*difference(start), difference(transport.design(points))
 
 
 def _objective(data, prior, matrix, slopes, background, normalization):
@@ -236,7 +241,8 @@ def fit(shape, data, *, conditional=None, core=False, backtrack=False):
         baseline = shape.log_cm(nodes*[axis, 1./axis]) - transport.attenuation(nodes)
         mass = baseline + conditional.log_area - np.log(conditional.target)
         normalization = mass, transport.design(nodes)
-    score = _objective(data, prior, matrix, _slopes(shape, transport), background, normalization)
+    slopes = _slopes(shape, transport, field=isinstance(data, footprints.FieldEvidence))
+    score = _objective(data, prior, matrix, slopes, background, normalization)
     result = minimize(score, np.zeros(matrix.shape[1]), jac=True, method="L-BFGS-B",
                       options={"ftol": 1.e-10, "maxiter": 500})
     if not result.success or not np.isfinite(result.fun):

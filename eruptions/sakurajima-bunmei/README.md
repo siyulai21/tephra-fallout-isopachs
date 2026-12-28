@@ -6,22 +6,22 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei/Single) · **0.7263 km³** · 121 sections, including 117 complete logs and 4 lower bounds. The segmented exponential beyond 3.07 cm contributes 22.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei/Single) · **0.7028 km³** · 121 sections, including 117 complete logs and 4 lower bounds. The segmented exponential beyond 3.36 cm contributes 24.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 107 / 107 | 1.494 | 1.475 |
-| Spatial blocks · minimum | 4 / 4 | 0.626 | 0.601 |
-| Spatial blocks · range | 7 / 7 | 0.172 | 0.173 |
-| Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
-| Outer quarter · measured | 25 / 25 | 0.512 | 0.528 |
+| Spatial blocks · measured | 107 / 107 | 1.336 | 1.486 |
+| Spatial blocks · minimum | 4 / 4 | 0.617 | 0.617 |
+| Spatial blocks · range | 7 / 7 | 0.230 | 0.220 |
+| Spatial blocks · upper | 3 / 3 | 0.059 | 0.019 |
+| Outer quarter · measured | 25 / 25 | 0.613 | 0.531 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 2 / 2 | 0.090 | 0.148 |
-| Outer quarter · upper | 3 / 3 | 0.000 | 0.000 |
+| Outer quarter · range | 2 / 2 | 0.276 | 0.242 |
+| Outer quarter · upper | 3 / 3 | 0.054 | 0.009 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

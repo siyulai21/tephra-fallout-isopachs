@@ -6,31 +6,33 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Single) · **0.3713 km³** · 123 sections, including 4 complete logs and 119 lower bounds. The segmented exponential beyond 0.375 cm contributes 44.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Single) · **1.145 km³** · 123 sections, including 4 complete logs and 119 lower bounds. The segmented exponential beyond 0.125 cm contributes 50.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+**Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
+
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 1 / 1 | 0.873 | 0.467 |
-| Spatial blocks · minimum | 119 / 119 | 0.321 | 0.163 |
-| Spatial blocks · range | 2 / 2 | 2.632 | 2.227 |
+| Spatial blocks · measured | 1 / 1 | 0.131 | 3.840 |
+| Spatial blocks · minimum | 119 / 119 | 0.116 | 0.158 |
+| Spatial blocks · range | 2 / 2 | 1.890 | 1.890 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 1 / 1 | 2.918 | 2.513 |
-| Outer quarter · minimum | 29 / 29 | 1.247 | 0.898 |
+| Outer quarter · measured | 1 / 1 | 0.748 | 2.639 |
+| Outer quarter · minimum | 29 / 29 | 0.487 | 0.530 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Joint) | 0.2818 | 49.0% |
-| [A1+A2](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/A1%2BA2) | 0.04455 | 45.1% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/B) | 0.2112 | 43.8% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/C) | 0.02608 | 98.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Joint) | 0.3242 | 47.9% |
+| [A1+A2](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/A1%2BA2) | 0.04673 | 44.9% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/B) | 0.2487 | 42.8% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/C) | 0.02879 | 97.7% |
 
 No separate excess map is supported. A subtotal can omit fallout. Three positive locations cannot resolve ash outside the pooled A units and beds B and C. The eastward C tail is itself weakly supported.
 
@@ -38,12 +40,14 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for C.
 
-The soft volume range is 0.1856–0.7426 km³, based on the whole-section single field (0.3713 km³). It applies once to the sum.
+The soft volume range is 0.5727–2.291 km³, based on the whole-section single field (1.145 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 0.28 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 3.675 | 0.467 |
-| Outer quarter | 1 / 1 | 2.879 | 2.513 |
+| Spatial blocks | 1 / 1 | 3.706 | 3.840 |
+| Outer quarter | 1 / 1 | 2.905 | 2.639 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

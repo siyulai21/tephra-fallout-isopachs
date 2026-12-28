@@ -6,24 +6,48 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **0.9187 km³** · 278 sections, including 191 complete logs and 87 lower bounds. The segmented exponential beyond 0.0186 cm contributes 6.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **1.156 km³** · 278 sections, including 191 complete logs and 87 lower bounds. The segmented exponential beyond 0.0186 cm contributes 5.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-The outer contour encloses 196 of 278 sections.
+The outer contour encloses 209 of 278 sections.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 183 / 183 | 1.087 | 1.076 |
-| Spatial blocks · minimum | 87 / 87 | 0.425 | 0.415 |
-| Spatial blocks · range | 7 / 7 | 0.974 | 1.019 |
-| Spatial blocks · upper | 1 / 1 | 3.782 | 3.938 |
-| Outer quarter · measured | 57 / 57 | 1.877 | 1.848 |
-| Outer quarter · minimum | 10 / 10 | 0.478 | 0.416 |
-| Outer quarter · range | 2 / 2 | 1.150 | 1.304 |
-| Outer quarter · upper | 1 / 1 | 3.975 | 4.129 |
+| Spatial blocks · measured | 183 / 183 | 1.135 | 1.178 |
+| Spatial blocks · minimum | 87 / 87 | 0.366 | 0.366 |
+| Spatial blocks · range | 7 / 7 | 0.935 | 0.935 |
+| Spatial blocks · upper | 1 / 1 | 3.692 | 3.692 |
+| Outer quarter · measured | 57 / 57 | 1.502 | 1.674 |
+| Outer quarter · minimum | 10 / 10 | 0.457 | 0.457 |
+| Outer quarter · range | 2 / 2 | 1.130 | 1.130 |
+| Outer quarter · upper | 1 / 1 | 3.669 | 3.669 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the join |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 0.9802 | 18.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1846 | 71.9% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/A3) | 0.1846 | 71.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.7956 | 6.6% |
+
+All 191 complete sections constrained unassigned fallout. 187 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Only A3 has enough certain locations for a separate footprint. Remaining 18 May ash can include B, C, D, other unresolved fallout and error in the A3 prediction. Eleven of the 13 A3 observations are ranges.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.5781–2.312 km³, based on the whole-section single field (1.156 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 143 / 183 | 1.103 | 1.233 |
+| Outer quarter | 57 / 57 | 1.989 | 1.674 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

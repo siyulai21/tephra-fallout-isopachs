@@ -6,48 +6,48 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Single) · **197.9 km³** · 61 sections, including 40 complete logs and 21 lower bounds. The segmented exponential beyond 3.36 cm contributes 41.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Single) · **224.2 km³** · 61 sections, including 40 complete logs and 21 lower bounds. The segmented exponential beyond 4 cm contributes 39.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 37 / 37 | 1.054 | 1.023 |
-| Spatial blocks · minimum | 21 / 21 | 0.629 | 0.456 |
-| Spatial blocks · range | 2 / 2 | 0.274 | 0.641 |
-| Spatial blocks · upper | 1 / 1 | 0.318 | 0.686 |
-| Outer quarter · measured | 15 / 15 | 1.008 | 1.008 |
-| Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
+| Spatial blocks · measured | 37 / 37 | 1.103 | 1.284 |
+| Spatial blocks · minimum | 21 / 21 | 0.537 | 0.537 |
+| Spatial blocks · range | 2 / 2 | 0.445 | 0.445 |
+| Spatial blocks · upper | 1 / 1 | 0.471 | 0.471 |
+| Outer quarter · measured | 15 / 15 | 1.062 | 1.810 |
+| Outer quarter · minimum | 1 / 1 | 0.000 | 0.815 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Joint) | 260.6 | 49.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Subtotal) | 215.8 | 52.6% |
-| [F10](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F10) | 70.32 | 44.3% |
-| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F3) | 6.405 | 38.1% |
-| [F5](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F5) | 5.943 | 40.7% |
-| [F6](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F6) | 3.938 | 43.9% |
-| [F7](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F7) | 7.682 | 51.4% |
-| [F8](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F8) | 20.79 | 26.8% |
-| [F9](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F9) | 100.7 | 65.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Unassigned) | 44.84 | 34.4% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Joint) | 249.6 | 48.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Subtotal) | 216.3 | 50.3% |
+| [F10](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F10) | 75.93 | 40.8% |
+| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F3) | 6.121 | 37.8% |
+| [F5](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F5) | 5.218 | 39.8% |
+| [F6](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F6) | 3.706 | 39.2% |
+| [F7](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F7) | 6.531 | 50.4% |
+| [F8](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F8) | 19.64 | 25.9% |
+| [F9](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F9) | 99.17 | 64.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Unassigned) | 33.27 | 34.7% |
 
 All 40 complete sections constrained unassigned fallout. 21 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Seven units support maps, including the eastern F8 lobe and widespread F9 and F10. F1, F2 and F4 stay in the section evidence. The Auckland lakes, Leg 181 and the Hawke Bay slope constrain undivided ash. Erosion and marine focusing affect the unassigned field.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 98.95–395.8 km³, based on the whole-section single field (197.9 km³). It applies once to the sum.
+The soft volume range is 112.1–448.4 km³, based on the whole-section single field (224.2 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 1.343 | 1.023 |
-| Outer quarter | 15 / 15 | 1.201 | 1.008 |
+| Spatial blocks | 37 / 37 | 1.342 | 1.284 |
+| Outer quarter | 15 / 15 | 1.304 | 1.810 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

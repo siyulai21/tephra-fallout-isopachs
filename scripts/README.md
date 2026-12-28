@@ -46,12 +46,13 @@ From the repository root, update the phase maps after any change to the phase re
 
 ```sh
 python -m scripts.publish_phases mazama
+python -m scripts.build_atlas_fits mazama
 python -m scripts.build_relief mazama
 python -m scripts.publish_catalogue
 python -m scripts.build_catalogue
 ```
 
-The [phase publisher](publish_phases.py) writes a whole-section field under `docs/sections/` for every register and a joint packet under `docs/phases/` wherever supported. It checks each spatial integral and scores training-only refits. The catalogue verifies the source hash, segmented reference and component sums. The section field always supplies the volume reference. Check the [scope of the sums](../docs/methods/section-evidence.md) before release.
+The [phase publisher](publish_phases.py) writes a whole-section field under `docs/sections/` for every register and a joint packet under `docs/phases/` wherever supported. It checks each spatial integral and scores training-only refits. Rebuild [fit overlays and click predictions](build_atlas_fits.py) whenever a section or phase packet changes. The catalogue verifies the source hash, segmented reference and component sums. The section field always supplies the volume reference. Check the [scope of the sums](../docs/methods/section-evidence.md) before release.
 
 The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
 

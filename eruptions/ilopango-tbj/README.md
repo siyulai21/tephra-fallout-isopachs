@@ -6,48 +6,48 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Single) · **71.02 km³** · 166 sections, including 75 complete logs and 91 lower bounds. The segmented exponential beyond 3.57 cm contributes 49.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Single) · **56.09 km³** · 166 sections, including 75 complete logs and 91 lower bounds. The segmented exponential beyond 3.36 cm contributes 45.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 17 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 63 / 63 | 1.480 | 1.320 |
-| Spatial blocks · minimum | 91 / 91 | 0.746 | 0.515 |
-| Spatial blocks · range | 12 / 12 | 1.064 | 1.005 |
-| Outer quarter · measured | 30 / 30 | 1.793 | 1.481 |
-| Outer quarter · minimum | 9 / 9 | 2.755 | 2.349 |
-| Outer quarter · range | 2 / 2 | 1.434 | 1.434 |
+| Spatial blocks · measured | 63 / 63 | 1.211 | 1.412 |
+| Spatial blocks · minimum | 91 / 91 | 0.468 | 0.566 |
+| Spatial blocks · range | 12 / 12 | 1.133 | 1.173 |
+| Outer quarter · measured | 30 / 30 | 0.646 | 1.545 |
+| Outer quarter · minimum | 9 / 9 | 0.315 | 2.310 |
+| Outer quarter · range | 2 / 2 | 2.168 | 2.024 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 75.02 | 77.6% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 16.76 | 55.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.5944 | 90.3% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3787 | 56.0% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 15.78 | 54.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 58.27 | 84.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 71.28 | 71.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 19.08 | 55.0% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.6231 | 90.3% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3805 | 56.0% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 18.08 | 53.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 52.2 | 77.2% |
 
-All 75 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
+All 75 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
 Only one bracket constrains the extrapolation for A.
 
-The soft volume range is 35.51–142 km³, based on the whole-section single field (71.02 km³). It applies once to the sum.
+The soft volume range is 28.04–112.2 km³, based on the whole-section single field (56.09 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 63 / 63 | 1.557 | 1.320 |
-| Outer quarter | 30 / 30 | 1.393 | 1.481 |
+| Spatial blocks | 63 / 63 | 1.568 | 1.412 |
+| Outer quarter | 30 / 30 | 1.427 | 1.545 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

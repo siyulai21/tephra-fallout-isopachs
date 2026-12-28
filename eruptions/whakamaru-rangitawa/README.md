@@ -6,42 +6,42 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Single) · **1024 km³** · 37 sections, including 30 complete logs and 7 lower bounds. The segmented exponential beyond 9.45 cm contributes 41.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Single) · **1022 km³** · 37 sections, including 30 complete logs and 7 lower bounds. The segmented exponential beyond 8 cm contributes 38.7%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 28 / 28 | 1.798 | 1.680 |
-| Spatial blocks · minimum | 7 / 7 | 0.621 | 0.491 |
+| Spatial blocks · measured | 28 / 28 | 1.033 | 1.824 |
+| Spatial blocks · minimum | 7 / 7 | 0.592 | 0.592 |
 | Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · measured | 9 / 9 | 2.869 | 2.625 |
+| Outer quarter · measured | 9 / 9 | 0.937 | 2.228 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 935.8 | 47.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 437.5 | 38.6% |
-| [Basal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Basal) | 68.67 | 21.3% |
-| [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 368.9 | 41.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 498.3 | 55.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 963 | 48.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 486.7 | 38.3% |
+| [Basal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Basal) | 67.36 | 21.3% |
+| [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 419.4 | 41.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 476.3 | 58.6% |
 
-All 30 complete sections constrained unassigned fallout. 22 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Ten logs separate the crystal-rich base from later fallout. The latter combines several pulses. The 2 cm bed at PS75/100-4 constrains undivided ash south of the main axis. Only eight of 28 measured sections could be scored in spatial blocks. The large offshore remainder has weak support.
+All 30 complete sections constrained unassigned fallout. 20 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ten logs separate the crystal-rich base from later fallout. The latter combines several pulses. The 2 cm bed at PS75/100-4 constrains undivided ash south of the main axis. Only eight of 28 measured sections could be scored in spatial blocks. The large offshore remainder has weak support.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 512.1–2048 km³, based on the whole-section single field (1024 km³). It applies once to the sum.
+The soft volume range is 511.1–2044 km³, based on the whole-section single field (1022 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 28 | 1.215 | 2.862 |
-| Outer quarter | 9 / 9 | 2.144 | 2.625 |
+| Spatial blocks | 8 / 28 | 1.179 | 3.335 |
+| Outer quarter | 9 / 9 | 2.168 | 2.228 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

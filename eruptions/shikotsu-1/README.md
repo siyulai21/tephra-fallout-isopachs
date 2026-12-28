@@ -6,46 +6,46 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **274.1 km³** · 432 sections, including 368 complete logs and 64 lower bounds. The segmented exponential beyond 0.42 cm contributes 13.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **345.8 km³** · 432 sections, including 368 complete logs and 64 lower bounds. The segmented exponential beyond 0.42 cm contributes 11.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 4 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 240 / 240 | 0.602 | 0.600 |
-| Spatial blocks · minimum | 64 / 64 | 0.261 | 0.250 |
-| Spatial blocks · range | 125 / 125 | 0.385 | 0.398 |
-| Spatial blocks · upper | 3 / 3 | 0.401 | 0.459 |
-| Outer quarter · measured | 58 / 58 | 1.671 | 1.671 |
-| Outer quarter · minimum | 6 / 6 | 2.539 | 2.539 |
-| Outer quarter · range | 43 / 43 | 0.402 | 0.402 |
+| Spatial blocks · measured | 240 / 240 | 0.608 | 0.607 |
+| Spatial blocks · minimum | 64 / 64 | 0.179 | 0.179 |
+| Spatial blocks · range | 125 / 125 | 0.385 | 0.385 |
+| Spatial blocks · upper | 3 / 3 | 0.400 | 0.400 |
+| Outer quarter · measured | 58 / 58 | 0.711 | 1.481 |
+| Outer quarter · minimum | 6 / 6 | 0.881 | 2.193 |
+| Outer quarter · range | 43 / 43 | 0.360 | 0.392 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 174.9 | 21.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 18.71 | 14.4% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 18.71 | 14.4% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 156.2 | 22.6% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 213.4 | 22.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.81 | 14.8% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.81 | 14.8% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 192.6 | 23.0% |
 
-All 368 complete sections constrained unassigned fallout. 146 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The named Spfa-1 package includes complete local beds in Taiki and Kamisatsunai and a minimum at Route 38. Basal material and later ash can be indistinct. Wind-reworked dune sand and older Shikotsu deposits supply no additional thickness.
+All 368 complete sections constrained unassigned fallout. 144 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The named Spfa-1 package includes complete local beds in Taiki and Kamisatsunai and a minimum at Route 38. Basal material and later ash can be indistinct. Wind-reworked dune sand and older Shikotsu deposits supply no additional thickness.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 137–548.1 km³, based on the whole-section single field (274.1 km³). It applies once to the sum.
+The soft volume range is 172.9–691.6 km³, based on the whole-section single field (345.8 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 240 / 240 | 0.655 | 0.600 |
-| Outer quarter | 58 / 58 | 2.041 | 1.671 |
+| Spatial blocks | 240 / 240 | 0.668 | 0.607 |
+| Outer quarter | 58 / 58 | 2.208 | 1.481 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

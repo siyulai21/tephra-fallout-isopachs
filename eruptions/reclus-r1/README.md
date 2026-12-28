@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1/Single) · **14.97 km³** · 32 sections, including 30 complete logs and 2 lower bounds. The segmented exponential beyond 2.04 cm contributes 27.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1/Single) · **16.72 km³** · 32 sections, including 30 complete logs and 2 lower bounds. The segmented exponential beyond 2 cm contributes 26.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 24 / 24 | 0.754 | 0.732 |
-| Spatial blocks · minimum | 2 / 2 | 0.735 | 0.716 |
-| Spatial blocks · range | 6 / 6 | 0.245 | 0.246 |
-| Outer quarter · measured | 6 / 6 | 0.380 | 0.380 |
+| Spatial blocks · measured | 24 / 24 | 0.749 | 0.756 |
+| Spatial blocks · minimum | 2 / 2 | 0.716 | 0.716 |
+| Spatial blocks · range | 6 / 6 | 0.254 | 0.254 |
+| Outer quarter · measured | 6 / 6 | 0.396 | 0.377 |
 | Outer quarter · range | 2 / 2 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

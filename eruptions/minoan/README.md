@@ -6,47 +6,47 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **42.81 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.295 cm contributes 18.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **32.19 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.21 cm contributes 14.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 1 section supplies no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 86 / 86 | 1.029 | 0.816 |
-| Spatial blocks · minimum | 90 / 90 | 1.153 | 0.939 |
-| Spatial blocks · range | 11 / 11 | 0.685 | 0.502 |
+| Spatial blocks · measured | 86 / 86 | 0.904 | 0.882 |
+| Spatial blocks · minimum | 90 / 90 | 0.845 | 0.845 |
+| Spatial blocks · range | 11 / 11 | 0.626 | 0.630 |
 | Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
-| Outer quarter · measured | 35 / 35 | 0.841 | 0.937 |
+| Outer quarter · measured | 35 / 35 | 1.063 | 0.940 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 8 / 8 | 0.480 | 0.492 |
-| Outer quarter · upper | 3 / 3 | 0.083 | 0.218 |
+| Outer quarter · range | 8 / 8 | 0.477 | 0.477 |
+| Outer quarter · upper | 3 / 3 | 0.484 | 0.320 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.94 | 53.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 20.13 | 79.1% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 9.028 | 66.0% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 11.1 | 89.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.81 | 6.8% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.82 | 49.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.08 | 75.3% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.18 | 67.5% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 8.905 | 84.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.74 | 7.3% |
 
-All 100 complete sections constrained unassigned fallout. 61 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
+All 100 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 21.4–85.61 km³, based on the whole-section single field (42.81 km³). It applies once to the sum.
+The soft volume range is 16.1–64.39 km³, based on the whole-section single field (32.19 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 86 / 86 | 1.126 | 0.816 |
-| Outer quarter | 35 / 35 | 0.815 | 0.937 |
+| Spatial blocks | 86 / 86 | 1.101 | 0.882 |
+| Outer quarter | 35 / 35 | 0.755 | 0.940 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

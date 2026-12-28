@@ -6,48 +6,48 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Single) · **0.3214 km³** · 146 sections, including 142 complete logs and 4 lower bounds. The segmented exponential beyond 0.105 cm contributes 44.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Single) · **0.3675 km³** · 146 sections, including 142 complete logs and 4 lower bounds. The segmented exponential beyond 0.105 cm contributes 42.3%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 2 sections supply no usable sequence bound.
 
-The outer contour encloses 99 of 146 sections.
+The outer contour encloses 98 of 146 sections.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 119 / 119 | 0.655 | 0.655 |
-| Spatial blocks · minimum | 4 / 4 | 0.029 | 0.029 |
-| Spatial blocks · range | 11 / 11 | 1.158 | 1.158 |
-| Spatial blocks · upper | 12 / 12 | 0.273 | 0.273 |
-| Outer quarter · measured | 19 / 19 | 0.879 | 0.879 |
+| Spatial blocks · measured | 119 / 119 | 0.643 | 0.645 |
+| Spatial blocks · minimum | 4 / 4 | 0.056 | 0.056 |
+| Spatial blocks · range | 11 / 11 | 1.072 | 1.098 |
+| Spatial blocks · upper | 12 / 12 | 0.268 | 0.268 |
+| Outer quarter · measured | 19 / 19 | 0.823 | 0.886 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 9 / 9 | 1.431 | 1.431 |
+| Outer quarter · range | 9 / 9 | 0.757 | 1.341 |
 | Outer quarter · upper | 6 / 6 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Joint) | 0.3546 | 66.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Subtotal) | 0.0223 | 68.3% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/B) | 0.0223 | 68.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Unassigned) | 0.3323 | 66.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Joint) | 0.3419 | 66.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Subtotal) | 0.01819 | 67.0% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/B) | 0.01819 | 67.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Unassigned) | 0.3237 | 66.6% |
 
 All 142 complete sections constrained unassigned fallout. 115 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The B pumice map leaves earlier and later fine ash unresolved. Ash from column collapse and uncertainty in the B footprint could both contribute to the excess. The 1 cm joint contour reaches two thick western sites missed by B alone. It also covers N81, U67 and U68 to the north, where only 0.1–0.5 cm was reported. B alone is already too thick at these three sites.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.1607–0.6429 km³, based on the whole-section single field (0.3214 km³). It applies once to the sum.
+The soft volume range is 0.1838–0.7351 km³, based on the whole-section single field (0.3675 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 87 / 119 | 0.737 | 0.632 |
-| Outer quarter | 19 / 19 | 0.927 | 0.879 |
+| Spatial blocks | 87 / 119 | 0.711 | 0.628 |
+| Outer quarter | 19 / 19 | 0.827 | 0.886 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

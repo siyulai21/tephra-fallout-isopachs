@@ -6,20 +6,20 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700/Single) · **0.00236 km³** · 118 sections, including 93 complete logs and 25 lower bounds. The segmented exponential beyond 1.56 cm contributes 4.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700/Single) · **0.00459 km³** · 118 sections, including 93 complete logs and 25 lower bounds. The segmented exponential beyond 1.41 cm contributes 2.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 89 / 89 | 0.836 | 0.783 |
-| Spatial blocks · minimum | 25 / 25 | 0.428 | 0.313 |
-| Spatial blocks · range | 4 / 4 | 0.446 | 0.588 |
-| Outer quarter · measured | 27 / 27 | 1.467 | 1.628 |
-| Outer quarter · minimum | 1 / 1 | 0.311 | 0.028 |
-| Outer quarter · range | 2 / 2 | 1.232 | 1.515 |
+| Spatial blocks · measured | 89 / 89 | 0.841 | 0.830 |
+| Spatial blocks · minimum | 25 / 25 | 0.197 | 0.197 |
+| Spatial blocks · range | 4 / 4 | 0.419 | 0.419 |
+| Outer quarter · measured | 27 / 27 | 1.535 | 1.539 |
+| Outer quarter · minimum | 1 / 1 | 0.024 | 0.024 |
+| Outer quarter · range | 2 / 2 | 1.259 | 1.259 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison
