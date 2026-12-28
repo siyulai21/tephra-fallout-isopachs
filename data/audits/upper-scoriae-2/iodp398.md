@@ -1,6 +1,6 @@
 # Upper Scoriae 2 in Anhydros Basin
 
-[Numbered core logs](iodp398-panel.png) · [Field ledger](iodp398.csv) · [Checksums](iodp398-provenance.json) · [Reported](../../inputs/upper-scoriae-2-iodp398-reported.csv) · [Fitting](../../inputs/upper-scoriae-2-iodp398-fitting.csv) · [Phase register](../../inputs/upper-scoriae-2-phases.csv) · [Earlier survey](README.md)
+[Numbered core logs](iodp398-panel.png) · [Field ledger](iodp398.csv) · [Checksums](iodp398-provenance.json) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/upper-scoriae-2-iodp398-reported.csv) · [Fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/upper-scoriae-2-iodp398-fitting.csv) · [Phase register](../../inputs/upper-scoriae-2-phases.csv) · [Earlier survey](README.md)
 
 **Two lower bounds on local thickness.** Use ≥16 cm at U1593A and ≥1 cm at U1593B. Both are partial, undifferentiated marine records. The sections are 49 m apart and may share depositional and drilling effects. Test both together on omission. The numbers say little about the true thickness contrast between holes.
 

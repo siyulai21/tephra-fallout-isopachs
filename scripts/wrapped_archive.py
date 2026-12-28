@@ -51,7 +51,20 @@ CHURUI_EDITION = "6fbcc53afae1814123b9690014b47303861fa506"
 OHRID_EDITION = "d9b2fd7a97667dd0424d68138be385a6cad6041d"
 KAMISATSUNAI_EDITION = "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037"
 TAIKI_EDITION = "061d0c0479e127b239055031968db0f29a6a7781"
+ANAFI_EDITION = "35f0601b5848a77fc39baaedd4b3903b13a362a7"
 SURVEY_PATHS = {
+    ANAFI_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("cape-thera", "", "anafi"),
+            ("middle-pumice", "", "anafi"),
+            ("taupo-oruanui", "", "chatham"),
+            ("upper-scoriae-1", "", "anafi"),
+            ("upper-scoriae-2", "-iodp398", "anafi"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     TAIKI_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

@@ -4133,16 +4133,32 @@
       "presentation": {
         "title": "Upper Scoriae 2 (Santorini, Greece)",
         "age": "54 ± 3 ka",
-        "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
+        "target": "US2-A pumice and undifferentiated marine tephra including the Anafi Basin",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/upper-scoriae-2-iodp398-fitting.csv",
-      "reported_file": "inputs/upper-scoriae-2-iodp398-reported.csv",
+      "file": "inputs/upper-scoriae-2-anafi-fitting.csv",
+      "reported_file": "inputs/upper-scoriae-2-anafi-reported.csv",
       "phases_file": "inputs/upper-scoriae-2-phases.csv",
-      "audit": "audits/upper-scoriae-2/iodp398-provenance.json",
+      "audit": "audits/upper-scoriae-2/anafi-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/upper-scoriae-2-pre-anafi-fitting.csv",
+          "reported_file": "replay/upper-scoriae-2-pre-anafi-reported.csv",
+          "audit": "audits/upper-scoriae-2/iodp398-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Upper Scoriae 2 (Santorini, Greece)",
+            "age": "54 ± 3 ka",
+            "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/upper-scoriae-2-pre-anafi-phases.csv",
+          "revision": "35f0601b5848a77fc39baaedd4b3903b13a362a7",
+          "sha256": "d003e4a3620c4d88b35eae6b149b7bab5f65cbdaea933400ebc46bf6f41a9bec",
+          "reported_sha256": "df76d1f4ca107afb0e43f100229dbf708e4ece6ff6e1addc939889606709237f"
+        },
         {
           "file": "replay/upper-scoriae-2-pre-iodp398-fitting.csv",
           "reported_file": "replay/upper-scoriae-2-pre-iodp398-reported.csv",
@@ -4399,12 +4415,30 @@
         "target": "Opening ash and CTR-A pumice fall, with undifferentiated marine ash",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/cape-thera-fitting.csv",
-      "reported_file": "inputs/cape-thera-reported.csv",
+      "file": "inputs/cape-thera-anafi-fitting.csv",
+      "reported_file": "inputs/cape-thera-anafi-reported.csv",
       "phases_file": "inputs/cape-thera-phases.csv",
-      "audit": "audits/cape-thera/provenance.json",
+      "audit": "audits/cape-thera/anafi-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/cape-thera-pre-anafi-fitting.csv",
+          "reported_file": "replay/cape-thera-pre-anafi-reported.csv",
+          "audit": "audits/cape-thera/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Cape Thera (Santorini, Greece)",
+            "age": "156.9 ± 2.3 ka",
+            "target": "Opening ash and CTR-A pumice fall, with undifferentiated marine ash",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/cape-thera-pre-anafi-phases.csv",
+          "revision": "35f0601b5848a77fc39baaedd4b3903b13a362a7",
+          "sha256": "822c012555d9bad5055fc8d2d63535e11dbd3b18fd604b6d0501b90d1a26d1f2",
+          "reported_sha256": "3ea2f367fa051e254976e7426c6faf98a6f0f69d355750a22ca59adcb2e4ac87"
+        }
+      ]
     },
     {
       "name": "Middle Pumice, Santorini",
@@ -4415,12 +4449,30 @@
         "target": "MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/middle-pumice-fitting.csv",
-      "reported_file": "inputs/middle-pumice-reported.csv",
+      "file": "inputs/middle-pumice-anafi-fitting.csv",
+      "reported_file": "inputs/middle-pumice-anafi-reported.csv",
       "phases_file": "inputs/middle-pumice-phases.csv",
-      "audit": "audits/middle-pumice/provenance.json",
+      "audit": "audits/middle-pumice/anafi-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/middle-pumice-pre-anafi-fitting.csv",
+          "reported_file": "replay/middle-pumice-pre-anafi-reported.csv",
+          "audit": "audits/middle-pumice/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Middle Pumice (Santorini, Greece)",
+            "age": "141.0 ± 2.6 ka",
+            "target": "MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/middle-pumice-pre-anafi-phases.csv",
+          "revision": "35f0601b5848a77fc39baaedd4b3903b13a362a7",
+          "sha256": "1208d655009247cd6709663690ac036cccdc801683ba8b5d5a5fea10da966ebb",
+          "reported_sha256": "70f7bb4d9df15492da1be5ce130b11c5a1f029ed6efeeb20fc756ffe7e127d85"
+        }
+      ]
     },
     {
       "name": "Upper Scoriae 1, Santorini",
@@ -4431,12 +4483,30 @@
         "target": "Both US1-A pumice falls and undifferentiated marine ash",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/upper-scoriae-1-fitting.csv",
-      "reported_file": "inputs/upper-scoriae-1-reported.csv",
+      "file": "inputs/upper-scoriae-1-anafi-fitting.csv",
+      "reported_file": "inputs/upper-scoriae-1-anafi-reported.csv",
       "phases_file": "inputs/upper-scoriae-1-phases.csv",
-      "audit": "audits/upper-scoriae-1/provenance.json",
+      "audit": "audits/upper-scoriae-1/anafi-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/upper-scoriae-1-pre-anafi-fitting.csv",
+          "reported_file": "replay/upper-scoriae-1-pre-anafi-reported.csv",
+          "audit": "audits/upper-scoriae-1/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Upper Scoriae 1 (Santorini, Greece)",
+            "age": "80.8 ± 2.9 ka",
+            "target": "Both US1-A pumice falls and undifferentiated marine ash",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/upper-scoriae-1-pre-anafi-phases.csv",
+          "revision": "35f0601b5848a77fc39baaedd4b3903b13a362a7",
+          "sha256": "7fad7046f18f19aba3ecb724a6218f27c0e561bd61df2f2d5cd4f637dc1bd474",
+          "reported_sha256": "3c6e7710cae4b87afc861c3787eafd322ea74ad3fc4104995f68642ed1d2d5df"
+        }
+      ]
     },
     {
       "name": "Lower Pumice 2, Santorini",
@@ -4563,12 +4633,30 @@
         "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
         "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
       },
-      "file": "inputs/taupo-oruanui-fitting.csv",
-      "reported_file": "inputs/taupo-oruanui-reported.csv",
+      "file": "inputs/taupo-oruanui-chatham-fitting.csv",
+      "reported_file": "inputs/taupo-oruanui-chatham-reported.csv",
       "phases_file": "inputs/taupo-oruanui-phases.csv",
-      "audit": "audits/taupo-oruanui/provenance.json",
+      "audit": "audits/taupo-oruanui/chatham-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/taupo-oruanui-pre-chatham-fitting.csv",
+          "reported_file": "replay/taupo-oruanui-pre-chatham-reported.csv",
+          "audit": "audits/taupo-oruanui/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Taupō, Ōruanui eruption (New Zealand)",
+            "age": "c. 25.6 cal ka BP",
+            "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
+            "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
+          },
+          "phases_file": "replay/taupo-oruanui-pre-chatham-phases.csv",
+          "revision": "35f0601b5848a77fc39baaedd4b3903b13a362a7",
+          "sha256": "36b551e0c0635449598cd8d90cbb5c8ab372fb73ed79aa15b0b5b41ed5124993",
+          "reported_sha256": "c1f3409893c35d706053685bb035baa0226f94ad35fc807cb43157b4eebea92c"
+        }
+      ]
     },
     {
       "name": "Whakamaru Rangitawa",

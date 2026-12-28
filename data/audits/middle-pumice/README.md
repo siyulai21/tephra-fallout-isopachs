@@ -1,8 +1,12 @@
 # Santorini's Middle Pumice eruption
 
+The [Anafi Basin audit](anafi.md) adds a 4 cm bed at U1592A, bringing the survey to **35 sections**. See the [updated estimates and holdouts](../../../eruptions/middle-pumice/README.md). The figures below describe the earlier survey.
+
+## Earlier survey
+
 The W-2 ash at KL51 dates the eruption to **141.0 ± 2.6 ka**, by interpolation in a marine age model. This fills part of the sparsely sampled interval between Cape Thera and Vourvoulos in the catalogue. Both the age and the reconstruction depend on correlations between different facies.
 
-[Reported constraints](../../inputs/middle-pumice-reported.csv) · [Fitting input](../../inputs/middle-pumice-fitting.csv) · [Phase readings](../../inputs/middle-pumice-phases.csv) · [Checksums](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice) · [Reconstruction](../../../eruptions/middle-pumice/README.md)
+[Reported constraints](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/middle-pumice-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/35f0601b5848a77fc39baaedd4b3903b13a362a7/data/inputs/middle-pumice-fitting.csv) · [Phase readings](../../inputs/middle-pumice-phases.csv) · [Checksums](provenance.json) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice) · [Reconstruction](../../../eruptions/middle-pumice/README.md)
 
 ![Locations, field IDs and thicknesses on Santorini with a separate enlargement of the Phira sites](rim.png)
 

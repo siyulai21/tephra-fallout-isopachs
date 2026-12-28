@@ -1,16 +1,16 @@
 # Ōruanui fallout across Aotearoa and the southwest Pacific
 
-The [reconstruction](../../../eruptions/taupo-oruanui/README.md) uses **52 sections** from the Ōruanui supereruption of Taupō. It covers Wilson’s fall units 1–10 and the undivided distal Kawakawa Tephra (KOT). This is a separate event from the [232 CE eruption](../../../eruptions/taupo-232/README.md). New Zealand previously had only that younger catalogue entry.
+The [reconstruction](../../../eruptions/taupo-oruanui/README.md) uses **55 sections** from the Ōruanui supereruption of Taupō. It covers Wilson’s fall units 1–10 and the undivided distal Kawakawa Tephra (KOT). This is a separate event from the [232 CE eruption](../../../eruptions/taupo-232/README.md). New Zealand previously had only that younger catalogue entry.
 
-**The 186.8 km³ estimate depends strongly on preservation.** Removing the 19 marine records gives 516.9 km³. The map also misses the thick eastern fall. Use this as a model of the preserved record. Wilson’s estimate of about 430 km³ incorporates restored sections. Neither quantity includes the volume of ground-hugging currents.
+The new [Mairangi North and Leg 181 records](#mairangi-north-and-leg-181-28-december-2026) constrain the eastern reach. The single field gives **246.2 km³**. The source survey, which fits minima at their stated values, gives **195.0 km³**. Both depend on preservation and sparse offshore sampling. Wilson’s estimate of about 430 km³ incorporates restored sections.
 
-[Reported totals](../../inputs/taupo-oruanui-reported.csv) · [Fitting values](../../inputs/taupo-oruanui-fitting.csv) · [157 phase readings](../../inputs/taupo-oruanui-phases.csv) · [Checksums](provenance.json) · [77 fits](sensitivity.csv)
+[Reported totals](../../inputs/taupo-oruanui-chatham-reported.csv) · [Fitting values](../../inputs/taupo-oruanui-chatham-fitting.csv) · [160 phase readings](../../inputs/taupo-oruanui-phases.csv) · [Chatham survey](chatham.md) · [Checksums](chatham-provenance.json) · [Earlier audit](provenance.json)
 
 ## Which deposits count?
 
 [Wilson (2001)](https://doi.org/10.1016/S0377-0273%2801%2900239-6), pp. 136–149, describes ten explosive phases. We use his units, including the opening pumice, the complex early wet falls, the widespread late beds and the final fine ash. F10 includes ash lofted above pyroclastic currents and deposited through the air. Exclude the currents themselves, ignimbrite, the gravel-hosted reworked F1 at S18/940427 and mixed material where a fall thickness cannot be isolated. The older 26.5 ka title and the older marine radiocarbon age refer to the same marker. Use c. 25.6 cal ka BP following [Dunbar et al. (2017)](https://doi.org/10.1038/s41598-017-11758-0), p. 1 (25,580 ± 258 cal yr BP).
 
-Each of the **31 complete** and **21 partial** sections contributes once. The reported input contains 28 point readings, two ranges, one ceiling and 21 minima. The fitting copy places minima at their preserved values. Holdout scoring retains the original qualifiers. A completed local bed can lack units deposited elsewhere. No absent or obscured unit receives a thickness. The late phase hiatus and frequent loss of F10 make a regional restoration especially uncertain.
+Each of the **34 complete** and **21 partial** sections contributes once. The reported input contains 31 point readings, two ranges, one ceiling and 21 minima. The fitting copy places minima at their preserved values. Holdout scoring retains the original qualifiers. A completed local bed can lack units deposited elsewhere. No absent or obscured unit receives a thickness. The late phase hiatus and frequent loss of F10 make a regional restoration especially uncertain.
 
 ## Land sections and contacts
 
@@ -68,7 +68,37 @@ Searched the paper collection and OpenAlex, Crossref and DataCite for “Kawakaw
 
 Further searches of these indexes mostly returned repeated citations or age and glass data. Reopen for original section logs, core contact descriptions or hole-level reports. None of the empty searches supplies a field absence.
 
-## What the fit can support
+## Mairangi North and Leg 181, 28 December 2026
+
+The three added sites preserve undivided Kawakawa beds. The measurements describe the full bed at each section. This supports inferred complete local sections even though the constituent Ōruanui phases remain unresolved. None of the thicknesses comes from a contour, glass sample span or restoration.
+
+### Mairangi North, Rēkohu
+
+[Matthews et al. (2012)](https://doi.org/10.1016/j.quaint.2011.07.010), Table 1 p. 56, report **8 cm** of Kawakawa Tephra at R006, 43°42′19.740″S, 176°38′14.100″W (WGS84). Fig. 5g identifies this horizon and Table 6 gives separate Kawakawa glass analyses at its base and top. The 0–2 cm interval in Table 7b is a grain-size sample. The nearest previous Ōruanui sites are Waitaha Quarry (7.52 km), Wilson 2037 (10.47 km) and 2054 (13.76 km).
+
+The authors reuse R006 in Table 3 for 15 cm of **Rangitawa** about 10 m away. Their §3.1 also mentions about 8 cm at Mairangi North in the Rangitawa discussion. Give the explicitly identified samples, photo and Table 1 priority for Kawakawa. The [Rangitawa survey](../whakamaru-rangitawa/README.md) independently uses Miller’s later field mean for the older deposit. The reused code and coincident numerical values warrant testing omission of R006.
+
+### Ocean Drilling Program Leg 181
+
+[Alloway et al. (2005), Table A1](https://doi.org/10.1594/PANGAEA.743489), list three Kawakawa correlatives. The glass table gives site and depth. The hole assignments follow the matches between these depths and the [shipboard bed bases](https://www-odp.tamu.edu/publications/181_IR/181TOC.HTM). The JANUS register places each selected first section at 0 m on both the seafloor and composite scales. Positions below are the signed PANGAEA hole coordinates. The shipboard photos check the selected sections without supplying contact measurements.
+
+| Hole and section | Latitude, longitude | Glass and depth | Logged ash in cm | Decision |
+|---|---|---|---|---|
+| [1123A-1H-1](https://doi.org/10.1594/PANGAEA.254927) | −41.786230°, −171.499000° | AT-331 at 1.01 m | Dispersed at 101 | Occurrence only |
+| [1124B-1H-1](https://doi.org/10.1594/PANGAEA.254931) | −39.498350°, −176.531560° | AT-505 at 1.44 m | 127–144 | **17 cm** |
+| [1125A-1H-1](https://doi.org/10.1594/PANGAEA.256445) | −42.549930°, −178.166480° | AT-386 at 0.74 m | 63–74 | **11 cm** |
+
+* **1123, North Chatham Drift.** [Chapter 7](https://doi.org/10.2973/odp.proc.ir.181.107.2000), p. 13 and Table T3, identify a heavily bioturbated horizon picked from magnetic susceptibility and give no thickness. The [visual log](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1123.PDF#page=1) instead puts dispersed material in section 2 at 101 cm. Prefer section 1 from T3, consistent with AT-331 and a [100–102 cm sample](https://doi.org/10.1594/PANGAEA.795820). Neither the [photo](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1123A1H.PDF) nor the sample establishes a bed width. [Allan (2008)](https://doi.org/10.26686/wgtn.16959538), pp. 54, 65–66 and 72–73, distinguishes AT-331 in A from Omataroa in A, B and C. In A, the 5 cm bed ending at 1.60 m matches Omataroa AT-332. The cited survey core CHAT-1K has the same published position as S924 (41°35′S, 171°30′W) and supplies no further width here.
+* **1124, Rekohu Drift.** The [1124B log, p. 2](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1124.PDF#page=2) describes generally sharp-based, normally graded tephras. The [photo](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1124B1H.PDF) shows disturbance near the top of the interval, so retain the logged width with caution. A1 gives a site-level glass correlation. The section match to B is inferred. Allan (p. 54) warns that major elements alone can conflate Kawakawa with Omataroa. The [sample register](https://doi.org/10.1594/PANGAEA.795824) lists LIONEL samples at 140–142 cm in section 1 and 72–74 cm in section 2. The latter lies just above the separate 2.25 m Omataroa AT-508 base. Omit the intervening section 2 bed at 28–50 cm. [Hole A](https://doi.org/10.1594/PANGAEA.254930) at the same coordinates starts at 2.32 m composite depth. [C](https://doi.org/10.1594/PANGAEA.254932) and [D](https://doi.org/10.1594/PANGAEA.254933) begin recovery at 8 and 22.6 m below seafloor. D lies 32.5 m north of the A–C position, consistent with the 30 m offset in [chapter 8](https://doi.org/10.2973/odp.proc.ir.181.108.2000), pp. 2–3. The bent barrel affected the second drive at B. Chapter 8 p. 4 places the earlier S931 station to the north (10.79 km by the tabulated positions). Count both sites separately.
+* **1125, North Chatham Slope.** [Chapter 9](https://doi.org/10.2973/odp.proc.ir.181.109.2000), Table T2 p. 77, reports the thickness directly. The [visual log, p. 1](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1125.PDF#page=1) identifies probable Kawakawa, with sharp contacts slightly deformed by coring. The [photo](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1125A1H.PDF) and [72–74 cm sampling interval](https://doi.org/10.1594/PANGAEA.795827) are consistent with the log. Exclude the separate blebs ending at 93 cm. [1125B](https://doi.org/10.1594/PANGAEA.256446) begins at 1.54 m composite depth and lies 31.2 m north of A, consistent with the 30 m offset on p. 3. Its deeper 9 cm bed lacks a corresponding Kawakawa identification.
+
+The two new marine records constrain compacted local accumulation. Bioturbation, focusing and the patchiness documented by Allan, pp. 71–73, limit the transfer to airborne thickness. Omission of the two beds together tests that transfer. The earlier Carter inventory remains a separate 35-entry review. The [Leg 181 synthesis](https://doi.org/10.2973/odp.proc.sr.181.210.2004), pp. 9 and 24–25, gives regional volumes and aggregate bed statistics without further Kawakawa widths.
+
+### Further search
+
+Checked the paper collection, Crossref, DataCite, Figshare, PANGAEA, the Leg 181 Initial Reports and the Wellington thesis archive under Kawakawa, Aokautere Ash, Ōruanui, Mairangi, R006, AT-331, AT-505, AT-386 and the individual drill holes. The older South Island loess, Wairarapa and South Hawke Bay papers listed above remained unavailable. The [Onepoto 2018 workbook](https://doi.org/10.6084/m9.figshare.13683658.v5) contains glass analyses. Access to the [Onepoto](https://doi.org/10.5194/sd-29-19-2021) and [Ōrākei](https://doi.org/10.5194/sd-25-47-2019) stratigraphic reports failed. Original logs with contacts and core positions could resolve these leads. OpenAlex rate-limited the additional English and Māori queries, including “pungarehu puia Rēkohu Wharekauri Aotearoa Ōruanui”.
+
+## Earlier 52-section survey
 
 Before fitting, fixed the inputs, alternate readings, site and group omissions, three area checks (1, 16 and 64 cm), the standard [partitions](../../../eruptions/taupo-oruanui/results/steered-phase-shapes/partitions.json) and a 25% volume change flag. Compare the supported southeast reach and thick eastern fall with the station predictions, and examine geographic, quadrant and distal errors separately. No model or observation selection used these scores.
 
