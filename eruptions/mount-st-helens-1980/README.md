@@ -1,37 +1,37 @@
 # Mount St. Helens eruption
 
-**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout · field survey, lake beds and preserved ash. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
+**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout including the conditional Paradise Falls pumice minimum. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 273 observations · **0.9059 km³ of bulk fallout** includes 0.8493 km³ inside the 0.0186 cm isopach and 0.05665 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8947 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9059 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 274 observations · **0.941 km³ of bulk fallout** includes 0.8818 km³ inside the 0.0186 cm isopach and 0.05915 km³ (6.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.9295 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.941 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-steward-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-steward-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/steward-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/STEWARD.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-paradise-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-paradise-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/paradise-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/PARADISE.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [275 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 189 complete, 86 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [276 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 189 complete, 87 partial
 
-Five continuous contours bend east across Washington. Three outward turns follow the narrow lobe. The Upper Clearwater and Bean Creek sites map at 4.6 and 5.1 cm, below the conditional pumice minima of 6.35 and 9.525 cm. Sparse coverage near the far tip. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 192/273 records.**
+The east-northeast 0.5 cm outline contains only 195 of 274 sites. The 5.79 cm prediction at Paradise Falls is below the conditional 15.24 cm minimum. The placement and May 18 interpretation remain tentative. Many thin flank records lie outside the plotted envelope. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 195/274 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 0.5 cm outer contour encloses 192 of 273 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.017 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 0.5 cm outer contour encloses 195 of 274 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0164 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 13.8 cm at the vent. The nearest accepted site is 2.59 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 14 cm at the vent. The nearest accepted site is 2.59 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 3 (3) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 2 (2) |
+| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 183 | 1.682 | 92.9% | 83 | 0.979 | 0.998 |
-| Quadrants | 183 | 2.534 | 93.4% | 83 | 1.824 | 3.028 |
-| Outer distance band | 58 | 2.480 | 72.4% | 10 | 1.378 | 1.729 |
+| Geographic blocks | 183 | 1.702 | 92.9% | 84 | 1.021 | 1.015 |
+| Quadrants | 183 | 2.539 | 93.4% | 84 | 1.824 | 3.032 |
+| Outer distance band | 58 | 2.492 | 72.4% | 10 | 1.400 | 1.738 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.9193 | 0.895 | 1.658 | 0.8774 |
+| 0.9583 | 0.9299 | 2.022 | 0.9081 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.684 and 1.41 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.709 and 1.48 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

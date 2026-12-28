@@ -1,8 +1,8 @@
 # Monte Burney, MB2
 
-**Steered Phase Shapes** · 33 accepted observations · ~4.2 cal ka BP · MB2 fallout in Patagonia including Lake Stewart and the fjord cores
+**Steered Phase Shapes** · 34 accepted observations · ~4.2 cal ka BP · MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores
 
-**17.71 km³ of bulk fallout** includes 4.221 km³ inside the 2.38 cm isopach and 13.48 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 13.83 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 17.71 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 10.24 km³. The pointwise 25th and 75th percentile surfaces integrate to 5.292 and 26.36 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**14.01 km³ of bulk fallout** includes 3.338 km³ inside the 2.38 cm isopach and 10.67 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 11.08 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.01 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 9.166 km³. The pointwise 25th and 75th percentile surfaces integrate to 4.798 and 24.36 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 29 | 1.014 | 100.0% | 1 | 1.313 | 0.539 |
-| Quadrants | 29 | 1.609 | 100.0% | 1 | 0.417 | 0.908 |
-| Outer distance band | 9 | 0.912 | 100.0% | 0 | — | 0.463 |
+| Geographic blocks | 29 | 1.051 | 100.0% | 1 | 1.396 | 0.543 |
+| Quadrants | 29 | 1.693 | 100.0% | 1 | 0.990 | 1.172 |
+| Outer distance band | 9 | 0.935 | 100.0% | 0 | — | 0.478 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,14 +29,14 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 263.9° clockwise from 199.6°. It accounts for **2.07 km³ (11.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 260.7° clockwise from 202.9°. It accounts for **1.54 km³ (11.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 518 km | 143.0° | 0/27 | 0/1 | 2 | 0 |
-| 4 | 232 km | 144.5° | 7/15 | 0/1 | 3 | 0 |
+| 2 | 493 km | 138.0° | 0/27 | 0/1 | 2 | 1 |
+| 4 | 216 km | 138.0° | 7/15 | 0/1 | 3 | 0 |
 
 ## Thickness and area
 

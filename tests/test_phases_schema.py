@@ -434,8 +434,9 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 101
-    for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15")):
+    assert len(groups.keys() - original) == 103
+    for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15"),
+                        ("KA-NJ88", "0.2"), ("KA-NKM-1", "0.1")):
         bed, = groups[station]
         assert station not in original
         assert (bed["Thickness"], bed["SequenceScope"]) == (cm, "undifferentiated_distal")
@@ -1003,7 +1004,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-ST13A1", "MSH-ST14A2",
+                              "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
@@ -1413,7 +1414,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 33
+    assert len(ledger) == len(groups) == len(survey) == 34
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1426,7 +1427,7 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == audit["distinct_fitted_coordinates"] == 32
+    assert len(positions) == audit["distinct_fitted_coordinates"] == 33
     assert survey["STU1"]["Thickness"] == "1.5"
     assert positions["-72.821166667", "-53.482166667"] == {"STU1"}
     assert survey["ES1"]["Thickness"] == "2"
@@ -1441,7 +1442,7 @@ def test_monte_burney_mb2_sections_and_registration():
     assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1"}
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
             if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5"),
-                                        "LMK1": ("5", "6")}
+                                        "LMK1": ("5", "6"), "TML1": ("0.6", "1.9")}
     assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1"}
     registration = json.loads((folder / "registration.json").read_text())
     for mark in registration["stations"]:
@@ -1495,6 +1496,18 @@ def test_new_registers_cover_every_field_station(slug):
                 assert xy == before
                 xy = after
         assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
+        if slug == "aso-4" and key in {"ASO-LEGACY-042", "ASO-LEGACY-063"}:
+            bed, = beds
+            revised = expanded_rows(slug)[key]
+            if key == "ASO-LEGACY-042":
+                assert Decimal(r["Thickness"]) == 10
+                assert revised["Thickness"] == bed["Thickness"] == "9"
+            else:
+                assert Decimal(r["Thickness"]) == 2
+                assert revised["Kind"] == bed["Kind"] == "upper_limit"
+                assert revised["Limit_cm"] == bed["Limit_cm"] == "25"
+                assert bed["SectionCompleteness"] == "partial"
+            continue
         if slug == "aso-4" and key == "ASO-LEGACY-018":
             bed, = beds
             assert r["Kind"] == "measurement" and Decimal(r["Thickness"]) == 4
@@ -1612,7 +1625,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
-    assert len(survey) == 355 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 382 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -1742,9 +1755,9 @@ def test_ytt_companion_recoveries_are_not_extra_regional_stations():
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
     editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
-    prior = read(DATA / editions[5]["reported_file"])
+    prior = read(DATA / editions[6]["reported_file"])
     current = expanded_rows(slug)
-    for count, edition in zip((271, 269, 217, 216, 213), editions[:5], strict=True):
+    for count, edition in zip((273, 271, 269, 217, 216, 213), editions[:6], strict=True):
         assert list(current.values())[:count] == read(DATA / edition["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
@@ -1783,8 +1796,8 @@ def test_helens_preserved_beds():
     assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
     assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
         "lower_limit", "undifferentiated_distal", "partial")
-    assert len(current) == 273
-    for key, inches in (("MSH-ST13A1", "2.5"), ("MSH-ST14A2", "3.75")):
+    assert len(current) == 274
+    for key, inches in (("MSH-ST13A1", "2.5"), ("MSH-ST14A2", "3.75"), ("MSH-PF80", "6")):
         pumice, = groups[key]
         assert (pumice["Phases"], pumice["PhaseAttribution"], pumice["SectionCompleteness"]) == (
             "B", "ambiguous", "partial")

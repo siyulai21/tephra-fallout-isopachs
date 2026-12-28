@@ -334,13 +334,30 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including opening 4X pumice, the Lake Biwa BT22 core and three Tokachi sections · 125 sites",
+        "target": "Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
-      "file": "inputs/aso-4-expanded-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/hiroo-provenance.json",
+      "file": "inputs/aso-4-nojiri-fitting.csv",
+      "audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-nojiri-fitting.csv",
+          "reported_file": "replay/aso-4-pre-nojiri-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/hiroo-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including opening 4X pumice, the Lake Biwa BT22 core and three Tokachi sections · 125 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-nojiri-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "d1461b231d47aa15a8bff2433747ebe34b4ae8f39eaaef962238868cc73ae347",
+          "reported_sha256": "ca5bb987c2f138498e723883bdf1f344a8e79ea313df5146329cfccedaa14837"
+        },
         {
           "file": "replay/aso-4-pre-hiroo-fitting.csv",
           "reported_file": "replay/aso-4-pre-hiroo-reported.csv",
@@ -485,7 +502,7 @@
           "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea"
         }
       ],
-      "reported_file": "inputs/aso-4-expanded-reported.csv",
+      "reported_file": "inputs/aso-4-nojiri-reported.csv",
       "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
       "phases_file": "inputs/aso-4-phases.csv"
     },
@@ -1427,16 +1444,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 160 of 240 sites give minima",
+        "target": "Ōsumi and later airborne ash including the Jōetsu cores",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-basin-fitting.csv",
-      "reported_file": "inputs/aira-osumi-basin-reported.csv",
+      "file": "inputs/aira-osumi-joetsu-fitting.csv",
+      "reported_file": "inputs/aira-osumi-joetsu-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/basin-provenance.json",
+      "audit": "audits/aira-osumi/joetsu-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-joetsu-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-joetsu-reported.csv",
+          "audit": "audits/aira-osumi/basin-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 160 of 240 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-joetsu-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "8c46e5239558d1d86d806c4081f76b45e7e5957841d8e96eed589a9bd318b335",
+          "reported_sha256": "442644fafde4d109ad939c6c18c91868e37068a55ad98a349db2a45bb060947a"
+        },
         {
           "file": "replay/aira-osumi-pre-basin-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-basin-reported.csv",
@@ -1597,15 +1631,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout including the Chitose, Taishō and Obihiro sections",
+        "target": "Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-obihiro-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-obihiro-reported.csv",
-      "audit": "audits/shikotsu-1/obihiro-provenance.json",
+      "file": "inputs/shikotsu-1-churui-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-churui-reported.csv",
+      "audit": "audits/shikotsu-1/churui-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-churui-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-churui-reported.csv",
+          "audit": "audits/shikotsu-1/obihiro-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout including the Chitose, Taishō and Obihiro sections",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-churui-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "bbb2eb814726f9be834182b35ced7118d00401d277f6581d31f0f5a775a351ba",
+          "reported_sha256": "2fcb1c124e2960be8349481b0990dffd225575db18c39a2f76b7bc31eefdb104"
+        },
         {
           "file": "replay/shikotsu-1-pre-obihiro-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-obihiro-reported.csv",
@@ -2219,16 +2270,33 @@
       "presentation": {
         "title": "Mount St. Helens eruption",
         "age": "18 May 1980",
-        "target": "May 18 fallout · field survey, lake beds and preserved ash",
+        "target": "May 18 fallout including the conditional Paradise Falls pumice minimum",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-steward-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-steward-reported.csv",
+      "file": "inputs/mount-st-helens-1980-paradise-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-paradise-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/steward-provenance.json",
+      "audit": "audits/mount-st-helens-1980/paradise-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-paradise-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-paradise-reported.csv",
+          "audit": "audits/mount-st-helens-1980/steward-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-paradise-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "a9d92ef8411470b3ee262c56a6498a34d37921c070154e2cd62c562f044d0e97",
+          "reported_sha256": "05e093233f7266b6280de6e1d55607725f51d152c0cf924e8c34949aed643b3d"
+        },
         {
           "file": "replay/mount-st-helens-1980-pre-steward-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-pre-steward-reported.csv",
@@ -2421,7 +2489,7 @@
       "file": "inputs/kikai-akahoya-kagoshima-fitting.csv",
       "reported_file": "inputs/kikai-akahoya-kagoshima-reported.csv",
       "phases_file": "inputs/kikai-akahoya-phases.csv",
-      "audit": "audits/kikai-akahoya/kagoshima-provenance.json",
+      "audit": "audits/kikai-akahoya/honshu-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
       "previous_inputs": [
@@ -3030,16 +3098,33 @@
       "presentation": {
         "title": "Novarupta (Katmai)",
         "age": "6–8 June 1912",
-        "target": "Episodes I–III, island ash and Katmai soil profiles",
+        "target": "Episodes I–III, island ash, Kodiak soil profiles and Cook Inlet reports",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
-      "file": "inputs/novarupta-1912-rieger-fitting.csv",
-      "reported_file": "inputs/novarupta-1912-rieger-reported.csv",
+      "file": "inputs/novarupta-1912-griggs-fitting.csv",
+      "reported_file": "inputs/novarupta-1912-griggs-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/rieger-provenance.json",
+      "audit": "audits/novarupta-1912/griggs-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-griggs-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-griggs-reported.csv",
+          "audit": "audits/novarupta-1912/rieger-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Episodes I–III, island ash and Katmai soil profiles",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-griggs-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "e07d33e49c7d617d73d6b66f92713ca9bb3396669308f042fe028d14a229b528",
+          "reported_sha256": "2e347f1f806d3e85d6232136a2f9e8665dec26550869dc92660ef84671c553ba"
+        },
         {
           "file": "replay/novarupta-1912-pre-rieger-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-rieger-reported.csv",
@@ -3569,17 +3654,34 @@
       "presentation": {
         "title": "Monte Burney MB2 (southern Patagonia, Chile)",
         "age": "~4.2 cal ka BP",
-        "target": "MB2 fallout in Patagonia including Lake Stewart and the fjord cores",
+        "target": "MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
-      "file": "inputs/monte-burney-mb2-bahamondes-fitting.csv",
-      "reported_file": "inputs/monte-burney-mb2-bahamondes-reported.csv",
+      "file": "inputs/monte-burney-mb2-tamar-fitting.csv",
+      "reported_file": "inputs/monte-burney-mb2-tamar-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/bahamondes-provenance.json",
+      "audit": "audits/monte-burney-mb2/tamar-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-tamar-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-tamar-reported.csv",
+          "audit": "audits/monte-burney-mb2/bahamondes-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "MB2 fallout in Patagonia including Lake Stewart and the fjord cores",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-tamar-phases.csv",
+          "revision": "6fbcc53afae1814123b9690014b47303861fa506",
+          "sha256": "19ca9af6c36b251bcf3c4769957c94104078efc888f5c40528e286aa669e50bf",
+          "reported_sha256": "441645c0ca8fe235892c57ef6a4b049ec9d17034c50c70aabb946a8315963484"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-bahamondes-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-bahamondes-reported.csv",

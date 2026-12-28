@@ -1,24 +1,24 @@
 # Monte Burney MB2 (southern Patagonia, Chile)
 
-**Eruption age** ~4.2 cal ka BP · **Mapped fallout** MB2 fallout in Patagonia including Lake Stewart and the fjord cores. [Dating reference](https://doi.org/10.1038/s43247-022-00358-0)
+**Eruption age** ~4.2 cal ka BP · **Mapped fallout** MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores. [Dating reference](https://doi.org/10.1038/s43247-022-00358-0)
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 33 observations · **17.71 km³ of bulk fallout** includes 4.221 km³ inside the 2.38 cm isopach and 13.48 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 13.83 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 17.71 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **14.01 km³ of bulk fallout** includes 3.338 km³ inside the 2.38 cm isopach and 10.67 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 11.08 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.01 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/monte-burney-mb2-bahamondes-reported.csv) · [Fitting CSV](../../data/inputs/monte-burney-mb2-bahamondes-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#monte-burney-mb2) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/monte-burney-mb2/bahamondes-provenance.json) · [Field audit and sensitivity](../../data/audits/monte-burney-mb2/README.md)
+[Reported CSV](../../data/inputs/monte-burney-mb2-tamar-reported.csv) · [Fitting CSV](../../data/inputs/monte-burney-mb2-tamar-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#monte-burney-mb2) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/monte-burney-mb2/tamar-provenance.json) · [Field audit and sensitivity](../../data/audits/monte-burney-mb2/TAMAR.md)
 
-[Phase observations](../../data/inputs/monte-burney-mb2-phases.csv) · [33 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 32 complete, 1 partial
+[Phase observations](../../data/inputs/monte-burney-mb2-phases.csv) · [34 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 33 complete, 1 partial
 
-The 2 cm contour encloses all 33 sites. The southeast margin extends well beyond the data. At the revised GC2 core and PH outcrop the map gives 6.38 and 3.96 cm against 4 and 3 cm. Positions of POR-93 and POR-131 remain indistinguishable at the reported precision. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
+The 2 cm outline extends southeast and encloses 34 of 34 sites. Southwest of the vent the model gives 3.35 cm at Lake Tamar, above the 0.6–1.9 cm log range. This single interval lowers volume by about 21%. The southern extrapolation and lake focusing remain important uncertainties. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
 
 ![Monte Burney MB2 (southern Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 33 of 33 accepted records. The largest gap between station bearings spans 263.9° clockwise from 199.6°. It accounts for **2.07 km³ (11.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 34 of 34 accepted records. The largest gap between station bearings spans 260.7° clockwise from 202.9°. It accounts for **1.54 km³ (11.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 9.7 cm at the vent. The nearest accepted site is 40.4 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 10 cm at the vent. The nearest accepted site is 40.4 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 29 | 1.014 | 100.0% | 1 | 1.313 | 0.539 |
-| Quadrants | 29 | 1.609 | 100.0% | 1 | 0.417 | 0.908 |
-| Outer distance band | 9 | 0.912 | 100.0% | 0 | — | 0.463 |
+| Geographic blocks | 29 | 1.051 | 100.0% | 1 | 1.396 | 0.543 |
+| Quadrants | 29 | 1.693 | 100.0% | 1 | 0.990 | 1.172 |
+| Outer distance band | 9 | 0.935 | 100.0% | 0 | — | 0.478 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 10.24 | 13.92 | 1658 | 11.48 |
+| 9.166 | 11.08 | 1457 | 9.769 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.29 and 26.4 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 4.8 and 24.4 km³. The model supplies no joint volume interval. The three alternatives use the **sparse-brackets** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

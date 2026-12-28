@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "8650526b15af2db98236d3842b1c2b9632e281d7eb87a267bf56a67ceb0fc03e",
+      "definition": "June 1912 airborne fall across Episodes I–III, including two undivided fall reports from Griggs. Exclude erosion products and water-redeposited sediment."
+    }
+  },
+  "accounts": "audits/novarupta-1912/GRIGGS.md",
+  "previous_audit": "audits/novarupta-1912/rieger-provenance.json",
+  "previous_revision": "6fbcc53afae1814123b9690014b47303861fa506",
+  "phase_register": "inputs/novarupta-1912-phases.csv",
+  "phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
+  "fitting_sha256": "17a7ae585f4d61dbb221e72cb3b36865a37feaa7a5b0588bc3ada693c04aa328",
+  "rows_fitted": 100,
+  "reported_events": {
+    "lower_limit": 17,
+    "measurement": 73,
+    "interval": 8,
+    "upper_limit": 2
+  },
+  "distinct_fitted_coordinates": 100,
+  "phase_rows": 244,
+  "section_counts": {
+    "partial": 50,
+    "complete": 77
+  },
+  "prior_phase_sha256": "cb3dd6053a1619d6d373f8612c02ec03489708e7c96f9ed81674744b205efc62",
+  "source_sha256": {
+    "Griggs (1915), doi:10.2307/201243": "2c11fcfeeecd697100ecceca34defc92d4a4819e403af58d5a9fa7dd14423db9"
+  },
+  "files": {
+    "audits/novarupta-1912/rieger-provenance.json": "f514792a208876ce0e519aea368006797e2c02acedc0f6e46723576dec2c9b76",
+    "audits/novarupta-1912/griggs.csv": "d04d995b64b4edf6787024a5d5f8f13870de6a9fd21f3676940501071d3c573e",
+    "inputs/novarupta-1912-griggs-reported.csv": "8650526b15af2db98236d3842b1c2b9632e281d7eb87a267bf56a67ceb0fc03e",
+    "inputs/novarupta-1912-griggs-fitting.csv": "17a7ae585f4d61dbb221e72cb3b36865a37feaa7a5b0588bc3ada693c04aa328",
+    "inputs/novarupta-1912-phases.csv": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef"
+  },
+  "phase_review": "audits/novarupta-1912/GRIGGS.md"
+}
