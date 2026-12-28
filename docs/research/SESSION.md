@@ -8,9 +8,9 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 28 December 2026 UTC · Discovery, Fuji
+## Handover on 28 December 2026 UTC · Discovery, Fuji Nishifutatsuzuka
 
-[Fuji SU-1](../../data/audits/fuji-su-1/README.md) adds 17 scoria sections. Two welded cone deposits stay outside the fall estimate. Seek a field position for 051127-2 and test bed O at GS-FJ-13 with clast chemistry. The 4 cm outline extends beyond the 2 cm Gotemba bed. The segmented tail supplies 62% of bulk volume.
+[Fuji Nishifutatsuzuka](../../data/audits/fuji-nishifutatsuzuka/README.md) adds 15 scoria sections, two with graphic bounds. Treat the inferred vent and 40 cm Makuiwa bed as priorities for field checks. Removing this bed roughly doubles the segmented volume. Seek a separate station tie for 021124-02 and a section in the unsurveyed west.
 
 ## Handover on 28 December 2026 UTC · Tokachi and marine cores
 
