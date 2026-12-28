@@ -1,5 +1,7 @@
 # Historical Plinian fallout at Sakurajima
 
+The JMA cores add [seven distinct falls at Futamata](futamata.md) to the Bunmei register and [one mixed-package ceiling at Kurokami Seto](anei/seto.md) to An-ei. The earlier excavation and map reviews follow.
+
 ## Local section coverage
 
 **sakurajima-bunmei** · Of the previously undecided sections, 109 were judged complete and 0 partial. Read the P3 locality tables, the paired archaeological context at Yun and Nag and the GSJ point inventory as estimates of the whole local Bunmei fall. The mapped bulk readings do not identify separate pulses. Keep reworked sand out.

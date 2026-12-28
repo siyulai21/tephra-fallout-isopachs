@@ -166,6 +166,15 @@ def provenance_reader(slug):
         with (AUDITS / slug / table).open(encoding="utf-8", newline="") as f:
             additional = lookup(csv.DictReader(f), key)
 
+    survey_logs = {
+        "aso-4": "Aso-4/occurrence-review/umagaeshi.csv",
+        "sakurajima-anei": "Sakurajima-historical/anei/seto.csv",
+        "toya": "toya/tsugaru.csv",
+    }
+    if slug in survey_logs:
+        with (AUDITS / survey_logs[slug]).open(encoding="utf-8", newline="") as stream:
+            additional.update(lookup(csv.DictReader(stream), "EvidenceID"))
+
     def get(raw, number):
         identity = raw.get("EvidenceID", "")
         if identity in additional:

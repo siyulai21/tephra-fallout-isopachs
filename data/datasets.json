@@ -374,13 +374,30 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites",
+        "target": "Aso-4 fallout including 4X, LM8, the Nojiri host limit and Umagaeshi · 126 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
-      "file": "inputs/aso-4-nojiri-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
+      "file": "inputs/aso-4-umagaeshi-fitting.csv",
+      "audit": "audits/Aso-4/occurrence-review/umagaeshi-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-umagaeshi-fitting.csv",
+          "reported_file": "replay/aso-4-pre-umagaeshi-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-umagaeshi-phases.csv",
+          "revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+          "sha256": "b07b959fe39d6c653f89d9f02069c7415f8eb0c2769fd8a3d9d02b9c4641e7ff",
+          "reported_sha256": "b4d2d90de7e4234f0b8bec2f618bdd338b35f6f1f0d45a80b30165eb75080bb6"
+        },
         {
           "file": "replay/aso-4-pre-nojiri-fitting.csv",
           "reported_file": "replay/aso-4-pre-nojiri-reported.csv",
@@ -542,7 +559,7 @@
           "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea"
         }
       ],
-      "reported_file": "inputs/aso-4-nojiri-reported.csv",
+      "reported_file": "inputs/aso-4-umagaeshi-reported.csv",
       "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
       "phases_file": "inputs/aso-4-phases.csv"
     },
@@ -1060,16 +1077,33 @@
       "presentation": {
         "title": "Sakurajima Bunmei eruption",
         "age": "1471–1476 CE",
-        "target": "P3 fallout · 119 sites with the Ōiwata log correction",
+        "target": "P3 fallout including the seven Futamata falls · 120 sites",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-bunmei-oiwata-fitting.csv",
-      "audit": "audits/Sakurajima-historical/oiwata-provenance.json",
+      "file": "inputs/sakurajima-bunmei-futamata-fitting.csv",
+      "audit": "audits/Sakurajima-historical/futamata-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/sakurajima-bunmei-oiwata-reported.csv",
+      "reported_file": "inputs/sakurajima-bunmei-futamata-reported.csv",
       "phases_file": "inputs/sakurajima-bunmei-phases.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-bunmei-pre-futamata-fitting.csv",
+          "reported_file": "replay/sakurajima-bunmei-pre-futamata-reported.csv",
+          "audit": "audits/Sakurajima-historical/oiwata-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Bunmei eruption",
+            "age": "1471–1476 CE",
+            "target": "P3 fallout · 119 sites with the Ōiwata log correction",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-bunmei-pre-futamata-phases.csv",
+          "revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+          "sha256": "25dffa578823bbe50c30e0f52ed6d9ef5c6b7256682b6ee19e150fbc861b36fd",
+          "reported_sha256": "c975a7bd725dfdd090c2eff3adeb0ef480aa619f847bc6f2ab4776c858e8d9da"
+        },
         {
           "file": "replay/sakurajima-bunmei-pre-oiwata-fitting.csv",
           "reported_file": "replay/sakurajima-bunmei-pre-oiwata-reported.csv",
@@ -1160,16 +1194,33 @@
       "presentation": {
         "title": "Sakurajima An-ei eruption",
         "age": "1779–1782 CE",
-        "target": "P2 airfall · 101 sites including four mapped soil pits and the Akechi range",
+        "target": "P2 fallout including Kurokami Seto as a conditional ceiling · 102 sites",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-anei-soil-pits-fitting.csv",
-      "reported_file": "inputs/sakurajima-anei-soil-pits-reported.csv",
+      "file": "inputs/sakurajima-anei-seto-fitting.csv",
+      "reported_file": "inputs/sakurajima-anei-seto-reported.csv",
       "phases_file": "inputs/sakurajima-anei-phases.csv",
-      "audit": "audits/Sakurajima-historical/anei/soil-pits-provenance.json",
+      "audit": "audits/Sakurajima-historical/anei/seto-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-anei-pre-seto-fitting.csv",
+          "reported_file": "replay/sakurajima-anei-pre-seto-reported.csv",
+          "audit": "audits/Sakurajima-historical/anei/soil-pits-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima An-ei eruption",
+            "age": "1779–1782 CE",
+            "target": "P2 airfall · 101 sites including four mapped soil pits and the Akechi range",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-anei-pre-seto-phases.csv",
+          "revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+          "sha256": "29b86e5b9ef2fd5e41f22447c39d2dd9353da76ecf4bef73f9842da7683450f1",
+          "reported_sha256": "260c6216741c17e66507ab19ae6eb25d31b6f224fa0482a3e31c260deab5ad04"
+        },
         {
           "file": "replay/sakurajima-anei-second-review-fitting.csv",
           "reported_file": "replay/sakurajima-anei-second-review-reported.csv",
@@ -1551,13 +1602,30 @@
         "target": "Ōsumi and later airborne ash including the Jōetsu cores",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-joetsu-fitting.csv",
-      "reported_file": "inputs/aira-osumi-joetsu-reported.csv",
+      "file": "inputs/aira-osumi-kozushima-fitting.csv",
+      "reported_file": "inputs/aira-osumi-kozushima-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/joetsu-provenance.json",
+      "audit": "audits/aira-osumi/kozushima-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-kozushima-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-kozushima-reported.csv",
+          "audit": "audits/aira-osumi/joetsu-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash including the Jōetsu cores",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-kozushima-phases.csv",
+          "revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+          "sha256": "0c58924624d9f055cf7266862127bcbacb4ab0da91f06e560d89f344c7478755",
+          "reported_sha256": "bb32852904e3b6d0c2267d3205ad5ff6d1bef3c0d8bacf161855b5506cc68334"
+        },
         {
           "file": "replay/aira-osumi-pre-joetsu-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-joetsu-reported.csv",
@@ -2142,13 +2210,30 @@
         "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-ichinohe-fitting.csv",
-      "reported_file": "inputs/toya-ichinohe-reported.csv",
-      "audit": "audits/toya/ichinohe-provenance.json",
+      "file": "inputs/toya-tsugaru-fitting.csv",
+      "reported_file": "inputs/toya-tsugaru-reported.csv",
+      "audit": "audits/toya/tsugaru-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-tsugaru-fitting.csv",
+          "reported_file": "replay/toya-pre-tsugaru-reported.csv",
+          "audit": "audits/toya/ichinohe-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-tsugaru-phases.csv",
+          "revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+          "sha256": "fd58d088bd1b2b2481bd2f22c49b43819406bf3417976071677655257bd431ad",
+          "reported_sha256": "21c112479509b977440ca5008b310b9ce15359db08e91f6948a40dd9796e55d3"
+        },
         {
           "file": "replay/toya-pre-ichinohe-fitting.csv",
           "reported_file": "replay/toya-pre-ichinohe-reported.csv",
@@ -2678,7 +2763,7 @@
       "file": "inputs/kikai-akahoya-kagoshima-fitting.csv",
       "reported_file": "inputs/kikai-akahoya-kagoshima-reported.csv",
       "phases_file": "inputs/kikai-akahoya-phases.csv",
-      "audit": "audits/kikai-akahoya/honshu-provenance.json",
+      "audit": "audits/kikai-akahoya/boreholes-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
       "previous_inputs": [

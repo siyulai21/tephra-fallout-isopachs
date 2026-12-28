@@ -1,0 +1,22 @@
+# Kikai–Akahoya in four JMA holes
+
+**Two intact K-Ah beds constrain the whole-section fit. Two soils preserve possible ash but yield only conditional ceilings.** None identifies an opening Unit A component, so the [189-site opening survey](README.md) is unchanged. All four [readings](boreholes.csv) have undifferentiated distal scope and unknown pulse attribution.
+
+## Reading the Japanese logs
+
+Use the Japan Meteorological Agency Core Analysis Group's [March 2011 report and Asama supplement](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CCPVE07.html), 気象庁火山観測点ボーリングコアの解析, and the [station list](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf#page=9). Convert printed north and east degrees, minutes and seconds by d + m/60 + s/3600. Assume the modern Japanese datum at the resolution of these exposures. [Source hashes and prior edition](boreholes-provenance.json) include the 2011 report, the FY2011 supplement and the [two earlier Honshu logs](honshu.md).
+
+| Hole and authors | Position and elevation | Evidence and decision |
+|---|---|---|
+| JMA-V40, Aso 古坊中. Miyabuchi, Hoshizumi & Watanabe | 32°52′49.6″ N, 131°04′23.9″ E, 1,142.6 m | [p. 331](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=9) and [p. 335, No. 2, unit 4](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=13). K-Ah fall from 28.14 to 28.45 m gives **31 cm**. Dark soil above and reworked ash below enclose the fall. The discrepancy in depths farther down the column does not affect either pick. KA-MW97 is a different log 4.99 km away. |
+| JMA-V42, Kirishima 高千穂河原. Geshi & Kobayashi | 31°53′11.4″ N, 130°53′48.9″ E, 972.2 m | [pp. 349–350](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=27) give 20 cm near 68 m. [No. 3, unit 11, p. 354](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=32) shows glassy orange fall at 67.70–67.95 m in Ushi-no-sune volcanic sand. Retain the disagreement as **20–25 cm** at one section. KA-1B-04 is 17.11 km away. |
+| JMA-V23, Asama 塩野山. Nakada, Hokanishi & Nagai | 36°22′18.5″ N, 138°30′19.8″ E, 1,481.4 m | [p. 196](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_06.pdf#page=23) and [p. 199](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_06.pdf#page=26). Sparse bubble-wall glass probably represents K-Ah. The 0.73–1.00 m sampling interval lies within the MN soil below altered pumice and above debris flow. Bound its contribution by the **50 cm** host from 0.72 to 1.22 m. |
+| JMA-V48, Asama 血の滝南西. Nakada, Hokanishi & Nagai | 36°22′21.1″ N, 138°31′50.4″ E, 1,382.2 m | [Supplement p. 1](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_H23_02.pdf#page=1) and [p. 3, plate JMA-01](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_H23_02.pdf#page=3). The chapter identifies V48. It describes probable K-Ah shards around 4.3–4.6 m in C2. Samples at 4.35–4.50 and 4.50–4.65 m fall within 4.05–4.80 m of soil. Use the **75 cm** soil ceiling. |
+
+The two Asama holes are about 2.3 km apart. Both lie over 55 km from any previously registered K-Ah section. The ceilings assume correct identification, confinement to the host and retention without significant loss or compaction. No discrete distal bed was measured at either hole. If the assumptions fail retain occurrence only. Omitting both leaves the single and joint volumes unchanged.
+
+## Influence
+
+Refit the register with `evidence.reconstruct` using the published scenario. The [single-field estimate](../../../eruptions/kikai-akahoya/README.md) moves from 102.77 to **105.50 km³**. Omitting V40 gives 104.60 and omitting V42 gives 103.68. Fixing V42 to a measurement of 20 or 25 cm gives 104.56 or 104.61 respectively. An exact measurement and a bounded observation enter the fit differently. The joint total moves from 152.05 to 152.09 km³, including 145.62 km³ unassigned. Measured block error falls from 1.604 to 1.371 and outer-quarter error from 4.020 to 2.856. Distal prediction remains poor.
+
+Checks on 28 December 2026 included CiNii searches on 古坊中 宮縁, 霧島 高千穂河原 and 浅間山 血の滝. The [later JMA reports](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CCPVE07.html) include a Sensuikyō log without recognized K-Ah. This provides no numerical absence limit. Neither a second report of V42 nor a sampling window justifies an extra station.

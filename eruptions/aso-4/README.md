@@ -1,12 +1,12 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including 4X, LM8, the Nojiri host limit and Umagaeshi · 126 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **627 km³** · 122 sections, including 116 complete logs and 6 lower bounds. The segmented exponential beyond 2.38 cm contributes 56.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **530.5 km³** · 123 sections, including 117 complete logs and 6 lower bounds. The segmented exponential beyond 2.32 cm contributes 51.0%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
@@ -14,13 +14,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 88 / 88 | 1.076 | 1.076 |
-| Spatial blocks · minimum | 6 / 6 | 1.075 | 1.079 |
-| Spatial blocks · range | 17 / 17 | 0.560 | 0.559 |
-| Spatial blocks · upper | 11 / 11 | 0.000 | 0.000 |
-| Outer quarter · measured | 24 / 24 | 1.047 | 1.047 |
-| Outer quarter · minimum | 1 / 1 | 1.387 | 1.387 |
-| Outer quarter · range | 5 / 5 | 1.012 | 1.012 |
+| Spatial blocks · measured | 89 / 89 | 1.098 | 1.101 |
+| Spatial blocks · minimum | 6 / 6 | 1.037 | 1.044 |
+| Spatial blocks · range | 17 / 17 | 0.555 | 0.556 |
+| Spatial blocks · upper | 11 / 11 | 0.001 | 0.000 |
+| Outer quarter · measured | 24 / 24 | 1.016 | 1.017 |
+| Outer quarter · minimum | 1 / 1 | 1.321 | 1.322 |
+| Outer quarter · range | 5 / 5 | 0.969 | 0.970 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
@@ -28,25 +28,25 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Survey) · Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Survey) · Aso-4 fallout including 4X, LM8, the Nojiri host limit and Umagaeshi · 126 sites
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 125 observations · **628.2 km³ of bulk fallout** includes 278.6 km³ inside the 2.38 cm isopach and 349.6 km³ (55.6%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 633.8 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 628.2 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 126 observations · **631.4 km³ of bulk fallout** includes 280.2 km³ inside the 2.38 cm isopach and 351.2 km³ (55.6%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 631.1 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 631.4 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/aso-4-nojiri-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-nojiri-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4) · [Field provenance](../../data/audits/Aso-4/occurrence-review/nojiri-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/nojiri.md)
+[Reported CSV](../../data/inputs/aso-4-umagaeshi-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-umagaeshi-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4) · [Field provenance](../../data/audits/Aso-4/occurrence-review/umagaeshi-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/umagaeshi.md)
 
-[Phase observations](../../data/inputs/aso-4-phases.csv) · [125 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 9 partial
+[Phase observations](../../data/inputs/aso-4-phases.csv) · [126 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 117 complete, 9 partial
 
-The northeast 2 cm outline encloses 122 of 125 sites. Only two sites constrain the proximal panel. Offshore the median gives 4.05 cm at LM8 against 9 cm. Nojiri is consistent with its broad host ceiling. The long Pacific extension remains poorly bounded. **Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation.**
+The 2 cm outline encloses 123 of 126 sites. The northeast lobe extends far over the Pacific. Umagaeshi contributes 20 cm where the section field predicts about 4 cm. Offshore extrapolation and sensitivity to the tail slope remain substantial. **Sparse training data required radial predictions in 1 held-out fold. More than half of the estimate depends on extrapolation.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 122 of 125 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **37.6 km³ (6.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 123 of 126 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **37.7 km³ (6.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 188 cm at the vent. The nearest accepted site is 14.2 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 192 cm at the vent. The nearest accepted site is 14.2 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -57,9 +57,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 88 | 1.619 | 91.4% | 6 | 1.602 | 1.132 |
-| Quadrants | 88 | 1.807 | 100.0% | 6 | 0.869 | 1.647 |
-| Outer distance band | 24 | 2.274 | 70.8% | 1 | 3.744 | 1.056 |
+| Geographic blocks | 89 | 1.642 | 90.3% | 6 | 1.536 | 1.157 |
+| Quadrants | 89 | 1.813 | 100.0% | 6 | 0.865 | 1.665 |
+| Outer distance band | 24 | 2.094 | 70.8% | 1 | 3.379 | 1.024 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -67,9 +67,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 494.2 | 644.9 | 1638 | 1638 |
+| 491.2 | 646 | 1668 | 1668 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 297 and 984 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 296 and 975 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

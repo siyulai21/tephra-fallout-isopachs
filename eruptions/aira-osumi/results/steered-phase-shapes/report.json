@@ -4,9 +4,9 @@
     "protocol": "steered-phase-shapes-single-field-v2",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "411f5ee8fed80843740fa5e9a089a7657f385c6e71ed6738ff7a23f0bb042ca5",
+    "engine_sha256": "25f56a60a0e8e013fcdae80f4abd7d05584658c52a563907377d3b835e7a040d",
     "name": "Aira caldera-forming eruption",
-    "input_sha256": "0c58924624d9f055cf7266862127bcbacb4ab0da91f06e560d89f344c7478755",
+    "input_sha256": "5bc9a657ef7ce1d9c9deb7331e7087ed8840ce0fd0fc279be0fa04378d131760",
     "inventory_sha256": "bcdf9dafbbc03cfcc68398f15a43737b2add58ba17fe7f5d75548d56db21041c",
     "presentation": {
       "title": "Aira caldera-forming eruption",
@@ -14,9 +14,9 @@
       "target": "\u014csumi and later airborne ash including the J\u014detsu cores",
       "age_source": "https://doi.org/10.1029/2019GC008874"
     },
-    "reported_source_sha256": "bb32852904e3b6d0c2267d3205ad5ff6d1bef3c0d8bacf161855b5506cc68334"
+    "reported_source_sha256": "63c6f7cc6991bee3ae34ae94c9f340c7082e00bcc27c510aa5b3bfca5b455b32"
   },
-  "observations": 250,
+  "observations": 251,
   "training_rows": [
     195,
     198,
@@ -262,6 +262,7 @@
     170,
     221,
     225,
+    252,
     247,
     246,
     223,
@@ -272,7 +273,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "0c58924624d9f055cf7266862127bcbacb4ab0da91f06e560d89f344c7478755",
+    "input_sha256": "5bc9a657ef7ce1d9c9deb7331e7087ed8840ce0fd0fc279be0fa04378d131760",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -282,7 +283,7 @@
       "minimum_support": false,
       "transport": true,
       "narrow_crest": false,
-      "contrast": 0.9722693676601789,
+      "contrast": 0.9721825012835114,
       "radial_weights": [
         0.0,
         0.0,
@@ -300,33 +301,33 @@
         0.0,
         0.0,
         0.0,
-        0.08055736472029948,
+        0.08063188307977782,
         0.0,
         0.0,
         0.0,
-        0.04538061429934685,
-        0.7567282621435999,
-        0.09182563046702168,
-        0.011736418422984942,
-        0.0013382574295773577
+        0.04626086417941619,
+        0.7562919829364644,
+        0.09179376464084492,
+        0.011738564856538236,
+        0.0013390059857354452
       ],
-      "bed_scatter_log": 0.7089631253720103
+      "bed_scatter_log": 0.7089162014141005
     },
-    "station_max_error_log10_cm": 0.0007354132372598965
+    "station_max_error_log10_cm": 0.0007353903238667137
   },
   "validation": {
     "distal": {
-      "measured": 44,
+      "measured": 43,
       "minimum": 6,
-      "upper": 5,
+      "upper": 6,
       "interval": 8,
-      "measured_nll": 1.2640555562572997,
+      "measured_nll": 1.2774066062474958,
       "minimum_nll": 0.6727694238306269,
-      "upper_nll": 1.3585099094075146,
+      "upper_nll": 1.1441779492167654,
       "interval_nll": 1.9264326339240938,
-      "coverage50": 0.6136363636363636,
-      "coverage95": 0.9772727272727273,
-      "measured_absolute_log_error": 0.6879380871730478,
+      "coverage50": 0.6046511627906976,
+      "coverage95": 0.9767441860465116,
+      "measured_absolute_log_error": 0.7012010647189365,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
@@ -334,15 +335,15 @@
     "geographic": {
       "measured": 66,
       "minimum": 160,
-      "upper": 6,
+      "upper": 7,
       "interval": 18,
-      "measured_nll": 1.7253641511840274,
-      "minimum_nll": 0.8958686686572794,
-      "upper_nll": 0.8167301046436615,
-      "interval_nll": 2.9021912641940366,
-      "coverage50": 0.42942583732057416,
+      "measured_nll": 1.7228520772056395,
+      "minimum_nll": 0.8881587926035723,
+      "upper_nll": 0.5103795015116005,
+      "interval_nll": 2.8887378221277142,
+      "coverage50": 0.41626794258373206,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 1.696070303372876,
+      "measured_absolute_log_error": 1.6958889454766781,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
@@ -350,15 +351,15 @@
     "quadrants": {
       "measured": 66,
       "minimum": 160,
-      "upper": 6,
+      "upper": 7,
       "interval": 18,
-      "measured_nll": 2.0139814287596027,
-      "minimum_nll": 0.8207580970641353,
-      "upper_nll": 0.28070998939533215,
+      "measured_nll": 2.0139982640989373,
+      "minimum_nll": 0.8205826822899118,
+      "upper_nll": 0.24221920891173157,
       "interval_nll": 3.492412325241972,
       "coverage50": 0.20938155136268344,
       "coverage95": 0.9397274633123689,
-      "measured_absolute_log_error": 1.6268373700853225,
+      "measured_absolute_log_error": 1.6265173508434319,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0

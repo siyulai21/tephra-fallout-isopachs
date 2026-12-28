@@ -55,3 +55,14 @@ Refit Steered Phase Shapes with the same segmented estimator, 1,440 angles and 3
 | Literal NNW | 0.02082 | 1,454 |
 
 On the [publication run](../../../eruptions/oldoinyo-lengai-2007/README.md), the surface gives only 3.41 cm at the proxy. The geographic-block log loss for the 104 measured beds falls from 0.932 to 0.909. For the 15 outer measured sites it rises from 0.559 to 0.565. The interval itself does not enter either measured-only score. A field GPS fix would materially improve the western constraint.
+
+## Open bases and beds containing lenses
+
+On 28 December 2026 UTC we checked [Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), Appendix A, pp. 147, 150–155. The [full ETH copy](https://www.research-collection.ethz.ch/bitstreams/e63f8009-3600-4c4b-a780-7b944b1396bc/download) had SHA-256 `d52c231b6a000fabe8379b0258cf4c3367d73edbaee7f1efa2114481c5a862ee`. The complete Poppler layout text matched the [earlier hash](naiyobi-provenance.json). We checked section number and both coordinates against the printed decimal minutes. The logs support the existing bed partition and completeness decisions.
+
+* In Table A.1, the final entries at 13–15, 34–36, 39, 42 and 89 read >14, >15, >14, >15, >25, >25, >20, >10 and >5 mm respectively. Only that bed has a strict sign in each log. The whole section remains partial. Plants make thickness variable at 7 and the exposure at 112 is patchy beside a gully. The 80 mm at 108 was measured between dead trees with no stated gap. At 122 the last 23 mm mix ash and soil and fall outside the 27 mm minimum.
+* The table key puts coarse ash lenses inside fine ash at 61, 117, 119, 144 and 145, just as at 47 and 48. Each FA/CA reading covers both textures. The reverse code CA/FA at 62 is not defined by that example. No independent pulse thickness can be assigned to a lens.
+
+Sections 3.3.1 and 3.4.2 (pp. 48, 54) describe the field screen against reworking and explicitly leave 2011 samples undated within the eruption. Redistribution over metres and later leaching (pp. 49–50, 65–67) prevent a reliable correlation of beds by ordinal or bulk chemistry. The 7 September canisters and the October 2008 surface collection BD4496 in Table 2.1 lack a new located depth.
+
+Crossref and DataCite searches for “Oldonyo Lengai 2007 2008 fresh ash deposits Lake Natron tephra” and “Lengai” and the [NM-AIST archive](https://dspace.nm-aist.ac.tz/) queries “majivu”, “mlipuko wa volkano”, “Lengai 2007” and “Lengai volcanic ash” yielded no additional verified station. The Tanzanian archive returned materials studies including handles 20.500.12479/274 and /616. Their catalogue descriptions do not provide a dated deposit depth. The de Moor repository page refused access on this pass. The earlier west-slope assessment stands. A dated bed-by-bed field sheet, especially for the older west beds, would warrant another review.

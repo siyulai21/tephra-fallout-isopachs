@@ -1,6 +1,6 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
-The [current survey](PHASES.md) covers the opening pumice and later airborne deposits at **240 stations**. This page documents the original opening-fall survey.
+The [251-site survey](../../inputs/aira-osumi-kozushima-reported.csv) includes the [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
 
 ## Local section coverage
 
