@@ -1,6 +1,8 @@
 # Montagne Pelée P1 (Martinique, France)
 
-**Eruption age** c. 1300 CE · **Source survey** Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C. [Dating reference](https://doi.org/10.1007/s00445-012-0655-4)
+**Eruption age** c. 1300 CE · **Mapped fallout** Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C. [Dating reference](https://doi.org/10.1007/s00445-012-0655-4)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

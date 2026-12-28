@@ -1,6 +1,8 @@
 # Corbetti (Ethiopia)
 
-**Eruption age** 1.2–1.6 ka BP · **Source survey** Wendo Koshe Younger Pumice and its distal ash. [Dating reference](https://doi.org/10.1016/j.quascirev.2025.109685)
+**Eruption age** 1.2–1.6 ka BP · **Mapped fallout** Wendo Koshe Younger Pumice and its distal ash. [Dating reference](https://doi.org/10.1016/j.quascirev.2025.109685)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

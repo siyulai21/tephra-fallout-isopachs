@@ -1,6 +1,8 @@
 # Tōya caldera-forming eruption
 
-**Eruption age** 109 ± 3 ka · **Source survey** Widespread Tōya ash and basal Unit 1 fallout, including seven Ōnodai sections. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
+**Eruption age** 109 ± 3 ka · **Mapped fallout** Widespread Tōya ash and basal Unit 1 fallout, including seven Ōnodai sections. [Dating reference](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
@@ -8,7 +10,7 @@
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
-1 sections supply no usable sequence bound.
+1 section supplies no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|

@@ -1,6 +1,8 @@
 # Firiplaka tephra (Milos, Greece)
 
-**Eruption age** c. 37 ka · **Source survey** Undivided primary fallout of the CA7 eruption in the Aegean Sea. [Dating reference](https://doi.org/10.1029/2021GC010011)
+**Eruption age** c. 37 ka · **Mapped fallout** Undivided primary fallout of the CA7 eruption in the Aegean Sea. [Dating reference](https://doi.org/10.1029/2021GC010011)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

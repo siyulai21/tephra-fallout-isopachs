@@ -1,10 +1,12 @@
 # Mocho-Choshuenco, Neltume eruption
 
-**Eruption age** 12,393–10,389 cal yr BP · **Source survey** Main pumice fall, MC4C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+**Eruption age** 12,393–10,389 cal yr BP · **Mapped fallout** Main pumice fall, MC4C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Single) · **5.953 km³** · 64 sections, including 1 complete logs and 63 lower bounds. The segmented exponential beyond 24 cm contributes 25.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Single) · **5.953 km³** · 64 sections, including 1 complete log and 63 lower bounds. The segmented exponential beyond 24 cm contributes 25.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

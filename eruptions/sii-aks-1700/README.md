@@ -1,6 +1,8 @@
 # Sii Aks (Tseax, Canada)
 
-**Eruption age** c. 1700 CE · **Source survey** Satellite and main-cone primary tephra fall. [Dating reference](https://doi.org/10.1007/s00445-026-01941-5)
+**Eruption age** c. 1700 CE · **Mapped fallout** Satellite and main-cone primary tephra fall. [Dating reference](https://doi.org/10.1007/s00445-026-01941-5)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

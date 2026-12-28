@@ -1,6 +1,8 @@
 # Okmok II (Alaska, USA)
 
-**Eruption age** 43 BCE · **Source survey** Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3. [Dating reference](https://doi.org/10.1073/pnas.2002722117)
+**Eruption age** 43 BCE · **Mapped fallout** Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3. [Dating reference](https://doi.org/10.1073/pnas.2002722117)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

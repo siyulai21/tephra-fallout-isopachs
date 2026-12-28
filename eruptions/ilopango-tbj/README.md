@@ -1,6 +1,8 @@
 # Ilopango Tierra Blanca Joven eruption (TBJ)
 
-**Eruption age** 431 ± 2 CE (Smith et al.) · **Source survey** Total primary airfall. [Dating reference](https://doi.org/10.1073/pnas.2003008117)
+**Eruption age** 431 ± 2 CE (Smith et al.) · **Mapped fallout** Total primary airfall. [Dating reference](https://doi.org/10.1073/pnas.2003008117)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

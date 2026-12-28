@@ -1,6 +1,8 @@
 # Middle Pumice (Santorini, Greece)
 
-**Eruption age** 141.0 ± 2.6 ka · **Source survey** MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 141.0 ± 2.6 ka · **Mapped fallout** MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

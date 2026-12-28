@@ -1,6 +1,8 @@
 # Fuji, Nishifutatsuzuka eruption (Japan)
 
-**Eruption age** c. 550 cal CE · **Source survey** Full Nft scoria fall above Akatsuka, excluding Akatsuka-nishi spatter. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 550 cal CE · **Mapped fallout** Full Nft scoria fall above Akatsuka, excluding Akatsuka-nishi spatter. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

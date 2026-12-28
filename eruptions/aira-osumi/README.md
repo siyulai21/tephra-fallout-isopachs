@@ -1,6 +1,8 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Source survey** Ōsumi and later airborne ash including the Jōetsu cores. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash including the Jōetsu cores. [Dating reference](https://doi.org/10.1029/2019GC008874)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

@@ -1,6 +1,8 @@
 # Taupō eruption
 
-**Eruption age** 232 CE · **Source survey** Preserved fallout including late ash · 249 of 262 sites give minima. [Dating reference](https://doi.org/10.1177/0959683611425551)
+**Eruption age** 232 CE · **Mapped fallout** Preserved fallout including late ash · 249 of 262 sites give minima. [Dating reference](https://doi.org/10.1177/0959683611425551)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

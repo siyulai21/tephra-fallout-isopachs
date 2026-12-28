@@ -1,6 +1,8 @@
 # Sakurajima Bunmei eruption
 
-**Eruption age** 1471–1476 CE · **Source survey** P3 fallout · 119 sites with the Ōiwata log correction. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1471–1476 CE · **Mapped fallout** P3 fallout · 119 sites with the Ōiwata log correction. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

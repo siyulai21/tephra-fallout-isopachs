@@ -1,6 +1,8 @@
 # Raluan Scoria (New Britain, Papua New Guinea)
 
-**Eruption age** ~6.9 ka (radiocarbon BP) · **Source survey** Entire basaltic Raluan Scoria Fall Member. [Dating reference](https://doi.org/10.1007/s00445-015-0968-1)
+**Eruption age** ~6.9 ka (radiocarbon BP) · **Mapped fallout** Entire basaltic Raluan Scoria Fall Member. [Dating reference](https://doi.org/10.1007/s00445-015-0968-1)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

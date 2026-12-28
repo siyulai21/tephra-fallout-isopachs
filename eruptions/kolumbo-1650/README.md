@@ -1,6 +1,8 @@
 # Kolumbo (Aegean Sea, Greece)
 
-**Eruption age** 1650 CE · **Source survey** Primary fallout from all September–December explosions in undivided marine ash beds. [Dating reference](https://doi.org/10.1007/s00445-025-01824-1)
+**Eruption age** 1650 CE · **Mapped fallout** Primary fallout from all September–December explosions in undivided marine ash beds. [Dating reference](https://doi.org/10.1007/s00445-025-01824-1)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

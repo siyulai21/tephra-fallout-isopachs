@@ -1,6 +1,8 @@
 # Cerro Blanco (Catamarca, Argentina)
 
-**Eruption age** ~4.2 ka cal BP · **Source survey** Caldera-forming CB2 fallout, including basal CB21 and sustained CB22. [Dating reference](https://doi.org/10.3989/egeol.43438.515)
+**Eruption age** ~4.2 ka cal BP · **Mapped fallout** Caldera-forming CB2 fallout, including basal CB21 and sustained CB22. [Dating reference](https://doi.org/10.3989/egeol.43438.515)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

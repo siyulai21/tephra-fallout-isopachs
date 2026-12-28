@@ -1,10 +1,12 @@
 # Askja eruption
 
-**Eruption age** 28–29 March 1875 · **Source survey** Preserved B, C and D fallout · 202 minima, six distal pits. [Dating reference](https://doi.org/10.1098/rsta.1981.0023)
+**Eruption age** 28–29 March 1875 · **Mapped fallout** Preserved B, C and D fallout · 202 minima, six distal pits. [Dating reference](https://doi.org/10.1098/rsta.1981.0023)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Single) · **0.2971 km³** · 203 sections, including 1 complete logs and 202 lower bounds. The segmented exponential beyond 1.19 cm contributes 47.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Single) · **0.2971 km³** · 203 sections, including 1 complete log and 202 lower bounds. The segmented exponential beyond 1.19 cm contributes 47.2%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

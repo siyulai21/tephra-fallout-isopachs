@@ -1,6 +1,8 @@
 # Somma–Vesuvius, Pollena eruption
 
-**Eruption age** 5 November 472 CE · **Source survey** Main fallout sequence and late ash including the distal Italian sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
+**Eruption age** 5 November 472 CE · **Mapped fallout** Main fallout sequence and late ash including the distal Italian sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

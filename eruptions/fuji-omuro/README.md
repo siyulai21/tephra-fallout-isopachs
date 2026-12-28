@@ -1,6 +1,8 @@
 # Fuji, Ōmuroyama–Katabutayama eruption (Japan)
 
-**Eruption age** c. 3 ka · **Source survey** Ōmuro scoria and ash, units I–IV and undivided local fallout. [Dating reference](https://doi.org/10.1029/2020GC009544)
+**Eruption age** c. 3 ka · **Mapped fallout** Ōmuro scoria and ash, units I–IV and undivided local fallout. [Dating reference](https://doi.org/10.1029/2020GC009544)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

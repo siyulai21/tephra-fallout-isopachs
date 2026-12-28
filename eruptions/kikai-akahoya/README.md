@@ -1,6 +1,8 @@
 # Kikai–Akahoya eruption
 
-**Eruption age** 7.3 ka · **Source survey** Opening Plinian fall, Unit A, including the Yanagisako host limit. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108541)
+**Eruption age** 7.3 ka · **Mapped fallout** Opening Plinian fall, Unit A, including the Yanagisako host limit. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108541)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

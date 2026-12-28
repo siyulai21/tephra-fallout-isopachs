@@ -1,6 +1,8 @@
 # Cerro Negro (Nicaragua)
 
-**Eruption age** 29 May–6 December 1995 · **Source survey** Primary ash and scoria fall across the full 1995 sequence. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=344070&vtab=Eruptions)
+**Eruption age** 29 May–6 December 1995 · **Mapped fallout** Primary ash and scoria fall across the full 1995 sequence. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=344070&vtab=Eruptions)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

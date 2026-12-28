@@ -1,6 +1,8 @@
 # Taupō, Ōruanui eruption (New Zealand)
 
-**Eruption age** c. 25.6 cal ka BP · **Source survey** Ōruanui fall units 1–10 and undivided Kawakawa Tephra. [Dating reference](https://doi.org/10.1038/s41598-017-11758-0)
+**Eruption age** c. 25.6 cal ka BP · **Mapped fallout** Ōruanui fall units 1–10 and undivided Kawakawa Tephra. [Dating reference](https://doi.org/10.1038/s41598-017-11758-0)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

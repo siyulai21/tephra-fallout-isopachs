@@ -1,6 +1,8 @@
 # Sunset Crater (Arizona, USA)
 
-**Eruption age** c. 1085 CE · **Source survey** Preserved fallout at 104 sites including five surveyed soil profiles. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2019.08.001)
+**Eruption age** c. 1085 CE · **Mapped fallout** Preserved fallout at 104 sites including five surveyed soil profiles. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2019.08.001)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

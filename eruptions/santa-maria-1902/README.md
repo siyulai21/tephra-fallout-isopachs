@@ -1,6 +1,8 @@
 # Santa María (Guatemala)
 
-**Eruption age** 1902–1903 · **Source survey** Plinian pumice, alternating sands and late ash. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2020.107167)
+**Eruption age** 1902–1903 · **Mapped fallout** Plinian pumice, alternating sands and late ash. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2020.107167)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

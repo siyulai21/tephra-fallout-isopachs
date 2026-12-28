@@ -1,6 +1,8 @@
 # Cotopaxi Layer 5 (Ecuador)
 
-**Eruption age** Slightly younger than 1180 yr BP · **Source survey** Entire Layer 5 black scoria fall. [Dating reference](https://doi.org/10.1029/2021GC009991)
+**Eruption age** Slightly younger than 1180 yr BP · **Mapped fallout** Entire Layer 5 black scoria fall. [Dating reference](https://doi.org/10.1029/2021GC009991)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

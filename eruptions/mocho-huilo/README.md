@@ -1,6 +1,8 @@
 # Mocho-Choshuenco, Huilo eruption
 
-**Eruption age** 8,422–7,982 cal yr BP · **Source survey** Main pumice fall, MC9A. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+**Eruption age** 8,422–7,982 cal yr BP · **Mapped fallout** Main pumice fall, MC9A. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

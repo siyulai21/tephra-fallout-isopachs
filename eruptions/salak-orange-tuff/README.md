@@ -1,6 +1,8 @@
 # Salak Orange Tuff (West Java, Indonesia)
 
-**Eruption age** 34.3–17.2 cal ka BP · **Source survey** Whole primary Orange Tuff fall at terrain-registered field sites. [Dating reference](https://doi.org/10.1007/s00445-019-1292-y)
+**Eruption age** 34.3–17.2 cal ka BP · **Mapped fallout** Whole primary Orange Tuff fall at terrain-registered field sites. [Dating reference](https://doi.org/10.1007/s00445-019-1292-y)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

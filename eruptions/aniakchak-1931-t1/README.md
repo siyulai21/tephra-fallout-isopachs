@@ -1,14 +1,16 @@
 # Aniakchak, 1931
 
-**Eruption age** May 1931 · **Source survey** Preserved T1, T2 and T3 fallout including the Site 38 ash beds. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
+**Eruption age** May 1931 · **Mapped fallout** Preserved T1, T2 and T3 fallout including the Site 38 ash beds. [Dating reference](https://scholarworks.alaska.edu/uaf_grad_geosci/91)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Single) · **0.2232 km³** · 58 sections, including 1 complete logs and 57 lower bounds. The segmented exponential beyond 3 cm contributes 27.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Single) · **0.2232 km³** · 58 sections, including 1 complete log and 57 lower bounds. The segmented exponential beyond 3 cm contributes 27.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
-1 sections supply no usable sequence bound.
+1 section supplies no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|

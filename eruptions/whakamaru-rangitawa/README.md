@@ -1,6 +1,8 @@
 # Whakamaru, Rangitawa Tephra (New Zealand)
 
-**Eruption age** 349 ± 4 ka · **Source survey** Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence. [Dating reference](https://doi.org/10.1130/B30891.1)
+**Eruption age** 349 ± 4 ka · **Mapped fallout** Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence. [Dating reference](https://doi.org/10.1130/B30891.1)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

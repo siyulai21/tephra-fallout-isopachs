@@ -1,6 +1,8 @@
 # Kīlauea (Hawaiʻi, USA)
 
-**Eruption age** 11–27 May 1924 · **Source survey** Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108589)
+**Eruption age** 11–27 May 1924 · **Mapped fallout** Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108589)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
@@ -8,7 +10,7 @@
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
-1 sections supply no usable sequence bound.
+1 section supplies no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|

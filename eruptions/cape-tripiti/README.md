@@ -1,6 +1,8 @@
 # Cape Tripiti (Santorini, Greece)
 
-**Eruption age** ca. 27.5 ka BP · **Source survey** Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4). [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** ca. 27.5 ka BP · **Mapped fallout** Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4). [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

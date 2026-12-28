@@ -252,7 +252,9 @@ def case_page(record, row, report, deposit, support, phases, single):
     warning = (" **" + row["warnings"] + "**") if row["warnings"] else ""
     return f"""# {p['title']}
 
-{case_summary(p).replace("**Mapped fallout**", "**Source survey**")}
+{case_summary(p)}
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

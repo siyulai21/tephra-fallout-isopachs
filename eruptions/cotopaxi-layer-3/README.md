@@ -1,6 +1,8 @@
 # Cotopaxi Layer 3 (Ecuador)
 
-**Eruption age** 820 ± 80 yr BP · **Source survey** Entire Layer 3 pumice fall including the upper lithic-rich bed. [Dating reference](https://doi.org/10.1029/2021GC009991)
+**Eruption age** 820 ± 80 yr BP · **Mapped fallout** Entire Layer 3 pumice fall including the upper lithic-rich bed. [Dating reference](https://doi.org/10.1029/2021GC009991)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

@@ -1,6 +1,8 @@
 # Kelud (Indonesia)
 
-**Eruption age** 13–14 February 2014 · **Source survey** Main pumice, early and late ash fall. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2017.03.002)
+**Eruption age** 13–14 February 2014 · **Mapped fallout** Main pumice, early and late ash fall. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2017.03.002)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

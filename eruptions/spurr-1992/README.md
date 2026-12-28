@@ -1,6 +1,8 @@
 # Mount Spurr, Crater Peak (Alaska)
 
-**Eruption age** 1992 CE · **Source survey** June, August and September primary fallout, partial-section minima. [Dating reference](https://doi.org/10.3133/ofr01370)
+**Eruption age** 1992 CE · **Mapped fallout** June, August and September primary fallout, partial-section minima. [Dating reference](https://doi.org/10.3133/ofr01370)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

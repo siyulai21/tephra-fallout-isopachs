@@ -1,6 +1,8 @@
 # Akutan, younger caldera eruption (Aleutian Islands, Alaska)
 
-**Eruption age** c. 1.6 cal ka BP · **Source survey** Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash. [Dating reference](https://doi.org/10.1007/s004450050268)
+**Eruption age** c. 1.6 cal ka BP · **Mapped fallout** Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash. [Dating reference](https://doi.org/10.1007/s004450050268)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

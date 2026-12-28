@@ -1,6 +1,8 @@
 # Calbuco 2015 eruption
 
-**Eruption age** 22–23 April 2015 · **Source survey** April fallout · 273 sites including three Andean lake records. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
+**Eruption age** 22–23 April 2015 · **Mapped fallout** April fallout · 273 sites including three Andean lake records. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

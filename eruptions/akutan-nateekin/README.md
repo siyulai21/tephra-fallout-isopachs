@@ -1,6 +1,8 @@
 # Akutan, Nateekin tephra (Aleutian Islands, Alaska)
 
-**Eruption age** c. 8,700 years ago · **Source survey** Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines. [Dating reference](https://doi.org/10.14509/32059)
+**Eruption age** c. 8,700 years ago · **Mapped fallout** Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines. [Dating reference](https://doi.org/10.14509/32059)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

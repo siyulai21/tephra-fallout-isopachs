@@ -1,6 +1,8 @@
 # Sakurajima An-ei eruption
 
-**Eruption age** 1779–1782 CE · **Source survey** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

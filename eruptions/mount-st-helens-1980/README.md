@@ -1,6 +1,8 @@
 # Mount St. Helens eruption
 
-**Eruption age** 18 May 1980 · **Source survey** May 18 fallout including the conditional Paradise Falls pumice minimum. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
+**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout including the conditional Paradise Falls pumice minimum. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

@@ -1,6 +1,8 @@
 # Aguilera, A1 eruption (Chile)
 
-**Eruption age** c. 3.2 cal ka BP · **Source survey** Aguilera A1, whole primary fall in southern Patagonia. [Dating reference](https://doi.org/10.1016/j.quascirev.2019.06.001)
+**Eruption age** c. 3.2 cal ka BP · **Mapped fallout** Aguilera A1, whole primary fall in southern Patagonia. [Dating reference](https://doi.org/10.1016/j.quascirev.2019.06.001)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

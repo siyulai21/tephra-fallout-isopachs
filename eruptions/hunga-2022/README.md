@@ -1,6 +1,8 @@
 # Hunga Tonga–Hunga Haʻapai
 
-**Eruption age** 15 January 2022 · **Source survey** Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

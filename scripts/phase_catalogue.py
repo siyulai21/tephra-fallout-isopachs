@@ -197,9 +197,11 @@ def single_fields(single, phases):
 
 def single_page(single, row):
     root = ATLAS + "#" + single["slug"] + "/"
+    logs = "log" if row["complete_sections"] == 1 else "logs"
+    bounds = "bound" if row["section_minima"] == 1 else "bounds"
     lines = [f"[Whole-section single field]({root}Single) · **{single['km3']:.4g} km³** · "
-             f"{row['section_count']} sections, including {row['complete_sections']} complete logs and "
-             f"{row['section_minima']} lower bounds. "
+             f"{row['section_count']} sections, including {row['complete_sections']} complete {logs} and "
+             f"{row['section_minima']} lower {bounds}. "
              f"The segmented exponential beyond {single['anchor_cm']:.3g} cm contributes "
              f"{single['tail_km3']/single['km3']:.1%}.", "",
              "The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. "
@@ -207,7 +209,9 @@ def single_page(single, row):
     if row["section_minima"] == row["section_count"]:
         lines.extend(["**Only minima are available.** The fit depends on the amount prior.", ""])
     if single["unbounded"]:
-        lines.extend([f"{len(single['unbounded'])} sections supply no usable sequence bound.", ""])
+        count = len(single["unbounded"])
+        subject = "1 section supplies" if count == 1 else f"{count} sections supply"
+        lines.extend([f"{subject} no usable sequence bound.", ""])
     if single["enclosed"] < .9 * single["stations"]:
         lines.extend([f"The outer contour encloses {single['enclosed']} of {single['stations']} sections.", ""])
     lines.extend(["| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |",

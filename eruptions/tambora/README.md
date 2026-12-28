@@ -1,6 +1,8 @@
 # Mount Tambora eruption
 
-**Eruption age** April 1815 CE · **Source survey** Preserved fallout sequence including basal F-1. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
+**Eruption age** April 1815 CE · **Mapped fallout** Preserved fallout sequence including basal F-1. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

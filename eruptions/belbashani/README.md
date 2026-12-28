@@ -1,6 +1,8 @@
 # Belbaşhanı (Hasandağ, Türkiye)
 
-**Eruption age** ca. 400 ka · **Source survey** Plinian pumice, terminal ash and intercalated pumice falls. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2025.108345)
+**Eruption age** ca. 400 ka · **Mapped fallout** Plinian pumice, terminal ash and intercalated pumice falls. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2025.108345)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

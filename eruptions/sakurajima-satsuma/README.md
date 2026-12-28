@@ -1,6 +1,8 @@
 # Sakurajima Satsuma eruption
 
-**Eruption age** 12.8 cal ka BP · **Source survey** P14 retained fallout · 76 sites after excluding Nakao soil. [Dating reference](https://doi.org/10.3389/feart.2022.988373)
+**Eruption age** 12.8 cal ka BP · **Mapped fallout** P14 retained fallout · 76 sites after excluding Nakao soil. [Dating reference](https://doi.org/10.3389/feart.2022.988373)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

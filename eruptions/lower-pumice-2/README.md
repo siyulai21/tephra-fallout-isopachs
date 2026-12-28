@@ -1,10 +1,12 @@
 # Lower Pumice 2 (Santorini, Greece)
 
-**Eruption age** 176.7 ± 0.6 ka · **Source survey** LP2-A precursor and Plinian falls, with marine V-1 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 176.7 ± 0.6 ka · **Mapped fallout** LP2-A precursor and Plinian falls, with marine V-1 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **2.128 km³** · 19 sections, including 18 complete logs and 1 lower bounds. The segmented exponential beyond 40.7 cm contributes 43.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **2.128 km³** · 19 sections, including 18 complete logs and 1 lower bound. The segmented exponential beyond 40.7 cm contributes 43.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

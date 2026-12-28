@@ -1,6 +1,8 @@
 # Makushin, Driftwood Pumice (Unalaska, Alaska)
 
-**Eruption age** c. 7.9 cal ka BP · **Source survey** Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap). [Dating reference](https://doi.org/10.14509/32059)
+**Eruption age** c. 7.9 cal ka BP · **Mapped fallout** Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap). [Dating reference](https://doi.org/10.14509/32059)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

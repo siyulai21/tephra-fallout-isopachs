@@ -1,6 +1,8 @@
 # Cape Thera (Santorini, Greece)
 
-**Eruption age** 156.9 ± 2.3 ka · **Source survey** Opening ash and CTR-A pumice fall, with undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 156.9 ± 2.3 ka · **Mapped fallout** Opening ash and CTR-A pumice fall, with undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

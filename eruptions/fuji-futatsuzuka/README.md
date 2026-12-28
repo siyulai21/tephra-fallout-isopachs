@@ -1,10 +1,12 @@
 # Fuji, Futatsuzuka eruption (Japan)
 
-**Eruption age** c. 70 cal BCE · **Source survey** Futatsuzuka scoria and ash fall, both Tarōbō packages and undivided flank beds. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 70 cal BCE · **Mapped fallout** Futatsuzuka scoria and ash fall, both Tarōbō packages and undivided flank beds. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Single) · **0.1047 km³** · 12 sections, including 11 complete logs and 1 lower bounds. The segmented exponential beyond 13.2 cm contributes 66.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Single) · **0.1047 km³** · 12 sections, including 11 complete logs and 1 lower bound. The segmented exponential beyond 13.2 cm contributes 66.9%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

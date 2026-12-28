@@ -1,6 +1,8 @@
 # Cordón Caulle 2011 eruption
 
-**Eruption age** June 2011 · **Source survey** Preserved fallout · 109 sites including Brazo Rincón and Route 215. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
+**Eruption age** June 2011 · **Mapped fallout** Preserved fallout · 109 sites including Brazo Rincón and Route 215. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

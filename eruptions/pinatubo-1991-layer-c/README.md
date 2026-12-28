@@ -1,6 +1,8 @@
 # Mount Pinatubo, 1991
 
-**Eruption age** June–July 1991 CE · **Source survey** Preserved A–D fallout · 268 sites after matching same-section beds. [Dating reference](https://pubs.usgs.gov/pinatubo/paladio/index.html)
+**Eruption age** June–July 1991 CE · **Mapped fallout** Preserved A–D fallout · 268 sites after matching same-section beds. [Dating reference](https://pubs.usgs.gov/pinatubo/paladio/index.html)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

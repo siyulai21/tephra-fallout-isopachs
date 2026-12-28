@@ -1,6 +1,8 @@
 # Tajogaite eruption, La Palma
 
-**Eruption age** 19 September–13 December 2021 · **Source survey** Ash and lapilli at 285 sites · three additional sections. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
+**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli at 285 sites · three additional sections. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

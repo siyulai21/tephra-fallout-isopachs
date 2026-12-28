@@ -1,6 +1,8 @@
 # Campanian Ignimbrite eruption (Campi Flegrei)
 
-**Eruption age** 39.85 ± 0.14 ka · **Source survey** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
+**Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

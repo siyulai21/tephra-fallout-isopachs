@@ -1,6 +1,8 @@
 # Fuji, Subashiriguchi-Umagaeshi 1 eruption (Japan)
 
-**Eruption age** c. 170 cal CE · **Source survey** Whole SU-1 scoria fall from the southeast fissure, excluding cone deposits. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 170 cal CE · **Mapped fallout** Whole SU-1 scoria fall from the southeast fissure, excluding cone deposits. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

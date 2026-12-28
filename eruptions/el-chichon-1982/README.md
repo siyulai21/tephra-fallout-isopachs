@@ -1,6 +1,8 @@
 # El Chichón eruption
 
-**Eruption age** 29 March–4 April 1982 UTC · **Source survey** Preserved A, B and C fallout · 116 minima, one range and one distal bed. [Dating reference](https://doi.org/10.1007/BF01046547)
+**Eruption age** 29 March–4 April 1982 UTC · **Mapped fallout** Preserved A, B and C fallout · 116 minima, one range and one distal bed. [Dating reference](https://doi.org/10.1007/BF01046547)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

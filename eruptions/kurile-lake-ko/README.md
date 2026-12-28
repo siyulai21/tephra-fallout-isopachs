@@ -1,6 +1,8 @@
 # Kurile Lake KO (Kamchatka, Russia)
 
-**Eruption age** 8.40 ± 0.02 cal ka BP · **Source survey** Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk. [Dating reference](https://doi.org/10.1594/PANGAEA.995594)
+**Eruption age** 8.40 ± 0.02 cal ka BP · **Mapped fallout** Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk. [Dating reference](https://doi.org/10.1594/PANGAEA.995594)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

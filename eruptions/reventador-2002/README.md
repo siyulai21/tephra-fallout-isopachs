@@ -1,6 +1,8 @@
 # El Reventador (Ecuador)
 
-**Eruption age** 3 November 2002 · **Source survey** Ash fall observed 3–6 November, mixed compaction. [Dating reference](https://doi.org/10.1016/j.jsames.2026.105997)
+**Eruption age** 3 November 2002 · **Mapped fallout** Ash fall observed 3–6 November, mixed compaction. [Dating reference](https://doi.org/10.1016/j.jsames.2026.105997)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

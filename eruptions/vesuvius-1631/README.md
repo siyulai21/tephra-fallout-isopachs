@@ -1,6 +1,8 @@
 # Somma–Vesuvius, 1631 eruption
 
-**Eruption age** 16 December 1631 CE (onset) · **Source survey** Primary fallout including late ash and tentative Monticchio bed. [Dating reference](https://doi.org/10.1016/0377-0273(93)90106-2)
+**Eruption age** 16 December 1631 CE (onset) · **Mapped fallout** Primary fallout including late ash and tentative Monticchio bed. [Dating reference](https://doi.org/10.1016/0377-0273(93)90106-2)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

@@ -1,10 +1,12 @@
 # Mocho-Choshuenco, Enco eruption
 
-**Eruption age** 1,695–1,465 cal yr BP · **Source survey** Sub-Plinian scoria fall, MC15C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+**Eruption age** 1,695–1,465 cal yr BP · **Mapped fallout** Sub-Plinian scoria fall, MC15C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-enco/Single) · **0.9177 km³** · 43 sections, including 1 complete logs and 42 lower bounds. The segmented exponential beyond 57.1 cm contributes 56.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-enco/Single) · **0.9177 km³** · 43 sections, including 1 complete log and 42 lower bounds. The segmented exponential beyond 57.1 cm contributes 56.9%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

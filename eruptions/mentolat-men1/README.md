@@ -1,10 +1,12 @@
 # Mentolat MEN1 (Patagonia, Chile)
 
-**Eruption age** 7.69 cal ka BP · **Source survey** Whole MEN1 primary fall, including the graded pumice and scoria where preserved. [Dating reference](https://doi.org/10.5027/andgeoV43n1-a01)
+**Eruption age** 7.69 cal ka BP · **Mapped fallout** Whole MEN1 primary fall, including the graded pumice and scoria where preserved. [Dating reference](https://doi.org/10.5027/andgeoV43n1-a01)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Single) · **6.585 km³** · 17 sections, including 16 complete logs and 1 lower bounds. The segmented exponential beyond 1.74 cm contributes 33.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Single) · **6.585 km³** · 17 sections, including 16 complete logs and 1 lower bound. The segmented exponential beyond 1.74 cm contributes 33.8%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

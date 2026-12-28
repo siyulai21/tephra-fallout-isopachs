@@ -1,10 +1,12 @@
 # Fuji, Aramaki eruption (Japan)
 
-**Eruption age** c. 400 cal BCE · **Source survey** Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 400 cal BCE · **Mapped fallout** Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-aramaki/Single) · **0.01571 km³** · 17 sections, including 16 complete logs and 1 lower bounds. The segmented exponential beyond 20.3 cm contributes 47.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-aramaki/Single) · **0.01571 km³** · 17 sections, including 16 complete logs and 1 lower bound. The segmented exponential beyond 20.3 cm contributes 47.6%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

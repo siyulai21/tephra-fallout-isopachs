@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption
 
-**Eruption age** ca. 45–46 ka · **Source survey** Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

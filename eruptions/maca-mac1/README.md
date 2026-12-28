@@ -1,10 +1,12 @@
 # Macá MAC1 (Chile)
 
-**Eruption age** 1,440 ± 60 cal yr BP · **Source survey** Entire MAC1 fall from basal dark ash through light pumice, including distal D3. [Dating reference](https://doi.org/10.1007/s00445-015-0991-2)
+**Eruption age** 1,440 ± 60 cal yr BP · **Mapped fallout** Entire MAC1 fall from basal dark ash through light pumice, including distal D3. [Dating reference](https://doi.org/10.1007/s00445-015-0991-2)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#maca-mac1/Single) · **2.341 km³** · 14 sections, including 13 complete logs and 1 lower bounds. The segmented exponential beyond 3.84 cm contributes 60.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#maca-mac1/Single) · **2.341 km³** · 14 sections, including 13 complete logs and 1 lower bound. The segmented exponential beyond 3.84 cm contributes 60.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 

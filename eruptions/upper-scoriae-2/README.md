@@ -1,6 +1,8 @@
 # Upper Scoriae 2 (Santorini, Greece)
 
-**Eruption age** 54 ± 3 ka · **Source survey** US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1). [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 54 ± 3 ka · **Mapped fallout** US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1). [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

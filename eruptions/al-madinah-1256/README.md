@@ -1,6 +1,8 @@
 # Al Madinah (Saudi Arabia)
 
-**Eruption age** 1256 CE · **Source survey** Composite scoria lapilli and ash fall from the Harrat Rahat fissure. [Dating reference](https://doi.org/10.1007/s00445-014-0890-y)
+**Eruption age** 1256 CE · **Mapped fallout** Composite scoria lapilli and ash fall from the Harrat Rahat fissure. [Dating reference](https://doi.org/10.1007/s00445-014-0890-y)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

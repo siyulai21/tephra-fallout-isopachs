@@ -1,6 +1,8 @@
 # Upper Scoriae 1 (Santorini, Greece)
 
-**Eruption age** 80.8 ± 2.9 ka · **Source survey** Both US1-A pumice falls and undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 80.8 ± 2.9 ka · **Mapped fallout** Both US1-A pumice falls and undifferentiated marine ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

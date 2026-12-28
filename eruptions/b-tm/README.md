@@ -1,6 +1,8 @@
 # Changbaishan (Paektu) Millennium Eruption
 
-**Eruption age** 946 CE · **Source survey** Preserved fallout · 158 sites including four new Japanese sections. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
+**Eruption age** 946 CE · **Mapped fallout** Preserved fallout · 158 sites including four new Japanese sections. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
@@ -8,7 +10,7 @@
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
-1 sections supply no usable sequence bound.
+1 section supplies no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|

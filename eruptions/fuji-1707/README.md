@@ -1,6 +1,8 @@
 # Mount Fuji Hōei eruption
 
-**Eruption age** 1707–1708 · **Source survey** Hōei fallout · 8 whole sections and 132 minima. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
+**Eruption age** 1707–1708 · **Mapped fallout** Hōei fallout · 8 whole sections and 132 minima. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 

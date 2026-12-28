@@ -1,6 +1,8 @@
 # Vourvoulos (Santorini, Greece)
 
-**Eruption age** 126.5 ± 2.9 ka · **Source survey** V-A pumice fall and probable undifferentiated LC21 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 126.5 ± 2.9 ka · **Mapped fallout** V-A pumice fall and probable undifferentiated LC21 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+
+The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
