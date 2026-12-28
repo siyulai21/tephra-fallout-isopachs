@@ -69,7 +69,7 @@ footer { font-weight: 600; }
 .download { display: block; background: var(--teal); text-decoration: none; font-weight: 650; text-align: center; color: white; border-radius: 5px; padding: 12px; }
 .links { flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 14px; }
 #canvas { position: relative; min-width: 0; isolation: isolate; }
-#map { position: absolute; inset: 0; background: #d6e0e2; }
+#map { position: absolute; inset: 0; background: #112f3b; }
 #scales, #key { position: absolute; z-index: 500; background: white; box-shadow: 0 1px 5px #18323635; border-radius: 6px; font-size: 13px; }
 #scales { left: 14px; top: 14px; padding: 4px; }
 #scales button { border-radius: 4px; padding: 7px 10px; font-weight: 600; }
@@ -85,10 +85,10 @@ footer { font-weight: 600; }
 .site-coords { font-variant-numeric: tabular-nums; font-size: 13px; }
 .station .constraint { display: block; width: 16px; height: 16px; border-radius: 50%;
   background: #fffd; box-shadow: 0 0 0 1px #203d47; }
-.leaflet-popup-content, .leaflet-tooltip { font: 14px/1.4 system-ui, sans-serif; }
-.leaflet-popup-content > * { display: block; margin: 4px 0; overflow-wrap: anywhere; }
-.leaflet-popup-content { max-height: 210px; overflow-y: auto; }
-.leaflet-popup-content button { text-align: left; padding: 6px; color: var(--teal); text-decoration: underline; }
+.maplibregl-popup-content, .hover-tip { font: 14px/1.4 system-ui, sans-serif; }
+.maplibregl-popup-content > * { display: block; margin: 4px 0; overflow-wrap: anywhere; }
+.maplibregl-popup-content { max-height: 210px; overflow-y: auto; }
+.maplibregl-popup-content button { text-align: left; padding: 6px; color: var(--teal); text-decoration: underline; }
 @media (max-width: 780px) {
   header { height: 54px; padding: 0 14px; gap: 8px; }
   nav { gap: 12px; font-size: 12px; }
@@ -108,13 +108,11 @@ footer { font-weight: 600; }
   #scales { top: 7px; left: 6px; font-size: 12px; }
   #scales button { padding: 6px 5px; }
   #key { left: 6px; bottom: 38px; padding: 4px 8px; font-size: 12px; }
-  #map .leaflet-control-zoom { margin-top: 55px; }
   #status { top: 54px; }
 }
 #geology { padding: 10px 12px; border-left: 3px solid var(--teal); background: #edf3f4; margin-bottom: 18px; font-size: 14px; }
 #geology summary { font-weight: 620; cursor: pointer; color: var(--ink); }
 #geology p { margin-bottom: 0; }
-#map .leaflet-tile-pane { filter: saturate(.46) brightness(1.02); }
 
 /* Keep the active source and its volume together above the map controls. */
 #mode, .estimate, #evidence, #validation { margin: 12px 0; }
@@ -141,16 +139,14 @@ summary { cursor: pointer; font-weight: 640; }
 #map-label { position: absolute; z-index: 510; left: 50%; bottom: 42px; transform: translateX(-50%);
   pointer-events: none; background: #12373bee; color: white; font-size: 13px; font-weight: 600; padding: 7px 14px;
   max-width: 65%; border-radius: 5px; overflow-wrap: anywhere; text-align: center; }
-.leaflet-popup-content article { margin: 8px 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-.leaflet-popup-content small { line-height: 1.45; display: inline-block; margin-top: 2px; }
-.leaflet-popup-content article > strong { color: var(--teal); }
-#map .leaflet-image-layer { pointer-events: none; }
-#map .leaflet-control-attribution { max-width: calc(100vw - 98px); font-size: 10px; }
+.maplibregl-popup-content article { margin: 8px 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.maplibregl-popup-content small { line-height: 1.45; display: inline-block; margin-top: 2px; }
+.maplibregl-popup-content article > strong { color: var(--teal); }
 #detail .back { margin-bottom: 12px; }
 @media (max-width: 780px) {
   #map-label { left: auto; right: 6px; bottom: 37px; transform: none; max-width: calc(100% - 94px); padding: 6px; }
   #mode button { padding: 6px 2px; }
-  .leaflet-popup-content { max-height: 22dvh; max-width: calc(100vw - 112px); }
+  .maplibregl-popup-content { max-height: min(20dvh, 40vh); max-width: calc(100vw - 112px); }
   .estimate { padding: 8px 10px; }
 }
 
@@ -174,7 +170,7 @@ summary { cursor: pointer; font-weight: 640; }
 #shapes svg { display: block; color: #76b4b2; }
 .station svg { filter: drop-shadow(0 0 1px white); }
 #thickness-bands { font-size: 12px; }
-.leaflet-tooltip { white-space: normal; width: max-content; max-width: min(260px, 63vw); }
+.hover-tip { white-space: normal; width: max-content; max-width: min(260px, 63vw); }
 @media (max-width: 1099px) {
   #base { top: 62px; left: 14px; right: auto; }
   #canvas:has(#key[open]) #map-label { display: none; }
@@ -184,17 +180,31 @@ summary { cursor: pointer; font-weight: 640; }
   #base { left: 6px; top: 48px; padding: 7px; font-size: 12px; }
   .expanded main { grid-template-rows: 100% 0; }
   .expanded aside { display: none; }
-  #key, #map-label { bottom: 44px; }
-  #key { max-height: calc(100% - 136px); }
+  #key, #map-label { bottom: 62px; }
+  #key { max-height: calc(100% - 154px); }
   #scales button { padding-inline: 4px; }
-  #map .leaflet-control-attribution { max-width: calc(100vw - 120px); }
   #overview { height: auto; }
   #list { flex: none; }
   #mode button { font-size: 13px; }
 }
 #field { font-size: 14px; }
-#canvas:has(.leaflet-popup) :is(#key, #map-label) { visibility: hidden; }
 @media (max-width: 360px) {
   #drawer { top: 48px; right: 54px; }
   #scales button { padding-inline: 3px; }
+}
+#map { background: radial-gradient(ellipse at center, #295264, #0e2735); }
+.maplibregl-marker { padding: 0; border: 0; }
+.maplibregl-marker[style*="opacity: 0;"] { pointer-events: none; }
+.maplibregl-popup { z-index: 5; }
+.maplibregl-popup-content { border-radius: 8px; padding: 12px 20px 12px 14px; }
+.maplibregl-popup-content .maplibregl-popup-close-button { display: block; font-size: 20px; margin: 0; text-decoration: none; }
+.hover-tip { pointer-events: none; }
+.hover-tip .maplibregl-popup-content { padding: 6px 10px; }
+#map .maplibregl-ctrl-top-right { right: 2px; top: 2px; }
+#map .maplibregl-ctrl-attrib { font-size: 10px; }
+#map .maplibregl-ctrl-scale { background: #fffd; }
+#canvas:has(.maplibregl-popup:not(.hover-tip)) :is(#key, #map-label) { visibility: hidden; }
+@media (max-width: 780px) {
+  #map .maplibregl-ctrl-top-right { top: 38px; }
+  #map .maplibregl-ctrl-zoom-in { margin: 0; }
 }

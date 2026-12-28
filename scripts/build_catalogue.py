@@ -405,8 +405,8 @@ def approximate_year(age):
 def phase_menu(payload, audit=""):
     """Keep source identifiers intact, distinguishing pooled and inferred maps."""
     components = payload["components"]
-    labels = {"Joint": "Named + unassigned" if "Unassigned" in components else "All named phases",
-              "Subtotal": "Named phases only", "Unassigned": "Unassigned ash"}
+    labels = {"Subtotal": "Mapped phases subtotal", "Unassigned": "Unassigned excess ash",
+              "Joint": "Total" if "Unassigned" in components else "Total (mapped phases only)"}
     layers = payload["layers"]
     owners = {c["owner"] for c in components.values()} - labels.keys()
     # Model component order indexes fitted arrays, not the order of deposition.
@@ -439,7 +439,7 @@ def phase_menu(payload, audit=""):
         return (position(key) or float("inf"), natural, key != code, key)
 
     menu = {}
-    for key in [*labels, *sorted(layers.keys() - labels.keys(), key=order)]:
+    for key in [*sorted(layers.keys() - labels.keys(), key=order), *labels]:
         if key not in layers:
             continue
         field = layers[key]
@@ -484,7 +484,9 @@ def web_assets():
             slug = feature["properties"]["slug"]
             if slug not in layer["grids"]:
                 raise ValueError(f"Missing contour grid for {slug}")
-            groups[slug].append(feature)
+            # Validate the signed replay grids without serving their model results.
+            if slug not in groups:
+                raise ValueError(f"Unregistered contour group {slug}")
     if grids != {slug: rows[0]["properties"]["median_grid_sha256"] for slug, rows in groups.items()}:
         raise ValueError("Contour grids and vents belong to different editions")
     records = {r["slug"]: r for r in json.loads((DATA / "datasets.json").read_bytes())["datasets"]}
@@ -492,7 +494,12 @@ def web_assets():
     for slug, features in groups.items():
         vent = features[0]
         p = vent["properties"]
-        detail = dict(features=features, sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
+        # Keep the original measurement export and edition identifiers. Never
+        # copy a survey description, volume or field review into a deposit map.
+        keys = ("slug", "model", "median_grid_sha256", "section_sha256", "section_digest",
+                "phases_file", "reported", "joint")
+        public_vent = dict(vent, properties={k: p[k] for k in keys if k in p})
+        detail = dict(features=[public_vent, features[1]], sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
         with (DATA / p["phases_file"]).open(encoding="utf-8-sig", newline="") as stream:
             detail["beds"] = [[r["Phases"], r["Reference"]]
                               for r in csv.DictReader(stream)]
@@ -504,11 +511,11 @@ def web_assets():
         yield SUMMARY.parent / "events" / f"{slug}.json", raw
         row = volumes[slug]
         index.append(dict(slug=slug, title=p["title"], age=p["age"], year=approximate_year(p["age"]),
-                          unit=p["unit"], vent=vent["geometry"]["coordinates"], sites=p["sites"],
+                          vent=vent["geometry"]["coordinates"], sites=p["sites"],
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
                           grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
-    yield SUMMARY.parent / "atlas-index.json", encode(dict(events=index, world=terrain["world"], **atlas))
+    yield SUMMARY.parent / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 
 
 def main():

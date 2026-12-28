@@ -6,12 +6,11 @@
   <title>Tephra atlas · Fallout thickness and isopachs</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711%27 fill=%27%23006864%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%275%27 fill=%27white%27/%3E%3C/svg%3E">
   <meta name="description" content="Explore measured tephra thickness, reported limits and modelled isopachs. Download field observations for each eruption.">
-  <link rel="stylesheet" href="assets/leaflet-1.9.4/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+  <link rel="stylesheet" href="assets/maplibre-5.14.0/maplibre-gl.css" integrity="sha256-Ha6JJe5ZBuRC8P1wKN3tKIQ4G5rNengOUnACXgn8fF4=">
   <link rel="stylesheet" href="atlas.css">
-  <script defer src="assets/leaflet-1.9.4/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+  <script defer src="assets/maplibre-5.14.0/maplibre-gl.js" integrity="sha256-8t8/CoDYIOl6VnplrtqsmjI0Yy20ZI3nsdcoXex7DNo="></script>
   <script defer src="phase-maps.js"></script>
+  <script defer src="globe.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -37,9 +36,9 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Explore ash fall from explosive eruptions. Compare measured thickness at field sites with modelled lines of equal thickness (isopachs). <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">How it works</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kamisatsunai-iodp398/three-scale-atlas.pdf">Source surveys (PDF)</a></p>
+          <p>Explore ash fall from explosive eruptions. Compare measured thickness at field sites with modelled lines of equal thickness (isopachs). <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/section-evidence.md">How it works</a></p>
           <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
-          <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
+          <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, eruption or year">
           <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="km3">Largest volume</option><option value="year">Most recent</option><option value="sites">Most sites</option></select></label>
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -53,7 +52,6 @@
         <div id="mode" role="group" aria-label="Reconstruction" hidden>
           <button id="joint" aria-pressed="false">All phases</button>
           <button id="single" aria-pressed="false">Whole deposit</button>
-          <button id="survey" aria-pressed="false">Source survey</button>
         </div>
         <div id="layer-choice" hidden>
           <label for="field" class="label">Phase or sum</label>
@@ -66,7 +64,6 @@
           <p class="small" id="volume-note"></p>
           <p id="warning" hidden></p>
         </div>
-        <p id="caution" hidden>Provisional input. The source audit is pending.</p>
         <details id="geology" open>
           <summary id="assessment">Geological review</summary>
           <p id="review"></p>
@@ -96,7 +93,7 @@
         <a id="download" class="download">Sites CSV ↓</a>
         <a id="phase-download" class="download" hidden>Phase evidence CSV ↓</a>
         <p class="links"><a id="section-download" hidden>Download complete sections and fitted amounts · CSV ↓</a></p>
-        <div class="links"><a id="packet">Method</a><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits &amp; licences</a></div>
+        <div class="links"><a id="packet">Method</a><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Data credits</a><a href="assets/maplibre-5.14.0/LICENSE.txt">MapLibre licence</a></div>
         <details id="diagnostics">
           <summary>Model validation &amp; diagnostics</summary>
           <details id="evidence" hidden open>
@@ -115,16 +112,6 @@
             <summary>Prediction and support</summary>
             <p id="single-info"></p>
             <p id="joint-error" class="small" hidden></p>
-            <p id="gap"></p>
-            <table id="scores" class="checks">
-              <caption class="label">Withheld measured beds</caption>
-              <thead><tr><th scope="col">Holdout</th><th scope="col">Log loss ↓</th><th scope="col">Abs. log error ↓</th><th scope="col">Coverage</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-absolute"></td><td id="geographic-coverage"></td></tr>
-                <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-absolute"></td><td id="distal-coverage"></td></tr>
-              </tbody>
-            </table>
-            <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
           </details>
         </details>
       </section>
