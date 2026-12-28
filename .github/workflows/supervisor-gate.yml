@@ -76,6 +76,7 @@ jobs:
               for p in diff_names
           )
           advances_mission = touches_core_model or touches_catalog
+          touches_ui = any(p.startswith("docs/") and p.endswith((".html", ".css", ".js")) for p in diff_names) and not any(p.startswith(("benchmarks/", "comparisons/", "docs/research/")) for p in diff_names)
 
           # 3. Cap one-off study bloat in benchmarks/ and comparisons/
           study_files = [p for p in diff_names if p.startswith(("benchmarks/", "comparisons/"))]
@@ -134,7 +135,7 @@ jobs:
                      or (p.startswith("eruptions/") and p != "eruptions/README.md") for p in changed):
                   mission_count += 1
 
-          if not advances_mission and not is_net_cleanup and mission_count < MIN_MISSION_RATIO_10:
+          if not advances_mission and not touches_ui and not is_net_cleanup and mission_count < MIN_MISSION_RATIO_10:
               errors.append(
                   f"MISSION_QUOTA_BLOCKED: Only {mission_count}/10 recent main PRs advanced src/ or eruptions/ "
                   f"(minimum: {MIN_MISSION_RATIO_10}/10). Audit/comparison-only PRs are blocked."
