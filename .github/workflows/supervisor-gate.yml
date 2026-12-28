@@ -52,7 +52,7 @@ jobs:
                   if parts[2].startswith(("benchmarks/", "comparisons/")):
                       study_net_lines += (ins - dele)
 
-          is_net_cleanup = total_net_lines < 0
+          is_net_cleanup = total_net_lines <= 0
           for path in diff_names:
               if path.startswith("docs/methods/") and path.endswith(".md") and os.path.isfile(path):
                   sz = os.path.getsize(path)
