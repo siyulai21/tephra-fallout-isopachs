@@ -2,11 +2,11 @@
 
 ## Local section coverage
 
-**The 33 sections include 32 complete records and one partial record.** [Lake Stewart](#lake-stewart) contributes one of two matching 1.5 cm beds. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
+**The 34 sections include 33 complete records and one partial record.** [Lake Tamar](TAMAR.md) adds a 0.6–1.9 cm bed southwest of the vent. [Lake Stewart](#lake-stewart) contributes one of two matching 1.5 cm beds. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-bahamondes-reported.csv) · [Fit](../../inputs/monte-burney-mb2-bahamondes-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](bahamondes-provenance.json)
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-tamar-reported.csv) · [Fit](../../inputs/monte-burney-mb2-tamar-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](tamar-provenance.json)
 
-The [GC2 drill site and PH mire](#the-bahamondes-drill-site-and-puerto-del-hambre) replace the two old whole-minute proxies. The sections occupy 32 mapped positions from 40.4 to 333.3 km, at bearings 104–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The [GC2 drill site and PH mire](#the-bahamondes-drill-site-and-puerto-del-hambre) replace the two old whole-minute proxies. The sections occupy 33 mapped positions from 40.4 to 333.3 km, at bearings 104–203° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -58,7 +58,7 @@ On 27 December 2026 the search followed `Monte Burney`, `cenizas` and `Andosols 
 
 ## The Bahamondes drill site and Puerto del Hambre
 
-The [Bahamondes edition](bahamondes-provenance.json) corrects two positions in the [Stewart survey](stewart-provenance.json). The 33 local thickness statements, qualifiers, section coverage decisions and phase assignments remain unchanged. GSHHG places both revised points on land. Distances and initial bearings use WGS84.
+The [Bahamondes edition](tamar-provenance.json) corrects two positions in the [Stewart survey](stewart-provenance.json). The 33 local thickness statements, qualifiers, section coverage decisions and phase assignments remain unchanged. GSHHG places both revised points on land. Distances and initial bearings use WGS84.
 
 **GC2, Bahía Bahamondes.** [Martinus Fesq-Martin (2003)](https://d-nb.info/967657121/34), §§2.1.1–3 and 3.1.3, pp. 40–42, 51–53, Figs. 10, 12–14, gives a WGS84 GPS fix of 52°48′37.2″ S, 72°55′45.7″ W. Fig. 13 explicitly labels the drill site. This is the roughly one-hectare minerogenic bog at 70 m elevation. On 9–10 August 2000 a Russian corer recovered GC-2-L1 (0–171 cm) and GC-2-L2 (150–270 cm). The overlap falls below MB2. K03 Table 1a identifies the same profile by GC2-L1-30-32, GC2L2-269, the basal chronology and the 3,382 ± 44 radiocarbon yr BP date above the ash. GC1 is the separate bog 2.39 km northwest in agreement with K03 Fig. 1c.
 

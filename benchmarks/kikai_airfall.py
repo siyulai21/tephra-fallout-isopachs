@@ -349,6 +349,20 @@ def kumano_beds():
                         scope="undifferentiated_distal", attribution="unknown")
 
 
+def honshu_beds():
+    """NJ88 gives both contacts in cm. NKM-1 gives bed thickness in mm."""
+    yield phase_row("KA-NJ88", "KA-NJ88", "Lake Nojiri, NJ88", "138.2132419", "36.8294562",
+                    VENT, "undifferentiated", str(Decimal("387.2") - 387),
+                    "Kumon, Kawai & Inouchi (2003), doi:10.4116/jaqua.42.13, pp. 14–15, Fig. 2. "
+                    "BW387, K-Ah at 387–387.2 cm. Historical Tokyo datum assumed.",
+                    scope="undifferentiated_distal", attribution="unknown")
+    yield phase_row("KA-NKM-1", "KA-NKM-1", "Naka-ikemi Moor, NKM-1", "136.086111111", "35.663888889",
+                    VENT, "undifferentiated", str(Decimal(1) / 10),
+                    "Miyamoto et al. (1995), doi:10.5026/jgeography.104.6_865, pp. 866, 869–870, Table 1. "
+                    "K-Ah stated as 1 mm within 5.28–5.29 m. Moor proxy from doi:10.34596/hisbot.12.2_61, p. 62.",
+                    scope="undifferentiated_distal", attribution="unknown")
+
+
 def phase_register(rows, groups, profiles, yana):
     beds, partial = [], set()
     for site in rows:
@@ -391,7 +405,11 @@ def phase_register(rows, groups, profiles, yana):
     for bed in kumano_beds():
         whole.add(bed["SectionID"])
         beds.append(bed)
-    return phase_bytes(beds, complete=whole, partial=partial)
+    kagoshima = phase_bytes(beds, complete=whole, partial=partial)
+    for bed in honshu_beds():
+        whole.add(bed["SectionID"])
+        beds.append(bed)
+    return kagoshima, phase_bytes(beds, complete=whole, partial=partial)
 
 
 def nearby_sites(rows):
@@ -519,15 +537,27 @@ def build():
     for filename, records in (("neighbours.csv", nearby_sites(rows)), ("nishihara.csv", profiles)):
         data = list(records)
         files[audit / filename] = csv_bytes(list(data[0]), data)
-    phases = phase_register(rows, groups, profiles, yana)
+    kagoshima, phases = phase_register(rows, groups, profiles, yana)
     files[inputs / f"{SLUG}-phases.csv"] = phases
     receipt = audit / "provenance.json"
     files[audit / "kagoshima-provenance.json"] = json_bytes(dict(
-        json.loads(files.pop(receipt)), phases_sha256=sha256(phases).hexdigest(),
+        json.loads(files.pop(receipt)), phases_sha256=sha256(kagoshima).hexdigest(),
         previous_audit="audits/kikai-akahoya/ky-provenance.json",
         accounts="audits/kikai-akahoya/kumano.md",
         principal_limits=[dict(evidence_id=yana["id"], interpreted_upper_cm=int(yana["value_cm"]),
                                derivation=yana["reference"], qualifications=yana["decision"])]))
+    current = json.loads(files[audit / "kagoshima-provenance.json"])
+    current.update(previous_revision="6fbcc53afae1814123b9690014b47303861fa506",
+                   previous_audit="audits/kikai-akahoya/kagoshima-provenance.json",
+                   accounts="audits/kikai-akahoya/honshu.md",
+                   rows_reviewed=current["rows_reviewed"] + 2,
+                   prior_phase_sha256=current["phases_sha256"],
+                   phases_sha256=sha256(phases).hexdigest(),
+                   distal_sources={
+                       "10.4116/jaqua.42.13": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48",
+                       "10.5026/jgeography.104.6_865": "f2e87437e35c5b921bd52fa5991e77b6a59ebd5ebcf857e404997152dea25d2f",
+                   })
+    files[audit / "honshu-provenance.json"] = json_bytes(current)
     return files
 
 

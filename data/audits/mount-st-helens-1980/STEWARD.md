@@ -1,6 +1,6 @@
 # Pumice beneath the July surface in two Washington drainages
 
-[Reported survey](../../inputs/mount-st-helens-1980-steward-reported.csv) · [Fitting survey](../../inputs/mount-st-helens-1980-steward-fitting.csv) · [Depths and locations](steward.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv) · [File hashes](steward-provenance.json)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/mount-st-helens-1980-steward-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/mount-st-helens-1980-steward-fitting.csv) · [Depths and locations](steward.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv) · [File hashes](steward-provenance.json)
 
 Two July field sections extend the [Bilderback edition](bilderback.md) to 273 sites with 183 measurements, 83 lower bounds, six ranges and one upper bound. The phase register has 285 readings at 275 sections. The **middle pumice layer** supplies a conditional minimum for the May 18 fall at each new site. Use that depth once per section. Fitting evaluates each minimum at its lower endpoint.
 

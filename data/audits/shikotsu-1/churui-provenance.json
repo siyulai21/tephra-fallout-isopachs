@@ -1,0 +1,45 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "a8775220753c15c67c846d41f6ed638ae157af3493524d79404729cd2fbf84e7",
+      "definition": "Preserved primary fallout including one stated thickness and 26 bounded Spfa-1 beds from the Chūrui survey."
+    }
+  },
+  "accounts": "audits/shikotsu-1/churui.md",
+  "previous_audit": "audits/shikotsu-1/obihiro-provenance.json",
+  "previous_revision": "6fbcc53afae1814123b9690014b47303861fa506",
+  "phase_register": "inputs/shikotsu-1-phases.csv",
+  "phase_sha256": "acc79907738897f1dd0a6cd0d05d67cea12779bfa77eed7b0b37e33234c4696d",
+  "fitting_sha256": "f827f357ec15825361d0d3e21f65e85ee7a93b751aaa9f5554cd93ae852e8c57",
+  "rows_fitted": 382,
+  "reported_events": {
+    "measurement": 236,
+    "lower_limit": 57,
+    "interval": 83,
+    "upper_limit": 6
+  },
+  "distinct_fitted_coordinates": 382,
+  "phase_rows": 393,
+  "section_counts": {
+    "complete": 318,
+    "partial": 67
+  },
+  "prior_phase_sha256": "4831545b0d9424d6161985b5a9e6c834e4a630ae986efff83f535dd00af5622d",
+  "source_sha256": {
+    "churui/fig23.png": "3e54eb0c286c887886f4b66d4a9abe0c34ac9a174cb9090e8e6e0f1a4b47bd3e",
+    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d"
+  },
+  "files": {
+    "audits/shikotsu-1/obihiro-provenance.json": "783b45d9b744f589d076c0fe9f397683c1e65726eb5c388550d9574ffde14e53",
+    "audits/shikotsu-1/churui.csv": "d6586b69854c5973de00773a24f4ae23571274def200e79310ffbb5b4b2f4011",
+    "inputs/shikotsu-1-churui-reported.csv": "a8775220753c15c67c846d41f6ed638ae157af3493524d79404729cd2fbf84e7",
+    "inputs/shikotsu-1-churui-fitting.csv": "f827f357ec15825361d0d3e21f65e85ee7a93b751aaa9f5554cd93ae852e8c57",
+    "inputs/shikotsu-1-phases.csv": "acc79907738897f1dd0a6cd0d05d67cea12779bfa77eed7b0b37e33234c4696d"
+  },
+  "ledger": "audits/shikotsu-1/churui.csv",
+  "ledger_sha256": "d6586b69854c5973de00773a24f4ae23571274def200e79310ffbb5b4b2f4011",
+  "upstream_sha256": {
+    "GSJ_MAP_G050_02059_2003_D.pdf": "54984876f302f61686fec1bdfb091276a1c54eded2d0745a158965d4e9514fdc",
+    "GSJ_MAP_G050_02059_2003_200dpi.jpg": "dc85e49ef1be31767e3020e80d8e89b3f72e8b9d4f3163734300614d861e9af4"
+  }
+}

@@ -1,6 +1,6 @@
 # The 1912 bed in seven Kodiak Island soil profiles
 
-[Reported survey](../../inputs/novarupta-1912-rieger-reported.csv) · [Fitting survey](../../inputs/novarupta-1912-rieger-fitting.csv) · [Transcribed contacts and positions](rieger.csv) · [Phase register](../../inputs/novarupta-1912-phases.csv) · [File hashes](rieger-provenance.json)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/novarupta-1912-rieger-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/novarupta-1912-rieger-fitting.csv) · [Transcribed contacts and positions](rieger.csv) · [Phase register](../../inputs/novarupta-1912-phases.csv) · [File hashes](rieger-provenance.json)
 
 Seven profiles extend the [Fenner edition](FENNER.md) to 98 positions with 72 measurements, 17 minima, eight ranges and one upper bound. The phase register now contains 242 readings at 125 sections. Count each of the seven profiles once. Fitting evaluates minima at the reported lower endpoints.
 
