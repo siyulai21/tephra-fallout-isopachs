@@ -1,8 +1,8 @@
 # Mazama field evidence
 
-[Mount Mazama climactic eruption field update](palmer.md) · [Source ledger](palmer.csv) · [Provenance](palmer-provenance.json)
+[Three buried Rainier exposures](GUIDE.md) · [Source ledger](rainier-guide.csv) · [Provenance](rainier-guide-provenance.json)
 
-The current survey uses 381 observations. The 594-row phase register has SHA-256 `0b4866c07978f0b874f56608a4a52ea7dbd4dac86cccd770e3800012339e2a05`. Earlier counts and hashes below refer to their respective editions.
+The current survey uses 384 observations. The 597-row phase register has SHA-256 `b2469bc88d55040f416d0175744d5b41133bb7b8aba554e8525d69e067853fab`. Earlier counts and hashes below refer to their respective editions.
 
 The [current fit](../../../eruptions/mazama/README.md) uses **380 sites**. The [phase register](PHASES.md) covers 593 readings at 389 sections. See [Two Rivers and Killarney Lake](TWO-RIVERS.md), the [Washington and Alberta cores](PEAT-CORES.md), [Kweo pit](KWEO.md), [Blue Mountains and Oregon upland profiles](BLUES.md), [Paulina area](PAULINA.md), [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
 
