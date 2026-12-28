@@ -27,11 +27,28 @@
         "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-palmer-fitting.csv",
-      "audit": "audits/Mazama/palmer-provenance.json",
+      "file": "inputs/mazama-rainier-guide-fitting.csv",
+      "audit": "audits/Mazama/rainier-guide-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-rainier-guide-fitting.csv",
+          "reported_file": "replay/mazama-pre-rainier-guide-reported.csv",
+          "audit": "audits/Mazama/palmer-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall including qualified limits from Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-rainier-guide-phases.csv",
+          "revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+          "sha256": "4faac13e919e45299777c6ceb3b3123d435016dcd39541c481bdc4c986fa571f",
+          "reported_sha256": "d531052cd9e6a23381951dec9745fbc6caf4bbf8bb96f89e1c6050379455b11e"
+        },
         {
           "file": "replay/mazama-pre-palmer-fitting.csv",
           "reported_file": "replay/mazama-pre-palmer-reported.csv",
@@ -339,7 +356,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-palmer-reported.csv",
+      "reported_file": "inputs/mazama-rainier-guide-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -2308,13 +2325,30 @@
         "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-nopporo-fitting.csv",
-      "reported_file": "inputs/toya-nopporo-reported.csv",
-      "audit": "audits/toya/nopporo-provenance.json",
+      "file": "inputs/toya-iwanai-fitting.csv",
+      "reported_file": "inputs/toya-iwanai-reported.csv",
+      "audit": "audits/toya/iwanai-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-iwanai-fitting.csv",
+          "reported_file": "replay/toya-pre-iwanai-reported.csv",
+          "audit": "audits/toya/nopporo-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-iwanai-phases.csv",
+          "revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+          "sha256": "8f854b109ca48bacbd4896ca5554277990cb370207531223fa539dca63d4d298",
+          "reported_sha256": "61313ee39c483d825cad45f1d92484989f42917aead5ef0a51e717e61321d520"
+        },
         {
           "file": "replay/toya-pre-nopporo-fitting.csv",
           "reported_file": "replay/toya-pre-nopporo-reported.csv",
@@ -4116,14 +4150,31 @@
         "target": "MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
-      "file": "inputs/monte-burney-mb2-tamar-fitting.csv",
-      "reported_file": "inputs/monte-burney-mb2-tamar-reported.csv",
+      "file": "inputs/monte-burney-mb2-basin-fitting.csv",
+      "reported_file": "inputs/monte-burney-mb2-basin-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/tamar-provenance.json",
+      "audit": "audits/monte-burney-mb2/basin-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-basin-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-basin-reported.csv",
+          "audit": "audits/monte-burney-mb2/tamar-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-basin-phases.csv",
+          "revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+          "sha256": "19f5e20d3dbc31af4abbdc42df69154aeb7027c08d9d23be9772dbee44b8620b",
+          "reported_sha256": "292e5d685f7058ba8d4614842172246de9e3a5b2f081bfbad25dc72040bc525a"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-tamar-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-tamar-reported.csv",
@@ -4944,13 +4995,29 @@
         "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
         "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
       },
-      "file": "inputs/taupo-oruanui-hawke-fitting.csv",
-      "reported_file": "inputs/taupo-oruanui-hawke-reported.csv",
+      "file": "inputs/taupo-oruanui-paoanui-fitting.csv",
+      "reported_file": "inputs/taupo-oruanui-paoanui-reported.csv",
       "phases_file": "inputs/taupo-oruanui-phases.csv",
-      "audit": "audits/taupo-oruanui/hawke-provenance.json",
+      "audit": "audits/taupo-oruanui/paoanui-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/taupo-oruanui-pre-paoanui-fitting.csv",
+          "reported_file": "replay/taupo-oruanui-pre-paoanui-reported.csv",
+          "audit": "audits/taupo-oruanui/hawke-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Taupō, Ōruanui eruption (New Zealand)",
+            "age": "c. 25.6 cal ka BP",
+            "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
+            "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
+          },
+          "phases_file": "replay/taupo-oruanui-pre-paoanui-phases.csv",
+          "revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+          "sha256": "ae32425eca58273bdfe6d602b364154133845464d0062229aa54d86e5bf3528f",
+          "reported_sha256": "b4d32100adec4c4dd3f973548f3b97ff0ad083d33f498fd418e6d0978c067294"
+        },
         {
           "file": "replay/taupo-oruanui-pre-hawke-fitting.csv",
           "reported_file": "replay/taupo-oruanui-pre-hawke-reported.csv",

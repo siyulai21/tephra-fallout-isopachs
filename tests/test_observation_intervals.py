@@ -50,8 +50,8 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (381, 186, 31, 0, 164)
-    assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 133
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (384, 188, 32, 0, 164)
+    assert meta["n_reported_measurements"] == 55 and data.reported_minimum.sum() == 133
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
     pre_rivers = data_directory() / "replay/mazama-pre-two-rivers-fitting.csv"
@@ -150,9 +150,14 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
     assert [r["EvidenceID"] for r in beds] == ["B2020-089", "B1991-KD"]
     with (root / "replay/mazama-pre-palmer-fitting.csv").open(newline="") as stream:
         with_rivers = list(csv.DictReader(stream))
-    assert current[:-1] == with_rivers
-    assert (current[-1]["EvidenceID"], current[-1]["Kind"], current[-1]["Limit_cm"]) == (
+    assert current[:len(with_rivers)] == with_rivers
+    palmer, buck, meadow, ricksecker = current[len(with_rivers):]
+    assert (palmer["EvidenceID"], palmer["Kind"], palmer["Limit_cm"]) == (
         "S1987-PALMER", "upper_limit", "72")
+    assert (buck["EvidenceID"], buck["Kind"], buck["Thickness"]) == ("VS2022-BUCK", "measurement", "2")
+    assert (meadow["EvidenceID"], meadow["Kind"], meadow["Thickness"]) == ("VS2022-MEADOW", "measurement", "5")
+    assert (ricksecker["EvidenceID"], ricksecker["Kind"], ricksecker["Lower_cm"], ricksecker["Upper_cm"]) == (
+        "VS2022-RICKSECKER", "interval", "2", "10")
     for bed, row in zip(beds, with_rivers[len(with_peat):], strict=True):
         for key in ("EvidenceID", "Lon", "Lat", "Reference"):
             assert row[key] == bed[key]

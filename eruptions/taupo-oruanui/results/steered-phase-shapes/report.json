@@ -4,9 +4,9 @@
     "protocol": "steered-phase-shapes-single-field-v2",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "25f56a60a0e8e013fcdae80f4abd7d05584658c52a563907377d3b835e7a040d",
+    "engine_sha256": "b9bf9f9a645c453c3180f04277e4eb19f5e2873cad70961be77ba5c4342e2f1d",
     "name": "Taup\u014d \u014cruanui",
-    "input_sha256": "ae32425eca58273bdfe6d602b364154133845464d0062229aa54d86e5bf3528f",
+    "input_sha256": "7f31556967b4e9973c242a879400365334cfa53d6ac30c71f085b307706070b9",
     "inventory_sha256": null,
     "presentation": {
       "title": "Taup\u014d, \u014cruanui eruption (New Zealand)",
@@ -14,7 +14,7 @@
       "target": "\u014cruanui fall units 1\u201310 and undivided Kawakawa Tephra",
       "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
     },
-    "reported_source_sha256": "b4d32100adec4c4dd3f973548f3b97ff0ad083d33f498fd418e6d0978c067294"
+    "reported_source_sha256": "f576b305e187062441081f66567e7d325b92be30a4d95cfb75d9912ee96a408a"
   },
   "observations": 61,
   "training_rows": [
@@ -83,7 +83,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "ae32425eca58273bdfe6d602b364154133845464d0062229aa54d86e5bf3528f",
+    "input_sha256": "7f31556967b4e9973c242a879400365334cfa53d6ac30c71f085b307706070b9",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -93,7 +93,7 @@
       "minimum_support": false,
       "transport": true,
       "narrow_crest": false,
-      "contrast": 0.8347185434025615,
+      "contrast": 0.9063616088885834,
       "radial_weights": [
         0.0,
         0.0,
@@ -113,17 +113,17 @@
         0.0,
         0.0,
         0.0,
-        0.5086883007163666,
+        0.31926535021951796,
         0.0,
         0.0,
-        0.4782778720983773,
-        0.1314578347682576,
-        0.04268353082635087,
-        0.008620392790961792
+        0.44749144553631937,
+        0.11362156980947806,
+        0.03125878358164894,
+        0.005630564045634267
       ],
-      "bed_scatter_log": 0.8228637727969428
+      "bed_scatter_log": 0.7404298064282385
     },
-    "station_max_error_log10_cm": 0.00046848897915841015
+    "station_max_error_log10_cm": 0.0004462257616330012
   },
   "validation": {
     "distal": {
@@ -131,45 +131,45 @@
       "minimum": 1,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.4931185989485192,
-      "minimum_nll": 0.26967835641201787,
+      "measured_nll": 1.4297625534727851,
+      "minimum_nll": 0.18495985557389805,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.7333333333333333,
+      "coverage50": 0.6,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 0.8567348299294135,
+      "measured_absolute_log_error": 0.8025925339682759,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "geographic": {
-      "measured": 37,
+      "measured": 35,
       "minimum": 21,
-      "upper": 1,
+      "upper": 3,
       "interval": 2,
-      "measured_nll": 1.6697725455364472,
-      "minimum_nll": 0.8397390317109542,
-      "upper_nll": 0.9172287287840329,
-      "interval_nll": 1.6588834458514365,
-      "coverage50": 0.6160714285714286,
-      "coverage95": 0.9464285714285714,
-      "measured_absolute_log_error": 0.9742289066953224,
+      "measured_nll": 1.6302741127813491,
+      "minimum_nll": 0.8809526458222129,
+      "upper_nll": 2.8049744763334123,
+      "interval_nll": 1.6192142795262578,
+      "coverage50": 0.5511904761904762,
+      "coverage95": 0.9791666666666666,
+      "measured_absolute_log_error": 0.9565116016354299,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "quadrants": {
-      "measured": 37,
+      "measured": 35,
       "minimum": 21,
-      "upper": 1,
+      "upper": 3,
       "interval": 2,
-      "measured_nll": 1.5831417063966078,
-      "minimum_nll": 0.8489366305586059,
-      "upper_nll": 0.8893085303696229,
-      "interval_nll": 1.7229109039270265,
-      "coverage50": 0.5446428571428572,
-      "coverage95": 0.9821428571428572,
-      "measured_absolute_log_error": 0.91592724538624,
+      "measured_nll": 1.5919668554817432,
+      "minimum_nll": 0.906750838427764,
+      "upper_nll": 2.4335558991969286,
+      "interval_nll": 1.705336935862686,
+      "coverage50": 0.4951923076923077,
+      "coverage95": 1.0,
+      "measured_absolute_log_error": 0.9429971970384754,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
