@@ -6,42 +6,44 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Single) · **9.123 km³** · 43 sections, including 7 complete logs and 36 lower bounds. The segmented exponential beyond 13.5 cm contributes 77.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Single) · **18.77 km³** · 43 sections, including 7 complete logs and 36 lower bounds. The segmented exponential beyond 13.5 cm contributes 75.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+**Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
+
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 6 / 6 | 3.570 | 3.317 |
-| Spatial blocks · minimum | 36 / 36 | 0.239 | 0.239 |
-| Spatial blocks · upper | 1 / 1 | 1.643 | 2.048 |
-| Outer quarter · measured | 6 / 6 | 9.395 | 8.990 |
-| Outer quarter · minimum | 4 / 4 | 3.410 | 3.182 |
+| Spatial blocks · measured | 6 / 6 | 1.583 | 2.834 |
+| Spatial blocks · minimum | 36 / 36 | 0.064 | 0.072 |
+| Spatial blocks · upper | 1 / 1 | 1.948 | 1.948 |
+| Outer quarter · measured | 6 / 6 | 6.430 | 9.224 |
+| Outer quarter · minimum | 4 / 4 | 2.113 | 3.291 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Joint) | 0.6179 | 65.1% |
-| [US1-L](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/US1-L) | 0.6179 | 65.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Joint) | 0.7829 | 64.7% |
+| [US1-L](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/US1-L) | 0.7829 | 64.7% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only US1-L has enough resolved observations to map. Its subtotal misses much of the measured section thickness. The upper fall and the tentative 7 cm Anafi bed remain unresolved.
 
 The joint section fit retained the initial fields. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 4.561–18.25 km³, based on the whole-section single field (9.123 km³). It applies once to the sum.
+The soft volume range is 9.387–37.55 km³, based on the whole-section single field (18.77 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 0.07 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 0.04 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 6 / 6 | 9.082 | 3.317 |
-| Outer quarter | 6 / 6 | 9.232 | 8.990 |
+| Spatial blocks | 6 / 6 | 8.918 | 2.834 |
+| Outer quarter | 6 / 6 | 9.251 | 9.224 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

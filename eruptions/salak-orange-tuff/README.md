@@ -6,40 +6,40 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Single) · **1.948 km³** · 102 sections, including 73 complete logs and 29 lower bounds. The segmented exponential beyond 32 cm contributes 33.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Single) · **2.156 km³** · 102 sections, including 73 complete logs and 29 lower bounds. The segmented exponential beyond 32 cm contributes 24.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 69 / 69 | 0.798 | 0.798 |
-| Spatial blocks · minimum | 29 / 29 | 0.429 | 0.429 |
-| Spatial blocks · upper | 4 / 4 | 0.059 | 0.059 |
-| Outer quarter · measured | 19 / 19 | 0.396 | 0.396 |
-| Outer quarter · minimum | 6 / 6 | 0.175 | 0.175 |
-| Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
+| Spatial blocks · measured | 69 / 69 | 0.678 | 0.712 |
+| Spatial blocks · minimum | 29 / 29 | 0.285 | 0.285 |
+| Spatial blocks · upper | 4 / 4 | 0.201 | 0.198 |
+| Outer quarter · measured | 19 / 19 | 0.601 | 0.602 |
+| Outer quarter · minimum | 6 / 6 | 0.087 | 0.087 |
+| Outer quarter · upper | 1 / 1 | 0.210 | 0.198 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2.098 | 33.6% |
-| [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2.098 | 33.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2.166 | 29.2% |
+| [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2.166 | 29.2% |
 
 No separate excess map is supported. A subtotal can omit fallout. The OT field describes the Orange Tuff as one package. Complete logs supply no initial positive differences for another component.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.9742–3.897 km³, based on the whole-section single field (1.948 km³). It applies once to the sum.
+The soft volume range is 1.078–4.313 km³, based on the whole-section single field (2.156 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 69 / 69 | 0.744 | 0.798 |
-| Outer quarter | 19 / 19 | 0.476 | 0.396 |
+| Spatial blocks | 69 / 69 | 0.664 | 0.712 |
+| Outer quarter | 19 / 19 | 0.575 | 0.602 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

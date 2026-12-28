@@ -20,49 +20,88 @@ For example, a complete 10 cm section containing a resolved A+B interval of 6–
 
 [Implementation](../../src/empirical_isopach/joint_sps/evidence.py) · [Tests](../../tests/test_section_evidence.py)
 
-SPS still initializes geometry from reported thresholds. The final fit restores the source events. With predicted log thickness μ and scale σ equal to log 2 combined in quadrature with any known log error, a minimum L contributes −log Φ((μ − log L)/σ). Its gradient never pulls a prediction down. Use the other tail for an upper limit and a probability difference for a range. Point readings use a smooth robust log error with transition scale 1.5σ. Structural caps and floors incur no cost on their feasible side. These are regularized composite scores conditional on the initial template. They do not describe an independently estimated preservation process.
+**What the observation says.** For a true lower limit L, the survival cost is −ln Φ((μ − ln L)/σ). Here μ is predicted log cm and σ combines ln 2 and the reported log error in quadrature. Its derivative is negative and tends to zero above L. Use the other tail for an upper limit and a probability difference for an interval. Measurements enter as log residuals, with a smooth robust loss at 1.5σ in transport and joint calibration. A structural cap or floor from package containment costs nothing on its feasible side.
 
-**Single field.** The register supplies only section locations and thickness constraints. An initial experiment that also changed reach lost accuracy on measured distal sections. With minima present, fit one log multiplier with a zero-centred Gaussian penalty of scale log 1.5 and a search radius of that same size. Allow no increase in overrun of an explicit upper limit in training. Test the full step and two halvings against the objective and contour checks. With all minima, the upper scale remains unidentified. The regularization sets it. In the development comparison below 23 fields approach the positive bound, including Spurr and Cerro Negro 1995. Scores should be read with this sensitivity in mind.
+**What is assumed about preservation.** An incomplete section can measure part of a deposit accurately. Model a missing log ratio D ≥ 0 with a half-normal scale τ. Given the retained amount L, integrate the log-bed scatter over D. With d = μ − ln L and h² = σ² + τ², the [exposure density](../../src/empirical_isopach/models/footprints.py) is
 
-**Joint field.** Fit a log amplitude and a smooth change in radial reach per field. Each component starts from its own footprint. The whole-section field contributes a soft volume range of half to twice its estimate on the sum, once. It supplies no phase direction. The original support tiers and segmented law remain unchanged.
+\[
+ p(d)=\int_0^\infty \phi_\sigma(d-u)\,2\phi_\tau(u)\,du
+      =\frac{2}{h}\phi(d/h)\Phi\!\left(\frac{\tau d}{\sigma h}\right).
+\]
+
+Here φ and Φ are the standard normal density and CDF, and φ with a subscript denotes a zero-centred normal density with that scale. Each reading has its own integrated loss. A near-threshold prediction can rise locally. Very large extrapolations can incur a cost from the missing-fraction assumption. The data themselves give no finite ceiling.
+
+**Single field.** Estimate geometry, steering, profile and radial thinning together in successive SPS fits to whole-section evidence. For a minimum use a weighted sum of costs, (1 − w) times the survival cost plus w times −ln p(d). Set τ = ln 2. For retained subtotals of partial sections with no explicit source minimum, take w = 1. A bounded interval in such a subtotal contributes its lower endpoint to the sequence floor. For reported minima take w = 8/(8 + n), where n counts distinct measured or interval positions in the training sections. The eight-position support scale makes the extra penalty weaker as evidence for the field accumulates. This is a regularized composite fit. The missing-fraction distribution and weights are assumptions. Actual recovery rates are unknown. No post-fit multiplier is applied to the deposit.
+
+**Named templates.** Incomplete recovery of a bed uses τ = (ln 2)/2 and w = 1 in the template. This narrower prior distinguishes recovery within a bed from missing entire units. Each later joint amount and reach fit scores the original lower-bound event. If several fields represent a package, score their sum. Never infer a zero from a partial section. The conditional excess fit uses section events against named plus unassigned thickness, including sections without positive excess.
+
+Thresholds still locate positive observations, initialize parameters, centre log coordinates and weight bearings for steering. They do not become exact thickness targets in the primary fit. The optional peak correction requires direct measurements. For a steered field with angular zoom z ≥ 1, the penalty on reversal of the native log-radius slope begins when steering cancels 0.85/z^(1/4) of that decline. This regularizes very narrow tips. It leaves the broad-plume penalty unchanged and does not set a minimum absolute thinning rate. A terminal band needs finite thin-side evidence at every tier. When that fails for a field with minima, the traditional threshold ranks may delimit a **one-sided scenario**. This conditional extrapolation reports zero verified thin-side support. Both angle and volume can be sensitive to the preservation prior. With neither a bracket nor a usable scenario, withhold the map. Only the signed source survey retains the point convention for historical replay.
+
+**Joint field.** Fit a log amplitude and a smooth change in radial reach per field. Each component starts from its own footprint. The whole-section field contributes a soft volume range of half to twice its estimate on the sum, once. It supplies no phase direction. All components use the same bracketing and segmented law as the single field. A component can additionally use a single verified bracket and a model-based slope.
 
 At a finite section ceiling U, form the sum B after replacing each disjoint resolved package's prediction by the larger of that value and its reported lower endpoint. For a pooled bed apply this once to the sum. Penalize half the squared positive part of log(B/U)/σ in addition to the observation loss. Only components with room to change contribute derivatives of this penalty. A zero or negative initial remainder never becomes an observation of zero. The constraints are soft because section and model errors can be large.
 
 The directional basis has covariance cos⁶((θ−φ)/2) with three Fourier harmonics. Its direct influence vanishes on the opposite ray. Shared parameters, other readings and the area transform can still couple directions. Scale log reach by 0.55, by r/(r + median positive source radius) in the SPS chart, and by n/(n+8) for n distinct supporting positions and eight fitted parameters. Leave minimum-only shapes fixed. Bound the reach transform smoothly at log 4 and check radial ordering. Use a 0.25 log scale for the amount step and standard normal coefficient penalties.
 
-Propose a step with local derivatives and test it on the rebuilt segmented fields. Try the full, half and quarter steps, then full and half amount-only steps. If aggregate squared finite-ceiling overrun increases, test a common downward adjustment of at most log 2. Require an improved objective, at most a factor 1.5 change in each component volume and acceptable geometry. Otherwise retain initialization. This controls a weighted total, with no guarantee at every section.
+Propose a step with local derivatives and test it on the rebuilt segmented fields. Try the full, half and quarter steps, then full and half amount-only steps. At each geometry step check the re-screened volume of each field. Project its log amplitude to the nearest point inside the factor 1.5 volume limit if the correction is at most 0.25 and total local amplitude change at most 0.75 in absolute log units. Halve an unsafe field step up to twice before retaining its prior field. Recheck the combined objective and volume limits. If aggregate squared finite-ceiling overrun increases, test a common downward adjustment of at most log 2. Require an improved objective, at most a factor 1.5 change in each component volume and acceptable geometry. Otherwise retain initialization. This controls a weighted total, with no guarantee at every section.
 
 ## Map and volume agreement
 
-Each component and the single field keep their native core. Outside the join the [segmented exponential](steered-single-field.md) fixes area as a function of thickness. A multiplier moves the join thickness and all thresholds together. Invert the same fitted area ranks and trace the equivalent native SPS level. Check the exported polygons after geographic rounding against the analytical area using the original equal-area projection. For a pooled view, subtotal or joint sum, add thicknesses pointwise and integrate by summing the constituent volumes. Never extrapolate the sum again.
+Each component and the single field keep their native core. Outside the join the [segmented exponential](steered-single-field.md) fixes area as a function of thickness. A joint component amplitude moves its join thickness and all thresholds together. Invert the same fitted area ranks and trace the equivalent native SPS level. Check the exported polygons after geographic rounding against the analytical area using the original equal-area projection. For a pooled view, subtotal or joint sum, add thicknesses pointwise and integrate by summing the constituent volumes. Never extrapolate the sum again.
 
-In the development comparison below, across 254 displayed outer levels the median absolute relative area difference was 0.021% and the maximum was 0.038%. The test allows 0.1% for line discretization. Separate spatial quadrature checks every individual field volume to relative tolerance 0.01%.
+In the earlier development comparison, across 254 displayed outer levels the median absolute relative area difference was 0.021% and the maximum was 0.038%. The test allows 0.1% for line discretization. Separate spatial quadrature checks every individual field volume to relative tolerance 0.01%.
 
 ## Development comparison
 
-This is an exploratory comparison on the 82 registers at [d7e73aa](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d7e73aaf3c2e59c5dae32563da5d01b22c21a46f). The two designs overlap. Refit after withholding each of four spatial blocks and separately the outer quarter of distinct radii. Keep co-located visits together. Use 289 × 480 for publication and 161 × 240 inside folds. Reselect support and excess and recompute the reference from training data only. Score mean absolute natural-log distance to the admissible set, zero inside it. Each available held-out record counts equally. For single fields compare identical sections before and after censoring. For joint fields compare with the previous segmented joint fit on the same training sections. No historical single-layer target stands in for a sequence.
+Compared with [44ef0aba](https://github.com/siyulai21/tephra-fallout-isopachs/tree/44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1) on the same 83 phase registers. Refit four spatial blocks and a separate outer quarter with all visits at each test position removed before any field, prior or excess decisions. Use 161 × 240 folds and 289 × 480 full fits. Compare absolute natural log distance to the permissible thickness set on matching predictions. The earlier joint benchmark covers 48 eruptions. Report coverage by kind because a bound can have zero error even with a poor thickness prediction.
 
-| Target | Spatial blocks scored / eligible | Earlier → current | Outer quarter scored / eligible | Earlier → current |
+| Target | Spatial pairs / eligible | Earlier → revised | Outer pairs / eligible | Earlier → revised |
 |---|---:|---:|---:|---:|
-| Single, measured | 3526 / 3559 | 0.9244 → 0.9056 | 1023 / 1055 | 1.5287 → 1.4601 |
-| Single, minimum | 3405 / 3414 | 0.5586 → 0.4388 | 563 / 563 | 0.8907 → 0.6816 |
-| Single, interval | 669 / 672 | 0.6107 → 0.5966 | 240 / 242 | 1.0534 → 0.9909 |
-| Single, upper limit | 316 / 316 | 0.1854 → 0.2004 | 131 / 131 | 0.1694 → 0.1869 |
-| Joint, measured section | 2082 / 2246 | 0.9497 → 0.9230 | 731 / 731 | 1.7478 → 1.7584 |
-| Joint, section minimum | 2898 / 3022 | 0.3801 → 0.3503 | 476 / 476 | 0.7601 → 0.7232 |
-| Joint, section interval | 337 / 348 | 0.9625 → 0.9256 | 150 / 150 | 1.5487 → 1.5659 |
-| Joint, section upper limit | 247 / 258 | 0.1238 → 0.1183 | 112 / 112 | 0.1169 → 0.1251 |
-| Named, measured | 4557 / 5385 | 0.8613 → 0.8473 | 762 / 800 | 0.7432 → 0.7441 |
-| Named, minimum | 483 / 588 | 0.4957 → 0.4142 | 51 / 52 | 0.8555 → 0.7618 |
-| Named, interval | 208 / 272 | 0.5904 → 0.6174 | 49 / 50 | 0.7216 → 0.7253 |
-| Named, upper limit | 106 / 184 | 0.1080 → 0.1216 | 35 / 53 | 0.1435 → 0.1830 |
+| Single, all | 8112 / 8158 | 0.6460 → 0.6077 | 2006 / 2041 | 1.0632 → 1.0542 |
+| Single, measured | 3594 / 3628 | 0.9010 → 0.9027 | 1047 / 1080 | 1.4207 → 1.3942 |
+| Single, minimum | 3454 / 3463 | 0.4400 → 0.3435 | 568 / 568 | 0.6712 → 0.6640 |
+| Single, range | 740 / 743 | 0.5685 → 0.5815 | 259 / 261 | 0.9335 → 0.9792 |
+| Single, upper | 324 / 324 | 0.1913 → 0.2110 | 132 / 132 | 0.1685 → 0.1831 |
+| Joint, all | 5733 / 6031 | 0.6130 → 0.5890 | 1507 / 1507 | 1.0894 → 1.0796 |
+| Joint, measured | 2143 / 2301 | 0.9636 → 0.9426 | 749 / 749 | 1.4704 → 1.4679 |
+| Joint, minimum | 2954 / 3070 | 0.3670 → 0.3461 | 481 / 481 | 0.6894 → 0.6629 |
+| Joint, range | 384 / 397 | 0.8719 → 0.7844 | 164 / 164 | 1.1818 → 1.1806 |
+| Joint, upper | 252 / 263 | 0.1205 → 0.1300 | 113 / 113 | 0.1324 → 0.1333 |
+| Named, all | 5423 / 6501 | 0.7956 → 0.7860 | 911 / 969 | 0.7173 → 0.7055 |
+| Named, measured | 4581 / 5403 | 0.8617 → 0.8632 | 762 / 799 | 0.7454 → 0.7415 |
+| Named, minimum | 484 / 593 | 0.4209 → 0.3153 | 52 / 53 | 0.7559 → 0.6023 |
+| Named, range | 252 / 321 | 0.5962 → 0.5609 | 62 / 64 | 0.6423 → 0.6417 |
+| Named, upper | 106 / 184 | 0.1208 → 0.1340 | 35 / 53 | 0.1830 → 0.1866 |
 
-Spatial prediction improves for measured sections and phases. Measured distal joint error rises by 0.6%. Upper limits and some intervals get worse. Spatial predictions over five times measured thickness fall from 91 to 72 for joint sections but rise from 131 to 164 for the single field. Increasing the ceiling penalty threefold in a sensitivity run raised distal joint measured error to 1.794. Keep the unit penalty. These tests informed development and cannot independently validate the method.
+All six pooled comparisons improve. Absolute error increases for several kinds, particularly upper limits and single-field ranges. Cordon Caulle loses on both single-field tests. The aggregate also weights dense eruptions more. These are exploratory follow-ups on development data. A survival-only treatment for true minima left lower-only fits unstable. Tightening the recovery prior at sparse sections worsened distal predictions. Halving the exponent of the angular bandwidth adjustment from 1/2 to 1/4 retained more flexibility. The stronger version gave 1.0657 single-field distal error.
 
-Review covered all 324 maps at proximal, intermediate and full extents. For individual updates compare single-loop topology and inward turns of 20° and 45° and outward turns of 90° at 1%, 2% and 5% chords, including 0.1, 0.25 and 0.5 cm probes. The 2% check flags the downwind tips of Askja D at 16 cm (100°) and the Mount St Helens single field at 0.5, 1 and 2 cm (94°, 94° and 119°). Each spans two chords, each covering 2% of the perimeter. At 0.5 cm on St Helens that covers 48 km of arc. These smooth, narrow closures have no inward turns reaching 20° at that scale. Retain both fits. The Pinatubo and Spurr sums retain shoulders where distinct directions meet. Sparse round fields such as Novarupta H and the broad offshore Kikai excess remain weakly constrained. Smooth geometry alone cannot justify those extrapolations. The Hudson 1991 and Fuji 1707 sums exceed the upper soft volume range.
+Count predictions more than a factor of five beyond the nearest permitted thickness. In spatial blocks, single / joint / named counts fall from 808 / 607 / 664 to 786 / 570 / 639. In the outer quarter they change from 386 / 316 / 91 to 415 / 308 / 83. Single-field underestimates of measured outer beds rise from 229 to 251. Most net new extreme errors across all outer section types are concentrated in Kikai–Akahoya, Oruanui and Cordón Caulle. With equal weight per eruption the mean single-field outer error still falls from 1.1779 to 1.1566.
 
-At [Ilopango](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G), select **Section totals and bounds**. Omitting SM1-P116 and SM1-P118 together gives Unit G a 309 km northward 1 cm reach. Including them gives 166 km. Southward reach changes from 289 to 325 km. Unit G falls from 4.74 and 9.99 cm in the omission fit to 1.01 and 2.21 cm. The resulting sums of 1.30 and 2.95 cm still exceed the reported 0.20–0.30 and 0.35 cm. The southern change and remaining overpredictions are limitations.
+At Mount St Helens the earlier point-count requirement excluded A3. Thirteen certain positions include eleven positive intervals. A3 plus unassigned fallout is a new partition. Its own coverage and errors are in the case materials. There is no historical joint comparator here. Keep the 13 tentative correlations out of the A3 template.
+
+### Visual review
+
+Inspect vent, intermediate and whole-deposit views of the 83 single fields, 174 joint components and their distinct sums. Score individuals on all displayed levels plus 0.1, 0.25 and 0.5 cm probes below the peak. Triplets count bend runs spanning 1%, 2% and 5% of the perimeter on either side of a vertex. Sums can have shoulders where dissimilar phases meet.
+
+| Version | Individual levels | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|
+| Earlier | 1921 | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 5 / 89 |
+| Revised | 1955 | 0 / 0 / 3 | 0 / 0 / 0 | 2 / 4 / 104 |
+
+Every tested individual level has a single vent-enclosing loop. The extra long-chord turns warrant inspection in narrow plumes. A denser exploratory sweep of sixteenth-octaves from 2^(−54/16) to below 1,024 cm and the peak gives a maximum 2% outward turn of 150.5° → 132.0° for Mount St Helens and 130.4° → 128.6° for Calbuco. Calbuco has more pointed levels (6 → 15 outward runs), despite the slightly lower maximum. Both still close tightly downwind. At Taupō the whole field turns southeast. The pooled lower pumice at Mazama and the Spurr and Pinatubo sums still have shoulders at intersections. Sparse round fields such as Novarupta H and the wide offshore Kikai residual remain uncertain.
+
+The exported polygons were checked at 264 outer levels. The largest relative area error was 0.0394%. The largest relative volume difference across 257 component and single-field quadratures was 0.00045%.
+
+### Sensitivity and outstanding errors
+
+* At An-ei the single field rises from 0.391 to 1.953 km³. Several positive records at 382–805 km follow a gap beyond 49 km. The earlier fit was orders of magnitude too thin at several of those sites. The wider footprint still underpredicts distant measured beds. Its lateral reach is weakly constrained.
+* El Chichón rises from 0.371 to 1.145 km³ in the single field. There are 119 minima in 123 sections. EC-POZ supplies a 0.1 cm outer measurement. Treat the nearly round thin footprint cautiously. Aniakchak T2, Taupō Y5main, Spurr and Cerro Negro 1995 require conditional extrapolation.
+* At Ilopango, omitting SM1-P118 and SM1-P116 raises the modeled total from 3.21 and 1.43 cm to 12.63 and 5.68 cm. Both Unit G and the unassigned component respond. The full-data estimates still exceed 0.35 and 0.20–0.30 cm respectively and are worse there than the earlier fit. Budgets are soft.
+
+## Earlier development comparison
+
+The [previous results on 82 registers](https://github.com/siyulai21/tephra-fallout-isopachs/blob/44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1/docs/methods/section-evidence.md) include the original scores, visual checks and Ilopango omission experiment. That estimator initialized at thresholds and allowed an amplitude adjustment for the whole single field. Tripling the joint ceiling penalty increased distal measured error from 1.7584 to 1.794.
 
 ## Reproduce
 
-Run `tephra-isopachs sections ilopango-tbj --output results/ilopango-sections` in a new directory. Read `fields.json` for the additive components and volume estimates, `sections.csv` for bounds and fitted contributions and the numbered NPZ files for log10 cm on the common grid. The Python entry point is `joint_sps.evidence.reconstruct`. Use the [publication commands](../../scripts/README.md) for the maps and folds. In the joint score CSV, `free` is the previous joint control, `survey` the updated single field and `joint` the updated sum.
+Run `tephra-isopachs sections ilopango-tbj --output results/ilopango-sections` in a new directory. Read `fields.json` for the additive components and volume estimates, `sections.csv` for bounds and fitted contributions and the numbered NPZ files for log10 cm on the common grid. The Python entry point is `joint_sps.evidence.reconstruct`. Use the [publication commands](../../scripts/README.md) for the maps and folds. In the joint score CSV, `free` is the pre-refinement joint fit, `survey` the updated single field and `joint` the updated sum.

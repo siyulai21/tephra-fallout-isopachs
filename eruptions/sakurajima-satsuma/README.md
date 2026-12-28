@@ -6,44 +6,44 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **9.009 km³** · 76 sections, including 70 complete logs and 6 lower bounds. The segmented exponential beyond 5.19 cm contributes 46.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **8.135 km³** · 76 sections, including 70 complete logs and 6 lower bounds. The segmented exponential beyond 5.66 cm contributes 47.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 61 / 61 | 0.839 | 0.826 |
-| Spatial blocks · minimum | 6 / 6 | 1.014 | 0.978 |
-| Spatial blocks · range | 7 / 7 | 0.982 | 0.956 |
+| Spatial blocks · measured | 61 / 61 | 0.749 | 0.878 |
+| Spatial blocks · minimum | 6 / 6 | 0.979 | 1.051 |
+| Spatial blocks · range | 7 / 7 | 0.873 | 1.041 |
 | Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · measured | 16 / 16 | 1.121 | 1.059 |
-| Outer quarter · minimum | 1 / 1 | 0.800 | 0.716 |
-| Outer quarter · range | 2 / 2 | 2.740 | 2.656 |
+| Outer quarter · measured | 16 / 16 | 0.393 | 1.150 |
+| Outer quarter · minimum | 1 / 1 | 0.000 | 0.795 |
+| Outer quarter · range | 2 / 2 | 0.968 | 2.954 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.542 | 56.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.744 | 63.9% |
-| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.8929 | 53.3% |
-| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8514 | 74.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.798 | 54.1% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.494 | 56.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.747 | 63.9% |
+| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.8905 | 53.3% |
+| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8562 | 74.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.747 | 54.0% |
 
 All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 4.504–18.02 km³, based on the whole-section single field (9.009 km³). It applies once to the sum.
+The soft volume range is 4.067–16.27 km³, based on the whole-section single field (8.135 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 34 / 61 | 0.648 | 0.458 |
-| Outer quarter | 16 / 16 | 1.069 | 1.059 |
+| Spatial blocks | 34 / 61 | 0.648 | 0.520 |
+| Outer quarter | 16 / 16 | 1.072 | 1.150 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

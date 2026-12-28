@@ -6,50 +6,50 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **413.9 km³** · 220 sections, including 164 complete logs and 56 lower bounds. The segmented exponential beyond 1.41 cm contributes 30.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **464.3 km³** · 220 sections, including 164 complete logs and 56 lower bounds. The segmented exponential beyond 1.41 cm contributes 31.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 3 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 144 / 144 | 1.654 | 1.576 |
-| Spatial blocks · minimum | 56 / 56 | 0.744 | 0.738 |
-| Spatial blocks · range | 10 / 10 | 0.891 | 0.820 |
-| Spatial blocks · upper | 10 / 10 | 0.041 | 0.041 |
-| Outer quarter · measured | 52 / 52 | 1.021 | 1.021 |
-| Outer quarter · range | 1 / 1 | 0.348 | 0.348 |
-| Outer quarter · upper | 3 / 3 | 0.135 | 0.135 |
+| Spatial blocks · measured | 144 / 144 | 1.421 | 1.450 |
+| Spatial blocks · minimum | 56 / 56 | 0.285 | 0.285 |
+| Spatial blocks · range | 10 / 10 | 0.690 | 0.714 |
+| Spatial blocks · upper | 10 / 10 | 0.012 | 0.012 |
+| Outer quarter · measured | 52 / 52 | 0.910 | 0.911 |
+| Outer quarter · range | 1 / 1 | 0.000 | 0.017 |
+| Outer quarter · upper | 3 / 3 | 0.193 | 0.193 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 372.2 | 36.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.16 | 84.7% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 4.367 | 77.0% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.45 | 85.2% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.196 | 92.6% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 5.144 | 88.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 356 | 34.2% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 359.1 | 35.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.96 | 81.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 5.336 | 75.3% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 6.079 | 83.2% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.164 | 92.6% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 4.377 | 84.3% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 342.2 | 33.3% |
 
-All 164 complete sections constrained unassigned fallout. 149 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The two Lake Ohrid terraces and both provisional Aegean Y-5 ties lack a Plinian versus co-ignimbrite split. B, C and D remain sparsely resolved. The joint estimate depends heavily on unassigned fallout.
+All 164 complete sections constrained unassigned fallout. 146 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The two Lake Ohrid terraces and both provisional Aegean Y-5 ties lack a Plinian versus co-ignimbrite split. B, C and D remain sparsely resolved. The joint estimate depends heavily on unassigned fallout.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-Only one bracket constrains the extrapolation for B, C, D.
+Only one bracket constrains the extrapolation for B, A, C.
 
-The soft volume range is 206.9–827.7 km³, based on the whole-section single field (413.9 km³). It applies once to the sum.
+The soft volume range is 232.2–928.7 km³, based on the whole-section single field (464.3 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 122 / 144 | 1.490 | 1.679 |
-| Outer quarter | 52 / 52 | 0.582 | 1.021 |
+| Spatial blocks | 122 / 144 | 1.476 | 1.601 |
+| Outer quarter | 52 / 52 | 0.577 | 0.911 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -55,7 +55,7 @@ def _term(data, groups, components, weight, *, direction=None):
     for i, group in enumerate(g for row in groups for g in row):
         mask[i, list(group)] = 0.
     base = mask + np.column_stack([c.logs(data.xy) for c in components])[at]
-    expanded = data.subset(at)
+    expanded = data.subset(at).reported_bounds()
     side = None if direction is None else np.asarray(direction)[at]
 
     def evaluate(offsets):
@@ -65,7 +65,7 @@ def _term(data, groups, components, weight, *, direction=None):
         if side is not None:
             # Positive for a floor, negative for a cap. Neither pushes an
             # already feasible sum towards the threshold.
-            satisfied = (side != 0) & (side * (mu - expanded.log_value) >= 0.)
+            satisfied = (side != 0) & ~expanded.censored & (side * (mu - expanded.log_value) >= 0.)
             loss[satisfied] = grad[satisfied] = 0.
         logp = np.logaddexp.reduceat(-loss, first)
         factor = weight[at] * grad * np.exp(-loss - logp[at])
@@ -125,9 +125,12 @@ def _blocks(table, sections, components):
         obs.censored[side != 0] = obs.lower_censored[side != 0] = False
         yield obs, groups, weight, side, None
     if totals:
+        # Score the named sum at fully allocated sections. An excess
+        # component can consume unused budget but cannot fill a named misfit.
         all_parts = (tuple(range(len(components))),)
+        named = (tuple(j for j, owner in enumerate(owners) if owner != EXCESS),)
         weight = np.array([visits[s] for s in totals])
-        yield selected, [all_parts] * len(totals), weight, selected.reported_minimum.astype(int), totals
+        yield selected, [all_parts if s in open_sections else named for s in totals], weight, selected.reported_minimum.astype(int), totals
 
 
 def _evidence(table, sections, components):

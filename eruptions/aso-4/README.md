@@ -6,24 +6,24 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **530.5 km³** · 123 sections, including 117 complete logs and 6 lower bounds. The segmented exponential beyond 2.32 cm contributes 51.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **618.5 km³** · 123 sections, including 117 complete logs and 6 lower bounds. The segmented exponential beyond 2.38 cm contributes 54.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 3 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 89 / 89 | 1.098 | 1.101 |
-| Spatial blocks · minimum | 6 / 6 | 1.037 | 1.044 |
-| Spatial blocks · range | 17 / 17 | 0.555 | 0.556 |
-| Spatial blocks · upper | 11 / 11 | 0.001 | 0.000 |
-| Outer quarter · measured | 24 / 24 | 1.016 | 1.017 |
-| Outer quarter · minimum | 1 / 1 | 1.321 | 1.322 |
-| Outer quarter · range | 5 / 5 | 0.969 | 0.970 |
+| Spatial blocks · measured | 89 / 89 | 1.138 | 1.102 |
+| Spatial blocks · minimum | 6 / 6 | 1.032 | 1.032 |
+| Spatial blocks · range | 17 / 17 | 0.561 | 0.561 |
+| Spatial blocks · upper | 11 / 11 | 0.002 | 0.002 |
+| Outer quarter · measured | 24 / 24 | 1.011 | 1.010 |
+| Outer quarter · minimum | 1 / 1 | 1.310 | 1.310 |
+| Outer quarter · range | 5 / 5 | 0.960 | 0.964 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

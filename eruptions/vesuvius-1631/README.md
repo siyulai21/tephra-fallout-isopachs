@@ -6,24 +6,24 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Single) · **0.3495 km³** · 73 sections, including 22 complete logs and 51 lower bounds. The segmented exponential beyond 6 cm contributes 40.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Single) · **0.2928 km³** · 73 sections, including 22 complete logs and 51 lower bounds. The segmented exponential beyond 8 cm contributes 43.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 22 / 22 | 0.512 | 0.497 |
-| Spatial blocks · minimum | 51 / 51 | 0.363 | 0.188 |
-| Outer quarter · measured | 8 / 8 | 0.845 | 0.670 |
-| Outer quarter · minimum | 11 / 11 | 0.189 | 0.079 |
+| Spatial blocks · measured | 22 / 22 | 0.434 | 0.513 |
+| Spatial blocks · minimum | 51 / 51 | 0.206 | 0.214 |
+| Outer quarter · measured | 8 / 8 | 0.555 | 0.749 |
+| Outer quarter · minimum | 11 / 11 | 0.093 | 0.093 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
 | [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/Joint) | 0.2668 | 42.8% |
 | [late_ash](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-1631/late_ash) | 0.05953 | 54.7% |
@@ -33,12 +33,12 @@ No separate excess map is supported. A subtotal can omit fallout. Two positive s
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.1747–0.699 km³, based on the whole-section single field (0.3495 km³). It applies once to the sum.
+The soft volume range is 0.1464–0.5856 km³, based on the whole-section single field (0.2928 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 22 / 22 | 0.454 | 0.497 |
-| Outer quarter | 8 / 8 | 0.606 | 0.670 |
+| Spatial blocks | 22 / 22 | 0.454 | 0.513 |
+| Outer quarter | 8 / 8 | 0.606 | 0.749 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

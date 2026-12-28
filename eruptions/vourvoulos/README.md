@@ -8,20 +8,20 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Single) · **0.1241 km³** · 30 sections, including 30 complete logs and 0 lower bounds. The segmented exponential beyond 6.73 cm contributes 12.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 30 / 30 | 1.246 | 1.246 |
-| Outer quarter · measured | 8 / 8 | 1.562 | 1.562 |
+| Spatial blocks · measured | 30 / 30 | 0.980 | 1.246 |
+| Outer quarter · measured | 8 / 8 | 0.821 | 1.562 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
 | [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Joint) | 0.1224 | 12.4% |
 | [V-A](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/V-A) | 0.1224 | 12.4% |

@@ -6,41 +6,41 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Single) · **1.836 km³** · 27 sections, including 12 complete logs and 15 lower bounds. The segmented exponential beyond 10.1 cm contributes 75.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Single) · **1.971 km³** · 27 sections, including 12 complete logs and 15 lower bounds. The segmented exponential beyond 8 cm contributes 69.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 11 / 11 | 3.364 | 3.303 |
-| Spatial blocks · minimum | 15 / 15 | 0.791 | 0.656 |
-| Spatial blocks · range | 1 / 1 | 7.604 | 7.198 |
-| Outer quarter · measured | 6 / 6 | 6.015 | 5.610 |
-| Outer quarter · minimum | 1 / 1 | 4.721 | 4.316 |
+| Spatial blocks · measured | 11 / 11 | 0.822 | 2.132 |
+| Spatial blocks · minimum | 15 / 15 | 0.366 | 0.569 |
+| Spatial blocks · range | 1 / 1 | 3.751 | 7.545 |
+| Outer quarter · measured | 6 / 6 | 0.899 | 3.301 |
+| Outer quarter · minimum | 1 / 1 | 0.169 | 2.063 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.3369 | 66.4% |
-| [US2-A](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/US2-A) | 0.3369 | 66.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.6565 | 68.0% |
+| [US2-A](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/US2-A) | 0.6565 | 68.0% |
 
 No separate excess map is supported. A subtotal can omit fallout. US2-A is the only mappable package. Anafi adds a 20 cm marine bed east of the two Anhydros minima. Its pulse is unresolved. The single field is sensitive to this correlation and extrapolation.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.9179–3.671 km³, based on the whole-section single field (1.836 km³). It applies once to the sum.
+The soft volume range is 0.9855–3.942 km³, based on the whole-section single field (1.971 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 0.18 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 0.33 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 11 / 11 | 3.257 | 3.303 |
-| Outer quarter | 6 / 6 | 4.517 | 5.610 |
+| Spatial blocks | 11 / 11 | 2.798 | 2.132 |
+| Outer quarter | 6 / 6 | 3.968 | 3.301 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

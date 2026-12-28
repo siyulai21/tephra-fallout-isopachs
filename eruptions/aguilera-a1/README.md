@@ -8,19 +8,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Single) · **6.124 km³** · 20 sections, including 20 complete logs and 0 lower bounds. The segmented exponential beyond 0.5 cm contributes 26.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 The outer contour encloses 14 of 20 sections.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 15 / 15 | 0.987 | 0.987 |
-| Spatial blocks · range | 4 / 4 | 0.621 | 0.621 |
+| Spatial blocks · measured | 15 / 15 | 0.801 | 0.987 |
+| Spatial blocks · range | 4 / 4 | 0.535 | 0.621 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 2 / 2 | 1.911 | 1.911 |
-| Outer quarter · range | 3 / 3 | 0.749 | 0.749 |
+| Outer quarter · measured | 2 / 2 | 1.576 | 1.911 |
+| Outer quarter · range | 3 / 3 | 0.184 | 0.749 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

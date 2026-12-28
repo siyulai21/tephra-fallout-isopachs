@@ -6,32 +6,32 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Single) · **0.9696 km³** · 85 sections, including 27 complete logs and 58 lower bounds. The segmented exponential beyond 3.57 cm contributes 42.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Single) · **0.8994 km³** · 85 sections, including 27 complete logs and 58 lower bounds. The segmented exponential beyond 3.36 cm contributes 41.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 23 / 23 | 0.790 | 0.630 |
-| Spatial blocks · minimum | 58 / 58 | 0.626 | 0.386 |
-| Spatial blocks · range | 4 / 4 | 0.698 | 0.547 |
-| Outer quarter · measured | 6 / 6 | 1.577 | 1.171 |
-| Outer quarter · minimum | 13 / 13 | 1.203 | 0.807 |
-| Outer quarter · range | 3 / 3 | 0.931 | 0.661 |
+| Spatial blocks · measured | 23 / 23 | 0.427 | 0.559 |
+| Spatial blocks · minimum | 58 / 58 | 0.158 | 0.310 |
+| Spatial blocks · range | 4 / 4 | 0.210 | 0.461 |
+| Outer quarter · measured | 6 / 6 | 0.507 | 1.015 |
+| Outer quarter · minimum | 13 / 13 | 0.173 | 0.657 |
+| Outer quarter · range | 3 / 3 | 0.230 | 0.565 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3113 | 65.4% |
-| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.06984 | 75.3% |
-| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02647 | 74.3% |
-| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1647 | 56.9% |
-| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.0503 | 74.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3045 | 65.0% |
+| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.06758 | 73.3% |
+| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02691 | 74.3% |
+| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1593 | 56.8% |
+| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.05075 | 74.8% |
 
 No separate excess map is supported. A subtotal can omit fallout. The Lerner sections resolve PL, PM, PU and Mcap separately. The northern valleys dominate the partition. Thick eastern beds near Dutch Harbor contrast with nearby thin markers. Both blocked and distal errors on measured sections exceed those of the single field.
 
@@ -39,14 +39,14 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for PL.
 
-The soft volume range is 0.4848–1.939 km³, based on the whole-section single field (0.9696 km³). It applies once to the sum.
+The soft volume range is 0.4497–1.799 km³, based on the whole-section single field (0.8994 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 0.32 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 0.34 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 23 / 23 | 0.878 | 0.630 |
-| Outer quarter | 6 / 6 | 1.803 | 1.171 |
+| Spatial blocks | 23 / 23 | 0.875 | 0.559 |
+| Outer quarter | 6 / 6 | 1.877 | 1.015 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Single) · **6.585 km³** · 17 sections, including 16 complete logs and 1 lower bound. The segmented exponential beyond 1.74 cm contributes 33.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Single) · **6.636 km³** · 17 sections, including 16 complete logs and 1 lower bound. The segmented exponential beyond 2 cm contributes 37.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 13 / 13 | 0.836 | 0.827 |
+| Spatial blocks · measured | 13 / 13 | 0.830 | 0.829 |
 | Spatial blocks · minimum | 1 / 1 | 0.251 | 0.251 |
-| Spatial blocks · range | 2 / 2 | 0.456 | 0.455 |
+| Spatial blocks · range | 2 / 2 | 0.432 | 0.432 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 5 / 5 | 0.343 | 0.355 |
+| Outer quarter · measured | 5 / 5 | 0.364 | 0.367 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

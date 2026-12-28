@@ -8,7 +8,7 @@ Use `tephra-isopachs sections SLUG` and the registered `phases_file`. Read the [
 
 | Field report | Contribution when the modeled quantity matches the observation | Held-out absolute log distance |
 |---|---|---|
-| Measured `t` | Robust log residual in the conditional update | Absolute difference from ln t |
+| Measured `t` | Log residual, robust in joint calibration | Absolute difference from ln t |
 | Only `>L` or `≥L` | −ln Φ((μ − ln L)/σ) | max(0, ln L − μ) |
 | Only `<U` or `≤U` | −ln Φ((ln U − μ)/σ) | max(0, μ − ln U) |
 | Range [L,U] | Negative log of the difference between upper and lower normal CDFs | Distance to [ln L, ln U] |
@@ -17,7 +17,7 @@ Use `tephra-isopachs sections SLUG` and the registered `phases_file`. Read the [
 Here μ is the log of **summed linear thickness** for the relevant fields and σ combines ln 2 and reported log error in quadrature. A minimum still rewards extra thickness just above the threshold, with diminishing influence. In validation the distance is already zero there. A structural bound inferred by containment has a one-sided penalty only on violation.
 
 - Sum disjoint bed bounds once per physical section. A partial log can establish a floor on the sequence even when every observed bed is measured exactly. A ceiling on one bed cannot cap an incomplete sequence.
-- SPS uses thresholds as points for initial geometry and amount calibration. The marker survives this conversion. It matters to the thin-side support test and the conditional fit. For the single field with minima the final update estimates one regularized multiplier. For the joint fit the original events constrain component amounts and eligible reaches together. Rejected updates retain the initial solution. No amount of lower-only evidence identifies a finite upper scale on its own.
+- The table gives the event terms. Primary SPS also integrates over a nonnegative missing log thickness ratio in the footprint, steering and radial profile. A partial subtotal has a different observation process from a directly reported limit. See the [likelihood, prior weights and support rules](section-evidence.md#conditional-fit). This regularization can penalize very large predictions even where the survival term alone would be nearly flat. The joint amount and reach stages retain the one-sided event. Lower limits alone cannot identify a finite upper scale.
 - In the interactive atlas, upward triangles indicate minima. The signed survey's `fit_event` and static isopach symbols describe a separate fit. A plotted point alone cannot establish an intact deposit.
 
 ## Signed source surveys and historical comparisons

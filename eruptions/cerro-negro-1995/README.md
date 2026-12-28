@@ -6,18 +6,20 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-negro-1995/Single) · **0.00526 km³** · 83 sections, including 0 complete logs and 83 lower bounds. The segmented exponential beyond 0.315 cm contributes 25.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-negro-1995/Single) · **0.005874 km³** · 83 sections, including 0 complete logs and 83 lower bounds. The segmented exponential beyond 0.354 cm contributes 25.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-**Only minima are available.** The fit depends on the amount prior.
+**Only minima are available.** The data cannot identify a unique deposit volume.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+**No resolved thin-side band.** Volume depends on the assumed missing fraction and model slope.
+
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · minimum | 83 / 83 | 0.396 | 0.203 |
-| Outer quarter · minimum | 21 / 21 | 0.888 | 0.584 |
+| Spatial blocks · minimum | 83 / 83 | 0.101 | 0.155 |
+| Outer quarter · minimum | 21 / 21 | 0.057 | 0.559 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

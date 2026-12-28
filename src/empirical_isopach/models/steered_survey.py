@@ -26,15 +26,19 @@ class Profile:
 
 
 def _shape(data, earth):
-    # Minima enter the accepted survey at threshold. Keep the original flags
-    # for the observation model and every held-out event.
-    obs = replace(data, reported_minimum=None)
+    # Preserve the exposure operator through all primary shape fits. Only
+    # the signed source survey replays the historical point convention.
+    obs = data if isinstance(data, footprints.FieldEvidence) else replace(data, reported_minimum=None)
     if not footprints.supported(obs):
         return None
     shape, = footprints.infer(obs, earth)
     shape = phase_transport.fit(shape, data, core=True, backtrack=True)
     names = ("deposit",)
-    pivot = np.array([np.median(data.log_value[~data.censored])])
+    levels = data.log_value[~data.censored]
+    if not len(levels):
+        # This is a numerical centring constant. Score both endpoints below.
+        levels = .5*(data.log_value + data.interval_log_upper)[data.interval]
+    pivot = np.array([np.median(levels)])
     term = phase_budget._term(data, [(names,)]*len(data.xy), names, [shape], pivot, whole=False)
     variance = np.square([.35, .18, .23])
 

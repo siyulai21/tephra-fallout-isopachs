@@ -8,7 +8,7 @@ from ..core.catalog import data_directory, datasets
 from ..core.phases import read_phases
 from ..thickness_area.terminal import SEGMENTED
 from ..visualization.deposit_field import write_map_grid
-from .evidence import reconstruct
+from .evidence import POLICY, reconstruct
 from .surveys import scenarios
 from .templates import EXCESS
 
@@ -55,7 +55,7 @@ def export(slug, output):
             upper = "" if d.reported_minimum[i] else np.exp(
                 d.interval_log_upper[i] if d.interval[i] else d.log_value[i])
             writer.writerow([sid, sections.completeness[i], lower, upper, *(col[i] for col in fitted.values())])
-    report = dict(slug=slug, phase_sha256=table.sha256, vent=table.vent, method=SEGMENTED,
+    report = dict(slug=slug, observation_model=POLICY, phase_sha256=table.sha256, vent=table.vent, method=SEGMENTED,
                   fields=files, volumes_km3=volumes, update=decisions,
                   additive_components=list(joint.volumes) if joint else [], unbounded=sections.unbounded)
     (output / "fields.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n", encoding="utf-8")

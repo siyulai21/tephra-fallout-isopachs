@@ -176,7 +176,9 @@ def test_component_and_section_joins_match_single_field_before_joint_calibration
     extended = set()
     for c in (joint.reference, *joint.components):
         ranks, _, _ = rank_table(c.field, c.observations)
-        ref = segmented_estimate(ranks, np.sqrt(np.pi) * c.field.radii[-1])
+        # Recompute the primary band using only provable thin-side sites.
+        ref = segmented_estimate(ranks.assign(thinner_sites=ranks.bounded_thinner_sites),
+                                 np.sqrt(np.pi) * c.field.radii[-1])
         if ref is None:
             assert c.terminal["screen"] == "model-slope"
             continue
@@ -250,3 +252,26 @@ def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set():
     np.testing.assert_array_equal(delta, 0.)
     with pytest.raises(ValueError, match="initial"):
         geo.refine(t, sections, result)
+
+
+def test_named_sum_excludes_excess_when_the_complete_stack_is_allocated():
+    from types import SimpleNamespace
+
+    records = (Reading("ab", "s", "A+B", "phase_subset", "certain", (5.,), "complete"),
+               Reading("u", "t", "ALL", "cumulative_all", "unknown", (5.,), "complete"))
+    d = Observations(np.array([[1., 2.], [1., 3.]]), np.log([5., 5.]),
+                     np.zeros(2, bool), np.zeros(2), np.arange(2))
+    table = PhaseTable(d, records, (0., 0.), "example")
+    parts = [SimpleNamespace(owner=name) for name in ("A", "B", templates.EXCESS)]
+    direct, total = fit._blocks(table, reduce_sections(table), parts)
+    assert direct[1] == [((0, 1),)]
+    assert dict(zip(total[4], total[1], strict=True)) == {"s": ((0, 1),), "t": ((0, 1, 2),)}
+    assert direct[2].sum() + total[2].sum() == 2.
+
+
+def test_minima_only_extrapolation_cannot_claim_a_thin_side():
+    t = case("cerro-negro-1995")
+    sections, _, reference, *_ = templates.prepare(t, resolution=(161, 240))
+    assert sections.data.reported_minimum.all()
+    assert reference.terminal["screen"] == "one-sided scenario"
+    assert reference.terminal["thinner_sites"] == reference.terminal["bracketed_ranks"] == 0

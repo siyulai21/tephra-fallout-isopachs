@@ -6,22 +6,22 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022/Single) · **3.532 km³** · 63 sections, including 56 complete logs and 7 lower bounds. The segmented exponential beyond 1.41 cm contributes 86.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022/Single) · **3.628 km³** · 63 sections, including 56 complete logs and 7 lower bounds. The segmented exponential beyond 1.41 cm contributes 84.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 2 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 38 / 51 | 0.166 | 0.202 |
-| Spatial blocks · minimum | 4 / 7 | 0.012 | 0.012 |
-| Spatial blocks · range | 3 / 4 | 0.991 | 0.991 |
-| Spatial blocks · upper | 1 / 1 | 0.316 | 0.491 |
+| Spatial blocks · measured | 38 / 51 | 0.145 | 0.145 |
+| Spatial blocks · minimum | 4 / 7 | 0.000 | 0.000 |
+| Spatial blocks · range | 3 / 4 | 1.130 | 1.065 |
+| Spatial blocks · upper | 1 / 1 | 0.431 | 0.431 |
 | Outer quarter · measured | 0 / 14 | — | — |
 | Outer quarter · range | 0 / 1 | — | — |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

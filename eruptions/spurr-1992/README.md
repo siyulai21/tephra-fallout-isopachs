@@ -6,39 +6,41 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Single) · **0.9943 km³** · 61 sections, including 0 complete logs and 61 lower bounds. The segmented exponential beyond 0.265 cm contributes 73.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Single) · **0.9667 km³** · 61 sections, including 0 complete logs and 61 lower bounds. The segmented exponential beyond 0.297 cm contributes 69.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-**Only minima are available.** The fit depends on the amount prior.
+**Only minima are available.** The data cannot identify a unique deposit volume.
+
+**No resolved thin-side band.** Volume depends on the assumed missing fraction and model slope.
 
 8 sections supply no usable sequence bound.
 
 The outer contour encloses 33 of 61 sections.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · minimum | 61 / 61 | 1.033 | 0.784 |
-| Outer quarter · minimum | 15 / 15 | 2.769 | 2.363 |
+| Spatial blocks · minimum | 61 / 61 | 0.302 | 0.690 |
+| Outer quarter · minimum | 15 / 15 | 0.550 | 2.121 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.5527 | 50.2% |
-| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04099 | 37.1% |
-| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1857 | 37.8% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.5983 | 50.6% |
+| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04799 | 39.2% |
+| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.2243 | 40.9% |
 | [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.326 | 59.0% |
 
 No separate excess map is supported. A subtotal can omit fallout. The June, August and September observations supply minima. These cannot establish a positive residual of known thickness.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.4971–1.989 km³, based on the whole-section single field (0.9943 km³). It applies once to the sum.
+The soft volume range is 0.4833–1.933 km³, based on the whole-section single field (0.9667 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|

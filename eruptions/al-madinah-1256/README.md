@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256/Single) · **0.007494 km³** · 124 sections, including 111 complete logs and 13 lower bounds. The segmented exponential beyond 3.36 cm contributes 27.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256/Single) · **0.01186 km³** · 124 sections, including 111 complete logs and 13 lower bounds. The segmented exponential beyond 4 cm contributes 38.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 110 / 110 | 0.873 | 0.867 |
-| Spatial blocks · minimum | 13 / 13 | 0.077 | 0.077 |
-| Spatial blocks · upper | 1 / 1 | 1.669 | 1.758 |
-| Outer quarter · measured | 24 / 24 | 0.890 | 0.890 |
-| Outer quarter · minimum | 7 / 7 | 0.054 | 0.054 |
+| Spatial blocks · measured | 110 / 110 | 0.619 | 0.721 |
+| Spatial blocks · minimum | 13 / 13 | 0.000 | 0.000 |
+| Spatial blocks · upper | 1 / 1 | 1.530 | 1.530 |
+| Outer quarter · measured | 24 / 24 | 0.435 | 0.493 |
+| Outer quarter · minimum | 7 / 7 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

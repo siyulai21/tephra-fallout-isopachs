@@ -6,46 +6,46 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Single) · **27.39 km³** · 159 sections, including 122 complete logs and 37 lower bounds. The segmented exponential beyond 0.5 cm contributes 19.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Single) · **33.15 km³** · 159 sections, including 122 complete logs and 37 lower bounds. The segmented exponential beyond 0.5 cm contributes 18.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 1 section supplies no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 78 / 78 | 0.838 | 0.838 |
-| Spatial blocks · minimum | 37 / 37 | 0.597 | 0.597 |
-| Spatial blocks · range | 31 / 31 | 0.430 | 0.430 |
-| Spatial blocks · upper | 13 / 13 | 0.036 | 0.036 |
-| Outer quarter · measured | 21 / 21 | 0.635 | 0.635 |
-| Outer quarter · range | 12 / 12 | 0.178 | 0.178 |
+| Spatial blocks · measured | 78 / 78 | 0.821 | 0.823 |
+| Spatial blocks · minimum | 37 / 37 | 0.393 | 0.394 |
+| Spatial blocks · range | 31 / 31 | 0.430 | 0.440 |
+| Spatial blocks · upper | 13 / 13 | 0.031 | 0.031 |
+| Outer quarter · measured | 21 / 21 | 0.670 | 0.677 |
+| Outer quarter · range | 12 / 12 | 0.214 | 0.216 |
 | Outer quarter · upper | 7 / 7 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 25.43 | 36.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.814 | 70.9% |
-| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 2.038 | 72.7% |
-| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.776 | 68.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 21.62 | 30.2% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 27.28 | 39.8% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.603 | 69.8% |
+| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.741 | 69.7% |
+| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.862 | 69.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 23.68 | 35.3% |
 
-All 122 complete sections constrained unassigned fallout. 97 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The two Shimokita dunes preserve undivided ash. Dune transport and poor offshore control beyond Hokkaido limit interpretation. The joint residual cannot identify a pulse.
+All 122 complete sections constrained unassigned fallout. 95 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The two Shimokita dunes preserve undivided ash. Dune transport and poor offshore control beyond Hokkaido limit interpretation. The joint residual cannot identify a pulse.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 13.69–54.78 km³, based on the whole-section single field (27.39 km³). It applies once to the sum.
+The soft volume range is 16.58–66.3 km³, based on the whole-section single field (33.15 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 78 / 78 | 0.774 | 0.838 |
-| Outer quarter | 21 / 21 | 0.680 | 0.635 |
+| Spatial blocks | 78 / 78 | 0.792 | 0.823 |
+| Outer quarter | 21 / 21 | 0.625 | 0.677 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

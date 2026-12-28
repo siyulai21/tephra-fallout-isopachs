@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani/Single) · **2.627 km³** · 17 sections, including 11 complete logs and 6 lower bounds. The segmented exponential beyond 203 cm contributes 70.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#belbashani/Single) · **2.913 km³** · 17 sections, including 11 complete logs and 6 lower bounds. The segmented exponential beyond 152 cm contributes 66.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 9 / 9 | 1.780 | 1.690 |
-| Spatial blocks · minimum | 6 / 6 | 0.820 | 0.699 |
-| Spatial blocks · range | 2 / 2 | 0.549 | 0.602 |
-| Outer quarter · measured | 4 / 4 | 1.200 | 0.910 |
-| Outer quarter · minimum | 1 / 1 | 1.162 | 0.871 |
+| Spatial blocks · measured | 9 / 9 | 1.294 | 1.489 |
+| Spatial blocks · minimum | 6 / 6 | 0.517 | 0.602 |
+| Spatial blocks · range | 2 / 2 | 0.675 | 0.675 |
+| Outer quarter · measured | 4 / 4 | 0.154 | 0.612 |
+| Outer quarter · minimum | 1 / 1 | 0.431 | 0.741 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

@@ -6,41 +6,41 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Single) · **0.9446 km³** · 128 sections, including 38 complete logs and 90 lower bounds. The segmented exponential beyond 10.5 cm contributes 33.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Single) · **1.221 km³** · 128 sections, including 38 complete logs and 90 lower bounds. The segmented exponential beyond 32 cm contributes 56.7%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 37 / 37 | 0.277 | 0.454 |
-| Spatial blocks · minimum | 90 / 90 | 0.526 | 0.385 |
-| Spatial blocks · range | 1 / 1 | 1.743 | 1.338 |
-| Outer quarter · measured | 9 / 9 | 0.635 | 0.584 |
-| Outer quarter · minimum | 22 / 22 | 1.150 | 0.853 |
-| Outer quarter · range | 1 / 1 | 1.972 | 1.566 |
+| Spatial blocks · measured | 37 / 37 | 0.531 | 0.567 |
+| Spatial blocks · minimum | 90 / 90 | 0.414 | 0.486 |
+| Spatial blocks · range | 1 / 1 | 2.142 | 2.337 |
+| Outer quarter · measured | 9 / 9 | 0.485 | 0.647 |
+| Outer quarter · minimum | 22 / 22 | 1.013 | 1.253 |
+| Outer quarter · range | 1 / 1 | 2.271 | 2.493 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5805 | 35.3% |
-| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.08072 | 27.3% |
-| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4997 | 36.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.6818 | 33.5% |
+| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.1081 | 22.0% |
+| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.5737 | 35.7% |
 
 No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.4723–1.889 km³, based on the whole-section single field (0.9446 km³). It applies once to the sum.
+The soft volume range is 0.6104–2.442 km³, based on the whole-section single field (1.221 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 0.359 | 0.454 |
-| Outer quarter | 9 / 9 | 0.730 | 0.584 |
+| Spatial blocks | 37 / 37 | 0.449 | 0.567 |
+| Outer quarter | 9 / 9 | 0.644 | 0.647 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

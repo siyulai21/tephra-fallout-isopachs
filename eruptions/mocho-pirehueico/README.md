@@ -6,19 +6,19 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Single) · **1.573 km³** · 31 sections, including 29 complete logs and 2 lower bounds. The segmented exponential beyond 18.4 cm contributes 24.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Single) · **1.52 km³** · 31 sections, including 29 complete logs and 2 lower bounds. The segmented exponential beyond 16 cm contributes 25.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 27 / 27 | 0.820 | 0.818 |
-| Spatial blocks · minimum | 2 / 2 | 0.521 | 0.512 |
-| Spatial blocks · range | 2 / 2 | 1.420 | 1.420 |
-| Outer quarter · measured | 7 / 7 | 1.519 | 1.440 |
-| Outer quarter · range | 1 / 1 | 2.357 | 2.279 |
+| Spatial blocks · measured | 27 / 27 | 0.760 | 0.769 |
+| Spatial blocks · minimum | 2 / 2 | 0.495 | 0.495 |
+| Spatial blocks · range | 2 / 2 | 1.076 | 1.341 |
+| Outer quarter · measured | 7 / 7 | 1.215 | 1.299 |
+| Outer quarter · range | 1 / 1 | 0.885 | 2.223 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

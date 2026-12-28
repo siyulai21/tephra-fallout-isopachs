@@ -6,48 +6,48 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Single) · **399.9 km³** · 249 sections, including 83 complete logs and 166 lower bounds. The segmented exponential beyond 5.05 cm contributes 48.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Single) · **317.7 km³** · 249 sections, including 83 complete logs and 166 lower bounds. The segmented exponential beyond 3.36 cm contributes 40.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 21 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 67 / 67 | 0.834 | 0.832 |
-| Spatial blocks · minimum | 166 / 166 | 0.394 | 0.203 |
-| Spatial blocks · range | 15 / 15 | 0.292 | 0.228 |
+| Spatial blocks · measured | 67 / 67 | 0.793 | 0.802 |
+| Spatial blocks · minimum | 166 / 166 | 0.165 | 0.165 |
+| Spatial blocks · range | 15 / 15 | 0.275 | 0.275 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 45 / 45 | 0.633 | 0.765 |
-| Outer quarter · minimum | 11 / 11 | 0.155 | 0.060 |
-| Outer quarter · range | 6 / 6 | 0.042 | 0.135 |
+| Outer quarter · measured | 45 / 45 | 0.629 | 0.631 |
+| Outer quarter · minimum | 11 / 11 | 0.142 | 0.142 |
+| Outer quarter · range | 6 / 6 | 0.025 | 0.025 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 284.9 | 39.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 175.6 | 51.5% |
-| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 42.86 | 20.3% |
-| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 43.58 | 39.1% |
-| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 89.11 | 72.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 109.4 | 18.7% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 289.3 | 39.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 181.2 | 51.3% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 43.88 | 20.5% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 46.01 | 38.7% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 91.35 | 72.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 108.1 | 19.3% |
 
 All 83 complete sections constrained unassigned fallout. 60 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Iy-3 floodplain bed at Iyo and the Jōetsu marine transect constrain undivided ash. Local concentration is possible. Partial host ceilings at Kashima and Kōzushima cannot bound the whole sequence. Assignment depends on proximal observations.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 199.9–799.7 km³, based on the whole-section single field (399.9 km³). It applies once to the sum.
+The soft volume range is 158.9–635.5 km³, based on the whole-section single field (317.7 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 67 / 67 | 0.866 | 0.832 |
-| Outer quarter | 45 / 45 | 0.630 | 0.765 |
+| Spatial blocks | 67 / 67 | 0.839 | 0.802 |
+| Outer quarter | 45 / 45 | 0.645 | 0.631 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

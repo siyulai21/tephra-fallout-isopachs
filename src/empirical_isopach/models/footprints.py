@@ -6,6 +6,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp, softmax
 
+from ..core.observations import Observations
 from ..core.earth import EarthDomain
 from ..core.likelihood import censored_terms
 from ..core.validation import valid_training
@@ -21,8 +22,54 @@ LOG2 = np.log(2.)
 BEARINGS = 48
 
 
+@dataclass
+class FieldEvidence(Observations):
+    """Keep the positive support mask independent of the likelihood.
+
+    A measured subtotal in an incomplete section gives information on the
+    shape of the exposed deposit. A reported lower limit is a survival event.
+    Neither has a finite upper bound for the complete deposit.
+    """
+
+    subtotals: frozenset = frozenset()
+    anchor_weight: float = 0.
+    width: float = LOG2
+
+    @classmethod
+    def from_rows(cls, data, subtotals=None):
+        finite = (~data.censored & ~data.reported_minimum) | data.interval
+        n = len(np.unique(data.xy[finite], axis=0))
+        # Design scales in natural log thickness. Missing whole units can
+        # hide more than incomplete recovery within an identified bed.
+        package = subtotals is None
+        width = LOG2 * (.5 if package else 1.)
+        return cls(**vars(data), subtotals=frozenset(() if package else subtotals),
+                   anchor_weight=1. if package else 8./(8.+n), width=width)
+
+
+def _exposure(delta, sd, width=LOG2):
+    """Integrate a nonnegative missing log ratio against log-bed scatter.
+
+    If D = log(total / exposed) ~ |N(0, width²)| and the field residual
+    has sd s, the density of prediction minus log exposed thickness is
+    2 phi(delta/h) Phi(width*delta/(s*h))/h with h²=s²+width².
+    """
+    h = np.hypot(sd, width)
+    tail, slope, _ = censored_terms(delta, np.zeros_like(delta), sd*h/width, True)
+    return tail + .5*(delta/h)**2 + np.log(h * np.sqrt(np.pi/2)), slope + delta/h**2
+
+
 def event(data, mu, *, robust=None):
     """Score encoded events. Restore marked minima with reported_bounds() for survival."""
+    if isinstance(data, FieldEvidence) and data.reported_minimum.any():
+        loss, grad = event(data.reported_bounds(), mu, robust=robust)
+        m = data.reported_minimum
+        missing, derivative = _exposure(
+            mu[m]-data.log_value[m], np.hypot(LOG2, data.log_sd[m]), data.width)
+        w = np.where(np.isin(data.row_ids[m], tuple(data.subtotals)), 1., data.anchor_weight)
+        loss[m] += w*(missing-loss[m])
+        grad[m] += w*(derivative-grad[m])
+        return loss, grad
     sd = np.hypot(LOG2, data.log_sd)
     loss = .5*((mu-data.log_value)/sd)**2 + np.log(sd*np.sqrt(2*np.pi))
     grad = (mu-data.log_value)/sd**2
@@ -144,6 +191,9 @@ class Shape:
 def supported(data):
     """A map needs its own positive observations, spread in radius and bearing."""
     xy = np.unique(data.xy[~data.censored | data.interval], axis=0)
+    if isinstance(data, FieldEvidence):
+        return (len(xy) >= 8 and np.linalg.matrix_rank(xy-xy.mean(axis=0)) == 2
+                and np.ptp(np.linalg.norm(xy, axis=1)) > 0.)
     bounded = data.xy[(~data.censored & ~data.reported_minimum) | data.interval]
     return (valid_training(data) and len(xy) >= 8 and len(np.unique(bounded, axis=0)) >= 4
             and np.ptp(np.linalg.norm(xy, axis=1)) > 0.)
@@ -206,6 +256,11 @@ def infer(data, earth, *, bisector=None, conditional=None):
             raise ValueError("Expected a finite subtotal at each scored section for one component")
         x = _chart(scored.xy, earth)
 
+    position_weight = 1.
+    if isinstance(scored, FieldEvidence):
+        _, inverse, count = np.unique(scored.xy, axis=0, return_counts=True, return_inverse=True)
+        position_weight = 1./count[inverse.ravel()]
+
     def objective(flat):
         p = flat.reshape(n, -1)
         grad = (p-anchor)/sigma**2
@@ -219,7 +274,8 @@ def infer(data, earth, *, bisector=None, conditional=None):
         total = np.logaddexp(logsumexp(z, axis=0), background)
         row, score = event(scored, total, robust=1. if n == 1 else None)
         samples = [profile(nodes, q, derivative=True, pooled=n == 2) for q in p]
-        loss += row.sum()
+        loss += (row * position_weight).sum()
+        score *= position_weight
         for j, q in enumerate(p):
             grad[j] += (score*np.exp(z[j]-total)) @ jac[j]
             turns = q[3:5]-q[5:7]

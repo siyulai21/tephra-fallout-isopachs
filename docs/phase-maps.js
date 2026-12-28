@@ -165,6 +165,8 @@ function describePhase(data, key, all) {
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
   const total = data.layers.Joint.km3;
+  if (field.members.some(k => data.components[k].screen === "one-sided scenario"))
+    warnings.push("A component lacks a resolved thin-side band. Its volume depends on the assumed missing fraction and model slope.");
   if (c && c.screen === "model-slope") warnings.push("Only one interval between contours supports the outer estimate.");
   if (field.members.some(k => data.components[k].screen === "model-slope") && !c)
     warnings.push("For at least one phase, only one interval between contours supports the outer estimate.");
@@ -219,8 +221,9 @@ function sectionPopup(row, beds) {
 
 function describeSingle(data) {
   const minima = data.rows.filter(r => r.qualifier === "lower_limit").length;
-  const kind = minima === data.rows.length ? "minimum" : "measured";
-  const score = ["Whole deposit · held-out " + (kind === "minimum" ? "minima" : "measurements")];
+  const kind = ["measured", "range", "minimum", "upper"].find(k => data.scores.some(s => s.kind === k && s.available)) || "measured";
+  const labels = {minimum: "minima", measured: "measurements", range: "intervals", upper: "upper limits"};
+  const score = ["Whole deposit · held-out " + labels[kind]];
   for (const design of ["block", "distal"]) {
     const row = data.scores.find(s => s.design === design && s.kind === kind);
     score.push((design === "block" ? "Spatial blocks" : "Outer quarter") + (row?.available
@@ -232,7 +235,10 @@ function describeSingle(data) {
     minima + " of " + data.rows.length + " constraints are lower bounds." +
     (data.unbounded.length ? " " + data.unbounded.length + " sections have no usable bound." : "");
   const warnings = [];
+  if (data.screen === "one-sided scenario") warnings.push("There is no resolved thin-side band. The join depends on the modeled footprint.");
   if (minima === data.rows.length) warnings.push("Only lower limits are available. The volume depends on assumptions about missing thickness.");
+  else if (minima && data.rows.filter(r => ["measurement", "interval"].includes(r.qualifier)).length < 8)
+    warnings.push("Few sections constrain both ends of the thickness range. Recovery assumptions can strongly affect volume.");
   if (!data.lines.length) warnings.push("No supported contour at the display levels.");
   if (data.enclosed < .9 * data.stations) warnings.push("The outer contour encloses " +
     data.enclosed + " of " + data.stations + " section constraints.");

@@ -74,7 +74,8 @@ def _proposal(data, weight, allocated, model):
     origin = model.offsets[-1]
     mu0 = model.log_total(data.xy)
     seed = np.isin(data.row_ids, excess.observations.row_ids)
-    initial_loss, initial_score = event(data, mu0, robust=1.5)
+    events = data.reported_bounds()
+    initial_loss, initial_score = event(events, mu0, robust=1.5)
 
     def objective(params):
         # Refit a nuisance log amplitude so reach need not mimic normalization.
@@ -82,14 +83,14 @@ def _proposal(data, weight, allocated, model):
         shift = _shift(basis @ beta)
         z = mapped(shift) + offset + origin
         mu = np.logaddexp(background, z)
-        loss, gradient = event(data, mu, robust=1.5)
+        loss, gradient = event(events, mu, robust=1.5)
         # The native SPS already used positive differences. Centre these
         # convex losses in log total to avoid a second first-order pull.
         loss[seed] -= initial_loss[seed] + initial_score[seed] * (mu[seed] - mu0[seed])
         gradient[seed] -= initial_score[seed]
         # A wholly attributed stack cannot demand missing ash when the mapped
         # beds underfit. An intact lower limit has no finite ceiling.
-        inactive = (data.reported_minimum & ((mu >= data.log_value) | allocated))
+        inactive = data.reported_minimum & allocated
         cap = allocated & ~data.reported_minimum & ~data.censored
         inactive |= cap & (mu <= upper)
         loss[inactive] = gradient[inactive] = 0.

@@ -8,14 +8,14 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3/Single) · **0.6252 km³** · 18 sections, including 18 complete logs and 0 lower bounds. The segmented exponential beyond 26.9 cm contributes 36.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 18 / 18 | 0.630 | 0.630 |
 | Outer quarter · measured | 0 / 5 | — | — |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 
 ## Source survey comparison

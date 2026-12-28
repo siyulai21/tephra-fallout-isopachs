@@ -6,61 +6,61 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Single) · **73.74 km³** · 264 sections, including 13 complete logs and 251 lower bounds. The segmented exponential beyond 3.57 cm contributes 66.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Single) · **93.79 km³** · 264 sections, including 13 complete logs and 251 lower bounds. The segmented exponential beyond 2.83 cm contributes 63.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 7 sections supply no usable sequence bound.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 11 / 11 | 2.415 | 2.083 |
-| Spatial blocks · minimum | 251 / 251 | 0.636 | 0.410 |
-| Spatial blocks · range | 2 / 2 | 2.241 | 1.835 |
-| Outer quarter · measured | 11 / 11 | 5.891 | 5.548 |
-| Outer quarter · minimum | 53 / 53 | 0.946 | 0.648 |
-| Outer quarter · range | 2 / 2 | 6.197 | 5.792 |
+| Spatial blocks · measured | 11 / 11 | 1.191 | 4.417 |
+| Spatial blocks · minimum | 251 / 251 | 0.289 | 0.300 |
+| Spatial blocks · range | 2 / 2 | 0.185 | 6.655 |
+| Outer quarter · measured | 11 / 11 | 2.523 | 5.581 |
+| Outer quarter · minimum | 53 / 53 | 0.537 | 0.650 |
+| Outer quarter · range | 2 / 2 | 1.661 | 5.850 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 50.42 | 57.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 6.026 | 45.9% |
-| [HaA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaA) | 0.1442 | 12.8% |
-| [HaB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaB) | 0.8525 | 22.2% |
-| [HaC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaC) | 0.1581 | 22.2% |
-| [HaD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaD) | 0.6438 | 33.4% |
-| [RnA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnA) | 0.1306 | 10.7% |
-| [RnB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnB) | 0.1869 | 16.6% |
-| [RnC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnC) | 0.04289 | 32.7% |
-| [RnD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnD) | 0.1377 | 22.6% |
-| [RnE](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnE) | 0.3419 | 23.7% |
-| [RnF](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnF) | 0.1028 | 18.3% |
-| [RnG1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG1) | 0.00404 | 5.8% |
-| [RnG2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG2) | 0.006185 | 30.7% |
-| [RnG3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG3) | 0.01208 | 73.0% |
-| [Y1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y1) | 0.02534 | 26.0% |
-| [Y2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y2) | 1.476 | 34.9% |
-| [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 1.762 | 90.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 44.39 | 58.9% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 66.49 | 71.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 7.928 | 51.1% |
+| [HaA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaA) | 0.1439 | 12.9% |
+| [HaB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaB) | 0.8299 | 21.9% |
+| [HaC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaC) | 0.1601 | 22.0% |
+| [HaD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaD) | 0.8347 | 29.7% |
+| [RnA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnA) | 0.131 | 10.7% |
+| [RnB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnB) | 0.1926 | 16.7% |
+| [RnC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnC) | 0.04422 | 33.5% |
+| [RnD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnD) | 0.1549 | 23.5% |
+| [RnE](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnE) | 0.4348 | 25.2% |
+| [RnF](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnF) | 0.1096 | 18.0% |
+| [RnG1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG1) | 0.004229 | 6.0% |
+| [RnG2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG2) | 0.006199 | 30.8% |
+| [RnG3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG3) | 0.0134 | 73.3% |
+| [Y1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y1) | 0.02443 | 25.3% |
+| [Y2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y2) | 1.535 | 35.1% |
+| [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 3.309 | 84.2% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 58.56 | 73.7% |
 
 All 13 complete sections constrained unassigned fallout. 13 supplied positive differences for the initial shape. The initial footprint was stationary. Unresolved late ash, including possible fallout from pyroclastic currents, could extend east. Few complete sections separate it from the many mapped beds.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-Only one bracket constrains the extrapolation for Y5main.
+**No resolved thin-side band.** These estimates depend on an assumed missing fraction and model slope for Y5main.
 
-The soft volume range is 36.87–147.5 km³, based on the whole-section single field (73.74 km³). It applies once to the sum.
+The soft volume range is 46.89–187.6 km³, based on the whole-section single field (93.79 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 11 / 11 | 5.462 | 2.083 |
-| Outer quarter | 11 / 11 | 3.852 | 5.548 |
+| Spatial blocks | 11 / 11 | 5.761 | 4.417 |
+| Outer quarter | 11 / 11 | 3.412 | 5.581 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

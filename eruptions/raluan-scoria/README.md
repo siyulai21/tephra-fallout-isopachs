@@ -6,37 +6,37 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Single) · **0.1805 km³** · 26 sections, including 24 complete logs and 2 lower bounds. The segmented exponential beyond 10.6 cm contributes 13.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Single) · **0.2012 km³** · 26 sections, including 24 complete logs and 2 lower bounds. The segmented exponential beyond 9.51 cm contributes 11.2%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 24 / 24 | 0.632 | 0.599 |
-| Spatial blocks · minimum | 2 / 2 | 1.404 | 1.372 |
-| Outer quarter · measured | 7 / 7 | 0.966 | 0.874 |
+| Spatial blocks · measured | 24 / 24 | 0.441 | 0.550 |
+| Spatial blocks · minimum | 2 / 2 | 1.253 | 1.253 |
+| Outer quarter · measured | 7 / 7 | 0.199 | 0.921 |
 
-Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
 ### Joint SPS by phase
 
 The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-| Interactive layer | Bulk km³ | Beyond the supported contour |
+| Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Joint) | 0.1721 | 13.2% |
-| [RS](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/RS) | 0.1721 | 13.2% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Joint) | 0.183 | 13.3% |
+| [RS](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/RS) | 0.183 | 13.3% |
 
 No separate excess map is supported. A subtotal can omit fallout. The RS field represents the full scoria fall as one package. No separate positive differences support a further map.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.09025–0.361 km³, based on the whole-section single field (0.1805 km³). It applies once to the sum.
+The soft volume range is 0.1006–0.4024 km³, based on the whole-section single field (0.2012 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 24 / 24 | 0.580 | 0.599 |
-| Outer quarter | 7 / 7 | 0.909 | 0.874 |
+| Spatial blocks | 24 / 24 | 0.540 | 0.550 |
+| Outer quarter | 7 / 7 | 0.863 | 0.921 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

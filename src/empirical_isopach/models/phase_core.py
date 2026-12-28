@@ -40,14 +40,17 @@ class Core:
 def _amplitude(shape, data):
     """Fit a signed distal discrepancy, counting each sampled position once."""
     t = shape.transport
-    xy, group = np.unique(data.xy[~data.censored], axis=0, return_inverse=True)
+    direct = ~data.censored
+    if isinstance(data, footprints.FieldEvidence):
+        direct &= ~data.reported_minimum
+    xy, group = np.unique(data.xy[direct], axis=0, return_inverse=True)
     x = footprints._chart(xy, shape.earth)
     r = np.linalg.norm(x, axis=1)
     cosine = np.cos(np.arctan2(*x.T)-t.centre)
     use = (r >= t.scale) & (cosine >= np.cos(1./t.zoom))
     if use.sum() < 16:
         return 0.
-    y = data.log_value[~data.censored]
+    y = data.log_value[direct]
     measured = np.array([np.median(y[group.ravel() == i]) for i in np.flatnonzero(use)])
     residual = np.clip(measured-shape.log_cm(xy[use]), -1.5, 1.5)
     relative = r[use]/t.scale

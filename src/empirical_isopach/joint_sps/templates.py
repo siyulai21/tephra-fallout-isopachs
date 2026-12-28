@@ -25,8 +25,7 @@ def atoms(label):
 
 
 def supported(data):
-    # Match SPS fitting at reported thresholds, retaining flags for evaluation.
-    return footprints.supported(replace(data, reported_minimum=None))
+    return footprints.supported(footprints.FieldEvidence.from_rows(data))
 
 
 def packages(table, *, exclude=()):
@@ -70,6 +69,7 @@ class Pooled:
 def split_unit(data, latitude, bearing, xy):
     """Two orientation hypotheses. Fit the shared SPS radial correction to their sum."""
     earth = EarthDomain.wgs84(latitude)
+    data = footprints.FieldEvidence.from_rows(data)
     base = footprints.infer(data, earth, bisector=bearing)
     score = np.column_stack([s.log_cm(data.xy) for s in base])
     memberships = np.exp(score - logsumexp(score, axis=1, keepdims=True))
@@ -105,18 +105,26 @@ class Mesh:
         field = PolarField(self.r, values.reshape(-1, self.m) / np.log(10.), self.axis)
         return project(label, owner, field, data, allow_short=label != "Survey")
 
-    def one(self, label, data):
-        fit = steered_survey.fit(data, self.latitude)
-        if fit.sparse:
+    def one(self, label, data, subtotals=None):
+        sample = footprints.FieldEvidence.from_rows(data.canonical(), subtotals)
+        earth = EarthDomain.wgs84(self.latitude)
+        model = steered_survey._shape(sample, earth)
+        if model is None:
             return None
-        return self.project(label, label, data, fit.median(self.xy))
+        thinning = steered_survey._thinning(sample, earth, model)
+        raw = model.logs(self.xy)[:, 0]
+        return self.project(label, label, data, thinning.apply(raw, model.pivot[0], earth.rho(self.xy)))
 
 
 def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
     """Fit every owner at its own locations. Withhold an unresolved terminal band."""
     sections = reduce_sections(table)
     mesh = Mesh(table.data, table.vent[1], resolution)
-    reference = mesh.one("Survey", sections.data) if supported(sections.data) else None
+    limits = {row.evidence for row, flag in zip(table.readings, table.data.reported_minimum, strict=True) if flag}
+    observed = [row for row, status, sources in zip(sections.data.row_ids, sections.completeness,
+                                                   sections.evidence, strict=True)
+                if status == "partial" and limits.isdisjoint(sources)]
+    reference = mesh.one("Survey", sections.data, observed) if supported(sections.data) else None
     named, failed = [], []
     for label, data in packages(table, exclude=exclude).items():
         if split and label == split[0]:
