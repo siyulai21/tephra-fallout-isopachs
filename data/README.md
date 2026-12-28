@@ -4,6 +4,8 @@ The dataset catalogue pairs each accepted CSV with its source audit and model se
 
 The source audits explain how published observations became model inputs. An evidence ID identifies a source row, its reported units, any conversion and its use as a thickness measurement, a bound or a contextual record. Use the registered CSV for a new fit. A case can have a newer field audit than its last published fits. The accepted-input index links each current source selection to the table used for fitting. [Source audits](audits/README.md) · [Source material](sources/README.md)
 
+The [accepted datasets index](inputs/README.md) preserves the exact source survey wording required for historical replay. Its point convention applies to the **Fitting CSV**. Select the phase table for the current section method.
+
 For every registered eruption, `reported_file` identifies the geological table and `file` identifies its signed survey fitting table. Both retain the source row order. Keep separate paths even when no reported minima need conversion and the bytes agree. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
 Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. When revising a wrapped case, mark the original entry in `previous_inputs` with `"wrapped_archive": true` to keep its CSVs, audit and probe inventory tied to the historical fit. The live interactive atlas and master export use the current entry. See the [Shikotsu core corrections](audits/shikotsu-1/README.md#pacific-core-corrections).

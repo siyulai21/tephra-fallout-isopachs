@@ -70,39 +70,22 @@ Compared with the [previous publication](https://github.com/siyulai21/tephra-fal
 
 ### Final section update
 
-Re-evaluate observed beds and section totals jointly, including undifferentiated complete logs with zero or negative initial excess. Apply a one-sided survival score to observed minima. Reserve the lower endpoints of directly resolved packages before evaluating a finite section ceiling. Update amounts and smooth directional reaches together, rebuild segmented maps and test objective, budget, volume and shape safeguards. A rejected step retains the initial fit. The production model allows **zero or one** unassigned field. [Multiple unassigned lobes](unassigned-lobes.md) remain experimental.
+Re-evaluate observed beds and section totals jointly, including undifferentiated complete logs with zero or negative initial excess. Apply a one-sided survival score to observed minima. Reserve the lower endpoints of directly resolved packages before evaluating a finite section ceiling. Update amounts and smooth directional reaches together, rebuild segmented maps and test objective, budget, volume and shape safeguards. A rejected step retains the initial fit. The production model allows **zero or one** unassigned field.
 
 ## Using the phase register
 
 The [18 register attributes](../NEW_ERUPTION.md#phase-table-columns) locate vents, sites, logs (SectionID) and readings (EvidenceID). The phase download links rows to operators, fields, section roles and sources. Site and Reference carry no weights. Check Kind against ThicknessCompleteness before using bounds. SequenceScope, Phases and PhaseAttribution set membership. SectionCompleteness governs sums, bounds and residuals.
 
-Among the 8,673 readings, 5,515 supply direct package constraints, 28 supply explicit mixtures, 108 provide ceilings and 36 provide floors. The remaining 2,986 have no package operator. They retain any defensible section role. A measured A+B+C can cap a represented A+B even without a C map. Measured A can supply a floor for inseparable A+B. Use only a guaranteed intersection for a ceiling or a mapped superset covering every interpretation for a floor. Prefer the ceiling if both apply. Use the high interval endpoint for a ceiling and the low endpoint for a floor. A minimum supplies no ceiling and an upper limit supplies no floor.
+A pooled A+B+C reading can cap mapped A+B. An observed A can supply a floor for an inseparable A+B package. Use only the common represented subset for a ceiling and a represented superset covering every interpretation for a floor. The [operator and event rules](section-evidence.md#what-one-log-can-tell-us) explain the distinction between a structural constraint and a reported lower limit.
 
 ## Contour review
 
-Review the full deposit, regional extent and vent together for every layer. The [naturalness checks](contour-naturalness.md) cover 658 displayed levels across 155 additive fields, plus 465 checks at 0.1, 0.25 and 0.5 cm. Every component loop contains the vent. At the 2% perimeter scale no individual field turns inward by 20° or more. The elongated tip of Askja D turns outward by 97.9° at 16 cm under both methods and remains above 95° on two finer grids. Kelud’s 1 cm B subtotal fails the directional check against whole sections. It passes against B measurements. The joint 1 cm contour reaches N100 and U26 in the west, clearing the flag. It still includes three thin northern sites. At N81 the estimate falls from 2.15 to 1.99 cm against 0.1–0.2 cm measured. B alone gives 1.50 cm there. Changing the unassigned footprint cannot correct that overprediction.
-
-The [Millennium eruption](../../eruptions/b-tm/README.md) unassigned field retains one outward flag at the eastern tip of the 4 cm contour. The turn is 90.4° on the published mesh. At 433 by 720 and 577 by 960 nodes it measures 89.0° and 89.2°. Total volume changes by less than 0.12%. Keep the warning. Wider 5% chords also flag elongated tips. Among the 497 displayed and 201 additional checks on combined fields, inspect Askja D, the Millennium tip, Pinatubo at 1 cm and below and Spurr at 0.1 and 0.25 cm. Summing lobes with different axes can create shoulders. Smoothness alone cannot establish the right footprint.
+Inspect each named or unassigned lobe at proximal, intermediate and full extents. Use [turns and topology](contour-naturalness.md) to locate features and check against bearings, thickness and sampling. A shoulder where smooth lobes intersect can be natural. Review the sum for physical consistency and report its features separately. An intersection alone does not disqualify the individual lobes.
 
 ## Predictive limits
 
-Refit shapes, support, excess and calibration within four spatial folds and a separate overlapping outer-quarter split by distinct radius. Hold locations together. Compare mean absolute natural-log errors on matched measurements. Controls use training-section SPS or native package SPS before tail replacement and calibration.
-
-| Measured target | Holdout | Scored / eligible | Previous joint | Updated joint | Native control |
-|---|---|---:|---:|---:|---:|
-| Section | Spatial blocks | 1,936 / 2,067 | 1.00513 | 1.00407 | 0.80575 |
-| Section | Outer quarter | 672 / 672 | 1.81798 | 1.81194 | 1.04838 |
-| Package | Spatial blocks | 4,376 / 5,118 | 0.85613 | 0.85595 | 0.78883 |
-| Package | Outer quarter | 761 / 828 | 0.71854 | 0.71824 | 0.61677 |
-
-The [previous model](https://github.com/siyulai21/tephra-fallout-isopachs/tree/55a87ae54dbfaaa4a94cbeec35e0421b6a03d554/src/empirical_isopach/joint_sps) fitted amounts from complete sections and excess geometry from positive differences alone. Both runs cover 44 eruptions. Without Mazama, spatial section error rises 0.0011. For 25 multiple-package cases it changes from 1.06409 to 1.06362 spatially and 1.86709 to 1.86428 distally. Evidence of general improvement is weak.
-
-For bounds the CSV gives log distance to the permitted set, zero inside it. Spatial section error improves for intervals (1.30305 to 1.29036) and worsens for upper limits (0.11036 to 0.11915) and minima (0.38288 to 0.38325). Scores exclude unmatched rows and report coverage separately.
-
-Fuji and Hudson reach 8.82 and 2.67 times their single-field estimates. More than 80% of each sum is extrapolated. The named subtotals for Corbetti, Upper Scoriae 1 and 2, Cape Thera and Middle Pumice fall below half their references. Use the single field for their broader targets. These checks cannot validate an unseen tail, phase attribution or a joint volume interval.
+Refit geometry, support, segmented tails, the single-field reference and excess within each of four spatial folds and a separate overlapping distal split. Move all visits to a position together. Report matched counts and errors by evidence type. The [section study](section-evidence.md#development-comparison) gives the conditional fit comparison. Read the [live component scores](../../comparisons/joint-scores.csv) for the current edition. Scores on measured sections do not independently validate attribution or unassigned geometry.
 
 ## Reproduction
 
-Use [the current section workflow](section-evidence.md#reproduce) for the published estimates. The earlier comparison below documents the development baseline.
-
-Run `python -m scripts.publish_phases mazama` at the repository root for the preferred phase interpretation, component integrals, spatial checks and fold scores. Omit the slug for the full catalogue. Follow the [publication commands](../../scripts/README.md#phase-layers-and-relief) to rebuild summaries and the interactive map. The research command `python -m empirical_isopach.joint_sps mazama --output results/joint-sps --validate --maps` also exports the grids. Each polar grid stores log10 cm at common radii in km and clockwise bearings from north. Use `Joint.log_total` for arbitrary points.
+Use the [section workflow](section-evidence.md#reproduce) for the published estimates. The [earlier calibration study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/docs/methods/joint-sps.md#using-the-phase-register) preserves the old register counts, contour flags, prediction tables, adverse results and replay instructions.

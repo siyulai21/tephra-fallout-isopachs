@@ -1,6 +1,6 @@
 # Reconstruction and evidence protocols
 
-- [Current section likelihood, initialization and validation](section-evidence.md) · [Multiple unassigned lobes experiment](unassigned-lobes.md)
+- [Current section likelihood, initialization and validation](section-evidence.md)
 - [Steered Phase Shapes](steered-single-field.md) (primary single field), [joint SPS](joint-sps.md) (phase maps and additive volumes) and [Regional Reach](regional-flanks.md) (second choice). Earlier editions used [gap thinning](gap-thinning.md) and [transport trend](angular-reach.md#distal-transport-trend).
 - [Contour naturalness and shape metrics](contour-naturalness.md), [method review](../ADDING_METHOD.md), and [output checks](../OUTPUTS.md).
 - [Whole-deposit and thickness–area volumes](wrapped-volume.md) and [contour support](supported-isopachs.md).
