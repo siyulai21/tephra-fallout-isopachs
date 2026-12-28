@@ -178,7 +178,7 @@ function start(atlas, terrain, sources, phaseTables) {
   const selectedJoint = () => !!fieldKey;
   byId("phase-count").textContent = all.filter(e => e.joint).length;
   byId("only-joint").onchange = () => render();
-  byId("single").onclick = () => go(active);
+  byId("single").onclick = () => { location.hash = active.slug + "/Single"; };
   byId("joint").onclick = () => { location.hash = active.slug + "/Joint"; };
   byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
   byId("show-rows").onchange = () => render(true);
@@ -543,15 +543,18 @@ function start(atlas, terrain, sources, phaseTables) {
     const keep = same && (changeRows || byId("keep-view").checked);
     const status = byId("status");
     status.hidden = true;
-    if (next?.joint && encoded) {
+    if (next?.joint && encoded !== "Single") {
       try {
-        key = decodeURIComponent(encoded);
         if (!saved.has(slug)) {
           status.textContent = "Loading phase maps…";
           status.hidden = false;
         }
         phase = await loadPhases(next);
-        if (!phase.keys.includes(key)) throw Error("Unknown phase");
+        // A lone named package can be a subtotal. Keep the single field
+        // available on bare links when there is no decomposition to add.
+        const multiple = next.joint.packages > 1 || phase.components.Unassigned;
+        key = encoded ? decodeURIComponent(encoded) : multiple ? "Joint" : undefined;
+        if (key && !phase.keys.includes(key)) throw Error("Unknown phase");
       } catch (error) {
         if (request !== edition) return;
         // An old layer must never appear under a new phase or eruption.
@@ -565,7 +568,7 @@ function start(atlas, terrain, sources, phaseTables) {
         list();
         status.replaceChildren(element("span", "Could not load this phase. "));
         const back = element("a", "Open the single field");
-        back.href = "#" + slug;
+        back.href = "#" + slug + "/Single";
         status.append(back);
         status.hidden = false;
         console.error(error);

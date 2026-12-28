@@ -37,7 +37,7 @@
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
           <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-biruwa-huechulafquen/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
-          <label class="joint-filter"><input id="only-joint" type="checkbox"> Multiphase maps only <span id="phase-count"></span></label>
+          <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -48,8 +48,8 @@
         <p class="label" id="age"></p>
         <h1 id="name" tabindex="-1"></h1>
         <div id="mode" role="group" aria-label="Reconstruction" hidden>
-          <button id="single" aria-pressed="true">Single field</button>
           <button id="joint" aria-pressed="false">Joint phases</button>
+          <button id="single" aria-pressed="false">Single field</button>
         </div>
         <div id="layer-choice" hidden>
           <label for="field" class="label">Phase or sum</label>
