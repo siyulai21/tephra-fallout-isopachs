@@ -66,6 +66,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums aguilera-a1", ("aguilera-a1",)),
     Check("minimum_fit_inputs --phase-sums fuji-omuro", ("fuji-omuro",)),
     Check("minimum_fit_inputs --phase-sums makushin-driftwood", ("makushin-driftwood",)),
+    Check("minimum_fit_inputs --phase-sums makushin-valley", ("makushin-valley",)),
     Check("minimum_fit_inputs --phase-sums pelee-p1", ("pelee-p1",)),
     Check("minimum_fit_inputs --direct-sections mentolat-men1", ("mentolat-men1",)),
     Check("minimum_fit_inputs --direct-sections monte-burney-mb2", ("monte-burney-mb2",)),
