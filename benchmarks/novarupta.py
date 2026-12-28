@@ -460,6 +460,23 @@ def griggs_beds():
                    SectionCompleteness="complete")
 
 
+def kashvik_beds():
+    """Read only distinct labelled stations on the 1919 graticule."""
+    for row in read_csv(AUDIT / "kashvik.csv"):
+        if row["Decision"] != "use":
+            continue
+        key = row["EvidenceID"]
+        x, y = int(row["X_px"]), int(row["Y_px"])
+        xy = -155 + (x - 1210) / 1984, 58 + (3009 - .006 * x - y) / 3844
+        cm = format(Decimal(row["Feet"]) * Decimal("30.48"), "f").rstrip("0").rstrip(".")
+        rec = record(key, row["Site"], xy, row["Reference"], row["Feet"], row["Review"])
+        obs = observation(rec, cm)
+        if any(row[k] != obs[k] for k in ("Lon", "Lat", "Thickness")):
+            raise ValueError(f"Check Griggs position and feet conversion at {key}")
+        yield dict(phase(obs, key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness="complete")
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -529,6 +546,7 @@ def build():
         raise ValueError("Recheck Shelikof contact pairs")
     current_parts = parts + swan + list(expedition_beds()) + list(kodiak_profiles())
     current_parts.extend(griggs_beds())
+    current_parts.extend(kashvik_beds())
     tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")

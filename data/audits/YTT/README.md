@@ -1,5 +1,7 @@
 # YTT thickness audits
 
+The [SONNE event check](sonne.md) refines the position of SO189-2 36KL. Its 4 cm ash interval and the other 110 observations are unchanged.
+
 The [Unit 2 review](unit2.md) adds two interbeds at Lake Toba to give 111 survey sites and 118 logged sections.
 
 The [hole review](drill-holes.md) distinguishes 116 logged sections from the 109 regional estimates. Hole-specific ranges at U1480 and measurements at U1452 replace the two pooled entries in the phase register.

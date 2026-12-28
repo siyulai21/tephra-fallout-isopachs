@@ -1,6 +1,6 @@
 # Youngest Toba Tuff eruption (YTT)
 
-**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall including two Unit 2 ash beds. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
+**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
@@ -26,17 +26,17 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt/Survey) · Primary YTT airfall including two Unit 2 ash beds
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt/Survey) · Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 111 observations · **1316 km³ of bulk fallout** includes 1219 km³ inside the 0.5 cm isopach and 97 km³ (7.4%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1301 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1316 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/ytt-unit2-reported.csv) · [Fitting CSV](../../data/inputs/ytt-unit2-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt) · [Field provenance](../../data/audits/YTT/unit2-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/unit2.md)
+[Reported CSV](../../data/inputs/ytt-sonne-reported.csv) · [Fitting CSV](../../data/inputs/ytt-sonne-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt) · [Field provenance](../../data/audits/YTT/sonne-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/sonne.md)
 
 [Phase observations](../../data/inputs/ytt-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 74 complete, 44 partial
 
-The 0.5 cm contour encloses 103 of 111 sites, extending north across large gaps. The two Lake Toba markers crowd the vent at regional scale. Local mapped thicknesses of 21.1 and 23.0 cm exceed the 5 cm Unit 2 minima. Their fallout origin remains conditional. **Limited contour support (extended-perimeter).**
+The 0.5 cm outline encloses 103 of 111 sites. The far western lobe spans sparsely sampled ocean. The 35 m position correction south of the equator at 36KL leaves the 4 cm bed unchanged and has little effect on this regional surface. **Limited contour support (extended-perimeter).**
 
 ![Youngest Toba Tuff eruption (YTT) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 

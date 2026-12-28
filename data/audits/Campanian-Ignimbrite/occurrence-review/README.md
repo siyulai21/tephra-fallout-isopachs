@@ -1,8 +1,18 @@
 # Campanian Ignimbrite worldwide occurrence review
 
+## Lake Ohrid terrace cores
+
+[Reported thicknesses](../../../inputs/campanian-ignimbrite-ohrid-reported.csv) · [Fitting data](../../../inputs/campanian-ignimbrite-ohrid-fitting.csv) · [Phase register](../../../inputs/campanian-ignimbrite-phases.csv) · [Current provenance](ohrid-provenance.json) · [Ohrid maps, contacts and position checks](ohrid/README.md)
+
+**Co1200 and Co1201 are separate cores about 1.1 km apart.** [Lindhorst et al. (2010), pp. 3533–3535, 3541](https://doi.org/10.5194/bg-7-3531-2010) locate them on different terraces and describe distinct glass-correlated Y-5 beds. Replace the pooled OH-NE range of 16–35 cm with **35 cm** at OH-Co1200 and **16 cm** at OH-Co1201. Both records represent the visible main bed. Shoreline registration places each core to within several hundred metres. Lake transport could affect the lower terrace in particular.
+
+The current edition applies the [two core records](ohrid/stations.csv) after the [marine station corrections](marine-stations.csv) to the [earlier ledger](localities.csv). It retains 281 locality decisions, 221 accepted sections at 219 positions and 60 archive probes. The survey contains 144 measurements, 55 minima, 12 upper limits and 10 two-ended ranges. The phase table has 257 readings in 162 complete and 59 partial sections. No phase subdivision was inferred at Ohrid.
+
+Current phase SHA-256 is `c29efa6cebd13ccccef0baa67002f101d4cacc058512eac4eaed6e710b29e74c`. See [the previous tables and figures](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs). The remaining sections describe the preceding reviews and their original sample counts.
+
 ## Core positions checked against cruise records
 
-The [station corrections](marine-stations.csv) supersede the coordinates in the [earlier locality ledger](localities.csv) only for the listed IDs. Retain every bed, qualifier and eruption assignment. The [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv) counts each log once. All rows at each affected [section](../../../inputs/campanian-ignimbrite-phases.csv) move together. A shared core can record different eruptions at different depths.
+The [station corrections](marine-stations.csv) supersede the coordinates in the [earlier locality ledger](localities.csv) only for the listed IDs. Retain every bed, qualifier and eruption assignment. The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) counts each log once. All rows at each affected [section](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-phases.csv) move together. A shared core can record different eruptions at different depths.
 
 For **27 Y-5 records** the displacement from two-decimal positions is 153–576 m. Most of this is rounding. The 27 sections contain 31 readings, including four split Plinian and co-ignimbrite pairs. Keep the two measured components disjoint at RC9-191, V10-69, V10-67 and RC9-185. At TR172-42, TR171-21, RC9-189 and RC9-190 the component estimates disagree with the logged beds. Keep the logged beds undivided. V10-68 already matches the station register.
 
@@ -23,7 +33,7 @@ Decimal degrees are degrees plus minutes divided by 60. Retained decimal places 
 
 ### Effect on the Y-5 fit
 
-The [revised fit](../../../../eruptions/campanian-ignimbrite/README.md) gives **344.93 km³** against 344.88 previously. Outer-band intervals cover 49 of 51 measurements in both editions. The median at V10-49 remains low at 3.0 cm against a 10 cm bed. A more precise core location does not resolve local sediment redistribution.
+The [revised fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/eruptions/campanian-ignimbrite/README.md) gives **344.93 km³** against 344.88 previously. Outer-band intervals cover 49 of 51 measurements in both editions. The median at V10-49 remains low at 3.0 cm against a 10 cm bed. A more precise core location does not resolve local sediment redistribution.
 
 ## Local section coverage
 
@@ -66,11 +76,11 @@ The search log gives literal English and regional-language queries, including Cy
 
 The Greek dissertation reports Y-5 collectively in two cores southeast of Syrna. The public abstracts do not identify which hole or holes contain it or give the contacts. The register lists a full-text embargo through June 2028. In Bulgaria the national field inventory locates Toplitsa near Kunino. In Ukraine the glass from Roxolany matches Ciomadul. Croatian excavation reports attribute Ždrilo and Vlakno ash to Neapolitan Yellow Tuff. Northern Eifel mineral profiles, the disturbed Dead Sea horizon, anonymous eastern S2 records and cave shard counts retain the qualifications from the preceding audits. No surveyed absence or zero is implied by unsuccessful searches. [Greek dissertation](https://doi.org/10.12681/eadd/61997) · [Bulgarian excavation register](https://naim.bg/issuesFiles/AOR_2011.pdf) · [Roxolany glass data](https://doi.org/10.1002/jqs.2879) · [Croatian field proceedings](https://www.speleo.hr/wp-content/uploads/2024/12/Speloarh-kongres-2024_Zbornik-sazetaka.pdf)
 
-Run `python -m benchmarks.european_airfall --verify` to replay the reported and fitted tables from the pinned field evidence. [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Principal fit, geographic holdouts and volumes](../../../../eruptions/campanian-ignimbrite/README.md) · [Omission and weaker-bound fits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-occurrences/README.md) · [Preceding immutable edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d15c2be997d63a4a334879a00ab74d65ab1967d4)
+Run `python -m benchmarks.european_airfall --verify` to replay the reported and fitted tables from the pinned field evidence. [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Principal fit, geographic holdouts and volumes](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/eruptions/campanian-ignimbrite/README.md) · [Omission and weaker-bound fits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-occurrences/README.md) · [Preceding immutable edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d15c2be997d63a4a334879a00ab74d65ab1967d4)
 
 ## Plinian and co-ignimbrite phase register
 
-The [phase table](../../../inputs/campanian-ignimbrite-phases.csv) has **256 readings in 220 sections**. It uses the same 218 positions and section keys as the [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv). Two pairs of Italian records coincide only at the precision of S2. Keep Italia28/47 and Italia31/60 separate. The published survey retains one observation per log for the principal reconstruction.
+The [phase table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-phases.csv) has **256 readings in 220 sections**. It uses the same 218 positions and section keys as the [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-occurrence-review-reported.csv). Two pairs of Italian records coincide only at the precision of S2. Keep Italia28/47 and Italia31/60 separate. The published survey retains one observation per log for the principal reconstruction.
 
 SHA-256 of the phase table is `72de91a722215c1527d4abfb1158711bdbbe286287813c1e4259985f90f645ea`.
 

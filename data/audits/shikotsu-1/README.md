@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Chūrui field columns](churui.md) · 27 beds bring the survey to 382 sites. [Reported](../../inputs/shikotsu-1-churui-reported.csv) · [Fitting](../../inputs/shikotsu-1-churui-fitting.csv) · [Ledger](churui.csv) · [Provenance](churui-provenance.json)
+[Nukanai and Tokachi-Ikeda](tokachi.md) add 17 observations, including a Route 38 minimum, for [399 survey sites](../../inputs/shikotsu-1-tokachi-reported.csv).
+
+[Chūrui field columns](churui.md) · 27 beds bring the survey to 382 sites. [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-reported.csv) · [Fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-fitting.csv) · [Ledger](churui.csv) · [Provenance](churui-provenance.json)
 
 [Obihiro field columns](obihiro.md) · Twenty-one additional intervals and one printed minimum bring the survey to 355 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/shikotsu-1-obihiro-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/shikotsu-1-obihiro-fitting.csv) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Receipt](obihiro-provenance.json)
 

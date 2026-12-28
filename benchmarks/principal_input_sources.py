@@ -143,6 +143,13 @@ def provenance_reader(slug):
                 row["source"] += ". Position from " + update["station"] + ", doi:" + update["position_doi"]
                 if update["log_review"]:
                     row["source"] += ". " + update["log_review"]
+        with (AUDITS / "YTT/sonne.csv").open(newline="", encoding="utf-8") as f:
+            for fix in csv.DictReader(f):
+                if fix["Decision"] == "refine":
+                    row = keyed[fix["EvidenceID"]]
+                    row.update(latitude=fix["Lat"], longitude=fix["Lon"])
+                    row["source"] += (". Position from PANGAEA " + fix["Event"] + ", " + fix["UTC"]
+                                      + " UTC, https://www.pangaea.de/expeditions/events/SO189%2F2")
     elif slug == "sakurajima-satsuma":
         keyed = lookup(rows, "evidence_id", accepted="accepted_csv_row")
     elif slug == "sakurajima-anei":

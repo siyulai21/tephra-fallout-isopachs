@@ -55,3 +55,7 @@ The [station sheet](https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02042_1981_20
 ## Chūrui field key
 
 Yamaguchi, S., Satoh, H. and Matsui, M. (2003), 忠類地域の地質, Geological Survey of Japan, AIST (産総研地質調査総合センター), sheet 02059. The contributors extracted [Fig. 23](churui/fig23.png) from [p. 38 of the report](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02059_2003_D.pdf#page=45) and restored ink polarity. The [station map, readings and interpretations](../../audits/shikotsu-1/churui.md) are by the contributors. The base map and panels crediting third-party logs remain at GSJ. [Web terms §1](https://www.gsj.jp/license/license.html) · [Map terms](https://www.gsj.jp/license/index.html)
+
+## Nukanai and Tokachi-Ikeda field columns
+
+Geological Survey of Japan, AIST (産総研地質調査総合センター). Yamaguchi, S. & Satoh, H. (1989), [糠内地域の地質](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02053_1989_D.pdf#page=57), figures 29–31, 33, 34 and 36. Matsui, M. & Yamaguchi, S. (2000), [十勝池田地域の地質](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02043_2000_D.pdf#page=48), figures 26–28. The contributors extracted the [column panels](tokachi/), restored their ink polarity and made the [station plot and thickness interpretations](../../audits/shikotsu-1/tokachi.md). Underlying topographic maps remain at GSJ. [GSJ terms §1](https://www.gsj.jp/license/license.html) · [Map terms](https://www.gsj.jp/license/index.html)

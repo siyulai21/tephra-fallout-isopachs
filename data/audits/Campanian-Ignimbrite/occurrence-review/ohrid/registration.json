@@ -1,0 +1,272 @@
+{
+  "publication": "Lindhorst et al. (2010), Biogeosciences 7, 3531–3548",
+  "doi": "10.5194/bg-7-3531-2010",
+  "pdf_sha256": "b097530d338058a586f8b568d3f325e6c48b5af52dd0ec94071e139ef1c6ec7c",
+  "pdf_images_command": "pdfimages -f 3 -l 4 -png -j bg-7-3531-2010.pdf lin",
+  "figures_license": "CC BY 3.0",
+  "date_utc": "2026-12-28",
+  "shoreline": {
+    "source": "ESA WorldCover 2021 v200",
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.7254221",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E018_Map.tif",
+    "crop_wgs84": [
+      20.55,
+      41.2,
+      20.9,
+      40.85
+    ],
+    "raw_uint8_row_major_sha256": "9e4f041cf65a9552e4545c62ec9affce6eb7e017e95e56933c2746a536522a21",
+    "boundary_csv_sha256": "c2729d24d9ffe6b50168e40adc75eb8b194ca3de23151ac7f58f42fede88445d",
+    "shore_pixels": 9682
+  },
+  "coordinates": {
+    "pixel_origin": "Upper left image corner at (0,0), first pixel centre (0.5,0.5), positive right and down.",
+    "ground_origin_lon_lat": [
+      20.7675,
+      41.0936
+    ],
+    "east_m_per_degree": 84020,
+    "south_m_per_degree": -111055
+  },
+  "panels": {
+    "fig3": {
+      "file": "fig3.jpg",
+      "sha256": "ac02047614bcaabe50610f002395e0c4012038c23e34cdb30f41ee3a41115e30",
+      "width": 1386,
+      "height": 1171,
+      "printed_page": 3534,
+      "source_pixels_top_left": [
+        [
+          541.4065040650406,
+          284.0934959349594
+        ],
+        [
+          448.30172413793105,
+          442.4439655172414
+        ]
+      ],
+      "station_keys": [
+        "Co1200",
+        "Co1201"
+      ],
+      "pixel_origin_for_transform": [
+        541.4065040650406,
+        284.0934959349594
+      ],
+      "initial_parameters": [
+        2230,
+        -850,
+        6.389776357827476,
+        0
+      ],
+      "transform": [
+        2360.33120409,
+        -1333.64568776,
+        5.99385655,
+        -0.06633852
+      ],
+      "metres_per_pixel": 5.9942236,
+      "station_lon_lat": [
+        [
+          20.79559249,
+          41.10560888
+        ],
+        [
+          20.78907557,
+          41.09700677
+        ]
+      ],
+      "core_separation_m": 1101.1,
+      "fit_n": 46,
+      "fit_median_m": 17.68,
+      "fit_max_m": 97.992,
+      "held_out_median_m": 21.5,
+      "held_out_max_m": 102.097,
+      "max_movement_m_by_core": [
+        20.669,
+        16.893
+      ],
+      "spatial_checks": [
+        {
+          "omitted_block": 1,
+          "transform": [
+            2340.92148906,
+            -1326.54280503,
+            5.99085387,
+            -0.10013476
+          ],
+          "max_test_error_m": 79.853
+        },
+        {
+          "omitted_block": 2,
+          "transform": [
+            2365.19040958,
+            -1339.57529889,
+            6.01613923,
+            -0.06062371
+          ],
+          "max_test_error_m": 102.097
+        },
+        {
+          "omitted_block": 3,
+          "transform": [
+            2360.93240858,
+            -1336.07774804,
+            5.99349248,
+            -0.06431738
+          ],
+          "max_test_error_m": 76.056
+        },
+        {
+          "omitted_block": 4,
+          "transform": [
+            2359.01036639,
+            -1334.88217299,
+            5.98401319,
+            -0.06044476
+          ],
+          "max_test_error_m": 64.982
+        },
+        {
+          "omitted_block": 5,
+          "transform": [
+            2361.16009099,
+            -1333.11038745,
+            6.00004007,
+            -0.0760409
+          ],
+          "max_test_error_m": 34.354
+        }
+      ]
+    },
+    "fig2": {
+      "file": "fig2.png",
+      "sha256": "2a43815805c2850c7b03541a9331cfa9eeae5a1a1397bde06f799526ab145712",
+      "width": 686,
+      "height": 983,
+      "printed_page": 3533,
+      "source_pixels_top_left": [
+        [
+          462.125,
+          313.575
+        ],
+        [
+          453.54597701149424,
+          334.8333333333333
+        ],
+        [
+          406.0365853658537,
+          335.8292682926829
+        ]
+      ],
+      "station_keys": [
+        "Co1200",
+        "Co1201",
+        "Co1202"
+      ],
+      "pixel_origin_for_transform": [
+        462.125,
+        313.575
+      ],
+      "initial_parameters": [
+        2230,
+        -850,
+        39.2,
+        0
+      ],
+      "transform": [
+        2141.62360093,
+        -1179.04610618,
+        39.05696788,
+        -0.30217845
+      ],
+      "metres_per_pixel": 39.0581368,
+      "station_lon_lat": [
+        [
+          20.79298945,
+          41.10421678
+        ],
+        [
+          20.78907792,
+          41.09671708
+        ],
+        [
+          20.76699661,
+          41.09623755
+        ]
+      ],
+      "core_separation_m": 895.37,
+      "fit_n": 58,
+      "fit_median_m": 60.862,
+      "fit_max_m": 573.548,
+      "held_out_median_m": 80.38,
+      "held_out_max_m": 604.366,
+      "max_movement_m_by_core": [
+        59.694,
+        62.966,
+        57.894
+      ],
+      "spatial_checks": [
+        {
+          "omitted_block": 1,
+          "transform": [
+            2161.37228241,
+            -1185.76223983,
+            39.09200545,
+            -0.21382612
+          ],
+          "max_test_error_m": 131.119
+        },
+        {
+          "omitted_block": 2,
+          "transform": [
+            2144.68763731,
+            -1187.99770529,
+            39.00663422,
+            -0.36421113
+          ],
+          "max_test_error_m": 429.359
+        },
+        {
+          "omitted_block": 3,
+          "transform": [
+            2188.76533643,
+            -1142.42635896,
+            39.29866036,
+            -0.37330699
+          ],
+          "max_test_error_m": 322.325
+        },
+        {
+          "omitted_block": 4,
+          "transform": [
+            2111.30587255,
+            -1148.00081627,
+            39.02996626,
+            -0.2624106
+          ],
+          "max_test_error_m": 604.366
+        },
+        {
+          "omitted_block": 5,
+          "transform": [
+            2124.63783339,
+            -1177.64223586,
+            39.04491197,
+            -0.34505202
+          ],
+          "max_test_error_m": 136.091
+        }
+      ],
+      "withheld_Co1202_m": 295.951
+    }
+  },
+  "controls_sha256": "7a26deeebb7115b2db546b4269e28e567f005a4427814b28d76438c13e025b92",
+  "table_sha256": "a1277843752705f4f7b9747560632edca3ce8e408d00c47255a301df73c62d8f",
+  "preservation_check": {
+    "sulpizio_pdf_sha256": "55db229230b6a87f74cab6fc6f0f81c9b6e93f90746d9aa6ce60fb901a5123c9",
+    "albrecht_pdf_sha256": "ed039004767f5e02d5594bf28821fa86dbdd3674a874f4030319fde2d46c0dec",
+    "pangaea_770106_text_sha256": "df46dcec787bbcfc4ce18785582bb50445f0fea510e9ba1e1d9f6da3d3a6fbca"
+  }
+}

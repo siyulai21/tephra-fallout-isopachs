@@ -53,7 +53,9 @@ def test_catalog_profile_is_not_applied_by_filename(tmp_path):
     source = resolve_dataset('YTT')
     external = tmp_path/source.name
     shutil.copyfile(source, external)
-    assert dataset_record(source)['audit'] == 'audits/YTT/unit2-provenance.json'
+    assert dataset_record(source)['audit'] == 'audits/YTT/sonne-provenance.json'
+    unit2 = ROOT/'data/replay/ytt-pre-sonne-fitting.csv'
+    assert dataset_record(unit2)['audit'] == 'audits/YTT/unit2-provenance.json'
     marine = ROOT/'data/replay/ytt-pre-unit2-fitting.csv'
     assert dataset_record(marine)['audit'] == 'audits/YTT/marine-provenance.json'
     archive = ROOT/'data/eruptions/YTT_second_review_minimum_fit.csv'

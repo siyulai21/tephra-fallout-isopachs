@@ -2203,15 +2203,27 @@ def novarupta_survey(reported, phases):
     mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
     mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
     survey.extend(expedition_totals(phases))
-    # The Kodiak pits and two Griggs sites each report one 1912 constraint.
+    # The Kodiak pits and Griggs observations each report one 1912 constraint.
     survey.extend({field: bed[field] for field in reported[0]}
-                  for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-")))
+                  for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-", "G19-")))
     return survey
+
+
+def sonne_positions():
+    """Only the 36KL event adds precision to the published station pairs."""
+    return {r["EvidenceID"]: (("99.794", "-0.875"), (r["Lon"], r["Lat"]))
+            for r in rows(DATA / "audits/YTT/sonne.csv") if r["Decision"] == "refine"}
 
 
 def ytt_survey(reported, phases):
     """Keep the marine ranges. Either Unit 2 interbed alone bounds its local total."""
     markers = index(phases, "EvidenceID")
+    for key, (_, position) in sonne_positions().items():
+        bed = markers[key]
+        if (bed["Lon"], bed["Lat"]) != position or "SO189/2_036" not in bed["Reference"]:
+            raise ValueError(f"Check SONNE station {key}")
+        i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
+        reported[i] = dict(reported[i], Lon=position[0], Lat=position[1])
     for loc in rows(DATA / "audits/YTT/unit2.csv"):
         if not loc["reading"]:
             continue
@@ -2280,7 +2292,7 @@ def verify_companions():
                 if rejected.intersection(current) or (log["Lon"], log["Lat"]) != ("130.82696", "32.39968"):
                     raise ValueError("Recheck the P14 excavation decisions")
                 opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
-            if slug in {"aso-4", "sakurajima-bunmei", "shikotsu-1"}:
+            if slug in {"aso-4", "sakurajima-bunmei", "shikotsu-1", "ytt"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")
                 positions = ASO_POSITIONS if slug == "aso-4" else {
@@ -2290,6 +2302,8 @@ def verify_companions():
                 }
                 if slug == "shikotsu-1":
                     positions = SHIKOTSU_POSITIONS
+                if slug == "ytt":
+                    positions = sonne_positions()
                 for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:

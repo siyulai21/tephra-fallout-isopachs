@@ -59,7 +59,7 @@ The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) op
 | Explore the goals or suggest a correction | [Research plan](docs/research/PLAN.md) · [Contributing](CONTRIBUTING.md) |
 | Continue the research | [Session brief](docs/research/SESSION.md) · [Priorities and handovers](docs/research/README.md) · [Decisions and evidence](docs/research/DECISIONS.md) |
 
-**[Steered Phase Shapes](docs/methods/section-evidence.md)** reconstructs 82 eruptions from 7,961 usable sections. The primary single field uses all reported beds through their section totals and bounds. Partial logs supply minima. The signed source survey and the static PDF retain the original survey targets, which can cover a single layer.
+**[Steered Phase Shapes](docs/methods/section-evidence.md)** reconstructs 82 eruptions from 7,987 usable sections. The primary single field uses all reported beds through their section totals and bounds. Partial logs supply minima. The signed source survey and the static PDF retain the original survey targets, which can cover a single layer.
 
 **[Explore joint SPS](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G)**. The atlas opens on the joint map for 34 decompositions. Another 13 have one mappable package and open on the single field. Select **Section totals and bounds** to compare each fitted contribution with the field log, including places with no positive excess. Compare [component volumes](comparisons/joint-volumes.csv) with [withheld predictions](comparisons/joint-scores.csv). The named subtotal can omit fallout.
 

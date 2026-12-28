@@ -1,12 +1,12 @@
 # Campanian Ignimbrite eruption (Campi Flegrei)
 
-**Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
+**Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5) with separate Lake Ohrid terrace cores. [Dating reference](https://doi.org/10.1038/srep45940)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **411.7 km³** · 217 sections, including 161 complete logs and 56 lower bounds. The segmented exponential beyond 1.41 cm contributes 31.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **410.2 km³** · 218 sections, including 162 complete logs and 56 lower bounds. The segmented exponential beyond 1.41 cm contributes 30.9%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
@@ -14,13 +14,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 141 / 141 | 1.682 | 1.607 |
-| Spatial blocks · minimum | 56 / 56 | 0.723 | 0.717 |
-| Spatial blocks · range | 11 / 11 | 0.798 | 0.702 |
-| Spatial blocks · upper | 9 / 9 | 0.046 | 0.046 |
-| Outer quarter · measured | 51 / 51 | 1.021 | 1.012 |
-| Outer quarter · range | 1 / 1 | 0.366 | 0.315 |
-| Outer quarter · upper | 3 / 3 | 0.131 | 0.148 |
+| Spatial blocks · measured | 143 / 143 | 1.687 | 1.606 |
+| Spatial blocks · minimum | 56 / 56 | 0.709 | 0.701 |
+| Spatial blocks · range | 10 / 10 | 0.845 | 0.761 |
+| Spatial blocks · upper | 9 / 9 | 0.048 | 0.048 |
+| Outer quarter · measured | 51 / 51 | 1.024 | 1.020 |
+| Outer quarter · range | 1 / 1 | 0.372 | 0.352 |
+| Outer quarter · upper | 3 / 3 | 0.137 | 0.143 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
 
@@ -30,47 +30,47 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 370.7 | 37.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.11 | 84.7% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 4.361 | 77.0% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.43 | 85.1% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.195 | 92.6% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 5.125 | 88.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 354.6 | 34.9% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 370.2 | 36.6% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.18 | 84.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 4.381 | 77.0% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 5.453 | 85.1% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.197 | 92.6% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 5.151 | 88.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 354 | 34.4% |
 
-All 161 complete sections constrained unassigned fallout. 147 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The extensive Y-5 blanket could include major co-ignimbrite fallout. Sparse B, C and D constraints leave its share highly uncertain.
+All 162 complete sections constrained unassigned fallout. 148 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The two Lake Ohrid terraces record different Y-5 thicknesses. Neither resolves Plinian and co-ignimbrite contributions. Sparse B, C and D constraints leave the share of later fallout highly uncertain.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
 Only one bracket constrains the extrapolation for B, C, D.
 
-The soft volume range is 205.8–823.3 km³, based on the whole-section single field (411.7 km³). It applies once to the sum.
+The soft volume range is 205.1–820.4 km³, based on the whole-section single field (410.2 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 120 / 141 | 1.403 | 1.708 |
-| Outer quarter | 51 / 51 | 0.580 | 1.012 |
+| Spatial blocks | 122 / 143 | 1.398 | 1.708 |
+| Outer quarter | 51 / 51 | 0.579 | 1.020 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Survey) · Plinian and co-ignimbrite airfall (Y-5)
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Survey) · Plinian and co-ignimbrite airfall (Y-5) with separate Lake Ohrid terrace cores
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 220 observations · **415.4 km³ of bulk fallout** includes 279.6 km³ inside the 1.41 cm isopach and 135.8 km³ (32.7%) in the segmented exponential tail. The extended-perimeter screen retains 36 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 386 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 415.4 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 221 observations · **413.6 km³ of bulk fallout** includes 280 km³ inside the 1.41 cm isopach and 133.6 km³ (32.3%) in the segmented exponential tail. The extended-perimeter screen retains 36 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 384.7 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 413.6 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/campanian-ignimbrite-ohrid-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-ohrid-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
 
-[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 161 complete, 59 partial
+[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [221 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 162 complete, 59 partial
 
-The rounded inner rings smooth large differences among rim sites. Farther out the axis swings northeast. The Black Sea and eastern Mediterranean flanks rely heavily on extrapolation. The extended screen increases absolute log error in the exploratory quadrant holdouts. **Limited contour support (extended-perimeter).**
+The 2 cm outline encloses 209 of 221 sites. The east-northeast lobe extends well beyond the main Mediterranean core cluster. The field cannot resolve the contrast between 35 and 16 cm on neighbouring Lake Ohrid terraces. **Limited contour support (extended-perimeter).**
 
 ![Campanian Ignimbrite eruption (Campi Flegrei) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 208 of 220 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **6.62 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 209 of 221 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **6.53 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -85,9 +85,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 142 | 1.888 | 94.8% | 55 | 1.021 | 1.442 |
-| Quadrants | 142 | 2.020 | 96.8% | 55 | 1.770 | 2.003 |
-| Outer distance band | 51 | 1.600 | 96.1% | 0 | — | 0.927 |
+| Geographic blocks | 144 | 1.943 | 94.9% | 55 | 1.165 | 1.492 |
+| Quadrants | 144 | 2.009 | 96.8% | 55 | 1.766 | 1.973 |
+| Outer distance band | 52 | 1.602 | 96.2% | 0 | — | 0.927 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -95,9 +95,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 442.6 | 384.6 | 1682 | 1682 |
+| 441.2 | 383.3 | 1680 | 1680 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 237 and 1.01e+03 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 237 and 999 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

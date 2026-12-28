@@ -620,14 +620,30 @@
       "presentation": {
         "title": "Youngest Toba Tuff eruption (YTT)",
         "age": "73.88 ± 0.32 ka",
-        "target": "Primary YTT airfall including two Unit 2 ash beds",
+        "target": "Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix",
         "age_source": "https://doi.org/10.1073/pnas.1208178109"
       },
-      "file": "inputs/ytt-unit2-fitting.csv",
-      "audit": "audits/YTT/unit2-provenance.json",
+      "file": "inputs/ytt-sonne-fitting.csv",
+      "audit": "audits/YTT/sonne-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/ytt-unit2-reported.csv",
+      "reported_file": "inputs/ytt-sonne-reported.csv",
       "previous_inputs": [
+        {
+          "file": "replay/ytt-pre-sonne-fitting.csv",
+          "reported_file": "replay/ytt-pre-sonne-reported.csv",
+          "audit": "audits/YTT/unit2-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Youngest Toba Tuff eruption (YTT)",
+            "age": "73.88 ± 0.32 ka",
+            "target": "Primary YTT airfall including two Unit 2 ash beds",
+            "age_source": "https://doi.org/10.1073/pnas.1208178109"
+          },
+          "phases_file": "replay/ytt-pre-sonne-phases.csv",
+          "revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
+          "sha256": "b452023b91dda883629a1ce97432803b92654a19c2fbabba8fd199093c59015e",
+          "reported_sha256": "e8c6e2e2dfe262122911b84aa5bc40dc25358b7789f178d292941911f8cc869d"
+        },
         {
           "phase_baseline": true,
           "file": "replay/ytt-pre-unit2-fitting.csv",
@@ -1299,16 +1315,40 @@
       "presentation": {
         "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
         "age": "39.85 ± 0.14 ka",
-        "target": "Plinian and co-ignimbrite airfall (Y-5)",
+        "target": "Plinian and co-ignimbrite airfall (Y-5) with separate Lake Ohrid terrace cores",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "inputs/campanian-ignimbrite-occurrence-review-fitting.csv",
-      "audit": "audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json",
+      "file": "inputs/campanian-ignimbrite-ohrid-fitting.csv",
+      "audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/campanian-ignimbrite-occurrence-review-reported.csv",
+      "reported_file": "inputs/campanian-ignimbrite-ohrid-reported.csv",
       "phases_file": "inputs/campanian-ignimbrite-phases.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/campanian-ignimbrite-pre-ohrid-fitting.csv",
+          "reported_file": "replay/campanian-ignimbrite-pre-ohrid-reported.csv",
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
+          "presentation": {
+            "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
+            "age": "39.85 ± 0.14 ka",
+            "target": "Plinian and co-ignimbrite airfall (Y-5)",
+            "age_source": "https://doi.org/10.1038/srep45940"
+          },
+          "phases_file": "replay/campanian-ignimbrite-pre-ohrid-phases.csv",
+          "revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
+          "sha256": "1e3f93e424258dfe7bc1fb1810d6f6a417bb48b8d48a23969dca3f09daa0b747",
+          "reported_sha256": "240a6389aa287df73bb8b97569ff3fbde4b7e7f56b9dbcdb6a6396656ec60322"
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json",
+          "audit_case": "principal",
+          "revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
+          "file": "replay/campanian-ignimbrite-pre-ohrid-reported.csv",
+          "sha256": "240a6389aa287df73bb8b97569ff3fbde4b7e7f56b9dbcdb6a6396656ec60322"
+        },
         {
           "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
           "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv",
@@ -1631,15 +1671,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys",
+        "target": "Preserved fallout including the Nukanai and Tokachi-Ikeda sections",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-churui-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-churui-reported.csv",
-      "audit": "audits/shikotsu-1/churui-provenance.json",
+      "file": "inputs/shikotsu-1-tokachi-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-tokachi-reported.csv",
+      "audit": "audits/shikotsu-1/tokachi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-tokachi-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-tokachi-reported.csv",
+          "audit": "audits/shikotsu-1/churui-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-tokachi-phases.csv",
+          "revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
+          "sha256": "f827f357ec15825361d0d3e21f65e85ee7a93b751aaa9f5554cd93ae852e8c57",
+          "reported_sha256": "a8775220753c15c67c846d41f6ed638ae157af3493524d79404729cd2fbf84e7"
+        },
         {
           "file": "replay/shikotsu-1-pre-churui-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-churui-reported.csv",
@@ -3098,16 +3155,33 @@
       "presentation": {
         "title": "Novarupta (Katmai)",
         "age": "6–8 June 1912",
-        "target": "Episodes I–III, island ash, Kodiak soil profiles and Cook Inlet reports",
+        "target": "Episodes I–III, Kodiak soils and observed Katmai coast fallout",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
-      "file": "inputs/novarupta-1912-griggs-fitting.csv",
-      "reported_file": "inputs/novarupta-1912-griggs-reported.csv",
+      "file": "inputs/novarupta-1912-kashvik-fitting.csv",
+      "reported_file": "inputs/novarupta-1912-kashvik-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/griggs-provenance.json",
+      "audit": "audits/novarupta-1912/kashvik-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-kashvik-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-kashvik-reported.csv",
+          "audit": "audits/novarupta-1912/griggs-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Episodes I–III, island ash, Kodiak soil profiles and Cook Inlet reports",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-kashvik-phases.csv",
+          "revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
+          "sha256": "17a7ae585f4d61dbb221e72cb3b36865a37feaa7a5b0588bc3ada693c04aa328",
+          "reported_sha256": "8650526b15af2db98236d3842b1c2b9632e281d7eb87a267bf56a67ceb0fc03e"
+        },
         {
           "file": "replay/novarupta-1912-pre-griggs-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-griggs-reported.csv",

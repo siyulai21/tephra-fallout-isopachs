@@ -1,6 +1,6 @@
 # Chinitna Bay and the Kalsin Bay hill
 
-[Field crosswalk](griggs.csv) · [Reported observations](../../inputs/novarupta-1912-griggs-reported.csv) · [Fitting table](../../inputs/novarupta-1912-griggs-fitting.csv) · [Phase register](../../inputs/novarupta-1912-phases.csv) · [Earlier survey](RIEGER.md)
+[Field crosswalk](griggs.csv) · [Reported observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/novarupta-1912-griggs-reported.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/novarupta-1912-griggs-fitting.csv) · [Phase register](../../inputs/novarupta-1912-phases.csv) · [Earlier survey](RIEGER.md)
 
 The 1913 field account adds a **reported ceiling of 2.54 cm at Chinitna Bay** and **27.94 cm on a hill near Kalsin Bay**. This brings the survey to 100 positions with 73 measurements, 17 minima, eight ranges and two ceilings. Both readings concern the local June 1912 fall as a whole. Neither separates Episodes I–III or establishes that every episode reached the site. Keep one undifferentiated distal row per locality with unknown phase attribution. The apparent precision comes from converting inches at 2.54 cm per inch.
 

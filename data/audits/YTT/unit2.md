@@ -1,6 +1,6 @@
 # Lake Toba · Ash between the Unit 2 ignimbrites
 
-[Reported survey](../../inputs/ytt-unit2-reported.csv) · [Fitting input](../../inputs/ytt-unit2-fitting.csv) · [Phase register](../../inputs/ytt-phases.csv) · [Station ledger](unit2.csv) · [Checksums](unit2-provenance.json) · [Previous marine audit](marine.md)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/ytt-unit2-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/ytt-unit2-fitting.csv) · [Phase register](../../inputs/ytt-phases.csv) · [Station ledger](unit2.csv) · [Checksums](unit2-provenance.json) · [Previous marine audit](marine.md)
 
 Two exposures each contain **about 5 cm of ash**. The survey now covers 111 locations. The 118 sections in the phase register retain the seven [separate recoveries](drill-holes.md) at previously represented stations. The new constraints are conditional on an airborne origin for the interbed.
 
