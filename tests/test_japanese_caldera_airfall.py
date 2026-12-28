@@ -82,14 +82,29 @@ def test_shikotsu_core_constraints_and_archived_station_order():
         scale = float(field["ScalePxPerMetre"])
         assert int(field["Lower_cm"]) == 100 * (span - 6) // (scale + 4)
         assert int(field["Upper_cm"]) == -(-100 * (span + 6) // (scale - 4))
+    candidates = read_csv(ROOT / "data/audits/shikotsu-1/taiki.csv")
+    taiki = {r["Candidate"]: r for r in candidates if r["Decision"] == "accept"}
+    assert len(candidates) == 66 and len(taiki) == 17
+    assert current.keys().isdisjoint(r["Candidate"] for r in candidates if r["Decision"] == "hold")
+    printed = {"TK74-71B80802": "85", "TK74-71B80902": "38", "TK74-71B81201": "16", "K72-Me-01": "80"}
+    for key, field in taiki.items():
+        assert int(field["Separation_m"]) > 600
+        if key in printed:
+            continue
+        span = int(field["BaseY"]) - int(field["TopY"])
+        scale = float(field["ScalePxPerMetre"])
+        assert int(field["Lower_cm"]) == 100 * (span - 6) // (scale + 4)
+        assert int(field["Upper_cm"]) == -(-100 * (span + 6) // (scale - 4))
     assert {"NU89-02", "NU89-15"}.isdisjoint(tokachi)
     assert {"CH03-12", "CH03-15", "CH03-17"}.isdisjoint(churui)
     assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
-                             *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai]
-    for key, log in (taisho | obihiro | churui | tokachi | kamisatsunai).items():
+                             *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai, *taiki]
+    for key, log in (taisho | obihiro | churui | tokachi | kamisatsunai | taiki).items():
         row = current[key]
         assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
-        if key == "CH03-01":
+        if key in printed:
+            assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == printed[key]
+        elif key == "CH03-01":
             assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "15"
         elif key == "KS79-19":
             assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "65"

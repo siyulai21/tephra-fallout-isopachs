@@ -1637,7 +1637,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
     route, = groups["TI00-12"]
     assert (route["Kind"], route["Limit_cm"], route["SectionCompleteness"]) == ("lower_limit", "20", "partial")
-    assert len(survey) == 416 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 433 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -2035,9 +2035,11 @@ def test_cape_tripiti_pumice_catcher_and_distal_beds():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fitted = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 8 and groups.keys() == survey.keys() == fitted.keys()
-    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 8
-    assert groups.keys() == {"SAN15-39", "KL49"} | {s["EvidenceID"] for s in ledger if s["EvidenceID"]}
+    assert len(groups) == 9 and groups.keys() == survey.keys() == fitted.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 9
+    assert int(survey["U1600A"]["Thickness"]) == 128 - 105
+    assert "Tentative CA5" in survey["U1600A"]["Reference"]
+    assert groups.keys() == {"SAN15-39", "KL49", "U1600A"} | {s["EvidenceID"] for s in ledger if s["EvidenceID"]}
     for key, (bed,) in groups.items():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert bed["Kind"] == "measurement" and bed["Thickness"] == fitted[key]["Thickness"]
@@ -2132,7 +2134,13 @@ def test_upper_scoriae_2_rim_and_cored_fallout():
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
     groups = sections(slug)
-    assert len(groups) == 24 and groups.keys() == survey.keys() == fits.keys()
+    assert len(groups) == 26 and groups.keys() == survey.keys() == fits.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 26
+    for key, span in (("U1593A", 112 - 96), ("U1593B", 121 - 120)):
+        bed, = groups[key]
+        assert bed["SectionCompleteness"] == "partial"
+        assert bed["Kind"] == "lower_limit" and bed["Phases"] == "undifferentiated"
+        assert bed["Limit_cm"] == fits[key]["Thickness"] == fits[key]["Reported_lower_limit_cm"] == str(span)
     marks = read(folder / "marks.csv")
     assert [r["Mark"] for r in marks] == [f"D{i:02d}" for i in range(1, 17)]
     assert [int(r["Read_cm"]) for r in marks] == [
@@ -2159,7 +2167,7 @@ def test_upper_scoriae_2_rim_and_cored_fallout():
     assert len(ledger) == 60 and sum(int(r["TableRows"]) for r in ledger) == len(source)
     layers = [r for r in source if re.fullmatch(r"Upper *Scoriae? *2", r["Eruption"], re.I)]
     assert len(layers) == len(stations) == 7
-    assert set(groups) == {r["EvidenceID"] for r in marks + list(stations.values())} | {"KL49"}
+    assert set(groups) == {r["EvidenceID"] for r in marks + list(stations.values())} | {"KL49", "U1593A", "U1593B"}
     for layer in layers:
         record = stations[layer["Event"]]
         key = record["EvidenceID"]

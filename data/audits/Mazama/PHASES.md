@@ -1,8 +1,8 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [374 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [378 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
 
-The [Deschutes County profiles](DESCHUTES.md) add three conditional ceilings to the preceding [Oregon soil survey](OREGON-SOILS.md). The subsequent [Paulina](PAULINA.md) and [Blue Mountains](BLUES.md) surveys add nine and twenty complete local packages by inference. The register now has 587 readings at 383 sections.
+The [Deschutes County profiles](DESCHUTES.md) add three conditional ceilings to the preceding [Oregon soil survey](OREGON-SOILS.md). The subsequent [Paulina](PAULINA.md) and [Blue Mountains](BLUES.md) surveys add nine and twenty complete local packages by inference. The [Kweo pit](KWEO.md) and [Washington and Alberta cores](PEAT-CORES.md) add four more. The register now has 591 readings at 387 sections.
 
 In the earlier Section 5 comparison, assigning the residual bed to UPU changes the [joint sum](../../../eruptions/mazama/README.md#joint-sps-by-phase) from 181.97 to 182.09 km³. Measured package loss over 282 held-out predictions falls from 0.830 to 0.828. The 49 measured section predictions retain block loss of 1.444. The principal survey and single-field estimate are unchanged.
 

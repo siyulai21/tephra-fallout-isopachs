@@ -1,0 +1,55 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "74aef33195228d3660a27f13f32c2ff1e8b8a13fe4bab5038c994b99976d991a",
+      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2."
+    }
+  },
+  "accounts": "audits/shikotsu-1/taiki.md",
+  "previous_audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
+  "previous_revision": "061d0c0479e127b239055031968db0f29a6a7781",
+  "phase_register": "inputs/shikotsu-1-phases.csv",
+  "phase_sha256": "01b2b721b0cf065a255f9523b83cd963043948d20e7506ecb6a56d88d59a3c2f",
+  "fitting_sha256": "c82b2383f5e94eb45ae33fffc13d200e04f5e74124946a507230a741eb885bb8",
+  "rows_fitted": 433,
+  "reported_events": {
+    "measurement": 242,
+    "lower_limit": 58,
+    "interval": 127,
+    "upper_limit": 6
+  },
+  "distinct_fitted_coordinates": 433,
+  "phase_rows": 444,
+  "section_counts": {
+    "complete": 368,
+    "partial": 68
+  },
+  "prior_phase_sha256": "2a718dff7aa02b36dd8bc731593b7a1bcfdeb4f4f560440087de74ab1f786bb4",
+  "source_sha256": {
+    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d"
+  },
+  "files": {
+    "audits/shikotsu-1/kamisatsunai-provenance.json": "94b13094c423c6084dfc2ef3c6281359920202c1f767e97dfaec2fa2434397b4",
+    "audits/shikotsu-1/taiki.csv": "51c26e105acca47296b38df3d34ea523551d8bb9e92dd77fbbd4c008efeaede8",
+    "sources/shikotsu-1/taiki/fig22.png": "03e7babda42f19529cf3d7b822e7d3778226de49f71d653558bbdcd42798fe08",
+    "sources/shikotsu-1/taiki/fig23.png": "389f7bb072cd67d9d595eb241ddadf878c5b4b34663d9dc0474e72657dae81b3",
+    "sources/shikotsu-1/taiki/fig24.png": "1846a88e5bf9b9bdf8da21e4891e4855532e2b2e3b68837e317576444f85e0b1",
+    "sources/shikotsu-1/taiki/fig25.png": "7afa38b027e06f4f8231327710b6c18ce4ba1dabf4cdf8d191953cb800ad6f01",
+    "sources/shikotsu-1/taiki/fig26.png": "369660452265604f7d06257993a3274dc0bd80d3060a4bb75cf08cce05c75824",
+    "sources/shikotsu-1/taiki/fig27.png": "863fb52d209a1d969b330daeb5dde972e0a15a6d01fee926431d38c4a236bd34",
+    "sources/shikotsu-1/taiki/fig34.png": "b931ce5a4d51e9e61974cd5a910ce82f223eaa73f2d2a9ffe152926e0072a5df",
+    "sources/shikotsu-1/taiki/fig41.png": "78cbb5de6e770ad31bf4fab46c8894ace588d9508550b49f1741799a2e8c98bd",
+    "sources/shikotsu-1/taiki/fig43.png": "55d75ccab1f08b9f0a07b6fb0c3d0f45618b52f98f3af6009dd43ccc1e2a1e88",
+    "inputs/shikotsu-1-taiki-reported.csv": "74aef33195228d3660a27f13f32c2ff1e8b8a13fe4bab5038c994b99976d991a",
+    "inputs/shikotsu-1-taiki-fitting.csv": "c82b2383f5e94eb45ae33fffc13d200e04f5e74124946a507230a741eb885bb8",
+    "inputs/shikotsu-1-phases.csv": "01b2b721b0cf065a255f9523b83cd963043948d20e7506ecb6a56d88d59a3c2f"
+  },
+  "ledger": "audits/shikotsu-1/taiki.csv",
+  "ledger_sha256": "51c26e105acca47296b38df3d34ea523551d8bb9e92dd77fbbd4c008efeaede8",
+  "upstream_sha256": {
+    "https://www.hro.or.jp/upload/29691/kushiro63.pdf": "91fd5d33c40bf60cf861a5c207d9af6050b190030e4b04da28394aafffac6bf3",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/11/4/11_4_161/_pdf/-char/ja": "7c805af23f26bb9cf365d03ad121d915c88e9aea1b97499ccc185e41f1662597",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02064_1974_D.pdf": "dd91e7842f2cb021f2aa6fe07bb061de0121df6a34832fde90c487967c08e226",
+    "https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02064_1974_200dpi.jpg": "ecc9d13c779252f3be7cf4281ed84fcd4cc7e2a2ffebb3ee118bff538d30fefc"
+  }
+}

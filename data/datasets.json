@@ -27,11 +27,28 @@
         "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-kweo-fitting.csv",
-      "audit": "audits/Mazama/kweo-provenance.json",
+      "file": "inputs/mazama-peat-cores-fitting.csv",
+      "audit": "audits/Mazama/peat-cores-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-peat-cores-fitting.csv",
+          "reported_file": "replay/mazama-pre-peat-cores-reported.csv",
+          "audit": "audits/Mazama/kweo-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall including qualified limits from Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-peat-cores-phases.csv",
+          "revision": "061d0c0479e127b239055031968db0f29a6a7781",
+          "sha256": "b6b6f9b18d42e1e3d0db5dfd6f5519146cb6ec5e1048577d9e9b886d5e54aec8",
+          "reported_sha256": "e71e5978f939531edbff4720d57395adc183e9b4c41754c8ef0b9f5271f43ee9"
+        },
         {
           "file": "replay/mazama-pre-kweo-fitting.csv",
           "reported_file": "replay/mazama-pre-kweo-reported.csv",
@@ -288,7 +305,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-kweo-reported.csv",
+      "reported_file": "inputs/mazama-peat-cores-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -1677,15 +1694,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout including the Kamisatsunai, Nukanai and Tokachi-Ikeda sections",
+        "target": "Preserved fallout including Taiki and adjacent Tokachi sections",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-kamisatsunai-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-kamisatsunai-reported.csv",
-      "audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
+      "file": "inputs/shikotsu-1-taiki-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-taiki-reported.csv",
+      "audit": "audits/shikotsu-1/taiki-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-taiki-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-taiki-reported.csv",
+          "audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout including the Kamisatsunai, Nukanai and Tokachi-Ikeda sections",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-taiki-phases.csv",
+          "revision": "061d0c0479e127b239055031968db0f29a6a7781",
+          "sha256": "928ab9c7ff1dde9422e113b30b94c31e3173cef85e0a463b3ff019dd63365e70",
+          "reported_sha256": "754dc86bde364b2590fb26fcf024094bd37051174742cba47775616e2cb50169"
+        },
         {
           "file": "replay/shikotsu-1-pre-kamisatsunai-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-kamisatsunai-reported.csv",
@@ -4051,13 +4085,31 @@
         "target": "Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/cape-tripiti-fitting.csv",
-      "reported_file": "inputs/cape-tripiti-reported.csv",
+      "file": "inputs/cape-tripiti-iodp398-fitting.csv",
+      "reported_file": "inputs/cape-tripiti-iodp398-reported.csv",
       "phases_file": "inputs/cape-tripiti-phases.csv",
-      "audit": "audits/cape-tripiti/provenance.json",
+      "audit": "audits/cape-tripiti/iodp398-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
-      "validation_design": "wrapped-outer-only-v1"
+      "validation_design": "wrapped-outer-only-v1",
+      "previous_inputs": [
+        {
+          "file": "replay/cape-tripiti-pre-iodp398-fitting.csv",
+          "reported_file": "replay/cape-tripiti-pre-iodp398-reported.csv",
+          "audit": "audits/cape-tripiti/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Cape Tripiti (Santorini, Greece)",
+            "age": "ca. 27.5 ka BP",
+            "target": "Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/cape-tripiti-pre-iodp398-phases.csv",
+          "revision": "061d0c0479e127b239055031968db0f29a6a7781",
+          "sha256": "7662eaf470b84958081d043600cbb96094c344a1c7216065422f795497bd743a",
+          "reported_sha256": "7662eaf470b84958081d043600cbb96094c344a1c7216065422f795497bd743a"
+        }
+      ]
     },
     {
       "name": "Belbaşhanı, Hasandağ",
@@ -4084,12 +4136,30 @@
         "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
         "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
       },
-      "file": "inputs/upper-scoriae-2-fitting.csv",
-      "reported_file": "inputs/upper-scoriae-2-reported.csv",
+      "file": "inputs/upper-scoriae-2-iodp398-fitting.csv",
+      "reported_file": "inputs/upper-scoriae-2-iodp398-reported.csv",
       "phases_file": "inputs/upper-scoriae-2-phases.csv",
-      "audit": "audits/upper-scoriae-2/provenance.json",
+      "audit": "audits/upper-scoriae-2/iodp398-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/upper-scoriae-2-pre-iodp398-fitting.csv",
+          "reported_file": "replay/upper-scoriae-2-pre-iodp398-reported.csv",
+          "audit": "audits/upper-scoriae-2/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Upper Scoriae 2 (Santorini, Greece)",
+            "age": "54 ± 3 ka",
+            "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
+            "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+          },
+          "phases_file": "replay/upper-scoriae-2-pre-iodp398-phases.csv",
+          "revision": "061d0c0479e127b239055031968db0f29a6a7781",
+          "sha256": "96e020560d7ef65230510ca308e48db9fbf071b88d8c47e634785855fd22a497",
+          "reported_sha256": "862f0c3bde384442fe30044eb1d852b6f3a21ab7650f6af22be0ae2b436d6ecf"
+        }
+      ]
     },
     {
       "name": "Kurile Lake KO",

@@ -21,6 +21,7 @@ BTM_POSITIONS = {
 }
 
 
+PEAT = {"T2001-ML01-4", "L2011-LPB-09-02", "M1980-WEDGE"}
 OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
           "NRCS-BROWLO", "NRCS-DEADWILMA", "NRCS-KAWAK", "NRCS-KLAWHOP", "NRCS-PITSUA",
@@ -34,8 +35,8 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 166, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
-    ("mazama", 588, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 168),
+    ("mazama", 591, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 171),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -109,7 +110,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 158),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON, 375)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT, 378)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -135,6 +136,12 @@ def test_expanded_field_editions():
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
             assert changed == {"Y1990-A104", "B2020-104"}
+            cores = list(inv.rows(inv.DATA / "sources/mazama/peat-cores.csv"))
+            assert {r["EvidenceID"] for r in cores} == PEAT
+            for r in cores:
+                row = current[r["EvidenceID"]]
+                assert row["Kind"] == "upper_limit" and not row["Thickness"]
+                assert int(row["Limit_cm"]) == int(r["base"]) - int(r["top"])
             kweo = current["NRCS-KWEO"]
             assert kweo["Kind"] == "upper_limit" and float(kweo["Limit_cm"]) == (26 - 1) * 2.54
             original, revised = base["B2020-104"], current["B2020-104"]
@@ -644,7 +651,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 240 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 243 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

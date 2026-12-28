@@ -1,6 +1,6 @@
 # Mazama ash on a Jefferson County cinder cone
 
-The [Kweo description](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KWEO.html) adds one **63.5 cm conditional ceiling** to the [Blue Mountains inventory](BLUES.md). The [375 sites](../../inputs/mazama-kweo-reported.csv) include 160 ceilings, 131 minima, 31 ranges and 53 measurements. The [phase register](../../inputs/mazama-phases.csv) has 588 rows at 384 sections. [Fitting survey](../../inputs/mazama-kweo-fitting.csv)
+The [Kweo description](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KWEO.html) adds one **63.5 cm conditional ceiling** to the [Blue Mountains inventory](BLUES.md). The [375 sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/mazama-kweo-reported.csv) include 160 ceilings, 131 minima, 31 ranges and 53 measurements. The [Kweo phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/mazama-phases.csv) has 588 rows at 384 sections. [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/mazama-kweo-fitting.csv)
 
 ## Field basis and location
 
@@ -25,4 +25,4 @@ ead19a2e4ef53f01366ca63004184d779f983bf7d1c9b7efcf5f1c4ea5ad255c
 
 ## How much does the ceiling constrain the field?
 
-The [published reconstruction](../../../eruptions/mazama/README.md) gives 109.867 km³ against 109.880 previously. Geographic and outer-band log losses remain 1.748 and 1.488 at three decimals. The mapped median at Kweo is 10.60 cm. In exploratory refits at 385 radii and 1,440 angles the retained, doubled (127 cm) and omitted ceilings give 109.840, 109.844 and 109.853 km³ respectively. The small response is consistent with a weak ceiling. It gives little information about how much of the mantle is primary ash.
+The [Kweo reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/eruptions/mazama/README.md) gives 109.867 km³ against 109.880 previously. Geographic and outer-band log losses remain 1.748 and 1.488 at three decimals. The mapped median at Kweo is 10.60 cm. In exploratory refits at 385 radii and 1,440 angles the retained, doubled (127 cm) and omitted ceilings give 109.840, 109.844 and 109.853 km³ respectively. The small response is consistent with a weak ceiling. It gives little information about how much of the mantle is primary ash.

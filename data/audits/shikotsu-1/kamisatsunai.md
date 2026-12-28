@@ -1,6 +1,6 @@
 # Shikotsu pumice on the Kamisatsunai sheet
 
-**17 new sections** in southern Tokachi bring the survey to [416 sites](../../inputs/shikotsu-1-kamisatsunai-reported.csv). The [ledger](kamisatsunai.csv) records all 36 columns checked, including 19 held out. [Fitting data](../../inputs/shikotsu-1-kamisatsunai-fitting.csv) · [Phase evidence](../../inputs/shikotsu-1-phases.csv) · [Checksums](kamisatsunai-provenance.json) · [Previous edition](tokachi.md)
+**17 new sections** in southern Tokachi bring the survey to [416 sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/shikotsu-1-kamisatsunai-reported.csv). The [ledger](kamisatsunai.csv) records all 36 columns checked, including 19 held out. [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/shikotsu-1-kamisatsunai-fitting.csv) · [Phase evidence](../../inputs/shikotsu-1-phases.csv) · [Checksums](kamisatsunai-provenance.json) · [Previous edition](tokachi.md)
 
 ![Kamisatsunai field numbers, positions, 16 scaled intervals and one stated measurement](figures/kamisatsunai-locations.png)
 

@@ -1,6 +1,8 @@
 # Upper Scoriae 2 fallout on Santorini and in the Aegean
 
-[Reconstruction](../../../eruptions/upper-scoriae-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2) · [Reported](../../inputs/upper-scoriae-2-reported.csv) · [Fit](../../inputs/upper-scoriae-2-fitting.csv) · [Phase table](../../inputs/upper-scoriae-2-phases.csv) · [Source hashes](provenance.json)
+[Expedition 398](iodp398.md) adds two Anhydros Basin minima to the 24 observations below.
+
+[Reconstruction](../../../eruptions/upper-scoriae-2/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/upper-scoriae-2-reported.csv) · [Fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/upper-scoriae-2-fitting.csv) · [Phase table](../../inputs/upper-scoriae-2-phases.csv) · [Source hashes](provenance.json)
 
 This eruption fills a gap between Shikotsu 1 and the Youngest Toba Tuff in the age distribution of the first 57 cases. Use **54 ± 3 ka** (1σ). [Wulf et al. (2020)](https://doi.org/10.1016/j.earscirev.2019.102964), discussion of the Upper Scoriae 2 age, prefer the whole-rock ⁴⁰Ar/³⁹Ar plateau on fall material to the older K–Ar result. It lies between the underlying Skaros shield (67 ± 9 ka) and lava above a palaeosol on Therasia (48.2 ± 2.4 ka). The old radiocarbon age near the method limit and the modelled time of the marine X-1 doublet are poor substitutes for the direct date.
 

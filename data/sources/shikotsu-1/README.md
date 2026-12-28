@@ -63,3 +63,9 @@ Geological Survey of Japan, AIST (産総研地質調査総合センター). Yama
 ## Kamisatsunai
 
 Matsushita, K., Kosaka, T., Kontani, Y. & Miyasaka, S. (1979). *Kamisatsunai* (上札内), 1:50,000, Kushiro 58, Geological Survey of Hokkaido. [HRO explanatory text](https://www.hro.or.jp/upload/29685/kushiro58.pdf) · [GSJ copy of the GSH sheet](https://www.gsj.jp/data/50KGM/JPG/GSH_MAP_G050_02058_1979_200dpi.jpg). Accessed 28 December 2026 UTC. The [audit](../../audits/shikotsu-1/kamisatsunai.md) records original readings from Figs. 7–12 and the field symbols. Retain only the factual ledger, independent plot and instructions for local overlays. Redistribution rights for these Hokkaido scans have not been established.
+
+## Taiki
+
+Matsui, M., Satoh, H., Kosaka, T., Miyasaka, S., Sasajima, S., Akiba, C., Migiya, M. & Kasugai, A. (1974). [大樹地域の地質, Geology of the Taiki district](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02064_1974_D.pdf), Kushiro 64. Geological Survey of Japan, now GSJ, AIST (産総研地質調査総合センター). The contributors extracted the [original column drawings and station diagram](taiki/), restored the ink polarity and rotated Figs. 23 and 26 upright. The [numbered overlays, control plot and readings](../../audits/shikotsu-1/taiki.md) are by the contributors. [GSJ terms §1](https://www.gsj.jp/license/license.html) · [Sheet terms](https://www.gsj.jp/license/index.html)
+
+Read [Kimura et al. (1972), p. 168](https://doi.org/10.4116/jaqua.11.161) with the [sheet](https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02064_1974_200dpi.jpg) for the Me-01 dune. Akiba, C., Kizaki, K., Miyasaka, S. & Kontani, Y. (1975), [上豊似, Kamitoyoni, Kushiro 63](https://www.hro.or.jp/upload/29691/kushiro63.pdf#page=27), Geological Survey of Hokkaido, Fig. 12 supplies three other printed thicknesses. Accessed 28 December 2026 UTC. The dune figures, underlying topography and Hokkaido plates remain at the linked archives.
