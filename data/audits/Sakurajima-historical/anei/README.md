@@ -1,6 +1,6 @@
 # An-ei P2 field audit
 
-The [Seto core](seto.md) adds a second ceiling in the [102-site survey](../../../inputs/sakurajima-anei-seto-reported.csv). See the [current results](../../../../eruptions/sakurajima-anei/README.md).
+The [Seto core](seto.md) adds a second ceiling in the [102-site survey](../../../inputs/sakurajima-anei-seto-reported.csv). The [field ledger](localities.csv) retains the original 306 entries and appends JMA-V43 at survey row 103. Rows 99–102 refer to the [separate pit records](../../../sources/sakurajima-anei/soil-pits.csv). See the [current results](../../../../eruptions/sakurajima-anei/README.md).
 
 ## Previous soil-pit survey
 
@@ -20,7 +20,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 The [section audit](../PHASES.md) splits the 100 cm Kurokami P2 bed into three units and checks the contacts at six sites. The signed survey already includes the excavation once.
 
-The November 1779 Plinian fall at Sakurajima now has **97 quantitative localities**. This review added 23 to the preceding 74. It also retained 37 new comparisons, unlocated readings, occurrences and exclusions. The 306-record locality ledger spans the compiler's full field and excavation lists, published stations, historical records and later searches. Some ledger entries group explicitly regional reports or soil series. There are 84 measured or approximately measured thicknesses, five source or interpreted minima, one conditional upper limit and seven ranges. Five minima are fitted at their thresholds and retain the original qualifier. Both endpoints of every range enter the fit. [Field ledger](localities.csv) · [23 numerical records with source links](../../../sources/sakurajima-historical/anei-review/field-records.csv) · [37 additional decisions](../../../sources/sakurajima-historical/anei-review/other-records.csv) · [Fitting and reported tables](../../../inputs/README.md) · [Accepted case and map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/eruptions/sakurajima-anei/README.md)
+The earlier review of the November 1779 Plinian fall at Sakurajima identified **97 quantitative localities**. This review added 23 to the preceding 74. It also retained 37 new comparisons, unlocated readings, occurrences and exclusions. The first 306 records of the locality ledger span the compiler's full field and excavation lists, published stations, historical records and later searches. Some ledger entries group explicitly regional reports or soil series. There are 84 measured or approximately measured thicknesses, five source or interpreted minima, one conditional upper limit and seven ranges. Five minima are fitted at their thresholds and retain the original qualifier. Both endpoints of every range enter the fit. [Field ledger](localities.csv) · [23 numerical records with source links](../../../sources/sakurajima-historical/anei-review/field-records.csv) · [37 additional decisions](../../../sources/sakurajima-historical/anei-review/other-records.csv) · [Fitting and reported tables](../../../inputs/README.md) · [Accepted case and map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/eruptions/sakurajima-anei/README.md)
 
 ## Measured sections and stratigraphic checks
 
