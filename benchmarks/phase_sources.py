@@ -6,6 +6,7 @@ import csv
 from decimal import Decimal
 from hashlib import sha256
 import io
+from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "comparisons/phase-fields/sources"
 MAZAMA = DATA / "audits/Mazama"
-BLUE_MOUNTAINS = DATA / "sources/mazama/blues-soils.csv"
+OREGON_SOILS = (DATA / "sources/mazama/blues-soils.csv", DATA / "sources/mazama/kweo-soil.csv")
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
 SOURCE = DATA / "sources/pinatubo-1991"
@@ -590,11 +591,12 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
     yield from mazama_glacier_bogs(vent)
-    for row in rows(BLUE_MOUNTAINS):
+    for row in chain.from_iterable(map(rows, OREGON_SOILS)):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
-BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1")
+JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10")
+BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
 BTM_LOCATIONS = {
@@ -618,6 +620,7 @@ def btm_phases(raw, sites, *, northeast_p2=True):
     directly. Keep the lower layer and YLW fen range unresolved in that case.
     """
     vent, = {(r['Vent Lon'], r['Vent Lat']) for r in raw if r['Vent Lon']}
+    japan = index(rows(BTM / "japan.csv"), "EvidenceID")
     contacts = {r['id']: r for r in rows(BTM / 'column-contacts.csv')}
     pairs = {
         'old-002': (35, 115, 'Costa24 Table S1 P77'),
@@ -639,6 +642,12 @@ def btm_phases(raw, sites, *, northeast_p2=True):
             # exposure for the same 4 cm at this mire. Keep Shiba's core.
             if row['Thickness'] != '4' or row['Kind'] != 'measurement':
                 raise ValueError('Recheck Machida NJ3 against the Tashiro core')
+            continue
+        if key == "old-052":
+            # One exposure at the east quay. WS-1-2 brackets the earlier 2 cm.
+            if row["Thickness"] != "2" or row["Kind"] != "measurement":
+                raise ValueError("Reconcile the Tomakomai peat against WS-1-2")
+            yield reported_bed(japan[key], vent, japan[key]["Reference"])
             continue
         if key in BTM_LOCATIONS:
             site, lat, lon, evidence = BTM_LOCATIONS[key]
@@ -749,12 +758,16 @@ def btm_phases(raw, sites, *, northeast_p2=True):
         "Patches of B-Tm in upper III beneath Ko-d. Buried hollow preserved despite deep ploughing outside. "
         "調査年報 14, pp. 48–49, protection and site grid, K-31 ±0.1 km.",
         kind="interval", upper=3, scope="undifferentiated_distal", attribution="unknown")
+    for key in JAPAN_SECTIONS:
+        yield reported_bed(japan[key], vent, japan[key]["Reference"])
 
 
 def btm_survey(reported, phases):
     retained = [row for row in reported if row["EvidenceID"] != "old-031"]
     survey = expanded_survey(retained, phases, BTM_ADDITIONS, ("miy-V", *BTM_LOCATIONS))
     by_site, evidence = index(survey, "EvidenceID"), index(phases, "EvidenceID")
+    for field in ("Kind", "Thickness", "Lower_cm", "Upper_cm"):
+        by_site["old-052"][field] = evidence["old-052"][field]
     for key in (*BTM_LOCATIONS, "kase-nakanogawa"):
         by_site[key]["Site"] = evidence[key]["Site"]
     return survey
@@ -1193,18 +1206,26 @@ def _pinatubo_phases(reported):
 
     for pit in rows(PIN / "reaudit/quimbo-pits.csv"):
         group, letter = pit["group"], pit["pit"]
-        if group == "P5" or (group, letter) == ("P1", "b"):
-            continue  # lahar or inconsistent latitude
+        if group == "P5":
+            continue  # lahar
+        if (group, letter) == ("P1", "b"):
+            # Quimbo, Table A3.1. The printed latitude at P1-b misses
+            # the leading 1. The forest pit pair is 39 m apart at Bamban.
+            if pit["latitude_dms"] != "5 14 44.0":
+                raise ValueError("Check the Bamban pit pair")
+            pit = dict(pit, latitude_dms="1" + pit["latitude_dms"])
         name = group + "-" + letter
         key = "Q20-" + group + ("" if letter == "a" else "-" + letter)
         lon, lat = [f"{sum(float(v) / 60**j for j, v in enumerate(pit[field].split())):.6f}"
                     for field in ("longitude_dms", "latitude_dms")]
         top, base, soil = (int(pit[field]) for field in ("coarse_top_cm", "coarse_base_cm", "buried_soil_cm"))
         ref = "Quimbo (2020) Table " + ("A4.1 rice P3" if letter == "c" else "A3.1 " + name)
+        if name == "P1-b":
+            ref += " p. 315 (latitude inferred from the pair and Fig. 3.1)"
         yield phase_row(key, key, name, lon, lat, vent, c, base - top,
                         f"{ref}, pumice {top}–{base} cm", kind="lower_limit", scope="phase_subset")
         # Keep identified ash only. Neither modern soil nor explicitly remobilized ash enters.
-        above = {"P1-a": 3, "P2-a": 25, "P2-b": 20, "P2-c": 34}.get(name, top)
+        above = {"P1-a": 3, "P1-b": 4, "P2-a": 25, "P2-b": 20, "P2-c": 34}.get(name, top)
         for label, start, end in (("overlying", above, top), ("basal", base, soil)):
             if end > start:
                 yield phase_row(key + "-" + label, key, name, lon, lat, vent, label + "_ash", end - start,
@@ -1240,6 +1261,17 @@ def pinatubo_phases(reported):
         bed["PhaseAttribution"] = "ambiguous"
         bed["Reference"] += (f". Marine correlation: Wiesner et al. (2004), Table 1, units I and II {lower} and "
                              f"{upper} mm. Possible C and later fine fallout, pp. 233–234, doi:10.1007/s00445-003-0306-x.")
+    # Site descriptions also distinguish lower and upper material where
+    # Table 1 reports only bulk. Preserve each original bulk reading once.
+    for key, note in {
+        "WW-17921-1": "Wiesner & Wang (1996), core 1, Fig. 2 discussion. About 1 cm fine cap, possible C and D.",
+        "WW-17920-1": "Wiesner & Wang (1996), core 2, Fig. 2B. Graded 5 cm and fine 1 cm resemble C and D.",
+        "W04-SO-132-13": "Wiesner et al. (2004), pp. 230–231, 233–234, Fig. 6. Gradational units I and II "
+                         "1 and 29 mm, possible C and later fine fallout. Keep 31 mm bulk, doi:10.1007/s00445-003-0306-x.",
+    }.items():
+        bed = readings[key]
+        bed["PhaseAttribution"] = "ambiguous"
+        bed["Reference"] += ". Marine correlation: " + note
     return list(readings.values())
 
 
@@ -1259,7 +1291,7 @@ def pinatubo_survey(phases):
             visit = r["Reference"].split(", ")[2]
             if visit not in {"June", "December"} or seasons.setdefault(key, visit) != visit:
                 raise ValueError(f"Inconsistent Koyaguchi survey date at {key}")
-        if key.startswith("W04-"):
+        if key.startswith(("W04-", "WW-")):
             # The single-field edition cites the bulk measurement or grouped range.
             r = dict(r, Reference=r["Reference"].partition(". Marine correlation: ")[0])
         selected.append(r)
@@ -1889,6 +1921,12 @@ def calbuco_survey(phases):
                 # CAL112 has a separate original estimate. The surviving range
                 # supplies only a floor for the complete airfall in this edition.
                 basis = "preserved"
+        elif key.startswith("C20-"):
+            # Cottet pp. 25–26 and logs. The two mixed beds only cap the
+            # Calbuco component under the stated retention assumptions.
+            basis = "Lake core bed" if row["Kind"] == "measurement" else "Mixed lake bed"
+            date = "February 2017" if key == "C20-CA1-C-T70" else "April 2016"
+            qualifier = row["Reference"].split("195–196. ", 1)[1]
         elif key == "D18-TOT90217-T5":
             basis, date = "Lake core after extrusion", "February 2017"
             qualifier = "0–2 cm gray ash at the core top. Surface recovery uncertain."
@@ -2259,7 +2297,7 @@ def verify_companions():
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
-            for row in rows(BLUE_MOUNTAINS):
+            for row in chain.from_iterable(map(rows, OREGON_SOILS)):
                 site = {key: row.get(key, "") for key in survey[0]}
                 site["Pseudo"] = "No"
                 survey.append(site)

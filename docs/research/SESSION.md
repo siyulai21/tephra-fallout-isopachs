@@ -8,13 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 28 December 2026 UTC · Shariki to Biruwa
+
+[B-Tm](../../data/audits/B-Tm/two-phase/japan.md) adds four northern Japanese sections. Seek field fixes for the two dune exposures and a direct YuK-3 thickness. Omitting any new site materially changes the volume. [Bunmei](../../data/audits/sakurajima-bunmei/oiwata.md) uses 12 cm at L06. Verify the inferred Ōiwata link against original station notes.
+
+[Calbuco](../../data/audits/calbuco-2015/HUECHULAFQUEN.md) gains three lakes. Check surface retention at Huaca Mamuil. [Kweo](../../data/audits/Mazama/KWEO.md) limits Mazama ash conditionally. [Pinatubo](../../data/audits/Pinatubo-1991/PHASES.md) adds the P1-b replicate. Seek the original waypoint and SO-132-13 calipers. [Hudson](../../data/audits/hudson-ho/UNCO.md) still needs revised Ho contacts across Z3.
+
 ## Handover on 28 December 2026 UTC · Discovery, Akutan Nateekin
 
 [Akutan Nateekin](../../data/audits/akutan-nateekin/README.md) adds 35 sections from Unalaska and Akutan including ten minima. Treat the older caldera tie and the four outlying scoria correlations as conditional. Seek Vallance’s full logs and measurements across the channel before interpreting the broad footprint.
-
-## Handover on 28 December 2026 UTC · Discovery, Fuji Nishifutatsuzuka
-
-[Fuji Nishifutatsuzuka](../../data/audits/fuji-nishifutatsuzuka/README.md) adds 15 scoria sections, two with graphic bounds. Treat the inferred vent and 40 cm Makuiwa bed as priorities for field checks. Removing this bed roughly doubles the segmented volume. Seek a separate station tie for 021124-02 and a section in the unsurveyed west.
 
 ## Session cadence
 

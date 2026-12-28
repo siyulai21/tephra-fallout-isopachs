@@ -1,8 +1,10 @@
 # Millennium Eruption airfall, second field audit
 
-## Current reconstruction · 26 December 2026
+The [Japanese transect](japan.md) extends the field to 158 sites on 28 December 2026. See the [current SPS results](../../../../eruptions/b-tm/README.md) for the new fit.
 
-The [revised survey](../../../../eruptions/b-tm/README.md) has 154 stations. Angular Reach with regional flanks gives a median-map bulk volume of **41.083 km³**, compared with [41.415 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/b-tm/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/b-tm/results/angular-reach+regional-flanks/report.json)
+## Earlier reconstruction · 26 December 2026
+
+The 26 December survey had 154 stations. Angular Reach with regional flanks gives a median-map bulk volume of **41.083 km³**, compared with [41.415 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/b-tm/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/b-tm/results/angular-reach+regional-flanks/report.json)
 
 At the [Sakaehama hollow](#sakaehama-1-yakumo) the fitted median of 1.95 cm falls inside the logged interval of 1–3 cm. The fit uses the interval once. Neither pulse has an independent thickness there. The 1 cm outline contains 144 of 154 sites and continues east beyond the main cluster, with little offshore control there. The broadest unsampled sector spans 113° to the southwest. Adding K-31 lowers geographic and outer measured loss slightly. Quadrant loss increases by 0.009. Geographic coverage of the measurements remains 97.5%. K-31 contributed to fitting this field, so agreement with its thickness does not independently validate the map.
 
@@ -111,7 +113,7 @@ The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3b
 
 ### Expanded combined-bed survey
 
-[Current reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/b-tm/results/expanded-transport-trend.png)
+[26 December reported sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/b-tm-expanded-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/b-tm-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/b-tm/results/expanded-transport-trend.png)
 
 At Atosanupuri the deposit is **5 cm** thick, yet the transport-trend median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.03 cm. The 1 cm contour falls short of the borehole. Omitting Atosanupuri from the corrected survey reduces the median integral by 3.42 km³.
 

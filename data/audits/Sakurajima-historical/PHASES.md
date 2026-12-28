@@ -1,6 +1,6 @@
 # Two historical Sakurajima sequences at Kurokami
 
-**Current primary survey** · [119 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Earlier three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
+[Ōiwata log correction](../sakurajima-bunmei/oiwata.md) · **Current primary survey** · [119 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Earlier three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
 
 [Four further excavations in Sōo](bunmei/kagoshima.md) add 5 cm at Yanagisako, 10–20 cm at Karimata, 20–30 cm at Sekiyama-nishi and a conditional minimum of 2 cm at Odoriba. The [receipt](kagoshima-provenance.json) records the new input hashes.
 
@@ -10,7 +10,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 The same excavation preserves five measurable Bunmei beds with a damaged top and three An-ei units between soils. Keep the beds separate within each eruption. The older maps describe undivided deposits at most other localities.
 
-[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](../../inputs/sakurajima-bunmei-kagoshima-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-kagoshima-fitting.csv) · [Archived map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
+[Bunmei beds](../../inputs/sakurajima-bunmei-phases.csv) · [Expanded Bunmei survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/sakurajima-bunmei-kagoshima-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/sakurajima-bunmei-kagoshima-fitting.csv) · [Archived map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/sakurajima-bunmei/results/expanded-transport-trend.png) · [An-ei beds](../../inputs/sakurajima-anei-phases.csv)
 
 ## Shirahama and the bounded P3 sections
 

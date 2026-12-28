@@ -21,11 +21,28 @@
         "target": "Climactic airfall including qualified limits from Oregon soil profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "inputs/mazama-blues-fitting.csv",
-      "audit": "audits/Mazama/blues-provenance.json",
+      "file": "inputs/mazama-kweo-fitting.csv",
+      "audit": "audits/Mazama/kweo-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-kweo-fitting.csv",
+          "reported_file": "replay/mazama-pre-kweo-reported.csv",
+          "audit": "audits/Mazama/blues-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall including qualified limits from Oregon soil profiles",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-kweo-phases.csv",
+          "revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
+          "sha256": "70fff6fbd2793e73a1d714a791f71d8b53189004a40418ca408c77f04a95a5ee",
+          "reported_sha256": "2eb07804e56841e8f737b5e63009ed5ada8eee307f52a88873201d94d8e44e26"
+        },
         {
           "file": "replay/mazama-pre-blues-fitting.csv",
           "reported_file": "replay/mazama-pre-blues-reported.csv",
@@ -265,7 +282,7 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "inputs/mazama-blues-reported.csv",
+      "reported_file": "inputs/mazama-kweo-reported.csv",
       "phases_file": "inputs/mazama-phases.csv"
     },
     {
@@ -478,14 +495,31 @@
       "presentation": {
         "title": "Changbaishan (Paektu) Millennium Eruption",
         "age": "946 CE",
-        "target": "Airfall from both phases · 154 sites including Sakaehama 1",
+        "target": "Preserved fallout · 158 sites including four new Japanese sections",
         "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
       },
-      "file": "inputs/b-tm-expanded-fitting.csv",
-      "audit": "audits/B-Tm/two-phase/sakaehama-provenance.json",
+      "file": "inputs/b-tm-transect-fitting.csv",
+      "audit": "audits/B-Tm/two-phase/transect-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
       "previous_inputs": [
+        {
+          "file": "replay/b-tm-pre-transect-fitting.csv",
+          "reported_file": "replay/b-tm-pre-transect-reported.csv",
+          "audit": "audits/B-Tm/two-phase/sakaehama-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
+          "presentation": {
+            "title": "Changbaishan (Paektu) Millennium Eruption",
+            "age": "946 CE",
+            "target": "Airfall from both phases · 154 sites including Sakaehama 1",
+            "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
+          },
+          "phases_file": "replay/b-tm-pre-transect-phases.csv",
+          "revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
+          "sha256": "fb57bb069f92202dbd44073eb41f786c3ad59beed2b6c7a4896dc21d58dea1bf",
+          "reported_sha256": "abe1930d6fde045af1d2fa1921bb1ad7d960047a697a76564e1fb398be3305bd"
+        },
         {
           "file": "replay/b-tm-pre-sakaehama-fitting.csv",
           "reported_file": "replay/b-tm-pre-sakaehama-reported.csv",
@@ -560,7 +594,7 @@
           "sha256": "c7698d6b6ecbe7d0fe18b5ccc4a6cb180f78bcb61f168dce3bda8e1a51ba928a"
         }
       ],
-      "reported_file": "inputs/b-tm-expanded-reported.csv",
+      "reported_file": "inputs/b-tm-transect-reported.csv",
       "phases_file": "inputs/b-tm-phases.csv"
     },
     {
@@ -953,16 +987,33 @@
       "presentation": {
         "title": "Sakurajima Bunmei eruption",
         "age": "1471–1476 CE",
-        "target": "P3 fallout at 119 sites including four excavations in Sōo",
+        "target": "P3 fallout · 119 sites with the Ōiwata log correction",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-bunmei-kagoshima-fitting.csv",
-      "audit": "audits/Sakurajima-historical/kagoshima-provenance.json",
+      "file": "inputs/sakurajima-bunmei-oiwata-fitting.csv",
+      "audit": "audits/Sakurajima-historical/oiwata-provenance.json",
       "audit_case": "principal",
-      "reported_file": "inputs/sakurajima-bunmei-kagoshima-reported.csv",
+      "reported_file": "inputs/sakurajima-bunmei-oiwata-reported.csv",
       "phases_file": "inputs/sakurajima-bunmei-phases.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-bunmei-pre-oiwata-fitting.csv",
+          "reported_file": "replay/sakurajima-bunmei-pre-oiwata-reported.csv",
+          "audit": "audits/Sakurajima-historical/kagoshima-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Bunmei eruption",
+            "age": "1471–1476 CE",
+            "target": "P3 fallout at 119 sites including four excavations in Sōo",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "phases_file": "replay/sakurajima-bunmei-pre-oiwata-phases.csv",
+          "revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
+          "sha256": "98f604880e423f60e9f9a5208a6f187b7bc046d9f5d7833cc0d06e79b6692259",
+          "reported_sha256": "0afa9593f441f944720cb6391b414783e2a2bcb3a0694db1b40c6888ee127a85"
+        },
         {
           "file": "replay/sakurajima-bunmei-pre-kagoshima-fitting.csv",
           "reported_file": "replay/sakurajima-bunmei-pre-kagoshima-reported.csv",
@@ -2667,16 +2718,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "April fallout · 270 sites including the Romero transects",
+        "target": "April fallout · 273 sites including three Andean lake records",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
-      "file": "inputs/calbuco-2015-ensenada-fitting.csv",
-      "reported_file": "inputs/calbuco-2015-ensenada-reported.csv",
+      "file": "inputs/calbuco-2015-huechulafquen-fitting.csv",
+      "reported_file": "inputs/calbuco-2015-huechulafquen-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/ensenada-provenance.json",
+      "audit": "audits/calbuco-2015/huechulafquen-provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+      "archive_evidence": "audits/calbuco-2015/archive-huechulafquen.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-huechulafquen-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-huechulafquen-reported.csv",
+          "audit": "audits/calbuco-2015/ensenada-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "April fallout · 270 sites including the Romero transects",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-huechulafquen-phases.csv",
+          "revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
+          "sha256": "de56672b0ecde0d719c3a2ba5cd0e7916903740a6117fcaeab06e11419449e7e",
+          "reported_sha256": "578d03adf0cb66683ae55bb4c3a886175fe914f71c55f6af4ba7807d71b6e8da"
+        },
         {
           "file": "replay/calbuco-2015-pre-ensenada-fitting.csv",
           "reported_file": "replay/calbuco-2015-pre-ensenada-reported.csv",

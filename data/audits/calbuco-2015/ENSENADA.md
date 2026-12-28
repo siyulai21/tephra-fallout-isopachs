@@ -2,7 +2,7 @@
 
 **M-EN02 adds a 13 cm terrestrial section at Lago Llanquihue.** The two lake cores used for comparison are separate measurements. Use the authors' description of the pit relative to the nearer core to locate the observation. Its inferred position is **72.53923° W, 41.20554° S**. The conflicting Table 1 position remains a sensitivity case.
 
-[Reported survey](../../inputs/calbuco-2015-ensenada-reported.csv) · [Fitting survey](../../inputs/calbuco-2015-ensenada-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [Hashes](ensenada-provenance.json) · [Reconstruction](../../../eruptions/calbuco-2015/README.md) · [Preceding survey](ROMERO.md)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/calbuco-2015-ensenada-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/calbuco-2015-ensenada-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [Hashes](ensenada-provenance.json) · [Reconstruction](../../../eruptions/calbuco-2015/README.md) · [Preceding survey](ROMERO.md)
 
 ## What was measured
 
