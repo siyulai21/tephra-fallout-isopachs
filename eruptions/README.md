@@ -96,7 +96,7 @@ Each case also preserves the source survey with its own target, static figure, 9
 
 ## Wrapped angular covariance archive
 
-These earlier reconstructions use wrapped angular covariance. The pinned edition retains the wrapped isopachs, geographic holdouts and four bulk-volume calculations. [Three-scale isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-contour-bands/three-scale-atlas.pdf) · [Posterior files](../docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) · [Volume and validation table](../comparisons/wrapped-volumes.csv) · [Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
+These earlier reconstructions use wrapped angular covariance. The pinned edition retains the wrapped isopachs, geographic holdouts and four bulk-volume calculations. [Three-scale isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-contour-bands/three-scale-atlas.pdf) · [Posterior files](../README.md#restore-the-published-files) · [Volume and validation table](../comparisons/wrapped-volumes.csv) · [Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
 
 **What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the map area. A volume for one layer covers only that part of the eruption. Even a combined target can include partial sections. [Which phases are represented?](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/README.md)
 

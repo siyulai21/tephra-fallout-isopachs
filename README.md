@@ -29,3 +29,7 @@ tephra-isopachs sections mazama --output results/mazama
 ## Offline relief grids & historical archives
 
 Regional elevation grids load on demand (`python -m scripts.release_artifacts --relief`; see [scripts/README.md](scripts/README.md)). Retired models and historical replay archives are documented in [docs/methods/model-retirement.md](docs/methods/model-retirement.md).
+
+### Restore the published files
+
+Run `python scripts/release_artifacts.py` to retrieve the [three-scale atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-rainier-logs/three-scale-atlas.pdf) and archived posterior files. See the [historical replay instructions](docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) for earlier editions.
