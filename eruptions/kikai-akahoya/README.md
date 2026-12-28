@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/kagoshima-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/kumano.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [288 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 88 complete, 200 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [290 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 90 complete, 200 partial
 
 The 2 cm outline encloses 184 of 189 sites and extends east over unmeasured water. The field gives 1.86 cm at Yanagisako against a conditional ceiling of 6 cm. The overlying 30 cm ash and the Kumano core markers constrain the wider eruption separately from this Unit A fit. **Limited contour support (extended-perimeter).**
 
@@ -41,28 +41,26 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 121.2 | 11.6% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.102 | 11.1% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4321 | 12.7% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04138 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.688 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.941 | 12.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 115.1 | 11.6% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 156.4 | 13.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.104 | 11.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4322 | 12.7% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04139 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.689 | 5.5% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 3.942 | 12.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 150.3 | 13.4% |
 
-All 88 complete sections constrained unassigned fallout. 85 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Hokuriku and Kumano cores constrain undivided K-Ah ash. At Yanagisako 30 cm of ash overlies a 6 cm host for opening pumice. The remainder may include co-ignimbrite fallout beyond the mapped Unit A beds. Secondary concentration and weak distal prediction limit the interpretation.
+All 90 complete sections constrained unassigned fallout. 87 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Kumano, Hokuriku and Okinawa Trough cores record undivided K-Ah ash. Currents may have concentrated ash in PC-5. The WB6 patch establishes presence alone. The large remainder may include co-ignimbrite fallout beyond the mapped Unit A beds. Distal predictions remain weak.
 
 Only one bracket constrains the extrapolation for A3.
 
 The primary map covers only Unit A. The joint fit covers a wider sequence.
 
-The soft volume range is 28.17–112.7 km³, based on one SPS field fitted to the phase register’s section totals and bounds (56.35 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 2.15 times the reference and falls outside this range.
+The soft volume range is 55.97–223.9 km³, based on one SPS field fitted to the phase register’s section totals and bounds (111.9 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 75 / 75 | 0.956 | 1.236 |
-| Outer quarter | 49 / 49 | 6.291 | 1.388 |
+| Spatial blocks | 77 / 77 | 0.918 | 1.305 |
+| Outer quarter | 51 / 51 | 6.482 | 1.760 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

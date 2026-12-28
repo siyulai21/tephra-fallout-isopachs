@@ -431,7 +431,14 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 99
+    assert len(groups.keys() - original) == 101
+    for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15")):
+        bed, = groups[station]
+        assert station not in original
+        assert (bed["Thickness"], bed["SequenceScope"]) == (cm, "undifferentiated_distal")
+    patch, = [r for r in read(DATA / "audits/kikai-akahoya/offshore-occurrences.csv") if r["core"] == "PL05"]
+    assert (patch["reading"], patch["patch_thickness_cm"]) == ("occurrence_only", "0.3")
+    assert patch["id"] not in groups
     guide = read(DATA / "audits/kikai-akahoya/outcrops.csv")
     assert len(guide) == 6
     for r in guide:
@@ -753,7 +760,12 @@ def test_minoan_logged_facies_and_component_qualifiers():
     assert next(r for r in inventory["sites"] if r["id"] == "K23-049")["reading"] == "occurrence_only"
     mixed, = groups["K23-050"]
     assert (mixed["Phases"], mixed["PhaseAttribution"], mixed["Thickness"]) == ("A|A+CIA", "ambiguous", "12")
-    assert endpoints(groups["K23-008"][0]) == (2, 4)
+    replicate, = groups["K23-008"]
+    assert endpoints(replicate) == (2, 4)
+    assert (replicate["Phases"], replicate["PhaseAttribution"]) == ("A", "certain")
+    for station, fix in (("K23-019", ("26.484305", "36.701868")), ("K23-032", ("27.267433", "36.615237"))):
+        assert {(r["Lon"], r["Lat"]) for r in groups[station]} == {fix}
+
     assert groups["K23-088"][0]["SequenceScope"] == "undifferentiated_distal"
     for r in read(audit / "bond-1976/readings.csv"):
         if "slippage" in r["symbol"]:
@@ -1528,7 +1540,17 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 88
+    assert len(toya) == len(survey) == 94
+    logs = read(DATA / "audits/toya/onodai.csv")
+    assert len(logs) == 10
+    for r in logs:
+        key = r["Candidate"]
+        if r["Decision"] not in {"accept", "refine"}:
+            assert key not in toya and key not in survey
+            continue
+        bed, = toya[key]
+        assert (bed["Lon"], bed["Lat"]) == (r["Lon"], r["Lat"])
+        assert endpoints(bed) == endpoints(survey[key]) == (int(r["Lower_cm"]), int(r["Upper_cm"]))
     assert endpoints(toya["HK96-18"][0]) == (6, 11)
     assert endpoints(toya["HK96-22"][0]) == (3, 13)
     higashino, = toya["T040"]
@@ -1579,7 +1601,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
-    assert len(survey) == 333 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 355 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -3402,10 +3424,12 @@ def test_whakamaru_field_contacts_and_drill_registers():
     groups = sections(slug)
     audit = DATA / "audits" / slug
     field = read(audit / "sections.csv")
-    cores = read(audit / "cores.csv")
-    assert len(field) == 28 and len(cores) == 8
+    cores = read(audit / "wu-cores.csv")
+    assert len(field) == 28 and len(cores) == 9
+    ps, = [r for r in cores if r["SectionID"] == "PS75-100-4"]
+    assert (ps["Bed_depth_cm"], ps["Samples_cm"], ps["Published_cm"]) == ("1293–1295", "", "2")
     assert set(groups) == {r["SectionID"] for r in field + cores}
-    assert sum(map(len, groups.values())) == 46
+    assert sum(map(len, groups.values())) == 47
     assert sum(b[0]["SectionCompleteness"] == "partial" for b in groups.values()) == 7
 
     # Protect the paired local readings and the cuts below reworked tops.

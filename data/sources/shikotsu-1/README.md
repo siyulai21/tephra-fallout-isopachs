@@ -45,3 +45,9 @@ Soya & Satoh (1980), 5万分の1地質図幅「千歳」(曽屋龍典・佐藤�
 [Field evidence, extraction and replay](../../audits/shikotsu-1/taisho.md) · [Station ledger](../../audits/shikotsu-1/taisho.csv) · [Checksums](../../audits/shikotsu-1/terraces-provenance.json)
 
 Source for the [key and six column panels](taisho/) is 5万分の1地質図幅「大正」, 小坂利幸ほか (1979), 産総研地質調査総合センター, [Figs. 8–12](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02052_1979_D.pdf#page=22). The tephra-fallout-isopachs contributors extracted the original stencils and restored their page polarity under the [GSJ web terms](https://www.gsj.jp/license/license.html). The numerical interpretations are ours.
+
+## Obihiro field columns
+
+Source for the [key](obihiro/fig17.png) and figures [18](obihiro/fig18.png), [19](obihiro/fig19.png), [21](obihiro/fig21.png) and [22](obihiro/fig22.png) is [5万分の1地質図幅「帯広」](https://www.gsj.jp/Map/JP/docs/5man_doc/02/02_042.htm), 松沢逸巳・松井愈・近堂祐弘・瀬川秀良・田中実・小久保公司 (1981), 地質調査所, now 産総研地質調査総合センター (GSJ, AIST). The tephra-fallout-isopachs contributors extracted the survey’s own field columns from the [GSJ report](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02042_1981_D.pdf#page=40), restored ink polarity and rotated Fig. 21 upright. The annotated copies, contact interpretations and coordinate calculations are by the contributors. [GSJ web terms, §1](https://www.gsj.jp/license/license.html) · [Hokkaido map series](https://www.gsj.jp/license/index.html)
+
+The [station sheet](https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02042_1981_200dpi.jpg) remains at GSJ. No underlying topographic image is included. [Audit and replay](../../audits/shikotsu-1/obihiro.md) · [36 columns](../../audits/shikotsu-1/obihiro.csv) · [Source checksums](../../audits/shikotsu-1/obihiro-provenance.json)

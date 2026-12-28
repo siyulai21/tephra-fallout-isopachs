@@ -1,8 +1,12 @@
 # Minoan eruption field and core audit
 
+## Corrected POS513 deployments
+
+The [cruise check](poseidon.md) relocates stations 34 and 51 and identifies both replicate beds at station 15 as Plinian. See the [cast ledger](poseidon.csv) and [current receipt](poseidon-provenance.json). The corrections supersede the positions in the compiler tables.
+
 ## Separating basal fallout from ash turbidites
 
-The [reported survey](../../../inputs/minoan-aegean-reported.csv) has **168 sites** including the four-pulse precursor exposure. It has 86 measurements, 66 lower bounds, 12 ranges and four upper bounds. The [fitting copy](../../../inputs/minoan-aegean-fitting.csv) uses the numerical minima as points. The [core decisions](aegean.csv) supersede these four entries in the earlier inventories. Retain the station fixes and the gross recoveries as history.
+The [reported survey](../../../inputs/minoan-poseidon-reported.csv) has **168 sites** including the four-pulse precursor exposure. It has 86 measurements, 66 lower bounds, 12 ranges and four upper bounds. The [fitting copy](../../../inputs/minoan-poseidon-fitting.csv) uses the numerical minima as points. The [core decisions](aegean.csv) supersede these four entries in the earlier inventories. Retain the station fixes and the gross recoveries as history.
 
 [Sparks & Huang (1980), pp. 428 and 433, Figs. 2a and 3](https://doi.org/10.1017/S0016756800028533) distinguish unimodal basal Plinian fallout from graded ash turbidites with basal coarse material, partial Bouma sequences and admixed carbonate. Read the facies columns in Fig. 2a. Figure 5 plots grain diameter. To reproduce [the graphical readings](aegean.csv), render PDF page 4 with Poppler at 1,600 px height. Measure downward in pixels from the top of the page. Multiply each bed span by the scale span in cm divided by the corresponding axis span in pixels. Document SHA-256 `f866d1118bdf969966f44f445c29ff3378d5bb67159fdfb81c6f3607375b35d0`. Independent readings on a 2,250 px render give the same rounded results.
 
@@ -116,7 +120,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `0651801472d7f7dd771a80eaaf48ca23035557285286740d637d654deca33834`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `73acc84b649168bf68a61e02682cb527fe7083f96514fa38c24d622fa8cc3cc9`.
 
 ## Where the original site records change the input
 

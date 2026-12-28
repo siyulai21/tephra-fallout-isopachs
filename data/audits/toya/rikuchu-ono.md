@@ -1,6 +1,6 @@
 # White ash at Kokarumai and Hanzaki
 
-**Three new Tōya measurements** bring the [reported survey](../../inputs/toya-terraces-reported.csv) and [fitting survey](../../inputs/toya-terraces-fitting.csv) to 88 sites. The [phase register](../../inputs/toya-phases.csv) has 79 complete and nine partial sections. [All nine Fig. 35 stations](rikuchu-ono.csv) · [Original figure](../../sources/toya/iwate/rikuchu-ono.png) · [Numbered map and columns](figures/rikuchu-ono-numbered.png) · [Checksums](terraces-provenance.json) · [Previous edition](outcrops-provenance.json)
+**Three new Tōya measurements** bring the [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-reported.csv) and [fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-fitting.csv) to 88 sites. The [phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-phases.csv) has 79 complete and nine partial sections. [All nine Fig. 35 stations](rikuchu-ono.csv) · [Original figure](../../sources/toya/iwate/rikuchu-ono.png) · [Numbered map and columns](figures/rikuchu-ono-numbered.png) · [Checksums](terraces-provenance.json) · [Previous edition](outcrops-provenance.json)
 
 ## Field measurements
 
