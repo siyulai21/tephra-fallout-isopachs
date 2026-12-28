@@ -29,6 +29,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, Aramaki | [Summit and flank sections](fuji-aramaki/README.md) · [GSJ station ledger](fuji-aramaki/localities.csv) |
 | Fuji, Futatsuzuka | [Scoria and ash on the eastern flank](fuji-futatsuzuka/README.md) · [GSJ station ledger](fuji-futatsuzuka/localities.csv) |
+| Fuji, Nishifutatsuzuka | [Nft scoria, historical sections and the buried cone](fuji-nishifutatsuzuka/README.md) · [GSJ station ledger](fuji-nishifutatsuzuka/localities.csv) |
 | Fuji, SU-1 | [Eastern scoria fall and cone exclusions](fuji-su-1/README.md) · [GSJ station ledger](fuji-su-1/localities.csv) |
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
