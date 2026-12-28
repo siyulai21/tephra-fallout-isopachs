@@ -74,3 +74,15 @@ python -m pytest -q tests/test_helens_loading.py
 ```
 
 To check an independently retrieved copy of the archived HTML, append `--commission path/to/results.htm` to the first command. This checks its exact byte count and digest. The three field entries in the CSV are a manual transcription. The arithmetic and [geographic checks](../../../../../benchmarks/helens_montana.py) run offline without the HTML.
+
+## Which stations share the Missoula calibration?
+
+In [OFR 80-1078, p. 3](https://doi.org/10.3133/ofr801078), the mean of three uncompacted measurements at Missoula is 3.2 mm. Sarna-Wojcicki et al. ([PP 1250](https://doi.org/10.3133/pp1250), pp. 582–584, Fig. 336) used the ratio of that mean thickness to the corresponding mean mass per area to estimate initial thickness elsewhere along Bateridge’s traverse. [Durant et al. (2009)](https://doi.org/10.1029/2008JB005756), §3.1 and Table 5, identify the Rose Crossing–Butte South sampling on 19–21 May. This provides a method for the traverse. Assigning that method to individual digital lines still requires a station match.
+
+The [station checks](station-links.csv) use the 32 numbered TB fixes in decreasing latitude. Match the 32 symbols on each of OFR Figs. 1 and 2 and PP Fig. 336 in order. In a Missoula-centred geodesic plane, predict each station from a similarity fit to the other 31. Repeat with each remaining control omitted in turn. A trial passes only when all three residuals are below half the target’s distance to the closest other numbered fix. The three maps share source data. These are registration checks, not independent depth measurements. The 31-symbol Fig. 338 cannot identify the missing southern station unambiguously.
+
+* The three `km_*` columns give the first prediction errors, `worst_km` the maximum over all trials and maps. Compare unrounded distances. TB4, TB6–15 and TB17–30 pass all 32 trials. Flag their 25 values as **probable mass-derived estimates** in the phase references. TB1 also passes, lies 0.993 km from the Missoula reference and matches 3.2 mm. Treat it separately as a possible calibration summary. No individual surface can be identified.
+* TB5 passes 12 times, TB16 30 and TB32 31. TB31, TB33 and TB34 never pass. Leave their references and the separate Butte-area TBUNKNOWN unchanged. A failure can reflect plate distortion or crowding.
+* Keep every original MM value and use no density multiplier. For example, [Eychenne et al. (2015)](https://research-information.bris.ac.uk/ws/files/44261542/Eychenne_et_al_JGR.pdf), §§3.2, 5.1, 5.3 and Table 2, give 0.14 kg/m² for BATE 12. Dividing by TB12’s 2.3 mm implies 0.061 g/cm³, well below the approximate Missoula mean of 0.11. The printed loadings cannot recover the underlying calculation at every site. The mixed particle evidence applies to that sample alone. A single pale bed (PP p. 587) does not resolve the eruptive pulses elsewhere.
+
+Reproduce with `python -m benchmarks.helens_montana --verify`. The links qualify measurement method only. No mass, sampling position, completeness, pulse or thickness changed.

@@ -1,9 +1,9 @@
 # Route 215, profile a
 
-[Reported observations](../../inputs/cordon-caulle-2011-ruta215-reported.csv) ·
-[Fitting input](../../inputs/cordon-caulle-2011-ruta215-fitting.csv) ·
+[Reported observations](../../inputs/cordon-caulle-2011-angostura-reported.csv) ·
+[Fitting input](../../inputs/cordon-caulle-2011-angostura-fitting.csv) ·
 [Phase register](../../inputs/cordon-caulle-2011-phases.csv) ·
-[Source and input hashes](ruta215-provenance.json) ·
+[Route 215 edition](ruta215-provenance.json) · [Current inputs](ANGOSTURA.md) ·
 [Rechecked Pistolesi sections](README.md#same-section-subtotals-and-the-late-cap)
 
 **PC-R24-215 contributes one approximate 49 cm minimum**, including an
@@ -142,6 +142,6 @@ DataCite for Puyehue–Cordón Caulle and the Romero article DOI.
 
 ## Sensitivity to the inconsistent total
 
-The [109-site SPS map](../../../eruptions/cordon-caulle-2011/README.md) predicts 26.2 cm at the profile. The published estimate moves from 2.4882 to 2.4893 km³. Measured log loss rises from 1.468 to 1.538 in geographic blocks and from 1.167 to 1.267 in the outer band. The held-out sets can change when a station is added.
+The [109-site SPS map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8c9edf5aa7ce589e8d106fa9f659616cd2ef5842/eruptions/cordon-caulle-2011/README.md) predicts 26.2 cm at the profile. The published estimate moves from 2.4882 to 2.4893 km³. Measured log loss rises from 1.468 to 1.538 in geographic blocks and from 1.167 to 1.267 in the outer band. The held-out sets can change when a station is added.
 
-To compare readings, fit the standard SPS median to the fitting CSV and calculate segmented volume at 1,440 azimuths by 385 radii. Using 49 cm gives 2.4893 km³. Substituting 57 cm in that single row gives 2.4890. Omitting the row gives 2.4882. Retain the observed parts on stratigraphic grounds.
+To compare readings, fit the standard SPS median to the [109-site fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8c9edf5aa7ce589e8d106fa9f659616cd2ef5842/data/inputs/cordon-caulle-2011-ruta215-fitting.csv) and calculate segmented volume at 1,440 azimuths by 385 radii. Using 49 cm gives 2.4893 km³. Substituting 57 cm in that single row gives 2.4890. Omitting the row gives 2.4882. Retain the observed parts on stratigraphic grounds.

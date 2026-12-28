@@ -467,7 +467,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 107
+    assert len(groups.keys() - original) == 117
     for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15"),
                         ("KA-NJ88", "0.2"), ("KA-NKM-1", "0.1")):
         bed, = groups[station]
@@ -535,7 +535,8 @@ def test_kikai_components_and_distal_markers():
         assert (row["SectionCompleteness"] == "partial") == (
             key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
-                    "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48"})
+                    "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
+                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -1048,7 +1049,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
                              "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P",
-                             "M18-CS1", "M18-CS2", "R24-215")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
+                             "M18-CS1", "M18-CS2", "R24-215", "C12-TC", "C12-CPEM")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -1092,7 +1093,8 @@ def test_caulle_station_columns_and_limits():
     table = read(DATA / "audits/cordon-caulle-2011/layer-table.csv")
     stations = {"PC-" + r["station"].split(" (")[0].replace(" ", "").upper(): r for r in table}
     distal = {"PC-VE12-CCT15": "0.1", "PC-LL12-CCT16": "0.1", "PC-SR2011": "3.4",
-              "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5"}
+              "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5",
+              "PC-C12-TC": "30", "PC-C12-CPEM": "30"}
     t6, = groups.pop("L24-PIE1-10422-T6")
     assert (t6["Thickness"], t6["SectionCompleteness"]) == ("3.5", "complete")
     for key, cm in (("DV14-2", 43), ("DV14-3", 12), ("DV14-4", 10), ("S23-PT", 5)):
@@ -1399,7 +1401,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 109, 12), ("fuji-1707", 162, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 111, 12), ("fuji-1707", 162, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -3538,8 +3540,8 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 55 and sum(map(len, logs.values())) == 160
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 34
+    assert len(logs) == 61 and sum(map(len, logs.values())) == 166
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 40
     audit = DATA / "audits" / slug
     widths = defaultdict(Decimal)
     last = {}
@@ -3570,9 +3572,19 @@ def test_oruanui_contacts_and_core_qualifiers():
         assert xy == pytest.approx((float(bed["Lon"]), float(bed["Lat"])), abs=1e-6)
     cores = read(audit / "cores.csv")
     assert len(cores) == 35
+    # The original marine ledger keeps its original decisions. The Hawke
+    # edition infers local widths at four additional paired Kk depths.
+    slope = {"F681", "F595", "F592", "F591"}
+    for key, cm in (("On2018B", "3"), ("OB16-T02", "2.5")):
+        bed, = logs[key]
+        assert (bed["Thickness"], bed["SequenceScope"]) == (cm, "undifferentiated_distal")
     for core in cores:
         key = core["Core"]
-        if core["Reported_cm"] == "-":
+        if key in slope:
+            top, base = map(int, core["Kk_depth_cm"].split("-"))
+            assert core["Fig7D_cm"] == "-"
+            assert logs[key][0]["Thickness"] == str(base - top)
+        elif core["Reported_cm"] == "-":
             assert key not in logs
             continue
         bed, = logs[key]
@@ -3926,3 +3938,36 @@ def test_toya_terrace_scales_and_repeat_screen():
             pixels = int(pick["BaseY"]) - int(pick["TopY"])
             error, lo, hi = (6, 99, 103) if key.startswith("AZ95-") else (2, 60, 64)
             assert endpoints(bed) == (100 * (pixels - error) // hi, -(-100 * (pixels + error) // lo))
+
+
+def test_field_sections_at_villa_la_angostura():
+    logs = sections("cordon-caulle-2011")
+    assert "PC-C12-LP" not in logs
+    for key, seconds in (("PC-C12-TC", (19, 39, 50)), ("PC-C12-CPEM", (55, 38, 49))):
+        bed, = logs[key]
+        lat_sec, lon_min, lon_sec = seconds
+        assert float(bed["Lat"]) == pytest.approx(-40 - 45/60 - lat_sec/3600, abs=1e-8)
+        assert float(bed["Lon"]) == pytest.approx(-71 - lon_min/60 - lon_sec/3600, abs=1e-8)
+        assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == (
+            "lower_limit", "30", "partial")
+
+
+def test_shinji_and_kyushu_sections_are_distinct_from_unit_a_and_iyo():
+    logs = sections("kikai-akahoya")
+    opening = expanded_rows("kikai-akahoya")
+    new = read(DATA / "audits/kikai-akahoya/shinji.csv")
+    assert len(new) == len({(r["Lon"], r["Lat"]) for r in new}) == 10
+    for bed in new:
+        assert logs[bed["SectionID"]] == [bed]
+        assert bed["SectionID"] not in opening
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+    assert endpoints(logs["KA-NKW1"][0]) == (Decimal("0.5"), Decimal("2.5"))
+    for key, limit in (("KA-KOK-K2", "20"), ("KA-KSM3", "3")):
+        bed, = logs[key]
+        assert (bed["Kind"], bed["Limit_cm"]) == ("lower_limit", limit)
+    for key in ("KA-NKW4", "KA-NKW5", "KA-NIH5"):
+        bed, = logs[key]
+        assert (bed["Kind"], bed["SectionCompleteness"]) == ("upper_limit", "partial")
+    iyo, = sections("aira-osumi")["AT-IYO8"]
+    assert (iyo["Thickness"], iyo["PhaseAttribution"]) == ("50", "unknown")
+    assert expanded_rows("aira-osumi")["AT-IYO8"]["Thickness"] == "50"

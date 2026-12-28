@@ -93,3 +93,14 @@ def test_montana_order_challenges_distinguish_butte_from_the_traverse():
         assert abs(float(group[0]["km_per_pixel"])/float(group[0]["bar_km_per_pixel"]) - 1) < .03
     alternatives = [r["omitted"].split() for r in rows if r["figure"] == "338"][:3]
     assert {pair[1] for pair in alternatives} == {"MSH-TB32", "MSH-TB33", "MSH-TB34"}
+    links = read_csv(loading.AUDIT / "station-links.csv")
+    assert Counter(r["passes"] for r in links) == {"32": 26, "31": 1, "30": 1, "12": 1, "0": 3}
+    path = loading.AUDIT.parents[3] / "inputs/mount-st-helens-1980-phases.csv"
+    survey = {b["SectionID"]: b for b in read_csv(path)}
+    for link in links:
+        bed = survey[link["section"]]
+        assert Q(bed["Thickness"]) * 10 == Q(link["mm"])
+        if link["section"] == "MSH-TB1":
+            assert "three-reading mean" in bed["Reference"]
+        else:
+            assert ("mass-derived initial" in bed["Reference"]) == (link["passes"] == "32")

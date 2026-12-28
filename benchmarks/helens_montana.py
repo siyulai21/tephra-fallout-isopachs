@@ -30,6 +30,37 @@ def fit_order(pixels, stations, origin, omitted, plate):
                 maximum_km=f"{max(residuals):.4f}", largest_error=valid[np.argmax(residuals)]["id"])
 
 
+def station_links(stations, origin, maps):
+    """Predict each numbered mark without its own fix, then drop a second control."""
+    positions = [h.position(station) for station in stations]
+    km = np.array([wood.xy(origin, point) for point in positions])
+    indices = np.arange(len(stations))
+    results = []
+    for i, (site, position) in enumerate(zip(stations, positions, strict=True)):
+        half_gap = min(h.distance(position, p) for j, p in enumerate(positions) if j != i) / 2000
+        record = dict(section=site["id"], source_line=site["source_line"], north_order=i+1,
+                      mm=site["source_mm"], half_gap_km=f"{half_gap:.4f}")
+        passes = 0
+        worst = 0.
+        for j in indices:
+            # j == i is the basic leave-one-out check, otherwise leave two out.
+            keep = indices[(indices != i) & (indices != j)]
+            errors = []
+            for figure in ("1", "2", "336"):
+                pixels = maps[figure]
+                scale, shift = wood.transform(pixels, km, keep)
+                predicted = wood.lonlat(origin, scale * pixels[i] + shift)
+                error = h.distance(position, predicted) / 1000
+                if j == i:
+                    record[f"km_{figure}"] = f"{error:.4f}"
+                errors.append(error)
+            passes += int(max(errors) < half_gap)
+            worst = max(worst, *errors)
+        record.update(worst_km=f"{worst:.4f}", passes=passes)
+        results.append(record)
+    return results
+
+
 def build():
     with (SOURCE / "gnis-montana.txt").open(encoding="utf-8") as stream:
         towns = {r["feature_name"]: (float(r["prim_long_dec"]), float(r["prim_lat_dec"]))
@@ -47,6 +78,7 @@ def build():
     paths = [SOURCE / "gnis-montana.txt", SOURCE / "montana-marks.csv",
              wood.SOURCE / "plates.csv", h.original.FOLDER / h.original.FIELD]
     tests = []
+    maps = {}
     for plate in plates:
         figure = plate["figure"]
         path = (wood.SOURCE / plate["file"]).resolve()
@@ -61,6 +93,7 @@ def build():
             raise ValueError("Check the north to south order")
         order = sorted(stations, key=lambda r: -h.position(r)[1])
         if len(pixels) == 32:
+            maps[figure] = pixels
             # Try every single omitted record, even if Butte would be included.
             options = [(s["id"],) for s in order]
         elif figure == "338" and len(pixels) == 31:
@@ -74,7 +107,8 @@ def build():
                    missoula_to_TB1_m=round(h.distance(towns["Missoula"], h.position(anchor)), 1),
                    closest_numbered=nearest, distance_from_TBUNKNOWN_m=round(gap, 1),
                    source_sha256={str(p.relative_to(h.ROOT)): wood.digest(p) for p in paths})
-    return {"montana-order.csv": h.table(tests), "montana.json": json_bytes(receipt)}
+    return {"montana-order.csv": h.table(tests), "montana.json": json_bytes(receipt),
+            "station-links.csv": h.table(station_links(numbered, towns["Missoula"], maps))}
 
 
 def locator():

@@ -6,7 +6,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Single) · **405 km³** · 248 sections, including 82 complete logs and 166 lower bounds. The segmented exponential beyond 5.05 cm contributes 49.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Single) · **399.9 km³** · 249 sections, including 83 complete logs and 166 lower bounds. The segmented exponential beyond 5.05 cm contributes 48.5%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
@@ -14,13 +14,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 66 / 66 | 0.830 | 0.814 |
-| Spatial blocks · minimum | 166 / 166 | 0.392 | 0.199 |
-| Spatial blocks · range | 15 / 15 | 0.318 | 0.224 |
+| Spatial blocks · measured | 67 / 67 | 0.834 | 0.832 |
+| Spatial blocks · minimum | 166 / 166 | 0.394 | 0.203 |
+| Spatial blocks · range | 15 / 15 | 0.292 | 0.228 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 45 / 45 | 0.629 | 0.745 |
-| Outer quarter · minimum | 11 / 11 | 0.166 | 0.063 |
-| Outer quarter · range | 6 / 6 | 0.054 | 0.112 |
+| Outer quarter · measured | 45 / 45 | 0.633 | 0.765 |
+| Outer quarter · minimum | 11 / 11 | 0.155 | 0.060 |
+| Outer quarter · range | 6 / 6 | 0.042 | 0.135 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
@@ -31,23 +31,23 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 279.2 | 40.7% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 177.5 | 52.9% |
-| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 42.89 | 20.3% |
-| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 45.04 | 44.6% |
-| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 89.56 | 72.7% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 101.7 | 19.4% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 284.9 | 39.0% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 175.6 | 51.5% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 42.86 | 20.3% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 43.58 | 39.1% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 89.11 | 72.6% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 109.4 | 18.7% |
 
-All 82 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Jōetsu transect and the Kashima and Kōzushima host intervals do not resolve the opening pumice from later ash. Partial host ceilings cannot bound the whole sequence. Assignment depends on proximal observations.
+All 83 complete sections constrained unassigned fallout. 60 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Iy-3 floodplain bed at Iyo and the Jōetsu marine transect constrain undivided ash. Local concentration is possible. Partial host ceilings at Kashima and Kōzushima cannot bound the whole sequence. Assignment depends on proximal observations.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 202.5–809.9 km³, based on the whole-section single field (405 km³). It applies once to the sum.
+The soft volume range is 199.9–799.7 km³, based on the whole-section single field (399.9 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 66 / 66 | 0.843 | 0.814 |
-| Outer quarter | 45 / 45 | 0.631 | 0.745 |
+| Spatial blocks | 67 / 67 | 0.866 | 0.832 |
+| Outer quarter | 45 / 45 | 0.630 | 0.765 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -58,17 +58,17 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 251 observations · **265.8 km³ of bulk fallout** includes 144.5 km³ inside the 2.83 cm isopach and 121.3 km³ (45.6%) in the segmented exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 238.1 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 265.8 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 252 observations · **263.1 km³ of bulk fallout** includes 144.5 km³ inside the 2.83 cm isopach and 118.7 km³ (45.1%) in the segmented exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 236.4 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 263.1 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/aira-osumi-kozushima-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-kozushima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi) · [Field provenance](../../data/audits/aira-osumi/kozushima-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/kozushima.md)
+[Reported CSV](../../data/inputs/aira-osumi-iyo-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-iyo-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi) · [Field provenance](../../data/audits/aira-osumi/iyo-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/iyo.md)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [269 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 82 complete, 187 partial
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [270 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 83 complete, 187 partial
 
-The 4 cm outline encloses 236 of 251 sites. The eastern flank extends well beyond the offshore cores. The Kōzushima ceiling depends on retention in soil and changes survey volume by less than 0.1 km³.
+The 4 cm outline encloses 237 of 252 sites. The proximal lobe extends southeast across the peninsula while the thinner blanket reaches northeast. The map gives 12.6 cm at Iyo against about 50 cm in the floodplain core. Local concentration is possible. Offshore coverage remains sparse south and east of Japan.
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 236 of 251 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **3.72 km³ (1.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 237 of 252 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **3.63 km³ (1.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -83,9 +83,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 66 | 1.723 | 100.0% | 160 | 0.888 | 1.696 |
-| Quadrants | 66 | 2.014 | 94.0% | 160 | 0.821 | 1.627 |
-| Outer distance band | 43 | 1.277 | 97.7% | 6 | 0.673 | 0.701 |
+| Geographic blocks | 67 | 1.730 | 100.0% | 160 | 0.874 | 1.713 |
+| Quadrants | 67 | 2.021 | 94.0% | 160 | 0.825 | 1.638 |
+| Outer distance band | 43 | 1.288 | 97.7% | 6 | 0.647 | 0.710 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -93,9 +93,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 285.3 | 236.8 | 1246 | 1246 |
+| 284.3 | 235.1 | 1246 | 1246 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 159 and 655 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 158 and 653 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

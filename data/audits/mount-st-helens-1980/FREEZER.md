@@ -59,3 +59,7 @@ Searched Internet Archive for “Mount St. Helens” with “ash” and “ashfa
 Rechecking [Milligan et al., IWRRI 198316](https://objects.lib.uidaho.edu/iwdl/iwdl-198316.pdf), abstract, pp. 1, 32, 42 and 125, confirms the Plummer–St. Maries maximum of 50 mm is regional. Graves Meadow supplies instream observations and Mosquito Creek supplied an experimental channel. Neither the flume loading nor the comparison with Moscow in the jar experiment records local May 18 atmospheric thickness. Greene’s 1982 thesis on a mountain watershed and Frenzel’s WRI 82-4106 may resolve local atmospheric deposition if the original observations identify a collection surface. PDF SHA-256 `918996b3d0cc9e2087c7d635d404dec3346290550beb3b605f300969a4ace038`.
 
 The [earlier forest review](preserved-beds.md#forest-profiles-screened-separately) stands. KAAT and WASKU give ash-specific amounts in litter, STUTLER records a discontinuous band. The date of each ash contribution remains unresolved within 1980. Direct USGS requests for OFR 93-656 and Bulletin 1640 returned 403. OpenAlex limited the ash-depth query. No fresh site reading emerged from these checks.
+
+## Missoula thickness estimates
+
+The [station review](reinspection/loading/README.md#which-stations-share-the-missoula-calibration) qualifies 25 likely mass-derived estimates and distinguishes the probable calibration site, TB1. Six numbered stations have less stable registration. TBUNKNOWN remains separate. All thicknesses, section bounds and pulse assignments stand.
