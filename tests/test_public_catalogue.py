@@ -44,8 +44,8 @@ def test_atlas_bootstrap_uses_local_assets():
             assets.append(asset.name)
 
     AtlasAssets().feed((docs / "index.html").read_text(encoding="utf-8"))
-    assert scripts.index("leaflet.js") < scripts.index("atlas.js")
-    assert "leaflet.css" in stylesheets
+    assert scripts.index("maplibre-gl.js") < scripts.index("atlas.js")
+    assert "maplibre-gl.css" in stylesheets
 
 
 def test_registered_package_data():
@@ -421,6 +421,9 @@ def test_lazy_atlas_matches_verified_exports():
         detail = json.loads(data)
         vent, sites, *lines = detail["features"]
         props = vent["properties"]
+        assert not lines and "unit" not in event
+        assert not {"review", "unit", "principal_volume_km3", "tail_km3"} & props.keys()
+        assert props["section_digest"] == sha256((docs / "sections" / f"{slug}.json").read_bytes()).hexdigest()
         assert props["median_grid_sha256"] == event["grid"]
         assert all(f["properties"]["slug"] == slug for f in detail["features"])
         assert len(detail["sources"]) == len(sites["properties"]["sites"]) == event["sites"]
@@ -435,6 +438,9 @@ def test_lazy_atlas_matches_verified_exports():
         if "joint" in props:
             packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
             assert detail["menu"].keys() == packet["layers"].keys()
+            keys = list(detail["menu"])
+            totals = [k for k in ("Subtotal", "Unassigned", "Joint") if k in keys]
+            assert keys[-len(totals):] == totals
             assert not detail["table"]
         else:
             assert event["opening"] == "Single"
@@ -446,7 +452,7 @@ def test_phase_menu_keeps_audited_order_and_pooled_roles():
                "layers": {k: {"members": [k]} for k in ("Joint", "Z1", "Z2", "A", "Z")}}
     payload["layers"]["Z"]["members"] = ["Z1", "Z2"]
     menu = export.phase_menu(payload, "From bottom to top the units are `Z A`.")
-    assert list(menu) == ["Joint", "Z", "Z1", "Z2", "A"]
+    assert list(menu) == ["Z", "Z1", "Z2", "A", "Joint"]
     assert menu["Z"].startswith("1.") and "combined" in menu["Z"]
     assert "inferred from Z" in menu["Z1"]
     assert menu["A"].startswith("2.")

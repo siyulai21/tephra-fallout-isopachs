@@ -44,26 +44,17 @@ function element(tag, text, style) {
   return node;
 }
 
-// Keep sites and contour fragments on the world copy closest to the vent.
-function latLng([lon, lat], reference) {
-  lon = Number(lon);
-  lat = Number(lat);
-  return [lat, lon + 360 * Math.round((reference - lon) / 360)];
-}
-
 function decode(atlas, sources) {
   const cases = new Map();
   for (const {geometry: g, properties: p} of atlas.features) {
     if (g.type === "Point") {
       if (p.model !== model) throw new Error("The atlas and model editions differ. Reload the page.");
-      cases.set(p.slug, {...p, vent: g.coordinates, lines: []});
+      cases.set(p.slug, {...p, vent: g.coordinates});
     }
   }
   for (const {geometry: g, properties: p} of atlas.features) {
     const event = cases.get(p.slug);
-    if (g.type === "MultiLineString") {
-      event.lines.push({cm: p.cm, paths: g.coordinates});
-    } else if (g.type === "MultiPoint") {
+    if (g.type === "MultiPoint") {
       if (sources[p.slug]?.length !== p.sites.length) throw Error("Missing site citations");
       event.rows = p.sites.map(([suffix, ...fields], i) => {
         const id = (p.id_prefix ?? "") + suffix;
@@ -79,12 +70,6 @@ function decode(atlas, sources) {
                 lower_cm: interval ? value[0] : "", upper_cm: interval ? value[1] : "",
                 site_name: name ?? (p.name_prefix + id), source_row: number ?? (i + 2)};
       });
-    }
-  }
-  for (const event of cases.values()) {
-    for (const row of event.rows) {
-      const cm = Number(row.qualifier === "interval" ? row.lower_cm : row.thickness_cm);
-      row.band = event.observation_bands.find(band => band.upper_cm === null || cm < band.upper_cm);
     }
   }
   return cases;
@@ -143,22 +128,8 @@ function doiLink(doi) {
   return link;
 }
 
-function siteInfo(row) {
-  const box = element("article", "");
-  const reading = element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm");
-  reading.prepend(swatch(row.band.color), " ");
-  const link = element("a", row.site_id + " · row " + row.source_row);
-  link.href = byId("reported").href + "#L" + row.source_row;
-  link.target = "_blank";
-  link.rel = "noopener";
-  box.append(element("b", row.site_name || row.site_id), reading,
-             element("div", byId("unit").textContent), modelRole(row.fit_event), coordinates(row.lat, row.lon),
-             link, " · ", doiLink(row.source_doi), document.createElement("br"), element("small", row.source));
-  return box;
-}
-
-function start(atlas) {
-  if (atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
+async function start(atlas) {
+  if (atlas.edition !== 2 || atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
@@ -170,104 +141,78 @@ function start(atlas) {
     byId("shapes").append(item);
   }
   byId("key").open = matchMedia("(min-width: 1100px)").matches;
-  const map = L.map("map", {zoomControl: false, minZoom: 0, zoomSnap: 0.25, maxZoom: 18});
-  // Static rasters are sampled in Leaflet's spherical Mercator projection.
-  // Repeating the global sheet keeps background relief across the date line.
-  const relief = L.layerGroup().addTo(map);
-  const world = atlas.world[0];
-  for (const offset of [-360, 0, 360]) {
-    L.imageOverlay("terrain/world.webp", world.bounds.map(([y, x]) => [y, x + offset]),
-      {pane: "tilePane", zIndex: 0}).addTo(map);
+  const {map, setTerrain} = await createGlobe(repo);
+  const ml = maplibregl;
+  const markers = [];
+  const popup = new ml.Popup({maxWidth: "300px", offset: 12});
+  const tip = new ml.Popup({closeButton: false, closeOnClick: false, offset: 12, className: "hover-tip"});
+  function markerAt(node, coords, text, click) {
+    const marker = new ml.Marker({element: node, subpixelPositioning: true, opacityWhenCovered: "0"}).setLngLat(coords).addTo(map);
+    markers.push(marker);
+    node.setAttribute("aria-label", text);
+    node.onmouseenter = () => tip.setLngLat(coords).setText(text).addTo(map);
+    node.onmouseleave = () => tip.remove();
+    node.onclick = e => { e.stopPropagation(); tip.remove(); click(); };
+    return marker;
   }
-  map.attributionControl.addAttribution('<a href="' + repo + '/blob/main/THIRD_PARTY_NOTICES.md">NOAA · Copernicus · GSHHG</a>');
-  const base = byId("base");
-  let tiles;
-  base.onchange = () => {
-    tiles?.remove();
-    if (base.value === "relief") return;
-    const street = base.value === "street";
-    const service = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer";
-    const osm = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
-    const layer = L.tileLayer(street ? "https://tile.openstreetmap.org/{z}/{x}/{y}.png" : service + "/tile/{z}/{y}/{x}", {
-      attribution: street ? osm : '<a href="' + service + '">Esri, HERE, Garmin, GIS community</a> · ' + osm,
-      minNativeZoom: street ? 0 : 2, zIndex: 10, maxZoom: 18
-    });
-    tiles = layer;
-    layer.once("tileerror", () => {
-      if (tiles === layer) {
-        layer.remove();
-        base.value = "relief";
-      }
-    });
-    layer.addTo(map);
-  };
-  if (navigator.onLine) base.onchange();
-  else base.value = "relief";
+  function resetMap() {
+    popup.remove();
+    tip.remove();
+    for (const marker of markers) marker.remove();
+    markers.length = 0;
+    map.getSource("contours").setData({type: "FeatureCollection", features: []});
+  }
+  function world() {
+    const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
+    map.jumpTo({center: [142, 23], zoom: Math.log2(size * 0.84 * Math.PI / 512)});
+  }
   byId("drawer").onclick = () => {
     const expanded = document.body.classList.toggle("expanded");
     byId("drawer").textContent = expanded ? "Show details" : "Expand map";
     byId("drawer").setAttribute("aria-expanded", expanded);
-    map.invalidateSize({animate: false});
+    map.resize();
+    if (!active) world();
+    else displayLabels();
   };
   for (const id of ["all", "none"]) byId(id).onclick = () => {
     for (const button of byId("levels").children)
       if (button.getAttribute("aria-pressed") !== String(id === "all")) button.click();
   };
-  let terrainSlug;
-  function setTerrain(slug) {
-    if (slug === terrainSlug) return;
-    terrainSlug = slug;
-    relief.clearLayers();
-    (cases.get(slug)?.terrain || []).forEach((layer, i) => {
-      L.imageOverlay("terrain/" + layer.name + ".webp", layer.bounds, {
-        pane: "tilePane", zIndex: i+1, alt: layer.source + " " + layer.arcseconds + " arcseconds"
-      }).addTo(relief);
-    });
-  }
-  L.control.zoom({position: "topright"}).addTo(map);
-  L.control.scale({imperial: false}).addTo(map);
-  const overlay = L.layerGroup().addTo(map);
-  const stations = L.layerGroup();
   const frames = [...byId("scales").querySelectorAll("button")];
   let active, selected, fieldKey, edition = 0;
   const saved = new Map();
   const singles = new Map();
   byId("phase-count").textContent = all.filter(e => e.packages).length;
   byId("only-joint").onchange = () => render();
-  byId("survey").onclick = () => { location.hash = active.slug + "/Survey"; };
   byId("single").onclick = () => { location.hash = active.slug + "/Single"; };
   byId("joint").onclick = () => { location.hash = active.slug + "/Joint"; };
   byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
   byId("show-rows").onchange = () => render(true);
-  const position = coords => latLng(coords, active ? active.vent[0] : coords[0]);
   const go = event => { location.hash = event.slug; };
 
   function vent(event) {
-    const size = active ? 19 : 15;
-    const icon = L.divIcon({html: '<span class="vent"></span>', iconSize: [size, size],
-                            className: active ? "selected" : "eruption"});
-    const marker = L.marker(position(event.vent), {icon,
-                            zIndexOffset: 1000}).addTo(overlay);
-    marker.bindTooltip(element("b", [event.title, event.age, formatVolume(event.km3)].join(" · ")));
-    marker.on("click", () => {
-      if (active) return marker.openTooltip();
-      // Co-located vents and close neighbours must all remain selectable.
-      const here = map.latLngToLayerPoint(marker.getLatLng());
-      const nearby = all.filter(e => map.latLngToLayerPoint(position(e.vent)).distanceTo(here) < 16);
+    const node = element("button", "", active ? "selected" : "eruption");
+    node.append(element("span", "", "vent"));
+    const caption = e => [e.title, e.age, formatVolume(e.km3)].join(" · ");
+    markerAt(node, event.vent, caption(event), () => {
+      if (active) return popup.setLngLat(event.vent).setText(caption(event)).addTo(map);
+      const here = map.project(event.vent);
+      const nearby = all.filter(e => (!byId("only-joint").checked || e.packages) &&
+        map.project(e.vent).dist(here) < 16);
       if (nearby.length === 1) return go(event);
       const options = element("div", "");
       for (const other of nearby) {
-        const button = element("button", [other.title, other.age, formatVolume(other.km3)].join(" · "));
+        const button = element("button", caption(other));
         button.onclick = () => go(other);
-        options.append(button, document.createElement("br"));
+        options.append(button);
       }
-      map.openPopup(options, marker.getLatLng());
+      popup.setDOMContent(options).setLngLat(event.vent).addTo(map);
     });
   }
 
   function list() {
     const query = normalize(byId("filter").value.trim());
-    const matches = all.filter(e => (!byId("only-joint").checked || e.packages) && normalize([e.title, e.slug, e.age, e.unit].join(" ")).includes(query));
+    const matches = all.filter(e => (!byId("only-joint").checked || e.packages) && normalize([e.title, e.slug, e.age].join(" ")).includes(query));
     const result = byId("list");
     result.replaceChildren();
     const sort = byId("sort").value;
@@ -281,7 +226,7 @@ function start(atlas) {
       button.onclick = () => go(event);
       result.append(button);
     }
-    if (!matches.length) result.append(element("p", "No match. Try another name, unit or year."));
+    if (!matches.length) result.append(element("p", "No match. Try another volcano, eruption or year."));
   }
 
   const query = byId("site-query");
@@ -310,9 +255,9 @@ function start(atlas) {
         byId("site-status").textContent = "";
         show.checked = true;
         displaySites();
-        map.setView(marker.getLatLng(), Math.max(12, map.getZoom()), {animate: false});
+        map.jumpTo({center: marker.getLngLat(), zoom: Math.max(11, map.getZoom())});
         // Put the requested record first, even at a shared position.
-        marker.closePopup();
+        popup.remove();
         open();
       };
       results.append(button);
@@ -330,9 +275,9 @@ function start(atlas) {
 
   function displayLabels() {
     const enabled = show.checked && labels.checked;
-    const size = map.getSize();
+    const size = {x: map.getContainer().clientWidth, y: map.getContainer().clientHeight};
     const used = [];
-    const points = enabled ? tags.map(t => map.latLngToContainerPoint(t.marker.getLatLng())) : [];
+    const points = enabled ? tags.map(t => map.project(t.marker.getLngLat())) : [];
     for (const [i, {tag}] of tags.entries()) {
       tag.hidden = true;
       if (!enabled) continue;
@@ -353,47 +298,53 @@ function start(atlas) {
     }
   }
   labels.onchange = displayLabels;
-  map.on("moveend zoomend", displayLabels);
+  map.on("moveend", displayLabels);
 
   function displaySites() {
-    if (show.checked) stations.addTo(map);
-    else stations.remove();
+    for (const {marker} of tags) marker.getElement().hidden = !show.checked;
     displayLabels();
   }
 
   function bounds(name) {
-    let coords = active.views[name];
-    if (name === "sites") coords = [active.vent, ...selected.rows.map(r => [r.lon, r.lat])];
-    if (name === "full" && fieldKey && selected.lines.length) {
-      coords = [active.vent, ...selected.lines.flatMap(line => line.paths.flat())];
+    const box = new ml.LngLatBounds();
+    const extend = ([lon, lat]) => box.extend([+lon + 360 * Math.round((active.vent[0] - lon) / 360), +lat]);
+    extend(active.vent);
+    if (name === "sites" || !selected.lines.length) {
+      for (const r of selected.rows) extend([r.lon, r.lat]);
+    } else {
+      for (const line of selected.lines) for (const path of line.paths) path.forEach(extend);
     }
-    if (coords.length < 2) coords = active.views.proximal;
-    return L.latLngBounds(coords.map(position));
+    return box;
   }
 
-  function frame(name) {
-    map.fitBounds(bounds(name), {padding: [22, 50], animate: false});
+  function frame(name, instant = false) {
+    const duration = instant ? 0 : 480;
+    if (name === "proximal" || name === "intermediate") {
+      map.easeTo({center: active.vent, zoom: name === "proximal" ? 10 : 7, duration});
+    } else {
+      map.fitBounds(bounds(name), {padding: {left: 30, right: 30, top: 82, bottom: 76},
+                                   maxZoom: 12, duration, linear: true});
+    }
     frames.forEach(b => b.setAttribute("aria-pressed", b.dataset.frame === name));
   }
   for (const button of frames) button.onclick = () => frame(button.dataset.frame);
-  map.on("dragstart zoomstart", () => frames.forEach(b => b.setAttribute("aria-pressed", false)));
+  for (const type of ["dragstart", "zoomstart"]) map.on(type, () =>
+    frames.forEach(b => b.setAttribute("aria-pressed", false)));
 
   function showCase(phase, keep, changeRows) {
     byId("age").textContent = active.age;
     byId("name").textContent = active.title;
     const key = fieldKey;
     const single = key === "Single";
-    const joint = !!key && !single;
+    const joint = !single;
     byId("single-info").hidden = !single;
-    const layer = single ? phase : joint && phase.layers[key];
+    const layer = single ? phase : phase.layers[key];
     const raw = byId("show-rows").value === "all";
     const context = byId("show-rows").value === "sections";
     selected = joint ? {...layer, rows: phaseRows(phase, context ? "Joint" : key, raw)}
-      : single ? layer : active;
-    if (layer) {
-      for (const row of selected.rows) {
-        row.band = selected.observation_bands.find(b => b.upper_cm === null || row.thickness_cm < b.upper_cm);
-      }
+      : layer;
+    for (const row of selected.rows) {
+      row.band = selected.observation_bands.find(b => b.upper_cm === null || row.thickness_cm < b.upper_cm);
     }
     if (joint) {
       byId("field").replaceChildren(...phase.keys.map(k => {
@@ -405,24 +356,30 @@ function start(atlas) {
     }
     byId("mode").hidden = false;
     byId("joint").hidden = !active.joint;
-    byId("survey").setAttribute("aria-pressed", !layer);
     byId("single").setAttribute("aria-pressed", single);
     byId("joint").setAttribute("aria-pressed", joint);
     byId("layer-choice").hidden = byId("evidence").hidden = !joint;
     byId("row-options").hidden = !joint;
     byId("map-label").hidden = false;
-    const title = joint ? phaseLabel(key, phase) : single ? "Whole deposit" : "Source survey";
-    byId("map-label").textContent = title;
-    byId("unit").textContent = active.unit;
-    byId("caution").hidden = !active.provisional;
+    byId("map-label").textContent = joint ? phaseLabel(key, phase) : "Whole deposit";
+    const summaries = {
+      Single: "Total fallout across the eruption, fitted to whole sections and partial records.",
+      Joint: joint && phase.components.Unassigned
+        ? "Total fallout from all mapped phases plus unassigned excess ash."
+        : "Total fallout from mapped phases only. Other deposits may be missing.",
+      Subtotal: "Combined fallout from the mapped phases, excluding unassigned ash.",
+      Unassigned: "Excess ash in complete sections that the mapped phases do not explain."
+    };
+    byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
     byId("geology").open = true;
-    byId("review").textContent = (joint ? active.joint.note + " " : "") + (layer ? "Source survey · " : "") + active.review;
-    let warning = joint ? describePhase(phase, key, raw) : single ? describeSingle(layer)
-      : active.caution?.replaceAll("extended-perimeter", "sparse outer sites")
-          .replaceAll("model-slope", "estimated thinning rate");
+    const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
+    byId("review").textContent = joint ? active.joint.note :
+      "The model combines distinct beds at each site. " + partial + " of " + layer.rows.length +
+      " sections are partial. Missing beds can make a reported thickness a minimum.";
+    let warning = joint ? describePhase(phase, key, raw) : describeSingle(layer);
     if (joint && context) byId("row-note").textContent =
       "Markers show whole-section constraints. Select one to compare every fitted contribution at this site.";
-    if (layer && layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
+    if (layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
     byId("warning").textContent = warning;
     byId("warning").hidden = !warning;
     const bends = byId("bends").querySelector("tbody");
@@ -434,9 +391,8 @@ function start(atlas) {
       row.append(heading);
       for (const n of [g.loops, g.inward, g.outward]) row.insertCell().textContent = n;
     }
-    const km3 = layer ? layer.km3 : active.principal_volume_km3;
-    const tail = layer ? layer.tail_km3 : active.tail_km3;
-    const anchor = joint ? phase.components[key]?.anchor_cm : single ? layer.anchor_cm : active.terminal_cm;
+    const {km3, tail_km3: tail} = layer;
+    const anchor = joint ? phase.components[key]?.anchor_cm : layer.anchor_cm;
     const share = km3 ? tail / km3 : 0;
     byId("basis").textContent = joint && key === "Unassigned" ? "Inferred excess" :
       joint && (key === "Subtotal" || (key === "Joint" && !phase.components.Unassigned)) ?
@@ -449,35 +405,16 @@ function start(atlas) {
     byId("volume-note").textContent = km3
       ? (100 * share).toFixed(1) + "% of the volume is estimated beyond " + how + "."
       : "Too few supported contours for a volume estimate.";
-    byId("joint-error").hidden = !layer;
-    for (const id of ["scores", "scores-note", "gap"]) byId(id).hidden = !!layer;
-    byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
-      "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the segmented single-field volume.";
-    const minimaOnly = Number.isFinite(active.geographic_minimum_nll);
-    byId("scores").caption.textContent = minimaOnly ? "Native fit · withheld minima" : "Native fit · withheld beds";
-    byId("scores-note").textContent = minimaOnly
-      ? "Loss tests the probability of exceeding each minimum. No measured totals are available for coverage."
-      : "Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.";
-    for (const design of ["geographic", "distal"]) {
-      const loss = active[design + (minimaOnly ? "_minimum_nll" : "_measured_negative_log_score")];
-      const rate = active[design + "_measured_coverage95"];
-      const absolute = active[design + "_measured_absolute_log_error"];
-      byId(design + "-absolute").textContent = Number.isFinite(absolute) ? absolute.toFixed(3) : "—";
-      byId(design + "-loss").textContent = Number.isFinite(loss) ? loss.toFixed(3) : "—";
-      const cell = byId(design + "-coverage");
-      cell.textContent = Number.isFinite(rate) ? (100 * rate).toFixed(1) + "%" : "—";
-      cell.classList.toggle("below", Number.isFinite(rate) && rate < 0.95);
-    }
     const home = repo + "/tree/main/eruptions/" + active.slug;
     byId("case").href = home;
-    byId("packet").href = joint ? repo + "/blob/main/docs/methods/joint-sps.md" : single ? repo + "/blob/main/docs/methods/section-evidence.md" : home + "/results/" + active.model;
+    byId("packet").href = joint ? repo + "/blob/main/docs/methods/joint-sps.md" : repo + "/blob/main/docs/methods/section-evidence.md";
     byId("packet").textContent = joint ? "How the phases add" : "Method and results";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     const phases = byId("phases");
     phases.hidden = !active.phases_file;
     if (active.phases_file) phases.href = repo + "/blob/main/data/" + active.phases_file;
     else phases.removeAttribute("href");
-    byId("download").textContent = single ? "Sites CSV · fitted sections ↓" : "Sites CSV · source survey ↓";
+    byId("download").textContent = single ? "Sites CSV · fitted sections ↓" : "Observations CSV ↓";
     if (single) download(byId("download"), Object.keys(layer.rows[0]).filter(k => k !== "band"),
                          layer.rows, active.slug + "-sections.csv");
     else download(byId("download"), columns, active.rows, active.slug + "-observations.csv");
@@ -534,22 +471,24 @@ function start(atlas) {
       return item;
     }));
     byId("levels").replaceChildren();
-    selected.lines.forEach(({cm, paths}, i) => {
-      const color = bands[i + 1].color;
-      const line = L.polyline(paths.map(path => path.map(position)),
-        {color, weight: 2.5, smoothFactor: 0}).addTo(overlay);
-      line.bindTooltip(cm + " cm", {sticky: true});
+    const features = selected.lines.map(({cm, paths}, i) => ({
+      type: "Feature", properties: {cm, color: bands[i + 1].color},
+      geometry: {type: "MultiLineString", coordinates: paths}
+    }));
+    map.getSource("contours").setData({type: "FeatureCollection", features});
+    map.setFilter("contours", null);
+    for (const {properties: {cm, color}} of features) {
       const button = element("button", cm);
       button.style.setProperty("--stroke", color);
       button.setAttribute("aria-pressed", true);
       button.onclick = () => {
-        if (overlay.hasLayer(line)) overlay.removeLayer(line);
-        else overlay.addLayer(line);
-        button.setAttribute("aria-pressed", overlay.hasLayer(line));
+        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+        const visible = [...byId("levels").children].filter(b => b.getAttribute("aria-pressed") === "true");
+        map.setFilter("contours", ["in", "cm", ...visible.map(b => Number(b.textContent))]);
       };
       byId("levels").append(button);
-    });
-    const unit = single || (joint && context) ? " sections" : !joint ? " observations" : raw ? " reported readings" :
+    }
+    const unit = single || (joint && context) ? " sections" : raw ? " reported readings" :
       key === "Unassigned" ? " complete sections" : " evidence records";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
     const groups = new Map();
@@ -571,32 +510,36 @@ function start(atlas) {
         (rows.length > 1 ? " +" + (rows.length - 1) : ""), "site-tag");
       tag.hidden = true;
       glyph.append(tag);
-      const icon = L.divIcon({html: glyph, className: "station", iconSize: [16, 16]});
-      const marker = L.marker(position([site.lon, site.lat]), {icon, keyboard: false});
-      marker.bindTooltip(element("span", (site.site_name || site.site_id) + " · " + thickness(site) + " cm"));
-      tags.push({marker, tag});
-      let first;
-      for (const row of distinct) {
-        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
-        entries.push({site: row, marker, terms, open() {
-          first = row;
-          marker.openPopup();
-        }});
-      }
-      marker.bindPopup(() => {
+      const node = element("button", "", "station");
+      node.append(glyph);
+      const open = first => {
         const info = element("div", "");
+        const point = map.project(marker.getLngLat());
+        const height = map.getContainer().clientHeight;
+        const width = map.getContainer().clientWidth;
+        if (point.y < 215 || point.y > height - 200 || point.x < 160 || point.x > width - 160)
+          map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
         for (const row of distinct) {
-          const part = joint ? logPopup(row) : single ? sectionPopup(row, active.beds) : siteInfo(row);
+          const part = joint ? logPopup(row) : sectionPopup(row, active.beds);
           if (row === first) info.prepend(part);
           else info.append(part);
         }
-        first = null;
-        return info;
-      }, {maxWidth: 320, autoPanPaddingTopLeft: [8, 82], autoPanPaddingBottomRight: [54, 76]}).addTo(stations);
+        popup.setDOMContent(info).setLngLat(marker.getLngLat()).addTo(map);
+      };
+      const marker = markerAt(node, [+site.lon, +site.lat],
+        (site.site_name || site.site_id) + " · " + thickness(site) + " cm", () => open(site));
+      tags.push({marker, tag});
+      for (const row of distinct) {
+        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
+        entries.push({site: row, marker, terms, open: () => open(row)});
+      }
     }
     displaySites();
     vent(active);
-    if (!keep || !map.getBounds().intersects(bounds("full"))) frame("full");
+    const view = map.getBounds(), target = bounds("full");
+    if (!keep || view.getNorth() < target.getSouth() || view.getSouth() > target.getNorth() ||
+        ![-360, 0, 360].some(d => view.getEast() >= target.getWest() + d && view.getWest() <= target.getEast() + d))
+      frame("full", true);
     if (!changeRows && !joint) byId("name").focus({preventScroll: true});
   }
 
@@ -650,6 +593,10 @@ function start(atlas) {
     if (next) {
       try {
         key = encoded ? decodeURIComponent(encoded) : next.opening;
+        if (key === "Survey") {
+          key = "Single";
+          history.replaceState(null, "", "#" + slug + "/Single");
+        }
         if (!next.rows) {
           status.textContent = "Loading eruption…";
           status.hidden = false;
@@ -659,8 +606,7 @@ function start(atlas) {
         const single = key === "Single";
         status.textContent = single ? "Loading sections…" : "Loading phase maps…";
         status.hidden = false;
-        if (key === "Survey") key = undefined;
-        else if (single) {
+        if (single) {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
             if (data.slug !== slug || data.sha256 !== next.section_sha256 ||
@@ -675,9 +621,7 @@ function start(atlas) {
       } catch (error) {
         if (request !== edition) return;
         // An old layer must never appear under a new phase or eruption.
-        map.closePopup();
-        overlay.clearLayers();
-        stations.clearLayers();
+        resetMap();
         active = selected = fieldKey = undefined;
         setTerrain();
         byId("site-key").hidden = true;
@@ -686,8 +630,8 @@ function start(atlas) {
         list();
         const single = key === "Single";
         status.replaceChildren(element("span", "Could not load this map. "));
-        const back = element("a", !next.rows ? "Back to catalogue" : single ? "Open the source survey" : "Open the whole deposit");
-        back.href = !next.rows ? "#world" : "#" + slug + (single ? "/Survey" : "/Single");
+        const back = element("a", "Back to catalogue");
+        back.href = "#world";
         status.append(back);
         status.hidden = false;
         console.error(error);
@@ -704,17 +648,15 @@ function start(atlas) {
     search();
     active = next;
     fieldKey = key;
-    map.closePopup();
-    overlay.clearLayers();
-    stations.clearLayers();
-    setTerrain(active?.slug);
+    resetMap();
+    setTerrain(active);
     byId("site-key").hidden = !active;
     byId("overview").hidden = !!active;
     byId("detail").hidden = byId("scales").hidden = !active;
     byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
     if (active) return showCase(phase, same, changeRows);
-    map.fitBounds(all.map(e => position(e.vent)), {padding: [22, 30], animate: false});
+    world();
     all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);
     list();
   }
@@ -724,11 +666,15 @@ function start(atlas) {
   byId("filter").oninput = list;
   window.addEventListener("hashchange", () => render());
   window.addEventListener("resize", () => {
-    map.invalidateSize();
+    map.resize();
     const current = frames.find(b => b.getAttribute("aria-pressed") === "true");
     if (!active && !location.hash.includes("/")) render();
     else if (current) frame(current.dataset.frame);
   });
+  map.on("mousemove", "contours", e => {
+    if (e.features.length) tip.setLngLat(e.lngLat).setText(e.features[0].properties.cm + " cm").addTo(map);
+  });
+  map.on("mouseleave", "contours", () => tip.remove());
   return render();
 }
 
