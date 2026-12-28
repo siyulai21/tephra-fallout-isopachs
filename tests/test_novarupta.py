@@ -40,9 +40,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 242
+    assert len(rows) == len(table) == 244
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 125 and len({(r["Lon"], r["Lat"]) for r in table}) == 123
+    assert len(sections) == 127 and len({(r["Lon"], r["Lat"]) for r in table}) == 125
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -82,7 +82,15 @@ def test_island_logs_and_lower_mageik_revision():
         "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST",
         "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE",
         "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19",
-        "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY"}
+        "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
+        "GR-CHIN", "GR-KAL"}
+    for key, kind, thickness, limit in (("GR-CHIN", "upper_limit", "", "2.54"),
+                                        ("GR-KAL", "measurement", "27.94", "")):
+        bed, = [r for r in phases if r["SectionID"] == key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+        for row in (bed, rows[key]):
+            assert (row["Kind"], row["Thickness"], row["Limit_cm"]) == (kind, thickness, limit)
     for key, inches in {"RW-KD": 11, "RW-SA": 10, "RW-CH": 10, "RW-PA": 8,
                         "RW-ST": 12, "RW-OL": 9, "RW-PY": 4}.items():
         bed, = [r for r in phases if r["SectionID"] == key]
