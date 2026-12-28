@@ -400,3 +400,55 @@ def test_atlas_relief_files_and_mercator_registration():
             assert np.radians(east-west) == pytest.approx(y[1]-y[0], abs=1e-6)
             spans.append(east-west)
         assert spans == sorted(spans, reverse=True)
+
+
+def test_lazy_atlas_matches_verified_exports():
+    docs = export.SUMMARY.parent
+    assets = dict(export.web_assets())
+    raw = assets.pop(docs / "atlas-index.json")
+    assert raw == (docs / "atlas-index.json").read_bytes()
+    index = json.loads(raw)
+    assert len(raw) < 100_000
+    assert "features" not in index
+    assert set(assets) == set((docs / "events").glob("*.json"))
+    assert len(index["events"]) == len(assets)
+    for event in index["events"]:
+        slug = event["slug"]
+        path = docs / "events" / f"{slug}.json"
+        data = assets.pop(path)
+        assert path.read_bytes() == data
+        assert sha256(data).hexdigest() == event["digest"]
+        detail = json.loads(data)
+        vent, sites, *lines = detail["features"]
+        props = vent["properties"]
+        assert props["median_grid_sha256"] == event["grid"]
+        assert all(f["properties"]["slug"] == slug for f in detail["features"])
+        assert len(detail["sources"]) == len(sites["properties"]["sites"]) == event["sites"]
+        single = json.loads((docs / "sections" / f"{slug}.json").read_bytes())
+        assert event["km3"] == pytest.approx(single["km3"])
+        assert event["opening"] in {"Joint", "Single"}
+        assert event["year"] is not None
+        for row in single["rows"]:
+            for number in row["source_rows"].split(" | "):
+                phase, citation = detail["beds"][int(number) - 2]
+                assert phase and citation
+        if "joint" in props:
+            packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
+            assert detail["menu"].keys() == packet["layers"].keys()
+            assert not detail["table"]
+        else:
+            assert event["opening"] == "Single"
+            assert detail["table"]
+
+
+def test_phase_menu_keeps_audited_order_and_pooled_roles():
+    payload = {"components": {k: {"owner": k[0]} for k in ("Z1", "Z2", "A")},
+               "layers": {k: {"members": [k]} for k in ("Joint", "Z1", "Z2", "A", "Z")}}
+    payload["layers"]["Z"]["members"] = ["Z1", "Z2"]
+    menu = export.phase_menu(payload, "From bottom to top the units are `Z A`.")
+    assert list(menu) == ["Joint", "Z", "Z1", "Z2", "A"]
+    assert menu["Z"].startswith("1.") and "combined" in menu["Z"]
+    assert "inferred from Z" in menu["Z1"]
+    assert menu["A"].startswith("2.")
+    assert export.approximate_year("18 May 1980") == 1980
+    assert export.approximate_year("7.3 ka") < export.approximate_year("43 BCE") < 0

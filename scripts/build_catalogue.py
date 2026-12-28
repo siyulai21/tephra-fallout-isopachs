@@ -385,6 +385,132 @@ def same_atlas(published, rebuilt):
     return left == right
 
 
+def approximate_year(age):
+    """Comparable calendar year for sorting only. Preserve the published age text."""
+    numbers = re.findall(r"\d+(?:\.\d+)?", age.replace(",", "").split("±")[0])
+    if not numbers:
+        return None
+    value = float(numbers[0])
+    if "ka" in age:
+        return 1950 - value * 1000
+    if "BP" in age or "years ago" in age:
+        return 1950 - value
+    if "century" in age:
+        value *= 100
+    elif value <= 31 and len(numbers) > 1:
+        value = float(numbers[-1])
+    return -value if "BCE" in age else value
+
+
+def phase_menu(payload, audit=""):
+    """Keep source identifiers intact, distinguishing pooled and inferred maps."""
+    components = payload["components"]
+    labels = {"Joint": "Named + unassigned" if "Unassigned" in components else "All named phases",
+              "Subtotal": "Named phases only", "Unassigned": "Unassigned ash"}
+    layers = payload["layers"]
+    owners = {c["owner"] for c in components.values()} - labels.keys()
+    # Model component order indexes fitted arrays, not the order of deposition.
+    # Only use a documented stack covering all mapped packages.
+    sequence = []
+    names = {}
+    for codes in re.findall(r"bottom to top[^.\n`]*`([\w. +_-]+)`", audit, re.I):
+        if owners.issubset(codes.split()):
+            sequence = codes.split()
+            break
+    for description in re.findall(r"describes (?:a |an )?([a-zA-Z, ()-]+)\.", audit):
+        pairs = re.findall(r"(?:^|, | and )(?:and )?([a-z -]+?) \(([A-Z0-9]+)\)", description)
+        if len(pairs) > 1 and {code for _, code in pairs} == owners:
+            names = {code: name.capitalize() for name, code in pairs}
+            if not sequence and pairs[0][0].startswith("basal "):
+                sequence = list(names)
+            break
+
+    def owner(key):
+        return components.get(key, {}).get("owner", key)
+
+    def position(key):
+        code = owner(key)
+        return layers.get(code, {}).get("stratigraphic_order",
+                                         sequence.index(code) + 1 if code in sequence else None)
+
+    def order(key):
+        code = owner(key)
+        natural = re.sub(r"\d+", lambda m: m[0].zfill(8), code)
+        return (position(key) or float("inf"), natural, key != code, key)
+
+    menu = {}
+    for key in [*labels, *sorted(layers.keys() - labels.keys(), key=order)]:
+        if key not in layers:
+            continue
+        field = layers[key]
+        name = field.get("label") or names.get(key) or "Phase " + key.replace("_", " ").replace("+", " + ")
+        if key in names:
+            name += f" ({key})"
+        if owner(key) != key:
+            name += f" (inferred from {owner(key)})"
+        elif len(field["members"]) > 1:
+            name += " (combined)"
+        if position(key):
+            name = f"{position(key)}. {name}"
+        menu[key] = labels.get(key, name)
+    return menu
+
+
+def web_assets():
+    """Slice the verified public exports, retaining the exact published coordinates."""
+    atlas = json.loads(SUMMARY.read_bytes())
+    references, phase_tables = REFERENCES.read_bytes(), PHASE_TABLES.read_bytes()
+    if (sha256(references).hexdigest() != atlas["sources_sha256"] or
+            sha256(phase_tables).hexdigest() != atlas["phase_tables_sha256"]):
+        raise ValueError("Survey citations and tables belong to a different edition")
+    sources, tables = json.loads(references), json.loads(phase_tables)
+    terrain = json.loads((SUMMARY.parent / "terrain/index.json").read_bytes())
+    with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
+        volumes = {r["eruption"]: r for r in csv.DictReader(stream)}
+
+    def encode(data):
+        return (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+
+    groups = {}
+    for feature in atlas.pop("features"):
+        groups.setdefault(feature["properties"]["slug"], []).append(feature)
+    grids = {}
+    for path in (ISOPACHS, ISOPACHS_M_Z):
+        layer = json.loads(path.read_bytes())
+        if layer["contour_policy"] != atlas["contour_policy"] or grids.keys() & layer["grids"].keys():
+            raise ValueError(f"Mixed contour editions in {path}")
+        grids.update(layer["grids"])
+        for feature in layer["features"]:
+            slug = feature["properties"]["slug"]
+            if slug not in layer["grids"]:
+                raise ValueError(f"Missing contour grid for {slug}")
+            groups[slug].append(feature)
+    if grids != {slug: rows[0]["properties"]["median_grid_sha256"] for slug, rows in groups.items()}:
+        raise ValueError("Contour grids and vents belong to different editions")
+    records = {r["slug"]: r for r in json.loads((DATA / "datasets.json").read_bytes())["datasets"]}
+    index = []
+    for slug, features in groups.items():
+        vent = features[0]
+        p = vent["properties"]
+        detail = dict(features=features, sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
+        with (DATA / p["phases_file"]).open(encoding="utf-8-sig", newline="") as stream:
+            detail["beds"] = [[r["Phases"], r["Reference"]]
+                              for r in csv.DictReader(stream)]
+        if "joint" in p:
+            audit = (DATA / records[slug]["audit"]).with_name("PHASES.md")
+            text = audit.read_text(encoding="utf-8") if audit.exists() else ""
+            detail["menu"] = phase_menu(json.loads((joint.FILES / f"{slug}.json").read_bytes()), text)
+        raw = encode(detail)
+        yield SUMMARY.parent / "events" / f"{slug}.json", raw
+        row = volumes[slug]
+        index.append(dict(slug=slug, title=p["title"], age=p["age"], year=approximate_year(p["age"]),
+                          unit=p["unit"], vent=vent["geometry"]["coordinates"], sites=p["sites"],
+                          section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
+                          km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
+                          grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
+    yield SUMMARY.parent / "atlas-index.json", encode(dict(events=index, world=terrain["world"], **atlas))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
@@ -401,6 +527,17 @@ def main():
         else:
             path.write_bytes(content)
         print(f"{path.relative_to(ROOT)}  {len(content):,} bytes")
+
+    for path, content in web_assets():
+        if len(content) >= 2_000_000:
+            raise ValueError(f"Atlas asset exceeds size limit: {path}")
+        if args.verify:
+            if path.read_bytes() != content:
+                raise SystemExit(f"Stale atlas asset: {path}")
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(content)
+    print(f"Atlas index  {len(content):,} bytes")
 
 
 if __name__ == "__main__":
