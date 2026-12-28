@@ -1799,6 +1799,11 @@ def hudson_phases(reported):
                         format(Decimal(field["Lower_m"]) * 100, ".0f"), field["Reference"],
                         kind="interval", upper=format(Decimal(field["Upper_m"]) * 100, ".0f"), scope="phase_subset")
 
+    for field in rows(DATA / "audits/hudson-1991/fissure.csv"):
+        key = field["EvidenceID"]
+        yield phase_row(key, key, field["Site"], field["Lon"], field["Lat"], vent,
+                        field["Phase"], field["Thickness_cm"], field["Reference"])
+
 
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""

@@ -1,12 +1,56 @@
 # Firiplaka ash from Milos in Aegean cores
 
+## Expedition 398 revision · 28 December 2026 UTC
+
+[Reported observations](../../inputs/milos-firiplaka-iodp398-reported.csv) · [Fitting observations](../../inputs/milos-firiplaka-iodp398-fitting.csv) · [Phase register](../../inputs/milos-firiplaka-phases.csv) · [Checksums and earlier edition](iodp398-provenance.json)
+
+Add **9 cm at 398-U1599A** in the Anafi Basin. The revised survey has 15 sections, 14 measurements and one catcher minimum. Thirteen sections are judged locally complete and two remain partial. The section judgments for 7, 52 and TR172-26 below take precedence over the older station register and receipt. The chemistry and the lithology are published separately. **The CA7 correlation and primary fallout interpretation at U1599A are inferred here.** There is no local numerical date or pulse assignment.
+
+### Two samples within one ash band
+
+[Pank et al. (2026), §2](https://doi.org/10.14379/iodp.proc.398.206.2026) describe sampling discrete tephras, including thin beds during postcruise sampling. In [sheet S13](https://doi.org/10.14379/iodp.proc.398.206supp.2026), match 3H-3, 102–104 and 107–109 cm to the same bed. Compare the means in rows 194 and 204 to [Kutterolf et al. (2021), Table 1, pp. 19–20](https://doi.org/10.1029/2021GC010010). Use normalized wt% (columns V, N, T) and divide mean trace concentrations AK/AM, AH/AI and AM/AR.
+
+| Glass | K₂O | SiO₂ | CaO | Ba/Ce | Zr/Nb | Ce/Gd |
+|---|---:|---:|---:|---:|---:|---:|
+| CA7 comparison | 3.4–3.9 | 77.1–78.0 | 0.8–1.1 | 10.6–11.4 | 5.9–7.0 | 17.6–21.0 |
+| 102–104 cm | 3.55 | 77.93 | 0.91 | 10.97 | 6.20 | 18.23 |
+| 107–109 cm | 3.83 | 77.71 | 0.87 | 11.01 | 5.89 | 15.77 |
+
+The upper slice has eight major and five trace analyses. In rows 186–193 all eight shards have Na₂O above K₂O. Seven have CaO 0.91–0.96 wt% and shard 8 has 0.77. The mean fits all six ranges. Among the other silica-rich candidates, Yali 1 and Nisyros 1 require K₂O ≥4.3 and Ce/Gd ≥23.2. The Kos Plateau Tuff has K₂O ≥4.5 and Zr/Nb ≤2.4. Yali 2 and Cape Tripiti have SiO₂ ≤72.3. The Na₂O/K₂O ratio is 1.11, consistent with Firiplaka over Trachilas. The high-silica samples fall below the Cape Tripiti-like 3H-2, 127–129 cm (median SiO₂ 69.17, CaO 2.33) and above Campanian-like 3H-4, 2–11 cm (median SiO₂ 61.63, K₂O 7.43). These chemical brackets supply relative order. No independent age is assigned.
+
+The lower slice is less uniform. Of seven major analyses, row 198 totals only 87.37 wt% before normalization and row 199 has K₂O 5.08. The five remaining grains (IDs 1, 4, 7, 9, 10) have K₂O 3.47–3.61 and CaO 0.83–0.95, each with Na₂O above K₂O. The table preserves the published average, including the low-total grain. The ratio of mean Ce to mean Gd is low and Zr/Nb marginal. Use this slice as qualified corroboration. There is no break between samples. The distinctly different glass at 3H-3, 120–122 cm (rows 207–225, median SiO₂ near 68) belongs to a deeper band and is excluded.
+
+### Measuring the bed
+
+[Numbered log and detail](iodp398-core.png) · [Original p. 3](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1599.PDF#page=3) · [Symbol key](https://publications.iodp.org/proceedings/398/398_VCD_legend.PDF) · [Shipboard methods, §§2.1–2.5](https://doi.org/10.14379/iodp.proc.398.102.2024)
+
+Site tables T1–T4 provide core, unit and splice information. S13 gives sample positions. Neither supplies these ash contacts, and the GEODESC portal did not supply a separate exported table during review. Use the published visual core description (VCD) pending a tabular check. On 28 December the initial visual reading of about 9 cm was checked by the same reviewer against the PDF clipping rectangles. The continuous pink ash starts in ooze and ends above sediment containing ash pods. No drilling disturbance or lapilli is marked across the bed. This supports an intact settled sheet. Lateral focusing or erosion cannot be excluded. The pod horizon cannot supply an additional thickness.
+
+On the unrotated 612 × 792 point page, measure down from top left. Core-length ticks at 300 and 400 cm have y = 347.88 and 397.32. Section 3 begins at y = 348.90. The full-width ash rectangle starts at x = 203.64, y = 398.34 and ends at y = 402.78. Subtract section start and multiply by 100/49.44 to obtain **100–109 cm** to the nearest cm. The full 865 cm recovery spans 427.74 points, giving 8.98 cm by a second calibration for this rectangle. Retain 9 cm once. In PyMuPDF, render page index 2 at 1.35× and the box (36, 370, 324, 450) at 5×. The plate adds a pointer and explanatory labels to the Expedition 398 Scientists' VCD under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Site U1599, Table T1 and Operations](https://doi.org/10.14379/iodp.proc.398.113.2024) give 36°26.9592′ N, 25°46.8005′ E, 591.19 m water depth. Divide minutes by 60. Hole B at 36°26.9764′ N, 25°46.8237′ E lies about 47 m northeast, consistent with the reported 50 m move. Core 3H in A starts at 14.4 m below seafloor. The ash spans about 18.42–18.51 m in CSF-A.
+
+### Other stations and leads
+
+The [Expedition 398 inventory](https://publications.iodp.org/proceedings/398/398title.html) led to screening Pank S3–S16 for near-surface high-silica glass in the appropriate stratigraphic interval. Other possible matches are in S6, S11 and S15 at [U1591A](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1591.PDF#page=2) 2H-2, 48–50, [U1598A](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1598.PDF#page=2) 2H-2, 103–104 and 121–123, and [U1600A](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1600.PDF#page=2) 2H-2, 143–145 and 2H-3, 8–10 cm. These five samples sit in or near mud or ooze without a resolved matching continuous ash sheet. Preserve them as leads, with no assigned thickness. No other sampled hole gave a comparable bounded match. Seven candidate slices therefore yield one fitted bed.
+
+Rechecked the POS513 deployments and PANGAEA thickness, glass and chronology tables below. Kutterolf's distinction between sheets and pods leaves the earlier exclusions unchanged. Crossref searches for “Firiplaka tephra IODP 398 Milos”, “Fyriplaka Milos marine ash 37 ka” and “Ege denizi kül sondaj Milos 37 bin yıl” yielded no further measured lake or land bed. “Αιγαίο τέφρα Φυριπλάκα Μήλος” encountered rate limits and timeouts. The shipboard interval export and an independent correlation of the lower slice would best test this assignment.
+
+### Influence of hole U1599A
+
+The accelerated Steered Phase Shapes fits used 1,440 angles and 385 radial nodes. At 9 cm the anchored bulk estimate is **1.80992 km³** (anchor 1 cm). Omitting the inferred correlation gives **1.94503 km³** (anchor 1.189 cm), an increase of 7.5%. Perturbing the log width to 8 or 10 cm gives 1.80791 or 1.81246 km³, respectively. These comparisons test the reading and the inclusion decision separately. They do not determine the field assignment.
+
+## Earlier 14-section survey and its model results
+
+The material below refers to the [preceding revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/audits/milos-firiplaka). See the [current case](../../../eruptions/milos-firiplaka/README.md) for updated products.
+
 ## Local section coverage
 
 **milos-firiplaka** · Of the previously undecided sections, 2 were judged complete and 1 partial. The condensed sequence and unconformities at station 7 suggest possible loss. Infer full local beds from the internal depth pairs at 52 and TR172-26. The latter correlation remains tentative.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Case and maps](../../../eruptions/milos-firiplaka/README.md) · [Station review](stations.csv) · [Archive](archive-sites.json) · [Input and source hashes](provenance.json) · [Reported](../../inputs/milos-firiplaka-reported.csv) · [Fitted](../../inputs/milos-firiplaka-fitting.csv) · [Phases](../../inputs/milos-firiplaka-phases.csv)
+[Case and maps](../../../eruptions/milos-firiplaka/README.md) · [Station review](stations.csv) · [Archive](archive-sites.json) · [Input and source hashes](provenance.json) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/milos-firiplaka-reported.csv) · [Fitted](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/milos-firiplaka-fitting.csv) · [Phases](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/milos-firiplaka-phases.csv)
 
 ## Which eruption reached these cores?
 

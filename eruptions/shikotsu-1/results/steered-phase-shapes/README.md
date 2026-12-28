@@ -1,8 +1,8 @@
 # Shikotsu caldera-forming eruption
 
-**Steered Phase Shapes** · 399 accepted observations · ca. 45–46 ka · Preserved fallout including the Nukanai and Tokachi-Ikeda sections
+**Steered Phase Shapes** · 416 accepted observations · ca. 45–46 ka · Preserved fallout including the Kamisatsunai, Nukanai and Tokachi-Ikeda sections
 
-**283.8 km³ of bulk fallout** includes 245.1 km³ inside the 0.42 cm isopach and 38.76 km³ (13.7%) in the segmented exponential tail. The extended-perimeter screen retains 42 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 275.4 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 283.8 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 283.5 km³. The pointwise 25th and 75th percentile surfaces integrate to 144.4 and 632.5 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**282.7 km³ of bulk fallout** includes 244.2 km³ inside the 0.42 cm isopach and 38.52 km³ (13.6%) in the segmented exponential tail. The extended-perimeter screen retains 42 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 274.3 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 282.7 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 282.4 km³. The pointwise 25th and 75th percentile surfaces integrate to 145.1 and 624 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 237 | 1.160 | 95.4% | 58 | 1.030 | 0.606 |
-| Quadrants | 237 | 1.641 | 98.2% | 58 | 0.975 | 1.081 |
-| Outer distance band | 56 | 1.416 | 92.9% | 4 | 1.434 | 0.804 |
+| Geographic blocks | 238 | 1.155 | 95.4% | 58 | 1.057 | 0.598 |
+| Quadrants | 238 | 1.644 | 98.0% | 58 | 0.980 | 1.082 |
+| Outer distance band | 56 | 1.408 | 89.3% | 4 | 1.282 | 0.770 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,12 +35,12 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 16 | 504 km | 111.0° | 5/186 | 0/54 | 29 | 11 |
-| 32 | 204 km | 119.5° | 17/153 | 1/47 | 15 | 40 |
-| 64 | 131 km | 118.0° | 4/109 | 1/43 | 8 | 6 |
-| 128 | 87.7 km | 115.5° | 17/90 | 0/32 | 12 | 0 |
-| 256 | 53.5 km | 111.0° | 19/52 | 6/21 | 11 | 2 |
-| 512 | 24.8 km | 105.5° | 13/16 | 2/2 | 0 | 0 |
+| 16 | 531 km | 111.5° | 6/187 | 0/54 | 28 | 11 |
+| 32 | 216 km | 120.0° | 17/154 | 1/47 | 16 | 46 |
+| 64 | 134 km | 118.0° | 5/110 | 1/43 | 8 | 7 |
+| 128 | 88.6 km | 115.5° | 17/90 | 0/32 | 12 | 0 |
+| 256 | 53.3 km | 111.5° | 19/52 | 7/21 | 11 | 1 |
+| 512 | 24.6 km | 105.0° | 13/16 | 1/2 | 0 | 0 |
 
 ## Thickness and area
 

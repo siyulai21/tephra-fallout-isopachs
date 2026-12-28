@@ -1567,7 +1567,14 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 94
+    assert len(toya) == len(survey) == 99
+    for field in read(DATA / "audits/toya/ichinohe.csv"):
+        key = field["Candidate"]
+        bed, = toya[key]
+        assert (bed["Lon"], bed["Lat"]) == (field["Lon"], field["Lat"])
+        assert endpoints(bed) == endpoints(survey[key]) == endpoints(field)
+    assert endpoints(toya["SJ87-02"][0]) == (10, 10)
+    assert endpoints(toya["IC18-TA1"][0]) == (3, 10)
     logs = read(DATA / "audits/toya/onodai.csv")
     assert len(logs) == 10
     for r in logs:
@@ -1630,7 +1637,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
     route, = groups["TI00-12"]
     assert (route["Kind"], route["Limit_cm"], route["SectionCompleteness"]) == ("lower_limit", "20", "partial")
-    assert len(survey) == 399 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert len(survey) == 416 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -1967,9 +1974,12 @@ def test_kolumbo_casts_and_fall_interval_below_ignimbrite():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fitted = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 12 and groups.keys() == survey.keys() == fitted.keys()
-    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 12
-    assert groups.keys() == {s["EvidenceID"] for s in stations if s["EvidenceID"]}
+    assert len(groups) == 13 and groups.keys() == survey.keys() == fitted.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 13
+    assert groups.keys() == {s["EvidenceID"] for s in stations if s["EvidenceID"]} | {"U1592A"}
+    ash, = groups["U1592A"]
+    assert ash["Thickness"] == survey["U1592A"]["Thickness"] == fitted["U1592A"]["Thickness"] == "6"
+    assert ash["SectionCompleteness"] == "complete" and "Table S4" in ash["Reference"]
     excluded = set()
     for station in stations:
         event = station["Event"]

@@ -1,6 +1,8 @@
 # Tōya ash field audit
 
-[Ōnodai high terraces](onodai.md) · Six additional Takanosu Basin sections and the revised position of O91-D bring the survey to 94 sites. [Reported survey](../../inputs/toya-takanosu-reported.csv) · [Fitting survey](../../inputs/toya-takanosu-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](takanosu-provenance.json)
+[Ichinohe high terraces and Nizatai](ichinohe.md) · Four scaled beds and a provisional 10 cm measurement bring the survey to **99 sites**. [Reported survey](../../inputs/toya-ichinohe-reported.csv) · [Fitting survey](../../inputs/toya-ichinohe-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](ichinohe-provenance.json)
+
+[Ōnodai high terraces](onodai.md) · Six additional Takanosu Basin sections and the revised position of O91-D bring the survey to 94 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-fitting.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-phases.csv) · [Receipt](takanosu-provenance.json)
 
 [Rikuchū-Ōno field logs](rikuchu-ono.md) · Three white ash beds from northern Iwate bring the survey to 88 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-fitting.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-phases.csv) · [Receipt](terraces-provenance.json)
 
@@ -10,7 +12,7 @@
 
 [Tokachi field review](tokachi.md) · Four additional terrace sections and one inland fan section give three graphical intervals and two conditional ceilings. [Phase register](../../inputs/toya-phases.csv)
 
-**Current primary survey** · [94 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [99 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
 
 ## Previous reconstruction · 26 December 2026
 

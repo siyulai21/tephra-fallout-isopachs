@@ -568,12 +568,12 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 155 and len({r["SectionID"] for r in p.values()}) == 138
+    assert len(p) == 156 and len({r["SectionID"] for r in p.values()}) == 139
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
-    assert tuple(strict.direct(i).sum() for i in range(5)) == (2, 7, 6, 4, 4)
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (3, 7, 6, 4, 4)
     assert strict.operators.count(((1, 2, 3, 4),)) == 19
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
@@ -588,8 +588,11 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 133
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 28, "interval": 5, "measurement": 100}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 134
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 29, "interval": 5, "measurement": 100}
+    bed = p["H91-NE93"]
+    assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("I", "10", "partial")
+    assert survey["H91-NE93"]["Limit_cm"] == "10" and not survey["H91-NE93"]["Thickness"]
     bed = p["H91-DB93"]
     assert (bed["Lower_cm"], bed["Upper_cm"], bed["SectionCompleteness"]) == ("110", "130", "partial")
     assert survey["H91-DB93"]["Limit_cm"] == fit["H91-DB93"]["Reported_lower_limit_cm"] == "110"

@@ -59,3 +59,7 @@ Yamaguchi, S., Satoh, H. and Matsui, M. (2003), 忠類地域の地質, Geologica
 ## Nukanai and Tokachi-Ikeda field columns
 
 Geological Survey of Japan, AIST (産総研地質調査総合センター). Yamaguchi, S. & Satoh, H. (1989), [糠内地域の地質](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02053_1989_D.pdf#page=57), figures 29–31, 33, 34 and 36. Matsui, M. & Yamaguchi, S. (2000), [十勝池田地域の地質](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02043_2000_D.pdf#page=48), figures 26–28. The contributors extracted the [column panels](tokachi/), restored their ink polarity and made the [station plot and thickness interpretations](../../audits/shikotsu-1/tokachi.md). Underlying topographic maps remain at GSJ. [GSJ terms §1](https://www.gsj.jp/license/license.html) · [Map terms](https://www.gsj.jp/license/index.html)
+
+## Kamisatsunai
+
+Matsushita, K., Kosaka, T., Kontani, Y. & Miyasaka, S. (1979). *Kamisatsunai* (上札内), 1:50,000, Kushiro 58, Geological Survey of Hokkaido. [HRO explanatory text](https://www.hro.or.jp/upload/29685/kushiro58.pdf) · [GSJ copy of the GSH sheet](https://www.gsj.jp/data/50KGM/JPG/GSH_MAP_G050_02058_1979_200dpi.jpg). Accessed 28 December 2026 UTC. The [audit](../../audits/shikotsu-1/kamisatsunai.md) records original readings from Figs. 7–12 and the field symbols. Retain only the factual ledger, independent plot and instructions for local overlays. Redistribution rights for these Hokkaido scans have not been established.

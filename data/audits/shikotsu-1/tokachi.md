@@ -1,8 +1,8 @@
 # Shikotsu pumice on the Nukanai and Tokachi-Ikeda sheets
 
-**17 of 46 columns supply new Spfa-1 observations** east of the caldera. Fifteen are ranges, one is a stated thickness and one is a minimum. Each enters the [399-site survey](../../inputs/shikotsu-1-tokachi-reported.csv) once. The [phase register](../../inputs/shikotsu-1-phases.csv) retains one Spfa1_package row per new section. The named bed has a certain correlation, even where its internal phases cannot be separated.
+**17 of 46 columns supply new Spfa-1 observations** east of the caldera. Fifteen are ranges, one is a stated thickness and one is a minimum. Each enters the [399-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/shikotsu-1-tokachi-reported.csv) once. The [phase register](../../inputs/shikotsu-1-phases.csv) retains one Spfa1_package row per new section. The named bed has a certain correlation, even where its internal phases cannot be separated.
 
-[Station and contact ledger](tokachi.csv) · [Fitting survey](../../inputs/shikotsu-1-tokachi-fitting.csv) · [Checksums](tokachi-provenance.json) · [Source credits](../../sources/shikotsu-1/README.md) · [Previous survey](churui.md)
+[Station and contact ledger](tokachi.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/shikotsu-1-tokachi-fitting.csv) · [Checksums](tokachi-provenance.json) · [Source credits](../../sources/shikotsu-1/README.md) · [Previous survey](churui.md)
 
 ![All 46 numbered columns on the two Tokachi sheets. Filled circles show the 17 readings and open triangles the 29 withheld columns.](figures/tokachi-locations.png)
 

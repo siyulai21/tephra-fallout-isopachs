@@ -1671,15 +1671,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout including the Nukanai and Tokachi-Ikeda sections",
+        "target": "Preserved fallout including the Kamisatsunai, Nukanai and Tokachi-Ikeda sections",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "inputs/shikotsu-1-tokachi-fitting.csv",
-      "reported_file": "inputs/shikotsu-1-tokachi-reported.csv",
-      "audit": "audits/shikotsu-1/tokachi-provenance.json",
+      "file": "inputs/shikotsu-1-kamisatsunai-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-kamisatsunai-reported.csv",
+      "audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-kamisatsunai-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-kamisatsunai-reported.csv",
+          "audit": "audits/shikotsu-1/tokachi-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout including the Nukanai and Tokachi-Ikeda sections",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-kamisatsunai-phases.csv",
+          "revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+          "sha256": "1a5e491d5f1015fad650e3efcbb5068c7507adaef808b3a7bce988a54d5f0aca",
+          "reported_sha256": "3aadac1ea28862df8f2512f56ec08284ce56edf14f2dfa83326a1ee01a49eec7"
+        },
         {
           "file": "replay/shikotsu-1-pre-tokachi-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-tokachi-reported.csv",
@@ -2041,16 +2058,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout, including seven Ōnodai sections",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout, including Ōnodai and Ichinohe sections",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
-      "file": "inputs/toya-takanosu-fitting.csv",
-      "reported_file": "inputs/toya-takanosu-reported.csv",
-      "audit": "audits/toya/takanosu-provenance.json",
+      "file": "inputs/toya-ichinohe-fitting.csv",
+      "reported_file": "inputs/toya-ichinohe-reported.csv",
+      "audit": "audits/toya/ichinohe-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-ichinohe-fitting.csv",
+          "reported_file": "replay/toya-pre-ichinohe-reported.csv",
+          "audit": "audits/toya/takanosu-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout, including seven Ōnodai sections",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-ichinohe-phases.csv",
+          "revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+          "sha256": "d2e2b1a85e5d9cecb112bb007dbbf2e70e7b50241f36d3cca256d4ba902cde2d",
+          "reported_sha256": "1ab6a432564e340738cc26f5b3f1fead7eff45edca3831574870b96eba2d1154"
+        },
         {
           "file": "replay/toya-pre-takanosu-fitting.csv",
           "reported_file": "replay/toya-pre-takanosu-reported.csv",
@@ -2593,16 +2627,33 @@
       "presentation": {
         "title": "Cerro Hudson eruption",
         "age": "8–15 August 1991",
-        "target": "Both August falls · 28 minima, five ranges and 100 measured beds",
+        "target": "Both August falls · 29 minima, five ranges and 100 measured beds",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
       },
-      "file": "inputs/hudson-1991-ibanez-fitting.csv",
-      "reported_file": "inputs/hudson-1991-ibanez-reported.csv",
+      "file": "inputs/hudson-1991-fissure-fitting.csv",
+      "reported_file": "inputs/hudson-1991-fissure-reported.csv",
       "phases_file": "inputs/hudson-1991-phases.csv",
-      "audit": "audits/hudson-1991/ibanez-provenance.json",
+      "audit": "audits/hudson-1991/fissure-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-1991/archive-magdalena.json",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-1991-pre-fissure-fitting.csv",
+          "reported_file": "replay/hudson-1991-pre-fissure-reported.csv",
+          "audit": "audits/hudson-1991/ibanez-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-1991/archive-magdalena.json",
+          "presentation": {
+            "title": "Cerro Hudson eruption",
+            "age": "8–15 August 1991",
+            "target": "Both August falls · 28 minima, five ranges and 100 measured beds",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+          },
+          "phases_file": "replay/hudson-1991-pre-fissure-phases.csv",
+          "revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+          "sha256": "0e5d7c94059e22d5b9f3761786862768512c3c43e023c9246a31e1319d25e74d",
+          "reported_sha256": "b220f0a3054f4916d92628a202279d5be2cfa6e6ea53f15630f9a2acb03ce83c"
+        },
         {
           "file": "replay/hudson-1991-pre-ibanez-fitting.csv",
           "reported_file": "replay/hudson-1991-pre-ibanez-reported.csv",
@@ -3624,13 +3675,32 @@
         "target": "Undivided primary fallout of the CA7 eruption in the Aegean Sea",
         "age_source": "https://doi.org/10.1029/2021GC010011"
       },
-      "file": "inputs/milos-firiplaka-fitting.csv",
-      "reported_file": "inputs/milos-firiplaka-reported.csv",
+      "file": "inputs/milos-firiplaka-iodp398-fitting.csv",
+      "reported_file": "inputs/milos-firiplaka-iodp398-reported.csv",
       "phases_file": "inputs/milos-firiplaka-phases.csv",
-      "audit": "audits/milos-firiplaka/provenance.json",
+      "audit": "audits/milos-firiplaka/iodp398-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/milos-firiplaka/archive-sites.json",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/milos-firiplaka-pre-iodp398-fitting.csv",
+          "reported_file": "replay/milos-firiplaka-pre-iodp398-reported.csv",
+          "audit": "audits/milos-firiplaka/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/milos-firiplaka/archive-sites.json",
+          "presentation": {
+            "title": "Firiplaka tephra (Milos, Greece)",
+            "age": "c. 37 ka",
+            "target": "Undivided primary fallout of the CA7 eruption in the Aegean Sea",
+            "age_source": "https://doi.org/10.1029/2021GC010011"
+          },
+          "phases_file": "replay/milos-firiplaka-pre-iodp398-phases.csv",
+          "revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+          "sha256": "dc176eec1ac3ec8d16ba175592fbdee6b9a14e3b6b2cfb21f1f04f5815c897cf",
+          "reported_sha256": "2b045299ba598d1045546d4dfde1e2d2c98b503c0bbf63930080e9e45d93c4ad"
+        }
+      ]
     },
     {
       "name": "Salak, Orange Tuff",
@@ -3941,12 +4011,30 @@
         "target": "Primary fallout from all September–December explosions in undivided marine ash beds",
         "age_source": "https://doi.org/10.1007/s00445-025-01824-1"
       },
-      "file": "inputs/kolumbo-1650-fitting.csv",
-      "reported_file": "inputs/kolumbo-1650-reported.csv",
+      "file": "inputs/kolumbo-1650-iodp398-fitting.csv",
+      "reported_file": "inputs/kolumbo-1650-iodp398-reported.csv",
       "phases_file": "inputs/kolumbo-1650-phases.csv",
-      "audit": "audits/kolumbo-1650/provenance.json",
+      "audit": "audits/kolumbo-1650/iodp398-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/kolumbo-1650-pre-iodp398-fitting.csv",
+          "reported_file": "replay/kolumbo-1650-pre-iodp398-reported.csv",
+          "audit": "audits/kolumbo-1650/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Kolumbo (Aegean Sea, Greece)",
+            "age": "1650 CE",
+            "target": "Primary fallout from all September–December explosions in undivided marine ash beds",
+            "age_source": "https://doi.org/10.1007/s00445-025-01824-1"
+          },
+          "phases_file": "replay/kolumbo-1650-pre-iodp398-phases.csv",
+          "revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+          "sha256": "5ed8c48522bcb44a2ced170d03c64b9d54e69a45b1d701418ce32588f52c79b2",
+          "reported_sha256": "0d5f42ce64987f1e7394da94690df30a84893cef8f04ed112e07f8fbfa4c07fd"
+        }
+      ]
     },
     {
       "name": "Cape Tripiti, Santorini",

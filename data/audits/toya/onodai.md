@@ -1,6 +1,6 @@
 # Tōya ash at Ōnodai in the Takanosu Basin
 
-The [reported survey](../../inputs/toya-takanosu-reported.csv) and [fitting survey](../../inputs/toya-takanosu-fitting.csv) now contain **94 sites**. Six new high-terrace logs join O91-D. The recovered map moves D **604 m north-northwest** from the [previous proxy](README.md#takanosu-basin-high-terraces) at 140.3613° E, 40.1738° N to 140.3597° E, 40.1791° N. Keep its 15–20 cm range once. The 54 measurements, seven minima, nine ceilings and 24 intervals correspond to 85 complete and nine partial [sections](../../inputs/toya-phases.csv). [All ten logs](onodai.csv) · [Checksums](takanosu-provenance.json) · [Previous edition](terraces-provenance.json)
+The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-reported.csv) and [fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-fitting.csv) now contain **94 sites**. Six new high-terrace logs join O91-D. The recovered map moves D **604 m north-northwest** from the [previous proxy](README.md#takanosu-basin-high-terraces) at 140.3613° E, 40.1738° N to 140.3597° E, 40.1791° N. Keep its 15–20 cm range once. The 54 measurements, seven minima, nine ceilings and 24 intervals correspond to 85 complete and nine partial [sections](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-phases.csv). [All ten logs](onodai.csv) · [Checksums](takanosu-provenance.json) · [Previous edition](terraces-provenance.json)
 
 ![Ōnodai letter positions, the change at d and comparison of the seven scaled widths with the adopted ranges](figures/onodai-check.png)
 
@@ -85,7 +85,7 @@ The metre marks around y 122, 216, 310, 405 and 500 give about 94 px/m. Allow 91
 
 ## Influence of Ōnodai
 
-The [94-site SPS fit](../../../eruptions/toya/README.md) gives **37.62 km³** against 38.34 in the previous edition. The seven local median predictions span 10.85–10.99 cm. All fall below their reported ranges. At the same 193 × 720 resolution, excluding the two thick profiles a and c raises the estimate to 37.98 km³. Separately dropping a and b gives 37.74 km³. Both checks keep the revised position of d. Geographic negative log score improves from 1.44 to 1.43 while distal score worsens from 0.91 to 0.95. The observations constrain one small part of the dispersal area and may share local preservation effects.
+The [94-site SPS fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/eruptions/toya/README.md) gives **37.62 km³** against 38.34 in the previous edition. The seven local median predictions span 10.85–10.99 cm. All fall below their reported ranges. At the same 193 × 720 resolution, excluding the two thick profiles a and c raises the estimate to 37.98 km³. Separately dropping a and b gives 37.74 km³. Both checks keep the revised position of d. Geographic negative log score improves from 1.44 to 1.43 while distal score worsens from 0.91 to 0.95. The observations constrain one small part of the dispersal area and may share local preservation effects.
 
 ## Search and gaps · 28 December 2026
 
