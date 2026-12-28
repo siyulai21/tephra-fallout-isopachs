@@ -562,6 +562,9 @@ def web_assets():
         row = volumes[slug]
         packet = (SUMMARY.parent / "fits" / f"{slug}.json").read_bytes()
         fits = json.loads(packet)
+        grid_path = SUMMARY.parent / "fits" / f"{slug}.bin"
+        if sha256(grid_path.read_bytes()).hexdigest() != fits["prediction_digest"]:
+            raise ValueError(f"Stale prediction grid for {slug}")
         if fits["sections"] != p["section_digest"] or ("joint" in p and
                 fits.get("phases") != sha256((joint.FILES / f"{slug}.json").read_bytes()).hexdigest()):
             raise ValueError(f"Rebuild fit overlays with python -m scripts.build_atlas_fits {slug}")

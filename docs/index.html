@@ -11,6 +11,7 @@
   <script defer src="assets/maplibre-5.14.0/maplibre-gl.js" integrity="sha256-8t8/CoDYIOl6VnplrtqsmjI0Yy20ZI3nsdcoXex7DNo="></script>
   <script defer src="phase-maps.js"></script>
   <script defer src="globe.js"></script>
+  <script defer src="prediction.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -80,6 +81,7 @@
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> Show sites · <b id="count"></b></label>
           <label><input type="checkbox" id="show-labels"> Site labels</label>
+          <p class="small">Click anywhere on the map for predicted thickness at that location.</p>
           <div id="row-options" hidden>
             <label for="show-rows">Show on map</label>
             <select id="show-rows"><option value="active">Layer evidence</option><option value="sections">Section totals and bounds</option><option value="all">All reported beds</option></select>

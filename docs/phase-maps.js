@@ -41,6 +41,7 @@ function logPopup(site) {
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
   const text = thickness(site);
   box.append(element("div", site.origin + " · " + text + " cm"));
+  if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
   box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
              coordinates(site.log[0].Lat, site.log[0].Lon));
   const role = modelRole();
@@ -111,7 +112,13 @@ function phaseRows(data, key, all, constraints = false) {
       // The complete-section fit and CSV also include zero-difference sites.
       if (!data.residual[id]) continue;
       add(...data.residual[id], "Inferred initial excess", []);
-      rows.at(-1).inferred = true;
+      const row = rows.at(-1);
+      row.inferred = true;
+      const totals = log.map(ends);
+      const lower = cleanCm(totals.reduce((sum, pair) => sum + pair[0], 0));
+      const upper = cleanCm(totals.reduce((sum, pair) => sum + pair[1], 0));
+      row.observed = lower === upper ? lower : !lower ? "≤" + upper :
+        Number.isFinite(upper) ? lower + "–" + upper : "≥" + lower;
     } else if (sum || key === "Unassigned") {
       if (key === "Unassigned" && first.SectionCompleteness !== "complete") continue;
       const totals = log.map(ends);
@@ -193,10 +200,9 @@ function describePhase(data, key, all) {
 
 function sectionPopup(row, beds) {
   const box = element("article", "");
-  const cm = v => Number(v.toPrecision(5));
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
-    element("div", row.completeness + " section"), modelRole("Modelled thickness · " + cm(row.fitted_cm) + " cm"), coordinates(row.lat, row.lon));
+    element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
   const evidence = row.evidence.split(" | ");
   row.source_rows.split(" | ").forEach((n, i) => {
     const [phase, citation] = beds[Number(n) - 2];

@@ -241,7 +241,44 @@ async function start(atlas) {
     node.onclick = e => { e.stopPropagation(); tip.remove(); click(); };
     return marker;
   }
+  let prediction, gridRequest;
+  function predictedAt(point, row) {
+    const {label, members, phase} = prediction;
+    const line = element("div", "Getting prediction…", "prediction");
+    function show(value, estimate = false) {
+      line.textContent = Number.isFinite(value)
+        ? "Predicted · " + label + " · " + (estimate ? "≈ " : "") + Number(value.toPrecision(4)) + " cm"
+        : "Prediction unavailable";
+    }
+    if (row && fieldKey === "Single") show(row.fitted_cm);
+    else if (row && phase.fitted[row.site_id]) {
+      const amounts = phase.fitted[row.site_id];
+      show(members.reduce((v, name) => v + amounts[phase.component_order.indexOf(name)], 0));
+    } else {
+      // Keep only the last eruption’s grid. A late result updates only its own popup.
+      if (gridRequest?.event !== active) gridRequest = {event: active, data: predictionGrid(active)};
+      const request = gridRequest;
+      request.data.then(grid => {
+        const polar = polarLocation(grid.vent, point.lng, point.lat);
+        const values = members.map(name => fieldThickness(grid, name,
+          name === "Single" ? phase : phase.components[name], ...polar));
+        show(values.reduce((a,b) => a + b, 0), true);
+      }).catch(() => {
+        if (gridRequest === request) gridRequest = null;
+        line.textContent = "Prediction unavailable. Check your connection and try again.";
+      });
+    }
+    return line;
+  }
+  function pointPopup(point) {
+    tip.remove();
+    popup.setLngLat(point).setDOMContent(predictedAt(point)).addTo(map);
+  }
+  map.on("click", e => {
+    if (active && prediction && map.project(e.lngLat).dist(e.point) < 1) pointPopup(e.lngLat);
+  });
   function resetMap() {
+    prediction = null;
     popup.remove();
     tip.remove();
     for (const marker of markers) marker.remove();
@@ -283,7 +320,7 @@ async function start(atlas) {
     const caption = e => [e.title, e.age, formatVolume(e.km3)].join(" · ");
     vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
-      if (active) return popup.setLngLat(event.vent).setText(caption(event)).addTo(map);
+      if (active) return pointPopup(ml.LngLat.convert(event.vent));
       const here = map.project(event.vent);
       const nearby = [...vents.keys()].filter(e => getComputedStyle(vents.get(e)).opacity !== "0" &&
         map.project(e.vent).dist(here) < 16);
@@ -590,6 +627,7 @@ async function start(atlas) {
     const component = byId("component");
     const members = single ? ["Single"] : [...layer.members].sort((a, b) =>
       phase.keys.indexOf(a) - phase.keys.indexOf(b));
+    prediction = {label: single ? "Whole deposit" : phaseLabel(key, phase), members, phase};
     const previous = changeRows && component.value;
     component.replaceChildren(...members.map(name => {
       const option = element("option", (phase.menu?.[name] || name) + " · " +
@@ -650,6 +688,7 @@ async function start(atlas) {
           map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
         for (const row of distinct) {
           const part = joint ? logPopup(row) : sectionPopup(row, active.beds);
+          part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
           if (row === first) info.prepend(part);
           else info.append(part);
         }
@@ -811,14 +850,15 @@ async function start(atlas) {
   return render();
 }
 
-async function loadLayer(path, digest) {
+async function loadLayer(path, digest, binary = false) {
   const response = await fetch(path + (digest ? "?v=" + digest : ""), {cache: "no-cache"});
   if (!response.ok) throw Error("Catalogue request failed for " + path);
-  if (!digest || !globalThis.crypto?.subtle) return response.json();
+  if (!digest || !globalThis.crypto?.subtle) return binary ? response.arrayBuffer() : response.json();
   const raw = await response.arrayBuffer();
   const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", raw));
   if (Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("") !== digest)
     throw Error("Stale atlas asset " + path);
+  if (binary) return raw;
   return JSON.parse(new TextDecoder().decode(raw));
 }
 

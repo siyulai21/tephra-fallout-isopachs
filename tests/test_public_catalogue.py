@@ -534,3 +534,33 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     functions = (docs / "atlas.js").read_text().split('loadLayer("atlas-index.json")')[0]
     subprocess.run(["node"], input=functions + (docs / "phase-maps.js").read_text() + program,
                    text=True, cwd=docs, check=True)
+
+
+def test_atlas_click_predictions_reproduce_published_site_values():
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node needed to exercise the frontend")
+    docs = export.ROOT / "docs"
+    check = """
+const fs = require("fs"), zlib = require("zlib"), assert = require("node:assert/strict");
+const read = path => JSON.parse(fs.readFileSync(path + ".json"));
+for (const {slug, packages} of read("atlas-index").events) {
+  const grid = JSON.parse(zlib.inflateSync(fs.readFileSync("fits/" + slug + ".bin")));
+  const single = read("sections/" + slug);
+  const phase = packages ? read("phases/" + slug) : null;
+  for (const row of single.rows) {
+    const location = polarLocation(grid.vent, row.lon, row.lat);
+    function check(name, meta, expected) {
+      const predicted = fieldThickness(grid, name, meta, ...location);
+      assert.ok(Math.abs(predicted - expected) <= 0.001 * expected, slug + " " + name + " " + row.site_id);
+    }
+    check("Single", single, row.fitted_cm);
+    if (phase) phase.component_order.forEach((name, i) =>
+      check(name, phase.components[name], phase.fitted[row.site_id][i]));
+  }
+}
+"""
+    subprocess.run(["node"], cwd=docs, input=(docs / "prediction.js").read_text() + check,
+                   text=True, check=True)
