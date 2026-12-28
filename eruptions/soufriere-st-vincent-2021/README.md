@@ -1,8 +1,55 @@
 # La Soufrière, St Vincent, April 2021
 
-**Eruption age** 9–22 April 2021 CE · **Mapped fallout** Preserved U1–U7 fallout with early-unit minima. [Dating reference](https://doi.org/10.1144/SP539-2022-292)
+**Eruption age** 9–22 April 2021 CE · **Source survey** Preserved U1–U7 fallout with early-unit minima. [Dating reference](https://doi.org/10.1144/SP539-2022-292)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Single) · **0.03388 km³** · 74 sections, including 8 complete logs and 66 lower bounds. The segmented exponential beyond 3 cm contributes 30.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+1 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 8 / 8 | 0.868 | 0.525 |
+| Spatial blocks · minimum | 66 / 66 | 0.400 | 0.190 |
+| Outer quarter · measured | 2 / 2 | 0.858 | 0.453 |
+| Outer quarter · minimum | 16 / 16 | 0.414 | 0.139 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Joint) | 0.03743 | 34.3% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U1) | 0.0104 | 20.4% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U2) | 0.01209 | 25.4% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U3) | 0.004973 | 31.6% |
+| [U4_7](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U4_7) | 0.009961 | 61.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. Island coverage and overlapping April pulses limit separation of fine offshore ash. No eligible section yields a positive discrepancy.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.01694–0.06775 km³, based on the whole-section single field (0.03388 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 8 / 8 | 0.483 | 0.525 |
+| Outer quarter | 2 / 2 | 0.327 | 0.453 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Survey) · Preserved U1–U7 fallout with early-unit minima
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **0.02341 km³ of bulk fallout** includes 0.01817 km³ inside the 1.19 cm isopach and 0.005238 km³ (22.4%) in the segmented exponential tail. The extended-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.02241 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.02341 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,29 +81,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 11 | 1.006 | 100.0% | 8 | 0.360 | 0.472 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/Joint) | 0.0389 | 35.7% |
-| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U1) | 0.01124 | 20.4% |
-| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U2) | 0.0121 | 25.4% |
-| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U3) | 0.005208 | 32.1% |
-| [U4_7](https://siyulai21.github.io/tephra-fallout-isopachs/#soufriere-st-vincent-2021/U4_7) | 0.01035 | 66.3% |
-
-No separate excess map is supported. A subtotal can omit fallout. Island coverage and overlapping April pulses limit separation of fine offshore ash. No eligible section yields a positive discrepancy.
-
-The soft volume range is 0.0117–0.04682 km³, based on the published single field (0.02341 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 8 / 8 | 0.569 | 0.764 |
-| Outer quarter | 2 / 2 | 0.340 | 0.525 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

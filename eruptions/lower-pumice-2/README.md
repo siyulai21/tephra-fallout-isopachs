@@ -1,8 +1,27 @@
 # Lower Pumice 2 (Santorini, Greece)
 
-**Eruption age** 176.7 ± 0.6 ka · **Mapped fallout** LP2-A precursor and Plinian falls, with marine V-1 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
+**Eruption age** 176.7 ± 0.6 ka · **Source survey** LP2-A precursor and Plinian falls, with marine V-1 ash. [Dating reference](https://doi.org/10.1016/j.earscirev.2019.102964)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **2.128 km³** · 19 sections, including 18 complete logs and 1 lower bounds. The segmented exponential beyond 40.7 cm contributes 43.3%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 18 / 18 | 1.537 | 1.571 |
+| Spatial blocks · minimum | 1 / 1 | 1.171 | 1.171 |
+| Outer quarter · measured | 5 / 5 | 4.102 | 4.027 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Survey) · LP2-A precursor and Plinian falls, with marine V-1 ash
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 19 observations · **1.991 km³ of bulk fallout** includes 1.129 km³ inside the 38.1 cm isopach and 0.8627 km³ (43.3%) in the segmented exponential tail. The extended-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.951 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.991 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

@@ -1,8 +1,60 @@
 # Laacher See eruption
 
-**Eruption age** 13,006 ± 9 cal yr BP · **Mapped fallout** Lower, middle and upper Laacher See Tephra airfall. [Dating reference](https://doi.org/10.1038/s41586-021-03608-x)
+**Eruption age** 13,006 ± 9 cal yr BP · **Source survey** Lower, middle and upper Laacher See Tephra airfall. [Dating reference](https://doi.org/10.1038/s41586-021-03608-x)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Single) · **17.9 km³** · 165 sections, including 55 complete logs and 110 lower bounds. The segmented exponential beyond 0.297 cm contributes 12.6%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+3 sections supply no usable sequence bound.
+
+The outer contour encloses 105 of 165 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 38 / 38 | 0.916 | 0.939 |
+| Spatial blocks · minimum | 110 / 110 | 0.734 | 0.664 |
+| Spatial blocks · range | 7 / 7 | 1.037 | 0.997 |
+| Spatial blocks · upper | 10 / 10 | 0.318 | 0.427 |
+| Outer quarter · measured | 4 / 4 | 0.477 | 0.789 |
+| Outer quarter · minimum | 33 / 33 | 0.338 | 0.213 |
+| Outer quarter · range | 1 / 1 | 1.174 | 0.798 |
+| Outer quarter · upper | 3 / 3 | 0.840 | 1.216 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 32.38 | 17.8% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.524 | 13.0% |
+| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.524 | 13.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 29.85 | 18.2% |
+
+All 55 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. ULST is the only independently mapped phase. Whole-deposit sections constrain the joint sum and can support a separate unassigned excess where observed thickness exceeds ULST.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 8.949–35.8 km³, based on the whole-section single field (17.9 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 10 / 38 | 1.031 | 1.360 |
+| Outer quarter | 4 / 4 | 1.174 | 0.789 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Survey) · Lower, middle and upper Laacher See Tephra airfall
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **21.91 km³ of bulk fallout** includes 18.79 km³ inside the 0.297 cm isopach and 3.119 km³ (14.2%) in the segmented exponential tail. The extended-perimeter screen retains 41 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 21.51 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 21.91 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +86,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 17 | 1.200 | 94.1% | 0 | — | 0.667 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 30.2 | 16.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.558 | 11.3% |
-| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.558 | 11.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 27.64 | 16.5% |
-
-All 55 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. ULST is the only independently mapped phase. Whole-deposit sections constrain the joint sum and can support a separate unassigned excess where observed thickness exceeds ULST.
-
-The soft volume range is 10.96–43.82 km³, based on the published single field (21.91 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 10 / 38 | 1.038 | 1.267 |
-| Outer quarter | 4 / 4 | 0.736 | 0.477 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

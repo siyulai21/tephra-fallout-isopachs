@@ -1,8 +1,60 @@
 # Cerro Hudson eruption
 
-**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 28 minima, five ranges and 100 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
+**Eruption age** 8–15 August 1991 · **Source survey** Both August falls · 28 minima, five ranges and 100 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Single) · **4.76 km³** · 137 sections, including 97 complete logs and 40 lower bounds. The segmented exponential beyond 2.61 cm contributes 43.6%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+1 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 92 / 92 | 0.352 | 0.373 |
+| Spatial blocks · minimum | 40 / 40 | 0.868 | 0.768 |
+| Spatial blocks · range | 5 / 5 | 1.351 | 1.267 |
+| Outer quarter · measured | 19 / 19 | 0.463 | 0.582 |
+| Outer quarter · minimum | 12 / 12 | 0.383 | 0.246 |
+| Outer quarter · range | 3 / 3 | 1.708 | 1.429 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 11.28 | 87.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.192 | 16.9% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.192 | 16.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 10.09 | 96.1% |
+
+All 97 complete sections constrained unassigned fallout. 93 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The Río Ibáñez interval constrains Phase II alone. Phase I and unresolved overlap may contribute to the remainder. About 87% of the joint volume comes from extrapolated tails. The total exceeds twice the single-field estimate.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+Only one bracket constrains the extrapolation for Unassigned.
+
+The soft volume range is 2.38–9.52 km³, based on the whole-section single field (4.76 km³). It applies once to the sum.
+
+**Extrapolation warning.** The sum is 2.37 times the reference and falls outside this range.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 92 / 92 | 0.421 | 0.373 |
+| Outer quarter | 19 / 19 | 0.448 | 0.582 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Survey) · Both August falls · 28 minima, five ranges and 100 measured beds
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 133 observations · **3.819 km³ of bulk fallout** includes 2.122 km³ inside the 2 cm isopach and 1.697 km³ (44.4%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.805 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.819 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,32 +86,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 26 | 0.927 | 80.8% | 5 | 1.295 | 0.424 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 10.86 | 86.6% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.277 | 15.3% |
-| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.277 | 15.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 9.588 | 96.1% |
-
-All 97 complete sections constrained unassigned fallout. 93 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The Río Ibáñez interval constrains Phase II alone. Phase I and unresolved overlap may contribute to the remainder. About 87% of the joint volume comes from extrapolated tails. The total exceeds twice the single-field estimate.
-
-Only one bracket constrains the extrapolation for Unassigned.
-
-The soft volume range is 1.91–7.638 km³, based on the published single field (3.819 km³). It applies once to the sum.
-
-**Extrapolation warning.** The sum is 2.84 times the reference and falls outside this range.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 92 / 92 | 0.446 | 0.328 |
-| Outer quarter | 19 / 19 | 0.458 | 0.339 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

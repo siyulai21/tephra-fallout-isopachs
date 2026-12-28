@@ -59,6 +59,11 @@ function logPopup(site) {
       : "This section constrained the fit without supplying a positive difference.";
     box.append(element("small", initial));
   }
+  if (site.components) {
+    box.append(element("div", "Modelled at this section (cm)"));
+    for (const [name, value] of site.components)
+      box.append(element("small", name + " " + fmt(value) + " cm"), document.createElement("br"));
+  }
   for (const r of site.log) {
     const part = element("article", "");
     const lit = site.selected.includes(r);
@@ -100,7 +105,9 @@ function phaseRows(data, key, all) {
       const kind = lo === hi ? "measurement" : lo === 0 ? "upper_limit"
         : Number.isFinite(hi) ? "interval" : "lower_limit";
       rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
-        log, origin, selected, fit: data.section_fit?.[id], seed: data.residual[id], qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
+        log, origin, selected,
+        components: data.fitted[id] && data.component_order.map((name, i) => [name, data.fitted[id][i]]),
+        fit: data.section_fit?.[id], seed: data.residual[id], qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
     };
     if (all) {
       for (const r of log) add(...ends(r), r.Phases, [r]);
@@ -132,17 +139,17 @@ function describePhase(data, key, all, note) {
       : "This sum covers the named packages only. Other fallout may be missing.";
   } else if (key === "Unassigned") {
     const outcome = {
-      updated: "The fit adjusted its reach.",
-      stationary: "The starting shape needed no adjustment.",
-      retained: "The proposed change did not improve the joint fit.",
-      "lost anchor": "The proposed shape lost its supported contour."
+      updated: "Complete sections adjusted the initial reach.",
+      stationary: "The first reach update was stationary.",
+      retained: "The first reach update gave no improvement.",
+      "lost anchor": "The first reach update lost a supported contour."
     }[data.reach.status];
     info = "The fit used " + data.reach.sections + " complete sections. " +
       Object.keys(data.residual).length + " supplied positive differences for the initial map. " + outcome;
   } else if (key === "LPU" || c?.owner === "LPU") {
     info = "Both lobes use the pooled lower pumice readings. Each marker gives the whole bed, never a measured lobe share.";
   } else {
-    info = "Markers show directly attributed readings for this package. Other sections can constrain its scale through the sum.";
+    info = "Markers show directly attributed readings for this package. Section totals constrain phase amounts and reach through their sum. Choose section totals to inspect them.";
   }
   byId("excess-note").textContent = note;
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
@@ -166,7 +173,9 @@ function describePhase(data, key, all, note) {
   } else {
     warnings.push("No single-field reference. The sum has no volume penalty.");
   }
-  byId("phase-info").textContent = info;
+  const action = {geometry: "adjusted phase reach and amounts", amount: "adjusted amounts only",
+                  retained: "retained the initial fields"}[data.update.status] || "retained the initial fields";
+  byId("phase-info").textContent = info + " The joint section fit " + action + ".";
   if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
     field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
@@ -179,5 +188,45 @@ function describePhase(data, key, all, note) {
       " mean absolute log error (" + s.available + "/" + s.eligible + " scored)." : " · No matched measured sections."));
   }
   byId("joint-error").textContent = messages.join(" ");
+  return warnings.join(" ");
+}
+
+function sectionPopup(row) {
+  const box = element("article", "");
+  const cm = v => Number(v.toPrecision(5));
+  box.append(element("b", row.site_id + " · " + row.site_name),
+    element("div", row.completeness + " section · " + thickness(row) + " cm"),
+    element("div", "Single field · " + cm(row.fitted_cm) + " cm"), coordinates(row.lat, row.lon));
+  const evidence = row.evidence.split(" | ");
+  row.source_rows.split(" | ").forEach((n, i) => {
+    const link = element("a", evidence[i] + " · row " + n);
+    link.href = byId("phases").href + "#L" + n;
+    link.target = "_blank";
+    link.rel = "noopener";
+    box.append(link, document.createElement("br"));
+  });
+  return box;
+}
+
+function describeSingle(data) {
+  const minima = data.rows.filter(r => r.qualifier === "lower_limit").length;
+  const kind = minima === data.rows.length ? "minimum" : "measured";
+  const score = ["Whole-section SPS · held-out " + (kind === "minimum" ? "minima" : "measurements")];
+  for (const design of ["block", "distal"]) {
+    const row = data.scores.find(s => s.design === design && s.kind === kind);
+    score.push((design === "block" ? "Spatial blocks" : "Outer quarter") + (row?.available
+      ? " · " + row.single.toFixed(3) + " mean absolute log error (" + row.available + "/" + row.eligible + ")."
+      : " · No matched predictions."));
+  }
+  byId("joint-error").textContent = score.join(" ");
+  byId("review").textContent = "Each section combines distinct reported beds. Partial sections give minima. " +
+    minima + " of " + data.rows.length + " constraints are lower bounds." +
+    (data.unbounded.length ? " " + data.unbounded.length + " sections have no usable bound." : "");
+  const warnings = [];
+  if (minima === data.rows.length) warnings.push("Only lower limits are available. The amount depends on the prior.");
+  if (!data.lines.length) warnings.push("No supported contour at the display levels.");
+  if (data.enclosed < .9 * data.stations) warnings.push("The outer contour encloses " +
+    data.enclosed + " of " + data.stations + " section constraints.");
+  if (data.screen === "extended-perimeter") warnings.push("Outer support relies on limited station coverage.");
   return warnings.join(" ");
 }

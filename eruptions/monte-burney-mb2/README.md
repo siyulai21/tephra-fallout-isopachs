@@ -1,8 +1,28 @@
 # Monte Burney MB2 (southern Patagonia, Chile)
 
-**Eruption age** ~4.2 cal ka BP · **Mapped fallout** MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores. [Dating reference](https://doi.org/10.1038/s43247-022-00358-0)
+**Eruption age** ~4.2 cal ka BP · **Source survey** MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores. [Dating reference](https://doi.org/10.1038/s43247-022-00358-0)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#monte-burney-mb2/Single) · **13.58 km³** · 34 sections, including 33 complete logs and 1 lower bounds. The segmented exponential beyond 2.31 cm contributes 76.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 29 / 29 | 0.550 | 0.549 |
+| Spatial blocks · minimum | 1 / 1 | 0.831 | 0.831 |
+| Spatial blocks · range | 4 / 4 | 0.142 | 0.142 |
+| Outer quarter · measured | 9 / 9 | 0.484 | 0.499 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#monte-burney-mb2/Survey) · MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **14.01 km³ of bulk fallout** includes 3.338 km³ inside the 2.38 cm isopach and 10.67 km³ (76.2%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 11.08 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.01 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

@@ -1,8 +1,30 @@
 # Sii Aks (Tseax, Canada)
 
-**Eruption age** c. 1700 CE · **Mapped fallout** Satellite and main-cone primary tephra fall. [Dating reference](https://doi.org/10.1007/s00445-026-01941-5)
+**Eruption age** c. 1700 CE · **Source survey** Satellite and main-cone primary tephra fall. [Dating reference](https://doi.org/10.1007/s00445-026-01941-5)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700/Single) · **0.00236 km³** · 118 sections, including 93 complete logs and 25 lower bounds. The segmented exponential beyond 1.56 cm contributes 4.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 89 / 89 | 0.836 | 0.783 |
+| Spatial blocks · minimum | 25 / 25 | 0.428 | 0.313 |
+| Spatial blocks · range | 4 / 4 | 0.446 | 0.588 |
+| Outer quarter · measured | 27 / 27 | 1.467 | 1.628 |
+| Outer quarter · minimum | 1 / 1 | 0.311 | 0.028 |
+| Outer quarter · range | 2 / 2 | 1.232 | 1.515 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700/Survey) · Satellite and main-cone primary tephra fall
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.001802 km³ of bulk fallout** includes 0.001727 km³ inside the 1.19 cm isopach and 7.54e-05 km³ (4.2%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.001793 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.001802 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

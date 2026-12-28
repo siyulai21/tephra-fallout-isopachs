@@ -1,8 +1,34 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Source survey** Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **627 km³** · 122 sections, including 116 complete logs and 6 lower bounds. The segmented exponential beyond 2.38 cm contributes 56.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+3 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 88 / 88 | 1.076 | 1.076 |
+| Spatial blocks · minimum | 6 / 6 | 1.075 | 1.079 |
+| Spatial blocks · range | 17 / 17 | 0.560 | 0.559 |
+| Spatial blocks · upper | 11 / 11 | 0.000 | 0.000 |
+| Outer quarter · measured | 24 / 24 | 1.047 | 1.047 |
+| Outer quarter · minimum | 1 / 1 | 1.387 | 1.387 |
+| Outer quarter · range | 5 / 5 | 1.012 | 1.012 |
+| Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Survey) · Aso-4 fallout including opening 4X, Lake Biwa, revised LM8 and the Nojiri host limit · 125 sites
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 125 observations · **628.2 km³ of bulk fallout** includes 278.6 km³ inside the 2.38 cm isopach and 349.6 km³ (55.6%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 633.8 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 628.2 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

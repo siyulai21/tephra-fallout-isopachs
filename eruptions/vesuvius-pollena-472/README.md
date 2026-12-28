@@ -1,8 +1,53 @@
 # Somma–Vesuvius, Pollena eruption
 
-**Eruption age** 5 November 472 CE · **Mapped fallout** Main fallout sequence and late ash including the distal Italian sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
+**Eruption age** 5 November 472 CE · **Source survey** Main fallout sequence and late ash including the distal Italian sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Single) · **0.9446 km³** · 128 sections, including 38 complete logs and 90 lower bounds. The segmented exponential beyond 10.5 cm contributes 33.4%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 37 / 37 | 0.277 | 0.454 |
+| Spatial blocks · minimum | 90 / 90 | 0.526 | 0.385 |
+| Spatial blocks · range | 1 / 1 | 1.743 | 1.338 |
+| Outer quarter · measured | 9 / 9 | 0.635 | 0.584 |
+| Outer quarter · minimum | 22 / 22 | 1.150 | 0.853 |
+| Outer quarter · range | 1 / 1 | 1.972 | 1.566 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5805 | 35.3% |
+| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.08072 | 27.3% |
+| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4997 | 36.6% |
+
+No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.4723–1.889 km³, based on the whole-section single field (0.9446 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 37 / 37 | 0.359 | 0.454 |
+| Outer quarter | 9 / 9 | 0.730 | 0.584 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Survey) · Main fallout sequence and late ash including the distal Italian sections
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 127 observations · **0.8552 km³ of bulk fallout** includes 0.5693 km³ inside the 9.51 cm isopach and 0.2859 km³ (33.4%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.7653 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.8552 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,27 +79,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 10 | 0.825 | 100.0% | 21 | 3.614 | 0.582 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.5515 | 33.8% |
-| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.07593 | 24.3% |
-| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.4755 | 35.3% |
-
-No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
-
-The soft volume range is 0.4276–1.71 km³, based on the published single field (0.8552 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 0.368 | 0.273 |
-| Outer quarter | 9 / 9 | 0.837 | 0.612 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

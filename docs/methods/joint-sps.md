@@ -2,7 +2,7 @@
 
 [Explore Mazama](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) · [Component and summed volumes](../../comparisons/joint-volumes.csv) · [Matched errors and coverage](../../comparisons/joint-scores.csv) · [Implementation](../../src/empirical_isopach/joint_sps/)
 
-Use **Single field** for the primary estimate and **Joint phases** to explore contributions. Both use [Steered Phase Shapes](steered-single-field.md). Each phase has its own data and geometry. Joint calibration and extrapolation can change the sum.
+The [section-conditioned fit](section-evidence.md) is the current publication method. **Joint phases** opens first on multiphase maps. Choose **Single field** for a reconstruction of all section totals and bounds. The older results and comparisons below describe development editions.
 
 ## Reading the map
 
@@ -23,7 +23,7 @@ For example, [Tambora](https://siyulai21.github.io/tephra-fallout-isopachs/#tamb
 
 ## How complete sections constrain the footprint
 
-The primary joint fit uses **all complete sections** to refine the geometry of a supported unassigned field. Positive differences still determine whether that field can be fitted. Across 22 such eruptions, 1,747 complete logs supply positive differences for the initial map. The other 471 logs include 243 measurements, 29 intervals and 199 upper limits. They can constrain the reach even where subtraction would give a negative result.
+The initial joint fit uses **all complete sections** to refine the geometry of a supported unassigned field. Positive differences still determine whether that field can be fitted. Across 22 such eruptions, 1,747 complete logs supply positive differences for the initial map. The other 471 logs include 243 measurements, 29 intervals and 199 upper limits. They can constrain the reach even where subtraction would give a negative result.
 
 If named beds predict 14 cm at a complete 10 cm section, adding ash worsens the error. Calibration may reduce named amounts. Retain 10 cm and report errors. Never infer a zero. Partial stacks supply floors but cannot cap totals or steer adjustment. Among 156 complete logs initially over their ceilings, shared geometry reduces unassigned ash at 91, leaves 40 unchanged and raises it at 25.
 
@@ -40,7 +40,7 @@ Let \(x=\sqrt{A}\) in km, where \(A\) counts every superlevel patch on the commo
 
 The sparse tiers keep their original rules. Where the band is too short, an exploratory fallback can use the model slope. It requires a resolved bracket and uses a model secant up to one doubling inward, limited to half the remaining log relief. The join and inner areas must change by at most 5% on coarsening. Flag these as `model-slope`. Their tails have little direct evidence.
 
-All published primary estimates use the same segmented exponential. Use the same support extension for the internal section reference as for the published single field. The surveys may cover different deposits. Segment \(j\), counting from zero, has rate \(k/2^{j/2}\) and ends at \(t_0/4^{j+1}\), or at the Earth limit. At each continuous join the slope becomes less negative. The square of the segment length doubles while thickness quarters, so distant segment volumes asymptotically halve even on an infinite plane. This continuation has no fitted breakpoints. It was introduced after seeing distal underprediction. It has no claim to independent validation.
+All section and component estimates use the same segmented exponential. Apply the support extension separately to each field. A single-field volume informs the joint sum only through a soft range.
 
 For each component integrate the mapped core and \(2\times10^{-5}\int x t(x)\,dx\) outside the join in km³. The common 289 by 480 grid and 2,049 log ranks approximate the native area function. Multiplying a map by \(e^{a_j}\) multiplies its join thickness and integral by the same factor. At each site and for the whole Earth,
 
@@ -54,14 +54,14 @@ The excess term appears only where a residual field can be fitted for the erupti
 
 ## Joint calibration
 
-Hold geometries fixed within each calibration. Refit all log multipliers together, including the excess, against the original package and reduced-section constraints. Initial differences supply no extra measurement likelihood. Complete sections constrain totals even with unknown attribution. Explicit alternatives use an equal mixture only when every interpretation is represented. Upper limits and intervals keep their endpoints. A partial stack provides a lower bound. If no residual can be fitted, an unresolved complete stack can cap the subtotal, while an unresolved partial stack cannot. A resolved phase minimum still contributes at its reported threshold.
+Hold geometries fixed within each calibration. Refit all log multipliers together, including the excess, against the original package and reduced-section constraints. Initial differences supply no extra measurement likelihood. Complete sections constrain totals even with unknown attribution. Explicit alternatives use an equal mixture only when every interpretation is represented. Upper limits and intervals keep their endpoints. A partial stack provides a lower bound. If no residual can be fitted, an unresolved complete stack can cap the subtotal, while an unresolved partial stack cannot. Initial calibration uses the reported threshold. The final section fit uses the probability of exceeding each minimum and adjusts component reach and amount.
 
 Share one unit of weight across visits to a location. Where both views are used split the section weight equally between package readings and their derived sum. Use robust log discrepancies with scale log 2 combined with reported error, event probabilities for censored observations, and Gaussian penalties on the log multipliers with scales log 1.5 for named beds and 1 for excess. This is a composite objective conditional on the shapes. It supplies no posterior intervals or independent evidence for co-ignimbrite origin.
 
 Use the segmented single-field volume \(X\) as a soft prior **once on the sum**. On \([X/2, 2X]\) its penalty is zero. Outside, use half the squared log distance to the nearest boundary divided by \(\log^2(1.25)\). The penalty acts on total volume, with gradients proportional to component volume shares. The data can pull the result outside the range. Report those cases explicitly. This range is a modeling choice. It has no confidence level.
 
-- For 43 publications use the segmented estimate in the primary single-field packet. The catalogue checks the actual value and factor on regeneration. The volume table gives \(X\) in `prior_km3` and its source in `prior_source`.
-- [Kikai–Akahoya](../../eruptions/kikai-akahoya/README.md) has a primary survey of Unit A alone (5.11 km³). The joint reconstruction also includes the distal Akahoya blanket. Use a single SPS field fitted to the full section register (106.93 km³) to compare that wider sequence. Constraining the whole blanket to the Plinian unit would confuse two different targets.
+- All published volume references come from the single field fitted to the same section register. The catalogue verifies the estimate and factor on regeneration.
+- [Kikai–Akahoya](../../eruptions/kikai-akahoya/README.md) illustrates why scope matters. The source survey covers Unit A alone. Both current reconstructions include evidence from the distal Akahoya blanket.
 - In development fits and every holdout, refit one SPS field to **training sections only**, including their bounds. Apply the common screen and the same tail law to that field. No full-catalogue volume enters the holdout. A missing reference disables the penalty. The section fit is recorded separately in `training_reference_km3`.
 
 Compared with the [previous publication](https://github.com/siyulai21/tephra-fallout-isopachs/blob/55a87ae54dbfaaa4a94cbeec35e0421b6a03d554/comparisons/joint-volumes.csv), Mazama falls from 182.09 to 170.57 km³. Tambora rises from 110.43 to 119.05 km³. At Tambora the added constraints reduce inferred ash locally, yet the extrapolated unassigned volume rises from 75.21 to 87.67 km³ as the supported contour and thinning rate respond. The improvement in penalized fit is only 0.018. Treat that volume as especially sensitive to extrapolation.
@@ -96,5 +96,7 @@ For bounds the CSV gives log distance to the permitted set, zero inside it. Spat
 Fuji and Hudson reach 8.82 and 2.67 times their single-field estimates. More than 80% of each sum is extrapolated. The named subtotals for Corbetti, Upper Scoriae 1 and 2, Cape Thera and Middle Pumice fall below half their references. Use the single field for their broader targets. These checks cannot validate an unseen tail, phase attribution or a joint volume interval.
 
 ## Reproduction
+
+Use [the current section workflow](section-evidence.md#reproduce) for the published estimates. The earlier comparison below documents the development baseline.
 
 Run `python -m scripts.publish_phases mazama` at the repository root for the preferred phase interpretation, component integrals, spatial checks and fold scores. Omit the slug for the full catalogue. Follow the [publication commands](../../scripts/README.md#phase-layers-and-relief) to rebuild summaries and the interactive map. The research command `python -m empirical_isopach.joint_sps mazama --output results/joint-sps --validate --maps` also exports the grids. Each polar grid stores log10 cm at common radii in km and clockwise bearings from north. Use `Joint.log_total` for arbitrary points.

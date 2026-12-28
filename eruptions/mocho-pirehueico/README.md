@@ -1,8 +1,29 @@
 # Mocho-Choshuenco, Pirehueico eruption
 
-**Eruption age** 11,549–8,828 cal yr BP · **Mapped fallout** Plinian fallout sequence, MC5. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+**Eruption age** 11,549–8,828 cal yr BP · **Source survey** Plinian fallout sequence, MC5. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Single) · **1.573 km³** · 31 sections, including 29 complete logs and 2 lower bounds. The segmented exponential beyond 18.4 cm contributes 24.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 27 / 27 | 0.820 | 0.818 |
+| Spatial blocks · minimum | 2 / 2 | 0.521 | 0.512 |
+| Spatial blocks · range | 2 / 2 | 1.420 | 1.420 |
+| Outer quarter · measured | 7 / 7 | 1.519 | 1.440 |
+| Outer quarter · range | 1 / 1 | 2.357 | 2.279 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Survey) · Plinian fallout sequence, MC5
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 31 observations · **1.365 km³ of bulk fallout** includes 1.04 km³ inside the 16 cm isopach and 0.3259 km³ (23.9%) in the segmented exponential tail. The quarter-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.285 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.365 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

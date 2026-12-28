@@ -1,8 +1,27 @@
 # Fuji, Futatsuzuka eruption (Japan)
 
-**Eruption age** c. 70 cal BCE · **Mapped fallout** Futatsuzuka scoria and ash fall, both Tarōbō packages and undivided flank beds. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 70 cal BCE · **Source survey** Futatsuzuka scoria and ash fall, both Tarōbō packages and undivided flank beds. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Single) · **0.1047 km³** · 12 sections, including 11 complete logs and 1 lower bounds. The segmented exponential beyond 13.2 cm contributes 66.9%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 9 / 11 | 0.437 | 0.433 |
+| Spatial blocks · minimum | 0 / 1 | — | — |
+| Outer quarter · measured | 3 / 3 | 0.637 | 0.643 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Survey) · Futatsuzuka scoria and ash fall, both Tarōbō packages and undivided flank beds
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 12 observations · **0.1067 km³ of bulk fallout** includes 0.03537 km³ inside the 13.5 cm isopach and 0.07133 km³ (66.8%) in the segmented exponential tail. The limited-perimeter screen retains 8 ranks. The outermost 8 set the initial slope. A single exponential fitted over one doubling gives 0.09468 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1067 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

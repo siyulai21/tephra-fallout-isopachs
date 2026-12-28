@@ -1,8 +1,32 @@
 # Veiðivötn, 1477 CE
 
-**Eruption age** 1477 CE · **Mapped fallout** Basaltic primary fallout across units. [Dating reference](https://doi.org/10.1007/s00445-026-01966-w)
+**Eruption age** 1477 CE · **Source survey** Basaltic primary fallout across units. [Dating reference](https://doi.org/10.1007/s00445-026-01966-w)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477/Single) · **7.146 km³** · 42 sections, including 36 complete logs and 6 lower bounds. The segmented exponential beyond 1.68 cm contributes 38.7%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+1 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 21 / 21 | 0.877 | 0.808 |
+| Spatial blocks · minimum | 6 / 6 | 0.643 | 0.643 |
+| Spatial blocks · range | 14 / 14 | 0.280 | 0.270 |
+| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · measured | 8 / 8 | 0.660 | 0.595 |
+| Outer quarter · range | 3 / 3 | 0.000 | 0.039 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477/Survey) · Basaltic primary fallout across units
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 43 observations · **8.544 km³ of bulk fallout** includes 4.029 km³ inside the 1.68 cm isopach and 4.516 km³ (52.9%) in the segmented exponential tail. The extended-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 8.453 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 8.544 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

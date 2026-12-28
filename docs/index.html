@@ -36,7 +36,7 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-churui-tamar/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
+          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-churui-tamar/three-scale-atlas.pdf">Source surveys (PDF)</a></p>
           <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
@@ -76,12 +76,12 @@
           <p id="warning" hidden></p>
         </div>
         <p id="caution" hidden>Provisional input. The source audit is pending.</p>
-        <p class="links"><a id="packet">Steered Phase Shapes</a></p>
+        <p class="links"><a id="packet">Steered Phase Shapes</a> · <a id="survey">Source survey</a></p>
         <details id="evidence" hidden open>
           <summary>Phase evidence</summary>
           <p id="phase-info"></p>
           <label for="show-rows">Show on map</label>
-          <select id="show-rows"><option value="active">Layer evidence</option><option value="all">All reported beds</option></select>
+          <select id="show-rows"><option value="active">Layer evidence</option><option value="sections">Section totals and bounds</option><option value="all">All reported beds</option></select>
           <p class="small" id="row-note"></p>
           <p class="small" id="excess-note"></p>
           <p class="links"><a id="section-download" hidden>Download complete sections and fitted amounts · CSV ↓</a></p>

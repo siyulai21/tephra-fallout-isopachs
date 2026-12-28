@@ -1,8 +1,58 @@
 # Shikotsu caldera-forming eruption
 
-**Eruption age** ca. 45–46 ka · **Mapped fallout** Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
+**Eruption age** ca. 45–46 ka · **Source survey** Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **276.4 km³** · 381 sections, including 318 complete logs and 63 lower bounds. The segmented exponential beyond 0.42 cm contributes 14.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+4 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 234 / 234 | 0.607 | 0.601 |
+| Spatial blocks · minimum | 63 / 63 | 0.270 | 0.257 |
+| Spatial blocks · range | 81 / 81 | 0.413 | 0.429 |
+| Spatial blocks · upper | 3 / 3 | 0.401 | 0.472 |
+| Outer quarter · measured | 58 / 58 | 1.670 | 1.610 |
+| Outer quarter · minimum | 5 / 5 | 2.886 | 2.669 |
+| Outer quarter · range | 30 / 30 | 0.472 | 0.502 |
+| Outer quarter · upper | 2 / 2 | 0.591 | 0.700 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 167.5 | 21.1% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 17.28 | 11.5% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 17.28 | 11.5% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 150.3 | 22.2% |
+
+All 318 complete sections constrained unassigned fallout. 149 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The Chūrui and Obihiro logs constrain the Spfa-1 package. Thin basal material may be indistinct. Distal beds may mix fine pumice and later ash. The older Spfa-7 to 10 and the dune sand supply no extra thickness.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 138.2–552.7 km³, based on the whole-section single field (276.4 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 234 / 234 | 0.631 | 0.601 |
+| Outer quarter | 58 / 58 | 2.159 | 1.610 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Survey) · Preserved fallout including Chitose and the Taishō, Obihiro and Chūrui surveys
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 382 observations · **281.6 km³ of bulk fallout** includes 242.9 km³ inside the 0.42 cm isopach and 38.65 km³ (13.7%) in the segmented exponential tail. The extended-perimeter screen retains 42 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 273.1 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 281.6 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +84,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 58 | 1.434 | 87.9% | 3 | 1.423 | 0.782 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 237.1 | 22.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 16.54 | 11.9% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 16.54 | 11.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 220.6 | 22.9% |
-
-All 318 complete sections constrained unassigned fallout. 149 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The Chūrui and Obihiro logs constrain the Spfa-1 package. Thin basal material may be indistinct. Distal beds may mix fine pumice and later ash. The older Spfa-7 to 10 and the dune sand supply no extra thickness.
-
-The soft volume range is 140.8–563.1 km³, based on the published single field (281.6 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 234 / 234 | 0.641 | 0.608 |
-| Outer quarter | 58 / 58 | 2.184 | 0.789 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

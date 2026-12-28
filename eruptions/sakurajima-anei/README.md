@@ -1,8 +1,31 @@
 # Sakurajima An-ei eruption
 
-**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1779–1782 CE · **Source survey** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei/Single) · **0.3912 km³** · 101 sections, including 92 complete logs and 9 lower bounds. The segmented exponential beyond 2.97 cm contributes 30.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 84 / 84 | 1.272 | 1.332 |
+| Spatial blocks · minimum | 9 / 9 | 1.333 | 1.326 |
+| Spatial blocks · range | 7 / 7 | 2.588 | 2.513 |
+| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · measured | 18 / 18 | 2.547 | 2.533 |
+| Outer quarter · minimum | 4 / 4 | 2.999 | 2.984 |
+| Outer quarter · range | 4 / 4 | 3.776 | 3.760 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei/Survey) · P2 airfall · 101 sites including four mapped soil pits and the Akechi range
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3115 km³ of bulk fallout** includes 0.2181 km³ inside the 2.38 cm isopach and 0.09343 km³ (30.0%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3056 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3115 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

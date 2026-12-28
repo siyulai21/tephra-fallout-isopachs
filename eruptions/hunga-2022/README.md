@@ -1,8 +1,32 @@
 # Hunga Tonga–Hunga Haʻapai
 
-**Eruption age** 15 January 2022 · **Mapped fallout** Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
+**Eruption age** 15 January 2022 · **Source survey** Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap. [Dating reference](https://doi.org/10.1007/s00445-024-01744-6)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022/Single) · **3.532 km³** · 63 sections, including 56 complete logs and 7 lower bounds. The segmented exponential beyond 1.41 cm contributes 86.1%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+2 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 38 / 51 | 0.166 | 0.202 |
+| Spatial blocks · minimum | 4 / 7 | 0.012 | 0.012 |
+| Spatial blocks · range | 3 / 4 | 0.991 | 0.991 |
+| Spatial blocks · upper | 1 / 1 | 0.316 | 0.491 |
+| Outer quarter · measured | 0 / 14 | — | — |
+| Outer quarter · range | 0 / 1 | — | — |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#hunga-2022/Survey) · Airfall · 63 positions including the late Nomuka-iki ash and a provisional western cap
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 63 observations · **3.532 km³ of bulk fallout** includes 0.4904 km³ inside the 1.41 cm isopach and 3.042 km³ (86.1%) in the segmented exponential tail. The short-brackets screen retains 3 ranks. The outermost 3 set the initial slope. A single exponential fitted over one doubling gives 2.409 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.532 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

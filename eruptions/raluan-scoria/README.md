@@ -1,8 +1,49 @@
 # Raluan Scoria (New Britain, Papua New Guinea)
 
-**Eruption age** ~6.9 ka (radiocarbon BP) · **Mapped fallout** Entire basaltic Raluan Scoria Fall Member. [Dating reference](https://doi.org/10.1007/s00445-015-0968-1)
+**Eruption age** ~6.9 ka (radiocarbon BP) · **Source survey** Entire basaltic Raluan Scoria Fall Member. [Dating reference](https://doi.org/10.1007/s00445-015-0968-1)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Single) · **0.1805 km³** · 26 sections, including 24 complete logs and 2 lower bounds. The segmented exponential beyond 10.6 cm contributes 13.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 24 / 24 | 0.632 | 0.599 |
+| Spatial blocks · minimum | 2 / 2 | 1.404 | 1.372 |
+| Outer quarter · measured | 7 / 7 | 0.966 | 0.874 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Joint) | 0.1721 | 13.2% |
+| [RS](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/RS) | 0.1721 | 13.2% |
+
+No separate excess map is supported. A subtotal can omit fallout. The RS field represents the full scoria fall as one package. No separate positive differences support a further map.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.09025–0.361 km³, based on the whole-section single field (0.1805 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 24 / 24 | 0.580 | 0.599 |
+| Outer quarter | 7 / 7 | 0.909 | 0.874 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Survey) · Entire basaltic Raluan Scoria Fall Member
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 26 observations · **0.1619 km³ of bulk fallout** includes 0.1408 km³ inside the 9.51 cm isopach and 0.0211 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1601 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1619 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,26 +75,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 7 | 0.667 | 100.0% | 0 | — | 0.328 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Joint) | 0.1705 | 13.0% |
-| [RS](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/RS) | 0.1705 | 13.0% |
-
-No separate excess map is supported. A subtotal can omit fallout. The RS field represents the full scoria fall as one package. No separate positive differences support a further map.
-
-The soft volume range is 0.08096–0.3238 km³, based on the published single field (0.1619 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 24 / 24 | 0.616 | 0.512 |
-| Outer quarter | 7 / 7 | 0.949 | 0.326 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

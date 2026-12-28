@@ -1,8 +1,56 @@
 # El Chichón eruption
 
-**Eruption age** 29 March–4 April 1982 UTC · **Mapped fallout** Preserved A, B and C fallout · 116 minima, one range and one distal bed. [Dating reference](https://doi.org/10.1007/BF01046547)
+**Eruption age** 29 March–4 April 1982 UTC · **Source survey** Preserved A, B and C fallout · 116 minima, one range and one distal bed. [Dating reference](https://doi.org/10.1007/BF01046547)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Single) · **0.3713 km³** · 123 sections, including 4 complete logs and 119 lower bounds. The segmented exponential beyond 0.375 cm contributes 44.6%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 1 / 1 | 0.873 | 0.467 |
+| Spatial blocks · minimum | 119 / 119 | 0.321 | 0.163 |
+| Spatial blocks · range | 2 / 2 | 2.632 | 2.227 |
+| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · measured | 1 / 1 | 2.918 | 2.513 |
+| Outer quarter · minimum | 29 / 29 | 1.247 | 0.898 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Joint) | 0.2818 | 49.0% |
+| [A1+A2](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/A1%2BA2) | 0.04455 | 45.1% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/B) | 0.2112 | 43.8% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/C) | 0.02608 | 98.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. Three positive locations cannot resolve ash outside the pooled A units and beds B and C. The eastward C tail is itself weakly supported.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+Only one bracket constrains the extrapolation for C.
+
+The soft volume range is 0.1856–0.7426 km³, based on the whole-section single field (0.3713 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 1 / 1 | 3.675 | 0.467 |
+| Outer quarter | 1 / 1 | 2.879 | 2.513 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Survey) · Preserved A, B and C fallout · 116 minima, one range and one distal bed
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.1675 km³ of bulk fallout** includes 0.1071 km³ inside the 0.25 cm isopach and 0.06047 km³ (36.1%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1587 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1675 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,30 +82,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 1 | 2.214 | 100.0% | 29 | 1.326 | 1.632 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/Joint) | 0.2489 | 49.7% |
-| [A1+A2](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/A1%2BA2) | 0.03947 | 45.1% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/B) | 0.1842 | 44.1% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#el-chichon-1982/C) | 0.02517 | 98.0% |
-
-No separate excess map is supported. A subtotal can omit fallout. Three positive locations cannot resolve ash outside the pooled A units and beds B and C. The eastward C tail is itself weakly supported.
-
-Only one bracket constrains the extrapolation for C.
-
-The soft volume range is 0.08377–0.3351 km³, based on the published single field (0.1675 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 3.815 | 1.178 |
-| Outer quarter | 1 / 1 | 3.100 | 1.534 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

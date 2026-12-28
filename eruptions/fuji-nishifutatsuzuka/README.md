@@ -1,8 +1,28 @@
 # Fuji, Nishifutatsuzuka eruption (Japan)
 
-**Eruption age** c. 550 cal CE · **Mapped fallout** Full Nft scoria fall above Akatsuka, excluding Akatsuka-nishi spatter. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
+**Eruption age** c. 550 cal CE · **Source survey** Full Nft scoria fall above Akatsuka, excluding Akatsuka-nishi spatter. [Dating reference](https://doi.org/10.9795/bullgsj.71.517)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-nishifutatsuzuka/Single) · **0.01387 km³** · 15 sections, including 15 complete logs and 0 lower bounds. The segmented exponential beyond 4.76 cm contributes 66.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 13 / 13 | 0.747 | 0.747 |
+| Spatial blocks · range | 2 / 2 | 0.000 | 0.000 |
+| Outer quarter · measured | 3 / 3 | 0.861 | 0.861 |
+| Outer quarter · range | 1 / 1 | 0.751 | 0.751 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-nishifutatsuzuka/Survey) · Full Nft scoria fall above Akatsuka, excluding Akatsuka-nishi spatter
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 15 observations · **0.01387 km³ of bulk fallout** includes 0.004694 km³ inside the 4.76 cm isopach and 0.009173 km³ (66.2%) in the segmented exponential tail. The sparse-brackets screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.01348 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.01387 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

@@ -1,8 +1,56 @@
 # Mount Spurr, Crater Peak (Alaska)
 
-**Eruption age** 1992 CE · **Mapped fallout** June, August and September primary fallout, partial-section minima. [Dating reference](https://doi.org/10.3133/ofr01370)
+**Eruption age** 1992 CE · **Source survey** June, August and September primary fallout, partial-section minima. [Dating reference](https://doi.org/10.3133/ofr01370)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Single) · **0.9943 km³** · 61 sections, including 0 complete logs and 61 lower bounds. The segmented exponential beyond 0.265 cm contributes 73.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+**Only minima are available.** The fit depends on the amount prior.
+
+8 sections supply no usable sequence bound.
+
+The outer contour encloses 33 of 61 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · minimum | 61 / 61 | 1.033 | 0.784 |
+| Outer quarter · minimum | 15 / 15 | 2.769 | 2.363 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.5527 | 50.2% |
+| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04099 | 37.1% |
+| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1857 | 37.8% |
+| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.326 | 59.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. The June, August and September observations supply minima. These cannot establish a positive residual of known thickness.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.4971–1.989 km³, based on the whole-section single field (0.9943 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 0 / 0 | — | — |
+| Outer quarter | 0 / 0 | — | — |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Survey) · June, August and September primary fallout, partial-section minima
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 61 observations · **0.6627 km³ of bulk fallout** includes 0.1779 km³ inside the 0.177 cm isopach and 0.4848 km³ (73.2%) in the segmented exponential tail. The quarter-perimeter screen retains 24 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.7855 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6627 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,28 +82,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 0 | — | — | 16 | 1.758 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.5325 | 49.8% |
-| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.03909 | 36.3% |
-| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1755 | 36.7% |
-| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.3179 | 58.8% |
-
-No separate excess map is supported. A subtotal can omit fallout. The June, August and September observations supply minima. These cannot establish a positive residual of known thickness.
-
-The soft volume range is 0.3314–1.325 km³, based on the published single field (0.6627 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 0 / 0 | — | — |
-| Outer quarter | 0 / 0 | — | — |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

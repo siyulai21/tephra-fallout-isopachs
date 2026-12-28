@@ -7,7 +7,6 @@ from pathlib import Path
 from urllib.parse import quote
 
 from src.empirical_isopach.joint_sps.fit import VOLUME_FACTOR
-from src.empirical_isopach.publication import MODEL
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,22 +15,28 @@ NOTES = ROOT / "eruptions/phase-interpretations.json"
 FILES = ROOT / "docs/phases"
 
 
-# Catalogue targets narrower than their phase register cannot anchor a whole sequence.
-PARTIAL_TARGETS = {"kikai-akahoya": "Unit A"}
+SINGLES = ROOT / "docs/sections"
+
+
+def load_single(record):
+    """Verify that the published field targets this edition of the whole register."""
+    slug = record["slug"]
+    source = ROOT / "data" / record["phases_file"]
+    raw = (SINGLES / (slug + ".json")).read_bytes()
+    p = json.loads(raw)
+    if (p["method"] != SEGMENTED or p["slug"] != slug or
+            p["sha256"] != sha256(source.read_bytes()).hexdigest() or
+            p["stations"] != len(p["rows"]) or
+            len({r["site_id"] for r in p["rows"]}) != len(p["rows"]) or
+            not 0 <= p["tail_km3"] < p["km3"] or
+            not isclose(p["quadrature_km3"], p["km3"], rel_tol=1.e-4)):
+        raise ValueError(f"Stale or invalid single field for {slug}")
+    p["digest"] = sha256(raw).hexdigest()
+    return p
 
 
 def publication_reference(record):
-    """Use the signed single field when the deposit scopes match."""
-    slug = record["slug"]
-    if slug in PARTIAL_TARGETS:
-        return None
-    path = ROOT / "eruptions" / slug / "results" / MODEL / "deposit.json"
-    estimate = json.loads(path.read_bytes())["terminal"]
-    if estimate is None:
-        return None
-    if estimate["method"] != SEGMENTED or not estimate["volume_km3"] > 0:
-        raise ValueError(f"Invalid single-field volume for {slug}")
-    return estimate["volume_km3"]
+    return load_single(record)["km3"]
 
 
 def load(record):
@@ -55,6 +60,11 @@ def load(record):
             or p["prior_factor"] != (VOLUME_FACTOR if expected_volume is not None else None)):
         raise ValueError(f"Stale single-field volume prior for {slug}")
     components, layers = p["components"], p["layers"]
+    if (p["component_order"] != list(components) or
+            any(len(values) != len(components) or any(v < 0 for v in values)
+                for values in p["fitted"].values()) or
+            set(p["fitted"]) != {r["site_id"] for r in load_single(record)["rows"]}):
+        raise ValueError(f"Missing or misaligned contributions for {slug}")
     named = set(components) - {"Unassigned"}
     if len({components[k]["owner"] for k in named}) < 1:
         raise ValueError(f"Too few named packages for {slug}")
@@ -88,7 +98,7 @@ def load(record):
 
 
 def metadata(p):
-    return dict(sha256=p["sha256"], digest=p["digest"], note=p["note"],
+    return dict(sha256=p["sha256"], digest=p["digest"], note=p["note"], excess="Unassigned" in p["components"],
                 packages=len({c["owner"] for k, c in p["components"].items() if k != "Unassigned"}))
 
 
@@ -102,6 +112,7 @@ def field_rows(p):
                    excess_mapped="Unassigned" in p["components"], positive_locations=p["positives"],
                    complete_sections_for_reach=len(p.get("section_fit", {})),
                    reach_decision=p.get("reach", {}).get("status", "no map"),
+                   joint_update=p["update"]["status"],
                    training_reference_km3=p["section_reference_km3"], prior_km3=p["reference_km3"],
                    prior_source=p["reference_source"], prior_factor=p["prior_factor"],
                    phase_sha256=p["sha256"],
@@ -115,7 +126,7 @@ def case_section(p):
     fields = p["layers"]
     has = "Unassigned" in fields
     lines = ["### Joint SPS by phase", "",
-             "The single-field and joint fits use different observation groupings. "
+             "The joint fit uses bed constraints as well as section totals and bounds. "
              "Add only individual components. Summed maps already include their members.", "",
              "| Interactive layer | Bulk km³ | Beyond the supported contour |",
              "|---|---:|---:|"]
@@ -138,16 +149,15 @@ def case_section(p):
         reason = (f"All {len(p['section_fit'])} complete sections constrained unassigned fallout. "
                   f"{len(p['residual'])} supplied positive differences for the initial shape. {outcome}")
     lines.extend(["", f"{reason} {p['note']}", ""])
+    action = dict(geometry="adjusted reach and amounts", amount="adjusted amounts only")
+    update = action.get(p["update"]["status"], "retained the initial fields")
+    lines.extend([f"The joint section fit {update}. Select section totals on a phase map to see each contribution.", ""])
     warnings = [k for k, c in p["components"].items() if c["screen"] == "model-slope"]
     if warnings:
         lines.extend(["Only one bracket constrains the extrapolation for " + ", ".join(warnings) + ".", ""])
     x, factor = p["reference_km3"], p["prior_factor"]
     if x:
-        source = "the published single field"
-        if p["reference_source"] == "sections":
-            source = "one SPS field fitted to the phase register’s section totals and bounds"
-            if unit := PARTIAL_TARGETS.get(p["slug"]):
-                lines.extend([f"The primary map covers only {unit}. The joint fit covers a wider sequence.", ""])
+        source = "the whole-section single field"
         lines.extend([f"The soft volume range is {x/factor:.4g}–{x*factor:.4g} km³, based on "
                       f"{source} ({x:.4g} km³). It applies once to the sum.", ""])
         if not x/factor <= fields["Joint"]["km3"] <= x*factor:
@@ -170,4 +180,43 @@ def case_section(p):
                   "[Joint method](../../docs/methods/joint-sps.md) · "
                   "[Volumes](../../comparisons/joint-volumes.csv) · "
                   "[Prediction and coverage](../../comparisons/joint-scores.csv)", "", ""])
+    return "\n".join(lines)
+
+def single_fields(single, phases):
+    """Separate the comparable sequence volume from a potentially incomplete named sum."""
+    multi = phases and (metadata(phases)["packages"] > 1 or "Unassigned" in phases["components"])
+    rows = single["rows"]
+    return dict(principal_volume_km3=single["km3"], section_count=len(rows),
+                complete_sections=sum(r["completeness"] == "complete" for r in rows),
+                section_minima=sum(r["qualifier"] == "lower_limit" for r in rows),
+                section_join_cm=single["anchor_cm"], section_tail_km3=single["tail_km3"],
+                section_sha256=single["sha256"], section_digest=single["digest"],
+                opening_view="Joint" if multi else "Single",
+                joint_km3=phases["layers"]["Joint"]["km3"] if phases else None)
+
+
+def single_page(single, row):
+    root = ATLAS + "#" + single["slug"] + "/"
+    lines = [f"[Whole-section single field]({root}Single) · **{single['km3']:.4g} km³** · "
+             f"{row['section_count']} sections, including {row['complete_sections']} complete logs and "
+             f"{row['section_minima']} lower bounds. "
+             f"The segmented exponential beyond {single['anchor_cm']:.3g} cm contributes "
+             f"{single['tail_km3']/single['km3']:.1%}.", "",
+             "The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. "
+             "A partial exposure supplies a minimum. Missing beds remain uncertain.", ""]
+    if row["section_minima"] == row["section_count"]:
+        lines.extend(["**Only minima are available.** The fit depends on the amount prior.", ""])
+    if single["unbounded"]:
+        lines.extend([f"{len(single['unbounded'])} sections supply no usable sequence bound.", ""])
+    if single["enclosed"] < .9 * single["stations"]:
+        lines.extend([f"The outer contour encloses {single['enclosed']} of {single['stations']} sections.", ""])
+    lines.extend(["| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |",
+                  "|---|---:|---:|---:|"])
+    for r in single["scores"]:
+        name = "Spatial blocks" if r["design"] == "block" else "Outer quarter"
+        errors = f"{r['baseline']:.3f} | {r['single']:.3f}" if r["available"] else "— | —"
+        lines.append(f"| {name} · {r['kind']} | {r['available']} / {r['eligible']} | {errors} |")
+    lines.extend(["", "Errors average absolute log distance to the measurement or admissible range. "
+                  "The initial field uses the same sections with minima at their thresholds. "
+                  "These are development comparisons.", ""])
     return "\n".join(lines)

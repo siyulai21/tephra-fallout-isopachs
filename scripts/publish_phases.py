@@ -1,4 +1,4 @@
-"""Publish conditional SPS decompositions for independently mappable phase packages."""
+"""Publish single-field and joint SPS from the same section evidence."""
 
 import argparse
 import csv
@@ -9,18 +9,19 @@ import numpy as np
 import pandas as pd
 
 from scripts.build_catalogue import ROOT, DATA, contours
-from scripts.phase_catalogue import publication_reference
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import read_phases
 from src.empirical_isopach.core.projection import make_laea_transform
-from src.empirical_isopach.joint_sps import fit, review, templates, validation
+from src.empirical_isopach.joint_sps import evidence, fit, review, templates, validation
 from src.empirical_isopach.joint_sps.surveys import folds, scenarios
 from src.empirical_isopach.models.review import support
+from src.empirical_isopach.publication.segmented import SegmentedMap
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 from src.empirical_isopach.visualization.contour_limits import inner_contour, near_levels, outer_contour
 from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
 
 LAYERS = ROOT / "docs/phases"
+SINGLES = ROOT / "docs/sections"
 EXCESS = templates.EXCESS
 
 
@@ -29,12 +30,28 @@ def scores(table, options):
     rows = []
     for fold, mask in folds(table):
         train = table.select(~mask)
-        prepared = templates.prepare(train, resolution=(161, 240), **options)
-        free, model = fit.assemble(train, *prepared) if prepared[3] else (None, None)
-        ref = model.reference if model else prepared[2]
-        for row in validation.records(table.select(mask), ref, free, model):
+        _, single, base, model, _ = evidence.reconstruct(train, resolution=(161, 240), **options)
+        ref = single.components[0] if single else None
+        # Replay the published initializer with the training-only, unadjusted
+        # section reference. It can differ from the new model's volume prior.
+        control = base
+        if model and ref and single.offsets[0] != 0.:
+            control = fit.assemble(train, *templates.prepare(train, resolution=(161, 240), **options))[1]
+        for row in validation.records(table.select(mask), ref, control, model):
+            if "survey_tail" in row:
+                z = row["survey_tail"] + single.offsets[0]
+                row.update(survey=z, survey_error=z - np.clip(z, row["lo"], row["hi"]))
             rows.append(dict(design=fold.split("-")[0], **row))
-    return validation.summary(pd.DataFrame(rows), ["design"])
+    df = pd.DataFrame(rows)
+    paired = validation.summary(df, ["design"])
+    singles = []
+    for (design, kind), part in df[df.scope == "section"].groupby(["design", "kind"]):
+        new = part.reindex(columns=["survey_error"]).iloc[:, 0].dropna()
+        before = part.reindex(columns=["survey_tail_error"]).iloc[:, 0].loc[new.index]
+        singles.append(dict(design=design, kind=kind, eligible=len(part), available=len(new),
+                            single=new.abs().mean() if len(new) else None,
+                            baseline=before.abs().mean() if len(new) else None))
+    return singles, paired
 
 
 def field_layer(grid, data, inverse):
@@ -43,7 +60,7 @@ def field_layer(grid, data, inverse):
     levels = near_levels(grid, outer["level_cm"], inner["level_cm"])
     colors = colours(len(levels) + int(np.log2(2*outer["level_cm"])))
     bands = observation_bands(levels, colors[len(colors)-len(levels):])
-    lines = [dict(cm=float(cm), paths=paths) for cm, paths in contours(grid, levels, inverse)]
+    lines = [dict(cm=float(cm), paths=paths) for cm, paths in contours(grid, levels, inverse, fine_lines=isinstance(grid, SegmentedMap))]
     checks = {}
     for name, tested in (("geometry", levels), ("thin_geometry", [.1, .25, .5])):
         g = support(grid, data, {}, list(tested))["geometry"]
@@ -83,11 +100,13 @@ def records(path, table, sections, model):
         reach = dict(reach=model.reach, section_fit={
             sid: [float(a), float(b)] for sid, a, b in
             zip(np.asarray(sections.ids)[complete], named, extra, strict=True)})
-    return dict(**reach, columns=columns + ["source_row", "operator", "mapped", "section_use"],
+    amounts = np.exp(model.log_components(sections.data.xy))
+    return dict(**reach, fitted=dict(zip(sections.ids, amounts.tolist(), strict=True)),
+                component_order=[c.name for c in model.components], columns=columns + ["source_row", "operator", "mapped", "section_use"],
                 readings=[list(r.values()) for r in rows], residual=residual)
 
 
-def build(record, table, sections, model, frame):
+def build(record, table, sections, model, frame, decision):
     """Each component contributes once. Pooled lobes and group totals are derived views."""
     slug = record["slug"]
     inverse = make_laea_transform(*table.vent)[1]
@@ -95,7 +114,7 @@ def build(record, table, sections, model, frame):
     if sha256(path.read_bytes()).hexdigest() != table.sha256:
         raise ValueError(f"Changed phase register for {slug}")
     evidence = records(path, table, sections, model)
-    components = {}
+    components, maps = {}, {}
     for c, a in zip(model.components, model.offsets, strict=True):
         band = c.terminal
         if not band.get("segmented"):
@@ -104,7 +123,8 @@ def build(record, table, sections, model, frame):
         check = review.quadrature(c, a)
         if not np.isclose(check, volume, rtol=1.e-4, atol=0):
             raise ValueError(f"Area and spatial integrals disagree for {slug} {c.name}")
-        components[c.name] = dict(owner=c.owner, km3=volume, anchor_cm=band["outer_cm"]*np.exp(a),
+        maps[c.name] = SegmentedMap.from_component(c, a)
+        components[c.name] = dict(owner=c.owner, outer_sqrt_area_km=band["outer_sqrt_area_km"], km3=volume, anchor_cm=band["outer_cm"]*np.exp(a),
                                   tail_km3=band["distal_km3"]*np.exp(a), screen=band["screen"],
                                   rate=band["rate_per_km"], quadrature_km3=check)
     layers = {}
@@ -116,6 +136,7 @@ def build(record, table, sections, model, frame):
         elif key == "Subtotal":
             names = [n for n in components if n != EXCESS]
         elif key in components:
+            grid = maps[key]
             names = [key]
         else:
             names = [n for n in components if components[n]["owner"] == key]
@@ -124,19 +145,19 @@ def build(record, table, sections, model, frame):
         layer.update(members=names, km3=sum(components[n]["km3"] for n in names),
                      tail_km3=sum(components[n]["tail_km3"] for n in names))
         layers[key] = layer
-    cols = ["design", "scope", "kind", "eligible", "available", "joint", "joint_bias", "native", "survey"]
+    cols = ["design", "scope", "kind", "eligible", "available", "joint", "joint_bias", "native", "survey", "free"]
     paired = json.loads(frame[cols].to_json(orient="records", double_precision=10))
     return dict(slug=slug, method=SEGMENTED, sha256=table.sha256, components=components,
                 layers=layers, scores=paired, positives=model.positives, omitted=model.omitted,
                 reference_km3=model.prior_km3, prior_factor=model.factor,
-                section_reference_km3=model.reference.volume() if model.reference else None,
-                reference_source="catalogue" if publication_reference(record) is not None else "sections",
+                section_reference_km3=model.prior_km3, update=decision,
+                reference_source="catalogue" if model.prior_km3 is not None else "sections",
                 **evidence)
 
 
-def write(result):
-    LAYERS.mkdir(exist_ok=True)
-    path = LAYERS / (result["slug"] + ".json")
+def write(result, directory):
+    directory.mkdir(exist_ok=True)
+    path = directory / (result["slug"] + ".json")
     data = json.dumps(result, allow_nan=False, ensure_ascii=False, separators=(",", ":"),
                       default=lambda n: n.item()).encode() + b"\n"
     if len(data) >= 2_000_000:
@@ -145,21 +166,56 @@ def write(result):
     print(path.stem, len(data), flush=True)
 
 
+def single_layer(record, table, sections, single, checks, decision):
+    """One marker per usable section. The row IDs point to every constituent bed."""
+    c, = single.components
+    offset, = single.offsets
+    d = sections.data
+    inverse = make_laea_transform(*table.vent)[1]
+    result = field_layer(SegmentedMap.from_component(c, offset), d, inverse)
+    volume = single.volume_km3
+    integral = review.quadrature(c, offset)
+    if not np.isclose(integral, volume, rtol=1.e-4, atol=0):
+        raise ValueError(f"Single field integral disagrees for {record['slug']}")
+    path = DATA / record["phases_file"]
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        source = {r["EvidenceID"].strip(): r for r in csv.DictReader(stream)}
+    if sha256(path.read_bytes()).hexdigest() != table.sha256:
+        raise ValueError(f"Stale section input for {record['slug']}")
+    numbers = {r.evidence: i for r, i in zip(table.readings, table.data.row_ids, strict=True)}
+    rows = []
+    kinds = dict(measured="measurement", minimum="lower_limit", upper="upper_limit", range="interval")
+    for i, value in enumerate(np.exp(single.log_total(d.xy))):
+        ids = sections.evidence[i]
+        r = source[ids[0]]
+        kind, lo, hi = validation._target(d, i)
+        rows.append(dict(site_id=sections.ids[i], site_name=r["Site"], lon=float(r["Lon"]),
+                         lat=float(r["Lat"]), qualifier=kinds[kind], thickness_cm=np.exp(d.log_value[i]),
+                         lower_cm=np.exp(lo) if np.isfinite(lo) else None,
+                         upper_cm=np.exp(hi) if np.isfinite(hi) else None, fitted_cm=value,
+                         completeness=sections.completeness[i], evidence=" | ".join(ids),
+                         source_rows=" | ".join(str(numbers[k]) for k in ids)))
+    band = c.terminal
+    return dict(result, slug=record["slug"], sha256=table.sha256, method=SEGMENTED, rows=rows,
+                scores=checks, update=decision, log_offset=offset, baseline_km3=c.volume(),
+                km3=volume, quadrature_km3=integral, unbounded=sections.unbounded,
+                tail_km3=band["distal_km3"]*np.exp(offset), anchor_cm=band["outer_cm"]*np.exp(offset),
+                screen=band["screen"], rate=band["rate_per_km"], outer_sqrt_area_km=band["outer_sqrt_area_km"])
+
+
 def publish(record):
     slug = record["slug"]
-    if not record.get("phases_file"):
-        return
     t = read_phases(DATA / record["phases_file"])
     # The first scenario is the preferred nomenclature. Never include two
-    # possibly overlapping historical classifications in one reconstruction.
+    # overlapping historical classifications in the same reconstruction.
     options = next(iter(scenarios(slug).values()))
-    if len(templates.packages(t, exclude=options.get("exclude", ()))) < 1:
-        return
-    prepared = templates.prepare(t, resolution=(289, 480), **options)
-    if len({c.owner for c in prepared[3]}) < 1:
-        return
-    _, model = fit.assemble(t, *prepared, published_km3=publication_reference(record))
-    write(build(record, t, prepared[0], model, scores(t, options)))
+    sections, single, _, model, decisions = evidence.reconstruct(t, **options)
+    if not single:
+        raise ValueError(f"No supported whole-section field for {slug}")
+    checks, paired = scores(t, options)
+    write(single_layer(record, t, sections, single, checks, decisions["single"]), SINGLES)
+    if model:
+        write(build(record, t, sections, model, paired, decisions["joint"]), LAYERS)
 
 
 def main():

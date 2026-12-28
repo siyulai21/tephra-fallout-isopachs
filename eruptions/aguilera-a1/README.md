@@ -1,8 +1,30 @@
 # Aguilera, A1 eruption (Chile)
 
-**Eruption age** c. 3.2 cal ka BP · **Mapped fallout** Aguilera A1, whole primary fall in southern Patagonia. [Dating reference](https://doi.org/10.1016/j.quascirev.2019.06.001)
+**Eruption age** c. 3.2 cal ka BP · **Source survey** Aguilera A1, whole primary fall in southern Patagonia. [Dating reference](https://doi.org/10.1016/j.quascirev.2019.06.001)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Single) · **6.425 km³** · 19 sections, including 19 complete logs and 0 lower bounds. The segmented exponential beyond 0.5 cm contributes 27.0%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+The outer contour encloses 13 of 19 sections.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 15 / 15 | 1.109 | 1.109 |
+| Spatial blocks · range | 4 / 4 | 0.241 | 0.241 |
+| Outer quarter · measured | 2 / 2 | 1.837 | 1.837 |
+| Outer quarter · range | 3 / 3 | 0.685 | 0.685 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Survey) · Aguilera A1, whole primary fall in southern Patagonia
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 19 observations · **6.427 km³ of bulk fallout** includes 4.689 km³ inside the 0.5 cm isopach and 1.738 km³ (27.0%) in the segmented exponential tail. The extended-perimeter screen retains 16 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 6.04 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.427 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

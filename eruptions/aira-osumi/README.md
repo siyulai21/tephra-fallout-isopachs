@@ -1,8 +1,60 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash including the Jōetsu cores. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Source survey** Ōsumi and later airborne ash including the Jōetsu cores. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Single) · **405 km³** · 248 sections, including 82 complete logs and 166 lower bounds. The segmented exponential beyond 5.05 cm contributes 49.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+20 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 66 / 66 | 0.830 | 0.814 |
+| Spatial blocks · minimum | 166 / 166 | 0.392 | 0.199 |
+| Spatial blocks · range | 15 / 15 | 0.318 | 0.224 |
+| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
+| Outer quarter · measured | 45 / 45 | 0.629 | 0.745 |
+| Outer quarter · minimum | 11 / 11 | 0.166 | 0.063 |
+| Outer quarter · range | 6 / 6 | 0.054 | 0.112 |
+| Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 279.2 | 40.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 177.5 | 52.9% |
+| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 42.89 | 20.3% |
+| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 45.04 | 44.6% |
+| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 89.56 | 72.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 101.7 | 19.4% |
+
+All 82 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Japanese cores constrain undivided Aira-Tn. Neither the Jōetsu transect nor the Kashima ceiling separates opening pumice from later ash. The amount assigned to each component remains conditional on the proximal observations.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 202.5–809.9 km³, based on the whole-section single field (405 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 66 / 66 | 0.843 | 0.814 |
+| Outer quarter | 45 / 45 | 0.631 | 0.745 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Survey) · Ōsumi and later airborne ash including the Jōetsu cores
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 250 observations · **265.9 km³ of bulk fallout** includes 144.5 km³ inside the 2.83 cm isopach and 121.4 km³ (45.6%) in the segmented exponential tail. The quarter-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 238.1 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 265.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,30 +86,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 44 | 1.264 | 97.7% | 6 | 0.673 | 0.688 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Joint) | 309.3 | 46.7% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Subtotal) | 205.2 | 60.4% |
-| [AT1](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT1) | 38.22 | 21.1% |
-| [AT3](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT3) | 47.24 | 45.1% |
-| [AT4](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/AT4) | 119.7 | 79.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#aira-osumi/Unassigned) | 104.1 | 19.7% |
-
-All 82 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Japanese cores constrain undivided Aira-Tn. Neither the Jōetsu transect nor the Kashima ceiling separates opening pumice from later ash. The amount assigned to each component remains conditional on the proximal observations.
-
-The soft volume range is 132.9–531.7 km³, based on the published single field (265.9 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 66 / 66 | 0.877 | 0.817 |
-| Outer quarter | 45 / 45 | 0.708 | 0.643 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

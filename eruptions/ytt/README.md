@@ -1,8 +1,32 @@
 # Youngest Toba Tuff eruption (YTT)
 
-**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall including two Unit 2 ash beds. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
+**Eruption age** 73.88 ± 0.32 ka · **Source survey** Primary YTT airfall including two Unit 2 ash beds. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt/Single) · **1783 km³** · 99 sections, including 74 complete logs and 25 lower bounds. The segmented exponential beyond 0.547 cm contributes 6.5%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+19 sections supply no usable sequence bound.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 66 / 66 | 1.725 | 1.659 |
+| Spatial blocks · minimum | 25 / 25 | 0.802 | 0.645 |
+| Spatial blocks · range | 8 / 8 | 1.620 | 1.728 |
+| Outer quarter · measured | 5 / 5 | 1.567 | 1.609 |
+| Outer quarter · minimum | 10 / 10 | 0.253 | 0.147 |
+| Outer quarter · range | 2 / 2 | 2.335 | 2.543 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt/Survey) · Primary YTT airfall including two Unit 2 ash beds
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 111 observations · **1316 km³ of bulk fallout** includes 1219 km³ inside the 0.5 cm isopach and 97 km³ (7.4%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1301 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1316 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

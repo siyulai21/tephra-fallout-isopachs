@@ -1,8 +1,28 @@
 # Akutan, younger caldera eruption (Aleutian Islands, Alaska)
 
-**Eruption age** c. 1.6 cal ka BP · **Mapped fallout** Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash. [Dating reference](https://doi.org/10.1007/s004450050268)
+**Eruption age** c. 1.6 cal ka BP · **Source survey** Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash. [Dating reference](https://doi.org/10.1007/s004450050268)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Single) · **0.6047 km³** · 15 sections, including 11 complete logs and 4 lower bounds. The segmented exponential beyond 2.02 cm contributes 15.2%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 8 / 8 | 0.963 | 1.077 |
+| Spatial blocks · minimum | 4 / 4 | 1.174 | 1.100 |
+| Spatial blocks · range | 3 / 3 | 1.050 | 0.965 |
+| Outer quarter · measured | 4 / 4 | 0.930 | 1.045 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Survey) · Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 15 observations · **0.5047 km³ of bulk fallout** includes 0.4281 km³ inside the 1.68 cm isopach and 0.07652 km³ (15.2%) in the segmented exponential tail. The limited-perimeter screen retains 22 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4947 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.5047 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

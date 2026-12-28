@@ -1,8 +1,29 @@
 # Al Madinah (Saudi Arabia)
 
-**Eruption age** 1256 CE · **Mapped fallout** Composite scoria lapilli and ash fall from the Harrat Rahat fissure. [Dating reference](https://doi.org/10.1007/s00445-014-0890-y)
+**Eruption age** 1256 CE · **Source survey** Composite scoria lapilli and ash fall from the Harrat Rahat fissure. [Dating reference](https://doi.org/10.1007/s00445-014-0890-y)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256/Single) · **0.007494 km³** · 124 sections, including 111 complete logs and 13 lower bounds. The segmented exponential beyond 3.36 cm contributes 27.1%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 110 / 110 | 0.873 | 0.867 |
+| Spatial blocks · minimum | 13 / 13 | 0.077 | 0.077 |
+| Spatial blocks · upper | 1 / 1 | 1.669 | 1.758 |
+| Outer quarter · measured | 24 / 24 | 0.890 | 0.890 |
+| Outer quarter · minimum | 7 / 7 | 0.054 | 0.054 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256/Survey) · Composite scoria lapilli and ash fall from the Harrat Rahat fissure
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 124 observations · **0.0075 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.002035 km³ (27.1%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.007255 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.0075 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 

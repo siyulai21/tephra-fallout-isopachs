@@ -1,8 +1,48 @@
 # Cotopaxi Layer 5 (Ecuador)
 
-**Eruption age** Slightly younger than 1180 yr BP · **Mapped fallout** Entire Layer 5 black scoria fall. [Dating reference](https://doi.org/10.1029/2021GC009991)
+**Eruption age** Slightly younger than 1180 yr BP · **Source survey** Entire Layer 5 black scoria fall. [Dating reference](https://doi.org/10.1029/2021GC009991)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Single) · **0.2194 km³** · 27 sections, including 27 complete logs and 0 lower bounds. The segmented exponential beyond 11.3 cm contributes 47.5%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 27 / 27 | 0.542 | 0.542 |
+| Outer quarter · measured | 7 / 7 | 0.463 | 0.463 |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+### Joint SPS by phase
+
+The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+| Interactive layer | Bulk km³ | Beyond the supported contour |
+|---|---:|---:|
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Joint) | 0.1991 | 47.0% |
+| [L5](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/L5) | 0.1991 | 47.0% |
+
+No separate excess map is supported. A subtotal can omit fallout. The L5 field represents the recorded Layer 5 scoria fall as one package. Complete logs give no initial positive differences.
+
+The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
+
+The soft volume range is 0.1097–0.4388 km³, based on the whole-section single field (0.2194 km³). It applies once to the sum.
+
+| Measured sections | Scored / eligible | Joint error | Single-field error |
+|---|---:|---:|---:|
+| Spatial blocks | 27 / 27 | 0.532 | 0.542 |
+| Outer quarter | 7 / 7 | 0.417 | 0.463 |
+
+Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Survey) · Entire Layer 5 black scoria fall
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.2194 km³ of bulk fallout** includes 0.1151 km³ inside the 11.3 cm isopach and 0.1043 km³ (47.5%) in the segmented exponential tail. The extended-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 0.1893 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2194 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,26 +74,6 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Outer distance band | 7 | 0.859 | 100.0% | 0 | — | 0.476 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### Joint SPS by phase
-
-The single-field and joint fits use different observation groupings. Add only individual components. Summed maps already include their members.
-
-| Interactive layer | Bulk km³ | Beyond the supported contour |
-|---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Joint) | 0.2145 | 47.5% |
-| [L5](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/L5) | 0.2145 | 47.5% |
-
-No separate excess map is supported. A subtotal can omit fallout. The L5 field represents the recorded Layer 5 scoria fall as one package. Complete logs give no initial positive differences.
-
-The soft volume range is 0.1097–0.4388 km³, based on the published single field (0.2194 km³). It applies once to the sum.
-
-| Measured sections | Scored / eligible | Joint error | Single-field error |
-|---|---:|---:|---:|
-| Spatial blocks | 27 / 27 | 0.544 | 0.609 |
-| Outer quarter | 7 / 7 | 0.447 | 0.472 |
-
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 ### How much depends on the thinning law?
 

@@ -1,8 +1,26 @@
 # Cotopaxi Layer 3 (Ecuador)
 
-**Eruption age** 820 ± 80 yr BP · **Mapped fallout** Entire Layer 3 pumice fall including the upper lithic-rich bed. [Dating reference](https://doi.org/10.1029/2021GC009991)
+**Eruption age** 820 ± 80 yr BP · **Source survey** Entire Layer 3 pumice fall including the upper lithic-rich bed. [Dating reference](https://doi.org/10.1029/2021GC009991)
 
 ## Primary reconstruction
+
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3/Single) · **0.6252 km³** · 18 sections, including 18 complete logs and 0 lower bounds. The segmented exponential beyond 26.9 cm contributes 36.1%.
+
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
+
+| Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
+|---|---:|---:|---:|
+| Spatial blocks · measured | 18 / 18 | 0.630 | 0.630 |
+| Outer quarter · measured | 0 / 5 | — | — |
+
+Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
+
+
+## Source survey comparison
+
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3/Survey) · Entire Layer 3 pumice fall including the upper lithic-rich bed
+
+The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **0.6253 km³ of bulk fallout** includes 0.3998 km³ inside the 26.9 cm isopach and 0.2255 km³ (36.1%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.554 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6253 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
