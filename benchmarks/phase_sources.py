@@ -21,6 +21,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/peat-cores.csv",
     DATA / "sources/mazama/two-rivers.csv",
     DATA / "sources/mazama/palmer.csv",
+    DATA / "sources/mazama/rainier-guide.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"

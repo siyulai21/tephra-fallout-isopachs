@@ -56,7 +56,19 @@ ISLAND_EDITION = "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226"
 BOREHOLE_EDITION = "0da40736e8bf73a73e6bc0af6c7d543f88983109"
 TSUYA_EDITION = "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb"
 HAWKE_EDITION = "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842"
+RAINIER_EDITION = "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1"
 SURVEY_PATHS = {
+    RAINIER_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("mazama", "-palmer", "rainier-guide"),
+            ("monte-burney-mb2", "-tamar", "basin"),
+            ("taupo-oruanui", "-hawke", "paoanui"),
+            ("toya", "-nopporo", "iwanai"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     HAWKE_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

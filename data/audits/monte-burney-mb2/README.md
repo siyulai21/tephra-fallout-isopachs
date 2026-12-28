@@ -2,11 +2,11 @@
 
 ## Local section coverage
 
-**The 34 sections include 33 complete records and one partial record.** [Lake Tamar](TAMAR.md) adds a 0.6–1.9 cm bed southwest of the vent. [Lake Stewart](#lake-stewart) contributes one of two matching 1.5 cm beds. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
+**The 35 sections include 34 complete records and one partial record.** [Lake Tamar](TAMAR.md) adds a 0.6–1.9 cm bed southwest of the vent. [Lake Stewart](basin.md) contributes two 1.5 cm beds at different drill sites. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-tamar-reported.csv) · [Fit](../../inputs/monte-burney-mb2-tamar-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](tamar-provenance.json)
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-basin-reported.csv) · [Fit](../../inputs/monte-burney-mb2-basin-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](basin-provenance.json)
 
-The [GC2 drill site and PH mire](#the-bahamondes-drill-site-and-puerto-del-hambre) replace the two old whole-minute proxies. The sections occupy 33 mapped positions from 40.4 to 333.3 km, at bearings 104–203° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The [GC2 drill site and PH mire](#the-bahamondes-drill-site-and-puerto-del-hambre) replace the two old whole-minute proxies. The sections occupy 34 mapped positions from 40.4 to 333.3 km, at bearings 104–203° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -14,7 +14,7 @@ The [GC2 drill site and PH mire](#the-bahamondes-drill-site-and-puerto-del-hambr
 
 The original columns show one correlated horizon for this eruption. None resolves multiple explosive fall units within MB2. The entire visible bed enters once at each section as `undifferentiated_distal`. A locally intact bed does not establish which pulses reached that site. Never add distinct cores, radiocarbon brackets, glass analyses or alternative determinations. Exclude older MB1 (~9 ka), separate smaller Burney falls including the ~5.47 ka marker, MB3 and younger events, Hudson H1, Aguilera A1 and Reclús R1. No flow, ignimbrite, erosion cap or known reworked thickness enters.
 
-Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 29 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
+Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 30 measurements, four ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
 
 ## Where the readings come from
 
@@ -46,11 +46,13 @@ Use `complete` for the whole local bed, including intact ranges. Closed interval
 
 ## Lake Stewart
 
+The [two drill marks](basin.md) now replace the single proxy. STU-W and STU-E keep the thickness common to both cores. Their order by core number remains unresolved. The following notes explain the [earlier choice](tamar-provenance.json) of one representative position.
+
 [B. Klaes (2022), Trier dissertation](https://doi.org/10.25353/ubtr-xxxx-302e-72b4) (K22T) reports **approximately 1.5 cm** of visible MB2 ash in both STU1 and STU3. See the [German National Library copy](https://d-nb.info/1274428955/34#page=113), §6.2.1 p. 96. The reported thickness is distinct from the 0.5–2 cm analytical sampling intervals in §6.1.5. A 27 December 2026 search for Klaes and Patagonia through DataCite led to this thesis and the library copy.
 
-- **Location.** Figure 6.1 and §6.1.4 locate two 2009 gravity cores from the Gran Campo II campaign at water depths of 50 m (STU1) and 100 m (STU3). The inset shows two unlabelled station dots. Chapter 6 supplies only the lake coordinate. The electronic appendix (Zenodo 6660137) could not be checked for additional positions. Convert 53°28.93′ S, 72°49.27′ W to decimal degrees by adding minutes divided by 60 and negating both magnitudes. Assuming WGS84, this gives 134.00 km at 163.33° from the vent. Retain the lake proxy even though it plots as land in the coastline mask.
+- **Location.** Figure 6.1 and §6.1.4 locate two 2009 gravity cores from the Gran Campo II campaign at water depths of 50 m (STU1) and 100 m (STU3). The inset shows two unlabelled station dots. Chapter 6 supplies only the lake coordinate. The electronic appendix (Zenodo 6660137) could not be checked for additional positions. Convert 53°28.93′ S, 72°49.27′ W to decimal degrees by adding minutes divided by 60 and negating both magnitudes. Assuming WGS84, this gives 134.00 km at 163.33° from the vent. The earlier survey retained this lake proxy even though it plots as land in the coastline mask.
 - **Correlation.** Table A16, p. 179 and Figs. A23–24, p. 180 place MB2 at 500 mm in STU1 and 565 mm in STU3. Both use the same transferred macroplant age from Breuer et al. (2013a), 3870 ± 40 radiocarbon yr BP or 4220 ± 70 cal yr BP. Neither core provides an independent direct date for this eruption. Exclude younger cryptotephras at 250 and 290 mm (MB3) and 32 mm (MB4).
-- **Coverage.** Use STU1 once in both tables. The discrete bed lies within a succession of finely laminated silt and organic-rich sediment. The 67 cm core extends below the bed and the hiatus at about 54 cm is deeper. Infer a complete local deposit with no resolved subunits. STU3 corroborates the thickness close to the base of its 58.5 cm core. Counting both would double the weight at a single proxy position. Neither log identifies a reworked MB2 interval. Agreement across depths supports the local measurement but cannot rule out focusing or catchment input. The [previous edition](escarpada-provenance.json) omits the lake. Its [32 observations](../../replay/monte-burney-mb2-pre-stewart-reported.csv) isolate the effect of excluding STU1.
+- **Coverage.** The earlier survey used STU1 once in both tables. The discrete bed lies within a succession of finely laminated silt and organic-rich sediment. The 67 cm core extends below the bed and the hiatus at about 54 cm is deeper. Infer a complete local deposit with no resolved subunits. STU3 corroborates the thickness close to the base of its 58.5 cm core. Counting both at the same proxy would double its weight. Neither log identifies a reworked MB2 interval. Agreement across depths supports the local measurement but cannot rule out focusing or catchment input. The [previous edition](escarpada-provenance.json) omits the lake. Its [32 observations](../../replay/monte-burney-mb2-pre-stewart-reported.csv) isolate the effect of excluding STU1.
 
 ### Marcelo Arévalo soils
 
@@ -58,7 +60,7 @@ On 27 December 2026 the search followed `Monte Burney`, `cenizas` and `Andosols 
 
 ## The Bahamondes drill site and Puerto del Hambre
 
-The [Bahamondes edition](tamar-provenance.json) corrects two positions in the [Stewart survey](stewart-provenance.json). The 33 local thickness statements, qualifiers, section coverage decisions and phase assignments remain unchanged. GSHHG places both revised points on land. Distances and initial bearings use WGS84.
+The [Bahamondes edition](bahamondes-provenance.json) corrects two positions in the [Stewart survey](stewart-provenance.json). The 33 local thickness statements, qualifiers, section coverage decisions and phase assignments remain unchanged. GSHHG places both revised points on land. Distances and initial bearings use WGS84.
 
 **GC2, Bahía Bahamondes.** [Martinus Fesq-Martin (2003)](https://d-nb.info/967657121/34), §§2.1.1–3 and 3.1.3, pp. 40–42, 51–53, Figs. 10, 12–14, gives a WGS84 GPS fix of 52°48′37.2″ S, 72°55′45.7″ W. Fig. 13 explicitly labels the drill site. This is the roughly one-hectare minerogenic bog at 70 m elevation. On 9–10 August 2000 a Russian corer recovered GC-2-L1 (0–171 cm) and GC-2-L2 (150–270 cm). The overlap falls below MB2. K03 Table 1a identifies the same profile by GC2-L1-30-32, GC2L2-269, the basal chronology and the 3,382 ± 44 radiocarbon yr BP date above the ash. GC1 is the separate bog 2.39 km northwest in agreement with K03 Fig. 1c.
 

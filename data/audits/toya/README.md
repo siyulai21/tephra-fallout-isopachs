@@ -1,8 +1,8 @@
 # Tōya ash field audit
 
-[Tōya caldera-forming eruption field update](nopporo.md) · [Source ledger](nopporo.csv) · [Provenance](nopporo-provenance.json)
+[Iwanai quarry and Kakumazaki type section](iwanai.md) · [Source ledger](iwanai.csv) · [Provenance](iwanai-provenance.json)
 
-The current survey uses 124 observations. The 124-row phase register has SHA-256 `85c4a591168fa121217023167aab8ee98edb76aae969b5f7359b2d3e70889b82`. Earlier counts and hashes below refer to their respective editions.
+The current survey uses 126 observations. The 126-row phase register has SHA-256 `49e92f9f110dff4167930344be0958ef61b1a292f4c372c23487f904d5b6815c`. Earlier counts and hashes below refer to their respective editions.
 
 The [northern Honshu terrace survey](tsugaru.md) adds **21 sections**. Two further mapped localities may repeat previously reported cuts. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/toya-tsugaru-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/toya-tsugaru-fitting.csv) · [Source record](tsugaru-provenance.json)
 

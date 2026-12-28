@@ -6,7 +6,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#toya/Single) · **34.94 km³** · 123 sections, including 114 complete logs and 9 lower bounds. The segmented exponential beyond 2 cm contributes 22.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#toya/Single) · **35.94 km³** · 125 sections, including 116 complete logs and 9 lower bounds. The segmented exponential beyond 2 cm contributes 22.8%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -14,14 +14,14 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 61 / 61 | 1.226 | 1.128 |
-| Spatial blocks · minimum | 9 / 9 | 0.139 | 0.136 |
-| Spatial blocks · range | 43 / 43 | 0.173 | 0.173 |
-| Spatial blocks · upper | 10 / 10 | 0.099 | 0.104 |
-| Outer quarter · measured | 16 / 16 | 0.412 | 0.413 |
+| Spatial blocks · measured | 62 / 62 | 1.193 | 1.097 |
+| Spatial blocks · minimum | 9 / 9 | 0.137 | 0.133 |
+| Spatial blocks · range | 44 / 44 | 0.267 | 0.266 |
+| Spatial blocks · upper | 10 / 10 | 0.055 | 0.064 |
+| Outer quarter · measured | 17 / 17 | 0.388 | 0.391 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 11 / 11 | 0.297 | 0.297 |
-| Outer quarter · upper | 2 / 2 | 0.524 | 0.543 |
+| Outer quarter · range | 11 / 11 | 0.318 | 0.318 |
+| Outer quarter · upper | 2 / 2 | 0.291 | 0.333 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -32,21 +32,21 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 124 observations · **37.26 km³ of bulk fallout** includes 25.31 km³ inside the 2.38 cm isopach and 11.95 km³ (32.1%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 33.94 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 37.26 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 126 observations · **39.91 km³ of bulk fallout** includes 26.52 km³ inside the 2.38 cm isopach and 13.38 km³ (33.5%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 36.31 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 39.91 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/toya-nopporo-reported.csv) · [Fitting CSV](../../data/inputs/toya-nopporo-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya) · [Field provenance](../../data/audits/toya/nopporo-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/nopporo.md)
+[Reported CSV](../../data/inputs/toya-iwanai-reported.csv) · [Fitting CSV](../../data/inputs/toya-iwanai-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya) · [Field provenance](../../data/audits/toya/iwanai-provenance.json) · [Field audit and sensitivity](../../data/audits/toya/iwanai.md)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [124 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 114 complete, 10 partial
+[Phase observations](../../data/inputs/toya-phases.csv) · [126 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 10 partial
 
-The 4 cm contour encloses 120 of 124 sites. The southern lobe follows the northern Honshu stations. At the three Sapporo wells the map predicts 15.6–16.0 cm, exceeding the 10 cm at HU but below both gross ash ceilings. Offshore flanks remain sparsely constrained.
+The 4 cm contour encloses 122 of 126 sites. The southern lobe gives 8.8 cm at Kakumazaki against 10 cm in the mud. The map gives only 18.4 cm at Iwanai B against at least about 70 cm of identified ash. Weathering and offshore gaps limit the western flank. **Limited contour support (extended-perimeter).**
 
 ![Tōya caldera-forming eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 4 cm outer contour encloses 120 of 124 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **5.28 km³ (14.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 122 of 126 accepted records. The largest gap between station bearings spans 45.9° clockwise from 98.3°. It accounts for **5.97 km³ (15.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 20.9 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 23 cm at the vent. The nearest accepted site is 9.31 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -57,9 +57,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 62 | 1.394 | 96.6% | 8 | 0.408 | 1.313 |
-| Quadrants | 62 | 1.527 | 96.7% | 8 | 0.511 | 0.968 |
-| Outer distance band | 16 | 0.877 | 100.0% | 1 | 0.045 | 0.430 |
+| Geographic blocks | 63 | 1.377 | 96.6% | 8 | 0.411 | 1.296 |
+| Quadrants | 63 | 1.498 | 96.7% | 8 | 0.500 | 0.919 |
+| Outer distance band | 17 | 0.825 | 100.0% | 1 | 0.056 | 0.404 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -67,9 +67,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 50.17 | 33.9 | 322.3 | 31.2 |
+| 57.34 | 36.17 | 294.8 | 33.61 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 23.9 and 263 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 26.2 and 302 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -1,6 +1,6 @@
 # The Chatham transect and Ōruanui ash
 
-[Section fit and holdouts](../../../eruptions/taupo-oruanui/README.md) · [Ledger](chatham.csv) · [Reported](../../inputs/taupo-oruanui-hawke-reported.csv) · [Fitting](../../inputs/taupo-oruanui-hawke-fitting.csv) · [Phase evidence](../../inputs/taupo-oruanui-phases.csv) · [Chatham checksums](chatham-provenance.json) · [Current edition](hawke.md) · [Audit history](README.md)
+[Section fit and holdouts](../../../eruptions/taupo-oruanui/README.md) · [Ledger](chatham.csv) · [Reported](../../inputs/taupo-oruanui-paoanui-reported.csv) · [Fitting](../../inputs/taupo-oruanui-paoanui-fitting.csv) · [Phase evidence](../../inputs/taupo-oruanui-phases.csv) · [Chatham checksums](chatham-provenance.json) · [Current edition](paoanui.md) · [Audit history](README.md)
 
 The [field and drilling audit](README.md#mairangi-north-and-leg-181-28-december-2026) documents three new section totals. The 17 cm tephra at 1124B and 11 cm at 1125A extend marine coverage from Rekohu Drift to the North Chatham Slope. The 8 cm Mairangi North bed adds an island section. Each remains undivided among F1–F10. Candidate layers at 1123 lack a discrete thickness. The glass sample depths help identify the two offshore beds. Their measured widths come from separate core descriptions.
 

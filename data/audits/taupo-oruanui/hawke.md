@@ -1,5 +1,7 @@
 # Ōruanui at two Auckland maars and four South Hawke Bay cores
 
+**Historical edition.** [The original core logs](paoanui.md) supersede this group interpretation for F681 and F595. Volumes and holdouts below refer to the earlier four-point treatment.
+
 Six additional local beds constrain the northwest and southeast sectors. All retain the full preserved Kawakawa bed as a single measurement in cm with unresolved eruptive phases. No constituent Wilson units, missing-bed zeros, restoration, or conversion to uncompacted thickness enter the survey. See [source checksums](auckland-hawke-sources.csv).
 
 ## Auckland
@@ -32,7 +34,7 @@ Searched the paper library, DataCite, Crossref, Figshare, PANGAEA and Copernicus
 
 ## Effect of the inferred core widths
 
-[Reported](../../inputs/taupo-oruanui-hawke-reported.csv) · [Fitted](../../inputs/taupo-oruanui-hawke-fitting.csv) · [Six beds](hawke.csv) · [Checksums](hawke-provenance.json) · [Earlier edition](chatham.md)
+[Reported](../../replay/taupo-oruanui-pre-paoanui-reported.csv) · [Fitted](../../replay/taupo-oruanui-pre-paoanui-fitting.csv) · [Six beds](hawke.csv) · [Checksums](hawke-provenance.json) · [Earlier edition](chatham.md)
 
 At the two Auckland maars the whole-section field predicts 2.32 and 2.62 cm. At F681, F595, F592 and F591 it predicts 20.1, 18.0, 15.8 and 15.3 cm. The compacted slope intervals are substantially thinner. Keep those residuals visible. Neither the fit nor a contour supplies the missing core descriptions.
 
