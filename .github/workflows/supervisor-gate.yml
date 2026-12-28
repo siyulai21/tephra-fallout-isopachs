@@ -38,6 +38,8 @@ jobs:
           errors = []
           if os.path.getsize("docs/research/SESSION.md") > 3500:
               errors.append("SESSION_BLOAT: docs/research/SESSION.md exceeds 3500 bytes.")
+          if os.path.getsize("README.md") > 5000:
+              errors.append("README_BLOAT: README.md exceeds 5000 bytes.")
           total_net_lines = 0
           study_net_lines = 0
 
