@@ -3562,3 +3562,46 @@ def test_fuji_su1_whole_fall_excludes_fissure_and_younger_scoria():
     assert groups["FJ702-136"][0]["SequenceScope"] == "undifferentiated_distal"
     trench, = groups["FJ702-182"]
     assert (trench["Phases"], trench["PhaseAttribution"], trench["Thickness"]) == ("O", "ambiguous", "8")
+
+
+def test_fuji_nishifutatsuzuka_whole_scoria_and_shared_makuiwa_section():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from benchmarks.pacific_fuji_miyaji import bounds
+
+    slug = "fuji-nishifutatsuzuka"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    audit = DATA / "audits" / slug
+    survey = read(audit / "localities.csv")
+    historical = read(audit / "historical.csv")
+    assert len(survey) == 233 and len(groups) == 15
+    assert all(len(g) == 1 and g[0]["SectionCompleteness"] == "complete" for g in groups.values())
+    readings = [r for r in survey if r["CC_cm"]]
+    assert len(readings) == 12
+    assert sum(bool(r["OFR732_log"]) for r in readings) == 4
+    assert {r["SectionID"] for r in readings} | {r["id"] for r in historical} == set(groups)
+    for r in readings:
+        bed, = groups[r["SectionID"]]
+        assert bed["Thickness"] == r["CC_cm"] == r["Accepted_cm"]
+        assert bed["SequenceScope"] == "cumulative_all"
+        for axis in ("Lon", "Lat"):
+            assert Decimal(bed[axis]) == Decimal(r["Printed" + axis])
+        if r["OFR732_log"]:
+            assert Decimal(r["Base_cm"]) - Decimal(r["Top_cm"]) == Decimal(bed["Thickness"])
+    assert groups["FJ702-134"][0]["Thickness"] == "20"  # Exclude the overlying spatter.
+    assert groups["FJ702-121"][0]["Thickness"] == "5"
+    assert groups["FJ702-182"][0]["Thickness"] == "10"
+    assert {r["station"] for r in historical if r["id"] == "MY88-218"} == {"216", "218"}
+    assert "FJ702-218" not in groups
+    for r in historical:
+        bed, = groups[r["id"]]
+        low, high = bounds(float(r["top_px"]), float(r["base_px"]))
+        if r["id"] == "MY88-218":
+            assert bed["Thickness"] == "40" and low <= 40 <= high
+        else:
+            assert bed["ThicknessCompleteness"] == "range"
+            assert (bed["Lower_cm"], bed["Upper_cm"]) == (str(low), str(high))
+            assert not bed["Thickness"]
+    bed, = groups["MY88-230"]
+    assert (bed["Phases"], bed["PhaseAttribution"]) == ("Nft", "ambiguous")
+    assert groups["MY88-933"][0]["SequenceScope"] == "undifferentiated_distal"
