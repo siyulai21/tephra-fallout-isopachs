@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "2fcb1c124e2960be8349481b0990dffd225575db18c39a2f76b7bc31eefdb104",
+      "definition": "The 355-site survey adds 21 fall pumice intervals and a printed minimum at Suzuran, Obihiro sheet."
+    }
+  },
+  "accounts": "audits/shikotsu-1/obihiro.md",
+  "previous_audit": "audits/shikotsu-1/terraces-provenance.json",
+  "previous_revision": "12cc05849f21596559eb24d18d4d1d60aebe6d0d",
+  "phase_register": "inputs/shikotsu-1-phases.csv",
+  "phase_sha256": "4831545b0d9424d6161985b5a9e6c834e4a630ae986efff83f535dd00af5622d",
+  "fitting_sha256": "bbb2eb814726f9be834182b35ced7118d00401d277f6581d31f0f5a775a351ba",
+  "rows_fitted": 355,
+  "reported_events": {
+    "measurement": 235,
+    "lower_limit": 57,
+    "interval": 57,
+    "upper_limit": 6
+  },
+  "ledger": "audits/shikotsu-1/obihiro.csv",
+  "ledger_sha256": "2ef97ee3cd0e7b27f505632f59b24bc937a39c051bf760c2aa9f058d3140cd18",
+  "source_sha256": {
+    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d",
+    "obihiro/fig17.png": "8d72f147dae19b6c3ddc40c0bf1e202b1aef8c456bad63c375c856d9fbb877d9",
+    "obihiro/fig18.png": "250254cbd4162d5738512ad938c032a7c985b19a521cd37ea5c6862e57eafeb4",
+    "obihiro/fig19.png": "2dda65fc16c78ab3e12073363e9ba299766072e349dd5cf916812b66bdf6c5b1",
+    "obihiro/fig21.png": "202b88aa40d1858aea12882204a7d09e524b7fe90794ec61d155dc121e2ed728",
+    "obihiro/fig22.png": "98022c2c5f7c67c169b94232923cb602237328470c51bb761e45f54e677f3efd"
+  },
+  "phase_rows": 366,
+  "section_counts": {
+    "complete": 291,
+    "partial": 67
+  },
+  "upstream_sha256": {
+    "GSJ_MAP_G050_02042_1981_D.pdf": "d7f7416e43ee4cac1472ab2f704679f7ddae7ec5f73431b246c1d207301b2d6f",
+    "GSJ_MAP_G050_02042_1981_200dpi.jpg": "7985582850eb66b1aab7e4e003f26ec6d03e5b6aaf7cdfa7195ddb884d886305"
+  }
+}

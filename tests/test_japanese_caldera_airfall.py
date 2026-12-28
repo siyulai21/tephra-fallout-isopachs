@@ -62,8 +62,11 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     logs = read_csv(ROOT / "data/audits/shikotsu-1/taisho.csv")
     taisho = {r["Candidate"]: r for r in logs if r["Decision"] == "accept"}
     assert len(logs) == 36 and len(taisho) == 27
-    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02", *chitose, *taisho]
-    for key, log in taisho.items():
+    obihiro_logs = read_csv(ROOT / "data/audits/shikotsu-1/obihiro.csv")
+    obihiro = {r["Candidate"]: r for r in obihiro_logs if r["Decision"] == "accept"}
+    assert len(obihiro_logs) == 36 and len(obihiro) == 22
+    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02", *chitose, *taisho, *obihiro]
+    for key, log in (taisho | obihiro).items():
         row = current[key]
         assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
         if log["Kind"] == "lower_limit":

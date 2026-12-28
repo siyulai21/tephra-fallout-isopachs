@@ -1,6 +1,8 @@
 # Tōya ash field audit
 
-[Rikuchū-Ōno field logs](rikuchu-ono.md) · Three white ash beds from northern Iwate bring the survey to 88 sites. [Reported survey](../../inputs/toya-terraces-reported.csv) · [Fitting survey](../../inputs/toya-terraces-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](terraces-provenance.json)
+[Ōnodai high terraces](onodai.md) · Six additional Takanosu Basin sections and the revised position of O91-D bring the survey to 94 sites. [Reported survey](../../inputs/toya-takanosu-reported.csv) · [Fitting survey](../../inputs/toya-takanosu-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](takanosu-provenance.json)
+
+[Rikuchū-Ōno field logs](rikuchu-ono.md) · Three white ash beds from northern Iwate bring the survey to 88 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-terraces-fitting.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/12cc05849f21596559eb24d18d4d1d60aebe6d0d/data/inputs/toya-phases.csv) · [Receipt](terraces-provenance.json)
 
 [1996 terrace sections](outcrops.md) · Takushin and Hayakita add two graphical ranges. [Field changes](outcrops.csv) · [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/toya-outcrops-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/toya-outcrops-fitting.csv)
 
@@ -8,7 +10,7 @@
 
 [Tokachi field review](tokachi.md) · Four additional terrace sections and one inland fan section give three graphical intervals and two conditional ceilings. [Phase register](../../inputs/toya-phases.csv)
 
-**Current primary survey** · [85 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [94 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
 
 ## Previous reconstruction · 26 December 2026
 
@@ -99,6 +101,8 @@ Table 1 prints its coordinates to 0.1 arcminute and does not state a datum. For 
 The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Table 1, pp. 132–133](https://doi.org/10.4116/jaqua.26.2_129) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
 
 ## Takanosu Basin high terraces
+
+The [Ōnodai reinspection](onodai.md) recovers Fig. 6 and supersedes the provisional position and six unplaced columns below. This earlier assessment documents the original use of O91-D.
 
 [Otsuki (1991), pp. 1085–1088](https://doi.org/10.5026/jgeography.100.7_1077) describes **15–20 cm** of Tōya ash beneath weathered cover below the Towada flows. Table 2 gives glass chemistry for Tōya on the high terraces. The text gives a shared range. Log **d** provides its own thickness check at a distinct exposure.
 

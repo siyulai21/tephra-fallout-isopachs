@@ -1,8 +1,8 @@
 # Shikotsu · separating fall beds from flow deposits
 
-[Taishō terrace logs](taisho.md) add 24 intact local beds and three minima from a named pumice fall package. The register has 344 readings at 336 sections, including three additional sections outside the quantitative survey.
+[Obihiro](obihiro.md) adds 21 bounded Spfa1 beds and one open minimum to the [Taishō edition](taisho.md). The [phase register](../../inputs/shikotsu-1-phases.csv) now holds 366 readings at 358 sections, including three sections outside the quantitative survey. The Obihiro logs constrain the local pumice package. They do not resolve the individual pulses or verify that every eruptive phase reached these sites.
 
-**Current primary survey** · [333 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [355 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
 
 [The 1996 guide](outcrops.md) identifies the pumice below Spfl at S071 and S072, two measured 15 cm beds in partial sections. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-fitting.csv)
 

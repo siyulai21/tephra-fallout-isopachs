@@ -4,6 +4,8 @@
 
 ## Reproduction inputs
 
+For the [KR01-09 piston cores](../../audits/kikai-akahoya/kumano.md#original-kr01-09-logs), use Kawamura et al. [2003, Tables 1–2 and §4.2](https://dl.ndl.go.jp/pid/1016480) and [2007, p. 185 and Figs. 1–2](https://doi.org/10.5575/geosoc.113.184). The [offshore occurrence table](../../audits/kikai-akahoya/offshore-occurrences.csv) records the other analytical samples and the [KR15-10 WB6 PL05 pilot core](../../audits/kikai-akahoya/kumano.md#wakasa-bay-wb6-pilot-core). Only the two KR01-09 beds at PC-3 and PC-5 supply thicknesses from this review.
+
 The [Yanagisako and Kumano Basin audit](../../audits/kikai-akahoya/kumano.md) documents the paired excavation layers and [29 GH82-2 core observations](gh82-2.csv). The latter records printed station positions, depths, thicknesses and linked analytical sample IDs from [Nishida and Harada (1987), Tables 1–2](https://nara-edu.repo.nii.ac.jp/records/7982). The [navigation check](../../audits/kikai-akahoya/kumano.md#navigation-check) places station 70 at 33°40.9′ N, resolving a conflict with the printed 33°49.9′ N. The accompanying articles and figures remain at their source repositories.
 
 [Hokuriku coastal cores](hokuriku.csv) record nine boreholes from [Higashino et al. (2014)](https://kanazawa-u.repo.nii.ac.jp/records/29481) and a separate [Kahoku core from Arai et al. (1992)](https://kanazawa-u.repo.nii.ac.jp/records/11589). The [audit](../../audits/kikai-akahoya/README.md#hokuriku-coastal-cores) records the contact checks, map controls and file hashes. The reported thickness field follows the table where it conflicts with the text. The amount and kind fields contain the interpreted constraint.
