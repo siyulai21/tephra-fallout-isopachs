@@ -28,14 +28,14 @@ Expand the [worldwide catalogue](docs/research/CHARTER.md#1-mission) of explosiv
 - Favor reasonably attributable observations, with qualifiers. Incomplete documentation alone does not disqualify a reading. Verify influential values, unusual units, contacts, sample windows and preservation against original records. Distinguish individual sections, regional summaries and disjoint phase sums. Rebuild bounds when scope changes. Test influential choices by omission and weaker admissible assumptions.
 - Recover the [strongest supported constraint](docs/methods/sites-without-measured-thickness.md) once per site, including trace, disturbed and excluded sites. Preserve components or occurrences alone when needed. Never invent zeroes, pseudo-data or observation errors. Use the accepted input and audit in [the registry](data/datasets.json). Keep source IDs, units, hashes, bounds, inclusions and exclusions.
 - After documenting a search for original tables and logs, [digitize](docs/methods/map-digitization.md) only missing fields. Preserve authorized pixels, registration, identities and selection decisions. Supply a numbered full map and linked close-ups for all candidates within rights. Contours and interpolated fields are for comparison only. Blank areas give no reading.
-- [Fit lower limits at the stated minimum](docs/methods/reported-minimum-fitting.md) everywhere and draw them as points. Preserve qualifiers, upper censoring and both interval endpoints. Score withheld minima as one-sided exceedance events separately from measured scores and coverage. Keep fits and splits fixed when rescoring.
+- [Minima](docs/methods/reported-minimum-fitting.md) initialize SPS at threshold. Use one-sided events in section fits. Preserve qualifiers, upper limits and ranges. Keep survey point fitting for replay. Score bounds separately on fixed splits.
 
 ## Run and publish
 
 Use [Steered Phase Shapes](docs/methods/steered-single-field.md) for primary single-field products. Regional Reach is the second choice. Give [geological review and contour metrics](docs/ADDING_METHOD.md) equal standing with prediction. Freeze evidence, alternatives, criteria and test splits before experiments. Protect withheld tests from tuning. Label follow-ups suggested by results as exploratory. Run a registered eruption or accepted CSV in a fresh ignored destination.
 
 ```sh
-tephra-isopachs fit ERUPTION_OR_CSV --output results/new-case
+tephra-isopachs sections SLUG --output results/new-case
 ```
 
 Use registry slugs and identify dataset edition and role. For principal input changes check site search, bounds and citations in the [interactive atlas](docs/NEW_ERUPTION.md#observation-maps-after-an-input-change). Use scale-matched relief and GSHHG by default. Document any shoreline replacement against independent controls at fixed sites.

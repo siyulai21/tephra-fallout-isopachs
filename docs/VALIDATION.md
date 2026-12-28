@@ -1,6 +1,10 @@
 # Validation
 
-For [Steered Phase Shapes](methods/steered-single-field.md), start with the [matching holdouts](../comparisons/steered-survey.csv) and the [mapped and extrapolated volumes](../comparisons/principal-volumes.csv). Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare [transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/transport-trend.csv) to [smooth narrow](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/smooth-narrow.csv) with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
+For the primary [section fits](methods/section-evidence.md#development-comparison), compare matched absolute log distances by evidence type. Check the eligible and scored counts in each design. A satisfied minimum has zero distance in testing even though its training likelihood varies continuously. The [joint scores](../comparisons/joint-scores.csv) cover the additive maps and named packages.
+
+## Signed source surveys
+
+For survey [Steered Phase Shapes](methods/steered-single-field.md), start with the [matching holdouts](../comparisons/steered-survey.csv) and the [mapped and extrapolated volumes](../comparisons/principal-volumes.csv). Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare [transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/transport-trend.csv) to [smooth narrow](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/smooth-narrow.csv) with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
 
 ## Archived controls
 

@@ -294,4 +294,4 @@ if __name__ == "__main__":
         verify_bed_sums(next(r for r in records if r["slug"] == args.bed_sums))
     else:
         for item in records:
-            print(item["slug"], verify(item, args.write), "reported minima fitted as measurements")
+            print(item["slug"], verify(item, args.write), "minima encoded as points for signed survey replay")

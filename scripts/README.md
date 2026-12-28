@@ -10,7 +10,9 @@ See the [transfer review](../AGENTS.md#verify-and-preserve) before sharing work.
 
 ## Publish the reviewed reconstructions
 
-The [primary fit](../docs/methods/steered-single-field.md) lives under `eruptions/<slug>/results/steered-phase-shapes/`. Fit into an empty location. Review every contour, the withheld scores by evidence type, the uncertainty checks and the field support. Preserve the case’s history. Enter a concise, case-specific assessment in [map-reviews.csv](../eruptions/map-reviews.csv) using the input and median grid SHA-256 values from `deposit.json` and the hash of the reviewed `artifacts.json`. An unchanged archived packet retains its recorded engine fingerprint. A resumed fit must match the running implementation. Resolve any difference in phase scope before publication. The catalogue builder checks all cases before writing. It replaces each primary section up to the heading `## Wrapped angular covariance archive`.
+Use the [section workflow](../docs/methods/section-evidence.md#reproduce) for the primary single field and joint layers. Read the phase register and retain the lower-limit markers for the final exceedance calculation. Rebuild both products together when evidence changes.
+
+The [signed source survey](../docs/methods/steered-survey.md) lives under `eruptions/<slug>/results/steered-phase-shapes/`. Fit into an empty location. Review every contour, the withheld scores by evidence type, the uncertainty checks and the field support. Preserve the case’s history. Enter a concise, case-specific assessment in [map-reviews.csv](../eruptions/map-reviews.csv) using the input and median grid SHA-256 values from `deposit.json` and the hash of the reviewed `artifacts.json`. An unchanged archived packet retains its recorded engine fingerprint. A resumed fit must match the running implementation. Resolve any difference in phase scope before publication. The catalogue builder checks all cases before writing. It replaces each primary section up to the heading `## Wrapped angular covariance archive`.
 
 ```sh
 python -m scripts.publish_catalogue
