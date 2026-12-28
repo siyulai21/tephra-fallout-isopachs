@@ -52,18 +52,19 @@ def profile(component, offset, published, inverse):
     for i in range(1, 4):
         cm = anchor / 4**i
         x = target_root(cm, band)
-        if x >= grid.stop or not grid.native_cm(cm):
+        # Area may still be below the Earth cap when one long lobe
+        # reaches the antipodal rim. Only offer closed outlines in the
+        # interactive selector. This affects optional overlays only.
+        threshold = grid.native_cm(cm) if x < grid.stop else None
+        if not threshold or np.log10(threshold) <= np.max(grid.native.log10_cm[-1]):
             break
         levels.append(cm)
         roots.append(x)
+    if len(levels) == count:
+        raise ValueError(f"No closed extrapolation outline for {component.name}")
     lines = []
     for cm, x in zip(levels, roots, strict=True):
-        try:
-            paths = next(contours(grid, [cm], inverse))[1]
-        except ValueError as exc:
-            if not str(exc).startswith("Open median contour"):
-                raise
-            paths = []  # No closed outline across the antipodal rim.
+        paths = next(contours(grid, [cm], inverse))[1]
         lines.append([round(float(x), 8), float(cm), [encode_path(path) for path in paths]])
     return dict(count=count, lines=lines)
 
