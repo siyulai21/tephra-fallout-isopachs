@@ -1,12 +1,18 @@
 # Aguilera A1 in southern Patagonia
 
+[Laguna Chiquita](CHIQUITA.md) adds a **conditional 2 cm ceiling** to the north, bringing the survey to 20 sections. All remain undifferentiated. The Laguna Gemelas Este sample has no secure bed tie.
+
+[Reported totals](../../inputs/aguilera-a1-chiquita-reported.csv) · [Fitting input](../../inputs/aguilera-a1-chiquita-fitting.csv) · [Receipt](chiquita-provenance.json) · [Current estimates](../../../eruptions/aguilera-a1/README.md)
+
+## Earlier 19-site survey
+
 **Nineteen sections record one regional fall horizon.** The eight thickest
 beds lie around Lago Argentino and the Cordillera Baguales. A1 thins from
 6–10 cm there to millimetres in the southern fjords. The closest observation
 is 68 km from the vent. The eastward pattern has field support, but the map
 cannot establish how far ash travelled over the Atlantic.
 
-[Map and volume](../../../eruptions/aguilera-a1/README.md) · [Reported](../../inputs/aguilera-a1-reported.csv) · [Fit](../../inputs/aguilera-a1-fitting.csv) · [Section evidence](../../inputs/aguilera-a1-phases.csv) · [Hashes](provenance.json)
+[Map and volume](../../../eruptions/aguilera-a1/README.md) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/aguilera-a1-reported.csv) · [Fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/aguilera-a1-fitting.csv) · [Section evidence](../../inputs/aguilera-a1-phases.csv) · [Hashes](provenance.json)
 
 ## Which eruption and which beds?
 

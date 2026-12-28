@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "ae1e78a95ced5e13a6d2bfc3d23791f067d13b0fd33a846746a89aea3609e0cb",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho."
+    }
+  },
+  "accounts": "audits/mount-st-helens-1980/FREEZER.md",
+  "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
+  "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+  "phase_register": "inputs/mount-st-helens-1980-phases.csv",
+  "phase_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710",
+  "fitting_sha256": "eb9eba76e2561ae1714b36688282b0d3408a207681eb5ad9178a7e25469986fd",
+  "rows_fitted": 276,
+  "reported_events": {
+    "measurement": 183,
+    "lower_limit": 84,
+    "interval": 8,
+    "upper_limit": 1
+  },
+  "distinct_fitted_coordinates": 276,
+  "phase_rows": 288,
+  "section_counts": {
+    "complete": 191,
+    "partial": 87
+  },
+  "prior_phase_sha256": "9100d135d96f979192350a865907603874f1a8eb91bb2405ececac2423509923",
+  "source_sha256": {
+    "https://objects.lib.uidaho.edu/iwdl/iwdl-cda_bender_1991.pdf": "bc1219f68f0919550533e03185382b95512e12b9ad2f3841a9212919e0d4864c"
+  },
+  "files": {
+    "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
+    "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "ae1e78a95ced5e13a6d2bfc3d23791f067d13b0fd33a846746a89aea3609e0cb",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "eb9eba76e2561ae1714b36688282b0d3408a207681eb5ad9178a7e25469986fd",
+    "inputs/mount-st-helens-1980-phases.csv": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710"
+  },
+  "ledger": "audits/mount-st-helens-1980/freezer.csv",
+  "ledger_sha256": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
+  "vent_lonlat": [
+    -122.1889974,
+    46.19919064
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 191,
+      "partial": 87
+    },
+    "phase_rows": {
+      "complete": 200,
+      "partial": 88
+    }
+  }
+}

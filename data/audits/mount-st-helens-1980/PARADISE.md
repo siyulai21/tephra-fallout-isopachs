@@ -1,6 +1,6 @@
 # Middle pumice near Paradise Falls
 
-[Field crosswalk](paradise.csv) · [Reported observations](../../inputs/mount-st-helens-1980-paradise-reported.csv) · [Fitting table](../../inputs/mount-st-helens-1980-paradise-fitting.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv) · [File hashes](paradise-provenance.json)
+[Field crosswalk](paradise.csv) · [Reported observations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/mount-st-helens-1980-paradise-reported.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/43a4a2eb89bd00ee6dfd3ae8cb670f8911916226/data/inputs/mount-st-helens-1980-paradise-fitting.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv) · [File hashes](paradise-provenance.json)
 
 MSH-PF80 adds one **conditional minimum of 15.24 cm** to the [Steward survey](STEWARD.md). This brings the survey to 274 locations with 183 measurements, 84 minima, six intervals and one ceiling. The phase register has 286 readings at 276 sections. Count the middle bed once. Its thickness is measured, the section is partial and the correlation with May 18 unit B is tentative.
 
