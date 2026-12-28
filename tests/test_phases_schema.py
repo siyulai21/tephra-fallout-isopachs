@@ -3971,3 +3971,45 @@ def test_shinji_and_kyushu_sections_are_distinct_from_unit_a_and_iyo():
     iyo, = sections("aira-osumi")["AT-IYO8"]
     assert (iyo["Thickness"], iyo["PhaseAttribution"]) == ("50", "unknown")
     assert expanded_rows("aira-osumi")["AT-IYO8"]["Thickness"] == "50"
+
+
+def test_sakurajima_p17_inventory():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p17"
+    verify_phase_sums(TABLES[slug])
+    ledger = read(DATA / "audits" / slug / "stations.csv")
+    marks = {int(r["Mark"]): r for r in ledger}
+    assert len(marks) == len(ledger) == 48
+    assert set(marks) == set(range(24, 40)) | set(range(40, 86, 2)) | set(range(86, 95))
+    rows = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    kept = [r for r in ledger if r["Kind"]]
+    assert len(kept) == 31 and len(rows) == 33
+    assert rows.keys() - {r["SectionID"] for r in kept} == {"P17-core-A", "P17-core-B"}
+    for r in kept:
+        row = rows[r["SectionID"]]
+        assert all(row[f] == r[f] for f in ("Kind", "Lon", "Lat"))
+        assert (row["Limit_cm"] or row["Thickness"]) == r["Selected_cm"]
+    for copy, original in [(66, 29), (91, 44)]:
+        assert marks[copy]["Decision"] == "repeat"
+        assert marks[copy]["SectionID"] == marks[original]["SectionID"]
+    assert rows["P17-44"]["Thickness"] == "31" and marks[91]["Reread_cm"] == ">15"
+    assert rows["P17-44"]["Lon"] == marks[91]["NativeLon"]
+    assert rows["P17-58"]["Thickness"] == "8" and marks[35]["Decision"] == "occurrence"
+    assert marks[84]["Decision"] == "density current" and not marks[84]["SectionID"]
+    assert {k: r["Limit_cm"] for k, r in rows.items() if r["Kind"] == "upper_limit"} == {
+        "P17-26": "16", "P17-27": "13", "P17-36": "35", "P17-80": str(371 - 361)}
+    beds = read(DATA / TABLES[slug]["phases_file"])
+    assert {r["SectionID"] for r in beds if r["SequenceScope"] == "cumulative_all"} == {
+        "P17-87", "P17-88", "P17-89", "P17-90", "P17-core-B"}
+    cores = read(DATA / "audits" / slug / "cores.csv")
+    assert len(cores) == 4 and len(beds) == 35
+    indexed = {r["EvidenceID"]: r for r in beds}
+    for pick in cores:
+        row = indexed[pick["EvidenceID"]]
+        assert all(row[f] == pick[f] for f in ("SectionID", "Lon", "Lat", "Phases"))
+        px = Decimal(pick["Fig2_base"]) - Decimal(pick["Fig2_top"])
+        cm = round(100 * px / Decimal(pick["PixelsPerMetre"]))
+        assert row["Thickness"] == pick["Thickness_cm"] == str(cm)
+    assert rows["P17-core-A"]["Thickness"] == str(8 + 26 + 39)
+    assert rows["P17-core-B"]["Thickness"] == "60"
