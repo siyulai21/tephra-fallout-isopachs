@@ -3694,3 +3694,64 @@ def test_akutan_nateekin_sections_contacts_and_sample_windows():
     assert totals["K209"]["Thickness"] == "45" and len(groups["K209"]) == 1
     assert totals["K216"]["Kind"] == "lower_limit" and totals["K216"]["Limit_cm"] == "55"
     assert {r["Phases"] for r in groups["K216"]} == {"Gbase", "Gmiddle", "Gtop"}
+
+
+def test_makushin_valley_airfall_sections():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "makushin-valley"
+    verify_phase_sums(TABLES[slug])
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert len(groups) == len(totals) == 34 and sum(map(len, groups.values())) == 59
+    assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 23
+    source = DATA / "sources" / "unalaska-holocene"
+    stations = {r["row"]: r for r in read(source / "stations.csv")}
+    layers = {}
+    for row in read(source / "layers.csv"):
+        if row["station_id"]:
+            name = row["station_id"].upper()
+        layers[row["row"]] = dict(row, station=name)
+    sums = defaultdict(lambda: [Decimal(), Decimal()])
+    logs = read(DATA / "audits" / slug / "layers.csv")
+    used = {r["LayersRow"]: r["SectionID"] for r in logs if r["SectionID"]}
+    assert len(logs) == len({r["LayersRow"] for r in logs})
+    assert set(used.values()) == set(groups)
+    for log in logs:
+        layer = layers[log["LayersRow"]]
+        assert (log["Value"], log["Min"], log["Max"], log["Units"]) == (
+            layer["thickness_typical"], layer["thickness_min"], layer["thickness_max"],
+            layer["thickness_units"])
+        if key := log["SectionID"]:
+            assert layer["layer_type"] == "tephra fall"
+            station = stations[log["StationsRow"]]
+            assert station["StationID"].upper() == totals[key]["Site"] == log["Station"]
+            assert layer["station"] == log["Station"]
+            number = int(log["LayersRow"])
+            scale = {"meters": 100, "centimeters": 1}[log["Units"]]
+            lo = Decimal(log["Value"] or log["Min"]) * scale
+            hi = Decimal(log["Value"] or log["Max"]) * scale
+            if number == 884:  # CFE1 below the pumice measured in this row.
+                lo = hi = 5
+            elif number == 1642:  # Only the sampled top is documented.
+                lo = hi = 20
+            if number != 660:  # Extra clast concentration pinches out.
+                sums[key][0] += lo
+            sums[key][1] += 53 if number == 592 else hi
+            for axis in ("Long", "Lat"):
+                coord = Decimal(station[axis + "_nad83"])
+                assert abs(Decimal(totals[key][axis[:3]]) - coord) <= Decimal("0.00000005")
+    for key, row in totals.items():
+        lo, hi = sums[key]
+        assert lo == Decimal(row["Thickness"] or row["Limit_cm"] or row["Lower_cm"])
+        if row["Kind"] != "lower_limit":
+            assert hi == Decimal(row["Thickness"] or row["Upper_cm"])
+    assert set(used).isdisjoint({"82", "107", "167", "411", "445", "1530", "1657", "1837", "1863"})
+    assert totals["M884"]["Thickness"] == "5"  # Quoted CFE1 below the 3 cm pumice.
+    assert totals["M1634"]["Thickness"] == "141.5"  # 39 cm ash in two parts, once.
+    assert totals["M1642"]["Limit_cm"] == "51"  # Reject the 100 cm placeholder.
+    assert totals["M585"]["Limit_cm"] == "240"
+    upper, = [r for r in groups["M585"] if r["Phases"] == "Upper"]
+    assert (upper["Lower_cm"], upper["Upper_cm"]) == ("195", "223")
+    assert (totals["M659"]["Lower_cm"], totals["M659"]["Upper_cm"]) == ("45", "52")
+    assert {r["Phases"] for r in groups["M2224"]} == {"Lower", "Ash"}

@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Makushin Valley CFE1. Local primary fall including lower scoria, upper scoria and airborne ash.",
+      "sha256": "3ee949a4efa03cd204fe3c8201b15e61aedde803534d95c500eb4bbc31a07df0"
+    }
+  },
+  "fitting_sha256": "6b9b014b811cab25be86a315857b31fab484d2d6ef71ef7d785d3187ba4f5014",
+  "rows_fitted": 34,
+  "distinct_fitted_coordinates": 34,
+  "reported_events": {
+    "lower_limit": 23,
+    "measurement": 9,
+    "interval": 2
+  },
+  "vent_lonlat": [
+    -166.93202,
+    53.88707
+  ],
+  "vent_basis": "Alaska Volcano Observatory Makushin summit proxy",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 23,
+      "complete": 11
+    },
+    "phase_rows": {
+      "partial": 41,
+      "complete": 18
+    }
+  },
+  "phase_units": [
+    "Ash",
+    "Lower",
+    "Upper"
+  ],
+  "ambiguous_phase_rows": [
+    "M59-U",
+    "M83-Lower",
+    "M83-Ash",
+    "M105-Ash",
+    "M125-Lower",
+    "M248-Ash",
+    "M337-Upper",
+    "M337-Ash",
+    "M361-Lower",
+    "M415-Lower",
+    "M415-Ash",
+    "M461-U",
+    "M486-Ash",
+    "M619-Ash",
+    "M701-Ash",
+    "M777-Lower",
+    "M777-Upper",
+    "M850-Lower",
+    "M884-U",
+    "M935-U",
+    "M1156-Upper",
+    "M1634-Lower",
+    "M1642-Lower",
+    "M1642-Upper",
+    "M1642-Ash",
+    "M1663-Ash",
+    "M1787-U",
+    "M1857-Lower",
+    "M1857-Ash",
+    "M1864-U",
+    "M1877-Ash",
+    "M2224-Lower",
+    "M2224-Ash",
+    "M2285-U"
+  ],
+  "source_sha256": {
+    "10.14509/32059 data ZIP": "bdb160d2c1da75c32e385664ba8150cd0c17fc8ebc980081b822a125453adf5f",
+    "10.14509/32059 report": "c6cbcc71ecfef214e4e5889571ab98823e4eaec5b5ece34a19f80e528fcd77ee",
+    "AVO Makushin": "2cc3a8086f7bae5939a1b875cdb6e3701e61cf7dd522123772f035a0533f7042",
+    "Bean 1999 thesis": "7b63ca284dec1284caa6459216323fb9a39423ea8e2188e51f3db8ff5ade6b80",
+    "Lerner 2010": "ff272db919f1503e90147abf5e759a6dd8e4e5e6194f5d7fd627fa1768f5eeb1",
+    "USGS abstract for 10.1007/s00445-020-01412-5": "fe448fa8557e366c88168465f2acf07f02bad797c78bef53be11c74c7346f766"
+  },
+  "files": {
+    "inputs/makushin-valley-reported.csv": "3ee949a4efa03cd204fe3c8201b15e61aedde803534d95c500eb4bbc31a07df0",
+    "inputs/makushin-valley-phases.csv": "c8c654910c10d33cb75e577eba307b7593423239786b1dba5826b793d5876960",
+    "audits/makushin-valley/layers.csv": "c9c102aab10ef8a122513d43ca4e2f497a350a3980e198c41783229fe6b4e8ce"
+  }
+}
