@@ -54,7 +54,20 @@ TAIKI_EDITION = "061d0c0479e127b239055031968db0f29a6a7781"
 ANAFI_EDITION = "35f0601b5848a77fc39baaedd4b3903b13a362a7"
 ISLAND_EDITION = "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226"
 BOREHOLE_EDITION = "0da40736e8bf73a73e6bc0af6c7d543f88983109"
+TSUYA_EDITION = "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb"
 SURVEY_PATHS = {
+    TSUYA_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("b-tm", "-transect", "shimokita"),
+            ("fuji-1707", "-expanded", "tsuya"),
+            ("laacher-see", "-hesse", "buchholz"),
+            ("mazama", "-two-rivers", "palmer"),
+            ("toya", "-tsugaru", "nopporo"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     BOREHOLE_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

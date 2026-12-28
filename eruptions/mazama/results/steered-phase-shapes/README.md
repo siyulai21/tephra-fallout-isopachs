@@ -1,6 +1,6 @@
 # Mazama
 
-**Steered Phase Shapes** · 380 accepted observations · 7,682–7,584 cal yr BP · Climactic airfall including qualified limits from Oregon soil profiles
+**Steered Phase Shapes** · 381 accepted observations · 7,682–7,584 cal yr BP · Climactic airfall including qualified limits from Oregon soil profiles
 
 **109.7 km³ of bulk fallout** includes 74.91 km³ inside the 1.19 cm isopach and 34.76 km³ (31.7%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 102.7 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 109.7 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 123.3 km³. The pointwise 25th and 75th percentile surfaces integrate to 73.67 and 232 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
@@ -14,7 +14,7 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 |---|---:|---:|---:|---:|---:|---:|
 | Geographic blocks | 53 | 1.792 | 88.5% | 133 | 0.705 | 1.206 |
 | Quadrants | 53 | 1.961 | 94.3% | 133 | 1.148 | 1.620 |
-| Outer distance band | 22 | 1.505 | 95.5% | 2 | 0.386 | 0.997 |
+| Outer distance band | 22 | 1.472 | 95.5% | 2 | 0.400 | 0.977 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 

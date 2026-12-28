@@ -278,6 +278,49 @@ def phase_records(opening):
                         scope="phase_subset", attribution="certain" if section == "YM" else "unknown")
 
 
+def hoei_sections():
+    """Use measurements that constrain the eruption but cannot isolate opening unit A."""
+    vent = tuple(f"{v:.9f}" for v in VENT)
+    review = DATA / "audits/fuji-hoei-revision"
+    for log in read_csv(review / "tsuya-1955/survey.csv"):
+        n = int(log["number"])
+        # Skip crater ejecta, x/y, the 2 vs 20 cm conflict, possible
+        # repeat at Ômika and entries supported only by historical accounts.
+        if n in {1, 2, 9, 13, 16} or log["field_location"] != "fraction":
+            continue
+        key = log["id"]
+        site = log["locality"] or f"Tsuya locality {n}"
+        members = [m for m in ("acidic", "basaltic") if log[m + "_status"] == "reported"]
+        if not members or (len(members) == 2) != bool(log["both_components_cm"]):
+            raise ValueError(f"Reconcile Table II at {key}")
+        for member in members:
+            bed = phase_row(f"{key}-{member}", key, site, log["longitude"], log["latitude"],
+                            vent, f"TS_{member}", log[member + "_cm"],
+                            f'Tsuya (1955), {log["locator"]}, no. {n}, {member} layer, '
+                            'Fig. 4 map position, doi:10.15083/0000034019',
+                            scope="phase_subset", attribution="unknown")
+            yield dict(bed, SectionCompleteness="complete" if len(members) == 2 else "partial")
+
+    trench = review / "southern-trenches"
+    positions = index(read_csv(trench / "positions.csv"), "card")
+    for row in read_csv(trench / "graphic-depths.csv"):
+        # One vertical traverse per section, not both illustrations of GS-FJ-10.
+        pair = row["station"], row["image"]
+        if pair not in {("B07", "TK07-17"), ("B09", "TK07-B")}:
+            continue
+        mark = positions[row["station"]]
+        edge = row["station"] == "B07"
+        detail = "Fig. 17, surviving Ho beside channel" if edge else "Fig. 3, Ho beneath topsoil"
+        key = "TK07-" + mark["station"]
+        bed = phase_row(key, key, mark["site"] + " " + mark["station"],
+                        mark["longitude"], mark["latitude"], vent, "Ho", row["graphic_low_cm"],
+                        f'Takada & Kobayashi (2007), §{mark["section"]}, {detail}, '
+                        'graphic contact interval, Fig. 1 position, doi:10.9795/bullgsj.57.329',
+                        upper=row["graphic_high_cm"], kind="interval",
+                        scope="phase_subset", attribution="unknown")
+        yield dict(bed, SectionCompleteness="partial" if edge else "complete")
+
+
 def build():
     """Apply the section measurement once, retaining the original placemark and edition."""
     original = original_edition()
@@ -342,8 +385,12 @@ def build():
         bulk = key.startswith(("MY84-", "GS732-")) and all("|" not in u for u in units)
         (complete if span or bulk else partial).add(key)
     phases = phase_bytes(records, complete=complete, partial=partial)
-    files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
+    # Preserve the receipt for the pre-Tsuya register and check uniqueness
+    # across both editions when assembling the current table.
     receipt["phases_sha256"] = sha256(phases).hexdigest()
+    files[DATA / "replay" / f"{SLUG}-pre-tsuya-phases.csv"] = phases
+    files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phase_bytes(
+        [*records, *hoei_sections()], complete=complete, partial=partial)
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"
     for p in (groups, logs / "observations.csv", logs / "sites.csv",
               logs.parent / "miyaji-review/marks.csv", logs.parent / "station-registration/positions.csv"):

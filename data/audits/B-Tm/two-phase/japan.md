@@ -1,6 +1,6 @@
 # B-Tm in dunes and peat from Shariki to Biruwa
 
-[Reported survey](../../../inputs/b-tm-transect-reported.csv) · [Fitting survey](../../../inputs/b-tm-transect-fitting.csv) · [Phase register](../../../inputs/b-tm-phases.csv) · [Site readings](japan.csv) · [Checksums](transect-provenance.json) · [Earlier audit](README.md) · [Current results](../../../../eruptions/b-tm/README.md)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/b-tm-transect-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/b-tm-transect-fitting.csv) · [Phase register](../../../inputs/b-tm-phases.csv) · [Site readings](japan.csv) · [Checksums](transect-provenance.json) · [Earlier audit](README.md) · [Current results](../../../../eruptions/b-tm/README.md)
 
 Four additional exposures span **442 km** from western Tsugaru to eastern Hokkaido. One existing port measurement becomes a range. The resulting 158 sites include 76 measurements, 34 ranges, 34 minima and 14 ceilings. The 166 phase rows keep the same 15 direct P1 and 28 direct P2 readings. None of the five logs identifies an eruptive pulse. Each brackets the preserved local layer at the point of observation. Use one complete section with undifferentiated distal ash and unknown pulse attribution in each case. Patchiness away from the exposure and possible postdepositional modification limit interpretation of the original fall.
 
