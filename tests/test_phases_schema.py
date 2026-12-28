@@ -2286,7 +2286,9 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
             seen = set()
             current = read(DATA / case[table])
             if slug == "campanian-ignimbrite":
-                ohrid, marine = [read(DATA / e[table]) for e in case["previous_inputs"][:2]]
+                editions = {e["file"]: e for e in case["previous_inputs"]}
+                ohrid = read(DATA / editions["replay/campanian-ignimbrite-pre-aegean398-fitting.csv"][table])
+                marine = read(DATA / editions["replay/campanian-ignimbrite-pre-ohrid-fitting.csv"][table])
                 assert current[:-2] == ohrid
                 assert [r[field] for r in current[-2:]] == ["U1598A", "U1599A"]
                 current = ohrid
