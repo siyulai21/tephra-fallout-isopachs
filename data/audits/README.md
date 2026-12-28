@@ -7,7 +7,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Eruption | Field decisions and evidence |
 |---|---|
 | Aguilera A1 | [Southern Patagonia](aguilera-a1/README.md) · [Stern stations](aguilera-a1/stern.csv) · [Fjord and lake cores](aguilera-a1/cores.csv) |
-| Aira | [Kyoto and Ulleung Basin](aira-osumi/PHASES.md#kyoto-excavations-and-the-western-ulleung-basin) · GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
+| Aira | [Iyo station 8](aira-osumi/iyo.md) · [Kyoto and Ulleung Basin](aira-osumi/PHASES.md#kyoto-excavations-and-the-western-ulleung-basin) · GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
 | Akutan, Nateekin | [Nateekin and Reef Bight falls](akutan-nateekin/README.md) · [Island section ledger](akutan-nateekin/layers.csv) |
 | Akutan, younger caldera | [Eastern Aleutian fallout](akutan-1600/README.md) · [Section and contact decisions](akutan-1600/layers.csv) |
 | Al Madinah 1256 | [Composite fall from the Harrat Rahat fissure](al-madinah-1256/README.md) in Saudi Arabia. [Crosswalk](al-madinah-1256/field-marks.csv) between two field maps. |
@@ -23,7 +23,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Cerro Blanco | [CB2 field audit](cerro-blanco/README.md) · [Station readings](cerro-blanco/marks.csv) · [Measured sections](cerro-blanco/logs.csv) |
 | Cerro Negro, 1995 | [May–December fall](cerro-negro-1995/README.md) across 81 [survey points](cerro-negro-1995/utm.csv), the WSW section and Malpaisillo. |
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |
-| Cordón Caulle 2011 | [Airfall phases](cordon-caulle-2011/README.md) · [Forest soils](cordon-caulle-2011/FOREST.md) |
+| Cordón Caulle 2011 | [Villa La Angostura](cordon-caulle-2011/ANGOSTURA.md) · [Airfall phases](cordon-caulle-2011/README.md) · [Forest soils](cordon-caulle-2011/FOREST.md) |
 | Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths across Layers 3 and 5. [Layer 3 pumice](cotopaxi-layer-3/README.md) has 18 whole-bed readings. [Layer 5 scoria](cotopaxi-layer-5/README.md) has 27 including two extra transect outcrops. |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
@@ -41,7 +41,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Katla | [1918 tephra in 2019 soil sections](katla-1918/README.md). Site positions, within-section variation and sampling design for preserved deposits. |
 | Kelud, February 2014 | [Full airfall sequence](kelud-2014/README.md), [UGM field data](kelud-2014/field.csv), [station marks and columns](kelud-2014/marks.csv) and [dune sites](kelud-2014/dunes.csv). |
 | Kīlauea, May 1924 | [Halemaʻumaʻu ash and lapilli](kilauea-1924/README.md). [Profile classes, ring labels and four historical readings](kilauea-1924/field-marks.csv). |
-| Kikai–Akahoya | [Okinawa Trough and Wakasa Bay](kikai-akahoya/kumano.md#central-okinawa-trough) · Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) · [Kumano marine transect and Yanagisako](kikai-akahoya/kumano.md) |
+| Kikai–Akahoya | [Shinji, Kyushu and Matsuyama](kikai-akahoya/shinji.md) · [Okinawa Trough and Wakasa Bay](kikai-akahoya/kumano.md#central-okinawa-trough) · Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) · [Kumano marine transect and Yanagisako](kikai-akahoya/kumano.md) |
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
 | Kurile Lake KO | [Okhotsk station 43](kurile-lake-ko/README.md#lavrentyev-station-43-sea-of-okhotsk) · [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | [Buchholz and Meerfelder Maar](Laacher-See/second-review/buchholz.md) · LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
@@ -59,7 +59,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
-| Mount St. Helens | [Upper Clearwater and Bean Creek](mount-st-helens-1980/STEWARD.md) · 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Idaho stands](mount-st-helens-1980/bilderback.md) · [Field audit](mount-st-helens-1980/README.md) |
+| Mount St. Helens | [Missoula station links](mount-st-helens-1980/reinspection/loading/README.md#which-stations-share-the-missoula-calibration) · [Upper Clearwater and Bean Creek](mount-st-helens-1980/STEWARD.md) · 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Idaho stands](mount-st-helens-1980/bilderback.md) · [Field audit](mount-st-helens-1980/README.md) |
 | Pelée, 1902 and P5 | [Historical estimates](pelee-1902-may-2/GEOGRAPHY.md) · [Shoreline](pelee-1902-may-2/SHORE.md) · [Outcrop candidates](pelee-1902-may-2/OUTCROPS.md) · [P5 station ranges](pelee-p5-a/RANGES.md) · [Origin-independent test](pelee-p5-a/AFFINE.md) · [Terrain discrepancies](pelee-p5-a/TERRAIN.md) |
 | Okmok II | [Station maps and section decisions](okmok-ii/README.md) · [Seven mapped units at 41 sections](okmok-ii/ledger.csv) · [Reindeer Point](okmok-ii/FIELD.md) |
 | Oldoinyo Lengai 2007–08 | [Naiyobi](oldoinyo-lengai-2007/NAIYOBI.md) · [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
@@ -82,7 +82,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
-| Taupō Ōruanui | [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
+| Taupō Ōruanui | [Auckland and South Hawke Bay](taupo-oruanui/hawke.md) · [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
 | Upper Scoriae 1 | [Two Santorini falls and marine ash](upper-scoriae-1/README.md) · [Rim stations](upper-scoriae-1/rim.png) · [Core decisions](upper-scoriae-1/stations.csv) |
 | Upper Scoriae 2 | [Santorini fallout](upper-scoriae-2/README.md) · [Caldera stations](upper-scoriae-2/marks.csv) · [Offshore casts](upper-scoriae-2/stations.csv) |
 | Vourvoulos | [Santorini and core LC21](vourvoulos/README.md) · [Field readings](vourvoulos/marks.csv) · [Registration](vourvoulos/controls.csv) |

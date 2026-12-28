@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Primary Plinian Unit A fallout of the 7.3 ka Kikai–Akahoya eruption. Exclude Unit B and the later climactic deposits. Bracket the uncertain fall share of A2.",
+      "sha256": "b9568bb4446f604b70b02e9e696d8e3cdd54ff4f09b3f4c28660bb57dcab1cec"
+    }
+  },
+  "fitting_sha256": "75233c1283bbec9248411ab2e8c8cb049dff38469c478210bff7dfe837c1a66f",
+  "rows_reviewed": 390,
+  "rows_fitted": 189,
+  "vent_lonlat": [
+    130.305,
+    30.793
+  ],
+  "distinct_fitted_coordinates": 189,
+  "reported_events": {
+    "measurement": 160,
+    "lower_limit": 18,
+    "interval": 10,
+    "upper_limit": 1
+  },
+  "archive_records": 184,
+  "source_sha256": {
+    "1-s2.0-S0377027326000144-mmc2.xlsx": "d3809e9338720dbeb88d20ae4291f05b3e5b0d0b168429b341ecb7a90c16602b",
+    "gh82-2.csv": "3c7467764c2c8e84382ca512f9bb06119a132226f121e69287ac68b76199914f",
+    "hokuriku.csv": "0175fa639e18d0e4aa25ce934fcfe1c0a2a838ccde38fdfbaf9b797b35aca821",
+    "miyawaki.csv": "b893f785c4cabf443a7fa4b3bb9e16b8d55c8dea2dd341f26af8051e8e8ad61c"
+  },
+  "phases_sha256": "08f733b8eb78181b64b98740b7bd2008e1b81aedfc22cf1fd6f2c80c8f87ee55",
+  "previous_audit": "audits/kikai-akahoya/boreholes-provenance.json",
+  "accounts": "audits/kikai-akahoya/shinji.md",
+  "principal_limits": [
+    {
+      "evidence_id": "KA-YANA",
+      "interpreted_upper_cm": 6,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2024), report 227, doi:10.24484/sitereports.142176, Table 2, p. 11, photo 4. VIIb contains initial Akahoya fall pumice. Conditional host ceiling. Longitude corrected by 1′ west using Figs. 1–2 and GSI.",
+      "qualifications": "The light-brown pumice unit contains initial fallout. The ceiling assumes local retention within VIIb without substantial compaction. Exclude the overlying 30 cm ash."
+    }
+  ],
+  "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+  "prior_phase_sha256": "01c3994c2fb1572dbb424cb958357b48d5f49216afaf7538af37d4140935c292",
+  "distal_sources": {
+    "10.4116/jaqua.42.13": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48",
+    "10.5026/jgeography.104.6_865": "f2e87437e35c5b921bd52fa5991e77b6a59ebd5ebcf857e404997152dea25d2f",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf": "d4455a60078154a6f289f9f0ccea698f4dbe20ddf1ed5e62e9742f472adbb85d",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_06.pdf": "3da3abc0b934acce563e51ca3c062ae28739989dfc708191a553958d1a681cd9",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_H23_02.pdf": "26d81d7ff6d41b028892f1697224dddc7e3444f2fbcb23eb7dee759264f9aaa4"
+  },
+  "ledger": "audits/kikai-akahoya/shinji.csv",
+  "ledger_sha256": "091850443c02991cd0295f3d8cea987329871a100718a191917dfc0518b1669b",
+  "source_ledger": "audits/kikai-akahoya/shinji-sources.csv",
+  "source_ledger_sha256": "44851526f77ddcebed9d2f03c34e31d04ae18411cd3a33a06d33815fd06bb622"
+}

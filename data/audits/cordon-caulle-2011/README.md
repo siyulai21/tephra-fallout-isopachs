@@ -1,15 +1,17 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [109 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [111 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+
+[Villa La Angostura](ANGOSTURA.md) adds two interim minima. The location of a third measurement at Laguna Piré remains unresolved.
 
 [Route 215](RUTA215.md) adds one section with an approximate 49 cm
 minimum through the late L layer. The [section review](#same-section-subtotals-and-the-late-cap) now
 resolves additional Unit I and III measurements at ten stations. Three
 near-vent sections lack evidence of a final surface above Unit III.
-The [379 phase records](../../inputs/cordon-caulle-2011-phases.csv)
-represent 110 physical sections, 47 complete and 63 partial. The
+The [381 phase records](../../inputs/cordon-caulle-2011-phases.csv)
+represent 112 physical sections, 47 complete and 65 partial. The
 [Meliquina plantation](FOREST.md) remains a companion to the woodland
-at the same reported position. The preceding 108 survey constraints stand.
+at the same reported position. All 109 earlier survey constraints stand.
 
 [Cardenal Samoré forest sites](SAMORE.md) add two separate approximate 50 cm beds. The Cerro Otto control has conflicting accounts.
 

@@ -564,7 +564,6 @@ def build():
     if [r["SectionID"] for r in logs] != ["JMA-V40", "JMA-V42", "JMA-V23", "JMA-V48"]:
         raise ValueError("Check the JMA K-Ah core register")
     combined = phases + phase_bytes(logs).split(b"\n", 1)[1]
-    files[inputs / f"{SLUG}-phases.csv"] = combined
     base = "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_"
     cores = {
         "09": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
@@ -582,6 +581,29 @@ def build():
                    ledger="audits/kikai-akahoya/boreholes.csv",
                    ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
     files[audit / "boreholes-provenance.json"] = json_bytes(current)
+
+    # Each additional undivided section constrains the eruption register
+    # independently of Haruta's Unit A survey.
+    ledger = audit / "shinji.csv"
+    beds = read_csv(ledger)
+    if [r["SectionID"] for r in beds] != [
+            "KA-SB1", "KA-BP1", "KA-SJ96", "KA-NKW1", "KA-NKW4", "KA-NKW5",
+            "KA-KSM2", "KA-KSM3", "KA-KOK-K2", "KA-NIH5"]:
+        raise ValueError("Check the Shinji, Kyushu and Matsuyama logs")
+    register = combined + phase_bytes(beds).split(b"\n", 1)[1]
+    files[inputs / f"{SLUG}-phases.csv"] = register
+    sources = audit / "shinji-sources.csv"
+    current.update(previous_revision="8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+                   previous_audit="audits/kikai-akahoya/boreholes-provenance.json",
+                   accounts="audits/kikai-akahoya/shinji.md",
+                   rows_reviewed=current["rows_reviewed"] + len(beds),
+                   prior_phase_sha256=current["phases_sha256"],
+                   phases_sha256=sha256(register).hexdigest(),
+                   ledger="audits/kikai-akahoya/shinji.csv",
+                   ledger_sha256=sha256(ledger.read_bytes()).hexdigest(),
+                   source_ledger="audits/kikai-akahoya/shinji-sources.csv",
+                   source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
+    files[audit / "shinji-provenance.json"] = json_bytes(current)
     return files
 
 

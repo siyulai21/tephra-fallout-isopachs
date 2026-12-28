@@ -1,24 +1,24 @@
 # Cordón Caulle 2011 eruption
 
-**Eruption age** June 2011 · **Mapped fallout** Preserved fallout · 109 sites including Brazo Rincón and Route 215. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
+**Eruption age** June 2011 · **Mapped fallout** Preserved fallout · 111 sites including Route 215 and Villa La Angostura. [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Single) · **2.97 km³** · 110 sections, including 47 complete logs and 63 lower bounds. The segmented exponential beyond 1.46 cm contributes 55.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Single) · **2.926 km³** · 112 sections, including 47 complete logs and 65 lower bounds. The segmented exponential beyond 1.46 cm contributes 55.2%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 42 / 42 | 0.806 | 0.675 |
-| Spatial blocks · minimum | 63 / 63 | 0.678 | 0.525 |
-| Spatial blocks · range | 3 / 3 | 0.506 | 0.540 |
+| Spatial blocks · measured | 42 / 42 | 0.772 | 0.676 |
+| Spatial blocks · minimum | 65 / 65 | 0.709 | 0.542 |
+| Spatial blocks · range | 3 / 3 | 0.505 | 0.551 |
 | Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · measured | 9 / 9 | 0.773 | 0.572 |
-| Outer quarter · minimum | 17 / 17 | 1.183 | 0.849 |
-| Outer quarter · range | 1 / 1 | 0.927 | 0.521 |
+| Outer quarter · measured | 9 / 9 | 0.722 | 0.534 |
+| Outer quarter · minimum | 17 / 17 | 1.130 | 0.806 |
+| Outer quarter · range | 1 / 1 | 0.925 | 0.519 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The initial field uses the same sections with minima at their thresholds. These are development comparisons.
@@ -29,58 +29,58 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Joint) | 2.398 | 77.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Subtotal) | 2.221 | 82.0% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/A) | 0.1303 | 84.4% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/B) | 0.1839 | 81.9% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/C) | 0.3889 | 98.1% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/D) | 0.3385 | 96.0% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/E) | 0.3276 | 96.8% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/F) | 0.1806 | 92.1% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/H) | 0.1071 | 34.1% |
-| [K1](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K1) | 0.1071 | 69.8% |
-| [K2](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K2) | 0.08592 | 30.1% |
-| [K3](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K3) | 0.1108 | 58.3% |
-| [K4](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K4) | 0.2603 | 65.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Unassigned) | 0.1768 | 26.5% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Joint) | 2.292 | 77.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Subtotal) | 2.122 | 81.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/A) | 0.126 | 84.4% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/B) | 0.1724 | 81.9% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/C) | 0.3616 | 98.1% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/D) | 0.3142 | 96.0% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/E) | 0.3077 | 96.8% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/F) | 0.1718 | 92.1% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/H) | 0.1057 | 34.1% |
+| [K1](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K1) | 0.1062 | 69.8% |
+| [K2](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K2) | 0.08327 | 30.1% |
+| [K3](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K3) | 0.1096 | 58.3% |
+| [K4](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/K4) | 0.2638 | 65.0% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Unassigned) | 0.1701 | 26.5% |
 
-All 47 complete sections constrained unassigned fallout. 26 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Route 215 preserves nine logged parts including L. The two nearby forest floors preserve undivided ash. The thickness of the late cap and forest retention remain uncertain. Joint predictions have larger errors on measured sections in geographic blocks than the survey field.
+All 47 complete sections constrained unassigned fallout. 26 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Route 215 preserves nine parts through L. The Villa La Angostura minima date from ongoing fallout and may include windblown ash. Neither local forest retention nor the late cap is well constrained.
 
 The joint section fit adjusted amounts only. Select section totals on a phase map to see each contribution.
 
 Only one bracket constrains the extrapolation for E, C, D.
 
-The soft volume range is 1.485–5.94 km³, based on the whole-section single field (2.97 km³). It applies once to the sum.
+The soft volume range is 1.463–5.852 km³, based on the whole-section single field (2.926 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 42 / 42 | 0.830 | 0.675 |
-| Outer quarter | 9 / 9 | 0.778 | 0.572 |
+| Spatial blocks | 42 / 42 | 0.802 | 0.676 |
+| Outer quarter | 9 / 9 | 0.791 | 0.534 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Survey) · Preserved fallout · 109 sites including Brazo Rincón and Route 215
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011/Survey) · Preserved fallout · 111 sites including Route 215 and Villa La Angostura
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 109 observations · **2.489 km³ of bulk fallout** includes 1.09 km³ inside the 1.19 cm isopach and 1.399 km³ (56.2%) in the segmented exponential tail. The quarter-perimeter screen retains 22 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.368 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 2.489 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 111 observations · **2.453 km³ of bulk fallout** includes 1.083 km³ inside the 1.19 cm isopach and 1.369 km³ (55.8%) in the segmented exponential tail. The quarter-perimeter screen retains 22 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.331 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 2.453 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/cordon-caulle-2011-ruta215-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-ruta215-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011) · [Field provenance](../../data/audits/cordon-caulle-2011/ruta215-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/RUTA215.md)
+[Reported CSV](../../data/inputs/cordon-caulle-2011-angostura-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-angostura-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011) · [Field provenance](../../data/audits/cordon-caulle-2011/angostura-provenance.json) · [Field audit and sensitivity](../../data/audits/cordon-caulle-2011/ANGOSTURA.md)
 
-[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [110 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 47 complete, 63 partial
+[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [112 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 47 complete, 65 partial
 
-The 1 cm contour encloses 104 of 109 sites. Its long southeastern reach crosses a poorly sampled sector. The Route 215 section in the dense proximal group maps at 26.2 cm against a reconstructed minimum near 49. The published 57 cm total does not reconcile with the logged layers. **More than half of the estimate depends on extrapolation.**
+The 1 cm line encloses 106 of 111 sites. The steep proximal gradient broadens eastward across the Andes. The map gives 13.2 and 11.8 cm at Tres Cerros and CPEM 17, well below the two approximate 30 cm interim minima. Wind redistribution may affect both sites. Over half the volume relies on the long eastern tail. **More than half of the estimate depends on extrapolation.**
 
 ![Cordón Caulle 2011 eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 1 cm outer contour encloses 104 of 109 accepted records. The largest gap between station bearings spans 129.9° clockwise from 183.2°. It accounts for **0.0114 km³ (0.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 106 of 111 accepted records. The largest gap between station bearings spans 129.9° clockwise from 183.2°. It accounts for **0.0111 km³ (0.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 282 cm at the vent. The nearest accepted site is 3.29 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 271 cm at the vent. The nearest accepted site is 3.29 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -91,9 +91,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 12 | 1.538 | 95.0% | 93 | 1.094 | 0.862 |
-| Quadrants | 12 | 1.969 | 81.8% | 93 | 1.410 | 1.406 |
-| Outer distance band | 2 | 1.267 | 100.0% | 24 | 1.554 | 0.826 |
+| Geographic blocks | 12 | 1.605 | 93.8% | 95 | 1.127 | 0.875 |
+| Quadrants | 12 | 1.972 | 81.8% | 95 | 1.426 | 1.409 |
+| Outer distance band | 2 | 1.239 | 100.0% | 24 | 1.535 | 0.798 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -101,9 +101,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 4.624 | 2.351 | 14.4 | 14.4 |
+| 4.576 | 2.314 | 13.8 | 13.8 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.93 and 16.8 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.91 and 16.6 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -1,0 +1,55 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "cd3f2f2ca251a49aca6e15fe317ba3f4062e286a0336547c1450b37be805417d",
+      "definition": "Preserved primary fallout including the Route 215 section and two interim minima at Villa La Angostura."
+    }
+  },
+  "accounts": "audits/cordon-caulle-2011/ANGOSTURA.md",
+  "previous_audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
+  "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+  "phase_register": "inputs/cordon-caulle-2011-phases.csv",
+  "phase_sha256": "5fe0dbc44aa15f84c520adb61ac434a6a410d8414730c3570f0d4166070bd4ae",
+  "fitting_sha256": "13c791e8c099648a12b51595fc9f1c1827bb2546a7453a8a47d146ac9f823111",
+  "rows_fitted": 111,
+  "reported_events": {
+    "measurement": 12,
+    "lower_limit": 95,
+    "upper_limit": 2,
+    "interval": 2
+  },
+  "distinct_fitted_coordinates": 111,
+  "phase_rows": 381,
+  "section_counts": {
+    "complete": 47,
+    "partial": 65
+  },
+  "prior_phase_sha256": "76f03bbeec17bf6a33ff826a77897d43875a31c617d7c156542563aba9a58aba",
+  "source_sha256": {
+    "audits/cordon-caulle-2011/layer-table.csv": "bd80ee4f6437458d59156178ab52f27cc84f2711c61babe3af869b7eab05208b",
+    "https://hdl.handle.net/11336/150520": "39cc8bd1af80f60a793847f594dd0e4d28f5ca78796004d1a267c240464e54a2"
+  },
+  "files": {
+    "audits/cordon-caulle-2011/ruta215-provenance.json": "7d5f58b6dd517e3373ef43999592a19925d81e6eb4c1110a8b92f034b8617162",
+    "audits/cordon-caulle-2011/angostura.csv": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
+    "inputs/cordon-caulle-2011-angostura-reported.csv": "cd3f2f2ca251a49aca6e15fe317ba3f4062e286a0336547c1450b37be805417d",
+    "inputs/cordon-caulle-2011-angostura-fitting.csv": "13c791e8c099648a12b51595fc9f1c1827bb2546a7453a8a47d146ac9f823111",
+    "inputs/cordon-caulle-2011-phases.csv": "5fe0dbc44aa15f84c520adb61ac434a6a410d8414730c3570f0d4166070bd4ae"
+  },
+  "ledger": "audits/cordon-caulle-2011/angostura.csv",
+  "ledger_sha256": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
+  "vent_lonlat": [
+    -72.133333333,
+    -40.533333333
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 47,
+      "partial": 65
+    },
+    "phase_rows": {
+      "complete": 146,
+      "partial": 235
+    }
+  }
+}

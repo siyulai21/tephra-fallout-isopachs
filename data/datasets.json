@@ -1666,13 +1666,30 @@
         "target": "Ōsumi and later airborne ash including the Jōetsu cores",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-kozushima-fitting.csv",
-      "reported_file": "inputs/aira-osumi-kozushima-reported.csv",
+      "file": "inputs/aira-osumi-iyo-fitting.csv",
+      "reported_file": "inputs/aira-osumi-iyo-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/kozushima-provenance.json",
+      "audit": "audits/aira-osumi/iyo-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-iyo-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-iyo-reported.csv",
+          "audit": "audits/aira-osumi/kozushima-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash including the Jōetsu cores",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-iyo-phases.csv",
+          "revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+          "sha256": "5bc9a657ef7ce1d9c9deb7331e7087ed8840ce0fd0fc279be0fa04378d131760",
+          "reported_sha256": "63c6f7cc6991bee3ae34ae94c9f340c7082e00bcc27c510aa5b3bfca5b455b32"
+        },
         {
           "file": "replay/aira-osumi-pre-kozushima-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-kozushima-reported.csv",
@@ -2118,16 +2135,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 109 sites including Brazo Rincón and Route 215",
+        "target": "Preserved fallout · 111 sites including Route 215 and Villa La Angostura",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
-      "file": "inputs/cordon-caulle-2011-ruta215-fitting.csv",
-      "reported_file": "inputs/cordon-caulle-2011-ruta215-reported.csv",
+      "file": "inputs/cordon-caulle-2011-angostura-fitting.csv",
+      "reported_file": "inputs/cordon-caulle-2011-angostura-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
+      "audit": "audits/cordon-caulle-2011/angostura-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-angostura-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-angostura-reported.csv",
+          "audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 109 sites including Brazo Rincón and Route 215",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-angostura-phases.csv",
+          "revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+          "sha256": "b0cf261d6542f49308987356c77f5e9e0dc6c6ed536bebee1056919b84ac7a64",
+          "reported_sha256": "b7c6ab81a7c058ad8fed1dfe4b1572d56cdf641c1b9471bfdba7e5a232a66e35"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-ruta215-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-ruta215-reported.csv",
@@ -2861,7 +2895,7 @@
       "file": "inputs/kikai-akahoya-kagoshima-fitting.csv",
       "reported_file": "inputs/kikai-akahoya-kagoshima-reported.csv",
       "phases_file": "inputs/kikai-akahoya-phases.csv",
-      "audit": "audits/kikai-akahoya/boreholes-provenance.json",
+      "audit": "audits/kikai-akahoya/shinji-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/kikai-akahoya/archive-sites.json",
       "previous_inputs": [
@@ -4910,13 +4944,29 @@
         "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
         "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
       },
-      "file": "inputs/taupo-oruanui-chatham-fitting.csv",
-      "reported_file": "inputs/taupo-oruanui-chatham-reported.csv",
+      "file": "inputs/taupo-oruanui-hawke-fitting.csv",
+      "reported_file": "inputs/taupo-oruanui-hawke-reported.csv",
       "phases_file": "inputs/taupo-oruanui-phases.csv",
-      "audit": "audits/taupo-oruanui/chatham-provenance.json",
+      "audit": "audits/taupo-oruanui/hawke-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/taupo-oruanui-pre-hawke-fitting.csv",
+          "reported_file": "replay/taupo-oruanui-pre-hawke-reported.csv",
+          "audit": "audits/taupo-oruanui/chatham-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Taupō, Ōruanui eruption (New Zealand)",
+            "age": "c. 25.6 cal ka BP",
+            "target": "Ōruanui fall units 1–10 and undivided Kawakawa Tephra",
+            "age_source": "https://doi.org/10.1038/s41598-017-11758-0"
+          },
+          "phases_file": "replay/taupo-oruanui-pre-hawke-phases.csv",
+          "revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+          "sha256": "3140a1eba946e2b4e4a817560388edbf70a7badd553cc95f3887ca14756bf9e3",
+          "reported_sha256": "95ee7de537040365aba949b0ee62c4c5d27ae1686ac2c71817bdfa32e5ed2309"
+        },
         {
           "file": "replay/taupo-oruanui-pre-chatham-fitting.csv",
           "reported_file": "replay/taupo-oruanui-pre-chatham-reported.csv",

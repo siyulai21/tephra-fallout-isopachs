@@ -1028,6 +1028,7 @@ def aira_phases(reported):
         yield dict(reported_bed(r, vent, r["Reference"], "undifferentiated", attribution="unknown"),
                    SectionCompleteness=r["SectionCompleteness"])
     yield from rows(DATA / "audits/aira-osumi/kozushima.csv")
+    yield from rows(DATA / "audits/aira-osumi/iyo.csv")
 
 
 def ulleung_at(path, vent):
@@ -2121,7 +2122,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
                 "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
-                "AT-KUSADANIHARA", "MK09-20"}:
+                "AT-KUSADANIHARA", "MK09-20", "AT-IYO8"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
