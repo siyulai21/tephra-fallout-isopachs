@@ -1,6 +1,6 @@
 # May 18 fallout preserved in lake and soil sections
 
-[Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](../../inputs/mount-st-helens-1980-bilderback-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
+[Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](../../inputs/mount-st-helens-1980-steward-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
 
 This audit records the 217-site edition. The [subsequent resurvey audit](cutler.md) adds 52 sites, including five more locations identified from the typography of Table A.1.
 

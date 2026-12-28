@@ -980,12 +980,13 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
+    ("calbuco-2015", {"M-EN02", "TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
+                              "MSH-ST13A1", "MSH-ST14A2",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
@@ -1157,7 +1158,10 @@ def test_calbuco_cores_and_preservation():
         bed, = groups["M-" + site]
         assert bed["SectionCompleteness"] == "complete"
         assert bed["Phases"] == ("A+B+C+D" if site.startswith("LQ") else "undifferentiated")
-    assert {"M-LPT07", "M-LPT08", "M-EN02"}.isdisjoint(groups)
+    assert {"M-LPT07", "M-LPT08"}.isdisjoint(groups)
+    shore, = groups["M-EN02"]
+    assert (shore["Phases"], shore["Thickness"]) == ("A+B+C+D", "13")
+    assert (shore["Lon"], shore["Lat"]) == ("-72.53923", "-41.20554")
     assert groups["V-CAL112"][0]["SectionCompleteness"] == "partial"
     assert groups["V-CAL112bis"][0]["SectionCompleteness"] == "complete"
     bed, = groups["RO-DF06"]
@@ -1175,7 +1179,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 269
+    assert len(rows) == len(survey) == len(phases) == 270
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -1246,7 +1250,7 @@ def test_calbuco_romero_coincident_beds_and_transects():
     groups = sections(case["slug"])
     current = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     old = {r["EvidenceID"]: r for r in read(DATA / "replay/calbuco-2015-pre-romero-reported.csv")}
-    assert len(current) - len(old) == 11
+    assert len(current) - len(old) == 12
     assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"}
     assert old["RO-DF08"]["Thickness"] == "6"
     # DF08 follows the text in section 4.1 and the station label on Fig. 5B.
@@ -1705,9 +1709,9 @@ def test_ytt_companion_recoveries_are_not_extra_regional_stations():
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
     editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
-    prior = read(DATA / editions[4]["reported_file"])
+    prior = read(DATA / editions[5]["reported_file"])
     current = expanded_rows(slug)
-    for count, edition in zip((269, 217, 216, 213), editions[:4], strict=True):
+    for count, edition in zip((271, 269, 217, 216, 213), editions[:5], strict=True):
         assert list(current.values())[:count] == read(DATA / edition["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
@@ -1746,7 +1750,12 @@ def test_helens_preserved_beds():
     assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
     assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
         "lower_limit", "undifferentiated_distal", "partial")
-    assert len(current) == 271
+    assert len(current) == 273
+    for key, inches in (("MSH-ST13A1", "2.5"), ("MSH-ST14A2", "3.75")):
+        pumice, = groups[key]
+        assert (pumice["Phases"], pumice["PhaseAttribution"], pumice["SectionCompleteness"]) == (
+            "B", "ambiguous", "partial")
+        assert Decimal(pumice["Thickness"]) == Decimal(current[key]["Limit_cm"]) == Decimal(inches) * Decimal("2.54")
     for suffix, kind, field, cm in (("S", "measurement", "Thickness", "1"),
                                     ("NE", "upper_limit", "Limit_cm", "0.01")):
         key = "MSH-BC87-" + suffix
@@ -2208,7 +2217,10 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 84 and len(survey) == 66 and fits.keys() == survey.keys()
+    assert len(groups) == 85 and len(survey) == 67 and fits.keys() == survey.keys()
+    key = "LV28-43-5"
+    assert groups[key][0]["SectionCompleteness"] == "partial"
+    assert survey[key]["Limit_cm"] == fits[key]["Reported_lower_limit_cm"] == "3"
     cliff, = read(folder / "shumshu.csv")
     assert int(cliff["Base_cm"]) - int(cliff["Top_cm"]) == 19
     assert (cliff["Lon"], cliff["Lat"]) == ("156.1951500", "50.7201500")
@@ -2254,7 +2266,7 @@ def test_kurile_lake_ko_sections_and_lake_register():
     assert endpoints(ko) == endpoints(survey["KBP08-48"]) == (7, 11)
     assert (ko["Lon"], ko["Lat"]) == ("154.8185000", "49.4016667")
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == {
-        "K05", "K07", "Chs-4", "Chs-4a", "LV29-108-4", "LV29-108-5", "LV29-112-2"}
+        "K05", "K07", "Chs-4", "Chs-4a", "LV28-43-5", "LV29-108-4", "LV29-108-5", "LV29-112-2"}
     for key, top, base, lon, lat in [
         ("LV29-108-4", 313, 315, "153.584316667", "52.021850000"),
         ("LV29-112-2", 499, 510, "154.289483333", "50.224950000"),
@@ -2269,7 +2281,7 @@ def test_kurile_lake_ko_sections_and_lake_register():
     assert thin["Kind"] == "lower_limit" and "395.5 cm" in thin["Reference"]
     assert Decimal(thin["Limit_cm"]) * 10 == 2
     assert survey["LV29-108-5"]["Limit_cm"] == fits["LV29-108-5"]["Thickness"] == "0.2"
-    assert {"LV29-106-2", "LV28-43-5"}.isdisjoint(groups)
+    assert "LV29-106-2" not in groups
     assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == len(survey)
     marks = read(folder / "marks.csv")
     assert [m["SectionID"] for m in marks] == [f"K{i:02d}" for i in range(1, 12)]

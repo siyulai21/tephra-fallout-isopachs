@@ -4,21 +4,21 @@
 
 ## Primary reconstruction
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 91 observations · **28.08 km³ of bulk fallout** includes 17.04 km³ inside the 1.41 cm isopach and 11.04 km³ (39.3%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 26.53 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 28.08 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 98 observations · **30.11 km³ of bulk fallout** includes 18.31 km³ inside the 1.41 cm isopach and 11.81 km³ (39.2%) in the segmented exponential tail. The extended-perimeter screen retains 34 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 28.5 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 30.11 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/novarupta-1912-fenner-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-fenner-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Field provenance](../../data/audits/novarupta-1912/fenner-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/FENNER.md)
+[Reported CSV](../../data/inputs/novarupta-1912-rieger-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-rieger-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Field provenance](../../data/audits/novarupta-1912/rieger-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/RIEGER.md)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 70 complete, 48 partial
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [125 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 50 partial
 
-The 2 cm contour encloses 84 of 91 stations. The southeastern lobe extends far beyond marine control. The valley logs cluster northwest of the vent. SHIP19 maps at 90.5 cm against a conditional 157.48 cm minimum. Both Ukak area ranges lie above the local field. **Limited contour support (extended-perimeter).**
+Ten closed loops extend southeast beyond Kodiak. At the seven soil pits the map gives 15.3–16.5 cm, low against the five measurements of 20.32–30.48 cm. The broad outer closure reaches well past the last marine sites. **Limited contour support (extended-perimeter).**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 84 of 91 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.463 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 91 of 98 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.473 km³ (1.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 1.79e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 1.85e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 67 | 1.549 | 97.2% | 15 | 1.080 | 0.873 |
-| Quadrants | 67 | 1.741 | 95.9% | 15 | 1.155 | 1.152 |
-| Outer distance band | 22 | 1.289 | 100.0% | 1 | 0.717 | 0.641 |
+| Geographic blocks | 72 | 1.576 | 100.0% | 17 | 1.311 | 0.891 |
+| Quadrants | 72 | 1.764 | 95.4% | 17 | 1.315 | 1.174 |
+| Outer distance band | 22 | 1.186 | 100.0% | 3 | 1.104 | 0.585 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -41,22 +41,22 @@ The single-field and joint fits use different observation groupings. Add only in
 
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 29.49 | 44.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.641 | 63.6% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4135 | 49.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9954 | 69.5% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 31.27 | 44.3% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.639 | 63.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4128 | 49.7% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9939 | 69.5% |
 | [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1294 | 58.9% |
 | [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.1026 | 67.4% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 27.85 | 43.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 29.63 | 43.2% |
 
-All 70 complete sections constrained unassigned fallout. 67 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Fenner’s letters describe local beds with uncertain regional ties. The mapped A, C, E and H beds cover only part of Episodes I–III. Much of the volume remains unassigned, including possible fine fallout from pyroclastic currents.
+All 75 complete sections constrained unassigned fallout. 72 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The Kodiak soil profiles lack internal episode ties. Mapped beds A, C, E and H cover part of Episodes I–III. Much of the volume remains unassigned, including possible fine fallout from pyroclastic currents.
 
-The soft volume range is 14.04–56.17 km³, based on the published single field (28.08 km³). It applies once to the sum.
+The soft volume range is 15.06–60.23 km³, based on the published single field (30.11 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 61 / 61 | 0.961 | 0.958 |
-| Outer quarter | 26 / 26 | 1.495 | 0.913 |
+| Spatial blocks | 66 / 66 | 1.025 | 1.065 |
+| Outer quarter | 27 / 27 | 1.251 | 0.931 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -64,9 +64,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 48.24 | 27.51 | 160.5 | 160.5 |
+| 52.69 | 29.56 | 175.8 | 175.8 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 20.9 and 133 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 22 and 151 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

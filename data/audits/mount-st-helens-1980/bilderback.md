@@ -1,6 +1,6 @@
 # Two forest stands in northern Idaho
 
-[Bilderback and Carlson (1987), USDA Forest Service INT-380, p. 1](https://archive.org/download/effectsofpersist380bild/effectsofpersist380bild.pdf#page=5) give two local depths in the Methods section, bottom left to top right. The [survey](../../inputs/mount-st-helens-1980-bilderback-reported.csv) adds these to the [269-site edition](cutler.md), giving 183 measurements, six ranges, 81 minima and one upper bound. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) now has 283 readings at 273 sections.
+[Bilderback and Carlson (1987), USDA Forest Service INT-380, p. 1](https://archive.org/download/effectsofpersist380bild/effectsofpersist380bild.pdf#page=5) give two local depths in the Methods section, bottom left to top right. These two stands extend the [269-site edition](cutler.md). The [current survey](../../inputs/mount-st-helens-1980-steward-reported.csv) also includes [two pumice minima](STEWARD.md), giving 183 measurements, six ranges, 83 minima and one upper bound. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) now has 285 readings at 275 sections.
 
 | Stand | Reported tephra | Interpretation |
 |---|---:|---|

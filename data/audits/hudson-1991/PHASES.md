@@ -1,14 +1,16 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [132 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [133 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
 
-The [Laguna Magdalena review](#laguna-magdalena-grass-and-shrub-pits) restores two separate coarse ash beds. The 132 survey sites comprise **100 measurements, five intervals and 27 minima**. Of 137 sections in the phase register, 97 are complete and 40 partial. Five of the partial sections are interim reports and stay outside the fit. [Source hashes](magdalena-provenance.json) · [Unfitted sites](archive-magdalena.json) · [Independent searches](SEARCH.md#magdalena-and-santa-cruz)
+The [Río Ibáñez section](IBANEZ.md) adds a 110 cm minimum to the earlier survey. The [current register](ibanez-provenance.json) has 138 sections including 41 partial ones. The survey has 100 measurements, five intervals and 28 minima.
+
+The [Laguna Magdalena review](#laguna-magdalena-grass-and-shrub-pits) restored two separate coarse ash beds. Those 132 survey sites comprised **100 measurements, five intervals and 27 minima**. Of 137 sections in that edition, 97 were complete and 40 partial. Five of the partial sections are interim reports and stay outside the fit. [Source hashes](magdalena-provenance.json) · [Unfitted sites](archive-magdalena.json) · [Independent searches](SEARCH.md#magdalena-and-santa-cruz)
 
 The [Aysén Fjord core audit](AYSEN.md) added one 1.5–2.5 cm interval for the 1991 marker in AY20. MD07-3117 corroborates the correlation. That edition comprised 130 mapped sites and 152 readings across 135 sections.
 
 The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC0607B. That 129-site edition counted the corroborating A core and B core only once. The two further lake records remain outside the fit. Earlier comparisons below retain their original targets and methods.
 
-[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-magdalena-reported.csv) · [Fitting input](../../inputs/hudson-1991-magdalena-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
+[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-ibanez-reported.csv) · [Fitting input](../../inputs/hudson-1991-ibanez-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
 
 ## What the new survey measures
 

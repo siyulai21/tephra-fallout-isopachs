@@ -426,6 +426,24 @@ def expedition_beds():
     yield dict(phase(observation(rec, "150"), "PP106", "A+B2|A+B1+B2"), SectionCompleteness="partial")
 
 
+def kodiak_profiles():
+    """Convert each 1912 profile once, retaining the two erosion minima."""
+    for pit in read_csv(AUDIT / "rieger.csv"):
+        key = pit["EvidenceID"]
+        depths = list(map(Decimal, pit["Contacts_in"].split("/")))
+        if depths[0] != 0 or not all(b > a for a, b in zip(depths, depths[1:])):
+            raise ValueError(f"Check Kodiak soil contacts at {key}")
+        cm = depths[-1] * Decimal("2.54")
+        if cm != Decimal(pit["Retained_cm"]):
+            raise ValueError(f"Check Kodiak inch conversion at {key}")
+        limited = pit["Kind"] == "lower_limit"
+        value = (">" if limited else "") + format(cm.normalize(), "f")
+        xy = float(pit["Lon"]), float(pit["Lat"])
+        rec = record(key, pit["Site"], xy, pit["Reference"], value, pit["Location_proxy"])
+        yield dict(phase(observation(rec, value), key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness="partial" if limited else "complete")
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -493,7 +511,7 @@ def build():
     recovered = {"646K1", "647K2", "649K2"}
     if not recovered <= partial:
         raise ValueError("Recheck Shelikof contact pairs")
-    current_parts = parts + swan + list(expedition_beds())
+    current_parts = parts + swan + list(expedition_beds()) + list(kodiak_profiles())
     tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")

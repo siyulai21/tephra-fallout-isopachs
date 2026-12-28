@@ -1003,6 +1003,11 @@ def aira_phases(reported):
         yield dict(reported_bed(r, vent, r["Reference"], r["Phases"], attribution=r["PhaseAttribution"]),
                    SectionCompleteness=r["SectionCompleteness"])
 
+    yield from ulleung_at(DATA / "audits/aira-osumi/basin-at.csv", vent)
+    for r in rows(DATA / "audits/aira-osumi/kyoto-at.csv"):
+        yield dict(reported_bed(r, vent, r["Reference"], "undifferentiated", attribution="unknown"),
+                   SectionCompleteness=r["SectionCompleteness"])
+
 
 def ulleung_at(path, vent):
     # GHP reports decimal minutes, Chen degrees, minutes and seconds.
@@ -1755,6 +1760,12 @@ def hudson_phases(reported):
                         "Streeter et al. (2024), §§2.4, 3.2–3.3, 4.1 and Fig. 5A.",
                         scope="undifferentiated_distal", attribution="unknown")
 
+    for field in rows(DATA / "audits/hudson-1991/Deruelle-1993.csv"):
+        key = field["EvidenceID"]
+        yield phase_row(key, key, field["Site"], field["Lon"], field["Lat"], vent, "+".join(units),
+                        format(Decimal(field["Lower_m"]) * 100, ".0f"), field["Reference"],
+                        kind="interval", upper=format(Decimal(field["Upper_m"]) * 100, ".0f"), scope="phase_subset")
+
 
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""
@@ -1994,7 +2005,7 @@ def expanded_phase_bytes(slug, phases, survey):
     minima = {r["EvidenceID"] for r in survey if r["Kind"] == "lower_limit"}
     complete, partial = set(), set()
     for key, beds in groups.items():
-        if slug == "aira-osumi" and key.startswith("AT-J96-"):
+        if slug == "aira-osumi" and key.startswith(("AT-J96-", "AT-KYO-")):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue
         units = {r["Phases"] for r in beds}
@@ -2046,7 +2057,7 @@ def expanded_phase_bytes(slug, phases, survey):
             continue
         if slug == "aira-osumi" and key in {
                 *(f"AT-BIW07-{i}" for i in range(2, 7)),
-                "AT-20EEZ-1", "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06",
+                "AT-20EEZ-1", "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06", "AT-01GHP-07",
                 "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
@@ -2149,6 +2160,9 @@ def novarupta_survey(reported, phases):
     mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
     mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
     survey.extend(expedition_totals(phases))
+    # Each Kodiak soil pit reports one retained 1912 layer, including two minima.
+    survey.extend({field: bed[field] for field in reported[0]}
+                  for bed in phases if bed["EvidenceID"].startswith("RW-"))
     return survey
 
 

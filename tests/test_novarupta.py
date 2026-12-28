@@ -12,6 +12,7 @@ from benchmarks import novarupta_sensitivity as study
 from benchmarks import novarupta_terrain as terrain
 from benchmarks.novarupta_plate import plates
 from benchmarks.wrapped_angular.thin_fallout import bounds, report
+from src.empirical_isopach.core.catalog import datasets
 
 
 def by_id(case):
@@ -39,9 +40,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 235
+    assert len(rows) == len(table) == 242
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 118 and len({(r["Lon"], r["Lat"]) for r in table}) == 116
+    assert len(sections) == 125 and len({(r["Lon"], r["Lat"]) for r in table}) == 123
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -74,12 +75,21 @@ def test_island_logs_and_lower_mageik_revision():
     phases = nova.read_csv(nova.PHASES)
     opening = nova.read_csv(nova.REPORTED)
     revised = novarupta_survey(opening, phases)
-    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-fenner-reported.csv"))
+    registered = next(r for r in datasets() if r["slug"] == "novarupta-1912")
+    assert revised == nova.read_csv(nova.ROOT / "data" / registered["reported_file"])
     rows = {r["EvidenceID"]: r for r in revised}
     assert rows.keys() - {r["EvidenceID"] for r in opening} == {
         "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST",
         "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE",
-        "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19"}
+        "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19",
+        "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY"}
+    for key, inches in {"RW-KD": 11, "RW-SA": 10, "RW-CH": 10, "RW-PA": 8,
+                        "RW-ST": 12, "RW-OL": 9, "RW-PY": 4}.items():
+        bed, = [r for r in phases if r["SectionID"] == key]
+        minimum = key in {"RW-CH", "RW-PY"}
+        assert bed["SectionCompleteness"] == ("partial" if minimum else "complete")
+        assert rows[key]["Kind"] == ("lower_limit" if minimum else "measurement")
+        assert float(rows[key]["Limit_cm" if minimum else "Thickness"]) == pytest.approx(inches * 2.54)
     assert (rows["FEN2"]["Lower_cm"], rows["FEN2"]["Upper_cm"]) == ("47.625", "50.165")
     assert (rows["FEN3"]["Lower_cm"], rows["FEN3"]["Upper_cm"]) == ("49.53", "52.07")
     assert rows["SHIP19"]["Limit_cm"] == "157.48"

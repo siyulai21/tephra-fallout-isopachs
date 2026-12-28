@@ -41,7 +41,7 @@ def release(slug):
     return ROOT / "eruptions" / slug / "results/wrapped-angular-covariance"
 
 
-def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
+def test_replay_distinguishes_core_and_pit_locations_and_the_en02_shore_tie():
     run()
     checks = rows(TABLE)
     assert len(checks) == 12 and [r["site"] for r in checks if r["position"] == "disputed"] == ["EN02"]
@@ -49,22 +49,26 @@ def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
     assert len(cores) == 8 and sum(int(r["gshhg_land"]) for r in cores) == 7
     for row in checks:
         assert row["water2020"] == row["water2021"] == ("80" if row in cores else "10")
-    included = {r["EvidenceID"] for r in rows(case(CALBUCO)["path"])}
+    survey = rows(case(CALBUCO)["path"])
+    included = {r["EvidenceID"] for r in survey}
     previous = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-segura-fitting.csv")}
     pre_craft = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-craft-fitting.csv")}
     pre_rincon = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-rincon-fitting.csv")}
     pre_romero = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-romero-fitting.csv")}
-    assert (len(previous), len(pre_craft), len(pre_rincon), len(pre_romero), len(included)) == (211, 256, 257, 258, 269)
+    assert (len(previous), len(pre_craft), len(pre_rincon), len(pre_romero), len(included)) == (211, 256, 257, 258, 270)
     assert previous < pre_craft < pre_rincon < pre_romero < included
     assert pre_rincon - pre_craft == {"L24-PIE1-10422-T7"}
     assert pre_romero - pre_rincon == {"D18-TOT90217-T5"}
     assert included - pre_romero == {
         "RO-CB15", "RO-CB26", "RO-CB47", "RO-DF01", "RO-DF04", "RO-DF05",
-        "RO-DF09", "RO-DF13", "RO-G14", "RO-J41", "RO-KAL20",
+        "RO-DF09", "RO-DF13", "RO-G14", "RO-J41", "RO-KAL20", "M-EN02",
     }
     assert len({k for k in included - previous if k.startswith("SA-KAL-")}) == 44
     assert "GA-CALRO-2" in included - previous
-    assert {"M-" + r["site"] for r in checks} - included == {"M-EN02", "M-LPT07", "M-LPT08"}
+    assert {"M-" + r["site"] for r in checks} - included == {"M-LPT07", "M-LPT08"}
+    # The historical mask check retains the disputed position. Fit the shoreline pit once.
+    shore, = [r for r in survey if r["EvidenceID"] == "M-EN02"]
+    assert (shore["Lon"], shore["Lat"], shore["Thickness"]) == ("-72.53923", "-41.20554", "13")
 
 
 def test_mask_end_to_end_at_all_eight_calbuco_core_sites():

@@ -1358,16 +1358,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 160 of 230 sites give minima",
+        "target": "Ōsumi and later airborne ash · 160 of 240 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-outcrops-fitting.csv",
-      "reported_file": "inputs/aira-osumi-outcrops-reported.csv",
+      "file": "inputs/aira-osumi-basin-fitting.csv",
+      "reported_file": "inputs/aira-osumi-basin-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/outcrops-provenance.json",
+      "audit": "audits/aira-osumi/basin-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-basin-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-basin-reported.csv",
+          "audit": "audits/aira-osumi/outcrops-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 160 of 230 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-basin-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "e38fb2e38f83eafa70a44a6f8f1a5db6a3f31b8c7c2008c56040301fbf5f66c8",
+          "reported_sha256": "df8e541760b159e218e101eff051faff8ac44a5a9d17001b48b66749a3b3f61e"
+        },
         {
           "file": "replay/aira-osumi-pre-outcrops-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-outcrops-reported.csv",
@@ -2102,13 +2119,30 @@
         "target": "May 18 fallout · field survey, lake beds and preserved ash",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-bilderback-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-bilderback-reported.csv",
+      "file": "inputs/mount-st-helens-1980-steward-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-steward-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/bilderback-provenance.json",
+      "audit": "audits/mount-st-helens-1980/steward-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-steward-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-steward-reported.csv",
+          "audit": "audits/mount-st-helens-1980/bilderback-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · field survey, lake beds and preserved ash",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-steward-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "98cbc53a9a61c1d1057c49a035b2ee707c4cdeba233a3432dc40dd34c2cc0de1",
+          "reported_sha256": "bb9be4c0518586dd860d1fbdce9b68e8f424191b2fc48de0fcad91c9990d0474"
+        },
         {
           "file": "replay/mount-st-helens-1980-pre-bilderback-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-pre-bilderback-reported.csv",
@@ -2331,16 +2365,33 @@
       "presentation": {
         "title": "Cerro Hudson eruption",
         "age": "8–15 August 1991",
-        "target": "Both August falls · 27 minima, five ranges and 100 measured beds",
+        "target": "Both August falls · 28 minima, five ranges and 100 measured beds",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
       },
-      "file": "inputs/hudson-1991-magdalena-fitting.csv",
-      "reported_file": "inputs/hudson-1991-magdalena-reported.csv",
+      "file": "inputs/hudson-1991-ibanez-fitting.csv",
+      "reported_file": "inputs/hudson-1991-ibanez-reported.csv",
       "phases_file": "inputs/hudson-1991-phases.csv",
-      "audit": "audits/hudson-1991/magdalena-provenance.json",
+      "audit": "audits/hudson-1991/ibanez-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-1991/archive-magdalena.json",
       "previous_inputs": [
+        {
+          "file": "replay/hudson-1991-pre-ibanez-fitting.csv",
+          "reported_file": "replay/hudson-1991-pre-ibanez-reported.csv",
+          "audit": "audits/hudson-1991/magdalena-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-1991/archive-magdalena.json",
+          "presentation": {
+            "title": "Cerro Hudson eruption",
+            "age": "8–15 August 1991",
+            "target": "Both August falls · 27 minima, five ranges and 100 measured beds",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+          },
+          "phases_file": "replay/hudson-1991-pre-ibanez-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "f6525a9a46a9f64a1c717098e0d576f5c2cf30ab81b45a82284a5f6efb8db822",
+          "reported_sha256": "26bba8728c1e010406e382509bf28ee11055f88ba4f7d62e3cfd9f1bc21aedd0"
+        },
         {
           "file": "replay/hudson-1991-pre-magdalena-fitting.csv",
           "reported_file": "replay/hudson-1991-pre-magdalena-reported.csv",
@@ -2564,16 +2615,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "April fallout · 269 sites including the Romero transects",
+        "target": "April fallout · 270 sites including the Romero transects",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
-      "file": "inputs/calbuco-2015-field-review-fitting.csv",
-      "reported_file": "inputs/calbuco-2015-field-review-reported.csv",
+      "file": "inputs/calbuco-2015-ensenada-fitting.csv",
+      "reported_file": "inputs/calbuco-2015-ensenada-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/romero-provenance.json",
+      "audit": "audits/calbuco-2015/ensenada-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-ensenada-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-ensenada-reported.csv",
+          "audit": "audits/calbuco-2015/romero-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "April fallout · 269 sites including the Romero transects",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-ensenada-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "1b085b3b06f3d4786f59e0eef05da5a258eb8992a01e8f4cd0af69faefa41be2",
+          "reported_sha256": "d1ce24d9c5c6376be01fa6c4053c8407bd69f1911f1820876d19b25cc10a4a9a"
+        },
         {
           "file": "replay/calbuco-2015-pre-romero-fitting.csv",
           "reported_file": "replay/calbuco-2015-pre-romero-reported.csv",
@@ -2845,13 +2913,30 @@
         "target": "Episodes I–III, island ash and Katmai soil profiles",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
-      "file": "inputs/novarupta-1912-fenner-fitting.csv",
-      "reported_file": "inputs/novarupta-1912-fenner-reported.csv",
+      "file": "inputs/novarupta-1912-rieger-fitting.csv",
+      "reported_file": "inputs/novarupta-1912-rieger-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/fenner-provenance.json",
+      "audit": "audits/novarupta-1912/rieger-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-rieger-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-rieger-reported.csv",
+          "audit": "audits/novarupta-1912/fenner-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Episodes I–III, island ash and Katmai soil profiles",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-rieger-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "f055c308768f9da84790637584846a9b67f9a3e8b0589d47448953182724ecef",
+          "reported_sha256": "3fe2447d3d63eb11efb9c7f205737ea3c671abc3e40822a2c2e08912779366f6"
+        },
         {
           "file": "replay/novarupta-1912-pre-fenner-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-fenner-reported.csv",
@@ -3012,14 +3097,31 @@
         "target": "Cumulative ash and lapilli fall across all explosive phases",
         "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
       },
-      "file": "inputs/oldoinyo-lengai-2007-fieldmarks-fitting.csv",
-      "reported_file": "inputs/oldoinyo-lengai-2007-fieldmarks-reported.csv",
+      "file": "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv",
+      "reported_file": "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv",
       "phases_file": "inputs/oldoinyo-lengai-2007-phases.csv",
-      "audit": "audits/oldoinyo-lengai-2007/fieldmarks-provenance.json",
+      "audit": "audits/oldoinyo-lengai-2007/naiyobi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/oldoinyo-lengai-2007/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/oldoinyo-lengai-2007-pre-naiyobi-fitting.csv",
+          "reported_file": "replay/oldoinyo-lengai-2007-pre-naiyobi-reported.csv",
+          "audit": "audits/oldoinyo-lengai-2007/fieldmarks-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/oldoinyo-lengai-2007/archive-sites.json",
+          "presentation": {
+            "title": "Oldoinyo Lengai (Tanzania)",
+            "age": "2007–08 CE",
+            "target": "Cumulative ash and lapilli fall across all explosive phases",
+            "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
+          },
+          "phases_file": "replay/oldoinyo-lengai-2007-pre-naiyobi-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "4b99bf08a2f5cd7d79101a02f642927f922a8dfcb001191c1fdf352a7796995c",
+          "reported_sha256": "33d7cafa524adf1cc16ccd359270b0536aa389a92a6425d27e334ba2b2e03aa4"
+        },
         {
           "file": "replay/oldoinyo-lengai-2007-pre-fieldmarks-fitting.csv",
           "reported_file": "replay/oldoinyo-lengai-2007-pre-fieldmarks-reported.csv",
@@ -3605,16 +3707,32 @@
       "presentation": {
         "title": "Kurile Lake KO (Kamchatka, Russia)",
         "age": "8.40 ± 0.02 cal ka BP",
-        "target": "Kurile Lake airfall including the northern Kurils and Magadan",
+        "target": "Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk",
         "age_source": "https://doi.org/10.1594/PANGAEA.995594"
       },
-      "file": "inputs/kurile-lake-ko-baikovo-fitting.csv",
-      "reported_file": "inputs/kurile-lake-ko-baikovo-reported.csv",
+      "file": "inputs/kurile-lake-ko-lavrentyev-fitting.csv",
+      "reported_file": "inputs/kurile-lake-ko-lavrentyev-reported.csv",
       "phases_file": "inputs/kurile-lake-ko-phases.csv",
-      "audit": "audits/kurile-lake-ko/baikovo-provenance.json",
+      "audit": "audits/kurile-lake-ko/lavrentyev-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/kurile-lake-ko-pre-lavrentyev-fitting.csv",
+          "reported_file": "replay/kurile-lake-ko-pre-lavrentyev-reported.csv",
+          "audit": "audits/kurile-lake-ko/baikovo-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Kurile Lake KO (Kamchatka, Russia)",
+            "age": "8.40 ± 0.02 cal ka BP",
+            "target": "Kurile Lake airfall including the northern Kurils and Magadan",
+            "age_source": "https://doi.org/10.1594/PANGAEA.995594"
+          },
+          "phases_file": "replay/kurile-lake-ko-pre-lavrentyev-phases.csv",
+          "revision": "d763f775184f7421e044f7c6899a9d7f4da1599c",
+          "sha256": "7beebf697714664973a2db71af47c2204783f0b6d0ed43d7a404f3e72357c53d",
+          "reported_sha256": "d3935da523e1d4c6394643a7d3a5ad3631331f81cdfb26f8d34fef55c6b9ef99"
+        },
         {
           "file": "replay/kurile-lake-ko-pre-baikovo-fitting.csv",
           "reported_file": "replay/kurile-lake-ko-pre-baikovo-reported.csv",

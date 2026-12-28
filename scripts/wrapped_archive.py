@@ -44,7 +44,22 @@ BAIKOVO_EDITION = "200b75524666b9193bc31258cbb6a37900d64d4e"
 FENNER_EDITION = "21b711e583f92485311db9a3957161a497ab3cd6"
 HESSE_EDITION = "087d0e69beea28c2211b87bc95275f6eda10cbf6"
 KAGOSHIMA_EDITION = "bb9e0cd8e3077c2d956faf05f3087a1f28e83b70"
+KODIAK_EDITION = "d763f775184f7421e044f7c6899a9d7f4da1599c"
 SURVEY_PATHS = {
+    KODIAK_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("aira-osumi", "-outcrops", "basin"),
+            ("calbuco-2015", "-field-review", "ensenada"),
+            ("hudson-1991", "-magdalena", "ibanez"),
+            ("kurile-lake-ko", "-baikovo", "lavrentyev"),
+            ("mount-st-helens-1980", "-bilderback", "steward"),
+            ("novarupta-1912", "-fenner", "rieger"),
+            ("oldoinyo-lengai-2007", "-fieldmarks", "naiyobi"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     KAGOSHIMA_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"
