@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "c975a7bd725dfdd090c2eff3adeb0ef480aa619f847bc6f2ab4776c858e8d9da",
+      "definition": "Sakurajima P3 fallout. Use the measured 12 cm at Ōiwata once in place of the scaled column at P3-L06."
+    }
+  },
+  "accounts": "audits/sakurajima-bunmei/oiwata.md",
+  "previous_audit": "audits/Sakurajima-historical/kagoshima-provenance.json",
+  "phase_register": "inputs/sakurajima-bunmei-phases.csv",
+  "phase_sha256": "5097e60e111feeaba89c9df0213bca918a9e2b5368c837ef4d23a9a2c599c226",
+  "fitting_sha256": "25dffa578823bbe50c30e0f52ed6d9ef5c6b7256682b6ee19e150fbc861b36fd",
+  "rows_fitted": 119,
+  "reported_events": {
+    "measurement": 106,
+    "lower_limit": 3,
+    "interval": 7,
+    "upper_limit": 3
+  },
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "IK-MI-SH",
+      "interpreted_upper_cm": 10,
+      "derivation": "Ikuta et al. (2016), pp. 92–93, 102–103, Figs. 1c, 2b and 4–6, doi:10.5575/geosoc.2016.0003. Upper pumice-rich interval at ~3.7–3.6 m elevation. Conditional on local retention.",
+      "qualifications": "The upper envelope applies to local fall if retained without export or substantial compaction. Immediate redeposition and sediment mixing are possible. The lower unsampled horizon contributes no thickness."
+    }
+  ],
+  "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb"
+}

@@ -1,6 +1,6 @@
 # Mazama in the Blue Mountains and adjacent Oregon uplands
 
-Twenty USDA field profiles extend the [354-station Paulina survey](PAULINA.md). The [374 reported stations](../../inputs/mazama-blues-reported.csv) give 53 measurements, 31 ranges, 131 minima and 159 ceilings. The [fitting input](../../inputs/mazama-blues-fitting.csv) preserves the new ceilings. The [phase register](../../inputs/mazama-phases.csv) now holds 587 readings at 383 physical sections, 237 complete by observation or inference and 146 partial. [Field checksums](blues-provenance.json) · [Reconstruction and holdouts](../../../eruptions/mazama/README.md)
+Twenty USDA field profiles extend the [354-station Paulina survey](PAULINA.md). The [374 reported stations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/mazama-blues-reported.csv) give 53 measurements, 31 ranges, 131 minima and 159 ceilings. The [fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/mazama-blues-fitting.csv) preserves the new ceilings. The [phase register](../../inputs/mazama-phases.csv) now holds 587 readings at 383 physical sections, 237 complete by observation or inference and 146 partial. [Field checksums](blues-provenance.json) · [Reconstruction and holdouts](../../../eruptions/mazama/README.md)
 
 ## Which horizons count?
 

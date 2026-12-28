@@ -50,7 +50,7 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (374, 184, 31, 0, 159)
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (375, 184, 31, 0, 160)
     assert meta["n_reported_measurements"] == 53 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
@@ -129,9 +129,18 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
         current = list(csv.DictReader(stream))
     with (root / "replay/mazama-pre-blues-fitting.csv").open(newline="") as stream:
         previous = list(csv.DictReader(stream))
-    assert current[:len(previous)] == previous
-    assert len(soils) == 20
-    for log, row in zip(soils, current[len(previous):], strict=True):
+    with (root / "replay/mazama-pre-kweo-fitting.csv").open(newline="") as stream:
+        blues = list(csv.DictReader(stream))
+    assert blues[:len(previous)] == previous
+    assert len(soils) == 20 and len(blues) == 374
+    assert current[:-1] == blues
+    with (root / "sources/mazama/kweo-soil.csv").open(newline="") as stream:
+        kweo, = csv.DictReader(stream)
+    assert kweo["EvidenceID"] == current[-1]["EvidenceID"] == "NRCS-KWEO"
+    assert kweo["unit"] == "in" and current[-1]["Kind"] == "upper_limit"
+    width = (Decimal(kweo["base"]) - Decimal(kweo["top"])) * Decimal("2.54")
+    assert width == Decimal(current[-1]["Limit_cm"]) == Decimal("63.5")
+    for log, row in zip(soils, blues[len(previous):], strict=True):
         assert log["EvidenceID"] == row["EvidenceID"]
         assert log["Kind"] == row["Kind"] == "upper_limit"
         scale = {"inches": Decimal("2.54"), "cm": Decimal(1)}[log["unit"]]

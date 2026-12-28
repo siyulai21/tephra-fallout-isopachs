@@ -1,0 +1,61 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "89f431a0ed161afd5a5de8243c2fc10ab0e17ec25e0764e741fd35a24867c74b",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April."
+    }
+  },
+  "accounts": "audits/calbuco-2015/HUECHULAFQUEN.md",
+  "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
+  "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
+  "phase_register": "inputs/calbuco-2015-phases.csv",
+  "phase_sha256": "ccbfe668ca666fab765ea48502eb0fae3c75dcc29aa95fa3d3e14b6b7a441bcb",
+  "fitting_sha256": "b24595e2f7954ccdcaba17855273aec829e825e04d2e346686e32bc779a30a5c",
+  "rows_fitted": 273,
+  "distinct_fitted_coordinates": 273,
+  "reported_events": {
+    "interval": 54,
+    "measurement": 202,
+    "lower_limit": 8,
+    "upper_limit": 9
+  },
+  "acknowledgement": "Contains data supplied by UKRI.",
+  "section_completeness": {
+    "sections": {
+      "complete": 264,
+      "partial": 9
+    },
+    "phase_rows": {
+      "complete": 342,
+      "partial": 9
+    }
+  },
+  "phase_rows": 351,
+  "archive_records": 31,
+  "source_document_sha256": {
+    "Cottet (2020), UNLP, doi:10.35537/10915/100076, Documento_completo.pdf": "3f68452e1b176855f5486954439ad1c3fcb3f8f4f80a0b505bc6ae7ef011dd81",
+    "Salgado et al. (2023), doi:10.30909/vol.06.02.173200": "3f440430723950494dfc3db5559cd4422a3d57d8c0c5342cd04b0a60046bcb53",
+    "Segura Acevedo (2016), handle 2250/142799": "c842860dbca72ebe0090533a6a0b8f329c3c9c01ea654f45d6abbc96b804ab0b",
+    "Romero et al. (2016), doi:10.1016/j.jvolgeores.2016.02.027, Manchester accepted manuscript": "555b6d217acb75cfb36d6855b9052b1679fc2def9a8f9f047cdb345d6fecf13b",
+    "s3.xlsx": "d106d94b7f884633eb30db05f94d8c81fbab525d344196f167e54987da4d079b",
+    "locations-grains.xlsx": "a5e7b36092b52015578ca42f85199eb16a490c891ded03b1760f0821399ed1bc",
+    "ESA_WorldCover_10m_2020_v100_S42W072_Map.tif": "e4dae5437646d66f1a4128937bb6b918bcd646aea085e8cf03519f98c481c1b9",
+    "ESA_WorldCover_10m_2021_v200_S42W072_Map.tif": "8252c1824751ca4ab9ddbf7985c21e3622566b987c0392da2281b63c9d4bbff3"
+  },
+  "source_sha256": {
+    "audits/calbuco-2015/ensenada-provenance.json": "6397d9de5225d90f001f988553a33c5850c4bd37124f19283165658f1f7b5ae3",
+    "replay/calbuco-2015-pre-huechulafquen-fitting.csv": "de56672b0ecde0d719c3a2ba5cd0e7916903740a6117fcaeab06e11419449e7e",
+    "replay/calbuco-2015-pre-huechulafquen-reported.csv": "578d03adf0cb66683ae55bb4c3a886175fe914f71c55f6af4ba7807d71b6e8da",
+    "replay/calbuco-2015-pre-huechulafquen-phases.csv": "97adf3f7487eaa50355472be99b71969f323c027842256e12317c816ca1ae228",
+    "audits/calbuco-2015/field-notes.csv": "b1cf5b6e7662cee9ab1674df91fbf76c16f8ec2038e3dd8394a023b97d195c32",
+    "audits/calbuco-2015/Segura-KAL.csv": "6c5d5ded71b9df00cb8e3340063a53152d76efca6341f4e8e3a27ad1cd603da4",
+    "audits/calbuco-2015/romero-distal.csv": "28570503f2027d35bd544bdc8f13768ecf508c21109dd1f04d61ebe52fbb8cde",
+    "audits/calbuco-2015/primary/archive-sites.json": "6b5c660335a4e4f509b7cb0c050f57829b25e0935c4a60973e236c19f9c2b2fc"
+  },
+  "files": {
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "89f431a0ed161afd5a5de8243c2fc10ab0e17ec25e0764e741fd35a24867c74b",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "b24595e2f7954ccdcaba17855273aec829e825e04d2e346686e32bc779a30a5c",
+    "inputs/calbuco-2015-phases.csv": "ccbfe668ca666fab765ea48502eb0fae3c75dcc29aa95fa3d3e14b6b7a441bcb",
+    "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08"
+  }
+}

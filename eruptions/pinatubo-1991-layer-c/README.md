@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c) · [Field provenance](../../data/audits/Pinatubo-1991/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Pinatubo-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [292 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 250 partial
+[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [293 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 251 partial
 
 The central contours open west-southwest over the sea. Marine sites constrain the long axis, while the southern width and thin end remain uncertain. The map pools the preserved units.
 
@@ -42,22 +42,22 @@ The single-field and joint fits use different observation groupings. Add only in
 | Interactive layer | Bulk km³ | Beyond the supported contour |
 |---|---:|---:|
 | [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Joint) | 6.05 | 14.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.456 | 26.7% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Subtotal) | 1.457 | 26.7% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/A) | 0.01408 | 15.6% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/B) | 0.1093 | 11.8% |
-| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4987 | 25.6% |
+| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C1) | 0.4988 | 25.6% |
 | [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/C2) | 0.6705 | 31.1% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/D) | 0.1638 | 22.8% |
 | [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#pinatubo-1991-layer-c/Unassigned) | 4.594 | 9.9% |
 
-All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Five South China Sea cores separate a coarse unit plausibly tied to C from finer ash of uncertain origin. Neither contact resolves C1 and C2. Offshore fallout lofted by pyroclastic currents may contribute to the remainder. Distal section errors are large.
+All 42 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Five tabulated core pairs and three further descriptions support possible marine units without resolving terrestrial C1 and C2. SO-132-13 retains the 31 mm bulk reading. The two Bamban pits constrain preserved pumice locally. Only P1-a enters the primary survey. The 12 July photograph cannot cap final D.
 
 The soft volume range is 3.363–13.45 km³, based on the published single field (6.727 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 18 / 18 | 3.362 | 0.805 |
-| Outer quarter | 18 / 18 | 3.566 | 1.644 |
+| Spatial blocks | 18 / 18 | 3.361 | 0.806 |
+| Outer quarter | 18 / 18 | 3.564 | 1.656 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

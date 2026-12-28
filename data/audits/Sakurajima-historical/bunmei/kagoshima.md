@@ -1,6 +1,6 @@
 # Four P3 excavations in Sōo
 
-The 27 December 2026 search adds **one measurement, two intervals and one minimum** to the [115-site Matsumoto edition](../matsumoto-provenance.json). The [reported survey](../../../inputs/sakurajima-bunmei-kagoshima-reported.csv) and [fit input](../../../inputs/sakurajima-bunmei-kagoshima-fitting.csv) now have 119 sites. The [phase register](../../../inputs/sakurajima-bunmei-phases.csv) has 124 rows in 120 sections, 116 complete and four partial. Matsumoto 17-E remains phase-only. [Input receipt](../kagoshima-provenance.json)
+The 27 December 2026 search adds **one measurement, two intervals and one minimum** to the [115-site Matsumoto edition](../matsumoto-provenance.json). The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/sakurajima-bunmei-kagoshima-reported.csv) and [fit input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ecd19d9b042d6d702d07dd120a3fc203e53c2bfb/data/inputs/sakurajima-bunmei-kagoshima-fitting.csv) now have 119 sites. The [phase register](../../../inputs/sakurajima-bunmei-phases.csv) has 124 rows in 120 sections, 116 complete and four partial. Matsumoto 17-E remains phase-only. [Input receipt](../kagoshima-provenance.json)
 
 ## Evidence from the excavation reports
 

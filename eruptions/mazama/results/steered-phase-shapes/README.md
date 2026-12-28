@@ -1,8 +1,8 @@
 # Mazama
 
-**Steered Phase Shapes** · 374 accepted observations · 7,682–7,584 cal yr BP · Climactic airfall including qualified limits from Oregon soil profiles
+**Steered Phase Shapes** · 375 accepted observations · 7,682–7,584 cal yr BP · Climactic airfall including qualified limits from Oregon soil profiles
 
-**109.9 km³ of bulk fallout** includes 76.42 km³ inside the 1.19 cm isopach and 33.46 km³ (30.4%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 103.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 109.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 123.2 km³. The pointwise 25th and 75th percentile surfaces integrate to 73.7 and 230.7 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**109.9 km³ of bulk fallout** includes 76.42 km³ inside the 1.19 cm isopach and 33.45 km³ (30.4%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 103.2 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 109.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 123.2 km³. The pointwise 25th and 75th percentile surfaces integrate to 73.69 and 230.6 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,7 +12,7 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 53 | 1.748 | 92.4% | 131 | 0.772 | 1.212 |
+| Geographic blocks | 53 | 1.748 | 92.4% | 131 | 0.773 | 1.212 |
 | Quadrants | 53 | 1.958 | 95.1% | 131 | 1.148 | 1.641 |
 | Outer distance band | 22 | 1.488 | 95.5% | 2 | 0.333 | 0.967 |
 
@@ -45,7 +45,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | 128 | 61.8 km | 36.0° | 2/2 | 6/35 | 0 | 0 |
 | 256 | 41.7 km | 35.0° | — | 3/14 | 0 | 0 |
 | 512 | 24.1 km | 34.0° | — | 1/4 | 0 | 0 |
-| 1024 | 8.44 km | 33.5° | — | 1/3 | 0 | 0 |
+| 1024 | 8.43 km | 33.5° | — | 1/3 | 0 | 0 |
 
 ## Thickness and area
 

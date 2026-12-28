@@ -312,6 +312,9 @@ def test_kurokami_excavation_uses_separate_horizons():
         bed, = bunmei[key]
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("ALL", "cumulative_all", "certain")
         assert bed["Thickness"] == cm and bed["SectionCompleteness"] == "complete"
+    oiwata, = bunmei["P3-L06"]
+    assert oiwata["Thickness"] == expanded_rows("sakurajima-bunmei")["P3-L06"]["Thickness"] == str(63 - 51)
+    assert "Table" in oiwata["Reference"] and oiwata["Phases"] == "undifferentiated"
     sh, = bunmei["IK-MI-SH"]
     assert (sh["Lon"], sh["Lat"], sh["SequenceScope"]) == ("131.477778", "31.788556", "undifferentiated_distal")
     assert sh["Kind"] == "upper_limit" and sh["Limit_cm"] == "10" and not sh["Thickness"]
@@ -933,7 +936,8 @@ def test_millennium_ash_in_japanese_core_logs():
     assert (mire["Phases"], mire["PhaseAttribution"]) == ("P2|P1+P2", "ambiguous")
     assert "old-031" not in groups and "old-031" in mire["Reference"]
     port, = groups["old-052"]
-    assert (port["SectionCompleteness"], port["Thickness"]) == ("complete", "2")
+    assert (port["SectionCompleteness"], port["Kind"]) == ("complete", "interval")
+    assert endpoints(port) == (2, 3) and "WS-1-2" in port["Reference"]
     lake, = groups["old-082"]
     assert (lake["SectionCompleteness"], lake["Kind"], lake["Limit_cm"]) == ("complete", "upper_limit", "0.1")
     assert all(b["SequenceScope"] == "undifferentiated_distal" for b in (port, lake))
@@ -992,7 +996,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"M-EN02", "TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
+    ("calbuco-2015", {"C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
+                       "M-EN02", "TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
@@ -1191,7 +1196,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 270
+    assert len(rows) == len(survey) == len(phases) == 273
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -1200,7 +1205,13 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
-    assert sum(bool(r["Measurement_date"]) for r in rows) == 206
+    assert sum(bool(r["Measurement_date"]) for r in rows) == 209
+    assert survey["C20-HUECHU-E-C2-H-T8"]["Thickness"] == "0.3"
+    for key, cap in (("C20-HUACA1-HM-T14", "0.1"), ("C20-CA1-C-T70", "0.5")):
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("upper_limit", cap)
+        assert "Villarrica" in survey[key]["Qualification"]
+        bed, = phases[key]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
     assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
     assert survey["V-CAL073"]["Thickness"] == "0.05"
     assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
@@ -1262,7 +1273,7 @@ def test_calbuco_romero_coincident_beds_and_transects():
     groups = sections(case["slug"])
     current = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     old = {r["EvidenceID"]: r for r in read(DATA / "replay/calbuco-2015-pre-romero-reported.csv")}
-    assert len(current) - len(old) == 12
+    assert len(current) - len(old) == 15
     assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"}
     assert old["RO-DF08"]["Thickness"] == "6"
     # DF08 follows the text in section 4.1 and the station label on Fig. 5B.
