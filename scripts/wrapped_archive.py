@@ -49,7 +49,20 @@ TOKACHI_EDITION = "12cc05849f21596559eb24d18d4d1d60aebe6d0d"
 LAKE_EDITION = "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb"
 CHURUI_EDITION = "6fbcc53afae1814123b9690014b47303861fa506"
 OHRID_EDITION = "d9b2fd7a97667dd0424d68138be385a6cad6041d"
+KAMISATSUNAI_EDITION = "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037"
 SURVEY_PATHS = {
+    KAMISATSUNAI_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("hudson-1991", "-ibanez", "fissure"),
+            ("kolumbo-1650", "", "iodp398"),
+            ("milos-firiplaka", "", "iodp398"),
+            ("shikotsu-1", "-tokachi", "kamisatsunai"),
+            ("toya", "-takanosu", "ichinohe"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     OHRID_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

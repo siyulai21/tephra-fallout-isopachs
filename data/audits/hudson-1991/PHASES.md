@@ -1,8 +1,10 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [133 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [134 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
 
-The [Río Ibáñez section](IBANEZ.md) adds a 110 cm minimum to the earlier survey. The [current register](ibanez-provenance.json) has 138 sections including 41 partial ones. The survey has 100 measurements, five intervals and 28 minima.
+The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 139 sections including 42 partial ones. The survey has 100 measurements, five intervals and 29 minima.
+
+The [Río Ibáñez section](IBANEZ.md) added a 110 cm minimum to the earlier survey. The [Ibáñez register](ibanez-provenance.json) had 138 sections including 41 partial ones.
 
 The [Laguna Magdalena review](#laguna-magdalena-grass-and-shrub-pits) restored two separate coarse ash beds. Those 132 survey sites comprised **100 measurements, five intervals and 27 minima**. Of 137 sections in that edition, 97 were complete and 40 partial. Five of the partial sections are interim reports and stay outside the fit. [Source hashes](magdalena-provenance.json) · [Unfitted sites](archive-magdalena.json) · [Independent searches](SEARCH.md#magdalena-and-santa-cruz)
 
@@ -10,7 +12,7 @@ The [Aysén Fjord core audit](AYSEN.md) added one 1.5–2.5 cm interval for the 
 
 The [Anónima bog and lake audit](COCHRANE.md) adds one 1 cm H3 bed in core PC0607B. That 129-site edition counted the corroborating A core and B core only once. The two further lake records remain outside the fit. Earlier comparisons below retain their original targets and methods.
 
-[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-ibanez-reported.csv) · [Fitting input](../../inputs/hudson-1991-ibanez-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
+[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/hudson-1991-ibanez-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/hudson-1991-ibanez-fitting.csv) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
 
 ## What the new survey measures
 
@@ -28,7 +30,7 @@ Starting from the [123 Phase II observations](https://github.com/siyulai21/tephr
 
 Named localities use [GeoNames CL and AR](https://download.geonames.org/export/dump/) (CC BY 4.0, checked 23 December 2026). WGS84 offsets from 72.97° W, 45.90° S put populated places 3950166 and 3874997 at 49.6 and 59.3 km, bearings 14° and 21.5°. Their 12.1 km separation agrees approximately with 13 km in the text. The location test substitutes harbour feature 11525670 at 72.83333° W for the settlement.
 
-The account of 10 cm of lapilli just beyond 10 km NE and the Fig. 23 caption about 10 km north lack a unique exposure. Fig. 24 is contoured. The 25 and 35 cm scenarios depend on different winds. Light fall at Coihaique on 10 August lacks a thickness. [Kratzmann et al. (2010), p. 347](https://doi.org/10.1016/j.jvolgeores.2009.11.021) could no longer examine in situ phase I fallout. The [thesis](https://doi.org/10.23860/diss-2317), ch. 2, describes wind fractionation of the analysed basaltic sample. None supplies another station. Later episodes including fine ash at Bahía Murta on 11 October lack a separable August thickness. Exclude lava, bombs, currents and lahars.
+The [northeast review](fissure.md) now retains the 10 cm layer just beyond 10 km NE at a sector proxy. The photo about 10 km north in Fig. 23 has no thickness of its own. Fig. 24 is contoured. The 25 and 35 cm scenarios depend on different winds. Light fall at Coihaique on 10 August lacks a thickness. [Kratzmann et al. (2010), p. 347](https://doi.org/10.1016/j.jvolgeores.2009.11.021) could no longer examine in situ phase I fallout. The [thesis](https://doi.org/10.23860/diss-2317), ch. 2, describes wind fractionation of the analysed basaltic sample. None supplies another station. Later episodes including fine ash at Bahía Murta on 11 October lack a separable August thickness. Exclude lava, bombs, currents and lahars.
 
 **Time of the interim readings.** Boletín 44, pp. 19–20, gives 3, 2, 2, 1.5 and <1 cm at Villa Cerro Castillo, Puerto Sánchez, Chile Chico, Río Tranquilo and Puerto Guadal. At 10:30 Chilean time on 13 August 1991 (14:30 UTC), event 2 was still in progress. [Kratzmann et al. (2010)](https://doi.org/10.1016/j.jvolgeores.2009.11.021), pp. 339–340, 349, 351 and Fig. 2, associate II-A with event 2. Satellite observations show plume detachment at 15:30 UTC and the event 3 restart at 20:00 UTC. An early II-A contribution is plausible. Event 1 may have contributed and the share of II-A already deposited is uncertain. None measures the final thickness of II-A. Preserve all five partial readings as ambiguous and keep the later station readings in the principal survey.
 

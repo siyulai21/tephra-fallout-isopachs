@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Nukanai and Tokachi-Ikeda](tokachi.md) add 17 observations, including a Route 38 minimum, for [399 survey sites](../../inputs/shikotsu-1-tokachi-reported.csv).
+[Kamisatsunai](kamisatsunai.md) adds 17 complete local Spfa-1 sections. The [416-site survey](../../inputs/shikotsu-1-kamisatsunai-reported.csv) includes 16 contact intervals and the 65 cm Yamato bed from this sheet. [Station decisions](kamisatsunai.csv) · [Source receipt](kamisatsunai-provenance.json)
+
+[Nukanai and Tokachi-Ikeda](tokachi.md) add 17 observations, including a Route 38 minimum, for [399 survey sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/shikotsu-1-tokachi-reported.csv).
 
 [Chūrui field columns](churui.md) · 27 beds bring the survey to 382 sites. [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-reported.csv) · [Fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-fitting.csv) · [Ledger](churui.csv) · [Provenance](churui-provenance.json)
 

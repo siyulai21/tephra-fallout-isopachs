@@ -2,7 +2,7 @@
 
 **One new site, H91-DB93.** The measured southeast package is **110–130 cm**. Use the lower endpoint as a minimum across both August falls. Its position represents a field area. Uncertainty in that position matters because the new site is closer to the vent and thicker than any in the [preceding survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d763f775184f7421e044f7c6899a9d7f4da1599c/data/inputs/hudson-1991-magdalena-reported.csv).
 
-[Source reading](Deruelle-1993.csv) · [Reported](../../inputs/hudson-1991-ibanez-reported.csv) · [Fitting](../../inputs/hudson-1991-ibanez-fitting.csv) · [Phase table](../../inputs/hudson-1991-phases.csv) · [Hashes](ibanez-provenance.json) · [Reconstruction](../../../eruptions/hudson-1991/README.md)
+[Source reading](Deruelle-1993.csv) · [Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/hudson-1991-ibanez-reported.csv) · [Fitting](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/hudson-1991-ibanez-fitting.csv) · [Phase table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/hudson-1991-phases.csv) · [Hashes](ibanez-provenance.json) · [Reconstruction](../../../eruptions/hudson-1991/README.md)
 
 ## The photographs and the field description
 

@@ -23,3 +23,11 @@ Source for the [field columns and inset](iwate/rikuchu-ono.png) is 5万分の1�
 ## Takanosu Basin
 
 [Otsuki (1991)](https://doi.org/10.5026/jgeography.100.7_1077), pp. 1083, 1085–1088, gives the Ōnodai letter locations, high-terrace profiles and identifications. [Registration controls](onodai/onodai-controls.csv) record the contributors’ readings of river bends in Fig. 6 and on the [GSI standard map](https://maps.gsi.go.jp/#13/40.1791/140.3597/). The [replay](../../audits/toya/onodai.md) identifies the image frames, accuracy checks and local inspection procedure. The [station ledger](../../audits/toya/onodai.csv) includes the three lower terraces. The article, its panels and GSI base maps remain with their publishers. [Checksums](../../audits/toya/takanosu-provenance.json)
+
+## Ichinohe and Nizatai
+
+[Sections and replay](../../audits/toya/ichinohe.md) · [Five station records](../../audits/toya/ichinohe.csv) · [File hashes](../../audits/toya/ichinohe-provenance.json)
+
+Source for the four field logs and station overlays is 5万分の1地質図幅「一戸」, 辻野匠・工藤崇・中江訓・近藤玲介・西岡芳晴・植木岳雪 (2018), 産総研地質調査総合センター. [Tuzino et al., Geology of the Ichinohe District, GSJ 05048](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05048_2018_D.pdf#page=119), pp. 109, 118, 144–145. The tephra-fallout-isopachs contributors rendered selected GSJ figures in greyscale under the [GSJ website terms](https://www.gsj.jp/license/license.html), compatible with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The station overlays retain the survey lettering and vector marks. The separate topographic base remains with the publisher. Numbered copies, enlargements, positioning and thickness interpretations are the contributors’ work.
+
+[Saijo (1987)](https://doi.org/10.5190/tga1948.39.170) supplies the Nizatai account, p. 171 and Fig. 4. The Geospatial Information Authority of Japan supplied the [district locator](https://msearch.gsi.go.jp/address-search/AddressSearch?q=岩手県二戸市仁左平) and independent map checks. Only the factual measurement and proxy coordinates are transcribed. Neither the journal pages nor GSI tiles are redistributed.

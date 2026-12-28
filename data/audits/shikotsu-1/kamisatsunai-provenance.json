@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "754dc86bde364b2590fb26fcf024094bd37051174742cba47775616e2cb50169",
+      "definition": "Preserved primary fallout including complete Spfa-1 beds at 17 Kamisatsunai sections. Hold secondary dune material and unresolved field positions outside the survey."
+    }
+  },
+  "accounts": "audits/shikotsu-1/kamisatsunai.md",
+  "previous_audit": "audits/shikotsu-1/tokachi-provenance.json",
+  "previous_revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+  "phase_register": "inputs/shikotsu-1-phases.csv",
+  "phase_sha256": "2a718dff7aa02b36dd8bc731593b7a1bcfdeb4f4f560440087de74ab1f786bb4",
+  "fitting_sha256": "928ab9c7ff1dde9422e113b30b94c31e3173cef85e0a463b3ff019dd63365e70",
+  "rows_fitted": 416,
+  "reported_events": {
+    "measurement": 238,
+    "lower_limit": 58,
+    "interval": 114,
+    "upper_limit": 6
+  },
+  "distinct_fitted_coordinates": 416,
+  "phase_rows": 427,
+  "section_counts": {
+    "complete": 351,
+    "partial": 68
+  },
+  "prior_phase_sha256": "91cb716e6d517d38c0543a32821466b0afa2c50ba3cde9514eb382af66c3c817",
+  "source_sha256": {
+    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d"
+  },
+  "files": {
+    "audits/shikotsu-1/tokachi-provenance.json": "b56099c5781f2d903eb63d319531e961d8d2d41decc166ab640e8a86617adde8",
+    "audits/shikotsu-1/kamisatsunai.csv": "36bbdc42e1a97e4127a3fe4b5bad97f9d03b3b8fc53bf1ccbded93b2bdecf06c",
+    "inputs/shikotsu-1-kamisatsunai-reported.csv": "754dc86bde364b2590fb26fcf024094bd37051174742cba47775616e2cb50169",
+    "inputs/shikotsu-1-kamisatsunai-fitting.csv": "928ab9c7ff1dde9422e113b30b94c31e3173cef85e0a463b3ff019dd63365e70",
+    "inputs/shikotsu-1-phases.csv": "2a718dff7aa02b36dd8bc731593b7a1bcfdeb4f4f560440087de74ab1f786bb4"
+  },
+  "ledger": "audits/shikotsu-1/kamisatsunai.csv",
+  "ledger_sha256": "36bbdc42e1a97e4127a3fe4b5bad97f9d03b3b8fc53bf1ccbded93b2bdecf06c",
+  "upstream_sha256": {
+    "https://www.hro.or.jp/upload/29685/kushiro58.pdf": "cd72c5a950fac987f8c0d463ea7b92adf5ddbf0a3913831f0ee40f917be0c939",
+    "https://www.gsj.jp/data/50KGM/JPG/GSH_MAP_G050_02058_1979_200dpi.jpg": "1f4004b5c71868a5a83851bb43b99540fb4f5c7cc70a3a2bb13cc6251dc9b66d"
+  }
+}

@@ -788,7 +788,9 @@ def test_firiplaka_core_intervals_and_single_section_partition():
     assert {r["Event"] for r in source} == ledger.keys()
     archive = {r["id"] for r in json.loads((root / record["archive_evidence"]).read_bytes())["sites"]}
     sites = {r["EvidenceID"]: r for r in rows(root / record["reported_file"])}
-    assert len(archive) == 36 and len(sites) == 14 and not archive.intersection(sites)
+    assert len(archive) == 36 and len(sites) == 15 and not archive.intersection(sites)
+    ash = sites["U1599A"]
+    assert int(ash["Thickness"]) == 109 - 100 and "CA7 inferred" in ash["Reference"]
     assert (root / record["file"]).read_bytes() == fitting_bytes(root / record["reported_file"])
     layers = [r for r in source if "Firiplaka" in r["Eruption"]]
     assert len(layers) == len({r["Event"] for r in layers}) == 15

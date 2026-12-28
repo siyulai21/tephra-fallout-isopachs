@@ -159,8 +159,19 @@ def provenance_reader(slug):
     elif slug in {"b-tm", "ilopango-tbj", "pinatubo-1991-layer-c"}:
         keyed = lookup(rows, "EvidenceID" if slug == "pinatubo-1991-layer-c" else "id")
 
+    additional = {}
+    if slug in {"hudson-1991", "toya"}:
+        table, key = (("fissure.csv", "EvidenceID") if slug == "hudson-1991"
+                      else ("ichinohe.csv", "Candidate"))
+        with (AUDITS / slug / table).open(encoding="utf-8", newline="") as f:
+            additional = lookup(csv.DictReader(f), key)
+
     def get(raw, number):
         identity = raw.get("EvidenceID", "")
+        if identity in additional:
+            field = additional[identity]
+            check_position(raw, field, "Lat", "Lon")
+            return identity, field["Reference"], field["Reference"].split(", ")[0]
         label = ""
         source = raw.get("Reference") or raw.get("Refs") or raw.get("Source", "")
         if slug in SURVEY_LABELS:
@@ -308,6 +319,8 @@ def provenance_reader(slug):
                 "SAN15-39": "Wulf et al. (2020) · Table S1-1",
                 "KL49": "Wulf et al. (2020) · Table 2",
             }.get(identity, f"Kutterolf et al. (2021) · Table 3, {raw['Site']}")
+        elif slug == "kolumbo-1650" and identity == "U1592A":
+            label = "Metcalfe et al. (2025) · Table S4"
         elif slug == "kolumbo-1650":
             label = f"Kutterolf et al. (2021) · Table 3, {raw['Site']}"
         elif slug == "salak-orange-tuff":

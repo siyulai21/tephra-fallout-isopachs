@@ -1,6 +1,38 @@
 # Kolumbo, 1650 CE · Atmospheric ash in the Aegean Sea
 
-[Case and maps](../../../eruptions/kolumbo-1650/README.md) · [Station register](stations.csv) · [Reported CSV](../../inputs/kolumbo-1650-reported.csv) · [Fitting CSV](../../inputs/kolumbo-1650-fitting.csv) · [Phase CSV](../../inputs/kolumbo-1650-phases.csv) · [Checksums](provenance.json)
+## Expedition 398 revision · 28 December 2026 UTC
+
+[Reported observations](../../inputs/kolumbo-1650-iodp398-reported.csv) · [Fitting observations](../../inputs/kolumbo-1650-iodp398-fitting.csv) · [Phase register](../../inputs/kolumbo-1650-phases.csv) · [Checksums and earlier edition](iodp398-provenance.json)
+
+The all-phase survey now has **13 sections, 12 measured and one minimum**. Keep the 12 POS513 casts below, including the 31 cm minimum at 16. Add a buried **6 cm** ash bed at IODP 398-U1592A in the Anafi Basin. The chemical identification is published. Atmospheric transport is an interpretation of the setting and facies. Treat the two local contacts as complete and the pulses as undivided.
+
+### A named fall candidate east of Kolumbo
+
+[Metcalfe et al. (2025), Tables 1 and S4](https://doi.org/10.1016/j.epsl.2025.119633) identify the youngest volcanic layer in CSK1A as the 1650 CE eruption. Reconcile the following records of the same layer.
+
+- [Revised Table S4](https://ars.els-cdn.com/content/image/1-s2.0-S0012821X25004315-mmc8.zip), Kolumbo row, lists working half **1H-1W, 14–20 cm**, 0.06 m. [Table S1](https://ars.els-cdn.com/content/image/1-s2.0-S0012821X25004315-mmc6.zip), sheet U1592A rows 3–6, gives archive half **1H-1A, 13–19 cm** between mud (0–13) and tuffaceous ooze (19–53). Both span 6 cm. The 1 cm shift affects depth only. [Shipboard log, p. 1](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1592.PDF#page=1) shows an isolated ash band without marked drilling disturbance, unlike the thick lapilli succession below. S4 places the Minoan unit at 1H-1W, 52 cm through 2H-6W, 60 cm.
+- [Revised Table S2](https://ars.els-cdn.com/content/image/1-s2.0-S0012821X25004315-mmc7.zip), sheet 1592A rows 3–10, names the 15–18 cm subsample Kolumbo 1650 CE. It uses shards 1, 2, 5, 6, 9 and 10 with mean normalized SiO₂ 76.24 and CaO 0.73 wt%. [Pank et al. (2026), S8 rows 5–15](https://doi.org/10.14379/iodp.proc.398.206supp.2026) also include grains 4, 8 and 11, with SiO₂ 74.19–74.42 and K₂O 3.27–3.38, consistent with Minoan admixture. The three additional grains have 1.40–1.46 wt% CaO, compared with 0.68–0.77 for the six retained in S2. The nearby Kameni marker would instead have 2.7–2.8 CaO and 2.2–2.3 K₂O (Kutterolf Part 1, Table 1). The two compilations share analyses. S8 has no trace readings here. The older, chemically similar Tephra A occurs at U1589B in [Table S5](https://ars.els-cdn.com/content/image/1-s2.0-S0012821X25004315-mmc9.zip). The explicit S4 assignment and stratigraphy resolve the working interpretation. Neither the 3 cm sample interval nor a shard proportion measures fallout.
+- [Site U1592, Table T1 and Operations](https://doi.org/10.14379/iodp.proc.398.106.2024) give 36°33.9358′ N, 25°45.6784′ E, water depth 693.11 m. Divide minutes by 60. Hole B at 36°33.9164′ N, 25°45.7027′ E is about 51 m southeast, consistent with the logged 50 m offset. B drilled ahead through this depth. Use A once.
+
+A thin undisturbed ash sheet isolated in background sediment supports settling after atmospheric dispersal. The basin could concentrate ash, and mixing or a dilute current cannot be ruled out. The chemistry alone cannot establish the transport mechanism. Omission tests the consequences of losing this control.
+
+### Other holes and search coverage
+
+[Metcalfe et al. (2026), S7](https://doi.org/10.1130/GEOL.S.31093381.v5) cover U1589, U1590 and U1593. The **three** 1650 entries in the earlier S4 add U1592A, repeat U1589B and also list 2.16 m at U1589A (1H-1W, 15 cm to 1H-CC, 57 cm). S4’s U1589A picks and thickness do not reconcile simply against the 2.18 m recovery. That unit [ends in the catcher](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1589.PDF#page=1), with tuffaceous mud, ash and lapilli. As for the four S7 recoveries below, no isolated atmospheric amount follows from this package. Across both tables that gives six distinct holes, one accepted.
+
+Screening Pank S3–S16 by the shallowest sample IDs, normalized silica, potassium and stratigraphic order also finds Kolumbo-like glass at U1600A 1H-1, 14–16 and U1600B 1H-1, 9–11 and 12–14 cm. [Visual logs pp. 1 and 14](https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1600.PDF) show a muddy lapilli-bearing surface interval at A and tuffaceous sediment at B. Neither provides a separate bounded ash bed. Retain candidates only. No new supported reading emerged in the other holes.
+
+The [Expedition 398 bibliography](https://publications.iodp.org/proceedings/398/398title.html), Crossref searches for “Kolumbo 1650 tephra fallout IODP 398” and the two Metcalfe inventories led to the tables above. Rechecking Fuller's AEG01 thesis, the full POS513 register and the four PANGAEA tables below left all earlier cast decisions intact. Searches for “Κολούμπο έκρηξη στάχτη Σαντορίνη 1650” and “Kolumbo ash Turkish lake 1650 tephra” encountered index rate limits or timeouts. Those receiving archives remain open leads. The searches provide no absence constraint.
+
+### Influence of hole U1592A
+
+The accelerated Steered Phase Shapes fits used 1,440 angles and 385 radial nodes. The anchored bulk estimate is **3.75768 km³** with the 6 cm observation (anchor 2.378 cm). Omitting U1592A gives **4.23545 km³** (anchor 1.414 cm), a 12.7% increase. Replacing 6 by 5 or 7 cm gives 3.80883 or 3.71686 km³, respectively. These are perturbations for comparison. Both halves independently give 6 cm.
+
+## Earlier 12-section survey and its model results
+
+The original field review and sensitivity results below refer to the [preceding revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/audits/kolumbo-1650). See the [current case](../../../eruptions/kolumbo-1650/README.md) for updated products.
+
+[Case and maps](../../../eruptions/kolumbo-1650/README.md) · [Station register](stations.csv) · [Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/kolumbo-1650-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/kolumbo-1650-fitting.csv) · [Phase CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/kolumbo-1650-phases.csv) · [Checksums](provenance.json)
 
 ## Which explosions are included?
 

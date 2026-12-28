@@ -8,17 +8,19 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 28 December 2026 UTC · Kamisatsunai and Expedition 398
+
+[Kamisatsunai](../../data/audits/shikotsu-1/kamisatsunai.md) contributes 17 of 36 logs. Seek clearer symbols at 2, 5, 36 and 37 and the lower contact at 28. [Tōya](../../data/audits/toya/ichinohe.md) adds four Ichinohe ranges and provisional Nizatai. [Hudson](../../data/audits/hudson-1991/fissure.md) adds a northeast Phase I minimum at a sector position. Seek the field location.
+
+[Kolumbo](../../data/audits/kolumbo-1650/README.md) gains a 6 cm bed named in Table S4. At [Milos](../../data/audits/milos-firiplaka/README.md) check the inferred CA7 match and 9 cm contacts at U1599A against GEODESC. Geographic measured loss increased.
+
+Keep KO core LV27-8-4 on hold. [Nürnberg](https://doi.org/10.1594/PANGAEA.68073) lists light grey ash at 154–157 cm overlapping clay. Only 1 cm overlaps the [153–155 cm interval](https://doi.org/10.1594/PANGAEA.780657). Seek a photograph. Calbuco CAL073–079 still need field clarification of the provisional submillimetre reports.
+
 ## Handover on 28 December 2026 UTC · Tokachi and Lake Ohrid
 
 [Tokachi](../../data/audits/shikotsu-1/tokachi.md) adds 17 sections after checking 46 logs. Seek a better basal contact at NU89-02 and a direct comparison of NU89-12 and Y00-105. [Lake Ohrid](../../data/audits/Campanian-Ignimbrite/occurrence-review/ohrid/README.md) replaces the pooled 16–35 cm range with separate upper and lower terrace cores. Seek ship positions and check sediment focusing at Co1201.
 
 [Novarupta](../../data/audits/novarupta-1912/KASHVIK.md) adds eight stations. Prioritize field ties for G19-02 and G19-20 before interpreting the change in joint volume. [Toba](../../data/audits/YTT/sonne.md) refines 36KL by 35 m. Keep Hudson catchment 39 on hold for reworking on steep slopes ([Estero el Alto](https://hdl.handle.net/11594/2614), pp. 6–7, 11 and 19–20).
-
-## Handover on 28 December 2026 UTC · Chūrui and Lake Tamar
-
-[Chūrui](../../data/audits/shikotsu-1/churui.md) adds 27 Spfa-1 sections. [Aira](../../data/audits/aira-osumi/joetsu.md) adds ten cores and peat sections. [Aso-4](../../data/audits/Aso-4/occurrence-review/nojiri.md) corrects LM8 and NJ88. [Kikai](../../data/audits/kikai-akahoya/honshu.md) gains two undivided distal beds.
-
-[Lake Tamar](../../data/audits/monte-burney-mb2/TAMAR.md) reduces MB2 volume by 21%. Seek a direct measurement and a lake-focusing check. Recover the field positions for [Griggs](../../data/audits/novarupta-1912/GRIGGS.md) and a whole-fall thickness near [Paradise Falls](../../data/audits/mount-st-helens-1980/PARADISE.md). [Reclus](../../data/audits/reclus-r1/README.md) still needs a core tie at Río Rubens.
 
 ## Session cadence
 

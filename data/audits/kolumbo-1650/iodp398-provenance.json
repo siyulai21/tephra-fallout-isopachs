@@ -1,0 +1,89 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Kolumbo CA1, September–December 1650 CE. All primary airborne phases preserved together in marine ash. Exclude density currents, undivided flow mixtures and redeposition. Include U1592A.",
+      "sha256": "b916861563b6c7faedb89f8a5b90ded3a62fcfef991d3c04edb07aa4f76e83be"
+    }
+  },
+  "accounts": "audits/kolumbo-1650/README.md",
+  "previous_audit": "audits/kolumbo-1650/provenance.json",
+  "previous_revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
+  "phase_register": "inputs/kolumbo-1650-phases.csv",
+  "prior_phase_sha256": "88b0c99f815eed30d9e063777bcf6afd198cdaf83b330e7f9ab556b77cb7f6a7",
+  "phase_sha256": "32c628adf2a08ad52aa63f19d3ecc1a46fe01db26e926f9e173d9228a2a7beed",
+  "fitting_sha256": "e0b73a1249e808e7aeeaa64f54b1e969dd64e78a4300a0deefc0d494f6a99b4a",
+  "rows_fitted": 13,
+  "reported_events": {
+    "measurement": 12,
+    "lower_limit": 1
+  },
+  "distinct_fitted_coordinates": 13,
+  "phase_rows": 13,
+  "section_counts": {
+    "partial": 2,
+    "complete": 11
+  },
+  "section_completeness": {
+    "sections": {
+      "partial": 2,
+      "complete": 11
+    },
+    "phase_rows": {
+      "partial": 2,
+      "complete": 11
+    }
+  },
+  "vent_lonlat": [
+    25.484,
+    36.527
+  ],
+  "unit": "cm",
+  "added_section": {
+    "EvidenceID": "U1592A",
+    "Site": "IODP 398-U1592A",
+    "Lon": "25.76130667",
+    "Lat": "36.56559667",
+    "Thickness": "6",
+    "Vent Lon": "25.484",
+    "Vent Lat": "36.527",
+    "Kind": "measurement",
+    "Limit_cm": "",
+    "Lower_cm": "",
+    "Upper_cm": "",
+    "Reference": "Metcalfe et al. (2025), 10.1016/j.epsl.2025.119633 Table S4, Kolumbo 1650 CE, 398-U1592A-1H-1W 14–20 cm (0.06 m). S1 U1592A row 4, 13–19 cm in archive half. Atmospheric settling inferred."
+  },
+  "source_sha256": {
+    "10.14379/iodp.proc.398.206supp.2026 398206suppmat.zip": "77b9e040c29aed4279c16b81655789451cb5937d6870c53a14a168238e95bbc1",
+    "10.14379/iodp.proc.398.206supp.2026 SupplementaryTablesS1-S16.xlsx": "b10db9937b13a0eecd40d5e3d0684bb643e1c7caa8a237498e19c92738cd5908",
+    "10.14379/iodp.proc.398.206.2026 HTML": "dd6927f3f3cfab6f25fc1111e0a0af3c0a95dec5d40be8d784d5c9786631e1d0",
+    "10.14379/iodp.proc.398.102.2024 HTML": "c1234ec9c5dac240fcc450376f4bdd37eeb7fff8f021d5e00d53969866c66260",
+    "https://publications.iodp.org/proceedings/398/398_VCD_legend.PDF": "e440430b0437863a57e16ca30cdcd61ac11bc27d80066df60dfa12f6d33cd34b",
+    "https://www.pangaea.de/expeditions/events/POS513?format=textfile": "d8537b95534f8b90150fa26296077119668f50d3b5458971a6b0e238d1ad7041",
+    "https://ndownloader.figshare.com/files/40754423": "7becbd3f20a3f1ccfa9c8d6ea2b16879cb2a0cdacaebb65caa230b856a98c246",
+    "https://ndownloader.figshare.com/files/40754453": "89b127bec4b8fa3f9ea15aa7f26d3fd30b3341d20686b8f7aedcdb3bd9be0df2",
+    "10.1594/PANGAEA.937486": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326",
+    "10.1594/PANGAEA.937494": "53b38f44dc035d8503b1d0241f7d6043706c3cc7ba0178ec338e58e5ebec5ea4",
+    "10.1594/PANGAEA.937662": "7c12146d5163ea9262e28bf324016a77c34b77310e4c968ae54dd902c6b7b545",
+    "10.1594/PANGAEA.937655": "6b1449374d91bb700bb13c99cf6a7411be8b66c12ad43025fb0dcdc8b6a92b22",
+    "10.1016/j.epsl.2025.119633 Cardiff author repository PDF": "c35fb6c2f6c3be16a4d8b4c48bd1b6d1e89454c13790b1144cd7de199f66b602",
+    "10.1016/j.epsl.2025.119633 mmc6.zip Table S1": "62c38e98586c3930f6333367ff47f5f9429bbc1c7aeb8355702dad392efc89c1",
+    "10.1016/j.epsl.2025.119633 mmc7.zip Table S2 revised": "cf04bb8bcae016bd5400d513e9a60185ba98d389013a3c97b85584498a139321",
+    "10.1016/j.epsl.2025.119633 mmc8.zip Table S4 revised": "b189c82ee0cf54003ee8213b0cedbe846591404dbda7277ef08bf3f89f4e3478",
+    "10.1016/j.epsl.2025.119633 mmc9.zip Table S5 revised": "3da0c53e1703847109a868325f6c4083abbc7d043c616fd8918115632c52a7e3",
+    "10.1130/GEOL.S.31093381.v5 Table S7": "9c8339a8972b9dd446fabee0a0fa98d0eb4d0be82874fd34b0753ec1e13e76c1",
+    "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1589.PDF": "b0e65a1ef7b491c047e7cc8d0a7fade70615bdd136617a9d31584fc2b6b5d39f",
+    "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1590.PDF": "81fe10109963210d79f448bcce1b34595a196a78c9df311eed86b770a0d7198f",
+    "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1592.PDF": "89966218603eb1df9bbb7361fc32b31a22c84c4bfb30d3061c01088e717e176a",
+    "10.14379/iodp.proc.398.106.2024 tables ZIP": "19e145cbe5bf023b3c2d2eaaee77e45f52cffd0a3837f42313bd56b9ee12d24a",
+    "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1593.PDF": "7e4069efe827c87f940cb1d17c567b00c948207077b9f527a46e6bdb92e19a9d",
+    "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1600.PDF": "79e9bd968318a6d70a66b1bff0a9a60350abead1e429fd407fb713b9d08b63aa",
+    "10.14379/iodp.proc.398.114.2024 tables ZIP": "aa2dec2bedc8790eb067c3adf7ef71b162202ee796489d52744cf0db2a60e638"
+  },
+  "files": {
+    "audits/kolumbo-1650/provenance.json": "fc98da872f52f399fc58ac3e43954c14842f7e7595c536621cf1f5d3cb2d4b12",
+    "audits/kolumbo-1650/stations.csv": "a3297948b83cec2b183858556e6922f774512b53bdbddf29b296f780e0b491e1",
+    "inputs/kolumbo-1650-iodp398-reported.csv": "b916861563b6c7faedb89f8a5b90ded3a62fcfef991d3c04edb07aa4f76e83be",
+    "inputs/kolumbo-1650-iodp398-fitting.csv": "e0b73a1249e808e7aeeaa64f54b1e969dd64e78a4300a0deefc0d494f6a99b4a",
+    "inputs/kolumbo-1650-phases.csv": "32c628adf2a08ad52aa63f19d3ecc1a46fe01db26e926f9e173d9228a2a7beed"
+  }
+}

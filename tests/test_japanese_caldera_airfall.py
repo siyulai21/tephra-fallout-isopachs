@@ -71,15 +71,28 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     tokachi_logs = read_csv(ROOT / "data/audits/shikotsu-1/tokachi.csv")
     tokachi = {r["Candidate"]: r for r in tokachi_logs if r["Decision"] == "accept"}
     assert len(tokachi_logs) == 46 and len(tokachi) == 17
+    columns = read_csv(ROOT / "data/audits/shikotsu-1/kamisatsunai.csv")
+    kamisatsunai = {r["Candidate"]: r for r in columns if r["Decision"] == "accept"}
+    assert len(columns) == 36 and len(kamisatsunai) == 17
+    assert {"KS79-20", "KS79-32", "KS79-28"}.isdisjoint(current)
+    for key, field in kamisatsunai.items():
+        if key == "KS79-19":
+            continue
+        span = int(field["BaseY"]) - int(field["TopY"])
+        scale = float(field["ScalePxPerMetre"])
+        assert int(field["Lower_cm"]) == 100 * (span - 6) // (scale + 4)
+        assert int(field["Upper_cm"]) == -(-100 * (span + 6) // (scale - 4))
     assert {"NU89-02", "NU89-15"}.isdisjoint(tokachi)
     assert {"CH03-12", "CH03-15", "CH03-17"}.isdisjoint(churui)
     assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
-                             *chitose, *taisho, *obihiro, *churui, *tokachi]
-    for key, log in (taisho | obihiro | churui | tokachi).items():
+                             *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai]
+    for key, log in (taisho | obihiro | churui | tokachi | kamisatsunai).items():
         row = current[key]
         assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
         if key == "CH03-01":
             assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "15"
+        elif key == "KS79-19":
+            assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "65"
         elif key == "NU89-19":
             assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "45"
         elif log["Kind"] == "lower_limit":
