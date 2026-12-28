@@ -54,10 +54,13 @@ def split_archive(page):
 def input_page(records):
     lines = [
         "# Accepted datasets", "",
-        "Download the observations as reported in the field or as used in the fit. "
-        "The fitting table treats a reported minimum as a point at that value. "
+        "Use the phase register for the [primary single and joint SPS fits]"
+        "(../../docs/methods/section-evidence.md). Minima initialize the shape at threshold and "
+        "contribute an exceedance probability in the conditional update.", "",
+        "Reported and fitting CSVs reproduce the signed source survey. Only this survey keeps "
+        "the point convention for minima throughout fitting. "
         "The two tables share the same site order. Where one table serves both roles, it appears once.", "",
-        "The mapped fallout identifies the reconstruction target. Check the field evidence for "
+        "The mapped fallout identifies the source survey target. Check the field evidence for "
         "incomplete sections and later beds before combining thicknesses.", "",
         "| Eruption and mapped fallout | Download | Field evidence |", "|---|---|---|",
     ]

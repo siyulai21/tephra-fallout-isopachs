@@ -44,7 +44,7 @@ Include the site list even where thickness cells are blank. A site name, core ID
 
 Site-derived principal bounds belong in the accepted CSV. A separate inventory passed with `--archives` gives predictions at inspected or occurrence-only sites and probabilities at declared ceilings. A core already in the fitting CSV contributes one likelihood. [Archive records](methods/archive-evidence.md)
 
-Use the [intake template](../templates/README.md) for the observation schema. Preserve original lower-only records in the source CSV and generate point-at-minimum rows in the registered fitting input. [Observation rules](methods/reported-minimum-fitting.md)
+Use the [intake template](../templates/README.md) for the observation schema. Preserve original lower-only records in the source CSV and generate marked point rows for signed survey replay. Keep `lower_limit` in the phase register for one-sided section fitting. [Observation rules](methods/reported-minimum-fitting.md)
 
 ## Search beyond the submitted table
 
@@ -113,7 +113,7 @@ For a revision, record the preceding commit, input and fit identity. Preserve th
 ## Observation maps after an input change
 
 1. Rebuild and verify the [catalogue and web atlas](../scripts/README.md#public-observations-and-web-atlas). Link the case to `https://siyulai21.github.io/tephra-fallout-isopachs/#<slug>` and its registered CSVs. Retain the signed three-scale isopach preview. For a new or moved vent rebuild the [relief](../scripts/README.md#phase-layers-and-relief).
-2. Check **All sites**, then find a location by name and ID. Inspect labels, coincident sites, exact coordinates, source rows, citations, both range endpoints and the event used in fitting. A reported minimum keeps its ≥ qualifier even when the fit uses a point. Check the site and phase CSV downloads against the registered edition. Keep the evidence for every section distinct from the survey total.
+2. Check **All sites**, then find a location by name and ID. Inspect labels, coincident sites, exact coordinates, source rows, citations, both range endpoints and the event used in fitting. Check the ≥ qualifier on minima and distinguish the signed survey event from the current section event. Check the site and phase CSV downloads against the registered edition. Keep the evidence for every section distinct from the survey total.
 3. Review the terrain and shorelines at each scale. Check cores, islands and coastal sites against the full-resolution mask. Resolve conflicts using independent controls. Document the boundaries, date, licence, transforms and hashes of any replacement. Keep station coordinates fixed. [Calbuco lake control](../data/audits/calbuco-2015/WATER.md) · [La Palma checks](../data/audits/tajogaite-2021/POSITION.md) · [Elevation tiers](../src/empirical_isopach/assets/relief/README.md)
 
 ## Local equivalent

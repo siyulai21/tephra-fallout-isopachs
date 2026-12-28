@@ -47,7 +47,7 @@ Use the strongest joint statement that applies to the **same site, horizon, phas
 | Evidence for original local fallout | Reported and fitting treatment |
 |---|---|
 | Complete bed or source-supported approximate measurement | Record the thickness and original precision as a measurement. Preserve the source qualifier. |
-| Minimum only | Report `Kind=lower_limit` and its positive `Limit_cm`. Fit and plot a point at that value at every distance and bearing. Preserve `Reported_lower_limit_cm` in the fitting table. Score the held-out minimum as an exceedance in field validation. |
+| Minimum only | Preserve `Kind=lower_limit` and positive `Limit_cm`. [Section SPS](section-evidence.md) restores the one-sided event after threshold initialization. Keep `Reported_lower_limit_cm` for [signed survey replay](reported-minimum-fitting.md). |
 | Ceiling only | Report `Kind=upper_limit` and its positive `Limit_cm`. Keep the upper-censored event in the fit and the upper-limit symbol on the map. |
 | Both endpoints | Report one `Kind=interval` row with positive, ordered `Lower_cm` and `Upper_cm`. Fit the probability between both endpoints. |
 | Quantified component, positive occurrence, inspected non-detection or unresolved lead | Preserve the component, inventory, relative depth ordering, field recognition threshold or evidence of reach, coordinates and source. Record the specific missing measurement or assumption, the search already made and what would resolve it. Compare at the actual site where useful. Keep an uncalibrated transfer as an explicit sensitivity. |

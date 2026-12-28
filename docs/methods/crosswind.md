@@ -1,6 +1,6 @@
 # Crosswind thinning and complete sections
 
-**Earlier experiment.** The [publication model](regional-flanks.md) retains the transport transition and strengthens rear thinning. Its additional forward-support condition limits activation at survey boundaries. The separate near-vent experiment is off.
+**Earlier experiment.** The [Regional Reach model](regional-flanks.md) retains the transport transition and strengthens rear thinning. Its additional forward-support condition limits activation at survey boundaries. The separate near-vent experiment is off.
 These are separate choices. One can thin the base, change what the section constrains,
 or allow a pooled unit to have two lobes while leaving its parent field fixed.
 
@@ -41,7 +41,7 @@ Never add an accompanying total again. The section report lists the source rows,
 
 Fit one sequence field. At an exactly measured complete section, condition composition on 10/15 and 5/15 even if the regional prediction is 20 cm.
 Unnamed beds participate in the denominator. Other phase readings keep their cm likelihood conditional on the predicted field.
-This two-stage estimate omits joint uncertainty. A minimum is fitted at its threshold under [repository policy](reported-minimum-fitting.md).
+This two-stage estimate omits joint uncertainty. This prototype uses the [historical survey point convention](reported-minimum-fitting.md).
 Among 26 registers on bdcad3a3, 712 of 3,722 sections are complete, 493 have exact totals and 150 of those have multiple beds.
 At Pollena, four spatial folds holding the same training-only section field fixed gave 74/114 measured phase readings within a factor of two with local denominators versus 73/114 without. Both satisfied 33/63 minima. The latter failures matter.
 

@@ -22,7 +22,7 @@ BEARINGS = 48
 
 
 def event(data, mu, *, robust=None):
-    """Log-cm discrepancy and score derivative, with threshold fits for minima."""
+    """Score encoded events. Restore marked minima with reported_bounds() for survival."""
     sd = np.hypot(LOG2, data.log_sd)
     loss = .5*((mu-data.log_value)/sd)**2 + np.log(sd*np.sqrt(2*np.pi))
     grad = (mu-data.log_value)/sd**2

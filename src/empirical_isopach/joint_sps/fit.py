@@ -152,7 +152,7 @@ def calibration_objective(table, sections, components, target, factor):
         raise ValueError("Need a positive reference volume and factor of at least one")
     terms = list(_evidence(table, sections, components))
     volumes = np.log([c.volume() for c in components])
-    precision = np.array([1. if c.name == EXCESS else np.log(1.5)**-2 for c in components])
+    precision = np.array([1. if c.owner == EXCESS else np.log(1.5)**-2 for c in components])
 
     def objective(a):
         value, gradient = .5 * (a * a) @ precision, a * precision
@@ -204,7 +204,8 @@ class Joint:
 
     @property
     def named_km3(self):
-        return sum(v for key, v in self.volumes.items() if key != EXCESS)
+        return sum(c.volume(a) for c, a in zip(self.components, self.offsets, strict=True)
+                   if c.owner != EXCESS)
 
     def log_components(self, xy):
         return np.column_stack([c.logs(xy) for c in self.components]) + self.offsets
@@ -221,7 +222,9 @@ class Joint:
     def total_grid(self, *, named_only=False):
         grids = self.grids()
         if named_only:
-            grids.pop(EXCESS, None)
+            for c in self.components:
+                if c.owner == EXCESS:
+                    grids.pop(c.name)
         field = next(iter(grids.values()))
         total = logsumexp([g.log10_cm * np.log(10.) for g in grids.values()], axis=0)
         return replace(field, log10_cm=total / np.log(10.))
