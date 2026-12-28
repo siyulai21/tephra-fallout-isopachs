@@ -1019,6 +1019,23 @@ def test_novarupta_buried_sections_keep_their_distal_scope():
     assert groups["656K2"][0]["SectionCompleteness"] == "partial"
 
 
+def test_kelud_largest_clasts_do_not_replace_blanket_thickness():
+    groups = sections("kelud-2014")
+    sizes = 0
+    for station in read(DATA / "audits/kelud-2014/field.csv"):
+        bed, = groups[station["SectionID"]]
+        thickness = Decimal(station["thickness_mm"])
+        assert bed["Kind"] == "measurement" and Decimal(bed["Thickness"]) * 10 == thickness
+        clast = station["largestClast_mm"]
+        if clast:
+            sizes += 1
+            ratio = float(Decimal(clast) / thickness)
+            assert f"maximum clast {clast} mm ({ratio:.3g}× deposit thickness)" in bed["Reference"]
+        else:
+            assert "maximum clast" not in bed["Reference"]
+    assert sizes == 32
+
+
 def test_kelud_whole_local_falls_keep_their_observed_units():
     groups = sections("kelud-2014")
     for key in ("GS1", "GS2", "GS3", "GS4", "GF2", "GF5"):
@@ -1494,7 +1511,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 34
+    assert len(ledger) == len(groups) == len(survey) == 35
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1507,9 +1524,11 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == audit["distinct_fitted_coordinates"] == 33
-    assert survey["STU1"]["Thickness"] == "1.5"
-    assert positions["-72.821166667", "-53.482166667"] == {"STU1"}
+    assert len(positions) == audit["distinct_fitted_coordinates"] == 34
+    assert "STU1" not in survey and ("-72.821166667", "-53.482166667") not in positions
+    assert positions["-72.8250", "-53.4817"] == {"STU-W"}
+    assert positions["-72.8203", "-53.4820"] == {"STU-E"}
+    assert {survey[k]["Thickness"] for k in ("STU-W", "STU-E")} == {"1.5"}
     assert survey["ES1"]["Thickness"] == "2"
     assert positions["-72.252725455", "-52.564217832"] == {"ES1"}
     assert positions["-72.943600000", "-52.790716667"] == {"GC1"}
@@ -1647,7 +1666,9 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 124
+    assert len(toya) == len(survey) == 126
+    for key, bounds in (("OS19-B", (70, 120)), ("ST99-07", (10, 10))):
+        assert bounds == endpoints(toya[key][0]) == endpoints(survey[key])
     for field in read(DATA / "audits/toya/ichinohe.csv"):
         key = field["Candidate"]
         bed, = toya[key]
@@ -3572,8 +3593,8 @@ def test_oruanui_contacts_and_core_qualifiers():
         assert xy == pytest.approx((float(bed["Lon"]), float(bed["Lat"])), abs=1e-6)
     cores = read(audit / "cores.csv")
     assert len(cores) == 35
-    # The original marine ledger keeps its original decisions. The Hawke
-    # edition infers local widths at four additional paired Kk depths.
+    # Kohn (1973), p. 63, distinguishes muddy hosts (9 and 10)
+    # from the two mineral-checked clean beds (21 and 24).
     slope = {"F681", "F595", "F592", "F591"}
     for key, cm in (("On2018B", "3"), ("OB16-T02", "2.5")):
         bed, = logs[key]
@@ -3583,7 +3604,11 @@ def test_oruanui_contacts_and_core_qualifiers():
         if key in slope:
             top, base = map(int, core["Kk_depth_cm"].split("-"))
             assert core["Fig7D_cm"] == "-"
-            assert logs[key][0]["Thickness"] == str(base - top)
+            bed, = logs[key]
+            if key in {"F681", "F595"}:
+                assert (bed["Kind"], bed["Limit_cm"], bed["Thickness"]) == ("upper_limit", str(base - top), "")
+            else:
+                assert (bed["Kind"], bed["Thickness"]) == ("measurement", str(base - top))
         elif core["Reported_cm"] == "-":
             assert key not in logs
             continue

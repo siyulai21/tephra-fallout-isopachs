@@ -47,9 +47,9 @@ An audit traces a published measurement or bound to a site, records its units an
 | Laacher See | [Buchholz and Meerfelder Maar](Laacher-See/second-review/buchholz.md) · LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [El Toro drive boundary](maca-mac1/core-review.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
-| Mazama | [Palmer Lake quarry](Mazama/palmer.md) · [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Mazama | [Rainier trail and roadcuts](Mazama/GUIDE.md) · [Palmer Lake quarry](Mazama/palmer.md) · [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) · [Valley and core assignments](mentolat-men1/core-review.md) |
-| Monte Burney MB2 | [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
+| Monte Burney MB2 | [Lake Stewart drill marks](monte-burney-mb2/basin.md) · [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
 | Milos, Firiplaka | [CA7 core contacts, dating and attribution](milos-firiplaka/README.md) · [Poseidon stations and exclusions](milos-firiplaka/stations.csv) |
 | Minoan | [POS513 station fixes](Minoan/occurrence-review/poseidon.md) · Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
@@ -78,11 +78,11 @@ An audit traces a published measurement or bound to a site, records its units an
 | Sii Aks (Tseax), c. 1700 | [Satellite and main-cone fall](sii-aks-1700/README.md) from [96 table rows](sii-aks-1700/field.csv) and [57 mapped marks](sii-aks-1700/marks.csv). |
 | Spurr, Crater Peak, 1992 | [1992 minimum thicknesses](spurr-1992/README.md#all-phase-reconstruction) · [June, August and September surveys](spurr-1992/README.md#separate-episode-surveys) · [Photographs and archive positions](spurr-1992/archives/README.md) · [Validation design for narrow surveys](spurr-1992/FORECAST-PLAN.md) |
 | Sunset Crater, c. 1085 CE | [Sequence and survey audit](sunset-crater-1085/README.md), [station checks](sunset-crater-1085/stations.csv) and [column contacts](sunset-crater-1085/columns.csv). |
-| Tōya | [Sapporo and Minami-Naganuma cores](toya/nopporo.md) · [Ōnodai terraces](toya/onodai.md) · [Field review](toya/README.md) · [Rikuchū-Ōno logs](toya/rikuchu-ono.md) |
+| Tōya | [Iwanai and Kakumazaki](toya/iwanai.md) · [Sapporo and Minami-Naganuma cores](toya/nopporo.md) · [Ōnodai terraces](toya/onodai.md) · [Field review](toya/README.md) · [Rikuchū-Ōno logs](toya/rikuchu-ono.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
-| Taupō Ōruanui | [Auckland and South Hawke Bay](taupo-oruanui/hawke.md) · [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
+| Taupō Ōruanui | [Mixed and clean ash](taupo-oruanui/paoanui.md) · [Auckland and South Hawke Bay](taupo-oruanui/hawke.md) · [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
 | Upper Scoriae 1 | [Two Santorini falls and marine ash](upper-scoriae-1/README.md) · [Rim stations](upper-scoriae-1/rim.png) · [Core decisions](upper-scoriae-1/stations.csv) |
 | Upper Scoriae 2 | [Santorini fallout](upper-scoriae-2/README.md) · [Caldera stations](upper-scoriae-2/marks.csv) · [Offshore casts](upper-scoriae-2/stations.csv) |
 | Vourvoulos | [Santorini and core LC21](vourvoulos/README.md) · [Field readings](vourvoulos/marks.csv) · [Registration](vourvoulos/controls.csv) |
