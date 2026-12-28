@@ -538,7 +538,6 @@ def build():
         data = list(records)
         files[audit / filename] = csv_bytes(list(data[0]), data)
     kagoshima, phases = phase_register(rows, groups, profiles, yana)
-    files[inputs / f"{SLUG}-phases.csv"] = phases
     receipt = audit / "provenance.json"
     files[audit / "kagoshima-provenance.json"] = json_bytes(dict(
         json.loads(files.pop(receipt)), phases_sha256=sha256(kagoshima).hexdigest(),
@@ -558,6 +557,31 @@ def build():
                        "10.5026/jgeography.104.6_865": "f2e87437e35c5b921bd52fa5991e77b6a59ebd5ebcf857e404997152dea25d2f",
                    })
     files[audit / "honshu-provenance.json"] = json_bytes(current)
+
+    # None of the JMA records resolves Unit A. Preserve the opening survey.
+    ledger = audit / "boreholes.csv"
+    logs = read_csv(ledger)
+    if [r["SectionID"] for r in logs] != ["JMA-V40", "JMA-V42", "JMA-V23", "JMA-V48"]:
+        raise ValueError("Check the JMA K-Ah core register")
+    combined = phases + phase_bytes(logs).split(b"\n", 1)[1]
+    files[inputs / f"{SLUG}-phases.csv"] = combined
+    base = "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_"
+    cores = {
+        "09": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+        "08": "d4455a60078154a6f289f9f0ccea698f4dbe20ddf1ed5e62e9742f472adbb85d",
+        "06": "3da3abc0b934acce563e51ca3c062ae28739989dfc708191a553958d1a681cd9",
+        "H23_02": "26d81d7ff6d41b028892f1697224dddc7e3444f2fbcb23eb7dee759264f9aaa4",
+    }
+    current["distal_sources"].update({f"{base}{k}.pdf": v for k, v in cores.items()})
+    current.update(previous_revision="0da40736e8bf73a73e6bc0af6c7d543f88983109",
+                   previous_audit="audits/kikai-akahoya/honshu-provenance.json",
+                   accounts="audits/kikai-akahoya/boreholes.md",
+                   rows_reviewed=current["rows_reviewed"] + len(logs),
+                   prior_phase_sha256=current["phases_sha256"],
+                   phases_sha256=sha256(combined).hexdigest(),
+                   ledger="audits/kikai-akahoya/boreholes.csv",
+                   ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
+    files[audit / "boreholes-provenance.json"] = json_bytes(current)
     return files
 
 

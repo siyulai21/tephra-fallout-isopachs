@@ -158,7 +158,7 @@ def build(unit, verify):
     for i, row in enumerate(selected, start=2):
         row["accepted_csv_row"] = i
     columns = [*FIELDS, "raw", "location", "decision", "original", "accepted_csv_row"]
-    publish(case_dir / "localities.csv", csv_bytes(columns, rows))
+    localities = rows
     sources = [*sorted(WORKBOOKS / f for f in BOOKS), *sorted(p for p in SOURCES.iterdir() if p.is_file() and p.suffix != ".md")]
     if unit == "P2":
         review = SOURCES / "anei-review"
@@ -182,9 +182,25 @@ def build(unit, verify):
         current.extend(read_soil_pits(ROOT / "data/sources/sakurajima-anei"))
         if len({r["EvidenceID"] for r in current}) != len(current):
             raise ValueError("Duplicate An-ei soil pit")
-        survey = canonical / "sakurajima-anei-soil-pits-reported.csv"
+        survey = previous / "sakurajima-anei-pre-seto-reported.csv"
         publish(survey, csv_bytes(FIELDS, current))
-        publish(canonical / "sakurajima-anei-soil-pits-fitting.csv", fitting_bytes(survey))
+        publish(previous / "sakurajima-anei-pre-seto-fitting.csv", fitting_bytes(survey))
+
+        # Core No. 1 gives a conditional ceiling across the unresolved P1/P2 contact.
+        with (case_dir / "seto.csv").open(encoding="utf-8") as stream:
+            bed, = csv.DictReader(stream)
+        if (bed["EvidenceID"], bed["Kind"], bed["Limit_cm"]) != ("JMA-V43", "upper_limit", str(802 - 515)):
+            raise ValueError("Check the Kurokami Seto pumice interval")
+        current.append({k: bed[k] for k in FIELDS})
+        # Keep the historical review counts and source rows intact. The four
+        # intervening pits have their own ledger. Row numbers include the header.
+        localities = [*rows, dict(current[-1], raw="5.15–8.02 m", location="JMA-V43, No. 1, pp. 357, 363",
+                                 decision="Conditional P2 ceiling within an unresolved P1/P2 package.",
+                                 accepted_csv_row=len(current) + 1)]
+        survey = canonical / "sakurajima-anei-seto-reported.csv"
+        publish(survey, csv_bytes(FIELDS, current))
+        publish(canonical / "sakurajima-anei-seto-fitting.csv", fitting_bytes(survey))
+    publish(case_dir / "localities.csv", csv_bytes(columns, localities))
     provenance = dict(cases={"principal": dict(definition=f"{name} ({unit}) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
             sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
             rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),

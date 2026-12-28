@@ -362,10 +362,12 @@ def test_sakurajima_pit_depths_and_bounded_packages():
     slug = "sakurajima-anei"
     survey = expanded_rows(slug)
     groups = sections(slug)
-    before = read(DATA / TABLES[slug]["previous_inputs"][0]["reported_file"])
+    soil_pits, akechi, *_ = TABLES[slug]["previous_inputs"]
+    assert list(survey.values())[:101] == read(DATA / soil_pits["reported_file"])
+    before = read(DATA / akechi["reported_file"])
     assert list(survey.values())[:97] == before
     pits = read(DATA / "sources/sakurajima-anei/soil-pits.csv")
-    assert list(survey.values())[97:] == pits
+    assert list(survey.values())[97:101] == pits
     for number, top, base in [(1, 20, 230), (17, 45, 60), (18, 30, 50), (165, 40, 46)]:
         key = f"KS64-{number:03d}"
         bed, = groups[key]
@@ -465,7 +467,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 103
+    assert len(groups.keys() - original) == 107
     for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15"),
                         ("KA-NJ88", "0.2"), ("KA-NKM-1", "0.1")):
         bed, = groups[station]
@@ -533,7 +535,7 @@ def test_kikai_components_and_distal_markers():
         assert (row["SectionCompleteness"] == "partial") == (
             key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
-                    "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18"})
+                    "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -1575,7 +1577,7 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 125
+    assert len(aso) == 126
     assert endpoints(aso["HOK-SHIBETSU"][0]) == (10, 15)
     bt22, = aso["BIWA-BT22"]
     assert (bt22["Lon"], bt22["Lat"], bt22["Limit_cm"]) == ("136.0509918", "35.2481940", "2")
@@ -1598,7 +1600,7 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 99
+    assert len(toya) == len(survey) == 120
     for field in read(DATA / "audits/toya/ichinohe.csv"):
         key = field["Candidate"]
         bed, = toya[key]
@@ -3827,3 +3829,55 @@ def test_makushin_valley_airfall_sections():
     assert (upper["Lower_cm"], upper["Upper_cm"]) == ("195", "223")
     assert (totals["M659"]["Lower_cm"], totals["M659"]["Upper_cm"]) == ("45", "52")
     assert {r["Phases"] for r in groups["M2224"]} == {"Lower", "Ash"}
+
+
+def test_futamata_falls_exclude_the_two_current_deposits():
+    beds = sections("sakurajima-bunmei")["JMA-V45"]
+    contacts = [(165, 221), (221, 291), (291, 360), (705, 795), (795, 853), (853, 1075), (1520, 1856)]
+    assert [int(b["Thickness"]) for b in beds] == [base - top for top, base in contacts]
+    assert len({b["Phases"] for b in beds}) == len(beds)
+    assert all(b["SequenceScope"] == "single_phase" and b["PhaseAttribution"] == "certain" for b in beds)
+    total = expanded_rows("sakurajima-bunmei")["JMA-V45"]
+    assert {(b["Lon"], b["Lat"]) for b in beds} == {(total["Lon"], total["Lat"])}
+    assert int(total["Thickness"]) == 1856 - 165 - (705 - 360) - (1520 - 1075) == 901
+
+
+def test_jma_contacts_and_host_ceilings():
+    for slug, key, top, base in [
+        ("sakurajima-anei", "JMA-V43", 515, 802), ("aira-osumi", "JMA-V35", 6253, 6310),
+        ("kikai-akahoya", "JMA-V23", 72, 122), ("kikai-akahoya", "JMA-V48", 405, 480),
+    ]:
+        bed, = sections(slug)[key]
+        assert (bed["Kind"], bed["Limit_cm"], bed["Thickness"]) == ("upper_limit", str(base - top), "")
+        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("partial", "unknown")
+        if slug != "kikai-akahoya":
+            assert endpoints(expanded_rows(slug)[key]) == (0, base - top)
+    ash, = sections("aso-4")["JMA-V12"]
+    assert endpoints(ash) == (1820 - 1800, 20)
+    kikai = sections("kikai-akahoya")
+    assert endpoints(kikai["JMA-V40"][0]) == (2845 - 2814, 31)
+    assert endpoints(kikai["JMA-V42"][0]) == (20, 6795 - 6770)
+    for row in read(DATA / "audits/kikai-akahoya/boreholes.csv"):
+        assert kikai[row["SectionID"]] == [row]
+        assert row["SequenceScope"] == "undifferentiated_distal"
+        assert row["SectionID"] not in expanded_rows("kikai-akahoya")
+
+
+def test_toya_terrace_scales_and_repeat_screen():
+    survey = expanded_rows("toya")
+    sites = sections("toya")
+    ledger = read(DATA / "audits/toya/terrace-register.csv")
+    held = {r["EvidenceID"] for r in ledger if r["Decision"] == "hold"}
+    assert held == {"MY88-05", "MY88-15"}
+    assert not held.intersection(survey.keys() | sites.keys())
+    accepted = {r["EvidenceID"]: r for r in ledger if r["Decision"] == "accept"}
+    assert set(accepted) == {k for k in survey if k.startswith(("MY88-", "AZ95-"))}
+    assert len(accepted) == 21
+    for key, pick in accepted.items():
+        bed, = sites[key]
+        assert (bed["Lon"], bed["Lat"]) == (pick["Lon"], pick["Lat"])
+        assert endpoints(bed) == endpoints(survey[key])
+        if pick["Method"] == "Scaled":
+            pixels = int(pick["BaseY"]) - int(pick["TopY"])
+            error, lo, hi = (6, 99, 103) if key.startswith("AZ95-") else (2, 60, 64)
+            assert endpoints(bed) == (100 * (pixels - error) // hi, -(-100 * (pixels + error) // lo))

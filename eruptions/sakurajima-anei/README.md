@@ -1,6 +1,6 @@
 # Sakurajima An-ei eruption
 
-**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall · 101 sites including four mapped soil pits and the Akechi range. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
+**Eruption age** 1779–1782 CE · **Mapped fallout** P2 fallout including Kurokami Seto as a conditional ceiling · 102 sites. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
@@ -10,11 +10,13 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. Missing beds remain uncertain.
 
+1 section supplies no usable sequence bound.
+
 | Single field · held-out evidence | Scored / eligible | Initial error | Fitted error |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 84 / 84 | 1.272 | 1.332 |
-| Spatial blocks · minimum | 9 / 9 | 1.333 | 1.326 |
-| Spatial blocks · range | 7 / 7 | 2.588 | 2.513 |
+| Spatial blocks · measured | 84 / 84 | 1.264 | 1.334 |
+| Spatial blocks · minimum | 9 / 9 | 1.335 | 1.326 |
+| Spatial blocks · range | 7 / 7 | 2.585 | 2.508 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
 | Outer quarter · measured | 18 / 18 | 2.547 | 2.533 |
 | Outer quarter · minimum | 4 / 4 | 2.999 | 2.984 |
@@ -25,25 +27,25 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei/Survey) · P2 airfall · 101 sites including four mapped soil pits and the Akechi range
+[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei/Survey) · P2 fallout including Kurokami Seto as a conditional ceiling · 102 sites
 
 The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 101 observations · **0.3115 km³ of bulk fallout** includes 0.2181 km³ inside the 2.38 cm isopach and 0.09343 km³ (30.0%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3056 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3115 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 102 observations · **0.3102 km³ of bulk fallout** includes 0.2171 km³ inside the 2.38 cm isopach and 0.09306 km³ (30.0%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3042 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.3102 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/sakurajima-anei-soil-pits-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-soil-pits-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei) · [Field provenance](../../data/audits/Sakurajima-historical/anei/soil-pits-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/README.md)
+[Reported CSV](../../data/inputs/sakurajima-anei-seto-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-seto-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei) · [Field provenance](../../data/audits/Sakurajima-historical/anei/seto-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-historical/anei/seto.md)
 
-[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [101 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 9 partial
+[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [102 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 10 partial
 
-The 2 cm outline encloses 96 of 101 sites. The lobe widens northeast across the bay. Near the southern shore the field reaches 229 cm at Arimura (210 cm reported) but overpredicts both Furusato pits by more than a factor of two. Offshore contours bridge unsampled water. Outer-band loss rose as the test set changed. **Limited contour support (extended-perimeter).**
+The 2 cm outline encloses 97 of 102 sites. The eastern lobe extends beyond the dense proximal readings. Kurokami Seto provides only a conditional ceiling. Sparse outer measurements show large withheld errors. **Limited contour support (extended-perimeter).**
 
 ![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
-The 2 cm outer contour encloses 96 of 101 accepted records. The largest gap between station bearings spans 104.2° clockwise from 205.5°. It accounts for **0.0166 km³ (5.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 97 of 102 accepted records. The largest gap between station bearings spans 104.2° clockwise from 205.5°. It accounts for **0.0167 km³ (5.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 933 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 930 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -54,9 +56,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 87 | 1.691 | 92.6% | 5 | 0.579 | 1.168 |
-| Quadrants | 87 | 1.726 | 98.5% | 5 | 0.354 | 1.321 |
-| Outer distance band | 18 | 2.112 | 83.3% | 3 | 0.442 | 1.731 |
+| Geographic blocks | 87 | 1.668 | 92.6% | 5 | 0.579 | 1.128 |
+| Quadrants | 87 | 1.721 | 98.5% | 5 | 0.355 | 1.310 |
+| Outer distance band | 18 | 2.111 | 83.3% | 3 | 0.441 | 1.730 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -64,9 +66,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 14.71 | 0.3201 | 1.059 | 1.059 |
+| 14.73 | 0.3187 | 1.07 | 1.07 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.77 and 43.8 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 5.78 and 43.9 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

@@ -46,6 +46,6 @@ The [GSJ archive and companion fingerprints](../Sakurajima-historical/matsumoto.
 
 ## Effect of the measured width
 
-[Reported survey](../../inputs/sakurajima-bunmei-oiwata-reported.csv) · [Fitting input](../../inputs/sakurajima-bunmei-oiwata-fitting.csv) · [Phase register](../../inputs/sakurajima-bunmei-phases.csv) · [Edition hashes](../Sakurajima-historical/oiwata-provenance.json) · [Previous field audit](../Sakurajima-historical/bunmei/kagoshima.md)
+[Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/sakurajima-bunmei-oiwata-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/sakurajima-bunmei-oiwata-fitting.csv) · [Phase register](../../inputs/sakurajima-bunmei-phases.csv) · [Edition hashes](../Sakurajima-historical/oiwata-provenance.json) · [Previous field audit](../Sakurajima-historical/bunmei/kagoshima.md)
 
 The [primary volume](../../../eruptions/sakurajima-bunmei/README.md) rises from 0.68510 to 0.69619 km³. Geographic log loss changes from 1.724 to 1.716 and distal loss from 1.202 to 1.191. The extended-perimeter warning remains. Exploratory SPS refits at 385 radii and 1,440 angles give 0.69603 km³ at 12 cm, 0.68494 at 6 cm and 0.69092 without L06. The 12 cm choice follows the written observations regardless of fit. The proximal P3 bulk and distal beds do not separately identify a mappable pulse.

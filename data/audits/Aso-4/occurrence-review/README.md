@@ -1,5 +1,7 @@
 # Aso-4 fallout occurrence and field review
 
+The [Umagaeshi core](umagaeshi.md) adds 20 cm at Iwate. The [126-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) and the [123 usable sections](../../../../eruptions/aso-4/README.md) differ sharply in extrapolated volume. See [Nojiri and LM8](nojiri.md) for the previous revision.
+
 ## Local section coverage
 
 **aso-4** · Of the previously undecided sections, 96 were judged complete and 3 partial. Use the Aso-4 station inventory and enclosed marker beds as estimates of local fallout including limits on the combined bed. Treat the open minimum and both bioturbated MD179 intervals as partial because ash may extend outside the recorded span.

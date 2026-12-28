@@ -1,0 +1,65 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "9faa97e13cbf8da74e64b76c842458fd964bcc796f8536c260b6e8a5d08ab14b",
+      "definition": "P2 fallout including the Akechi range, four numbered soil pits and a conditional P2 ceiling within the unresolved Kurokami Seto pumices."
+    }
+  },
+  "accounts": "audits/Sakurajima-historical/anei/seto.md",
+  "previous_audit": "audits/Sakurajima-historical/anei/soil-pits-provenance.json",
+  "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+  "phase_register": "inputs/sakurajima-anei-phases.csv",
+  "phase_sha256": "d1a323421a4021c61f38042c79eb2b1b3634224f9473c02da3b35b97bb729238",
+  "fitting_sha256": "37ecde22158c0ebf5aedaed4817085f7e58be4362b8b2612b0b08b97a6f523bb",
+  "rows_fitted": 102,
+  "reported_events": {
+    "measurement": 87,
+    "interval": 8,
+    "lower_limit": 5,
+    "upper_limit": 2
+  },
+  "distinct_fitted_coordinates": 102,
+  "phase_rows": 104,
+  "section_counts": {
+    "complete": 92,
+    "partial": 10
+  },
+  "prior_phase_sha256": "6f43e13605720e242d9376e39f5294aa485e8833e052c541c4169b59c7d64c1b",
+  "source_sha256": {
+    "sources/sakurajima-anei/soil-pits.csv": "2238d6b9c0e4b6d16811cacaa4c503f737ee2824f4a7d17645ec7ffc94e7f2cc",
+    "sources/sakurajima-anei/registration.json": "184727275698af686515f3a4a6e33c2c2dbc17d8a948785ddb20902571b20382",
+    "sources/sakurajima-anei/table-5.csv": "47e4b1cfe419bdf4ff51c7a60c18be0e8873e43a1cd438249a1e98e751e94b59",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf": "d4455a60078154a6f289f9f0ccea698f4dbe20ddf1ed5e62e9742f472adbb85d"
+  },
+  "files": {
+    "audits/Sakurajima-historical/anei/soil-pits-provenance.json": "b43ca535848fd7d7cf49ca44b66c4e5e08342078299bb2b6460e3b1af230c51d",
+    "audits/Sakurajima-historical/anei/seto.csv": "7eb93c18a800f91d4179e064aaed18480b10c8b94d6a3facf2ac2756a7b55887",
+    "inputs/sakurajima-anei-seto-reported.csv": "9faa97e13cbf8da74e64b76c842458fd964bcc796f8536c260b6e8a5d08ab14b",
+    "inputs/sakurajima-anei-seto-fitting.csv": "37ecde22158c0ebf5aedaed4817085f7e58be4362b8b2612b0b08b97a6f523bb",
+    "inputs/sakurajima-anei-phases.csv": "d1a323421a4021c61f38042c79eb2b1b3634224f9473c02da3b35b97bb729238"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "JMA-V43",
+      "interpreted_upper_cm": 287,
+      "derivation": "Yamamoto & Kobayashi (2011), JMA Core Analysis Group, core_08.pdf, pp. 357, 363, JMA-V43 No. 1. Probable Taishō and An-ei pumices, 5.15–8.02 m. Combined host caps P2 only if retained."
+    }
+  ],
+  "ledger": "audits/Sakurajima-historical/anei/seto.csv",
+  "ledger_sha256": "7eb93c18a800f91d4179e064aaed18480b10c8b94d6a3facf2ac2756a7b55887",
+  "vent_lonlat": [
+    130.6588888888889,
+    31.577222222222222
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 92,
+      "partial": 10
+    },
+    "phase_rows": {
+      "complete": 94,
+      "partial": 10
+    }
+  }
+}

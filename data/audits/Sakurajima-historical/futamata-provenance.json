@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "99badfa426e08dcdd38ee5d38d32943f07a3431364496a2a78d2efab2469a87d",
+      "definition": "P3 fallout with the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits."
+    }
+  },
+  "accounts": "audits/Sakurajima-historical/futamata.md",
+  "previous_audit": "audits/Sakurajima-historical/oiwata-provenance.json",
+  "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+  "phase_register": "inputs/sakurajima-bunmei-phases.csv",
+  "phase_sha256": "bd5ecc6e97c972c61f4afa3702fb357b1b8d97056ef5850ad98ae3b9724cf1f5",
+  "fitting_sha256": "8f99b0c3a6e785303992ca2180924253ad79a4fd3cb04144e9dc239cb2e1457b",
+  "rows_fitted": 120,
+  "reported_events": {
+    "measurement": 107,
+    "lower_limit": 3,
+    "interval": 7,
+    "upper_limit": 3
+  },
+  "distinct_fitted_coordinates": 120,
+  "phase_rows": 131,
+  "section_counts": {
+    "complete": 117,
+    "partial": 4
+  },
+  "prior_phase_sha256": "5097e60e111feeaba89c9df0213bca918a9e2b5368c837ef4d23a9a2c599c226",
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf": "d4455a60078154a6f289f9f0ccea698f4dbe20ddf1ed5e62e9742f472adbb85d"
+  },
+  "files": {
+    "audits/Sakurajima-historical/oiwata-provenance.json": "54d964e41061be3dfb326d6891b2f9ba8c566f0c8de0a49595ecb49b0b0501e8",
+    "audits/Sakurajima-historical/futamata.csv": "5dc3f6d0c917f0e76f21e8123a72bbf8358e33b950153d2cd59139dfd44efba0",
+    "inputs/sakurajima-bunmei-futamata-reported.csv": "99badfa426e08dcdd38ee5d38d32943f07a3431364496a2a78d2efab2469a87d",
+    "inputs/sakurajima-bunmei-futamata-fitting.csv": "8f99b0c3a6e785303992ca2180924253ad79a4fd3cb04144e9dc239cb2e1457b",
+    "inputs/sakurajima-bunmei-phases.csv": "bd5ecc6e97c972c61f4afa3702fb357b1b8d97056ef5850ad98ae3b9724cf1f5"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "IK-MI-SH",
+      "interpreted_upper_cm": 10,
+      "derivation": "Ikuta et al. (2016), pp. 92–93, 102–103, Figs. 1c, 2b and 4–6, doi:10.5575/geosoc.2016.0003. Upper pumice-rich interval at ~3.7–3.6 m elevation. Conditional on local retention.",
+      "qualifications": "The upper envelope applies to local fall if retained without export or substantial compaction. Immediate redeposition and sediment mixing are possible. The lower unsampled horizon contributes no thickness."
+    }
+  ],
+  "ledger": "audits/Sakurajima-historical/futamata.csv",
+  "ledger_sha256": "5dc3f6d0c917f0e76f21e8123a72bbf8358e33b950153d2cd59139dfd44efba0",
+  "vent_lonlat": [
+    130.6588888888889,
+    31.577222222222222
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 117,
+      "partial": 4
+    },
+    "phase_rows": {
+      "complete": 123,
+      "partial": 8
+    }
+  }
+}

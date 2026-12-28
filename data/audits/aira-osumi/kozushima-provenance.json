@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "63c6f7cc6991bee3ae34ae94c9f340c7082e00bcc27c510aa5b3bfca5b455b32",
+      "definition": "Ōsumi and later primary fallout. Retain prior limits and bound AT at Kōzushima by its host under full retention."
+    }
+  },
+  "accounts": "audits/aira-osumi/kozushima.md",
+  "previous_audit": "audits/aira-osumi/joetsu-provenance.json",
+  "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+  "phase_register": "inputs/aira-osumi-phases.csv",
+  "phase_sha256": "629342d045089709c8aa04d299fee7b02b95564c4527e4c947bbcfeef42fb650",
+  "fitting_sha256": "5bc9a657ef7ce1d9c9deb7331e7087ed8840ce0fd0fc279be0fa04378d131760",
+  "rows_fitted": 251,
+  "reported_events": {
+    "lower_limit": 160,
+    "interval": 18,
+    "measurement": 66,
+    "upper_limit": 7
+  },
+  "distinct_fitted_coordinates": 251,
+  "phase_rows": 301,
+  "section_counts": {
+    "partial": 187,
+    "complete": 82
+  },
+  "prior_phase_sha256": "5cd4bfcddb824c614c6adbb8faa9c147ca0c33a0ad7528139204bf072963d6c4",
+  "source_sha256": {
+    "audits/aira-osumi/basin-at.csv": "c8881ac24be19af58f06b50210f9e8195f6c3fd7ce720eca0eefc8ab868a34ed",
+    "audits/aira-osumi/kyoto-at.csv": "b79560d4e1505198e4bc2a758728a649d3754f603cca40448c49f24a9d94a9fc",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_07.pdf": "cfd8ae68270e6cc178d9ca79549db9f00c60ae3573bda003ef1479b3d423bcd4"
+  },
+  "files": {
+    "audits/aira-osumi/joetsu-provenance.json": "a865191b8db32b89eade25e6f021c8565b62c2be0d7d1b88ea6a78dbb03dea23",
+    "audits/aira-osumi/kozushima.csv": "374ed6812043c75d4f1db33bd2c4ba5491a4a6ff32101e39f3f5975318a2b046",
+    "inputs/aira-osumi-kozushima-reported.csv": "63c6f7cc6991bee3ae34ae94c9f340c7082e00bcc27c510aa5b3bfca5b455b32",
+    "inputs/aira-osumi-kozushima-fitting.csv": "5bc9a657ef7ce1d9c9deb7331e7087ed8840ce0fd0fc279be0fa04378d131760",
+    "inputs/aira-osumi-phases.csv": "629342d045089709c8aa04d299fee7b02b95564c4527e4c947bbcfeef42fb650"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "JMA-V35",
+      "interpreted_upper_cm": 57,
+      "derivation": "Itō, Nakada & Saito (2011), JMA Core Analysis Group, core_07.pdf, pp. 293–294, 298, JMA-V35-21-3 (V35-S-03). AT glass in weathered ash soil, 62.53–63.10 m. Conditional host ceiling assuming retention."
+    }
+  ],
+  "ledger": "audits/aira-osumi/kozushima.csv",
+  "ledger_sha256": "374ed6812043c75d4f1db33bd2c4ba5491a4a6ff32101e39f3f5975318a2b046",
+  "vent_lonlat": [
+    130.658888889,
+    31.577222222
+  ],
+  "section_completeness": {
+    "sections": {
+      "partial": 187,
+      "complete": 82
+    },
+    "phase_rows": {
+      "partial": 195,
+      "complete": 106
+    }
+  }
+}

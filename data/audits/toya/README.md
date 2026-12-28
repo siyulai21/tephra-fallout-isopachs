@@ -1,6 +1,8 @@
 # Tōya ash field audit
 
-[Ichinohe high terraces and Nizatai](ichinohe.md) · Four scaled beds and a provisional 10 cm measurement bring the survey to **99 sites**. [Reported survey](../../inputs/toya-ichinohe-reported.csv) · [Fitting survey](../../inputs/toya-ichinohe-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](ichinohe-provenance.json)
+The [northern Honshu terrace survey](tsugaru.md) adds **21 sections**. Two further mapped localities may repeat previously reported cuts. [Reported survey](../../inputs/toya-tsugaru-reported.csv) · [Fitting survey](../../inputs/toya-tsugaru-fitting.csv) · [Source record](tsugaru-provenance.json)
+
+[Ichinohe high terraces and Nizatai](ichinohe.md) · Four scaled beds and a provisional 10 cm measurement bring the survey to **99 sites**. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/toya-ichinohe-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/toya-ichinohe-fitting.csv) · [Phase register](../../inputs/toya-phases.csv) · [Receipt](ichinohe-provenance.json)
 
 [Ōnodai high terraces](onodai.md) · Six additional Takanosu Basin sections and the revised position of O91-D bring the survey to 94 sites. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-takanosu-fitting.csv) · [Phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/data/inputs/toya-phases.csv) · [Receipt](takanosu-provenance.json)
 
@@ -12,7 +14,7 @@
 
 [Tokachi field review](tokachi.md) · Four additional terrace sections and one inland fan section give three graphical intervals and two conditional ceilings. [Phase register](../../inputs/toya-phases.csv)
 
-**Current primary survey** · [99 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [120 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
 
 ## Previous reconstruction · 26 December 2026
 

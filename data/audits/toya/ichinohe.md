@@ -1,6 +1,6 @@
 # Tōya ash on high terraces in northern Iwate
 
-**Four new section ranges and one provisional measurement** bring the [reported survey](../../inputs/toya-ichinohe-reported.csv) and [fitting input](../../inputs/toya-ichinohe-fitting.csv) to 99 locations. There are 55 measurements, seven minima, nine ceilings and 28 intervals. The [phase register](../../inputs/toya-phases.csv) has 90 complete and nine partial sections. [Station ledger](ichinohe.csv) · [Source credits](../../sources/toya/README.md#ichinohe-and-nizatai) · [Checksums](ichinohe-provenance.json) · [Previous edition](takanosu-provenance.json)
+**Four new section ranges and one provisional measurement** bring the [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/toya-ichinohe-reported.csv) and [fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0da40736e8bf73a73e6bc0af6c7d543f88983109/data/inputs/toya-ichinohe-fitting.csv) to 99 locations. There are 55 measurements, seven minima, nine ceilings and 28 intervals. The [phase register](../../inputs/toya-phases.csv) has 90 complete and nine partial sections. [Station ledger](ichinohe.csv) · [Source credits](../../sources/toya/README.md#ichinohe-and-nizatai) · [Checksums](ichinohe-provenance.json) · [Previous edition](takanosu-provenance.json)
 
 ## Four measured sections in the Ichinohe district
 
