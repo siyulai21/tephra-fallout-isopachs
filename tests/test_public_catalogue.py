@@ -458,3 +458,79 @@ def test_phase_menu_keeps_audited_order_and_pooled_roles():
     assert menu["A"].startswith("2.")
     assert export.approximate_year("18 May 1980") == 1980
     assert export.approximate_year("7.3 ka") < export.approximate_year("43 BCE") < 0
+
+
+def test_atlas_volume_fits_match_published_rates_and_tail_breaks():
+    docs = export.ROOT / "docs"
+    events = json.loads((docs / "atlas-index.json").read_bytes())["events"]
+    assert {e["slug"] for e in events} == {p.stem for p in (docs / "fits").glob("*.json")}
+    for event in events:
+        assert event["added"] > 0 and event["edited"] > 0
+        name = event["slug"] + ".json"
+        packet = (docs / "fits" / name).read_bytes()
+        assert len(packet) < 2_000_000
+        assert sha256(packet).hexdigest() == event["fit_digest"]
+        fits = json.loads(packet)
+        meta = {"Single": json.loads((docs / "sections" / name).read_bytes())}
+        if event["packages"]:
+            phase = json.loads((docs / "phases" / name).read_bytes())
+            meta.update(phase["components"])
+            assert all(set(layer["members"]) <= fits.keys() for layer in phase["layers"].values())
+        for key, model in meta.items():
+            n, lines = fits[key]["count"], fits[key]["lines"]
+            assert 2 <= n <= 9 and len(lines) > n
+            assert all(paths for _, _, paths in lines)
+            x, t, _ = lines[0]
+            assert x == pytest.approx(model["outer_sqrt_area_km"])
+            assert t == pytest.approx(model["anchor_cm"])
+            dx = np.array([x - r for r, _, _ in lines[:n]])
+            dy = np.log([cm / t for _, cm, _ in lines[:n]])
+            assert dx @ dy / (dx @ dx) == pytest.approx(model["rate"], rel=1e-6)
+            estimate = dict(outer_cm=t, outer_sqrt_area_km=x, rate_per_km=model["rate"])
+            for i, (r, cm, _) in enumerate(lines[n:], 1):
+                assert cm == pytest.approx(t / 4**i)
+                assert r == pytest.approx(target_root(cm, estimate))
+
+
+def test_atlas_layer_evidence_and_thickness_display():
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node needed to exercise the frontend")
+    program = """
+const assert = require("node:assert/strict");
+const fs = require("fs");
+assert.equal(cleanCm(1.99999999), 2);
+assert.equal(cleanCm(2.000000001), 2);
+assert.equal(cleanCm(0.00001234567), 0.00001234567);
+for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
+  const packet = JSON.parse(fs.readFileSync("phases/" + file));
+  const event = JSON.parse(fs.readFileSync("events/" + file));
+  const data = preparePhases(packet, {...event.features[0].properties, menu: event.menu});
+  for (const key of data.keys) {
+    if (["Joint", "Subtotal"].includes(key)) continue;
+    const rows = phaseRows(data, key, false);
+    assert.ok(rows.length);
+    if (key === "Unassigned") {
+      assert.deepEqual(rows.map(r => r.site_id).sort(), Object.keys(data.residual).sort());
+      assert.equal(phaseRows(data, key, false, true).length, data.reach.sections);
+      for (const row of rows) {
+        assert.ok(row.inferred);
+        assert.deepEqual([row.lower_cm, row.upper_cm], data.residual[row.site_id]);
+      }
+    } else {
+      for (const row of rows) {
+        assert.equal(row.selected.length, 1);
+        assert.equal(row.selected[0].operator, "package");
+        const owner = data.components[key]?.owner || key;
+        assert.deepEqual(row.selected[0].Phases.split("+").sort(), owner.split("+").sort());
+      }
+    }
+  }
+}
+"""
+    docs = export.ROOT / "docs"
+    functions = (docs / "atlas.js").read_text().split('loadLayer("atlas-index.json")')[0]
+    subprocess.run(["node"], input=functions + (docs / "phase-maps.js").read_text() + program,
+                   text=True, cwd=docs, check=True)

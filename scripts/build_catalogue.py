@@ -13,6 +13,7 @@ import json
 from os.path import commonprefix
 from pathlib import Path
 import re
+import subprocess
 from urllib.parse import unquote
 
 from benchmarks.principal_input_sources import phase_provenance, provenance_reader
@@ -479,6 +480,31 @@ def phase_menu(payload, audit=""):
     return menu
 
 
+def catalogue_dates():
+    """First registry entry and latest change to a primary field table on main."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
+
+    # Release archives and shallow CI checkouts lack full Git history.
+    if not (ROOT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == "true":
+        events = json.loads((SUMMARY.parent / "atlas-index.json").read_bytes())["events"]
+        return ({e["slug"]: e["added"] for e in events},
+                {e["slug"]: e["edited"] for e in events})
+    added, edited = {}, {}
+    for line in git("log", "--first-parent", "--format=@%ct", "-U0", "--", "data/datasets.json").splitlines():
+        if re.fullmatch(r"@\d+", line):
+            stamp = int(line[1:])
+        elif match := re.match(r'^\+\s+"slug": "([^"]+)"', line):
+            added[match[1]] = stamp
+    for line in git("log", "--first-parent", "--format=@%ct", "--name-only",
+                    "--", "data/inputs/*-phases.csv").splitlines():
+        if line.startswith("@"):
+            stamp = int(line[1:])
+        elif line:
+            edited.setdefault(Path(line).stem.removesuffix("-phases"), stamp)
+    return added, edited
+
+
 def web_assets():
     """Slice the verified public exports, retaining the exact published coordinates."""
     atlas = json.loads(SUMMARY.read_bytes())
@@ -513,6 +539,7 @@ def web_assets():
     if grids != {slug: rows[0]["properties"]["median_grid_sha256"] for slug, rows in groups.items()}:
         raise ValueError("Contour grids and vents belong to different editions")
     records = {r["slug"]: r for r in json.loads((DATA / "datasets.json").read_bytes())["datasets"]}
+    added, edited = catalogue_dates()
     index = []
     for slug, features in groups.items():
         vent = features[0]
@@ -533,7 +560,13 @@ def web_assets():
         raw = encode(detail)
         yield SUMMARY.parent / "events" / f"{slug}.json", raw
         row = volumes[slug]
-        index.append(dict(slug=slug, title=p["title"], age=p["age"], year=approximate_year(p["age"]),
+        packet = (SUMMARY.parent / "fits" / f"{slug}.json").read_bytes()
+        fits = json.loads(packet)
+        if fits["sections"] != p["section_digest"] or ("joint" in p and
+                fits.get("phases") != sha256((joint.FILES / f"{slug}.json").read_bytes()).hexdigest()):
+            raise ValueError(f"Rebuild fit overlays with python -m scripts.build_atlas_fits {slug}")
+        index.append(dict(slug=slug, added=added[slug], edited=edited[slug],
+                          fit_digest=sha256(packet).hexdigest(), title=p["title"], age=p["age"], year=approximate_year(p["age"]),
                           vent=vent["geometry"]["coordinates"], sites=p["sites"],
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=float(row["principal_volume_km3"]), opening=row["opening_view"],

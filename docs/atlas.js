@@ -8,6 +8,7 @@ const shapes = {
   lower_limit: ["Minimum", "M8 1L15 14H1Z"],
   upper_limit: ["Upper limit", "M1 2H15L8 15Z"],
   interval: ["Interval", "M8 1L15 8L8 15L1 8Z"],
+  inferred: ["Inferred excess", "M2 2H14V14H2Z"],
   mixed: ["Mixed", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
 
@@ -98,9 +99,16 @@ function modelRole(text) {
   return role;
 }
 
+// Source tables carry at most eight significant digits. Remove round-off
+// from log-space sums without rounding small or fractional measurements to zero.
+function cleanCm(value) {
+  if (!Number.isFinite(value)) return value;
+  const short = Number(value.toPrecision(8));
+  return Math.abs(value - short) <= Math.abs(value) * 1e-8 ? short : Number(value.toPrecision(14));
+}
+
 function thickness(row) {
-  // Hide round-off from log-space section totals only in labels and popups.
-  const cm = x => Number.isFinite(x) ? Number(x.toPrecision(14)) : x;
+  const cm = row.inferred ? v => Number(v.toPrecision(5)) : cleanCm;
   if (row.qualifier === "interval") return cm(row.lower_cm) + "–" + cm(row.upper_cm);
   return {measurement: "", lower_limit: "≥", upper_limit: "≤"}[row.qualifier] + cm(row.thickness_cm);
 }
@@ -130,6 +138,81 @@ function doiLink(doi) {
   return link;
 }
 
+// Decode the builder’s five-decimal encoded polylines only on demand.
+function decodePath(encoded) {
+  let i = 0, lat = 0, lon = 0;
+  const path = [];
+  function delta() {
+    let code = 0, shift = 0, part;
+    do {
+      part = encoded.charCodeAt(i++) - 63;
+      code |= (part & 31) << shift;
+      shift += 5;
+    } while (part >= 32);
+    return code & 1 ? ~(code >> 1) : code >> 1;
+  }
+  while (i < encoded.length) {
+    lat += delta();
+    lon += delta();
+    path.push([lon / 1e5, lat / 1e5]);
+  }
+  return path;
+}
+
+// The volume law starts at the outer supported rank. Inside that anchor the
+// dashed regression estimates the initial slope only, not the mapped volume.
+function drawCurve(profile, meta) {
+  const {lines, count} = profile;
+  const [start, anchor] = lines[0];
+  const inner = lines[count - 1][0];
+  const initial = anchor * Math.exp(meta.rate * (start - inner));
+  const last = lines.at(-1);
+  const top = Math.log(Math.max(initial, lines[count - 1][1]));
+  const bottom = Math.log(last[1]);
+  const x = r => 51 + 244 * (r - inner) / (last[0] - inner);
+  const y = t => 20 + 128 * (top - Math.log(t)) / (top - bottom);
+  const fmt = n => Number(n.toPrecision(4));
+  const teal = "#006864", rust = "#b64416";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 320 191");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Log thickness in cm against square root of area in km");
+  function add(tag, attrs, text) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+  }
+  add("text", {x: 2, y: 10}, "T (cm, log)");
+  add("text", {x: 145, y: 187}, "√A (km)");
+  for (let i = 0; i <= 3; i++) {
+    const r = inner + (last[0] - inner) * i / 3;
+    add("text", {x: x(r), y: 166, "text-anchor": "middle"}, fmt(r));
+    const t = Math.exp(top + (bottom - top) * i / 3);
+    add("line", {x1: 51, x2: 295, y1: y(t), y2: y(t), stroke: "#d7e0de"});
+    add("text", {x: 46, y: y(t) + 4, "text-anchor": "end"}, fmt(t));
+  }
+  add("line", {x1: x(inner), y1: y(initial), x2: x(start), y2: y(anchor),
+    stroke: teal, "stroke-width": 2, "stroke-dasharray": "4 2"});
+  add("polyline", {points: [lines[0], ...lines.slice(count)].map(([r,t]) => x(r) + "," + y(t)).join(" "),
+    fill: "none", stroke: rust, "stroke-width": 2});
+  lines.forEach(([r,t], i) => {
+    const point = add("circle", {cx: x(r), cy: y(t), r: i ? 3 : 4, fill: i < count ? teal : rust,
+      stroke: "white", "stroke-width": 0.75});
+    const title = document.createElementNS(svg.namespaceURI, "title");
+    title.textContent = fmt(t) + " cm · √A " + fmt(r) + " km";
+    point.append(title);
+  });
+  const legend = element("div", "", "small");
+  legend.append(element("strong", meta.screen === "model-slope" ? "● Anchor + model slope" : "● Fit contours (" + count + ")", "fit-key"),
+    element("strong", "● Extrapolated", "tail-key"));
+  const note = element("p", "Dashed slope fit · anchor " + fmt(anchor) + " cm at √A " + fmt(start) +
+    " km. Volume uses the mapped interior and the segmented tail. First " + (lines.length - count) +
+    " outer breaks shown.", "small");
+  byId("curve").replaceChildren(svg, legend, note);
+}
+
 async function start(atlas) {
   if (atlas.edition !== 2 || atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
   const all = atlas.events;
@@ -146,6 +229,7 @@ async function start(atlas) {
   const {map, setTerrain} = await createGlobe(repo);
   const ml = maplibregl;
   const markers = [];
+  const vents = new Map();
   const popup = new ml.Popup({maxWidth: "300px", offset: 12});
   const tip = new ml.Popup({closeButton: false, closeOnClick: false, offset: 12, className: "hover-tip"});
   function markerAt(node, coords, text, click) {
@@ -162,19 +246,20 @@ async function start(atlas) {
     tip.remove();
     for (const marker of markers) marker.remove();
     markers.length = 0;
+    vents.clear();
     map.getSource("contours").setData({type: "FeatureCollection", features: []});
   }
   function world() {
     const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
     map.jumpTo({center: [142, 23], zoom: Math.log2(size * 0.84 * Math.PI / 512)});
   }
+  document.querySelector(".brand").onclick = () => world();
   byId("drawer").onclick = () => {
     const expanded = document.body.classList.toggle("expanded");
     byId("drawer").textContent = expanded ? "Show details" : "Expand map";
     byId("drawer").setAttribute("aria-expanded", expanded);
     map.resize();
-    if (!active) world();
-    else displayLabels();
+    if (active) displayLabels();
   };
   for (const id of ["all", "none"]) byId(id).onclick = () => {
     for (const button of byId("levels").children)
@@ -196,12 +281,13 @@ async function start(atlas) {
     const node = element("button", "", active ? "selected" : "eruption");
     node.append(element("span", "", "vent"));
     const caption = e => [e.title, e.age, formatVolume(e.km3)].join(" · ");
+    vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
       if (active) return popup.setLngLat(event.vent).setText(caption(event)).addTo(map);
       const here = map.project(event.vent);
-      const nearby = all.filter(e => (!byId("only-joint").checked || e.packages) &&
+      const nearby = [...vents.keys()].filter(e => getComputedStyle(vents.get(e)).opacity !== "0" &&
         map.project(e.vent).dist(here) < 16);
-      if (nearby.length === 1) return go(event);
+      if (nearby.length <= 1) return go(event);
       const options = element("div", "");
       for (const other of nearby) {
         const button = element("button", caption(other));
@@ -224,6 +310,10 @@ async function start(atlas) {
       const button = element("button", "", "row");
       const name = element("span", "");
       name.append(element("b", event.title), element("small", event.age + " · " + formatVolume(event.km3) + " · " + event.section_count + " sections" + (event.packages ? "  ·  " + event.packages + " phases" : "")));
+      if (sort === "added" || sort === "edited") {
+        const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
+        name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
+      }
       button.append(name, element("span", "→", "arrow"));
       button.onclick = () => go(event);
       result.append(button);
@@ -311,10 +401,11 @@ async function start(atlas) {
     const box = new ml.LngLatBounds();
     const extend = ([lon, lat]) => box.extend([+lon + 360 * Math.round((active.vent[0] - lon) / 360), +lat]);
     extend(active.vent);
-    if (name === "sites" || !selected.lines.length) {
+    const lines = selected.displayLines || selected.lines;
+    if (name === "sites" || !lines.length) {
       for (const r of selected.rows) extend([r.lon, r.lat]);
     } else {
-      for (const line of selected.lines) for (const path of line.paths) path.forEach(extend);
+      for (const line of lines) for (const path of line.paths) path.forEach(extend);
     }
     return box;
   }
@@ -333,6 +424,28 @@ async function start(atlas) {
   for (const type of ["dragstart", "zoomstart"]) map.on(type, () =>
     frames.forEach(b => b.setAttribute("aria-pressed", false)));
 
+  function drawContours(lines) {
+    byId("levels").replaceChildren();
+    const features = lines.map(({cm, paths, stroke}, i) => ({
+      type: "Feature", properties: {cm, color: stroke || selected.observation_bands[i + 1].color},
+      geometry: {type: "MultiLineString", coordinates: paths}
+    }));
+    map.getSource("contours").setData({type: "FeatureCollection", features});
+    map.setFilter("contours", null);
+    for (const {properties: {cm, color}} of features) {
+      const button = element("button", Number(cm.toPrecision(5)));
+      button.dataset.cm = cm;
+      button.style.setProperty("--stroke", color);
+      button.setAttribute("aria-pressed", true);
+      button.onclick = () => {
+        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+        const visible = [...byId("levels").children].filter(b => b.getAttribute("aria-pressed") === "true");
+        map.setFilter("contours", ["in", "cm", ...visible.map(b => Number(b.dataset.cm))]);
+      };
+      byId("levels").append(button);
+    }
+  }
+
   function showCase(phase, keep, changeRows) {
     byId("age").textContent = active.age;
     byId("name").textContent = active.title;
@@ -343,9 +456,10 @@ async function start(atlas) {
     const layer = single ? phase : phase.layers[key];
     const raw = byId("show-rows").value === "all";
     const context = byId("show-rows").value === "sections";
-    selected = joint ? {...layer, rows: phaseRows(phase, context ? "Joint" : key, raw)}
+    selected = joint ? {...layer, rows: phaseRows(phase, context && key !== "Unassigned" ? "Joint" : key, raw, context)}
       : layer;
     for (const row of selected.rows) {
+      for (const field of ["thickness_cm", "lower_cm", "upper_cm"]) row[field] = cleanCm(row[field]);
       row.band = selected.observation_bands.find(b => b.upper_cm === null || row.thickness_cm < b.upper_cm);
     }
     if (joint) {
@@ -374,6 +488,7 @@ async function start(atlas) {
     };
     byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
     byId("geology").open = true;
+    byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned" || raw || context;
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
     byId("review").textContent = joint ? active.joint.note :
       "The model combines distinct beds at each site. " + partial + " of " + layer.rows.length +
@@ -458,9 +573,9 @@ async function start(atlas) {
     const fitLink = byId("section-download");
     fitLink.hidden = !(joint && phase.section_fit);
     if (!fitLink.hidden) {
-      const fits = phaseRows(phase, "Unassigned", false).map(r => ({
+      const fits = phaseRows(phase, "Unassigned", false, true).map(r => ({
         SectionID: r.site_id, Lon: r.lon, Lat: r.lat, Kind: r.qualifier,
-        lower_cm: r.lower_cm || "", upper_cm: Number.isFinite(r.upper_cm) ? r.upper_cm : "",
+        lower_cm: cleanCm(r.lower_cm) || "", upper_cm: Number.isFinite(r.upper_cm) ? cleanCm(r.upper_cm) : "",
         initial_positive: Boolean(r.seed), fitted_named_cm: r.fit[0],
         fitted_unassigned_cm: r.fit[1], fitted_sum_cm: r.fit[0] + r.fit[1]
       }));
@@ -472,26 +587,38 @@ async function start(atlas) {
       item.prepend(swatch(band.color));
       return item;
     }));
-    byId("levels").replaceChildren();
-    const features = selected.lines.map(({cm, paths}, i) => ({
-      type: "Feature", properties: {cm, color: bands[i + 1].color},
-      geometry: {type: "MultiLineString", coordinates: paths}
+    const component = byId("component");
+    const members = single ? ["Single"] : [...layer.members].sort((a, b) =>
+      phase.keys.indexOf(a) - phase.keys.indexOf(b));
+    const previous = changeRows && component.value;
+    component.replaceChildren(...members.map(name => {
+      const option = element("option", (phase.menu?.[name] || name) + " · " +
+        formatVolume(single ? phase.km3 : phase.components[name].km3));
+      option.value = name;
+      return option;
     }));
-    map.getSource("contours").setData({type: "FeatureCollection", features});
-    map.setFilter("contours", null);
-    for (const {properties: {cm, color}} of features) {
-      const button = element("button", cm);
-      button.style.setProperty("--stroke", color);
-      button.setAttribute("aria-pressed", true);
-      button.onclick = () => {
-        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
-        const visible = [...byId("levels").children].filter(b => b.getAttribute("aria-pressed") === "true");
-        map.setFilter("contours", ["in", "cm", ...visible.map(b => Number(b.textContent))]);
-      };
-      byId("levels").append(button);
+    component.hidden = members.length < 2;
+    byId("fit-context").hidden = component.hidden;
+    if (members.includes(previous)) component.value = previous;
+    const overlay = byId("fit-lines");
+    if (!keep) overlay.checked = false;
+    function updateFit() {
+      const name = component.value;
+      const fit = active.fits[name];
+      drawCurve(fit, single ? phase : phase.components[name]);
+      const lines = overlay.checked ? fit.lines.map(([,cm,paths], i) => ({
+        cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
+      })).filter(line => line.paths.length) : selected.lines;
+      selected.displayLines = lines;
+      drawContours(lines);
+      byId("map-label").textContent = overlay.checked
+        ? "Volume fit · " + (single ? "Whole deposit" : phase.menu[name] || name)
+        : single ? "Whole deposit" : phaseLabel(key, phase);
     }
+    component.onchange = overlay.onchange = updateFit;
+    updateFit();
     const unit = single || (joint && context) ? " sections" : raw ? " reported readings" :
-      key === "Unassigned" ? " complete sections" : " evidence records";
+      key === "Unassigned" ? " positive residuals" : " evidence records";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
     const groups = new Map();
     for (const row of selected.rows) {
@@ -503,8 +630,8 @@ async function start(atlas) {
       const site = rows[0];
       const sameBand = rows.every(row => row.band === site.band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
-      const glyph = symbol(mixed ? "mixed" : site.qualifier);
-      if (joint && !raw && !context && key === "Unassigned" && rows.some(row => !row.seed))
+      const glyph = symbol(mixed ? "mixed" : site.inferred ? "inferred" : site.qualifier);
+      if (joint && context && key === "Unassigned" && rows.some(row => !row.seed))
         glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
@@ -548,7 +675,11 @@ async function start(atlas) {
   async function loadEvent(event) {
     if (event.rows) return;
     const {slug, digest, grid, sites} = event;
-    const data = await loadLayer("events/" + slug + ".json", digest);
+    const [data, fits] = await Promise.all([
+      loadLayer("events/" + slug + ".json", digest),
+      loadLayer("fits/" + slug + ".json", event.fit_digest)
+    ]);
+    event.fits = fits;
     const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
     if (survey?.median_grid_sha256 !== grid || survey.rows.length !== sites)
       throw Error("Different survey edition");
@@ -658,7 +789,8 @@ async function start(atlas) {
     byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
     if (active) return showCase(phase, same, changeRows);
-    world();
+    if (request === 1) world();
+    else map.stop();
     all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);
     list();
   }
@@ -670,11 +802,10 @@ async function start(atlas) {
   window.addEventListener("resize", () => {
     map.resize();
     const current = frames.find(b => b.getAttribute("aria-pressed") === "true");
-    if (!active && !location.hash.includes("/")) render();
-    else if (current) frame(current.dataset.frame);
+    if (active && current) frame(current.dataset.frame);
   });
   map.on("mousemove", "contours", e => {
-    if (e.features.length) tip.setLngLat(e.lngLat).setText(e.features[0].properties.cm + " cm").addTo(map);
+    if (e.features.length) tip.setLngLat(e.lngLat).setText(Number(e.features[0].properties.cm.toPrecision(5)) + " cm").addTo(map);
   });
   map.on("mouseleave", "contours", () => tip.remove());
   return render();

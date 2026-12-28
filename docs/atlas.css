@@ -208,3 +208,12 @@ summary { cursor: pointer; font-weight: 640; }
   #map .maplibregl-ctrl-top-right { top: 38px; }
   #map .maplibregl-ctrl-zoom-in { margin: 0; }
 }
+.station svg { width: 11px; height: 11px; vertical-align: middle; }
+.station { min-width: 16px; min-height: 16px; }
+.station .constraint { width: 12px; height: 12px; margin: auto; line-height: 12px; }
+#fit { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+#fit input { accent-color: var(--teal); }
+#curve svg { width: 100%; display: block; fill: var(--ink); font-size: 11px; margin: 10px 0; }
+#curve div { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.fit-key { color: var(--teal); }
+.tail-key { color: #b64416; }
