@@ -68,14 +68,20 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     churui_logs = read_csv(ROOT / "data/audits/shikotsu-1/churui.csv")
     churui = {r["Candidate"]: r for r in churui_logs if r["Decision"] == "accept"}
     assert len(churui_logs) == 42 and len(churui) == 27
+    tokachi_logs = read_csv(ROOT / "data/audits/shikotsu-1/tokachi.csv")
+    tokachi = {r["Candidate"]: r for r in tokachi_logs if r["Decision"] == "accept"}
+    assert len(tokachi_logs) == 46 and len(tokachi) == 17
+    assert {"NU89-02", "NU89-15"}.isdisjoint(tokachi)
     assert {"CH03-12", "CH03-15", "CH03-17"}.isdisjoint(churui)
     assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
-                             *chitose, *taisho, *obihiro, *churui]
-    for key, log in (taisho | obihiro | churui).items():
+                             *chitose, *taisho, *obihiro, *churui, *tokachi]
+    for key, log in (taisho | obihiro | churui | tokachi).items():
         row = current[key]
         assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
         if key == "CH03-01":
             assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "15"
+        elif key == "NU89-19":
+            assert row["Kind"] == "measurement" and row["Thickness"] == log["Thickness"] == "45"
         elif log["Kind"] == "lower_limit":
             assert row["Kind"] == "measurement"
             assert row["Thickness"] == row["Reported_lower_limit_cm"] == log["Limit_cm"]

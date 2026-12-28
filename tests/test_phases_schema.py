@@ -1483,6 +1483,9 @@ def test_new_registers_cover_every_field_station(slug):
         key = r["EvidenceID"]
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
+        if slug == "ytt" and key == "P01":
+            assert xy == ("99.794", "-0.875")
+            xy = ("99.79430", "-0.87510")
         if slug == "shikotsu-1":
             from benchmarks.phase_sources import SHIKOTSU_POSITIONS
             if key in SHIKOTSU_POSITIONS:
@@ -1625,7 +1628,9 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
     assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
-    assert len(survey) == 382 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    route, = groups["TI00-12"]
+    assert (route["Kind"], route["Limit_cm"], route["SectionCompleteness"]) == ("lower_limit", "20", "partial")
+    assert len(survey) == 399 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -1678,13 +1683,15 @@ def test_ytt_hole_register_and_contact_ranges():
         return degrees + sum(minutes, Decimal(0)) / 60
 
     groups = sections("ytt")
-    marine, previous, *_ = TABLES["ytt"]["previous_inputs"]
+    unit2, marine, previous, *_ = TABLES["ytt"]["previous_inputs"]
     old = {r["EvidenceID"]: r for r in read(DATA / previous["reported_file"])}
     current = expanded_rows("ytt")
     stations = read(DATA / "audits/YTT/marine-stations.csv")
     baseline = {r["EvidenceID"]: r for r in read(DATA / marine["reported_file"])}
     assert old.keys() == baseline.keys()
-    assert all(current[k] == v for k, v in baseline.items())
+    prior = {r["EvidenceID"]: r for r in read(DATA / unit2["reported_file"])}
+    assert all(prior[k] == v for k, v in baseline.items())
+    assert current == dict(prior, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"))
     assert current.keys() - old.keys() == {"BN26-1", "BN26-2"}
     for key in current.keys() - old.keys():
         bed, = groups[key]
@@ -2209,6 +2216,14 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
         for table, field in (("reported_file", "EvidenceID"), ("phases_file", "SectionID")):
             seen = set()
             current = read(DATA / case[table])
+            if slug == "campanian-ignimbrite":
+                marine = read(DATA / case["previous_inputs"][0][table])
+                cores = {"OH-Co1200", "OH-Co1201"}
+                assert [r for r in current if r[field] not in cores] == [
+                    r for r in marine if r[field] != "OH-NE"]
+                assert {r[field]: r["Thickness"] for r in current if r[field] in cores} == {
+                    "OH-Co1200": "35", "OH-Co1201": "16"}
+                current = marine
             if slug == "minoan":
                 overlay = next(x for x in case["previous_inputs"] if "pre-aegean" in x["file"])
                 before_pulses = next(x for x in case["previous_inputs"] if "pre-pulse-overlay" in x["file"])

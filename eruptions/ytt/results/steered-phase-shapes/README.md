@@ -1,6 +1,6 @@
 # YTT
 
-**Steered Phase Shapes** · 111 accepted observations · 73.88 ± 0.32 ka · Primary YTT airfall including two Unit 2 ash beds
+**Steered Phase Shapes** · 111 accepted observations · 73.88 ± 0.32 ka · Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix
 
 **1316 km³ of bulk fallout** includes 1219 km³ inside the 0.5 cm isopach and 97 km³ (7.4%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1301 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1316 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 1385 km³. The pointwise 25th and 75th percentile surfaces integrate to 853.8 and 2444 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 

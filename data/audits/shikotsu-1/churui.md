@@ -1,8 +1,8 @@
 # Shikotsu pumice on the Chūrui sheet
 
-**27 additional sections 159–179 km from Shikotsu** bring the [survey](../../inputs/shikotsu-1-churui-reported.csv) to 382 sites. One roadcut has a stated thickness. The other 26 sections give ranges from scaled logs. The [42-column ledger](churui.csv) pairs each log with its numbered field mark, contact readings, nearest previous record and decision.
+**27 additional sections 159–179 km from Shikotsu** bring the [survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-reported.csv) to 382 sites. One roadcut has a stated thickness. The other 26 sections give ranges from scaled logs. The [42-column ledger](churui.csv) pairs each log with its numbered field mark, contact readings, nearest previous record and decision.
 
-[Fit](../../inputs/shikotsu-1-churui-fitting.csv) · [Phase evidence](../../inputs/shikotsu-1-phases.csv) · [Checksums](churui-provenance.json) · [Source credit](../../sources/shikotsu-1/README.md) · [Previous audit](obihiro.md)
+[Fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/shikotsu-1-churui-fitting.csv) · [Phase evidence](../../inputs/shikotsu-1-phases.csv) · [Checksums](churui-provenance.json) · [Source credit](../../sources/shikotsu-1/README.md) · [Previous audit](obihiro.md)
 
 ## Reading the survey
 

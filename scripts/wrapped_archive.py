@@ -48,7 +48,19 @@ KODIAK_EDITION = "d763f775184f7421e044f7c6899a9d7f4da1599c"
 TOKACHI_EDITION = "12cc05849f21596559eb24d18d4d1d60aebe6d0d"
 LAKE_EDITION = "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb"
 CHURUI_EDITION = "6fbcc53afae1814123b9690014b47303861fa506"
+OHRID_EDITION = "d9b2fd7a97667dd0424d68138be385a6cad6041d"
 SURVEY_PATHS = {
+    OHRID_EDITION: {
+        f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
+        f"data/replay/{slug}-pre-{edition}-{role}.csv"
+        for slug, suffix, edition in (
+            ("campanian-ignimbrite", "-occurrence-review", "ohrid"),
+            ("novarupta-1912", "-griggs", "kashvik"),
+            ("shikotsu-1", "-churui", "tokachi"),
+            ("ytt", "-unit2", "sonne"),
+        )
+        for role in ("phases", "reported", "fitting")
+    },
     CHURUI_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"

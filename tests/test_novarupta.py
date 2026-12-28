@@ -40,9 +40,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 244
+    assert len(rows) == len(table) == 252
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 127 and len({(r["Lon"], r["Lat"]) for r in table}) == 125
+    assert len(sections) == 135 and len({(r["Lon"], r["Lat"]) for r in table}) == 133
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -83,7 +83,11 @@ def test_island_logs_and_lower_mageik_revision():
         "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM", "SWAN-PIKE",
         "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19",
         "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
-        "GR-CHIN", "GR-KAL"}
+        "GR-CHIN", "GR-KAL", "G19-02", "G19-11", "G19-12", "G19-13", "G19-14",
+        "G19-15", "G19-16", "G19-20"}
+    marks = nova.read_csv(nova.AUDIT / "kashvik.csv")
+    assert Counter(r["Decision"] for r in marks) == {"use": 8, "hold": 14}
+    assert rows["G19-20"]["Thickness"] == "3.048"
     for key, kind, thickness, limit in (("GR-CHIN", "upper_limit", "", "2.54"),
                                         ("GR-KAL", "measurement", "27.94", "")):
         bed, = [r for r in phases if r["SectionID"] == key]
