@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Tephra atlas · Fallout thickness and isopachs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711%27 fill=%27%23006864%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%275%27 fill=%27white%27/%3E%3C/svg%3E">
   <meta name="description" content="Explore measured tephra thickness, reported limits and modelled isopachs. Download field observations for each eruption.">
   <link rel="stylesheet" href="assets/leaflet-1.9.4/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
@@ -36,9 +37,10 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-tokachi-ohrid/three-scale-atlas.pdf">Source surveys (PDF)</a></p>
+          <p>Explore ash fall from explosive eruptions. Compare measured thickness at field sites with modelled lines of equal thickness (isopachs). <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">How it works</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-tokachi-ohrid/three-scale-atlas.pdf">Source surveys (PDF)</a></p>
           <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
+          <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="km3">Largest volume</option><option value="year">Most recent</option><option value="sites">Most sites</option></select></label>
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
         <footer><a id="master" href="https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/main/data/all-observations.csv">Download all observations ↓</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/data#combined-observation-table">CSV guide</a></footer>
@@ -47,16 +49,39 @@
         <a class="back" href="#world">← All eruptions</a>
         <p class="label" id="age"></p>
         <h1 id="name" tabindex="-1"></h1>
+        <p id="unit"></p>
         <div id="mode" role="group" aria-label="Reconstruction" hidden>
-          <button id="joint" aria-pressed="false">Joint phases</button>
-          <button id="single" aria-pressed="false">Single field</button>
+          <button id="joint" aria-pressed="false">All phases</button>
+          <button id="single" aria-pressed="false">Whole deposit</button>
+          <button id="survey" aria-pressed="false">Source survey</button>
         </div>
         <div id="layer-choice" hidden>
           <label for="field" class="label">Phase or sum</label>
           <select id="field"></select>
-          <label class="locked"><input type="checkbox" id="keep-view"> Keep extent when switching maps</label>
         </div>
-        <p id="unit"></p>
+        <div class="estimate">
+          <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>
+          <div class="partition" aria-hidden="true"><span id="inside"></span></div>
+          <div id="partition-labels"><span>Within measured contours</span><span>Extrapolated tail</span></div>
+          <p class="small" id="volume-note"></p>
+          <p id="warning" hidden></p>
+        </div>
+        <p id="caution" hidden>Provisional input. The source audit is pending.</p>
+        <details id="geology" open>
+          <summary id="assessment">Geological review</summary>
+          <p id="review"></p>
+        </details>
+        <div class="label">Modelled isopachs · cm <button id="all">All</button> / <button id="none">None</button></div>
+        <div id="levels" aria-label="Toggle contours by thickness"></div>
+        <div class="rule">
+          <label><input type="checkbox" id="show-sites" checked> Show sites · <b id="count"></b></label>
+          <label><input type="checkbox" id="show-labels"> Site labels</label>
+          <div id="row-options" hidden>
+            <label for="show-rows">Show on map</label>
+            <select id="show-rows"><option value="active">Layer evidence</option><option value="sections">Section totals and bounds</option><option value="all">All reported beds</option></select>
+            <p class="small" id="row-note"></p>
+          </div>
+        </div>
         <form id="find-site" role="search" aria-label="Find a site in this layer">
           <label class="label" for="site-query">Find a site</label>
           <div class="search-row">
@@ -66,73 +91,45 @@
           </div>
           <p class="small" id="site-status" role="status"></p>
           <div id="site-results" hidden></div>
-          <label><input type="checkbox" id="show-labels"> Site IDs and thicknesses</label>
-          <span id="zoom-hint" hidden>Zoom in to show labels</span>
         </form>
-        <div class="estimate">
-          <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>
-          <div class="partition" aria-hidden="true"><span id="inside"></span></div>
-          <p class="small" id="volume-note"></p>
-          <p id="warning" hidden></p>
-        </div>
-        <p id="caution" hidden>Provisional input. The source audit is pending.</p>
-        <p class="links"><a id="packet">Steered Phase Shapes</a> · <a id="survey">Source survey</a></p>
-        <details id="evidence" hidden open>
-          <summary>Phase evidence</summary>
-          <p id="phase-info"></p>
-          <label for="show-rows">Show on map</label>
-          <select id="show-rows"><option value="active">Layer evidence</option><option value="sections">Section totals and bounds</option><option value="all">All reported beds</option></select>
-          <p class="small" id="row-note"></p>
-          <p class="small" id="excess-note"></p>
-          <p class="links"><a id="section-download" hidden>Download complete sections and fitted amounts · CSV ↓</a></p>
+        <p class="label">Downloads</p>
+        <a id="download" class="download">Sites CSV ↓</a>
+        <a id="phase-download" class="download" hidden>Phase evidence CSV ↓</a>
+        <p class="links"><a id="section-download" hidden>Download complete sections and fitted amounts · CSV ↓</a></p>
+        <div class="links"><a id="packet">Method</a><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits &amp; licences</a></div>
+        <details id="diagnostics">
+          <summary>Model validation &amp; diagnostics</summary>
+          <details id="evidence" hidden open>
+            <summary>Phase evidence</summary>
+            <p id="phase-info"></p>
+          </details>
+          <details id="bends">
+            <summary>Contour bends and loops</summary>
+            <table class="checks">
+              <thead><tr><th scope="col">Levels</th><th scope="col">Loops</th><th scope="col">In ≥45°</th><th scope="col">Out ≥90°</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="small">Levels show resolved / tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
+          </details>
+          <details id="validation" open>
+            <summary>Prediction and support</summary>
+            <p id="single-info"></p>
+            <p id="joint-error" class="small" hidden></p>
+            <p id="gap"></p>
+            <table id="scores" class="checks">
+              <caption class="label">Withheld measured beds</caption>
+              <thead><tr><th scope="col">Holdout</th><th scope="col">Log loss ↓</th><th scope="col">Abs. log error ↓</th><th scope="col">Coverage</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-absolute"></td><td id="geographic-coverage"></td></tr>
+                <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-absolute"></td><td id="distal-coverage"></td></tr>
+              </tbody>
+            </table>
+            <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
+          </details>
         </details>
-        <details id="geology" open>
-          <summary id="assessment">Geological review</summary>
-          <p id="review"></p>
-        </details>
-        <div class="label">Modelled isopachs · cm</div>
-        <div id="levels" aria-label="Toggle contours by thickness"></div>
-        <details id="bends">
-          <summary>Contour bends and loops</summary>
-          <table class="checks">
-            <thead><tr><th scope="col">Levels</th><th scope="col">Loops</th><th scope="col">In ≥45°</th><th scope="col">Out ≥90°</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p class="small">Levels show resolved / tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
-        </details>
-        <details id="validation" open>
-          <summary>Prediction and support</summary>
-          <p id="joint-error" class="small" hidden></p>
-          <p id="gap"></p>
-          <table id="scores" class="checks">
-            <caption class="label">Withheld measured beds</caption>
-            <thead><tr><th scope="col">Holdout</th><th scope="col">Log loss ↓</th><th scope="col">Abs. log error ↓</th><th scope="col">Coverage</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-absolute"></td><td id="geographic-coverage"></td></tr>
-              <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-absolute"></td><td id="distal-coverage"></td></tr>
-            </tbody>
-          </table>
-          <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
-        </details>
-        <div class="rule">
-          <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
-          <p class="legend"><span>● Measured</span> <span>▲ Minimum</span> <span>▼ Upper limit</span> <span>◆ Interval</span> <span>✚ Mixed</span></p>
-          <h2 class="label">Observation thickness · cm</h2>
-          <ul id="thickness-bands" aria-label="Observation thickness bands"></ul>
-          <p class="small">Colours follow the contour levels. Ranges use their lower endpoint.
-            Select a site to see its reported thickness or bounds. Areas without sites have unknown deposition.</p>
-        </div>
-        <p class="label">Data with full citations</p>
-        <a id="download" class="download">Download sites · CSV ↓</a>
-        <a id="phase-download" class="download" hidden>Download phase evidence · CSV ↓</a>
-        <div class="links"><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
       </section>
       <div id="status" role="status">Loading the catalogue…</div>
       <noscript>Enable JavaScript to view the map or download all observations above.</noscript>
-      <details class="credits"><summary>Terrain credits</summary><p>Shaded relief uses NOAA ETOPO 2022 and Copernicus DEM. Shorelines use GSHHG 2.3.7 by P. Wessel and W. H. F. Smith with local water masks.</p><p>Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
-        <p>La Palma · BDLJE CC-BY 4.0 ign.es. Calbuco · © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. St Vincent · © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium.</p>
-        <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/src/empirical_isopach/assets/shorelines">Shoreline sources and licences</a>
-      </details>
     </aside>
     <section id="canvas" aria-label="Interactive map">
       <div id="map" aria-label="Eruption locations and modeled thickness contours"></div>
@@ -143,7 +140,22 @@
         <button data-frame="sites">All sites</button>
       </div>
       <div id="map-label" hidden></div>
-      <div id="key"><span class="vent"></span> Vent</div>
+      <select id="base" aria-label="Map layers and place labels">
+        <option value="relief">Relief</option>
+        <option value="labels" selected>Relief + labels</option>
+        <option value="street">Street</option>
+      </select>
+      <button id="drawer" aria-expanded="false">Expand map</button>
+      <details id="key">
+        <summary>Legend</summary>
+        <div><span class="vent"></span> Vent</div>
+        <div id="site-key" hidden>
+          <div id="shapes"></div>
+          <strong>Thickness · cm</strong>
+          <ul id="thickness-bands"></ul>
+          Ranges use the lower value.
+        </div>
+      </details>
     </section>
   </main>
 </body>

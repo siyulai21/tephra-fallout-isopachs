@@ -3,13 +3,7 @@
 // Use source beds for inspection, even when a section supplied a bound on a sum.
 // A residual is a conditional difference at initialization, never a measured bed.
 function phaseLabel(key, data) {
-  const special = {
-    Joint: data.components.Unassigned ? "Named sum + excess" : "Named subtotal",
-    Subtotal: "Named phases only", Unassigned: "Unassigned excess",
-    ELPU: "Eastern lower pumice · inferred", NLPU: "Northern lower pumice · inferred",
-    LPU: "Lower pumice · pooled sum"
-  };
-  return special[key] || key.replaceAll("+", " + ");
+  return data.menu[key];
 }
 
 function preparePhases(data, event) {
@@ -29,10 +23,10 @@ function preparePhases(data, event) {
       throw Error("Missing complete-section fits");
     }
   }
-  const fields = Object.keys(data.layers).filter(k => !["Joint", "Subtotal", "Unassigned"].includes(k));
-  fields.sort((a, b) => a.localeCompare(b, "en", {numeric: true}));
-  const keys = ["Joint", "Subtotal", "Unassigned", ...fields].filter(k => data.layers[k]);
-  return {...data, records, logs, keys};
+  const keys = Object.keys(event.menu);
+  if (keys.length !== Object.keys(data.layers).length || keys.some(k => !Object.hasOwn(data.layers, k)))
+    throw Error("Different phase menu edition");
+  return {...data, records, logs, keys, menu: event.menu};
 }
 
 function sourceValue(r) {
@@ -48,21 +42,22 @@ function logPopup(site) {
   const text = site.qualifier === "interval" ? fmt(site.lower_cm) + "–" + fmt(site.upper_cm)
     : ({measurement: "", lower_limit: "≥ ", upper_limit: "≤ "})[site.qualifier] + fmt(site.thickness_cm);
   box.append(element("div", site.origin + " · " + text + " cm"));
-  box.append(element("div", "Fit event · " + eventNames[site.qualifier]),
+  box.append(element("div", eventNames[site.qualifier]),
              coordinates(site.log[0].Lat, site.log[0].Lon));
+  const role = modelRole();
   if (site.fit) {
     const [named, excess] = site.fit;
-    box.append(element("div", "Fitted • " + fmt(named) + " named + " + fmt(excess) +
+    role.append(element("div", "Fitted • " + fmt(named) + " named + " + fmt(excess) +
       " unassigned = " + fmt(named + excess) + " cm"));
     const initial = site.seed ? "Initial positive difference • " +
       site.seed.map(fmt).filter((v, i, a) => !i || v !== a[0]).join("–") + " cm"
       : "This section constrained the fit without supplying a positive difference.";
-    box.append(element("small", initial));
+    role.append(element("small", initial));
   }
   if (site.components) {
-    box.append(element("div", "Modelled at this section (cm)"));
+    role.append(element("div", "Modelled at this section (cm)"));
     for (const [name, value] of site.components)
-      box.append(element("small", name + " " + fmt(value) + " cm"), document.createElement("br"));
+      role.append(element("small", name + " " + fmt(value) + " cm"), document.createElement("br"));
   }
   for (const r of site.log) {
     const part = element("article", "");
@@ -72,7 +67,7 @@ function logPopup(site) {
     part.append(element("div", r.PhaseAttribution + " attribution · " + r.SectionCompleteness + " section"));
     const op = {package: "Named constraint", mixture: "Alternatives", floor: "Floor on",
                 cap: "Ceiling on", section: "Section only"}[r.operator];
-    part.append(element("small", [op, r.mapped, r.section_use].filter(Boolean).join(" · ")));
+    role.append(element("div", [phase, op, r.mapped, r.section_use].filter(Boolean).join(" · ")));
     const link = element("a", r.EvidenceID + " · row " + r.source_row);
     link.href = byId("phases").href + "#L" + r.source_row;
     link.target = "_blank";
@@ -83,6 +78,7 @@ function logPopup(site) {
     part.append(source);
     box.append(part);
   }
+  box.append(role);
   return box;
 }
 
@@ -128,7 +124,7 @@ function phaseRows(data, key, all) {
   return rows;
 }
 
-function describePhase(data, key, all, note) {
+function describePhase(data, key, all) {
   const field = data.layers[key];
   const c = data.components[key];
   const sum = ["Joint", "Subtotal"].includes(key);
@@ -140,36 +136,35 @@ function describePhase(data, key, all, note) {
   } else if (key === "Unassigned") {
     const outcome = {
       updated: "Complete sections adjusted the initial reach.",
-      stationary: "The first reach update was stationary.",
-      retained: "The first reach update gave no improvement.",
-      "lost anchor": "The first reach update lost a supported contour."
+      stationary: "The starting shape needed no adjustment.",
+      retained: "Changing the footprint did not improve the fit.",
+      "lost anchor": "Changing the footprint removed a contour supported by observations."
     }[data.reach.status];
     info = "The fit used " + data.reach.sections + " complete sections. " +
-      Object.keys(data.residual).length + " supplied positive differences for the initial map. " + outcome;
-  } else if (key === "LPU" || c?.owner === "LPU") {
-    info = "Both lobes use the pooled lower pumice readings. Each marker gives the whole bed, never a measured lobe share.";
+      Object.keys(data.residual).length + " had more ash than the named phases initially predicted. " + outcome;
+  } else if ((c && c.owner !== key) || field.members.length > 1) {
+    info = "Markers show the combined bed thickness. Individual contributions are inferred.";
   } else {
     info = "Markers show directly attributed readings for this package. Section totals constrain phase amounts and reach through their sum. Choose section totals to inspect them.";
   }
-  byId("excess-note").textContent = note;
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
     : key === "Unassigned" ? "Marker colours show reported whole-section thickness or bounds. Rings mark sections without an initial positive difference. Select a site to compare fitted amounts."
     : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
   const total = data.layers.Joint.km3;
-  if (c && c.screen === "model-slope") warnings.push("Only one bracket supports this tail.");
+  if (c && c.screen === "model-slope") warnings.push("Only one interval between contours supports the outer estimate.");
   if (field.members.some(k => data.components[k].screen === "model-slope") && !c)
-    warnings.push("At least one component has only one supporting bracket.");
+    warnings.push("For at least one phase, only one interval between contours supports the outer estimate.");
   if (field.members.some(k => data.components[k].screen === "extended-perimeter"))
     warnings.push("Some outer contours rely on limited station coverage.");
   if (data.reference_km3) {
     const x = data.reference_km3, factor = data.prior_factor;
     const source = data.reference_source === "catalogue" ? "published single field" : "single field from the phase register";
-    info += " The soft range for the sum is " + Number((x/factor).toPrecision(4)) + "–" +
+    info += " The expected range for the sum is " + Number((x/factor).toPrecision(4)) + "–" +
       Number((x*factor).toPrecision(4)) + " km³ (" + source + " · " + Number(x.toPrecision(4)) + " km³).";
     if (total > factor*x || total < x/factor)
-      warnings.push("The combined volume falls outside the soft range. Check extrapolation.");
+      warnings.push("The combined volume falls outside the expected range. Check extrapolation.");
   } else {
     warnings.push("No single-field reference. The sum has no volume penalty.");
   }
@@ -180,7 +175,7 @@ function describePhase(data, key, all, note) {
     field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
   const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
-  const messages = ["Exploratory fit. Errors compare the joint total with single-field SPS on matched measured sections. Individual components lack independent validation."];
+  const messages = ["Exploratory fit. Errors compare the joint total with the whole deposit model on matched measured sections. Individual components lack independent validation."];
   for (const d of ["block", "distal"]) {
     const s = errors.find(r => r.design === d);
     const label = d === "block" ? "Spatial blocks" : "Outer quarter";
@@ -191,19 +186,22 @@ function describePhase(data, key, all, note) {
   return warnings.join(" ");
 }
 
-function sectionPopup(row) {
+function sectionPopup(row, beds) {
   const box = element("article", "");
   const cm = v => Number(v.toPrecision(5));
   box.append(element("b", row.site_id + " · " + row.site_name),
-    element("div", row.completeness + " section · " + thickness(row) + " cm"),
-    element("div", "Single field · " + cm(row.fitted_cm) + " cm"), coordinates(row.lat, row.lon));
+    element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
+    element("div", row.completeness + " section"), modelRole("Modelled thickness · " + cm(row.fitted_cm) + " cm"), coordinates(row.lat, row.lon));
   const evidence = row.evidence.split(" | ");
   row.source_rows.split(" | ").forEach((n, i) => {
-    const link = element("a", evidence[i] + " · row " + n);
+    const [phase, citation] = beds[Number(n) - 2];
+    box.append(element("div", phase === "ALL" ? "Whole sequence" : "Phase " + phase));
+    const link = element("a", "Source · " + evidence[i] + " · row " + n);
     link.href = byId("phases").href + "#L" + n;
     link.target = "_blank";
     link.rel = "noopener";
-    box.append(link, document.createElement("br"));
+    const doi = citation.match(/10\.\d{4,9}\/[^\s,;]+/i)?.[0].replace(/\.$/, "");
+    box.append(link, " · ", doiLink(doi), document.createElement("br"), element("small", citation));
   });
   return box;
 }
@@ -211,7 +209,7 @@ function sectionPopup(row) {
 function describeSingle(data) {
   const minima = data.rows.filter(r => r.qualifier === "lower_limit").length;
   const kind = minima === data.rows.length ? "minimum" : "measured";
-  const score = ["Whole-section SPS · held-out " + (kind === "minimum" ? "minima" : "measurements")];
+  const score = ["Whole deposit · held-out " + (kind === "minimum" ? "minima" : "measurements")];
   for (const design of ["block", "distal"]) {
     const row = data.scores.find(s => s.design === design && s.kind === kind);
     score.push((design === "block" ? "Spatial blocks" : "Outer quarter") + (row?.available
@@ -219,11 +217,11 @@ function describeSingle(data) {
       : " · No matched predictions."));
   }
   byId("joint-error").textContent = score.join(" ");
-  byId("review").textContent = "Each section combines distinct reported beds. Partial sections give minima. " +
+  byId("single-info").textContent = "Each section combines distinct reported beds. Partial sections give minima. " +
     minima + " of " + data.rows.length + " constraints are lower bounds." +
     (data.unbounded.length ? " " + data.unbounded.length + " sections have no usable bound." : "");
   const warnings = [];
-  if (minima === data.rows.length) warnings.push("Only lower limits are available. The amount depends on the prior.");
+  if (minima === data.rows.length) warnings.push("Only lower limits are available. The volume depends on assumptions about missing thickness.");
   if (!data.lines.length) warnings.push("No supported contour at the display levels.");
   if (data.enclosed < .9 * data.stations) warnings.push("The outer contour encloses " +
     data.enclosed + " of " + data.stations + " section constraints.");

@@ -3,7 +3,21 @@
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
 const model = "steered-phase-shapes";
-const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
+const shapes = {
+  measurement: ["Measured", "M8 2a6 6 0 1 0 0 12a6 6 0 1 0 0-12"],
+  lower_limit: ["Minimum", "M8 1L15 14H1Z"],
+  upper_limit: ["Upper limit", "M1 2H15L8 15Z"],
+  interval: ["Interval", "M8 1L15 8L8 15L1 8Z"],
+  mixed: ["Mixed", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
+};
+
+function symbol(kind) {
+  const icon = element("span", "");
+  icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="${shapes[kind][1]}" fill="currentColor" stroke="#132f36" stroke-linejoin="round"/>
+  </svg>`;
+  return icon;
+}
 
 function bandLabel({lower_cm: lower, upper_cm: upper}) {
   if (lower === null) return upper === null ? "All thicknesses" : "<" + upper;
@@ -35,21 +49,6 @@ function latLng([lon, lat], reference) {
   lon = Number(lon);
   lat = Number(lat);
   return [lat, lon + 360 * Math.round((reference - lon) / 360)];
-}
-
-function joinLayers(atlas, ...layers) {
-  // Each eruption belongs to exactly one layer of the same grid edition.
-  const vents = atlas.features.filter(f => f.geometry.type === "Point");
-  const entries = layers.flatMap(layer => Object.entries(layer.grids));
-  const grids = new Map(entries);
-  if (atlas.contour_policy !== "segmented-sps-v1" ||
-      layers.some(layer => layer.contour_policy !== atlas.contour_policy ||
-        layer.features.some(f => !Object.hasOwn(layer.grids, f.properties.slug))) ||
-      vents.length !== grids.size || entries.length !== grids.size ||
-      vents.some(({properties: p}) => grids.get(p.slug) !== p.median_grid_sha256)) {
-    throw new Error("Atlas layers differ. Reload the page.");
-  }
-  return {...atlas, features: atlas.features.concat(...layers.map(layer => layer.features))};
 }
 
 function decode(atlas, sources) {
@@ -104,7 +103,15 @@ function csvFile(link, text, filename) {
 }
 
 const normalize = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const eventNames = {measurement: "Point", lower_limit: "Lower limit", upper_limit: "Upper limit", interval: "Range"};
+const eventNames = {measurement: "Measured thickness", lower_limit: "Minimum thickness",
+                    upper_limit: "Upper limit", interval: "Thickness range"};
+
+function modelRole(text) {
+  const role = element("details", "");
+  role.append(element("summary", "Model role"));
+  if (text) role.append(text);
+  return role;
+}
 
 function thickness(row) {
   if (row.qualifier === "interval") return row.lower_cm + "–" + row.upper_cm;
@@ -112,7 +119,18 @@ function thickness(row) {
 }
 
 function coordinates(lat, lon) {
-  return element("div", "Lat " + lat + "° · Lon " + lon + "°", "site-coords");
+  const line = element("div", "Lat " + lat + "° · Lon " + lon + "°", "site-coords");
+  const copy = element("button", "Copy");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(lat + ", " + lon);
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Select coordinates to copy";
+    }
+  };
+  line.append(copy);
+  return line;
 }
 
 function doiLink(doi) {
@@ -127,42 +145,80 @@ function doiLink(doi) {
 
 function siteInfo(row) {
   const box = element("article", "");
-  const reading = element("div", thickness(row) + " cm · " + row.qualifier.replace("_", " "));
+  const reading = element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm");
   reading.prepend(swatch(row.band.color), " ");
   const link = element("a", row.site_id + " · row " + row.source_row);
   link.href = byId("reported").href + "#L" + row.source_row;
   link.target = "_blank";
   link.rel = "noopener";
   box.append(element("b", row.site_name || row.site_id), reading,
-             element("div", "Fit event · " + row.fit_event), coordinates(row.lat, row.lon),
+             element("div", byId("unit").textContent), modelRole(row.fit_event), coordinates(row.lat, row.lon),
              link, " · ", doiLink(row.source_doi), document.createElement("br"), element("small", row.source));
   return box;
 }
 
-function start(atlas, terrain, sources, phaseTables) {
-  const cases = decode(atlas, sources);
+function start(atlas) {
+  if (atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
+  const all = atlas.events;
+  const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
-  const all = [...cases.values()];
-  const observations = all.flatMap(e => e.rows);
   byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " sections";
-  download(byId("master"), columns, observations, "all-observations.csv");
 
+  for (const [kind, [name]] of Object.entries(shapes)) {
+    const item = element("span", name);
+    item.prepend(symbol(kind));
+    byId("shapes").append(item);
+  }
+  byId("key").open = matchMedia("(min-width: 1100px)").matches;
   const map = L.map("map", {zoomControl: false, minZoom: 0, zoomSnap: 0.25, maxZoom: 18});
   // Static rasters are sampled in Leaflet's spherical Mercator projection.
   // Repeating the global sheet keeps background relief across the date line.
   const relief = L.layerGroup().addTo(map);
-  const world = terrain.world[0];
+  const world = atlas.world[0];
   for (const offset of [-360, 0, 360]) {
     L.imageOverlay("terrain/world.webp", world.bounds.map(([y, x]) => [y, x + offset]),
       {pane: "tilePane", zIndex: 0}).addTo(map);
   }
-  map.attributionControl.addAttribution('<a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">NOAA ETOPO · Copernicus DEM · GSHHG &amp; local coasts</a>');
+  map.attributionControl.addAttribution('<a href="' + repo + '/blob/main/THIRD_PARTY_NOTICES.md">NOAA · Copernicus · GSHHG</a>');
+  const base = byId("base");
+  let tiles;
+  base.onchange = () => {
+    tiles?.remove();
+    if (base.value === "relief") return;
+    const street = base.value === "street";
+    const service = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer";
+    const osm = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+    const layer = L.tileLayer(street ? "https://tile.openstreetmap.org/{z}/{x}/{y}.png" : service + "/tile/{z}/{y}/{x}", {
+      attribution: street ? osm : '<a href="' + service + '">Esri, HERE, Garmin, GIS community</a> · ' + osm,
+      minNativeZoom: street ? 0 : 2, zIndex: 10, maxZoom: 18
+    });
+    tiles = layer;
+    layer.once("tileerror", () => {
+      if (tiles === layer) {
+        layer.remove();
+        base.value = "relief";
+      }
+    });
+    layer.addTo(map);
+  };
+  if (navigator.onLine) base.onchange();
+  else base.value = "relief";
+  byId("drawer").onclick = () => {
+    const expanded = document.body.classList.toggle("expanded");
+    byId("drawer").textContent = expanded ? "Show details" : "Expand map";
+    byId("drawer").setAttribute("aria-expanded", expanded);
+    map.invalidateSize({animate: false});
+  };
+  for (const id of ["all", "none"]) byId(id).onclick = () => {
+    for (const button of byId("levels").children)
+      if (button.getAttribute("aria-pressed") !== String(id === "all")) button.click();
+  };
   let terrainSlug;
   function setTerrain(slug) {
     if (slug === terrainSlug) return;
     terrainSlug = slug;
     relief.clearLayers();
-    (terrain[slug] || []).forEach((layer, i) => {
+    (cases.get(slug)?.terrain || []).forEach((layer, i) => {
       L.imageOverlay("terrain/" + layer.name + ".webp", layer.bounds, {
         pane: "tilePane", zIndex: i+1, alt: layer.source + " " + layer.arcseconds + " arcseconds"
       }).addTo(relief);
@@ -176,8 +232,9 @@ function start(atlas, terrain, sources, phaseTables) {
   let active, selected, fieldKey, edition = 0;
   const saved = new Map();
   const singles = new Map();
-  byId("phase-count").textContent = all.filter(e => e.joint).length;
+  byId("phase-count").textContent = all.filter(e => e.packages).length;
   byId("only-joint").onchange = () => render();
+  byId("survey").onclick = () => { location.hash = active.slug + "/Survey"; };
   byId("single").onclick = () => { location.hash = active.slug + "/Single"; };
   byId("joint").onclick = () => { location.hash = active.slug + "/Joint"; };
   byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
@@ -189,9 +246,9 @@ function start(atlas, terrain, sources, phaseTables) {
     const size = active ? 19 : 15;
     const icon = L.divIcon({html: '<span class="vent"></span>', iconSize: [size, size],
                             className: active ? "selected" : "eruption"});
-    const marker = L.marker(position(event.vent), {icon, title: event.title,
+    const marker = L.marker(position(event.vent), {icon,
                             zIndexOffset: 1000}).addTo(overlay);
-    marker.bindTooltip(element("b", event.title));
+    marker.bindTooltip(element("b", [event.title, event.age, formatVolume(event.km3)].join(" · ")));
     marker.on("click", () => {
       if (active) return marker.openTooltip();
       // Co-located vents and close neighbours must all remain selectable.
@@ -200,7 +257,7 @@ function start(atlas, terrain, sources, phaseTables) {
       if (nearby.length === 1) return go(event);
       const options = element("div", "");
       for (const other of nearby) {
-        const button = element("button", other.title + " · " + other.age);
+        const button = element("button", [other.title, other.age, formatVolume(other.km3)].join(" · "));
         button.onclick = () => go(other);
         options.append(button, document.createElement("br"));
       }
@@ -210,13 +267,16 @@ function start(atlas, terrain, sources, phaseTables) {
 
   function list() {
     const query = normalize(byId("filter").value.trim());
-    const matches = all.filter(e => (!byId("only-joint").checked || e.joint) && normalize([e.title, e.slug, e.age, e.unit].join(" ")).includes(query));
+    const matches = all.filter(e => (!byId("only-joint").checked || e.packages) && normalize([e.title, e.slug, e.age, e.unit].join(" ")).includes(query));
     const result = byId("list");
     result.replaceChildren();
-    for (const event of matches.sort((a, b) => a.title.localeCompare(b.title))) {
+    const sort = byId("sort").value;
+    matches.sort((a, b) => (sort === "title" ? 0 : (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity))
+      || a.title.localeCompare(b.title));
+    for (const event of matches) {
       const button = element("button", "", "row");
       const name = element("span", "");
-      name.append(element("b", event.title), element("small", event.age + " · " + event.section_count + " sections" + (event.joint ? "  ·  " + event.joint.packages + " packages" : "")));
+      name.append(element("b", event.title), element("small", event.age + " · " + formatVolume(event.km3) + " · " + event.section_count + " sections" + (event.packages ? "  ·  " + event.packages + " phases" : "")));
       button.append(name, element("span", "→", "arrow"));
       button.onclick = () => go(event);
       result.append(button);
@@ -228,7 +288,6 @@ function start(atlas, terrain, sources, phaseTables) {
   const results = byId("site-results");
   const labels = byId("show-labels");
   const show = byId("show-sites");
-  const labelZoom = 9;
   const entries = [];
   const tags = [];
 
@@ -271,14 +330,12 @@ function start(atlas, terrain, sources, phaseTables) {
 
   function displayLabels() {
     const enabled = show.checked && labels.checked;
-    const far = map.getZoom() < labelZoom;
-    byId("zoom-hint").hidden = !enabled || !far;
     const size = map.getSize();
     const used = [];
-    const points = enabled && !far ? tags.map(t => map.latLngToContainerPoint(t.marker.getLatLng())) : [];
+    const points = enabled ? tags.map(t => map.latLngToContainerPoint(t.marker.getLatLng())) : [];
     for (const [i, {tag}] of tags.entries()) {
       tag.hidden = true;
-      if (!enabled || far) continue;
+      if (!enabled) continue;
       const {x, y} = points[i];
       if (x < 0 || y < 0 || x > size.x || y > size.y) continue;
       const width = 12 + tag.textContent.length * 7;
@@ -304,14 +361,18 @@ function start(atlas, terrain, sources, phaseTables) {
     displayLabels();
   }
 
-  function frame(name) {
+  function bounds(name) {
     let coords = active.views[name];
     if (name === "sites") coords = [active.vent, ...selected.rows.map(r => [r.lon, r.lat])];
     if (name === "full" && fieldKey && selected.lines.length) {
       coords = [active.vent, ...selected.lines.flatMap(line => line.paths.flat())];
     }
     if (coords.length < 2) coords = active.views.proximal;
-    map.fitBounds(coords.map(position), {padding: [22, 50], animate: false});
+    return L.latLngBounds(coords.map(position));
+  }
+
+  function frame(name) {
+    map.fitBounds(bounds(name), {padding: [22, 50], animate: false});
     frames.forEach(b => b.setAttribute("aria-pressed", b.dataset.frame === name));
   }
   for (const button of frames) button.onclick = () => frame(button.dataset.frame);
@@ -323,6 +384,7 @@ function start(atlas, terrain, sources, phaseTables) {
     const key = fieldKey;
     const single = key === "Single";
     const joint = !!key && !single;
+    byId("single-info").hidden = !single;
     const layer = single ? phase : joint && phase.layers[key];
     const raw = byId("show-rows").value === "all";
     const context = byId("show-rows").value === "sections";
@@ -335,29 +397,29 @@ function start(atlas, terrain, sources, phaseTables) {
     }
     if (joint) {
       byId("field").replaceChildren(...phase.keys.map(k => {
-        const option = element("option", phaseLabel(k, phase));
+        const option = element("option", phaseLabel(k, phase) + " · " + formatVolume(phase.layers[k].km3));
         option.value = k;
         return option;
       }));
       byId("field").value = key;
     }
-    byId("mode").hidden = !active.joint && !!layer;
+    byId("mode").hidden = false;
     byId("joint").hidden = !active.joint;
-    byId("survey").href = "#" + active.slug + "/Survey";
-    byId("survey").hidden = !layer;
+    byId("survey").setAttribute("aria-pressed", !layer);
     byId("single").setAttribute("aria-pressed", single);
     byId("joint").setAttribute("aria-pressed", joint);
     byId("layer-choice").hidden = byId("evidence").hidden = !joint;
-    byId("geology").hidden = joint;
-    byId("geology").querySelector("summary").textContent = single ? "Section evidence" : "Geological review";
+    byId("row-options").hidden = !joint;
     byId("map-label").hidden = false;
-    const title = joint ? phaseLabel(key, phase) : single ? "Single field" : "Source survey";
+    const title = joint ? phaseLabel(key, phase) : single ? "Whole deposit" : "Source survey";
     byId("map-label").textContent = title;
-    byId("unit").textContent = joint ? "Joint SPS · " + title : single ? "Single SPS · whole sequence" : "Survey · " + active.unit;
+    byId("unit").textContent = active.unit;
     byId("caution").hidden = !active.provisional;
     byId("geology").open = true;
-    byId("review").textContent = active.review;
-    let warning = joint ? describePhase(phase, key, raw, active.joint.note) : single ? describeSingle(layer) : active.caution;
+    byId("review").textContent = (joint ? active.joint.note + " " : "") + (layer ? "Source survey · " : "") + active.review;
+    let warning = joint ? describePhase(phase, key, raw) : single ? describeSingle(layer)
+      : active.caution?.replaceAll("extended-perimeter", "sparse outer sites")
+          .replaceAll("model-slope", "estimated thinning rate");
     if (joint && context) byId("row-note").textContent =
       "Markers show whole-section constraints. Select one to compare every fitted contribution at this site.";
     if (layer && layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
@@ -382,10 +444,10 @@ function start(atlas, terrain, sources, phaseTables) {
     byId("volume").textContent = formatVolume(km3);
     byId("inside").parentElement.hidden = !km3;
     byId("inside").style.width = (100 * (1 - share)) + "%";
-    const how = anchor ? "beyond " + Number(anchor.toPrecision(3)) + " cm" : "beyond component joins";
+    byId("partition-labels").hidden = !km3;
+    const how = anchor ? "the " + Number(anchor.toPrecision(3)) + " cm contour" : "the outer supported contours of each phase";
     byId("volume-note").textContent = km3
-      ? "Segmented exponential · " + (100 * share).toFixed(1) + "% extrapolated " + how + "." +
-        (joint ? "" : " Outer contours follow that curve in area and SPS in shape.")
+      ? (100 * share).toFixed(1) + "% of the volume is estimated beyond " + how + "."
       : "Too few supported contours for a volume estimate.";
     byId("joint-error").hidden = !layer;
     for (const id of ["scores", "scores-note", "gap"]) byId(id).hidden = !!layer;
@@ -409,13 +471,13 @@ function start(atlas, terrain, sources, phaseTables) {
     const home = repo + "/tree/main/eruptions/" + active.slug;
     byId("case").href = home;
     byId("packet").href = joint ? repo + "/blob/main/docs/methods/joint-sps.md" : single ? repo + "/blob/main/docs/methods/section-evidence.md" : home + "/results/" + active.model;
-    byId("packet").textContent = joint ? "How the phases add" : "Steered Phase Shapes";
+    byId("packet").textContent = joint ? "How the phases add" : "Method and results";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     const phases = byId("phases");
     phases.hidden = !active.phases_file;
     if (active.phases_file) phases.href = repo + "/blob/main/data/" + active.phases_file;
     else phases.removeAttribute("href");
-    byId("download").textContent = single ? "Download fitted sections · CSV ↓" : "Download source survey · CSV ↓";
+    byId("download").textContent = single ? "Sites CSV · fitted sections ↓" : "Sites CSV · source survey ↓";
     if (single) download(byId("download"), Object.keys(layer.rows[0]).filter(k => k !== "band"),
                          layer.rows, active.slug + "-sections.csv");
     else download(byId("download"), columns, active.rows, active.slug + "-observations.csv");
@@ -433,7 +495,7 @@ function start(atlas, terrain, sources, phaseTables) {
         evidence.removeAttribute("download");
       }
     } else if (!evidence.hidden) {
-      csvFile(evidence, phaseTables[slug], filename);
+      csvFile(evidence, active.table, filename);
     }
     evidence.onclick = async e => {
       if (evidence.hasAttribute("download")) return;
@@ -487,7 +549,7 @@ function start(atlas, terrain, sources, phaseTables) {
       };
       byId("levels").append(button);
     });
-    const unit = single || context ? " sections" : !joint ? " observations" : raw ? " reported readings" :
+    const unit = single || (joint && context) ? " sections" : !joint ? " observations" : raw ? " reported readings" :
       key === "Unassigned" ? " complete sections" : " evidence records";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
     const groups = new Map();
@@ -500,7 +562,7 @@ function start(atlas, terrain, sources, phaseTables) {
       const site = rows[0];
       const sameBand = rows.every(row => row.band === site.band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
-      const glyph = element("span", mixed ? "✚" : symbols[site.qualifier]);
+      const glyph = symbol(mixed ? "mixed" : site.qualifier);
       if (joint && !raw && !context && key === "Unassigned" && rows.some(row => !row.seed))
         glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
@@ -510,10 +572,8 @@ function start(atlas, terrain, sources, phaseTables) {
       tag.hidden = true;
       glyph.append(tag);
       const icon = L.divIcon({html: glyph, className: "station", iconSize: [16, 16]});
-      const description = sameBand ? bandLabel(site.band) + " cm" : "multiple thickness bands";
-      const marker = L.marker(position([site.lon, site.lat]), {
-        icon, keyboard: false, title: site.site_id + " · " + description
-      });
+      const marker = L.marker(position([site.lon, site.lat]), {icon, keyboard: false});
+      marker.bindTooltip(element("span", (site.site_name || site.site_id) + " · " + thickness(site) + " cm"));
       tags.push({marker, tag});
       let first;
       for (const row of distinct) {
@@ -526,19 +586,50 @@ function start(atlas, terrain, sources, phaseTables) {
       marker.bindPopup(() => {
         const info = element("div", "");
         for (const row of distinct) {
-          const part = joint ? logPopup(row) : single ? sectionPopup(row) : siteInfo(row);
+          const part = joint ? logPopup(row) : single ? sectionPopup(row, active.beds) : siteInfo(row);
           if (row === first) info.prepend(part);
           else info.append(part);
         }
         first = null;
         return info;
-      }, {maxWidth: 320, autoPanPaddingTopLeft: [8, 58], autoPanPaddingBottomRight: [54, 30]}).addTo(stations);
+      }, {maxWidth: 320, autoPanPaddingTopLeft: [8, 82], autoPanPaddingBottomRight: [54, 76]}).addTo(stations);
     }
     displaySites();
     vent(active);
-    if (!keep) frame("full");
+    if (!keep || !map.getBounds().intersects(bounds("full"))) frame("full");
     if (!changeRows && !joint) byId("name").focus({preventScroll: true});
   }
+
+  async function loadEvent(event) {
+    if (event.rows) return;
+    const {slug, digest, grid, sites} = event;
+    const data = await loadLayer("events/" + slug + ".json", digest);
+    const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
+    if (survey?.median_grid_sha256 !== grid || survey.rows.length !== sites)
+      throw Error("Different survey edition");
+    Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds});
+  }
+
+  const master = byId("master");
+  master.onclick = async e => {
+    if (master.download) return;
+    e.preventDefault();
+    if (master.ariaBusy === "true") return;
+    master.ariaBusy = "true";
+    master.textContent = "Preparing observations…";
+    try {
+      await Promise.all(all.map(loadEvent));
+      download(master, columns, all.flatMap(event => event.rows), "all-observations.csv");
+      master.click();
+    } catch {
+      master.onclick = null;
+      master.textContent = "Download from GitHub ↓";
+      return;
+    } finally {
+      master.ariaBusy = "false";
+    }
+    master.textContent = "Download all observations ↓";
+  };
 
   async function loadPhases(event) {
     if (!saved.has(event.slug)) {
@@ -554,17 +645,22 @@ function start(atlas, terrain, sources, phaseTables) {
     const next = cases.get(slug);
     let phase, key;
     const same = next && next === active;
-    const keep = same && (changeRows || byId("keep-view").checked);
     const status = byId("status");
     status.hidden = true;
-    if (next && encoded !== "Survey") {
+    if (next) {
       try {
-        const multi = next.joint && (next.joint.packages > 1 || next.joint.excess);
-        key = encoded ? decodeURIComponent(encoded) : multi ? "Joint" : "Single";
+        key = encoded ? decodeURIComponent(encoded) : next.opening;
+        if (!next.rows) {
+          status.textContent = "Loading eruption…";
+          status.hidden = false;
+          await loadEvent(next);
+          if (request !== edition) return;
+        }
         const single = key === "Single";
         status.textContent = single ? "Loading sections…" : "Loading phase maps…";
         status.hidden = false;
-        if (single) {
+        if (key === "Survey") key = undefined;
+        else if (single) {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
             if (data.slug !== slug || data.sha256 !== next.section_sha256 ||
@@ -584,13 +680,14 @@ function start(atlas, terrain, sources, phaseTables) {
         stations.clearLayers();
         active = selected = fieldKey = undefined;
         setTerrain();
+        byId("site-key").hidden = true;
         byId("detail").hidden = byId("map-label").hidden = byId("scales").hidden = true;
         byId("overview").hidden = false;
         list();
         const single = key === "Single";
         status.replaceChildren(element("span", "Could not load this map. "));
-        const back = element("a", single ? "Open the source survey" : "Open the single field");
-        back.href = "#" + slug + (single ? "/Survey" : "/Single");
+        const back = element("a", !next.rows ? "Back to catalogue" : single ? "Open the source survey" : "Open the whole deposit");
+        back.href = !next.rows ? "#world" : "#" + slug + (single ? "/Survey" : "/Single");
         status.append(back);
         status.hidden = false;
         console.error(error);
@@ -601,6 +698,7 @@ function start(atlas, terrain, sources, phaseTables) {
     status.hidden = true;
     if (!same || (!changeRows && key !== fieldKey)) byId("show-rows").value = "active";
     if (!changeRows) document.querySelector("aside").scrollTop = 0;
+    if (!same) byId("diagnostics").open = false;
     entries.length = tags.length = 0;
     query.value = "";
     search();
@@ -610,17 +708,19 @@ function start(atlas, terrain, sources, phaseTables) {
     overlay.clearLayers();
     stations.clearLayers();
     setTerrain(active?.slug);
+    byId("site-key").hidden = !active;
     byId("overview").hidden = !!active;
     byId("detail").hidden = byId("scales").hidden = !active;
     byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
-    if (active) return showCase(phase, keep, changeRows);
+    if (active) return showCase(phase, same, changeRows);
     map.fitBounds(all.map(e => position(e.vent)), {padding: [22, 30], animate: false});
-    all.filter(e => !byId("only-joint").checked || e.joint).forEach(vent);
+    all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);
     list();
   }
 
   byId("show-sites").onchange = displaySites;
+  byId("sort").onchange = list;
   byId("filter").oninput = list;
   window.addEventListener("hashchange", () => render());
   window.addEventListener("resize", () => {
@@ -643,15 +743,7 @@ async function loadLayer(path, digest) {
   return JSON.parse(new TextDecoder().decode(raw));
 }
 
-Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson"),
-             loadLayer("isopachs-m-z.geojson"), loadLayer("terrain/index.json")])
-  .then(async ([atlas, first, second, terrain]) => {
-    const [sources, tables] = await Promise.all([
-      loadLayer("site-sources.json", atlas.sources_sha256),
-      loadLayer("phase-tables.json", atlas.phase_tables_sha256)
-    ]);
-    return start(joinLayers(atlas, first, second), terrain, sources, tables);
-  })
+loadLayer("atlas-index.json").then(start)
   .catch(error => {
     byId("status").hidden = false;
     byId("status").textContent = "Could not load the atlas. Reload the page or use the catalogue and CSV links.";
