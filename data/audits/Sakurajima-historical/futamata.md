@@ -1,5 +1,7 @@
 # Seven Bunmei falls at Futamata
 
+The [Fukuyamachō field log](../sakurajima-bunmei/fukuyama.md) replaces one unkeyed map reading with a 20–40 cm range. The current survey retains 120 locations and the seven Futamata fall beds below.
+
 **JMA-V45 records 901 cm of fallout in a 1,691 cm succession.** The [seven readings](futamata.csv) share one section. Each name identifies a fall bed at this hole in order from the top. No bed is tied to the upper or lower pumice elsewhere. Each has only one local observation, insufficient for a separate field.
 
 Yamamoto & Kobayashi, 桜島のボーリングコア III, March 2011 [JMA core report](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CCPVE07.html), [pp. 359–360](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=37), describe alternating well sorted fall pumice and poorly sorted, partly welded current deposits. Read boundaries and facies together on [No. 1, p. 371](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf#page=49). The 1.05–1.50 m Taishō fall belongs to a later event. Sandy soils at 1.50–1.65 and 18.56–18.89 m enclose the Bunmei succession. These contacts support a complete local section. The basal interval has poor continuity and internal scour is possible.

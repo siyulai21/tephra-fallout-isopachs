@@ -547,6 +547,16 @@ def build():
     current_parts = parts + swan + list(expedition_beds()) + list(kodiak_profiles())
     current_parts.extend(griggs_beds())
     current_parts.extend(kashvik_beds())
+    # PP1791 pp. 124, 155. The west gorge has a 10 m dacite fall above
+    # ignimbrite. The C–H description need not refer to this same face.
+    gorge = record("PP124-undifferentiated", "West gorge of Knife Creek Glacier 1",
+                   GEOD.fwd(*VENT, 90, 3000)[:2],
+                   "Hildreth and Fierstein (2012), PP1791 p. 124, 10 m dacite fall above ignimbrite. "
+                   "Glacier 1 west margin proxy (Fig. 5). C–H in same gorge on p. 155, exact face "
+                   "uncertain. Possible overlap with S78.", "1000", "Partial fall package")
+    current_parts.append(dict(phase(observation(gorge, gorge["reported_cm"]), "PP124",
+                                    "undifferentiated", scope="phase_subset"),
+                              SectionCompleteness="partial"))
     tentative, = [r for r in current_parts if r["EvidenceID"] == "S1-FG"]
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")

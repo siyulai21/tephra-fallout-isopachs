@@ -222,6 +222,12 @@
     "tail_levels": 2,
     "max_area_relative_error": 2.3974788709857364e-08
   },
+  "presentation": {
+    "title": "Novarupta (Katmai)",
+    "age": "6\u20138 June 1912",
+    "target": "Episodes I\u2013III, Kodiak soils and observed Katmai coast fallout",
+    "age_source": "https://doi.org/10.3133/pp1791"
+  },
   "outer_contour": {
     "level_cm": 1.0,
     "target_fraction": 0.9,
@@ -473,6 +479,71 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "d726a5e8fc29c7bb03095b7dd98a1a0f887cc3409bc8ae5d63e87a1f7b998796",
   "eruption": "Novarupta (Katmai), 6\u20138 June 1912",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -277.9026287280576,
+        -753.8107546318695,
+        1353.2779090455601,
+        316.9800945224986
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0,
+        1024.0
+      ],
+      "sites_in_frame": 108
+    },
+    "proximal": {
+      "bounds_km": [
+        -20.0,
+        -20.0,
+        20.0,
+        20.0
+      ],
+      "visible_levels_cm": [
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0,
+        1024.0
+      ],
+      "sites_in_frame": 24
+    },
+    "intermediate": {
+      "bounds_km": [
+        -164.5161334973297,
+        -164.5161334973297,
+        164.5161334973297,
+        164.5161334973297
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0,
+        1024.0
+      ],
+      "sites_in_frame": 91
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 98,
@@ -498,277 +569,5 @@
     "upper_limits": 2,
     "intervals": 8,
     "reported_source_sha256": "0f4e035dcf190b560ad6e2b03a78058c77ff8318e29ddcf731d4a9019fb0d17d"
-  },
-  "presentation": {
-    "title": "Novarupta (Katmai)",
-    "age": "6\u20138 June 1912",
-    "target": "Episodes I\u2013III, Kodiak soils and observed Katmai coast fallout",
-    "age_source": "https://doi.org/10.3133/pp1791"
-  },
-  "near_half_width_km": 20.0,
-  "near_visible_levels_cm": [
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0,
-    256.0,
-    512.0,
-    1024.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -277.9026287280576,
-        -753.8107546318695,
-        1353.2779090455601,
-        316.9800945224986
-      ],
-      "sites_in_frame": 108,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "i",
-        "resolution": "intermediate",
-        "km_per_display_pixel": 3.2623610755472354,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0,
-        1024.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            700.0205973047043,
-            -601.7728459708312
-          ],
-          "angle_deg": -18.12445325191195
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            638.4112525039707,
-            -430.32029925430334
-          ],
-          "angle_deg": -2.30539575727109
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            417.6138663981644,
-            -278.67632952104714
-          ],
-          "angle_deg": 0.23723195851605514
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            266.3498628167838,
-            -177.330491858635
-          ],
-          "angle_deg": -4.342897027461899
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -20.0,
-        -20.0,
-        20.0,
-        20.0
-      ],
-      "sites_in_frame": 24,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "aniakchak-peninsula.npz",
-        "key": "elevation",
-        "sha256": "1e12f0ad0ad0932fe83a15b24cff54969e51ec7f689baa7625e7f0dbac08aed9"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.08,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0,
-        1024.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -15.612218077230153,
-            -15.356340169572178
-          ],
-          "angle_deg": -51.798221186514795
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -9.872008030659295,
-            -9.055226606927512
-          ],
-          "angle_deg": -53.37425335682432
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            -11.717667125825763,
-            1.2476923770852935
-          ],
-          "angle_deg": -67.25008512184074
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            6.665789801615524,
-            13.615454860360671
-          ],
-          "angle_deg": -13.416248508369598
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            -0.08538393856106552,
-            10.997303846687188
-          ],
-          "angle_deg": -1.0375350312943346
-        },
-        {
-          "thickness_cm": 256.0,
-          "xy_km": [
-            10.971074007238329,
-            2.5506605945487593
-          ],
-          "angle_deg": -39.039193352581336
-        },
-        {
-          "thickness_cm": 512.0,
-          "xy_km": [
-            7.49335242979285,
-            0.16546185383451473
-          ],
-          "angle_deg": -47.12299911600993
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -164.5161334973297,
-        -164.5161334973297,
-        164.5161334973297,
-        164.5161334973297
-      ],
-      "sites_in_frame": 91,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.6580645339893187,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0,
-        1024.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -49.323224012989385,
-            -92.37159698683439
-          ],
-          "angle_deg": -41.19829355164744
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -3.3355817945333683,
-            -81.74972193247254
-          ],
-          "angle_deg": -42.790589673186226
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            24.56876944221517,
-            -71.39212155013155
-          ],
-          "angle_deg": -41.25640288580404
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            38.10308254967117,
-            34.39490759500228
-          ],
-          "angle_deg": -26.631001880122863
-        }
-      ]
-    }
-  },
-  "full_sites": 108,
-  "near_sites": 24,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.08,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0,
-    256.0,
-    512.0,
-    1024.0
-  ]
+  }
 }

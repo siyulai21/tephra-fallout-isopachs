@@ -92,6 +92,137 @@
     "definition": "Mean of paired integral ratios times the median grid integral",
     "passed": true
   },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "median_grid_sha256": "d07472b2e9e9fa758d0f034039476d54b00dbd485fa77e5817a3e3afbbb0f317",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 2048,
+      "km3": [
+        0.32541692200952566,
+        0.3274069251779705
+      ],
+      "half_grid_km3": [
+        0.32207933616684914,
+        0.3267384065033286
+      ],
+      "relative_change": 0.006136578090058187
+    }
+  ],
+  "coarse_grid_volume_km3": 0.32593179503189706,
+  "lower_quadrature_order_volume_km3": 0.3256763869615673,
+  "field_replay_relative_difference": 0.002253460312136135,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 0.46890120851350214,
+  "antipodal_ring_maximum_cm": 2.926156730272583e-06,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      1.583715430247575
+    ],
+    [
+      0.06759990331170473,
+      0.11922050694154473,
+      1.580073640995969
+    ],
+    [
+      0.3326764750831305,
+      0.19553185231033254,
+      1.5608194275658538
+    ],
+    [
+      1.0858744569702974,
+      0.009455509844926617,
+      1.364149576582032
+    ],
+    [
+      2.6581983352456455,
+      -1.50063947544713,
+      0.43719424197206397
+    ],
+    [
+      4.359673160538307,
+      -7.385032028232349,
+      -0.8154079986922196
+    ],
+    [
+      0.21082464060488146,
+      -24.10515393780454,
+      -1.572765966186464
+    ],
+    [
+      -33.458986694238064,
+      -59.00892101937044,
+      -2.249587025564665
+    ],
+    [
+      -164.6602614498885,
+      -96.77968938186864,
+      -1.821473004721774
+    ],
+    [
+      -537.4602215014019,
+      -4.6800625827795574,
+      -1.1701217731462967
+    ],
+    [
+      -1315.6915671835,
+      742.7507109043486,
+      -3.4402787177786345
+    ],
+    [
+      -2157.8469660979686,
+      3655.2668903945637,
+      -6.1672679991354915
+    ],
+    [
+      -104.34894872985144,
+      11930.993764127375,
+      -8.350772649302211
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "extended-perimeter",
+    "rate_per_km": 0.007885290371600844,
+    "distal_km3": 0.14316511057533157,
+    "volume_km3": 0.31697473126805986,
+    "ranks": 9,
+    "inner_cm": 0.42044820762685725,
+    "rank_fit_rmse_log_cm": 0.024848161972232247,
+    "one_octave_km3": 0.2665691619791282,
+    "outer_cm": 0.10511205190671431,
+    "outer_sqrt_area_km": 250.5637621276387,
+    "mapped_core_km3": 0.1738096206927283,
+    "bracketed_ranks": 29,
+    "thicker_sites": 121,
+    "thinner_sites": 6,
+    "perimeter_in_hull": 0.09336715834464816,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 0.3169743473863452,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  },
+  "presentation": {
+    "title": "Kelud (Indonesia)",
+    "age": "13\u201314 February 2014",
+    "target": "Main pumice, early and late ash fall",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2017.03.002"
+  },
   "outer_contour": {
     "level_cm": 0.5,
     "target_fraction": 0.9,
@@ -421,128 +552,61 @@
     5.0
   ],
   "reached_antipodal_rim": false,
-  "levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ],
-  "median_grid_sha256": "d07472b2e9e9fa758d0f034039476d54b00dbd485fa77e5817a3e3afbbb0f317",
   "thickness_area_sha256": "9f2cb2ea5a613b08555fcc7695fdf7b75ad8955a1a9f83cc91195a36b68eb68f",
-  "grid_shape": [
-    193,
-    720
-  ],
-  "independent_integrals": [
-    {
-      "points_per_scramble": 2048,
-      "km3": [
-        0.32541692200952566,
-        0.3274069251779705
-      ],
-      "half_grid_km3": [
-        0.32207933616684914,
-        0.3267384065033286
-      ],
-      "relative_change": 0.006136578090058187
-    }
-  ],
-  "coarse_grid_volume_km3": 0.32593179503189706,
-  "lower_quadrature_order_volume_km3": 0.3256763869615673,
-  "field_replay_relative_difference": 0.002253460312136135,
-  "integration_passed": true,
-  "maximum_display_edge_cm": 0.46890120851350214,
-  "antipodal_ring_maximum_cm": 2.926156730272583e-06,
-  "check_points_x_y_km_log10_cm": [
-    [
-      0.0,
-      0.0,
-      1.583715430247575
-    ],
-    [
-      0.06759990331170473,
-      0.11922050694154473,
-      1.580073640995969
-    ],
-    [
-      0.3326764750831305,
-      0.19553185231033254,
-      1.5608194275658538
-    ],
-    [
-      1.0858744569702974,
-      0.009455509844926617,
-      1.364149576582032
-    ],
-    [
-      2.6581983352456455,
-      -1.50063947544713,
-      0.43719424197206397
-    ],
-    [
-      4.359673160538307,
-      -7.385032028232349,
-      -0.8154079986922196
-    ],
-    [
-      0.21082464060488146,
-      -24.10515393780454,
-      -1.572765966186464
-    ],
-    [
-      -33.458986694238064,
-      -59.00892101937044,
-      -2.249587025564665
-    ],
-    [
-      -164.6602614498885,
-      -96.77968938186864,
-      -1.821473004721774
-    ],
-    [
-      -537.4602215014019,
-      -4.6800625827795574,
-      -1.1701217731462967
-    ],
-    [
-      -1315.6915671835,
-      742.7507109043486,
-      -3.4402787177786345
-    ],
-    [
-      -2157.8469660979686,
-      3655.2668903945637,
-      -6.1672679991354915
-    ],
-    [
-      -104.34894872985144,
-      11930.993764127375,
-      -8.350772649302211
-    ]
-  ],
-  "terminal": {
-    "method": "anchored segmented exponential",
-    "screen": "extended-perimeter",
-    "rate_per_km": 0.007885290371600844,
-    "distal_km3": 0.14316511057533157,
-    "volume_km3": 0.31697473126805986,
-    "ranks": 9,
-    "inner_cm": 0.42044820762685725,
-    "rank_fit_rmse_log_cm": 0.024848161972232247,
-    "one_octave_km3": 0.2665691619791282,
-    "outer_cm": 0.10511205190671431,
-    "outer_sqrt_area_km": 250.5637621276387,
-    "mapped_core_km3": 0.1738096206927283,
-    "bracketed_ranks": 29,
-    "thicker_sites": 121,
-    "thinner_sites": 6,
-    "perimeter_in_hull": 0.09336715834464816,
-    "segmented": true
-  },
   "eruption": "Kelud, 2014",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -114.32842307109007,
+        -25.06890934099178,
+        24.55927728139281,
+        40.44415686300958
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 129
+    },
+    "proximal": {
+      "bounds_km": [
+        -5.0,
+        -5.0,
+        5.0,
+        5.0
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 13
+    },
+    "intermediate": {
+      "bounds_km": [
+        -23.909038361160626,
+        -23.909038361160626,
+        23.909038361160626,
+        23.909038361160626
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 98
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 123,
@@ -555,275 +619,5 @@
     "upper_limits": 14,
     "intervals": 11,
     "reported_source_sha256": "7f5edcd4851f2b254a946ebc99fb4d7180a6a21a96f3cae0f576acb0d941e43f"
-  },
-  "presentation": {
-    "title": "Kelud (Indonesia)",
-    "age": "13\u201314 February 2014",
-    "target": "Main pumice, early and late ash fall",
-    "age_source": "https://doi.org/10.1016/j.jvolgeores.2017.03.002"
-  },
-  "near_half_width_km": 5.0,
-  "near_visible_levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -114.32842307109007,
-        -25.06890934099178,
-        24.55927728139281,
-        40.44415686300958
-      ],
-      "sites_in_frame": 129,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "isopach-tambora-full.npz",
-        "key": "elevation",
-        "sha256": "8477a3fe7347222ec7b3f530a8b6cc5e9ce748787d65d72f2938fbc0192068a2"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.27777540070496576,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            -38.3419851478765,
-            -10.833217791544058
-          ],
-          "angle_deg": -0.49828671407892905
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -43.19176837152169,
-            -0.16021070181545838
-          ],
-          "angle_deg": -26.99490875795288
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -26.15752809381567,
-            1.8942154646030644
-          ],
-          "angle_deg": -35.696221028911445
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -7.845390694452703,
-            9.008329785135658
-          ],
-          "angle_deg": 17.70654090103983
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -3.0573459826141516,
-            4.656729200928538
-          ],
-          "angle_deg": 44.09589317618774
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -5.0,
-        -5.0,
-        5.0,
-        5.0
-      ],
-      "sites_in_frame": 13,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "isopach-tambora-full.npz",
-        "key": "elevation",
-        "sha256": "8477a3fe7347222ec7b3f530a8b6cc5e9ce748787d65d72f2938fbc0192068a2"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.02,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            3.3014828553160545,
-            -3.3423649508623114
-          ],
-          "angle_deg": 30.999301955774968
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            1.6100145406302087,
-            -3.21223700147614
-          ],
-          "angle_deg": 27.469163405469907
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -0.2723324348055609,
-            -3.2005326669602994
-          ],
-          "angle_deg": 19.759692555121397
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -2.2470518373446424,
-            -2.6015569757155443
-          ],
-          "angle_deg": -1.71408700228889
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            1.0587570500972632,
-            -1.2389023087923938
-          ],
-          "angle_deg": 22.355237185940837
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            0.8243902264254324,
-            2.301795548238422
-          ],
-          "angle_deg": 3.0030030479316334
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -23.909038361160626,
-        -23.909038361160626,
-        23.909038361160626,
-        23.909038361160626
-      ],
-      "sites_in_frame": 98,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "isopach-tambora-full.npz",
-        "key": "elevation",
-        "sha256": "8477a3fe7347222ec7b3f530a8b6cc5e9ce748787d65d72f2938fbc0192068a2"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.0956361534446425,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            11.897937291711486,
-            14.912874835565304
-          ],
-          "angle_deg": -60.47911663990922
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            5.8299411036558695,
-            15.302965085338911
-          ],
-          "angle_deg": -33.18315860398983
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -18.33875279068377,
-            13.469058729963209
-          ],
-          "angle_deg": 10.678814674655417
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -7.801504206334329,
-            9.02257828009563
-          ],
-          "angle_deg": 17.623828676661425
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -2.7953138702976617,
-            4.904702293520856
-          ],
-          "angle_deg": 41.311430461438924
-        }
-      ]
-    }
-  },
-  "full_sites": 129,
-  "near_sites": 13,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.02,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0
-  ],
-  "segmented_map": {
-    "quadrature_km3": 0.3169743473863452,
-    "tail_levels": 0,
-    "max_area_relative_error": 0.0
   }
 }

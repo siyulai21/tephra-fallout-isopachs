@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [111 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
+**Current primary survey** · [113 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
+
+[Río Limay](LIMAY.md) adds two grassland means as interim minima, 4.2 and 3.4 cm.
 
 [Villa La Angostura](ANGOSTURA.md) adds two interim minima. The location of a third measurement at Laguna Piré remains unresolved.
 
@@ -8,10 +10,10 @@
 minimum through the late L layer. The [section review](#same-section-subtotals-and-the-late-cap) now
 resolves additional Unit I and III measurements at ten stations. Three
 near-vent sections lack evidence of a final surface above Unit III.
-The [381 phase records](../../inputs/cordon-caulle-2011-phases.csv)
-represent 112 physical sections, 47 complete and 65 partial. The
+The [383 phase records](../../inputs/cordon-caulle-2011-phases.csv)
+represent 114 physical sections, 47 complete and 67 partial. The
 [Meliquina plantation](FOREST.md) remains a companion to the woodland
-at the same reported position. All 109 earlier survey constraints stand.
+at the same reported position. All 111 earlier survey constraints stand.
 
 [Cardenal Samoré forest sites](SAMORE.md) add two separate approximate 50 cm beds. The Cerro Otto control has conflicting accounts.
 

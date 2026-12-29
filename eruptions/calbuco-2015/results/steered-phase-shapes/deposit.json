@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "b24595e2f7954ccdcaba17855273aec829e825e04d2e346686e32bc779a30a5c",
+  "input_sha256": "f5cc15de26575baf5d4661856ccedf07927fc7fab37106e5905a58d2df35b23a",
   "median_map_volume_km3": 0.6309412731832161,
   "thickness_band": {
     "probabilities": [
@@ -102,7 +102,7 @@
     32.0,
     64.0
   ],
-  "median_grid_sha256": "9e79c3d4c695debc99b1cd36e6745e520892c68672094c9b26070bc8bda617e5",
+  "median_grid_sha256": "1c6a4240e553fa86a4b9a69b63f0291cb8d46ea592c4b5f4b8a93ca665e10286",
   "grid_shape": [
     193,
     720
@@ -217,6 +217,12 @@
     "quadrature_km3": 0.30981282391408477,
     "tail_levels": 0,
     "max_area_relative_error": 0.0
+  },
+  "presentation": {
+    "title": "Calbuco 2015 eruption",
+    "age": "22\u201323 April 2015",
+    "target": "April fallout \u00b7 273 sites including three Andean lake records",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
   },
   "outer_contour": {
     "level_cm": 0.5,
@@ -815,6 +821,62 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "673ee248bc2ed151991e19ab70567ccd267493af86ec512276469c8d0a96376d",
   "eruption": "Calbuco 2015 eruption",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -24.828083749101665,
+        -27.160283661969487,
+        181.89218284681678,
+        199.05585368771025
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 224
+    },
+    "proximal": {
+      "bounds_km": [
+        -8.0,
+        -8.0,
+        8.0,
+        8.0
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 20
+    },
+    "intermediate": {
+      "bounds_km": [
+        -39.90547367845271,
+        -39.90547367845271,
+        39.90547367845271,
+        39.90547367845271
+      ],
+      "visible_levels_cm": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 123
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 210,
@@ -830,316 +892,6 @@
     ],
     "upper_limits": 9,
     "intervals": 54,
-    "reported_source_sha256": "89f431a0ed161afd5a5de8243c2fc10ab0e17ec25e0764e741fd35a24867c74b"
-  },
-  "presentation": {
-    "title": "Calbuco 2015 eruption",
-    "age": "22\u201323 April 2015",
-    "target": "April fallout \u00b7 273 sites including three Andean lake records",
-    "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
-  },
-  "near_half_width_km": 8.0,
-  "near_visible_levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -24.828083749101665,
-        -27.160283661969487,
-        181.89218284681678,
-        199.05585368771025
-      ],
-      "sites_in_frame": 224,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "cordon-caulle-2011-patagonia.npz",
-        "key": "elevation",
-        "sha256": "01d62d719a44f949ec95981b3ebabf248ea28b735904e077532a5d0e2a4564fc"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.4524322746993595,
-        "raster_long_side": 901,
-        "calbuco": {
-          "source": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-          "file": "calbuco-2021-water.bin.gz",
-          "packed_sha256": "fc2b0f05178898676d27c0aaa8d71c404596c4ea895990e04f5d466a8f54f3d2",
-          "bounds_lonlat": [
-            -73.1,
-            -41.36,
-            -72.0,
-            -40.9
-          ],
-          "pixels_per_degree": 12000,
-          "doi": "https://doi.org/10.5281/zenodo.7254221",
-          "usage": "Class 80 for map display only"
-        }
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            57.69258626632052,
-            88.82749238364426
-          ],
-          "angle_deg": 47.048619319246306
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            52.18416760868797,
-            43.969993791688125
-          ],
-          "angle_deg": 61.876074580213114
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -8.0,
-        -8.0,
-        8.0,
-        8.0
-      ],
-      "sites_in_frame": 20,
-      "dem": {
-        "source": "Copernicus GLO-30",
-        "arcseconds": 1,
-        "file": "calbuco-2015-lake-cores.npz",
-        "key": "elevation",
-        "sha256": "4cc14e4925cf5847fa708ea481154bae8c145e8aeafa5d286e1b6467c0432cbd"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.032,
-        "raster_long_side": 901,
-        "calbuco": {
-          "source": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-          "file": "calbuco-2021-water.bin.gz",
-          "packed_sha256": "fc2b0f05178898676d27c0aaa8d71c404596c4ea895990e04f5d466a8f54f3d2",
-          "bounds_lonlat": [
-            -73.1,
-            -41.36,
-            -72.0,
-            -40.9
-          ],
-          "pixels_per_degree": 12000,
-          "doi": "https://doi.org/10.5281/zenodo.7254221",
-          "usage": "Class 80 for map display only"
-        }
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            -5.361178949557621,
-            -5.406695429549826
-          ],
-          "angle_deg": -51.015575716800775
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            5.3286067155318655,
-            -5.4234792446596245
-          ],
-          "angle_deg": 14.162776878489838
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            0.2615639510768659,
-            -5.016429062119473
-          ],
-          "angle_deg": -1.5463660439576332
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            1.1156821112140172,
-            -4.143654636250794
-          ],
-          "angle_deg": 6.785428009685837
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            0.19543517844248015,
-            -3.5091132184264957
-          ],
-          "angle_deg": 0.41679142145779574
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            1.7649476269350295,
-            -2.5523682435366375
-          ],
-          "angle_deg": 16.995088484562316
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            2.7069855753484866,
-            -1.2271969903541944
-          ],
-          "angle_deg": 29.045323610523322
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -39.90547367845271,
-        -39.90547367845271,
-        39.90547367845271,
-        39.90547367845271
-      ],
-      "sites_in_frame": 123,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "calbuco-2015-volcanic-arc.npz",
-        "key": "elevation",
-        "sha256": "e3cd399e4e948f71b9e82ec90568c7da3f8b8f78388d9bd91fe6573e8e0593d1"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.15962189471381083,
-        "raster_long_side": 901,
-        "calbuco": {
-          "source": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-          "file": "calbuco-2021-water.bin.gz",
-          "packed_sha256": "fc2b0f05178898676d27c0aaa8d71c404596c4ea895990e04f5d466a8f54f3d2",
-          "bounds_lonlat": [
-            -73.1,
-            -41.36,
-            -72.0,
-            -40.9
-          ],
-          "pixels_per_degree": 12000,
-          "doi": "https://doi.org/10.5281/zenodo.7254221",
-          "usage": "Class 80 for map display only"
-        }
-      },
-      "visible_levels_cm": [
-        0.5,
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            2.7601404779952645,
-            28.70065102642613
-          ],
-          "angle_deg": 56.609186866260764
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            32.80952497924619,
-            13.763694803605247
-          ],
-          "angle_deg": 48.148132463243684
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            14.946446081340042,
-            33.07409997861137
-          ],
-          "angle_deg": 43.89189161969063
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            26.12655932734782,
-            31.079631752218575
-          ],
-          "angle_deg": -21.66919475380817
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            21.86757900767654,
-            15.776827011134543
-          ],
-          "angle_deg": 76.13589228569849
-        }
-      ]
-    }
-  },
-  "full_sites": 224,
-  "near_sites": 20,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.032,
-    "raster_long_side": 901,
-    "calbuco": {
-      "source": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-      "file": "calbuco-2021-water.bin.gz",
-      "packed_sha256": "fc2b0f05178898676d27c0aaa8d71c404596c4ea895990e04f5d466a8f54f3d2",
-      "bounds_lonlat": [
-        -73.1,
-        -41.36,
-        -72.0,
-        -40.9
-      ],
-      "pixels_per_degree": 12000,
-      "doi": "https://doi.org/10.5281/zenodo.7254221",
-      "usage": "Class 80 for map display only"
-    }
-  },
-  "full_levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ]
+    "reported_source_sha256": "2e91e70b0c0fe37dc922b77a18f5b9b2e1858ecc35ccafae40f9417722e304c1"
+  }
 }

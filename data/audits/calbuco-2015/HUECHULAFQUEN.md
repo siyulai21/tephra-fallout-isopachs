@@ -1,5 +1,7 @@
 # Calbuco ash in three lakes near Lanín
 
+The [station review](SEARCH_AND_GAPS.md#station-qualifications-in-the-published-survey) links 97 survey records to field dates, uncertain thresholds and grain samples in the original UKRI workbooks. The observations and the numerical fits are unchanged.
+
 [Reported sites](../../inputs/calbuco-2015-huechulafquen-reported.csv) · [Fitting sites](../../inputs/calbuco-2015-huechulafquen-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [Archive sites](archive-huechulafquen.json) · [Source and edition hashes](huechulafquen-provenance.json) · [Previous field audit](ENSENADA.md) · [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015)
 
 **Three measured lake sections in Neuquén add one 0.3 cm bed and two conditional upper limits.** Julieta Cottet’s [2020 UNLP thesis](https://doi.org/10.35537/10915/100076) distinguishes April Calbuco ash from the underlying 3 March 2015 Villarrica fall. At two stations the ashes interpenetrate. The full thickness of either mixed layer would overstate the space occupied by Calbuco alone.

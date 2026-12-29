@@ -40,9 +40,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 252
+    assert len(rows) == len(table) == 253
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 135 and len({(r["Lon"], r["Lat"]) for r in table}) == 133
+    assert len(sections) == 136 and len({(r["Lon"], r["Lat"]) for r in table}) == 134
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -56,6 +56,11 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     assert (rows["PP24-E"]["Lower_cm"], rows["PP24-E"]["Upper_cm"]) == ("3", "4")
     assert [rows[k]["Thickness"] for k in ("PP15-A", "PP15-B", "PPNM-A")] == ["140", "100", "30"]
     assert rows["PP15-C"]["Limit_cm"] == "160" and not rows["PP15-C"]["Thickness"]
+    gorge = rows["PP124-undifferentiated"]
+    assert gorge["Thickness"] == "1000" and gorge["SectionID"] not in principal
+    assert (gorge["SequenceScope"], gorge["PhaseAttribution"], gorge["SectionCompleteness"]) == (
+        "phase_subset", "unknown", "partial")
+    assert (gorge["Lon"], gorge["Lat"]) == ("-155.1079881", "58.2653898")
     partial = rows["PP67-undifferentiated"]
     assert partial["Thickness"] == "50" and partial["SequenceScope"] == "phase_subset"
     assert rows["656K2"]["Limit_cm"] == "1" and rows["S58"]["Upper_cm"] == "13.5"

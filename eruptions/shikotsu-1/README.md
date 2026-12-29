@@ -31,10 +31,10 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 213.4 | 22.2% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.81 | 14.8% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.81 | 14.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 192.6 | 23.0% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 211.1 | 22.4% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.68 | 14.8% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.68 | 14.8% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 190.4 | 23.2% |
 
 All 368 complete sections constrained unassigned fallout. 144 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The named Spfa-1 package includes complete local beds in Taiki and Kamisatsunai and a minimum at Route 38. Basal material and later ash can be indistinct. Wind-reworked dune sand and older Shikotsu deposits supply no additional thickness.
 
@@ -44,8 +44,8 @@ The soft volume range is 172.9–691.6 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 240 / 240 | 0.668 | 0.607 |
-| Outer quarter | 58 / 58 | 2.208 | 1.481 |
+| Spatial blocks | 240 / 240 | 0.661 | 0.607 |
+| Outer quarter | 58 / 58 | 2.132 | 1.481 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
