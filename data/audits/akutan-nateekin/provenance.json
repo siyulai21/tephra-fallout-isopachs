@@ -2,17 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Akutan Nateekin. Local primary fall from basal sand through graded scoria and upper ash, including provisional Reef Bight correlations.",
-      "sha256": "bb439e28db621d3ef16943ca281642e615c7e9e0fd151074d412f59c648b5846"
+      "sha256": "ec3fe566cb878d8b9e2049f69716a16d55751d1236d75c503fab4c3894ad5958"
     }
   },
-  "fitting_sha256": "470d2b07594eccc0bd03778ed67c063f80c86d1d329e8b218af2f22263487c91",
-  "rows_fitted": 35,
-  "distinct_fitted_coordinates": 35,
+  "fitting_sha256": "d871b41f1dfeba8d49c5548916d4cfca99c6d489882dbfd893221da675d07701",
+  "rows_fitted": 36,
+  "distinct_fitted_coordinates": 36,
   "reported_events": {
     "lower_limit": 10,
     "measurement": 17,
     "upper_limit": 2,
-    "interval": 6
+    "interval": 7
   },
   "vent_lonlat": [
     -165.98555,
@@ -23,11 +23,11 @@
   "section_completeness": {
     "sections": {
       "partial": 10,
-      "complete": 25
+      "complete": 26
     },
     "phase_rows": {
       "partial": 16,
-      "complete": 34
+      "complete": 35
     }
   },
   "phase_units": [
@@ -71,7 +71,9 @@
     "K208-Scoria",
     "K209-Scoria",
     "K213-Scoria",
-    "K219-Scoria"
+    "K219-Scoria",
+    "N400-U",
+    "S128-Basal"
   ],
   "source_sha256": {
     "10.14509/32059 data ZIP": "bdb160d2c1da75c32e385664ba8150cd0c17fc8ebc980081b822a125453adf5f",
@@ -88,8 +90,9 @@
     "DGGS MP 164": "b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4"
   },
   "files": {
-    "inputs/akutan-nateekin-reported.csv": "bb439e28db621d3ef16943ca281642e615c7e9e0fd151074d412f59c648b5846",
-    "inputs/akutan-nateekin-phases.csv": "607cd4b104a4b2534bbdf709eb28e0f33fd6edac4124101ec2d42c6b26e0d5f7",
-    "audits/akutan-nateekin/layers.csv": "56cb8016cd7028e9d59eaf9e900e5abafd96435b504e1b29b9c73752304cffae"
+    "inputs/akutan-nateekin-reported.csv": "ec3fe566cb878d8b9e2049f69716a16d55751d1236d75c503fab4c3894ad5958",
+    "inputs/akutan-nateekin-phases.csv": "ab202120954c19a34573348ef79b4596642dbabe84c5d22f87a727db82c16677",
+    "audits/akutan-nateekin/layers.csv": "486f6382ff02cef9a2774f1969e5304bd1938cdb45b6f27573a97bfcde62d360",
+    "inputs/akutan-nateekin-fitting.csv": "d871b41f1dfeba8d49c5548916d4cfca99c6d489882dbfd893221da675d07701"
   }
 }

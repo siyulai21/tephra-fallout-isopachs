@@ -1842,6 +1842,15 @@ def test_new_registers_cover_every_field_station(slug):
             assert endpoints(r) == (min(endpoints(a)[0], endpoints(b)[0]),
                                     max(endpoints(a)[1], endpoints(b)[1]))
             continue
+        if key == "S136" and slug == "shikotsu-1":
+            # The GSJ estimate follows the general column. Loc. 53 also
+            # has a direct field value and a detailed tephra section.
+            bed, = beds
+            assert r["Kind"] == bed["Kind"] == "measurement"
+            assert Decimal(r["Thickness"]) == 520
+            assert expanded_rows(slug)[key]["Thickness"] == bed["Thickness"] == "265"
+            assert "FY1998" in bed["Reference"]
+            continue
         if key == "S060" and slug == "shikotsu-1":
             # WS-7-1, p. 27 labels Spfa-1 >6 m under the flow unit.
             bed, = beds
@@ -3192,7 +3201,7 @@ def test_okmok_station_overlay_and_censored_phase_sums():
     groups = sections(case["slug"])
     audit = DATA / Path(case["audit"]).parent
     files = json.loads((DATA / case["audit"]).read_text())["files"]
-    for name in ("ledger.csv", "marks.csv"):
+    for name in ("ledger.csv", "marks.csv", "unalaska.csv"):
         assert sha256((audit / name).read_bytes()).hexdigest() == files[f"audits/okmok-ii/{name}"]
     ledger = read(audit / "ledger.csv")
     marks = read(audit / "marks.csv")
@@ -3208,8 +3217,35 @@ def test_okmok_station_overlay_and_censored_phase_sums():
         dx, west, dy, north = registration[mark["Figure"]]
         assert abs(dx * int(mark["X_px"]) + west - float(mark["RawLon"])) < 6e-8
         assert abs(dy * int(mark["Y_px"]) + north - float(mark["RawLat"])) < 6e-8
-    assert len(groups) == len(ledger) == 41
-    assert sum(len(beds) for beds in groups.values()) == 140
+    mapped = {row["SectionID"] for row in ledger}
+    assert len(mapped) == len(ledger) == 41
+    assert sum(len(groups[k]) for k in mapped) == 140
+    stations = DATA / "sources/unalaska-holocene"
+    fixes = {r["row"]: r for r in read(stations / "stations.csv")}
+    samples = {r["row"]: r for r in read(stations / "samples.csv")}
+    layers = {r["row"]: r for r in read(stations / "layers.csv")}
+    transect = read(audit / "unalaska.csv")
+    distal = {r["SectionID"] for r in transect}
+    assert not mapped & distal and mapped | distal == groups.keys()
+    assert len(distal) == 9 and sum(len(groups[k]) for k in distal) == len(transect) == 11
+    for row in transect:
+        bed, = [r for r in groups[row["SectionID"]] if r["Phases"] == row["LocalBed"]]
+        station = fixes[row["StationsRow"]]
+        sample = samples[row["SamplesRow"]]
+        layer = layers[row["LayersRow"]]
+        assert station["StationID"].upper() == row["Station"] == sample["StationID"].upper()
+        assert layer["stratlayer_sample"].upper().replace("-", "") == sample["SampleID"].upper().replace("-", "")
+        assert sample["ATNumber"].strip() == row["ATNumber"]
+        for axis in ("Long", "Lat"):
+            assert abs(Decimal(bed[axis[:3]]) - Decimal(station[axis + "_nad83"])) <= Decimal("5e-8")
+        assert bed["PhaseAttribution"] == "ambiguous"
+        assert bed["SectionCompleteness"] == row["SectionCompleteness"]
+        assert (bed["Thickness"] or f"{bed['Lower_cm']}-{bed['Upper_cm']}") == row["Reported_cm"]
+        if row["LayersRow"] == "2206":
+            assert layer["thickness_max"] == "5" and sample["Description"].startswith("6 cm")
+        else:
+            assert (layer["thickness_typical"] or
+                    f"{layer['thickness_min']}-{layer['thickness_max']}") == row["Reported_cm"]
     assert sum(entry["SectionCompleteness"] == "complete" for entry in ledger) == 11
     for entry in ledger:
         key = entry["SectionID"]
@@ -3237,7 +3273,10 @@ def test_okmok_station_overlay_and_censored_phase_sums():
             sign = {"lower_limit": ">", "upper_limit": "<", "measurement": ""}[part["Kind"]]
             assert reading == part["Phases"] + " " + sign + (part["Thickness"] or part["Limit_cm"])
     totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(totals) == 34
+    assert len(totals.keys() & mapped) == 34 and distal <= totals.keys()
+    assert endpoints(totals["OK-U2310"]) == (6, 8)
+    assert totals["OK-U2317"]["Thickness"] == "11"
+    assert totals["OK-U2206"]["Limit_cm"] == "4"
     assert groups.keys() - totals.keys() == {
         "OK-A03", "OK-A06", "OK-A07", "OK-A15", "OK-A18", "OK-C02", "OK-C32"}
     assert endpoints(totals["OK-A09"]) == (Decimal("44.5"), Decimal("44.9"))
@@ -4150,11 +4189,15 @@ def test_akutan_nateekin_sections_contacts_and_sample_windows():
     logs = read(DATA / "audits" / slug / "layers.csv")
     stations = {r["StationID"].upper(): r for r in
                 read(DATA / "sources" / "unalaska-holocene" / "stations.csv")}
-    assert len(groups) == 35 and sum(map(len, groups.values())) == 50
+    assert len(groups) == 36 and sum(map(len, groups.values())) == 51
     assert {r["SectionID"] for r in logs if r["SectionID"]} == set(groups)
     assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 10
     totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
-    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 35
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == len(groups)
+    assert "N1735" not in totals  # 1732 marks all values below as placeholders.
+    assert endpoints(totals["N400"]) == (2, 4)
+    assert totals["S128"]["Limit_cm"] == groups["S128"][0]["Thickness"] == "2"
+    assert groups["S128"][0]["ThicknessCompleteness"] == "complete"
     for key, rows in groups.items():
         station = stations[totals[key]["Site"]]
         for axis in ("Long", "Lat"):
@@ -4180,7 +4223,7 @@ def test_makushin_valley_airfall_sections():
     verify_phase_sums(TABLES[slug])
     groups = sections(slug)
     totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
-    assert len(groups) == len(totals) == 34 and sum(map(len, groups.values())) == 59
+    assert len(groups) == len(totals) == 35 and sum(map(len, groups.values())) == 60
     assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 23
     source = DATA / "sources" / "unalaska-holocene"
     stations = {r["row"]: r for r in read(source / "stations.csv")}
@@ -4223,7 +4266,21 @@ def test_makushin_valley_airfall_sections():
         assert lo == Decimal(row["Thickness"] or row["Limit_cm"] or row["Lower_cm"])
         if row["Kind"] != "lower_limit":
             assert hi == Decimal(row["Thickness"] or row["Upper_cm"])
-    assert set(used).isdisjoint({"82", "107", "167", "411", "445", "1530", "1657", "1837", "1863"})
+    assert set(used).isdisjoint({"82", "107", "167", "411", "1530", "1657", "1837", "1863"})
+    assert used["445"] == "M445" and totals["M445"]["Thickness"] == "2.5"
+    assert totals["M445"]["Lon"] != totals["M2224"]["Lon"]
+    complete = {"M105-Ash": (105, 106), "M248-Ash": (247,), "M361-Ash": (360,),
+                "M415-Lower": (415,), "M415-Ash": (408,), "M486-Ash": (486,),
+                "M619-Ash": (625, 626), "M1663-Upper": (1663,), "M1663-Ash": (1661, 1662)}
+    for identity, numbers in complete.items():
+        key = identity.split("-")[0]
+        bed, = [r for r in groups[key] if r["EvidenceID"] == identity]
+        assert bed["ThicknessCompleteness"] == "complete" and bed["Kind"] == "measurement"
+        assert bed["SectionCompleteness"] == "partial" and totals[key]["Kind"] == "lower_limit"
+        for number in numbers:
+            layer = layers[str(number)]
+            assert used[str(number)] == key
+            assert layer["contact_lower"] == layer["contact_upper"] == "planar parallel"
     assert totals["M884"]["Thickness"] == "5"  # Quoted CFE1 below the 3 cm pumice.
     assert totals["M1634"]["Thickness"] == "141.5"  # 39 cm ash in two parts, once.
     assert totals["M1642"]["Limit_cm"] == "51"  # Reject the 100 cm placeholder.
@@ -4940,3 +4997,24 @@ def test_fuji_s17_revised_units_and_graphic_bounds():
             span = float(r["base_px"]) - float(r["top_px"])
             scale = (float(r["end_px"]) - float(r["start_px"])) / float(r["metres"])
             assert 0 < float(bed["Lower_cm"]) < 100 * span / scale < float(bed["Upper_cm"])
+
+
+def test_ishikari_ash_contacts_and_shikotsu_package():
+    toya = expanded_rows("toya")
+    # Appendix 5 logs. The 10 cm sample windows at M-1, 3 and 4
+    # recover only part of the logged bed.
+    for n, (top, base) in enumerate(((463, 480), (465, 480), (455, 485), (470, 500)), 1):
+        assert toya[f"MID-{n}"]["Thickness"] == str(base - top)
+    for key, kind, cm in [("IWA-2", "upper_limit", "10"), ("IWA-5", "lower_limit", "70")]:
+        assert (toya[key]["Kind"], toya[key]["Limit_cm"]) == (kind, cm)
+    assert endpoints(toya["H10-61"]) == (15, 40)
+    sp = sections("shikotsu-1")
+    assert sp["S124"][0]["PhaseAttribution"] == "ambiguous"
+    for k in ("H10-05", "S132", "S133", "S134", "S135", "S136", "S138"):
+        bed, = sp[k]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "certain")
+        assert bed["SectionCompleteness"] == ("partial" if k in {"S132", "S133", "S138"} else "complete")
+    assert endpoints(sp["H10-05"][0]) == (25, 59)
+    # FY1998 text and detailed Fig. 7, not the doubled Fig. 6 column.
+    assert sp["S136"][0]["Thickness"] == "265"
+    assert sp["S138"][0]["Limit_cm"] == "200"

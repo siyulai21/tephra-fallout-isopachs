@@ -1,18 +1,18 @@
 {
   "cases": {
     "principal": {
-      "definition": "Okmok II. Site constraints on primary airfall across A1–2, B1–2 and C1–3. Exclude current deposits, remobilized beds, unmeasured occurrences and phase ceilings without a local total.",
-      "sha256": "dd8b536c54d880b1d177d1ebbec7e62e40af8bfc134de23dd69072cfee7833ed"
+      "definition": "Okmok II. Site constraints on primary airfall across A1–2, B1–2 and C1–3. Exclude current deposits, remobilized beds, unmeasured occurrences and phase ceilings without a local total. Include provisional DGGS Unalaska profiles. Local Base and Top labels have no regional phase tie.",
+      "sha256": "29a19307fa5602ea15b7bad6c5eb1eae8bd141ba493340e79ef775dcbe09c52a"
     }
   },
-  "fitting_sha256": "1984cb0bb9a8e90df6de9908e57de35cb688ed68c681fb0779baa60c63ba9ba6",
-  "rows_fitted": 34,
-  "distinct_fitted_coordinates": 34,
+  "fitting_sha256": "3cab5fa514415a558885319ac80b44a85157a5a546ff5a45782fface9c90b12b",
+  "rows_fitted": 43,
+  "distinct_fitted_coordinates": 43,
   "reported_events": {
-    "interval": 4,
-    "lower_limit": 23,
+    "interval": 6,
+    "lower_limit": 26,
     "upper_limit": 4,
-    "measurement": 3
+    "measurement": 7
   },
   "vent_lonlat": [
     -168.13,
@@ -22,16 +22,16 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 11,
-      "partial": 30
+      "complete": 17,
+      "partial": 33
     },
     "fitted": {
-      "complete": 11,
-      "partial": 23
+      "complete": 17,
+      "partial": 26
     },
     "phase_rows": {
-      "complete": 54,
-      "partial": 86
+      "complete": 62,
+      "partial": 89
     }
   },
   "source_sha256": {
@@ -43,13 +43,17 @@
     "prelim.pdf": "ab220293f0a41fbd3281bb8e11ff6959a42a6b36c3d6ef202dbb845480dd7d68",
     "simul.pdf": "e9a041eda81630e8b38058939ce33d368e2115f4464d5692b6e88ce8c903228a",
     "rome.pdf": "aabc462b0a3ffc89c710d206132871cf5ef44fa0e293859854792856d90af69d",
-    "sulphur.pdf": "ef755b4385d65a1b54666066174685d686f239419739f634522d284f23b47342"
+    "sulphur.pdf": "ef755b4385d65a1b54666066174685d686f239419739f634522d284f23b47342",
+    "rdf2026_012.pdf": "c6cbcc71ecfef214e4e5889571ab98823e4eaec5b5ece34a19f80e528fcd77ee",
+    "rdf2026_012_strat-empa-data-makushin-volcano.zip": "bdb160d2c1da75c32e385664ba8150cd0c17fc8ebc980081b822a125453adf5f"
   },
   "files": {
-    "inputs/okmok-ii-reported.csv": "dd8b536c54d880b1d177d1ebbec7e62e40af8bfc134de23dd69072cfee7833ed",
-    "inputs/okmok-ii-phases.csv": "07f2e99ab5d2d10b90334dec7a1578cd0b51d75206ef29f0578e896b29183251",
+    "inputs/okmok-ii-reported.csv": "29a19307fa5602ea15b7bad6c5eb1eae8bd141ba493340e79ef775dcbe09c52a",
+    "inputs/okmok-ii-phases.csv": "32cc936e1cfad3e0d9250df794b6c9e3d4fb3048969fd062b765f47551ce09e2",
     "audits/okmok-ii/ledger.csv": "2e296afd7ca14bc8f6d7d739e20777d284c313ac15b61a2d997299400482876d",
-    "audits/okmok-ii/marks.csv": "f10af2a04912c7e83056eaba1c1a5c9416ff78825a3ffdea4726b7ade54af9e1"
+    "audits/okmok-ii/marks.csv": "f10af2a04912c7e83056eaba1c1a5c9416ff78825a3ffdea4726b7ade54af9e1",
+    "inputs/okmok-ii-fitting.csv": "3cab5fa514415a558885319ac80b44a85157a5a546ff5a45782fface9c90b12b",
+    "audits/okmok-ii/unalaska.csv": "5004651106e3df832e6d6a9febc8a001d850bba6d733b0d2591608e6f9b30507"
   },
   "principal_limits": [
     {
@@ -68,7 +72,7 @@
       "evidence_id": "OK-B13",
       "interpreted_upper_cm": 7.0,
       "derivation": "Sum of the printed individual maxima at B13 C23.",
-      "qualifications": "Easternmost Unalaska station. Terminal B and both outer C markers bounded together. Infer the distal stack is retained."
+      "qualifications": "Easternmost Unalaska station in Burgisser (2005). Terminal B and both outer C markers bounded together. Infer the distal stack is retained."
     },
     {
       "evidence_id": "OK-B21",
@@ -76,5 +80,18 @@
       "derivation": "Sum of the printed individual maxima at B21 C31.",
       "qualifications": "Eastern Unalaska. Distal terminal B and both ends of C jointly bounded. Infer retained thin local section."
     }
+  ],
+  "ambiguous_phase_rows": [
+    "OK-U1429-U",
+    "OK-U1499-U",
+    "OK-U1674-U",
+    "OK-U1743-U",
+    "OK-U2013-U",
+    "OK-U2098-U",
+    "OK-U2206-U",
+    "OK-U2310-Base590",
+    "OK-U2310-Top590",
+    "OK-U2317-Base591",
+    "OK-U2317-Top591"
   ]
 }

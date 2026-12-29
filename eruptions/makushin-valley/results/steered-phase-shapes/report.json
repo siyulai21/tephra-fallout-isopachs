@@ -4,9 +4,9 @@
     "protocol": "steered-phase-shapes-single-field-v2",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "25f56a60a0e8e013fcdae80f4abd7d05584658c52a563907377d3b835e7a040d",
+    "engine_sha256": "0df7c5b9e2b884c51f13ee491af227a13573f5a21adc27c71640f02098959105",
     "name": "Makushin Valley",
-    "input_sha256": "6b9b014b811cab25be86a315857b31fab484d2d6ef71ef7d785d3187ba4f5014",
+    "input_sha256": "0068c3dbaa4aa4e0205e530540a0a28e4bb24fed30360faae5a00a3ff2fcfe93",
     "inventory_sha256": null,
     "presentation": {
       "title": "Makushin, Makushin Valley eruption (Aleutian Islands, Alaska)",
@@ -14,9 +14,9 @@
       "target": "Makushin Valley lower and upper fall packages through terminal ash, including airborne co-ignimbrite ash",
       "age_source": "https://doi.org/10.14509/32059"
     },
-    "reported_source_sha256": "3ee949a4efa03cd204fe3c8201b15e61aedde803534d95c500eb4bbc31a07df0"
+    "reported_source_sha256": "34127d7b1ecc44ca5026fa9af57cd0dd3a3cccabbdabc56bd402f692e3b5f5d4"
   },
-  "observations": 34,
+  "observations": 35,
   "training_rows": [
     21,
     22,
@@ -50,13 +50,14 @@
     23,
     2,
     33,
+    36,
     34,
     13
   ],
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "6b9b014b811cab25be86a315857b31fab484d2d6ef71ef7d785d3187ba4f5014",
+    "input_sha256": "0068c3dbaa4aa4e0205e530540a0a28e4bb24fed30360faae5a00a3ff2fcfe93",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -66,7 +67,7 @@
       "minimum_support": false,
       "transport": true,
       "narrow_crest": false,
-      "contrast": 1.0052568482786033,
+      "contrast": 1.0043717842227733,
       "radial_weights": [
         0.0,
         0.0,
@@ -84,19 +85,19 @@
         0.0,
         0.0,
         0.0,
-        0.010895865161861444,
-        0.12195742780877965,
-        0.09771856471966876,
-        0.06095359518584047,
-        0.030867448436588826,
-        0.013613298360079708,
-        0.0053666712425005985,
-        0.0017375658307705146,
-        0.00032109003995232287
+        0.010280074293351572,
+        0.12272490227974318,
+        0.09857599987101569,
+        0.06170826611655901,
+        0.03143127350309097,
+        0.013962238363704506,
+        0.00554503485462169,
+        0.0018068535030977364,
+        0.00033516948343429765
       ],
-      "bed_scatter_log": 0.5129391556922546
+      "bed_scatter_log": 0.49542640660135834
     },
-    "station_max_error_log10_cm": 0.0006256786787780522
+    "station_max_error_log10_cm": 0.0006235167726469371
   },
   "validation": {
     "distal": {
@@ -104,48 +105,48 @@
       "minimum": 5,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.8049672192959525,
-      "minimum_nll": 1.048781236608602,
+      "measured_nll": 1.4844565171422526,
+      "minimum_nll": 0.9072425748472888,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.0,
+      "coverage50": 0.25,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 1.2810936538534923,
+      "measured_absolute_log_error": 0.9889385777477828,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "geographic": {
-      "measured": 9,
+      "measured": 10,
       "minimum": 23,
       "upper": 0,
       "interval": 2,
-      "measured_nll": 1.2701228529312254,
-      "minimum_nll": 1.00853887853964,
+      "measured_nll": 1.2713059337384935,
+      "minimum_nll": 1.1018228304798046,
       "upper_nll": null,
-      "interval_nll": 4.246392205690953,
-      "coverage50": 0.6388888888888888,
+      "interval_nll": 4.179161607317497,
+      "coverage50": 0.4166666666666667,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 0.6507464599359261,
+      "measured_absolute_log_error": 0.7829448428044689,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "quadrants": {
-      "measured": 9,
+      "measured": 10,
       "minimum": 23,
       "upper": 0,
       "interval": 2,
-      "measured_nll": 1.7724446184778313,
-      "minimum_nll": 1.734434588401488,
+      "measured_nll": 1.3982677466702174,
+      "minimum_nll": 1.4703326593377615,
       "upper_nll": null,
-      "interval_nll": 4.766783512767571,
-      "coverage50": 0.21428571428571427,
+      "interval_nll": 4.359879819447632,
+      "coverage50": 0.38095238095238093,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 1.3304322929235606,
+      "measured_absolute_log_error": 0.9015117327278552,
       "checks": true,
-      "radial_folds": 1,
-      "minimum_support": 0
+      "radial_folds": 0,
+      "minimum_support": 1
     }
   },
   "conditional_interval95_km3": null,

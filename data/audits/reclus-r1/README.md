@@ -1,5 +1,7 @@
 # Reclús R1 in southern Patagonia
 
+[Porvenir and Stanley Common](southern-archive-review.md) · The older Reclus core at the reservoir has conflicting assignments. A mixed peat sample from Stanley Common provides no thickness.
+
 ## Local section coverage
 
 **reclus-r1** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the enclosed peat and lake markers and the individually described outcrop beds as local deposits. Exclude the dune cover at ESA from the ash. Treat the diffuse, potentially remobilized LPA interval as partial.
