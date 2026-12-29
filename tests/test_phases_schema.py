@@ -295,6 +295,11 @@ def test_ilopango_field_stops_and_excavations():
     assert [b["Thickness"] for b in groups["SM1-P45"]] == ["5", "5", "110"]
     assert groups["SM1-P89"][0]["Thickness"] == "65"
     ledger = {r["id"]: r for r in read(base / "reaudit/workbook-sections.csv")}
+    logged, = groups["SM1-P67"]
+    station = ledger["SM1-P67"]
+    assert (station["section"], station["pre_TBJ"], station["post_TBJ"]) == ("289", "50", "400")
+    assert station["total_TBJ"] == "25" and logged["Thickness"] == station["G"] == "20"
+    assert logged["Phases"] == "G" and logged["SectionCompleteness"] == "complete"
     for i in (35, 36, 37, 78, 79, 85, 86, 87, 88, 89, 90, 92, 94, 95, 97, 98):
         key = f"SM1-P{i}"
         bed, = groups[key]

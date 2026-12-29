@@ -10,7 +10,7 @@ The [two Auckland lakes](hawke.md) and [four South Hawke Bay cores](paoanui.md) 
 
 [Wilson (2001)](https://doi.org/10.1016/S0377-0273%2801%2900239-6), pp. 136–149, describes ten explosive phases. We use his units, including the opening pumice, the complex early wet falls, the widespread late beds and the final fine ash. F10 includes ash lofted above pyroclastic currents and deposited through the air. Exclude the currents themselves, ignimbrite, the gravel-hosted reworked F1 at S18/940427 and mixed material where neither a fall thickness nor a bound can be recovered. The older 26.5 ka title and the older marine radiocarbon age refer to the same marker. Use c. 25.6 cal ka BP following [Dunbar et al. (2017)](https://doi.org/10.1038/s41598-017-11758-0), p. 1 (25,580 ± 258 cal yr BP).
 
-Each of the **40 complete** and **21 partial** sections contributes once. The reported input contains 35 point readings, two ranges, three ceilings and 21 minima. The fitting copy places minima at their preserved values. Holdout scoring retains the original qualifiers. A completed local bed can lack units deposited elsewhere. No absent or obscured unit receives a thickness. The late phase hiatus and frequent loss of F10 make a regional restoration especially uncertain.
+Each of the **41 complete** and **22 partial** sections contributes once. The reported input contains 35 point readings, two ranges, four ceilings and 22 minima. The fitting copy places minima at their preserved values. Holdout scoring retains the original qualifiers. A completed local bed can lack units deposited elsewhere. No absent or obscured unit receives a thickness. The late phase hiatus and frequent loss of F10 make a regional restoration especially uncertain.
 
 ## Land sections and contacts
 
