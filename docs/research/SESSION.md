@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 29 December 2026 UTC · Glacier Peak G audit
 
-[Glacier Peak G](../../data/audits/glacier-peak-g/README.md#where-the-volume-comes-from) loses one thickness. S1 no. 70 gives depth only. Single falls from 85.09 to 83.05 km³. Of that, 66.18 lies beyond the farthest station radius. Block and outer measured log errors are 0.844 and 0.669. Check Van Wyck sample IDs, Marys Frog core 2 contacts and Sun River G? assignments. The three Idaho bogs strongly influence the southeast lobe.
+[Glacier Peak G](../../data/audits/glacier-peak-g/SUN-RIVER-IDAHO.md) drops one misread burial depth and corrects four Montana proxies, three specimen–depth pairings and four local thicknesses or ceilings. Single 85.09 → 83.45 km³, with 66.56 beyond the last station radius. Block and outer measured log errors 0.847 and 0.825 (0.671 on old outer set). Keep Idaho 5/3/3 cm. All three as ceilings gives 45.27 and worsens both common-target scores. Seek Poison Lake contacts, Van Wyck sample register, HS-540 township, Marys Frog core 2 and new southeast sections.
 
 ## Handover on 29 December 2026 UTC · Expansion, distal transects
 

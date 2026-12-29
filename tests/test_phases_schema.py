@@ -5295,6 +5295,14 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert set(total) == set(groups)
     # Kuehn S1 p. 4 gives AW-1A a depth to base of 0.5 m and no thickness.
     assert not inventory["70"] and "G09-070" not in total
+    # Link the HS names to Lemke et al. H13. S1 shifted three sample-depth
+    # pairs. H18 unit 4 documents a thicker lens than the H13 summary.
+    for key, site, specimen in (("36", "HS-86", "68W136"), ("37", "HS-91", "69W19"),
+                                ("38", "HS-108", "68W141"), ("39", "HS-540", "68W147")):
+        station = total[inventory[key]]
+        assert site in station["Site"] and specimen in station["Reference"]
+    diversion = total[inventory["26"]]
+    assert diversion["Kind"] == "upper_limit" and float(diversion["Limit_cm"]) >= 8
     for r in records:
         if r["SectionID"]:
             assert r["Thickness_cell_cm"].strip(), r["Key"]
