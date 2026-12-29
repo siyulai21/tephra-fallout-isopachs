@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "f235fbf5fbeb54f9d9d7baf1d4c7d77fb355e4695512de6fa12de4abb9094406",
-      "definition": "Hōei fallout at 162 sections, including 20 Table II field stations and two southern logs"
+      "sha256": "4c7ba3c4e4da56ac60629b4f0134498a473b26484ebac5eabc9acb471875c4ad",
+      "definition": "Hōei fallout including the surviving Tatsumichi bed and the two complementary readings at the Hongō Pharmacy site."
     }
   },
-  "accounts": "audits/fuji-1707/speedway/tsuya.md",
+  "accounts": "audits/fuji-1707/excavations.md",
   "previous_audit": "audits/fuji-1707/speedway/phase-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/fuji-1707-phases.csv",
-  "phase_sha256": "8e8e679f70587158cd98c4fca5ae2637f58c914a24f729f750c156f5a1fbbb5f",
-  "fitting_sha256": "1a097e080cd592b1be481a7190ea559f7206c7506cd78b3d7b8ae8738bfdffd9",
-  "rows_fitted": 162,
+  "phase_sha256": "3c6ad717b42122ca6c2c2386698922bd368e40251cb165e36fc368ad8e88b252",
+  "fitting_sha256": "9637bd83a87c1d3550b4e83c2147747469791a5f8107c4673f0dfa5618bce4e2",
+  "rows_fitted": 163,
   "reported_events": {
-    "lower_limit": 145,
+    "lower_limit": 146,
     "measurement": 16,
     "interval": 1
   },
-  "distinct_fitted_coordinates": 162,
-  "phase_rows": 515,
+  "distinct_fitted_coordinates": 163,
+  "phase_rows": 516,
   "section_counts": {
     "complete": 63,
-    "partial": 99
+    "partial": 100
   },
   "prior_phase_sha256": "858bf43f5484617131920f21f2fe4ef7df5f3a6fa22e8f9a6f70e28e8a831bc1",
   "source_sha256": {
@@ -35,9 +35,10 @@
     "audits/fuji-hoei-revision/southern-trenches/graphic-depths.csv": "b9e44f424c948801ff3a49ceadaf1705fe186a1105787dded30ca3b5eb625c02",
     "audits/fuji-hoei-revision/southern-trenches/positions.csv": "6d1eb8f206b3300e752487d0b67557a09ad17e8d5e6240d596a504f01109ff94",
     "audits/fuji-1707/speedway/tsuya.csv": "2e4dda0cfa8cfecedcf6e82a0cc782d3366b9c5dc907c1a0ee76f477aa59d8e1",
-    "inputs/fuji-1707-tsuya-reported.csv": "f235fbf5fbeb54f9d9d7baf1d4c7d77fb355e4695512de6fa12de4abb9094406",
-    "inputs/fuji-1707-tsuya-fitting.csv": "1a097e080cd592b1be481a7190ea559f7206c7506cd78b3d7b8ae8738bfdffd9",
-    "inputs/fuji-1707-phases.csv": "8e8e679f70587158cd98c4fca5ae2637f58c914a24f729f750c156f5a1fbbb5f"
+    "inputs/fuji-1707-tsuya-reported.csv": "4c7ba3c4e4da56ac60629b4f0134498a473b26484ebac5eabc9acb471875c4ad",
+    "inputs/fuji-1707-tsuya-fitting.csv": "9637bd83a87c1d3550b4e83c2147747469791a5f8107c4673f0dfa5618bce4e2",
+    "inputs/fuji-1707-phases.csv": "3c6ad717b42122ca6c2c2386698922bd368e40251cb165e36fc368ad8e88b252",
+    "audits/fuji-1707/excavations.csv": "f4d60d0f09fc413419d780a8326c46899943d0428db66aa8bac84b4b23bc49fe"
   },
   "ledger": "audits/fuji-1707/speedway/tsuya.csv",
   "ledger_sha256": "2e4dda0cfa8cfecedcf6e82a0cc782d3366b9c5dc907c1a0ee76f477aa59d8e1",
@@ -48,11 +49,11 @@
   "section_completeness": {
     "sections": {
       "complete": 63,
-      "partial": 99
+      "partial": 100
     },
     "phase_rows": {
       "complete": 234,
-      "partial": 281
+      "partial": 282
     }
   }
 }

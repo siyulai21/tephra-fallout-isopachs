@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "e5b95e22fa8d720586a5bcb37da9b6e60e701231ef361f09c99c40eafa9a42bb",
+  "input_sha256": "76962ba8036eca816ffc49955f7a24d507a31946fbad7c14322c56585c7561a0",
   "median_map_volume_km3": 8.459285135402304,
   "thickness_band": {
     "probabilities": [
@@ -57,6 +57,137 @@
     ],
     "definition": "Mean of paired integral ratios times the median grid integral",
     "passed": true
+  },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "median_grid_sha256": "b70332c6121693bf5748f90f87398ec316cb48e0903714cd5c41cf8d7e592e32",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 1024,
+      "km3": [
+        8.444609879248805,
+        8.455410840986659
+      ],
+      "half_grid_km3": [
+        8.343001799535802,
+        8.485182945291221
+      ],
+      "relative_change": 0.004250644220952116
+    }
+  ],
+  "coarse_grid_volume_km3": 8.467293918011979,
+  "lower_quadrature_order_volume_km3": 8.459285431393456,
+  "field_replay_relative_difference": 0.0010976051968347722,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 0.7758040039591362,
+  "antipodal_ring_maximum_cm": 0.0003050621857731351,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      1.3727462944639266
+    ],
+    [
+      0.27796006319664496,
+      0.49026945109413006,
+      1.3451337353971864
+    ],
+    [
+      1.2037884186037586,
+      0.7076086380056197,
+      1.3249084146996675
+    ],
+    [
+      3.4577964925924034,
+      0.030112880805764967,
+      1.3109866717004426
+    ],
+    [
+      7.449016501442825,
+      -4.20567262116994,
+      1.2580617027539887
+    ],
+    [
+      10.751207135798742,
+      -18.21391150793348,
+      1.0141993103794253
+    ],
+    [
+      0.45752666320027136,
+      -52.318163520437935,
+      0.7140958294132441
+    ],
+    [
+      -63.89980996133147,
+      -112.7072874947431,
+      0.48135361239984664
+    ],
+    [
+      -276.73706178435066,
+      -162.67105776115488,
+      0.19157075048023856
+    ],
+    [
+      -794.9074993744641,
+      -6.922603696183654,
+      -0.7277002428986498
+    ],
+    [
+      -1712.4429076859,
+      966.8355883996574,
+      -2.153785194363996
+    ],
+    [
+      -2471.5784164519623,
+      4187.168007607169,
+      -4.494389349486671
+    ],
+    [
+      -105.1800985167255,
+      12027.341870751885,
+      -6.454457288966652
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "quarter-perimeter",
+    "rate_per_km": 0.0033116677729463475,
+    "distal_km3": 1.6063588626395826,
+    "volume_km3": 6.726790812668558,
+    "ranks": 9,
+    "inner_cm": 0.7071067811865476,
+    "rank_fit_rmse_log_cm": 0.05507134103249908,
+    "one_octave_km3": 6.474091536756935,
+    "outer_cm": 0.1767766952966369,
+    "outer_sqrt_area_km": 793.8563597457768,
+    "mapped_core_km3": 5.1204319500289746,
+    "bracketed_ranks": 27,
+    "thicker_sites": 257,
+    "thinner_sites": 3,
+    "perimeter_in_hull": 0.29353093010158116,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 6.72679087574002,
+    "tail_levels": 0,
+    "max_area_relative_error": 0.0
+  },
+  "presentation": {
+    "title": "Mount Pinatubo, 1991",
+    "age": "June\u2013July 1991 CE",
+    "target": "Preserved A\u2013D fallout \u00b7 268 sites after matching same-section beds",
+    "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
   },
   "outer_contour": {
     "level_cm": 1.0,
@@ -637,128 +768,56 @@
     20.0
   ],
   "reached_antipodal_rim": false,
-  "levels_cm": [
-    0.5,
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ],
-  "median_grid_sha256": "1401276b5bd628d7da3424b8d0d78342baeda871968c21fbef0d303b970b0708",
   "thickness_area_sha256": "fdf085dd26dcccfb81a9a13cdeee83e3f1302cb97605ca686fe6e14550538e3e",
-  "grid_shape": [
-    193,
-    720
-  ],
-  "independent_integrals": [
-    {
-      "points_per_scramble": 1024,
-      "km3": [
-        8.444609879248805,
-        8.455410840986659
-      ],
-      "half_grid_km3": [
-        8.343001799535802,
-        8.485182945291221
-      ],
-      "relative_change": 0.004250644220952116
-    }
-  ],
-  "coarse_grid_volume_km3": 8.467293918011979,
-  "lower_quadrature_order_volume_km3": 8.459285431393456,
-  "field_replay_relative_difference": 0.0010976051968347722,
-  "integration_passed": true,
-  "maximum_display_edge_cm": 0.7758040039591362,
-  "antipodal_ring_maximum_cm": 0.0003050621857731351,
-  "check_points_x_y_km_log10_cm": [
-    [
-      0.0,
-      0.0,
-      1.3727462944639266
-    ],
-    [
-      0.27796006319664496,
-      0.49026945109413006,
-      1.3451337353971864
-    ],
-    [
-      1.2037884186037586,
-      0.7076086380056197,
-      1.3249084146996675
-    ],
-    [
-      3.4577964925924034,
-      0.030112880805764967,
-      1.3109866717004426
-    ],
-    [
-      7.449016501442825,
-      -4.20567262116994,
-      1.2580617027539887
-    ],
-    [
-      10.751207135798742,
-      -18.21391150793348,
-      1.0141993103794253
-    ],
-    [
-      0.45752666320027136,
-      -52.318163520437935,
-      0.7140958294132441
-    ],
-    [
-      -63.89980996133147,
-      -112.7072874947431,
-      0.48135361239984664
-    ],
-    [
-      -276.73706178435066,
-      -162.67105776115488,
-      0.19157075048023856
-    ],
-    [
-      -794.9074993744641,
-      -6.922603696183654,
-      -0.7277002428986498
-    ],
-    [
-      -1712.4429076859,
-      966.8355883996574,
-      -2.153785194363996
-    ],
-    [
-      -2471.5784164519623,
-      4187.168007607169,
-      -4.494389349486671
-    ],
-    [
-      -105.1800985167255,
-      12027.341870751885,
-      -6.454457288966652
-    ]
-  ],
-  "terminal": {
-    "method": "anchored segmented exponential",
-    "screen": "quarter-perimeter",
-    "rate_per_km": 0.0033116677729463475,
-    "distal_km3": 1.6063588626395826,
-    "volume_km3": 6.726790812668558,
-    "ranks": 9,
-    "inner_cm": 0.7071067811865476,
-    "rank_fit_rmse_log_cm": 0.05507134103249908,
-    "one_octave_km3": 6.474091536756935,
-    "outer_cm": 0.1767766952966369,
-    "outer_sqrt_area_km": 793.8563597457768,
-    "mapped_core_km3": 5.1204319500289746,
-    "bracketed_ranks": 27,
-    "thicker_sites": 257,
-    "thinner_sites": 3,
-    "perimeter_in_hull": 0.29353093010158116,
-    "segmented": true
-  },
   "eruption": "Pinatubo 1991 (Layer C)",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -487.3157110428926,
+        -245.38035548327144,
+        103.1236575952708,
+        126.64757426827265
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 254
+    },
+    "proximal": {
+      "bounds_km": [
+        -20.0,
+        -20.0,
+        20.0,
+        20.0
+      ],
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 79
+    },
+    "intermediate": {
+      "bounds_km": [
+        -98.72342285829565,
+        -98.72342285829565,
+        98.72342285829565,
+        98.72342285829565
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 234
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 247,
@@ -995,227 +1054,6 @@
     ],
     "upper_limits": 6,
     "intervals": 15,
-    "reported_source_sha256": "53447825a3296fe1942c9152b6146b986e224ab4300e85511c40a66ec0439109"
-  },
-  "presentation": {
-    "title": "Mount Pinatubo, 1991",
-    "age": "June\u2013July 1991 CE",
-    "target": "Preserved A\u2013D fallout \u00b7 268 sites after matching same-section beds",
-    "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
-  },
-  "near_half_width_km": 20.0,
-  "near_visible_levels_cm": [
-    4.0,
-    8.0,
-    16.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -487.3157110428926,
-        -245.38035548327144,
-        103.1236575952708,
-        126.64757426827265
-      ],
-      "sites_in_frame": 254,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "isopach-pinatubo-1991-layer-c-full.npz",
-        "key": "elevation",
-        "sha256": "2c55c9cf816ad30c7211a99778468786f88579381a4d4c8818dfb90c514f5066"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 1.1808787372763268,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -99.861465666899,
-            -189.68579464068023
-          ],
-          "angle_deg": 21.421020947777244
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -170.8938734489775,
-            -157.33311938747352
-          ],
-          "angle_deg": -0.15817490670977286
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -119.76947848539169,
-            -103.53140842288576
-          ],
-          "angle_deg": -3.448794400986261
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -55.58657104396718,
-            -13.801523892207456
-          ],
-          "angle_deg": 72.90456078182937
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -20.0,
-        -20.0,
-        20.0,
-        20.0
-      ],
-      "sites_in_frame": 79,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "isopach-pinatubo-1991-layer-c-proximal.npz",
-        "key": "elevation",
-        "sha256": "fcdd7a6fc10596b6a6e00e78b2f29df808858512e6d29b2d8ff2e0d1607bbe55"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.08,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            17.26786610653378,
-            17.12258840347223
-          ],
-          "angle_deg": -40.217024124935
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -8.72342787125509,
-            13.58428349008905
-          ],
-          "angle_deg": 6.127941604883722
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -12.093944270002126,
-            -2.7567333779961416
-          ],
-          "angle_deg": -80.13066437783053
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -98.72342285829565,
-        -98.72342285829565,
-        98.72342285829565,
-        98.72342285829565
-      ],
-      "sites_in_frame": 234,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "isopach-pinatubo-1991-layer-c-intermediate.npz",
-        "key": "elevation",
-        "sha256": "3b3771cf4b3d1a10b90df820ddbe46dfb9f53f26e83ffe3a8280a4a816e9d189"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.3948936914331826,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            2.9173898948662327,
-            62.99302297123273
-          ],
-          "angle_deg": -30.73149045370952
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -63.38851195415805,
-            54.20944656032151
-          ],
-          "angle_deg": -1.4589214733215754
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -2.6647243518798405,
-            -65.70324595412205
-          ],
-          "angle_deg": 36.768302631493874
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -55.6631140431673,
-            -13.990497708054107
-          ],
-          "angle_deg": 71.70589566522509
-        }
-      ]
-    }
-  },
-  "full_sites": 254,
-  "near_sites": 79,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.08,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0
-  ],
-  "segmented_map": {
-    "quadrature_km3": 6.72679087574002,
-    "tail_levels": 0,
-    "max_area_relative_error": 0.0
+    "reported_source_sha256": "2e8f683a24170b143039eca8e64a28a67c71fc3df3e236e8f165d3915eb089dc"
   }
 }
