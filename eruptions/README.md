@@ -38,7 +38,7 @@
 | [Fuji, Ōmuroyama–Katabutayama eruption (Japan) · c. 3 ka](fuji-omuro/README.md) | 39 | 5 | [0.2196](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-omuro/Single) | 16.9% | — |
 | [Fuji, S-17 eruption (Japan) · c. 700 cal BCE](fuji-s17/README.md) | 29 | 3 | [0.1323](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-s17/Single) | 36.1% | — |
 | [Fuji, Subashiriguchi-Umagaeshi 1 eruption (Japan) · c. 170 cal CE](fuji-su-1/README.md) | 17 | 0 | [0.07268](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-su-1/Single) | 61.5% | — |
-| [Glacier Peak, G eruption (USA) · 13,710–13,410 cal yr BP](glacier-peak-g/README.md) | 45 | 3 | [83.05](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-g/Single) | 74.1% | — |
+| [Glacier Peak, G eruption (USA) · 13,710–13,410 cal yr BP](glacier-peak-g/README.md) | 45 | 3 | [83.45](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-g/Single) | 74.1% | — |
 | [Cerro Hudson eruption · 8–15 August 1991](hudson-1991/README.md) | 140 | 40 | [5.483](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Single) | 43.3% | [10.26](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint)<br>Unassigned excess with sparse beds |
 | [Hudson, H1 eruption (Chile) · ~8,440 cal yr BP (lake chronology)](hudson-h1/README.md) | 43 | 2 | [61.93](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-h1/Single) | 35.5% | — |
 | [Hudson, H2 eruption (Chile) · 4,265 ± 65 cal yr BP](hudson-h2/README.md) | 18 | 3 | [11.87](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-h2/Single) | 21.2% | — |
