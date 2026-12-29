@@ -5290,7 +5290,7 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     inventory = {r["Key"]: r["SectionID"] for r in records}
     assert not any(inventory[i] for i in ("3", "66", "122", "137"))
     groups = sections(slug)
-    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1"}
+    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1", "SF15-PTT"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
     # Kuehn S1 p. 4 gives AW-1A a depth to base of 0.5 m and no thickness.
@@ -5303,8 +5303,23 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
         assert site in station["Site"] and specimen in station["Reference"]
     diversion = total[inventory["26"]]
     assert diversion["Kind"] == "upper_limit" and float(diversion["Limit_cm"]) >= 8
+    # At corrected depth 332 cm NOAA usbkl001 lines 408–409 omit
+    # 9 cm of original depth less 1 cm of ordinary sampling progression.
+    burnt = total[inventory["8"]]
+    assert burnt["Kind"] == "upper_limit" and float(burnt["Limit_cm"]) == (411 - 402) - (333 - 332)
+    assert "usbkl001" in burnt["Reference"]
+    # S1 no. 55 gives burial depth only. The separate Pintler log (Neotoma
+    # 14923, lithology 6852) bounds G within the 931–933 cm tephra unit.
+    pintler = total[inventory["55"]]
+    assert pintler["Kind"] == "upper_limit" and float(pintler["Limit_cm"]) == 2
+    assert "6852" in pintler["Reference"]
+    # Shapley & Finney (2015), pp. 315–316, report ~8 mm of presumptive G
+    # in one composite. The older turbidites have a separate thickness.
+    pettit = total["SF15-PTT"]
+    assert pettit["Kind"] == "measurement" and float(pettit["Thickness"]) == 0.8
+    assert {groups[sid][0]["PhaseAttribution"] for sid in (inventory["8"], inventory["55"], "SF15-PTT")} == {"ambiguous"}
     for r in records:
-        if r["SectionID"]:
+        if r["SectionID"] and r["Key"] not in {"8", "55"}:
             assert r["Thickness_cell_cm"].strip(), r["Key"]
     assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
         inventory["49"]: ["1", "2"]}

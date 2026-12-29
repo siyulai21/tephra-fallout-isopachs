@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "5a61acf04d5842f0551c7dcdbccd267c79c311144fc8aaba4b19a2095690f41a"
+      "sha256": "c352f2a44c4775c96be99c6e26e943f116dce16ed81851534c5961a2e4da1eca"
     }
   },
-  "fitting_sha256": "9c0b2f1a6bee32507000279cc4d4bcd90ac6dc4bb7be2f2a51e5bc32d913372a",
-  "rows_fitted": 45,
-  "distinct_fitted_coordinates": 43,
+  "fitting_sha256": "f641931c9f31dd38e921752565358e1a9e741b3b7ce8b659ac4a5917821fc150",
+  "rows_fitted": 48,
+  "distinct_fitted_coordinates": 46,
   "reported_events": {
-    "upper_limit": 8,
-    "measurement": 26,
+    "upper_limit": 10,
+    "measurement": 27,
     "interval": 8,
     "lower_limit": 3
   },
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 42,
+      "complete": 45,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 43,
+      "complete": 46,
       "partial": 3
     }
   },
@@ -35,6 +35,7 @@
     "G-top"
   ],
   "ambiguous_phase_rows": [
+    "G09-008",
     "G09-031",
     "G09-036",
     "G09-037",
@@ -46,10 +47,12 @@
     "G09-51-1",
     "G09-51-2",
     "G09-51-F",
+    "G09-055",
     "G09-057",
     "G09-059",
     "G09-061",
-    "HER14-DIS"
+    "HER14-DIS",
+    "SF15-PTT"
   ],
   "source_sha256": {
     "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
@@ -85,14 +88,26 @@
     "BLM layer 2 MT200210N0090W0": "d6922564a0f00f117bb9fed1c95794cb9864296e280dd412601d4691b719b231",
     "BLM layer 2 MT200210N0100W0": "794135d18d9dfffda177ff80f10877418664825d11dacc456dcbdf98eaca78ed",
     "BLM layer 3 MT200210N0060W0SN270": "506332f32b68b4946b9d7da5b95b82e3e4608b7c7a37807079ea57acd9830164",
-    "USGS NHD layer 6 Sun River": "be73d5114dbbb5dbd53456b98dce47abfa495eced0d7592396acd0e35085df0f"
+    "USGS NHD layer 6 Sun River": "be73d5114dbbb5dbd53456b98dce47abfa495eced0d7592396acd0e35085df0f",
+    "Shapley and Finney 2015": "8e069415d03a86374515f2603a74904aace216700279bd875e8a821536195457",
+    "Idaho GNIS text zip": "d07cdee5989d217bafd1b4b8cebe51e01ddf518895971905c9d13dc6b4311098",
+    "Neotoma dataset 14923 lithology": "efbc878e84b191604fd17cd7f4b7ca936f60e81aeb4a0f0f30f340dbfa2c9995",
+    "Neotoma site 9989 chronologies": "e104644a1cdd21d403cfb488045fa93044d07190005baec5c6a3ac521a08598e",
+    "Morgan et al. Tables S1–S3": "21b431a3cff3b36a02a4b94aa5f549c57c2e77e03ffa82f3707238fb0d52c1c9",
+    "Neotoma site 273 chronologies": "c5d236071246929b51cac9db56cc933b827c9151b2f1da4219c72d6b4f6798c4",
+    "Neotoma dataset 279 lithology": "d95f9b1089b7cac090de1338cfd66447ddd1ad321ea86eb875a081f4b92211fa",
+    "Neotoma dataset 49451 chronologies": "4ad565273498c515a5005f3bf20634292c4cc1f0ada924269bb80d6ec437e2e1",
+    "Rush Lake 2026 SI appendix": "387a14db5dc5ea2d51e4c6bde7b0d7ee31307ffb7ffa6d40ebc4d3a9109e5bb1",
+    "Neotoma dataset 1637 lithology": "1ffeeb255c771add0492e845479bed6af97dccc34d540417d9b119a2bca41c14",
+    "Morgan et al. GSA Bulletin via UNL": "84f0840901fad45a4258bab2d55eac92da5ba1c7ed369c40297a5a84e013a392",
+    "Brunelle and Whitlock NOAA usbkl001": "15e5fddd5297cee5a431d3f82b2f74ba3949fc926666d04c69c9e657ac180c1b"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "5a61acf04d5842f0551c7dcdbccd267c79c311144fc8aaba4b19a2095690f41a",
-    "inputs/glacier-peak-g-phases.csv": "2ed4096cda47aef656fc13bea371a42069f945167d88f6950a99421cfd1d743a",
-    "audits/glacier-peak-g/stations.csv": "3dd8c143960250ee4419236702fbf1bbed7ffb4f656167cfa21b4cd9027e17b9",
+    "inputs/glacier-peak-g-reported.csv": "c352f2a44c4775c96be99c6e26e943f116dce16ed81851534c5961a2e4da1eca",
+    "inputs/glacier-peak-g-phases.csv": "62d6a9017535bb586a476313305170da09fc35f0d4de3e50c6642580bca101ee",
+    "audits/glacier-peak-g/stations.csv": "4846c09bb121d8b789173829fe13bd3032c7d57ec2c65ae30ec632ab3867a4ac",
     "audits/glacier-peak-g/sensitivity.csv": "3524d7f733458daa5a1eae10c52bdda4f72fb188ac7620739774909b981af0fa",
-    "audits/glacier-peak-g/idaho-tests.csv": "52b2f27e40bd8a4eb622c8d624327b77d201ce77ce42173c2eb4cc01c459a6d5"
+    "audits/glacier-peak-g/idaho-tests.csv": "a76aa267442ac7f3e48d8b8b9f73a49708d5308fab8213eb45152fb3350c1a83"
   },
   "accounts": "audits/glacier-peak-g/README.md"
 }
