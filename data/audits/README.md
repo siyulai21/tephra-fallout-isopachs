@@ -77,6 +77,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Sakurajima P4 | [Tenpyō-hōji](sakurajima-tenpyo-hoji/README.md) · [Station inventory](sakurajima-tenpyo-hoji/stations.csv) · [Section logs](sakurajima-tenpyo-hoji/logs.csv) |
 | Sakurajima P5 | [Take](sakurajima-take/README.md) · [Stations](sakurajima-take/stations.csv) · [Fall beds](sakurajima-take/logs.csv) |
 | Sakurajima P7 | [Takatoge 2](sakurajima-p7/README.md) · [Station inventory](sakurajima-p7/stations.csv) |
+| Sakurajima P11 | [Sueyoshi](sakurajima-p11/README.md) · [Station inventory](sakurajima-p11/stations.csv) · [Takano core](sakurajima-p11/cores.csv) |
 | Sakurajima P12 | [Uwaba](sakurajima-p12/README.md) · [Station inventory](sakurajima-p12/stations.csv) |
 | Sakurajima P15 | [Takatoge 4](sakurajima-p15/README.md) · [Station marks and soil bounds](sakurajima-p15/stations.csv) |
 | Sakurajima P17 | [Takatoge 6](sakurajima-p17/README.md) · [Station marks and bounds](sakurajima-p17/stations.csv) |
