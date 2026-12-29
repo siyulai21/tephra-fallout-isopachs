@@ -1,6 +1,6 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [111 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [111 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
 
 [Villa La Angostura](ANGOSTURA.md) adds two interim minima. The location of a third measurement at Laguna Piré remains unresolved.
 

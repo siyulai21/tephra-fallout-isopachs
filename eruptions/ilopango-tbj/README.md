@@ -54,9 +54,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Survey) · Total primary airfall
+Total primary airfall
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **47.47 km³ of bulk fallout** includes 23.74 km³ inside the 2.38 cm isopach and 23.72 km³ (50.0%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.34 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 47.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -65,8 +65,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 108 partial
 
 The near-vent oval opens southeast and the thin line broadens offshore. Southern marine readings help constrain reach, but there is little control on the western shoulder.
-
-![Ilopango Tierra Blanca Joven eruption (TBJ) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 158 of 168 accepted records. The largest gap between station bearings spans 19.2° clockwise from 202.0°. It accounts for **3.21 km³ (6.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
@@ -100,68 +98,3 @@ All volumes are bulk km³ for the named target. The native pointwise quartile ma
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
 [Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
-
-## Wrapped angular covariance archive
-
-The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
-
-Petapilla 2 uses McNeil’s field position for the pond, 5.19 km northwest of the workbook position, for the same 0.35 cm bed. Dull et al. proposed an alternative eruption date of 539–540 CE. [Chronology discussion](../../data/audits/Ilopango-TBJ/reaudit/README.md)
-
-## Principal thickness dataset
-
-| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
-|---:|---:|---:|---:|---:|
-| 168 | 65 | 84 | 5 | 14 |
-
-[Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Field audit](../../data/audits/Ilopango-TBJ/petapilla/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj)
-
-## Volumes and geographic prediction
-
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
-|---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/README.md) | **37.5** | 22.2–65.6 | 16.4–215 | 1.696 | 92.5% |
-
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/heldout.csv.gz)
-
-## Isopachs at three scales
-
-![Ilopango Tierra Blanca Joven eruption (TBJ). Solid median isopachs for 431 ± 2 CE (Smith et al.) at full-deposit, proximal and intermediate scales.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/deposit.png)
-
-The 8 cm outer isopach encloses 152 of 168 modeled records. The 128 cm innermost level encloses the vent and 6 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/deposit.json)
-
-**Geological review. Defer interpreting the affected feature.** The round 64 cm line grazes the west and south edges, while 128 cm excludes minima of 600 cm northwest and 550 cm north. The 32–128 cm loops exclude thick western beds and clipped 8–16 cm arcs smooth over 5–59 cm readings under 4 km apart to the southeast. Stations obscure the 64–128 cm core, while the 8–32 cm ovals broaden southeast toward offshore cores but leave the 10 cm M11 bed outside 8 cm. Verify the fallout components at Troncal del Norte and site 169, then compare the 128 cm radius with the full set of proximal minima.
-
-### Direction and field support
-
-The largest gap between station bearings spans 19.3° clockwise from 201.9°. It accounts for **1.9 km³ (5.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
-
-Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
-
-| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
-|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 317 km | 139.5° | 3/53 | 0/71 | 5 | 0 |
-| 16 | 167 km | 144.0° | 8/34 | 1/63 | 18 | 1 |
-| 32 | 46.3 km | 183.0° | 5/10 | 8/58 | 11 | 1 |
-| 64 | 20.3 km | 228.0° | 3/3 | 25/43 | 0 | 2 |
-| 128 | 9.74 km | 228.0° | — | 18/21 | 0 | 0 |
-
-<!-- end of generated contour table -->
-
-## Thickness–√area extrapolations
-
-| Bulk volume calculation | km³ |
-|---|---:|
-| Whole-Earth integration | 37.5 |
-| Multi-segment exponential | 32 |
-| Power law | 760 |
-| Weibull | 38.7 |
-
-The three continuations use 22 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 737 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
-
-![Ilopango Tierra Blanca Joven eruption (TBJ). Thickness versus square root of area with extrapolations and bulk volumes.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
-
-## Evidence and checks
-
-The contours open to the southeast and thin more steeply north of the caldera. Thin fallout outside the measured northern flank remains sensitive to the fitted continuation.
-
-[Site predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ilopango-tbj/results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/ilopango-tbj)

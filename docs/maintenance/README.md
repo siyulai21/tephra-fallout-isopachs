@@ -22,7 +22,7 @@ When a fit or atlas changes, update [the release checksums](../../scripts/releas
 
 ### Upload without a personal token
 
-The [draft uploader](../../.github/workflows/upload-release-assets.yml) uses a short-lived repository token on GitHub's runner. Its first push from the approved cleanup revision rebuilds the two historical bundles for [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258). The release targets stay at `8f623984`. Rerunning that job resumes partial uploads after checking names, sizes and SHA-256 values.
+> **Retired workflow.** The repository no longer provides the draft uploader. The dispatch commands below are obsolete.
 
 For subsequent cases use the existing workflow in two stages. The first job has read-only repository access. The second uses a temporary GitHub Actions token on `main`. Both require the repository owner to dispatch. No browser login or personal upload token is needed when the repository connection can dispatch and read runs and manage releases.
 

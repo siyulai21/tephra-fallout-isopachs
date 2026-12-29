@@ -6,7 +6,7 @@
 
 Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2) for the whole section and any supported phases. The statistics here describe the source survey.
 
 ## Withheld field observations
 

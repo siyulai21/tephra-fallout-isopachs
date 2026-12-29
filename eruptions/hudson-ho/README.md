@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho/Survey) · Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano
+Hudson Ho fallout in ten lake cores and a fen core east and northeast of the volcano
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 11 observations · **15.09 km³ of bulk fallout** includes 13.27 km³ inside the 2.38 cm isopach and 1.815 km³ (12.0%) in the segmented exponential tail. The sparse-brackets screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 14.74 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 15.09 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/hudson-ho-phases.csv) · [11 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 10 complete, 1 partial
 
 The 32 cm line encloses ten of eleven sites. Data cluster east of the vent. The map gives 54.5 cm against 42 cm at Mallín Pollux and 32.3 cm against 19–23 cm at La Trapananda. Without Lago Shaman the diagnostic fit loses its terminal anchor. **Sparse training data required radial predictions in 2 held-out folds. Limited contour support (sparse-brackets).**
-
-![Hudson Ho (Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 32 cm outer contour encloses 10 of 11 accepted records. The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **6.44 km³ (42.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

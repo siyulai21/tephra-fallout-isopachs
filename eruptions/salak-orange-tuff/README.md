@@ -46,9 +46,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Survey) · Whole primary Orange Tuff fall at terrain-registered field sites
+Whole primary Orange Tuff fall at terrain-registered field sites
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 102 observations · **1.949 km³ of bulk fallout** includes 1.299 km³ inside the 32 cm isopach and 0.6494 km³ (33.3%) in the segmented exponential tail. The extended-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.781 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.949 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -57,8 +57,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/salak-orange-tuff-phases.csv) · [102 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 29 partial
 
 The steep east flank gives way to a broad western oval. The proximal sites lie around the edges of a gap at the vent. The central thickness and western closure are extrapolations. **Limited contour support (extended-perimeter).**
-
-![Salak Orange Tuff (West Java, Indonesia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 32 cm outer contour encloses 95 of 102 accepted records. The largest gap between station bearings spans 37.4° clockwise from 6.0°. It accounts for **0.0865 km³ (4.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

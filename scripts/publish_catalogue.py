@@ -10,7 +10,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from scripts.release_artifacts import RELEASE
 from scripts import phase_catalogue as joint
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
@@ -28,9 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eruptions"
 INDEX = CASES / "README.md"
 INPUTS = ROOT / "data/inputs/README.md"
-ARCHIVE_HEADING = "## Wrapped angular covariance archive"
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
-ATLAS_URL = RELEASE + "three-scale-atlas.pdf"
 GAP_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
              "6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md")
 TREND_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
@@ -43,12 +40,6 @@ def has_wrapped_archive(record):
     if not isinstance(archived, bool):
         raise ValueError(f"{record['slug']}: wrapped_archive must be a boolean")
     return archived
-
-
-def split_archive(page):
-    """Require an unambiguous boundary before changing a mixed-edition page."""
-    before, after = page.split(f"\n{ARCHIVE_HEADING}\n")
-    return before + "\n", ARCHIVE_HEADING + "\n" + after
 
 
 def input_page(records):
@@ -262,17 +253,15 @@ The heading describes the source survey. The primary reconstruction uses the ful
 {joint.case_section(phases)}
 ## Source survey comparison
 
-[Open the survey map]({joint.ATLAS}#{record['slug']}/Survey) · {row['mapped_fallout']}
+{row['mapped_fallout']}
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[{LABELS[MODEL]}](../../docs/methods/steered-single-field.md)** · {row['observations']} observations · {volume_note(deposit).rstrip()}
 
 {evidence(record)}
 
 {row['review']}{warning}
-
-![{p['title']} at full, proximal and intermediate scales]({home}/deposit.png)
 
 The {outer['level_cm']:g} cm outer contour encloses {outer['inside']} of {outer['accepted_rows']} accepted records. {direction_note(support).splitlines()[0]}
 
@@ -308,7 +297,7 @@ def index_page(records, frame):
     distal_absolute = frame.distal_measured_absolute_log_error.mean()
     lines = ["# Eruption catalogue", "", f"## {LABELS[MODEL]}", "",
              f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
-             f"[Source surveys (PDF)]({ATLAS_URL}) · [Download results](../comparisons/principal-volumes.csv) · "
+             "[Download results](../comparisons/principal-volumes.csv) · "
              "[Accepted data](../data/inputs/README.md) · [Method](../docs/methods/steered-single-field.md) · "
              f"[Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · "
              f"[Earlier gap-thinning edition]({GAP_INDEX}) · [Transport-trend edition]({TREND_INDEX})", "",
@@ -317,7 +306,7 @@ def index_page(records, frame):
              "The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. "
              "Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) "
              "and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.", "",
-             "Each case also preserves the source survey with its own target, static figure, 95% coverage, "
+             "Each case also preserves the source survey with its own target, 95% coverage, "
              "geological review and sensitivity tests. Its average absolute log errors are "
              f"{geo_absolute:.3f} in spatial blocks and {distal_absolute:.3f} in the outer band.", "",
              "| Eruption | Sections | Minima | Single km³ | Extrapolated | Joint km³ |",
@@ -335,22 +324,19 @@ def index_page(records, frame):
     return "\n".join(lines) + "\n\n"
 
 
-def case_archive(record, page):
-    """Preserve historical sections and allow new cases to start without a page."""
+def check_results(record, page):
+    """An ignored historical replay must never become a second primary product."""
     if has_wrapped_archive(record):
-        return split_archive(page.read_text(encoding="utf-8"))[1]
-    if page.exists() and ARCHIVE_HEADING in page.read_text(encoding="utf-8").splitlines():
-        raise ValueError(f"Refusing to remove the wrapped archive for {record['slug']}")
-    # A missing page must not conceal a second result packet on disk.
+        return
     results = page.parent / "results"
     other_packets = [p.parent.name for p in results.glob("*/artifacts.json") if p.parent.name != MODEL]
-    if other_packets or (results / "wrapped-volumes.csv").exists() or (results / "wrapped-angular-covariance").exists():
+    other_tables = any(p.name != SUMMARY.name for p in results.glob("*-volumes.csv"))
+    if other_packets or other_tables or (results / "wrapped-angular-covariance").exists():
         raise ValueError(f"Unexpected archived results for primary-only case {record['slug']}")
-    return ""
 
 
 def build():
-    """Validate all inputs before returning any writes. Keep the historical edition intact."""
+    """Validate the current catalogue before returning any writes."""
     records = sorted(datasets(), key=lambda r: r["slug"])
     reviews = read_reviews(records)
     rows, outputs = [], {}
@@ -358,7 +344,7 @@ def build():
     for record in records:
         folder = folder_for(record)
         page = folder.parents[1] / "README.md"
-        archive = case_archive(record, page)
+        check_results(record, page)
         review = reviews[record["slug"]]
         report, deposit, support = checked(record, review)
         row = row_for(record, report, deposit, support, review["review"])
@@ -370,7 +356,7 @@ def build():
             layers.extend(joint.field_rows(phases))
             scores.extend(dict(eruption=record["slug"], **r) for r in phases["scores"])
         primary = case_page(record, row, report, deposit, support, phases, single)
-        outputs[page] = primary + archive if archive else primary.rstrip() + "\n"
+        outputs[page] = primary.rstrip() + "\n"
     frame = pd.DataFrame(rows)
     # A missing outer band must leave a blank without changing earlier integer counts.
     for column in frame:
@@ -382,7 +368,7 @@ def build():
     for name, table in (("volumes", layers), ("scores", scores)):
         outputs[SUMMARY.with_name(f"joint-{name}.csv")] = pd.DataFrame(table).to_csv(index=False, lineterminator="\n")
     outputs[INPUTS] = input_page(records)
-    outputs[INDEX] = index_page(records, frame) + split_archive(INDEX.read_text(encoding="utf-8"))[1]
+    outputs[INDEX] = index_page(records, frame).rstrip() + "\n"
     return outputs
 
 

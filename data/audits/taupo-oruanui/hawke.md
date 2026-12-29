@@ -34,7 +34,7 @@ Searched the paper library, DataCite, Crossref, Figshare, PANGAEA and Copernicus
 
 ## Effect of the inferred core widths
 
-[Reported](../../replay/taupo-oruanui-pre-paoanui-reported.csv) · [Fitted](../../replay/taupo-oruanui-pre-paoanui-fitting.csv) · [Six beds](hawke.csv) · [Checksums](hawke-provenance.json) · [Earlier edition](chatham.md)
+[Reported](https://github.com/siyulai21/tephra-fallout-isopachs/blob/44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1/data/inputs/taupo-oruanui-hawke-reported.csv) · [Fitted](https://github.com/siyulai21/tephra-fallout-isopachs/blob/44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1/data/inputs/taupo-oruanui-hawke-fitting.csv) · [Six beds](hawke.csv) · [Checksums](hawke-provenance.json) · [Earlier edition](chatham.md)
 
 At the two Auckland maars the whole-section field predicts 2.32 and 2.62 cm. At F681, F595, F592 and F591 it predicts 20.1, 18.0, 15.8 and 15.3 cm. The compacted slope intervals are substantially thinner. Keep those residuals visible. Neither the fit nor a contour supplies the missing core descriptions.
 

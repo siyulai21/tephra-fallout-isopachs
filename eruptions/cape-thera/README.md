@@ -50,9 +50,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera/Survey) · Opening ash and CTR-A pumice fall, with undifferentiated marine ash
+Opening ash and CTR-A pumice fall, with undifferentiated marine ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 30 observations · **1.141 km³ of bulk fallout** includes 0.7426 km³ inside the 5.66 cm isopach and 0.3985 km³ (34.9%) in the segmented exponential tail. The quarter-perimeter screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.097 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.141 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -61,8 +61,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/cape-thera-phases.csv) · [30 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 24 partial
 
 The 1 cm outline encloses 28 of 30 sites. Thin eastern ash and a thick rim flank the tentative 39 cm Anafi bed. The southeast arc has little control beyond the offshore points. Possible liner smear makes the Anafi base less certain.
-
-![Cape Thera (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 28 of 30 accepted records. The largest gap between station bearings spans 122.8° clockwise from 210.3°. It accounts for **0.026 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

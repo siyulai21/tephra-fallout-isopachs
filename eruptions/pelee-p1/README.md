@@ -47,9 +47,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Survey) · Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C
+Basal phreatic ash BU1 and both Plinian pumice falls P1A and P1C
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 68 observations · **0.2303 km³ of bulk fallout** includes 0.1293 km³ inside the 26.9 cm isopach and 0.101 km³ (43.8%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2073 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2303 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -58,8 +58,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/pelee-p1-phases.csv) · [68 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 63 partial
 
 The smooth southwest lobe extends well offshore. The 16 cm line encloses 63 of 68 sites and reaches 21.8 km at 232.5°, missing four minima. The 32 cm line misses MP-29 on the eastern flank and four minima. Six minima fall outside 64 cm, including T28–31 in the south. The 128 cm line contains all 14 qualifying sites. The small 256 cm loop hugs the summit and misses both MP-10 (179 cm mapped against 268–282) and MP-77 (139 against 680). The 87° gap to the east limits interpretation of that flank. About 85% of the direct median integral lies outside the station hull and 81% beyond the farthest station. The segmented estimate assigns 44% to the tail. The direct integral is nearly twice as large and the power law gives 29 km³. Treat the bulk estimate as provisional. Only four local totals test measured prediction and all 17 outer tests are minima.
-
-![Montagne Pelée P1 (Martinique, France) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 16 cm outer contour encloses 63 of 68 accepted records. The largest gap between station bearings spans 87.2° clockwise from 35.9°. It accounts for **0.00493 km³ (2.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

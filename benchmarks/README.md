@@ -1,10 +1,8 @@
 # Reproduce the current evidence
 
-Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Steered Phase Shapes. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
+Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Steered Phase Shapes.
 
-For standalone historical commands, run `python -m scripts.wrapped_archive --comparisons` first. The source verifier and pytest restore the archived code and inputs automatically. These ignored files come from the last compatible [replay revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/15ddfac177b02ea5a233d791fbbda6ffe7fff860). The original Lago Teo plan accompanies its two frozen survey controls. To inspect the old model scores use the pinned links in the [comparison index](../comparisons/README.md).
-
-The [legacy release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves historical studies. The [last comparison tree](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e089e855ebfebc36828be804f9df4eeaeec69ff4/comparisons/wrapped-angular-covariance) includes later documentation fixes. Tests and source replay restore the signed comparison fixtures to an ignored directory. To prepare them manually from full local history, run `python -m scripts.wrapped_archive --offline --comparisons`. Shallow clones can omit `--offline`. Older one-off commands run at the [pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks).
+See the [archive guide](../docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) for standalone historical checks and the [comparison index](../comparisons/README.md) for the original scores.
 
 Keep the two terrain grids in `data/sources` available for live verification. The [Spurr geodesy checks](spurr_1992_geodesy.py) read `spurr-elevation.npy` and [Novarupta terrain](novarupta_terrain.py) reads `relief.npz`. Both supply [principal input maps](principal_input_geography.py).
 
@@ -14,11 +12,6 @@ python scripts/check_repository_navigation.py
 python -m benchmarks.verify_sources
 python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue --verify
-python -m benchmarks.wrapped_angular.verify
-python -m benchmarks.wrapped_angular.field_validation --verify
-python -S -m benchmarks.wrapped_angular.coverage_weights --verify
-python -m benchmarks.wrapped_angular.survey_extent --verify
-python -m benchmarks.research_status --verify
 ```
 
 The source replay checks cover the reported inputs, bounds and field decisions. Use `python -m benchmarks.verify_sources --list` for the exact commands. Select a case with `--case SLUG`. This includes shared source checks and verifies the catalogue-wide minimum policy. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md) · [Research priorities and recovery](../docs/research/README.md)
@@ -66,14 +59,6 @@ python -m benchmarks.nz_airfall --verify
 python -m benchmarks.fontijn_airfall --verify
 python -m benchmarks.liquine_registration --verify
 python -m benchmarks.mocho_airfall --verify
-python -m benchmarks.wrapped_angular.survey_sensitivity --verify
 ```
 
-The [sensitivity definitions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/benchmarks/wrapped_angular/survey_sensitivity.py) identify the exact rows, alternative interpretations and fixed prediction sites. Verification reconstructs every variant input and checks its hash and numerical diagnostics. To repeat the fits, omit `--verify` and provide a case slug. For an existing signed reference fit, the following command reuses the checked posterior and its whole-Earth quadrature and refits each alternative.
-
-```sh
-python -m benchmarks.wrapped_angular.survey_sensitivity askja-1875 \
-    --principal eruptions/askja-1875/results/wrapped-angular-covariance
-```
-
-These CSVs contain integrals of the pointwise 25th, 50th and 75th percentiles from the independent quadrature in `earth-integrals.json`. The case tables use the published grid integrals in `deposit.json`. Small differences reflect the integration rules. The last location in each list defines a fixed geodesic. Reach is the farthest 5 km sample at or above the stated thickness, with zero when no positive-distance sample qualifies. The observation plates retain field qualifiers. A reported minimum enters the fit and the modeled map at its endpoint and is scored as a one-sided event on held-out folds.
+The [historical sensitivity checks](../docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) verify each variant input and its numerical diagnostics. These CSVs contain integrals of the pointwise 25th, 50th and 75th percentiles from the independent quadrature in `earth-integrals.json`. The case tables use the published grid integrals in `deposit.json`. Small differences reflect the integration rules. The last location in each list defines a fixed geodesic. Reach is the farthest 5 km sample at or above the stated thickness, with zero when no positive-distance sample qualifies. The observation plates retain field qualifiers. A reported minimum enters the fit and the modeled map at its endpoint and is scored as a one-sided event on held-out folds.

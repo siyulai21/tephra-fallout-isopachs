@@ -1,10 +1,6 @@
-from collections import Counter
 from io import BytesIO
-import json
-from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from benchmarks import andes_chaiten_encounters as encounter
@@ -18,19 +14,6 @@ def synthetic():
     grid = (85, 8, 7, 7)
     z = np.broadcast_to(heights[None, :, None, None]*adv.G, grid).copy()
     return {"u": np.zeros(grid), "v": np.full(grid, 2.), "z": z, "sp": np.full((85, 7, 7), 96000.)}
-
-
-def test_matched_controls_and_rotation():
-    upper, places = domain.read()
-    assert upper.shape == (300, 300)
-    assert upper.min() >= -100 and 2400 < upper.max() < 2500
-    assert Counter(p["use"] for p in places) == {"target": 1, "outside": 7, "neighbor": 4}
-    rotations = [r for r in domain.centres(places) if r["use"] == "rotation"]
-    assert len(rotations) == 7
-    x, y = domain.PROJECT.transform([r["lon"] for r in rotations], [r["lat"] for r in rotations])
-    angle = np.degrees(np.arctan2(x, y)) % 360
-    assert np.allclose(np.hypot(x, y), 37200.626, atol=.001, rtol=0)
-    assert np.allclose((angle-339.26424113547483) % 360, np.arange(45, 360, 45), atol=1e-8)
 
 
 def test_vertical_then_horizontal_and_temporal_interpolation():
@@ -116,42 +99,6 @@ def test_closest_uses_full_segment_and_limits_short_step_time():
     assert distance.tolist() == pytest.approx(np.hypot([0., 53., 103.], 4.))
 
 
-def test_track_receipts_and_encounter_counts():
-    folder = encounter.OUT
-    reference = json.loads((folder/"encounters.json").read_text())
-    assert adv.run(folder/"tracks", verify=True) == reference["track_sha256"]
-    assert adv.wind.digest(Path(encounter.__file__)) == reference["script_sha256"]
-    for key, expected in reference["sha256"].items():
-        assert adv.wind.digest(folder/key) == expected
-    full = pd.read_csv(folder/"attempts.csv.gz")
-    assert len(full) == 5*864 and (full.closest_elapsed_s <= full.seconds).all()
-    assert (full.closest_altitude_m >= 1500).all()
-    assert (full.max_range_m+full.closest_m >= 37200.62).all()
-    assert (full.within_2000m == (full.closest_m <= 2000)).all()
-    groups = full.groupby("method")
-    assert groups.utc.nunique().eq(72).all() and groups.attempt.nunique().eq(864).all()
-    primary = full[full.method == "hourly"]
-    assert primary.truncated.sum() == 469
-    both = full.groupby("attempt").within_2000m.all()
-    assert set(both[both].index) == {373, 833, 861}
-    hit = primary[primary.within_2000m]
-    assert len(hit) == 10 and hit.utc.nunique() == 9
-    assert hit.entity.sum() <= primary.entity.sum() == 13
-    assert primary.locality.sum() == 25
-    descending = hit[hit.descent_mps > 0]
-    assert len(descending) == 3 and descending.utc.str.startswith("2008-05-30").all()
-    assert set(descending.local_day) == {"2008-05-29"}
-    summary = pd.read_csv(folder/"matches.csv")
-    all_primary = summary[(summary.method == "hourly") & (summary.group == "all")]
-    assert len(all_primary) == 19
-    controls = all_primary.loc[all_primary.use.isin(["outside", "rotation"])]
-    assert sorted(controls[controls.within_2000m > 10].within_2000m) == [30, 33, 35]
-    change = pd.read_csv(folder/"sensitivity.csv").set_index("method")
-    assert change.at["half-step", "max_distance_change_m"] < 1.70
-    assert change.at["half-step", "changed_all_2000m"] == 0
-    assert change.at["six-hourly", "changed_target_2000m"] == 11
-
-
 def test_time_clip_excludes_a_closer_passage_outside_window():
     x = np.array([[0., 60., 70.], [0., 60., np.nan], [0., np.nan, np.nan]])
     y = x*0
@@ -175,22 +122,3 @@ def test_angular_wgs84_rate_and_meridional_path():
     for i, j in enumerate(track.steps):
         expected = adv.GEOD.fwd(*adv.VENT, 0., track.seconds[i]*2.)[:2]
         assert adv.GEOD.inv(*expected, track.lon[i, j], track.lat[i, j])[2] < 1.e-4
-
-
-def test_launch_sensitivity_and_negative_controls():
-    phase.verify()
-    table = pd.read_csv(phase.OUT/"matches.csv.gz")
-    selected = table[(table.group == "all") & table.method.str.startswith("phase-")]
-    target = selected[selected.use == "target"]
-    assert target.within_2000m.tolist() == [10, 12, 10, 12]
-    assert target.within_2000m_hours.sum() == 34
-    timing = pd.read_csv(phase.OUT/"windows.csv")
-    assert len(timing) == 36 and (timing.active == 0).sum() == 8
-    yes = timing[timing.within_2000m > 0]
-    assert yes.image_id.tolist() == ["05-28-Terra"]
-    assert yes.method.tolist() == ["phase-15"]
-    assert yes.descending.sum() == 0
-    assert yes.min_distance_m.iloc[0] == pytest.approx(430.6333, abs=.001)
-    angular = pd.read_csv(phase.OUT/"angular.csv")
-    assert angular.changed_stop.sum() == 0 and angular.changed_all_2000m.sum() == 0
-    assert angular.max_distance_change_m.iloc[:2].max() < .683

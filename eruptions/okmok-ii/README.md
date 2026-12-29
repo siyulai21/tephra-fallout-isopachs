@@ -56,9 +56,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Survey) · Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3
+Primary fallout from all seven mapped units A1–A2, B1–B2 and C1–C3
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **0.2779 km³ of bulk fallout** includes 0.1438 km³ inside the 4 cm isopach and 0.1341 km³ (48.3%) in the segmented exponential tail. The quarter-perimeter screen retains 8 ranks. The outermost 8 set the initial slope. A single exponential fitted over one doubling gives 0.2505 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2779 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -67,8 +67,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/okmok-ii-phases.csv) · [41 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 30 partial
 
 The compact inner nest opens into a northwest to southeast oval. The 1 cm outline encloses 32 of 34 sites and extends offshore on both sides. Most observations lie on the island.
-
-![Okmok II (Alaska, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 32 of 34 accepted records. The largest gap between station bearings spans 60.9° clockwise from 295.7°. It accounts for **0.0435 km³ (15.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

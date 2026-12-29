@@ -52,9 +52,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Survey) · June, August and September primary fallout, partial-section minima
+June, August and September primary fallout, partial-section minima
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 61 observations · **0.6627 km³ of bulk fallout** includes 0.1779 km³ inside the 0.177 cm isopach and 0.4848 km³ (73.2%) in the segmented exponential tail. The quarter-perimeter screen retains 24 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.7855 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6627 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -63,8 +63,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/spurr-1992-phases.csv) · [69 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 69 partial
 
 The western flank stays short. The half-centimetre arc expands north across a sparse sector while many thin eastern observations fall outside it. Treat this pooled footprint cautiously. **Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown. More than half of the estimate depends on extrapolation. The 0.5 cm line encloses only 28/61 records.**
-
-![Mount Spurr, Crater Peak (Alaska) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 0.5 cm outer contour encloses 28 of 61 accepted records. The largest gap between station bearings spans 235.1° clockwise from 114.2°. It accounts for **0.0477 km³ (7.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

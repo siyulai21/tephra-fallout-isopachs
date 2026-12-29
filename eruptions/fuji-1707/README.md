@@ -64,9 +64,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Survey) · Hōei fallout including Tsuya’s acidic and basaltic layers
+Hōei fallout including Tsuya’s acidic and basaltic layers
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 162 observations · **0.2186 km³ of bulk fallout** includes 0.1934 km³ inside the 2.38 cm isopach and 0.02521 km³ (11.5%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.2154 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2186 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -75,8 +75,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/fuji-1707-phases.csv) · [162 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 63 complete, 99 partial
 
 The 4 cm outline encloses 151 of 162 sites. The narrow eastern lobe smooths the steep proximal gradient. At Shishiga-hana the survey predicts 78 cm against a preserved 810 cm. The southern Akatsuka interval is 24–32 cm against 83 cm mapped. Offshore continuation is poorly constrained.
-
-![Mount Fuji Hōei eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 151 of 162 accepted records. The largest gap between station bearings spans 247.8° clockwise from 138.3°. It accounts for **0.0178 km³ (8.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
@@ -110,89 +108,3 @@ All volumes are bulk km³ for the named target. The native pointwise quartile ma
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
 [Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
-
-## Wrapped angular covariance archive
-
-The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
-
-## Principal thickness dataset
-
-| Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
-|---:|---:|---:|---:|---:|
-| 69 | 69 | 0 | 0 | 0 |
-
-Miyaji et al. provide 96 locations in a multilayer survey. The thickness audit checks 1,536 map labels. Only the first pale pumice fall is mapped. The field record at Tokyo-Hongo supports 0.2 cm after unit conversion.
-
-[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/fuji-1707-unit-a-speedway-fitting.csv) · [Field audit](../../data/audits/fuji-1707/speedway/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707)
-
-**Speedway correction.** At Fuji Speedway (SPEED, HO-A-028), [Miyaji et al. (2011), Table 2, p. 232](../../data/audits/fuji-hoei-revision/nihon-review/README.md) give **3.5 cm** for Unit A. Replacing the rounded 4 cm map label with this measurement raises the median-map integral from 0.24326 to 0.24358 km³ (+0.13%). [Paired refits and source checks](../../data/audits/fuji-1707/speedway/README.md#what-changed-in-the-reconstruction)
-
-Two larger uncertainties remain. The two thickest readings, 60 cm at MK-4 and 50 cm at MK-2, may belong to [later Ho-Ib](../../data/audits/fuji-hoei-revision/opening-candidate/README.md). In [development fits](../../data/audits/fuji-hoei-revision/opening-profiles/README.md#the-same-93-stations-at-five-origins), moving the assumed vent 818 m with the earlier 69-site edition (4 cm at Speedway) raised the median integral from 0.244 to 0.545 km³. Almost all of the increase lay inside the nearest site. With 93 sites the change reversed direction.
-
-## Volumes and geographic prediction
-
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
-|---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/README.md) | **0.244** | 0.159–0.400 | 0.13–1.21 | 1.255 | 89.8% |
-
-The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 62 of 69 fall inside their 95% predictive intervals. The 18 distal tests repeat one geographic block, where [inverse-distance controls](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md) predict better.
-
-The upper endpoint of the standard interval is sensitive to simulation depth. The two editions originally stopped at different draw counts. At [16,384 draws per population](../../data/audits/fuji-1707/speedway/README.md#how-stable-is-the-upper-limit) the upper limits are within 0.001 km³ of one another, much closer than the spread between populations.
-
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
-
-## Isopachs at three scales
-
-![Median thickness isopachs of Mount Fuji Hōei eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/deposit.png)
-
-The 1 cm outer contour encloses 66 of 69 sites (95.7%). Only MK-4 (row 38), whose layer assignment is disputed, lies inside the vent-connected 64 cm contour. All accepted sites lie east of the source. Most are clustered along the eastern flank and the distal footprint depends on a small number of sections. Westward continuation is unconstrained. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/fuji-1707/coverage.csv)
-
-**Geological review. Use this feature with caution.** The 1–16 cm arcs leave the east frame and the nested 32–64 cm core has just one site inside 64 cm, disputed MK-4 at 60 cm. The 1–4 cm lines cross the east edge through dense sampling while the 8–64 cm loops crowd together on the unsampled west side. The 8–64 cm core blurs and the 1–4 cm tips look angular, with 1 cm reaching 41 km past Fujisawa and two thinner sites off frame. Check the MK-4 and MK-2 unit assignments and trace the 1 cm crossing between Fujisawa and Ichihara on the saved field.
-
-### Direction and field support
-
-The largest gap between station bearings spans 277.7° clockwise from 114.7°. It accounts for **0.0776 km³ (31.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
-
-Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
-
-| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 104 km | 87.0° | 1/67 | — | 0 | 0 |
-| 2 | 62.4 km | 87.0° | 2/59 | — | 1 | 0 |
-| 4 | 34.2 km | 87.0° | 4/48 | — | 2 | 0 |
-| 8 | 18.4 km | 85.5° | 10/36 | — | 2 | 0 |
-| 16 | 8.26 km | 79.5° | 5/14 | — | 0 | 0 |
-| 32 | 3.73 km | 73.5° | 5/7 | — | 0 | 0 |
-| 64 | 2.4 km | 76.5° | — | — | 1 | 0 |
-
-<!-- end of generated contour table -->
-
-## Thickness–√area extrapolations
-
-![Bulk airfall volume alternatives for Mount Fuji Hōei eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
-
-| Bulk volume calculation | km³ |
-|---|---:|
-| Whole-Earth integration | 0.244 |
-| Multi-segment exponential | 0.155 |
-| Power law | 2.33 |
-| Weibull | 0.230 |
-
-The survey-majority screen retains 14 contour ranks. The power law assigns 2.19 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
-
-Unit A is the basal part of Ho-I. Magill et al. (2015), Table 4, give 5.0–8.5 × 10¹⁰ kg for this unit, equivalent to 0.050–0.085 km³ at their assumed 1,000 kg/m³. This reconstruction is larger. Its geographic coverage and extrapolation contribute uncertainty beyond the conditional interval.
-
-## Sensitivity to field decisions
-
-Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 1 cm crossing sampled every 5 km on bearing 81.7°.
-
-| Survey choice | Sites | Median integral (km³) | Median at HO-A-040 (cm) | 1 cm reach (km) |
-|---|---:|---:|---:|---:|
-| Accepted sites | 69 | 0.244 | 94.3 | 80 |
-| Omit Tokyo-Hongo | 68 | 0.201 | 97.8 | 70 |
-| Omit Ichihara | 68 | 0.259 | 94.4 | 85 |
-| Omit the thickest exposure | 68 | 0.287 | 118 | 80 |
-| Omit SPEED | 68 | 0.243 | 93.7 | 80 |
-| Use the 4 cm map label at SPEED | 69 | 0.244 | 94.2 | 80 |
-
-[All sensitivity refits](../../data/audits/fuji-1707/speedway/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/fuji-1707/speedway/localities.csv) · [Omitted site inventory](../../data/audits/fuji-1707/archive-sites.json)

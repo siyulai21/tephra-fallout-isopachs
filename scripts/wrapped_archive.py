@@ -291,7 +291,7 @@ PLATES = {
 REPLAY_PATHS = (
     *PLATES,
     "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
-    "data/audits/chaiten-2008/teo/PLAN.md", "comparisons/phase-fields",
+    "comparisons/phase-fields",
 )
 WRAPPED = "wrapped-angular-covariance"
 CAMPANIAN = frozenset((

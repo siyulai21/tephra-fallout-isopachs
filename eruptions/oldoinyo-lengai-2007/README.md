@@ -25,9 +25,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007/Survey) · Cumulative ash and lapilli fall across all explosive phases
+Cumulative ash and lapilli fall across all explosive phases
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 171 observations · **0.01809 km³ of bulk fallout** includes 0.007981 km³ inside the 2 cm isopach and 0.0101 km³ (55.9%) in the segmented exponential tail. The extended-perimeter screen retains 10 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.01808 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.01809 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -36,8 +36,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/oldoinyo-lengai-2007-phases.csv) · [171 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 150 complete, 21 partial
 
 Five nested loops with little western control. The southwest Naiyobi proxy maps at 3.4 cm against 5–6 cm. The 2 cm loop extends nearly 14 km west with most field sections on the southeast flank. Its western edge is extrapolated. **Limited contour support (extended-perimeter). More than half of the estimate depends on extrapolation.**
-
-![Oldoinyo Lengai (Tanzania) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 156 of 171 accepted records. The largest gap between station bearings spans 66.6° clockwise from 6.5°. It accounts for **0.000635 km³ (3.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

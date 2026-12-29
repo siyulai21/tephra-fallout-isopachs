@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#mentolat-men1/Survey) · Whole MEN1 primary fall, including the graded pumice and scoria where preserved
+Whole MEN1 primary fall, including the graded pumice and scoria where preserved
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **6.383 km³ of bulk fallout** includes 4.226 km³ inside the 1.68 cm isopach and 2.157 km³ (33.8%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.705 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.383 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/mentolat-men1-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 16 complete, 1 partial
 
 The 0.5 cm line encloses 16 of 17 sites. The lobe extends far southeast beyond the land records. At Laguna Edita the field gives 2.46 cm within the 2–3 cm contact range. The broad southern margin has little independent support. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (extended-perimeter).**
-
-![Mentolat MEN1 (Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 0.5 cm outer contour encloses 16 of 17 accepted records. The largest gap between station bearings spans 267.0° clockwise from 172.8°. It accounts for **0.999 km³ (15.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

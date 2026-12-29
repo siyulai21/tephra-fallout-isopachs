@@ -31,8 +31,7 @@ particular reconstruction. These surveys informed development.
 ![Contours before and after flank thinning for Spurr, Aso-4, An-ei, Vesuvius and Mount St. Helens](regional-flanks.png)
 
 Distances are outer crossings on vent-centred equal-area rays. The 1 cm An-ei and 0.1 cm St. Helens lines are diagnostics.
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-regional-flanks/three-scale-atlas.pdf)
-uses the [supported plotting range](../OUTPUTS.md).
+These comparisons use the [supported plotting range](../OUTPUTS.md).
 
 | Deposit | Change in reach | Median bulk km³, previous → current | Remaining concern |
 | --- | --- | ---: | --- |

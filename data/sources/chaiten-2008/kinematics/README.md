@@ -1,6 +1,6 @@
 # Chumildén path diagnostics · source data
 
-[Design registered before the additional hourly data](../../../audits/chaiten-2008/west/transport/kinematics/PLAN.md) · [General wind evidence](../era5/README.md) · [Localities](controls.csv) · [Terrain](terrain.npz) · [Geographic provenance](domain.json)
+[Design registered before the additional hourly data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/kinematics/PLAN.md) · [General wind evidence](../era5/README.md) · [Localities](controls.csv) · [Terrain](terrain.npz) · [Geographic provenance](domain.json)
 
 ## Settlements and rotated controls
 

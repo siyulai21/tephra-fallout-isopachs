@@ -95,7 +95,10 @@ def volume_note(receipt):
             f"gives {t['one_octave_km3']:.4g} km³. " + mapped)
 
 
-def packet_page(report, receipt, support):
+def packet_page(report, receipt, support, *, slug=None):
+    atlas = (f"[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#{slug}) "
+             "for the whole section and any supported phases. The statistics here describe the source survey."
+             if slug else "[Explore the fitted thickness grid](median-grid.npz)")
     identity = report["identity"]
     q25, median, q75 = receipt["thickness_band"]["volumes_km3"]
     review = caution(receipt, report)
@@ -112,7 +115,7 @@ def packet_page(report, receipt, support):
 
 {('**Check before use.** ' + review) if review else 'Numerical stability does not establish geological accuracy.'} Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+{atlas}
 
 ## Withheld field observations
 

@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#reclus-r1/Survey) · Whole primary R1 fall, including three successive beds at Lago Dorotea
+Whole primary R1 fall, including three successive beds at Lago Dorotea
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 32 observations · **14.67 km³ of bulk fallout** includes 10.67 km³ inside the 2 cm isopach and 3.993 km³ (27.2%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.72 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.67 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/reclus-r1-phases.csv) · [32 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 2 partial
 
 The 1 cm outline contains all 32 sites and projects well offshore to the southeast. The field gives 10.8 cm within the conditional 10–14 cm range at Beef-Penguin. The corrected Puerto del Hambre location falls near the southern flank at 1.78 cm against 3 cm. **Limited contour support (extended-perimeter).**
-
-![Reclús R1 (southern Patagonia, Chile and Argentina) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 32 of 32 accepted records. The largest gap between station bearings spans 318.1° clockwise from 149.7°. It accounts for **5.97 km³ (40.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
