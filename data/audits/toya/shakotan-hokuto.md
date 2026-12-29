@@ -1,5 +1,7 @@
 # Tōya ash in western Shakotan and Hokuto
 
+[Iwami River, Akita](iwami.md) · Two M2 terrace observations bring the survey to 144 sites. The shared maximum supplies two conditional ceilings.
+
 The Hokkaido surveys add three measured beds and five conditional upper limits. The positions have different precision. In both groups the visible ash is undifferentiated. No vent phase follows from the regional Tōya correlation.
 
 ## Hokuto, western Hakodate Plain

@@ -1,59 +1,64 @@
 {
   "cases": {
     "principal": {
-      "sha256": "21b6d1298d66eb9b9189d40fa09373ee215c6fa180ecdea6a95731848ace6e0d",
-      "definition": "Both August 1991 falls. A 10 cm Phase I lapilli bed northeast of the volcano supplies a conditional minimum at a sector proxy."
+      "sha256": "f22813016dbf72061c23714156c9a24b31878243343162635f8a29698c12c3ef",
+      "definition": "Both August 1991 falls. A 10 cm Phase I lapilli bed northeast of the volcano supplies a conditional minimum at a sector proxy. Use the original Phase II columns for Los Antiguos and Perito Moreno, the Río Jeinemeni shore section and Estancia El Volcán once each."
     }
   },
   "accounts": "audits/hudson-1991/PHASES.md",
   "previous_audit": "audits/hudson-1991/ibanez-provenance.json",
   "previous_revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
   "phase_register": "inputs/hudson-1991-phases.csv",
-  "phase_sha256": "e83b99c88105ea0b826953c5f6215c916d69a1ea6c9d0dede6d5680fd453fc84",
-  "fitting_sha256": "c380843b5ca2573b2a5e1b06cfa9e6dc98778e24e240980bdea072699a8bb884",
-  "rows_fitted": 134,
+  "phase_sha256": "c3310cc712332f10a7d9a94a62ae3953c2378cc3d95a03f94362977d7cd1c308",
+  "fitting_sha256": "93e348256f448d7506e1af254f5892862181e5a1d59454273d3f8f128ab95e64",
+  "rows_fitted": 136,
   "reported_events": {
     "measurement": 100,
-    "interval": 5,
-    "lower_limit": 29
+    "interval": 4,
+    "lower_limit": 32
   },
-  "distinct_fitted_coordinates": 134,
-  "phase_rows": 156,
+  "distinct_fitted_coordinates": 136,
+  "phase_rows": 158,
   "section_counts": {
-    "complete": 101,
-    "partial": 38
+    "complete": 100,
+    "partial": 41
   },
   "section_completeness": {
     "sections": {
-      "complete": 101,
-      "partial": 38
+      "complete": 100,
+      "partial": 41
     },
     "phase_rows": {
-      "complete": 101,
-      "partial": 55
+      "complete": 100,
+      "partial": 58
     }
   },
   "archive_records": 79,
   "prior_phase_sha256": "9a620dedd35ba4574216773caf075050fe06a3a43f526fbd9515f513cdf14bc6",
   "source_sha256": {
-    "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de"
+    "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
+    "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799",
+    "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323"
   },
   "files": {
     "audits/hudson-1991/ibanez-provenance.json": "42a33f6b4adec8a6e2c38d07c0996669b01a34b2dfef45f969d339b4eb739593",
     "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
     "audits/hudson-1991/archive-magdalena.json": "564f67c515b074c11456794e80e046a4807c03a1fac38d2495f45bfc8e74333b",
-    "inputs/hudson-1991-fissure-reported.csv": "21b6d1298d66eb9b9189d40fa09373ee215c6fa180ecdea6a95731848ace6e0d",
-    "inputs/hudson-1991-fissure-fitting.csv": "c380843b5ca2573b2a5e1b06cfa9e6dc98778e24e240980bdea072699a8bb884",
-    "inputs/hudson-1991-phases.csv": "e83b99c88105ea0b826953c5f6215c916d69a1ea6c9d0dede6d5680fd453fc84",
+    "inputs/hudson-1991-fissure-reported.csv": "f22813016dbf72061c23714156c9a24b31878243343162635f8a29698c12c3ef",
+    "inputs/hudson-1991-fissure-fitting.csv": "93e348256f448d7506e1af254f5892862181e5a1d59454273d3f8f128ab95e64",
+    "inputs/hudson-1991-phases.csv": "c3310cc712332f10a7d9a94a62ae3953c2378cc3d95a03f94362977d7cd1c308",
     "sources/hudson-1991/terrestrial_measurements.csv": "28048f7436aa3f5fff04f6ad1461894b7d0b326ff7054667d6170029577eb15c",
     "sources/hudson-1991/lake_core_measurements.csv": "065c25b49c7d3842880420cbe9bc1be6cacfd6023bb4a2a7037bcf9c2750b00a",
-    "audits/hudson-1991/northern.csv": "500dbef09f68d0d38171145ef7bd7bd8c8de9044e77cc566b6b54f8a7ab2941b"
+    "audits/hudson-1991/northern.csv": "500dbef09f68d0d38171145ef7bd7bd8c8de9044e77cc566b6b54f8a7ab2941b",
+    "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323",
+    "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799"
   },
   "ledger": "audits/hudson-1991/fissure.csv",
   "ledger_sha256": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
   "upstream_sha256": {
     "NARANJOETAL1993-Boletin44ErupcinHudson1.pdf": "1aea047ba41df5caecc755c3d9cec8c12804819c8d699210517c9462ff0b0016",
     "terrarium/10/304/658.png": "4043e96f1e0604183f55d6dba6a8827f3e3c92491c036c5031707f4c8fd9fc4a",
-    "terrarium/10/304/659.png": "b10c95ac1a3ccf0ebcd5838b7c58dd8d12cc426cbcc1b5c407dc783dba9aa947"
+    "terrarium/10/304/659.png": "b10c95ac1a3ccf0ebcd5838b7c58dd8d12cc426cbcc1b5c407dc783dba9aa947",
+    "Scasso-et-al-1994.pdf": "fa237c83a408c58d373ed098c0fae23825abc6ad0859b0390ef821f7864bcdb2"
   }
 }

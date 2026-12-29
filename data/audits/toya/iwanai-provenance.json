@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "161c525b1988fd5957a754440389fd4389feab1af44de5283404d175c7689299",
-      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall."
+      "sha256": "504a69529ec0cee625bec73e2d9d426f313078aed4585ad5d63c75a594766ec5",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each."
     }
   },
   "accounts": "audits/toya/shakotan-hokuto.md",
   "previous_audit": "audits/toya/nopporo-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "dcfb7db604a73d52a5f00a7515307a9c1814dc01cf3530bf72d6db17179552d9",
-  "fitting_sha256": "4a452e57f70d1b51a501372bd772f0fa4b3d1d41594228188be66e7a15e18f83",
-  "rows_fitted": 142,
+  "phase_sha256": "c1a1e18261ccaa3ba2956814f71995099e96541f66a7ba56ee09e9d06cefc030",
+  "fitting_sha256": "a46ec30bd7d8b66a3f437ce0f8a54f612bdc2dea74f82ff20b7ce2470f9c8b0f",
+  "rows_fitted": 144,
   "reported_events": {
     "measurement": 71,
     "lower_limit": 9,
-    "upper_limit": 16,
+    "upper_limit": 18,
     "interval": 46
   },
-  "distinct_fitted_coordinates": 142,
-  "phase_rows": 142,
+  "distinct_fitted_coordinates": 144,
+  "phase_rows": 144,
   "section_counts": {
-    "complete": 131,
+    "complete": 133,
     "partial": 11
   },
   "prior_phase_sha256": "85c4a591168fa121217023167aab8ee98edb76aae969b5f7359b2d3e70889b82",
@@ -39,16 +39,18 @@
     "https://www.jstage.jst.go.jp/article/afr/2019/51/2019_27/_pdf": "5a46bb99720d5dda43d0de656aec75b5e73cd17f4fb67838021a5d752a20465b",
     "https://www.jstage.jst.go.jp/article/jaqua1957/38/1/38_1_29/_pdf/-char/ja": "cc62ec3c81c597a8fb11aa7a5e7e15d15e4c5f5b318f98472e93f98a66ba6358",
     "https://www.jstage.jst.go.jp/article/jaqua1957/26/2/26_2_129/_pdf/-char/ja": "ee04a5708a1c19bfbe759fc3baf1adbe2d98399f99bccd80e2f8b6eeeb8442d0",
-    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4"
+    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
+    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983"
   },
   "files": {
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "161c525b1988fd5957a754440389fd4389feab1af44de5283404d175c7689299",
-    "inputs/toya-iwanai-fitting.csv": "4a452e57f70d1b51a501372bd772f0fa4b3d1d41594228188be66e7a15e18f83",
-    "inputs/toya-phases.csv": "dcfb7db604a73d52a5f00a7515307a9c1814dc01cf3530bf72d6db17179552d9",
-    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4"
+    "inputs/toya-iwanai-reported.csv": "504a69529ec0cee625bec73e2d9d426f313078aed4585ad5d63c75a594766ec5",
+    "inputs/toya-iwanai-fitting.csv": "a46ec30bd7d8b66a3f437ce0f8a54f612bdc2dea74f82ff20b7ce2470f9c8b0f",
+    "inputs/toya-phases.csv": "c1a1e18261ccaa3ba2956814f71995099e96541f66a7ba56ee09e9d06cefc030",
+    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
+    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983"
   },
   "principal_limits": [
     {
@@ -142,11 +144,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 131,
+      "complete": 133,
       "partial": 11
     },
     "phase_rows": {
-      "complete": 131,
+      "complete": 133,
       "partial": 11
     }
   },

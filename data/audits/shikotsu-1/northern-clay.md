@@ -1,0 +1,47 @@
+# Spfa-1 in two northern Hokkaidō columns
+
+[Itō et al. (2000), pp. 200–203, Figs. 1 and 2A–B, Table 1](https://doi.org/10.4116/jaqua.39.199) show **two named Spfa-1 beds** among 20 representative columns drawn from 29 Japan Sea and 21 Okhotsk field sites. Use one interpreted range per column. They preserve distinct marker bands with cover and underlying sediment. Infer complete local marker recovery conditional on retention, especially in the O7 sand. Neither column separates eruptive pulses or distinguishes fall from the rising plume and ash elutriated from currents. Keep undifferentiated attribution. The nearest prior fitted stations are S036 at about 76 km from J5 and S034 at about 78 km from O7. Test omission individually and together because the readings extend northern coverage and could reflect schematic drawing or local redistribution.
+
+* **I00-J5, Teuri Island, 1–6.5 cm.** [Table 1](https://www.jstage.jst.go.jp/article/jaqua1957/39/3/39_3_199/_pdf#page=4) records pumice-type glass n = 1.500–1.505 and orthopyroxene > clinopyroxene > hornblende at J5. The Spfa-1 band lies in the lower clay above the separate Tōya marker with glass n = 1.493–1.498. Use the contacts of the upper marker alone.
+* **I00-O7, Kawajiri, 2.5–8.5 cm.** In [Fig. 2B](https://www.jstage.jst.go.jp/article/jaqua1957/39/3/39_3_199/_pdf#page=5) the authors label this bed Spfa-1 within sand. Exclude the separate thick band labelled Ash above it and the intervening sand. The text on p. 202 describes dune sand beneath the lower clay. Allow the field assignment with explicit uncertainty. Table 1 only lists J5 for Spfa-1. No O7 glass comparison establishes its assignment independently. Adjacent O8 represents Ganshin.
+
+The 29 December 2026 UTC check used CiNii queries 洞爺火山灰, 支笏降下軽石, Spfa-1, 天売島 テフラ, 天売島 火山灰, 天売 羽幌 越後, 雄武 テフラ and 川尻 支笏. The earlier Tōya J5 search led to the cross-eruption check. No separate numerical thickness table for the two columns surfaced. Among J1–J10 and O1–O10 no other Spfa-1 bed is labelled. The O7 upper ash and O10 Kc-Sr? are outside the target. Preserve J2, J4, J5 and J6 Tōya as the four earlier Tōya stations, with no transfer of their thicknesses. Unlabelled dots, the dashed distribution lines in Fig. 1 and the 10 cm sampling pitch at J1/J2/J4 supply no readings.
+
+## Repeat the graphic reading
+
+The [publisher PDF](https://www.jstage.jst.go.jp/article/jaqua1957/39/3/39_3_199/_pdf#page=5) has SHA-256 `58e99474ed74031c1bd473effac7daa2fca8c524e0503a342527b0cae151fc80`. Extract the 1-bit image at PDF xref 12 from leaf 5, printed p. 203, 4163 × 5987 px. In PyMuPDF use `fitz.Pixmap(doc,12)`. The page is 504 × 726 points, the native image bounds are (0,1,504,726). All following coordinates are zero-based native pixel indices from upper left, with y down. Use separate bars for each panel. Inspect rows where ≥65% of the strip is black and check the bands visually against their labels.
+
+| ID | x strip, last excluded | top line | basal line | centre separation | bar indices for 0, 1, 2 m |
+|---|---|---|---|---|---|
+| J5 | 1912–1994 | 1224–1229 | 1233–1237 | 8.5 px | 916, 1153, 1395 |
+| O7 | 2412–2497 | 3925–3930 | 3938–3943 | 13 px | 3505.5, 3743.5, 3986 |
+
+Read both bars at x731–767. Allow 3 px per contact and 3 px per scale tick, half the larger stroke. For full-bar length h and separation d round 200(d−6)/(h+6) downward and 200(d+6)/(h−6) upward to the nearest half-centimetre. J5 gives 1.03–6.13 cm before rounding and O7 gives 2.88–8.01 cm. Centre values near 3.5 and 5.4 cm only illustrate the arithmetic. J5's separate Tōya lines around y1332 and 1342.5 imply 4.4 cm, consistent with T061's 5 cm at this precision. Stroke-scale ranges cover picking uncertainty. Drawing simplification and preservation are additional uncertainties.
+
+## Positions and possible repeated stations
+
+**J5.** Reuse the coordinates tied to J5 in [GSJ LVI 5 v03, feature 61](../toya/ottomo.md), 141.325379441° E, 44.421278728° N. Keep island-scale positional uncertainty of a few kilometres. [GSI zoom 14](https://maps.gsi.go.jp/#14/44.425/141.325/) standard tiles x14622–14625, y5929–5932 place this point at (480,460) and S227 at (548,332). The [GSI DEM](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=141.325379441&lat=44.421278728&outtype=JSON) gives 9.9 m and [21.7 m](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=141.3312&lat=44.429108&outtype=JSON) respectively. S227 is 26 m from the GSI gazetteer result for 町立北海道天売高等学校 (141.3310718,44.42933147). Neither this proximity nor the elevation proves a school exposure. The point layers are about 0.99 km apart, consistent with either two outcrops or separate approximations to a single exposure.
+
+S227 in the [original GSJ DBF](../../sources/shikotsu-1/fall-points.zip) gives Tr and numeric display 1 without field-source metadata. The [GSJ 2022 booklet](https://www.gsj.jp/data/LVI/02/GSJ_MAP_LVI_02_2022_D-L.zip), p. 16, cites Echigo et al. (2006) for Teuri–Haboro. No specific S227 tie to J5 or Echigo was found. Keep S227 as an archive trace. Only the measured J5 column enters the survey. Do not reinterpret the trace as a 1 cm measurement or independent corroboration. Recover the Echigo site register before merging. Booklet PDF SHA-256 `b3733dc222b8d0b5ddf53fc6c8988615e85df6f85b7a29ca040396ca39ab03d1`.
+
+**Independent Teuri auger.** [Echigo, Oda & Okada (2005), S-63, p. 33 upper right](https://doi.org/10.14863/geosocabst.2005.0_33_1) report Spfa-1 in a hand auger on terrace III-b in southeastern Teuri at 22 m elevation. The authors identify glass-rich sand at 0.6–0.9 m depth from minerals and glass n = 1.499–1.502. The height agrees closely with S227. J5 places its bed deeper, about 1.3 m below the surface in clay. These differences support separate profiles. The abstract has no coordinates to prove the S227 tie or distinct primary contacts within the sand. Retain the trace. The cited Yagishiri terrace III occurrence also lacks a local thickness here. The 2006 paper [NDL 7912207](https://id.ndl.go.jp/bib/7912207) returned HTTP 503. The [2005 scan](https://www.jstage.jst.go.jp/article/geosocabst/2005/0/2005_33_1/_pdf) has SHA-256 `752ea74d84835f4a5b0e077b1d68db6696f95e41aeaa4da1fe5fbe6b01adb947`.
+
+**O7.** The reported Kawajiri on the Ōmu terrace is on the Okhotsk coast southeast of O6 Akebono. Use a district proxy at the 28 m spot on the rise west of the [川尻 label on the GSI map](https://maps.gsi.go.jp/#15/44.56458/142.97092/). On standard zoom 15 tiles x29395–29399 and y11842–11846 inclusive, 256 px per tile from upper left, read the spot at (648,335) and the label near (952,373). Inverse Web Mercator gives 142.97092° E, 44.56458° N. The [GSI DEM](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=142.97092&lat=44.56458&outtype=JSON) gives 27.7 m, consistent with the Ōmu terrace at 15–30 m per p. 200. Allow about 5 km around Kawajiri. This identifies the terrace area, with no claim to a surveyed face.
+
+As a district check only, render PDF leaf 3 in PyMuPDF with `matrix=fitz.Matrix(5,5),clip=fitz.Rect(51,80,442,433)`. O7 at (1054,929) lies near the end of the coastal terrace. A rough similarity comparison from Rishiri summit, Sōya, Noshappu district, Kamui and Saru capes puts it near 143.008° E, 44.535° N, about 4.5 km from the proxy. The broad map is unsuitable for precise locations. In particular its 50 km bar spans 649 px, about twice what regional landmark distances imply. The five approximate controls in x, y, longitude, latitude were (163,392,141.241381,45.180422), (600,118,141.936647,45.522769), (450,147,141.645828,45.440342), (822,473,142.504342,45.060072), (1141,1019,143.222997,44.441578). For approximate metres east of 142° and south of 45° use E = −92895.65 + 147.58942x + 18.27764y and S = −66159.94 − 18.27764x + 147.58942y, converting at 79,000 and 111,100 m per degree. Residuals reach 8.9 km. Use the named terrace proxy for the position.
+
+## Other searches
+
+GSJ Open File 775 reports 02042, 02052, 02064 and 04042 revisit the earlier Tokachi and Chitose logs. The 1958 Monbetsu 04062 and 1960 Mukawa 04054 sheets use older ash names. A 1–3 m regional thickness, maximum about 4 m, in 04062 includes loamy material in places. The 1.5 m in 04054 is the base height above the river at Kami-Atsuma. In 04043 the authors allow younger pumice in layer b. Leave these out. [Iwasaki et al. (2000), p. 47 Fig. 7](https://doi.org/10.5026/jgeography.109.37) show Spfa-1 mixed into fluvioglacial sediment at Esaoman-Tottabetsu Loc. 1. CiNii searches for 支笏 テフラ 海底 and Spfa-1 テフラ 海底 recovered the earlier LM8, Mirai, Inawashiro and Sendai records. No new discrete thickness followed from those routes.
+
+## Test the northern coverage
+
+The [two intervals](ito-2000.csv) describe the local undivided marker. The whole-section fit gives 1.43 cm at J5 and 4.58 cm at O7. Measured holdout errors increase from 0.614 to 0.626 for blocks and from 1.595 to 1.627 distally. The new stations move CH03-19 and TK74-71B80902 out of the distal split. Its measured count drops from 58 to 57. The mapped Spfa1 package remains distinct. The distal logs do not resolve its components.
+
+| Sites | Whole sections, km³ | Joint, km³ |
+|---|---:|---:|
+| Both | 351.642 | 232.476 |
+| Omit J5 | 352.260 | 231.799 |
+| Omit O7 | 350.825 | 233.128 |
+| Move the O7 proxy west to 142.91092° E | 351.639 | 232.548 |
+| Omit both | 351.492 | 232.454 |

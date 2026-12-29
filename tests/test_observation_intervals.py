@@ -195,6 +195,7 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
         "HER2014-STAR": ("measurement", "17", "", "", ""),
         "G1994-RGL2": ("upper_limit", "", "29", "", ""),
         "P1994-BEAUVAIS": ("upper_limit", "", "85", "", ""),
+        "K2021-SHADOW-WA": ("interval", "", "", "7", "7.5"),
     }
     fields = ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm")
     for name, expected in (("sycan.csv", sycan), ("lake-transect.csv", transect)):

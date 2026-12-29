@@ -1,5 +1,9 @@
 # Mazama field evidence
 
+[Shadow Lake, King County](shadow.md) · One composite core brings the survey to 397 sites and the register to 610 readings at 406 sections. Upper Hogarth remains outside the fit.
+
+## Earlier additions
+
 [Banff area, Alberta](BANFF.md) · Four buried beds bring the survey to 396 sites and the register to 609 readings at 405 sections. Only the Cascade profile has a local magnetite check on the lower layer.
 
 The [distal transect](LAKE-TRANSECT.md) adds four sections from Washington to Alberta to the [Sycan and Sicamous edition](SYCAN.md). The [392-site survey](../../../eruptions/mazama/README.md) includes 58 measurements, 34 intervals, 133 minima and 167 ceilings. The [phase register](PHASES.md) contains 605 readings in 401 sections.

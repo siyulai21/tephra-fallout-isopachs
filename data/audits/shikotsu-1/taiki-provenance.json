@@ -1,34 +1,35 @@
 {
   "cases": {
     "principal": {
-      "sha256": "1751412888e603f936e39faf3443a822f540e91ee601850a9e2de68d1ab6a5a1",
-      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu. Include the 27 cm Spfa-1 marker in MR00-K05 PC-02, with unresolved component attribution."
+      "sha256": "1cbeda8b7c1be92f5c9766c48f0a8964a828a692a19436c28ac4a53e83b8ad45",
+      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu. Include the 27 cm Spfa-1 marker in MR00-K05 PC-02, with unresolved component attribution. Include the Itō et al. (2000) Spfa-1 intervals on Teuri and at Kawajiri."
     }
   },
   "accounts": "audits/shikotsu-1/konsen.md",
   "previous_audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
   "previous_revision": "061d0c0479e127b239055031968db0f29a6a7781",
   "phase_register": "inputs/shikotsu-1-phases.csv",
-  "phase_sha256": "1d4d083d0319830041718c1ce25ba43f5adc245ac94038fa87b2f75eeed1822f",
-  "fitting_sha256": "c28776d0a116b689b84e215add3f0aeb0235238a0ca17d8d75e944ae542e0215",
-  "rows_fitted": 436,
+  "phase_sha256": "a211bdf585b543229e61b0827d1d8d3eeb9428088cc51ded79f93b8294930f5c",
+  "fitting_sha256": "61fdce96c28d4d1c0958f00f7a095597b1c1312ec2336bb434c251227e76c3c5",
+  "rows_fitted": 438,
   "reported_events": {
     "measurement": 243,
     "lower_limit": 58,
-    "interval": 128,
+    "interval": 130,
     "upper_limit": 7
   },
-  "distinct_fitted_coordinates": 436,
-  "phase_rows": 448,
+  "distinct_fitted_coordinates": 438,
+  "phase_rows": 450,
   "section_counts": {
-    "complete": 371,
+    "complete": 373,
     "partial": 69
   },
   "prior_phase_sha256": "2a718dff7aa02b36dd8bc731593b7a1bcfdeb4f4f560440087de74ab1f786bb4",
   "source_sha256": {
     "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d",
     "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792298&contentNo=1": "8a6ecf2ddb3942fd0cd4d8e2ef3fd8a0687e295e8cffd72ca97503e05faea538",
-    "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792267&contentNo=1": "3c6379493c766c79637334de26424d8858450ee8cb0e354fa381d885ba4de27b"
+    "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792267&contentNo=1": "3c6379493c766c79637334de26424d8858450ee8cb0e354fa381d885ba4de27b",
+    "audits/shikotsu-1/ito-2000.csv": "4733513ddc3250079ac4a32ab78be7f86c25b6955b98207028abda780f7b1745"
   },
   "files": {
     "audits/shikotsu-1/kamisatsunai-provenance.json": "94b13094c423c6084dfc2ef3c6281359920202c1f767e97dfaec2fa2434397b4",
@@ -42,10 +43,11 @@
     "sources/shikotsu-1/taiki/fig34.png": "b931ce5a4d51e9e61974cd5a910ce82f223eaa73f2d2a9ffe152926e0072a5df",
     "sources/shikotsu-1/taiki/fig41.png": "78cbb5de6e770ad31bf4fab46c8894ace588d9508550b49f1741799a2e8c98bd",
     "sources/shikotsu-1/taiki/fig43.png": "55d75ccab1f08b9f0a07b6fb0c3d0f45618b52f98f3af6009dd43ccc1e2a1e88",
-    "inputs/shikotsu-1-taiki-reported.csv": "1751412888e603f936e39faf3443a822f540e91ee601850a9e2de68d1ab6a5a1",
-    "inputs/shikotsu-1-taiki-fitting.csv": "c28776d0a116b689b84e215add3f0aeb0235238a0ca17d8d75e944ae542e0215",
-    "inputs/shikotsu-1-phases.csv": "1d4d083d0319830041718c1ce25ba43f5adc245ac94038fa87b2f75eeed1822f",
-    "audits/shikotsu-1/konsen.csv": "fa27786bd1b36015ab53a5ba8bf60c99895a499d81965c03ba56128be139797b"
+    "inputs/shikotsu-1-taiki-reported.csv": "1cbeda8b7c1be92f5c9766c48f0a8964a828a692a19436c28ac4a53e83b8ad45",
+    "inputs/shikotsu-1-taiki-fitting.csv": "61fdce96c28d4d1c0958f00f7a095597b1c1312ec2336bb434c251227e76c3c5",
+    "inputs/shikotsu-1-phases.csv": "a211bdf585b543229e61b0827d1d8d3eeb9428088cc51ded79f93b8294930f5c",
+    "audits/shikotsu-1/konsen.csv": "fa27786bd1b36015ab53a5ba8bf60c99895a499d81965c03ba56128be139797b",
+    "audits/shikotsu-1/ito-2000.csv": "4733513ddc3250079ac4a32ab78be7f86c25b6955b98207028abda780f7b1745"
   },
   "ledger": "audits/shikotsu-1/taiki.csv",
   "ledger_sha256": "51c26e105acca47296b38df3d34ea523551d8bb9e92dd77fbbd4c008efeaede8",
@@ -57,11 +59,11 @@
   },
   "section_completeness": {
     "sections": {
-      "complete": 371,
+      "complete": 373,
       "partial": 69
     },
     "phase_rows": {
-      "complete": 371,
+      "complete": 373,
       "partial": 77
     }
   },
