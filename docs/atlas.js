@@ -199,7 +199,7 @@ function readBedTable(csv) {
 function allObservations(event, records) {
   const rows = records.map(r => ({
     site_id: r.SectionID.trim(), evidence: r.EvidenceID, site_name: r.Site,
-    lon: +r.Lon, lat: +r.Lat, source: r.Reference, phase: r.Phases,
+    lon: +r.Lon, lat: +r.Lat, source: r.Reference, phase: r.Phases, attribution: r.PhaseAttribution,
     qualifier: r.Kind, thickness_cm: r.Thickness || r.Limit_cm,
     lower_cm: r.Lower_cm, upper_cm: r.Upper_cm
   }));
@@ -221,12 +221,68 @@ function allObservations(event, records) {
   return rows;
 }
 
+// '+' joins beds in one reading. '|' separates possible attributions.
+// Keep the original reading intact even if several selected phases match.
+function phaseNames(records) {
+  const names = new Set(records.flatMap(r => r.Phases.split(/[+|]/).map(s => s.trim())));
+  const order = name => name === "ALL" ? 2 : name === "undifferentiated" ? 1 : 0;
+  return [...names].sort((a, b) => order(a) - order(b) || a.localeCompare(b, "en", {numeric: true}));
+}
+
+function dataLabel(name) {
+  if (name === "ALL") return "Whole sequence";
+  if (name === "undifferentiated") return "Undifferentiated";
+  return name;
+}
+
+function filterReadings(rows, names, definite) {
+  if (!names.size) return rows;
+  return rows.filter(row => {
+    if (!row.phase) return false;
+    if (row.phase === "undifferentiated" || row.phase === "ALL") return names.has(row.phase);
+    const matches = group => group.split("+").some(name => names.has(name.trim()));
+    const groups = row.phase.split("|");
+    return definite ? groups.every(matches) && row.attribution !== "unknown" &&
+      (groups.length > 1 || row.attribution !== "ambiguous") : groups.some(matches);
+  });
+}
+
+function dataHash(slug, names, definite = false) {
+  if (!names.size) return "#" + slug + "/Data";
+  return "#" + slug + "/Data/" + [...names].map(encodeURIComponent).join(",") +
+    (definite ? "/definite" : "");
+}
+
+function showUnmapped(slug, phase) {
+  const names = phaseNames(phase.records).filter(name =>
+    !["ALL", "undifferentiated"].includes(name) && !Object.hasOwn(phase.layers, name));
+  // Make phase names in the publication summary open the same data filter.
+  const summary = byId("unit");
+  const tokens = summary.textContent.split(/([\s,;()+|]+)/);
+  summary.replaceChildren(...tokens.map(token => {
+    if (!names.includes(token)) return token;
+    const link = element("a", token);
+    link.href = dataHash(slug, new Set([token]));
+    return link;
+  }));
+  const links = byId("unmapped");
+  links.hidden = !names.length;
+  links.replaceChildren("No separate map · view observations ");
+  for (const name of names) {
+    const link = element("a", name);
+    link.href = dataHash(slug, new Set([name]));
+    links.append(link);
+  }
+}
+
 function observationPopup(row) {
   const box = element("article", "");
-  const label = row.phase === "ALL" ? "Whole sequence" : row.phase || "Catalogue reading";
+  const label = row.phase ? dataLabel(row.phase).replaceAll("|", " or ") : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", label + " · " + thickness(row) + " cm"),
     element("div", eventNames[row.qualifier]), coordinates(row.lat, row.lon));
+  if (row.attribution && row.attribution !== "certain")
+    box.append(element("div", "Attribution · " + row.attribution));
   if (row.evidence) box.append(element("div", row.evidence));
   box.append(element("small", row.source));
   return box;
@@ -592,7 +648,7 @@ async function start(atlas) {
     }
   }
 
-  function showCase(phase, keep) {
+  function showCase(phase, keep, filters, definite) {
     byId("age").textContent = active.age;
     byId("name").textContent = active.title;
     const key = fieldKey;
@@ -600,7 +656,9 @@ async function start(atlas) {
     byId("data").setAttribute("aria-pressed", dataOnly);
     byId("detail").classList.toggle("observations", dataOnly);
     frames.find(b => b.dataset.frame === "full").hidden = dataOnly;
-    if (dataOnly) return showObservations(phase, keep);
+    byId("data-filters").hidden = !dataOnly;
+    byId("unmapped").hidden = true;
+    if (dataOnly) return showObservations(phase, filters, definite);
     const single = key === "Single";
     const joint = !single;
     byId("single-info").hidden = !single;
@@ -644,6 +702,7 @@ async function start(atlas) {
       "Pooled known": sparse?.scope
     };
     byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
+    if (key === "Joint" || key === "Subtotal") showUnmapped(active.slug, phase);
     byId("geology").open = true;
     byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned";
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
@@ -783,7 +842,7 @@ async function start(atlas) {
     }));
   }
 
-  function showObservations(records, keep) {
+  function showObservations(records, filters, definite) {
     byId("mode").hidden = false;
     byId("single").setAttribute("aria-pressed", false);
     byId("joint").setAttribute("aria-pressed", false);
@@ -798,7 +857,41 @@ async function start(atlas) {
     for (const kind of ["bed_only", "inferred", "packages"])
       byId("shapes").children[Object.keys(shapes).indexOf(kind)].hidden = true;
     show.checked = true;
-    const rows = allObservations(active, records);
+    const names = phaseNames(records);
+    const chosen = new Set(names.filter(name => filters.includes(name)));
+    const readings = allObservations(active, records);
+    const matching = filterReadings(readings, chosen, false);
+    const certain = filterReadings(matching, chosen, true);
+    const canRestrict = certain.length > 0 && certain.length < matching.length;
+    const onlyCertain = canRestrict && definite;
+    const rows = onlyCertain ? certain : matching;
+    const options = byId("data-phases");
+    const scroll = options.scrollTop;
+    options.replaceChildren();
+    function option(name, pressed) {
+      const button = element("button", name ? dataLabel(name) : "All data");
+      button.setAttribute("aria-pressed", pressed);
+      button.onclick = () => {
+        const next = new Set(chosen);
+        if (!name) next.clear();
+        else if (next.has(name)) next.delete(name);
+        else next.add(name);
+        location.hash = dataHash(active.slug, next, onlyCertain);
+      };
+      options.append(button);
+    }
+    option("", !chosen.size);
+    for (const name of names) option(name, chosen.has(name));
+    options.scrollTop = scroll;
+    byId("certainty").hidden = !canRestrict;
+    byId("definite").checked = onlyCertain;
+    byId("definite").onchange = e => { location.hash = dataHash(active.slug, chosen, e.target.checked); };
+    if (chosen.size) {
+      byId("map-label").textContent = chosen.size > 3 ? chosen.size + " selected groups" :
+        [...chosen].map(dataLabel).join(" · ");
+      byId("unit").textContent = "Readings that include any selected phase. Combined beds retain their reported thickness." +
+        (matching.length > certain.length && !onlyCertain ? " Possible assignments are included." : "");
+    }
     selected = {rows, lines: []};
     const edges = [null, 1, 10, 100, 1000, null];
     const bands = ["#637b92", "#008784", "#e39a27", "#c54726", "#642454"].map((color,i) =>
@@ -808,15 +901,15 @@ async function start(atlas) {
       row.band = bands.find(b => b.upper_cm === null || value < b.upper_cm);
     }
     showBands(bands);
-    byId("count").textContent = rows.length.toLocaleString("en-US") + " readings";
-    byId("download").textContent = "All readings CSV ↓";
-    download(byId("download"), ["site_id", "site_name", "evidence", "phase", "lat", "lon",
-      "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source"], rows, active.slug + "-readings.csv");
+    byId("count").textContent = rows.length.toLocaleString("en-US") + (rows.length === 1 ? " reading" : " readings");
+    byId("download").textContent = chosen.size ? "Filtered readings CSV ↓" : "All readings CSV ↓";
+    download(byId("download"), ["site_id", "site_name", "evidence", "phase", "attribution", "lat", "lon",
+      "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source"], rows, active.slug + (chosen.size ? "-filtered" : "") + "-readings.csv");
     byId("case").href = repo + "/tree/main/eruptions/" + active.slug;
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     byId("phases").href = repo + "/blob/main/data/" + active.phases_file;
     byId("phases").hidden = false;
-    drawSites("Data", false, keep);
+    drawSites("Data", false, false);
   }
 
   function drawSites(key, joint, keep) {
@@ -873,7 +966,7 @@ async function start(atlas) {
     if (!keep || view.getNorth() < target.getSouth() || view.getSouth() > target.getNorth() ||
         ![-360, 0, 360].some(d => view.getEast() >= target.getWest() + d && view.getWest() <= target.getEast() + d))
       frame(key === "Data" ? "sites" : "full", true);
-    if (!joint) byId("name").focus({preventScroll: true});
+    if (key === "Single") byId("name").focus({preventScroll: true});
   }
 
   async function loadEvent(event) {
@@ -917,9 +1010,9 @@ async function start(atlas) {
 
   async function render() {
     const request = ++edition;
-    const [slug, encoded] = location.hash.slice(1).split("/");
+    const [slug, encoded, selection, certainty] = location.hash.slice(1).split("/");
     const next = cases.get(slug);
-    let phase, key;
+    let phase, key, filters = [];
     const same = next && next === active;
     const status = byId("status");
     status.hidden = true;
@@ -945,6 +1038,7 @@ async function start(atlas) {
           single ? "Loading sections…" : "Loading phase maps…";
         status.hidden = false;
         if (key === "Data") {
+          if (selection) filters = selection.split(",").map(decodeURIComponent);
           phase = next.joint ? (await loadPhases(next)).records : readBedTable(next.table);
         } else if (single) {
           if (!singles.has(slug)) {
@@ -980,7 +1074,8 @@ async function start(atlas) {
     }
     if (request !== edition) return;
     status.hidden = true;
-    document.querySelector("aside").scrollTop = 0;
+    const filtering = same && key === "Data" && fieldKey === key;
+    if (!filtering) document.querySelector("aside").scrollTop = 0;
     if (!same) byId("diagnostics").open = false;
     entries.length = tags.length = 0;
     query.value = "";
@@ -994,7 +1089,7 @@ async function start(atlas) {
     byId("detail").hidden = byId("scales").hidden = !active;
     byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
-    if (active) return showCase(phase, same);
+    if (active) return showCase(phase, same, filters, certainty === "definite");
     if (request === 1) world();
     else map.stop();
     all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);

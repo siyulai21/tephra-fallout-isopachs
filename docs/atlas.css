@@ -217,3 +217,9 @@ summary { cursor: pointer; font-weight: 640; }
 .prediction { color: var(--teal); font-weight: 650; font-variant-numeric: tabular-nums; }
 #detail.observations :is(.estimate, #fit, #geology, #contour-title, #levels,
   #prediction-hint, #diagnostics, #packet, #phase-download, #section-download) { display: none; }
+#data-phases, #unmapped { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+#data-phases { max-height: 175px; overflow: auto; }
+#data-phases button, #unmapped a { font-size: 13px; font-weight: 600; overflow-wrap: anywhere;
+  padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px; background: white; }
+#data-phases button[aria-pressed="true"] { color: white; background: var(--teal); border-color: var(--teal); }
+#certainty input { accent-color: var(--teal); }
