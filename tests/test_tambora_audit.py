@@ -120,7 +120,9 @@ def test_archived_experiment():
         0.875001, abs=1e-7
     )
     commands = {c.command for c in plan(datasets(), ["tambora"])}
-    assert {"tambora_archive --verify", "wrapped_angular.tambora_effects"} <= commands
+    assert {"minimum_fit_inputs", "tambora_archive --verify", "tambora_readings",
+            "tambora_marine", "tambora_land", "tambora_trenches"} <= commands
+    assert not any(command.startswith("wrapped_angular.") for command in commands)
 
 
 @pytest.mark.parametrize("defect", ["inclusion", "coordinate", "fit", "omission", "code"])

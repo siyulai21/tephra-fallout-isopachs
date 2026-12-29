@@ -2,13 +2,13 @@
 
 Tarabini, M., Gomez, F. and La Manna, L. (2019). [Ceniza volcánica reciente como indicadora de retención de partículas en los suelos de la Patagonia Andina](https://hdl.handle.net/11336/155406). *Ciencia del Suelo* 37(1), 101–112. [CONICET full text](https://ri.conicet.gov.ar/server/api/core/bitstreams/5ad7e59c-5120-4330-8ce6-167214979b0c/content), accessed 14 December 2026 UTC. The PDF has 541,802 bytes and SHA-256 `d4b9edad470c1a21effd57fc9d480bdb9af86168a0446bfcb328f734730d4795`. Only selected numerical facts and marker readings are included here. No source image or author-linked paired dataset is distributed.
 
-[Assessment and counterexamples](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/retention/README.md) · [Verification code](../../../../benchmarks/andes_chaiten_retention.py)
+[Assessment and counterexamples](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/retention/README.md) · [Verification code](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/andes_chaiten_retention.py)
 
 ## Measurements and locators
 
 * [Tables 2–4](measurements.csv), pp. 106–107. Decimal commas converted to points. The error column is the reported standard error. The volume and mass units are m³/ha and t/ha respectively. Table 2 covers seven matched plantations and grasslands. They are a subset of the 15 plantations characterized in Tables 3–4. A missing range cell records that no range appears in that table. The narrative on p. 106 separately reports 0.02–0.33 mm on grass.
 * [Table 5](correlations.csv), p. 108. Reported Spearman coefficient and parenthesized p-value for recent ash against position and the two ages. Retain the printed signs without deciding whether south and west values were entered as negative.
-* Table 6 and Fig. 5, p. 109. The scale and age coefficient in the exponential fit are 0.21 ± 0.12 and 0.15 ± 0.04 with t values 1.810 and 3.823 and p = 0.09 and p < 0.01. Fig. 5 gives R² = 0.53. The [test](../../../../benchmarks/andes_chaiten_retention.py) retains all of these as checks on one possible numerical reconstruction.
+* Table 6 and Fig. 5, p. 109. The scale and age coefficient in the exponential fit are 0.21 ± 0.12 and 0.15 ± 0.04 with t values 1.810 and 3.823 and p = 0.09 and p < 0.01. Fig. 5 gives R² = 0.53. The [test](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/andes_chaiten_retention.py) retains all of these as checks on one possible numerical reconstruction.
 * Methods, pp. 103–104. Ash thickness was measured with a digital caliper at five points along each of five transects per plot. Equation 1 multiplies depth in metres by 10,000 to obtain m³/ha. The adopted ash density is 0.77 t/m³. The 0.90 t/m³ for mineral material does not apply to ash.
 
 ## Reading the two source figures

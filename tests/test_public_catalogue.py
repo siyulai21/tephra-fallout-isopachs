@@ -118,31 +118,18 @@ def test_only_inverse_projected_positions_allow_a_rounding_unit():
         assert not export.same_atlas(build(**change), expected)
 
 
-def test_downloads_and_every_published_level():
-    table, geo, first, second, refs, phase_tables = export.compile_catalogue()
+@pytest.fixture(scope="module")
+def catalogue():
+    return export.compile_catalogue(survey_contours=True)
+
+
+def test_downloads_and_every_published_level(catalogue):
+    table, sites, lines, sources, unlayered = catalogue
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000
-    summary = export.SUMMARY.read_bytes()
-    assert len(summary) < 1_000_000 and export.same_atlas(summary, geo)
-    atlas = json.loads(summary)
-    assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
-    grids = {}
-    for path, expected in [(export.ISOPACHS, first), (export.ISOPACHS_M_Z, second)]:
-        paths = path.read_bytes()
-        assert len(paths) < 1_000_000 and export.same_atlas(paths, expected)
-        layer = json.loads(paths)
-        assert atlas["contour_policy"] == layer["contour_policy"] == "segmented-sps-v1"
-        assert atlas["type"] == layer["type"] == "FeatureCollection"
-        assert all(f["geometry"]["type"] == "MultiLineString" for f in layer["features"])
-        assert grids.keys().isdisjoint(layer["grids"])
-        assert all((k >= "m") == (path == export.ISOPACHS_M_Z) for k in layer["grids"])
-        assert all(f["properties"]["slug"] in layer["grids"] for f in layer["features"])
-        grids.update(layer["grids"])
-        atlas["features"].extend(layer["features"])
-    assert refs == export.REFERENCES.read_bytes() and len(refs) < 2_000_000
-    assert phase_tables == export.PHASE_TABLES.read_bytes() and len(phase_tables) < 2_000_000
-    assert atlas["sources_sha256"] == sha256(refs).hexdigest()
-    assert atlas["phase_tables_sha256"] == sha256(phase_tables).hexdigest()
-    sources, unlayered = json.loads(refs), json.loads(phase_tables)
+    assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in sites)
+    assert all(f["geometry"]["type"] == "MultiLineString" for f in lines)
+    grids = {e["slug"]: e["grid"] for e in json.loads((export.DOCS / "atlas-index.json").read_bytes())["events"]}
+    atlas = dict(features=sites + lines, qualifiers=export.KINDS)
     records = {r["slug"]: r for r in datasets()}
     assert sources.keys() == records.keys()
     assert unlayered.keys() == {f["properties"]["slug"] for f in atlas["features"]
@@ -273,9 +260,8 @@ def test_downloads_and_every_published_level():
                         assert polygon.area == pytest.approx(target_root(cm, t)**2, rel=.01)
 
 
-def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():
-    atlas = json.loads(export.SUMMARY.read_bytes())
-    for feature in atlas["features"]:
+def test_atlas_scores_are_measured_beds_from_the_same_model_and_input(catalogue):
+    for feature in catalogue[1]:
         if feature["geometry"]["type"] != "Point":
             continue
         p = feature["properties"]
@@ -379,9 +365,8 @@ def test_atlas_relief_files_and_mercator_registration():
 
     root = export.ROOT / "docs/terrain"
     index = json.loads((root / "index.json").read_bytes())
-    catalogue = json.loads((export.ROOT / "docs/catalogue.geojson").read_bytes())
-    vents = {f["properties"]["slug"]: f["geometry"]["coordinates"]
-             for f in catalogue["features"] if f["geometry"]["type"] == "Point"}
+    catalogue = json.loads((export.DOCS / "atlas-index.json").read_bytes())
+    vents = {e["slug"]: e["vent"] for e in catalogue["events"]}
     assert set(index) == set(vents) | {"world"}
     for slug, layers in index.items():
         assert len(layers) == (1 if slug == "world" else 3)
@@ -402,14 +387,18 @@ def test_atlas_relief_files_and_mercator_registration():
         assert spans == sorted(spans, reverse=True)
 
 
-def test_lazy_atlas_matches_verified_exports():
-    docs = export.SUMMARY.parent
-    assets = dict(export.web_assets())
+def test_lazy_atlas_matches_verified_exports(catalogue):
+    docs = export.DOCS
+    _, sites, _, sources, tables = catalogue
+    assets = dict(export.web_assets(sites, sources, tables))
     raw = assets.pop(docs / "atlas-index.json")
     assert raw == (docs / "atlas-index.json").read_bytes()
     index = json.loads(raw)
     assert len(raw) < 100_000
     assert "features" not in index
+    assert index["qualifiers"] == list(export.KINDS)
+    assert index["columns"] == list(export.COLUMNS)
+    assert index["contour_policy"] == "segmented-sps-v1"
     assert set(assets) == set((docs / "events").glob("*.json"))
     assert len(index["events"]) == len(assets)
     for event in index["events"]:

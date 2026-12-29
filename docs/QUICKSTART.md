@@ -1,6 +1,6 @@
 # Run a reconstruction
 
-Install from a checkout and choose an unused output directory.
+Install from a checkout and choose an unused output directory. For the [current section fit](methods/section-evidence.md#reproduce), run `tephra-isopachs sections mazama --output results/mazama-sections` after installation. To replay the signed source survey, use the following commands.
 
 ```sh
 python -m pip install .
@@ -9,7 +9,7 @@ tephra-isopachs fit mazama --output results/mazama
 tephra-isopachs volumes mazama --fit results/mazama
 ```
 
-The default single-field fit is **Steered Phase Shapes**. It writes the median grid, three-scale maps, contour geometry, buffered geographic, quadrant and distal scores and a terminal exponential estimate alongside four sensitivity calculations. The volumes command recalculates the volume alternatives from the signed fit. Open `results/mazama/README.md` for the report. The catalogue links the published outputs for each registered eruption. [Eruption catalogue](../eruptions/README.md) · [Files and interpretation](OUTPUTS.md)
+The signed survey fit is **Steered Phase Shapes**. It writes the median grid, contour geometry, buffered geographic, quadrant and distal scores and a terminal exponential estimate alongside four sensitivity calculations. The volumes command recalculates the volume alternatives from the signed fit. Open `results/mazama/README.md` for the report. The catalogue links the published outputs for each registered eruption. [Eruption catalogue](../eruptions/README.md) · [Files and interpretation](OUTPUTS.md)
 
 Pass a CSV in place of the eruption name to use your own observations. Review the target fallout phases and any bounds before fitting. The regional field uses every accepted row. Use `--archives` to attach an audited archive inventory and evaluate its recorded locations. [Input schema](../data/README.md) · [Archive records](methods/archive-evidence.md)
 

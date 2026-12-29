@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from scripts import wrapped_archive
+from scripts import source_fixtures, wrapped_archive
 from scripts.wrapped_archive import archive_url, is_archived
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.publication import MODEL
@@ -41,7 +41,7 @@ def test_historical_comparisons_replay_outside_the_index():
     assert (ROOT / folder / "idw-control/PROTOCOL.md").is_file()
     if (ROOT / ".git").exists():
         assert not subprocess.check_output([
-            "git", "-C", str(ROOT), "ls-files", "--", folder, *wrapped_archive.REPLAY_PATHS,
+            "git", "-C", str(ROOT), "ls-files", "--", folder, *source_fixtures.REPLAY_PATHS,
         ])
 
 
@@ -52,16 +52,16 @@ def test_replay_refuses_to_use_local_edits_or_redirects(tmp_path, monkeypatch):
     local = tmp_path / path
     local.parent.mkdir(parents=True)
     local.write_text("local work")
-    monkeypatch.setattr(wrapped_archive, "_source", lambda *args: nullcontext((ROOT, False)))
-    monkeypatch.setattr(wrapped_archive, "_entries", lambda *args: {path: "0" * 40})
+    monkeypatch.setattr(source_fixtures, "_source", lambda *args: nullcontext((ROOT, False)))
+    monkeypatch.setattr(source_fixtures, "_entries", lambda *args: {path: "0" * 40})
     args = ROOT, tmp_path, True, wrapped_archive.REPLAY_EDITION, None
     with pytest.raises(ValueError, match="Local replay file differs"):
-        wrapped_archive._restore_tree(*args)
+        source_fixtures._restore_tree(*args)
     assert local.read_text() == "local work"
     local.rename(tmp_path / "original")
     local.symlink_to(tmp_path / "original")
     with pytest.raises(ValueError, match="Archive path"):
-        wrapped_archive._restore_tree(*args)
+        source_fixtures._restore_tree(*args)
 
 
 def test_review_plate_edition_and_local_pixels_match():

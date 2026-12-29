@@ -71,10 +71,6 @@ eruptions/**/predictions.csv
 /data/sources/tajogaite-2021/bonadonna-fragmentation.pdf
 /data/sources/tajogaite-2021/bonadonna-trays.pdf
 
-# Published fits and map book, restored by scripts/release_artifacts.py
-/eruptions/*/results/wrapped-angular-covariance/posterior.npz
-/comparisons/three-scale-atlas.pdf
-
 # Legacy packets are restored from their pinned revision for numerical replay.
 /comparisons/wrapped-angular-covariance/
 /eruptions/*/results/wrapped-angular-covariance/
@@ -83,7 +79,7 @@ eruptions/**/predictions.csv
 /eruptions/campanian-ignimbrite/results/wrapped-northern-flank-195/
 /eruptions/campanian-ignimbrite/results/wrapped-two-reach/
 
-# Historical code, surveys and study controls restored by scripts.wrapped_archive
+# Pinned survey inputs and regression fixtures
 /benchmarks/wrapped_angular/
 /data/replay/
 /data/eruptions/

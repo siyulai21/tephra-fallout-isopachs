@@ -31,24 +31,8 @@ REQUIRED = frozenset({
     CHARTER,
     RESEARCH_PLAN,
 })
-# Use exact paths for mathematical notes in this handover.
-METHOD_NOTES = frozenset(
-    {
-        "docs/methods/footprint-error.md",
-        "docs/methods/footprint-limits.md",
-        "docs/methods/joint-reports.md",
-        "docs/methods/nested-isopachs.md",
-        "docs/methods/paired-isopachs.md",
-        "docs/methods/polar-area.md",
-        "docs/methods/report-extension.md",
-        "docs/methods/report-refitting.md",
-        "docs/methods/report-selection.md",
-        "docs/methods/target-robustness.md",
-        "docs/methods/target-tradeoffs.md",
-    }
-)
 # Portable checks use no field inputs or fitted survey files. Review each path at the chosen revision.
-BASE_METHODS = METHOD_NOTES | {
+BASE_METHODS = frozenset({
     "benchmarks/contour_check.py",
     "benchmarks/contour_error.py",
     "benchmarks/nested_isopachs.py",
@@ -61,14 +45,12 @@ BASE_METHODS = METHOD_NOTES | {
     "benchmarks/report_selection.py",
     "benchmarks/target_robustness.py",
     "benchmarks/target_tradeoffs.py",
-}
+})
 PAIRS = frozenset(
     {
         "benchmarks/paired_certificate.py",
         "benchmarks/paired_visits.py",
         "benchmarks/visit_order.py",
-        "docs/methods/paired-visits.md",
-        "docs/methods/visit-order.md",
     }
 )
 METHODS = BASE_METHODS | PAIRS

@@ -1,25 +1,16 @@
-"""Restore signed Wrapped maps, their historical surveys and the numerical replay."""
+"""Pinned inputs for registered field checks and numerical regression tests."""
 
-import argparse
 from contextlib import contextmanager
 from hashlib import sha1, sha256
 import os
-import posixpath
-import re
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import subprocess
 import tempfile
-import sys
-from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "https://github.com/siyulai21/tephra-fallout-isopachs"
-EDITION = "c00cc436ec2b43e17f998d075ac5e4f38ca95a0f"
+from scripts.wrapped_archive import EDITION, PLATES, REPLAY_EDITION, REPOSITORY, ROOT, WRAPPED, is_archived
+
 # Last change to the comparison tree, including subsequent documentation fixes.
 COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
-# Last replay compatible with the published archive links. The older benchmark
-# release predates some surveys and cannot reproduce the current receipts.
-REPLAY_EDITION = "15ddfac177b02ea5a233d791fbbda6ffe7fff860"
 # These surveys were current at REPLAY_EDITION. Restore those original
 # blobs under the historical names used by the newer registry.
 PRIOR_SURVEYS = {}
@@ -57,7 +48,12 @@ BOREHOLE_EDITION = "0da40736e8bf73a73e6bc0af6c7d543f88983109"
 TSUYA_EDITION = "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb"
 HAWKE_EDITION = "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842"
 RAINIER_EDITION = "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1"
+CONTROL_EDITION = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 SURVEY_PATHS = {
+    CONTROL_EDITION: {
+        "eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz":
+        "eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz"
+    },
     RAINIER_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"
@@ -283,52 +279,11 @@ SURVEY_PATHS = {
         for role in ("phases", "reported", "fitting")
     },
 }
-PLATES = {
-    path: checksum for checksum, path in (
-        line.split("  ", 1) for line in Path(__file__).with_name("audit-plates.sha256").read_text().splitlines()
-    )
-}
 REPLAY_PATHS = (
     *PLATES,
     "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
     "comparisons/phase-fields",
 )
-WRAPPED = "wrapped-angular-covariance"
-CAMPANIAN = frozenset((
-    "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
-    "wrapped-two-reach",
-))
-
-
-def plate_link(folder, name):
-    """Keep the same audit link in a clean checkout and a restored workspace."""
-    relative = Path(folder).relative_to(ROOT).as_posix()
-    path = posixpath.normpath(posixpath.join(relative, name))
-    if path not in PLATES:
-        return name
-    return f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{REPLAY_EDITION}/{quote(path)}"
-
-
-def plate_links(folder, text):
-    return re.sub(r"(?<=\]\()[^()\s]+\.png(?=\))", lambda m: plate_link(folder, m[0]), text)
-
-
-def is_archived(path):
-    parts = PurePosixPath(path).parts
-    return (len(parts) >= 4 and parts[0] == "eruptions" and parts[2] == "results"
-            and (parts[3] == WRAPPED
-                 or (parts[1] == "campanian-ignimbrite" and parts[3] in CAMPANIAN)))
-
-
-def archive_url(path, *, raw=False, fragment=""):
-    """Link to the immutable edition outside the live results tree."""
-    if not is_archived(path):
-        raise ValueError(f"Not a wrapped archive path: {path}")
-    if raw:
-        base = f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{EDITION}"
-    else:
-        base = f"{REPOSITORY}/blob/{EDITION}"
-    return f"{base}/{quote(str(path), safe='/')}" + (f"#{fragment}" if fragment else "")
 
 
 def _cmd(repo, *args):
@@ -364,6 +319,9 @@ def _entries(repo, revision, slugs):
     remap = SURVEY_PATHS.get(revision, {})
     folders = {EDITION: ("eruptions",), COMPARISON_EDITION: (f"comparisons/{WRAPPED}",),
                REPLAY_EDITION: REPLAY_PATHS}.get(revision, ())
+    if revision == COMPARISON_EDITION and slugs:
+        folders = tuple(f"comparisons/{WRAPPED}/calibration/{slug}/{part}"
+                        for slug in sorted(slugs) for part in ("sources/manifest.json", "ledger"))
     folders = (*folders, *remap)
     if not folders:
         raise ValueError(f"Unknown archive revision {revision}")
@@ -389,20 +347,12 @@ def _entries(repo, revision, slugs):
     return entries
 
 
-def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=False):
-    """Materialize only missing archived files. Existing fits are never replaced."""
-    root = Path(root).resolve()
-    output = Path(output).resolve() if output is not None else root
-    slugs = set(slugs) if slugs is not None else None
-    count = _restore_tree(root, output, offline, EDITION, slugs)
-    if slugs is None or comparisons:
-        for revision in SURVEY_PATHS:
-            count += _restore_tree(root, output, offline, revision, None)
-    if comparisons:
-        count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
-        if root == output == ROOT:
-            _legacy_terrain(offline)
-    return count
+def prepare_sources():
+    """Field checks need historical input editions, plates and the Tajogaite control."""
+    for revision in SURVEY_PATHS:
+        _restore_tree(ROOT, ROOT, False, revision, None)
+    _restore_tree(ROOT, ROOT, False, EDITION, {"tajogaite-2021"})
+    _restore_tree(ROOT, ROOT, False, COMPARISON_EDITION, {"calbuco-2015"})
 
 
 def _legacy_terrain(offline):
@@ -479,19 +429,3 @@ def _restore_tree(root, output, offline, revision, slugs):
                 if batch.wait():
                     raise RuntimeError("Wrapped archive replay failed")
         return len(missing)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", action="append", help="Restore only these eruption slugs")
-    parser.add_argument("--output", type=Path, help="Workspace for the historical results; defaults to the checkout")
-    parser.add_argument("--offline", action="store_true", help="Use local Git history only")
-    parser.add_argument("--comparisons", action="store_true", help="Include legacy numerical test fixtures")
-    args = parser.parse_args()
-    sys.path.insert(0, str(ROOT))
-    count = restore(output=args.output, slugs=args.case, offline=args.offline, comparisons=args.comparisons)
-    print(f"Restored {count} archived files")
-
-
-if __name__ == "__main__":
-    main()

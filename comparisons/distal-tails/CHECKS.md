@@ -13,7 +13,7 @@ $$
 
 This is the exponential part of the [released calculation](../../docs/methods/wrapped-volume.md) in km³, with the same full core retained. The rank includes every disconnected patch. A ring and a narrow lobe can have the same area.
 
-A plateau of thin deposit breaks the identity. Assigning every tied column to the largest area in its rank interval gives too little volume. For a cell interpolated bilinearly in log thickness, a level occupies positive area only for a constant cell. Check the four corners, including cells spanning north. The [tests](../../tests/test_distal_tails.py) include this failure, an exact exponential, a thick plateau and an annulus beyond a gap.
+A plateau of thin deposit breaks the identity. Assigning every tied column to the largest area in its rank interval gives too little volume. For a cell interpolated bilinearly in log thickness, a level occupies positive area only for a constant cell. Check the four corners, including cells spanning north. The [tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/tests/test_distal_tails.py) include this failure, an exact exponential, a thick plateau and an annulus beyond a gap.
 
 ### A survey can favour the worse volume
 
