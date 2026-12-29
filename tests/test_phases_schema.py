@@ -5018,3 +5018,33 @@ def test_ishikari_ash_contacts_and_shikotsu_package():
     # FY1998 text and detailed Fig. 7, not the doubled Fig. 6 column.
     assert sp["S136"][0]["Thickness"] == "265"
     assert sp["S138"][0]["Limit_cm"] == "200"
+
+
+def test_hudson_h2_separate_cores_and_preserved_bounds():
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+
+    slug = "hudson-h2"
+    verify_direct_sections(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    ledger = read(audit / "ledger.csv")
+    assert len(groups) == len(ledger) == 18
+    for site in ledger:
+        row, = groups[site["SectionID"]]
+        assert row["SequenceScope"] == "undifferentiated_distal"
+        assert all(row[k] == site[k] for k in ("Lon", "Lat", "SectionCompleteness"))
+    assert {k for k, (r,) in groups.items() if r["SectionCompleteness"] == "partial"} == {
+        "PC1203A", "CAS-09-1", "WP542"}
+    lakes = [groups[r["SectionID"]][0] for r in ledger if r["Source"] == "W15"]
+    assert [r["Thickness"] or r["Limit_cm"] for r in lakes] == [
+        "53", "24", "24", "14", "12", "14", "8", "11"]
+    assert {k: r["Limit_cm"] for k, (r,) in groups.items() if r["Kind"] == "lower_limit"} == {
+        "PC1203A": "11", "CAS-09-1": "2", "WP542": "5"}
+    assert {k: r["Limit_cm"] for k, (r,) in groups.items() if r["Kind"] == "upper_limit"} == {
+        "PC0904B": "2", "MD07-3117": "35", "RC": "14"}
+    assert groups["CAST01"][0]["Thickness"] == "20"
+    assert groups["CAS-09-1"][0]["Lon"] != groups["CAST01"][0]["Lon"]
+    assert Decimal(groups["LEs14"][0]["Thickness"]) == Decimal("148.8") - Decimal("148.6")
+    assert [groups["SCH"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["11", "20"]
+    archive = json.loads((audit / "archive-sites.json").read_text())
+    assert set(groups).isdisjoint(site["id"] for site in archive["sites"])

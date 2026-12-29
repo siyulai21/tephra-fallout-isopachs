@@ -5408,6 +5408,24 @@
       "audit": "audits/fuji-s17/provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false
+    },
+    {
+      "name": "Hudson H2",
+      "slug": "hudson-h2",
+      "presentation": {
+        "title": "Hudson, H2 eruption (Chile)",
+        "age": "4,265 ± 65 cal yr BP",
+        "target": "All primary H2 fallout across Patagonia, including undivided local ash and pumice beds",
+        "age_source": "https://doi.org/10.1016/j.quascirev.2021.107074"
+      },
+      "file": "inputs/hudson-h2-fitting.csv",
+      "reported_file": "inputs/hudson-h2-reported.csv",
+      "phases_file": "inputs/hudson-h2-phases.csv",
+      "audit": "audits/hudson-h2/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false,
+      "archive_evidence": "audits/hudson-h2/archive-sites.json",
+      "validation_design": "wrapped-outer-only-v1"
     }
   ]
 }
