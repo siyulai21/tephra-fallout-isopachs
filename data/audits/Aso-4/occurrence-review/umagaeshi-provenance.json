@@ -1,7 +1,7 @@
 {
   "cases": {
     "principal": {
-      "sha256": "38b8d0a36f3585124190af2a03744cabb69a4005ce2710d6e8269990fc77d47e",
+      "sha256": "da20bd0be7dce3c453debf26fbb1c705e4389367ec45f422adcc56aab1c8576a",
       "definition": "Aso-4 fallout including 2 cm at Kabuto-numa, Umagaeshi, the revised LM8 contact, Nozuka interval and conditional NJ88 and Hiroo ceilings. Add the distinct 5 cm ash bed in Kamoenai borehole M-2. Include the 17 cm Aso-4 bed at KT99-14 P-9 on Yamato Bank. Add three KR02-15 beds. Reconcile six Mirai sections and retain MR99-K04 A-No.10 as occurrence only."
     }
   },
@@ -9,8 +9,8 @@
   "previous_audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
   "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
   "phase_register": "inputs/aso-4-phases.csv",
-  "phase_sha256": "f5780e9eccee54166b4c5b4e603f003278eb641fc3b7b1926e75875d59a8b997",
-  "fitting_sha256": "3cf739fc5b9bad4a91a45e7b8aa057e6c1ee75c5f8d3d335274fa328461535f2",
+  "phase_sha256": "abf0a08857f9bcbf3c0f778cc1a61d28cf9d719a360eec37a6062e5a87bfeade",
+  "fitting_sha256": "503d20c42876f33af83fb09df568aac049f2cce8f2c943ec1d848abf11a8a2e3",
   "rows_fitted": 131,
   "reported_events": {
     "interval": 18,
@@ -43,9 +43,9 @@
   "files": {
     "audits/Aso-4/occurrence-review/nojiri-provenance.json": "83c54087d925320ca086173f19dddedb112dabe54d61e8dd1643a48757725264",
     "audits/Aso-4/occurrence-review/umagaeshi.csv": "600c55cc72aba58da0acfd3b66daf229d9031ac70732bea575fe7051f2f7a418",
-    "inputs/aso-4-umagaeshi-reported.csv": "38b8d0a36f3585124190af2a03744cabb69a4005ce2710d6e8269990fc77d47e",
-    "inputs/aso-4-umagaeshi-fitting.csv": "3cf739fc5b9bad4a91a45e7b8aa057e6c1ee75c5f8d3d335274fa328461535f2",
-    "inputs/aso-4-phases.csv": "f5780e9eccee54166b4c5b4e603f003278eb641fc3b7b1926e75875d59a8b997",
+    "inputs/aso-4-umagaeshi-reported.csv": "da20bd0be7dce3c453debf26fbb1c705e4389367ec45f422adcc56aab1c8576a",
+    "inputs/aso-4-umagaeshi-fitting.csv": "503d20c42876f33af83fb09df568aac049f2cce8f2c943ec1d848abf11a8a2e3",
+    "inputs/aso-4-phases.csv": "abf0a08857f9bcbf3c0f778cc1a61d28cf9d719a360eec37a6062e5a87bfeade",
     "audits/Aso-4/occurrence-review/mizuho.csv": "9a83a6289418ee6cbaa1614cede5fa6d69b5462e9dc20e94f762ce876e85d7cd",
     "audits/Aso-4/occurrence-review/pacific.csv": "5a573c9c2956db8a97797a08ce160d4ebc9427a83d0d0da4465bf2ff4a283e13",
     "audits/Aso-4/occurrence-review/archive-pacific.json": "5e4edb951e487edde5b58be9433cd4456112aa2a92f873c8c7d2c33442615d22"
@@ -53,8 +53,8 @@
   "ledger": "audits/Aso-4/occurrence-review/umagaeshi.csv",
   "ledger_sha256": "600c55cc72aba58da0acfd3b66daf229d9031ac70732bea575fe7051f2f7a418",
   "vent_lonlat": [
-    131.103889,
-    32.884444
+    131.068807,
+    32.893789
   ],
   "section_completeness": {
     "sections": {
@@ -65,5 +65,6 @@
       "complete": 122,
       "partial": 9
     }
-  }
+  },
+  "vent_basis": "Area centroid of the GSJ LVI 3 v02 Aso caldera rim. Co-ignimbrite source proxy. See audits/vent-locations.md."
 }

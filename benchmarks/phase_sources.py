@@ -902,7 +902,21 @@ def aniakchak_phases(reported):
                                scope="undifferentiated_distal", attribution="unknown")
 
 
+def with_model_origin(slug, beds):
+    """Apply the current source decision after reconstructing the historical readings."""
+    registry = json.loads((DATA / "datasets.json").read_text())["datasets"]
+    record = index(registry, "slug")[slug]
+    receipt = json.loads((DATA / record["audit"]).read_text())
+    lon, lat = receipt["vent_lonlat"]
+    return [dict(bed, **{"Vent Lon": str(lon), "Vent Lat": str(lat)}) for bed in beds]
+
+
 def aira_phases(reported):
+    # The original Ōsumi-only origin also appears in later source sheets.
+    return with_model_origin("aira-osumi", _aira_readings(reported))
+
+
+def _aira_readings(reported):
     """Opening pumice, co-ignimbrite ash, and unsplit distal beds. AT2 is current veneer."""
     folder = DATA / "sources/aira-osumi"
     sites = index(rows(DATA / "audits/aira-osumi/localities.csv"), "id")
