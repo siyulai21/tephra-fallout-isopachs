@@ -9,6 +9,7 @@ const shapes = {
   upper_limit: ["Upper limit", "M1 2H15L8 15Z"],
   interval: ["Interval", "M8 1L15 8L8 15L1 8Z"],
   bed_only: ["Bed limits only", "M8 1L15 8L8 15L1 8Z M8 5L5 8L8 11L11 8Z"],
+  packages: ["Bed constraints", "M1 5H15V7H1Z M1 9H15V11H1Z"],
   inferred: ["Inferred excess", "M2 2H14V14H2Z"],
   mixed: ["Mixed", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
@@ -172,18 +173,100 @@ function decodePath(encoded) {
   return path;
 }
 
+// Eruptions without a joint fit carry their original CSV in the signed event.
+function readBedTable(csv) {
+  let quoted = false, field = "", row = [], columns;
+  const records = [];
+  for (let i = 0; i <= csv.length; i++) {
+    const c = csv[i] ?? "\n";
+    if (c === '"') {
+      if (quoted && csv[i + 1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && [",", "\r", "\n"].includes(c)) {
+      row.push(field);
+      field = "";
+      if (c === ",") continue;
+      if (row.length > 1) {
+        if (!columns) columns = row;
+        else records.push(Object.fromEntries(columns.map((key, j) => [key, row[j]])));
+      }
+      row = [];
+    } else field += c;
+  }
+  return records;
+}
+
+function allObservations(event, records) {
+  const rows = records.map(r => ({
+    site_id: r.SectionID.trim(), evidence: r.EvidenceID, site_name: r.Site,
+    lon: +r.Lon, lat: +r.Lat, source: r.Reference, phase: r.Phases,
+    qualifier: r.Kind, thickness_cm: r.Thickness || r.Limit_cm,
+    lower_cm: r.Lower_cm, upper_cm: r.Upper_cm
+  }));
+  // Retain distinct catalogue readings alongside their beds, without repeating
+  // the same observation when it is present in both registers.
+  const identity = (r, id) => [id, +r.lon, +r.lat, r.qualifier,
+    +r.thickness_cm, +r.lower_cm, +r.upper_cm].join("|");
+  const seen = new Set();
+  for (const r of rows) {
+    seen.add(identity(r, r.evidence));
+    seen.add(identity(r, r.site_id));
+  }
+  for (const r of event.rows) {
+    if (!seen.has(identity(r, r.site_id))) rows.push({...r});
+  }
+  const evidence = new Set(records.map(r => r.EvidenceID));
+  if (event.bedOnly.some(site => site.limits.some(([, id]) => !evidence.has(id))))
+    throw Error("Missing partial-section observations");
+  return rows;
+}
+
+function observationPopup(row) {
+  const box = element("article", "");
+  const label = row.phase === "ALL" ? "Whole sequence" : row.phase || "Catalogue reading";
+  box.append(element("b", row.site_id + " · " + row.site_name),
+    element("div", label + " · " + thickness(row) + " cm"),
+    element("div", eventNames[row.qualifier]), coordinates(row.lat, row.lon));
+  if (row.evidence) box.append(element("div", row.evidence));
+  box.append(element("small", row.source));
+  return box;
+}
+
+// Integrate signed edges in the same equal-area chart as the contour builder.
+// Date-line pieces share endpoints. Closing them separately would add chords.
+function contourRoot(vent, paths) {
+  let twiceArea = 0;
+  for (const path of paths) {
+    let previous;
+    for (const [lon, lat] of path) {
+      const [r, turn] = polarLocation(vent, lon, lat);
+      const angle = turn * 2 * Math.PI;
+      const x = r * Math.sin(angle), y = r * Math.cos(angle);
+      if (previous) twiceArea += previous[0] * y - previous[1] * x;
+      previous = [x, y];
+    }
+  }
+  return Math.sqrt(Math.abs(twiceArea) / 2);
+}
+
 // The volume law starts at the outer supported rank. Inside that anchor the
 // dashed regression estimates the initial slope only, not the mapped volume.
 function drawCurve(profile, meta) {
+  const curve = byId("curve");
+  if (!profile.lines.length) {
+    curve.replaceChildren(element("p", "Select a contour below to plot its area.", "small"));
+    return;
+  }
   const {lines, count} = profile;
   const [start, anchor] = lines[0];
-  const inner = lines[count - 1][0];
-  const initial = anchor * Math.exp(meta.rate * (start - inner));
-  const last = lines.at(-1);
-  const top = Math.log(Math.max(initial, lines[count - 1][1]));
-  const bottom = Math.log(last[1]);
-  const x = r => 51 + 244 * (r - inner) / (last[0] - inner);
-  const y = t => 20 + 128 * (top - Math.log(t)) / (top - bottom);
+  const inner = Math.min(...lines.map(p => p[0]));
+  const initial = meta ? anchor * Math.exp(meta.rate * (start - inner)) : anchor;
+  const outer = Math.max(...lines.map(p => p[0]));
+  const logs = lines.map(p => Math.log(p[1]));
+  const top = Math.max(Math.log(initial), ...logs);
+  const bottom = Math.min(...logs);
+  const x = r => outer === inner ? 173 : 51 + 244 * (r - inner) / (outer - inner);
+  const y = t => top === bottom ? 84 : 20 + 128 * (top - Math.log(t)) / (top - bottom);
   const fmt = n => Number(n.toPrecision(4));
   const teal = "#006864", rust = "#b64416";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -200,23 +283,30 @@ function drawCurve(profile, meta) {
   add("text", {x: 2, y: 10}, "T (cm, log)");
   add("text", {x: 145, y: 187}, "√A (km)");
   for (let i = 0; i <= 3; i++) {
-    const r = inner + (last[0] - inner) * i / 3;
+    if (i && lines.length === 1) break;
+    const r = inner + (outer - inner) * i / 3;
     add("text", {x: x(r), y: 166, "text-anchor": "middle"}, fmt(r));
     const t = Math.exp(top + (bottom - top) * i / 3);
     add("line", {x1: 51, x2: 295, y1: y(t), y2: y(t), stroke: "#d7e0de"});
     add("text", {x: 46, y: y(t) + 4, "text-anchor": "end"}, fmt(t));
   }
-  add("line", {x1: x(inner), y1: y(initial), x2: x(start), y2: y(anchor),
-    stroke: teal, "stroke-width": 2, "stroke-dasharray": "4 2"});
-  add("polyline", {points: [lines[0], ...lines.slice(count)].map(([r,t]) => x(r) + "," + y(t)).join(" "),
-    fill: "none", stroke: rust, "stroke-width": 2});
+  if (meta) {
+    add("line", {x1: x(inner), y1: y(initial), x2: x(start), y2: y(anchor),
+      stroke: teal, "stroke-width": 2, "stroke-dasharray": "4 2"});
+    add("polyline", {points: [lines[0], ...lines.slice(count)].map(([r,t]) => x(r) + "," + y(t)).join(" "),
+      fill: "none", stroke: rust, "stroke-width": 2});
+  }
   lines.forEach(([r,t], i) => {
-    const point = add("circle", {cx: x(r), cy: y(t), r: i ? 3 : 4, fill: i < count ? teal : rust,
+    const point = add("circle", {cx: x(r), cy: y(t), r: i ? 3 : 4, fill: meta ? (i < count ? teal : rust) : lines[i][2],
       stroke: "white", "stroke-width": 0.75});
     const title = document.createElementNS(svg.namespaceURI, "title");
     title.textContent = fmt(t) + " cm · √A " + fmt(r) + " km";
     point.append(title);
   });
+  if (!meta) {
+    curve.replaceChildren(svg, element("p", "Modelled sum · dots match the visible contour colours. The sum has no separate exponential fit.", "small"));
+    return;
+  }
   const legend = element("div", "", "small");
   legend.append(element("strong", meta.screen === "conditional sparse pool" ? "● Conditional model slope" : meta.screen === "model-slope" ? "● Anchor + model slope" : "● Fit contours (" + count + ")", "fit-key"),
     element("strong", "● Extrapolated", "tail-key"));
@@ -324,18 +414,19 @@ async function start(atlas) {
   const singles = new Map();
   byId("phase-count").textContent = all.filter(e => e.packages).length;
   byId("only-joint").onchange = () => render();
+  byId("data").onclick = () => { location.hash = active.slug + "/Data"; };
   byId("single").onclick = () => { location.hash = active.slug + "/Single"; };
   byId("joint").onclick = () => { location.hash = active.slug + "/Joint"; };
   byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
-  byId("show-rows").onchange = () => render(true);
   const go = event => { location.hash = event.slug; };
 
   function vent(event) {
     const node = element("button", "", active ? "selected" : "eruption");
     node.append(element("span", "", "vent"));
-    const caption = e => [e.title, e.age, openingVolume(e)].join(" · ");
+    const caption = e => fieldKey === "Data" ? e.title : [e.title, e.age, openingVolume(e)].join(" · ");
     vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
+      if (active && !prediction) return;
       if (active) return pointPopup(ml.LngLat.convert(event.vent));
       const here = map.project(event.vent);
       const nearby = [...vents.keys()].filter(e => getComputedStyle(vents.get(e)).opacity !== "0" &&
@@ -478,7 +569,7 @@ async function start(atlas) {
   for (const type of ["dragstart", "zoomstart"]) map.on(type, () =>
     frames.forEach(b => b.setAttribute("aria-pressed", false)));
 
-  function drawContours(lines) {
+  function drawContours(lines, updateChart) {
     byId("levels").replaceChildren();
     const features = lines.map(({cm, paths, stroke}, i) => ({
       type: "Feature", properties: {cm, color: stroke || selected.observation_bands[i + 1].color},
@@ -494,29 +585,34 @@ async function start(atlas) {
       button.onclick = () => {
         button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
         const visible = [...byId("levels").children].filter(b => b.getAttribute("aria-pressed") === "true");
+        updateChart?.(new Set(visible.map(b => Number(b.dataset.cm))));
         map.setFilter("contours", ["in", "cm", ...visible.map(b => Number(b.dataset.cm))]);
       };
       byId("levels").append(button);
     }
   }
 
-  function showCase(phase, keep, changeRows) {
+  function showCase(phase, keep) {
     byId("age").textContent = active.age;
     byId("name").textContent = active.title;
     const key = fieldKey;
+    const dataOnly = key === "Data";
+    byId("data").setAttribute("aria-pressed", dataOnly);
+    byId("detail").classList.toggle("observations", dataOnly);
+    frames.find(b => b.dataset.frame === "full").hidden = dataOnly;
+    if (dataOnly) return showObservations(phase, keep);
     const single = key === "Single";
     const joint = !single;
     byId("single-info").hidden = !single;
     const layer = single ? phase : phase.layers[key];
-    const raw = byId("show-rows").value === "all";
-    const context = byId("show-rows").value === "sections";
-    selected = joint ? {...layer, rows: phaseRows(phase, context && key !== "Unassigned" ? "Joint" : key, raw, context)}
-      : {...layer, rows: [...layer.rows, ...active.bedOnly]};
+    selected = joint ? {...layer, rows: constraintRows(phase, key)} : {...layer};
+    byId("shapes").children[Object.keys(shapes).indexOf("packages")].hidden =
+      !selected.rows.some(row => row.qualifier === "packages");
     const bedOnly = selected.rows.filter(row => row.qualifier === "bed_only");
     byId("shapes").children[Object.keys(shapes).indexOf("bed_only")].hidden = !bedOnly.length;
     const neutral = {color: "#485164"};
     for (const row of selected.rows) {
-      if (row.qualifier === "bed_only") {
+      if (row.shared || row.qualifier === "bed_only" || row.qualifier === "packages") {
         row.band = neutral;
         continue;
       }
@@ -549,14 +645,12 @@ async function start(atlas) {
     };
     byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
     byId("geology").open = true;
-    byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned" || raw || context;
+    byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned";
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
     byId("review").textContent = joint ? active.joint.note :
       "The model combines distinct beds at each site. " + partial + " of " + layer.rows.length +
       " sections are partial. Missing beds can make a reported thickness a minimum.";
-    let warning = joint ? describePhase(phase, key, raw) : describeSingle(layer);
-    if (joint && context) byId("row-note").textContent =
-      "Markers show whole-section constraints. Select one to compare every fitted contribution at this site.";
+    let warning = joint ? describePhase(phase, key) : describeSingle(layer);
     if (single && active.joint_kind === "local_only")
       warning += " The joint map covers a subtotal. Some beds lack enough evidence for a spatial estimate.";
     if (layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
@@ -649,46 +743,83 @@ async function start(atlas) {
       download(fitLink, Object.keys(fits[0]), fits, active.slug + "-complete-sections.csv");
     }
     const bands = selected.observation_bands;
-    byId("thickness-bands").replaceChildren(...bands.map(band => {
-      const item = element("li", bandLabel(band));
-      item.prepend(swatch(band.color));
-      return item;
-    }));
-    const component = byId("component");
-    const members = single ? ["Single"] : [...layer.members].sort((a, b) =>
-      phase.keys.indexOf(a) - phase.keys.indexOf(b));
-    prediction = {label: single ? "Whole deposit" : phaseLabel(key, phase), members, phase};
-    const previous = changeRows && component.value;
-    component.replaceChildren(...members.map(name => {
-      const option = element("option", (phase.menu?.[name] || name) + " · " +
-        formatVolume(single ? phase.km3 : phase.components[name].km3));
-      option.value = name;
-      return option;
-    }));
-    component.hidden = members.length < 2;
-    byId("fit-context").hidden = component.hidden;
-    if (members.includes(previous)) component.value = previous;
+    showBands(bands);
+    const members = single ? ["Single"] : layer.members;
+    const label = single ? "Whole deposit" : phaseLabel(key, phase);
+    prediction = {label, members, phase};
+    const fit = active.fits[key];
     const overlay = byId("fit-lines");
-    if (!keep) overlay.checked = false;
-    function updateFit() {
-      const name = component.value;
-      const fit = active.fits[name];
-      drawCurve(fit, single ? phase : phase.components[name]);
-      const lines = overlay.checked ? fit.lines.map(([,cm,paths], i) => ({
-        cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
-      })).filter(line => line.paths.length) : selected.lines;
-      selected.displayLines = lines;
-      drawContours(lines);
-      byId("map-label").textContent = overlay.checked
-        ? "Volume fit · " + (single ? "Whole deposit" : phase.menu[name] || name)
-        : single ? "Whole deposit" : phaseLabel(key, phase);
+    overlay.parentElement.hidden = !fit;
+    if (!keep || !fit) overlay.checked = false;
+    if (fit) {
+      drawCurve(fit, single ? phase : phase.components[key]);
+      overlay.onchange = () => {
+        selected.displayLines = overlay.checked ? fit.lines.map(([,cm,paths], i) => ({
+          cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
+        })).filter(line => line.paths.length) : selected.lines;
+        drawContours(selected.displayLines);
+        byId("map-label").textContent = overlay.checked ? "Volume fit · " + label : label;
+      };
+      overlay.onchange();
+    } else {
+      overlay.onchange = null;
+      const points = selected.lines.map(({cm, paths}, i) =>
+        [contourRoot(active.vent, paths), cm, bands[i + 1].color]);
+      const plot = visible => drawCurve({lines: points.filter(([,cm]) => !visible || visible.has(cm))});
+      drawContours(selected.lines, plot);
+      plot();
     }
-    component.onchange = overlay.onchange = updateFit;
-    updateFit();
-    const unit = single || (joint && context) ? " sections" : raw ? " reported readings" :
-      key === "Unassigned" ? " positive residuals" : " evidence records";
+    const unit = single ? " fitted sections" : " constraining sections";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit +
       (bedOnly.length ? " · " + bedOnly.length + " with bed limits only" : "");
+    drawSites(key, joint, keep);
+  }
+
+  function showBands(bands) {
+    byId("thickness-bands").replaceChildren(...bands.map(b => {
+      const item = element("li", bandLabel(b));
+      item.prepend(swatch(b.color));
+      return item;
+    }));
+  }
+
+  function showObservations(records, keep) {
+    byId("mode").hidden = false;
+    byId("single").setAttribute("aria-pressed", false);
+    byId("joint").setAttribute("aria-pressed", false);
+    byId("joint").hidden = !active.joint;
+    byId("layer-choice").hidden = byId("row-options").hidden = true;
+    byId("unit").textContent = "All reported beds and distinct catalogue readings, including partial sections and limits. Select a site for sources.";
+    byId("map-label").hidden = false;
+    byId("map-label").textContent = "All data";
+    byId("levels").replaceChildren();
+    byId("curve").replaceChildren();
+    byId("fit-lines").onchange = null;
+    for (const kind of ["bed_only", "inferred", "packages"])
+      byId("shapes").children[Object.keys(shapes).indexOf(kind)].hidden = true;
+    show.checked = true;
+    const rows = allObservations(active, records);
+    selected = {rows, lines: []};
+    const edges = [null, 1, 10, 100, 1000, null];
+    const bands = ["#637b92", "#008784", "#e39a27", "#c54726", "#642454"].map((color,i) =>
+      ({lower_cm: edges[i], upper_cm: edges[i + 1], color}));
+    for (const row of rows) {
+      const value = Number(row.thickness_cm || row.lower_cm);
+      row.band = bands.find(b => b.upper_cm === null || value < b.upper_cm);
+    }
+    showBands(bands);
+    byId("count").textContent = rows.length.toLocaleString("en-US") + " readings";
+    byId("download").textContent = "All readings CSV ↓";
+    download(byId("download"), ["site_id", "site_name", "evidence", "phase", "lat", "lon",
+      "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source"], rows, active.slug + "-readings.csv");
+    byId("case").href = repo + "/tree/main/eruptions/" + active.slug;
+    byId("reported").href = repo + "/blob/main/data/" + active.reported;
+    byId("phases").href = repo + "/blob/main/data/" + active.phases_file;
+    byId("phases").hidden = false;
+    drawSites("Data", false, keep);
+  }
+
+  function drawSites(key, joint, keep) {
     const groups = new Map();
     for (const row of selected.rows) {
       const key = [Number(row.lon), Number(row.lat)].join(",");
@@ -700,11 +831,13 @@ async function start(atlas) {
       const sameBand = rows.every(row => row.band === site.band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
       const glyph = symbol(mixed ? "mixed" : site.inferred ? "inferred" : site.qualifier);
-      if (joint && context && key === "Unassigned" && rows.some(row => !row.seed))
+      if (rows.some(row => row.shared))
         glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
-      const reading = site.qualifier === "bed_only" ? "Bed limits only" : thickness(site) + " cm";
+      const reading = site.qualifier === "bed_only" ? "Bed limits only" :
+        site.qualifier === "packages" ? "Bed constraints" :
+        (site.shared ? "Section · " : "") + thickness(site) + " cm";
       const tag = element("span", site.site_id + " · " + reading +
         (rows.length > 1 ? " +" + (rows.length - 1) : ""), "site-tag");
       tag.hidden = true;
@@ -719,8 +852,8 @@ async function start(atlas) {
         if (point.y < 215 || point.y > height - 200 || point.x < 160 || point.x > width - 160)
           map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
         for (const row of distinct) {
-          const part = joint ? logPopup(row) : sectionPopup(row, active.beds);
-          part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
+          const part = key === "Data" ? observationPopup(row) : joint ? logPopup(row) : sectionPopup(row, active.beds);
+          if (prediction) part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
           if (row === first) info.prepend(part);
           else info.append(part);
         }
@@ -730,7 +863,7 @@ async function start(atlas) {
         (site.site_name || site.site_id) + " · " + reading, () => open(site));
       tags.push({marker, tag});
       for (const row of distinct) {
-        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.limits || []).map(limit => limit[1]), ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
+        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
         entries.push({site: row, marker, terms, open: () => open(row)});
       }
     }
@@ -739,18 +872,14 @@ async function start(atlas) {
     const view = map.getBounds(), target = bounds("full");
     if (!keep || view.getNorth() < target.getSouth() || view.getSouth() > target.getNorth() ||
         ![-360, 0, 360].some(d => view.getEast() >= target.getWest() + d && view.getWest() <= target.getEast() + d))
-      frame("full", true);
-    if (!changeRows && !joint) byId("name").focus({preventScroll: true});
+      frame(key === "Data" ? "sites" : "full", true);
+    if (!joint) byId("name").focus({preventScroll: true});
   }
 
   async function loadEvent(event) {
     if (event.rows) return;
     const {slug, digest, grid, sites} = event;
-    const [data, fits] = await Promise.all([
-      loadLayer("events/" + slug + ".json", digest),
-      loadLayer("fits/" + slug + ".json", event.fit_digest)
-    ]);
-    event.fits = fits;
+    const data = await loadLayer("events/" + slug + ".json", digest);
     const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
     if (survey?.median_grid_sha256 !== grid || survey.rows.length !== sites)
       throw Error("Different survey edition");
@@ -786,7 +915,7 @@ async function start(atlas) {
     return saved.get(event.slug);
   }
 
-  async function render(changeRows = false) {
+  async function render() {
     const request = ++edition;
     const [slug, encoded] = location.hash.slice(1).split("/");
     const next = cases.get(slug);
@@ -808,9 +937,16 @@ async function start(atlas) {
           if (request !== edition) return;
         }
         const single = key === "Single";
-        status.textContent = single ? "Loading sections…" : "Loading phase maps…";
+        if (key !== "Data" && !next.fits) {
+          next.fits = await loadLayer("fits/" + slug + ".json", next.fit_digest);
+          if (request !== edition) return;
+        }
+        status.textContent = key === "Data" ? "Loading observations…" :
+          single ? "Loading sections…" : "Loading phase maps…";
         status.hidden = false;
-        if (single) {
+        if (key === "Data") {
+          phase = next.joint ? (await loadPhases(next)).records : readBedTable(next.table);
+        } else if (single) {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
             if (data.slug !== slug || data.sha256 !== next.section_sha256 ||
@@ -844,8 +980,7 @@ async function start(atlas) {
     }
     if (request !== edition) return;
     status.hidden = true;
-    if (!same || (!changeRows && key !== fieldKey)) byId("show-rows").value = "active";
-    if (!changeRows) document.querySelector("aside").scrollTop = 0;
+    document.querySelector("aside").scrollTop = 0;
     if (!same) byId("diagnostics").open = false;
     entries.length = tags.length = 0;
     query.value = "";
@@ -859,7 +994,7 @@ async function start(atlas) {
     byId("detail").hidden = byId("scales").hidden = !active;
     byId("map-label").hidden = true;
     document.title = active ? active.title + " · Tephra atlas" : "Tephra atlas · Fallout thickness and isopachs";
-    if (active) return showCase(phase, same, changeRows);
+    if (active) return showCase(phase, same);
     if (request === 1) world();
     else map.stop();
     all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);
