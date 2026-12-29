@@ -57,7 +57,9 @@ function logPopup(site) {
   const box = element("div", "");
   box.append(element("b", site.site_name + " · " + site.site_id));
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
-  if (site.qualifier === "bed_only") {
+  if (site.qualifier === "packages") {
+    box.append(element("div", "Individual bed constraints · see readings below"), coordinates(site.lat, site.lon));
+  } else if (site.qualifier === "bed_only") {
     box.append(element("div", "Only individual beds have upper limits. The total is unknown."),
       coordinates(site.lat, site.lon));
     if (site.budget?.carrier === "Pooled known")
@@ -178,7 +180,62 @@ function phaseRows(data, key, all, constraints = false) {
   return rows;
 }
 
-function describePhase(data, key, all) {
+// The publication records which package operators and reduced section
+// constraints entered the joint objective. A shared constraint is not a
+// measurement of an individual component.
+function constraintRows(data, key) {
+  const members = data.layers[key].members;
+  const pool = members.includes("Pooled known");
+  const excess = members.includes("Unassigned");
+  const sum = key === "Joint" || key === "Subtotal";
+  const direct = new Map(phaseRows(data, key, false).map(row => [row.site_id, row]));
+  const result = [];
+  for (const section of phaseRows(data, "Joint", false)) {
+    const {site_id: id, log, budget} = section;
+    const route = log[0].section_use;
+    const ceiling = route === "subtotal ceiling" || route === "named sum and overall ceiling";
+    const total = route.startsWith("total ") || ceiling;
+    // The conditional pool is appended after the named fit. Only finite
+    // section ceilings and its own sparse constraints steer this field.
+    const shared = key === "Pooled known"
+      ? log[0].SectionCompleteness === "complete" && !log.some(r => r.Kind === "lower_limit")
+      : total || (excess && !!data.section_fit?.[id]);
+    const relevant = log.filter(r => {
+      const mapped = r.mapped.split("|").some(group =>
+        members.some(name => ("+" + group + "+").includes("+" + name + "+")));
+      if (mapped) return true;
+      if (pool && r.sparse_use === "Conditional pool of sparse phases") return true;
+      if (excess && r.sparse_use === "Sparse bed within unassigned excess" &&
+          budget.lower_cm > 0 && r.Kind !== "upper_limit") return true;
+      if (r.sparse_use === "Combined lower bound on mapped phases plus excess" &&
+          (excess || members.some(name => data.components[name].owner.split("+")
+            .some(atom => r.Phases.split("+").includes(atom))))) return true;
+      return shared && !(route === "total floor" && r.Kind === "upper_limit");
+    });
+    if (!relevant.length) continue;
+    const own = direct.get(id);
+    const row = !sum && own ? own : section;
+    row.log = relevant;
+    row.selected = row.selected.filter(r => relevant.includes(r));
+    if (!own || sum) {
+      // Never label a set of package limits as a bound on an entire stack.
+      if (!shared && row.qualifier !== "bed_only") {
+        row.qualifier = "packages";
+        row.origin = "Individual bed constraints";
+      } else if (shared && (route === "subtotal ceiling" || key === "Pooled known" ||
+                 (key === "Unassigned" && route === "named sum and overall ceiling"))) {
+        row.qualifier = "upper_limit";
+        row.thickness_cm = row.upper_cm;
+        row.origin = "Section ceiling";
+      }
+      row.shared = !sum || !shared;
+    }
+    result.push(row);
+  }
+  return result;
+}
+
+function describePhase(data, key) {
   const field = data.layers[key];
   const c = data.components[key];
   const sum = ["Joint", "Subtotal"].includes(key);
@@ -207,13 +264,11 @@ function describePhase(data, key, all) {
   } else if ((c && c.owner !== key) || field.members.length > 1) {
     info = "Markers show the combined bed thickness. Individual contributions are inferred.";
   } else {
-    info = "Markers show directly attributed readings for this package. Section totals constrain phase amounts and reach through their sum. Choose section totals to inspect them.";
+    info = "Direct readings constrain this package. Section totals also constrain phase amounts and reach through their sum.";
   }
-  byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
-    : pool ? "One constraint per log combines distinct sparse beds. Select a marker to see each source reading and the fitted pool."
-    : key === "Unassigned" ? "Squares show inferred positive excess used to build the initial footprint. Choose section totals for all complete constraints."
-    : sum ? "Markers give field section totals and bounds for context. A partial stack can give a minimum. Hollow diamonds mark bed limits only. Select a site for its beds."
-    : "Select a marker to inspect its section, assignment and source.";
+  byId("row-note").textContent = sum
+    ? "Markers show constraints on this sum. Open a site for the contributing beds and bounds."
+    : "Grey rings mark shared constraints. Their values apply to the section or bed group.";
   const warnings = [];
   const total = data.layers.Joint.km3;
   if (field.members.includes("Pooled known"))
@@ -258,19 +313,13 @@ function describePhase(data, key, all) {
 function sectionPopup(row, beds) {
   const box = element("article", "");
   box.append(element("b", row.site_id + " · " + row.site_name));
-  if (row.limits) {
-    box.append(element("div", "Partial section. Bed limits do not bound the total, so this site was excluded from the whole-deposit fit."));
-  } else {
-    box.append(element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
-      element("div", row.completeness + " section"));
-  }
-  box.append(coordinates(row.lat, row.lon));
-  const evidence = row.evidence?.split(" | ");
-  const readings = row.limits || row.source_rows.split(" | ").map((n, i) => [n, evidence[i]]);
-  for (const [n, id, limit] of readings) {
+  box.append(element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
+    element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
+  const evidence = row.evidence.split(" | ");
+  for (const [i, n] of row.source_rows.split(" | ").entries()) {
+    const id = evidence[i];
     const [phase, citation] = beds[Number(n) - 2];
-    const label = phase === "ALL" ? "Whole sequence" : "Phase " + phase;
-    box.append(element("div", label + (limit ? " · ≤ " + limit + " cm" : "")));
+    box.append(element("div", phase === "ALL" ? "Whole sequence" : "Phase " + phase));
     const link = element("a", "Source · " + id + " · row " + n);
     link.href = byId("phases").href + "#L" + n;
     link.target = "_blank";

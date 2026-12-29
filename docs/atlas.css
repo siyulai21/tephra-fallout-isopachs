@@ -77,13 +77,13 @@ footer { font-weight: 600; }
 #key { left: 14px; bottom: 42px; padding: 7px 10px; gap: 9px; }
 .vent { display: block; width: 15px; height: 15px; background: #cb471d; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #8a310c66,0 1px 5px #69311865; }
 .selected .vent { width: 19px; height: 19px; border: 3px solid white; box-shadow: 0 0 0 2px #9a3416; }
-.station { text-align: center; font-size: 15px; line-height: 16px; color: #102c37; text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white; }
+.station { min-width: 16px; min-height: 16px; text-align: center; font-size: 15px; line-height: 16px; color: #102c37; text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white; }
 .station .site-tag { position: absolute; top: -1px; left: 17px; border-radius: 3px;
   background: #fffe; box-shadow: 0 0 0 1px #132f3644; padding: 1px 4px;
   font: 600 11px/16px system-ui, sans-serif; color: #132f36; white-space: nowrap;
   pointer-events: none; text-shadow: none; -webkit-text-stroke: 0; }
 .site-coords { font-variant-numeric: tabular-nums; font-size: 13px; }
-.station .constraint { display: block; width: 16px; height: 16px; border-radius: 50%;
+.station .constraint { display: block; width: 9px; height: 9px; margin: auto; line-height: 9px; border-radius: 50%;
   background: #fffd; box-shadow: 0 0 0 1px #203d47; }
 .maplibregl-popup-content, .hover-tip { font: 14px/1.4 system-ui, sans-serif; }
 .maplibregl-popup-content > * { display: block; margin: 4px 0; overflow-wrap: anywhere; }
@@ -168,7 +168,7 @@ summary { cursor: pointer; font-weight: 640; }
 #key > div:first-of-type { margin-top: 8px; }
 #shapes { display: grid; grid-template-columns: auto auto; gap: 5px; margin: 6px 0 10px; font-size: 12px; }
 #shapes svg { display: block; color: #76b4b2; }
-.station svg { filter: drop-shadow(0 0 1px white); }
+.station svg { display: block; margin: auto; width: 8px; height: 8px; filter: drop-shadow(0 0 1px white); }
 #thickness-bands { font-size: 12px; }
 .hover-tip { white-space: normal; width: max-content; max-width: min(260px, 63vw); }
 @media (max-width: 1099px) {
@@ -208,9 +208,6 @@ summary { cursor: pointer; font-weight: 640; }
   #map .maplibregl-ctrl-top-right { top: 38px; }
   #map .maplibregl-ctrl-zoom-in { margin: 0; }
 }
-.station svg { width: 11px; height: 11px; vertical-align: middle; }
-.station { min-width: 16px; min-height: 16px; }
-.station .constraint { width: 12px; height: 12px; margin: auto; line-height: 12px; }
 #fit { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 #fit input { accent-color: var(--teal); }
 #curve svg { width: 100%; display: block; fill: var(--ink); font-size: 11px; margin: 10px 0; }
@@ -218,3 +215,5 @@ summary { cursor: pointer; font-weight: 640; }
 .fit-key { color: var(--teal); }
 .tail-key { color: #b64416; }
 .prediction { color: var(--teal); font-weight: 650; font-variant-numeric: tabular-nums; }
+#detail.observations :is(.estimate, #fit, #geology, #contour-title, #levels,
+  #prediction-hint, #diagnostics, #packet, #phase-download, #section-download) { display: none; }

@@ -50,8 +50,9 @@
         <p class="label" id="age"></p>
         <h1 id="name" tabindex="-1"></h1>
         <p id="unit"></p>
-        <div id="mode" role="group" aria-label="Reconstruction" hidden>
+        <div id="mode" role="group" aria-label="Map view" hidden>
           <button id="joint" aria-pressed="false">Joint fit</button>
+          <button id="data" aria-pressed="false">All data</button>
           <button id="single" aria-pressed="false">Single field</button>
         </div>
         <div id="layer-choice" hidden>
@@ -67,8 +68,6 @@
         </div>
         <section id="fit">
           <div class="label">Thickness vs √area</div>
-          <p id="fit-context" class="small">Volume sums separate fits. Select a component for its curve and contours.</p>
-          <select id="component" aria-label="Volume fit component"></select>
           <div id="curve"></div>
           <label><input type="checkbox" id="fit-lines"> Map fit contours and extrapolation</label>
         </section>
@@ -76,15 +75,13 @@
           <summary id="assessment">Geological review</summary>
           <p id="review"></p>
         </details>
-        <div class="label">Modelled isopachs · cm <button id="all">All</button> / <button id="none">None</button></div>
+        <div class="label" id="contour-title">Modelled isopachs · cm <button id="all">All</button> / <button id="none">None</button></div>
         <div id="levels" aria-label="Toggle contours by thickness"></div>
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> Show sites · <b id="count"></b></label>
           <label><input type="checkbox" id="show-labels"> Site labels</label>
-          <p class="small">Click anywhere on the map for predicted thickness at that location.</p>
+          <p id="prediction-hint" class="small">Click anywhere on the map for predicted thickness at that location.</p>
           <div id="row-options" hidden>
-            <label for="show-rows">Show on map</label>
-            <select id="show-rows"><option value="active">Layer evidence</option><option value="sections">Section totals and bounds</option><option value="all">All reported beds</option></select>
             <p class="small" id="row-note"></p>
           </div>
         </div>
