@@ -8,9 +8,9 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 29 December 2026 UTC · Glacier Peak G audit
+## Handover on 29 December 2026 UTC · Discovery, Glacier Peak B
 
-[Glacier Peak G](../../data/audits/glacier-peak-g/README.md#field-changes) has 24 verified changes. It drops one burial depth, corrects four Montana positions, three specimen–depth pairs and four readings or limits. [Southeast](../../data/audits/glacier-peak-g/README.md#southeast-transects) adds Pettit ~0.8 cm and conditional Pintler ≤2 and Burnt Knob ≤8 cm. Single 85.09 → 75.50 km³ with 59.41 beyond the last station radius. Block and outer log errors 0.873 and 0.738 (0.770 old outer set). Idaho bogs remain 5/3/3 cm. As ceilings they give 46.41. Seek G vs B glass at Yellowstone Lake, Upper Cramer logs, Poison Lake contacts and HS-540 field card.
+[Glacier Peak B](../../data/audits/glacier-peak-b/README.md) adds 26 sections at 24 positions. The Single estimate is 15.768 km³ with 39.9% extrapolated. Block and distal mean absolute log errors are 0.726 (11/14) and 1.058 (5/5). Holding out the western block leaves insufficient support. Six Wyoming B or G ties materially affect volume. Seek the Gough field logs and Wildcat contacts. Separately, check G at Sheep Mountain before reuse. [Mehringer et al.](https://doi.org/10.1016/0033-5894%2884%2990087-5) report 8 mm of graded G plus 8 mm of rewash, whereas Kuehn S1 lists 8 cm.
 
 ## Handover on 29 December 2026 UTC · Expansion, distal transects
 

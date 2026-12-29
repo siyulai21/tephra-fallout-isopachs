@@ -5313,3 +5313,43 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert groups["M14-TU1"][0]["Upper_cm"] == "2"
     assert total["M14-TU1"]["Limit_cm"] == "1"
     assert total["HER14-DIS"]["Limit_cm"] == "24"
+
+
+def test_glacier_peak_b_core_identity_and_bed_bounds():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "glacier-peak-b"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    inventory = read(audit / "stations.csv")
+    keys = {r["Key"]: r["SectionID"] for r in inventory}
+    assert len(inventory) == len(keys) == 158
+    assert not any(keys[k] for k in ("2", "59", "66", "122", "125", "137"))
+    groups = sections(slug)
+    assert len(groups) == 26
+    assert set(groups) - set(keys.values()) == {
+        "YL16-1A", "CUB17-1B", "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A"}
+    assert all(len(beds) == 1 for beds in groups.values())
+    rows = {k: v[0] for k, v in groups.items()}
+    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {
+        keys["76"], keys["103"], keys["116"]}
+    assert rows[keys["116"]]["Thickness"] == "111"
+    assert rows[keys["16"]]["Thickness"] == "0.8"
+    assert rows[keys["130"]]["Thickness"] == "0.3"
+    cores = [rows[keys[k]] for k in ("51-1", "51-2", "51-f")]
+    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 1
+    assert [r["Limit_cm"] for r in cores] == ["5", "10", "0.2"]
+    frank_dot = rows[keys["134"]]
+    assert (frank_dot["Lon"], frank_dot["Lat"]) == ("-110.3954", "44.4390")
+    for r in (frank_dot, rows["YL16-1A"]):
+        assert (r["Lower_cm"], r["Upper_cm"]) == ("0.1", "0.2")
+        assert r["PhaseAttribution"] == "ambiguous"
+    assert rows["CUB17-1B"]["Limit_cm"] == "2"
+    assert [float(rows[k]["Limit_cm"]) for k in (
+        "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A")] == [
+            234.5 - 211.5, 2, 448 - 423.5, 42 - 13]
+    scores = read(audit / "jenny-registration.csv")
+    for window in ("upper", "lower", "laminae"):
+        matches = [r for r in scores if r["photo_window"] == window]
+        assert len(matches) == 8
+        assert max(matches, key=lambda r: float(r["correlation"]))["candidate"] == "13-2 second"
