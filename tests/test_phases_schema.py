@@ -4503,3 +4503,49 @@ def test_sakurajima_p12_uwaba_inventory():
     span = float(core["Fig2_base"]) - float(core["Fig2_top"])
     assert round(span * 100 / 208) == int(row["Thickness"]) == 58
     assert (row["Lon"], row["Lat"]) == (core["Lon"], core["Lat"])
+
+
+def test_sakurajima_p7_takatoge_sections():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p7"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    ledger = read(audit / "stations.csv")
+    marks = {int(r["Mark"]): r for r in ledger}
+    assert len(ledger) == len(marks) == 40
+    assert set(marks) == set(range(21, 31)) | set(range(31, 69, 2)) | set(range(69, 80))
+    assert {i for i, r in marks.items() if not r["SectionID"]} == {21, 23, 25, 27, 29, 30, 69, 76}
+    assert marks[45]["SectionID"] == marks[75]["SectionID"] == "P7-75"
+    assert marks[45]["Decision"] == "repeat" and not marks[45]["Kind"]
+    beds = read(DATA / record["phases_file"])
+    by_site = defaultdict(list)
+    for r in beds:
+        by_site[r["SectionID"]].append(r)
+    assert len(beds) == 35
+    assert len(by_site) == len({(r["Lon"], r["Lat"]) for r in beds}) == 34
+    assert {r["SectionID"] for r in beds if r["SectionCompleteness"] == "partial"} == {"P7-41"}
+    assert by_site["P7-41"][0]["Limit_cm"] == "22"
+    assert by_site["P7-41"][0]["Kind"] == "lower_limit"
+    assert {r["SectionID"]: (r["Lower_cm"], r["Upper_cm"]) for r in beds
+            if r["Kind"] == "interval"} == {"P7-26": ("8", "24"), "P7-65": ("1", "2")}
+    for mark in ledger:
+        assert mark["First_cm"] == mark["Reread_cm"]
+        if not mark["Kind"]:
+            continue
+        row, = by_site[mark["SectionID"]]
+        assert all(row[k] == mark[k] for k in ("Kind", "Lon", "Lat"))
+        value = row["Thickness"] or row["Limit_cm"] or row["Lower_cm"] + "-" + row["Upper_cm"]
+        assert value == mark["Selected_cm"]
+    assert [by_site[f"P7-{i}"][0]["Thickness"] for i in (61, 63, 67, 75)] == ["2", "1", "380", "60"]
+    assert by_site["P7-65"][0]["SequenceScope"] == "undifferentiated_distal"
+    assert by_site["P7-F"][0]["Thickness"] == "250"
+    assert by_site["P7-D"][0]["Thickness"] == "24"
+    core = by_site["P7-core-A"]
+    assert [(r["Phases"], r["Thickness"], r["PhaseAttribution"]) for r in core] == [
+        ("A-pumice", "8", "certain"), ("A-ash", "24", "ambiguous")]
+    for r, pick in zip(core, read(audit / "cores.csv"), strict=True):
+        span = float(pick["Fig2_base"]) - float(pick["Fig2_top"])
+        assert round(span * 100 / float(pick["PixelsPerMetre"])) == int(r["Thickness"])
+        assert (r["Lon"], r["Lat"]) == (pick["Lon"], pick["Lat"])

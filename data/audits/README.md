@@ -73,6 +73,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
+| Sakurajima P7 | [Takatoge 2](sakurajima-p7/README.md) · [Station inventory](sakurajima-p7/stations.csv) |
 | Sakurajima P12 | [Uwaba](sakurajima-p12/README.md) · [Station inventory](sakurajima-p12/stations.csv) |
 | Sakurajima P15 | [Takatoge 4](sakurajima-p15/README.md) · [Station marks and soil bounds](sakurajima-p15/stations.csv) |
 | Sakurajima P17 | [Takatoge 6](sakurajima-p17/README.md) · [Station marks and bounds](sakurajima-p17/stations.csv) |
