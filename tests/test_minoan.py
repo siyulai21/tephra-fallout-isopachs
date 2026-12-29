@@ -1,4 +1,6 @@
 """Audit arithmetic and right-censoring checks independent of the implementation."""
+from hashlib import sha256
+import json
 from pathlib import Path
 
 import numpy as np
@@ -66,7 +68,9 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     fitting, _ = audited_data(record["path"])
     minima = reported.lower_censored & ~reported.interval
     row_ids = reported.row_ids[minima]
-    assert len(row_ids) == 66 and reported.interval.sum() == 12
+    audit = json.loads((home / "data" / record["audit"]).read_text())
+    assert len(row_ids) == audit["reported_events"]["lower_limit"]
+    assert reported.interval.sum() == audit["reported_events"]["interval"]
     survey = pd.read_csv(home / "data" / record["reported_file"])
     precursor, = survey.index[survey.EvidenceID == "EV-S36"] + 2
     assert precursor in row_ids and survey.loc[precursor - 2, "Limit_cm"] == 3.5
@@ -80,7 +84,16 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     previous = pd.read_csv(home / "data" / earlier["reported_file"])
     old_minima = set(previous.EvidenceID.iloc[original - 2])
     assert len(original) == 63
-    assert set(survey.EvidenceID.iloc[row_ids - 2]) == old_minima | {"EV-S36", "K23-041", "K23-057"}
+    # Follow the Poseidon edition into previous_inputs when the survey changes.
+    digest = "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e"
+    editions = (home / "data" / r["reported_file"] for r in [record, *record["previous_inputs"]]
+                if r.get("reported_file"))
+    edition = next(path for path in editions if sha256(path.read_bytes()).hexdigest() == digest)
+    overlay = pd.read_csv(edition)
+    assert set(overlay.loc[overlay.Kind == "lower_limit", "EvidenceID"]) == old_minima | {
+        "EV-S36", "K23-041", "K23-057"}
+    assert (overlay.Kind == "interval").sum() == 12
+    assert survey.EvidenceID.is_unique and survey.Kind.value_counts().to_dict() == audit["reported_events"]
     assert "K23-049" in set(previous.EvidenceID) - set(survey.EvidenceID)
     assert (sites.set_index("row_id").loc[original, "kind"] == "point").all()
     current = pd.read_csv(home / "eruptions/minoan/results/steered-phase-shapes/sites.csv")

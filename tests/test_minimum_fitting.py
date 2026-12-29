@@ -1,5 +1,7 @@
 """Guard the source, likelihood, held-out and model-plot meanings of the four observations."""
+from collections import Counter
 import csv
+import json
 from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
@@ -83,29 +85,30 @@ def test_geometry_uses_the_same_points_as_independently_reported_measurements():
     np.testing.assert_array_equal(SupportMesh(fit).triangles, SupportMesh(equivalent).triangles)
 
 
-@pytest.mark.parametrize("slug,minima,intervals,ceilings", [
-    ("tambora", 4, 2, 1),  # H07 and the SWS2 package both have two endpoints.
-    ("vesuvius-pollena-472", 63, 4, 0),
-])
-def test_phase_translation_preserves_intervals_and_upper_limits(tmp_path, slug, minima, intervals, ceilings):
+@pytest.mark.parametrize("slug", ["tambora", "vesuvius-pollena-472"])
+def test_phase_translation_preserves_intervals_and_upper_limits(tmp_path, slug):
     """Check qualifiers without treating a companion as an independent all-event survey."""
     record = next(r for r in datasets() if r["slug"] == slug)
     source = data_directory() / record["phases_file"]
     translated = tmp_path / "components.csv"
     translated.write_bytes(fitting_bytes(source))
+    kinds = []
     with source.open(encoding="utf-8", newline="") as inp, translated.open(encoding="utf-8", newline="") as out:
         for before, after in zip(csv.DictReader(inp), csv.DictReader(out), strict=True):
+            kinds.append(before["Kind"])
             expected = {**before, MARKER: ""}
             if before["Kind"] == "lower_limit":
                 expected.update(Kind="measurement", Thickness=before["Limit_cm"], Limit_cm="")
                 expected[MARKER] = before["Limit_cm"]
             assert after == expected
     data, _ = audited_data(translated)
-    assert data.reported_minimum.sum() == minima
-    assert data.interval.sum() == intervals
-    assert (data.censored & ~data.lower_censored).sum() == ceilings
+    np.testing.assert_array_equal(np.sort(data.row_ids), np.arange(2, len(kinds) + 2))
+    kinds = np.asarray(kinds)[data.row_ids - 2]
+    np.testing.assert_array_equal(data.reported_minimum, kinds == "lower_limit")
+    np.testing.assert_array_equal(data.interval, kinds == "interval")
+    np.testing.assert_array_equal(data.censored & ~data.lower_censored, kinds == "upper_limit")
     assert not (data.censored & data.reported_minimum).any()
-    assert (data.reported_bounds().lower_censored & ~data.interval).sum() == minima
+    np.testing.assert_array_equal(data.reported_bounds().lower_censored & ~data.interval, kinds == "lower_limit")
 
 
 def test_add_distinct_beds_without_inventing_an_upper_endpoint():
@@ -127,8 +130,11 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
         rows = {r["EvidenceID"]: r for r in csv.DictReader(f)}
     marks = {f"OL-D{i:03}" for i in (1, 5, 7, 9, 15, 16, 17, 18, 25, 28, 29, 30, 33, 34, 35, 36,
                                       37, 38, 39, 50, 51, 76, 84, 97)}
-    assert set(rows) == {f"OL-{i:03}" for i in range(1, 147) if i not in {109, 141, 146}} | {
-        "OL-W", "OL-S", "OL-E", "OL-N"} | marks
+    audit = json.loads((data_directory() / record["audit"]).read_text())
+    assert Counter(r["Kind"] for r in rows.values()) == audit["reported_events"]
+    numbered = {key for key in rows if key.removeprefix("OL-").isdigit() and len(key) == 6}
+    assert numbered == {f"OL-{i:03}" for i in range(1, 147) if i not in {109, 141, 146}}
+    assert marks | {"OL-W", "OL-S", "OL-E", "OL-N"} <= rows.keys()
     assert sum(rows[i]["Limit_cm"] == "10" and rows[i]["Kind"] == "lower_limit" for i in marks) == 7
     assert sum(rows[i]["Limit_cm"] == "3" and rows[i]["Kind"] == "upper_limit" for i in marks) == 5
     assert sum((rows[i]["Lower_cm"], rows[i]["Upper_cm"]) == ("3", "10") for i in marks) == 12
@@ -140,7 +146,8 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert rows["OL-E"]["Limit_cm"] == "1"
     with (data_directory() / record["phases_file"]).open(newline="", encoding="utf-8") as f:
         phases = {p["EvidenceID"]: p for p in csv.DictReader(f)}
-    assert len(phases) == 456
+    assert Counter(r["Kind"] for r in phases.values()) == audit["bed_sums"]["phase_events"]
+    assert {r["SectionID"] for r in phases.values()} == rows.keys()
     near = phases["OL-N"]
     assert (near["Lower_cm"], near["Upper_cm"]) == ("5", "6")
     assert (near["SequenceScope"], near["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
@@ -149,7 +156,7 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
         for field in ("Lat", "Lon", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
             assert rows[key][field] == phases[key][field]
     # Table A.1 reports one texture per bed except the site 84 entry.
-    assert sum("Grain code " in row["Reference"] for row in phases.values()) == 420
+    assert sum("Grain code " in r["Reference"] for r in phases.values() if "Table A.1" in r["Reference"]) == 420
     assert "Grain code FA/CA." in phases["OL-047-B04"]["Reference"]
     assert "Grain code F." in phases["OL-055-B04"]["Reference"]
     assert "Grain code" not in phases["OL-084-B01"]["Reference"]
@@ -181,12 +188,15 @@ def test_corbetti_station_crosswalk_and_original_qualifiers():
     root = data_directory()
     verify_direct_sections(record)
     phase = read_phases(root / record["phases_file"])
-    assert len(phase.readings) == 44
-    assert sum(r.scope == "undifferentiated_distal" for r in phase.readings) == 6
-    assert verify(record) == 8
+    events = json.loads((root / record["audit"]).read_text())["reported_events"]
+    assert verify(record) == events["lower_limit"]
+    distal = {"TT-2", "CHT-1", "GGT-1", "BA-T3", "HKT-1", "WT-1"}
+    assert distal <= {r.evidence for r in phase.readings if r.scope == "undifferentiated_distal"}
 
     with (root / record["reported_file"]).open() as stream:
         rows = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    assert Counter(r["Kind"] for r in rows.values()) == events
+    assert Counter(r.section for r in phase.readings) == Counter(rows.keys())
     with (root / record["audit"]).with_name("field-marks.csv").open() as stream:
         marks = list(csv.DictReader(stream))
     assert len({r["SectionID"] for r in marks}) == len(marks) == 31

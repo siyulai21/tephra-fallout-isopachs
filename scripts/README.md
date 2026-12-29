@@ -12,18 +12,11 @@ See the [transfer review](../AGENTS.md#verify-and-preserve) before sharing work.
 
 Use the [section workflow](../docs/methods/section-evidence.md#reproduce) for the primary single field and joint layers. Minima constrain geometry and joint calibration. [Rebuild phase layers and fit overlays](#phase-layers-and-relief) before exporting changed evidence.
 
-The [signed source survey](../docs/methods/steered-survey.md) lives under `eruptions/<slug>/results/steered-phase-shapes/`. Fit into an empty location. Review every contour, the withheld scores by evidence type, the uncertainty checks and the field support. Preserve the case’s history. Enter a concise, case-specific assessment in [map-reviews.csv](../eruptions/map-reviews.csv) using the input and median grid SHA-256 values from `deposit.json` and the hash of the reviewed `artifacts.json`. An unchanged archived packet retains its recorded engine fingerprint. A resumed fit must match the running implementation. Resolve any difference in phase scope before publication. The catalogue builder checks all cases before writing. It replaces each primary section up to the heading `## Wrapped angular covariance archive`.
+The [signed source survey](../docs/methods/steered-survey.md) lives under `eruptions/<slug>/results/steered-phase-shapes/`. Fit into an empty location. Review every contour, the withheld scores by evidence type, the uncertainty checks and the field support. Preserve the case’s history. Enter a concise, case-specific assessment in [map-reviews.csv](../eruptions/map-reviews.csv) using the input and median grid SHA-256 values from `deposit.json` and the hash of the reviewed `artifacts.json`. An unchanged archived packet retains its recorded engine fingerprint. A resumed fit must match the running implementation. Resolve any difference in phase scope before publication. The publisher validates all cases before replacing their full pages. Keep persistent review text in the source records.
 
-```sh
-python -m scripts.publish_catalogue
-python -m scripts.publish_catalogue --verify
-python -m scripts.build_catalogue
-python -m scripts.build_catalogue --verify
-```
+For a [revised field survey](../data/README.md#publishing-an-expanded-survey), promote the verified inputs to the registry, preserve the signed earlier edition in `previous_inputs` and follow the [publication sequence](#phase-layers-and-relief). The catalogue verifies the registered method, data, grid, held-out predictions and volume calculations. Publish one current result directory per case.
 
-For a [revised field survey](../data/README.md#publishing-an-expanded-survey), promote the verified inputs to the registry, preserve the signed earlier edition in `previous_inputs` and rebuild the primary products above. The catalogue verifies the registered method, data, grid, held-out predictions and volume calculations. Publish one current result directory per case.
-
-For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. The publication tools preserve their checks, receipts and page sections. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
+For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. Historical receipts stay in their archived editions. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
 
 See [archive replay](../docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) for wrapped products. A competing Regional Reach fit uses its own identity and output folder. Its scores never fill a missing primary test.
 
@@ -35,23 +28,23 @@ The [hosted atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) reads [
 
 Open `#<slug>` for the default view or `#<slug>/Single` for the whole deposit. Old Survey links redirect to Single. Select a phase to inspect its evidence. Check site search, predicted thickness, citations and CSV downloads while serving only `docs/`.
 
-Use the [primary volume table](../comparisons/principal-volumes.csv) and `results/steered-phase-shapes/` in each case. The export checks the model, observation digest, grid digest, presentation, direct integral and segmented estimate. Each vent carries that edition’s geological review, numerical warnings, [bend counts](../docs/ADDING_METHOD.md#visual-and-geological-review-of-isopachs), four bulk volume estimates, and absolute log error, log loss and 95% coverage for withheld measured beds in geographic blocks and the outer band. The [primary model](../docs/methods/steered-single-field.md) gives marginal predictions only. Preserve the older wrapped intervals in their own reconstruction.
-
-The builder inverts the segmented curve outside the anchor, then traces each equivalent native threshold on the periodic log-thickness grid, interpolating four angular steps per native interval. It joins the north seam in the equal-area plane, simplifies each ring, checks its segment midpoints and converts to WGS84. Web lines are for inspection. For calculations use `displayed(read_grid(path), receipt["terminal"])` from [the map transform](../src/empirical_isopach/publication/segmented.py) with the signed grid and its deposit receipt. [Tests](../tests/test_public_catalogue.py) compare the export with source rows and check projected geometry, area and thickness. Review all three views with stations on and off before publishing.
+Use the [volume table](../comparisons/principal-volumes.csv) and signed case packet for survey diagnostics. Web vents carry edition identifiers and layer references. For survey calculations use `displayed(read_grid(path), receipt["terminal"])` from [the map transform](../src/empirical_isopach/publication/segmented.py). [Geometry tests](../tests/test_public_catalogue.py) trace survey contours separately. The atlas displays section and joint maps. Review all three views with stations on and off.
 
 ## Phase layers and relief
 
-From the repository root, update the phase maps after any change to the phase register. Run the following with a slug for a targeted rebuild or omit the slug to process the catalogue. Keep the geological interpretation for each eligible eruption in [phase-interpretations.json](../eruptions/phase-interpretations.json). Always keep/publish the joint fit whenever at least one mappable phase package distinguishable from `cumulative_all` (`ALL`/`undifferentiated`) is supported—never retire a joint fit just because another phase becomes unmappable. Remove a superseded map and its note together only if zero independently mappable phases remain.
+Commit the registered inputs before rebuilding each affected slug so the atlas can date the survey from Git. Keep its [interpretation](../eruptions/phase-interpretations.json) and joint map while any distinct package remains mappable. Remove a superseded joint map and its note together only when no distinct package remains mappable. Recompute [sparse contributions](../docs/methods/known-beds.md) before summing. A conditional pool and an excess field are mutually exclusive. Rebuild relief for new or moved vents.
 
 ```sh
 python -m scripts.publish_phases mazama
 python -m scripts.build_atlas_fits mazama
 python -m scripts.build_relief mazama
 python -m scripts.publish_catalogue
+python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue
+python -m scripts.build_catalogue --verify
 ```
 
-The [phase publisher](publish_phases.py) writes a whole-section field under `docs/sections/` for every register and a joint packet under `docs/phases/` wherever supported. It checks each spatial integral and scores training-only refits. Rebuild [fit overlays and click predictions](build_atlas_fits.py) whenever a section or phase packet changes. The catalogue verifies the source hash, segmented reference and component sums. The section field always supplies the volume reference. Check the [scope of the sums](../docs/methods/section-evidence.md) before release.
+The [phase publisher](publish_phases.py) writes a whole-section field under `docs/sections/` for every register and a joint packet under `docs/phases/` wherever supported. It checks each spatial integral and scores training-only refits. Rebuild [fit overlays and click predictions](build_atlas_fits.py) whenever a section or phase packet changes. The catalogue verifies the source hash, segmented reference and component sums. The section field supplies the comparison volume. Atlas sorting uses the opening map’s volume, which can be the joint sum. Check the [scope of the sums](../docs/methods/section-evidence.md) before release.
 
 The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
 

@@ -1,6 +1,6 @@
 """Check section metadata against source records without invoking a model."""
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -319,8 +319,23 @@ def test_hudson_section_contacts_do_not_assign_pulses():
 def expanded_rows(slug):
     edition = TABLES[slug]
     result = read(DATA / edition["reported_file"])
-    assert len({(r["Lon"], r["Lat"]) for r in result}) == len(result)
-    return {r["EvidenceID"]: r for r in result}
+    rows = {r["EvidenceID"]: r for r in result}
+    assert len(rows) == len(result) and all(rows)
+    audit = json.loads((DATA / edition["audit"]).read_text())
+    positions = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in result}
+    assert len(positions) == audit.get("distinct_fitted_coordinates", len(result))
+    if "reported_events" in audit:
+        assert Counter(r["Kind"] for r in result) == audit["reported_events"]
+    return rows
+
+
+def check_section_counts(slug, groups):
+    audit = json.loads((DATA / TABLES[slug]["audit"]).read_text())
+    counts = audit["section_completeness"]
+    for beds in groups.values():
+        assert len({r["SectionCompleteness"] for r in beds}) == 1
+    assert Counter(b[0]["SectionCompleteness"] for b in groups.values()) == counts["sections"]
+    assert Counter(r["SectionCompleteness"] for b in groups.values() for r in b) == counts["phase_rows"]
 
 
 def test_satsuma_fall_only_and_profile_bounds():
@@ -777,9 +792,12 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     assert retired == {"LST-518", "LST-551"}
     roesch = read(DATA / "audits/Laacher-See/second-review/roesch.csv")
     cores = {r["section"] for r in roesch}
-    assert len(added) == 15 and len(cores) == 4 and len(groups) == 171
+    assert len(added) == 15 and len(cores) == 4
+    check_section_counts("laacher-see", groups)
     updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
-    assert set(groups) == ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
+    reviewed = ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
+    assert reviewed <= groups.keys() and retired.isdisjoint(groups)
+    assert groups.keys() == expanded_rows("laacher-see").keys()
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -852,7 +870,7 @@ def test_minoan_join_only_isolated_four_pulse_exposure():
     assert {k for k in groups if k.startswith("EV-P")} == eligible.keys() - joined
     survey = expanded_rows("minoan")
     assert {k for k in survey if k.startswith("EV-")} == {"EV-S36"}
-    assert len(survey) == 168 and len(groups) == 191
+    check_section_counts("minoan", groups)
     anchor = eligible["EV-P1-36"]
     geod = Geod(ellps="WGS84")
     overlay = read(src / "overlay.csv")
@@ -2115,8 +2133,11 @@ def test_bounded_distal_beds_and_interim_ash():
         assert (b["SectionCompleteness"], b["SequenceScope"]) == ("complete", "undifferentiated_distal")
     assert groups["P03"][0]["SectionCompleteness"] == "partial"
     groups = sections("reventador-2002")
-    assert len(groups) == 68 and {"S4", "S5"}.isdisjoint(groups)
-    assert {k for k, (b,) in groups.items() if b["SectionCompleteness"] == "partial"} == (
+    ledger = read(DATA / "audits/reventador-2002/localities.csv")
+    assert groups.keys() == {r["accepted_id"] for r in ledger if r["accepted_id"]}
+    assert {"S4", "S5"}.isdisjoint(groups)
+    assert all(len({b["SectionCompleteness"] for b in beds}) == 1 for beds in groups.values())
+    assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == (
         {f"S{i}" for i in range(1, 48) if i not in (4, 5)} | {"SEQU"})
     for number in range(37, 48):
         bed, = groups[f"S{number}"]
@@ -4229,10 +4250,9 @@ def test_misti_sacarosa_station_registration_and_logged_beds():
     case = TABLES[slug]
     audit = (DATA / case["audit"]).parent
     groups = sections(slug)
-    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(groups) == 40 and groups.keys() == totals.keys()
-    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 40
-    assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 13
+    totals = expanded_rows(slug)
+    check_section_counts(slug, groups)
+    assert groups.keys() == totals.keys()
 
     def pixel(r):
         return [float(r["X_px"]), float(r["Y_px"]), 1.]
@@ -4285,9 +4305,9 @@ def test_zavaritskii_1831_sections_and_locations():
     case = TABLES[slug]
     audit = (DATA / case["audit"]).parent
     groups = sections(slug)
-    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert groups.keys() == totals.keys() and len(groups) == 36
-    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 36
+    totals = expanded_rows(slug)
+    check_section_counts(slug, groups)
+    assert groups.keys() == totals.keys()
     assert {k: r["Limit_cm"] for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
         "SM01118": "90", "B24": "25", "U-KOM1": "7", "U7608": "5", "C-31": "10",
     }
@@ -4339,8 +4359,9 @@ def test_monte_burney_mb1_sections_and_contacts():
     groups = sections(slug)
     audit = (DATA / case["audit"]).parent
     sites = {r["SectionID"]: r for r in read(audit / "sections.csv")}
-    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(groups) == 21 and groups.keys() == sites.keys() == totals.keys()
+    totals = expanded_rows(slug)
+    check_section_counts(slug, groups)
+    assert groups.keys() == sites.keys() == totals.keys()
     positions = defaultdict(set)
     for key, (r,) in groups.items():
         assert r["Phases"] == "undifferentiated" and r["SequenceScope"] == "undifferentiated_distal"

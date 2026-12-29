@@ -467,7 +467,7 @@ def phase_menu(payload, audit=""):
 
 
 def catalogue_dates():
-    """First registry entry and latest change to a primary field table on main."""
+    """First registry entry and latest phase edit in the published input history."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
@@ -476,14 +476,18 @@ def catalogue_dates():
         events = json.loads((DOCS / "atlas-index.json").read_bytes())["events"]
         return ({e["slug"]: e["added"] for e in events},
                 {e["slug"]: e["edited"] for e in events})
+    # Follow a publication merge to the parent supplying its entire input tree.
+    # A merge timestamp must not change an otherwise byte-identical export.
+    phases = "data/inputs/*-phases.csv"
+    revision = git("log", "-1", "--format=%H", "--", "data/datasets.json", phases).strip()
     added, edited = {}, {}
-    for line in git("log", "--first-parent", "--format=@%ct", "-U0", "--", "data/datasets.json").splitlines():
+    for line in git("log", "--first-parent", "--format=@%ct", "-U0", revision, "--", "data/datasets.json").splitlines():
         if re.fullmatch(r"@\d+", line):
             stamp = int(line[1:])
         elif match := re.match(r'^\+\s+"slug": "([^"]+)"', line):
             added[match[1]] = stamp
     for line in git("log", "--first-parent", "--format=@%ct", "--name-only",
-                    "--", "data/inputs/*-phases.csv").splitlines():
+                    revision, "--", phases).splitlines():
         if line.startswith("@"):
             stamp = int(line[1:])
         elif line:
