@@ -1,3 +1,5 @@
+> Historical survey. [Current section results](../../README.md) · [Original signed packet](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/fuji-aramaki/results/steered-phase-shapes/README.md). The original checksums refer to that revision.
+
 # Fuji Aramaki
 
 **Steered Phase Shapes** · 17 accepted observations · c. 400 cal BCE · Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits
@@ -50,4 +52,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/fuji-aramaki/results/steered-phase-shapes/median-grid.npz) · [Map, integration and display checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/fuji-aramaki/results/steered-phase-shapes/deposit.json) · [File checksums](artifacts.json)

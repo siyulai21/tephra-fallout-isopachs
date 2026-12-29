@@ -1,8 +1,6 @@
 # Taupō eruption
 
-**Eruption age** 232 CE · **Mapped fallout** Preserved fallout including late ash and the Galatea School lapilli. [Dating reference](https://doi.org/10.1177/0959683611425551)
-
-The heading describes the source survey. The primary reconstruction uses the full section register.
+**232 CE** · https://doi.org/10.1177/0959683611425551
 
 ## Primary reconstruction
 
@@ -69,49 +67,10 @@ The soft volume range is 39.02–156.1 km³, based on the whole-section single f
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
-## Source survey comparison
+[Volume and validation table](results/principal-volumes.csv) · [Whole-deposit contours and site predictions](../../docs/sections/taupo-232.json)
 
-Preserved fallout including late ash and the Galatea School lapilli
-
-The uncertainty, geological review and sensitivity tests below apply to this survey target.
-
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 268 observations · **60.58 km³ of bulk fallout** includes 20.18 km³ inside the 2.83 cm isopach and 40.41 km³ (66.7%) in the segmented exponential tail. The extended-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 55.07 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 60.58 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+## Principal thickness dataset
 
 [Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232) · [Field provenance](../../data/audits/taupo-232/hikurangi-provenance.json) · [Field audit and sensitivity](../../data/audits/taupo-232/PHASES.md)
 
 [Phase observations](../../data/inputs/taupo-232-phases.csv) · [277 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 264 partial
-
-The 4 cm contour encloses 256 of 268 survey sites. Tight proximal contours open to a broad eastern lobe across sparsely sampled water. The signed survey gives 9.31 cm at the Galatea School proxy, below the 30.48 cm minimum. Omission changes the whole-section estimate by 0.16 km³. Many surviving beds constrain only part of the eruption. **Limited contour support (extended-perimeter). More than half of the estimate depends on extrapolation.**
-
-The 4 cm outer contour encloses 256 of 268 accepted records. The largest gap between station bearings spans 114.6° clockwise from 210.2°. It accounts for **0.319 km³ (0.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
-
-### Geometry and prediction
-
-The median grid peaks at 329 cm at the vent. The nearest accepted site is 3.96 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
-
-| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
-|---|---:|---:|---:|---:|---:|
-| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
-
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
-
-| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 11 | 1.711 | 100.0% | 255 | 1.499 | 0.947 |
-| Quadrants | 11 | 1.591 | 100.0% | 255 | 1.191 | 0.916 |
-| Outer distance band | 11 | 2.173 | 100.0% | 54 | 1.617 | 1.950 |
-
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### How much depends on the thinning law?
-
-| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
-|---:|---:|---:|---:|
-| 248 | 56.08 | 2020 | 114.3 |
-
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 79 and 987 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
-
-![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
-
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

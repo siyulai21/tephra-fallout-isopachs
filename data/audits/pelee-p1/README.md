@@ -60,7 +60,7 @@ Bardintzeff et al. give 25 pumice samples and one flow. B1/2, B34/35 and B47/48 
 
 ## Which observations matter most?
 
-The [refits](sensitivity.csv) vary one interpretation or group at a time. All 30 Steered Phase Shapes fits use the same 720 bearings and 193 radii for the direct integral and terminal calculation. Each selects the quarter-perimeter rule afresh. The reference reproduces the [published estimate](../../../eruptions/pelee-p1/results/steered-phase-shapes/deposit.json) of 0.201 km³, including 0.0717 km³ beyond 26.9 cm. The terminal contour has only 33% of its perimeter inside the survey hull. The direct median integrates to 0.453 km³. The pointwise quartile integrals of 0.177 and 1.823 km³ give no joint volume interval.
+The [refits](sensitivity.csv) vary one interpretation or group at a time. All 30 Steered Phase Shapes fits use the same 720 bearings and 193 radii for the direct integral and terminal calculation. Each selects the quarter-perimeter rule afresh. The reference reproduces the [published estimate](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/pelee-p1/results/steered-phase-shapes/deposit.json) of 0.201 km³, including 0.0717 km³ beyond 26.9 cm. The terminal contour has only 33% of its perimeter inside the survey hull. The direct median integrates to 0.453 km³. The pointwise quartile integrals of 0.177 and 1.823 km³ give no joint volume interval.
 
 | Change from the accepted field survey | Terminal km³ | SW reach at 50 cm, km | Predicted cm at 77 |
 |---|---:|---:|---:|

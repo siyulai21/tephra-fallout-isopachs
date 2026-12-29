@@ -1,3 +1,5 @@
+> Historical survey. [Current section results](../../README.md) · [Original signed packet](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sunset-crater-1085/results/steered-phase-shapes/README.md). The original checksums refer to that revision.
+
 # Sunset Crater, c. 1085
 
 **Steered Phase Shapes** · 104 accepted observations · c. 1085 CE · Preserved fallout at 104 sites including five surveyed soil profiles
@@ -49,4 +51,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sunset-crater-1085/results/steered-phase-shapes/median-grid.npz) · [Map, integration and display checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sunset-crater-1085/results/steered-phase-shapes/deposit.json) · [File checksums](artifacts.json)

@@ -1,8 +1,6 @@
 # Mount Mazama climactic eruption
 
-**Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Climactic airfall including Oregon soils, distal cores and four provisional Banff profiles. [Dating reference](https://doi.org/10.1177/0959683615576230)
-
-The heading describes the source survey. The primary reconstruction uses the full section register.
+**7,682–7,584 cal yr BP** · https://doi.org/10.1177/0959683615576230
 
 ## Primary reconstruction
 
@@ -59,49 +57,10 @@ The soft volume range is 73.64–294.5 km³, based on the whole-section single f
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
-## Source survey comparison
+[Volume and validation table](results/principal-volumes.csv) · [Whole-deposit contours and site predictions](../../docs/sections/mazama.json)
 
-Climactic airfall including Oregon soils, distal cores and four provisional Banff profiles
-
-The uncertainty, geological review and sensitivity tests below apply to this survey target.
-
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 397 observations · **120 km³ of bulk fallout** includes 80.91 km³ inside the 1.19 cm isopach and 39.09 km³ (32.6%) in the segmented exponential tail. The quarter-perimeter screen retains 37 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 112.3 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 120 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+## Principal thickness dataset
 
 [Reported CSV](../../data/inputs/mazama-rainier-guide-reported.csv) · [Fitting CSV](../../data/inputs/mazama-rainier-guide-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/rainier-guide-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/LAKE-TRANSECT.md)
 
 [Phase observations](../../data/inputs/mazama-phases.csv) · [406 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 259 complete, 147 partial
-
-The 1 cm contour encloses 388 of 397 survey sites. On the west flank the survey gives 2.81 cm at Shadow Lake against 7–7.5 cm in the deep basin. Local focusing could contribute. The nested northeast lobe also underpredicts thick sections near Banff. Neither setting resolves the downwind thinning alone.
-
-The 1 cm outer contour encloses 388 of 397 accepted records. The largest gap between station bearings spans 63.2° clockwise from 164.6°. It accounts for **2.49 km³ (2.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
-
-### Geometry and prediction
-
-The median grid peaks at 1.51e+03 cm at the vent. The nearest accepted site is 3.27 km from this peak. Check the [station predictions](results/steered-phase-shapes/sites.csv) before interpreting a maximum between sites.
-
-| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
-|---|---:|---:|---:|---:|---:|
-| Displayed | 11/11 | 11 | 0 (0) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
-
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/steered-phase-shapes/support.json) · [Each contour and its field support](results/steered-phase-shapes/README.md#shape-and-field-support)
-
-| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 62 | 1.732 | 90.6% | 133 | 0.647 | 1.132 |
-| Quadrants | 62 | 1.948 | 95.8% | 133 | 1.069 | 1.579 |
-| Outer distance band | 28 | 1.482 | 96.4% | 2 | 0.374 | 0.973 |
-
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
-
-### How much depends on the thinning law?
-
-| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
-|---:|---:|---:|---:|
-| 132 | 112.6 | 431.2 | 431.2 |
-
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 78.1 and 255 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
-
-![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
-
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)

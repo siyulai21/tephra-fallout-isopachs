@@ -18,7 +18,7 @@ Apply these checks to existing and new methods for every eruption. Judge each is
 3. **Challenge the interpretation.** Read the [geological screen](methods/contour-naturalness.md#when-to-withhold-a-recommendation) for repeated oscillations, extreme extrapolation and replicated reversals. Withhold a recommendation while any such conflict remains. A confirmed artefact can disqualify a method even when its prediction score improves. Compare both flanks and opposing bearings at like distances. Overlay actual values, qualifiers and documented non-detections. Separate a survey gap from a searched absence. Check any wind inference against independent, phase-matched evidence. Query the field at conflicting sites and withhold influential stations or sectors. Avoid hand clipping, imposed axes and invented zeroes.
 4. **Report the two judgments together.** Identify the level, scale, observations, strongest contrary evidence and remaining test. Pair this with held-out geographic and directional scores, coverage, one-sided minima, known-deposit recovery and changes in direct and thickness–√area volumes. A median line can miss individual noisy beds. Look for coherent spatial errors and consequential unsupported volume. Treat cases used to design the change as development evidence.
 
-[Catalogue review](../eruptions/README.md) · [Vesuvius example](../eruptions/vesuvius-1631/README.md#geometry-and-prediction) · [Publication policy](maintenance/README.md)
+[Catalogue review](../eruptions/README.md) · [Vesuvius example](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c998c758d1f1bb2876f2b1452c56118117e54d53/eruptions/vesuvius-1631/README.md#geometry-and-prediction) · [Publication policy](maintenance/README.md)
 
 ## Quantifying contour shape
 

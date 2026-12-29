@@ -5,6 +5,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import StringIO
 import json
+import zlib
 from urllib.parse import unquote, urlsplit
 
 import numpy as np
@@ -13,9 +14,9 @@ from shapely.geometry import Polygon
 
 from empirical_isopach.core.catalog import data_directory, datasets
 from empirical_isopach.core.projection import make_laea_transform
-from empirical_isopach.publication.segmented import displayed, target_root
-from empirical_isopach.visualization.deposit_field import read_grid
-from empirical_isopach.visualization.deposit_maps import UNDER, colours
+from empirical_isopach.publication.segmented import SegmentedMap, target_root
+from empirical_isopach.visualization.deposit_field import PolarField
+from empirical_isopach.visualization.deposit_maps import UNDER
 from scripts import build_catalogue as export
 
 
@@ -120,7 +121,7 @@ def test_only_inverse_projected_positions_allow_a_rounding_unit():
 
 @pytest.fixture(scope="module")
 def catalogue():
-    return export.compile_catalogue(survey_contours=True)
+    return export.compile_catalogue(include_contours=True)
 
 
 def test_downloads_and_every_published_level(catalogue):
@@ -179,69 +180,51 @@ def test_downloads_and_every_published_level(catalogue):
             if name is None:
                 name = props["name_prefix"] + site
             assert (site, name) == (row["site_id"], row["site_name"])
-        base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
-        receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
-        assert properties["model"] == receipt["model"] == export.MODEL
-        assert properties["input_sha256"] == receipt["input_sha256"]
-        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == grids[slug]
-        assert properties["review"].strip()
-        assert properties.get("phases_file") == record.get("phases_file")
-        if all(row["qualifier"] == "lower_limit" for row in accepted):
-            scores = json.loads((base / "report.json").read_bytes())["validation"]
-            for design in ("geographic", "distal"):
-                assert properties[f"{design}_measured_coverage95"] is None
-                assert properties[f"{design}_measured_negative_log_score"] is None
-                assert properties[f"{design}_minimum_nll"] == pytest.approx(scores[design]["minimum_nll"])
-        support = json.loads((base / "support.json").read_bytes())
-        for key in ("geometry", "thin_geometry"):
-            stats = support[key]
-            turns = stats["by_scale"]["2pct"]
-            assert properties["bends"][key] == dict(
-                levels=stats["levels"], resolved=stats["resolved_levels"], loops=stats["loops"],
-                inward=turns["inward_45"]["bends"], outward=turns["outward_90"]["bends"],
-            )
-        if not receipt["outer_contour"]["target_met"] or not receipt["integration_passed"]:
-            assert properties["caution"]
-        assert "draw_lower95_km3" not in properties and "draw_upper95_km3" not in properties
-        assert properties["median_map_km3"] == receipt["median_map_volume_km3"]
-        with (base / "volume-methods/volume-methods.csv").open(encoding="utf-8", newline="") as stream:
-            laws = {r["method"]: r for r in csv.DictReader(stream) if r["selected_band"] == "True"}
-        assert [k for k, r in laws.items() if r["principal"] == "True"] == ["anchored segmented exponential"]
-        t = receipt["terminal"]
-        assert properties["principal_volume_km3"] == pytest.approx(t["volume_km3"])
-        assert properties["terminal_cm"] == pytest.approx(t["outer_cm"])
-        assert properties["tail_km3"] == pytest.approx(t["distal_km3"])
-        assert float(laws["anchored segmented exponential"]["volume_km3"]) == pytest.approx(t["volume_km3"])
-        for method in ("multi-segment exponential", "power law", "Weibull"):
-            law = laws[method]
-            assert properties["contour_screen"] == law["screen"]
-            estimate = properties[method.lower().replace("-", "_").replace(" ", "_") + "_km3"]
-            if law["volume_km3"]:
-                assert estimate == pytest.approx(float(law["volume_km3"]), rel=1e-12)
-            else:
-                assert estimate is None
-        levels = receipt["map_views"]["full"]["visible_levels_cm"]
+        raw = (export.DOCS / "sections" / f"{slug}.json").read_bytes()
+        section = json.loads(raw)
+        assert properties["model"] == export.MODEL
+        assert properties["section_digest"] == sha256(raw).hexdigest()
+        assert properties["input_sha256"] == sha256((export.DATA / record["file"]).read_bytes()).hexdigest()
+        assert properties["section_sha256"] == sha256((export.DATA / record["phases_file"]).read_bytes()).hexdigest()
+        assert properties["phases_file"] == record["phases_file"]
+        levels = [line["cm"] for line in section["lines"]]
         assert [line["properties"]["cm"] for line in lines] == levels
-        bands = properties["observation_bands"]
+        bands = section["observation_bands"]
         assert [band["lower_cm"] for band in bands] == [None, *levels]
         assert [band["upper_cm"] for band in bands] == [*levels, None]
-        all_levels = receipt["levels_cm"]
-        palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
-        assert [band["color"] for band in bands] == [UNDER, *(palette[level] for level in levels)]
-        assert set(vent["properties"]["views"]) == set(receipt["map_views"])
-        field = displayed(read_grid(base / "median-grid.npz"), t)
-        assert receipt["segmented_map"]["quadrature_km3"] == pytest.approx(t["volume_km3"], rel=1.e-4)
-        assert receipt["segmented_map"]["max_area_relative_error"] < 1.e-4
+        assert bands[0]["color"] == UNDER
+        assert all(b["color"] for b in bands)
+        assert section["bends"]["geometry"]["levels"] == len(levels)
+        assert section["bends"]["thin_geometry"]["levels"] == 3
+        assert section["quadrature_km3"] == pytest.approx(section["km3"], rel=1.e-4)
+        # Reconstruct the actual signed web field and check the published lines
+        # against its native polar nodes and segmented area transformation.
+        binary = (export.DOCS / "fits" / f"{slug}.bin").read_bytes()
+        assert sha256(binary).hexdigest() == grids[slug]
+        grid = json.loads(zlib.decompress(binary))
+        assert grid["vent"] == pytest.approx(vent["geometry"]["coordinates"])
+        packed = grid["fields"]["Single"]
+        radii = np.asarray(grid["radii"])
+        # Integrate the segmented tail directly, through the last partial
+        # interval at the Earth boundary, for every published whole deposit.
+        from scipy.integrate import quad
+        edge, height, rate = section["outer_sqrt_area_km"], section["anchor_cm"], section["rate"]
+        limit = np.sqrt(np.pi) * radii[-1]
+        tail = 0.
+        while edge < limit:
+            end = min(limit, edge + np.log(4) / rate)
+            tail += quad(lambda r: 2*r*height*np.exp(-rate*(r-edge)), edge, end)[0] * 1e-5
+            edge, height, rate = end, height / 4, rate / np.sqrt(2)
+        assert tail == pytest.approx(section["tail_km3"], rel=1e-8)
+        z = np.asarray(packed["delta"]).reshape(len(radii), -1).cumsum(0).cumsum(1)
+        roots = np.cumsum(packed["ranks"]) / 10000.
+        roots[-1] = section["outer_sqrt_area_km"]
+        logs = np.log(section["anchor_cm"]) - np.expm1(np.linspace(packed["extent"], 0, len(roots)))
+        t = dict(method=section["method"], outer_cm=section["anchor_cm"],
+                 outer_sqrt_area_km=roots[-1], rate_per_km=section["rate"])
+        field = SegmentedMap(PolarField(radii, z / (2000 * np.log(10)), 1.), t, ranks=(logs, roots))
         forward = make_laea_transform(*vent["geometry"]["coordinates"])[0]
-        for name, frame in receipt["map_views"].items():
-            left, bottom, right, top = frame["bounds_km"]
-            lon, lat = np.asarray(properties["views"][name]).T
-            # At five decimal places, forward projection should recover the
-            # original plot window to within one metre.
-            np.testing.assert_allclose(forward.transform(lon, lat),
-                                       [[left, left, right, right], [bottom, top, bottom, top]],
-                                       rtol=0, atol=.001)
         for line in lines:
             for path in line["geometry"]["coordinates"]:
                 lon, lat = np.asarray(path).T
@@ -261,28 +244,27 @@ def test_downloads_and_every_published_level(catalogue):
 
 
 def test_atlas_scores_are_measured_beds_from_the_same_model_and_input(catalogue):
+    with (export.ROOT / "comparisons/principal-volumes.csv").open() as stream:
+        rows = {r["eruption"]: r for r in csv.DictReader(stream)}
     for feature in catalogue[1]:
         if feature["geometry"]["type"] != "Point":
             continue
         p = feature["properties"]
-        packet = export.ROOT / "eruptions" / p["slug"] / "results" / export.MODEL
-        report = json.loads((packet / "report.json").read_bytes())
-        assert p["phase_steering"] is report["fit"]["steered"]["transport"]
-        assert p["narrow_crest"] is report["fit"]["steered"]["narrow_crest"]
-        assert p["steered_minimum_support"] is report["fit"]["steered"]["minimum_support"]
-        with (packet / "folds.csv").open(encoding="utf-8") as stream:
-            folds = list(csv.DictReader(stream))
-        assert folds and all(r["eruption"] == p["slug"] and r["model"] == p["model"]
-                             and r["input_sha256"] == p["input_sha256"] for r in folds)
-        for design in ("geographic", "distal"):
-            rows = [r for r in folds if r["design"] == design and int(r["measured"])]
-            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95"),
-                                ("absolute_log_error", "measured_absolute_log_error")):
-                actual = p[f"{design}_measured_{key}"]
-                if rows:
-                    assert actual == pytest.approx(np.mean([float(r[metric]) for r in rows]), rel=1e-8)
+        row = rows[p["slug"]]
+        section = json.loads((export.DOCS / "sections" / (p["slug"] + ".json")).read_bytes())
+        assert row["section_digest"] == p["section_digest"]
+        assert row["input_sha256"] == p["input_sha256"]
+        assert float(row["principal_volume_km3"]) == section["km3"]
+        assert section["scores"]
+        for score in section["scores"]:
+            prefix = score["design"] + "_" + score["kind"]
+            assert 0 <= score["available"] <= score["eligible"]
+            for k in ("eligible", "available", "single"):
+                cell = row[prefix + "_" + k]
+                if score[k] is None:
+                    assert not cell
                 else:
-                    assert actual is None
+                    assert float(cell) == pytest.approx(score[k])
 
 
 def test_web_atlas_rejects_an_archived_model_even_with_current_inputs():
@@ -414,7 +396,7 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         assert not lines and "unit" not in event
         assert not {"review", "unit", "principal_volume_km3", "tail_km3"} & props.keys()
         assert props["section_digest"] == sha256((docs / "sections" / f"{slug}.json").read_bytes()).hexdigest()
-        assert props["median_grid_sha256"] == event["grid"]
+        assert sha256((docs / "fits" / f"{slug}.bin").read_bytes()).hexdigest() == event["grid"]
         assert all(f["properties"]["slug"] == slug for f in detail["features"])
         assert len(detail["sources"]) == len(sites["properties"]["sites"]) == event["sites"]
         single = json.loads((docs / "sections" / f"{slug}.json").read_bytes())

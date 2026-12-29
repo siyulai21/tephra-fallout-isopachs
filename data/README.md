@@ -44,7 +44,7 @@ The [Calbuco survey](audits/calbuco-2015/TEPU.md) adds two falls at the Tepu tre
 
 Use one primary field per eruption. Register the revised reported and fitting CSVs directly in [datasets.json](datasets.json). Preserve the source evidence, the definition of the mapped fall, both file hashes and the phase register hash in the audit. Link the section decisions and sensitivity tests through `accounts` in that audit. Each physical section contributes at most one constraint to the primary fit.
 
-Check the current default with `tephra-isopachs methods` and follow the [publication procedure](../scripts/README.md). Fit by slug in a fresh directory. Review the three map scales and held-out predictions before replacing the primary packet and its signed review. Rebuild and verify both catalogues, the master observations, the case pages, the web maps and the PDF atlas. Earlier method comparisons are available from the case histories.
+Run the [section publication procedure](../scripts/README.md#phase-layers-and-relief) once per revised register. Review all three map scales, bounds and held-out predictions. Rebuild and verify both catalogues, the master observations, case pages, citations and web maps.
 
 ## Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
