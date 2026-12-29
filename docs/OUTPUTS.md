@@ -50,7 +50,7 @@ Flag the median if it disagrees with the independent mean by ≥1.5%, the coarse
 
 ## Thickness–√area extrapolations
 
-`volume-methods/thickness-area.png` shows the median profile, selected ranks, anchored segmented exponential and three other continuations. In the SPS `volume-methods.csv`, `principal` selects only the anchored segmented estimate. `selected_band` groups that estimate, the direct integral and the three alternative laws on the same screen. `contour-selection.csv` retains all candidates. [Terminal screen](methods/steered-single-field.md#anchored-segmented-exponential) · [Historical screens and comparison laws](methods/wrapped-volume.md)
+`volume-methods/profiles.csv` records the median profile. In the SPS `volume-methods.csv`, `principal` selects only the anchored segmented estimate. `selected_band` groups that estimate, the direct integral and the three alternative laws on the same screen. `contour-selection.csv` retains all candidates. [Terminal screen](methods/steered-single-field.md#anchored-segmented-exponential) · [Historical screens and comparison laws](methods/wrapped-volume.md)
 
 ## Trace the fit back to the observations
 

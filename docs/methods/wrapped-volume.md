@@ -18,9 +18,9 @@ $$
 V=10^{-5}\int_{T_m\ge t_*}T_m(s)\,dA+10^{-5}\int_{x_*}^{X}2x f(x)\,dx.
 $$
 
-The second term counts whole columns thinner than the anchor. Integrating $A(t)$ from zero to $t_*$ would also count the base of every thicker column, adding $10^{-5} t_* A(t_*)$ km³. The [Novarupta comparison](../../comparisons/novarupta-1912/README.md#three-ways-to-count-a-centimetre) uses both quantities to test whether separate layer curves could sum to the mapped deposit.
+The second term counts whole columns thinner than the anchor. Integrating $A(t)$ from zero to $t_*$ would also count the base of every thicker column, adding $10^{-5} t_* A(t_*)$ km³. The [Novarupta comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/novarupta-1912/README.md#three-ways-to-count-a-centimetre) uses both quantities to test whether separate layer curves could sum to the mapped deposit.
 
-To compare the same thickness across cases, first check the anchor. For example, at a 2 cm anchor the exponential integral includes columns between 1 and 2 cm. At a 0.5 cm anchor it omits the mapped columns between 0.5 and 1 cm. The [Novarupta and catalogue comparison](../../comparisons/novarupta-1912/EXPONENTIAL.md) takes both cases into account.
+To compare the same thickness across cases, first check the anchor. For example, at a 2 cm anchor the exponential integral includes columns between 1 and 2 cm. At a 0.5 cm anchor it omits the mapped columns between 0.5 and 1 cm. The [Novarupta and catalogue comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/novarupta-1912/EXPONENTIAL.md) takes both cases into account.
 
 Each estimate uses the same mapped core at the outer anchor. A whole-profile sensitivity retains the mapped core inside the thickest selected contour and integrates its reanchored law through the fitted and distal parts. The case tables give both versions and the fitted coefficients.
 
@@ -34,7 +34,7 @@ The selected contours are correlated outputs of one spatial fit. Rank prediction
 
 ## Can the curve predict thickness at a particular place?
 
-An area law leaves the locations of the columns unspecified. One [development comparison](../../comparisons/distal-tails/README.md) keeps the ordering of the direct median map. At a site with mapped thickness $t<t_*$, use $x=\sqrt{A(t)}$ in the reanchored final exponential. This retains the nested shapes and changes the labels on their boundaries. Provided no thin level occupies positive area, the resulting map has [the intended volume](../../comparisons/distal-tails/CHECKS.md). A better fit at sampled points can still give a poorer whole-deposit integral.
+An area law leaves the locations of the columns unspecified. One [development comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/distal-tails/README.md) keeps the ordering of the direct median map. At a site with mapped thickness $t<t_*$, use $x=\sqrt{A(t)}$ in the reanchored final exponential. This retains the nested shapes and changes the labels on their boundaries. Provided no thin level occupies positive area, the resulting map has [the intended volume](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/distal-tails/CHECKS.md). A better fit at sampled points can still give a poorer whole-deposit integral.
 
 ## Reproduce a case
 

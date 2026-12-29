@@ -92,4 +92,4 @@ Upwind is opposite the transport direction for a given phase, height range and t
 
 Distinguish **angular coverage** from **radial reach**. Plot each off-vent bearing against distance. A shoreline can stop sampling beyond a certain radius even where nearer sections span the compass. A geographic holdout can create an empty sector where the actual survey has none. Recompute coverage from training sites in each fold and inspect the full survey separately. The [sparse-flank experiment](../src/empirical_isopach/models/sparse-flank.md) tests both cases.
 
-The [comparison tool](../src/empirical_isopach/models/README.md#run-a-comparison) reports the observation classes and land fraction separately. [Vesuvius and Tajogaite](../comparisons/README.md#what-a-missing-sector-means) illustrate the distinction.
+The [comparison tool](../src/empirical_isopach/models/README.md#run-a-comparison) reports the observation classes and land fraction separately. [Vesuvius and Tajogaite](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/README.md#what-a-missing-sector-means) illustrate the distinction.

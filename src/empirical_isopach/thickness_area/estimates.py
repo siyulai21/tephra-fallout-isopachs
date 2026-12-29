@@ -23,7 +23,7 @@ from .contours import SCREENS, rank_table, select_ranks, superlevels
 PROTOCOL = "wrapped-all-site-thickness-area-v2"
 FAMILIES = ("multi-segment exponential", "power law", "Weibull")
 DIRECT = "whole-Earth integration"
-ESTIMATE_FILES = ("contour-selection.csv", "volume-methods.csv", "thickness-area.png", "profiles.csv")
+ESTIMATE_FILES = ("contour-selection.csv", "volume-methods.csv", "profiles.csv")
 
 
 def algorithm_sha256():
@@ -33,7 +33,6 @@ def algorithm_sha256():
         "classical_thinning.py",
         "contours.py",
         "estimates.py",
-        "plots.py",
         "terminal.py",
     )
     return sha256(b"".join(name.encode() + (root / name).read_bytes() for name in files)).hexdigest()
@@ -120,14 +119,19 @@ def verified_estimates(fit, output, *, archived=False):
     expected = ("de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a"
                 if archived else algorithm_sha256())
     try:
-        receipt = json.loads((output / "volume-methods.json").read_text())
+        path = output / "volume-methods.json"
+        receipt = json.loads(path.read_text())
         hashes = receipt["artifacts_sha256"]
+        files = set(ESTIMATE_FILES)
+        plot = "thickness-area.png"
+        if archived:
+            files.add(plot)
         return (
             receipt["protocol"] == PROTOCOL
             and receipt["algorithm_sha256"] == expected
             and receipt["native_manifest_sha256"] == digest(fit / "artifacts.json")
-            and set(hashes) == set(ESTIMATE_FILES)
-            and all(digest(output / name) == hashes[name] for name in ESTIMATE_FILES)
+            and set(hashes) == files
+            and all(digest(output / name) == hashes[name] for name in files)
         )
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -145,8 +149,9 @@ def publish_estimates(fit, output, data, meta):
 def replace_estimates(stage, output):
     """Install the new receipt last and remove a verified obsolete generated table."""
     receipt = output / "volume-methods.json"
-    obsolete = output / "source-stations.csv"
-    if receipt.is_file() and obsolete.is_file():
+    for obsolete in (output / "source-stations.csv", output / "thickness-area.png"):
+        if not (receipt.is_file() and obsolete.is_file()):
+            continue
         try:
             old_hash = json.loads(receipt.read_text())["artifacts_sha256"].get(obsolete.name)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -158,8 +163,6 @@ def replace_estimates(stage, output):
 
 
 def write_estimates(fit, stage, data, meta):
-    from .plots import plate
-
     manifest = json.loads((fit / "artifacts.json").read_text())
     if manifest["identity"].get("observation_model") != OBSERVATION_MODEL:
         raise ValueError("Volume estimates require a current all-site wrapped fit")
@@ -170,7 +173,7 @@ def write_estimates(fit, stage, data, meta):
     stop = np.sqrt(np.pi) * field.radii[-1]
     shared = dict(input_sha256=meta["input_sha256"])
     direct_row = dict(method=DIRECT, volume_km3=direct, **shared)
-    rows, details, curves = [direct_row], {}, {}
+    rows, details = [direct_row], {}
     bands = {s: select_ranks(ranks, coverage) for s, coverage in SCREENS.items()}
     principal = next((s for s in ("survey-majority", "site-brackets-only") if bands[s].size), None)
     steered = manifest["identity"].get("model") == STEERED
@@ -190,8 +193,7 @@ def write_estimates(fit, stage, data, meta):
         ranks[screen] = False
         ranks.loc[indices, screen] = True
         if len(indices):
-            values, laws, detail = fit_band(ranks.iloc[indices], stop)
-            curves[screen], details[screen] = laws, detail
+            values, _, details[screen] = fit_band(ranks.iloc[indices], stop)
             rows.extend(dict(**q, screen=screen, principal=screen == principal, **shared) for q in values)
     direct_row.update(principal=True, screen="entire Earth", distal_km3=None)
     if principal is None:
@@ -207,7 +209,6 @@ def write_estimates(fit, stage, data, meta):
     frame.to_csv(stage / "volume-methods.csv", index=False)
     ranks.to_csv(stage / "contour-selection.csv", index=False)
     # Sample the complete direct profile separately from the observation-defined fit candidates.
-    # The most distal map can be many orders of magnitude thinner than the displayed panel.
     highest, lowest = field.log10_cm.max(), field.log10_cm.min()
     display_floor = max(lowest, -12.0)
     log_levels = np.unique(
@@ -222,18 +223,6 @@ def write_estimates(fit, stage, data, meta):
     direct_area = superlevels(field, levels)[0]
     profile = pd.DataFrame(dict(thickness_cm=levels, direct_area_km2=direct_area))
     profile.to_csv(stage / "profiles.csv", index=False)
-    totals = frame[frame.selected_band if steered else frame.principal].set_index("method").volume_km3
-    plate(
-        native["eruption"],
-        ranks,
-        principal,
-        curves.get(principal, {}),
-        stop,
-        profile,
-        totals,
-        stage / "thickness-area.png",
-        presentation=native.get("presentation"), terminal=terminal,
-    )
     receipt = dict(
         protocol=PROTOCOL,
         algorithm_sha256=algorithm_sha256(),

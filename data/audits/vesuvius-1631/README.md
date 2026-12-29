@@ -82,6 +82,8 @@ The [published build](https://github.com/siyulai21/tephra-fallout-isopachs/actio
 
 After seeing the extreme tail we tried the existing dispersed transport option on the same input and distal partition (52 training, 19 test, two buffered). Both standard and candidate maps undershot all eight measurements and cleared seven of eleven minima. Mean measured negative log score improved from 1.486 to 1.356. Mean 95% log width fell from 4.88 to 4.02 at 8/8 coverage. At Monticchio the withheld map prediction rose from 0.083 to 0.261 cm. The candidate's conditional interval was 0.394–47.8 km³ with just 2,048 draws. The unequal draw budgets and prior exposure make this a development comparison. Keep the standard crosswind-polar fallback and the earlier 35-survey experiment unchanged.
 
+Replay with the [original transport code](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/benchmarks/compare_transport.py) at `5b8efd336`.
+
 ```python
 from benchmarks.compare_transport import complete, distal, DISPERSED, using_numerics
 

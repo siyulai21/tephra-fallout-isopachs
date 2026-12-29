@@ -109,6 +109,11 @@ def test_refuse_mixed_editions_and_changed_splits(tmp_path, standalone):
         scores.loc[0, "split_sha256"] = "changed"
         with pytest.raises(ValueError, match="partition"):
             packet.folds(record["path"], data, meta, record["slug"], signed=scores)
+    volumes = folder / "volume-methods"
+    assert packet.verified_volumes(folder, volumes)
+    with (volumes / "profiles.csv").open("ab") as stream:
+        stream.write(b"changed")
+    assert not packet.verified_volumes(folder, volumes)
     (folder / "volume-methods/volume-methods.json").write_text('{"protocol":"other"}')
     with pytest.raises(FileExistsError, match="another model"):
         packet.calculate(record["path"], folder, folder / "volume-methods")
@@ -173,7 +178,9 @@ def test_primary_publication_matches_each_map_and_case():
 def test_standalone_packet_map_checks(standalone):
     record, folder = standalone
     assert not list(folder.glob("*.png"))
-    assert (folder / "volume-methods/thickness-area.png").is_file()
+    assert not (folder / "volume-methods/thickness-area.png").exists()
+    assert (folder / "volume-methods/profiles.csv").is_file()
+    assert "thickness-area.png" not in (folder / "README.md").read_text()
     receipt = json.loads((folder / "deposit.json").read_bytes())
     assert "figure_sha256" not in receipt
     support = json.loads((folder / "support.json").read_bytes())

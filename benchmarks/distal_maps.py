@@ -1,11 +1,6 @@
-"""Reconstruct the missing training-only median maps for the 35 archived distal splits."""
+"""Reconstruct the training-only map for the Reventador outer holdout."""
 
-import argparse
-import csv
-import io
 import json
-import subprocess
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -21,46 +16,7 @@ from src.empirical_isopach.models.wrapped_angular.validation import partitions
 from src.empirical_isopach.visualization.deposit_field import read_grid, sample_field, write_map_grid
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDY = ROOT / "comparisons/distal-tails"
-NOVARUPTA = "novarupta-1912"
 ENGINE = "6aa38834e898f125e9d373b9a7b13b995472c4d0d5d2625573f7e304bc316abb"
-
-
-CATALOGUE = "c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867"
-# Freeze membership independently of the experiment outputs at 24e9d953.
-DISTAL_CASES = frozenset("""
-aira-osumi aniakchak-1931-t1 askja-1875 aso-4 b-tm calbuco-2015 campanian-ignimbrite
-cordon-caulle-2011 el-chichon-1982 fuji-1707 hudson-1991 hunga-2022 ilopango-tbj kikai-akahoya
-laacher-see mazama minoan mocho-enco mocho-huilo mocho-neltume mocho-pirehueico
-mount-st-helens-1980 novarupta-1912 pinatubo-1991-layer-c sakurajima-anei sakurajima-bunmei
-sakurajima-satsuma shikotsu-1 tajogaite-2021 tambora taupo-232 toya veidivotn-1477
-vesuvius-pollena-472 ytt
-""".split())
-
-
-def study_roster():
-    """Permit new catalogue rows only if the original CSV is recoverable byte for byte."""
-    with io.StringIO(subprocess.check_output(
-            ["git", "show", "28e0cbbea61bfec63c531d5b7d2e333d393e1e1f:comparisons/wrapped-volumes.csv"],
-            cwd=ROOT, text=True)) as stream:
-        reader = csv.DictReader(stream)
-        original = io.StringIO(newline="")
-        writer = csv.DictWriter(original, fieldnames=reader.fieldnames, lineterminator="\n")
-        writer.writeheader()
-        cases = {}
-        for row in reader:
-            if row["eruption"] in DISTAL_CASES:
-                cases[row["eruption"]] = row["input_sha256"]
-                writer.writerow(row)
-    if len(cases) != 35 or sha256(original.getvalue().encode()).hexdigest() != CATALOGUE:
-        raise ValueError("Use the catalogue identified in comparisons/distal-tails/PLAN.md")
-    return cases
-
-
-def roster():
-    if engine_sha256() != ENGINE:
-        raise ValueError("Use the model identified in comparisons/distal-tails/PLAN.md")
-    return study_roster()
 
 
 def grid_path(destination, slug, block):
@@ -125,24 +81,3 @@ def recover(destination, slug, expected, block=None):
             or not np.isfinite(field.log10_cm).all() or not np.isfinite(native - archived).all()):
         raise ValueError(f"Invalid grid or site predictions for {slug}")
     return train, test, field, native, receipt, float(np.max(np.abs(native - archived)))
-
-
-def main():
-    cases = roster()
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("destination", type=Path)
-    selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--only", nargs="+", choices=cases)
-    selection.add_argument("--geographic", nargs="+", type=int, choices=range(4),
-                           help="Additional Novarupta blocks instead of distal maps")
-    args = parser.parse_args()
-    if args.geographic:
-        for block in args.geographic:
-            reconstruct(args.destination, NOVARUPTA, cases[NOVARUPTA], block)
-        return
-    for slug in args.only or cases:
-        reconstruct(args.destination, slug, cases[slug])
-
-
-if __name__ == "__main__":
-    main()

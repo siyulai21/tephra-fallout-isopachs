@@ -162,11 +162,13 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None, wrapped_page
                    figure_sha256=digest(folder / "deposit.png"))
     write_json(folder / "deposit.json", receipt)
     if wrapped_page:
-        (folder / "README.md").write_text(deposit_page(name, receipt, read_json(folder / "report.json")))
+        archived_plot = (folder / "volume-methods/thickness-area.png").is_file()
+        (folder / "README.md").write_text(
+            deposit_page(name, receipt, read_json(folder / "report.json"), archived_plot=archived_plot))
     return receipt
 
 
-def deposit_page(name, receipt, report):
+def deposit_page(name, receipt, report, *, archived_plot=False):
     lo, _, hi = receipt["thickness_band"]["volumes_km3"]
     volume = receipt["median_map_volume_km3"]
     lower, upper = report["conditional_interval95_km3"]
@@ -209,8 +211,10 @@ def deposit_page(name, receipt, report):
         "",
         "## Thickness–area extrapolations",
         "",
-        "![Thickness versus square root of area and bulk fallout volumes](volume-methods/thickness-area.png)",
-        "",
+    ])
+    if archived_plot:
+        lines.extend(["![Thickness versus square root of area and bulk fallout volumes](volume-methods/thickness-area.png)", ""])
+    lines.extend([
         "[Four bulk volume estimates](volume-methods/volume-methods.csv) · "
         "[Contour selection](volume-methods/contour-selection.csv) · [Volume calculation details](volume-methods/volume-methods.json)",
         "",

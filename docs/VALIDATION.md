@@ -4,13 +4,13 @@ For the primary [section fits](methods/section-evidence.md#development-compariso
 
 ## Signed source surveys
 
-For survey [Steered Phase Shapes](methods/steered-single-field.md), start with the [matching holdouts](../comparisons/steered-survey.csv) and the [mapped and extrapolated volumes](../comparisons/principal-volumes.csv). Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare transport trend to smooth narrow with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
+For survey [Steered Phase Shapes](methods/steered-single-field.md), start with the [matching holdouts](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/steered-survey.csv) and the [mapped and extrapolated volumes](../comparisons/principal-volumes.csv). Use `python -m scripts.publish_catalogue --verify` to check the primary fits, exact split membership, separate event scores, map reviews and volumes. Run `python -m scripts.build_catalogue --verify` for the web export. Compare transport trend to smooth narrow with the same row IDs, masks and holdout weights. Both sets of surveys informed development. The [shape checks](ADDING_METHOD.md#quantifying-contour-shape) locate features for judgment at all three map scales.
 
 ## Archived controls
 
 Follow the [archive replay procedure](methods/model-retirement.md#reproduce-or-retrieve-an-older-result) before running historical checks. The local direction review also tests removal of entire proximal sectors. The contour diagnostics report geometric support alongside held-out predictive performance. [Published validation results](../comparisons/README.md)
 
-For geographic coverage, state both the eligible observations and the averaging rule. [Block counts and pooled results](../comparisons/coverage.md) distinguish a mean across populated blocks from a fraction of all records. A block with no eligible observations has no coverage statistic.
+For geographic coverage, state both the eligible observations and the averaging rule. [Block counts and pooled results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/coverage.md) distinguish a mean across populated blocks from a fraction of all records. A block with no eligible observations has no coverage statistic.
 
 Check what was known at the prediction site. Grouping observations by similarity of reported thickness can make the split itself depend on the value being predicted. At Calbuco, a twofold change at one withheld station can force an exchange of two other stations between subsets. This is a property of the published third-party selection rule. In our own surveys check the masks, the buffer support criteria, grouping of related observations and fitted observation errors separately. [Method review](ADDING_METHOD.md)
 

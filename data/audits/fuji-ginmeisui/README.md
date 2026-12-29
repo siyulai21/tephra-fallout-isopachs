@@ -47,7 +47,7 @@ GI, SN, KU, KG, AM and SH identify **local** beds. Even the colour sequence reve
 
 ### Registration check
 
-![Numbered map and close-ups of all Fig. 29 marks](stations.png)
+![Numbered map and close-ups of all Fig. 29 marks](stations.webp)
 
 The [source PDF](https://doi.org/10.9795/bullgsj.71.517), page 36, image 209, gives Fig. 29 at 1749 × 736 px. Use the top left as origin, x right and y down. Digitize dot centres and their printed labels only. Regress the two pixel columns against [longitude, latitude, 1] of the 17 eastern register matches by ordinary least squares. The paired coefficients are (4554.5481, 13.3979), (−35.4640, −5533.3416) and (−630337.3116, 194138.3568). Radial RMS is 4.30 px in sample, 5.36 px holding out each point in turn, with maximum 10.83 px. The 2 km bar spans about 98 px. These residuals measure map matching. They give no estimate of GPS precision. Use the register positions throughout.
 
