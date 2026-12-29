@@ -1237,7 +1237,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 @pytest.mark.parametrize("slug,extra", [
     ("calbuco-2015", {"CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
-                       "M-EN02", "TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
+                       "M-EN02", "TEPU-T5", "RO21-P6", "RO21-C30", "RO21-C34", "RO21-C35",
+                       "RO21-E03", "RO21-E04", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
@@ -1452,6 +1453,34 @@ def test_calbuco_cores_and_preservation():
     assert (bed["Phases"], bed["PhaseAttribution"], bed["Thickness"]) == ("B+C+D", "ambiguous", "6")
 
 
+def test_calbuco_p6_measured_pile_and_disputed_b_timing():
+    beds = sections("calbuco-2015")["RO21-P6"]
+    assert [(b["Phases"], b["Thickness"]) for b in beds] == [
+        ("A", "13.5"), ("B", "16"), ("C", "23.5"), ("D", "6")]
+    assert [b["Phases"] for b in beds if b["PhaseAttribution"] == "ambiguous"] == ["B"]
+    assert all(b["SectionCompleteness"] == "complete" for b in beds)
+    total = expanded_rows("calbuco-2015")["RO21-P6"]
+    assert total["Kind"] == "measurement" and Decimal(total["Thickness"]) == 59
+    assert total["Thickness_basis"] == "logged fall beds"
+
+
+def test_calbuco_chf12_uses_printed_station_depths_once():
+    marks = read(DATA / "audits/calbuco-2015/romero-chf12.csv")
+    groups = sections("calbuco-2015")
+    used = {r["SectionID"]: r for r in marks if r["Decision"] == "add"}
+    assert set(used) == {k for k in groups if k.startswith("RO21-") and k != "RO21-P6"}
+    for key, mark in used.items():
+        bed, = groups[key]
+        x, y = int(mark["PixelX"]), int(mark["PixelY"])
+        if mark["Mark"].startswith("C"):
+            lon, lat = -72 - 35/60 + (x - 1566.25)/2601, -41.136292167009 - 0.000383759184*y
+        else:
+            lon, lat = -74.171394110883 + 0.001280818513*x, -39.557939904898 - 0.001280862760*y
+        assert (bed["Lon"], bed["Lat"]) == (mark["Lon"], mark["Lat"]) == (f"{lon:.5f}", f"{lat:.5f}")
+        assert bed["Phases"] == "undifferentiated"
+        assert Decimal(bed["Thickness"]) == Decimal(mark["Printed_cm"]) > 0
+
+
 def test_calbuco_tepu_tree_and_preservation_basis():
     case = TABLES["calbuco-2015"]
     phases = sections(case["slug"])
@@ -1471,7 +1500,7 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
     assert survey["TEPU-T5"]["Lat"] == "-41.28122"
-    assert sum(r["Thickness_basis"] == "logged fall beds" for r in rows) == 60
+    assert sum(r["Thickness_basis"] == "logged fall beds" for r in rows) == 61
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
@@ -1725,8 +1754,10 @@ def test_hoei_lithologies_share_only_their_own_table_station():
     pairs = {3: 810, 10: 256, 11: 310, 14: 205, 15: 105, 20: 103, 25: 160, 27: 105}
     assert {int(k[-2:]): int(survey[k]["Thickness"]) for k, beds in tsuya.items()
             if len(beds) == 2} == pairs
+    assert Counter(b["Phases"] for beds in tsuya.values() for b in beds) == {
+        "TS_acidic": 9, "TS_basaltic": 19}
     for key, beds in tsuya.items():
-        assert all(b["PhaseAttribution"] == "unknown" and b["SequenceScope"] == "phase_subset"
+        assert all(b["PhaseAttribution"] == "ambiguous" and b["SequenceScope"] == "phase_subset"
                    for b in beds)
         if len(beds) == 2:
             assert {b["Phases"] for b in beds} == {"TS_acidic", "TS_basaltic"}
@@ -4702,7 +4733,10 @@ def test_michinmahuida_lepue_separates_surges_gaps_and_holes():
     sites = {r["SectionID"]: r for r in ledger if r["Decision"] != "excluded"}
     totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert sites.keys() == groups.keys() == totals.keys() | {"PIL"}
-    assert len(sites) == 54 and sum(len(g) for g in groups.values()) == 61
+    assert len(sites) == 55 and sum(len(g) for g in groups.values()) == 62
+    wet, = groups["T20"]
+    assert (wet["Phases"], wet["Thickness"], wet["ThicknessCompleteness"],
+            wet["SectionCompleteness"]) == ("W", "50", "complete", "partial")
     for key, beds in groups.items():
         site = sites[key]
         assert all(all(b[k] == site[k] for k in ("Lon", "Lat", "SectionCompleteness")) for b in beds)
@@ -4717,7 +4751,7 @@ def test_michinmahuida_lepue_separates_surges_gaps_and_holes():
     assert groups["PIL"][0]["SectionCompleteness"] == "partial"
     assert endpoints(groups["PIL"][0]) == (0, 13)
     assert {k: int(r["Limit_cm"]) for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
-        "S4": 72, "S6": 105, "S8": 176, "P4": 170, "S1": 54, "S13": 50,
+        "S4": 72, "S6": 105, "S8": 176, "P4": 170, "S1": 54, "S13": 50, "T20": 50,
         "SL2": 5, "SL3": 8, "3098": 30, "3100": 25}
     assert [(totals[k]["Lat"], totals[k]["Thickness"]) for k in ("1233C", "1233D")] == [
         ("-41.00005000", "8"), ("-41.00015000", "12")]

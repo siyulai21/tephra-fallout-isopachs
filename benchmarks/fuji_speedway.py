@@ -297,8 +297,11 @@ def hoei_sections():
             bed = phase_row(f"{key}-{member}", key, site, log["longitude"], log["latitude"],
                             vent, f"TS_{member}", log[member + "_cm"],
                             f'Tsuya (1955), {log["locator"]}, no. {n}, {member} layer, '
-                            'Fig. 4 map position, doi:10.15083/0000034019',
-                            scope="phase_subset", attribution="unknown")
+                            'Fig. 4 map position, doi:10.15083/0000034019. '
+                            'Eruption order pp. 356, 360, 365. '
+                            + ("Opening pumice, uncertain A/B contact." if member == "acidic" else
+                               "Main scoria, uncertain B contribution and later units."),
+                            scope="phase_subset", attribution="ambiguous")
             yield dict(bed, SectionCompleteness="complete" if len(members) == 2 else "partial")
 
     trench = review / "southern-trenches"

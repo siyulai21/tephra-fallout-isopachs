@@ -1,6 +1,6 @@
 # Hōei fallout in two excavations
 
-[Field decisions](excavations.csv) · [Previous field survey](speedway/tsuya.md) · [Hongō site registration](../fuji-hoei-revision/hongo-2002/README.md)
+[Field decisions](excavations.csv) · [Field survey and review of 28 package assignments](speedway/tsuya.md#timing-of-the-two-packages) · [Hongō site registration](../fuji-hoei-revision/hongo-2002/README.md)
 
 The ledger adds one partial section and revises the location of two intervals in one earlier section. Replace by evidence ID. No extra measurement enters at Hongō.
 

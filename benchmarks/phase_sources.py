@@ -1538,7 +1538,7 @@ def taupo_survey(phases):
 
 def askja_phases(reported):
     """Separate the two anonymous surveys, the logged rim sections and the eastern pit."""
-    from benchmarks.askja_airfall import LAYER_C, SRC, lonlat
+    from benchmarks.askja_airfall import LAYER_C, lonlat
     from benchmarks.askja_sections import opening_beds
 
     vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
@@ -1551,11 +1551,8 @@ def askja_phases(reported):
                 yield phase_row(key + "-" + unit, key, r["Site"], r["Lon"], r["Lat"], vent, unit,
                                 str(low or high), ref, kind="interval" if low else "upper_limit",
                                 upper=str(high) if low else None)
-        elif key == "ASK-0761":
-            log = json.loads((SRC / "sections.json").read_text())["meara"]
-            yield phase_row(key + "-C1", key, r["Site"], r["Lon"], r["Lat"], vent, "C1",
-                            str(100 * log["c1_m"]), "Meara (2011) pp. 91–94, Figs. 5.15–16, Table 7.7. "
-                            "07-61, 1 m C1 below 1.6 m C2 currents and D.")
+        # At 07-61, Meara (2011) Fig. 5.15 and p. 94 interpret C1 as
+        # density-current material. Only D has a separate fallout depth.
 
     for site in rows(LAYER_C / "localities.csv"):
         if site["accepted_id"]:
@@ -2127,7 +2124,7 @@ def calbuco_survey(phases):
             if row["Kind"] != "measurement" or Decimal(row["Thickness"]) != Decimal(field["total_cm"]):
                 raise ValueError(f"Reconcile Segura Tables 30–31 at {key}")
             basis, date = "logged fall beds", field["date"]
-        elif key == "TEPU-T5" or key.startswith("RO-DF"):
+        elif key in {"TEPU-T5", "RO21-P6"} or key.startswith("RO-DF"):
             basis = "logged fall beds"
         row.update(Thickness_basis=basis, Measurement_date=date, Qualification=qualifier)
         yield row
