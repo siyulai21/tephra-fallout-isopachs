@@ -134,15 +134,17 @@ At **D0896**, 13MKJRS303, Layers 895–896 show 28 cm of clayey soil over 2 cm o
 
 Planar codes alone do not settle coverage. Layer 97 explicitly continues upwards. Layers 397 and 1869 start their logs without an independent upper bracket. At 2165 the overlying mottled ash could still belong. Retain partial coverage in all four. At 1086 both interfaces are bioturbated. Layer 1142 describes a cut into 1143 despite the planar codes there. At D0510 the upward succession and Samples 67–68 confirm 13 + 7 cm, but the bounding grey ashes cannot yet be assigned. These and other neighbouring-bed qualifications refine the site records without expanding the fall totals.
 
+With the registered SPS settings, Single changes from 0.8994 to 0.8582 km³. Omitting D0896 gives 0.8833. Treating the three uncertain edges D0397, D1869 and D2165 as complete as well gives 0.7912. The corresponding joint estimates are 0.3045, 0.3017, 0.3036 and 0.2928 km³. The segmented field predicts 2.23 cm at D0896. The spatial-block mean absolute log error for measurements rises from 0.559 to 0.581 with one more eligible section. No extra Mcap width is inferred.
+
 ## Influence and prediction
 
-Before the Overland Drive correction, the **0.647 km³** estimate for 85 sections is close to the original 0.635 km³, but the two new groups have opposing effects. Dropping the 16 northern Lerner sections raises the estimate to 0.866 km³. Dropping the three eastern sections instead lowers it to 0.512 km³. The thin offshore limits remain extrapolated. [Published predictions, coverage and alternative thinning laws](../../../eruptions/makushin-driftwood/README.md) describe the full reconstruction.
+The comparison survey fits the same 2 cm and retains the 0.647 km³ estimate to three decimals. The following sensitivity table predates the contact revision. Its **0.647 km³** estimate for 85 sections was close to the original 0.635 km³, but the two new groups have opposing effects. Dropping the 16 northern Lerner sections raises the estimate to 0.866 km³. Dropping the three eastern sections instead lowers it to 0.512 km³. The thin offshore limits remain extrapolated. [Published predictions, coverage and alternative thinning laws](../../../eruptions/makushin-driftwood/README.md) describe the full reconstruction.
 
 For these local influence checks, keep the accepted register fixed apart from the indicated change. Refit accelerated single-field SPS, sample the median on 720 bearings and 193 radii, reselect the supported ranks and apply the anchored segmented exponential. The last two columns give the maximum mapped radii in km. A dash means no crossing. These are development checks, with additional eastern and preservation checks after inspecting the source disagreements. They do not select the preferred field reading.
 
 | Change | Bulk km³ | 8 cm | 32 cm |
 |---|---:|---:|---:|
-| Current edition | 0.647 | 42.1 | 20.1 |
+| Before contact review | 0.647 | 42.1 | 20.1 |
 | Earlier 66 sites and 11.7 cm at D1517 | 0.635 | 45.6 | 22.5 |
 | Omit all AL09, retaining the D1517 correction | 0.653 | 46.6 | 22.8 |
 | Omit AL09-01 through 16 | 0.866 | 54.9 | 24.4 |

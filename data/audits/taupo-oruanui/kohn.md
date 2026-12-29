@@ -17,3 +17,17 @@ NZMS 1 N76/733905 resolves to 373300 E, 490500 N yards in the North Island Grid,
 Exclude the Wairakei–Putaruru type section N94/523521 on the same pages. The reported 9 cm basal remnant wedges out locally and lies inside the proximal zone at 25.74 km. Kohn separates the older yellow-grey tephra from the ash, while the origin of the overlying aggregate-rich ash is hard to resolve in this setting. Neither the breccia nor reworked Mokai Sand gives a fall width.
 
 Treat the two grid locations as approximate to at least one grid cell. At Teviotdale the ceiling on original deposition additionally requires no important removal or compaction. Test omitting the site and relaxing the ceiling to the local 8 cm maximum. At Tumunui test omission. Do not interpret the broader figure as proof that all of the overlying unit is airfall.
+
+## Sensitivity to the two logs
+
+Registered SPS full-data refits, bulk km³. All alternatives retain the other site.
+
+| Input | Single | Joint |
+|---|---:|---:|
+| Previous 61 sections | 295.11 | 232.51 |
+| Both new logs | 280.08 | 231.59 |
+| Omit Teviotdale | 288.00 | 232.51 |
+| Omit Tumunui | 286.62 | 231.59 |
+| Teviotdale ceiling 8 cm | 281.66 | 231.81 |
+
+Single gives 4.31 cm at Teviotdale and 130.70 cm at Tumunui. A basal minimum of 6 cm leaves the latter prediction weakly tested. The segmented single-field spatial-block error increases from 1.343 to 1.702 across 35 measurements. The outer-quarter score rises from 2.675 to 2.714 across 15. Mean log excess over ceilings falls from 2.323 to 1.731, with four eligible ceilings instead of three. Changes in geometry and validation groups preclude attributing the change to a single thickness.

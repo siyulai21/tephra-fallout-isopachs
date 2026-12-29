@@ -43,3 +43,21 @@ On 29 December 2026 UTC CiNii searches included 岡山県, 姶良Tn, 烏丸, 琵
 | [GSI 琵琶湖博物館](https://msearch.gsi.go.jp/address-search/AddressSearch?q=琵琶湖博物館) | `402fe4aafbfc802e7236056c5df9ee7583786d425011e8bd18d4c45fa8354fae` |
 
 The section fits use the recoveries as individual records at a common proxy. For the separate comparison survey, use just B1 at Hosoike as a graded AT bed in organic sediment away from the valley fill. Check the effect of retaining B1 alone and of omitting the entire moor in the section fit. K-Ah cannot isolate Unit A, so neither core enters the opening survey.
+
+## Sensitivity to repeated recoveries
+
+With the registered SPS options, full-data refits give the following bulk volumes in km³. The comparison survey uses one AT log at the moor. Each whole-section fit can use all the recoveries, which share a location and catchment.
+
+| Eruption and included sites | Single | Joint |
+|---|---:|---:|
+| Aira, before both additions | 325.65 | 299.57 |
+| Aira, all | 326.56 | 297.35 |
+| Aira, retain B1 alone at the moor | 325.88 | 294.72 |
+| Aira, omit all three moor logs | 325.41 | 296.60 |
+| Aira, omit Karasuma | 327.06 | 298.46 |
+| Kikai, before Hosoike | 119.31 | 143.75 |
+| Kikai, both cores | 116.56 | 141.90 |
+| Kikai, B3 alone | 118.10 | 142.52 |
+| Kikai, C1 alone | 117.35 | 142.14 |
+
+At Hosoike, Single gives 11.74 cm for AT against the local 2–25 cm spread, and 1.98 cm for K-Ah against 3 and 7 cm. Within-moor variability is unresolved. At Karasuma the fit gives 11.05 cm against 7 cm. Neither concentration nor loss has been corrected. These comparisons test influence and do not identify an optimal core.

@@ -31,3 +31,20 @@ The general location in Strauch’s chapter (p. 12, byte 29128) is 12.508° N, 8
 [INETER’s June bulletin](https://webserver2.ineter.gob.ni/geofisica/boletin/1995/06/erupcion-cngn9506.htm), first paragraph, reports several days of ash at León and in the Malpaisillo area. The former is additional evidence of P at town scale. The latter corroborates MP. Neither provides another depth. The Taleno and Urbina account (byte 64348) includes Telica but gives a thickness only for León. The [archive](archive-sites.json) uses the GeoNames settlement as a proxy, with municipal-scale uncertainty. [GeoNames Nicaragua](https://download.geonames.org/export/dump/NI.zip), CC BY 4.0, NI.txt SHA-256 `c72c2ab4e93fb1bdfb998c3778a6372b4513d52f39ac6d847dee94902fe21870`.
 
 The relative location of F1 is sensitive to the reference point. Using the rounded cone location 12.508° N, 86.702° W (byte 29128) as WGS84 gives 3.249 km at 238°, consistent with the published WSW distance after rounding. The two readings may be at different times on one site. This check changes neither the vent nor the WSW proxy. F4 is 228 m from K59, well outside the stated F4 uncertainty. The field timing also differs. Hotel Europa is more than a kilometre from the nearest K point. Count neither citywide estimate separately.
+
+## Effect on the single field
+
+Fit each alternative separately with the registered SPS options. Volumes below are in millions of cubic metres. At the two new sites the whole-section surface predicts 0.428 cm at HE and 44.49 cm at F4. Both are above their minima. The figure for 1995 is sensitive to exposure assumptions because no section supplies an exact total.
+
+| Input | Bulk volume |
+|---|---:|
+| Previous 83 sections | 5.8740 |
+| Both new minima | 5.8737 |
+| Omit HE | 5.9306 |
+| Omit F4 | 5.8141 |
+| HE without the approximate first window, ≥0.175 cm | 5.8162 |
+| HE including the inferred fourth window, ≥0.275 cm | 5.9234 |
+| F4 including the later increment, ≥47 cm | 5.8859 |
+| Substitute F1 ≥10.6 for WSW and F2 ≥6 for K17, in cm | 5.8762 |
+
+The small net change masks opposing influences. In the segmented single field the mean absolute log shortfall on spatial blocks shifts from 0.1554 to 0.1556. On the outer quarter it falls from 0.559 to 0.495 with one additional eligible site. The sparse direct phase measurements cannot support a joint map.

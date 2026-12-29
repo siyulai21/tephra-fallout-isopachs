@@ -17,3 +17,7 @@ Of 88 populated field rows through row 100, 76 have unqualified numerical readin
 ## Related local evidence
 
 [Chávez et al. (2014), pp. 56–58, Figs. 3–5](https://archivo.revistas.ucr.ac.cr/index.php/ingenieria/article/download/12103/pdf_28#page=4) give a located G fall at Padre Arrupe, 13°43′1.42″ N, 89°09′33.77″ W. Two G fall beds and two G current beds are differentiated in the field photograph. The ladder has no stated length, and the map scale applies to locality spacing. Santa Marta and Bosques de la Paz also supply G grain sizes. Do not derive thicknesses from the ladder or sieve curves. [Ito et al. 2018 p. 710](https://www.mesoweb.com/Simposio/pdf/31/Ito_et_al.2018.pdf#page=5) explicitly attribute most or all of the 3–5 m package on Boulevard Monseñor Romero to pumice flow.
+
+## Effect of the disputed thickness
+
+Under registered SPS settings, changing only local completeness at SM1-P67 gives 56.67 km³ Single and 71.29 km³ Joint against 56.29 and 71.34 km³ with partial coverage. Omitting this log while retaining the separate pit gives 56.29 and 77.85 km³. Replacing its measured G with an interval of 20–50 cm at the same complete section gives 56.28 and 75.93 km³. This last case is a sensitivity envelope across accounts. The endpoints are not a published within-face range. Single gives 22.93 cm at the site. The conflicting thicknesses matter more to Joint than the completeness decision does.

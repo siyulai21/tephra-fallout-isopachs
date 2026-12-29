@@ -55,7 +55,9 @@ Checked 23 December 2026 UTC. Searched English and Spanish volcano and receiving
 
 The source checksums refer to the retrieved numerical files, comparison index, GSA supplement, map images and country gazetteer. Only derived factual records, generated products and licensed relief accompany the audit.
 
-## Map and volume review
+## Earlier 83-site map and volume review
+
+For the 85-section update see the [collector sensitivity](collectors.md#effect-on-the-single-field) and [current scores](../../../eruptions/cerro-negro-1995/README.md).
 
 ![All 83 locations, K59 and the main western fan on modern relief](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cerro-negro-1995/terrain-check.png)
 

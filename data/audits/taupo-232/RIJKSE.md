@@ -1,4 +1,4 @@
-## Five soil profiles north of Lake Taupō
+# Five soil profiles north of Lake Taupō
 
 [W. C. Rijkse (1987), *Soils and tephra sites of Rotorua and Taupo regions*, NZ Soil Bureau District Office Report RO 13](https://doi.org/10.7931/dl1-dor-ro13) gives a grid reference and a depth log for each of these exposures. The table shows depth below the surface in cm. Each row is one partial section. Retain the named Taupō lapilli under the existing unsplit Y5 convention and the grey Rotongaio Ash as one Y4 package. The contact between them is counted once. Neither package identifies any internal subdivision. Exclude the overlying ignimbrite, rhyolite-rich beds, soil and ash of uncertain origin. No width is assigned to Putty Ash or Hatepe lapilli from a parent-material listing.
 
@@ -21,3 +21,11 @@
 **Earlier soil surveys.** [Rijkse (1979)](https://doi.org/10.7931/dl1-ssr-43), Table 4, pp. 26–27, pairs Waimangu Road N85/845863 with SB7672 A–E. These match the 1987 laboratory IDs on p. 12 and identify the 74–79 and 84–91 cm specimens with Taupō parent material. They are samples from the upper soil at the same pit. Use neither as an extra bed. The later guide's laboratory and soil-physics pages 19, 24–25, 28 and 40–41 add no lower ash contact. At Palmer Mill Road SB8847 G samples only 75–100 cm of the 73–113 cm bed. SB8847 H at 113–119 cm cannot demonstrate recovery through the ash. The 1979 survey's Tihoi soil description (pp. 58–59) mentions a 2 cm basal layer. Its laboratory reference points to SB7127 at N85/728713 outside the survey, without a demonstrated match of that field section to the sampled pit (pp. 24–25, 29).
 
 DataCite searches for Taupo pumice, Taupo soils, Rotorua soils, Taupo lapilli and Taupo tephra led to the Manaaki Whenua records. [Purukohukohu survey](https://doi.org/10.7931/dl1-ssr-18) and [Taupō regional legend](https://doi.org/10.7931/dl1-dor-ro12) describe soil classes. [Pullar (1980), p. 64](https://doi.org/10.7931/dl1-sbsr-44) distinguishes the upper flow and rhyolite-rich unit from the underlying lapilli and Rotongaio. Its 262-section survey focused on those upper units. None gives another securely positioned primary width here.
+
+## Sensitivity of the northern sector
+
+With the registered SPS options the five profiles move Single from 93.79 to 78.19 km³ and Joint from 66.49 to 67.67 km³. Omitting both 4 and 6 gives 96.50 and 67.41 km³. Omitting 8 alone gives 79.56 and 67.57 km³.
+
+Exploratory omissions isolate the leverage of Waimangu Road. Without 4 alone the values are 94.73 and 67.19 km³. Without 6 alone they are 79.51 and 67.63 km³. Rechecking pp. 10–11 confirms the N85 reference and a distinct layer of loose lapilli in the 100–115 cm interval. Exclude the scattered lapilli in the first 5 cm of older soil below as well as those in the soil above. The floor assumes no substantial local concentration.
+
+Single predicts only 8.29 cm against ≥15 cm at site 4 and 15.95 cm against ≥72 cm at site 8. The segmented surface remains poorly constrained north of the lake. Spatial-block mean absolute log error for 11 measurements falls from 4.417 to 3.753, and mean log shortfall for minima falls from 0.300 to 0.291 with five more eligible sections. These comparisons use the same scoring protocol on changed inventories. They provide no independent validation of either attribution.
