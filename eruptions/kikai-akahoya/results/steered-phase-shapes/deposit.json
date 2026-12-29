@@ -187,6 +187,12 @@
     "tail_levels": 2,
     "max_area_relative_error": 1.1954053746876525e-07
   },
+  "presentation": {
+    "title": "Kikai\u2013Akahoya eruption",
+    "age": "7.3 ka",
+    "target": "Opening Plinian fall, Unit A, including the Yanagisako host limit",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108541"
+  },
   "outer_contour": {
     "level_cm": 2.0,
     "target_fraction": 0.9,
@@ -619,6 +625,59 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "1accd68eac5f4b107054547c9544bd4dd6e5b5a1e83708de2c471aaaacf43a0c",
   "eruption": "Kikai\u2013Akahoya eruption",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -35.56024127841111,
+        -72.21721992386017,
+        244.02335878984002,
+        138.9762450205488
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 189
+    },
+    "proximal": {
+      "bounds_km": [
+        -5.0,
+        -5.0,
+        5.0,
+        5.0
+      ],
+      "visible_levels_cm": [
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 8
+    },
+    "intermediate": {
+      "bounds_km": [
+        -34.930170253653216,
+        -34.930170253653216,
+        34.930170253653216,
+        34.930170253653216
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 25
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 178,
@@ -645,269 +704,5 @@
     "upper_limits": 1,
     "intervals": 10,
     "reported_source_sha256": "b9568bb4446f604b70b02e9e696d8e3cdd54ff4f09b3f4c28660bb57dcab1cec"
-  },
-  "presentation": {
-    "title": "Kikai\u2013Akahoya eruption",
-    "age": "7.3 ka",
-    "target": "Opening Plinian fall, Unit A, including the Yanagisako host limit",
-    "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108541"
-  },
-  "near_half_width_km": 5.0,
-  "near_visible_levels_cm": [
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -35.56024127841111,
-        -72.21721992386017,
-        244.02335878984002,
-        138.9762450205488
-      ],
-      "sites_in_frame": 189,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "aira-osumi-southern-kyushu.npz",
-        "key": "elevation",
-        "sha256": "77a9c824a5c737623e82ef957ef5f0d39641bf332b572edd5907fcfd308624fd"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.5591672001365023,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            116.9678817225817,
-            -43.641281013337675
-          ],
-          "angle_deg": 20.575101857948113
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            121.20743442434394,
-            87.58747866828196
-          ],
-          "angle_deg": -7.553157099379163
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            39.09486568589875,
-            -29.48852496483164
-          ],
-          "angle_deg": 2.0886829555786406
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            93.95268756154428,
-            9.032094064458306
-          ],
-          "angle_deg": 53.232193036217666
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            41.73130438759142,
-            -14.836075264626686
-          ],
-          "angle_deg": 19.617115112230955
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            46.522844575392185,
-            1.6825925223341756
-          ],
-          "angle_deg": 49.61497944018509
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -5.0,
-        -5.0,
-        5.0,
-        5.0
-      ],
-      "sites_in_frame": 8,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "kikai-islands.npz",
-        "key": "elevation",
-        "sha256": "333abbf13cb05ee3201e972f84f252f3210b9f6419fa6df7a702f983cf0f4e1b"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.02,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            -3.6899533901647477,
-            -3.600297823588411
-          ],
-          "angle_deg": -72.36858517939837
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            -2.477994659451859,
-            -3.2679013514196793
-          ],
-          "angle_deg": -67.7792713328362
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            -0.335306511177647,
-            -3.141443035167365
-          ],
-          "angle_deg": -42.37395718892357
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -34.930170253653216,
-        -34.930170253653216,
-        34.930170253653216,
-        34.930170253653216
-      ],
-      "sites_in_frame": 25,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "kikai-islands.npz",
-        "key": "elevation",
-        "sha256": "333abbf13cb05ee3201e972f84f252f3210b9f6419fa6df7a702f983cf0f4e1b"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.13972068101461285,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -4.706704755824262,
-            -22.96395908362348
-          ],
-          "angle_deg": -58.36450826205772
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            2.785601098820621,
-            -23.31813534084292
-          ],
-          "angle_deg": -43.33924458541606
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            9.307835761417607,
-            -23.311158390371197
-          ],
-          "angle_deg": -28.964324595980827
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            23.114342841490497,
-            -23.268279860397577
-          ],
-          "angle_deg": -6.224557553945634
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            23.18029125147575,
-            -18.328536011518707
-          ],
-          "angle_deg": 0.5013082374753653
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            16.199000214416458,
-            -12.872378141569087
-          ],
-          "angle_deg": 0.3280162200368516
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            7.168180493894255,
-            11.446469329091187
-          ],
-          "angle_deg": 19.9649286292064
-        }
-      ]
-    }
-  },
-  "full_sites": 189,
-  "near_sites": 8,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.02,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ]
+  }
 }

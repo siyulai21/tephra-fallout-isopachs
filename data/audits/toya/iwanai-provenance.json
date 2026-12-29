@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "6b2d5412a5daa963ef128bf5da9db8590a4200eb48bcfac9f4e25bbf46442487",
-      "definition": "Undivided Tōya fallout including the measured bed in Kakumazaki mud and an interpretive 70–120 cm range at Iwanai B."
+      "sha256": "1ca38a01b6649bea81a6ce8e08cf94eebbe0b3c1085469b668963618d31c12b5",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation."
     }
   },
-  "accounts": "audits/toya/iwanai.md",
+  "accounts": "audits/toya/ottomo.md",
   "previous_audit": "audits/toya/nopporo-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "49e92f9f110dff4167930344be0958ef61b1a292f4c372c23487f904d5b6815c",
-  "fitting_sha256": "4336d8664e1121e57367ab9f8bb3776bdfc1cb5078efa67f37f0ea367dadbe9e",
-  "rows_fitted": 126,
+  "phase_sha256": "e96f855ce6718801e02ce15dbb96cad2fbe31f9313a329f9d18250311d9e5450",
+  "fitting_sha256": "c711bf89cef7439d895b502bc1b34928c566704b5f51b6f43b614072e2a9b2a8",
+  "rows_fitted": 127,
   "reported_events": {
-    "measurement": 63,
+    "measurement": 64,
     "lower_limit": 8,
-    "upper_limit": 11,
-    "interval": 44
+    "upper_limit": 10,
+    "interval": 45
   },
-  "distinct_fitted_coordinates": 126,
-  "phase_rows": 126,
+  "distinct_fitted_coordinates": 127,
+  "phase_rows": 127,
   "section_counts": {
-    "complete": 116,
+    "complete": 117,
     "partial": 10
   },
   "prior_phase_sha256": "85c4a591168fa121217023167aab8ee98edb76aae969b5f7359b2d3e70889b82",
@@ -38,15 +38,17 @@
     "https://www.gsj.jp/data/openfile/no0590/GSJ_OPF_0590_V001_2014.zip": "30f5e4e64dac62c27ab3c052cb92c7866641c00e8ade8cf28cac74ff5c3b4b84",
     "https://www.jstage.jst.go.jp/article/afr/2019/51/2019_27/_pdf": "5a46bb99720d5dda43d0de656aec75b5e73cd17f4fb67838021a5d752a20465b",
     "https://www.jstage.jst.go.jp/article/jaqua1957/38/1/38_1_29/_pdf/-char/ja": "cc62ec3c81c597a8fb11aa7a5e7e15d15e4c5f5b318f98472e93f98a66ba6358",
-    "https://www.jstage.jst.go.jp/article/jaqua1957/26/2/26_2_129/_pdf/-char/ja": "ee04a5708a1c19bfbe759fc3baf1adbe2d98399f99bccd80e2f8b6eeeb8442d0"
+    "https://www.jstage.jst.go.jp/article/jaqua1957/26/2/26_2_129/_pdf/-char/ja": "ee04a5708a1c19bfbe759fc3baf1adbe2d98399f99bccd80e2f8b6eeeb8442d0",
+    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4"
   },
   "files": {
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "6b2d5412a5daa963ef128bf5da9db8590a4200eb48bcfac9f4e25bbf46442487",
-    "inputs/toya-iwanai-fitting.csv": "4336d8664e1121e57367ab9f8bb3776bdfc1cb5078efa67f37f0ea367dadbe9e",
-    "inputs/toya-phases.csv": "49e92f9f110dff4167930344be0958ef61b1a292f4c372c23487f904d5b6815c"
+    "inputs/toya-iwanai-reported.csv": "1ca38a01b6649bea81a6ce8e08cf94eebbe0b3c1085469b668963618d31c12b5",
+    "inputs/toya-iwanai-fitting.csv": "c711bf89cef7439d895b502bc1b34928c566704b5f51b6f43b614072e2a9b2a8",
+    "inputs/toya-phases.csv": "e96f855ce6718801e02ce15dbb96cad2fbe31f9313a329f9d18250311d9e5450",
+    "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4"
   },
   "principal_limits": [
     {
@@ -110,11 +112,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 116,
+      "complete": 117,
       "partial": 10
     },
     "phase_rows": {
-      "complete": 116,
+      "complete": 117,
       "partial": 10
     }
   }

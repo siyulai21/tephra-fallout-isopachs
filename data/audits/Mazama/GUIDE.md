@@ -1,5 +1,7 @@
 # Three Mazama exposures near Mount Rainier
 
+The [Sycan and British Columbia audit](SYCAN.md) updates the register and the local interpretation of Effingham Inlet. The Rainier comparisons below describe the preceding edition.
+
 [Vallance and Sisson (2022), USGS Scientific Investigations Report 2017–5022–A](https://doi.org/10.3133/sir20175022A), [USGS catalogue](https://pubs.usgs.gov/publication/sir20175022A). Each of the three field descriptions names Mazama. The authors use a regional age of 7,600 calendar years BP. They report no independent local date or chemical identification at these cuts. The reviewed PDF has 47,177,515 bytes and SHA-256 `371f6d4e592ed95135245aeae3239e30a95249ab6e60f4f5046c98c00bbdcaf8`.
 
 | Station and printed pages | Bed and interpretation | Guide position, N and W | UTM zone 10, E and N (m) |

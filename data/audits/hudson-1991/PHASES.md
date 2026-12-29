@@ -2,7 +2,33 @@
 
 **Current primary survey** · [134 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
-The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 139 sections including 42 partial ones. The survey has 100 measurements, five intervals and 29 minima.
+The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 139 sections including 38 partial ones. The survey has 100 measurements, five intervals and 29 minima.
+
+## Southern field sheets
+
+On 29 December 2026 UTC we checked 54 retained sections against [Lawson, Cutler & Hiles (2024)](https://doi.org/10.17630/c8d9774d-e669-433e-9da7-53038c5c81d1). The register now gives the number and span of readings at each site with local qualifications. Readings across one pit or drive describe variation across the bed and enter the mean once. No site or measured thickness changed. Four CCL3 meadow beds change from partial to inferred complete. All four remain undifferentiated.
+
+[Streeter et al. (2024), p. 6 §2.4, §§3.2–3.3 and Fig. 5B](https://doi.org/10.3389/feart.2024.1433960) describe selecting locally flat, stable sites with mature vegetation and exposing the substrate. Their southern grass sample is 83 ± 35 mm across 18 pits. From the four faces of each retained grass pit in the [land register](../../sources/hudson-1991/terrestrial_measurements.csv), rows 38–43, 50–55 and 62–68 excluding row 63, the site means give 83.33 mm and sample SD 35.03 mm. This links the measured population to the field protocol. It cannot establish perfect retention at individual pits. At CCL2_G01 the four readings 105, 105, 105 and 110 average 106.25 mm. The survey already uses 10.6 cm despite 114 mm in the mean column.
+
+| CCL3 grass pit | Four faces in mm | Evidence for local coverage |
+|---|---|---|
+| G01 | 23, 30, 25, 30 | Both contacts visible though diffuse. Include the thin bed in full. |
+| G02 | 115, 95, 85, 87 | The crew rejected this disturbed pit. Continue to exclude it. |
+| G03 | 48, 35, 30, 32 | Possible periodic flooding. Keep partial. |
+| G04 | 30, 32, 20, 25 | Possible surface wash at the meadow margin. Keep partial. |
+| G05 | 138, 141, 105, 115 | Cover like G01. Infer whole local bed from the excavation protocol. |
+| G06 | 97, 87, 112, 100 | Same cover evidence as G05. Infer whole local bed. |
+| G07 | 30, 35, 25, 50 | Four measured faces but no individual contact description. Whole local bed by protocol alone, the weakest inference. |
+
+The other 18 land sites have two readings each beneath shrub cover. Keep the steep CCL2_S06 face partial. The [18 lake drives](../../sources/hudson-1991/lake_core_measurements.csv) have four readings each except CCL1_01 with a single 70 mm extrusion measurement. Water depths give context for retention. They supply no ash thickness. The lower sublayer and coarse top at three CCL1 shrub faces lack separate measured widths. The protocol does not distinguish pulses I and II at these sites.
+
+**Sensitivity in km³.** The whole-section and joint fits move from 3.331 and 7.582 to 3.279 and 7.632. Counting only G01 of the four as complete gives 3.313 and 7.860. Omitting the four gives 3.352 and 7.542. Removing all six retained meadow pits together gives 3.411 and 7.603. Their proximity limits their independence. Seek contact notes for G05–07. Searches for Scasso, Hudson and Serret found no additional original station table. The 25 and 35 cm wind scenarios are hypothetical. Chile Chico is already represented in the [regional search](SEARCH.md).
+
+Streeter PDF SHA-256 `bc8d6103a3d1a9c1456d01fc46e0439741fdec5e07225adc0adc183964bf9fc5`.
+
+[Earlier sections](https://github.com/siyulai21/tephra-fallout-isopachs/blob/85db8d620349241472f733a4d072d799d6ceea80/data/inputs/hudson-1991-phases.csv) · [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/85db8d620349241472f733a4d072d799d6ceea80/data/inputs/hudson-1991-fissure-reported.csv) · [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/85db8d620349241472f733a4d072d799d6ceea80/data/inputs/hudson-1991-fissure-fitting.csv)
+
+## Previous additions
 
 The [Río Ibáñez section](IBANEZ.md) added a 110 cm minimum to the earlier survey. The [Ibáñez register](ibanez-provenance.json) had 138 sections including 41 partial ones.
 

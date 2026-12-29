@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "31009159b013d15c1030e4eda111e7c0fb8cbf4d9ad972556f8cbda4bdb82d86",
+  "input_sha256": "4d4f2a3ff22174adf11ebb48f41acaaa06e652da82b1d027c3aedd27ee5c69ae",
   "median_map_volume_km3": 8.329040910566695,
   "thickness_band": {
     "probabilities": [
@@ -104,7 +104,7 @@
     128.0,
     256.0
   ],
-  "median_grid_sha256": "4dd997f35e5c9f23de1316a5584090e2fb4fda7171a9c4fa92f9c60e47aa2f22",
+  "median_grid_sha256": "c3315966d22d3ea5382e4bae116b84beec0bded912901efaf634154389322723",
   "grid_shape": [
     193,
     720
@@ -219,6 +219,12 @@
     "quadrature_km3": 4.073073110585695,
     "tail_levels": 2,
     "max_area_relative_error": 1.4357284261468095e-07
+  },
+  "presentation": {
+    "title": "Cerro Hudson eruption",
+    "age": "8\u201315 August 1991",
+    "target": "Both August falls \u00b7 29 minima, five ranges and 100 measured beds",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
   },
   "outer_contour": {
     "level_cm": 2.0,
@@ -524,6 +530,59 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "b9333c15b65ce4326af0ecaf1389a00439a4b289b0cbc60e799b6aaccf268c47",
   "eruption": "Cerro Hudson eruption",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -48.82786811735173,
+        -288.38325461593234,
+        336.4066010543998,
+        53.04722668339248
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 133
+    },
+    "proximal": {
+      "bounds_km": [
+        -60.0,
+        -60.0,
+        60.0,
+        60.0
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 13
+    },
+    "intermediate": {
+      "bounds_km": [
+        -142.071798972435,
+        -142.071798972435,
+        142.071798972435,
+        142.071798972435
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 129
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 129,
@@ -560,231 +619,6 @@
     ],
     "upper_limits": 0,
     "intervals": 5,
-    "reported_source_sha256": "6921313da556bc0df4a5953f7124d6604d5b301e145ebeb0a7bf1e632ee3ee64"
-  },
-  "presentation": {
-    "title": "Cerro Hudson eruption",
-    "age": "8\u201315 August 1991",
-    "target": "Both August falls \u00b7 29 minima, five ranges and 100 measured beds",
-    "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
-  },
-  "near_half_width_km": 60.0,
-  "near_visible_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -48.82786811735173,
-        -288.38325461593234,
-        336.4066010543998,
-        53.04722668339248
-      ],
-      "sites_in_frame": 133,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "hudson-aysen.npz",
-        "key": "elevation",
-        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.770468938343503,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            229.6082671960986,
-            -243.3372474693034
-          ],
-          "angle_deg": -26.67578280679197
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            116.50530566984753,
-            -121.7966123242054
-          ],
-          "angle_deg": -22.549549320838153
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            79.64745835183226,
-            -57.282994383363985
-          ],
-          "angle_deg": -59.99685781468403
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -60.0,
-        -60.0,
-        60.0,
-        60.0
-      ],
-      "sites_in_frame": 13,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "hudson-aysen.npz",
-        "key": "elevation",
-        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.24,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            4.58787285578056,
-            24.10332655897355
-          ],
-          "angle_deg": -0.3613117992674777
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            24.72890223305535,
-            6.8590606717497735
-          ],
-          "angle_deg": -32.3525487364153
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            43.09976106079304,
-            -15.223593139979897
-          ],
-          "angle_deg": -42.416193751138835
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            46.371391173799196,
-            -25.85832631067248
-          ],
-          "angle_deg": -49.90338773523803
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            36.30566415019862,
-            -40.97138977286086
-          ],
-          "angle_deg": -13.510414252461963
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -142.071798972435,
-        -142.071798972435,
-        142.071798972435,
-        142.071798972435
-      ],
-      "sites_in_frame": 129,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "hudson-aysen.npz",
-        "key": "elevation",
-        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.56828719588974,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            47.96395949914165,
-            5.558902049740368
-          ],
-          "angle_deg": -34.593392167113365
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            94.42499219370143,
-            -110.18623369816004
-          ],
-          "angle_deg": -31.350501286794007
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            79.7285284295989,
-            -57.423312389298076
-          ],
-          "angle_deg": -60.16833255220217
-        }
-      ]
-    }
-  },
-  "full_sites": 133,
-  "near_sites": 13,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.24,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0
-  ]
+    "reported_source_sha256": "9c7f98a585bc433afb086f5b29bd59b93fea6911eb7912f4a8561a393e86697c"
+  }
 }

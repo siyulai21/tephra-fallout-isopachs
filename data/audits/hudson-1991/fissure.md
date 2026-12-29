@@ -1,5 +1,7 @@
 # Northeast of Hudson, 8–9 August 1991
 
+For the revised meadow flags and their effect on the fits, see [the southern field sheets](PHASES.md#southern-field-sheets). The counts and fits below describe the northeast addition before the meadow review.
+
 **H91-NE93 adds a 10 cm Phase I lapilli bed.** The authors place it a little over 10 km northeast of Hudson. The [earlier review](PHASES.md#the-northern-fall-and-the-august-chronology) left this reading out because the exact exposure was unknown. The field report gives both a sector and a distance for the layer itself. Use one approximate position and treat 10 cm as a conditional minimum on the entire eruption. Its position is more uncertain than the precision of the plotted coordinates suggests.
 
 [Source reading](fissure.csv) · [Reported survey](../../inputs/hudson-1991-fissure-reported.csv) · [Fitting input](../../inputs/hudson-1991-fissure-fitting.csv) · [Phase table](../../inputs/hudson-1991-phases.csv) · [Hashes](fissure-provenance.json) · [Reconstruction](../../../eruptions/hudson-1991/README.md)

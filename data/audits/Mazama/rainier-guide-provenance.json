@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "f61c30059ea7a6c604ad4d7b510ada476a731921738a9bb1b664a2cf8a25df8b",
-      "definition": "Preserved climactic Mazama fallout, including three additional buried beds in the Mount Rainier region. Retain the Ricksecker Point range."
+      "sha256": "e1f250ccec741d9b2f63147598a686bb342f6f0a5df06a9fce2bac393421395a",
+      "definition": "Climactic Mazama fallout including Rainier, three Sycan River exposures and Sicamous Creek Lake. The BE-12 mixed package supplies a conditional upper limit."
     }
   },
-  "accounts": "audits/Mazama/GUIDE.md",
+  "accounts": "audits/Mazama/SYCAN.md",
   "previous_audit": "audits/Mazama/palmer-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "b2469bc88d55040f416d0175744d5b41133bb7b8aba554e8525d69e067853fab",
-  "fitting_sha256": "b5f3fbb29ec3f776c3a1bd5c123cc8926bf54563d30f91967bd407deba902e67",
-  "rows_fitted": 384,
+  "phase_sha256": "dff3100c1fa6c858b24bc7c17189559dc433853de6a672e3bd3633ba4f181254",
+  "fitting_sha256": "40b9dc30b8c1bef05f4fbecbb8e8ce653b141e03e7adebd1a157392069710f0b",
+  "rows_fitted": 388,
   "reported_events": {
-    "upper_limit": 164,
-    "interval": 32,
+    "upper_limit": 165,
+    "interval": 33,
     "lower_limit": 133,
-    "measurement": 55
+    "measurement": 57
   },
-  "distinct_fitted_coordinates": 384,
-  "phase_rows": 597,
+  "distinct_fitted_coordinates": 388,
+  "phase_rows": 601,
   "section_counts": {
-    "partial": 148,
-    "complete": 245
+    "partial": 147,
+    "complete": 250
   },
   "prior_phase_sha256": "0b4866c07978f0b874f56608a4a52ea7dbd4dac86cccd770e3800012339e2a05",
   "source_sha256": {
@@ -37,15 +37,17 @@
     "https://objects.lib.uidaho.edu/iwdl/iwdl-cda_bender_1991.pdf": "bc1219f68f0919550533e03185382b95512e12b9ad2f3841a9212919e0d4864c",
     "https://archive.org/download/DTIC_ADA141957/DTIC_ADA141957.pdf": "6df31c27a03a992bb7baec1c1ef189cd53b021a1463bcdfd63937b9b9aec3d31",
     "https://archive.org/download/DTIC_ADA212179/DTIC_ADA212179.pdf": "63a90074716ea9dc349e36e48868fa46c85ded0e5701a2f82d5f4f84cb5d0135",
-    "https://doi.org/10.3133/sir20175022A": "371f6d4e592ed95135245aeae3239e30a95249ab6e60f4f5046c98c00bbdcaf8"
+    "https://doi.org/10.3133/sir20175022A": "371f6d4e592ed95135245aeae3239e30a95249ab6e60f4f5046c98c00bbdcaf8",
+    "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121"
   },
   "files": {
     "audits/Mazama/palmer-provenance.json": "b66cfa7969c0857b7ea0857e10e9f7b4b3b083ccb23dc06d776be8e943d81132",
     "sources/mazama/rainier-guide.csv": "ed342c38322ec83f58409b45dbbc84cea8cc25b8293c0a3615385d8e6f04f556",
     "audits/Mazama/rainier-guide.csv": "6474ca9e3e617acb7b8eb18e7e508133e1f37470a565cee7f7842d3cd26d3f94",
-    "inputs/mazama-rainier-guide-reported.csv": "f61c30059ea7a6c604ad4d7b510ada476a731921738a9bb1b664a2cf8a25df8b",
-    "inputs/mazama-rainier-guide-fitting.csv": "b5f3fbb29ec3f776c3a1bd5c123cc8926bf54563d30f91967bd407deba902e67",
-    "inputs/mazama-phases.csv": "b2469bc88d55040f416d0175744d5b41133bb7b8aba554e8525d69e067853fab"
+    "inputs/mazama-rainier-guide-reported.csv": "e1f250ccec741d9b2f63147598a686bb342f6f0a5df06a9fce2bac393421395a",
+    "inputs/mazama-rainier-guide-fitting.csv": "40b9dc30b8c1bef05f4fbecbb8e8ce653b141e03e7adebd1a157392069710f0b",
+    "inputs/mazama-phases.csv": "dff3100c1fa6c858b24bc7c17189559dc433853de6a672e3bd3633ba4f181254",
+    "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121"
   },
   "principal_limits": [
     {
@@ -1030,6 +1032,12 @@
       "evidence_id": "S1987-PALMER",
       "interpreted_upper_cm": 72,
       "derivation": "Salo (1987), Similkameen River, DTIC ADA212179, pp. 13, 44–46, §3.2.3, Plates 3-6 and 3-7. [reported S1987-PALMER]"
+    },
+    {
+      "evidence_id": "L2009-BE12",
+      "interpreted_upper_cm": 12,
+      "derivation": "Lind (2009), Holocene Floodplain Development of the Lower Sycan River, Oregon, hdl:1794/10171, Table B-19, p. 160. Probable mixed Mazama fall in silty sand at 223–235 cm, including a 1 cm laminated silt cap. Exclude the overlying outburst flood deposit.",
+      "qualifications": "Conditional ceiling if the full local fall remains inside this package and added sediment offsets any loss or compaction. Bioturbation, scour or a wrong correlation can invalidate it."
     }
   ],
   "ledger": "audits/Mazama/rainier-guide.csv",
@@ -1040,12 +1048,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "partial": 148,
-      "complete": 245
+      "partial": 147,
+      "complete": 250
     },
     "phase_rows": {
-      "partial": 352,
-      "complete": 245
+      "partial": 351,
+      "complete": 250
     }
   }
 }

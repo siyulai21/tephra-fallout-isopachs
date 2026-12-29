@@ -584,26 +584,33 @@ def build():
 
     # Each additional undivided section constrains the eruption register
     # independently of Haruta's Unit A survey.
-    ledger = audit / "shinji.csv"
-    beds = read_csv(ledger)
-    if [r["SectionID"] for r in beds] != [
-            "KA-SB1", "KA-BP1", "KA-SJ96", "KA-NKW1", "KA-NKW4", "KA-NKW5",
-            "KA-KSM2", "KA-KSM3", "KA-KOK-K2", "KA-NIH5"]:
-        raise ValueError("Check the Shinji, Kyushu and Matsuyama logs")
-    register = combined + phase_bytes(beds).split(b"\n", 1)[1]
+    register = combined
+    editions = (
+        ("shinji", "boreholes", "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+         ["KA-SB1", "KA-BP1", "KA-SJ96", "KA-NKW1", "KA-NKW4", "KA-NKW5",
+          "KA-KSM2", "KA-KSM3", "KA-KOK-K2", "KA-NIH5"]),
+        ("inland", "shinji", "85db8d620349241472f733a4d072d799d6ceea80",
+         ["KA-KASH94", "KA-AYA33", "KA-NB3"]),
+    )
+    for edition, previous, revision, expected in editions:
+        ledger = audit / f"{edition}.csv"
+        sources = audit / f"{edition}-sources.csv"
+        beds = read_csv(ledger)
+        if [r["SectionID"] for r in beds] != expected:
+            raise ValueError(f"Check the {edition} K-Ah register")
+        register += phase_bytes(beds).split(b"\n", 1)[1]
+        current.update(previous_revision=revision,
+                       previous_audit=f"audits/{SLUG}/{previous}-provenance.json",
+                       accounts=f"audits/{SLUG}/{edition}.md",
+                       rows_reviewed=current["rows_reviewed"] + len(beds),
+                       prior_phase_sha256=current["phases_sha256"],
+                       phases_sha256=sha256(register).hexdigest(),
+                       ledger=f"audits/{SLUG}/{ledger.name}",
+                       ledger_sha256=sha256(ledger.read_bytes()).hexdigest(),
+                       source_ledger=f"audits/{SLUG}/{sources.name}",
+                       source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
+        files[audit / f"{edition}-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
-    sources = audit / "shinji-sources.csv"
-    current.update(previous_revision="8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
-                   previous_audit="audits/kikai-akahoya/boreholes-provenance.json",
-                   accounts="audits/kikai-akahoya/shinji.md",
-                   rows_reviewed=current["rows_reviewed"] + len(beds),
-                   prior_phase_sha256=current["phases_sha256"],
-                   phases_sha256=sha256(register).hexdigest(),
-                   ledger="audits/kikai-akahoya/shinji.csv",
-                   ledger_sha256=sha256(ledger.read_bytes()).hexdigest(),
-                   source_ledger="audits/kikai-akahoya/shinji-sources.csv",
-                   source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
-    files[audit / "shinji-provenance.json"] = json_bytes(current)
     return files
 
 
