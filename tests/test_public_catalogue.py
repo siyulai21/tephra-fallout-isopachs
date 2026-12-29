@@ -430,6 +430,7 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
                                       for i, r in enumerate(readings, 2)
                                       if r["SectionID"].strip() == site["site_id"]]
         assert event["km3"] == pytest.approx(single["km3"])
+        assert (event["joint_km3"] is not None) == ("joint" in props)
         assert event["opening"] in {"Joint", "Single"}
         if event["opening"] == "Single":
             assert event["opening_km3"] == pytest.approx(single["km3"])
@@ -441,6 +442,10 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         if "joint" in props:
             packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
             assert event["joint_kind"] == packet["update"]["sparse"]["kind"]
+            assert event["joint_km3"] == packet["layers"]["Joint"]["km3"]
+            incomplete = event["joint_kind"] == "local_only"
+            expected = "Single" if incomplete and single["km3"] > event["joint_km3"] else "Joint"
+            assert event["opening"] == expected
             if event["opening"] == "Joint":
                 assert event["opening_km3"] == pytest.approx(packet["layers"]["Joint"]["km3"])
             assert detail["menu"].keys() == packet["layers"].keys()
@@ -509,8 +514,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 assert.equal(dataLabel("CIA", "mazama"), "Co-ignimbrite ash (CIA)");
 assert.equal(dataLabel("CIA|A", "minoan"), "Co-ignimbrite ash (CIA) or A");
-assert.equal(ageLabel("7.3 ka"), "7.3 thousand years ago");
-assert.equal(ageLabel("820 ± 80 yr BP"), "820 ± 80 years before 1950");
+assert.match(mapSummary("Single"), /single tephra thickness field.*without distinguishing eruption phases/);
 assert.equal(cleanCm(1.99999999), 2);
 assert.equal(cleanCm(2.000000001), 2);
 assert.equal(cleanCm(0.00001234567), 0.00001234567);
@@ -528,6 +532,7 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     assert(label && summary);
     assert.doesNotMatch(label + " " + summary, /joint sum|conditional pool|sparse bed|single field|undefined/i);
     if (key === "CIA") assert(label.includes("Co-ignimbrite ash"));
+    if (key === "Joint") assert.match(summary, /separate thickness field.*sums/);
     if (key === "Joint" && data.update.sparse.kind === "local_only")
       assert(label.includes("incomplete") && summary.includes("missing"));
     const markers = constraintRows(data, key);
@@ -636,6 +641,15 @@ for (const {slug, packages} of read("atlas-index").events) {
                    text=True, check=True)
 
 
+def test_atlas_opening_by_phase_coverage():
+    assert export.atlas_opening(3, None, None) == ("Single", 3)
+    assert export.atlas_opening(3, 2, "local_only") == ("Single", 3)
+    assert export.atlas_opening(3, 4, "local_only") == ("Joint", 4)
+    assert export.atlas_opening(3, 3, "local_only") == ("Joint", 3)
+    for kind in ("mapped_only", "shared_excess", "unassigned_only", "conditional_pool"):
+        assert export.atlas_opening(3, 2, kind) == ("Joint", 2)
+
+
 def test_atlas_all_data_and_sum_areas():
     import shutil
     import subprocess
@@ -650,6 +664,15 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
+const volume = e => Math.max(e.km3, e.joint_km3 ?? -Infinity);
+const ranked = sortedEruptions([...index.events], "volume", false);
+assert(ranked.every((e, i) => !i || volume(ranked[i-1]) >= volume(e)));
+for (const e of ranked)
+  assert.equal(volumeView(e) === "Joint" ? e.joint_km3 : e.km3, volume(e));
+for (const sort of ["title", "volume", "year", "added", "edited", "sites"]) {
+  const forward = sortedEruptions([...index.events], sort, false);
+  assert.deepEqual(sortedEruptions([...index.events], sort, true), forward.reverse());
+}
 // Exercise the actual link renderer for every newly published phase package.
 const links = {replaceChildren() {this.items = []}, append(item) {this.items.push(item)}};
 const summary = {textContent: "", replaceChildren(...items) {this.items = items}};

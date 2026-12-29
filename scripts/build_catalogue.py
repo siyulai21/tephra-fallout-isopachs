@@ -537,6 +537,13 @@ def check_atlas_readings(slug, readings, single, phases):
             raise ValueError(f"Unrecognised or stale Atlas constraint for {slug} {source['EvidenceID']}")
 
 
+def atlas_opening(single_km3, joint_km3, joint_kind):
+    """Only local-only phases are known omissions from the phase volume."""
+    if joint_km3 is None or (joint_kind == "local_only" and joint_km3 < single_km3):
+        return "Single", single_km3
+    return "Joint", joint_km3
+
+
 def web_assets(sites, sources, tables):
     """Build verified per-eruption downloads directly from the registered surveys."""
     atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
@@ -602,13 +609,16 @@ def web_assets(sites, sources, tables):
         if fits["sections"] != p["section_digest"] or (("phases" in fits) != ("joint" in p)) or ("joint" in p and
                 fits.get("phases") != sha256((joint.FILES / f"{slug}.json").read_bytes()).hexdigest()):
             raise ValueError(f"Rebuild fit overlays with python -m scripts.build_atlas_fits {slug}")
+        single_km3 = float(row["principal_volume_km3"])
+        joint_km3 = phases["layers"]["Joint"]["km3"] if phases else None
+        joint_kind = p.get("joint", {}).get("scope")
+        opening, opening_km3 = atlas_opening(single_km3, joint_km3, joint_kind)
         index.append(dict(slug=slug, added=added[slug], edited=edited[slug],
                           fit_digest=sha256(packet).hexdigest(), title=p["title"], age=p["age"], year=approximate_year(p["age"]),
                           vent=vent["geometry"]["coordinates"], sites=p["sites"],
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
-                          km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
-                          opening_km3=float(row["joint_km3" if row["opening_view"] == "Joint" else "principal_volume_km3"]),
-                          joint_kind=p.get("joint", {}).get("scope"),
+                          km3=single_km3, opening=opening, opening_km3=opening_km3,
+                          joint_km3=joint_km3, joint_kind=joint_kind,
                           grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
     yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 

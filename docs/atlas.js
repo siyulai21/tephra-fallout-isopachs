@@ -34,18 +34,19 @@ function swatch(color) {
   return chip;
 }
 
-function ageLabel(age) {
-  return age.replace(/^(?:ca?\. |~)/, "about ").replace("ka cal BP", "cal ka BP")
-    .replace("cal ka BP", "thousand calendar years before 1950")
-    .replace("cal yr BP", "calendar years before 1950")
-    .replace("ka BP", "thousand years before 1950")
-    .replace("yr BP", "years before 1950").replace("cal BCE", "calendar years BCE")
-    .replace("ka (radiocarbon BP)", "thousand radiocarbon years before 1950")
-    .replace(/\bka\b/, "thousand years ago");
+function volumeView(event) {
+  return event.joint_km3 > event.km3 ? "Joint" : "Single";
 }
 
-function openingVolume(event) {
-  const joint = event.opening === "Joint";
+function sortedEruptions(events, sort, reverse) {
+  const value = e => sort === "volume" ? Math.max(e.km3, e.joint_km3 ?? -Infinity) : e[sort] ?? -Infinity;
+  events.sort((a, b) => (sort === "title" ? 0 : value(b) - value(a)) || a.title.localeCompare(b.title));
+  return reverse ? events.reverse() : events;
+}
+
+function openingVolume(event, largest = false) {
+  const joint = (largest ? volumeView(event) : event.opening) === "Joint";
+  const volume = largest ? (joint ? event.joint_km3 : event.km3) : event.opening_km3;
   const label = joint ? ({
     conditional_pool: "Includes grouped layers",
     local_only: "Mapped phases only · incomplete",
@@ -53,7 +54,7 @@ function openingVolume(event) {
     unassigned_only: "Includes unassigned ash",
     mapped_only: "Mapped phases"
   })[event.joint_kind] || "By phase" : "Whole deposit";
-  return label + " · " + formatVolume(event.opening_km3);
+  return label + " · " + formatVolume(volume);
 }
 
 function formatVolume(km3) {
@@ -481,7 +482,7 @@ async function start(atlas) {
   function vent(event) {
     const node = element("button", "", active ? "selected" : "eruption");
     node.append(element("span", "", "vent"));
-    const caption = e => fieldKey === "Data" ? e.title : [e.title, ageLabel(e.age), openingVolume(e)].join(" · ");
+    const caption = e => fieldKey === "Data" ? e.title : [e.title, e.age, openingVolume(e)].join(" · ");
     vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
       if (active && !prediction) return;
@@ -506,13 +507,13 @@ async function start(atlas) {
     const result = byId("list");
     result.replaceChildren();
     const sort = byId("sort").value;
-    matches.sort((a, b) => (sort === "title" ? 0 : (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity))
-      || a.title.localeCompare(b.title));
+    byId("sort-note").hidden = sort !== "volume";
+    sortedEruptions(matches, sort, byId("reverse").getAttribute("aria-pressed") === "true");
     for (const event of matches) {
       const button = element("button", "", "row");
       const name = element("span", "");
-      name.append(element("b", event.title), element("small", openingVolume(event)),
-                  element("small", ageLabel(event.age) + " · " + event.section_count + " sections used in the model" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
+      name.append(element("b", event.title), element("small", openingVolume(event, sort === "volume")),
+                  element("small", event.age + " · " + event.section_count + " sections used in the model" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
@@ -651,7 +652,7 @@ async function start(atlas) {
   }
 
   function showCase(phase, keep, filters, definite) {
-    byId("age").textContent = ageLabel(active.age);
+    byId("age").textContent = active.age;
     byId("phase-guide").hidden = !active.joint;
     byId("compare-guide").hidden = !active.joint;
     byId("ash-guide").hidden = !active.beds.some(([name]) => /CIA|coignimbrite/i.test(name));
@@ -719,7 +720,7 @@ async function start(atlas) {
     byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned";
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
     byId("review").textContent = joint ? reviewText(active.joint.note, active.slug) :
-      "The model adds the thickness of the recorded layers at each site. " + partial + " of " + layer.rows.length +
+      partial + " of " + layer.rows.length +
       " sections are incomplete. At those sites the original deposit may have been thicker.";
     let warning = joint ? describePhase(phase, key) : describeSingle(layer);
     if (single && active.joint_kind === "local_only")
@@ -1108,6 +1109,13 @@ async function start(atlas) {
 
   byId("show-sites").onchange = displaySites;
   byId("sort").onchange = list;
+  const reverse = byId("reverse");
+  reverse.onclick = () => {
+    reverse.setAttribute("aria-pressed", reverse.getAttribute("aria-pressed") !== "true");
+    for (const option of byId("sort").options)
+      [option.textContent, option.dataset.reverse] = [option.dataset.reverse, option.textContent];
+    list();
+  };
   byId("filter").oninput = list;
   window.addEventListener("hashchange", () => render());
   window.addEventListener("resize", () => {
