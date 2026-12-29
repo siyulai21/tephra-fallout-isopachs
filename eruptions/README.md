@@ -4,9 +4,9 @@
 
 [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/steered-single-field.md) · [Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**85 eruptions · 8,252 usable sections.** The [single field](../docs/methods/section-evidence.md) targets the whole sequence. The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.
+**86 eruptions · 8,288 usable sections.** The [single field](../docs/methods/section-evidence.md) targets the whole sequence. The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.
 
-Each case also preserves the source survey with its own target, 95% coverage, geological review and sensitivity tests. Its average absolute log errors are 0.918 in spatial blocks and 1.088 in the outer band.
+Each case also preserves the source survey with its own target, 95% coverage, geological review and sensitivity tests. Its average absolute log errors are 0.931 in spatial blocks and 1.112 in the outer band.
 
 | Eruption | Sections | Minima | Single km³ | Extrapolated | Joint km³ |
 |---|---:|---:|---:|---:|---:|
@@ -95,3 +95,4 @@ Each case also preserves the source survey with its own target, 95% coverage, ge
 | [Vourvoulos (Santorini, Greece) · 126.5 ± 2.9 ka](vourvoulos/README.md) · **check warnings** | 30 | 0 | [0.1241](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Single) | 12.5% | [0.1224](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Joint) |
 | [Whakamaru, Rangitawa Tephra (New Zealand) · 349 ± 4 ka](whakamaru-rangitawa/README.md) | 37 | 7 | [1022](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Single) | 38.7% | [963](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) |
 | [Youngest Toba Tuff eruption (YTT) · 73.88 ± 0.32 ka](ytt/README.md) · **check warnings** | 99 | 25 | [1496](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt/Single) | 7.3% | — |
+| [Zavaritskii caldera (Simushir, Kuril Islands, Russia) · Summer 1831 CE](zavaritskii-1831/README.md) · **check warnings** | 36 | 4 | [4.799](https://siyulai21.github.io/tephra-fallout-isopachs/#zavaritskii-1831/Single) | 34.4% | — |
