@@ -137,6 +137,12 @@ def project(name, owner, field, data, *, allow_short=True):
             estimate.update(screen="one-sided scenario", thinner_sites=0, bracketed_ranks=0)
     if estimate is None:
         return None
+    levels, roots = projection_grid(field, estimate)
+    return Component(name, owner, field, data, float(direct), estimate, levels, roots)
+
+
+def projection_grid(field, estimate):
+    """Tabulate the inverse area map anchored at the chosen join."""
     top = np.log(estimate["outer_cm"])
     drop = top - field.log10_cm.min() * np.log(10.)
     # Sample the join densely even when remote values span thousands of log units.
@@ -144,4 +150,4 @@ def project(name, owner, field, data, *, allow_short=True):
     roots = np.sqrt(_areas(field, levels))
     roots[-1] = estimate["outer_sqrt_area_km"]
     roots = np.maximum.accumulate(roots[::-1])[::-1]
-    return Component(name, owner, field, data, float(direct), estimate, levels, roots)
+    return levels, roots

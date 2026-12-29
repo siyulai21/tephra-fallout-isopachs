@@ -1,0 +1,106 @@
+"""Directional support, moving joins and consistency of the resulting areas."""
+
+import csv
+import json
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from src.empirical_isopach.core.catalog import data_directory, datasets
+from src.empirical_isopach.core.phases import read_phases
+from src.empirical_isopach.joint_sps import axial, evidence, review
+from src.empirical_isopach.joint_sps.export import export
+from src.empirical_isopach.publication.segmented import SegmentedMap, target_root
+from src.empirical_isopach.visualization.deposit_field import PolarField
+
+
+def test_an_equal_area_circle_needs_no_extra_forward_witness():
+    radius = np.array([10., 10., 10., 10.])
+    no_sites = np.zeros(4)
+    assert axial.margin(radius, np.pi * 100., no_sites) == pytest.approx(0.)
+    # Double the tip and halve the equivalent half-width at fixed area.
+    long = np.array([20., 5., np.nan, 5.])
+    assert axial.margin(long, np.pi * 100., no_sites) == pytest.approx(15.)
+    flank = np.array([0., 100., 0., 100.])
+    assert axial.margin(long, np.pi * 100., flank) == pytest.approx(15.)
+    flank[0] = 15.
+    assert axial.margin(long, np.pi * 100., flank) == pytest.approx(0.)
+
+
+def plume(advance, scale=1., turns=0, count=13):
+    # A continuously shrinking, elongated lobe. Its tip falls from 16 km
+    # by one km per rank. The vent remains enclosed throughout the test.
+    r = np.linspace(0., 25., 201)
+    angle = np.arange(72) * np.pi / 36.
+    z = (10. + 6. * np.cos(angle) - r[:, None]) * np.log10(2.) / 4.
+    field = PolarField(scale * r, np.roll(z, turns, axis=1), 1.1)
+    u = turns * np.pi / 36.
+    xy = advance * scale * np.array([[np.sin(u), np.cos(u)]]) * [field.axis, 1. / field.axis]
+    return SimpleNamespace(field=field, observations=SimpleNamespace(xy=xy),
+                           terminal=dict(screen="extended-perimeter", outer_cm=1.,
+                                         outer_sqrt_area_km=np.sqrt(field.area(1.)), bracketed_ranks=count))
+
+
+def test_join_is_fractional_rotation_and_length_invariant():
+    a = axial.select(plume(7.))
+    b = axial.select(plume(7., scale=5., turns=17))
+    assert not a["limited"]
+    assert 0. < a["shift"] < 8.
+    assert abs(a["shift"] - round(a["shift"])) > .01
+    assert a["shift"] == pytest.approx(b["shift"], abs=1.e-6)
+    assert a["shift"] < axial.select(plume(6.99))["shift"] < a["shift"] + .1
+    assert axial.select(plume(17.)) is None
+
+
+def test_insufficient_band_is_flagged_and_no_sparse_or_limit_only_upgrade():
+    assert axial.select(plume(1., count=6))["limited"]
+    assert axial.select(plume(1., count=5)) is None
+    c = plume(1.)
+    for tier in ("one-sided scenario", "sparse-brackets", "short-brackets"):
+        c.terminal["screen"] = tier
+        assert axial.select(c) is None
+
+
+def test_anchor_flows_to_the_area_law_and_integral_once():
+    record = next(d for d in datasets() if d["slug"] == "glacier-peak-g")
+    table = read_phases(data_directory() / record["phases_file"])
+    _, single, _, _, _ = evidence.reconstruct(table, resolution=(161, 240))
+    base = single.components[0]
+    for mode in ("geometry", "conditioned"):
+        fit = axial.continue_model(single, mode)
+        c = fit.components[0]
+        t = c.terminal
+        assert c.field is base.field
+        assert t["outer_cm"] > base.terminal["outer_cm"]
+        assert t["axial"]["remaining_gap_km"] == pytest.approx(0., abs=.2)
+        assert axial.continue_model(fit, mode).components[0] is c
+        assert review.quadrature(c) == pytest.approx(c.volume(), rel=2.e-5)
+        grid = SegmentedMap.from_component(c, 0.)
+        for level in (t["outer_cm"], t["outer_cm"]/4.):
+            target = target_root(level, t)
+            assert c.field.area(grid.native_cm(level)) == pytest.approx(target**2, rel=.003)
+    assert "axial" not in base.terminal
+    with pytest.raises(ValueError):
+        axial.continue_model(single, "invalid")
+
+
+def test_experimental_join_and_sparse_budgets_describe_the_export(tmp_path):
+    export("laacher-see", tmp_path, axial_support="geometry")
+    report = json.loads((tmp_path / "fields.json").read_text())
+    info = report["experiment"]
+    assert info["axial_support"] == "geometry"
+    assert set(info["changed_fields"]) == {"Unassigned"}
+    field = info["changed_fields"]["Unassigned"]
+    assert field["original_join_cm"] == pytest.approx(.36645, abs=.001)
+    assert field["join_cm"] == pytest.approx(1.19816, abs=.001)
+    v = report["volumes_km3"]
+    assert v["Joint"] == pytest.approx(v["Unassigned"] + v["Subtotal"])
+    with (tmp_path / "sections.csv").open() as stream:
+        by_id = {row["SectionID"]: row for row in csv.DictReader(stream)}
+    budgets = report["update"]["joint"]["sparse"]["local_budgets"]
+    assert budgets
+    for budget in budgets:
+        row = by_id[budget["section"]]
+        assert budget["map_sum_cm"] == pytest.approx(float(row["Joint_cm"]))
+        assert budget["carrier_cm"] == pytest.approx(float(row["Unassigned_cm"]))
