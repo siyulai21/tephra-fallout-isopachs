@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "S-17′ lapilli and primary summit Ginmeisui agglutinate. Exclude S-17, other eruptions and secondary flows.",
+      "sha256": "c14f25c0e087a38de2ac221cf840231cfb98875e1555010cc326a2514ae316e2"
+    }
+  },
+  "fitting_sha256": "b1da72b3aa92c36b492bf5097330bea0215e49474b2d2e60ef995344d0933a29",
+  "rows_fitted": 32,
+  "distinct_fitted_coordinates": 32,
+  "reported_events": {
+    "measurement": 25,
+    "lower_limit": 3,
+    "interval": 4
+  },
+  "vent_lonlat": [
+    138.730920105,
+    35.362832811
+  ],
+  "vent_basis": "Summit crater per GSJ 71.517 §4.13. OFR 777 C036 inner rim 56 centroid proxy.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 29,
+      "partial": 3
+    },
+    "phase_rows": {
+      "complete": 33,
+      "partial": 3
+    }
+  },
+  "phase_units": [
+    "AM",
+    "GI1",
+    "GI2",
+    "GI3",
+    "KG",
+    "KU1",
+    "KU2",
+    "SH",
+    "SN1",
+    "SN2"
+  ],
+  "ambiguous_phase_rows": [
+    "FJTK-A05",
+    "FJTK-A06",
+    "MY88-100",
+    "MY88-883"
+  ],
+  "source_sha256": {
+    "GSJ OFR 691": "b87691b370229603a8646d8b0cbc30aed593c53eaafb4b40d66217d51f2fe5e6",
+    "GSJ OFR 626": "85ded76016e0cccb54e2e3366a70cbadf3ad6e9f19f9f6060fa10290e450aaa0",
+    "GSJ 57.329": "209b0e437b72b2f827bb735380462900cff2460f15a3d1e4418de38e252a76ba",
+    "Miyaji 1988": "40c8f641406cb929168143c4327f3499c0c7bbb52b578ed4f2099d8c073c72b8",
+    "GSJ 71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
+    "Geological Map of Fuji Volcano 2016": "6253f2fc9bb96040b0451f44f3ba46a93853d6f707c41e2642e3f8cfd542a9c0",
+    "Fuji_craters.zip": "12d52a5417e2c8a2d9c3ee0212992d54f7dde665d2f9fee7bddff320817bfa95",
+    "OpenFile_Fuji_Craters_Eruptions.xlsx": "a968e6164333073cdc1a1b222945f37c8f0143434bc016cdc9a8ad8244a04123",
+    "gsj_openfile_601.xlsx": "80021cec33df369075ab28ea69caf50c02c9e7876d6613b3c9d95b0071605d56",
+    "gsj_openfile_702_1.xlsx": "8576dd7e086a1fbf7ad30673fd9651a5bd2577f1997e460013b7a9786516f9aa",
+    "gsj_openfile_702_3.xlsx": "27b13a1467f75561f118d6d9a1a5f597b7e98a34519d80a7e30d9575d3b339ff",
+    "gsj_openfile_702_4.xlsx": "5b32f5d799a6eb77348bd8d2900ae9cf287de6e755626c8d7fcb9030ffdf0c2f",
+    "gsj_openfile_732_1.xlsx": "f13aadca613a56a013a4ff69ad40f4ddd9e271568a0999d32e5865b7864863c1",
+    "gsj_openfile_732_2.xlsx": "d91c943d79d178e7cf2adc574ec65663273f01c903d5253e4190696df5f42341",
+    "gsj_openfile_732_3.xlsx": "012c58542e75d85f95e1f28121eac0cfa91376ba983f3aed1324057aae649cfd"
+  },
+  "files": {
+    "inputs/fuji-ginmeisui-reported.csv": "c14f25c0e087a38de2ac221cf840231cfb98875e1555010cc326a2514ae316e2",
+    "inputs/fuji-ginmeisui-phases.csv": "0b337b9f934c1cf804be1b8de5a5f6a1c54f58697b5389429b5687a6e8fba43b",
+    "audits/fuji-ginmeisui/stations.csv": "90dcfbda434d4dc2017cf55bc788643ed37d761e8ab060425089e08ce59ec8ba",
+    "audits/fuji-ginmeisui/historical.csv": "6f4110570600188a9f93f82dac97bee12a86341f3b018f2fb69e2d2f614b28fb",
+    "audits/fuji-ginmeisui/trenches.csv": "a03c98d6510e0d7457a0be81a745076443e5e5a588a038cb9fd5916040663b98"
+  }
+}
