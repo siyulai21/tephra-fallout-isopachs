@@ -5297,6 +5297,7 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert not inventory["70"] and "G09-070" not in total
     assert [total[inventory[k]]["Limit_cm"] for k in ("8", "55")] == ["8", "2"]
     assert total["SF15-PTT"]["Thickness"] == "0.8"
+    assert total[inventory["59"]]["Thickness"] == "0.8"  # 8 mm graded, separate 8 mm rewash
     assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
         inventory["49"]: ["1", "2"]}
     assert total[inventory["49"]]["Thickness"] == "3"

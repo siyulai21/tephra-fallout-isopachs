@@ -8,9 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Glacier Peak G
+
+[25 changes](../../data/audits/glacier-peak-g/README.md#field-changes) include [Pettit ~0.8 cm, Pintler ≤2 and Burnt Knob ≤8](../../data/audits/glacier-peak-g/README.md#southeast-transects). Sheep Mountain has 0.8 cm primary beneath a separate redeposit. Single 85.09 → 70.91 km³, 55.43 beyond the last station radius. Block and outer log errors 0.829 and 0.748. Keep Idaho bogs 5/3/3 cm. Seek Upper Cramer logs, G/B glass for the two thin Yellowstone beds and HS-540 field notes.
+
 ## Handover on 29 December 2026 UTC · Discovery, Glacier Peak B
 
-[Glacier Peak B](../../data/audits/glacier-peak-b/README.md) adds 26 sections at 24 positions. The Single estimate is 15.768 km³ with 39.9% extrapolated. Block and distal mean absolute log errors are 0.726 (11/14) and 1.058 (5/5). Holding out the western block leaves insufficient support. Six Wyoming B or G ties materially affect volume. Seek the Gough field logs and Wildcat contacts. Separately, check G at Sheep Mountain before reuse. [Mehringer et al.](https://doi.org/10.1016/0033-5894%2884%2990087-5) report 8 mm of graded G plus 8 mm of rewash, whereas Kuehn S1 lists 8 cm.
+[Glacier Peak B](../../data/audits/glacier-peak-b/README.md) adds 26 sections at 24 positions. The Single estimate is 15.768 km³ with 39.9% extrapolated. Block and distal mean absolute log errors are 0.726 (11/14) and 1.058 (5/5). Holding out the western block leaves insufficient support. Six Wyoming B or G ties materially affect volume. Seek the Gough field logs and Wildcat contacts.
 
 ## Handover on 29 December 2026 UTC · Expansion, distal transects
 
