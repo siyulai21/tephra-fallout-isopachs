@@ -517,8 +517,26 @@ def web_assets(sites, sources, tables):
         public_vent = dict(vent, properties={k: p[k] for k in keys if k in p})
         detail = dict(features=[public_vent, features[1]], sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
         with (DATA / p["phases_file"]).open(encoding="utf-8-sig", newline="") as stream:
-            detail["beds"] = [[r["Phases"], r["Reference"]]
-                              for r in csv.DictReader(stream)]
+            readings = list(csv.DictReader(stream))
+        detail["beds"] = [[r["Phases"], r["Reference"]] for r in readings]
+        # Keep partial upper limits visible without changing the fitted rows.
+        single = json.loads((DOCS / "sections" / f"{slug}.json").read_bytes())
+        missing = set(single["unbounded"])
+        limits = {}
+        for number, r in enumerate(readings, 2):
+            sid = r["SectionID"].strip()
+            if sid not in missing:
+                continue
+            if r["Kind"] != "upper_limit" or r["SectionCompleteness"] != "partial":
+                raise ValueError(f"Unexpected unbounded reading for {slug} {sid}")
+            site = limits.setdefault(sid, dict(site_id=sid, site_name=r["Site"],
+                                               lat=float(r["Lat"]), lon=float(r["Lon"]),
+                                               qualifier="bed_only", limits=[]))
+            site["limits"].append([number, r["EvidenceID"], r["Limit_cm"]])
+        if limits.keys() != missing:
+            raise ValueError(f"Missing partial section for {slug}")
+        if limits:
+            detail["bed_only"] = list(limits.values())
         if "joint" in p:
             audit = (DATA / records[slug]["audit"]).with_name("PHASES.md")
             text = audit.read_text(encoding="utf-8") if audit.exists() else ""

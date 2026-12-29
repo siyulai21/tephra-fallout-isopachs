@@ -418,6 +418,17 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         assert all(f["properties"]["slug"] == slug for f in detail["features"])
         assert len(detail["sources"]) == len(sites["properties"]["sites"]) == event["sites"]
         single = json.loads((docs / "sections" / f"{slug}.json").read_bytes())
+        partial = detail.get("bed_only", [])
+        assert sorted(r["site_id"] for r in partial) == sorted(single["unbounded"])
+        with (export.DATA / props["phases_file"]).open(encoding="utf-8-sig") as stream:
+            readings = list(csv.DictReader(stream))
+        assert {r["SectionID"].strip() for r in readings} == {
+            r["site_id"] for r in single["rows"] + partial}
+        for site in partial:
+            assert site["qualifier"] == "bed_only" and "thickness_cm" not in site
+            assert site["limits"] == [[i, r["EvidenceID"], r["Limit_cm"]]
+                                      for i, r in enumerate(readings, 2)
+                                      if r["SectionID"].strip() == site["site_id"]]
         assert event["km3"] == pytest.approx(single["km3"])
         assert event["opening"] in {"Joint", "Single"}
         if event["opening"] == "Single":
@@ -504,8 +515,20 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
   const event = JSON.parse(fs.readFileSync("events/" + file));
   const data = preparePhases(packet, {...event.features[0].properties, menu: event.menu});
   for (const key of data.keys) {
-    if (["Joint", "Subtotal"].includes(key)) continue;
     const rows = phaseRows(data, key, false);
+    if (["Joint", "Subtotal"].includes(key)) {
+      assert.deepEqual(rows.map(r => r.site_id).sort(), [...data.logs.keys()].sort());
+      assert.deepEqual(rows.filter(r => r.qualifier === "bed_only").map(r => r.site_id).sort(),
+        (event.bed_only || []).map(r => r.site_id).sort());
+      if (file === "okmok-ii.json" && key === "Joint") {
+        const site = rows.find(r => r.site_id === "OK-A15");
+        assert.equal(site.qualifier, "bed_only");
+        assert.equal(site.budget.carrier, "Pooled known");
+        assert.equal(site.thickness_cm, undefined);
+        assert.deepEqual(site.log.map(r => r.Limit_cm), ["2", "2"]);
+      }
+      continue;
+    }
     assert.ok(rows.length);
     if (key === "Pooled known") {
       assert.equal(data.update.sparse.kind, "conditional_pool");
