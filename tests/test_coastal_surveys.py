@@ -56,10 +56,22 @@ def test_replay_distinguishes_core_and_pit_locations_and_the_en02_shore_tie():
     pre_rincon = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-rincon-fitting.csv")}
     pre_romero = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-romero-fitting.csv")}
     pre_lakes = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-huechulafquen-fitting.csv")}
-    assert tuple(map(len, (previous, pre_craft, pre_rincon, pre_romero, pre_lakes, included))) == (
-        211, 256, 257, 258, 270, 273)
+    assert tuple(map(len, (previous, pre_craft, pre_rincon, pre_romero, pre_lakes))) == (
+        211, 256, 257, 258, 270)
     assert previous < pre_craft < pre_rincon < pre_romero < pre_lakes < included
-    assert included - pre_lakes == {"C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70"}
+    assert len(survey) == len(included)
+    assert included == {r["EvidenceID"] for r in rows(ROOT / "data" / case(CALBUCO)["reported_file"])}
+    assert {k for k in included - pre_lakes if k.startswith("C20-")} == {
+        "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70"}
+    for field in rows(ROOT / "data/audits/calbuco-2015/forest-soils.csv"):
+        key = field["EvidenceID"]
+        if field["Decision"] == "hold":
+            assert key not in included
+            continue
+        assert field["Decision"] == "add" and key in included - pre_lakes
+        site, = [r for r in survey if r["EvidenceID"] == key]
+        for column in ("Lon", "Lat", "Kind", "Thickness"):
+            assert site[column] == field[column]
     assert pre_rincon - pre_craft == {"L24-PIE1-10422-T7"}
     assert pre_romero - pre_rincon == {"D18-TOT90217-T5"}
     assert pre_lakes - pre_romero == {

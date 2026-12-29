@@ -1,42 +1,44 @@
 {
   "cases": {
     "principal": {
-      "sha256": "ae1e78a95ced5e13a6d2bfc3d23791f067d13b0fd33a846746a89aea3609e0cb",
-      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho."
+      "sha256": "e74b2f81b7bd010cb3ccab7572caa8c436c6db04e192d9719a38241c5fede10a",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits."
     }
   },
-  "accounts": "audits/mount-st-helens-1980/FREEZER.md",
+  "accounts": "audits/mount-st-helens-1980/HEARD.md",
   "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
   "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
   "phase_register": "inputs/mount-st-helens-1980-phases.csv",
-  "phase_sha256": "65da5440dd1c92aaa410319d95947a56af2ecc5715fbd0e75c94b090d2f05acc",
-  "fitting_sha256": "eb9eba76e2561ae1714b36688282b0d3408a207681eb5ad9178a7e25469986fd",
-  "rows_fitted": 276,
+  "phase_sha256": "df018b989725f4175b46b77a5b112a4ea640df30398d725e26b5fb7eaa1b1e0c",
+  "fitting_sha256": "d10ae0489ea419e832fda285404609bf91decc8334278aecb213ecc80a1b15e1",
+  "rows_fitted": 286,
   "reported_events": {
     "measurement": 183,
-    "lower_limit": 84,
+    "lower_limit": 94,
     "interval": 8,
     "upper_limit": 1
   },
-  "distinct_fitted_coordinates": 276,
-  "phase_rows": 288,
+  "distinct_fitted_coordinates": 286,
+  "phase_rows": 298,
   "section_counts": {
     "complete": 191,
-    "partial": 87
+    "partial": 97
   },
   "prior_phase_sha256": "9100d135d96f979192350a865907603874f1a8eb91bb2405ececac2423509923",
   "source_sha256": {
     "https://objects.lib.uidaho.edu/iwdl/iwdl-cda_bender_1991.pdf": "bc1219f68f0919550533e03185382b95512e12b9ad2f3841a9212919e0d4864c",
     "https://doi.org/10.3133/ofr801078": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b",
-    "https://research-information.bris.ac.uk/ws/files/44261542/Eychenne_et_al_JGR.pdf": "a9ef780588c84d0ad4c0b7a2ec3c9bbe0a4a39f2ffd49087a251081e6621666b"
+    "https://research-information.bris.ac.uk/ws/files/44261542/Eychenne_et_al_JGR.pdf": "a9ef780588c84d0ad4c0b7a2ec3c9bbe0a4a39f2ffd49087a251081e6621666b",
+    "https://glaciers.pdx.edu/Thesis/Heard/Heard_MSThesis_May2012.pdf": "2c7d79793ab701168c0b85ad5d280794c606fdd4ff4bf2481c771dc610994d11"
   },
   "files": {
     "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
     "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
-    "inputs/mount-st-helens-1980-freezer-reported.csv": "ae1e78a95ced5e13a6d2bfc3d23791f067d13b0fd33a846746a89aea3609e0cb",
-    "inputs/mount-st-helens-1980-freezer-fitting.csv": "eb9eba76e2561ae1714b36688282b0d3408a207681eb5ad9178a7e25469986fd",
-    "inputs/mount-st-helens-1980-phases.csv": "65da5440dd1c92aaa410319d95947a56af2ecc5715fbd0e75c94b090d2f05acc",
-    "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782"
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "e74b2f81b7bd010cb3ccab7572caa8c436c6db04e192d9719a38241c5fede10a",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "d10ae0489ea419e832fda285404609bf91decc8334278aecb213ecc80a1b15e1",
+    "inputs/mount-st-helens-1980-phases.csv": "df018b989725f4175b46b77a5b112a4ea640df30398d725e26b5fb7eaa1b1e0c",
+    "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782",
+    "audits/mount-st-helens-1980/heard.csv": "d7bebabb3d877b5ac54860eec97d7ec726e50818079b7f3ad4d228e70b649f14"
   },
   "ledger": "audits/mount-st-helens-1980/freezer.csv",
   "ledger_sha256": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
@@ -47,11 +49,11 @@
   "section_completeness": {
     "sections": {
       "complete": 191,
-      "partial": 87
+      "partial": 97
     },
     "phase_rows": {
       "complete": 200,
-      "partial": 88
+      "partial": 98
     }
   },
   "prior_qualification_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710"

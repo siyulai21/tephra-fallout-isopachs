@@ -1,36 +1,36 @@
 {
   "cases": {
     "principal": {
-      "sha256": "2e91e70b0c0fe37dc922b77a18f5b9b2e1858ecc35ccafae40f9417722e304c1",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April."
+      "sha256": "196300749405de17fba86b0478fdd49ce23c619e643de73c6da1896563635751",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué."
     }
   },
-  "accounts": "audits/calbuco-2015/HUECHULAFQUEN.md",
+  "accounts": "audits/calbuco-2015/CAYUTUE.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "910d4d84d05153aa0cbc7f1a7f22b0afde25b013b9d0861c09d09a997d4a88c7",
-  "fitting_sha256": "f5cc15de26575baf5d4661856ccedf07927fc7fab37106e5905a58d2df35b23a",
-  "rows_fitted": 273,
-  "distinct_fitted_coordinates": 273,
+  "phase_sha256": "9c8593b4799d15b022e3b6fd3e4c81ef0aee5bb96c85b31b50c3db9279ec614c",
+  "fitting_sha256": "0c848bf5fac9c23c3411aaa711a3e874e378e46067e251993eae6796b028ddcd",
+  "rows_fitted": 274,
+  "distinct_fitted_coordinates": 274,
   "reported_events": {
     "interval": 54,
-    "measurement": 202,
+    "measurement": 203,
     "lower_limit": 8,
     "upper_limit": 9
   },
   "acknowledgement": "Contains data supplied by UKRI.",
   "section_completeness": {
     "sections": {
-      "complete": 264,
+      "complete": 265,
       "partial": 9
     },
     "phase_rows": {
-      "complete": 342,
+      "complete": 343,
       "partial": 9
     }
   },
-  "phase_rows": 351,
+  "phase_rows": 352,
   "archive_records": 31,
   "source_document_sha256": {
     "Cottet (2020), UNLP, doi:10.35537/10915/100076, Documento_completo.pdf": "3f68452e1b176855f5486954439ad1c3fcb3f8f4f80a0b505bc6ae7ef011dd81",
@@ -54,9 +54,14 @@
     "audits/calbuco-2015/survey-qualifiers.csv": "2487d4f04974cd751cf364b9e5c50dea406fcde1d5a61922bf77e20b5b89c7f5"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "2e91e70b0c0fe37dc922b77a18f5b9b2e1858ecc35ccafae40f9417722e304c1",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "f5cc15de26575baf5d4661856ccedf07927fc7fab37106e5905a58d2df35b23a",
-    "inputs/calbuco-2015-phases.csv": "910d4d84d05153aa0cbc7f1a7f22b0afde25b013b9d0861c09d09a997d4a88c7",
-    "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08"
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "196300749405de17fba86b0478fdd49ce23c619e643de73c6da1896563635751",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "0c848bf5fac9c23c3411aaa711a3e874e378e46067e251993eae6796b028ddcd",
+    "inputs/calbuco-2015-phases.csv": "9c8593b4799d15b022e3b6fd3e4c81ef0aee5bb96c85b31b50c3db9279ec614c",
+    "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08",
+    "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
+  },
+  "section_counts": {
+    "complete": 265,
+    "partial": 9
   }
 }

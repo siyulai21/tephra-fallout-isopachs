@@ -1,5 +1,32 @@
 # Pinatubo 1991 from the opening falls through the late ash
 
+## What each sample measures · 29 December 2026
+
+The [sample and cast ledger](sample-support.csv) links each reading to its sample, core or location proxy. The register carries these qualifications for **12 terrestrial totals and 21 marine beds** into the cited downloads. The primary whole-section SPS fit remains 8.014 km³ and the joint estimate remains 5.715 km³. No numerical reading, phase partition or local completeness changed.
+
+### Six composites and six vertical profiles
+
+[Paladio-Melosantos et al. (1996), Fig. 11 and Table 2](https://pubs.usgs.gov/pinatubo/paladio/index.html) give a single thickness for layer C at each location. The [sample crosswalk](../../sources/pinatubo-1991/context/paladio-table-2-subsamples.csv) identifies CAB 1C, CAB 2C, SNZ C, SAZ C, SMZ C and PRC 1C as composites. In contrast, PTA 2, MGS 10 and PSG 11 each have two grain-size samples. LLC 6 and CAP 8 each have three. KLN 12 has four and each line repeats 25 cm. Their numbering starts at the base within each profile. A number on a sample does not isolate an eruptive phase. Check all 22 entries against the 12 combined C totals. None establishes that early or late fallout was preserved there.
+
+### SO95 box cores
+
+[Wiesner and Wang (1996), methods, Table 1 and Fig. 2](https://pubs.usgs.gov/pinatubo/wiesner/index.html) averaged several caliper measurements across each box before subsampling. The [core numbers and water depths](../../sources/pinatubo-1991/wiesner-wang-table-1.csv) distinguish the ten measured beds from the trap estimate. Compare the [shipboard surface descriptions](reaudit/so95-surface.csv) by station and the [ship lists](reaudit/source-notes.md) by operation.
+
+* 17920 retains 6–6.5 cm. The 4 cm at 17921 describes burial. Retain the published 6.2 cm. At 17922 the cracked surface accompanies a 1.9 cm shipboard reading against 2 cm in the ash study. Both endpoints stay visible.
+* 17923 has a conditional 2.1 cm in the ash study despite zero recovery entries on the vessel lists. Do not convert a failed recovery to an absence. The two 17953 cores have different positions and depths. The common petrography and single patch note give no additional thickness and cannot locate separate pulses.
+* At 17954 retain the positive trace below 0.1 cm despite washout. 17955 and 17958 have patchy ash. Fig. 2A documents the 1 mm remnant at 17956 despite a washed-out surface and burrows. Applying these local readings to the original fall assumes retention. None resolves the relative amount of C and D.
+
+### Later station positions
+
+Match [Wiesner et al. (2004), Table 1](https://doi.org/10.1007/s00445-003-0306-x) to the [event register](../../sources/pinatubo-1991/pangaea-coring-events.csv) for [SO132](https://www.pangaea.de/expeditions/events/SO132) and [SO140B](https://www.pangaea.de/expeditions/events/SO140B). The date, gear and water depth identify a coordinate proxy. The [station sheet](../../sources/pinatubo-1991/wiesner-2004-table-1.csv) retains alternate events. The named cast need not be the specimen measured.
+
+* For SO-132-05, 07, 14 and 29 the individual bulk readings lie within the reported Hess ranges. The two SO-140 bulk beds of 88 and 33 mm at 25 and 04 now cite Wiesner directly in the atlas. The corresponding Hess records have separate positions. At 04 the GKG station and empty MUC share coordinates.
+* At SO-140-03, GIK18431-2 is an **empty** MUC at 4231 m water depth. The 7 mm reading comes only from the published station table. Keep its location conditional. The [Wetzel images](../../sources/pinatubo-1991/context/wetzel-2009-sections.csv) of SO132_41 and SO132_37 support grading and local mixing. They cannot identify the particular cast used in the ash study.
+
+Omitting the two uncertain recoveries 17923 and SO-140-03 together gives 7.973 km³. Also excluding washed-out 17954 and 17956 and unresolved 17953-2 gives 7.086 km³. Corresponding joint fits give 5.691 and 5.701 km³. These are omission checks on marine reach. A search of later South China Sea core, ash-preservation and Luzon soil accounts located no independent station with both position and primary thickness beyond the reviewed records.
+
+[Earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3538e3d534efe2138a58b020ba664c491ab070e/data/inputs/pinatubo-1991-layer-c-phases.csv) · [Earlier survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3538e3d534efe2138a58b020ba664c491ab070e/data/inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Earlier fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3538e3d534efe2138a58b020ba664c491ab070e/data/inputs/pinatubo-1991-layer-c-expanded-fitting.csv)
+
 ## Bamban, Marella and three offshore cores
 
 **28 December 2026.** The [phase register](../../inputs/pinatubo-1991-layer-c-phases.csv) now has 469 readings under 293 section or visit IDs at 291 positions. The additional forest pit is a replicate. The principal field still uses 268 sites. Three offshore beds gain a possible phase correlation and the Marella photograph constrains only early D. No thickness, bound or position changes in the principal field.

@@ -285,6 +285,40 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert len(design(t, names).assumed_totals) == 45
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 469 and len({r["SectionID"] for r in p.values()}) == 293
+    support = inv.index(inv.rows(inv.PIN / "sample-support.csv"), "EvidenceID")
+    samples = inv.rows(inv.SOURCE / "context/paladio-table-2-subsamples.csv")
+    cores = inv.rows(inv.SOURCE / "wiesner-wang-table-1.csv")
+    stations = inv.rows(inv.SOURCE / "wiesner-2004-table-1.csv")
+    expected = {r["unique_section_id"] for r in samples}
+    expected.update("WW-" + r["station"] for r in cores if r["core"])
+    expected.update("W04-" + r["station"] for r in stations)
+    assert set(support) == expected
+    for key, row in support.items():
+        assert row["Qualification"] and row["Qualification"] in p[key]["Reference"]
+    for sample in samples:
+        key = sample["unique_section_id"]
+        assert sample["published_sample"] in support[key]["SampleOrLocator"].split(" | ")
+        assert float(p[key]["Thickness"]) == float(sample["published_total_cm"])
+    for core in cores:
+        if core["core"]:
+            assert support["WW-" + core["station"]]["SampleOrLocator"] == "Core " + core["core"]
+    casts = inv.index(inv.rows(inv.SOURCE / "pangaea-coring-events.csv"), "event")
+    for source in stations:
+        key = "W04-" + source["station"]
+        assert support[key]["SampleOrLocator"] == source["coordinate_event"]
+        cast = casts[source["coordinate_event"]]
+        assert float(p[key]["Lat"]) == float(cast["latitude"])
+        assert float(p[key]["Lon"]) == float(cast["longitude"])
+        if p[key]["Kind"] == "interval":
+            assert float(p[key]["Lower_cm"]) <= float(source["bulk_mm"]) / 10 <= float(p[key]["Upper_cm"])
+    assert "whole C composite CAB 1C" in p["P2-CAB-1"]["Reference"]
+    assert "KLN 12C1 through KLN 12C4" in p["P2-KLN-12"]["Reference"]
+    assert p["P2-KLN-12"]["Thickness"] == "25.0"
+    assert "burial depth only" in p["WW-17921-1"]["Reference"]
+    assert "zero recovery" in p["WW-17923-1"]["Reference"]
+    assert "GIK18431-2" in p["W04-SO-140-03"]["Reference"]
+    assert "empty cast supplies location only" in p["W04-SO-140-03"]["Reference"]
+    assert "GIK18432-1 (MUC) was empty" in p["W04-SO-140-04"]["Reference"]
     assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 291
     assert all(r["Reference"] and r["Phases"] != "ALL" for r in p.values())
     for station, lower, upper in (("140-25", 72, 16), ("132-41", 47, 14), ("132-37", 14, 27),
@@ -737,7 +771,10 @@ def test_hoei_columns_and_distinct_lake_cores():
     table = read_phases(path)
     fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
     rows = inv.index(inv.rows(path), "EvidenceID")
-    assert len({r.section for r in table.readings}) == 162
+    survey = inv.index(inv.rows(inv.DATA / "inputs/fuji-1707-tsuya-reported.csv"), "EvidenceID")
+    assert {r.section for r in table.readings} == set(survey)
+    assert "TAT15-II" in fields.unresolved
+    assert fields.operators[fields.evidence.index(("HO-A-072",))] == ((0,), (0, 1))
     assert len(fields.operators) == 395
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:
@@ -761,7 +798,8 @@ def test_hoei_columns_and_distinct_lake_cores():
     assert not any(f"HO-{unit}-030" in rows for unit in "GHIJKLM")
     assert rows["YA-1-YA-T29"]["Thickness"] == "2"
     assert rows["YAM14-05-D"]["Limit_cm"] == "6.4"
-    assert [r.section for r, flag in zip(table.readings, table.data.reported_minimum) if flag] == ["YAM14-05"]
+    assert {r.section for r, flag in zip(table.readings, table.data.reported_minimum) if flag} == {
+        "YAM14-05", "TAT15-II"}
     assert {r.section for r in table.readings if r.phases == "ALL"} == {"NK86"}
 
 
