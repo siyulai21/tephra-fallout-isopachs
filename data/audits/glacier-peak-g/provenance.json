@@ -2,14 +2,14 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c"
+      "sha256": "c081744e062c4145e35312684450e8169f19097bce626b0e7f2e069e51ab4bf3"
     }
   },
-  "fitting_sha256": "cc0229be1d2f5a55fa73a791077a7bc187bf609cc7e3f46727755b1ea3644015",
-  "rows_fitted": 46,
-  "distinct_fitted_coordinates": 44,
+  "fitting_sha256": "aa27f35d230da142b70108769767bc60526a75438b8ee703737b1b1f2506af5c",
+  "rows_fitted": 48,
+  "distinct_fitted_coordinates": 46,
   "reported_events": {
-    "upper_limit": 8,
+    "upper_limit": 10,
     "measurement": 27,
     "interval": 8,
     "lower_limit": 3
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 43,
+      "complete": 45,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 44,
+      "complete": 46,
       "partial": 3
     }
   },
@@ -35,6 +35,7 @@
     "G-top"
   ],
   "ambiguous_phase_rows": [
+    "G09-008",
     "G09-031",
     "G09-036",
     "G09-037",
@@ -46,11 +47,12 @@
     "G09-51-1",
     "G09-51-2",
     "G09-51-F",
+    "G09-055",
     "G09-057",
     "G09-059",
     "G09-061",
-    "G09-070",
-    "HER14-DIS"
+    "HER14-DIS",
+    "SF15-PTT"
   ],
   "source_sha256": {
     "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
@@ -74,11 +76,40 @@
     "13_1364_2877.png": "59aa15ae5b6550cf6c85387184d22e0b0fc586723bb29a75c68a562a9ee3fc80",
     "13_1364_2878.png": "f8531b15f7be1ee68feb222b113f07ceca1524208633d5352079a71f54672c15",
     "13_1365_2877.png": "867f0b0da034498353357e2c57c6092ba35d2f3e90b08568a8eeffc395eb2e6a",
-    "13_1365_2878.png": "daba6c5c462b587024e879b37c01f2226f9cb636c254f9e58047a86c3d71a891"
+    "13_1365_2878.png": "daba6c5c462b587024e879b37c01f2226f9cb636c254f9e58047a86c3d71a891",
+    "Busacca 1992 abstract page": "3606f82b78da11142ae29c838b470c8c1027a30919b350269d7d0042f153bbcb",
+    "Lemke et al. 1975 USGS Bulletin 1395-H": "47a9c691968700a71d5ed4d100f8bcd84f5c26c0979952c1fb40764b88357d71",
+    "Neotoma site 10279 chronologies": "3ae7545a0452ba4e512f8a6e37fdba814430945480688a7c9dca4aad12c93fc1",
+    "Neotoma site 10277 chronologies": "3c947e2162d8e5b98e70c44cd82032f8761b81ee897a57c377b850843b0e21cb",
+    "Neotoma dataset 15580 lithology": "338e6d79a3ce62902d53628e7175f68988ac91d3681c1fa09bb9c1e662e46855",
+    "Treat et al. buried peat workbook": "c8bb7223110cae575a0f9e16767fb1ea67ee29550094b3918acbe451eed7a149",
+    "Fiedel and Kuzmin 2010": "7e143cd5469576e86bbd59e871ea9d5fd95ebc0d1b8e255877d308c7ce78212e",
+    "Friedman et al. USGS abstract": "a85e791a75721becc09acccc2eefaf80e33f4f94a13130c1763e251ad96925ea",
+    "BLM layer 2 MT200210N0090W0": "d6922564a0f00f117bb9fed1c95794cb9864296e280dd412601d4691b719b231",
+    "BLM layer 2 MT200210N0100W0": "794135d18d9dfffda177ff80f10877418664825d11dacc456dcbdf98eaca78ed",
+    "BLM layer 3 MT200210N0060W0SN270": "506332f32b68b4946b9d7da5b95b82e3e4608b7c7a37807079ea57acd9830164",
+    "USGS NHD layer 6 Sun River": "be73d5114dbbb5dbd53456b98dce47abfa495eced0d7592396acd0e35085df0f",
+    "Shapley and Finney 2015": "8e069415d03a86374515f2603a74904aace216700279bd875e8a821536195457",
+    "Idaho GNIS text zip": "d07cdee5989d217bafd1b4b8cebe51e01ddf518895971905c9d13dc6b4311098",
+    "Neotoma dataset 14923 lithology": "efbc878e84b191604fd17cd7f4b7ca936f60e81aeb4a0f0f30f340dbfa2c9995",
+    "Neotoma site 9989 chronologies": "e104644a1cdd21d403cfb488045fa93044d07190005baec5c6a3ac521a08598e",
+    "Morgan et al. Tables S1–S3": "21b431a3cff3b36a02a4b94aa5f549c57c2e77e03ffa82f3707238fb0d52c1c9",
+    "Neotoma site 273 chronologies": "c5d236071246929b51cac9db56cc933b827c9151b2f1da4219c72d6b4f6798c4",
+    "Neotoma dataset 279 lithology": "d95f9b1089b7cac090de1338cfd66447ddd1ad321ea86eb875a081f4b92211fa",
+    "Neotoma dataset 49451 chronologies": "4ad565273498c515a5005f3bf20634292c4cc1f0ada924269bb80d6ec437e2e1",
+    "Rush Lake 2026 SI appendix": "387a14db5dc5ea2d51e4c6bde7b0d7ee31307ffb7ffa6d40ebc4d3a9109e5bb1",
+    "Neotoma dataset 1637 lithology": "1ffeeb255c771add0492e845479bed6af97dccc34d540417d9b119a2bca41c14",
+    "Morgan et al. GSA Bulletin via UNL": "84f0840901fad45a4258bab2d55eac92da5ba1c7ed369c40297a5a84e013a392",
+    "Brunelle and Whitlock NOAA usbkl001": "15e5fddd5297cee5a431d3f82b2f74ba3949fc926666d04c69c9e657ac180c1b",
+    "Mehringer, Sheppard and Foit 1984 Crossref abstract": "c779383e4564bc74ae122a72bc5c8860853974a7ac0447bbe3b43affcef3efee",
+    "Mehringer et al. 1984 Cambridge abstract S003358940001629X": "8c75ec5311238b4cd013d6757124dc2cf7fe51506574d2795b78f73ebc6b0ba1"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c",
-    "inputs/glacier-peak-g-phases.csv": "4975f57d5c869e0ffccef67c6b7e6a585878d08afcab8ffe848a01dafaace83b",
-    "audits/glacier-peak-g/stations.csv": "d3bb6708c434d97f66a0fb9326d2172425909b519d952faec17c553eb8477e06"
-  }
+    "inputs/glacier-peak-g-reported.csv": "c081744e062c4145e35312684450e8169f19097bce626b0e7f2e069e51ab4bf3",
+    "inputs/glacier-peak-g-phases.csv": "04cb7ab47d38407d7cb5712215cd393e50d2b119f6b4c47a34a1dc63991c857a",
+    "audits/glacier-peak-g/stations.csv": "b03741ccfb730555c371cc12b2fd09bff156f361a217eb6a565581bf20e1c8f0",
+    "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
+    "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c"
+  },
+  "accounts": "audits/glacier-peak-g/README.md"
 }

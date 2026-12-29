@@ -5290,9 +5290,14 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     inventory = {r["Key"]: r["SectionID"] for r in records}
     assert not any(inventory[i] for i in ("3", "66", "122", "137"))
     groups = sections(slug)
-    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1"}
+    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1", "SF15-PTT"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
-    assert len(groups) == len(total) == 46
+    assert set(total) == set(groups)
+    # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
+    assert not inventory["70"] and "G09-070" not in total
+    assert [total[inventory[k]]["Limit_cm"] for k in ("8", "55")] == ["8", "2"]
+    assert total["SF15-PTT"]["Thickness"] == "0.8"
+    assert total[inventory["59"]]["Thickness"] == "0.8"  # 8 mm graded, separate 8 mm rewash
     assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
         inventory["49"]: ["1", "2"]}
     assert total[inventory["49"]]["Thickness"] == "3"
