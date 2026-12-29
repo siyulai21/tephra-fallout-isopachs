@@ -140,3 +140,98 @@ def test_weighted_export_records_profile_and_sparse_sum(tmp_path):
     assert meta["experiment"] == report["experiment"]
     v = report["volumes_km3"]
     assert v["Joint"] == pytest.approx(v["Unassigned"] + v["Subtotal"])
+
+
+def test_growth_direction_requires_asymmetry_and_rotates_with_the_field():
+    c = plume(10.)
+    axis, _, distance, reach = axial._growth_axis(c.field, 1.)
+    assert axis == pytest.approx([0., 1.])
+    assert distance > 0.
+    assert reach == pytest.approx(16.)
+    rotated = plume(10., scale=4., turns=18)
+    axis2, _, distance2, reach2 = axial._growth_axis(rotated.field, 1.)
+    assert axis2 == pytest.approx([1., 0.])
+    assert [distance2, reach2] == pytest.approx([4.*distance, 4.*reach])
+    circle = replace(c.field, log10_cm=np.tile(c.field.log10_cm[:, :1], (1, 72)))
+    assert axial._growth_axis(circle, 1.) is None
+
+
+def test_only_definite_thick_and_thin_bounds_support_a_directional_contrast():
+    from src.empirical_isopach.core.observations import Observations
+
+    along, across = np.array([3., 0.]), np.array([0., 5.])
+    d = Observations(xy=np.column_stack((across, along)), log_value=np.log([2., .5]),
+                     censored=np.array([False, True]), log_sd=np.zeros(2), row_ids=np.arange(2),
+                     reported_minimum=np.array([True, False]))
+
+    def lengths(data):
+        return axial._contrast(data, along, across, 1., 0.)
+
+    assert lengths(d) == pytest.approx((2., 2.))
+    # Neither an upper bound above the join nor a minimum below it establishes a side.
+    assert lengths(replace(d, censored=~d.censored,
+                           reported_minimum=~d.reported_minimum)) == (0., 0.)
+    intervals = replace(d, log_value=np.log([.75, .1]), censored=np.ones(2, bool),
+                        lower_censored=np.ones(2, bool),
+                        reported_minimum=None, interval_log_upper=np.log([3., 2.**-.5]))
+    assert lengths(intervals) == pytest.approx((0., 1.))
+    # Ending at the same radius in every direction gives no flank contrast.
+    across[1] = 3.
+    assert lengths(d) == pytest.approx((2., 0.))
+
+
+def test_directional_refit_preserves_anchor_and_maps_the_integrated_continuation():
+    record = next(d for d in datasets() if d["slug"] == "glacier-peak-g")
+    table = read_phases(data_directory() / record["phases_file"])
+    _, single, _, _, _ = evidence.reconstruct(table)
+    base = single.components[0]
+    c = axial.continue_model(single, "directional").components[0]
+    assert c.terminal["outer_cm"] == base.terminal["outer_cm"]
+    info = c.terminal["axial"]
+    assert 0. < info["gain"] < 1.
+    assert info["exposure"] > 1.
+    assert c.volume() < .75 * base.volume()
+    assert review.quadrature(c) == pytest.approx(c.volume(), rel=2.e-5)
+    assert axial.directional(c) is c
+
+    # Rotate both field and sampling geometry in the equal-area chart. The
+    # response must be independent of compass direction and component IDs.
+    turn = 53
+    angle = base.field.angles[turn]
+    co, si = np.cos(angle), np.sin(angle)
+    units = np.array([base.field.axis, 1. / base.field.axis])
+    xy = ((base.observations.xy / units) @ [[co, -si], [si, co]]) * units
+    stations = replace(base.observations, xy=xy, row_ids=np.arange(len(xy)))
+    rotated = replace(base.field, log10_cm=np.roll(base.field.log10_cm, turn, axis=1))
+    control = axial.directional(replace(base, name="Control", owner="Control",
+                                        field=rotated, observations=stations))
+    assert control.volume() == pytest.approx(c.volume(), rel=1.e-8)
+    assert control.terminal["axial"]["gain"] == pytest.approx(info["gain"])
+    assert np.all(c.field.log10_cm <= base.field.log10_cm)
+    back = np.cos(c.field.angles - np.arctan2(info["east"], info["north"])) <= 0.
+    np.testing.assert_array_equal(c.field.log10_cm[:, back], base.field.log10_cm[:, back])
+    protected = c.field.radii <= info["front_km"]
+    np.testing.assert_array_equal(c.field.log10_cm[protected], base.field.log10_cm[protected])
+    grid = SegmentedMap.from_component(c, 0.)
+    old = SegmentedMap.from_component(base, 0.)
+    for cm in (.01, .1, .5, 1.):
+        assert np.all(grid.outer_crossings(cm) <= old.outer_crossings(cm) + 1.e-5)
+        assert grid.area(cm) == pytest.approx(target_root(cm, c.terminal)**2, rel=.003)
+
+
+def test_directional_joint_export_changes_only_supported_fields(tmp_path):
+    control = export("laacher-see", tmp_path / "control", axial_support="directional")
+    assert control["experiment"]["changed_fields"] == {}
+    report = export("novarupta-1912", tmp_path / "case", axial_support="directional")
+    fields = report["experiment"]["changed_fields"]
+    assert set(fields) == {"Single", "Unassigned"}
+    for field in fields.values():
+        assert field["original_join_cm"] == field["join_cm"]
+        assert np.all(np.diff(field["log_drop"]) > 0.)
+        assert np.all(np.diff(field["sqrt_area_increment_km"]) > 0.)
+    v = report["volumes_km3"]
+    assert v["Joint"] == pytest.approx(v["Subtotal"] + v["Unassigned"])
+    with (tmp_path / "case" / "sections.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            total = float(row["Subtotal_cm"]) + float(row["Unassigned_cm"])
+            assert float(row["Joint_cm"]) == pytest.approx(total)

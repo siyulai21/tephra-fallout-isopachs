@@ -8,7 +8,7 @@ from scipy.optimize import brentq, minimize_scalar
 from ..models.footprints import event
 from ..thickness_area import terminal
 from ..thickness_area.contours import superlevels
-from .continuation import projection_grid
+from .continuation import project, projection_grid
 
 
 def support(field, xy):
@@ -185,12 +185,137 @@ def weighted(original, candidate, offset):
     return replace(alt, terminal=band).segmented()
 
 
+def _growth_axis(field, cm):
+    """Direction of area gained in the last quarter octave, in the equal-area chart."""
+    outer = np.nan_to_num(field.outer_crossings(cm), nan=0.)
+    inner = np.nan_to_num(field.outer_crossings(cm * 2.**.25), nan=0.)
+    # Use the outer radial envelope for direction only. Keep actual areas for
+    # widths and integration. Opposing growth can cancel, leaving no axis.
+    area = (outer**2 - inner**2).sum()
+    if area <= 0.:
+        return None
+    unit = np.stack((np.sin(field.angles), np.cos(field.angles)), axis=1)
+    center = (2. / 3.) * ((outer**3 - inner**3) @ unit) / area
+    length = np.linalg.norm(center)
+    if length <= np.sqrt(np.finfo(float).eps) * outer.max():
+        return None
+    axis = center / length
+    cosine = unit @ axis
+    return axis, cosine, float(length), float((outer * cosine).max())
+
+
+def _contrast(data, along, across, width, log_join):
+    """Lengths demonstrating a thick axial corridor and a thinner distant flank."""
+    d = data.reported_bounds()
+    lower = np.where(d.censored & ~d.lower_censored, -np.inf, d.log_value)
+    upper = np.where(d.interval, d.interval_log_upper, np.where(d.lower_censored, np.inf, d.log_value))
+    thick = np.clip((lower - log_join) / np.log(2.), 0., 1.)
+    thin = np.clip((log_join - upper) / np.log(2.), 0., 1.)
+    inner = thick * (along - np.hypot(across, width))
+    outer = thin * (np.hypot(along, across) - along.max())
+    return float(inner.max(initial=0.)), float(outer.max(initial=0.))
+
+
+def _profile_knots(component, stop):
+    """Native log levels where a regular segment changes slope."""
+    t = component.terminal
+    roots = np.array(list(_breaks(t["outer_sqrt_area_km"], t["rate_per_km"], stop)))
+    return np.interp(roots, component.roots[::-1], component.levels[::-1])
+
+
+def _nonexpanding(original, refit, info):
+    """Keep the thinner of two conversions at a common native SPS level.
+
+    A new area rank can otherwise add substantial thickness behind the vent.
+    Both conversions are piecewise linear in native log thickness. Add all
+    intersections before expressing their envelope on the revised area grid.
+    """
+    stop = np.sqrt(np.pi) * refit.field.radii[-1]
+    top = refit.levels[-1]
+    z = np.unique(np.concatenate([original.levels, refit.levels,
+                                  _profile_knots(original, stop), _profile_knots(refit, stop)]))
+    z = z[(z >= refit.levels[0]) & (z <= top)]
+    diff = original.project(z) - refit.project(z)
+    i = np.flatnonzero(diff[1:] * diff[:-1] < 0.)
+    crossings = z[i] + (z[i+1] - z[i]) * diff[i] / (diff[i] - diff[i+1])
+    z = np.unique(np.r_[z, crossings])
+    x = np.interp(z, refit.levels, refit.roots)[::-1]
+    drop = top - np.minimum(original.project(z), refit.project(z))[::-1]
+    # Remove coincident interpolation knots and roundoff at the Earth rim.
+    keep = np.r_[True, (np.diff(x) > 1.e-9) & (np.diff(drop) > 1.e-11)]
+    x, drop = x[keep], drop[keep]
+    if len(x) < 2 or not np.isclose(x[-1], stop, rtol=1.e-10):
+        return original
+    x[-1] = stop
+    if np.any(np.diff(x) <= 0.) or np.any(np.diff(drop) <= 0.):
+        return original
+    t = dict(refit.terminal, axial=info, profile=(x-x[0], drop), rate_per_km=drop[1]/(x[1]-x[0]))
+    t["refit_rmse_log_cm"] = t.pop("rank_fit_rmse_log_cm")
+    return replace(refit, terminal=t).segmented()
+
+
+def directional(c):
+    """Refit the segmented continuation after thinning beyond the observed front."""
+    t = c.terminal
+    if "axial" in t or not t.get("segmented"):
+        return c
+    decision = select(c)
+    if decision is None or decision["limited"]:
+        return c
+    f = c.field
+    growth = _growth_axis(f, t["outer_cm"])
+    if growth is None:
+        return c
+    axis, cosine, center, reach = growth
+    xy = c.observations.xy / [f.axis, 1. / f.axis]
+    along = xy @ axis
+    across = xy @ np.array([axis[1], -axis[0]])
+    forward = float(along.max())
+    if not reach > forward > 0.:
+        return c
+    width = t["outer_sqrt_area_km"]**2 / (np.pi * reach)
+    inner, outer = _contrast(c.observations, along, across, width, np.log(t["outer_cm"]))
+    overrun = reach - forward
+    resolved = min(inner, outer, max(0., overrun - width))
+    tail_share = t["distal_km3"] / t["volume_km3"]
+    exposure = tail_share * (overrun / width) * (resolved / width)
+    if not exposure > 1.:
+        return c
+    gain = 1. - 1. / exposure
+
+    # The outermost occupied parabola includes every component position.
+    # Match value, slope and curvature across its boundary. Scale by one
+    # full transverse diameter. The fourth norm is flat near zero and
+    # approaches linear log thinning far beyond the survey.
+    radius = np.linalg.norm(xy, axis=1)
+    front = float(((radius + along) / 2.).max())
+    distance = f.radii[:, None] * ((1. + cosine) / 2.)
+    # Only damp the forward part. Project a radial increment onto the
+    # growth axis and its correction back onto the radial bearing.
+    overlap = np.maximum(cosine, 0.)**2
+    excess = gain * overlap * np.maximum(distance - front, 0.) / (2. * width)
+    loss = np.sqrt(np.hypot(1., excess**2)) - 1.
+    field = replace(f, log10_cm=f.log10_cm - loss / np.log(10.))
+    refit = project(c.name, c.owner, field, c.observations, allow_short=False)
+    if refit is None or refit.terminal["outer_cm"] != t["outer_cm"]:
+        return c
+    refit = refit.segmented()
+    info = dict(original_cm=t["outer_cm"], original_rate=t["rate_per_km"],
+                east=float(axis[0]), north=float(axis[1]), centroid_km=center, tip_km=reach,
+                width_km=width, forward_km=forward, radius_km=float(radius.max()), front_km=front,
+                inner_km=inner, outer_km=outer, tail_share=tail_share, exposure=exposure, gain=gain)
+    info["refit_rate"] = refit.terminal["rate_per_km"]
+    return _nonexpanding(c, refit, info)
+
+
 def continue_model(model, strategy):
-    """Hold the fitted allocations and native fields fixed across alternatives."""
-    if strategy not in ("geometry", "conditioned", "weighted"):
-        raise ValueError("Choose geometry, conditioned or weighted for the axial support experiment")
+    """Hold fitted allocations fixed across alternatives."""
+    if strategy not in ("geometry", "conditioned", "weighted", "directional"):
+        raise ValueError("Unknown axial support experiment")
     if model is None:
         return None
+    if strategy == "directional":
+        return replace(model, components=tuple(map(directional, model.components)))
     parts = tuple(move(c) for c in model.components)
     if strategy == "conditioned":
         parts = tuple(condition(c, a) for c, a in zip(parts, model.offsets, strict=True))

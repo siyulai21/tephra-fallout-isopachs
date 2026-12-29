@@ -44,8 +44,8 @@ def main(argv=None):
     sections.add_argument("slug", help="Eruption slug in the catalogue")
     sections.add_argument("--known-beds", action="store_true", default=True,
                           help="Account for sparse beds in joint SPS (included by default)")
-    sections.add_argument("--axial-support", choices=("geometry", "conditioned", "weighted"),
-                          help="Experiment with a shape-dependent segmented exponential join")
+    sections.add_argument("--axial-support", choices=("geometry", "conditioned", "weighted", "directional"),
+                          help="Experiment with directional support for segmented extrapolation")
     sections.add_argument("--output", type=Path, required=True, help="Empty or new directory")
     joint = commands.add_parser("joint", help="Develop a joint field from a phase register")
     joint.add_argument("source", help="Slug with registered phases_file or source phase CSV")
