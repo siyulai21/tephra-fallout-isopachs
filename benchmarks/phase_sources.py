@@ -1502,6 +1502,7 @@ def taupo_phases(reported):
                     "Piva (2023), Victoria University of Wellington, Figs. 6.2, 6.5, 6.9 and pp. 238–240. "
                     "Lake proxy, ~6 cm primary Y2–Y5 and umbrella traces, excluding reworked cap.",
                     scope="phase_subset")
+    yield from rows(DATA / "audits/taupo-232/rijkse.csv")
 
 
 def taupo_survey(phases):
