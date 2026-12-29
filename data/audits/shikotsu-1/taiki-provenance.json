@@ -1,32 +1,34 @@
 {
   "cases": {
     "principal": {
-      "sha256": "141af93f92dbc7c43fabdec37c8c4f57126796ff775ae3d5a5b03def380924d1",
-      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu."
+      "sha256": "1751412888e603f936e39faf3443a822f540e91ee601850a9e2de68d1ab6a5a1",
+      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu. Include the 27 cm Spfa-1 marker in MR00-K05 PC-02, with unresolved component attribution."
     }
   },
   "accounts": "audits/shikotsu-1/konsen.md",
   "previous_audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
   "previous_revision": "061d0c0479e127b239055031968db0f29a6a7781",
   "phase_register": "inputs/shikotsu-1-phases.csv",
-  "phase_sha256": "66c9e0ae9610ec5dc51d1f666c8ef0e4be203cf805efe146c1f0a6a582e0371b",
-  "fitting_sha256": "973ad4e05520e9f448ffe4b59dad0eac71dc6c64968984733d3d1bed468ae1e2",
-  "rows_fitted": 435,
+  "phase_sha256": "1d4d083d0319830041718c1ce25ba43f5adc245ac94038fa87b2f75eeed1822f",
+  "fitting_sha256": "c28776d0a116b689b84e215add3f0aeb0235238a0ca17d8d75e944ae542e0215",
+  "rows_fitted": 436,
   "reported_events": {
-    "measurement": 242,
+    "measurement": 243,
     "lower_limit": 58,
     "interval": 128,
     "upper_limit": 7
   },
-  "distinct_fitted_coordinates": 435,
-  "phase_rows": 447,
+  "distinct_fitted_coordinates": 436,
+  "phase_rows": 448,
   "section_counts": {
-    "complete": 370,
+    "complete": 371,
     "partial": 69
   },
   "prior_phase_sha256": "2a718dff7aa02b36dd8bc731593b7a1bcfdeb4f4f560440087de74ab1f786bb4",
   "source_sha256": {
-    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d"
+    "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d",
+    "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792298&contentNo=1": "8a6ecf2ddb3942fd0cd4d8e2ef3fd8a0687e295e8cffd72ca97503e05faea538",
+    "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792267&contentNo=1": "3c6379493c766c79637334de26424d8858450ee8cb0e354fa381d885ba4de27b"
   },
   "files": {
     "audits/shikotsu-1/kamisatsunai-provenance.json": "94b13094c423c6084dfc2ef3c6281359920202c1f767e97dfaec2fa2434397b4",
@@ -40,9 +42,9 @@
     "sources/shikotsu-1/taiki/fig34.png": "b931ce5a4d51e9e61974cd5a910ce82f223eaa73f2d2a9ffe152926e0072a5df",
     "sources/shikotsu-1/taiki/fig41.png": "78cbb5de6e770ad31bf4fab46c8894ace588d9508550b49f1741799a2e8c98bd",
     "sources/shikotsu-1/taiki/fig43.png": "55d75ccab1f08b9f0a07b6fb0c3d0f45618b52f98f3af6009dd43ccc1e2a1e88",
-    "inputs/shikotsu-1-taiki-reported.csv": "141af93f92dbc7c43fabdec37c8c4f57126796ff775ae3d5a5b03def380924d1",
-    "inputs/shikotsu-1-taiki-fitting.csv": "973ad4e05520e9f448ffe4b59dad0eac71dc6c64968984733d3d1bed468ae1e2",
-    "inputs/shikotsu-1-phases.csv": "66c9e0ae9610ec5dc51d1f666c8ef0e4be203cf805efe146c1f0a6a582e0371b",
+    "inputs/shikotsu-1-taiki-reported.csv": "1751412888e603f936e39faf3443a822f540e91ee601850a9e2de68d1ab6a5a1",
+    "inputs/shikotsu-1-taiki-fitting.csv": "c28776d0a116b689b84e215add3f0aeb0235238a0ca17d8d75e944ae542e0215",
+    "inputs/shikotsu-1-phases.csv": "1d4d083d0319830041718c1ce25ba43f5adc245ac94038fa87b2f75eeed1822f",
     "audits/shikotsu-1/konsen.csv": "fa27786bd1b36015ab53a5ba8bf60c99895a499d81965c03ba56128be139797b"
   },
   "ledger": "audits/shikotsu-1/taiki.csv",
@@ -55,11 +57,11 @@
   },
   "section_completeness": {
     "sections": {
-      "complete": 370,
+      "complete": 371,
       "partial": 69
     },
     "phase_rows": {
-      "complete": 370,
+      "complete": 371,
       "partial": 77
     }
   },

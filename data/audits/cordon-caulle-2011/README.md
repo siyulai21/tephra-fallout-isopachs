@@ -1,6 +1,8 @@
 # Cordón Caulle field audit
 
-**Current primary survey** · [113 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
+[Samoré](TRIAL.md) contributes 30 cm of Unit I and 12 cm of Unit III. The [K2 audit](K2.md) recovers seven measured components without altering local sums. These decisions supersede the earlier choice to leave those packages intact.
+
+**Current primary survey** · [114 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
 
 [Río Limay](LIMAY.md) adds two grassland means as interim minima, 4.2 and 3.4 cm.
 

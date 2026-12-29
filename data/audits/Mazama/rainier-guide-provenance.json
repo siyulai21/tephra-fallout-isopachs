@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "c18033deeea3411872652b737fa2261709c72adf4dddefff9a28154b8ad9f147",
-      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta."
+      "sha256": "325bcd3afca3226cec0600709935fc42e3004655233a06c9c1523fffd074693e",
+      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional."
     }
   },
   "accounts": "audits/Mazama/LAKE-TRANSECT.md",
   "previous_audit": "audits/Mazama/palmer-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "2c3a95b645d800315d5edd5b8f33bc9535bb725f3320002f48db4c612b7e2849",
-  "fitting_sha256": "591082660c1126162324ad2ec5bef28191744650932111c6db9eec028247a9a5",
-  "rows_fitted": 392,
+  "phase_sha256": "6fe76941895556b1b4e4a03e2c566f491f03291290a80004f328f4a3cb183dc4",
+  "fitting_sha256": "b44ed2701594bee669ca78014396a3b69ee61756c226ffe15d2065bb321d7b21",
+  "rows_fitted": 396,
   "reported_events": {
     "upper_limit": 167,
     "interval": 34,
     "lower_limit": 133,
-    "measurement": 58
+    "measurement": 62
   },
-  "distinct_fitted_coordinates": 392,
-  "phase_rows": 605,
+  "distinct_fitted_coordinates": 396,
+  "phase_rows": 609,
   "section_counts": {
     "partial": 147,
-    "complete": 254
+    "complete": 258
   },
   "prior_phase_sha256": "0b4866c07978f0b874f56608a4a52ea7dbd4dac86cccd770e3800012339e2a05",
   "source_sha256": {
@@ -45,11 +45,12 @@
     "audits/Mazama/palmer-provenance.json": "b66cfa7969c0857b7ea0857e10e9f7b4b3b083ccb23dc06d776be8e943d81132",
     "sources/mazama/rainier-guide.csv": "ed342c38322ec83f58409b45dbbc84cea8cc25b8293c0a3615385d8e6f04f556",
     "audits/Mazama/rainier-guide.csv": "6474ca9e3e617acb7b8eb18e7e508133e1f37470a565cee7f7842d3cd26d3f94",
-    "inputs/mazama-rainier-guide-reported.csv": "c18033deeea3411872652b737fa2261709c72adf4dddefff9a28154b8ad9f147",
-    "inputs/mazama-rainier-guide-fitting.csv": "591082660c1126162324ad2ec5bef28191744650932111c6db9eec028247a9a5",
-    "inputs/mazama-phases.csv": "2c3a95b645d800315d5edd5b8f33bc9535bb725f3320002f48db4c612b7e2849",
+    "inputs/mazama-rainier-guide-reported.csv": "325bcd3afca3226cec0600709935fc42e3004655233a06c9c1523fffd074693e",
+    "inputs/mazama-rainier-guide-fitting.csv": "b44ed2701594bee669ca78014396a3b69ee61756c226ffe15d2065bb321d7b21",
+    "inputs/mazama-phases.csv": "6fe76941895556b1b4e4a03e2c566f491f03291290a80004f328f4a3cb183dc4",
     "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121",
-    "sources/mazama/lake-transect.csv": "c62be1389fd83c27cfb128230ca223455fe1faae0bcc3eb9a4de512ce4182366"
+    "sources/mazama/lake-transect.csv": "c62be1389fd83c27cfb128230ca223455fe1faae0bcc3eb9a4de512ce4182366",
+    "sources/mazama/banff.csv": "c67174a4facea07ded1953f76d11caf5b2af66a3423b1eb32063be68214c394d"
   },
   "principal_limits": [
     {
@@ -1063,11 +1064,11 @@
   "section_completeness": {
     "sections": {
       "partial": 147,
-      "complete": 254
+      "complete": 258
     },
     "phase_rows": {
       "partial": 351,
-      "complete": 254
+      "complete": 258
     }
   }
 }

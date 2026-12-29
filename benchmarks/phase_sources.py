@@ -24,6 +24,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/rainier-guide.csv",
     DATA / "sources/mazama/sycan.csv",
     DATA / "sources/mazama/lake-transect.csv",
+    DATA / "sources/mazama/banff.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -2153,7 +2154,7 @@ def preserved_survey(slug, phases):
     # joint fitting do not turn published minimum readings into measurements.
     published_whole = {
         "fuji-1707": {"HO-006", "HO-028", "HO-072", "GS732-011202-2", "NK86", "YM", "YA-1", "MF20-01"},
-        "cordon-caulle-2011": {"PC-001", "PC-005", "PC-066R", "PC-CC13MV"},
+        "cordon-caulle-2011": {"PC-001", "PC-005", "PC-066R", "PC-CC13MV", "PC-A25-CS"},
     }
     if slug in published_whole:
         interim = set()
@@ -2290,6 +2291,11 @@ def expanded_phase_bytes(slug, phases, survey):
 # Aso-4 occurrence-review/PHASES.md and nojiri.md. These station ties change
 # between the historical 116-site edition and the expanded survey (lon, lat).
 ASO_POSITIONS = {
+    # Mirai cruise positions (JAMSTECR 41, 44 and 45).
+    "ASO-LEGACY-002": (("146.416", "33.083"), ("146.415", "33.083333333")),
+    "ASO-LEGACY-003": (("149.85", "40.083"), ("149.85", "40.083333333")),
+    "ASO-LEGACY-008": (("146", "40"), ("145.999971667", "39.999870000")),
+    "ASO-LEGACY-046": (("152.5", "35"), ("152.5", "35.000333333")),
     "ASO-LEGACY-042": (("143.365", "38.895"), ("143.3685", "38.892")),
     "ASO-LEGACY-063": (("138.217353", "36.830197"), ("138.2132419", "36.8294562")),
     "BIWA-BT22": (("136.05", "35.25"), ("136.0509918", "35.2481940")),
@@ -2448,6 +2454,15 @@ def verify_companions():
             if slug in {"aso-4", "sakurajima-bunmei", "shikotsu-1", "ytt"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")
+                if slug == "aso-4":
+                    # A-No.10 is an analytical slice of a mixed core catcher.
+                    key = "ASO-LEGACY-036"
+                    sample = original[key]
+                    xy = (Decimal(sample["Lon"]), Decimal(sample["Lat"]))
+                    if (key in current or xy != (Decimal("142.917"), Decimal("40.555"))
+                            or Decimal(sample["Thickness"]) != 2):
+                        raise ValueError("Recheck the withdrawn MR99-K04 A-No.10 sample")
+                    opening_xy.remove(xy)
                 positions = ASO_POSITIONS if slug == "aso-4" else {
                     # Matsumoto, excavation grid in Fig. 3 replaces the site DMS.
                     "GSJ-1D-08": (("131.37379899999999", "32.003500000000003"),

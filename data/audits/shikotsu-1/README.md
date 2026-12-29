@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Mirai PC-02 No. 3](../Aso-4/occurrence-review/pacific.md#shikotsu-pc-02-no-3) · The 27 cm bed at 647.5–674.5 cm adds one marine site. The 436-site survey has 448 phase rows at 440 sections. The chemistry leaves the component attribution open.
+
 [Ishikari field checks](ishikari.md) · Revised survey of 435 sites. The column and text at Genbu support 265 cm. Check the nearby S137 position before assuming independent replication.
 
 [Taiki and adjacent sections](taiki.md) add 17 Spfa-1 beds to the earlier surveys below, bringing the total to 433 sites.

@@ -1,5 +1,7 @@
 # Historical Plinian fallout at Sakurajima
 
+[Sakamoto-A](sakamoto.md) adds one provisional 10–15 cm Bunmei bed. The [An-ei identity check](anei/identities.md) leaves the Kōmen and Sonoyama readings under review.
+
 The JMA cores add [seven distinct falls at Futamata](futamata.md) to the Bunmei register and [one mixed-package ceiling at Kurokami Seto](anei/seto.md) to An-ei. The earlier excavation and map reviews follow.
 
 ## Local section coverage

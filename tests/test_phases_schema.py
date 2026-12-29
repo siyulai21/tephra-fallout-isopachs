@@ -1214,7 +1214,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
-    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
+    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
@@ -1223,7 +1223,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
       if r["Decision"] == "add"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
-                            ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
+                            ("A25-CS", "005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
                              "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P",
@@ -1259,6 +1259,8 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
             if key == "PC-R24-215":
                 assert [b["Phases"] for b in beds] == ["A", "B", "C", "D", "E", "F", "H", "K2+K3+K4+K5", "L"]
                 assert sum(Decimal(r["Thickness"]) for r in opening) == 41
+            elif key == "PC-A25-CS":
+                assert [b["Thickness"] for b in opening] == ["30"]
             elif key in extra:
                 assert not opening
             else:
@@ -1278,6 +1280,11 @@ def test_caulle_station_columns_and_limits():
                 for k in ("PC-SR2011", "PC-L19-RG", "PC-L19-SR")}) == 3
     for k in ("PC-L19-RG", "PC-L19-SR"):
         assert "S1 Table" in groups[k][0]["Reference"] and groups[k][0]["PhaseAttribution"] == "unknown"
+    # Table S1 merges 30 cm across B and A. C is the overlying 12 cm.
+    lower, upper = groups.pop("PC-A25-CS")
+    assert (lower["Phases"], lower["Thickness"]) == ("A+B+C+D+E+F", "30")
+    assert (upper["Phases"], upper["Thickness"]) == ("K1+K2+K3+K4+K5", "12")
+    assert expanded_rows("cordon-caulle-2011")["PC-A25-CS"]["Thickness"] == "42"
     t6, = groups.pop("L24-PIE1-10422-T6")
     assert (t6["Thickness"], t6["SectionCompleteness"]) == ("3.5", "complete")
     for key, cm in (("DV14-2", 43), ("DV14-3", 12), ("DV14-4", 10), ("S23-PT", 5)):
@@ -1319,6 +1326,17 @@ def test_caulle_station_columns_and_limits():
             col = bed["EvidenceID"].removeprefix(key + "-").replace("Ktot", "K tot")
             if col == "E-F":
                 assert Decimal(bed["Thickness"]) == Decimal(src["C-F"]) - Decimal(src["C-D"])
+                continue
+            if col == "K-other":
+                from itertools import combinations
+                assert key in {"PC-052R", "PC-080R", "PC-063", "PC-064", "PC-065", "PC-066", "PC-069"}
+                unresolved = ("K1", "K3", "K4", "K5")
+                assert all(src[k] == "-" for k in unresolved)
+                assert set(bed["Phases"].split("|")) == {
+                    "+".join(group) for n in range(1, 5) for group in combinations(unresolved, n)
+                }
+                assert bed["PhaseAttribution"] == "ambiguous"
+                assert Decimal(bed["Thickness"]) == Decimal(src["K tot"]) - Decimal(src["K2"]) > 0
                 continue
             if col == "K3-K5" or (key == "PC-070" and col == "K3"):
                 first = Decimal(src["K1"]) if col == "K3-K5" else Decimal(0)
@@ -1622,13 +1640,18 @@ def test_helens_section_intervals_and_interim_observations():
                 assert endpoints(b) == (Decimal(r["reading_min_cm"]), Decimal(r["reading_max_cm"]))
             else:
                 assert (b["Kind"], b["Thickness"]) == ("measurement", "1.7")
+    mount_adams, = groups["MSH-OBS-50Ea"]
+    assert endpoints(mount_adams) == (Decimal("0.635"), Decimal("0.9525"))
+    assert (mount_adams["Phases"], mount_adams["PhaseAttribution"]) == ("early-fall", "ambiguous")
+    assert mount_adams["SectionCompleteness"] == "partial"
+    assert "MSH-OBS-50Ea" not in expanded_rows("mount-st-helens-1980")
     for key, cm in (("20N", "2.54"), ("22N", "5.08")):
         b, = groups["MSH-OBS-" + key]
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "ambiguous")
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 113, 12), ("fuji-1707", 163, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 114, 13), ("fuji-1707", 163, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1790,6 +1813,14 @@ def test_new_registers_cover_every_field_station(slug):
         if r.get("Pseudo"):
             continue
         key = r["EvidenceID"]
+        if slug == "aso-4" and key == "ASO-LEGACY-036":
+            # A-No.10 at 468–470 cm is a sample from a mixed core catcher.
+            assert Decimal(r["Thickness"]) == 2
+            assert key not in groups and key not in expanded_rows(slug)
+            archive = json.loads((DATA / TABLES[slug]["archive_evidence"]).read_text())
+            held, = (row for row in archive["sites"] if row["id"] == key)
+            assert held["reading"] == "occurrence_only" and held["reported_fallout_limit_cm"] is None
+            continue
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
         if slug == "ytt" and key == "T062":
@@ -1828,6 +1859,11 @@ def test_new_registers_cover_every_field_station(slug):
                 assert revised["Kind"] == bed["Kind"] == "upper_limit"
                 assert revised["Limit_cm"] == bed["Limit_cm"] == "25"
                 assert bed["SectionCompleteness"] == "partial"
+            continue
+        if slug == "aso-4" and key == "ASO-LEGACY-002":
+            bed, = beds
+            assert Decimal(r["Thickness"]) == 9
+            assert endpoints(expanded_rows(slug)[key]) == endpoints(bed) == (9, 10)
             continue
         if slug == "aso-4" and key == "ASO-LEGACY-018":
             bed, = beds
@@ -5018,6 +5054,26 @@ def test_ishikari_ash_contacts_and_shikotsu_package():
     # FY1998 text and detailed Fig. 7, not the doubled Fig. 6 column.
     assert sp["S136"][0]["Thickness"] == "265"
     assert sp["S138"][0]["Limit_cm"] == "200"
+
+
+def test_pacific_horizons_use_layer_thickness_and_distinct_eruption_depths():
+    aso = sections("aso-4")
+    survey = expanded_rows("aso-4")
+    for core, depth, cm in [("2B", 224, 7), ("3", 444, 4), ("7", 358, 10)]:
+        key = f"KR0215-PC{core}"
+        bed, = aso[key]
+        assert bed["Thickness"] == survey[key]["Thickness"] == str(cm)
+        assert f"at {depth} cm" in bed["Reference"]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+    sp, = sections("shikotsu-1")["MR00-PC02"]
+    deep, = aso["ASO-LEGACY-008"]
+    assert (sp["Lon"], sp["Lat"]) == (deep["Lon"], deep["Lat"])
+    assert (sp["Thickness"], sp["PhaseAttribution"]) == ("27", "ambiguous")
+    assert "647.5–674.5" in sp["Reference"] and "1148.5–1154.5" in deep["Reference"]
+    assert Decimal(deep["Thickness"]) == 6
+    site, = sections("sakurajima-bunmei")["P3-SAKA"]
+    assert endpoints(site) == (10, 15)
+    assert "conditional" in site["Reference"]
 
 
 def test_hudson_h2_separate_cores_and_preserved_bounds():
