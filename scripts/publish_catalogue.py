@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from scripts import phase_catalogue as joint
@@ -15,13 +14,7 @@ from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.publication import LABELS, MODEL
-from src.empirical_isopach.publication.packet import identity, verified, verified_volumes
-from src.empirical_isopach.publication.pages import bends, caution, fmt, performance, volume_note
-from src.empirical_isopach.publication.validation import folds, summarize
-from src.empirical_isopach.thickness_area.estimates import FAMILIES
-from src.empirical_isopach.visualization.deposit import direction_note, read_json
-from src.empirical_isopach.visualization.deposit_field import digest
-from src.empirical_isopach.visualization.style import case_summary
+from src.empirical_isopach.visualization.deposit import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eruptions"
@@ -45,12 +38,12 @@ def has_wrapped_archive(record):
 def input_page(records):
     lines = [
         "# Accepted datasets", "",
-        "Download the observations as reported in the field or as used in the fit. "
+        "Use the phase CSV for publication. The reported and fitting CSVs preserve the original survey. "
         "The fitting table treats a reported minimum as a point at that value. "
         "The two tables share the same site order. Where one table serves both roles, it appears once.", "",
-        "The mapped fallout identifies the reconstruction target. Check the field evidence for "
+        "The descriptions identify the source observations. Check the field evidence for "
         "incomplete sections and later beds before combining thicknesses.", "",
-        "| Eruption and mapped fallout | Download | Field evidence |", "|---|---|---|",
+        "| Eruption and source observations | Download | Field evidence |", "|---|---|---|",
     ]
     for record in records:
         slug = record["slug"]
@@ -82,114 +75,18 @@ def input_page(records):
     return "\n".join(lines) + "\n"
 
 
-def folder_for(record):
-    return CASES / record["slug"] / "results" / MODEL
-
-
-def reviewed_identity(folder, record, meta, review):
-    # A later implementation can replay an unchanged, explicitly reviewed packet.
-    # Resuming a fit still requires the current engine and matching observations.
-    if digest(folder / "artifacts.json") != review["artifacts_sha256"]:
-        raise ValueError(f"Unreviewed reconstruction for {record['slug']}")
-    edition = identity(record["path"], meta, record["name"])
-    edition["engine_sha256"] = read_json(folder / "artifacts.json")["identity"]["engine_sha256"]
-    return edition
-
-
-def read_reviews(records):
-    with (CASES / "map-reviews.csv").open(encoding="utf-8") as stream:
-        notes = list(csv.DictReader(stream))
-    reviews = {r["eruption"]: r for r in notes}
-    if len(reviews) != len(notes) or set(reviews) != {r["slug"] for r in records}:
-        raise ValueError("Expected one signed review per eruption")
-    return reviews
-
-
-def checked(record, review):
-    """Reject stale maps, changed survey rows, wrong test sets and unreviewed grids."""
-    slug, path = record["slug"], record["path"]
-    folder = folder_for(record)
-    data, meta = audited_data(path)
-    edition = reviewed_identity(folder, record, meta, review)
-    if not verified(folder, edition) or not verified_volumes(folder, folder / "volume-methods"):
-        raise ValueError(f"Primary receipt mismatch for {slug}")
-    report, deposit, support = (read_json(folder / f"{k}.json") for k in ("report", "deposit", "support"))
-    if (deposit["presentation"] != record["presentation"] or report["training_rows"] != data.row_ids.tolist()
-            or report["observations"] != len(data.xy) or report["conditional_interval95_km3"] is not None
-            or support["model"] != MODEL or review["eruption"] != slug or not review["review"].strip()
-            or any(deposit[k] != src[k] for src in (support, review)
-                   for k in ("input_sha256", "median_grid_sha256"))):
-        raise ValueError(f"Check observations, map scope and geological review for {slug}")
-    check_folds(folder, path, data, meta, slug, report)
-    return report, deposit, support
-
-
-def check_folds(folder, path, data, meta, slug, report):
-    scores = pd.read_csv(folder / "folds.csv")
-    frame, groups = folds(path, data, meta, slug, signed=scores)
-    if groups != read_json(folder / "partitions.json"):
-        raise ValueError(f"Training or withheld IDs changed for {slug}")
-    summary = summarize(frame)
-    if summary.keys() != report["validation"].keys():
-        raise ValueError(f"Missing prediction design for {slug}")
-    for design, stats in summary.items():
-        for k, value in stats.items():
-            saved = report["validation"][design][k]
-            if saved != value and (None in (saved, value) or not np.isclose(saved, value, rtol=1e-8, atol=1e-10)):
-                raise ValueError(f"Fold summary mismatch for {slug} {design} {k}")
-
-
-def row_for(record, report, deposit, support, review):
-    table = pd.read_csv(folder_for(record) / "volume-methods/volume-methods.csv")
-    volume = table.query("selected_band").set_index("method")
-    t = deposit["terminal"]
-    primary = table.query("principal")
-    if t and (t["method"] != joint.SEGMENTED or list(primary.method) != [t["method"]]
-              or t["screen"] != primary.screen.iloc[0]
-              or not np.isclose(t["volume_km3"], primary.volume_km3.iloc[0], rtol=1e-10, atol=0)):
-        raise ValueError(f"Missing or stale segmented estimate for {record['slug']}")
-    q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
-    if (not volume.index.is_unique or not (q25 <= centre <= q75 and centre == deposit["median_map_volume_km3"])
-            or not np.isclose(volume.loc["whole-Earth integration", "volume_km3"], centre, rtol=1e-9, atol=0)
-            or not (volume.input_sha256 == deposit["input_sha256"]).all()):
-        raise ValueError(f"Inconsistent volumes for {record['slug']}")
-    gap = support["largest_gap"]
-    row = dict(eruption=record["slug"], model=MODEL, observations=report["observations"],
-               input_sha256=deposit["input_sha256"], median_grid_sha256=deposit["median_grid_sha256"],
-               survey_volume_km3=t["volume_km3"] if t else None,
-               terminal_cm=t["outer_cm"] if t else None, terminal_ranks=t["ranks"] if t else None,
-               terminal_rate_per_km=t["rate_per_km"] if t else None,
-               mapped_core_km3=t["mapped_core_km3"] if t else None, tail_km3=t["distal_km3"] if t else None,
-               one_octave_km3=t["one_octave_km3"] if t else None,
-               median_map_km3=centre, q25_map_km3=q25, q75_map_km3=q75,
-               contour_screen=volume.loc[FAMILIES[0], "screen"], gap_start_deg=gap["start_deg"],
-               gap_width_deg=gap["width_deg"], gap_km3=gap["gap_km3"], gap_volume_fraction=gap["fraction"],
-               mapped_fallout=record["presentation"]["target"], source_audit_pending=not record.get("audit"),
-               review=review, warnings=caution(deposit, report),
-               map_numerics_passed=deposit["integration_passed"] and deposit["thickness_band"]["passed"],
-               fit_checks_passed=report["fit"]["numerical_checks_passed"] and
-               all(block["checks"] for block in report["validation"].values()))
-    row.update({f"grid_peak_{k}": v for k, v in support["grid_peak"].items()})
-    for law in FAMILIES:
-        row[law.lower().replace("-", "_").replace(" ", "_") + "_km3"] = volume.loc[law, "volume_km3"]
-    row.update(phase_steering=report["fit"]["steered"]["transport"],
-               narrow_crest=report["fit"]["steered"]["narrow_crest"],
-               steered_minimum_support=report["fit"]["steered"]["minimum_support"])
-    for design in ("geographic", "quadrants", "distal"):
-        block = report["validation"].get(design, {})
-        for group in ("measured", "minimum", "upper", "interval"):
-            row[f"{design}_{group}_n"] = block.get(group)
-            row[f"{design}_{group}_negative_log_score"] = block.get(group + "_nll")
-        row[f"{design}_measured_coverage95"] = block.get("coverage95")
-        row[f"{design}_measured_absolute_log_error"] = block.get("measured_absolute_log_error")
-        row[f"{design}_radial_folds"] = block.get("radial_folds")
-    for prefix, key in (("displayed", "geometry"), ("thin", "thin_geometry")):
-        geometry = support[key]
-        for k in ("levels", "resolved_levels", "loops", "multi_loop_levels"):
-            row[f"{prefix}_{k}"] = geometry[k]
-        for flag, counts in geometry["by_scale"]["2pct"].items():
-            for k in ("bends", "levels"):
-                row[f"{prefix}_{flag}_{k}"] = counts[k]
+def publication_row(record, single, phases):
+    """Bind downloads and both estimates to the same registered section evidence."""
+    observations, meta = audited_data(record["path"])
+    row = dict(eruption=record["slug"], model=MODEL, observations=len(observations.row_ids),
+               input_sha256=meta["input_sha256"], source_audit_pending=not record.get("audit"),
+               phase_digest=phases["digest"] if phases else None,
+               contour_screen=single["screen"], terminal_rate_per_km=single["rate"],
+               **joint.single_fields(single, phases))
+    for score in single["scores"]:
+        prefix = score["design"] + "_" + score["kind"]
+        for key in ("eligible", "available", "single"):
+            row[prefix + "_" + key] = score[key]
     return row
 
 
@@ -227,74 +124,26 @@ def evidence(record):
     return text
 
 
-def case_page(record, row, report, deposit, support, phases, single):
+def case_page(record, row, phases, single):
     p = record["presentation"]
-    screen = row["contour_screen"]
-    law_note = ("There are too few consecutive supported contours for the three extrapolations."
-                if screen == "insufficient evidence" else
-                f"The three alternatives use the **{screen}** contour selection. "
-                "They illustrate sensitivity to assumptions beyond the survey.")
-    home = f"results/{MODEL}"
-    volumes = home + "/volume-methods"
-    outer = deposit["outer_contour"]
-    peak = support["grid_peak"]
-    location = ("at the vent" if not peak["radius_km"] else
-                f"{peak['radius_km']:.3g} km from the vent at {peak['bearing_deg']:.1f}° clockwise from north")
-    warning = (" **" + row["warnings"] + "**") if row["warnings"] else ""
+    slug = record["slug"]
     return f"""# {p['title']}
 
-{case_summary(p)}
-
-The heading describes the source survey. The primary reconstruction uses the full section register.
+**{p['age']}** · {p['age_source']}
 
 ## Primary reconstruction
 
 {joint.single_page(single, row)}
 {joint.case_section(phases)}
-## Source survey comparison
+[Volume and validation table](results/principal-volumes.csv) · [Whole-deposit contours and site predictions](../../docs/sections/{slug}.json)
 
-{row['mapped_fallout']}
-
-The uncertainty, geological review and sensitivity tests below apply to this survey target.
-
-**[{LABELS[MODEL]}](../../docs/methods/steered-single-field.md)** · {row['observations']} observations · {volume_note(deposit).rstrip()}
+## Principal thickness dataset
 
 {evidence(record)}
-
-{row['review']}{warning}
-
-The {outer['level_cm']:g} cm outer contour encloses {outer['inside']} of {outer['accepted_rows']} accepted records. {direction_note(support).splitlines()[0]}
-
-### Geometry and prediction
-
-The median grid peaks at {peak['cm']:.3g} cm {location}. The nearest accepted site is {peak['nearest_km']:.3g} km from this peak. Check the [station predictions]({home}/sites.csv) before interpreting a maximum between sites.
-
-{bends(support)}
-
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts]({home}/support.json) · [Each contour and its field support]({home}/README.md#shape-and-field-support)
-
-{performance(report)}
-
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions]({home}/folds.csv) · [Fit diagnostics]({home}/report.json) · [Map checks]({home}/deposit.json)
-
-### How much depends on the thinning law?
-
-| Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
-|---:|---:|---:|---:|
-| {fmt(row['median_map_km3'], '.4g')} | {fmt(row['multi_segment_exponential_km3'], '.4g')} | {fmt(row['power_law_km3'], '.4g')} | {fmt(row['weibull_km3'], '.4g')} |
-
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to {fmt(row['q25_map_km3'])} and {fmt(row['q75_map_km3'])} km³. The model supplies no joint volume interval. {law_note}
-
-![Thickness and square root of area for the primary reconstruction]({volumes}/thickness-area.png)
-
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens]({volumes}/volume-methods.csv) · [Native median grid]({home}/median-grid.npz) · [Reconstruction files]({home}/README.md)
-
 """
 
 
 def index_page(records, frame):
-    geo_absolute = frame.geographic_measured_absolute_log_error.mean()
-    distal_absolute = frame.distal_measured_absolute_log_error.mean()
     lines = ["# Eruption catalogue", "", f"## {LABELS[MODEL]}", "",
              f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
              "[Download results](../comparisons/principal-volumes.csv) · "
@@ -303,20 +152,16 @@ def index_page(records, frame):
              f"[Earlier gap-thinning edition]({GAP_INDEX}) · [Transport-trend edition]({TREND_INDEX})", "",
              f"**{len(frame)} eruptions · {frame.section_count.sum():,} usable sections.** "
              "The [single field](../docs/methods/section-evidence.md) targets the whole sequence. "
-             "For multiple components the atlas opens on the [primary joint SPS map](../docs/methods/joint-sps.md). A named subtotal may omit fallout. "
+             "The atlas opens on the [phase map](../docs/methods/joint-sps.md) when available. If known phases are omitted, it opens the larger estimate. "
              "Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) "
              "and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map. "
              "A [conditional pool](../docs/methods/known-beds.md) contributes once. A shared excess already "
              "allows for sparse beds. Unassigned excess alone has no identified sparse contribution.", "",
-             "Each case also preserves the source survey with its own target, 95% coverage, "
-             "geological review and sensitivity tests. Its average absolute log errors are "
-             f"{geo_absolute:.3f} in spatial blocks and {distal_absolute:.3f} in the outer band.", "",
              "| Eruption | Sections | Minima | Single km³ | Extrapolated | Joint km³ |",
              "|---|---:|---:|---:|---:|---:|"]
     for r, row in zip(records, frame.itertuples(), strict=True):
         title = r["presentation"]["title"]
-        notes = [s for s, show in (("audit pending", row.source_audit_pending),
-                                   ("check warnings", row.warnings)) if show]
+        notes = ["audit pending"] if row.source_audit_pending else []
         hint = " · **" + ", ".join(notes) + "**" if notes else ""
         root = joint.ATLAS + "#" + row.eruption
         combined = f"[{row.joint_km3:.4g}]({root}/Joint)" if pd.notna(row.joint_km3) else "—"
@@ -342,32 +187,24 @@ def check_results(record, page):
 def build():
     """Validate the current catalogue before returning any writes."""
     records = sorted(datasets(), key=lambda r: r["slug"])
-    reviews = read_reviews(records)
     rows, outputs = [], {}
     layers, scores = [], []
     for record in records:
-        folder = folder_for(record)
-        page = folder.parents[1] / "README.md"
+        page = CASES / record["slug"] / "README.md"
         check_results(record, page)
-        review = reviews[record["slug"]]
-        report, deposit, support = checked(record, review)
-        row = row_for(record, report, deposit, support, review["review"])
         single = joint.load_single(record)
         phases = joint.load(record)
-        row.update(joint.single_fields(single, phases))
+        row = publication_row(record, single, phases)
         rows.append(row)
         if phases:
             layers.extend(joint.field_rows(phases))
             scores.extend(dict(eruption=record["slug"], **r) for r in phases["scores"])
-        primary = case_page(record, row, report, deposit, support, phases, single)
+        primary = case_page(record, row, phases, single)
         outputs[page] = primary.rstrip() + "\n"
     frame = pd.DataFrame(rows)
-    # A missing outer band must leave a blank without changing earlier integer counts.
-    for column in frame:
-        if column.startswith("distal_") and column.endswith(("_n", "_radial_folds")):
-            frame[column] = frame[column].astype("Int64")
     for i, record in enumerate(records):
-        outputs[folder_for(record).parent / SUMMARY.name] = frame.iloc[[i]].to_csv(index=False, lineterminator="\n")
+        result = CASES / record["slug"] / "results" / SUMMARY.name
+        outputs[result] = frame.iloc[[i]].to_csv(index=False, lineterminator="\n")
     outputs[SUMMARY] = frame.to_csv(index=False, lineterminator="\n")
     for name, table in (("volumes", layers), ("scores", scores)):
         outputs[SUMMARY.with_name(f"joint-{name}.csv")] = pd.DataFrame(table).to_csv(index=False, lineterminator="\n")
@@ -387,8 +224,9 @@ def main():
             if path.read_text(encoding="utf-8") != content:
                 raise ValueError(f"Stale primary publication {path.relative_to(ROOT)}")
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Checked {(len(outputs) - 5)//2} primary reconstructions and their reviews")
+    print(f"Checked {(len(outputs) - 5)//2} section reconstructions and their phase coverage")
 
 
 if __name__ == "__main__":

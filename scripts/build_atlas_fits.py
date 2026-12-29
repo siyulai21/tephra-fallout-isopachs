@@ -1,6 +1,6 @@
 """Rebuild Atlas fit overlays after publishing sections and phases.
 
-Run python -m scripts.build_atlas_fits [slug ...] before build_catalogue.
+Standalone repair only. The phase publisher writes these directly at fit time.
 """
 import json
 import sys
@@ -106,6 +106,12 @@ def build(record):
     slug = record["slug"]
     table = read_phases(DATA / record["phases_file"])
     _, single, _, joint, _ = evidence.reconstruct(table, **primary(slug))
+    write_overlays(slug, table, single, joint)
+
+
+def write_overlays(slug, table, single, joint):
+    """Serialize the exact models used for the section and phase maps."""
+    FITS.mkdir(exist_ok=True)
     inverse = make_laea_transform(*table.vent)[1]
     result, fields = {}, {}
     radii = single.components[0].field.radii

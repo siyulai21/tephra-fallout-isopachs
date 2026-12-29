@@ -18,7 +18,7 @@ New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/in
 
 Publish interactive maps from the verified web export. Keep historical release assets and their checksums available for replay.
 
-Run `python -m scripts.release_artifacts --relief` to cache and verify regional elevation grids. Repeat with `--offline` to confirm local availability. For a changed section or joint map, run `python -m scripts.build_atlas_fits SLUG` before rebuilding the [atlas index](../atlas-index.json). Verify publication and web assets with `python -m scripts.publish_catalogue --verify` and `python -m scripts.build_catalogue --verify`.
+Run `python -m scripts.release_artifacts --relief` to cache and verify regional elevation grids. Repeat with `--offline` to confirm local availability. For a changed register, run `python -m scripts.publish_phases SLUG` once to write the maps and their overlays before rebuilding the [atlas index](../atlas-index.json). Verify publication and web assets with `python -m scripts.publish_catalogue --verify` and `python -m scripts.build_catalogue --verify`.
 
 ## Checking a map
 

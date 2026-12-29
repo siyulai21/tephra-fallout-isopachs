@@ -1,6 +1,6 @@
 # Run a reconstruction
 
-Install from a checkout and choose an unused output directory. For the [current section fit](methods/section-evidence.md#reproduce), run `tephra-isopachs sections mazama --output results/mazama-sections` after installation. To replay the signed source survey, use the following commands.
+Install from a checkout and choose an unused output directory. For the [current section fit](methods/section-evidence.md#reproduce), run `tephra-isopachs sections mazama --output results/mazama-sections` after installation. For catalogue publication follow the [one-pass instructions](../scripts/README.md#phase-layers-and-relief). The following optional standalone commands only replay a historical survey.
 
 ```sh
 python -m pip install .

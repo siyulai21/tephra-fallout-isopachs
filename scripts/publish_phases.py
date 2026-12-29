@@ -215,9 +215,13 @@ def publish(record):
     if not single:
         raise ValueError(f"No supported whole-section field for {slug}")
     checks, paired = scores(t, options)
+    if not model and (LAYERS / (slug + ".json")).exists():
+        raise ValueError(f"Existing phase map lost support for {slug}. Review the register before replacing it.")
     write(single_layer(record, t, sections, single, checks, decisions["single"]), SINGLES)
     if model:
         write(build(record, t, sections, model, paired, decisions["joint"]), LAYERS)
+    from scripts.build_atlas_fits import write_overlays
+    write_overlays(slug, t, single, model)
 
 
 def main():

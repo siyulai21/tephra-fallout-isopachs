@@ -1,10 +1,10 @@
 # Accepted datasets
 
-Download the observations as reported in the field or as used in the fit. The fitting table treats a reported minimum as a point at that value. The two tables share the same site order. Where one table serves both roles, it appears once.
+Use the phase CSV for publication. The reported and fitting CSVs preserve the original survey. The fitting table treats a reported minimum as a point at that value. The two tables share the same site order. Where one table serves both roles, it appears once.
 
-The mapped fallout identifies the reconstruction target. Check the field evidence for incomplete sections and later beds before combining thicknesses.
+The descriptions identify the source observations. Check the field evidence for incomplete sections and later beds before combining thicknesses.
 
-| Eruption and mapped fallout | Download | Field evidence |
+| Eruption and source observations | Download | Field evidence |
 |---|---|---|
 | [Aguilera, A1 eruption (Chile)](../../eruptions/aguilera-a1/README.md)<br>Aguilera A1, whole primary fall in southern Patagonia | [Reported CSV](aguilera-a1-chiquita-reported.csv) · [Fitting CSV](aguilera-a1-chiquita-fitting.csv) · [Phase CSV](aguilera-a1-phases.csv) | [Field audit](../audits/aguilera-a1/CHIQUITA.md) |
 | [Aira caldera-forming eruption](../../eruptions/aira-osumi/README.md)<br>Ōsumi and later airborne ash including the Jōetsu cores | [Reported CSV](aira-osumi-iyo-reported.csv) · [Fitting CSV](aira-osumi-iyo-fitting.csv) · [Phase CSV](aira-osumi-phases.csv) | [Field audit](../audits/aira-osumi/seto.md) |

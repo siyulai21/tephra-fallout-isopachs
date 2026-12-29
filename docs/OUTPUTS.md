@@ -4,11 +4,11 @@ The **[primary single-field model](methods/steered-single-field.md)** is `steere
 
 The eruption catalogue, case pages and figures use the registered full eruption name and age. Each case and figure identifies the mapped fallout unit or phases. The case page links the age reference, observations, field audit, geographic predictions and volume calculations. [Eruption catalogue](../eruptions/README.md)
 
-In the [volume and validation table](../comparisons/principal-volumes.csv) and each case CSV, `mapped_fallout` gives the target of the **source survey**. A whole-Earth integral of one layer still represents just that layer. `source_audit_pending` is true when the registry has no accepted audit for the fitting table. A false value says that an audit is registered. Check its evidence for incomplete sections, uncertain correlations and alternative readings.
+The [volume and validation table](../comparisons/principal-volumes.csv) gives the whole-deposit estimate, mapped phase total when available, source and section hashes, coverage and held-out errors. Read the phase scope before interpreting an incomplete sum. Check each source audit for unresolved attribution or incomplete recovery. See the [release workflow](../scripts/README.md#phase-layers-and-relief) for the signed Atlas products.
 
 ## Read the map and its volume
 
-The signed source survey records proximal, intermediate and full-deposit windows in `deposit.json`. All three share the same doubling levels in centimetres. The outermost level is the thickest power of two enclosing at least 90% of modeled observation records, with a 0.5 cm minimum. When coverage falls short at 0.5 cm, the map gives the count at that floor. The innermost level is the thickest doubling level whose connected median footprint contains both the vent coordinate and at least one modeled observation.
+For current publication inspect `docs/sections/<slug>.json`, the supported phase layers and the corresponding Atlas fit packet. The remaining survey-specific output descriptions on this page apply to standalone experiments and historical reconstructions.
 
 Check the [visual and geological assessment](../eruptions/README.md) alongside geographic prediction. A high fraction of sites inside the outer line measures survey enclosure. It says little about which direction the thick beds follow. Each case now reports the widest station-free angular sector and its share of the segmented survey volume. The volume tables include `gap_start_deg`, `gap_width_deg`, `gap_km3` and `gap_volume_fraction`. Bearings run clockwise from north. Compare the share with the angle divided by 360° under circular symmetry. The rest of the map can also contain severe extrapolation, including between groups along a sampled bearing.
 

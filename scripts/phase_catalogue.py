@@ -266,17 +266,25 @@ def case_section(p):
                   "[Prediction and coverage](../../comparisons/joint-scores.csv)", "", ""])
     return "\n".join(lines)
 
+def atlas_opening(single_km3, joint_km3, joint_kind):
+    """Only local-only phases are known omissions from the phase volume."""
+    if joint_km3 is None or (joint_kind == "local_only" and joint_km3 < single_km3):
+        return "Single", single_km3
+    return "Joint", joint_km3
+
+
 def single_fields(single, phases):
     """Separate the comparable sequence volume from a potentially incomplete named sum."""
-    multi = phases and (metadata(phases)["packages"] > 1 or "Unassigned" in phases["components"])
+    joint_km3 = phases["layers"]["Joint"]["km3"] if phases else None
+    kind = phases["update"]["sparse"]["kind"] if phases else None
+    opening, _ = atlas_opening(single["km3"], joint_km3, kind)
     rows = single["rows"]
     return dict(principal_volume_km3=single["km3"], section_count=len(rows),
                 complete_sections=sum(r["completeness"] == "complete" for r in rows),
                 section_minima=sum(r["qualifier"] == "lower_limit" for r in rows),
                 section_join_cm=single["anchor_cm"], section_tail_km3=single["tail_km3"],
                 section_sha256=single["sha256"], section_digest=single["digest"],
-                opening_view="Joint" if multi else "Single",
-                joint_km3=phases["layers"]["Joint"]["km3"] if phases else None,
+                opening_view=opening, joint_km3=joint_km3,
                 **(coverage(phases) if phases else dict(joint_scope="", sparse_beds="", unresolved_correlations="")))
 
 

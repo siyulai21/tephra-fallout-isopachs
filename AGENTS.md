@@ -32,17 +32,23 @@ Expand the [worldwide catalogue](docs/research/CHARTER.md#1-mission) of explosiv
 
 ## Run and publish
 
-Use [Steered Phase Shapes](docs/methods/steered-single-field.md) for primary single-field products. Regional Reach is the second choice. Give [geological review and contour metrics](docs/ADDING_METHOD.md) equal standing with prediction. Freeze evidence, alternatives, criteria and test splits before experiments. Protect withheld tests from tuning. Label follow-ups suggested by results as exploratory. Run a registered eruption or accepted CSV in a fresh ignored destination.
+Use [section-based Steered Phase Shapes](docs/methods/section-evidence.md) for the whole deposit and all supported phases. Give [geological review and contour metrics](docs/ADDING_METHOD.md) equal standing with prediction. Freeze evidence, alternatives, criteria and test splits before experiments. Protect withheld tests from tuning. Label follow-ups suggested by results as exploratory. Commit the registered inputs before rebuilding. Run the fit once per changed eruption, then publish both catalogues once per batch.
 
 ```sh
-tephra-isopachs sections SLUG --output results/new-case
+python -m scripts.publish_phases SLUG
+# For new or moved vents only
+python -m scripts.build_relief SLUG
+python -m scripts.publish_catalogue
+python -m scripts.build_catalogue
+python -m scripts.publish_catalogue --verify
+python -m scripts.build_catalogue --verify
 ```
 
 Use registry slugs and identify dataset edition and role. For principal input changes check site search, bounds and citations in the [interactive atlas](docs/NEW_ERUPTION.md#observation-maps-after-an-input-change). Use scale-matched relief and GSHHG by default. Document any shoreline replacement against independent controls at fixed sites.
 
 Apply the [map and volume rules](docs/OUTPUTS.md) at all three scales. Use solid uniform median lines from the thickest doubling level in cm covering at least 90% of modeled records (floor 0.5 cm) to the thickest connected level containing the vent and a modeled observation. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
 
-Publish reviewed results under `eruptions/<slug>/results/steered-phase-shapes/`. Refresh case reviews and tables. Run `python -m scripts.publish_phases SLUG` and `python -m scripts.build_atlas_fits SLUG` before [rebuilding the atlas](scripts/README.md#phase-layers-and-relief). Preserve earlier editions in Git history or GitHub Releases. Do not duplicate retired method trees or `expanded_survey` sidecars in `eruptions/`. Link both CSVs, audit and interactive atlas by slug from the case. Use the mapped core and anchored segmented exponential for bulk volume. Include Earth integrals of median and pointwise quartile maps, a joint volume interval only where coherent draws exist, [three thickness–area laws](docs/methods/wrapped-volume.md), held-out scores, coverage failures, extrapolation and geological qualifications beside volumes. Carry justified corrections through affected data, methods, fits, catalogue, atlas and field validation.
+The [section publisher](scripts/README.md#phase-layers-and-relief) writes the whole deposit, supported phase layers, volume curves and prediction grids together. Do not run a second standalone fit, create a survey packet or update historical survey reviews. Keep the registered observations, source hashes, field audits and citations. Review the mapped core, segmented tail, holdout scores, incomplete coverage and geological qualifications. Maintain phase interpretations for all mappable cases. Preserve historical editions in Git or Releases. Carry justified corrections through the catalogue, Atlas and validation.
 
 ## Verify and preserve
 
