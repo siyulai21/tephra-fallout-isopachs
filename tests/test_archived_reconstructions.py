@@ -1,5 +1,7 @@
 """Keep one tracked reconstruction and preserve the earlier source links."""
 
+import csv
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 
@@ -16,15 +18,28 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_live_eruption_tree_contains_one_published_reconstruction():
     if not (ROOT / ".git").exists():
         pytest.skip("The path check uses the repository index")
-    paths = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "-z", "--", "eruptions"],
-    ).decode().split("\0")
-    live = {}
-    for path in paths:
-        parts = Path(path).parts
-        if len(parts) >= 5 and parts[2] == "results":
-            live.setdefault(parts[1], set()).add(parts[3])
-    assert live == {record["slug"]: {MODEL} for record in datasets()}
+    paths = set(subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-files", "-z", "--", "eruptions", "docs/sections"],
+    ).decode().split("\0"))
+    slugs = {record["slug"] for record in datasets()}
+    assert {p for p in paths if p.startswith("docs/sections/")} == {
+        f"docs/sections/{slug}.json" for slug in slugs}
+    results = {p for p in paths if p.startswith("eruptions/") and "/results/" in p}
+    tables = {path for path in results if path.count("/") == 3}
+    assert tables == {
+        f"eruptions/{slug}/results/principal-volumes.csv" for slug in slugs}
+
+    # Only surveys signed before the section cutover have historical packets.
+    with (ROOT / "eruptions/map-reviews.csv").open(encoding="utf-8", newline="") as f:
+        reviews = list(csv.DictReader(f))
+    reviewed = {r["eruption"] for r in reviews}
+    assert len(reviews) == len(reviewed) and reviewed <= slugs
+    packets = {Path(path).parts[:4] for path in results - tables}
+    assert packets == {("eruptions", slug, "results", MODEL) for slug in reviewed}
+    for row in reviews:
+        receipt = f"eruptions/{row['eruption']}/results/{MODEL}/artifacts.json"
+        assert receipt in paths
+        assert sha256((ROOT / receipt).read_bytes()).hexdigest() == row["artifacts_sha256"]
 
 
 def test_archived_paths_do_not_include_current_products():
@@ -65,8 +80,6 @@ def test_replay_refuses_to_use_local_edits_or_redirects(tmp_path, monkeypatch):
 
 
 def test_review_plate_edition_and_local_pixels_match():
-    from hashlib import sha256
-
     for name, checksum in wrapped_archive.PLATES.items():
         path = ROOT / name
         assert name.startswith("data/audits/") and path.suffix == ".png"

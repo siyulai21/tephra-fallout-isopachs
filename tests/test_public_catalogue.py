@@ -670,6 +670,8 @@ const groups = volcanoGroups(index.events);
 assert.equal(JSON.stringify(index.events), original);
 assert.deepEqual(groups.flatMap(g => g.events.map(e => e.slug)).sort(), index.events.map(e => e.slug).sort());
 const groupFor = slug => groups.find(g => g.events.some(e => e.slug === slug));
+assert.equal(groupFor("glacier-peak-b").name, "Glacier Peak");
+assert.equal(groupFor("glacier-peak-b"), groupFor("glacier-peak-g"));
 for (const [a,b] of [["fuji-1707","fuji-omuro"], ["sakurajima-anei","sakurajima-p7"],
     ["minoan","cape-tripiti"], ["taupo-232","taupo-oruanui"], ["hudson-1991","hudson-ho"]])
   assert.equal(groupFor(a), groupFor(b));

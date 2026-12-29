@@ -447,15 +447,17 @@ function drawCurve(profile, meta, volumes) {
 // Group by source volcano, never by screen distance. Santorini's eruption
 // identifiers use deposit names, while most series share a catalogue prefix.
 const volcanoSeries = new Map(Object.entries({
-  akutan: "Akutan", cotopaxi: "Cotopaxi", fuji: "Mount Fuji", hudson: "Hudson",
+  akutan: "Akutan", cotopaxi: "Cotopaxi", fuji: "Mount Fuji",
+  "glacier-peak": "Glacier Peak", hudson: "Hudson",
   makushin: "Makushin", mocho: "Mocho–Choshuenco", "monte-burney": "Monte Burney",
   sakurajima: "Sakurajima", taupo: "Taupō", vesuvius: "Somma–Vesuvius"
 }));
 
 function volcanoGroups(events) {
   const groups = new Map();
+  const prefixes = [...volcanoSeries.keys()];
   for (const event of events) {
-    const series = event.slug.startsWith("monte-burney-") ? "monte-burney" : event.slug.split("-")[0];
+    const series = prefixes.find(key => event.slug === key || event.slug.startsWith(key + "-"));
     const name = event.title.includes("Santorini") ? "Santorini" : volcanoSeries.get(series);
     const id = name || event.slug;
     if (!groups.has(id)) groups.set(id, {name: name || event.title, events: []});
