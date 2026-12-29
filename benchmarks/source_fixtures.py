@@ -367,6 +367,9 @@ def _entries(repo, revision, slugs):
     remap = SURVEY_PATHS.get(revision, {})
     folders = {EDITION: ("eruptions",), COMPARISON_EDITION: (f"comparisons/{WRAPPED}",),
                REPLAY_EDITION: REPLAY_PATHS}.get(revision, ())
+    if revision == COMPARISON_EDITION and slugs:
+        folders = tuple(f"comparisons/{WRAPPED}/calibration/{slug}/{part}"
+                        for slug in sorted(slugs) for part in ("sources/manifest.json", "ledger"))
     folders = (*folders, *remap)
     if not folders:
         raise ValueError(f"Unknown archive revision {revision}")
@@ -397,6 +400,7 @@ def prepare_sources():
     for revision in SURVEY_PATHS:
         _restore_tree(ROOT, ROOT, False, revision, None)
     _restore_tree(ROOT, ROOT, False, EDITION, {"tajogaite-2021"})
+    _restore_tree(ROOT, ROOT, False, COMPARISON_EDITION, {"calbuco-2015"})
 
 
 def _legacy_terrain(offline):
