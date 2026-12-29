@@ -1041,6 +1041,7 @@ def aira_phases(reported):
     yield from rows(DATA / "audits/aira-osumi/iyo.csv")
     yield from rows(DATA / "audits/aira-osumi/seto.csv")
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
+    yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
 
 
 def ulleung_at(path, vent):
@@ -1502,6 +1503,7 @@ def taupo_phases(reported):
                     "Piva (2023), Victoria University of Wellington, Figs. 6.2, 6.5, 6.9 and pp. 238–240. "
                     "Lake proxy, ~6 cm primary Y2–Y5 and umbrella traces, excluding reworked cap.",
                     scope="phase_subset")
+    yield from rows(DATA / "audits/taupo-232/rijkse.csv")
 
 
 def taupo_survey(phases):
@@ -1954,6 +1956,8 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
     for key, group in groups.items():
         if key in {"IODP-U1426D", "AT-ODP798C"}:  # use fingerprinted U1426A once at Oki Ridge
             continue
+        if key in {"AT-HS-B3", "AT-HS-C1"}:  # One graded log (B1) per Hosoike moor proxy in this survey.
+            continue
         if key == "AT-KH79-3-L3":  # prefer the through-going C3 log at cruise station 3
             continue
         # One log per shared village proxy. Keep trench 133 and the directly surveyed
@@ -2237,7 +2241,8 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
                 "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
-                "AT-KUSADANIHARA", "MK09-20", "AT-IYO8"}:
+                "AT-KUSADANIHARA", "MK09-20", "AT-IYO8",
+                "AT-HS-B1", "AT-HS-B3", "AT-HS-C1", "AT-KR39E"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):

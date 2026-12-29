@@ -2,7 +2,7 @@
 
 [Reconstruction and holdouts](../../../eruptions/makushin-driftwood/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood) · [Reported](../../inputs/makushin-driftwood-lerner-reported.csv) · [Fitting](../../inputs/makushin-driftwood-lerner-fitting.csv) · [Phase readings](../../inputs/makushin-driftwood-lerner-phases.csv) · [Checksums](lerner-provenance.json)
 
-The **85 sections** combine 45 from Alaska DGGS, 21 from Bean and 19 from Lerner. They provide 137 disjoint measurements or bounds. Only 27 sections appear to preserve the whole local fall. The three thickest readings are northern **minima**. No offshore survey defines the limit of that lobe.
+The **85 sections** combine 45 from Alaska DGGS, 21 from Bean and 19 from Lerner. They provide 137 disjoint measurements or bounds. After the [contact review](#overland-drive-and-adjacent-beds), 28 sections appear to preserve the whole local fall. The three thickest readings are northern **minima**. No offshore survey defines the limit of that lobe.
 
 The [earlier edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/815f20d49435d62e877b513f346eacced81519de/data/audits/makushin-driftwood) had 66 sites and 82 phase rows. This revision adds 56 components (12 PL, 19 PM, 14 PU and 11 Mcap) and corrects one previously fitted section, D1517. The [original layer decisions](layers.csv) and [earlier checksums](provenance.json) preserve the 11.7 cm interpretation. The [sensitivity comparison](#influence-and-prediction) separates that change from the new coverage.
 
@@ -37,7 +37,7 @@ Overprinting leaves 84 groups for 109 reported sections (four-connected areas of
 
 A section shares one coordinate across its disjoint readings. `PL+PM+PU` denotes the local pumice and scoria package when its internal contacts cannot be parsed. A pinch-out within it is possible. Use `undifferentiated` for an unresolved ash or mixed bed and `ALL` only for the explicit graded aggregate at D0150. A question mark in the log or an uncertain unit association carries through as ambiguous. A complete measured component can still sit in a partial section.
 
-Classify a discrete local fall as complete where soil, an unrelated unit, documented contacts or internal succession indicate both limits. This includes thin intact distal markers with no separately recognizable cap. For example D0951 has a described basal transition and 28 cm of soil above. D0250 is an inference from five successive tagged beds through the fine top at the log edge. Truncation, unresolved continuation, an isolated component or doubtful preservation gives a partial section. See the individual decisions in the ledger and CSV citations. The 137 readings comprise 58 from complete sections and 79 from partial ones. Preserve both endpoints of local ranges. A partial section transfers only its low endpoint as a minimum on the event. Fit all 58 minima at their stated values and score them separately as exceedances. The other 27 totals are 23 measurements and four ranges.
+Classify a discrete local fall as complete where soil, an unrelated unit, documented contacts or internal succession indicate both limits. This includes thin intact distal markers with no separately recognizable cap. For example D0951 has a described basal transition and 28 cm of soil above. D0250 is an inference from five successive tagged beds through the fine top at the log edge. Truncation, unresolved continuation, an isolated component or doubtful preservation gives a partial section. See the individual decisions in the ledger and CSV citations. The 137 readings comprise 59 from complete sections and 78 from partial ones. Preserve both endpoints of local ranges. A partial section transfers only its low endpoint as a minimum on the event. The comparison survey fits 57 minima at their stated values and scores them separately as exceedances. The other 28 totals are 24 measurements and four ranges.
 
 | Section | Arithmetic in cm and decision |
 |---|---|
@@ -126,15 +126,25 @@ Immediately below that sediment, layer **1779** records **13 cm** of pumice mixe
 
 DataCite and Crossref station searches and [StraboField](https://strabospot.org/strabosearch/) keyword searches for 18MKJRS004 and 15MKJRS507 yielded no independent assignments. No EPMA rows were identified for these samples in the released workbook. The [Vallance and offshore follow-up](../makushin-valley/README.md#northwest-and-offshore-checks-28-december-2026) covers the restricted radiocarbon report and the retrieved lithostratigraphy of seven Bering Sea sites. None supplies a measured bed tied to Driftwood.
 
+## Overland Drive and adjacent beds
+
+Rechecked all 45 DGGS logs against the [original release](https://doi.org/10.14509/32059) on 29 December 2026 UTC. The archived checksum matched. The six source sheets replayed with `benchmarks.unalaska_holocene_sources`. Numbers after Layers and Samples in the [ledger](lerner-layers.csv) are worksheet rows. Read [Layers](../../sources/unalaska-holocene/layers.csv) in the recorded direction, including upward sections 12MKJFL011, 013, 017, 027 and 031. Use [Samples](../../sources/unalaska-holocene/samples.csv) to check components and station identity. A sample interval alone gives no additional thickness.
+
+At **D0896**, 13MKJRS303, Layers 895–896 show 28 cm of clayey soil over 2 cm of massive coarse Driftwood pumice. Both interfaces of 896 are planar and parallel. The reference to separate work down-section concerns the underlying succession. No cut, unresolved adjacent ash or missing contact is described. Count one complete local marker at 2 cm, consistent with D0876 and D0951. Keep the unsplit PL+PM+PU interpretation. A distinct fine cap is possible elsewhere. The earlier minimum is the weaker sensitivity case. Layer 876 is orange in the field colour column. At 301 the logger questions fines depletion.
+
+Planar codes alone do not settle coverage. Layer 97 explicitly continues upwards. Layers 397 and 1869 start their logs without an independent upper bracket. At 2165 the overlying mottled ash could still belong. Retain partial coverage in all four. At 1086 both interfaces are bioturbated. Layer 1142 describes a cut into 1143 despite the planar codes there. At D0510 the upward succession and Samples 67–68 confirm 13 + 7 cm, but the bounding grey ashes cannot yet be assigned. These and other neighbouring-bed qualifications refine the site records without expanding the fall totals.
+
+With the registered SPS settings, Single changes from 0.8994 to 0.8582 km³. Omitting D0896 gives 0.8833. Treating the three uncertain edges D0397, D1869 and D2165 as complete as well gives 0.7912. The corresponding joint estimates are 0.3045, 0.3017, 0.3036 and 0.2928 km³. The segmented field predicts 2.23 cm at D0896. The spatial-block mean absolute log error for measurements rises from 0.559 to 0.581 with one more eligible section. No extra Mcap width is inferred.
+
 ## Influence and prediction
 
-The **0.647 km³** estimate for 85 sections is close to the original 0.635 km³, but the two new groups have opposing effects. Dropping the 16 northern Lerner sections raises the estimate to 0.866 km³. Dropping the three eastern sections instead lowers it to 0.512 km³. The thin offshore limits remain extrapolated. [Published predictions, coverage and alternative thinning laws](../../../eruptions/makushin-driftwood/README.md) describe the full reconstruction.
+The comparison survey fits the same 2 cm and retains the 0.647 km³ estimate to three decimals. The following sensitivity table predates the contact revision. Its **0.647 km³** estimate for 85 sections was close to the original 0.635 km³, but the two new groups have opposing effects. Dropping the 16 northern Lerner sections raises the estimate to 0.866 km³. Dropping the three eastern sections instead lowers it to 0.512 km³. The thin offshore limits remain extrapolated. [Published predictions, coverage and alternative thinning laws](../../../eruptions/makushin-driftwood/README.md) describe the full reconstruction.
 
 For these local influence checks, keep the accepted register fixed apart from the indicated change. Refit accelerated single-field SPS, sample the median on 720 bearings and 193 radii, reselect the supported ranks and apply the anchored segmented exponential. The last two columns give the maximum mapped radii in km. A dash means no crossing. These are development checks, with additional eastern and preservation checks after inspecting the source disagreements. They do not select the preferred field reading.
 
 | Change | Bulk km³ | 8 cm | 32 cm |
 |---|---:|---:|---:|
-| Current edition | 0.647 | 42.1 | 20.1 |
+| Before contact review | 0.647 | 42.1 | 20.1 |
 | Earlier 66 sites and 11.7 cm at D1517 | 0.635 | 45.6 | 22.5 |
 | Omit all AL09, retaining the D1517 correction | 0.653 | 46.6 | 22.8 |
 | Omit AL09-01 through 16 | 0.866 | 54.9 | 24.4 |

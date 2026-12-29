@@ -183,7 +183,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 290, 95, 272),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 294, 99, 274),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -468,10 +468,10 @@ def test_taupo_unit_y_sections_and_boundaries():
     record = inv.index(datasets(), "slug")["taupo-232"]
     path = inv.DATA / record["phases_file"]
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 1321 and len({r["SectionID"] for r in p.values()}) == 271
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 269
+    assert len(p) == 1330 and len({r["SectionID"] for r in p.values()}) == 276
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 274
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1064, "interval": 89, "upper_limit": 45, "lower_limit": 123}
+        "measurement": 1066, "interval": 89, "upper_limit": 45, "lower_limit": 130}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
@@ -501,7 +501,8 @@ def test_taupo_offshore_and_lake_contacts():
     record = inv.index(datasets(), "slug")["taupo-232"]
     phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
     survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
-    assert list(survey.values())[:-5] == inv.rows(inv.DATA / record["previous_inputs"][0]["reported_file"])
+    assert [r for key, r in survey.items() if not key.startswith(("TP-", "R87-"))] == inv.rows(
+        inv.DATA / record["previous_inputs"][0]["reported_file"])
     for station, start, stop, west in (("S936", 2, 6, 178 + 57/60), ("R646", 0, 5, 177.5),
                                        ("S932", 5, 20, 176 + 11.9/60)):
         key = "TP-" + station
@@ -519,12 +520,27 @@ def test_taupo_offshore_and_lake_contacts():
         assert survey[key]["Thickness"] == phase[key]["Thickness"] == value
 
 
+def test_taupo_soil_profiles_stop_in_ash():
+    record = inv.index(datasets(), "slug")["taupo-232"]
+    phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
+    survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
+    for key, top, contact, bottom in (("06", 64, 95, 102), ("07", 73, 113, 119),
+                                      ("08", 83, 148, 155), ("11", 79, 105, 107)):
+        section = "R87-" + key
+        lapilli, ash = phase[section + "-Y5"], phase[section + "-Rn"]
+        assert lapilli["SectionCompleteness"] == ash["SectionCompleteness"] == "partial"
+        assert lapilli["Thickness" if key in ("06", "07") else "Limit_cm"] == str(contact - top)
+        assert ash["Limit_cm"] == str(bottom - contact)
+        assert survey[section]["Limit_cm"] == str(bottom - top)
+    assert survey["R87-04"]["Limit_cm"] == "15"
+
+
 def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 262
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 249, "measurement": 11, "interval": 2}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 267
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 254, "measurement": 11, "interval": 2}
     assert not {"T23-E", "W20-7", "T23-J17", "T23-J10"} & survey.keys()
     for key, low in {"T23-A": 15.5, "T23-G": 181.5, "T23-F": 13.1, "W20-2": 146, "W20-4": 98,
                      "RNC-174": 400, "TUT-4": 5, "T23-415": 41, "WW-30": 65}.items():

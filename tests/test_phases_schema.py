@@ -94,6 +94,10 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
     for key, beds in sections(slug).items():
         if beds[0]["SectionCompleteness"] != "complete":
             continue
+        if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1"}:
+            assert key not in totals and totals["AT-HS-B1"]["Thickness"] == "10"
+            assert all(beds[0][coord] == totals["AT-HS-B1"][coord] for coord in ("Lon", "Lat"))
+            continue
         if slug == "aira-osumi" and key in {"IODP-U1426D", "AT-ODP798C"}:
             # Separate Oki Ridge holes. The survey uses U1426A once.
             assert key not in totals and "IODP-U1426A" in totals
@@ -291,6 +295,11 @@ def test_ilopango_field_stops_and_excavations():
     assert [b["Thickness"] for b in groups["SM1-P45"]] == ["5", "5", "110"]
     assert groups["SM1-P89"][0]["Thickness"] == "65"
     ledger = {r["id"]: r for r in read(base / "reaudit/workbook-sections.csv")}
+    logged, = groups["SM1-P67"]
+    station = ledger["SM1-P67"]
+    assert (station["section"], station["pre_TBJ"], station["post_TBJ"]) == ("289", "50", "400")
+    assert station["total_TBJ"] == "25" and logged["Thickness"] == station["G"] == "20"
+    assert logged["Phases"] == "G" and logged["SectionCompleteness"] == "complete"
     for i in (35, 36, 37, 78, 79, 85, 86, 87, 88, 89, 90, 92, 94, 95, 97, 98):
         key = f"SM1-P{i}"
         bed, = groups[key]
@@ -556,12 +565,23 @@ def test_kikai_okinawa_publications():
         assert totals[key]["thickness_cm"] == pytest.approx(float(bed["Thickness"]))
 
 
+def test_hosoike_distinct_cores_at_one_moor():
+    at, ka = sections("aira-osumi"), sections("kikai-akahoya")
+    records = [at["AT-HS-" + core][0] for core in ("B1", "B3", "C1")]
+    records.extend(ka["KA-HS-" + core][0] for core in ("B3", "C1"))
+    assert len({(r["Lon"], r["Lat"]) for r in records}) == 1
+    assert [int(r["Thickness"]) for r in records] == [10, 25, 254 - 252, 3, 71 - 64]
+    assert all(r["PhaseAttribution"] == "unknown" and r["SectionCompleteness"] == "complete"
+               for r in records)
+    assert at["AT-KR39E"][0]["Thickness"] == "7" and "KA-KR21" not in ka
+
+
 def test_kikai_components_and_distal_markers():
     groups = sections("kikai-akahoya")
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 122
+    assert len(groups.keys() - original) == 124
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
@@ -3100,11 +3120,18 @@ def test_driftwood_station_register_and_disjoint_fall():
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert len(reported) == len(beds) == 85
     assert sum(len(group) for group in beds.values()) == 137
-    assert sum(group[0]["SectionCompleteness"] == "complete" for group in beds.values()) == 27
+    assert sum(group[0]["SectionCompleteness"] == "complete" for group in beds.values()) == 28
 
     src = DATA / "sources" / "unalaska-holocene"
     layers = {r["row"]: r for r in read(src / "layers.csv")}
     gps = {r["row"]: r for r in read(src / "stations.csv")}
+    assert layers["895"]["layer_type"] == "soil" and layers["895"]["thickness_typical"] == "28"
+    assert layers["896"]["contact_upper"] == layers["896"]["contact_lower"] == "planar parallel"
+    marker, = beds["D0896"]
+    assert marker["SectionCompleteness"] == marker["ThicknessCompleteness"] == "complete"
+    assert reported["D0896"]["Thickness"] == marker["Thickness"] == layers["896"]["thickness_typical"] == "2"
+    assert "NOT THE TOP" in layers["97"]["stratlayer_desc"] and reported["D0097"]["Limit_cm"] == "17"
+    assert layers["876"]["stratlayer_color"].strip() == "orange" and "orange" in reported["D0876"]["Reference"]
     ledger = read(DATA / "audits" / slug / "lerner-layers.csv")
     candidates = {k for k, r in layers.items()
                   if "drift" in (r["tephra_guess"] + r["stratlayer_desc"]).lower()}
@@ -3849,8 +3876,14 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 61 and sum(map(len, logs.values())) == 166
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 40
+    assert len(logs) == 63 and sum(map(len, logs.values())) == 168
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 41
+    tiromoana, = logs["K73-T1"]
+    basal, = logs["K73-TM"]
+    assert (tiromoana["Kind"], tiromoana["Limit_cm"], tiromoana["SectionCompleteness"]) == (
+        "upper_limit", "7", "complete")
+    assert (basal["Kind"], basal["SectionCompleteness"]) == ("lower_limit", "partial")
+    assert Decimal(basal["Limit_cm"]) == (25 + 10 + 25) / 10
     audit = DATA / "audits" / slug
     widths = defaultdict(Decimal)
     last = {}

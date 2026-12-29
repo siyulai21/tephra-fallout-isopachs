@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "f576b305e187062441081f66567e7d325b92be30a4d95cfb75d9912ee96a408a",
-      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591."
+      "sha256": "9d2fd10b284172756c0c786f1cb443bd9edd226a4f44a932180ad5afbc433624",
+      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591. At Teviotdale limit primary ash to the enclosing bed. At Tumunui count only the basal ash."
     }
   },
   "accounts": "audits/taupo-oruanui/paoanui.md",
   "previous_audit": "audits/taupo-oruanui/hawke-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/taupo-oruanui-phases.csv",
-  "phase_sha256": "30b8cbade5dc3f94a06a795ac62084e82180fdd96c0188a70255d1c0a3e88218",
-  "fitting_sha256": "7f31556967b4e9973c242a879400365334cfa53d6ac30c71f085b307706070b9",
-  "rows_fitted": 61,
+  "phase_sha256": "f26feeb294c64b183ea88f2662a0f26d853e47039c236e54445e456d0ff6ef5d",
+  "fitting_sha256": "123596ac64d27fc892148b2f4af09372f8d3fb58274c4649934a7fc9409afb2c",
+  "rows_fitted": 63,
   "reported_events": {
     "measurement": 35,
-    "lower_limit": 21,
-    "upper_limit": 3,
+    "lower_limit": 22,
+    "upper_limit": 4,
     "interval": 2
   },
-  "distinct_fitted_coordinates": 61,
-  "phase_rows": 166,
+  "distinct_fitted_coordinates": 63,
+  "phase_rows": 168,
   "section_counts": {
-    "complete": 40,
-    "partial": 21
+    "complete": 41,
+    "partial": 22
   },
   "prior_phase_sha256": "c87828462e2fe86731636fb6b485403a0ae39b9767bcf9bc1e736d7a0fb116cb",
   "source_sha256": {
@@ -73,14 +73,15 @@
     "https://doi.org/10.1016/j.quageo.2025.101706": "2a46bf10ba63cf77fe6460ab9455daf4f684adf290b2565d4b8a7360bec2ffdd",
     "https://doi.org/10.1130/2009265": "e80717e647f2ef0d5ab3ebaa01fa2b35852784df5a16ac3a834b5e4b2a7dccc1",
     "https://doi.org/10.26686/wgtn.16945579": "af0e62306df53689787825def37ceae21e7d40ab2c037328b60149bfd7831eab",
-    "https://doi.org/10.26686/wgtn.16958503": "5d63f2f26226f182e915b5d36c7df7e89908328a596d9db76c93b0dd421d1897"
+    "https://doi.org/10.26686/wgtn.16958503": "5d63f2f26226f182e915b5d36c7df7e89908328a596d9db76c93b0dd421d1897",
+    "https://ndownloader.figshare.com/files/31352716": "af0e62306df53689787825def37ceae21e7d40ab2c037328b60149bfd7831eab"
   },
   "files": {
     "audits/taupo-oruanui/hawke-provenance.json": "0e4476b0d340ad3f7b5158343d2916f3257c87c129e5c765a99a86b6b19d047d",
     "audits/taupo-oruanui/paoanui.csv": "dee2f018b2e452ddc46c3e13ed7d4378275fa4d0ff1e64e880d882ca486567d4",
-    "inputs/taupo-oruanui-paoanui-reported.csv": "f576b305e187062441081f66567e7d325b92be30a4d95cfb75d9912ee96a408a",
-    "inputs/taupo-oruanui-paoanui-fitting.csv": "7f31556967b4e9973c242a879400365334cfa53d6ac30c71f085b307706070b9",
-    "inputs/taupo-oruanui-phases.csv": "30b8cbade5dc3f94a06a795ac62084e82180fdd96c0188a70255d1c0a3e88218"
+    "inputs/taupo-oruanui-paoanui-reported.csv": "9d2fd10b284172756c0c786f1cb443bd9edd226a4f44a932180ad5afbc433624",
+    "inputs/taupo-oruanui-paoanui-fitting.csv": "123596ac64d27fc892148b2f4af09372f8d3fb58274c4649934a7fc9409afb2c",
+    "inputs/taupo-oruanui-phases.csv": "f26feeb294c64b183ea88f2662a0f26d853e47039c236e54445e456d0ff6ef5d"
   },
   "ambiguous_phase_rows": [
     "W01-2106-F7",
@@ -122,6 +123,11 @@
       "evidence_id": "F595",
       "interpreted_upper_cm": 2,
       "derivation": "Carter et al. (1995) DOI 10.1080/00288306.1995.9514637, Table 1 p. 31, F595, Kk 112–114 cm downcore, ref. 5. Kohn (1973) doi:10.26686/wgtn.16945579, Table 9, pp. 56–63, Fig. 6, core 10. Mud and ash. Conditional ceiling on the preserved ash share assuming the interval encloses the deposit. Correlation by stratigraphy. Currents could remove ash."
+    },
+    {
+      "evidence_id": "K73-T1",
+      "interpreted_upper_cm": 7,
+      "derivation": "Kohn (1973) DOI 10.26686/wgtn.16945579, pp. 68, 72 Fig. 11 S68/154033, 73, 79–80, 82. Tiromoana at 4.90–4.97 m in Loess 2. Conditional ceiling on preserved primary share in the logged 7 cm bed, with terrigenous admixture, later wind concentration and a diffuse top. Kohn (1979) DOI 10.1016/0033-5894(79)90070-X, abstract, identifies Kawakawa."
     }
   ],
   "ledger": "audits/taupo-oruanui/paoanui.csv",
@@ -132,12 +138,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 40,
-      "partial": 21
+      "complete": 41,
+      "partial": 22
     },
     "phase_rows": {
-      "complete": 73,
-      "partial": 93
+      "complete": 74,
+      "partial": 94
     }
   }
 }
