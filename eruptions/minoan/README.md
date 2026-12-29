@@ -27,15 +27,17 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess only. No distinct sparse beds were identified for this field. Unresolved correlations (P1, P2, P3, P4) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.82 | 49.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.08 | 75.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.82 | 49.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.08 | 75.3% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.18 | 67.5% |
 | [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 8.905 | 84.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.74 | 7.3% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.74 | 7.3% |
 
 All 100 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
 
@@ -48,7 +50,7 @@ The soft volume range is 16.1–64.39 km³, based on the whole-section single fi
 | Spatial blocks | 86 / 86 | 1.101 | 0.882 |
 | Outer quarter | 35 / 35 | 0.755 | 0.940 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

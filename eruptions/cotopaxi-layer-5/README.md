@@ -19,11 +19,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Joint) | 0.1991 | 47.0% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Joint) | 0.1991 | 47.0% |
 | [L5](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/L5) | 0.1991 | 47.0% |
 
 No separate excess map is supported. A subtotal can omit fallout. The L5 field represents the recorded Layer 5 scoria fall as one package. Complete logs give no initial positive differences.
@@ -37,7 +39,7 @@ The soft volume range is 0.1097–0.4388 km³, based on the whole-section single
 | Spatial blocks | 27 / 27 | 0.532 | 0.542 |
 | Outer quarter | 7 / 7 | 0.417 | 0.463 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

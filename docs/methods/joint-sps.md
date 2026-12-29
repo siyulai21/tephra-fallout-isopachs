@@ -2,15 +2,21 @@
 
 [Explore Mazama](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) · [Component and summed volumes](../../comparisons/joint-volumes.csv) · [Matched errors and coverage](../../comparisons/joint-scores.csv) · [Implementation](../../src/empirical_isopach/joint_sps/)
 
-The [section-conditioned fit](section-evidence.md) is the current publication method. **Joint phases** opens first on multiphase maps. Choose **Single field** for a reconstruction of all section totals and bounds. The older results and comparisons below describe development editions.
+The [section-conditioned fit](section-evidence.md) with [sparse-bed accounting](known-beds.md) is the current publication method. **Joint fit** opens first on multiphase maps. Choose **Single field** for a reconstruction of all section totals and bounds. The older results and comparisons below describe development editions.
 
 ## Reading the map
 
-One independently mappable package distinct from `cumulative_all` or undifferentiated ash qualifies. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage) only ULST qualifies. Of 47 joint maps, 20 have one independently mappable package, including 19 added under the one-package rule. The 22 maps showing only the named sum include 13 of those 20 and nine with multiple packages.
+One independently mappable package distinct from `cumulative_all` or undifferentiated ash qualifies. At [Laacher See](../../data/audits/Laacher-See/second-review/cores.md#edition-and-phase-coverage) only ULST qualifies.
+
+The publication distinguishes a conditional pool of sparse phases, an excess field with
+sparse beds, and an excess field with no identified sparse beds. A pool and an excess
+never coexist. Beds with local evidence alone can be missing from the mapped subtotal.
+Each change of register triggers new package selection. Select a layer or open the
+component volume table to see the labels, limits and excluded correlations.
 
 The [development edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/9253d56b49eb23d0159ab9cd3507843d1eddc693/docs/phases) underlies the counts and scores below. Its 222 layers comprise 133 named fields for 132 packages (two Mazama lower pumice lobes), one pooled pumice map, 22 unassigned fields, 22 subtotals and 44 joint maps. A lone package and its subtotal differ only in overlays. Count each component once.
 
-**Layer evidence** includes partial-stack floors on sum maps. On **Unassigned**, colour shows original thickness or bounds. Rings mark complete logs without initial positive excess. Click to compare fits. **All reported beds** shows readings, attribution, completeness and sources. Crosses mark mixed observations. Compare at fixed extent. See [interpretations](../../eruptions/phase-interpretations.json) for possible sources of excess.
+**Layer evidence** includes partial-stack floors on sum maps. On **Unassigned**, the default markers show the initial positive differences. Section totals show all complete logs, including those without positive excess. A conditional pool shows one combined bound or measurement per log. Click to compare fits. **All reported beds** shows readings, attribution, completeness and sources. Crosses mark mixed observations. Compare at fixed extent. See [interpretations](../../eruptions/phase-interpretations.json) for possible sources of excess.
 
 For example, [Tambora](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) has a large residual beyond the mapped early falls. Co-ignimbrite ash and missing eruptive units could contribute. Sampling, preservation, correlations and imperfect extrapolation can produce a similar signal. A discrepancy alone cannot identify a physical phase or its volume.
 

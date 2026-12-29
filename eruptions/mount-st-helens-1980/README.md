@@ -27,16 +27,20 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (B, C, D). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 0.9802 | 18.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1846 | 71.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 0.9802 | 18.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1846 | 71.9% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/A3) | 0.1846 | 71.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.7956 | 6.6% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.7956 | 6.6% |
 
-All 191 complete sections constrained unassigned fallout. 187 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Only A3 has enough certain locations for a separate footprint. Remaining 18 May ash can include B, C, D, other unresolved fallout and error in the A3 prediction. Eleven of the 13 A3 observations are ranges.
+All 191 complete sections constrained unassigned fallout. 187 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Only A3 has enough certain locations for a separate footprint. Remaining 18 May ash can include B, C, D, other unresolved fallout and error in the A3 prediction. Eleven of the 13 A3 observations are ranges.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -47,7 +51,7 @@ The soft volume range is 0.5781–2.312 km³, based on the whole-section single 
 | Spatial blocks | 143 / 183 | 1.103 | 1.233 |
 | Outer quarter | 57 / 57 | 1.989 | 1.674 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

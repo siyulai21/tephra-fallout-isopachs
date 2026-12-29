@@ -23,11 +23,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2.166 | 29.2% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) | 2.166 | 29.2% |
 | [OT](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/OT) | 2.166 | 29.2% |
 
 No separate excess map is supported. A subtotal can omit fallout. The OT field describes the Orange Tuff as one package. Complete logs supply no initial positive differences for another component.
@@ -41,7 +43,7 @@ The soft volume range is 1.078–4.313 km³, based on the whole-section single f
 | Spatial blocks | 69 / 69 | 0.664 | 0.712 |
 | Outer quarter | 19 / 19 | 0.575 | 0.602 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

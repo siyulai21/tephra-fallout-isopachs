@@ -21,18 +21,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Conditional pool of sparse phases (B23, B34, B45). One mapped contribution, with no separate excess. Its reach and volume depend on the assumed dispersal.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4405 | 28.4% |
+| [Joint sum with conditional pool](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4491 | 28.1% |
+| [Conditional pool of sparse phases (B23 + B34 + B45)](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Pooled%20known) | 0.008866 | 12.2% |
 | [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04146 | 42.6% |
-| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04351 | 27.8% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.0435 | 27.8% |
 | [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1154 | 30.2% |
-| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1341 | 31.4% |
-| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.1061 | 17.5% |
+| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1339 | 31.4% |
+| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.106 | 17.5% |
 
-No separate excess map is supported. A subtotal can omit fallout. Changes in dispersal among U1–U5 leave only three positive residual locations, too few to establish another footprint.
+The pooled contribution has no independent thin-side bracket. Its slope is model-based. In the first pooled reconstruction, seven logs of B23, B34 and B45 could not establish separate axes. The eastward footprint depended on the directional prior. A prior centred on zero drift allowed much greater northwestern spread.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -40,10 +45,10 @@ The soft volume range is 0.3374–1.35 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 8 | 0.424 | 0.683 |
-| Outer quarter | 5 / 5 | 0.454 | 0.126 |
+| Spatial blocks | 8 / 8 | 0.422 | 0.683 |
+| Outer quarter | 5 / 5 | 0.482 | 0.126 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

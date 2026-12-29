@@ -1,13 +1,44 @@
 # Known beds without individual maps
 
-This development option extends the [joint section likelihood](section-evidence.md#conditional-fit).
+This is the default for published joint SPS. It extends the [joint section likelihood](section-evidence.md#conditional-fit).
 
-Run `tephra-isopachs sections okmok-ii --known-beds --output results/okmok-known` in a new directory.
-The [conditional reconstruction](../../src/empirical_isopach/joint_sps/known.py) starts with the published primary fit.
-The switch leaves publication and the single field unchanged. Read `update.sparse` in `fields.json`
+Run `tephra-isopachs sections okmok-ii --output results/okmok-known` in a new directory.
+The [conditional reconstruction](../../src/empirical_isopach/joint_sps/known.py) starts from the section fit.
+The single field stays unchanged. Read `update.joint.sparse` in the exported `fields.json`
+or `update.sparse` in a published phase packet
 for scope, labels, deferred correlations, local bounds, the fitted contribution and the remaining
 shortfall. Only the listed spatial components have volumes. A local reservation is a diagnostic
 at a logged section. Do not integrate it, add it to another estimate or score it as prediction.
+
+## How to read the published sum
+
+| Label | What contributes |
+| --- | --- |
+| Conditional pool of sparse phases | A single uncertain field for the listed beds, alongside independently mapped packages. There is no general excess field. |
+| Unassigned excess with sparse beds | The excess can carry the named sparse contributions plus other unresolved ash. Never add those beds again. |
+| Unassigned excess only | No distinct sparse bed was linked to this field. Its origin is unresolved. |
+| Subtotal with missing phases | The named maps exclude known local beds with insufficient spatial evidence. |
+| Mapped phases only | No other field is supported. The mapped sum can still omit fallout. |
+
+The flags describe **what was fitted**. The data cannot establish a geologically pure
+residual. The map lists alternative classifications separately. Its bed download
+identifies the additional role of each sparse reading. No phase volume follows
+from a local reserve or from the difference between joint and single-field volumes.
+
+Each publication and each withheld fold starts again from its own register.
+[Package selection](../../src/empirical_isopach/joint_sps/templates.py) tests individual
+beds before grouped packages. An individual fit needs at least eight distinct positive
+locations spanning two dimensions and more than one radius, a usable SPS shape and
+an admissible terminal law. A newly supported field leaves the sparse inventory before
+the remainder or pool is fitted. The remaining labels, location budgets and excess
+support are recomputed from scratch. If all beds become individually mappable, the pool disappears.
+The current register determines eligibility on each fit.
+
+For example, withholding geographic block 2 at Okmok II leaves B1 and C2 in the pool
+with A1 and A2. Restoring those ten positions returns B1 and C2 to their own maps.
+At Ilopango TBJ the same test moves B out of the excess field. Removing block 1 at
+El Chichón puts C in a conditional pool that disappears when C can be mapped again.
+These checks use the full publication resolution and test reassignment only.
 
 ## Which readings count
 
@@ -64,25 +95,26 @@ no independent thin-side support claim. Keep it distinct from a general excess f
 
 ## Development check
 
-On the 49 primary joint cases at `85db8d62`, rebuild all eligibility and fits within
+On the 49 primary joint cases at `32b67ad8`, rebuild all eligibility and fits within
 each [position split](../../src/empirical_isopach/joint_sps/surveys.py). Use 289 × 480
 nodes for full fits and 161 × 240 for training folds. Score [distance to the reported
 interval](../../src/empirical_isopach/joint_sps/validation.py) on common predictions.
 Each distal test overlaps the spatial experiment. These cases informed development.
 
-| Paired targets | Count | Published mean absolute log error | Conditional |
+| Paired targets | Count | Previous mean absolute log error | New primary fit |
 | --- | ---: | ---: | ---: |
-| Sections, spatial blocks | 5,989 | 0.5982 | 0.5877 |
-| Sections, distal quarter | 1,579 | 1.1061 | 1.0898 |
-| Resolved packages, spatial blocks | 5,431 | 0.7865 | 0.7865 |
-| Resolved packages, distal quarter | 911 | 0.7070 | 0.7068 |
+| Sections, spatial blocks | 5,999 | 0.6015 | 0.5910 |
+| Sections, distal quarter | 1,581 | 1.1074 | 1.0910 |
+| Resolved packages, spatial blocks | 5,431 | 0.7868 | 0.7868 |
+| Resolved packages, distal quarter | 911 | 0.7065 | 0.7063 |
 
-Both models lack a joint prediction for 326 of 6,315 spatial section targets. The gains
+Both models lack a joint prediction for 326 of 6,325 spatial section targets. The gains
 concentrate in Makushin Valley and Okmok II. Section upper-limit error increased by
 less than 0.001 in each design. A trial moving all components harmed Kelud and Laacher
-See. Circular pools scored better overall but overextended on the flanks. The retained
-candidate added no individual loop failures or extra aggregate turn flags at 1, 2 or
-5 percent of perimeter across displayed levels plus 0.1, 0.25 and 0.5 cm probes.
+See. Circular pools scored better overall but overextended on the flanks. The primary
+fit added no individual loop failures or extra aggregate turn flags at 1, 2 or
+5 percent of perimeter. All 1,706 individual levels (including 0.1, 0.25 and 0.5 cm
+probes) formed one vent-enclosing loop each.
 
 Two cases support a new conditional pool. At Okmok II the A1+A2 term adds 0.610 km³ to
 0.264 km³. At OK-A01 the joint predicts 60.18 cm against 114–116 cm. At OK-A09 the pool
@@ -91,3 +123,15 @@ and B45. Holding other maps fixed and deleting one pool location at a time gives
 of 0.406–0.642 and 0.00353–0.00995 km³ respectively. These are sensitivity ranges.
 The northern reach at Okmok and the eastern flank at Sunset Crater have little direct
 support. Whole-eruption volumes remain uncertain.
+
+Halving and doubling the prior centre for length gives 0.502–0.740 km³ for Okmok
+and 0.00807–0.01148 km³ for Sunset Crater. Centring the drift prior at zero
+rotates the Sunset Crater axis from 102° to 343° and gives 0.0621 km³.
+At Okmok 57.6% of the pool lies beyond the farthest positive A reading, though
+only 4.4% is beyond the segmented join. A small extrapolated fraction in area
+rank need not mean strong spatial support. Treat both pools as conditional.
+
+Removing Okmok and Makushin Valley from the paired section comparison gives
+0.59381 → 0.59385 on spatial blocks and 1.09744 → 1.09727 on the distal test.
+The major gain at Makushin occurs in folds where the remainder could no
+longer be resolved. The full fit there retains the shared remainder.

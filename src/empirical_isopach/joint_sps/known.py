@@ -1,4 +1,4 @@
-"""Conditional joint SPS experiment for beds without a separate map."""
+"""Conditional joint SPS accounting for beds without a separate map."""
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
@@ -230,7 +230,7 @@ def _pool(model, beds, table, sections):
 
 
 def complete(table, sections, base, joint, *, exclude=(), confirmed=()):
-    """Apply to evidence.reconstruct outputs, keeping the published joint as control."""
+    """Finish the primary joint fit using the sparse inventory of this register."""
     beds = inventory(table, joint.owners, exclude=exclude, confirmed=confirmed)
     result = joint
     status = "no direct lower evidence"
@@ -286,13 +286,35 @@ def accounting(model, beds):
                    reserved_sum_cm=total + deficit)
 
 
-def description(model, beds, status):
-    """Do not promote a sum to a whole-eruption estimate by silently adding zero."""
-    if EXCESS in model.owners:
-        scope = "Shared remainder including any sparse beds. No separate sparse volume."
-    elif POOL in model.owners:
-        scope = "Mapped sum including one conditional sparse pool. No general excess field."
-    else:
-        scope = "Mapped subtotal only. Local budgets carry no implied spatial volume."
-    return dict(scope=scope, status=status, known=beds.labels, unresolved=beds.deferred,
-                mixed_rows=len(beds.mixed), local_budgets=list(accounting(model, beds)))
+def classification(owners, labels):
+    """One carrier at most. Unresolved alternative names never establish extra mass."""
+    if owners.count(EXCESS) + owners.count(POOL) > 1:
+        raise ValueError("Sparse beds would be counted twice")
+    if POOL in owners:
+        if not labels:
+            raise ValueError("A conditional pool needs identified beds")
+        return "conditional_pool"
+    if EXCESS in owners:
+        return "shared_excess" if labels else "unassigned_only"
+    return "local_only" if labels else "mapped_only"
+
+
+def description(model, beds, status, table):
+    """The component list is additive. A local floor is never another component."""
+    kind = classification(model.owners, beds.labels)
+    names = ", ".join(beds.labels)
+    scope = {
+        "conditional_pool": f"Conditional pool of sparse phases ({names}). One mapped contribution, "
+                            "with no separate excess. Its reach and volume depend on the assumed dispersal.",
+        "shared_excess": f"Unassigned excess with sparse beds ({names}). The same field can carry those "
+                         "beds and other unresolved fallout. Their individual volumes are unknown.",
+        "unassigned_only": "Unassigned excess only. No distinct sparse beds were identified for this field.",
+        "local_only": f"Mapped subtotal. Sparse beds ({names}) have local constraints only. "
+                      "Their volume is missing from this sum.",
+        "mapped_only": "Mapped phases only. No separate pooled or excess field.",
+    }[kind]
+    if beds.deferred:
+        scope += " Unresolved correlations (" + ", ".join(beds.deferred) + ") add no separate volume."
+    return dict(kind=kind, scope=scope, status=status, known=beds.labels, unresolved=beds.deferred,
+                mixed_evidence=[table.readings[i].evidence for _, i, *_ in beds.mixed],
+                local_budgets=list(accounting(model, beds)))

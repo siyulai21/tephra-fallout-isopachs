@@ -23,19 +23,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (F5, F6, SU_F5). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 96.89 | 69.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.471 | 50.6% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 96.89 | 69.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.471 | 50.6% |
 | [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07522 | 3.0% |
 | [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.4158 | 22.7% |
 | [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.3497 | 58.2% |
 | [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.63 | 58.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 94.42 | 69.8% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 94.42 | 69.8% |
 
-All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
+All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -46,7 +50,7 @@ The soft volume range is 42.09–168.3 km³, based on the whole-section single f
 | Spatial blocks | 19 / 19 | 0.888 | 0.958 |
 | Outer quarter | 15 / 15 | 4.291 | 3.861 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

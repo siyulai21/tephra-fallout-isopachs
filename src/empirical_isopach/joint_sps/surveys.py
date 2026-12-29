@@ -43,3 +43,8 @@ def distinct_beds(slug):
         "mocho-neltume": ("MC4A", "MC4B", "MC4C"),
         "tambora": ("F5", "F6"),
     }.get(slug, ())
+
+
+def primary(slug):
+    """One nomenclature and the same stratigraphic links for every training split."""
+    return dict(next(iter(scenarios(slug).values())), confirmed=distinct_beds(slug))

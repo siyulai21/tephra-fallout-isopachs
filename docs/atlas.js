@@ -32,6 +32,18 @@ function swatch(color) {
   return chip;
 }
 
+function openingVolume(event) {
+  const joint = event.opening === "Joint";
+  const label = joint ? ({
+    conditional_pool: "Joint with conditional pool",
+    local_only: "Subtotal with missing phases",
+    shared_excess: "Joint with excess and sparse beds",
+    unassigned_only: "Joint with excess",
+    mapped_only: "Mapped phases"
+  })[event.joint_kind] || "Joint fit" : "Single field";
+  return label + " · " + formatVolume(event.opening_km3);
+}
+
 function formatVolume(km3) {
   if (!Number.isFinite(km3)) return "Unavailable";
   const digits = km3 >= 1000 ? {maximumFractionDigits: 0} : {maximumSignificantDigits: 3};
@@ -205,9 +217,10 @@ function drawCurve(profile, meta) {
     point.append(title);
   });
   const legend = element("div", "", "small");
-  legend.append(element("strong", meta.screen === "model-slope" ? "● Anchor + model slope" : "● Fit contours (" + count + ")", "fit-key"),
+  legend.append(element("strong", meta.screen === "conditional sparse pool" ? "● Conditional model slope" : meta.screen === "model-slope" ? "● Anchor + model slope" : "● Fit contours (" + count + ")", "fit-key"),
     element("strong", "● Extrapolated", "tail-key"));
-  const note = element("p", "Dashed slope fit · anchor " + fmt(anchor) + " cm at √A " + fmt(start) +
+  const slope = meta.screen === "conditional sparse pool" ? "Model guide · assumed join " : "Dashed slope fit · anchor ";
+  const note = element("p", slope + fmt(anchor) + " cm at √A " + fmt(start) +
     " km. Volume uses the mapped interior and the segmented tail. First " + (lines.length - count) +
     " outer breaks shown.", "small");
   byId("curve").replaceChildren(svg, legend, note);
@@ -317,7 +330,7 @@ async function start(atlas) {
   function vent(event) {
     const node = element("button", "", active ? "selected" : "eruption");
     node.append(element("span", "", "vent"));
-    const caption = e => [e.title, e.age, formatVolume(e.km3)].join(" · ");
+    const caption = e => [e.title, e.age, openingVolume(e)].join(" · ");
     vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
       if (active) return pointPopup(ml.LngLat.convert(event.vent));
@@ -346,7 +359,8 @@ async function start(atlas) {
     for (const event of matches) {
       const button = element("button", "", "row");
       const name = element("span", "");
-      name.append(element("b", event.title), element("small", event.age + " · " + formatVolume(event.km3) + " · " + event.section_count + " sections" + (event.packages ? "  ·  " + event.packages + " phases" : "")));
+      name.append(element("b", event.title), element("small", openingVolume(event)),
+                  element("small", event.age + " · " + event.section_count + " sections" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " package" : " packages") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
@@ -515,13 +529,13 @@ async function start(atlas) {
     byId("row-options").hidden = !joint;
     byId("map-label").hidden = false;
     byId("map-label").textContent = joint ? phaseLabel(key, phase) : "Whole deposit";
+    const sparse = joint ? phase.update.sparse : null;
     const summaries = {
       Single: "Total fallout across the eruption, fitted to whole sections and partial records.",
-      Joint: joint && phase.components.Unassigned
-        ? "Total fallout from all mapped phases plus unassigned excess ash."
-        : "Total fallout from mapped phases only. Other deposits may be missing.",
-      Subtotal: "Combined fallout from the mapped phases, excluding unassigned ash.",
-      Unassigned: "Excess ash in complete sections that the mapped phases do not explain."
+      Joint: sparse?.scope,
+      Subtotal: "Combined mapped phases excluding the excess field and any sparse contribution it carries.",
+      Unassigned: sparse?.scope,
+      "Pooled known": sparse?.scope
     };
     byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
     byId("geology").open = true;
@@ -533,6 +547,8 @@ async function start(atlas) {
     let warning = joint ? describePhase(phase, key, raw) : describeSingle(layer);
     if (joint && context) byId("row-note").textContent =
       "Markers show whole-section constraints. Select one to compare every fitted contribution at this site.";
+    if (single && active.joint_kind === "local_only")
+      warning += " The joint map covers a subtotal. Some beds lack enough evidence for a spatial estimate.";
     if (layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
     byId("warning").textContent = warning;
     byId("warning").hidden = !warning;
@@ -548,14 +564,16 @@ async function start(atlas) {
     const {km3, tail_km3: tail} = layer;
     const anchor = joint ? phase.components[key]?.anchor_cm : layer.anchor_cm;
     const share = km3 ? tail / km3 : 0;
-    byId("basis").textContent = joint && key === "Unassigned" ? "Inferred excess" :
+    byId("basis").textContent = key === "Pooled known" ? "Conditional pool" :
+      key === "Unassigned" ? (sparse.kind === "shared_excess" ? "Excess with sparse beds" : "Unassigned only") :
+      key === "Joint" && sparse.kind === "conditional_pool" ? "Sum with conditional pool" :
       joint && (key === "Subtotal" || (key === "Joint" && !phase.components.Unassigned)) ?
         "Named subtotal" : "Bulk fallout";
     byId("volume").textContent = formatVolume(km3);
     byId("inside").parentElement.hidden = !km3;
     byId("inside").style.width = (100 * (1 - share)) + "%";
     byId("partition-labels").hidden = !km3;
-    const how = anchor ? "the " + Number(anchor.toPrecision(3)) + " cm contour" : "the outer supported contours of each phase";
+    const how = anchor ? "the " + Number(anchor.toPrecision(3)) + " cm contour" : "the individual component joins";
     byId("volume-note").textContent = km3
       ? (100 * share).toFixed(1) + "% of the volume is estimated beyond " + how + "."
       : "Too few supported contours for a volume estimate.";
@@ -613,6 +631,8 @@ async function start(atlas) {
       const fits = phaseRows(phase, "Unassigned", false, true).map(r => ({
         SectionID: r.site_id, Lon: r.lon, Lat: r.lat, Kind: r.qualifier,
         lower_cm: cleanCm(r.lower_cm) || "", upper_cm: Number.isFinite(r.upper_cm) ? cleanCm(r.upper_cm) : "",
+        excess_scope: phase.menu.Unassigned, sparse_beds: sparse.known.join(" | "),
+        sparse_lower_cm: r.budget?.lower_cm ?? "", sparse_shortfall_cm: r.budget?.deficit_cm ?? "",
         initial_positive: Boolean(r.seed), fitted_named_cm: r.fit[0],
         fitted_unassigned_cm: r.fit[1], fitted_sum_cm: r.fit[0] + r.fit[1]
       }));

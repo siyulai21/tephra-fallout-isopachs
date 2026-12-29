@@ -25,14 +25,18 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped subtotal. Sparse beds (US1-U) have local constraints only. Their volume is missing from this sum.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Joint) | 0.7829 | 64.7% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Joint) | 0.7829 | 64.7% |
 | [US1-L](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/US1-L) | 0.7829 | 64.7% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only US1-L has enough resolved observations to map. Its subtotal misses much of the measured section thickness. The upper fall and the tentative 7 cm Anafi bed remain unresolved.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit retained the initial fields. Select section totals on a phase map to see each contribution.
 
@@ -45,7 +49,7 @@ The soft volume range is 9.387–37.55 km³, based on the whole-section single f
 | Spatial blocks | 6 / 6 | 8.918 | 2.834 |
 | Outer quarter | 6 / 6 | 9.251 | 9.224 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

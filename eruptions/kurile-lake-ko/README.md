@@ -24,16 +24,20 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (I, III). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Joint) | 88.57 | 9.1% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Subtotal) | 5.325 | 36.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Joint) | 88.57 | 9.1% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Subtotal) | 5.325 | 36.1% |
 | [II](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/II) | 5.325 | 36.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Unassigned) | 83.24 | 7.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Unassigned) | 83.24 | 7.4% |
 
-All 77 complete sections constrained unassigned fallout. 67 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Unit II is the Plinian package. LV28-43-5 supplies a minimum without a unit assignment. The large remainder could include early Unit I, fine ash associated with Unit III and ash inseparable from Unit II.
+All 77 complete sections constrained unassigned fallout. 67 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Unit II is the Plinian package. LV28-43-5 supplies a minimum without a unit assignment. The large remainder could include early Unit I, fine ash associated with Unit III and ash inseparable from Unit II.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -44,7 +48,7 @@ The soft volume range is 57.43–229.7 km³, based on the whole-section single f
 | Spatial blocks | 38 / 66 | 0.783 | 0.762 |
 | Outer quarter | 21 / 21 | 0.602 | 0.712 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

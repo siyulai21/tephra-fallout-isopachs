@@ -40,7 +40,7 @@
           <p>Explore ash fall from explosive eruptions. Compare measured thickness at field sites with modelled lines of equal thickness (isopachs). <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/section-evidence.md">How it works</a></p>
           <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, eruption or year">
-          <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="km3">Largest volume</option><option value="year">Latest eruption</option><option value="added">Recently added</option><option value="edited">Recently edited</option><option value="sites">Most sites</option></select></label>
+          <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="opening_km3">Largest opening volume</option><option value="year">Latest eruption</option><option value="added">Recently added</option><option value="edited">Recently edited</option><option value="sites">Most sites</option></select></label>
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
         <footer><a id="master" href="https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/main/data/all-observations.csv">Download all observations ↓</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/data#combined-observation-table">CSV guide</a></footer>
@@ -51,8 +51,8 @@
         <h1 id="name" tabindex="-1"></h1>
         <p id="unit"></p>
         <div id="mode" role="group" aria-label="Reconstruction" hidden>
-          <button id="joint" aria-pressed="false">All phases</button>
-          <button id="single" aria-pressed="false">Whole deposit</button>
+          <button id="joint" aria-pressed="false">Joint fit</button>
+          <button id="single" aria-pressed="false">Single field</button>
         </div>
         <div id="layer-choice" hidden>
           <label for="field" class="label">Phase or sum</label>

@@ -25,12 +25,14 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (Y5base, umbrella). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 66.49 | 71.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 7.928 | 51.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 66.49 | 71.0% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 7.928 | 51.1% |
 | [HaA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaA) | 0.1439 | 12.9% |
 | [HaB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaB) | 0.8299 | 21.9% |
 | [HaC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaC) | 0.1601 | 22.0% |
@@ -47,9 +49,11 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 | [Y1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y1) | 0.02443 | 25.3% |
 | [Y2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y2) | 1.535 | 35.1% |
 | [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 3.309 | 84.2% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 58.56 | 73.7% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 58.56 | 73.7% |
 
-All 13 complete sections constrained unassigned fallout. 13 supplied positive differences for the initial shape. The initial footprint was stationary. Unresolved late ash, including possible fallout from pyroclastic currents, could extend east. Few complete sections separate it from the many mapped beds.
+All 13 complete sections constrained unassigned fallout. 13 supplied positive differences for the initial shape. The initial footprint was stationary. The sparse constraints left the fitted excess unchanged. Unresolved late ash, including possible fallout from pyroclastic currents, could extend east. Few complete sections separate it from the many mapped beds.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -62,7 +66,7 @@ The soft volume range is 46.89–187.6 km³, based on the whole-section single f
 | Spatial blocks | 11 / 11 | 5.761 | 4.417 |
 | Outer quarter | 11 / 11 | 3.412 | 5.581 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

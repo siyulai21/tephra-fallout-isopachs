@@ -23,11 +23,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Joint) | 1.142 | 16.9% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Joint) | 1.142 | 16.9% |
 | [WKYP](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/WKYP) | 1.142 | 16.9% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only the WKYP package is mapped. Four positive differences cannot establish the separate distribution of distal ash. The subtotal is less than half the single-field volume.
@@ -43,7 +45,7 @@ The soft volume range is 1.931–7.725 km³, based on the whole-section single f
 | Spatial blocks | 29 / 29 | 1.819 | 0.899 |
 | Outer quarter | 5 / 5 | 5.270 | 4.611 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

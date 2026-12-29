@@ -29,16 +29,20 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (LLST, MLST_A, MLST_B, MLST_C1, MLST_C2, MLST_C3). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 39.25 | 18.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.763 | 13.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 36.69 | 17.1% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.763 | 13.1% |
 | [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.763 | 13.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 36.49 | 18.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 33.93 | 17.4% |
 
-All 56 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. ULST remains the only separately mapped member. Buchholz and the Maar cores constrain undivided fallout. The unassigned excess can include other members and local accumulation.
+All 56 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Sparse constraints adjusted the excess field. ULST remains the only separately mapped member. Buchholz and the Maar cores constrain undivided fallout. The unassigned excess can include other members and local accumulation.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -46,10 +50,10 @@ The soft volume range is 13.4–53.59 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 30 / 38 | 0.770 | 1.000 |
-| Outer quarter | 4 / 4 | 1.148 | 0.950 |
+| Spatial blocks | 30 / 38 | 0.764 | 1.000 |
+| Outer quarter | 4 / 4 | 1.174 | 0.950 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

@@ -27,18 +27,22 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (B). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.2711 | 26.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05115 | 34.3% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.2711 | 26.0% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05115 | 34.3% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.0143 | 30.0% |
 | [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02013 | 35.6% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01672 | 36.5% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2199 | 24.1% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2199 | 24.1% |
 
-All 264 complete sections constrained unassigned fallout. 247 supplied positive differences for the initial shape. The fit adjusted the initial footprint. EN02 measures A through D together. DF05 separates B and C, though B timing remains disputed. DF09-1 may include D. The new lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
+All 264 complete sections constrained unassigned fallout. 247 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. DF05 separates B and C, though B timing remains disputed. DF09-1 may include D. The new lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -49,7 +53,7 @@ The soft volume range is 0.1622–0.6487 km³, based on the whole-section single
 | Spatial blocks | 201 / 201 | 0.661 | 0.715 |
 | Outer quarter | 38 / 38 | 0.991 | 1.044 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

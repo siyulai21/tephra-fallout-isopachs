@@ -11,7 +11,7 @@ import numpy as np
 
 from scripts.publish_phases import (DATA, ROOT, SINGLES, LAYERS, SegmentedMap,
                                     contours, datasets, evidence, make_laea_transform,
-                                    read_phases, scenarios)
+                                    read_phases, primary)
 from src.empirical_isopach.thickness_area.contours import superlevels
 from src.empirical_isopach.publication.segmented import target_root
 
@@ -45,6 +45,11 @@ def profile(component, offset, published, inverse):
             raise ValueError(f"Stale fit for {component.name} {key}")
     # Short bands use a model-derived inner point instead of a second rank.
     levels = list(anchor * 2**(np.arange(band["ranks"])/4))
+    if band["screen"] == "conditional sparse pool":
+        # No surveyed interval supports this slope. Use an interior model
+        # level to draw the fitted line, never label it as a data bracket.
+        peak = grid.native.log10_cm.max() * np.log(10.)
+        levels = [anchor, anchor * np.exp(min(.5 * (peak - np.log(anchor)), np.log(2.)))]
     if len(levels) == 1:
         levels.append(band["inner_cm"] * np.exp(offset))
     roots = list(np.sqrt(superlevels(grid.native, levels)[0]))
@@ -100,7 +105,7 @@ def write_predictions(slug, vent, radii, fields):
 def build(record):
     slug = record["slug"]
     table = read_phases(DATA / record["phases_file"])
-    _, single, _, joint, _ = evidence.reconstruct(table, **next(iter(scenarios(slug).values())))
+    _, single, _, joint, _ = evidence.reconstruct(table, **primary(slug))
     inverse = make_laea_transform(*table.vent)[1]
     result, fields = {}, {}
     radii = single.components[0].field.radii

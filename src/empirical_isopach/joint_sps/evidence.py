@@ -16,6 +16,7 @@ from .templates import certain, resolve
 
 
 POLICY = "sps-section-exposure-v1"
+JOINT_POLICY = POLICY + "+known-beds-v1"
 
 
 def _reserves(table, owners):
@@ -372,7 +373,7 @@ def survey(component):
     return model, dict(status="field", gain=0.)
 
 
-def reconstruct(table, *, resolution=(289, 480), split=None, exclude=()):
+def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True):
     """Fit both section products from one training register.
 
     Return the reduction, single field, pre-update joint fit, final joint fit
@@ -388,4 +389,9 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=()):
         _, base = fit.assemble(table, *prepared,
                                published_km3=single.volume_km3 if single else None)
         joint, decisions["joint"] = refine(base, table, sections)
+        if known_beds:
+            from . import known
+            joint, beds, status = known.complete(table, sections, base, joint,
+                                                exclude=exclude, confirmed=confirmed)
+            decisions["joint"]["sparse"] = known.description(joint, beds, status, table)
     return sections, single, base, joint, decisions

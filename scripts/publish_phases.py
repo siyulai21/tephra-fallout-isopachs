@@ -13,8 +13,8 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import read_phases
 from src.empirical_isopach.core.projection import make_laea_transform
 from src.empirical_isopach.joint_sps import evidence, review, templates, validation
-from src.empirical_isopach.joint_sps.evidence import POLICY
-from src.empirical_isopach.joint_sps.surveys import folds, scenarios
+from src.empirical_isopach.joint_sps.evidence import JOINT_POLICY, POLICY
+from src.empirical_isopach.joint_sps.surveys import folds, primary
 from src.empirical_isopach.models.review import support
 from src.empirical_isopach.publication.segmented import SegmentedMap
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
@@ -148,7 +148,7 @@ def build(record, table, sections, model, frame, decision):
         layers[key] = layer
     cols = ["design", "scope", "kind", "eligible", "available", "joint", "joint_bias", "native", "survey", "free"]
     paired = json.loads(frame[cols].to_json(orient="records", double_precision=10))
-    return dict(slug=slug, observation_model=POLICY, method=SEGMENTED,
+    return dict(slug=slug, observation_model=JOINT_POLICY, method=SEGMENTED,
                 sha256=table.sha256, components=components,
                 layers=layers, scores=paired, positives=model.positives, omitted=model.omitted,
                 reference_km3=model.prior_km3, prior_factor=model.factor,
@@ -210,7 +210,7 @@ def publish(record):
     t = read_phases(DATA / record["phases_file"])
     # The first scenario is the preferred nomenclature. Never include two
     # overlapping historical classifications in the same reconstruction.
-    options = next(iter(scenarios(slug).values()))
+    options = primary(slug)
     sections, single, _, model, decisions = evidence.reconstruct(t, **options)
     if not single:
         raise ValueError(f"No supported whole-section field for {slug}")

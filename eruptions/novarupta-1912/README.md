@@ -24,19 +24,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (B, B1, B2, B3, D, F, F1, F2, G). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown. Unresolved correlations (AshI, Fall1, Fall2, Fall2B) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 42.16 | 47.9% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.603 | 56.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 42.16 | 47.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.603 | 56.1% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4156 | 58.5% |
 | [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9582 | 53.1% |
 | [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1293 | 58.8% |
 | [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.09961 | 71.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 40.56 | 47.6% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 40.56 | 47.6% |
 
-All 85 complete sections constrained unassigned fallout. 81 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The 1919 district readings, Kodiak soils, Kalsin hill and Chinitna ceiling lack internal episode ties. Named beds A, C, E and H cover parts of Episodes I–III. Much of the volume remains unassigned.
+All 85 complete sections constrained unassigned fallout. 81 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. The 1919 district readings, Kodiak soils, Kalsin hill and Chinitna ceiling lack internal episode ties. Named beds A, C, E and H cover parts of Episodes I–III. Much of the volume remains unassigned.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -47,7 +51,7 @@ The soft volume range is 15.42–61.69 km³, based on the whole-section single f
 | Spatial blocks | 75 / 75 | 1.122 | 0.920 |
 | Outer quarter | 29 / 29 | 1.520 | 1.154 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

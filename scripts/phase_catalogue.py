@@ -6,7 +6,10 @@ from math import isclose
 from pathlib import Path
 from urllib.parse import quote
 
-from src.empirical_isopach.joint_sps.evidence import POLICY
+from src.empirical_isopach.core.phases import read_phases
+from src.empirical_isopach.joint_sps import known
+from src.empirical_isopach.joint_sps.evidence import JOINT_POLICY, POLICY
+from src.empirical_isopach.joint_sps.surveys import primary
 from src.empirical_isopach.joint_sps.fit import VOLUME_FACTOR
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 
@@ -40,6 +43,69 @@ def publication_reference(record):
     return load_single(record)["km3"]
 
 
+SCOPE = {
+    "conditional_pool": "Conditional pool of sparse phases",
+    "shared_excess": "Unassigned excess with sparse beds",
+    "unassigned_only": "Unassigned excess only",
+    "local_only": "Subtotal with missing phases",
+    "mapped_only": "Mapped phases only",
+}
+
+
+def check_scope(p, table):
+    """Reject stale membership or duplicate contributions after changing a register."""
+    slug = p["slug"]
+    options = primary(slug)
+    parts = p["components"]
+    owners = tuple(c["owner"] for c in parts.values())
+    info = p["update"]["sparse"]
+    beds = known.inventory(table, tuple(o for o in owners if o != known.POOL),
+                           exclude=options.get("exclude", ()), confirmed=options["confirmed"])
+    role = known.classification(owners, beds.labels)
+    budgets = info["local_budgets"]
+    if (info["kind"] != role or info["known"] != list(beds.labels)
+            or info["unresolved"] != list(beds.deferred)
+            or info["mixed_evidence"] != [table.readings[i].evidence for _, i, *_ in beds.mixed]
+            or [row["section"] for row in budgets] != list(beds.sections)
+            or (known.POOL in parts) != (role == "conditional_pool")):
+        raise ValueError(f"Stale joint phase coverage for {slug}")
+    carrier = next((k for k in (known.POOL, known.EXCESS) if k in parts), None)
+    for row in budgets:
+        values = p["fitted"].get(row["section"])
+        if row["carrier"] != carrier:
+            raise ValueError(f"Incorrect sparse carrier for {slug}")
+        if values is not None:
+            amount = values[p["component_order"].index(carrier)] if carrier else 0.
+            if (not isclose(row["map_sum_cm"], sum(values), abs_tol=1.e-9)
+                    or not isclose(row["carrier_cm"] or 0., amount, abs_tol=1.e-9)
+                    or not isclose(row["reserved_sum_cm"], sum(values) + max(0., row["lower_cm"] - amount),
+                                   abs_tol=1.e-9)):
+                raise ValueError(f"Incorrect local bed budget for {slug}")
+
+
+def coverage(p):
+    info = p["update"]["sparse"]
+    return dict(joint_scope=SCOPE[info["kind"]], sparse_beds=" | ".join(info["known"]),
+                unresolved_correlations=" | ".join(info["unresolved"]))
+
+
+def layer_labels(p):
+    info = p["update"]["sparse"]
+    kind = info["kind"]
+    labels = {"Subtotal": "Mapped phases subtotal", "Joint": {
+        "conditional_pool": "Joint sum with conditional pool",
+        "shared_excess": "Joint sum with excess and sparse beds",
+        "unassigned_only": "Joint sum with unassigned excess",
+        "local_only": "Mapped subtotal (missing phases)",
+        "mapped_only": "Mapped phases only",
+    }[kind]}
+    if kind == "conditional_pool":
+        labels[known.POOL] = SCOPE[kind] + " (" + " + ".join(info["known"]) + ")"
+    elif kind in ("shared_excess", "unassigned_only"):
+        labels[known.EXCESS] = SCOPE[kind]
+    return labels
+
+
 def load(record):
     slug = record["slug"]
     note = json.loads(NOTES.read_bytes()).get(slug)
@@ -51,9 +117,10 @@ def load(record):
     raw = path.read_bytes()
     p = json.loads(raw)
     source = ROOT / "data" / record["phases_file"]
-    if (p.get("observation_model") != POLICY or p["method"] != SEGMENTED or p["slug"] != slug
+    if (p.get("observation_model") != JOINT_POLICY or p["method"] != SEGMENTED or p["slug"] != slug
             or p["sha256"] != sha256(source.read_bytes()).hexdigest()):
         raise ValueError(f"Stale phase input or product for {slug}")
+    check_scope(p, read_phases(source))
     principal = publication_reference(record)
     source = "catalogue" if principal is not None else "sections"
     expected_volume = principal if source == "catalogue" else p["section_reference_km3"]
@@ -99,7 +166,8 @@ def load(record):
 
 
 def metadata(p):
-    return dict(sha256=p["sha256"], digest=p["digest"], note=p["note"], excess="Unassigned" in p["components"],
+    return dict(sha256=p["sha256"], digest=p["digest"], note=p["note"],
+                scope=p["update"]["sparse"]["kind"], excess="Unassigned" in p["components"],
                 packages=len({c["owner"] for k, c in p["components"].items() if k != "Unassigned"}))
 
 
@@ -117,7 +185,7 @@ def field_rows(p):
                    training_reference_km3=p["section_reference_km3"], prior_km3=p["reference_km3"],
                    prior_source=p["reference_source"], prior_factor=p["prior_factor"],
                    phase_sha256=p["sha256"],
-                   product_sha256=p["digest"])
+                   product_sha256=p["digest"], layer_label=layer_labels(p).get(key, key), **coverage(p))
 
 
 def case_section(p):
@@ -127,8 +195,9 @@ def case_section(p):
     fields = p["layers"]
     has = "Unassigned" in fields
     lines = ["### Joint SPS by phase", "",
-             "The joint fit uses bed constraints as well as section totals and bounds. "
+             "The primary joint SPS fit uses bed constraints as well as section totals and bounds. "
              "Add only individual components. Summed maps already include their members.", "",
+             p["update"]["sparse"]["scope"], "",
              "| Interactive layer | Bulk km³ | Beyond the join |",
              "|---|---:|---:|"]
     for key in ["Joint", "Subtotal", *sorted(set(fields) - {"Joint", "Subtotal", "Unassigned"}), "Unassigned"]:
@@ -137,6 +206,7 @@ def case_section(p):
         label = {"Joint": "Named sum + excess" if has else "Named subtotal",
                  "Subtotal": "Named subtotal", "Unassigned": "Unassigned excess",
                  "LPU": "Pooled LPU sum", "ELPU": "ELPU (inferred)", "NLPU": "NLPU (inferred)"}.get(key, key)
+        label = layer_labels(p).get(key, label)
         f = fields[key]
         lines.append(f"| [{label}]({root}{quote(key, safe='')}) | {f['km3']:.4g} | {f['tail_km3']/f['km3']:.1%} |")
     reason = "No separate excess map is supported. A subtotal can omit fallout."
@@ -149,7 +219,16 @@ def case_section(p):
         }[p["reach"]["status"]]
         reason = (f"All {len(p['section_fit'])} complete sections constrained unassigned fallout. "
                   f"{len(p['residual'])} supplied positive differences for the initial shape. {outcome}")
+    sparse = p["update"]["sparse"]
+    if sparse["kind"] == "conditional_pool":
+        reason = "The pooled contribution has no independent thin-side bracket. Its slope is model-based."
+    elif sparse["kind"] == "shared_excess":
+        reason += (" Sparse constraints adjusted the excess field." if sparse["status"].endswith(("geometry", "amount"))
+                   else " The sparse constraints left the fitted excess unchanged.")
     lines.extend(["", f"{reason} {p['note']}", ""])
+    if sparse["known"]:
+        lines.extend(["[Sparse-bed accounting](../../docs/methods/known-beds.md) · "
+                      "Local reserves do not add a second volume.", ""])
     action = dict(geometry="adjusted reach and amounts", amount="adjusted amounts only")
     update = action.get(p["update"]["status"], "retained the initial fields")
     lines.extend([f"The joint section fit {update}. Select section totals on a phase map to see each contribution.", ""])
@@ -181,7 +260,7 @@ def case_section(p):
         else:
             lines.append(f"| {name} | 0 / {score['eligible'] if score else 0} | — | — |")
     lines.extend(["", "Mean absolute log errors use matched withheld sections and refitted controls. "
-                  "These exploratory scores cannot validate the individual contributions. "
+                  "These development scores cannot validate individual contributions. "
                   "[Joint method](../../docs/methods/joint-sps.md) · "
                   "[Volumes](../../comparisons/joint-volumes.csv) · "
                   "[Prediction and coverage](../../comparisons/joint-scores.csv)", "", ""])
@@ -197,7 +276,8 @@ def single_fields(single, phases):
                 section_join_cm=single["anchor_cm"], section_tail_km3=single["tail_km3"],
                 section_sha256=single["sha256"], section_digest=single["digest"],
                 opening_view="Joint" if multi else "Single",
-                joint_km3=phases["layers"]["Joint"]["km3"] if phases else None)
+                joint_km3=phases["layers"]["Joint"]["km3"] if phases else None,
+                **(coverage(phases) if phases else dict(joint_scope="", sparse_beds="", unresolved_correlations="")))
 
 
 def single_page(single, row):

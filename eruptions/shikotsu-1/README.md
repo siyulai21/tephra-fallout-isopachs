@@ -27,14 +27,16 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess only. No distinct sparse beds were identified for this field. Unresolved correlations (A2a_fall, A2b_fall, B1a, B1b, B1c, B2d, F1, Spfa1_L1, Spfa1_L2, Spfa1_L3, Spfa1_L4, Spfa1_L5, basal_fall) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 211.1 | 22.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.68 | 14.8% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 211.1 | 22.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.68 | 14.8% |
 | [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.68 | 14.8% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 190.4 | 23.2% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 190.4 | 23.2% |
 
 All 368 complete sections constrained unassigned fallout. 144 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The named Spfa-1 package includes complete local beds in Taiki and Kamisatsunai and a minimum at Route 38. Basal material and later ash can be indistinct. Wind-reworked dune sand and older Shikotsu deposits supply no additional thickness.
 
@@ -47,7 +49,7 @@ The soft volume range is 172.9–691.6 km³, based on the whole-section single f
 | Spatial blocks | 240 / 240 | 0.661 | 0.607 |
 | Outer quarter | 58 / 58 | 2.132 | 1.481 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

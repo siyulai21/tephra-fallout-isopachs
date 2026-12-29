@@ -25,11 +25,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field. Unresolved correlations (CTR-Aa, CTR-Ab) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera/Joint) | 0.2159 | 28.3% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera/Joint) | 0.2159 | 28.3% |
 | [CTR-A](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-thera/CTR-A) | 0.2159 | 28.3% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only CTR-A has enough observations for a separate map. The opening ash and marine remainder are poorly constrained. The likely Anafi bed resembles Middle Pumice chemically and has a curved basal contact.
@@ -45,7 +47,7 @@ The soft volume range is 0.673–2.692 km³, based on the whole-section single f
 | Spatial blocks | 5 / 5 | 6.563 | 3.108 |
 | Outer quarter | 5 / 5 | 6.574 | 4.087 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

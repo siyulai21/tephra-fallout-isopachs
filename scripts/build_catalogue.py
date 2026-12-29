@@ -413,6 +413,8 @@ def phase_menu(payload, audit=""):
     components = payload["components"]
     labels = {"Subtotal": "Mapped phases subtotal", "Unassigned": "Unassigned excess ash",
               "Joint": "Total" if "Unassigned" in components else "Total (mapped phases only)"}
+    if payload.get("update", {}).get("sparse"):
+        labels.update(joint.layer_labels(payload))
     layers = payload["layers"]
     owners = {c["owner"] for c in components.values()} - labels.keys()
     # Model component order indexes fitted arrays, not the order of deposition.
@@ -445,7 +447,8 @@ def phase_menu(payload, audit=""):
         return (position(key) or float("inf"), natural, key != code, key)
 
     menu = {}
-    for key in [*sorted(layers.keys() - labels.keys(), key=order), *labels]:
+    for key in [*sorted(layers.keys() - labels.keys(), key=order),
+                "Pooled known", "Subtotal", "Unassigned", "Joint"]:
         if key not in layers:
             continue
         field = layers[key]
@@ -536,6 +539,8 @@ def web_assets(sites, sources, tables):
                           vent=vent["geometry"]["coordinates"], sites=p["sites"],
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
+                          opening_km3=float(row["joint_km3" if row["opening_view"] == "Joint" else "principal_volume_km3"]),
+                          joint_kind=p.get("joint", {}).get("scope"),
                           grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
     yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 

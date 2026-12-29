@@ -303,9 +303,11 @@ def index_page(records, frame):
              f"[Earlier gap-thinning edition]({GAP_INDEX}) · [Transport-trend edition]({TREND_INDEX})", "",
              f"**{len(frame)} eruptions · {frame.section_count.sum():,} usable sections.** "
              "The [single field](../docs/methods/section-evidence.md) targets the whole sequence. "
-             "The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. "
+             "For multiple components the atlas opens on the [primary joint SPS map](../docs/methods/joint-sps.md). A named subtotal may omit fallout. "
              "Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) "
-             "and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.", "",
+             "and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map. "
+             "A [conditional pool](../docs/methods/known-beds.md) contributes once. A shared excess already "
+             "allows for sparse beds. Unassigned excess alone has no identified sparse contribution.", "",
              "Each case also preserves the source survey with its own target, 95% coverage, "
              "geological review and sensitivity tests. Its average absolute log errors are "
              f"{geo_absolute:.3f} in spatial blocks and {distal_absolute:.3f} in the outer band.", "",
@@ -318,6 +320,8 @@ def index_page(records, frame):
         hint = " · **" + ", ".join(notes) + "**" if notes else ""
         root = joint.ATLAS + "#" + row.eruption
         combined = f"[{row.joint_km3:.4g}]({root}/Joint)" if pd.notna(row.joint_km3) else "—"
+        if row.joint_scope:
+            combined += "<br>" + row.joint_scope
         lines.append(f"| [{title} · {r['presentation']['age']}]({row.eruption}/README.md){hint} "
                      f"| {row.section_count} | {row.section_minima} | [{row.principal_volume_km3:.4g}]({root}/Single) "
                      f"| {row.section_tail_km3/row.principal_volume_km3:.1%} | {combined} |")

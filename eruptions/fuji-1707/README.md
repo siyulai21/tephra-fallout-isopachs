@@ -22,12 +22,14 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (O, P, Q). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.493 | 78.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.378 | 82.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.492 | 78.6% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.378 | 82.9% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.0494 | 28.6% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.03317 | 38.9% |
 | [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.3039 | 93.1% |
@@ -42,9 +44,11 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 | [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.07583 | 59.8% |
 | [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.07282 | 89.0% |
 | [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.06661 | 58.7% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.1149 | 26.1% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.1139 | 27.3% |
 
-All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Tsuya’s acidic and basaltic layers constrain eight local sums and twelve minima. Their contacts do not resolve the A–Q boundaries. The volumes of C and H depend on extrapolation offshore.
+All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. Tsuya’s acidic and basaltic layers constrain eight local sums and twelve minima. Their contacts do not resolve the A–Q boundaries. The volumes of C and H depend on extrapolation offshore.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -52,14 +56,14 @@ Only one bracket constrains the extrapolation for F, D, H.
 
 The soft volume range is 0.1556–0.6224 km³, based on the whole-section single field (0.3112 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 4.80 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 4.79 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 61 / 61 | 0.725 | 0.700 |
 | Outer quarter | 15 / 15 | 0.654 | 0.583 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

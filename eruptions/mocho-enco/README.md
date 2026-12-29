@@ -23,14 +23,18 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped subtotal. Sparse beds (MC15A, MC15B) have local constraints only. Their volume is missing from this sum.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-enco/Joint) | 0.5155 | 19.1% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-enco/Joint) | 0.5155 | 19.1% |
 | [MC15C](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-enco/MC15C) | 0.5155 | 19.1% |
 
 No separate excess map is supported. A subtotal can omit fallout. The MC15C scoria does not resolve MC15A and MC15B. Only one log records a complete section.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -41,7 +45,7 @@ The soft volume range is 0.4352–1.741 km³, based on the whole-section single 
 | Spatial blocks | 1 / 1 | 4.137 | 2.555 |
 | Outer quarter | 1 / 1 | 4.278 | 3.138 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
