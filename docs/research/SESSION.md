@@ -8,15 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Discovery, Takatoge 2
+
+[Sakurajima P7](../../data/audits/sakurajima-p7/README.md) adds 34 sections, including three Kimotsuki peat sites. The 0.426 km³ single field scores all 31 measured beds in blocks but misses high local thicknesses and extrapolates west. Check the northern 12 cm reading against the original column and the unusually thick Fukaminato section. Core A alone separates two beds.
+
 ## Handover on 29 December 2026 UTC · Discovery, Uwaba
 
 [Sakurajima P12](../../data/audits/sakurajima-p12/README.md) adds 22 fall sections including the two Shinjima exposures and Takano core B. The 0.531 km³ fit extrapolates 87% of volume and scores only ten blocked sections. Seek the original log for the southeastern 42 cm mark, the drill survey and distal measurements beyond 23 km.
-
-## Handover on 29 December 2026 UTC · Expansion, Pacific ash and core logs
-
-[Washington by site and date](../../data/audits/novarupta-1912/NORTH-PACIFIC.md) links Tatoosh deposits on June 10 and 11 to the observer sheet. June 13 evening to 14 morning is one further window. Clearbrook reports ash without a date. No Washington thickness bound emerged. Seek the June 11 Port Townsend Leader and Gonzales sample ledger. The moving Camosun reported over an inch. Nanwalek adds a photographic 0.6–1.4 cm interval and lower Naknek a conditional ≥2.54 cm on June 12–13. Seek the original ship logs. Omitting BB16–18 raises single-field volume from 31.90 to 44.81 km³.
-
-The 13 additions and eight refinements include [Tōya](../../data/audits/toya/shakotan-hokuto.md), [Aso-4](../../data/audits/Aso-4/occurrence-review/kamoenai.md), [Minoan](../../data/audits/Minoan/occurrence-review/field-20261229/README.md) and [Campanian](../../data/audits/Campanian-Ignimbrite/occurrence-review/field-20261229/README.md). Check Kamoenai surge contributions, exact Hokuto locations and Săgeata preservation. All five whole-section and three supported joint fields were rebuilt.
 
 ## Session cadence
 
