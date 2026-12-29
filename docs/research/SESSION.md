@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Discovery, Takatoge 3
+
+[Sakurajima P13](../../data/audits/sakurajima-p13/README.md) adds 78 complete sections and two minima. Eight logs distinguish the three fall units. Single gives 0.476 km³ with a 34% tail. Withholding the three northwest sections lowers the volume by 25%. Original Okuno station keys could resolve conflicts between the log and map at sections 2, 3 and 5.
+
 ## Handover on 29 December 2026 UTC · Expansion
 
 [Four distal Mazama logs](../../data/audits/Mazama/LAKE-TRANSECT.md) span 319–946 km. Seek the original Montana and Alberta core positions and test focusing. Omitting the two conditional ceilings changes Single by 0.032 km³. [Chubetsu](../../data/audits/B-Tm/two-phase/shimokita.md) adds 1 cm of B-Tm. Joint rises 27.28 → 35.20 km³ through the unassigned field. Look for a measured Kurodake log before using the alpine gradient. [Chala](../../data/audits/YTT/chala.md) moves to hole 1B. [Hudson](../../data/audits/hudson-1991/PHASES.md#northern-pits-and-lake-cores--29-december-2026) gains within-site spreads for 43 northern beds. Check the uneven LLP04 drive. [Nishicha](../../data/audits/shikotsu-1/distal-review.md), [Calbuco](../../data/audits/calbuco-2015/SEARCH_AND_GAPS.md) and [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) have unresolved sites or missing bounds.
-
-## Handover on 29 December 2026 UTC · Discovery, Sueyoshi
-
-[Sakurajima P11](../../data/audits/sakurajima-p11/README.md) adds 55 complete sections and one minimum. Single gives 0.446 km³ with 32% in the extrapolated tail. The 295° gap leaves the west unconstrained. Prioritize the original Moriwaki logs for the eastern 41 cm outlier and the MIK core log for a distal bound.
 
 ## Session cadence
 
