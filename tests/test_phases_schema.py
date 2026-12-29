@@ -5104,3 +5104,31 @@ def test_hudson_h2_separate_cores_and_preserved_bounds():
     assert [groups["SCH"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["11", "20"]
     archive = json.loads((audit / "archive-sites.json").read_text())
     assert set(groups).isdisjoint(site["id"] for site in archive["sites"])
+
+
+def test_hudson_h1_disjoint_sections_and_contact_limits():
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+
+    slug = "hudson-h1"
+    verify_direct_sections(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    ledger = read(audit / "ledger.csv")
+    assert {site["SectionID"] for site in ledger} == set(groups)
+    assert len(groups) == len(ledger) == 43
+    for site in ledger:
+        row, = groups[site["SectionID"]]
+        assert (row["Phases"], row["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+        assert all(row[k] == site[k] for k in ("Lon", "Lat", "SectionCompleteness"))
+        assert (row["SectionCompleteness"] == "partial") == (row["Kind"] == "lower_limit")
+    assert {k: r["Limit_cm"] for k, (r,) in groups.items() if r["Kind"] == "lower_limit"} == {
+        "LMA0608B": "10", "LLA0607A": "9"}
+    # Stern (1992) Table 1 locates the two Ruta 257 cuts about 3 km apart.
+    route = [groups[k][0] for k in ("90-22", "90-23G")]
+    assert len({(r["Lon"], r["Lat"]) for r in route}) == 1
+    assert [r["Thickness"] for r in route] == ["15", "15"]
+    assert [groups[k][0]["Thickness"] for k in ("PTA03", "LPA")] == ["2", "9.6"]
+    assert Decimal(groups["CH1"][0]["Thickness"]) == Decimal("480.2") - Decimal("480")
+    assert [groups["GC2"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["0.1", "0.2"]
+    archive = json.loads((audit / "archive-sites.json").read_text())
+    assert set(groups).isdisjoint(site["id"] for site in archive["sites"])
