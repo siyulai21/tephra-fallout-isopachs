@@ -4,22 +4,22 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Single) · **0.3278 km³** · 274 sections, including 265 complete logs and 9 lower bounds. The segmented exponential beyond 0.0625 cm contributes 18.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Single) · **0.3486 km³** · 280 sections, including 271 complete logs and 9 lower bounds. The segmented exponential beyond 0.0526 cm contributes 20.1%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-The outer contour encloses 171 of 274 sections.
+The outer contour encloses 176 of 280 sections.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 202 / 202 | 0.672 | 0.720 |
-| Spatial blocks · minimum | 9 / 9 | 0.683 | 0.683 |
-| Spatial blocks · range | 54 / 54 | 0.502 | 0.528 |
-| Spatial blocks · upper | 9 / 9 | 0.741 | 0.712 |
-| Outer quarter · measured | 38 / 38 | 0.805 | 0.984 |
-| Outer quarter · minimum | 2 / 2 | 1.085 | 1.085 |
-| Outer quarter · range | 24 / 24 | 0.446 | 0.458 |
-| Outer quarter · upper | 5 / 5 | 0.165 | 0.165 |
+| Spatial blocks · measured | 208 / 208 | 0.671 | 0.718 |
+| Spatial blocks · minimum | 9 / 9 | 0.700 | 0.700 |
+| Spatial blocks · range | 54 / 54 | 0.513 | 0.542 |
+| Spatial blocks · upper | 9 / 9 | 0.754 | 0.729 |
+| Outer quarter · measured | 38 / 38 | 0.798 | 0.972 |
+| Outer quarter · minimum | 2 / 2 | 1.082 | 1.082 |
+| Outer quarter · range | 25 / 25 | 0.465 | 0.479 |
+| Outer quarter · upper | 5 / 5 | 0.171 | 0.171 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,25 +31,25 @@ Unassigned excess with sparse beds (B). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.2729 | 26.1% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05204 | 34.4% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01461 | 30.1% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02044 | 35.7% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.017 | 36.5% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2208 | 24.2% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.2998 | 27.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05438 | 34.0% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01514 | 28.7% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02197 | 34.4% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01726 | 37.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2454 | 26.0% |
 
-All 265 complete sections constrained unassigned fallout. 248 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. DF05 separates B and C, though B timing remains disputed. DF09-1 may include D. The new lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
+All 271 complete sections constrained unassigned fallout. 256 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. P6 separates four beds totaling 59 cm. The timing of B remains disputed at P6 and DF05. DF09-1 may include D. The five CHF12 map stations and the lakes constrain only the combined field. At two sites the measured bed includes Villarrica ash and gives a conditional ceiling.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.1639–0.6556 km³, based on the whole-section single field (0.3278 km³). It applies once to the sum.
+The soft volume range is 0.1743–0.6972 km³, based on the whole-section single field (0.3486 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 202 / 202 | 0.670 | 0.720 |
-| Outer quarter | 38 / 38 | 1.021 | 0.984 |
+| Spatial blocks | 208 / 208 | 0.668 | 0.718 |
+| Outer quarter | 38 / 38 | 0.979 | 0.972 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -58,6 +58,6 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/calbuco-2015-huechulafquen-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-huechulafquen-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Field provenance](../../data/audits/calbuco-2015/huechulafquen-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/CAYUTUE.md)
+[Reported CSV](../../data/inputs/calbuco-2015-huechulafquen-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-huechulafquen-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) · [Field provenance](../../data/audits/calbuco-2015/huechulafquen-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/VALLE_ULMOS.md)
 
-[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [274 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 265 complete, 9 partial
+[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [280 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 271 complete, 9 partial

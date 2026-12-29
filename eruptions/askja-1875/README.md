@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Single) · **0.4749 km³** · 203 sections, including 1 complete log and 202 lower bounds. The segmented exponential beyond 2.38 cm contributes 49.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Single) · **0.4743 km³** · 203 sections, including 1 complete log and 202 lower bounds. The segmented exponential beyond 2.38 cm contributes 49.2%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -14,10 +14,10 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 1 / 1 | 0.293 | 0.683 |
-| Spatial blocks · minimum | 202 / 202 | 0.361 | 0.436 |
-| Outer quarter · measured | 1 / 1 | 0.326 | 0.643 |
-| Outer quarter · minimum | 46 / 46 | 0.051 | 0.334 |
+| Spatial blocks · measured | 1 / 1 | 0.292 | 0.676 |
+| Spatial blocks · minimum | 202 / 202 | 0.359 | 0.434 |
+| Outer quarter · measured | 1 / 1 | 0.326 | 0.637 |
+| Outer quarter · minimum | 46 / 46 | 0.051 | 0.330 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -32,18 +32,18 @@ Mapped subtotal. Sparse beds (B, C1, IA) have local constraints only. Their volu
 | [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Joint) | 0.3779 | 22.9% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/D) | 0.3779 | 22.9% |
 
-No separate excess map is supported. A subtotal can omit fallout. The mapped D fall cannot represent all the opening beds or C fallout. Most sections give minima. Inspect the sharp 16 cm tip and the low coverage of measured totals.
+No separate excess map is supported. A subtotal can omit fallout. At 07-61 only the 290 cm D fall supplies a minimum. Density currents contributed to C1 there. The D layer leaves early and C fallout unresolved. Measured totals are scarce.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.2374–0.9498 km³, based on the whole-section single field (0.4749 km³). It applies once to the sum.
+The soft volume range is 0.2371–0.9485 km³, based on the whole-section single field (0.4743 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 0.183 | 0.683 |
-| Outer quarter | 1 / 1 | 0.212 | 0.643 |
+| Spatial blocks | 1 / 1 | 0.183 | 0.676 |
+| Outer quarter | 1 / 1 | 0.212 | 0.637 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

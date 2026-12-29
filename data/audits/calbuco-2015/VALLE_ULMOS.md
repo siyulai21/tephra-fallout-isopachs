@@ -1,0 +1,102 @@
+# Six additional Calbuco sections in the CHF12 survey
+
+On 29 December 2026 UTC, the [phase register](../../inputs/calbuco-2015-phases.csv) gained four beds at **P6** and the undivided records from five individually labelled stations. The [survey](../../inputs/calbuco-2015-huechulafquen-reported.csv) now covers **280 sites**. All six new sections are interpreted as whole local deposits of the 22–23 April 2015 falls. There is no separate 30 April reading.
+
+[Field log](romero-p6.csv) · [Mapped labels](romero-chf12.csv) · [Numbered key](romero-chf12.svg) · [Prior audit](CAYUTUE.md) · [Other unresolved reports](SEARCH_AND_GAPS.md)
+
+## Parque Valle los Ulmos, P6
+
+[Romero et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2021.107281) describe P6 as the reference section in §3.1, pp. 5–6 of the [journal pre-proof](https://www.academia.edu/49348041/Journal_Pre_proof_Centennial_scale_eruptive_diversity_at_Volc%C3%A1n_Calbuco_41_3_S_Northwest_Patagonia_deduced_from_historic_tephra_cover_bed_and_dendrochronologic_archives). They logged the exposures immediately after the eruption. No day is specified for P6. **Table 2, p. 31**, identifies the site in its heading and gives a separate thickness column T in cm. For CHF12 alone, read from the base up, it gives A 13.5, B 16, C 23.5 and D 6 cm. All four rows describe lapilli fallout. The largest clast dimensions elsewhere in those rows are different observations. Use the sum **59 cm** once. Figure 4 shows A–D above the pre-eruption surface. Older deposits, including CHF11, do not contribute.
+
+Section 4.1, p. 11 assigns A to the first pulse and B–D to the second, following Castruccio. The [earlier correlation](TEPU.md#bed-measurements-and-the-disputed-pulse-boundary) also allows B in the first pulse. Preserve B as ambiguous. The two partitions are 13.5 / 45.5 or 29.5 / 29.5 cm. Neither alters the bed measurements. The complete logged sequence supports coverage, though rainfall and slope processes may have affected preservation.
+
+[Figure 3](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-gr3_lrg.jpg), fourth heading from the left, prints 41°17′40.1″ S, 72°34′49.8″ W. Negate degrees + minutes/60 + seconds/3600. With WGS84 assumed this gives −72.580500000, −41.294472222 in longitude, latitude order. The stated ~4.7 km NE compares with 5.04 km at 38.5° from the catalogue vent. [S1](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-mmc3.xlsx), *All data points*, B8:C8, places P6 in the wrong hemisphere. The [alternate UTM interpretation](CAYUTUE.md#search-and-the-romero-register) gives 702627 E, 5425941 N in zone 18S or −72.580048, −41.292555, 216 m from the explicit heading. Retain the printed position. The nearest earlier site RO-DF01 lies 1,076 m away and reports 45 cm. R-C4 (58 cm) and RO-DF10 (57 cm) are 1,654 and 1,767 m away. The 2015 bed stack, station ID and position do not support a merge.
+
+## Figure 6c and e
+
+The [publisher plate](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-gr6_lrg.jpg) identifies **CHF12**, the 2015 fall. The caption on pre-proof pp. 28–29 identifies the white numerals with black shadows as thicknesses in cm. The station marks are dark dots with green rims. The red contour labels and lines give no measurements. Panels a, b and d concern earlier eruptions. Panel f lacks individual station readings. Section 3.1 describes measuring the thickness of the 2015 fall, and §4.1 follows the same unit across both panels. Infer a complete local amount for each retained dot. The panels do not separate any one layer, even where stratigraphy at other sites distinguishes it. The survey includes reused measurements and does not establish individual dates, the original field party at every location or whether minor later ash was present.
+
+| Mark | Label in cm | Distance from vent | Closest earlier site | Separation |
+|---|---:|---:|---|---:|
+| C30 | 15 | 4.34 km | RO-DF04 | 1.50 km |
+| C34 | 70 | 3.91 km | RO-DF10 | 1.04 km |
+| C35 | 1 | 6.99 km | RO-DF10 | 8.81 km |
+| E03 | 2.5 | 61.16 km | SA-KAL-43 | 8.34 km |
+| E04 | 4 | 57.96 km | SA-KAL-43 | 11.09 km |
+
+C34 is the new proximal maximum. The green dot has a white 70 to its upper right. The red 70 farther west labels a contour. C35 is the isolated dot south-southeast of the vent, bearing 152°. The same marks in e, E31, E35 and E38, repeat 15, 70 and 1. Each enters once. E03 is the northern of two well-separated stations in the northeast, with a decimal point in 2.5. E04 lies below it and a little farther east. These two lie outside the text's <40 km description of 150 Chilean stations. Other stations on e, including E01 and E09, also extend beyond that radius and reproduce tabulated Chilean observations. Retain the explicit plotted readings. The text's further 22 Argentine records and the 150 Chilean sites cannot be individually reconciled from these panels alone.
+
+The [ledger](romero-chf12.csv) inventories 35 locations or crowded groups in c and 38 in e. These IDs describe positions on the plate, not author IDs or independent sample counts. A slash separates neighbouring labels. Overprinted groups retain approximate neighbourhood anchors. Labels partially obscured by the panel letter, especially C03–04, require the field key. The 43 possible repeats retain nearby survey IDs for comparison even when amounts differ. Twelve groups in e overlap c. Ten isolated zero labels lack detection thresholds. C25 and C27 have overlapping labels and no secure division among individual marks. E36 has an apparent 2 near the conflicting [Ralún reports](SEARCH_AND_GAPS.md#ralún-and-the-san-martín-samples-29-december-2026-utc). E37 includes 0.08 near V-Chile_n.a.9. Neither pair supports a new separate station. E12 remains a shoreline occurrence. The remaining five are the additions above. Distances in the ledger use WGS84 and the preceding stations plus P6. Link distances compare single named candidates only.
+
+## Position checks
+
+Use the original 2065 × 2841 JPEG, SHA-256 `ec845b430328af93166779d62e1c3c937e473566d82b80443e56cb52fbff95a8`. Pixel coordinates increase right and down from the upper left edge. Use nearest whole-pixel picks with no offset. Assume geographic WGS84 for both rectangular grids. The printed decimals support replay only.
+
+* **6c**. Longitude ticks −72°35′ and −72°30′ at x = 1566.25 and 1783 give longitude = −72 − 35/60 + (x − 1566.25)/2601. Fit latitude linearly to y = 79, 296.5, 513.5 and 730.5 at 41°10′, 15′, 20′ and 25′ S. Latitude = −41.136292167009 − 0.000383759184 y. Thus (1577, 650) gives C35 at −72.57920, −41.38574. One pixel spans about 32 m east-west and 43 m north-south. Seventeen independent checks C01, 02, 05–10, 12, 14, 15, 17–19, 21, 24 and 32 agree with the same-depth Van Eaton stations to a median 26 m and maximum 45 m. C35 lies within the latitude ticks but beyond those check stations.
+* **6e**. One labelled meridian and one parallel do not suffice. Fit ordinary least squares separately for longitude against x and latitude against y using E01, 05, 07–09, 13, 19, 22–24 and 33. Use the linked survey positions including V-628 through C12. Longitude = −74.171394110883 + 0.001280818513 x and latitude = −39.557939904898 − 0.001280862760 y. For example (1553, 1039) gives −72.18228, −40.88876. Pixel spans are about 108 m by 142 m. E03–04 are 44–59 pixels beyond the easternmost control. The independent repeated positions E31, E35 and E38 are 68, 78 and 96 m from the corresponding c estimates. Station symbols are about 12 pixels wide in each panel.
+
+The eleven fitted 6e residuals have median 116 m and maximum 151 m. As a registration check, refit c using the 17 stations in place of ticks and e omitting E01 and E05. The five shifts in table order are 9, 10, 11, 68 and 57 m. These keep the retained records separate even under a coherent change of registration. For sensitivity, use alternative longitude/latitude pairs (−72.61065, −41.29127), (−72.57834, −41.31122), (−72.57911, −41.38566), (−72.18245, −40.88816), (−72.16325, −40.93694). Omit C34 and C35 separately to check the maximum and southern coverage. Compare the entire five-point addition with P6 alone. No source supports a field error distribution.
+
+The [ESA WorldCover 2021 tile](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S42W075_Map.tif) gives classes 10, 30, 10, 30 and 10 in table order and 10 at P6 for both sets of positions. There are no class 80 pixels in a 73 × 73 pixel window at any of these twelve fixes. This checks permanent water only. E12 at −72.18741, −41.10266 has 32% water in that window. A plausible one-pixel westward pick with a small registration shift, −72.18864, −41.10243, lands in water. Without a site description the 1.3 cm reading cannot be placed reliably on either land or a lake archive.
+
+The atlas shoreline mask (full resolution, Calbuco correction enabled) also returns land at each added location and on an 11 × 11 grid spanning ±0.001° along each coordinate. Check the wider effect by dropping E03–04 together, treating the five plotted stations as minima, dropping P6 alone, dropping all six and moving all six to the alternatives above.
+
+## Source checks and visual replay
+
+The earlier [supplement check](CAYUTUE.md#search-and-the-romero-register) correctly found no CHF12 column in S1. Rechecked S1 A2:I29 against the original, the pre-proof tables and the Fig. 3 heading. Table 2 supplies the missing P6 measurements directly. The paper and supplements yielded no site list for the remaining mapped readings. Searches included the DOI suffix, Calbuco, Gutiérrez Astorga and Reloncaví in the available literature library, OpenAlex for `volcanic ash Calbuco tephra fall 2015 thickness`, Crossref for `Calbuco 2015 deposición cenizas pastizales ganadería` and CONICET for `Calbuco Neuquén INTA`, `2015 Calbuco ruta 40` and `suelos cenizas volcánicas Calbuco 2015`. No independently keyed CHF12 archive or dated incremental record emerged. Revisit the overprints, zeros and shore if the authors' station register or photographs become available. **Contains data supplied by UKRI.** See the [field workbook credits and licence](SEARCH_AND_GAPS.md#station-qualifications-in-the-published-survey).
+
+Read the publisher plate and then reread enlarged panel crops. The same reader saw 15, 70, 1, 2.5 and 4 on each pass. The green-marker check used the visible rings and connected pixels with G over 50 and G exceeding R and B by more than 20. Green pixels alone cannot distinguish every dot from adjacent printing. Retain the factual [numbered key](romero-chf12.svg) and [ledger](romero-chf12.csv). The source images remain with the publisher. To regenerate the original-pixel cards and full overlay privately, put the linked JPEG in a separate directory as `fig6.jpg`. From the repository root, run the following with `work` set to that directory.
+
+```sh
+python - "$work" <<'PY'
+import csv
+import hashlib
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+root = Path(sys.argv[1])
+plate = root / "fig6.jpg"
+assert hashlib.sha256(plate.read_bytes()).hexdigest() == "ec845b430328af93166779d62e1c3c937e473566d82b80443e56cb52fbff95a8"
+im = Image.open(plate).convert("RGB")
+overlay = im.copy()
+draw = ImageDraw.Draw(overlay)
+with open("data/audits/calbuco-2015/romero-chf12.csv") as f:
+    for r in csv.DictReader(f):
+        key = r["Mark"]
+        x, y = int(r["PixelX"]), int(r["PixelY"])
+        crop = im.crop((x-64, y-50, x+64, y+50))
+        crop.save(root / (key + ".png"))
+        card = Image.new("RGB", (512, 450), "white")
+        card.paste(crop.resize((512, 400), Image.Resampling.NEAREST))
+        label = f'{key} ({x}, {y})   {r["Printed_cm"]} cm   {r["Decision"]}   {r["Link"]}'
+        ImageDraw.Draw(card).text((8, 415), label, fill="black")
+        card.save(root / (key + "-card.png"))
+        draw.ellipse((x-8, y-8, x+8, y+8), outline="blue")
+        draw.text((x+8, y+6), key, fill="blue")
+overlay.save(root / "marked.png")
+PY
+```
+
+The [fit receipt](huechulafquen-provenance.json) identifies the accepted inputs. Reconcile the four P6 entries by EvidenceID against [the log](romero-p6.csv) and the five `add` entries by SectionID, printed label and coordinates rounded to five decimals. Keep these records in the same splits as their own totals. No contour or interpolated value enters the survey.
+
+## Effect of the six sections
+
+The [whole deposit](../../../eruptions/calbuco-2015/README.md) increases from **0.32779 to 0.34858 km³**, with 0.07024 in the extrapolated tail beyond 0.05256 cm. The 0.5 cm display floor encloses 176 of 280 stations. The map shows a narrow northeast lobe and misses many thinner marginal deposits. At P6 the prediction is 49.5 cm for 59 observed. C30 is overpredicted at 35.5 for 15 cm, while C34 and C35 give 58.5 for 70 and 1.20 for 1 cm. The two eastern sites give 1.98 and 2.48 against 2.5 and 4 cm.
+
+The joint total increases from 0.27288 to 0.29983 km³. A, C and D together supply 0.05438. Unassigned accounts for 0.24545 and cannot identify the timing of B. Removing both eastern dots reduces the joint estimate by 0.01943 km³. The change in Single under the same omission is only 0.00044. Treat the outer edge as sensitive to sparse observations.
+
+| Trial with fixed SPS settings | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit C34 | 0.34798 | 0.29908 |
+| Omit C35 | 0.34684 | 0.29746 |
+| Omit P6 | 0.34793 | 0.29902 |
+| Omit E03 and E04 | 0.34814 | 0.28040 |
+| Omit all five map stations | 0.34877 | 0.27483 |
+| Treat all five map stations as minima | 0.35668 | 0.27762 |
+| Omit all six additions | 0.32779 | 0.27288 |
+| Use alternative positions for all six | 0.34865 | 0.29983 |
+
+Reconstruct disjoint phase rows with `joint_sps.evidence.reconstruct` and the same primary options, omitting whole sections or changing only the indicated coverage or coordinates. Sensitivities describe model response to these choices.
+
+For measured sections, mean absolute log error in spatial blocks moves from 0.720 to 0.718 for Single and 0.670 to 0.668 for Joint. The count grows from 202 to 208. Outer-quarter error for 38 measurements changes from 0.984 to 0.972 and 1.021 to 0.979 respectively. Single block error for 54 ranges rises from 0.528 to 0.542. The masks depend on the revised inventory.

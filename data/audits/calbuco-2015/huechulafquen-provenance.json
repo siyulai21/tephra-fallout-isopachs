@@ -1,36 +1,36 @@
 {
   "cases": {
     "principal": {
-      "sha256": "196300749405de17fba86b0478fdd49ce23c619e643de73c6da1896563635751",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué."
+      "sha256": "dbd90a4cb728f0ff9112378fc7e3388b3f85c7ff21b5300409d846cb09e7f01e",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths."
     }
   },
-  "accounts": "audits/calbuco-2015/CAYUTUE.md",
+  "accounts": "audits/calbuco-2015/VALLE_ULMOS.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "9c8593b4799d15b022e3b6fd3e4c81ef0aee5bb96c85b31b50c3db9279ec614c",
-  "fitting_sha256": "0c848bf5fac9c23c3411aaa711a3e874e378e46067e251993eae6796b028ddcd",
-  "rows_fitted": 274,
-  "distinct_fitted_coordinates": 274,
+  "phase_sha256": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292",
+  "fitting_sha256": "843a335502aac82cf46c608bd159f5bfc59ff2e98b57d1d90d47e45e87e13cee",
+  "rows_fitted": 280,
+  "distinct_fitted_coordinates": 280,
   "reported_events": {
     "interval": 54,
-    "measurement": 203,
+    "measurement": 209,
     "lower_limit": 8,
     "upper_limit": 9
   },
   "acknowledgement": "Contains data supplied by UKRI.",
   "section_completeness": {
     "sections": {
-      "complete": 265,
+      "complete": 271,
       "partial": 9
     },
     "phase_rows": {
-      "complete": 343,
+      "complete": 352,
       "partial": 9
     }
   },
-  "phase_rows": 352,
+  "phase_rows": 361,
   "archive_records": 31,
   "source_document_sha256": {
     "Cottet (2020), UNLP, doi:10.35537/10915/100076, Documento_completo.pdf": "3f68452e1b176855f5486954439ad1c3fcb3f8f4f80a0b505bc6ae7ef011dd81",
@@ -51,17 +51,19 @@
     "audits/calbuco-2015/Segura-KAL.csv": "6c5d5ded71b9df00cb8e3340063a53152d76efca6341f4e8e3a27ad1cd603da4",
     "audits/calbuco-2015/romero-distal.csv": "28570503f2027d35bd544bdc8f13768ecf508c21109dd1f04d61ebe52fbb8cde",
     "audits/calbuco-2015/primary/archive-sites.json": "6b5c660335a4e4f509b7cb0c050f57829b25e0935c4a60973e236c19f9c2b2fc",
-    "audits/calbuco-2015/survey-qualifiers.csv": "2487d4f04974cd751cf364b9e5c50dea406fcde1d5a61922bf77e20b5b89c7f5"
+    "audits/calbuco-2015/survey-qualifiers.csv": "2487d4f04974cd751cf364b9e5c50dea406fcde1d5a61922bf77e20b5b89c7f5",
+    "audits/calbuco-2015/romero-chf12.csv": "4d469797772fb60a99ebac3771217d2e3f519d45b19b8ac20d8b576375e2944a",
+    "audits/calbuco-2015/romero-p6.csv": "e94e5e1e756586972ca7df108aafc50092086c042d78ed98e919a163c42ba632"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "196300749405de17fba86b0478fdd49ce23c619e643de73c6da1896563635751",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "0c848bf5fac9c23c3411aaa711a3e874e378e46067e251993eae6796b028ddcd",
-    "inputs/calbuco-2015-phases.csv": "9c8593b4799d15b022e3b6fd3e4c81ef0aee5bb96c85b31b50c3db9279ec614c",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "dbd90a4cb728f0ff9112378fc7e3388b3f85c7ff21b5300409d846cb09e7f01e",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "843a335502aac82cf46c608bd159f5bfc59ff2e98b57d1d90d47e45e87e13cee",
+    "inputs/calbuco-2015-phases.csv": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292",
     "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08",
     "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
   },
   "section_counts": {
-    "complete": 265,
+    "complete": 271,
     "partial": 9
   }
 }
