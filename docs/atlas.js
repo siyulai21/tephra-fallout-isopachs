@@ -376,6 +376,32 @@ function drawCurve(profile, meta) {
   byId("curve").replaceChildren(svg, legend, note);
 }
 
+// Group by source volcano, never by screen distance. Santorini's eruption
+// identifiers use deposit names, while most series share a catalogue prefix.
+const volcanoSeries = new Map(Object.entries({
+  akutan: "Akutan", cotopaxi: "Cotopaxi", fuji: "Mount Fuji", hudson: "Hudson",
+  makushin: "Makushin", mocho: "Mocho–Choshuenco", "monte-burney": "Monte Burney",
+  sakurajima: "Sakurajima", taupo: "Taupō", vesuvius: "Somma–Vesuvius"
+}));
+
+function volcanoGroups(events) {
+  const groups = new Map();
+  for (const event of events) {
+    const series = event.slug.startsWith("monte-burney-") ? "monte-burney" : event.slug.split("-")[0];
+    const name = event.title.includes("Santorini") ? "Santorini" : volcanoSeries.get(series);
+    const id = name || event.slug;
+    if (!groups.has(id)) groups.set(id, {name: name || event.title, events: []});
+    groups.get(id).events.push(event);
+  }
+  for (const group of groups.values()) {
+    // This overview centre stays fixed when the phase filter changes.
+    const members = group.events;
+    group.center = [0, 1].map(i => members.reduce((sum, e) => sum + e.vent[i], 0) / members.length);
+    members.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+  }
+  return [...groups.values()];
+}
+
 async function start(atlas) {
   if (atlas.edition !== 2 || atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
   const all = atlas.events;
@@ -392,7 +418,7 @@ async function start(atlas) {
   const {map, setTerrain} = await createGlobe(repo);
   const ml = maplibregl;
   const markers = [];
-  const vents = new Map();
+  const volcanoes = volcanoGroups(all);
   const popup = new ml.Popup({maxWidth: "300px", offset: 12});
   const tip = new ml.Popup({closeButton: false, closeOnClick: false, offset: 12, className: "hover-tip"});
   function markerAt(node, coords, text, click) {
@@ -448,7 +474,6 @@ async function start(atlas) {
     tip.remove();
     for (const marker of markers) marker.remove();
     markers.length = 0;
-    vents.clear();
     map.getSource("contours").setData({type: "FeatureCollection", features: []});
   }
   function world() {
@@ -479,25 +504,29 @@ async function start(atlas) {
   byId("field").onchange = () => { location.hash = active.slug + "/" + encodeURIComponent(byId("field").value); };
   const go = event => { location.hash = event.slug; };
 
-  function vent(event) {
-    const node = element("button", "", active ? "selected" : "eruption");
+  function ventButton(style) {
+    const node = element("button", "", style);
     node.append(element("span", "", "vent"));
-    const caption = e => fieldKey === "Data" ? e.title : [e.title, e.age, openingVolume(e)].join(" · ");
-    vents.set(event, node);
-    markerAt(node, event.vent, caption(event), () => {
-      if (active && !prediction) return;
-      if (active) return pointPopup(ml.LngLat.convert(event.vent));
-      const here = map.project(event.vent);
-      const nearby = [...vents.keys()].filter(e => getComputedStyle(vents.get(e)).opacity !== "0" &&
-        map.project(e.vent).dist(here) < 16);
-      if (nearby.length <= 1) return go(event);
-      const options = element("div", "");
-      for (const other of nearby) {
-        const button = element("button", caption(other));
-        button.onclick = () => go(other);
+    return node;
+  }
+
+  function volcanoMarker(group) {
+    const events = byId("only-joint").checked ? group.events.filter(e => e.packages) : group.events;
+    if (!events.length) return;
+    const caption = e => [e.title, e.age, openingVolume(e)].join(" · ");
+    const heading = group.name + " · " + events.length + (events.length === 1 ? " eruption" : " eruptions");
+    const multiple = group.events.length > 1;
+    markerAt(ventButton("eruption"), group.center, multiple ? heading : caption(events[0]), () => {
+      if (!multiple) return go(events[0]);
+      const options = element("div", "", "volcano-list");
+      options.append(element("strong", heading));
+      for (const event of events) {
+        const button = element("button", event.title);
+        button.append(element("small", event.age + " · " + openingVolume(event)));
+        button.onclick = () => go(event);
         options.append(button);
       }
-      popup.setDOMContent(options).setLngLat(event.vent).addTo(map);
+      popup.setDOMContent(options).setLngLat(group.center).addTo(map);
     });
   }
 
@@ -972,7 +1001,9 @@ async function start(atlas) {
       }
     }
     displaySites();
-    vent(active);
+    markerAt(ventButton("selected"), active.vent, active.title + " · Eruption vent", () => {
+      if (prediction) pointPopup(ml.LngLat.convert(active.vent));
+    });
     const view = map.getBounds(), target = bounds("full");
     if (!keep || view.getNorth() < target.getSouth() || view.getSouth() > target.getNorth() ||
         ![-360, 0, 360].some(d => view.getEast() >= target.getWest() + d && view.getWest() <= target.getEast() + d))
@@ -1096,6 +1127,7 @@ async function start(atlas) {
     resetMap();
     setTerrain(active);
     byId("site-key").hidden = !active;
+    byId("vent-label").textContent = active ? "Eruption vent" : "Volcano";
     byId("overview").hidden = !!active;
     byId("detail").hidden = byId("scales").hidden = !active;
     byId("map-label").hidden = true;
@@ -1103,7 +1135,7 @@ async function start(atlas) {
     if (active) return showCase(phase, same, filters, certainty === "definite");
     if (request === 1) world();
     else map.stop();
-    all.filter(e => !byId("only-joint").checked || e.packages).forEach(vent);
+    volcanoes.forEach(volcanoMarker);
     list();
   }
 
