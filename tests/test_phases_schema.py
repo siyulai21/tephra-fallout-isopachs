@@ -4768,3 +4768,45 @@ def test_take_pumice_beds_and_map_totals():
     assert totals["P5-T05"]["Thickness"] == "169"
     assert totals["P5-core-B"]["Kind"] == "upper_limit"
     assert totals["P5-core-B"]["Limit_cm"] == "60"
+
+
+def test_sakurajima_p11_sueyoshi_sections():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p11"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    ledger = read(audit / "stations.csv")
+    marks = {int(r["Mark"]): r for r in ledger}
+    assert len(ledger) == 70
+    assert set(marks) == set(range(40, 71)) | set(range(71, 119, 2)) | set(range(119, 134))
+    assert Counter(r["Decision"] for r in ledger) == {
+        "measurement": 50, "lower_limit": 1, "upper_limit": 2,
+        "interval": 2, "repeat": 1, "occurrence": 14,
+    }
+    assert marks[49]["SectionID"] == marks[85]["SectionID"] == "P11-49"
+    assert marks[49]["Reread_cm"] == marks[85]["Reread_cm"] == "44"
+    assert marks[85]["Decision"] == "repeat" and not marks[85]["Kind"]
+    beds = read(DATA / record["phases_file"])
+    rows = {r["SectionID"]: r for r in beds}
+    assert len(beds) == len(rows) == len({(r["Lon"], r["Lat"]) for r in beds}) == 56
+    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == {"P11-129"}
+    assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
+        "P11-65": "8", "P11-113": "29", "P11-129": "20",
+    }
+    assert rows["P11-129"]["Kind"] == "lower_limit"
+    assert rows["P11-120"]["Phases"] == "ALL" and rows["P11-120"]["Thickness"] == "40"
+    assert [rows[f"P11-{i}"]["Thickness"] for i in (109, 111, 117)] == ["120", "130", "450"]
+    assert marks[50]["Source"] == "GSJ 737 T14"
+    for m in ledger:
+        if m["Kind"]:
+            row = rows[m["SectionID"]]
+            assert all(m[k] == row[k] for k in ("Lon", "Lat", "Kind"))
+            value = row["Thickness"] or row["Limit_cm"] or f'{row["Lower_cm"]}–{row["Upper_cm"]}'
+            assert m["Selected_cm"] == value
+    core, = read(audit / "cores.csv")
+    row = rows["P11-core-B"]
+    span = float(core["Fig2_base"]) - float(core["Fig2_top"])
+    assert round(span * 100 / float(core["PixelsPerMetre"])) == int(row["Thickness"]) == 10
+    assert (core["Lon"], core["Lat"]) == (row["Lon"], row["Lat"])
