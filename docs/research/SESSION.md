@@ -8,15 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Discovery, Glacier Peak B
+
+[Glacier Peak B](../../data/audits/glacier-peak-b/README.md) adds 26 sections at 24 positions. The Single estimate is 15.768 km³ with 39.9% extrapolated. Block and distal mean absolute log errors are 0.726 (11/14) and 1.058 (5/5). Holding out the western block leaves insufficient support. Six Wyoming B or G ties materially affect volume. Seek the Gough field logs and Wildcat contacts. Separately, check G at Sheep Mountain before reuse. [Mehringer et al.](https://doi.org/10.1016/0033-5894%2884%2990087-5) report 8 mm of graded G plus 8 mm of rewash, whereas Kuehn S1 lists 8 cm.
+
 ## Handover on 29 December 2026 UTC · Expansion, distal transects
 
 [Hudson](../../data/audits/hudson-1991/scasso.md) reaches El Volcán at 463 km. Whole-section SPS goes from 3.279 to 5.483 km³, or 3.520 without that site. Joint 7.632 → 10.259. Check the secondary maximum with independent logs. Exclude 45 cm of drift at Perito Moreno.
 
 [Northern Spfa-1](../../data/audits/shikotsu-1/northern-clay.md) adds two intervals. [Tōya](../../data/audits/toya/iwami.md) adds two sites sharing a ceiling. [Mazama](../../data/audits/Mazama/shadow.md) gains Shadow Lake. The Hogarth isotope gap is sensitivity only. [St. Helens](../../data/audits/mount-st-helens-1980/hanford.md) adds two plume-margin estimates. [KO](../../data/audits/kurile-lake-ko/README.md) retains both probable II and III mixtures as undivided beds. Nine new sites in all.
-
-## Handover on 29 December 2026 UTC · Discovery, Glacier Peak G
-
-[Glacier Peak G](../../data/audits/glacier-peak-g/README.md) adds 46 sections at 44 positions. Marias Pass resolves two beds at one site. Single gives 85.085 km³ with 75.8% extrapolated and measured block / distal log losses of 0.866 / 0.837. The 1 cm southeast reach exceeds twice the farthest station distance. The most useful next evidence is Porter's proximal station material and the original Gough logs for the Columbia valley.
 
 ## Session cadence
 
