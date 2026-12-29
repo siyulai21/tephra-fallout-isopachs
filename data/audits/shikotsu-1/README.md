@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Ishikari field checks](ishikari.md) · Revised survey of 435 sites. The column and text at Genbu support 265 cm. Check the nearby S137 position before assuming independent replication.
+
 [Taiki and adjacent sections](taiki.md) add 17 Spfa-1 beds to the earlier surveys below, bringing the total to 433 sites.
 
 [Kamisatsunai](kamisatsunai.md) adds 17 complete local Spfa-1 sections. The [416-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/061d0c0479e127b239055031968db0f29a6a7781/data/inputs/shikotsu-1-kamisatsunai-reported.csv) includes 16 contact intervals and the 65 cm Yamato bed from this sheet. [Station decisions](kamisatsunai.csv) · [Source receipt](kamisatsunai-provenance.json)

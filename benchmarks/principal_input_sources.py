@@ -160,6 +160,18 @@ def provenance_reader(slug):
         keyed = lookup(rows, "EvidenceID" if slug == "pinatubo-1991-layer-c" else "id")
 
     additional = {}
+    if slug == "okmok-ii":
+        # Two Unalaska sections each contribute two disjoint beds at one GPS fix.
+        stations = AUDITS.parent / "sources/unalaska-holocene/stations.csv"
+        with stations.open(encoding="utf-8", newline="") as f:
+            fixes = lookup(csv.DictReader(f), "row")
+        with (AUDITS / slug / "unalaska.csv").open(encoding="utf-8", newline="") as f:
+            for bed in csv.DictReader(f):
+                station = fixes[bed["StationsRow"]]
+                key = bed["SectionID"]
+                if (station["StationID"].upper() != bed["Station"] or key in keyed
+                        or additional.setdefault(key, station) != station):
+                    raise ValueError(f"Conflicting Unalaska station for {key}")
     if slug in {"hudson-1991", "toya"}:
         table, key = (("fissure.csv", "EvidenceID") if slug == "hudson-1991"
                       else ("ichinohe.csv", "Candidate"))
@@ -170,6 +182,9 @@ def provenance_reader(slug):
         identity = raw.get("EvidenceID", "")
         if identity in additional:
             field = additional[identity]
+            if slug == "okmok-ii":
+                check_position(raw, field, "Lat_nad83", "Long_nad83")
+                return identity, raw["Reference"], "Larsen et al. (2026) · " + field["StationID"]
             check_position(raw, field, "Lat", "Lon")
             return identity, field["Reference"], field["Reference"].split(", ")[0]
         label = ""

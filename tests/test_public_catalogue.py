@@ -546,7 +546,11 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
       for (const id of data.budget.keys()) assert(shown.has(id));
     }
     if (file === "okmok-ii.json") {
-      assert.equal(shown.has("OK-A15"), ["Joint", "Pooled known"].includes(key));
+      // The two sparse ceilings bound only A1+A2. With undivided distal
+      // fallout present they cannot cap the whole unassigned component.
+      assert.equal(data.update.sparse.kind, "shared_excess");
+      assert(!shown.has("OK-A15"));
+      if (key === "Unassigned") assert(shown.has("OK-A01"));
     }
     for (const [id, log] of data.logs) {
       const route = log[0].section_use;
@@ -567,7 +571,9 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
       if (file === "okmok-ii.json" && key === "Joint") {
         const site = rows.find(r => r.site_id === "OK-A15");
         assert.equal(site.qualifier, "bed_only");
-        assert.equal(site.budget.carrier, "Pooled known");
+        assert.equal(site.budget.carrier, "Unassigned");
+        assert.equal(site.budget.lower_cm, 0);
+        assert.equal(site.budget.upper_cm, 4);
         assert.equal(site.thickness_cm, undefined);
         assert.deepEqual(site.log.map(r => r.Limit_cm), ["2", "2"]);
       }

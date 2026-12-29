@@ -1,12 +1,14 @@
 # Okmok II · eastern Aleutians, Alaska
 
+**29 December 2026** · [Unalaska transect, nine provisional correlations](UNALASKA.md) · [Workbook crosswalk](unalaska.csv). The earlier map and sensitivity discussion below describes the 34-site survey.
+
 **27 December 2026** · [Reindeer Point field check](FIELD.md). Sample 00JLOK42B gives ≥134 cm. Its overlap with OK-A01 remains unresolved. The field check updates the Appendix C screen and tests substitution.
 
 [Case and maps](../../../eruptions/okmok-ii/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii) · [Section decisions](ledger.csv) · [All map marks](marks.csv) · [Additional stations](other-stations.csv) · [Hashes and counts](provenance.json)
 
 The 43 BCE eruption adds a caldera collapse in the Aleutian island arc. The catalogue already had Alaskan mainland and peninsula deposits. The useful contrast here is within the deposit. The initial pumice spread mainly NNW, while the later falls crossed Umnak Pass to Unalaska. A common vent and one reconstructed surface necessarily simplify both the change of source and the change of wind.
 
-The [140 component readings](../../inputs/okmok-ii-phases.csv) at **41 sections** give [34 local constraints](../../inputs/okmok-ii-reported.csv) and seven sections with only limits on selected units. Of 11 inferred complete sections, three give measured totals, four give ranges and four give ceilings. Of 30 partial sections, 23 give positive minima. The [fitting file](../../inputs/okmok-ii-fitting.csv) carries each minimum at its endpoint under the repository policy. Withheld minima test exceedance separately. A minimum can substantially understate what fell.
+The [151 component readings](../../inputs/okmok-ii-phases.csv) at **50 sections** give [43 local constraints](../../inputs/okmok-ii-reported.csv) and seven sections with only limits on selected units. Of 17 inferred complete sections, seven give measured totals, six give ranges and four give ceilings. Of 33 partial sections, 26 give positive minima. The [fitting file](../../inputs/okmok-ii-fitting.csv) carries each minimum at its endpoint under the repository policy. Withheld minima test exceedance separately. A minimum can substantially understate what fell.
 
 ## What fell
 
@@ -80,7 +82,7 @@ The mapped readings remain provisional where the original GPS logs are missing. 
 
 **Receiving archives.** I searched for Holocene ash in lakes, peat, bogs, archaeological sections, marine cruises, cores and ODP/IODP boreholes in the Aleutians and Bering Sea. The [hazard assessment, pp. 8–10](https://doi.org/10.14509/7042) places the 24 Kettle Cape tephras after the current sheet. The older surge near Umnak Pass, the historical 1817 report from Unalaska and deposits from 2008 do not supply Okmok II depths. No uniquely assigned and measured offshore or peat bed emerged, so no drill-hole centroid enters the survey. The GISP2 occurrence in Greenland is important for dating. McConnell et al. recovered 35 shards from 481.06–481.16 m. Ten centimetres is the sampled ice interval. The sulfate loads and shard counts give no bulk cm. Peccia et al. and the later simulations allow a climactic co-ignimbrite origin. Keep that long reach distinct from the 48.27 km limit of the mapped survey (OK-B13, ceiling only). OK-B20 at 37.64 km is the farthest positive lower endpoint reaching 8 cm.
 
-## Fit and field limits
+## Fit and field limits of the 34-site survey
 
 The [Regional Reach fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/okmok-ii/results/angular-reach+regional-flanks/README.md) integrates to **0.771 km³**. Treat this as provisional. Integrating the local quartile maps gives 0.274 and 2.873 km³, with no joint interval for total volume. No rank passes the principal thickness–area screen. The exponential, power law and Weibull estimates are unavailable. Integrating the signed grid with `benchmarks.wrapped_angular.survey_extent.case_result` gives 86.9% of volume outside the station hull and 61.0% beyond the farthest site. The unsurveyed 60.9° sector from 295.7° alone contributes 22.1%. These fractions overlap.
 

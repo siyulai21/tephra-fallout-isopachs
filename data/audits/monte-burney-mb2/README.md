@@ -1,5 +1,7 @@
 # Monte Burney MB2 · southern Patagonia
 
+[Fox Bay and Porvenir archive checks](../reclus-r1/southern-archive-review.md) · The Fox Bay interval samples mixed peat. The glass could record MB1 or MB2. No new thickness follows.
+
 ## Local section coverage
 
 **The 35 sections include 34 complete records and one partial record.** [Lake Tamar](TAMAR.md) adds a 0.6–1.9 cm bed southwest of the vent. [Lake Stewart](basin.md) contributes two 1.5 cm beds at different drill sites. The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds four logged beds, including [2 cm near Isla Escarpada](#isla-escarpada), and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.

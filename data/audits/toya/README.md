@@ -1,5 +1,7 @@
 # Tōya ash field audit
 
+[Midorigaoka, Iwanai and Abira](ishikari.md) · Four core beds, a graphical range and two conditional bounds bring the survey to 142 sites.
+
 [Iwanai quarry and Kakumazaki type section](iwanai.md) · [Source ledger](iwanai.csv) · [Provenance](iwanai-provenance.json)
 
 The [Shakotan and Hokuto review](shakotan-hokuto.md) adds eight sections. The current survey uses 135 observations. The 135-row phase register has SHA-256 `67ea4e7ef7ab67fb88c11ab1aa66c455c1492ec1006df106d67a0fd4084581cc`. Earlier counts and hashes below refer to their respective editions.
