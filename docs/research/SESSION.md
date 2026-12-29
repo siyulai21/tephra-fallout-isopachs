@@ -10,17 +10,11 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 29 December 2026 UTC · Glacier Peak G
 
-[25 changes](../../data/audits/glacier-peak-g/README.md#field-changes) include [Pettit ~0.8 cm, Pintler ≤2 and Burnt Knob ≤8](../../data/audits/glacier-peak-g/README.md#southeast-transects). Sheep Mountain has 0.8 cm primary beneath a separate redeposit. Single 85.09 → 70.91 km³, 55.43 beyond the last station radius. Block and outer log errors 0.829 and 0.748. Keep Idaho bogs 5/3/3 cm. Seek Upper Cramer logs, G/B glass for the two thin Yellowstone beds and HS-540 field notes.
+[25 changes](../../data/audits/glacier-peak-g/README.md#field-changes) include [Pettit ~0.8 cm, Pintler ≤2 and Burnt Knob ≤8](../../data/audits/glacier-peak-g/README.md#southeast-transects). Sheep Mountain has 0.8 cm primary beneath a separate redeposit. Single 85.09 → 70.91 km³, 55.43 beyond the last station radius. Block and outer log errors 0.829 and 0.748. Keep Idaho bogs 5/3/3 cm. At each Yellowstone Lake core G and B together predict ~21 mm against one 1–2 mm bed. Check retention and individual glass analyses before assigning either fall. Seek Upper Cramer logs and HS-540 field notes.
 
 ## Handover on 29 December 2026 UTC · Discovery, Glacier Peak B
 
 [Glacier Peak B](../../data/audits/glacier-peak-b/README.md) adds 26 sections at 24 positions. The Single estimate is 15.768 km³ with 39.9% extrapolated. Block and distal mean absolute log errors are 0.726 (11/14) and 1.058 (5/5). Holding out the western block leaves insufficient support. Six Wyoming B or G ties materially affect volume. Seek the Gough field logs and Wildcat contacts.
-
-## Handover on 29 December 2026 UTC · Expansion, distal transects
-
-[Hudson](../../data/audits/hudson-1991/scasso.md) reaches El Volcán at 463 km. Whole-section SPS goes from 3.279 to 5.483 km³, or 3.520 without that site. Joint 7.632 → 10.259. Check the secondary maximum with independent logs. Exclude 45 cm of drift at Perito Moreno.
-
-[Northern Spfa-1](../../data/audits/shikotsu-1/northern-clay.md) adds two intervals. [Tōya](../../data/audits/toya/iwami.md) adds two sites sharing a ceiling. [Mazama](../../data/audits/Mazama/shadow.md) gains Shadow Lake. The Hogarth isotope gap is sensitivity only. [St. Helens](../../data/audits/mount-st-helens-1980/hanford.md) adds two plume-margin estimates. [KO](../../data/audits/kurile-lake-ko/README.md) retains both probable II and III mixtures as undivided beds. Nine new sites in all.
 
 ## Session cadence
 
