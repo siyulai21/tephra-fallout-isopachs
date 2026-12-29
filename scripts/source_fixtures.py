@@ -283,6 +283,7 @@ REPLAY_PATHS = (
     *PLATES,
     "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
     "comparisons/phase-fields",
+    "comparisons/coverage-counts.csv", "comparisons/field-validation.csv",
 )
 
 

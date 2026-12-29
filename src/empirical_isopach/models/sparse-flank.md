@@ -21,7 +21,7 @@ Start from the 37 accepted surveys and the signed split identities in `d6544b9b`
 
 ## Decision
 
-**Keep this predictor experimental.** The [catalogue comparison](../../../comparisons/README.md#sparse-flank-experiment) fails both adoption tests. In particular, the gain at Vesuvius in the east costs real beds to the northeast. A sparse sector containing thin sections carries useful information, but a blank sector can conceal the main lobe.
+**Keep this predictor experimental.** The [catalogue comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/README.md#sparse-flank-experiment) fails both adoption tests. In particular, the gain at Vesuvius in the east costs real beds to the northeast. A sparse sector containing thin sections carries useful information, but a blank sector can conceal the main lobe.
 
 The angle calculation is independent of distance. The added variance near the survey radius can affect even well-sampled directions when another flank is sparse. A uniform pattern in the specification means equal **smoothed deficits**. With eight rays spaced 45° apart, turning the design by 3° changes max(q) from 0.125 to 0.171. Knots and probes are discrete. This method is sensitive to rotation and its chosen angular bandwidth. The second variance term is global in bearing. A posterior improvement cannot be attributed to the thinning penalty in isolation.
 

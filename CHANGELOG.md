@@ -8,7 +8,7 @@
 
 The [catalogue](eruptions/README.md) adds 1,196 fitted locations from 2,196 reviewed records. The new cases cover Askja, El Chichón, Fuji, Hudson, Kikai–Akahoya, Mount St. Helens, Taupō, the Pollena eruption of Vesuvius and the Neltume, Pirehueico, Huilo and Enco eruptions of Mocho-Choshuenco.
 
-Each case identifies the specific fall being modeled, distinguishes the eruption rating from the selected component and links field evidence, sensitivity refits and observation plates. The Smithsonian classification of Pollena as VEI 5 is disputed. The [reported and fitting inputs](data/inputs/README.md) preserve 110 lower limits, 23 intervals and five ceilings across these additions. The [field scores](comparisons/field-validation.csv) evaluate held-out minima separately. The wrapped likelihood and the three thickness–area laws are unchanged.
+Each case identifies the specific fall being modeled, distinguishes the eruption rating from the selected component and links field evidence, sensitivity refits and observation plates. The Smithsonian classification of Pollena as VEI 5 is disputed. The [reported and fitting inputs](data/inputs/README.md) preserve 110 lower limits, 23 intervals and five ceilings across these additions. The [field scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/field-validation.csv) evaluate held-out minima separately. The wrapped likelihood and the three thickness–area laws are unchanged.
 
 ## Cordón Caulle and Tōya airfall
 

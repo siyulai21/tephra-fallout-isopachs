@@ -8,7 +8,7 @@
 
 ## How much fallout is thinner than 1 cm?
 
-**Updated after checking the original publications.** The [four accumulated volumes](../../../comparisons/novarupta-1912/READINGS.md#which-volume) give a weighted ceiling near 10.5%. The 7% row is genuine. The [geographical comparison](../../../comparisons/novarupta-1912/README.md) rules out changing only the exterior beyond 643 km as a solution under the published layer assumptions.
+**Updated after checking the original publications.** The [four accumulated volumes](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/novarupta-1912/READINGS.md#which-volume) give a weighted ceiling near 10.5%. The 7% row is genuine. The [geographical comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/novarupta-1912/README.md) rules out changing only the exterior beyond 643 km as a solution under the published layer assumptions.
 
 **Original exploratory check after fitting.** [Fierstein and Hildreth 1992, pp. 679–681](https://doi.org/10.1007/BF00430778) and [Hildreth and Fierstein 2012, p. 87](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=103) describe roughly 9–14% of each layer's volume outside its own 1 cm isopach. The initial check below used 14% as the largest reported share pending inspection of Table 7 and the original integrations. The authors logged 382 sections and inferred about 17 km³ in total, including 8.8, 4.8 and 3.4 km³ assigned to successive episodes after allowing for delayed settling. The layers we can measure in the field are depositional packages. Reassigning glass to the episode that erupted it is a different operation.
 
