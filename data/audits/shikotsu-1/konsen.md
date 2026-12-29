@@ -1,5 +1,7 @@
 # Distal Spfa-1 on the Konsen Plateau
 
+[Teuri and Kawajiri](northern-clay.md) · Two interpreted Spfa-1 intervals bring the survey to 438 sites and the register to 450 readings at 442 sections.
+
 The [ledger](konsen.csv) adds **two local ceilings** and identifies **S202**. Each exposure supplies one constraint. As at [Konan and Miwa](PHASES.md), preserve the three alternatives for distal ash in [Nagahashi et al. (2018), pp. 66, 71](https://doi.org/10.4116/jaqua.57.65). Pumice fall, co-ignimbrite ash or both could supply these beds. This is our inference from the fine distal facies and the [Konsen discussion in Yamagata (2000), p. 448](https://juen.repo.nii.ac.jp/record/4757/files/kiyo19_2-04.pdf#page=4). Yamagata invokes preservation beneath KP-I or ash separated from Spfl to explain the unusually thick 6–10 cm regional occurrences and bubble-wall glass. None of the field reports resolves a specific A or B pulse or a terminal F increment.
 
 ![Three field positions and the Kikusui lens between two dark rules in the logged section](figures/konsen.png)

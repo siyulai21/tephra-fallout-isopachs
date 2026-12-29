@@ -1778,6 +1778,33 @@ def hudson_northern_support(source):
     return support
 
 
+def hudson_columns(vent, units):
+    """Check the Phase II packages against the contiguous Fig. 2 layer readings."""
+    folder = DATA / "audits/hudson-1991"
+    heights = {}
+    top = {}
+    for row in rows(folder / "scasso-layers.csv"):
+        site = row["Column"]
+        base, y = Decimal(row["Base_y"]), Decimal(row["Top_y"])
+        if top.get(site, base) != base or y >= base:
+            raise ValueError(f"Check Hudson contacts at {site}")
+        top[site] = y
+        if row["Layer"] == "10":  # wind drift over Chile Chico
+            continue
+        heights[site] = heights.get(site, 0) + Decimal(row["Thickness_cm"])
+    columns = index(rows(folder / "scasso.csv"), "EvidenceID")
+    for key, field in columns.items():
+        site = field["Site"]
+        if site in heights and heights[site] != Decimal(field["Lower_cm"]):
+            raise ValueError(f"Check Hudson column at {site}")
+        upper = field["Upper_cm"] or None
+        columns[key] = phase_row(
+            key, key, field["Site"], field["Lon"], field["Lat"], vent,
+            "+".join(units), field["Lower_cm"], field["Reference"],
+            kind="interval" if upper else "measurement", upper=upper, scope="phase_subset")
+    return columns
+
+
 def hudson_phases(reported):
     """Separate the northern fall and the southeast sequence, using only solid internal ties."""
     from pyproj import Geod
@@ -1797,6 +1824,7 @@ def hudson_phases(reported):
         "32": [(1, 1095.5), (2, 925.5), (3, 873.5)],
         "33": [(1, 1105.5)],
     }
+    columns = hudson_columns(vent, units)
     logs = index(rows(source / "Kratzmann-F10.csv"), "Locale")
     for r in reported:
         key = r["EvidenceID"]
@@ -1805,12 +1833,19 @@ def hudson_phases(reported):
             ref += ". " + support.pop(key)
         if key == "H91-T-LS_G04":
             continue  # Field sheet row 29 explicitly records reworking.
+        if key in columns:
+            # Retain the original survey order and locality for both town proxies.
+            column = columns.pop(key)
+            if any(column[k] != r[k] for k in ("Lon", "Lat", "Site")):
+                raise ValueError(f"Reconcile the Hudson locality at {key}")
+            yield column
+            continue
         if key == "H91-T-LLP_W02":
             # Two of the four faces include 10 mm of undated basal ash.
             yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated", "4.6",
                             ref,
                             kind="interval", upper="5.1", scope="undifferentiated_distal", attribution="unknown")
-        elif key.startswith(("H91-T-", "H91-C-")) or key in {"H91-LJe14B-E1", "H91-PM"}:
+        elif key.startswith(("H91-T-", "H91-C-")) or key == "H91-LJe14B-E1":
             yield reported_bed(r, vent, ref)
         elif key.startswith("H91-K") and key[5:] in contacts:
             number = key[5:]
@@ -1925,6 +1960,8 @@ def hudson_phases(reported):
         key = field["EvidenceID"]
         yield phase_row(key, key, field["Site"], field["Lon"], field["Lat"], vent,
                         field["Phase"], field["Thickness_cm"], field["Reference"])
+
+    yield from columns.values()
 
 
 def hudson_survey(phases):

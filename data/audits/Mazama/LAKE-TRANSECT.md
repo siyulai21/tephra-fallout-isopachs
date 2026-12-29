@@ -1,6 +1,8 @@
 # Mazama in three lake basins and a seasonally flooded meadow
 
-The [field ledger](../../sources/mazama/lake-transect.csv) records four sections and SHA-256 of each original thesis. Two sites constrain the thickness of preserved ash. The other two give conditional upper limits, one of which revises the [earlier exclusion at Beauvais Lake](PHASES.md). The increasing distance from Crater Lake does not establish a thickness trend. In particular the two large limits reflect the enclosing deposits in sediment traps.
+[Shadow Lake, King County](shadow.md) · One composite core brings the survey to 397 sites and the register to 610 readings at 406 sections. Upper Hogarth remains outside the fit.
+
+The first four entries in the [field ledger](../../sources/mazama/lake-transect.csv) record the original four sections and SHA-256 of each original thesis. Two sites constrain the thickness of preserved ash. The other two give conditional upper limits, one of which revises the [earlier exclusion at Beauvais Lake](PHASES.md). The increasing distance from Crater Lake does not establish a thickness trend. In particular the two large limits reflect the enclosing deposits in sediment traps.
 
 | Section, in order of distance | Distance (km) | Thickness used | Nearest preceding section (km) |
 |---|---:|---:|---|
