@@ -55,6 +55,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Minoan | [POS513 station fixes](Minoan/occurrence-review/poseidon.md) · Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
 | Makushin, Driftwood | [Unalaska field audit](makushin-driftwood/README.md) · [Layer decisions](makushin-driftwood/layers.csv) · [Bean GPS ties](makushin-driftwood/bean.csv) |
 | Makushin, Makushin Valley | [CFE1 fallout](makushin-valley/README.md) · [Layer decisions](makushin-valley/layers.csv) |
+| Misti, Sacarosa | [Arequipa field audit](misti-sacarosa/README.md) · [Mapped stations](misti-sacarosa/marks.csv) · [Logged beds](misti-sacarosa/logs.csv) |
 | Mocho-Choshuenco, Enco | MC15C scoria fall separated from later currents, erosion and mixed lake tephra. [Field audit](mocho-enco/README.md) |
 | Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
