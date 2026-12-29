@@ -1,6 +1,6 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [134 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Three-scale map](../../../eruptions/hudson-1991/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [134 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
 The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 139 sections including 42 partial ones. The survey has 100 measurements, five intervals and 29 minima.
 

@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#al-madinah-1256/Survey) · Composite scoria lapilli and ash fall from the Harrat Rahat fissure
+Composite scoria lapilli and ash fall from the Harrat Rahat fissure
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 124 observations · **0.0075 km³ of bulk fallout** includes 0.005464 km³ inside the 3.36 cm isopach and 0.002035 km³ (27.1%) in the segmented exponential tail. The quarter-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.007255 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.0075 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/al-madinah-1256-phases.csv) · [124 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 111 complete, 13 partial
 
 The compact vent rings broaden to the southwest. Stations concentrate around the inner loops, leaving the outer western and eastern ends poorly constrained.
-
-![Al Madinah (Saudi Arabia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 121 of 124 accepted records. The largest gap between station bearings spans 32.3° clockwise from 326.1°. It accounts for **0.000261 km³ (3.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

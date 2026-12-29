@@ -53,9 +53,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Survey) · Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)
+Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 85 observations · **0.6466 km³ of bulk fallout** includes 0.3752 km³ inside the 2.38 cm isopach and 0.2714 km³ (42.0%) in the segmented exponential tail. The extended-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.613 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6466 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -64,8 +64,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/makushin-driftwood-lerner-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 58 partial
 
 The 2 cm contour encloses 79 of 85 sites. The 128 cm loop sits in the northern valleys and the long north-northeast lobe projects over unsampled sea. The model gives 2.48 and 2.64 cm at AL09-18 and AL09-19, far below the reported 15 cm minimum and 19 cm measurement near Dutch Harbor. The perimeter required extension. **Limited contour support (extended-perimeter).**
-
-![Makushin, Driftwood Pumice (Unalaska, Alaska) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 79 of 85 accepted records. The largest gap between station bearings spans 57.7° clockwise from 177.7°. It accounts for **0.0118 km³ (1.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

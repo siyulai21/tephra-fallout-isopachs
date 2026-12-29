@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Survey) · LP2-A precursor and Plinian falls, with marine V-1 ash
+LP2-A precursor and Plinian falls, with marine V-1 ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 21 observations · **3.054 km³ of bulk fallout** includes 1.618 km³ inside the 45.3 cm isopach and 1.436 km³ (47.0%) in the segmented exponential tail. The quarter-perimeter screen retains 19 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 2.947 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.054 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/lower-pumice-2-phases.csv) · [21 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 20 complete, 1 partial
 
 The 32 cm outline encloses 19 of 21 sites. The eastern lobe reaches Anafi. Prassa has strong leverage and omitting KL51 reduces the survey volume by about a fifth. The much thinner distal ash has little direct support.
-
-![Lower Pumice 2 (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 32 cm outer contour encloses 19 of 21 accepted records. The largest gap between station bearings spans 140.8° clockwise from 206.3°. It accounts for **0.0382 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

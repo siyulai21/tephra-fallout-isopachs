@@ -30,7 +30,7 @@ The dissertation matched the [source manifest](reaudit/source-manifest.csv). The
 
 ## Previous field decisions
 
-**Current primary survey** · [268 sites and holdout scores](../../../eruptions/pinatubo-1991-layer-c/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/pinatubo-1991-layer-c/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [268 sites and holdout scores](../../../eruptions/pinatubo-1991-layer-c/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/pinatubo-1991-layer-c/README.md)
 
 [Station overlays and visit checks](OVERLAYS.md) document which measurements belong to the same physical section. The [Koyaguchi residuals](koyaguchi-overlay.csv) cover all 52 station positions. The [Paladio-Melosantos links](paladio-overlay.csv) give two registration checks for each accepted match.
 

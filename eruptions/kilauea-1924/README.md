@@ -28,9 +28,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kilauea-1924/Survey) · Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
+Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 196 observations · **0.002727 km³ of bulk fallout** includes 0.001907 km³ inside the 1.19 cm isopach and 0.0008198 km³ (30.1%) in the segmented exponential tail. The quarter-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.00269 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.002727 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -39,8 +39,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/kilauea-1924-phases.csv) · [196 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 186 complete, 10 partial
 
 The inner rings cross the dense arc around the crater. The wider northeast oval extends well outside that arc. Nearby measurements vary more than the smooth contours.
-
-![Kīlauea (Hawaiʻi, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 191 of 196 accepted records. The largest gap between station bearings spans 24.7° clockwise from 331.7°. It accounts for **0.00013 km³ (4.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

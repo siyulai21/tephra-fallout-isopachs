@@ -14,9 +14,7 @@ Use the same accepted input for the fit, maps and volume estimates. Geographic d
 
 ```sh
 python -m pytest -q
-python -m scripts.wrapped_archive --comparisons
-python -m benchmarks.wrapped_angular.verify
 python scripts/check_repository_navigation.py
 ```
 
-[Project home](README.md) · [Source map](src/README.md) · [Agent instructions](AGENTS.md)
+[Historical verification](docs/methods/model-retirement.md#reproduce-or-retrieve-an-older-result) · [Project home](README.md) · [Source map](src/README.md) · [Agent instructions](AGENTS.md)

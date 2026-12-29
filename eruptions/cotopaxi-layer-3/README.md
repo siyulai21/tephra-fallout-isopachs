@@ -20,9 +20,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3/Survey) · Entire Layer 3 pumice fall including the upper lithic-rich bed
+Entire Layer 3 pumice fall including the upper lithic-rich bed
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **0.6253 km³ of bulk fallout** includes 0.3998 km³ inside the 26.9 cm isopach and 0.2255 km³ (36.1%) in the segmented exponential tail. The extended-perimeter screen retains 9 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.554 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.6253 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -31,8 +31,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/cotopaxi-layer-3-phases.csv) · [18 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 18 complete, 0 partial
 
 The elongated western lobe closes tightly east of the vent. The 16 cm and 32 cm tips extend well beyond the thickest sampled zone. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (extended-perimeter).**
-
-![Cotopaxi Layer 3 (Ecuador) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 16 cm outer contour encloses 18 of 18 accepted records. The largest gap between station bearings spans 286.6° clockwise from 312.2°. It accounts for **0.0629 km³ (10.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -6,7 +6,7 @@
 
 **Check before use.** More than half of the estimate depends on extrapolation. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2) for the whole section and any supported phases. The statistics here describe the source survey.
 
 ## Withheld field observations
 

@@ -24,7 +24,7 @@ from .maps import render
 from .surface import product_surface
 from .validation import folds, summarize
 
-FILES = ("median-grid.npz", "deposit.png", "deposit.json", "thickness-area.csv", "sites.csv",
+FILES = ("median-grid.npz", "deposit.json", "thickness-area.csv", "sites.csv",
          "support.json", "archive-probes.json", "folds.csv", "partitions.json", "report.json", "README.md")
 
 
@@ -62,7 +62,6 @@ def verified(folder, expected):
                     and all(native[k] == expected[k] for k in ("model", "protocol", "input_sha256"))
                     and archive["inventory_sha256"] == expected["inventory_sha256"]
                     and native["median_grid_sha256"] == hashes["median-grid.npz"]
-                    and native["figure_sha256"] == hashes["deposit.png"]
                     and native["thickness_area_sha256"] == hashes["thickness-area.csv"])
     except (OSError, ValueError, KeyError, TypeError, EOFError):
         return False
@@ -120,7 +119,7 @@ def calculate(path, folder, output):
             return _volumes(folder, output, data, meta)
 
 
-def publish(folder, edition, data, meta, surface, validation):
+def publish(folder, edition, data, meta, surface, validation, *, slug=None):
     """Write into a fresh staging directory. Install the signed volume receipt last."""
     from .pages import packet_page
 
@@ -146,7 +145,7 @@ def publish(folder, edition, data, meta, surface, validation):
                   validation=summarize(frame), conditional_interval95_km3=None,
                   volume_uncertainty="Pointwise quantile integrals only. No joint spatial draws.")
     write_json(folder / "report.json", report)
-    (folder / "README.md").write_text(packet_page(report, receipt, geometry), encoding="utf-8")
+    (folder / "README.md").write_text(packet_page(report, receipt, geometry, slug=slug), encoding="utf-8")
     write_json(folder / "artifacts.json", dict(identity=edition, artifacts_sha256={p: digest(folder/p) for p in FILES}))
     if not verified(folder, edition):
         raise ValueError("Inconsistent publication receipt")
@@ -177,7 +176,7 @@ def fit_dataset(path, output, name=None, resume=False, archives=None, numerics="
             stage = Path(tmp)
             validation = folds(path, data, meta, record["slug"] if record else Path(path).stem, method=method)
             surface = product_surface(data, meta, path=path, archives=archives, method=method)
-            report = publish(stage, edition, data, meta, surface, validation)
+            report = publish(stage, edition, data, meta, surface, validation, slug=record["slug"] if record else None)
             for filename in (*FILES, "volume-methods", "artifacts.json"):
                 os.replace(stage / filename, folder / filename)
         return report

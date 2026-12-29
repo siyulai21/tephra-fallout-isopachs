@@ -48,9 +48,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Survey) · Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence
+Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequence
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **867.2 km³ of bulk fallout** includes 511.2 km³ inside the 8 cm isopach and 356.1 km³ (41.1%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 873 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 867.2 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -59,8 +59,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/whakamaru-rangitawa-phases.csv) · [37 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 7 partial
 
 The 4 cm line encloses 34 of 37 sites and extends east across an unsampled ocean sector. The 256 cm line misses both 350 cm measurements. At PS75/100-4 the field gives 7.3 cm against a diffuse 2 cm bed. At DSDP 591 it gives 2 cm against 25 cm. The poorly constrained outer tail supplies 41% of the estimate.
-
-![Whakamaru, Rangitawa Tephra (New Zealand) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 34 of 37 accepted records. The largest gap between station bearings spans 71.2° clockwise from 330.2°. It accounts for **116 km³ (13.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

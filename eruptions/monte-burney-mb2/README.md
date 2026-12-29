@@ -22,9 +22,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#monte-burney-mb2/Survey) · MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores
+MB2 fallout in Patagonia including Lakes Tamar and Stewart and the fjord cores
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 35 observations · **12.22 km³ of bulk fallout** includes 2.932 km³ inside the 2.38 cm isopach and 9.287 km³ (76.0%) in the segmented exponential tail. The sparse-brackets screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 9.897 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 12.22 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -33,8 +33,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/monte-burney-mb2-phases.csv) · [35 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 34 complete, 1 partial
 
 The 2 cm contour encloses all 35 sites along the southeastern sector. The map gives about 3.7 cm at both Stewart marks against about 1.5 cm in each core. The symbols overlap at map scale. Shared lake processes and a long extrapolated tail limit confidence in the total. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
-
-![Monte Burney MB2 (southern Patagonia, Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 35 of 35 accepted records. The largest gap between station bearings spans 260.7° clockwise from 202.9°. It accounts for **1.49 km³ (12.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

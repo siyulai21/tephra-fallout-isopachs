@@ -24,9 +24,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sii-aks-1700/Survey) · Satellite and main-cone primary tephra fall
+Satellite and main-cone primary tephra fall
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 118 observations · **0.001802 km³ of bulk fallout** includes 0.001727 km³ inside the 1.19 cm isopach and 7.54e-05 km³ (4.2%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.001793 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.001802 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -35,8 +35,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/sii-aks-1700-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 93 complete, 25 partial
 
 The compact vent loops open north-northeast. The gradient on the western traverse is well sampled. Few observations approach the northern tip of the 1 cm outline. **Limited contour support (extended-perimeter).**
-
-![Sii Aks (Tseax, Canada) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 115 of 118 accepted records. The largest gap between station bearings spans 26.7° clockwise from 206.8°. It accounts for **3.04e-05 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

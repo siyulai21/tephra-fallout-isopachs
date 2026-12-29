@@ -20,9 +20,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-su-1/Survey) · Whole SU-1 scoria fall from the southeast fissure, excluding cone deposits
+Whole SU-1 scoria fall from the southeast fissure, excluding cone deposits
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **0.07269 km³ of bulk fallout** includes 0.02799 km³ inside the 4.76 cm isopach and 0.04471 km³ (61.5%) in the segmented exponential tail. The sparse-brackets screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 0.05842 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.07269 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -31,8 +31,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/fuji-su-1-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 17 complete, 0 partial
 
 The 4 and 8 cm loops close around the fissure and extend east, reaching farthest at 95°. Near the vent the 8 cm line includes all three southern sites, but the mapped 12 cm at GS-FJ-13 exceeds the measured 8 cm. At intermediate scale it smooths the 23 cm Subashiri maximum to 11 cm. At full extent Midono and Shibanta in Oyama lie outside the 8 cm line despite beds of 12 and 13 cm. The 4 cm loop extends beyond the 2 cm bed at Gotemba. A 310° bearing gap and 62% extrapolated tail leave the width and volume poorly constrained. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
-
-![Fuji, Subashiriguchi-Umagaeshi 1 eruption (Japan) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 17 of 17 accepted records. The largest gap between station bearings spans 310.0° clockwise from 133.6°. It accounts for **0.0345 km³ (47.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

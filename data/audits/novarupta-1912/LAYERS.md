@@ -1,6 +1,6 @@
 # What does a thin ash sample represent?
 
-**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Current map](../../../eruptions/novarupta-1912/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912)
 
 [Four new Katmai soil pits](SWAN.md) contribute three measured horizons and one upper limit. The 79-site comparison below preserves the earlier results.
 
@@ -28,7 +28,7 @@ The register retains 167 readings at 108 sections. The number judged complete ri
 
 ## Earlier island comparison
 
-**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/novarupta-1912/README.md)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
 
 The 95% prediction intervals cover all 19 distal measurements. The Isthmus profile replaces P-IZHUT in that holdout. The median still smooths the contrast between Kodiak and Shuyak. At Isthmus it predicts 8.35 cm against 20 cm observed. The pointwise quartile surfaces integrate to 10.8 and 32.14 km³. Segmented exponential, power and Weibull extrapolations give 15.43, 75.38 and 75.38 km³.
 

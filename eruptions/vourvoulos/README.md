@@ -42,9 +42,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Survey) · V-A pumice fall and probable undifferentiated LC21 ash
+V-A pumice fall and probable undifferentiated LC21 ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 30 observations · **0.1242 km³ of bulk fallout** includes 0.1086 km³ inside the 6.73 cm isopach and 0.01559 km³ (12.6%) in the segmented exponential tail. The extended-perimeter screen retains 14 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1224 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1242 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -53,8 +53,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/vourvoulos-phases.csv) · [30 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 0 partial
 
 The local rings spread widely east and west across the caldera. Rim outcrops constrain the near field, leaving the width and orientation of the outer marine contours uncertain. **Limited contour support (extended-perimeter).**
-
-![Vourvoulos (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 28 of 30 accepted records. The largest gap between station bearings spans 88.9° clockwise from 15.8°. It accounts for **0.0354 km³ (28.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

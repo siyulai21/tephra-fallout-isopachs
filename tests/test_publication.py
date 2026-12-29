@@ -109,27 +109,22 @@ def test_refuse_mixed_editions_and_changed_splits(tmp_path):
         packet.fit_dataset(record["path"], folder, resume=True)
 
 
-def test_only_explicit_primary_cases_can_publish_without_a_wrapped_archive(tmp_path):
+def test_publication_keeps_replay_separate_from_current_results(tmp_path):
     page = tmp_path / "README.md"
     old = {"slug": "historical"}
     new = {"slug": "new", "wrapped_archive": False}
-    with pytest.raises(FileNotFoundError):
-        catalogue.case_archive(old, page)
     with pytest.raises(ValueError, match="boolean"):
-        catalogue.case_archive(dict(new, wrapped_archive="false"), page)
-    assert catalogue.case_archive(new, page) == ""
-    page.write_text("Primary only\n")
-    with pytest.raises(ValueError):
-        catalogue.case_archive(old, page)
-    assert catalogue.case_archive(new, page) == ""
-    archive = "## Wrapped angular covariance archive\n\nOriginal evidence\n"
-    page.write_text("Primary\n\n" + archive)
-    assert catalogue.case_archive(old, page) == archive
-    with pytest.raises(ValueError, match="Refusing to remove"):
-        catalogue.case_archive(new, page)
+        catalogue.check_results(dict(new, wrapped_archive="false"), page)
+    for record in old, new:
+        catalogue.check_results(record, page)
+    archive = tmp_path / "results/wrapped-angular-covariance"
+    archive.mkdir(parents=True)
+    catalogue.check_results(old, page)
+    with pytest.raises(ValueError, match="Unexpected archived results"):
+        catalogue.check_results(new, page)
 
 
-@pytest.mark.parametrize("stray", ["wrapped-volumes.csv", "wrapped-angular-covariance/report.json",
+@pytest.mark.parametrize("stray", ["other-volumes.csv", "wrapped-angular-covariance/report.json",
                                    "second-fit/artifacts.json"])
 def test_missing_case_page_cannot_hide_existing_results(tmp_path, stray):
     record = {"slug": "new", "wrapped_archive": False}
@@ -137,12 +132,12 @@ def test_missing_case_page_cannot_hide_existing_results(tmp_path, stray):
     primary = tmp_path / "results" / catalogue.MODEL
     primary.mkdir(parents=True)
     (primary / "artifacts.json").write_text("{}")
-    assert catalogue.case_archive(record, page) == ""
+    catalogue.check_results(record, page)
     archived = tmp_path / "results" / stray
     archived.parent.mkdir(exist_ok=True)
     archived.write_text("historical output")
     with pytest.raises(ValueError, match="Unexpected archived results"):
-        catalogue.case_archive(record, page)
+        catalogue.check_results(record, page)
     assert archived.read_text() == "historical output"
 
 
@@ -156,7 +151,15 @@ def test_primary_publication_matches_each_map_and_case():
                 assert path.read_text(encoding="utf-8") == expected, path
     for record in datasets():
         folder = catalogue.folder_for(record)
+        atlas = f"(https://siyulai21.github.io/tephra-fallout-isopachs/#{record['slug']})"
+        for page in (folder, folder.parents[1]):
+            text = (page / "README.md").read_text(encoding="utf-8")
+            assert atlas in text
+            assert "## Wrapped angular covariance archive" not in text
+        assert not list(folder.glob("*.png"))
+        assert (folder / "volume-methods/thickness-area.png").is_file()
         receipt = json.loads((folder / "deposit.json").read_bytes())
+        assert "figure_sha256" not in receipt
         support = json.loads((folder / "support.json").read_bytes())
         field = read_grid(folder / "median-grid.npz")
         assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)

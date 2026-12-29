@@ -25,9 +25,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Survey) · Aguilera A1, whole primary fall in southern Patagonia
+Aguilera A1, whole primary fall in southern Patagonia
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 20 observations · **6.125 km³ of bulk fallout** includes 4.48 km³ inside the 0.5 cm isopach and 1.645 km³ (26.9%) in the segmented exponential tail. The extended-perimeter screen retains 16 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.763 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 6.125 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -36,8 +36,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/aguilera-a1-phases.csv) · [20 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 20 complete, 0 partial
 
 The 0.5 cm outline encloses 14 of 20 sites. The broad eastern lobe has sparse support near the Atlantic. Laguna Chiquita extends coverage northward as a mixed-bed ceiling. The two outer measured sites have high withheld error. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 14/20 records.**
-
-![Aguilera, A1 eruption (Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 0.5 cm outer contour encloses 14 of 20 accepted records. The largest gap between station bearings spans 219.6° clockwise from 168.3°. It accounts for **0.264 km³ (4.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -57,9 +57,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Survey) · Opening Plinian fall, Unit A, including the Yanagisako host limit
+Opening Plinian fall, Unit A, including the Yanagisako host limit
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 189 observations · **5.106 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7487 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.062 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.106 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -68,8 +68,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [306 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 99 complete, 207 partial
 
 The 2 cm Unit A outline encloses 184 of 189 sites and extends east over unmeasured water. At Yanagisako the field gives 1.86 cm against the 6 cm ceiling. Only eight sites constrain the inner panel. The overlying ash and the Kumano, Nojiri and Naka-ikemi markers constrain the wider eruption. Assigning the two thin Honshu beds to Unit A would overstate evidence for its distal reach. **Limited contour support (extended-perimeter).**
-
-![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 184 of 189 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.252 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
@@ -103,82 +101,3 @@ All volumes are bulk km³ for the named target. The native pointwise quartile ma
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 
 [Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/steered-phase-shapes/volume-methods/volume-methods.csv) · [Native median grid](results/steered-phase-shapes/median-grid.npz) · [Reconstruction files](results/steered-phase-shapes/README.md)
-
-## Wrapped angular covariance archive
-
-The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
-
-## Principal thickness dataset
-
-| Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
-|---:|---:|---:|---:|---:|
-| 187 | 159 | 18 | 0 | 10 |
-
-The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Of 186 fitted outcrops in the survey, 110 have component entries only for A4b and nine have no component entry. Missing entries do not establish absence.
-
-[Reported CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kikai-akahoya-pre-ky-reported.csv) · [Fitting CSV](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/kikai-akahoya-pre-ky-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya)
-
-## Volumes and geographic prediction
-
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
-|---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/README.md) | **4.28** | 3.05–6.24 | 2.62–12.2 | 1.113 | 85.6% |
-
-The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 139 of 159 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The 18 held-out minima have a mean one-sided negative log score of 0.990. The measured-bed score is 0.847.
-
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
-
-## Isopachs at three scales
-
-![Median thickness isopachs of Kikai–Akahoya eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/deposit.png)
-
-The 2 cm outer contour encloses 179 of 187 sites (95.7%). The 128 cm innermost contour encloses the vent and 20 sites in one footprint. Most constraints are northeast of the caldera. The Smithsonian reference point near Satsuma Iwojima approximates a source in the western caldera. The exact vent is uncertain. The marine and southern sectors have little direct coverage. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/kikai-akahoya/coverage.csv)
-
-**Geological review. Defer interpreting the affected feature.** Only a southwest sliver of 16 cm shows, while 32–128 cm leave the frame with Heikenojo’s 73 cm bed inside 128 cm. The 128 cm line narrows beside the vent then bulges east beyond Takeshima, while the 2–64 cm arcs leave the frame across unsampled sea. The 32–128 cm core points east of thick Kyushu sections and 2–16 cm sweep offshore, with 2 cm reaching 101 km past the easternmost site. Seek Unit A marine sections east of Kyushu and check whether the assumed vent and Iwojima minima control the bend near the source.
-
-### Direction and field support
-
-The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.191 km³ (4.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
-
-Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
-
-| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
-|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 210 km | 72.0° | 3/152 | 0/18 | 2 | 0 |
-| 4 | 169 km | 72.0° | 6/140 | 0/18 | 3 | 0 |
-| 8 | 133 km | 70.5° | 6/122 | 0/18 | 2 | 0 |
-| 16 | 102 km | 70.5° | 12/90 | 1/12 | 2 | 0 |
-| 32 | 74.6 km | 70.5° | 24/53 | 3/10 | 0 | 0 |
-| 64 | 50.4 km | 70.5° | 7/14 | 0/4 | 0 | 0 |
-| 128 | 28.6 km | 69.0° | 0/5 | 0/4 | 2 | 2 |
-
-<!-- end of generated contour table -->
-
-## Thickness–√area extrapolations
-
-![Bulk airfall volume alternatives for Kikai–Akahoya eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
-
-| Bulk volume calculation | km³ |
-|---|---:|
-| Whole-Earth integration | 4.28 |
-| Multi-segment exponential | 3.8 |
-| Power law | 229 |
-| Weibull | 3.46 |
-
-The survey-majority screen retains 19 contour ranks. The power law assigns 226 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
-
-The target is the opening Plinian A sequence. It excludes Unit B currents, later Akahoya ash, tsunami deposits and reworked material. Ten intervals allow for uncertain emplacement of A2 and, at some sites, discrepancies between measured totals and component sums. At [Komoriko](../../data/audits/kikai-akahoya/README.md#which-beds-enter) the 94.5–134.5 cm interval accounts for 5 cm of A2 and a further 35 cm missing from the component sheets. The resulting bulk volume describes a portion of the VEI 7 event.
-
-## Sensitivity to field decisions
-
-Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 4 cm crossing sampled every 5 km on bearing 43.8°.
-
-| Survey choice | Sites | Median integral (km³) | Median at KA-2023020516 (cm) | 4 cm reach (km) |
-|---|---:|---:|---:|---:|
-| Accepted sites | 187 | 4.28 | 223 | 115 |
-| Omit all A2 mixtures | 177 | 4.35 | 240 | 115 |
-| Omit the three Iwojima minima | 184 | 4.73 | 56.1 | 115 |
-| Omit three incomplete sections | 184 | 4.91 | 236 | 115 |
-| Use only individual preserved components | 187 | 4.27 | 221 | 115 |
-
-[All sensitivity refits](../../data/audits/kikai-akahoya/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/kikai-akahoya/localities.csv) · [Omitted site inventory](../../data/audits/kikai-akahoya/archive-sites.json)

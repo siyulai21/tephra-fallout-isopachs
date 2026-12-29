@@ -1,6 +1,6 @@
 # Retire five experimental fallout predictors
 
-This development comparison selected **Angular Reach + transport trend** for publication and **Angular Reach + smooth narrow** as its second choice. The current publication uses [gap and flank thinning](regional-flanks.md). Explicit Wrapped and original Angular Reach controls remain available for paired comparisons. Both preferred variants use the same Wrapped angular covariance implementation and train on the same accepted observations. Retain its shared regional covariance code. The regional overlap experiment used a separate Gaussian process.
+This development comparison selected **Angular Reach + transport trend** for publication and **Angular Reach + smooth narrow** as its second choice. [Gap and flank thinning](regional-flanks.md) followed that comparison. See [single-field SPS](steered-single-field.md) and the [section workflow](section-evidence.md) for current publication. Explicit Wrapped and original Angular Reach controls remain available for paired comparisons. Both preferred variants use the same Wrapped angular covariance implementation and train on the same accepted observations. Retain its shared regional covariance code. The regional overlap experiment used a separate Gaussian process.
 
 The [pre-cleanup edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f) retains the retired predictors, their tests and previously published packets. This [supervisor directive](https://github.com/siyulai21/tephra-fallout-isopachs/issues/293) concerns the 38 matching edition pairs. New eruption submissions have their own review.
 
@@ -40,13 +40,16 @@ These are development tests on familiar surveys. Lower forecast loss has equal s
 
 Use the pinned edition for the retired code. Its benchmark command supports the formerly registered models on the same signed splits. The regional variants use the configurations and commits in [Regional overlap](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive). Use a fresh output directory. The older 37-case sparse snapshot uses an earlier Tambora edition and precedes St. Vincent. The consolidated table uses both refits from the later 38-case edition.
 
-The live per-eruption results now contain one reconstruction tree at the designated primary path. The earlier 38 Wrapped packets and four Campanian sensitivity packets are pinned in Git. Open their link from the case page or restore selected files into a separate reference directory. Existing posterior and atlas releases remain addressable.
+The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) shows current reconstructions. The [last combined catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6964d35c8ba4e8b76575727ebc828cd6692d620e/eruptions) preserves the earlier case pages. Its [comparison index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/comparisons/README.md#catalogue-results) links the 38 wrapped volume estimates, survey extents and thin fallout analysis.
+
+For an exact historical check, open a separate checkout at the [last combined edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6964d35c8ba4e8b76575727ebc828cd6692d620e). Use that edition’s test dependencies, commands and matching registry. The following commands belong to that checkout only.
 
 ```sh
-python scripts/wrapped_archive.py --case mount-st-helens-1980 --output results/wrapped-archive
-tephra-isopachs review mount-st-helens-1980 --model angular-reach+transport-trend \
-    --baseline wrapped-angular-covariance --reference results/wrapped-archive/eruptions \
-    --output results/helens-archive-comparison
+python -m scripts.wrapped_archive --comparisons
+python -m benchmarks.wrapped_angular.verify
+python -m benchmarks.wrapped_angular.field_validation --verify
+python -m benchmarks.wrapped_angular.survey_extent --verify
+python -m benchmarks.research_status --verify
 ```
 
-The restoration command reads local Git history if it has the pinned edition. In a shallow checkout it fetches the pinned trees and the required blobs in a temporary repository. Use `--offline` to require local objects. Replay and tests can restore the same ignored files at their historical paths. This preserves signature verification without adding a second tracked result tree.
+Those checks compare the signed inputs, predictions and integrals against the original 38 packets and summaries. Keep the historical files in that checkout. The current atlas uses the [section workflow](section-evidence.md).

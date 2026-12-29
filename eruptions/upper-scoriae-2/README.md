@@ -47,9 +47,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Survey) · US2-A pumice and undifferentiated marine tephra including the Anafi Basin
+US2-A pumice and undifferentiated marine tephra including the Anafi Basin
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **1.224 km³ of bulk fallout** includes 0.3062 km³ inside the 6.73 cm isopach and 0.9179 km³ (75.0%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.331 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.224 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -58,8 +58,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/upper-scoriae-2-phases.csv) · [27 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 12 complete, 15 partial
 
 The 1 cm outline encloses all 27 sites. Anafi thickens the eastern lobe beyond the rim. The Anhydros minima fall near one another. The estimate drops by a third without the Anafi lapilli and the tail remains weakly constrained. **More than half of the estimate depends on extrapolation.**
-
-![Upper Scoriae 2 (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 27 of 27 accepted records. The largest gap between station bearings spans 96.1° clockwise from 267.5°. It accounts for **0.0595 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

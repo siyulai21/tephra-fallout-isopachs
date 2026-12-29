@@ -22,9 +22,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Survey) · Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash
+Akutan tephra, including basal ash, scoria, lithic lapilli and fine ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 15 observations · **0.5047 km³ of bulk fallout** includes 0.4281 km³ inside the 1.68 cm isopach and 0.07652 km³ (15.2%) in the segmented exponential tail. The limited-perimeter screen retains 22 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.4947 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.5047 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -33,8 +33,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/akutan-1600-phases.csv) · [15 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 4 partial
 
 The 0.5 cm loop reaches 119 km SSW. The eastern flank described by Waythomas falls largely in a 168° gap that supplies 38% of volume. The 64 cm loop reaches both southwest stacks, but the map gives only 105 cm at Flat Bight (≥150) and 1.89 cm at 23MKJFL566 (≥10, uncertain contact). Omitting the Long Valley sampling minimum lowers volume from 0.505 to 0.323 km³. Wide held-out intervals cover eight measured beds. No outer distance test was feasible. Power-law continuation gives 1.41 km³. **Limited contour support (limited-perimeter).**
-
-![Akutan, younger caldera eruption (Aleutian Islands, Alaska) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 0.5 cm outer contour encloses 15 of 15 accepted records. The largest gap between station bearings spans 168.3° clockwise from 33.1°. It accounts for **0.191 km³ (37.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

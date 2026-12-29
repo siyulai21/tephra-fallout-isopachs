@@ -374,7 +374,7 @@ The SMOR omission raises the integral by 7.0% to 75.60 km³ and shifts the NW cr
 
 ## Onekotan edition before the Paramushir observations
 
-The [Onekotan map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/deposit.png) uses 49 regional observations. There are 73 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [65.3092 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) to **67.9593 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [Onekotan map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/kurile-lake-ko/README.md) uses 49 regional observations. There are 73 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [65.3092 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/kurile-lake-ko/results/angular-reach+regional-flanks/README.md) to **67.9593 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The 1 cm display floor includes only 41 of 49 sites. The southern turn reaches Onekotan, where the 8.83 cm median lies within the 7–11 cm log estimate. Its continuation past the island and the far northern closure lack comparable constraints. Keep the coverage warning.
 

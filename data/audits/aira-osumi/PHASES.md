@@ -271,7 +271,7 @@ In the Korean `울릉분지` logs, [Park et al. (2005), Fig. 2 and §4](https://
 
 ## Previous reconstruction · 26 December 2026
 
-The [survey of 26 December](https://github.com/siyulai21/tephra-fallout-isopachs/blob/815f20d49435d62e877b513f346eacced81519de/data/inputs/aira-osumi-ulleung-reported.csv) had 214 stations. Angular Reach with regional flanks gives a median-map bulk volume of **276.787 km³**, compared with [276.233 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json)
+The [survey of 26 December](https://github.com/siyulai21/tephra-fallout-isopachs/blob/815f20d49435d62e877b513f346eacced81519de/data/inputs/aira-osumi-ulleung-reported.csv) had 214 stations. Angular Reach with regional flanks gives a median-map bulk volume of **276.787 km³**, compared with [276.233 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) on the previous survey. [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/README.md) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json)
 
 The H-16 median of 9.65 cm falls short of the observed 23 cm minimum. The fitting input uses that minimum as a point while the source register keeps the lower bound. The split into two airborne units contributes one survey weight. Geographic coverage of measured sites falls from 66.7% to 59.1% at nominal 95%. This local failure warrants caution even though the outer score improves. Fold membership changed. IODP-U1428A moved from block 2 to block 0 and G003 from block 0 to block 1. H-16 entered block 2 as a minimum. Block 0 now misses all four measured values at nominal 95%, with measured loss 5.538. The geographic average weights the four blocks equally.
 
@@ -295,7 +295,7 @@ The tables give negative log loss by observation type and nominal 95% coverage f
 | Quadrants | 2.047 (41) | 84.4% | 0.969 (157) | 0.432 (3) | 4.037 (12) |
 | Outer distance band | 2.341 (34) | 97.1% | 3.209 (7) | 0.217 (3) | 4.756 (10) |
 
-**Archived primary survey** · [214 sites and holdout scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+**Archived primary survey** · [214 sites and holdout scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/README.md)
 
 The 26 December edition included 263 readings in 231 sections. [Tōji Taguchi A](../Sakurajima-Satsuma/uenohara.md) adds 17 cm of AT1 and 6 cm of airborne ash of uncertain Tsumaya affinity at one H-16 section. Use a single 23 cm minimum for the fit. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan.
 
@@ -340,7 +340,7 @@ Outer measured coverage rises from 8/30 to 32/33 and log loss falls from 4.261 t
 
 The [pre-Biwa register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/aira-osumi-pre-biwa-phases.csv) underlies the figures below.
 
-**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/README.md)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
 
 Only eight of the 30 measured outer beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
 
@@ -513,7 +513,7 @@ Using the [same fitting commands](../../README.md) after excluding KM99-10, all 
 
 ## Regional fit after the field review
 
-The [historical map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png) uses 213 regional observations. There are 261 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [276.4898 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) to **276.2328 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [historical map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aira-osumi/README.md) uses 213 regional observations. There are 261 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [276.4898 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) to **276.2328 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The 4 cm line encloses 199 of 213 sites. Broad offshore closure contrasts with a tight eastward proximal gradient. The Matsumoto proxy yields 39.13 cm against the logged 18 cm. Five 01GHP markers constrain the western basin, but quadrant coverage and distal minima remain limitations.
 

@@ -4,7 +4,7 @@
 
 The current survey uses 162 observations. The 515-row phase register has SHA-256 `8e8e679f70587158cd98c4fca5ae2637f58c914a24f729f750c156f5a1fbbb5f`. Earlier counts and hashes below refer to their respective editions.
 
-**Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -14,7 +14,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**[Primary map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
+**[Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
 
 Only eight sections give whole-deposit measurements. The outer holdout contains just one measured bed and 34 minima. A 248° gap in station bearings leaves much of the map unconstrained.
 
@@ -191,7 +191,7 @@ The geographic score improves on average, although the held-out SPEED reading it
 
 ## Reading the figures
 
-The [69-site atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5de5da3ff0c02fd95cdf4ac64723fc3adbb84bcf/eruptions/fuji-1707/observations/README.md) shows the Speedway edition. We checked the overview, near-vent locator and four detail plates. In [plate 4](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5de5da3ff0c02fd95cdf4ac64723fc3adbb84bcf/eruptions/fuji-1707/observations/detail-04.png), row 26 shows the 3.5 cm measurement. We also checked the thickness–area curve and all three isopach views. The proximal, intermediate and wide frames show 17, 62 and 67 sites respectively. The two farthest sites lie outside the wide frame and remain in the fit. The 1 cm contour contains 66 sites. The small 64 cm ring around the vent has no room for a label and contains just row 38 (MK-4). Its assignment to A remains uncertain. Only page 9 changed in a raster comparison of all 31 [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) pages with the previous edition.
+The [69-site atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5de5da3ff0c02fd95cdf4ac64723fc3adbb84bcf/eruptions/fuji-1707/observations/README.md) shows the Speedway edition. We checked the overview, near-vent locator and four detail plates. In [plate 4](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5de5da3ff0c02fd95cdf4ac64723fc3adbb84bcf/eruptions/fuji-1707/observations/detail-04.png), row 26 shows the 3.5 cm measurement. We also checked the thickness–area curve and all three isopach views. The proximal, intermediate and wide frames show 17, 62 and 67 sites respectively. The two farthest sites lie outside the wide frame and remain in the fit. The 1 cm contour contains 66 sites. The small 64 cm ring around the vent has no room for a label and contains just row 38 (MK-4). Its assignment to A remains uncertain. Only page 9 changed in a raster comparison of all 31 atlas pages with the previous edition.
 
 ## How stable is the upper limit?
 

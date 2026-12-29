@@ -45,7 +45,7 @@ $$
 D_h=2\times10^{-5}\frac{h}{k^2}\left[1+kb-(1+kX)e^{-k(X-b)}\right].
 $$
 
-For anchors below 1 cm, subtract the mapped volume enclosed at 1 cm from the exponential total. This keeps the relevant mapped band. The primary table uses [survey integrals](../survey-extent.csv) for direct quantities. Areas come from the grid or the released contour calculation and can differ slightly on the same map. The archived `distal_km3` covers everything below the anchor. At Novarupta its 4.458 km³ includes 1.724 km³ in the 1 to <2 cm band.
+For anchors below 1 cm, subtract the mapped volume enclosed at 1 cm from the exponential total. This keeps the relevant mapped band. The primary table uses [survey integrals](https://github.com/siyulai21/tephra-fallout-isopachs/blob/fea776a7dbccc85af3688a57fa5afac9869ffbed/comparisons/README.md#catalogue-results) for direct quantities. Areas come from the grid or the released contour calculation and can differ slightly on the same map. The archived `distal_km3` covers everything below the anchor. At Novarupta its 4.458 km³ includes 1.724 km³ in the 1 to <2 cm band.
 
 Use revision `b6db2bcd911d5685750c50400b17e2b0b14fa94f` with the [tested packages](../../benchmarks/README.md). Use `--output results/exponential-check` instead of `--verify` for a fresh table and graphic. Each principal row is marked in `exponentials.csv`. The threshold file gives nested volumes. Do not add them.
 

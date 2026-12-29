@@ -34,8 +34,12 @@ def test_strict_cutoff_and_clipped_rays(level):
 
 
 def test_anchor_below_one_keeps_an_extra_mapped_band():
-    with (tails.ROOT / "comparisons/survey-extent.csv").open() as f:
-        survey = next(r for r in csv.DictReader(f) if r["eruption"] == "b-tm")
+    from benchmarks.wrapped_angular import wrapped_records
+    from benchmarks.wrapped_angular.survey_extent import case_result
+    from src.empirical_isopach.core.catalog import datasets
+
+    record, = [r for r in wrapped_records(datasets()) if r["slug"] == "b-tm"]
+    survey = case_result(record)
     row = next(r for r in tails.compare(survey) if r["principal"])
     assert row["anchor_cm"] < 1.
     folder = tails.packet("b-tm") / "volume-methods"

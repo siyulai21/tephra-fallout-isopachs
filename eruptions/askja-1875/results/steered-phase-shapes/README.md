@@ -6,7 +6,7 @@
 
 **Check before use.** Reported minima establish spatial support for this fit. Their full bed thicknesses are unknown. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875) for the whole section and any supported phases. The statistics here describe the source survey.
 
 ## Withheld field observations
 

@@ -49,9 +49,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kurile-lake-ko/Survey) · Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk
+Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 67 observations · **79.22 km³ of bulk fallout** includes 52.66 km³ inside the 0.841 cm isopach and 26.56 km³ (33.5%) in the segmented exponential tail. The extended-perimeter screen retains 26 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 72.95 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 79.22 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -60,8 +60,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/kurile-lake-ko-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 77 complete, 8 partial
 
 Seven nested loops extend north past Magadan. The western Okhotsk site LV28-43-5 maps at 3.9 cm against a conditional 3 cm minimum. Large gaps remain across the sea and east of the peninsula. **Limited contour support (extended-perimeter).**
-
-![Kurile Lake KO (Kamchatka, Russia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 61 of 67 accepted records. The largest gap between station bearings spans 68.4° clockwise from 20.5°. It accounts for **8.11 km³ (10.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
