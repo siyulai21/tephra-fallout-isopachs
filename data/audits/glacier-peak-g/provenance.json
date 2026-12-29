@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c"
+      "sha256": "20a80ce3f60e3166845ba7e976ccded7d336e5861cb51feda381fc13387127a0"
     }
   },
-  "fitting_sha256": "cc0229be1d2f5a55fa73a791077a7bc187bf609cc7e3f46727755b1ea3644015",
-  "rows_fitted": 46,
-  "distinct_fitted_coordinates": 44,
+  "fitting_sha256": "e7659a0f4dfcca84762e39456673c11cd05673367b892d48ae3108b43db3b36a",
+  "rows_fitted": 45,
+  "distinct_fitted_coordinates": 43,
   "reported_events": {
     "upper_limit": 8,
-    "measurement": 27,
+    "measurement": 26,
     "interval": 8,
     "lower_limit": 3
   },
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 43,
+      "complete": 42,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 44,
+      "complete": 43,
       "partial": 3
     }
   },
@@ -49,7 +49,6 @@
     "G09-057",
     "G09-059",
     "G09-061",
-    "G09-070",
     "HER14-DIS"
   ],
   "source_sha256": {
@@ -74,11 +73,14 @@
     "13_1364_2877.png": "59aa15ae5b6550cf6c85387184d22e0b0fc586723bb29a75c68a562a9ee3fc80",
     "13_1364_2878.png": "f8531b15f7be1ee68feb222b113f07ceca1524208633d5352079a71f54672c15",
     "13_1365_2877.png": "867f0b0da034498353357e2c57c6092ba35d2f3e90b08568a8eeffc395eb2e6a",
-    "13_1365_2878.png": "daba6c5c462b587024e879b37c01f2226f9cb636c254f9e58047a86c3d71a891"
+    "13_1365_2878.png": "daba6c5c462b587024e879b37c01f2226f9cb636c254f9e58047a86c3d71a891",
+    "Busacca 1992 abstract page": "3606f82b78da11142ae29c838b470c8c1027a30919b350269d7d0042f153bbcb"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c",
-    "inputs/glacier-peak-g-phases.csv": "4975f57d5c869e0ffccef67c6b7e6a585878d08afcab8ffe848a01dafaace83b",
-    "audits/glacier-peak-g/stations.csv": "d3bb6708c434d97f66a0fb9326d2172425909b519d952faec17c553eb8477e06"
-  }
+    "inputs/glacier-peak-g-reported.csv": "20a80ce3f60e3166845ba7e976ccded7d336e5861cb51feda381fc13387127a0",
+    "inputs/glacier-peak-g-phases.csv": "07b0a09b3192fd1be66167086535632ac346e6183ef7e86a3a441900af858d71",
+    "audits/glacier-peak-g/stations.csv": "f100031ef8c0cf4b9eee4926b31f46971a4dd7d35a9185e0fe657992dd6d3435",
+    "audits/glacier-peak-g/sensitivity.csv": "fd729050c84eb62bbd300d2cbd33ffca031c8e94d6a614aa5ab1aa38593814e6"
+  },
+  "accounts": "audits/glacier-peak-g/README.md"
 }

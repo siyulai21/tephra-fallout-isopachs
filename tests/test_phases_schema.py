@@ -5292,7 +5292,12 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     groups = sections(slug)
     assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
-    assert len(groups) == len(total) == 46
+    assert set(total) == set(groups)
+    # Kuehn S1 p. 4 gives AW-1A a depth to base of 0.5 m and no thickness.
+    assert not inventory["70"] and "G09-070" not in total
+    for r in records:
+        if r["SectionID"]:
+            assert r["Thickness_cell_cm"].strip(), r["Key"]
     assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
         inventory["49"]: ["1", "2"]}
     assert total[inventory["49"]]["Thickness"] == "3"
