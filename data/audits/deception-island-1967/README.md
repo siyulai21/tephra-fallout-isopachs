@@ -53,3 +53,37 @@ The remaining 81 readings cover the full event. Baker et al. pp. 26–28 describ
 [Design and fold membership](design.json) use the registered principal input and the standard four spatial blocks plus the distal holdout. Keep the full section together. Reserve these scores for assessment. Do not tune to them. Compare the published section SPS solution to diagnostic full-sample refits on the same policy. Inspect the southeast thinning, late eastern extent, western fan, island versus land origin, local maxima, contour closure, observation coverage and unsupported tail. The historical contours and volumes reuse field evidence and cannot validate the result independently.
 
 Omit each section and the listed groups. Compare island and midpoint origins, end-tick x and west-edge y calibration, and four coherent 200 m shifts relative to the vent. Test all nine Fig. 15 totals in lieu of logs, the E/F group alone, location offsets alone, a certain B tie, pooled whole sections, and yellow thickness ±0.5 cm. Stress T04, potential loss at Telefon Bay, Pendulum Cove and S02/S04 as minima, and possible vent admixture as ceilings. Flag >20% changes in whole or joint volume or maximum 1 or 2 cm reach, and factors ≥2 at original survey positions. Inspect the original readings before any change. These diagnostics measure sensitivity, without supplying holdout scores or confidence limits.
+
+## Geological review
+
+[Case and volume table](../../../eruptions/deception-island-1967/README.md) · [Whole field](../../../docs/sections/deception-island-1967.json) · [Joint fields and coverage](../../../docs/phases/deception-island-1967.json)
+
+The single field integrates to **0.02242 km³** of bulk fallout, including 0.00338 km³ (15.1%) beyond the 2.38 cm join. The independent quadrature gives 0.022415366 km³ versus 0.022415372 km³. Both the single and joint estimates are well below Baker's roughly 0.05 km³ and the Chilean 0.052 km³. The single source approximation misses the separate western maximum over the new island. The survey supplies little control on Port Foster, vent construction or the offshore continuation. Historical integrations extend into those gaps. Agreement with the published volumes was never a fitting criterion.
+
+The joint sum of 0.02608 km³ includes 0.01120 km³ of unassigned excess. The three mapped packages account for 0.01489 km³. The excess measures the discrepancy with the named fields. It has no independent phase attribution. Joint extrapolates 44.9% of its volume and the named subtotal 68.3%. The Yellow layer alone extrapolates 86%. Each component's quadrature differs by less than 0.00000001 km³. Numerical agreement cannot establish the size of the unconstrained tails.
+
+| Field | Outer to inner (cm) | Within outer | Longest outer reach (km, bearing) |
+|---|---:|---:|---:|
+| Whole deposit | 2–128 | 87/90 | 11.99, 130° |
+| Joint | 4–128 | 82/90 | 10.43, 133° |
+| Named subtotal | 1–16 | 83/90 | 19.67, 135° |
+| Below | 2–8 | 8/8 | 9.33, 132° |
+| Yellow | 0.5–1 | 8/8 | 14.36, 135° |
+| Above | 1–4 | 8/8 | 11.60, 137° |
+| Unassigned | 0.5–128 | 74/76 | 10.16, 127° |
+
+Every doubling level forms one closed vent-containing ring with at least one observation. The whole field misses S02, S04 and S05 at 2 cm. Both totals extend southeast, consistent with the field account. The late eastward change seen in surface fragments is poorly resolved by the narrow transect. No log constrains the named components on the western flank. I inspected 9, 28 and 90 km views with station marks, labels and terrain. The default ETOPO 120″ relief is coarse at island scale. Use the dated BAS shoreline for station identification, especially after the 1970 changes in Telefon Bay.
+
+P01 gives 170 cm against a single prediction of 157 cm. The field smooths over N04 (2 versus 7.91), W07 (18 versus 5.34) and T01 (17 versus 5.50). S05's **<1 cm** ceiling is exceeded by both fields (1.49 and 2.40 cm). The spatial-block and distal single-field mean absolute log errors for measurements are 1.004 (89/89) and 0.364 (22/22). Scores against that ceiling are 0.633 and 0.867. Joint scored just 22/89 measured block sections (1.980 versus 2.540 for the same single-field subset), no distal sections, no held-out upper bound and no individual held-out packages. Its phase volumes are particularly tentative.
+
+I checked the Atlas decoder against the master observations, all 90 site names and IDs, the upper-limit symbol, phase citations, exported totals and predictions. The 117 all-data entries include 108 evidence rows plus nine distinct survey sums for download. Only the component rows enter the corresponding section reductions. Grid predictions differ from the tabulated fits by less than 0.04% across the tested stations and layers.
+
+## Sensitivity to the field decisions
+
+The [refit table](sensitivity.csv) reports the single field's volume, tail, longest 1 and 2 cm radii in km and largest prediction factor at any original station. Joint volume is blank where the evidence no longer supports a joint reconstruction. The 1 cm crossing is an extrapolation diagnostic outside the displayed single-field levels.
+
+- **Source geometry matters.** Recentring on the new island raises the single volume by 14.1% and the joint volume by 26.1%, with a 2.70-fold local change at T01. The midpoint changes them by 0.1% and 4.4%. Keep the land centre because the source measures the transect from there and the principal concentration lies just to its east. The alternate graticule changes the single estimate by <0.1%. Moving all sites 200 m in each cardinal direction changes it by at most 3.1%.
+- **Vents and preservation dominate.** Omitting the proximal stations reduces the single estimate by 27.1%. Treating those stations as possible mixed-material ceilings lowers it by 37.0%. Alternatively, making all Telefon Bay sections minima raises it by 35.4%, with a 3.81-fold change at T02. The corresponding joint changes are −21.5%, −24.6% and +20.1%. The source describes linked fall deposits with identifiable substrates and reports whole thicknesses outside the cone logs. There is no support for assigning either form of damage to every near-vent site. Keep the readings, flag the sensitivity. Omitting coastal stations changes the local prediction at T01 by a factor of 6.11. Omitting the southern group changes S02 by 2.15.
+- **Station identity matters more to the partition.** Using only the Fig. 15 readings gives 0.02247 km³. Substituting just the E/F comparison marks or dropping those logs changes the whole estimate by <0.2% but removes support for the joint map. Substituting the comparison locations without changing thicknesses shifts the whole estimate by 0.2%. Taking B as certain lowers the joint estimate by 5.6%. Varying the yellow bed by half a centimetre changes it by −7.3% to +1.6%. Pooling the stacks reproduces the whole estimate. Reading T04 as 118 raises it by 4.2%. These checks do not settle the disputed marks. The highest priorities for recovery are the original station key around Mount Pond, the Telefon Bay field sheets and the offshore limit.
+
+Omitting one section at a time gave single volumes of 0.02179–0.02323 km³ (P04 and T10 omitted, respectively). The largest local change was a factor of 1.44 at T01 when that section was withheld. No individual omission crossed a numerical flag threshold. Joint volumes ranged from 0.02512 to 0.02677 km³ in the 82 supported refits. Removing any one of the eight securely tied logs left too little evidence to map the named packages jointly.
