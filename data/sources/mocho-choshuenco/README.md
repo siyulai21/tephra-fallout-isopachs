@@ -6,7 +6,7 @@
 
 [Rawson et al. (2015)](https://doi.org/10.1016/j.jvolgeores.2015.04.003) distinguish four large explosive sequences. Their Table 6 gives the age ranges and reconstructed component volumes. [Thornhill (2026), chapter 1](https://etheses.whiterose.ac.uk/id/eprint/39727/) explicitly assigns VEI ≥5 to Neltume, Pirehueico and Huilo. [Cottet (2020), pp. 210–211](https://doi.org/10.35537/10915/100076) assigns VEI 5 to Enco. Enco includes a substantial pyroclastic density current. Only its scoria fall enters this survey. We apply the threshold to eruptions and treat the volume of each mapped component as a separate question. We do not translate magnitude or the model output into VEI.
 
-All four fits use the [Smithsonian complex reference point](https://volcano.si.edu/volcano.cfm?vn=357130) at 39.927° S, 72.027° W. Individual source locations within the complex are uncertain. This shared origin affects distances and azimuths most strongly at nearby outcrops. The reconstructed contours in Figure 7 provide no new sites.
+Rawson et al. (2015), §3.2, measure summit distances from the centre of the Mocho scoria cone. All four fits use the [terrain estimate of that centre](../../audits/vent-locations.md#mocho-choshuenco) at 39.93029° S, 72.02792° W. The [Smithsonian complex reference point](https://volcano.si.edu/volcano.cfm?vn=357130) used previously lies 0.37 km to the north-northeast. Individual source locations within the complex are uncertain. This shared origin affects distances and azimuths most strongly at nearby outcrops. The reconstructed contours in Figure 7 provide no new sites.
 
 ## Airfall across phases
 
