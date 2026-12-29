@@ -22,6 +22,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/two-rivers.csv",
     DATA / "sources/mazama/palmer.csv",
     DATA / "sources/mazama/rainier-guide.csv",
+    DATA / "sources/mazama/sycan.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -449,6 +450,13 @@ def mazama_retained(reported):
     # Mullineaux (1974), measured sections A–D, and the two Rainier
     # pedons. D is the primary log for the compiled McNeeley reading.
     sites = index(retained, "EvidenceID")
+    sites["D2008-EFFINGHAM"].update(
+        Reference="Dallimore et al. (2008), doi:10.1139/E08-042, pp. 1348–1349, 1351–1352 and Table 2. "
+                  "Discrete light grey ash at 1646 cm in MD02-2494, seen in slabs and X-radiographs.",
+        Evidence="The 0.5 cm layer was sampled for microprobe analysis. The three other candidate layers "
+                 "are separate from this bed.",
+        Qualification="Infer whole local coverage from the discrete bed in the continuous core. "
+                      "Focusing, disturbance and compaction remain possible. No individual pulse tie.")
     # Bound the Oregon ash mantles using the reported mineral horizons.
     for field in [*rows(DATA / "audits/Mazama/rainier.csv"),
                   *rows(DATA / "audits/Mazama/oregon-soils.csv"),
@@ -1030,6 +1038,7 @@ def aira_phases(reported):
                    SectionCompleteness=r["SectionCompleteness"])
     yield from rows(DATA / "audits/aira-osumi/kozushima.csv")
     yield from rows(DATA / "audits/aira-osumi/iyo.csv")
+    yield from rows(DATA / "audits/aira-osumi/seto.csv")
 
 
 def ulleung_at(path, vent):
@@ -1671,12 +1680,68 @@ def chichon_phases(reported):
                     scope="undifferentiated_distal", attribution="unknown")
 
 
+def hudson_southern_support(source):
+    """Attach the original local spread and contact evidence to the station mean."""
+    grass = {
+        "CCL1": "Diffuse top under turf, sharp base on brown fibres (row 38).",
+        "CCL2": "Diffuse top under turf, sharp base on clay (row 50).",
+        "CCL3_G01": "Both contacts diffuse in short meadow cover.",
+        "CCL3_G03": "Possible periodic flooding. Retention uncertain.",
+        "CCL3_G04": "Possible surface wash at the meadow edge. Retention uncertain.",
+        "CCL3_G05": "Cover like G01. Contacts inferred from the pit protocol.",
+        "CCL3_G06": "Cover like G01. Contacts inferred from the pit protocol.",
+        "CCL3_G07": "No individual contact note. Coverage inferred from the pit protocol.",
+    }
+    cores = {
+        "CCL1": "Organic cover over ash on clay (rows 24–29).",
+        "CCL2": "Generally sharp contacts between organic cover and clay (row 30).",
+        "CCL3_01": "Organic cover and generally sharp base on dark mud.",
+    }
+    support = {}
+    for land in (True, False):
+        file = "terrestrial_measurements.csv" if land else "lake_core_measurements.csv"
+        for r in rows(source / file):
+            code = r["Sample_ID" if land else "Core_ID"]
+            if not code.startswith("CCL") or code == "CCL3_G02":  # investigator discard
+                continue
+            lake, site = code.split("_")
+            column = "Thickness measurement" if land else "Thickness"
+            mm = [int(r[f"{column} {i} (mm)"]) for i in range(1, 5) if r[f"{column} {i} (mm)"] != "NA"]
+            if not land:
+                method = f"Core in {r['Depth of lake at core location']} m of water"
+                note = cores.get(lake, cores.get(code, "Contacts inferred from the coring protocol."))
+            elif site.startswith("G"):
+                method = "Grass pit"
+                note = grass[lake] if lake in grass else grass[code]
+                if code == "CCL2_G01":
+                    note += " Faces average 106.25 mm, sheet mean 114 mm."
+            else:
+                method = "Exposed face under shrub cover"
+                if code == "CCL2_S06":
+                    note = "40° slope. Retention uncertain."
+                elif lake == "CCL1":
+                    note = ("Includes basal fine and upper coarse ash." if int(site[1:]) <= 3
+                            else "One coarse layer (rows 47–49).")
+                else:
+                    note = "Dry ash precluded a turf block."
+            if len(mm) == 1:
+                span = f"one extruded reading of {mm[0]} mm"
+            elif len(mm) == 2 and mm[0] == mm[1]:
+                span = f"both readings {mm[0]} mm"
+            else:
+                span = f"{len(mm)} readings spanning {min(mm)}–{max(mm)} mm"
+            key = ("H91-T-" if land else "H91-C-") + code
+            support[key] = f"{method}, {span}. {note}"
+    return support
+
+
 def hudson_phases(reported):
     """Separate the northern fall and the southeast sequence, using only solid internal ties."""
     from pyproj import Geod
 
     vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
     source = DATA / "sources/hudson-1991"
+    support = hudson_southern_support(source)
     units = ("II-A", "II-B", "II-C", "II-late")
     # Kratzmann et al. (2010) Fig. 10. Index of the next package and contact y,
     # measured down from the top. D and the overlying beds stay together.
@@ -1693,6 +1758,8 @@ def hudson_phases(reported):
     for r in reported:
         key = r["EvidenceID"]
         ref = r["Reference"]
+        if key in support:
+            ref += ". " + support.pop(key)
         if key == "H91-T-LS_G04":
             continue  # Field sheet row 29 explicitly records reworking.
         if key == "H91-T-LLP_W02":
@@ -1718,6 +1785,9 @@ def hudson_phases(reported):
                 raise ValueError(f"Check Phase II column height at {key}")
         else:
             yield reported_bed(r, vent, ref + ". Phase II package.", "+".join(units))
+
+    if support:
+        raise ValueError(f"Missing southern Hudson stations: {sorted(support)}")
 
     # LS01 lacks a field reading. The registered sample and the independent
     # 55 mm circle in the northern survey agree (see the Laguna Serena audit).
@@ -2074,7 +2144,8 @@ def expanded_phase_bytes(slug, phases, survey):
     complete, partial = set(), set()
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
-                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-"))
+                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-"))
+                or key in {"AT-AYA33", "AT-KASH94"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue
@@ -2102,6 +2173,7 @@ def expanded_phase_bytes(slug, phases, survey):
         # Fig. 2. The whole local layer can be visible without a pulse tie.
         if slug == "hudson-1991" and key in {
                 "H91-C-LM06a", "H91-PC0607B",
+                *(f"H91-T-CCL3_G{i:02d}" for i in (1, 5, 6, 7)),
                 *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
                   for i in range(1, 7) if (lake, i) != (2, 6)),
                 "H91-C-LS01", "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
@@ -2156,7 +2228,7 @@ def expanded_phase_bytes(slug, phases, survey):
             continue  # handled in phase_bytes
         marker = all(r["Phases"] == "undifferentiated" for r in beds)
         if slug == "mazama":
-            whole = marker and key not in {"D2008-EFFINGHAM", "S2009-FOY-C"}
+            whole = marker and key != "S2009-FOY-C"
         elif slug == "b-tm":
             whole = key not in {"miy-X", "miy-W", "MORI-4", "Lv53-27"}
         elif slug == "aira-osumi":

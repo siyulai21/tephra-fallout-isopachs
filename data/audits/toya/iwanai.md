@@ -1,5 +1,7 @@
 # Two Tōya beds at Iwanai and Kakumazaki
 
+The [Ottomo and Mizuho review](ottomo.md) updates the section register. The figures below refer to the Iwanai edition.
+
 ## Iwanai Upland
 
 [Ono and Saito (2019)](https://doi.org/10.11462/afr.2019.51_27), pp. 32 and 35–36, Figs. 3 and 6, site B. The authors locate the 15 m quarry in the northeast of the upland near the 100 m HEPCO borehole ②. Near 25 m elevation, directly beneath humus, they report about 70 cm of pinkish Tōya with a prior glass refractive-index check at this exposure. A further roughly 50 cm of brown weathered ash A below it includes Tōya-like patches in the northern face. They explicitly entertain an original Tōya bed extending through A. Count one section. The two adjoining photos show the same step. Keep the **70–120 cm interpretive interval** from the identified part alone to 70 + 50, conditional on local preservation. Exclude underlying dune and backshore sands. No pulse boundary follows. Compare 70 cm alone and omission.

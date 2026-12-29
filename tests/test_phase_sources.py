@@ -30,6 +30,7 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
           "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
+SYCAN_AND_SICAMOUS = {"L2009-BE02", "L2009-BE09", "L2009-BE12", "HB2024-SCL"}
 RIVER_BEDS = {"B2020-089", "B1991-KD", "S1987-PALMER"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
            "VS2022-BUCK", "VS2022-MEADOW", "VS2022-RICKSECKER"}
@@ -37,8 +38,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 168, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
-    ("mazama", 597, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 36, 172),
+    ("mazama", 601, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 37, 173),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -112,7 +114,8 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 160),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS, 384)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+                                SYCAN_AND_SICAMOUS, 388)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -137,7 +140,10 @@ def test_expanded_field_editions():
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
-            assert changed == {"Y1990-A104", "B2020-104"}
+            assert changed == {"Y1990-A104", "B2020-104", "D2008-EFFINGHAM"}
+            eff = current["D2008-EFFINGHAM"]
+            assert eff["Thickness"] == base["D2008-EFFINGHAM"]["Thickness"] == "0.5"
+            assert "1646 cm" in eff["Reference"]
             cores = list(inv.rows(inv.DATA / "sources/mazama/peat-cores.csv"))
             assert {r["EvidenceID"] for r in cores} == PEAT
             for r in cores:
@@ -168,7 +174,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 270, 77, 252),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 277, 82, 259),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -653,7 +659,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 249 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 253 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

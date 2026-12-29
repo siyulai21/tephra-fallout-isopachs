@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "198add45e57b8fe31c6ceb936560099312d05dec443f496e8052234ad4547634",
-      "definition": "Ōsumi and later primary fallout including the Iy-3 Aira-Tn bed at Iyo station 8."
+      "sha256": "9676d69fde8dcefc66b658a9587ff58bfc7b9dde86d19f308226dd4a4627a55e",
+      "definition": "Ōsumi and subsequent primary fallout with distal Aira-Tn in the Seto Inland Sea region and five Hyōgo exposures."
     }
   },
-  "accounts": "audits/aira-osumi/iyo.md",
+  "accounts": "audits/aira-osumi/seto.md",
   "previous_audit": "audits/aira-osumi/kozushima-provenance.json",
   "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
   "phase_register": "inputs/aira-osumi-phases.csv",
-  "phase_sha256": "f8ffcf6d19bafe13debf4dccbb097040db98f03622977208be4f38680e9fe6c7",
-  "fitting_sha256": "1f5e6fa2faf3c6b63addceb569a4d12c3825de1038d1b1c9f6ddd866f039d9fd",
-  "rows_fitted": 252,
+  "phase_sha256": "203a9eb0ee7beb00b9be89df4e1d9903bd898eb3a402556d427c5b69133bc4fb",
+  "fitting_sha256": "3faa4666692ac6af662de20475e3a61091cab41b9ea00edf25db84ec4b81b5e5",
+  "rows_fitted": 259,
   "reported_events": {
     "lower_limit": 160,
-    "interval": 18,
-    "measurement": 67,
-    "upper_limit": 7
+    "interval": 21,
+    "measurement": 69,
+    "upper_limit": 9
   },
-  "distinct_fitted_coordinates": 252,
-  "phase_rows": 302,
+  "distinct_fitted_coordinates": 259,
+  "phase_rows": 309,
   "section_counts": {
-    "partial": 187,
-    "complete": 83
+    "partial": 189,
+    "complete": 88
   },
   "prior_phase_sha256": "629342d045089709c8aa04d299fee7b02b95564c4527e4c947bbcfeef42fb650",
   "source_sha256": {
@@ -30,14 +30,16 @@
     "audits/aira-osumi/kyoto-at.csv": "b79560d4e1505198e4bc2a758728a649d3754f603cca40448c49f24a9d94a9fc",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_07.pdf": "cfd8ae68270e6cc178d9ca79549db9f00c60ae3573bda003ef1479b3d423bcd4",
-    "https://doi.org/10.4116/jaqua.48.379": "e073abd78c2b80a38d298a83c261b716477ab95de14f6f30139ccaf80b14bbeb"
+    "https://doi.org/10.4116/jaqua.48.379": "e073abd78c2b80a38d298a83c261b716477ab95de14f6f30139ccaf80b14bbeb",
+    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2"
   },
   "files": {
     "audits/aira-osumi/kozushima-provenance.json": "83ed7544fb0db242cbb2383c9e76e4fcec4e7ffb6be00aeb79e4b3a64502aff1",
     "audits/aira-osumi/iyo.csv": "0c584ced99cfda7b666512fb1b2149e4762408b2a7989899bd513bc5f7d287f7",
-    "inputs/aira-osumi-iyo-reported.csv": "198add45e57b8fe31c6ceb936560099312d05dec443f496e8052234ad4547634",
-    "inputs/aira-osumi-iyo-fitting.csv": "1f5e6fa2faf3c6b63addceb569a4d12c3825de1038d1b1c9f6ddd866f039d9fd",
-    "inputs/aira-osumi-phases.csv": "f8ffcf6d19bafe13debf4dccbb097040db98f03622977208be4f38680e9fe6c7"
+    "inputs/aira-osumi-iyo-reported.csv": "9676d69fde8dcefc66b658a9587ff58bfc7b9dde86d19f308226dd4a4627a55e",
+    "inputs/aira-osumi-iyo-fitting.csv": "3faa4666692ac6af662de20475e3a61091cab41b9ea00edf25db84ec4b81b5e5",
+    "inputs/aira-osumi-phases.csv": "203a9eb0ee7beb00b9be89df4e1d9903bd898eb3a402556d427c5b69133bc4fb",
+    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2"
   },
   "principal_limits": [
     {
@@ -54,12 +56,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "partial": 187,
-      "complete": 83
+      "partial": 189,
+      "complete": 88
     },
     "phase_rows": {
-      "partial": 195,
-      "complete": 107
+      "partial": 197,
+      "complete": 112
     }
   }
 }

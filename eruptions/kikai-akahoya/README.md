@@ -6,22 +6,22 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **163.4 km³** · 296 sections, including 99 complete logs and 197 lower bounds. The segmented exponential beyond 0.841 cm contributes 31.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **155.1 km³** · 297 sections, including 100 complete logs and 197 lower bounds. The segmented exponential beyond 1 cm contributes 33.4%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-10 sections supply no usable sequence bound.
+12 sections supply no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 84 / 84 | 1.474 | 1.507 |
-| Spatial blocks · minimum | 197 / 197 | 0.327 | 0.327 |
-| Spatial blocks · range | 12 / 12 | 1.363 | 1.363 |
-| Spatial blocks · upper | 3 / 3 | 2.427 | 2.427 |
-| Outer quarter · measured | 54 / 54 | 1.061 | 2.847 |
-| Outer quarter · minimum | 3 / 3 | 0.692 | 2.163 |
-| Outer quarter · range | 9 / 9 | 0.860 | 1.608 |
-| Outer quarter · upper | 3 / 3 | 1.595 | 0.000 |
+| Spatial blocks · measured | 85 / 85 | 1.520 | 1.550 |
+| Spatial blocks · minimum | 197 / 197 | 0.303 | 0.303 |
+| Spatial blocks · range | 12 / 12 | 1.462 | 1.462 |
+| Spatial blocks · upper | 3 / 3 | 2.446 | 2.446 |
+| Outer quarter · measured | 55 / 55 | 1.086 | 2.764 |
+| Outer quarter · minimum | 2 / 2 | 0.617 | 2.036 |
+| Outer quarter · range | 8 / 8 | 0.937 | 1.433 |
+| Outer quarter · upper | 3 / 3 | 1.691 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,26 +31,26 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 145.3 | 9.7% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.525 | 10.6% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4475 | 12.4% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 141.5 | 9.5% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.526 | 10.6% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4477 | 12.4% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04178 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.876 | 5.1% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.878 | 5.1% |
 | [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.159 | 12.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 138.7 | 9.7% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 134.9 | 9.4% |
 
-All 99 complete sections constrained unassigned fallout. 96 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Lake Shinji, the Nishikawatsu trenches and the Kyushu beds constrain undivided K-Ah. Only the basal 20 cm at Kokubu supplies a minimum. Partial ceilings cannot bound the whole sequence. The WB6 patch supports occurrence alone. None isolates opening Unit A.
+All 100 complete sections constrained unassigned fallout. 97 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Lake Shinji, the Nishikawatsu trenches and the Kyushu beds constrain undivided K-Ah. Only the basal 20 cm at Kokubu supplies a minimum. Partial ceilings cannot bound the whole sequence. The WB6 patch supports occurrence alone. None isolates opening Unit A.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
 Only one bracket constrains the extrapolation for A3.
 
-The soft volume range is 81.72–326.9 km³, based on the whole-section single field (163.4 km³). It applies once to the sum.
+The soft volume range is 77.54–310.1 km³, based on the whole-section single field (155.1 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 84 / 84 | 1.121 | 1.507 |
-| Outer quarter | 54 / 54 | 1.828 | 2.847 |
+| Spatial blocks | 85 / 85 | 1.123 | 1.550 |
+| Outer quarter | 55 / 55 | 1.794 | 2.764 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -63,11 +63,11 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 189 observations · **5.106 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7487 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.062 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.106 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/shinji-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/shinji.md)
+[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/inland-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/inland.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [306 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 99 complete, 207 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [309 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 100 complete, 209 partial
 
-The 2 cm Unit A outline encloses 184 of 189 sites and extends east over unmeasured water. At Yanagisako the field gives 1.86 cm against the 6 cm ceiling. Only eight sites constrain the inner panel. The overlying ash and the Kumano, Nojiri and Naka-ikemi markers constrain the wider eruption. Assigning the two thin Honshu beds to Unit A would overstate evidence for its distal reach. **Limited contour support (extended-perimeter).**
+The 2 cm Unit A outline encloses 184 of 189 sites. The lobe extends east over unsampled water. Only eight sites constrain the inner panel. The field gives 1.86 cm at Yanagisako against a 6 cm ceiling. The 10 cm offshore Kashira bed bears on the whole eruption. Its attribution to a specific pulse remains open. **Limited contour support (extended-perimeter).**
 
 The 2 cm outer contour encloses 184 of 189 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.252 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

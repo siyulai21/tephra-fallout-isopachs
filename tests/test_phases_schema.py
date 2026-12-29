@@ -305,7 +305,15 @@ def test_hudson_section_contacts_do_not_assign_pulses():
     assert groups["H91-T-CCL2_S06"][0]["SectionCompleteness"] == "partial"
     assert groups["H91-T-LM_W03"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
-    assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "partial"
+    assert "H91-T-CCL3_G02" not in groups
+    for i in (1, 3, 4, 5, 6, 7):
+        bed, = groups[f"H91-T-CCL3_G{i:02d}"]
+        assert bed["SectionCompleteness"] == ("partial" if i in (3, 4) else "complete")
+        assert bed["PhaseAttribution"] == "unknown"
+        assert "4 readings" in bed["Reference"]
+    assert "23–30 mm" in groups["H91-T-CCL3_G01"][0]["Reference"]
+    assert "one extruded reading of 70 mm" in groups["H91-C-CCL1_01"][0]["Reference"]
+    assert "both readings 35 mm" in groups["H91-T-CCL1_S02"][0]["Reference"]
 
 
 def expanded_rows(slug):
@@ -472,7 +480,12 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 117
+    assert len(groups.keys() - original) == 120
+    for field in read(DATA / "audits/kikai-akahoya/inland.csv"):
+        key = field["SectionID"]
+        assert key not in original and groups[key] == [field]
+        assert endpoints(field) == {"KA-KASH94": (10, 10), "KA-AYA33": (0, 50), "KA-NB3": (0, 1.5)}[key]
+        assert field["SectionCompleteness"] == ("complete" if key == "KA-KASH94" else "partial")
     for station, cm in (("KA-KR01-09-PC3", "4"), ("KA-KR01-09-PC5", "15"),
                         ("KA-NJ88", "0.2"), ("KA-NKM-1", "0.1")):
         bed, = groups[station]
@@ -541,7 +554,7 @@ def test_kikai_components_and_distal_markers():
             key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
-                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5"})
+                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -654,8 +667,14 @@ def test_mazama_bounded_sections_exclude_reworked_caps():
         assert bed["SectionCompleteness"] == "complete"
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert endpoints(bed) == bounds
-    for key in ("D2008-EFFINGHAM", "S2009-FOY-C"):
-        assert groups[key][0]["SectionCompleteness"] == "partial"
+    assert groups["S2009-FOY-C"][0]["SectionCompleteness"] == "partial"
+    survey = expanded_rows("mazama")
+    for key, bounds in (("D2008-EFFINGHAM", (0.5, 0.5)), ("HB2024-SCL", (2.5, 2.5)),
+                        ("L2009-BE02", (5, 5)), ("L2009-BE09", (1.5, 5)), ("L2009-BE12", (0, 12))):
+        bed, = groups[key]
+        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
+        assert endpoints(bed) == endpoints(survey[key]) == bounds
+    assert "L2009-BE16" not in groups
 
 
 def test_hoei_preserved_totals_and_basal_pairs():
@@ -1666,6 +1685,12 @@ def test_new_registers_cover_every_field_station(slug):
                 assert xy == before
                 xy = after
         assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
+        if slug == "toya" and key == "T059":
+            bed, = beds
+            assert r["Kind"] == "upper_limit" and Decimal(r["Limit_cm"]) == 5
+            assert bed["Kind"] == "measurement" and bed["Thickness"] == "1"
+            assert "Sase et al." in bed["Reference"]
+            continue
         if slug == "aso-4" and key in {"ASO-LEGACY-042", "ASO-LEGACY-063"}:
             bed, = beds
             revised = expanded_rows(slug)[key]
@@ -1711,7 +1736,10 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 126
+    assert len(aso) == 127
+    kabuto, = read(DATA / "audits/Aso-4/occurrence-review/mizuho.csv")
+    assert aso["MIURA95-3"] == [kabuto]
+    assert endpoints(kabuto) == endpoints(expanded_rows("aso-4")["MIURA95-3"]) == (2, 2)
     assert endpoints(aso["HOK-SHIBETSU"][0]) == (10, 15)
     bt22, = aso["BIWA-BT22"]
     assert (bt22["Lon"], bt22["Lat"], bt22["Limit_cm"]) == ("136.0509918", "35.2481940", "2")
@@ -1734,7 +1762,13 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 126
+    assert len(toya) == len(survey) == 127
+    for field in read(DATA / "audits/toya/ottomo.csv"):
+        key = field["EvidenceID"]
+        assert toya[key] == [field]
+        assert endpoints(field) == endpoints(survey[key])
+    assert endpoints(survey["T059"]) == (1, 1)
+    assert endpoints(survey["G98-OT"]) == (4, 7)
     for key, bounds in (("OS19-B", (70, 120)), ("ST99-07", (10, 10))):
         assert bounds == endpoints(toya[key][0]) == endpoints(survey[key])
     for field in read(DATA / "audits/toya/ichinohe.csv"):
@@ -4065,7 +4099,17 @@ def test_shinji_and_kyushu_sections_are_distinct_from_unit_a_and_iyo():
     for key in ("KA-NKW4", "KA-NKW5", "KA-NIH5"):
         bed, = logs[key]
         assert (bed["Kind"], bed["SectionCompleteness"]) == ("upper_limit", "partial")
-    iyo, = sections("aira-osumi")["AT-IYO8"]
+    aira = sections("aira-osumi")
+    survey = expanded_rows("aira-osumi")
+    for bed in read(DATA / "audits/aira-osumi/seto.csv"):
+        key = bed["EvidenceID"]
+        assert aira[key] == [bed]
+        assert endpoints(bed) == endpoints(survey[key])
+        assert bed["PhaseAttribution"] == "unknown"
+    assert endpoints(survey["AT-KASH94"]) == (150, 150)
+    assert endpoints(survey["AT-AYA33"]) == (100, 100)
+    assert endpoints(survey["AT-T82-06"]) == (7, 20)
+    iyo, = aira["AT-IYO8"]
     assert (iyo["Thickness"], iyo["PhaseAttribution"]) == ("50", "unknown")
     assert expanded_rows("aira-osumi")["AT-IYO8"]["Thickness"] == "50"
 
