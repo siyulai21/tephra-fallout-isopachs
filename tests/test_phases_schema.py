@@ -4637,3 +4637,42 @@ def test_atitlan_w_fall_and_distal_cores():
     receipt = json.loads((audit / "provenance.json").read_text())
     for path, digest in receipt["files"].items():
         assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+
+
+def test_tenpyo_hoji_stations_and_log_picks():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-tenpyo-hoji"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    assert len(groups) == 23 and all(len(beds) == 1 for beds in groups.values())
+    beds = {key: rows[0] for key, rows in groups.items()}
+    assert len({(r["Lon"], r["Lat"]) for r in beds.values()}) == len(groups)
+    assert {k for k, r in beds.items() if r["SequenceScope"] == "cumulative_all"} == {
+        "P4-54", "P4-55", "P4-56"}
+    assert {k for k, r in beds.items() if r["SectionCompleteness"] == "partial"} == {"P4-B"}
+    inventory = read(audit / "stations.csv")
+    marks = {int(row["Mark"]): row for row in inventory}
+    assert len(inventory) == len(marks) == 22
+    assert set(marks) == {18, 19, *range(20, 53, 2), 54, 55, 56}
+    assert marks[19]["First_cm"] == "scat?" and not marks[19]["SectionID"]
+    for i, mark in marks.items():
+        assert mark["First_cm"] == mark["Reread_cm"]
+        if i != 19:
+            row = beds[f"P4-{i}"]
+            assert mark["SectionID"] == row["SectionID"]
+            assert mark["Selected_cm"] == mark["First_cm"] == row["Thickness"]
+            assert all(mark[k] == row[k] for k in ("Lon", "Lat", "Kind"))
+    assert [beds[f"P4-{i}"]["Thickness"] for i in (18, 20, 52)] == ["5", "26", "2"]
+    logs = read(audit / "logs.csv")
+    assert [pick["SectionID"] for pick in logs] == ["P4-core-A", "P4-B"]
+    for pick in logs:
+        row = beds[pick["SectionID"]]
+        assert all(pick[k] == row[k] for k in ("Lon", "Lat", "Kind"))
+        span = float(pick["Log_base"]) - float(pick["Log_top"])
+        cm = span * 100 / float(pick["PixelsPerMetre"])
+        if pick["SectionID"] == "P4-B":
+            assert row["Kind"] == "lower_limit" and int(row["Limit_cm"]) == int(cm) == 8
+        else:
+            assert int(row["Thickness"]) == round(cm) == 19
