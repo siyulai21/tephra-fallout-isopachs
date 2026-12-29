@@ -8,6 +8,7 @@ const shapes = {
   lower_limit: ["Minimum", "M8 1L15 14H1Z"],
   upper_limit: ["Upper limit", "M1 2H15L8 15Z"],
   interval: ["Interval", "M8 1L15 8L8 15L1 8Z"],
+  bed_only: ["Bed limits only", "M8 1L15 8L8 15L1 8Z M8 5L5 8L8 11L11 8Z"],
   inferred: ["Inferred excess", "M2 2H14V14H2Z"],
   mixed: ["Mixed", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
@@ -231,7 +232,7 @@ async function start(atlas) {
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
-  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " sections";
+  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " fitted sections";
 
   for (const [kind, [name]] of Object.entries(shapes)) {
     const item = element("span", name);
@@ -263,8 +264,10 @@ async function start(atlas) {
         ? "Predicted · " + label + " · " + (estimate ? "≈ " : "") + Number(value.toPrecision(4)) + " cm"
         : "Prediction unavailable";
     }
-    if (row && fieldKey === "Single") show(row.fitted_cm);
-    else if (row && phase.fitted[row.site_id]) {
+    if (Number.isFinite(row?.fitted_cm) && fieldKey === "Single") show(row.fitted_cm);
+    else if (row?.budget && fieldKey === "Joint") show(row.budget.map_sum_cm);
+    else if (row?.budget && fieldKey === row.budget.carrier) show(row.budget.carrier_cm);
+    else if (row && phase.fitted?.[row.site_id]) {
       const amounts = phase.fitted[row.site_id];
       show(members.reduce((v, name) => v + amounts[phase.component_order.indexOf(name)], 0));
     } else {
@@ -360,7 +363,7 @@ async function start(atlas) {
       const button = element("button", "", "row");
       const name = element("span", "");
       name.append(element("b", event.title), element("small", openingVolume(event)),
-                  element("small", event.age + " · " + event.section_count + " sections" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " package" : " packages") : "")));
+                  element("small", event.age + " · " + event.section_count + " fitted sections" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " package" : " packages") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
@@ -508,8 +511,15 @@ async function start(atlas) {
     const raw = byId("show-rows").value === "all";
     const context = byId("show-rows").value === "sections";
     selected = joint ? {...layer, rows: phaseRows(phase, context && key !== "Unassigned" ? "Joint" : key, raw, context)}
-      : layer;
+      : {...layer, rows: [...layer.rows, ...active.bedOnly]};
+    const bedOnly = selected.rows.filter(row => row.qualifier === "bed_only");
+    byId("shapes").children[Object.keys(shapes).indexOf("bed_only")].hidden = !bedOnly.length;
+    const neutral = {color: "#485164"};
     for (const row of selected.rows) {
+      if (row.qualifier === "bed_only") {
+        row.band = neutral;
+        continue;
+      }
       for (const field of ["thickness_cm", "lower_cm", "upper_cm"]) row[field] = cleanCm(row[field]);
       row.band = selected.observation_bands.find(b => b.upper_cm === null || row.thickness_cm < b.upper_cm);
     }
@@ -677,7 +687,8 @@ async function start(atlas) {
     updateFit();
     const unit = single || (joint && context) ? " sections" : raw ? " reported readings" :
       key === "Unassigned" ? " positive residuals" : " evidence records";
-    byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit;
+    byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit +
+      (bedOnly.length ? " · " + bedOnly.length + " with bed limits only" : "");
     const groups = new Map();
     for (const row of selected.rows) {
       const key = [Number(row.lon), Number(row.lat)].join(",");
@@ -693,7 +704,8 @@ async function start(atlas) {
         glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
-      const tag = element("span", site.site_id + " · " + thickness(site) + " cm" +
+      const reading = site.qualifier === "bed_only" ? "Bed limits only" : thickness(site) + " cm";
+      const tag = element("span", site.site_id + " · " + reading +
         (rows.length > 1 ? " +" + (rows.length - 1) : ""), "site-tag");
       tag.hidden = true;
       glyph.append(tag);
@@ -715,10 +727,10 @@ async function start(atlas) {
         popup.setDOMContent(info).setLngLat(marker.getLngLat()).addTo(map);
       };
       const marker = markerAt(node, [+site.lon, +site.lat],
-        (site.site_name || site.site_id) + " · " + thickness(site) + " cm", () => open(site));
+        (site.site_name || site.site_id) + " · " + reading, () => open(site));
       tags.push({marker, tag});
       for (const row of distinct) {
-        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
+        const terms = [row.site_id, row.site_name, row.evidence || "", ...(row.limits || []).map(limit => limit[1]), ...(row.log || []).map(r => r.EvidenceID)].map(normalize);
         entries.push({site: row, marker, terms, open: () => open(row)});
       }
     }
@@ -742,7 +754,7 @@ async function start(atlas) {
     const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
     if (survey?.median_grid_sha256 !== grid || survey.rows.length !== sites)
       throw Error("Different survey edition");
-    Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds});
+    Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds, bedOnly: data.bed_only || []});
   }
 
   const master = byId("master");
