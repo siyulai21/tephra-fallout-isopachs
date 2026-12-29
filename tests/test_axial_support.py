@@ -2,6 +2,7 @@
 
 import csv
 import json
+from dataclasses import replace
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,6 +13,7 @@ from src.empirical_isopach.core.phases import read_phases
 from src.empirical_isopach.joint_sps import axial, evidence, review
 from src.empirical_isopach.joint_sps.export import export
 from src.empirical_isopach.publication.segmented import SegmentedMap, target_root
+from src.empirical_isopach.thickness_area import terminal
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
 
@@ -67,7 +69,7 @@ def test_anchor_flows_to_the_area_law_and_integral_once():
     table = read_phases(data_directory() / record["phases_file"])
     _, single, _, _, _ = evidence.reconstruct(table, resolution=(161, 240))
     base = single.components[0]
-    for mode in ("geometry", "conditioned"):
+    for mode in ("geometry", "conditioned", "weighted"):
         fit = axial.continue_model(single, mode)
         c = fit.components[0]
         t = c.terminal
@@ -76,6 +78,27 @@ def test_anchor_flows_to_the_area_law_and_integral_once():
         assert t["axial"]["remaining_gap_km"] == pytest.approx(0., abs=.2)
         assert axial.continue_model(fit, mode).components[0] is c
         assert review.quadrature(c) == pytest.approx(c.volume(), rel=2.e-5)
+        if mode == "weighted":
+            info = t["axial"]
+            assert 0. < info["weight"] < info["exposed_fraction"] < 1.
+            assert info["weight"] == pytest.approx(info["exposed_fraction"] * info["excess_growth"])
+            x, drop = t["profile"]
+            assert x[0] == drop[0] == 0.
+            assert np.all(np.diff(x) > 0.) and np.all(np.diff(drop) > 0.)
+            assert np.allclose(terminal.profile_drop(t, x), drop)
+            for i in [1, len(x)//2, -2]:
+                cm = t["outer_cm"] * np.exp(-drop[i])
+                assert target_root(cm, t) == pytest.approx(x[i] + t["outer_sqrt_area_km"])
+            scaled = SegmentedMap.from_component(c, np.log(1.7))
+            level = t["outer_cm"] / 3.
+            native = scaled.native_cm(1.7 * level)
+            assert c.field.area(native / 1.7) == pytest.approx(target_root(level, t)**2, rel=.003)
+            assert scaled.transform(np.log10(native)) == pytest.approx(np.log10(1.7 * level))
+            with pytest.raises(ValueError, match="Earth"):
+                terminal.segmented_tail(t, 100.)
+            # Fail closed when the earlier join cannot meet the support requirement.
+            limited = replace(c, terminal=dict(t, axial=dict(info, limited=True)))
+            assert axial.weighted(base, limited, 0.) is base
         grid = SegmentedMap.from_component(c, 0.)
         for level in (t["outer_cm"], t["outer_cm"]/4.):
             target = target_root(level, t)
@@ -104,3 +127,16 @@ def test_experimental_join_and_sparse_budgets_describe_the_export(tmp_path):
         row = by_id[budget["section"]]
         assert budget["map_sum_cm"] == pytest.approx(float(row["Joint_cm"]))
         assert budget["carrier_cm"] == pytest.approx(float(row["Unassigned_cm"]))
+
+
+def test_weighted_export_records_profile_and_sparse_sum(tmp_path):
+    report = export("laacher-see", tmp_path, axial_support="weighted")
+    field = report["experiment"]["changed_fields"]["Unassigned"]
+    x = np.array(field["sqrt_area_increment_km"])
+    drops = np.array(field["log_drop"])
+    assert 0. < field["weight"] < 1.
+    assert (drops[1] - drops[0]) / x[1] == pytest.approx(field["final_rate_per_km"])
+    meta = json.loads((tmp_path / "fields.json").read_text())
+    assert meta["experiment"] == report["experiment"]
+    v = report["volumes_km3"]
+    assert v["Joint"] == pytest.approx(v["Unassigned"] + v["Subtotal"])

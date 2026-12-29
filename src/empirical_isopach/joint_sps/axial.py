@@ -122,13 +122,78 @@ def condition(c, offset=0.):
     return replace(c, terminal=band).segmented()
 
 
+def exposed_fraction(c):
+    """Fraction of the outer radial envelope beyond directional support."""
+    field = c.field
+    p = support(field, c.observations.xy)
+    t = c.terminal
+    radius = np.nan_to_num(field.outer_crossings(t["outer_cm"]), nan=0.)
+    # Solve r - p = A/(pi*r) for r at the original contour area.
+    limit = .5 * (p + np.hypot(p, 2. * t["outer_sqrt_area_km"] / np.sqrt(np.pi)))
+    total = radius @ radius
+    return float(np.maximum(radius**2 - limit**2, 0.).sum() / total) if total > 0 else 0.
+
+
+def _breaks(start, k, stop):
+    """All change points of the default segmented curve before the Earth cap."""
+    x = start + terminal.STEP / k
+    while x < stop:
+        yield x
+        k /= terminal.GROWTH
+        x += terminal.STEP / k
+
+
+def weighted(original, candidate, offset):
+    """Pool the two log-thickness curves at common square roots of area."""
+    t = candidate.terminal
+    if candidate is original or t["axial"]["limited"]:
+        return original
+    old = original.terminal
+    height = np.log(t["outer_cm"] / old["outer_cm"])
+    # Compare rates at the same thickness on the smooth segment envelope.
+    expected = old["rate_per_km"] * terminal.GROWTH**(height / terminal.STEP)
+    growth = 1. - (expected / t["rate_per_km"])**2
+    if growth <= 0.:
+        return original
+    fraction = exposed_fraction(original)
+    weight = fraction * growth
+    if weight <= 0.:
+        return original
+
+    alt = condition(candidate, offset)
+    start, end = t["outer_sqrt_area_km"], old["outer_sqrt_area_km"]
+    if not 0. < start < end:
+        return original
+    stop = np.sqrt(np.pi) * candidate.field.radii[-1]
+    inner, outer = alt.terminal["rate_per_km"], old["rate_per_km"]
+    # Between the joins, the reference follows native SPS. Include its
+    # inverse area knots and both endpoints. Farther out the union of
+    # breakpoints represents the log blend of two exponentials exactly.
+    use = (candidate.roots > start) & (candidate.roots < end) & (candidate.levels > original.levels[-1])
+    roots = np.r_[start, candidate.roots[use][::-1], end]
+    observed_drop = np.r_[0., candidate.levels[-1] - candidate.levels[use][::-1], height]
+    x = np.unique([*roots, *_breaks(start, inner, stop), *_breaks(end, outer, stop), stop])
+    ref = np.interp(x, roots, observed_drop) + terminal.segmented_drop(outer * np.maximum(0., x-end))
+    drop = (1.-weight) * ref + weight * terminal.segmented_drop(inner * (x-start))
+    if not np.all(np.diff(drop) > 0.):
+        return original
+    info = dict(alt.terminal["axial"], exposed_fraction=fraction, excess_growth=growth,
+                weight=weight, conditioned_rate=inner)
+    band = dict(alt.terminal, profile=(x-start, drop), axial=info, rate_per_km=drop[1]/(x[1]-start))
+    if "rank_fit_rmse_log_cm" in band:
+        band["geometry_rmse_log_cm"] = band.pop("rank_fit_rmse_log_cm")
+    return replace(alt, terminal=band).segmented()
+
+
 def continue_model(model, strategy):
-    """Hold the fitted allocations and native fields fixed in both comparisons."""
-    if strategy not in ("geometry", "conditioned"):
-        raise ValueError("Choose geometry or conditioned for the axial support experiment")
+    """Hold the fitted allocations and native fields fixed across alternatives."""
+    if strategy not in ("geometry", "conditioned", "weighted"):
+        raise ValueError("Choose geometry, conditioned or weighted for the axial support experiment")
     if model is None:
         return None
     parts = tuple(move(c) for c in model.components)
     if strategy == "conditioned":
         parts = tuple(condition(c, a) for c, a in zip(parts, model.offsets, strict=True))
+    elif strategy == "weighted":
+        parts = tuple(weighted(c, p, a) for c, p, a in zip(model.components, parts, model.offsets, strict=True))
     return replace(model, components=parts)

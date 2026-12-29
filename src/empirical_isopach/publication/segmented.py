@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 
 from ..joint_sps.continuation import _areas
-from ..thickness_area.terminal import GROWTH, SEGMENTED, STEP, segmented_drop
+from ..thickness_area.terminal import GROWTH, SEGMENTED, STEP, profile_drop
 from ..visualization.deposit_field import PolarField
 
 
@@ -17,6 +17,9 @@ def target_root(cm, estimate):
     drop = np.log(join) - np.log(cm)
     if np.any(drop < 0):
         raise ValueError("Only extrapolate outside the anchor")
+    if "profile" in estimate:
+        distances, drops = estimate["profile"]
+        return estimate["outer_sqrt_area_km"] + np.interp(drop, drops, distances, right=np.inf)
     n = np.floor(drop / STEP)
     stretch = GROWTH**n
     distance = STEP * (stretch - 1) / (GROWTH - 1) + (drop - n * STEP) * stretch
@@ -70,7 +73,7 @@ class SegmentedMap(PolarField):
     def transform(self, log10_cm):
         z = np.asarray(log10_cm) * np.log(10.)
         distance = np.interp(z, self.log_levels, self.roots) - self.start
-        tail = (self.top - segmented_drop(self.rate * distance)) / np.log(10.)
+        tail = (self.top - profile_drop(self.estimate, distance)) / np.log(10.)
         return np.where(z >= self.top, log10_cm, tail)
 
     def native_cm(self, cm):

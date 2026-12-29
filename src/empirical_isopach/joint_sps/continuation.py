@@ -7,7 +7,7 @@ from scipy.special import roots_legendre
 
 from ..thickness_area.area_laws import exponential_integral
 from ..thickness_area.contours import rank_table, superlevels
-from ..thickness_area.terminal import segmented_drop, segmented_tail, terminal_estimate
+from ..thickness_area.terminal import profile_drop, segmented_drop, segmented_tail, terminal_estimate
 from ..visualization.deposit_field import PolarField
 
 
@@ -62,7 +62,9 @@ class Component:
         top = self.levels[-1]
         distance = np.interp(z, self.levels, self.roots) - self.roots[-1]
         drop = self.terminal["rate_per_km"] * distance
-        if self.terminal.get("segmented"):
+        if "profile" in self.terminal:
+            drop = profile_drop(self.terminal, distance)
+        elif self.terminal.get("segmented"):
             drop = segmented_drop(drop)
         return np.where(z >= top, z, top - drop)
 

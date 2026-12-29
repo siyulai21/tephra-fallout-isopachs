@@ -69,6 +69,9 @@ def export(slug, output, *, known_beds=True, axial_support=None):
                     label = "Single" if model is single else part.name
                     meta = t["axial"].copy()
                     before = meta.pop("original_cm")
+                    if "profile" in t:
+                        distances, drops = t["profile"]
+                        meta.update(sqrt_area_increment_km=distances.tolist(), log_drop=drops.tolist())
                     changed[label] = dict(**meta, original_join_cm=before * np.exp(offset),
                                           join_cm=t["outer_cm"] * np.exp(offset),
                                           final_rate_per_km=t["rate_per_km"])
