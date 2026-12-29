@@ -27,3 +27,19 @@ def folds(table):
         yield f"block-{i + 1}", block == i
     radius = EarthDomain.wgs84(table.vent[1]).rho(xy)
     yield "distal", radius >= np.quantile(np.unique(radius), .75)
+
+
+def distinct_beds(slug):
+    """Stratigraphic links for separately logged beds outside a shared section.
+
+    These identify nomenclature, never wind, thickness or model eligibility.
+    """
+    return {
+        "aniakchak-1931-t1": ("T1", "T2", "T3"),
+        "hudson-1991": ("I",),
+        "laacher-see": ("LLST", "MLST_A"),
+        "mazama": ("CIA",),
+        "middle-pumice": ("MP-A0", "MP-A", "MP-C"),
+        "mocho-neltume": ("MC4A", "MC4B", "MC4C"),
+        "tambora": ("F5", "F6"),
+    }.get(slug, ())

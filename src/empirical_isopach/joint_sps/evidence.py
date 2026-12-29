@@ -38,8 +38,13 @@ def _ceiling(labels, reserves, n):
     derived difference as another observation. Unknown beds stay in the sum.
     """
     ii, jj, group, floor = [], [], [], []
+    fixed = np.full(len(labels), -np.inf)
     for i, name in enumerate(labels):
         for indices, lo in reserves.get(name, ()):
+            # An observed bed with no spatial carrier still consumes room.
+            if not indices:
+                fixed[i] = np.logaddexp(fixed[i], lo)
+                continue
             group.extend([len(floor)] * len(indices))
             ii.extend([i] * len(indices))
             jj.extend(indices)
@@ -60,7 +65,7 @@ def _ceiling(labels, reserves, n):
             values[~active] = -np.inf
             k = first[low]
             values[ii[k], jj[k]] = np.asarray(floor)[low]
-        total = logsumexp(values, axis=1)
+        total = np.logaddexp(logsumexp(values, axis=1), fixed)
         return total, np.exp(z - total[:, None]) * active
 
     return evaluate
@@ -232,7 +237,7 @@ def _risk(model, terms, reserves):
     return correction
 
 
-def refine(model, table, sections, *, pressure=1.):
+def refine(model, table, sections, *, pressure=1., beds=None):
     """Penalized conditional update with exact re-screening and a shape veto."""
     if not np.isfinite(pressure) or pressure < 0.:
         raise ValueError("Use a finite nonnegative budget weight")
@@ -242,7 +247,15 @@ def refine(model, table, sections, *, pressure=1.):
         raise ValueError("Budget fitting requires segmented SPS templates")
     reserves = _reserves(table, model.owners)
     terms = []
-    blocks = list(fit._blocks(table, sections, model.components))
+    extra = None
+    carrier = ()
+    if beds is not None:
+        from .templates import EXCESS
+        carrier = (model.owners.index(EXCESS),) if EXCESS in model.owners else ()
+        for section, low in beds.floors().items():
+            reserves[section].append((carrier, low))
+        extra = beds.extra(model.owners)
+    blocks = list(fit._blocks(table, sections, model.components, extra=extra))
     correction = _risk(model, blocks, reserves)
     for args in blocks:
         xy = args[0].xy
@@ -274,9 +287,13 @@ def refine(model, table, sections, *, pressure=1.):
             grad += score[:, None] * slope
         return cost, grad.ravel()
 
+    # Sparse detections inside a shared remainder constrain that field alone.
+    # A pre-existing measured phase cannot donate thickness to an omitted bed.
+    limits = [(-3., 3.) if not carrier or i in carrier else (0., 0.)
+              for i in range(len(mass)) for _ in range(8)]
     start = np.zeros(8 * len(mass))
     result = minimize(objective, start, method="L-BFGS-B", jac=True,
-                      bounds=[(-3., 3.)] * len(start), options={"maxls": 50})
+                      bounds=limits, options={"maxls": 50})
     if not result.success or not np.isfinite(result.fun):
         raise ArithmeticError(result.message)
     initial = objective(start)[0]
@@ -311,7 +328,7 @@ def refine(model, table, sections, *, pressure=1.):
             step[:, 1:] = 0.
         parts = list(model.components)
         if geometry:
-            for i in range(len(parts)):
+            for i in carrier or range(len(parts)):
                 for local in (scale, scale/2., scale/4.):
                     candidate = proposal(i, local)
                     if candidate is not None:
@@ -324,7 +341,7 @@ def refine(model, table, sections, *, pressure=1.):
         parts = tuple(parts)
         trial = replace(model, components=parts, offsets=model.offsets + .25 * step[:, 0])
         shift = correction(trial)
-        if shift is None:
+        if shift is None or (carrier and shift):
             status = "budget veto"
             continue
         step[:, 0] += shift / .25

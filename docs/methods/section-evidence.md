@@ -102,6 +102,14 @@ The exported polygons were checked at 264 outer levels. The largest relative are
 
 The [previous results on 82 registers](https://github.com/siyulai21/tephra-fallout-isopachs/blob/44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1/docs/methods/section-evidence.md) include the original scores, visual checks and Ilopango omission experiment. That estimator initialized at thresholds and allowed an amplitude adjustment for the whole single field. Tripling the joint ceiling penalty increased distal measured error from 1.7584 to 1.794.
 
+## Sparse named beds in joint SPS
+
+The [optional known-bed fit](known-beds.md) reserves space for distinct beds without
+individual maps. It tests whether an existing remainder can carry them. When no
+remainder exists, the fit can estimate a conditional pool from several sites or
+report only local constraints. A mapped subtotal can still omit known material.
+The published fit and single-field estimates are unchanged.
+
 ## Reproduce
 
 Run `tephra-isopachs sections ilopango-tbj --output results/ilopango-sections` in a new directory. Read `fields.json` for the additive components and volume estimates, `sections.csv` for bounds and fitted contributions and the numbered NPZ files for log10 cm on the common grid. The Python entry point is `joint_sps.evidence.reconstruct`. Use the [publication commands](../../scripts/README.md) for the maps and folds. In the joint score CSV, `free` is the pre-refinement joint fit, `survey` the updated single field and `joint` the updated sum.
