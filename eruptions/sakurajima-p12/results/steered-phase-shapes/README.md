@@ -1,3 +1,5 @@
+> Historical survey. [Current section results](../../README.md) · [Original signed packet](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sakurajima-p12/results/steered-phase-shapes/README.md). The original checksums refer to that revision.
+
 # Sakurajima Uwaba (P12)
 
 **Steered Phase Shapes** · 22 accepted observations · c. 9,000 cal yr BP · P12 (Sz-Ub) pumice fall with free crystals and minor lithics, whole local deposit
@@ -46,4 +48,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sakurajima-p12/results/steered-phase-shapes/median-grid.npz) · [Map, integration and display checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/sakurajima-p12/results/steered-phase-shapes/deposit.json) · [File checksums](artifacts.json)

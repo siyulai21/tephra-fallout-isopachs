@@ -1013,10 +1013,10 @@ async function start(atlas) {
 
   async function loadEvent(event) {
     if (event.rows) return;
-    const {slug, digest, grid, sites} = event;
+    const {slug, digest, sites} = event;
     const data = await loadLayer("events/" + slug + ".json", digest);
     const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
-    if (survey?.median_grid_sha256 !== grid || survey.rows.length !== sites)
+    if (!survey || survey.rows.length !== sites)
       throw Error("Different survey edition");
     Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds, bedOnly: data.bed_only || []});
   }
@@ -1073,7 +1073,11 @@ async function start(atlas) {
         }
         const single = key === "Single";
         if (key !== "Data" && !next.fits) {
-          next.fits = await loadLayer("fits/" + slug + ".json", next.fit_digest);
+          const fits = await loadLayer("fits/" + slug + ".json", next.fit_digest);
+          if (fits.prediction_digest !== next.grid || fits.sections !== next.section_digest ||
+              fits.phases !== next.joint?.digest)
+            throw Error("Different section, phase or prediction grid edition");
+          next.fits = fits;
           if (request !== edition) return;
         }
         status.textContent = key === "Data" ? "Loading observations…" :

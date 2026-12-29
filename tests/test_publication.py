@@ -73,10 +73,19 @@ def test_equal_area_and_paired_quartiles():
     assert not thickness_band(trial, volume)["passed"]
 
 
-def test_refuse_mixed_editions_and_changed_splits(tmp_path):
-    record = next(r for r in datasets() if r["slug"] == "fuji-1707")
+@pytest.fixture(scope="module")
+def standalone(tmp_path_factory):
+    """Exercise standalone CSV fit contracts without a second catalogue of fits."""
+    record = next(r for r in datasets() if r["slug"] == "cotopaxi-layer-3")
+    folder = tmp_path_factory.mktemp("standalone")
+    packet.fit_dataset(record["path"], folder)
+    return record, folder
+
+
+def test_refuse_mixed_editions_and_changed_splits(tmp_path, standalone):
+    record, original = standalone
     folder = tmp_path / "fit"
-    shutil.copytree(catalogue.folder_for(record), folder)
+    shutil.copytree(original, folder)
     data, meta = audited_data(record["path"])
     with using_numerics("accelerated"):
         edition = packet.identity(record["path"], meta, record["name"])
@@ -150,39 +159,46 @@ def test_primary_publication_matches_each_map_and_case():
             else:
                 assert path.read_text(encoding="utf-8") == expected, path
     for record in datasets():
-        folder = catalogue.folder_for(record)
-        atlas = f"(https://siyulai21.github.io/tephra-fallout-isopachs/#{record['slug']})"
-        for page in (folder, folder.parents[1]):
-            text = (page / "README.md").read_text(encoding="utf-8")
-            assert atlas in text
-            assert "## Wrapped angular covariance archive" not in text
-        assert not list(folder.glob("*.png"))
-        assert (folder / "volume-methods/thickness-area.png").is_file()
-        receipt = json.loads((folder / "deposit.json").read_bytes())
-        assert "figure_sha256" not in receipt
-        support = json.loads((folder / "support.json").read_bytes())
-        field = read_grid(folder / "median-grid.npz")
-        assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)
-        shown = {cm for v in receipt["map_views"].values() for cm in v["visible_levels_cm"]}
-        assert shown == {c["level_cm"] for c in support["contours"]}
-        assert {c["level_cm"] for c in support["thin_contours"]} == {.1, .25, .5}
-        data, meta = audited_data(record["path"])
-        sites = pd.read_csv(folder / "sites.csv")
-        np.testing.assert_array_equal(sites.row_id, data.row_ids)
-        mapped = field.at_xy(*data.xy.T)
-        np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
-        np.testing.assert_allclose(sites.mapped_sps_cm,
-                                   10.**np.asarray(receipt["outer_contour"]["mapped_log10_cm"]), rtol=1.e-9)
-        gap = support["largest_gap"]
-        assert gap["gap_km3"] + gap["remainder_km3"] == pytest.approx(receipt["terminal"]["volume_km3"], rel=1.e-4)
-        report = json.loads((folder / "report.json").read_bytes())
-        details = report["fit"]["steered"]
-        assert report["fit"]["branch"] == "steered"
-        assert details["contrast"] > 0 and min(details["radial_weights"]) >= 0
-        assert details["bed_scatter_log"] > 0
-        assert details["minimum_support"] == (not footprints.supported(data))
-        error = np.max(abs(mapped - np.log10(sites.fitted_median_cm)))
-        assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
+        slug = record["slug"]
+        page = (catalogue.CASES / slug / "README.md").read_text()
+        assert f"(https://siyulai21.github.io/tephra-fallout-isopachs/#{slug})" in page
+        assert "## Wrapped angular covariance archive" not in page
+        assert "Source survey comparison" not in page
+        section = catalogue.joint.load_single(record)
+        assert section["km3"] == pytest.approx(section["quadrature_km3"], rel=1e-4)
+        assert section["stations"] == len(section["rows"])
+        assert ("/Joint)" in page) == bool(catalogue.joint.load(record))
+
+
+def test_standalone_packet_map_checks(standalone):
+    record, folder = standalone
+    assert not list(folder.glob("*.png"))
+    assert (folder / "volume-methods/thickness-area.png").is_file()
+    receipt = json.loads((folder / "deposit.json").read_bytes())
+    assert "figure_sha256" not in receipt
+    support = json.loads((folder / "support.json").read_bytes())
+    field = read_grid(folder / "median-grid.npz")
+    assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)
+    shown = {cm for v in receipt["map_views"].values() for cm in v["visible_levels_cm"]}
+    assert shown == {c["level_cm"] for c in support["contours"]}
+    assert {c["level_cm"] for c in support["thin_contours"]} == {.1, .25, .5}
+    data, meta = audited_data(record["path"])
+    sites = pd.read_csv(folder / "sites.csv")
+    np.testing.assert_array_equal(sites.row_id, data.row_ids)
+    mapped = field.at_xy(*data.xy.T)
+    np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
+    np.testing.assert_allclose(sites.mapped_sps_cm,
+                               10.**np.asarray(receipt["outer_contour"]["mapped_log10_cm"]), rtol=1.e-9)
+    gap = support["largest_gap"]
+    assert gap["gap_km3"] + gap["remainder_km3"] == pytest.approx(receipt["terminal"]["volume_km3"], rel=1.e-4)
+    report = json.loads((folder / "report.json").read_bytes())
+    details = report["fit"]["steered"]
+    assert report["fit"]["branch"] == "steered"
+    assert details["contrast"] > 0 and min(details["radial_weights"]) >= 0
+    assert details["bed_scatter_log"] > 0
+    assert details["minimum_support"] == (not footprints.supported(data))
+    error = np.max(abs(mapped - np.log10(sites.fitted_median_cm)))
+    assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
 
 
 def test_standalone_training_and_volume_do_not_fit_regional_reach(monkeypatch):
@@ -207,43 +223,40 @@ def test_standalone_training_and_volume_do_not_fit_regional_reach(monkeypatch):
     np.testing.assert_allclose(fitted.distribution(points).quantile(.5), fitted.median(points), atol=1e-10)
 
 
-def test_published_volumes_from_rank_tables_and_independent_quadrature():
+def test_published_volumes_from_rank_tables_and_independent_quadrature(standalone):
     """Reconstruct the fitted slope, units and outer integral without the area-law code."""
-    for record in datasets():
-        folder = catalogue.folder_for(record)
-        estimate = json.loads((folder / "deposit.json").read_text())["terminal"]
-        if estimate is None:
+    record, folder = standalone
+    estimate = json.loads((folder / "deposit.json").read_text())["terminal"]
+    methods = folder / "volume-methods"
+    earth = json.loads((methods / "volume-methods.json").read_text())["whole_earth_area_km2"]
+    ranks = pd.read_csv(methods / "contour-selection.csv")
+    band = ranks.loc[ranks[estimate["screen"]]].head(9)
+    x = np.sqrt(band.area_km2.to_numpy())
+    t = band.thickness_cm.to_numpy()
+    k, = np.linalg.lstsq((x[0] - x)[:, None], np.log(t / t[0]), rcond=None)[0]
+    assert k == pytest.approx(estimate["rate_per_km"]), record["slug"]
+    assert estimate["method"] == "anchored segmented exponential"
+    table = pd.read_csv(folder / "thickness-area.csv")
+    for row in table.itertuples():
+        if row.thickness_cm >= estimate["outer_cm"]:
+            assert row.native_threshold_cm == row.thickness_cm
+            assert row.area_km2 == row.native_area_km2
             continue
-        methods = folder / "volume-methods"
-        earth = json.loads((methods / "volume-methods.json").read_text())["whole_earth_area_km2"]
-        ranks = pd.read_csv(methods / "contour-selection.csv")
-        band = ranks.loc[ranks[estimate["screen"]]].head(9)
-        x = np.sqrt(band.area_km2.to_numpy())
-        t = band.thickness_cm.to_numpy()
-        k, = np.linalg.lstsq((x[0] - x)[:, None], np.log(t / t[0]), rcond=None)[0]
-        assert k == pytest.approx(estimate["rate_per_km"]), record["slug"]
-        assert estimate["method"] == "anchored segmented exponential"
-        table = pd.read_csv(folder / "thickness-area.csv")
-        for row in table.itertuples():
-            if row.thickness_cm >= estimate["outer_cm"]:
-                assert row.native_threshold_cm == row.thickness_cm
-                assert row.area_km2 == row.native_area_km2
-                continue
-            edge, height, slope = x[0], t[0], k
-            while row.thickness_cm < height/4:
-                edge += np.log(4.)/slope
-                height /= 4
-                slope /= np.sqrt(2.)
-            area = (edge + np.log(height/row.thickness_cm)/slope)**2
-            assert row.area_km2 == pytest.approx(min(earth, area), rel=1.e-4)
-        # Integrate each interval independently, including the final partial segment.
-        edge, height, total = x[0], t[0], band.enclosed_km3.iloc[0]
-        while edge < np.sqrt(earth):
-            end = min(np.sqrt(earth), edge + np.log(4.)/k)
-            value, _ = quad(lambda u: 2*u*height*np.exp(-k*(u-edge)), edge, end)
-            total += 1e-5 * value
-            edge, height, k = end, height/4, k/np.sqrt(2.)
-        assert total == pytest.approx(estimate["volume_km3"], rel=1e-8), record["slug"]
+        edge, height, slope = x[0], t[0], k
+        while row.thickness_cm < height/4:
+            edge += np.log(4.)/slope
+            height /= 4
+            slope /= np.sqrt(2.)
+        area = (edge + np.log(height/row.thickness_cm)/slope)**2
+        assert row.area_km2 == pytest.approx(min(earth, area), rel=1.e-4)
+    # Integrate each interval independently, including the final partial segment.
+    edge, height, total = x[0], t[0], band.enclosed_km3.iloc[0]
+    while edge < np.sqrt(earth):
+        end = min(np.sqrt(earth), edge + np.log(4.)/k)
+        value, _ = quad(lambda u: 2*u*height*np.exp(-k*(u-edge)), edge, end)
+        total += 1e-5 * value
+        edge, height, k = end, height/4, k/np.sqrt(2.)
+    assert total == pytest.approx(estimate["volume_km3"], rel=1e-8), record["slug"]
 
 def test_segmented_map_preserves_native_order_and_all_patches():
     from src.empirical_isopach.thickness_area.terminal import SEGMENTED, segmented_drop

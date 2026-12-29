@@ -19,6 +19,7 @@ from urllib.parse import unquote
 
 from benchmarks.principal_input_sources import phase_provenance, provenance_reader
 from scripts import phase_catalogue as joint
+from scripts.phase_catalogue import atlas_opening
 
 import contourpy
 import numpy as np
@@ -27,11 +28,8 @@ from shapely.ops import linemerge
 
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
-from src.empirical_isopach.publication import MODEL, PROTOCOL
-from src.empirical_isopach.publication.pages import caution
-from src.empirical_isopach.publication.segmented import displayed
-from src.empirical_isopach.visualization.deposit_field import read_grid
-from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
+from src.empirical_isopach.core.phases import read_phases
+from src.empirical_isopach.publication import MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -195,96 +193,29 @@ def feature(slug, kind, coordinates, **properties):
             "geometry": {"type": kind, "coordinates": coordinates}}
 
 
-def map_features(record, meta, rows, coverage, *, survey_contours=False):
+def map_features(record, meta, rows, coverage, *, include_contours=False):
     slug = record["slug"]
-    base = ROOT / "eruptions" / slug / "results" / MODEL
-    deposit = json.loads((base / "deposit.json").read_bytes())
-    grid = base / "median-grid.npz"
     presentation = record["presentation"]
-    if (deposit.get("model") != MODEL or coverage.get("model") != MODEL
-            or deposit["input_sha256"] != meta["input_sha256"]
-            or coverage["input_sha256"] != meta["input_sha256"]
-            or coverage["median_grid_sha256"] != deposit["median_grid_sha256"]
-            or deposit["presentation"] != presentation
-            or coverage["mapped_fallout"] != presentation["target"]
+    single = joint.load_single(record)
+    phases = joint.load(record)
+    vent = read_phases(DATA / record["phases_file"]).vent
+    if (not np.allclose(vent, meta["vent_lonlat"], atol=1e-8, rtol=0)
+            or coverage["model"] != MODEL or coverage["input_sha256"] != meta["input_sha256"]
             or int(coverage["observations"]) != len(rows)
-            or not np.isclose(float(coverage["median_map_km3"]), deposit["median_map_volume_km3"],
-                              rtol=1e-12, atol=0)
-            or sha256(grid.read_bytes()).hexdigest() != deposit["median_grid_sha256"]):
-        raise ValueError(f"Stale catalogue or median grid for {slug}")
-    if not coverage["review"].strip():
-        raise ValueError(f"Missing geological review for {slug}")
-    report = json.loads((base / "report.json").read_bytes())
-    support = json.loads((base / "support.json").read_bytes())
-    shape = report["fit"]["steered"]
-    shape_flags = dict(phase_steering=shape["transport"], narrow_crest=shape["narrow_crest"],
-                 steered_minimum_support=shape["minimum_support"])
-    if (any(r["model"] != MODEL or r["input_sha256"] != meta["input_sha256"]
-            for r in (report["identity"], support))
-            or any(coverage[key] != str(value) for key, value in shape_flags.items())
-            or support["median_grid_sha256"] != deposit["median_grid_sha256"]):
-        raise ValueError(f"Stale review or validation for {slug}")
-    with np.load(grid, allow_pickle=False) as arrays:
-        if (str(arrays["input_sha256"]) != meta["input_sha256"]
-                or json.loads(str(arrays["sources_json"])) != dict(model=MODEL, protocol=PROTOCOL)):
-            raise ValueError(f"Wrong model or input in the grid for {slug}")
-    bends = {}
-    for key in ("geometry", "thin_geometry"):
-        g = support[key]
-        flags = g["by_scale"]["2pct"]
-        bends[key] = dict(levels=g["levels"], resolved=g["resolved_levels"], loops=g["loops"],
-                          inward=flags["inward_45"]["bends"], outward=flags["outward_90"]["bends"])
-    views = {}
-    for name, view in deposit["map_views"].items():
-        left, bottom, right, top = view["bounds_km"]
-        corners = meta["transform_inv"].transform(
-            [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
-        views[name] = np.column_stack(corners).round(5).tolist()
-    terminal = deposit["terminal"]
-    if terminal and terminal["method"] != joint.SEGMENTED:
-        raise ValueError(f"Stale segmented estimate for {slug}")
-    for key, field in (("survey_volume_km3", "volume_km3"), ("terminal_cm", "outer_cm"),
-                       ("tail_km3", "distal_km3")):
-        value = coverage[key]
-        if (bool(value) != bool(terminal) or (value and not np.isclose(
-                float(value), terminal[field], rtol=1e-10, atol=0))):
-            raise ValueError(f"Stale terminal volume for {slug}")
-    metrics = {}
-    for key in ("principal_volume_km3", "terminal_cm", "tail_km3", "multi_segment_exponential_km3", "power_law_km3", "weibull_km3"):
-        column = "survey_volume_km3" if key == "principal_volume_km3" else key
-        metrics[key] = float(coverage[column]) if coverage[column] else None
-    for design in ("geographic", "distal"):
-        validation = report["validation"].get(design, {})
-        metrics[f"{design}_measured_negative_log_score"] = validation.get("measured_nll")
-        metrics[f"{design}_measured_coverage95"] = validation.get("coverage95")
-        metrics[f"{design}_measured_absolute_log_error"] = validation.get("measured_absolute_log_error")
-        if validation.get("minimum") and not validation.get("measured"):
-            metrics[f"{design}_minimum_nll"] = validation["minimum_nll"]
-    if phases := record.get("phases_file"):
-        single = joint.load_single(record)
-        if (coverage["section_digest"] != single["digest"] or
-                not np.isclose(float(coverage["principal_volume_km3"]), single["km3"], rtol=1.e-10)):
-            raise ValueError(f"Stale whole-section field for {slug}")
-        metrics.update(phases_file=phases, section_digest=single["digest"],
-                       section_count=len(single["rows"]), section_sha256=single["sha256"])
-    if payload := joint.load(record):
-        metrics["joint"] = joint.metadata(payload)
-    levels = deposit["map_views"]["full"]["visible_levels_cm"]
-    all_levels = deposit["levels_cm"]
-    palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
-    bands = observation_bands(levels, [palette[level] for level in levels])
-    yield feature(slug, "Point", meta["vent_lonlat"], title=presentation["title"], model=MODEL,
-                  input_sha256=meta["input_sha256"], median_grid_sha256=deposit["median_grid_sha256"],
-                  age=presentation["age"], unit=coverage["mapped_fallout"],
-                  review=coverage["review"], caution=caution(deposit, report), bends=bends,
-                  provisional=coverage["source_audit_pending"] == "True",
-                  median_map_km3=deposit["median_map_volume_km3"], **metrics,
-                  contour_screen=coverage["contour_screen"],
-                  **shape_flags,
-                  gap_deg=round(float(coverage["gap_width_deg"]), 1),
-                  gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
-                  views=views, observation_bands=bands, sites=len(rows),
-                  reported=record.get("reported_file") or record["file"])
+            or coverage["section_digest"] != single["digest"]
+            or coverage["section_sha256"] != single["sha256"]
+            or coverage["phase_digest"] != (phases["digest"] if phases else "")
+            or float(coverage["principal_volume_km3"]) != single["km3"]
+            or (float(coverage["joint_km3"]) if coverage["joint_km3"] else None)
+            != (phases["layers"]["Joint"]["km3"] if phases else None)):
+        raise ValueError(f"Stale catalogue for {slug}")
+    metrics = dict(phases_file=record["phases_file"], section_digest=single["digest"],
+                   section_count=len(single["rows"]), section_sha256=single["sha256"])
+    if phases:
+        metrics["joint"] = joint.metadata(phases)
+    yield feature(slug, "Point", list(vent), title=presentation["title"], model=MODEL,
+                  input_sha256=meta["input_sha256"], age=presentation["age"], sites=len(rows),
+                  reported=record.get("reported_file") or record["file"], **metrics)
 
     # Align compact attributes with the MultiPoint geometry, in source order.
     # A local download must still work when Pages serves only docs/.
@@ -320,17 +251,12 @@ def map_features(record, meta, rows, coverage, *, survey_contours=False):
         for entry in sites:
             entry[0] = entry[0][len(prefix):]
     yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois, **metadata)
-    if deposit["terminal"] and "segmented_map" not in deposit:
-        raise ValueError(f"Redraw {slug} before exporting the segmented map")
-    # Only the geometry regression suite uses signed survey lines.
-    if not survey_contours:
-        return
-    field = displayed(read_grid(grid), deposit["terminal"])
-    for level, paths in contours(field, levels, meta["transform_inv"]):
-        yield feature(slug, "MultiLineString", paths, cm=level)
+    if include_contours:
+        for line in single["lines"]:
+            yield feature(slug, "MultiLineString", line["paths"], cm=line["cm"])
 
 
-def compile_catalogue(*, survey_contours=False):
+def compile_catalogue(*, include_contours=False):
     if data_directory() != DATA:
         raise RuntimeError("Run from the source checkout")
     with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
@@ -352,7 +278,7 @@ def compile_catalogue(*, survey_contours=False):
         rows = observations(record, set(data.row_ids), sources)
         writer.writerows(rows)
         vent, stations, *paths = map_features(
-            record, meta, rows, coverage[record["slug"]], survey_contours=survey_contours)
+            record, meta, rows, coverage[record["slug"]], include_contours=include_contours)
         slug = record["slug"]
         references[slug] = site_sources(record, rows, data)
         # Joint layers already carry all original phase rows, including citations.
@@ -537,20 +463,11 @@ def check_atlas_readings(slug, readings, single, phases):
             raise ValueError(f"Unrecognised or stale Atlas constraint for {slug} {source['EvidenceID']}")
 
 
-def atlas_opening(single_km3, joint_km3, joint_kind):
-    """Only local-only phases are known omissions from the phase volume."""
-    if joint_km3 is None or (joint_kind == "local_only" and joint_km3 < single_km3):
-        return "Single", single_km3
-    return "Joint", joint_km3
-
-
 def web_assets(sites, sources, tables):
     """Build verified per-eruption downloads directly from the registered surveys."""
     atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
                  columns=COLUMNS, qualifiers=KINDS)
     terrain = json.loads((DOCS / "terrain/index.json").read_bytes())
-    with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
-        volumes = {r["eruption"]: r for r in csv.DictReader(stream)}
 
     def encode(data):
         return (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
@@ -566,7 +483,7 @@ def web_assets(sites, sources, tables):
         p = vent["properties"]
         # Keep the original measurement export and edition identifiers. Never
         # copy a survey description, volume or field review into a deposit map.
-        keys = ("slug", "model", "median_grid_sha256", "section_sha256", "section_digest",
+        keys = ("slug", "model", "input_sha256", "section_sha256", "section_digest",
                 "phases_file", "reported", "joint")
         public_vent = dict(vent, properties={k: p[k] for k in keys if k in p})
         detail = dict(features=[public_vent, features[1]], sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
@@ -600,7 +517,6 @@ def web_assets(sites, sources, tables):
         check_atlas_readings(slug, readings, single, phases)
         raw = encode(detail)
         yield DOCS / "events" / f"{slug}.json", raw
-        row = volumes[slug]
         packet = (DOCS / "fits" / f"{slug}.json").read_bytes()
         fits = json.loads(packet)
         grid_path = DOCS / "fits" / f"{slug}.bin"
@@ -609,7 +525,7 @@ def web_assets(sites, sources, tables):
         if fits["sections"] != p["section_digest"] or (("phases" in fits) != ("joint" in p)) or ("joint" in p and
                 fits.get("phases") != sha256((joint.FILES / f"{slug}.json").read_bytes()).hexdigest()):
             raise ValueError(f"Rebuild fit overlays with python -m scripts.build_atlas_fits {slug}")
-        single_km3 = float(row["principal_volume_km3"])
+        single_km3 = single["km3"]
         joint_km3 = phases["layers"]["Joint"]["km3"] if phases else None
         joint_kind = p.get("joint", {}).get("scope")
         opening, opening_km3 = atlas_opening(single_km3, joint_km3, joint_kind)
@@ -619,7 +535,7 @@ def web_assets(sites, sources, tables):
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=single_km3, opening=opening, opening_km3=opening_km3,
                           joint_km3=joint_km3, joint_kind=joint_kind,
-                          grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
+                          grid=fits["prediction_digest"], digest=sha256(raw).hexdigest()))
     yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 
 

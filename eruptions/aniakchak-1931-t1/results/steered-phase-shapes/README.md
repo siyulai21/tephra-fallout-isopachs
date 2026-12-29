@@ -1,3 +1,5 @@
+> Historical survey. [Current section results](../../README.md) · [Original signed packet](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/aniakchak-1931-t1/results/steered-phase-shapes/README.md). The original checksums refer to that revision.
+
 # Aniakchak, 1931 T1
 
 **Steered Phase Shapes** · 59 accepted observations · May 1931 · Preserved T1, T2 and T3 fallout including the Site 38 ash beds
@@ -50,4 +52,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
 
-[Native median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+[Native median grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/aniakchak-1931-t1/results/steered-phase-shapes/median-grid.npz) · [Map, integration and display checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/eruptions/aniakchak-1931-t1/results/steered-phase-shapes/deposit.json) · [File checksums](artifacts.json)
