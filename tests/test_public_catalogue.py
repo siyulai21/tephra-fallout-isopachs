@@ -443,6 +443,9 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
             packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
             assert event["joint_kind"] == packet["update"]["sparse"]["kind"]
             assert event["joint_km3"] == packet["layers"]["Joint"]["km3"]
+            incomplete = event["joint_kind"] == "local_only"
+            expected = "Single" if incomplete and single["km3"] > event["joint_km3"] else "Joint"
+            assert event["opening"] == expected
             if event["opening"] == "Joint":
                 assert event["opening_km3"] == pytest.approx(packet["layers"]["Joint"]["km3"])
             assert detail["menu"].keys() == packet["layers"].keys()
@@ -636,6 +639,15 @@ for (const {slug, packages} of read("atlas-index").events) {
 """
     subprocess.run(["node"], cwd=docs, input=(docs / "prediction.js").read_text() + check,
                    text=True, check=True)
+
+
+def test_atlas_opening_by_phase_coverage():
+    assert export.atlas_opening(3, None, None) == ("Single", 3)
+    assert export.atlas_opening(3, 2, "local_only") == ("Single", 3)
+    assert export.atlas_opening(3, 4, "local_only") == ("Joint", 4)
+    assert export.atlas_opening(3, 3, "local_only") == ("Joint", 3)
+    for kind in ("mapped_only", "shared_excess", "unassigned_only", "conditional_pool"):
+        assert export.atlas_opening(3, 2, kind) == ("Joint", 2)
 
 
 def test_atlas_all_data_and_sum_areas():

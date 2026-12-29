@@ -519,10 +519,7 @@ async function start(atlas) {
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
       }
       button.append(name, element("span", "→", "arrow"));
-      button.onclick = () => {
-        if (sort === "volume") location.hash = event.slug + "/" + volumeView(event);
-        else go(event);
-      };
+      button.onclick = () => go(event);
       result.append(button);
     }
     if (!matches.length) result.append(element("p", "No match. Try another volcano, eruption or year."));
