@@ -10,7 +10,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-12 sections supply no usable sequence bound.
+13 sections supply no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
@@ -18,10 +18,10 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 | Spatial blocks · minimum | 197 / 197 | 0.311 | 0.311 |
 | Spatial blocks · range | 12 / 12 | 1.458 | 1.458 |
 | Spatial blocks · upper | 3 / 3 | 2.478 | 2.478 |
-| Outer quarter · measured | 57 / 57 | 1.111 | 2.611 |
-| Outer quarter · minimum | 2 / 2 | 0.572 | 1.913 |
-| Outer quarter · range | 7 / 7 | 1.080 | 1.251 |
-| Outer quarter · upper | 3 / 3 | 1.816 | 0.000 |
+| Outer quarter · measured | 57 / 57 | 1.097 | 2.644 |
+| Outer quarter · minimum | 2 / 2 | 0.583 | 1.961 |
+| Outer quarter · range | 8 / 8 | 0.993 | 1.355 |
+| Outer quarter · upper | 3 / 3 | 1.789 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -54,7 +54,7 @@ The soft volume range is 58.28–233.1 km³, based on the whole-section single f
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 89 / 89 | 1.030 | 1.541 |
-| Outer quarter | 57 / 57 | 2.053 | 2.611 |
+| Outer quarter | 57 / 57 | 2.059 | 2.644 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -67,11 +67,11 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 189 observations · **5.106 km³ of bulk fallout** includes 4.357 km³ inside the 2 cm isopach and 0.7487 km³ (14.7%) in the segmented exponential tail. The extended-perimeter screen retains 27 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.062 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.106 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/hosoike-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/hosoike.md)
+[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/atoe-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/atoe.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [313 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 104 complete, 209 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [314 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 104 complete, 210 partial
 
-The 2 cm contour encloses 184 of 189 Unit A survey sites. The lobe extends northeast across poorly sampled water. The two Hosoike markers contribute to whole-section and joint estimates. Neither resolves an opening Unit A depth. At the shared location the single field gives 1.98 cm against 3 and 7 cm. **Limited contour support (extended-perimeter).**
+The 2 cm contour encloses 184 of 189 Unit A survey sites. The inner contours are tight west of the vent and broaden to the northeast across sparsely sampled water. MIK2 limits the ash share in a waterlaid host. It supplies no Unit A reading or total. The whole-section volume is unchanged despite a change to the distal test split. **Limited contour support (extended-perimeter).**
 
 The 2 cm outer contour encloses 184 of 189 accepted records. The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.252 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

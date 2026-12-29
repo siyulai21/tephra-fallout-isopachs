@@ -63,7 +63,11 @@ def test_core_contacts_components_and_table_overlap():
     cores = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/aegean398.csv")
     assert [r["EvidenceID"] for r in cores] == ["U1598A", "U1599A"]
     earlier = prior + [{k: core.get(k, "") for k in prior[0]} for core in cores]
-    touched = {s["EvidenceID"] for s in field}
+    vema = campanian["SH80-V10-64"]
+    assert (vema["Site"], vema["Lon"], vema["Lat"]) == ("V10-64", "24.1", "34.383")
+    assert (vema["Kind"], vema["Thickness"]) == ("measurement", "4")
+    assert "Sparks & Huang (1980)" in vema["Reference"] and "Fig" in vema["Reference"]
+    touched = {s["EvidenceID"] for s in field} | {"SH80-V10-64"}
     assert [r for k, r in campanian.items() if k not in touched] == [
         r for r in earlier if r["EvidenceID"] not in touched]
     assert campanian.keys() == {r["EvidenceID"] for r in earlier} | touched

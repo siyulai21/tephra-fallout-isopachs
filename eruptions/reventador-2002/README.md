@@ -35,7 +35,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/reventador-2002-phases.csv) · [68 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 22 complete, 46 partial
 
-The westward oval has a tightly rounded eastern end. The middle of the lobe is sparsely sampled between the vent and the distant transects. Only two sites enter the proximal view. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 41/68 records.**
+The 0.5 cm contour encloses 41 of 68 survey sites. The narrow east end closes beside the vent. The broad westward lobe crosses a large sampling gap, with just two proximal sites. The signed survey gives 0.85 cm against 1.46 cm at S31 and 2.20 against 2.25 cm at S50. Rain compaction and sampling times remain sources of scatter. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 41/68 records.**
 
 The 0.5 cm outer contour encloses 41 of 68 accepted records. The largest gap between station bearings spans 209.5° clockwise from 284.1°. It accounts for **0.0102 km³ (11.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
