@@ -94,6 +94,10 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
     for key, beds in sections(slug).items():
         if beds[0]["SectionCompleteness"] != "complete":
             continue
+        if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1"}:
+            assert key not in totals and totals["AT-HS-B1"]["Thickness"] == "10"
+            assert all(beds[0][coord] == totals["AT-HS-B1"][coord] for coord in ("Lon", "Lat"))
+            continue
         if slug == "aira-osumi" and key in {"IODP-U1426D", "AT-ODP798C"}:
             # Separate Oki Ridge holes. The survey uses U1426A once.
             assert key not in totals and "IODP-U1426A" in totals
@@ -556,12 +560,23 @@ def test_kikai_okinawa_publications():
         assert totals[key]["thickness_cm"] == pytest.approx(float(bed["Thickness"]))
 
 
+def test_hosoike_distinct_cores_at_one_moor():
+    at, ka = sections("aira-osumi"), sections("kikai-akahoya")
+    records = [at["AT-HS-" + core][0] for core in ("B1", "B3", "C1")]
+    records.extend(ka["KA-HS-" + core][0] for core in ("B3", "C1"))
+    assert len({(r["Lon"], r["Lat"]) for r in records}) == 1
+    assert [int(r["Thickness"]) for r in records] == [10, 25, 254 - 252, 3, 71 - 64]
+    assert all(r["PhaseAttribution"] == "unknown" and r["SectionCompleteness"] == "complete"
+               for r in records)
+    assert at["AT-KR39E"][0]["Thickness"] == "7" and "KA-KR21" not in ka
+
+
 def test_kikai_components_and_distal_markers():
     groups = sections("kikai-akahoya")
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 122
+    assert len(groups.keys() - original) == 124
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
