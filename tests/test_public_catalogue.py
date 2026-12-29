@@ -613,6 +613,18 @@ for (const {slug, packages} of read("atlas-index").events) {
   const grid = JSON.parse(zlib.inflateSync(fs.readFileSync("fits/" + slug + ".bin")));
   const single = read("sections/" + slug);
   const phase = packages ? read("phases/" + slug) : null;
+  if (slug === "aniakchak-1931-t1") {
+    for (const [name, model] of Object.entries({Single: single, ...phase.components})) {
+      const v = enclosedVolume(grid, [name], name === "Single" ? single : phase, model);
+      const start = model.outer_sqrt_area_km;
+      assert.equal(v(0), 0);
+      assert.ok(Math.abs(v(start) - (model.km3-model.tail_km3)) < 1e-10);
+      assert.ok(v(start/2) < v(start) && v(start) < v(start*2));
+      assert.ok(Math.abs(v(Math.sqrt(Math.PI)*grid.radii.at(-1)) - model.km3) < 1e-6);
+    }
+    const sum = enclosedVolume(grid, phase.component_order, phase);
+    assert.ok(sum(10) > 0 && sum(10) < sum(20));
+  }
   for (const row of single.rows) {
     const location = polarLocation(grid.vent, row.lon, row.lat);
     function check(name, meta, expected) {
