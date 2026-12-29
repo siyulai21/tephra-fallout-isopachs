@@ -37,10 +37,10 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Explore ash fall from explosive eruptions. Compare measured thickness at field sites with modelled lines of equal thickness (isopachs). <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/section-evidence.md">How it works</a></p>
+          <p>Choose an eruption or a red dot on the globe. Explore how far ash and other volcanic fragments (tephra) fell. Each contour, or isopach, joins places where the model predicts the same deposit thickness. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/section-evidence.md">How it works</a></p>
           <label class="joint-filter"><input id="only-joint" type="checkbox"> With phase maps <span id="phase-count"></span></label>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, eruption or year">
-          <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="opening_km3">Largest opening volume</option><option value="year">Latest eruption</option><option value="added">Recently added</option><option value="edited">Recently edited</option><option value="sites">Most sites</option></select></label>
+          <label class="sort">Sort <select id="sort"><option value="title">A–Z</option><option value="opening_km3">Largest volume shown in list</option><option value="year">Latest eruption</option><option value="added">Recently added</option><option value="edited">Recently edited</option><option value="sites">Most sites</option></select></label>
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
         <footer><a id="master" href="https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/main/data/all-observations.csv">Download all observations ↓</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/data#combined-observation-table">CSV guide</a></footer>
@@ -51,42 +51,52 @@
         <h1 id="name" tabindex="-1"></h1>
         <p id="unit"></p>
         <div id="mode" role="group" aria-label="Map view" hidden>
-          <button id="joint" aria-pressed="false">Joint fit</button>
-          <button id="single" aria-pressed="false">Single field</button>
+          <button id="joint" aria-pressed="false">By phase</button>
+          <button id="single" aria-pressed="false">Whole deposit</button>
           <button id="data" aria-pressed="false">All data</button>
         </div>
+        <details class="small" id="guide">
+          <summary>How to read this map</summary>
+          <p>A phase is a stage of an eruption. It can leave a layer of debris called a bed. The layers exposed or sampled at one site form a section. Letters and numbers identify layers in the source studies. A plus sign means several layers were measured together. “Or” means the phase identification is uncertain.</p>
+          <p id="phase-guide">By phase uses measurements of individual layers and the total thickness at each site together. Choose one phase or see how their predicted thicknesses add up. The combined map can omit layers with too few observations.</p>
+          <p>Whole deposit estimates total thickness directly, without separating phases. <span id="compare-guide">The two approaches can give different volumes. Never add their estimates together.</span></p>
+          <p>All data shows reported observations, even those left out of a model. A minimum means at least that much survived. An upper limit means the deposit was no thicker than that value.</p>
+          <p>Co-ignimbrite ash (CIA) rises from hot flows of gas and volcanic debris and settles back to the ground. Plinian fallout comes from a tall, sustained eruption column.</p>
+          <p>Volume is the space the fallen material occupies, including gaps between grains. One cubic kilometre (km³) would fill a cube one kilometre on each side.</p>
+        </details>
         <div id="data-filters" hidden>
-          <div class="label" id="data-heading">Show observations</div>
+          <div class="label" id="data-heading">Show readings from any selected group</div>
           <div id="data-phases" role="group" aria-labelledby="data-heading"></div>
           <label id="certainty" class="small" hidden><input id="definite" type="checkbox"> Definite matches only</label>
         </div>
         <div id="layer-choice" hidden>
-          <label for="field" class="label">Phase or sum</label>
+          <label for="field" class="label">Choose a phase or combined map</label>
           <select id="field"></select>
           <div id="unmapped" class="small" hidden></div>
         </div>
         <div class="estimate">
           <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>
           <div class="partition" aria-hidden="true"><span id="inside"></span></div>
-          <div id="partition-labels"><span>Within measured contours</span><span>Extrapolated tail</span></div>
+          <div id="partition-labels"><span>Inside contours</span><span>Beyond contours</span></div>
           <p class="small" id="volume-note"></p>
           <p id="warning" hidden></p>
         </div>
         <section id="fit">
-          <div class="label">Thickness vs √area</div>
+          <div class="label">How thickness changes with area</div>
+          <p class="small">Each dot represents a contour. Read thickness vertically on a logarithmic scale. The horizontal axis shows the square root of the area inside the contour. For example, 10 km means 100 km².</p>
           <div id="curve"></div>
-          <label><input type="checkbox" id="fit-lines"> Map fit contours and extrapolation</label>
+          <label><input type="checkbox" id="fit-lines"> Show contours used for the volume estimate and their extensions on the map</label>
         </section>
         <details id="geology" open>
-          <summary id="assessment">Geological review</summary>
+          <summary id="assessment">What the field evidence tells us</summary>
           <p id="review"></p>
         </details>
-        <div class="label" id="contour-title">Modelled isopachs · cm <button id="all">All</button> / <button id="none">None</button></div>
+        <div class="label" id="contour-title">Predicted thickness (cm) <button id="all">All</button> / <button id="none">None</button></div>
         <div id="levels" aria-label="Toggle contours by thickness"></div>
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> Show sites · <b id="count"></b></label>
           <label><input type="checkbox" id="show-labels"> Site labels</label>
-          <p id="prediction-hint" class="small">Click anywhere on the map for predicted thickness at that location.</p>
+          <p id="prediction-hint" class="small">Select a site to compare observations with predictions. Select anywhere else for a prediction.</p>
           <div id="row-options" hidden>
             <p class="small" id="row-note"></p>
           </div>
@@ -94,34 +104,35 @@
         <form id="find-site" role="search" aria-label="Find a site in this layer">
           <label class="label" for="site-query">Find a site</label>
           <div class="search-row">
-            <input id="site-query" type="search" placeholder="Site ID or name" autocomplete="off"
+            <input id="site-query" type="search" placeholder="Site code or name" autocomplete="off"
                    aria-controls="site-results" aria-describedby="site-status">
             <button type="submit">Go</button>
           </div>
           <p class="small" id="site-status" role="status"></p>
           <div id="site-results" hidden></div>
         </form>
-        <p class="label">Downloads</p>
+        <p class="label">Download tables (CSV)</p><p class="small">Open these comma-separated values in a spreadsheet.</p>
         <a id="download" class="download">Sites CSV ↓</a>
-        <a id="phase-download" class="download" hidden>Phase evidence CSV ↓</a>
-        <p class="links"><a id="section-download" hidden>Download complete sections and fitted amounts · CSV ↓</a></p>
-        <div class="links"><a id="packet">Method</a><a id="case">Eruption</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Data credits</a><a href="assets/maplibre-5.14.0/LICENSE.txt">MapLibre licence</a></div>
+        <a id="phase-download" class="download" hidden>Layer observations CSV ↓</a>
+        <p class="links"><a id="section-download" hidden>Download complete sections and model estimates · CSV ↓</a></p>
+        <div class="links"><a id="packet">How the model works</a><a id="case">Eruption record</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Data credits</a><a href="assets/maplibre-5.14.0/LICENSE.txt">MapLibre licence</a></div>
         <details id="diagnostics">
           <summary>Model validation &amp; diagnostics</summary>
           <details id="evidence" hidden open>
-            <summary>Phase evidence</summary>
+            <summary>How the model uses the layers</summary>
             <p id="phase-info"></p>
           </details>
           <details id="bends">
             <summary>Contour bends and loops</summary>
             <table class="checks">
-              <thead><tr><th scope="col">Levels</th><th scope="col">Loops</th><th scope="col">In ≥45°</th><th scope="col">Out ≥90°</th></tr></thead>
+              <thead><tr><th scope="col">Levels</th><th scope="col">Loops</th><th scope="col">Inward ≥45°</th><th scope="col">Outward ≥90°</th></tr></thead>
               <tbody></tbody>
             </table>
-            <p class="small">Levels show resolved / tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
+            <p class="small">Levels count the contours the model could draw out of those it tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
           </details>
           <details id="validation" open>
-            <summary>Prediction and support</summary>
+            <summary>How well does the model predict thickness?</summary>
+            <p class="small">We leave out groups of nearby sites or the farthest quarter of sites, then compare predictions with their measurements. Smaller log errors mean closer predictions. Counts show how many eligible records we could score.</p>
             <p id="single-info"></p>
             <p id="joint-error" class="small" hidden></p>
           </details>
@@ -133,9 +144,9 @@
     <section id="canvas" aria-label="Interactive map">
       <div id="map" aria-label="Eruption locations and modeled thickness contours"></div>
       <div id="scales" role="group" aria-label="Map extent" hidden>
-        <button data-frame="full">Footprint</button>
+        <button data-frame="full">Full map</button>
         <button data-frame="intermediate">Regional</button>
-        <button data-frame="proximal">Vent</button>
+        <button data-frame="proximal">Near vent</button>
         <button data-frame="sites">All sites</button>
       </div>
       <div id="map-label" hidden></div>
@@ -147,12 +158,12 @@
       <button id="drawer" aria-expanded="false">Expand map</button>
       <details id="key">
         <summary>Legend</summary>
-        <div><span class="vent"></span> Vent</div>
+        <div><span class="vent"></span> Volcanic vent</div>
         <div id="site-key" hidden>
           <div id="shapes"></div>
           <strong>Thickness · cm</strong>
           <ul id="thickness-bands"></ul>
-          Ranges use the lower value.
+          For a range, the colour shows the lower value.
         </div>
       </details>
     </section>

@@ -1,9 +1,73 @@
 "use strict";
 
-// Use source beds for inspection, even when a section supplied a bound on a sum.
-// A residual is a conditional difference at initialization, never a measured bed.
+// Retain the source identifier in labels and use it unchanged in links and exports.
+const bedNames = {
+  mazama: {BAB: "Basal ash bed", DAB: "Divider ash bed", LPU: "Lower pumice",
+    UPU: "Upper pumice", ELPU: "Lower pumice, inferred eastern lobe", NLPU: "Lower pumice, inferred northern lobe"},
+  "askja-1875": {IA: "Initial ash", B: "Subplinian fallout", C1: "Phreatoplinian fallout", C2ash: "Ash from later currents", D: "Plinian pumice"},
+  "taupo-232": {Y1: "Initial ash", Y2: "Hatepe Plinian pumice", Y5base: "Basal Taupō ash", Y5main: "Main Taupō Plinian deposit"},
+  "vesuvius-pollena-472": {"472_PRIM": "Primary fallout", "472_ASH": "Primary ash"},
+  "pelee-p1": {BU1: "Basal phreatic ash", P1A: "Plinian pumice", P1C: "Plinian pumice"},
+  "cape-tripiti": {CTP: "Cape Tripiti"},
+  "kelud-2014": {TFa: "Lower fine layer K110", TFb: "Lower fine layer K111"},
+  "shikotsu-1": {Spfa1_package: "Shikotsu 1 pumice fall"},
+  "soufriere-st-vincent-2021": {U4_7: "Units 4 to 7", Apr09_10_24h: "9–10 April, 24 hours"},
+  "corbetti-wkyp": {WKYP: "Wendo Koshe Younger Pumice"},
+  "raluan-scoria": {RS: "Raluan Scoria"},
+  "salak-orange-tuff": {OT: "Orange Tuff"},
+  "laacher-see": {ULST: "Upper Laacher See Tephra", LLST: "Lower Laacher See Tephra"},
+  "makushin-driftwood": {PL: "Basal pumice", PM: "Main pumice", PU: "Upper mixed pumice and scoria", Mcap: "Dark glassy ash cap"},
+  "spurr-1992": {Jun: "June", Aug: "August", Sep: "September"}
+};
+
+function bedLabel(name, slug) {
+  if (name === "ALL") return "Whole sequence";
+  if (name === "undifferentiated") return "Undifferentiated";
+  if (name === "Unassigned") return "Unassigned ash";
+  if (name === "Pooled known") return "Layers modelled together";
+  const full = bedNames[slug]?.[name] ||
+    (slug === "taupo-232" && name.startsWith("Ha") && "Hatepe ash " + name.slice(2)) ||
+    (slug === "taupo-232" && name.startsWith("Rn") && "Rotongaio ash " + name.slice(2)) ||
+    (name === "CIA" && "Co-ignimbrite ash") ||
+    (slug === "laacher-see" && name.startsWith("MLST_") && "Middle Laacher See Tephra " + name.slice(5));
+  if (full) return full + " (" + name + ")";
+  if (/^coignimbrite$/i.test(name)) return "Co-ignimbrite ash";
+  return name.replaceAll("_", " ").replace(/([a-z])([A-Z][a-z])/g, "$1 $2");
+}
+
+function dataLabel(name, slug) {
+  return name.split("|").map(group => group.split("+").map(k => bedLabel(k.trim(), slug)).join(" + ")).join(" or ");
+}
+
 function phaseLabel(key, data) {
-  return data.menu[key];
+  const sparse = data.update.sparse;
+  if (key === "Joint") return sparse.kind === "local_only" ? "Mapped phases only (incomplete)" :
+    data.components.Unassigned ? "Total including unassigned ash" : "All mapped phases";
+  if (key === "Subtotal") return "Mapped phases without unassigned ash";
+  if (key === "Pooled known") return "Combined layers " + sparse.known.join(" + ");
+  if (key === "Unassigned") return "Unassigned ash";
+  const label = dataLabel(key, data.slug);
+  const order = data.menu[key].match(/^\d+\. /)?.[0] || "";
+  return label === key ? data.menu[key] : order + label;
+}
+
+function mapSummary(key, data) {
+  if (key === "Single") return "Estimated total thickness of the deposit. The model combines the layers at each site and treats incomplete sections as minimum thicknesses.";
+  const sparse = data.update.sparse;
+  const names = sparse.known.map(name => key === "Joint" ? name : dataLabel(name, data.slug)).join(", ");
+  if (key === "Subtotal") return "This map adds the thicknesses of the individually mapped phases. It excludes ash that could not be assigned to them.";
+  if (key === "Pooled known") return "Too few sites record " + names + " to map them separately. This map estimates their combined thickness. How far they spread depends on the assumed dispersal pattern.";
+  if (key === "Unassigned" || (key === "Joint" && data.components.Unassigned)) {
+    const intro = key === "Joint" ? "This total includes the mapped phases and unassigned ash. " : "";
+    return intro + "The model estimates unassigned ash from the extra thickness found where the entire deposit was recorded. " +
+      (names ? "It may include " + names + " and other fallout. Their separate volumes are unknown." : "It may come from several phases.");
+  }
+  if (key === "Joint") {
+    if (sparse.kind === "local_only") return "This estimate covers only the mapped phases. Too few sites record " + names + " to estimate how far the material spread. Its volume is missing from this total.";
+    if (sparse.kind === "conditional_pool") return "This map adds the predicted thickness of each mapped phase. Layers " + names + " share one map because too few sites record them separately.";
+    return "This map adds the predicted thickness of the mapped phases at each location. Layers without a map contribute no separate volume.";
+  }
+  return "Estimated fallout thickness for " + phaseLabel(key, data).replace(/^\d+\. /, "") + ". Select a site to see which layers were measured there.";
 }
 
 function preparePhases(data, event) {
@@ -53,20 +117,39 @@ function sourceValue(r) {
   return (r.Kind === "upper_limit" ? "≤ " : "≥ ") + r.Limit_cm;
 }
 
-function logPopup(site) {
+function readingRole(role) {
+  return ({
+    "Conditional pool of sparse phases": "Used to estimate several layers together",
+    "Sparse bed within unassigned excess": "May contribute to unassigned ash",
+    "Local constraint only, no mapped contribution": "Used at this site only",
+    "Combined lower bound on mapped phases plus excess": "Minimum for mapped phases and unassigned ash together",
+    "Mixed package": "Several layers measured together",
+    "subtotal ceiling": "Upper limit for mapped layers",
+    "total floor": "Minimum total thickness",
+    "named sum and overall ceiling": "Mapped layers and an upper limit on total thickness",
+    "unbounded partial section": "Incomplete section with no limit on total thickness",
+    "covered by package": "Already counted with the layer group"
+  })[role] || role;
+}
+
+function logPopup(site, slug) {
   const box = element("div", "");
   box.append(element("b", site.site_name + " · " + site.site_id));
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
   if (site.qualifier === "packages") {
-    box.append(element("div", "Individual bed constraints · see readings below"), coordinates(site.lat, site.lon));
+    box.append(element("div", "The readings below describe individual layers."), coordinates(site.lat, site.lon));
   } else if (site.qualifier === "bed_only") {
     box.append(element("div", "Only individual beds have upper limits. The total is unknown."),
       coordinates(site.lat, site.lon));
     if (site.budget?.carrier === "Pooled known")
-      box.append(element("div", "The sparse-phase pool uses these bed limits."));
+      box.append(element("div", "These limits help estimate the thickness of the grouped layers."));
   } else {
     const text = thickness(site);
-    box.append(element("div", site.origin + " · " + text + " cm"));
+    const origin = site.origin.replace("Section ceiling", "Upper limit for the section")
+      .replace("Sparse bed constraint", "Thickness of the grouped layers")
+      .replace(/^(Reported|Pooled) (.+)$/, (_, kind, name) =>
+        (kind === "Reported" ? "Reported " : "Combined measurement for ") + dataLabel(name, slug));
+    box.append(element("div", origin + " · " + text + " cm"));
     if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
     box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
                coordinates(site.log[0].Lat, site.log[0].Lon));
@@ -74,34 +157,36 @@ function logPopup(site) {
   const role = modelRole();
   if (site.fit) {
     const [named, excess] = site.fit;
-    role.append(element("div", "Fitted • " + fmt(named) + " named + " + fmt(excess) +
+    role.append(element("div", "Predicted thickness • " + fmt(named) + " in mapped phases + " + fmt(excess) +
       " unassigned = " + fmt(named + excess) + " cm"));
-    const initial = site.seed ? "Initial positive difference • " +
+    const initial = site.seed ? "Initially unexplained thickness • " +
       site.seed.map(fmt).filter((v, i, a) => !i || v !== a[0]).join("–") + " cm"
-      : "This section constrained the fit without supplying a positive difference.";
+      : "The initial phase estimates already accounted for the measured thickness here.";
     role.append(element("small", initial));
   }
   if (site.budget) {
     const b = site.budget;
-    if (b.carrier) role.append(element("div", b.carrier + " at this location · " + fmt(b.carrier_cm) + " cm"));
-    if (b.deficit_cm > 1e-8) role.append(element("small", "Sparse bed shortfall · " +
+    if (b.carrier) role.append(element("div", bedLabel(b.carrier, slug) + " at this location · " + fmt(b.carrier_cm) + " cm"));
+    if (b.deficit_cm > 1e-8) role.append(element("small", "The estimate falls below the minimum for these layers by " +
       fmt(b.deficit_cm) + " cm. This local difference adds no separate volume."));
   }
   if (site.components) {
     role.append(element("div", "Modelled at this section (cm)"));
     for (const [name, value] of site.components)
-      role.append(element("small", name + " " + fmt(value) + " cm"), document.createElement("br"));
+      role.append(element("small", dataLabel(name, slug) + " " + fmt(value) + " cm"), document.createElement("br"));
   }
   for (const r of site.log) {
     const part = element("article", "");
     const lit = site.selected.includes(r);
-    const phase = r.Phases === "ALL" ? "Whole sequence" : r.Phases;
+    const phase = dataLabel(r.Phases, slug);
     part.append(element(lit ? "strong" : "b", phase + " · " + sourceValue(r) + " cm"));
-    part.append(element("div", r.PhaseAttribution + " attribution · " + r.SectionCompleteness + " section"));
-    const op = {package: "Named constraint", mixture: "Alternatives", floor: "Floor on",
-                cap: "Ceiling on", section: "Section only"}[r.operator];
-    const mapped = r.sparse_use && op === "Section only" ? "" : op;
-    role.append(element("div", [phase, mapped, r.mapped, r.sparse_use, r.section_use].filter(Boolean).join(" · ")));
+    part.append(element("div", "Phase identification " + r.PhaseAttribution + " · " + r.SectionCompleteness + " section"));
+    const op = {package: "Measured layer or group", mixture: "Alternatives", floor: "Minimum for",
+                cap: "Upper limit for", section: "Section total only"}[r.operator];
+    const mapped = r.sparse_use && op === "Section total only" ? "" : op;
+    const target = r.mapped && r.mapped !== r.Phases && dataLabel(r.mapped, slug);
+    role.append(element("div", [phase, mapped, target, readingRole(r.sparse_use),
+      readingRole(r.section_use)].filter(Boolean).join(" · ")));
     const link = element("a", r.EvidenceID + " · row " + r.source_row);
     link.href = byId("phases").href + "#L" + r.source_row;
     link.target = "_blank";
@@ -243,15 +328,15 @@ function describePhase(data, key) {
   const sparse = data.update.sparse;
   const pool = key === "Pooled known";
   if (pool) {
-    info = "The pooled beds have a common footprint. Their individual areas and volumes are unresolved.";
+    info = "The model gives these layers one shared area. We cannot estimate their separate volumes.";
   } else if (key === "Joint" && sparse.kind === "conditional_pool") {
-    info = "The named maps and conditional pool add at every location.";
+    info = "The model adds the grouped layers to the other phases at each location.";
   } else if (key === "Joint" && sparse.kind === "local_only") {
     info = "The mapped phases form a subtotal. The omitted beds still constrain local thickness.";
   } else if (sum) {
     info = key === "Joint" && data.components.Unassigned
-      ? "The named fields and conditional excess add at every location."
-      : "This sum covers the named packages only. Other fallout may be missing.";
+      ? "The model adds the mapped phases and unassigned ash at each location."
+      : "This sum covers only the mapped phases. Other fallout may be missing.";
   } else if (key === "Unassigned") {
     const outcome = {
       updated: "Complete sections adjusted the initial reach.",
@@ -264,19 +349,17 @@ function describePhase(data, key) {
   } else if ((c && c.owner !== key) || field.members.length > 1) {
     info = "Markers show the combined bed thickness. Individual contributions are inferred.";
   } else {
-    info = "Direct readings constrain this package. Section totals also constrain phase amounts and reach through their sum.";
+    info = "Measurements of this layer and total thickness at each site help estimate how thick the layer is and how far it spread.";
   }
   byId("row-note").textContent = sum
-    ? "Markers show constraints on this sum. Open a site for the contributing beds and bounds."
-    : "Grey rings mark shared constraints. Their values apply to the section or bed group.";
+    ? "Select a site to see which measurements and thickness limits informed this estimate."
+    : "A grey ring means the value applies to several layers together or to the entire section.";
   const warnings = [];
   const total = data.layers.Joint.km3;
   if (field.members.includes("Pooled known"))
-    warnings.push("Conditional pool. No independent thin-side bracket. Both reach and volume depend on assumed dispersal.");
-  if (sparse.kind === "local_only" && key === "Joint")
-    warnings.push("This subtotal excludes unmapped beds (" + sparse.known.join(", ") + ").");
+    warnings.push("Few measurements show where the grouped layers thin out. Their estimated extent and volume depend on how the model assumes they spread.");
   if (field.members.some(k => data.components[k].screen === "one-sided scenario"))
-    warnings.push("A component lacks a resolved thin-side band. Its volume depends on the assumed missing fraction and model slope.");
+    warnings.push("For one or more layers, few measurements show where the deposit thins out. Volume depends on how much material is missing and how quickly the layer thins.");
   if (c && c.screen === "model-slope") warnings.push("Only one interval between contours supports the outer estimate.");
   if (field.members.some(k => data.components[k].screen === "model-slope") && !c)
     warnings.push("For at least one phase, only one interval between contours supports the outer estimate.");
@@ -284,22 +367,22 @@ function describePhase(data, key) {
     warnings.push("Some outer contours rely on limited station coverage.");
   if (data.reference_km3) {
     const x = data.reference_km3, factor = data.prior_factor;
-    const source = data.reference_source === "catalogue" ? "published single field" : "single field from the phase register";
+    const source = data.reference_source === "catalogue" ? "published whole-deposit estimate" : "whole-deposit estimate from the layer records";
     info += " The expected range for the sum is " + Number((x/factor).toPrecision(4)) + "–" +
       Number((x*factor).toPrecision(4)) + " km³ (" + source + " · " + Number(x.toPrecision(4)) + " km³).";
     if (total > factor*x || total < x/factor)
       warnings.push("The combined volume falls outside the expected range. Check extrapolation.");
   } else {
-    warnings.push("No single-field reference. The sum has no volume penalty.");
+    warnings.push("There is no whole-deposit estimate to check the combined volume against.");
   }
   const action = {geometry: "adjusted phase reach and amounts", amount: "adjusted amounts only",
-                  retained: "retained the initial fields"}[data.update.status] || "retained the initial fields";
-  byId("phase-info").textContent = info + " The joint section fit " + action + ".";
+                  retained: "kept the original maps"}[data.update.status] || "kept the original maps";
+  byId("phase-info").textContent = info + " Fitting the phases together " + action + ".";
   if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
     field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
   const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
-  const messages = ["Primary joint SPS. Held-out errors compare the joint sum with the single field on the same measured sections. Individual components lack independent validation."];
+  const messages = ["The first error is for the combined phases and the second for the whole-deposit model. Both use the same test sites. Individual phases have no independent test."];
   for (const d of ["block", "distal"]) {
     const s = errors.find(r => r.design === d);
     const label = d === "block" ? "Spatial blocks" : "Outer quarter";
@@ -310,7 +393,7 @@ function describePhase(data, key) {
   return warnings.join(" ");
 }
 
-function sectionPopup(row, beds) {
+function sectionPopup(row, beds, slug) {
   const box = element("article", "");
   box.append(element("b", row.site_id + " · " + row.site_name));
   box.append(element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
@@ -319,7 +402,7 @@ function sectionPopup(row, beds) {
   for (const [i, n] of row.source_rows.split(" | ").entries()) {
     const id = evidence[i];
     const [phase, citation] = beds[Number(n) - 2];
-    box.append(element("div", phase === "ALL" ? "Whole sequence" : "Phase " + phase));
+    box.append(element("div", dataLabel(phase, slug)));
     const link = element("a", "Source · " + id + " · row " + n);
     link.href = byId("phases").href + "#L" + n;
     link.target = "_blank";
@@ -342,17 +425,35 @@ function describeSingle(data) {
       : " · No matched predictions."));
   }
   byId("joint-error").textContent = score.join(" ");
-  byId("single-info").textContent = "Each section combines distinct reported beds. Partial sections give minima. " +
-    minima + " of " + data.rows.length + " constraints are lower bounds." +
+  byId("single-info").textContent = "The model adds the measured layers at each site. Incomplete sections give minimum thicknesses. " +
+    minima + " of " + data.rows.length + " sites provide only a minimum thickness." +
     (data.unbounded.length ? " " + data.unbounded.length + " sections have no usable bound." : "");
   const warnings = [];
-  if (data.screen === "one-sided scenario") warnings.push("There is no resolved thin-side band. The join depends on the modeled footprint.");
+  if (data.screen === "one-sided scenario") warnings.push("Too few sites show where the deposit thins out. The model determines where extrapolation begins.");
   if (minima === data.rows.length) warnings.push("Only lower limits are available. The volume depends on assumptions about missing thickness.");
   else if (minima && data.rows.filter(r => ["measurement", "interval"].includes(r.qualifier)).length < 8)
     warnings.push("Few sections constrain both ends of the thickness range. Recovery assumptions can strongly affect volume.");
   if (!data.lines.length) warnings.push("No supported contour at the display levels.");
   if (data.enclosed < .9 * data.stations) warnings.push("The outer contour encloses " +
     data.enclosed + " of " + data.stations + " section constraints.");
-  if (data.screen === "extended-perimeter") warnings.push("Outer support relies on limited station coverage.");
+  if (data.screen === "extended-perimeter") warnings.push("Few sites support the outer contours.");
   return warnings.join(" ");
+}
+
+function reviewText(note, slug) {
+  return note.replace(/\b(CIA|ULST|WKYP|PL|PM|PU|Mcap|RS|OT)\b/g, name => bedLabel(name, slug))
+    .replaceAll("single-field", "whole-deposit").replaceAll("single field", "whole-deposit model")
+    .replaceAll("joint sum", "combined phase estimate").replaceAll("joint volume", "combined volume")
+    .replaceAll("joint estimate", "combined estimate").replaceAll("joint contour", "combined contour")
+    .replaceAll("unassigned excess", "unassigned ash").replaceAll("joint residual", "unassigned ash estimate")
+    .replaceAll("pooled reconstruction", "estimate for the grouped layers")
+    .replaceAll("positive differences", "measurements above the initial prediction")
+    .replaceAll("positive locations", "sites with unexplained thickness")
+    .replaceAll("as one package", "as one layer group")
+    .replaceAll("mappable package", "layer group we can map")
+    .replaceAll("joint map", "combined phase map")
+    .replaceAll("Joint block refits", "Tests that withheld groups of nearby sites")
+    .replaceAll("directional prior", "assumed direction of spread")
+    .replaceAll("A prior centred on zero drift", "Assuming no preferred drift")
+    .replaceAll("pool volume", "volume of the grouped layers");
 }
