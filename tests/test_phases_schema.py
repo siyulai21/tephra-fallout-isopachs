@@ -5236,3 +5236,34 @@ def test_fuji_ginmeisui_summit_stacks_and_prime_correlations():
             span = float(r["base_px"]) - float(r["top_px"])
             scale = (float(r["end_px"]) - float(r["start_px"])) / float(r["metres"])
             assert 0 < float(bed["Lower_cm"]) < 100 * span / scale < float(bed["Upper_cm"])
+
+
+def test_glacier_peak_g_inventory_and_separate_core_limits():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "glacier-peak-g"
+    verify_phase_sums(TABLES[slug])
+    records = read(DATA / "audits" / slug / "stations.csv")
+    assert len({r["Key"] for r in records}) == len(records) == 158
+    inventory = {r["Key"]: r["SectionID"] for r in records}
+    assert not any(inventory[i] for i in ("3", "66", "122", "137"))
+    groups = sections(slug)
+    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1"}
+    total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert len(groups) == len(total) == 46
+    assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
+        inventory["49"]: ["1", "2"]}
+    assert total[inventory["49"]]["Thickness"] == "3"
+    assert total[inventory["116"]]["Thickness"] == "169"
+    assert total[inventory["34"]]["Thickness"] == "1"
+    assert total[inventory["94"]]["Upper_cm"] == "0.3"
+    assert total[inventory["120"]]["Limit_cm"] == "0.1"
+    cores = [total[inventory[k]] for k in ("51-1", "51-2", "51-f")]
+    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 1
+    assert [r["Limit_cm"] for r in cores] == ["2", "5", ""]
+    assert cores[-1]["Thickness"] == "0.4"
+    assert {k for k, v in groups.items() if v[0]["SectionCompleteness"] == "partial"} == {
+        inventory["51-1"], inventory["51-2"], "M14-TU1"}
+    assert groups["M14-TU1"][0]["Upper_cm"] == "2"
+    assert total["M14-TU1"]["Limit_cm"] == "1"
+    assert total["HER14-DIS"]["Limit_cm"] == "24"

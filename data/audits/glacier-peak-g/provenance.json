@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
+      "sha256": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c"
+    }
+  },
+  "fitting_sha256": "cc0229be1d2f5a55fa73a791077a7bc187bf609cc7e3f46727755b1ea3644015",
+  "rows_fitted": 46,
+  "distinct_fitted_coordinates": 44,
+  "reported_events": {
+    "upper_limit": 8,
+    "measurement": 27,
+    "interval": 8,
+    "lower_limit": 3
+  },
+  "vent_lonlat": [
+    -121.113,
+    48.112
+  ],
+  "vent_basis": "GVP 321020 summit proxy, checked against GNIS 1519988.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 43,
+      "partial": 3
+    },
+    "phase_rows": {
+      "complete": 44,
+      "partial": 3
+    }
+  },
+  "phase_units": [
+    "G-base",
+    "G-top"
+  ],
+  "ambiguous_phase_rows": [
+    "G09-031",
+    "G09-036",
+    "G09-037",
+    "G09-038",
+    "G09-039",
+    "G09-042",
+    "G09-043",
+    "G09-048",
+    "G09-51-1",
+    "G09-51-2",
+    "G09-51-F",
+    "G09-057",
+    "G09-059",
+    "G09-061",
+    "G09-070",
+    "HER14-DIS"
+  ],
+  "source_sha256": {
+    "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
+    "Kuehn S3": "a2d6daa5703b92c8ef031af91c4593a7b6dc3a7350145682365f9e7a5831b830",
+    "Kuehn bibliography": "250a23711a2bafe10340bb8ee288cf3d37329a18cddaa4aa9889f52ceea27673",
+    "USGS eruption history": "24dfac9d17c180dc3718a5f2e4829e57be3e9f6bde6dac0c52b1fda5d944bd21",
+    "Kuehn abstract": "ae5c1ec7322259ee0a87655f65ac69ebe44a593c432362ecbd91cb74bad021fa",
+    "Carrara B1902": "221d76915d9b08a5f8d11f545ed0234fe8b60888701cf77f6e637cd9c3e4e705",
+    "Porter abstract": "30da1e545fb75d8ade6b5846270a481c480239fce447ce955bccc2d64964c6bb",
+    "GVP 321020": "a024282810d12371d726d8ef170fd9d48d6df7147cf48bf31787e74f382592a3",
+    "Kuehn S1": "ce0eb2880c201dcf344f454c8b9d2b430ec990b87e7fc51132ea68a472fb2591",
+    "Bloomfield 1983": "13287c0a8fac0c7ca1c7e8ade7eb90205bb31bfabff792848ff18c7b259b8a82",
+    "Murphy 2014": "3680649bf347b7164f9a1ba6604b41aa3458377b5c79ce19d3b711ad9b5abd6e",
+    "GNIS national text zip": "282bf669cb7b9c7fce83e72636b912564a86cbf3888eb4831f130cb56bc5e102",
+    "Census WA places 2024": "b58b62d04aba3e51a86a43b4f0f1d6e9b2f3e3d81e6e60c9c2823ecde95bf472",
+    "Breidenthal 2017": "0386083aa22f329e43cebcc14778e65534a63ff600deb32870e77a05c3e8655a",
+    "Gerloff 1994": "1f19e0dd2cbcec2b9b1e81b58a7a48eed05b88c068885fc9a427d23161e4725d",
+    "Herring 2014": "a652fee5388f3ba601f9f14ea1c1f7984e9a7ffe90adc600781d25a923751542",
+    "Neotoma Sheep Mountain Bog": "90483c388eb222012cc70e86b2b579c0381aa9e31dd4c2b8ee1773bb58734a21",
+    "Neotoma Wildcat Lake": "f02f4efa996345360dfe86f2fb3180ac4b006379e4cbb90a2c41fd0c775e6d59",
+    "13_1364_2877.png": "59aa15ae5b6550cf6c85387184d22e0b0fc586723bb29a75c68a562a9ee3fc80",
+    "13_1364_2878.png": "f8531b15f7be1ee68feb222b113f07ceca1524208633d5352079a71f54672c15",
+    "13_1365_2877.png": "867f0b0da034498353357e2c57c6092ba35d2f3e90b08568a8eeffc395eb2e6a",
+    "13_1365_2878.png": "daba6c5c462b587024e879b37c01f2226f9cb636c254f9e58047a86c3d71a891"
+  },
+  "files": {
+    "inputs/glacier-peak-g-reported.csv": "888dfbe02adfe2405f264725aed3d8455a5cc837ac5f4b81c39d86fb107d8c1c",
+    "inputs/glacier-peak-g-phases.csv": "4975f57d5c869e0ffccef67c6b7e6a585878d08afcab8ffe848a01dafaace83b",
+    "audits/glacier-peak-g/stations.csv": "d3bb6708c434d97f66a0fb9326d2172425909b519d952faec17c553eb8477e06"
+  }
+}
