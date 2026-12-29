@@ -1,0 +1,57 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Zav-1 (ZV-40) primary airfall, including basal ash, pumice and scoria. Excludes lahars, currents and redeposition.",
+      "sha256": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45"
+    }
+  },
+  "fitting_sha256": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+  "rows_fitted": 36,
+  "distinct_fitted_coordinates": 36,
+  "reported_events": {
+    "measurement": 32,
+    "lower_limit": 4
+  },
+  "vent_lonlat": [
+    151.9518,
+    46.9178
+  ],
+  "vent_basis": "Smithsonian GVP 290180, Zavaritzki Caldera",
+  "unit": "cm",
+  "phase_units": [
+    "BasalAsh",
+    "CoarseFall"
+  ],
+  "ambiguous_phase_rows": [
+    "SM1607-BasalAsh",
+    "SM1607-CoarseFall"
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 32,
+      "partial": 4
+    },
+    "phase_rows": {
+      "complete": 38,
+      "partial": 4
+    }
+  },
+  "files": {
+    "inputs/zavaritskii-1831-reported.csv": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45",
+    "inputs/zavaritskii-1831-fitting.csv": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+    "inputs/zavaritskii-1831-phases.csv": "a3a4460f0e7ef5c6ac349e646fb9ddcdb587a4b9a3eb7c953ba082673ad68f92",
+    "audits/zavaritskii-1831/controls.csv": "ff26e3ce9e19d1464f9b12d1a0ab8c061dad4a4e0704b3d4e3ecb4caef3cd017",
+    "audits/zavaritskii-1831/marks.csv": "b2bd2173452805932301d1de4414728d324def5c07a3687ea3e917591dd01f49"
+  },
+  "source_sha256": {
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11725861.1/pnas.2416699122.sd03.xlsx": "b76a3df658c6a90da2bcfb82e4011093312305153206def4a4ca2421dc33f51d",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11725861.1/PMC11725861.1.pdf": "247502413c1cec4fb1b8aef6ce8c86fa3b91a64fcc001d53edbda166ea46f012",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC11725861.1/pnas.2416699122.sapp.pdf": "18df8b589105c6386c34f65efd1a81e104e3ccfc7b012143c1c6a1862f5a5218",
+    "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&outputFormat=application/json": "ad042a3aa56595da208b618950b7ebaa45a97963bdd88c852618c3ee324cbbd4",
+    "http://journal.imgg.ru/web/full/f-e2022-2-2.pdf": "69841fac0d5e5df9310bdec909f8845f2f86e9684daeaa84b36a8e6952057014",
+    "http://itig.as.khb.ru/POG/2013/n_3/PDF_3_13/55-67.pdf": "e2a00d17acf06af3b01089cf0f36c84c7ef79b3bee60e3ae729ee381ec4ad5c3",
+    "10.6067/XCV8668F2H": "c93d5351bfdfd96a24b21a32aeeb0d302285a5c3133bd900ffa6fa23aab86d65",
+    "S6 JPEG": "1e9ebde801d233da85f37fc10e7c799c785934111363eba72f8c098e28c52a5d",
+    "Urup Fig. 2 JPEG": "e819351ddac65908fb0c10ef15647bc1aa8e5f5ea7ef1e7749b1bc45ce53f5f2"
+  }
+}
