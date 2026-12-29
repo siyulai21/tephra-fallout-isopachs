@@ -45,6 +45,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections kolumbo-1650", ("kolumbo-1650",)),
     Check("minimum_fit_inputs --direct-sections milos-firiplaka", ("milos-firiplaka",)),
     Check("minimum_fit_inputs --direct-sections hudson-ho", ("hudson-ho",)),
+    Check("minimum_fit_inputs --direct-sections hudson-h2", ("hudson-h2",)),
     Check("minimum_fit_inputs --direct-sections maca-mac1", ("maca-mac1",)),
     Check("minimum_fit_inputs --phase-sums cape-thera", ("cape-thera",)),
     Check("minimum_fit_inputs --phase-sums middle-pumice", ("middle-pumice",)),
