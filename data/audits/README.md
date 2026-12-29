@@ -37,6 +37,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
+| Hudson H2 | [Patagonian sections](hudson-h2/README.md) · [Preservation and contacts](hudson-h2/ledger.csv) |
 | Hudson Ho | [Eleven sections](hudson-ho/README.md) · [Mallín Pollux and La Trapananda](hudson-ho/POLLUX.md) · [Composite lake profiles](hudson-ho/core-review.md) |
 | Hudson | [Río Ibáñez](hudson-1991/IBANEZ.md) · Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) · [Both August falls](hudson-1991/PHASES.md) · [Aysén Fjord](hudson-1991/AYSEN.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
