@@ -134,6 +134,32 @@ The first two records used 25–90 μm sieving, with additional density separati
 
 Test individual additions and their joint omission. Compare N98 30 and 26 cm in place of RI3 and JA4, and thickness ceilings in place of the tentative fen and western lake points. Check joint omission of CAS-T8 and Esponja to isolate their shared identification risk. Hold the vent and fitting method fixed. Flag a volume or reach change above 20% and a twofold local change. Use the [current reconstruction](../../../eruptions/hudson-h2/README.md) for the 24-section results.
 
+## Map and holdouts for 24 sections
+
+Single gives **12.68 km³**, with 2.27 km³ beyond the 2.38 cm anchor. The nested
+contours extend east across Patagonia. The 1 cm line reaches about 654 km from
+Hudson. Its northern edge and offshore closure have few controls. Mean absolute
+log error on measured beds changes from 0.839 to **0.822** across spatial blocks
+(11 → 16 targets) and from 2.150 to **0.398** in the outer quarter. Only two outer
+measurements now contribute, up from one.
+
+The [alternative fits](section-checks.csv) use the same section estimator, vent and
+settings. Remove the listed sections together or change only the values specified below.
+Tail volume refers to the segmented continuation beyond each fit’s anchor. Max_factor
+is the largest ratio in either direction between trial and published predictions across
+all registered sites, including omitted sites. The last columns identify that site and
+both predictions in cm. These are influence checks. Holdout sets change with the register.
+
+* Removing the six additions gives 11.87 km³. Replacing RI3 and JA4 by the
+  earlier 30 and 26 cm readings gives 12.84. Separate tests use 28 cm at Cofré
+  and 42 cm at Elizalde. Neither supersedes the site evidence.
+* Treating the tentative 25 and 8 cm Pollux and Miranda beds as ceilings gives
+  11.98 km³. Omitting both gives 12.21. Miranda alone has a strong local effect.
+  The fitted value there drops from 4.15 to 0.52 cm on omission.
+* Without the tentative 2 mm Esponja bed, the site prediction reaches 7.93 cm
+  and total volume reaches 19.34 km³. Omitting the Castor minimum as well gives
+  19.65. Check Esponja chemistry and preservation before relying on the northern edge.
+
 ## Historical prediction, shape and uncertainty
 
 The remaining notes and [59 original sensitivities](sensitivity.csv) refer to the earlier 18-section edition. Its reported CSV SHA-256 begins `bbae3e3f7b8aa216`. These figures predate the six additions and revised age.

@@ -81,6 +81,37 @@ Use the [Hudson caldera reference](../andes-boom/origins.csv) at 72.97° W, 45.9
 
 Keep the standard geographic splits. Compare the expanded fit against omission of all 14 additions and inspect the influence of the proximal beds, the Cerro Teodoro lower bound, the repeated lake localities and the Juncal Alto historical reading. Check volume, contour reach and supported limits alongside withheld predictions. Interpret pooled basin records as dependent evidence.
 
+## Map and holdouts for 57 sections
+
+Single gives **44.44 km³**, including 14.19 km³ beyond the 2 cm anchor. The narrow
+southeast field turns across the Atlantic. Its 2 cm contour reaches about 1,549 km
+from Hudson, nearly 390 km beyond the most distant station. No new record fixes the
+western edge near the vent. At Cerro Teodoro the prediction is only 18.4 cm against
+a 50 cm minimum. The model penalizes the shortfall but permits it.
+
+Mean absolute log error on measured beds rises from 0.770 to **0.976** across
+spatial blocks (38 → 51 targets) and falls from 0.715 to **0.690** in the outer quarter
+(11 → 14). The fit predicts 10.0 cm at CAR99-2L against 2 cm observed. Cardiel records
+range from 1 to 6 cm even within the lake. Do not interpret this local scatter as
+independent evidence of plume width.
+
+The [alternative fits](section-checks.csv) use the same section estimator, vent and
+settings. Remove the listed sections together or change only the values specified below.
+Tail volume refers to the segmented continuation beyond each fit’s anchor. Max_factor
+is the largest ratio in either direction between trial and published predictions across
+all registered sites, including omitted sites. The last columns identify that site and
+both predictions in cm. These are influence checks. Holdout sets change with the register.
+
+* Removing all 14 additions recovers 61.93 km³. Removing the seven new distal beds
+  alone gives 67.31. Treating those seven as ceilings gives 36.40. This last test asks
+  what sediment concentration could do and does not establish reworking.
+* The 1 cm Galvarne bed and the earlier 1–2 mm GC2 interval strongly limit the distal
+  field. Their separate omissions give 59.00 and 70.66 km³. Check Galvarne attribution
+  and the field location of Puerto del Hambre before interpreting the southeast tail.
+* Removing the two thick proximal beds gives 40.48 km³. Substituting 5 cm at JA1
+  gives 44.18. Reverting PC16 and PC12 to the rounded longitudes 67.50° and 67.87° W
+  at 54.58° S gives 44.43. The worksheet also groups drives by basin.
+
 ## Previous 43-section edition
 
 All results below refer to [revision 387f532](https://github.com/siyulai21/tephra-fallout-isopachs/tree/387f53255cc8a149a432fe13cf8d0709e25d4ba6). The earlier phase register SHA-256 was `4861426eb827770d8357b32233a4c9135d19004e5ebe5989933729c71b63006c`. Its [sensitivity table](sensitivity.csv) and the reproduction commands in this section apply only to that revision.

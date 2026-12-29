@@ -1,8 +1,8 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [137 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
+**Current primary survey** · [141 fitted sections and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
-The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 142 sections including 41 partial ones. The survey has 101 measurements, four intervals and 32 minima.
+The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 142 sections including 41 partial ones. One section has no usable whole-deposit bound. The other 141 contribute 97 measurements, four intervals and 40 minima.
 
 The [12–15 August transect](scasso.md) now extends to Estancia El Volcán, about 463 km southeast of the vent. Two new sections and a primary exposure at Perito Moreno supersede the earlier town-only interpretation. The [four section records](scasso.csv) use Phase II once at each location. The [layer readings](scasso-layers.csv) preserve local detail.
 
@@ -14,7 +14,18 @@ The [12–15 August transect](scasso.md) now extends to Estancia El Volcán, abo
 
 **Río Ibáñez.** Lachowycz revisited roadcut 94T-45 (p. 117, Fig. 4.2a). Table 4.1 of the supplement, p. 265, gives 40 cm for RI4 at 46.1231° S, 72.5603° W. Its listed basal depth of 12 cm conflicts with that thickness. The roadcut is only 43 m from H91-K17 and shares the H1, H2 and 1991 sequence. Treat RI4 as a likely repeat and retain the earlier [54 cm subdivided column](#recovering-the-southeast-beds) once. The 28 Kratzmann Phase II entries add no widths. Laguna Alta groups HUD110 with stations 3 and 4 without a Phase I thickness.
 
-Compare omission of JA12, partial local coverage and substitution of RI4 for the entire K17 column. Use the same standard holdout designs for publication and retain the Phase II package as one observation in the joint map.
+**Map check.** The southeast axis persists. The 2 cm Single contour reaches
+about 459 km. JA12 gives 4 cm against 5.25 cm fitted. Single changes from 5.483 to
+**5.455 km³**, including 2.356 beyond the 4.76 cm anchor. Joint changes from 10.259
+to **10.083 km³**. Phase II contributes 1.675 and unassigned ash 8.408. The latter
+includes 7.994 km³ of extrapolation and cannot be read as a Phase I volume.
+
+Measured whole-section block and outer log errors change from 0.378 and 0.572 to
+0.379 and 0.573 for Single and from 0.423 and 0.478 to 0.412 and 0.477 for Joint.
+The new sets have 97 and 22 targets. Removing JA12 recovers the previous volumes.
+Marking its otherwise intact bed as partial local coverage gives 5.527 and 10.187 km³.
+Replacing the entire K17 column with RI4 as 40 cm of Phase II in a partial section
+gives 5.357 and 10.169 km³. These tests hold the vent and estimator fixed.
 
 ## Northern pits and lake cores · 29 December 2026
 
