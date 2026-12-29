@@ -1,44 +1,47 @@
 {
   "cases": {
     "principal": {
-      "sha256": "d02b6f025d1f3c7e6fcbafe4e142afd9482379ba38818b2491dbd27609dd74d1",
-      "definition": "Preserved Millennium fallout including the Shimokita Peninsula"
+      "sha256": "d5fb3c3eb32c653f5118fce76826942d2f24e04c51c3aa9c30e6ff057d1dd547",
+      "definition": "Preserved Millennium fallout including the Shimokita Peninsula and Daisetsuzan"
     }
   },
   "accounts": "audits/B-Tm/two-phase/shimokita.md",
   "previous_audit": "audits/B-Tm/two-phase/transect-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/b-tm-phases.csv",
-  "phase_sha256": "b22d742402ccb2cf12c6c746ee7beeeee543448acd4dcfb7b2db03b065752d01",
-  "fitting_sha256": "58e0659c0a52164d3d878d4aa96ee79449643a0235e206e6b60ee12ec10e7d4d",
-  "rows_fitted": 160,
+  "phase_sha256": "ab252f621eb1e496ecbdc64b36be8a9dd791a9eb61bbab5a472cdeabbc91c4f5",
+  "fitting_sha256": "3d102d99c60eda8bda0952c61b086a563fd84ab469ce5fdf81dab327b7af73aa",
+  "rows_fitted": 161,
   "reported_events": {
-    "measurement": 78,
+    "measurement": 79,
     "interval": 34,
     "upper_limit": 14,
     "lower_limit": 34
   },
-  "distinct_fitted_coordinates": 160,
-  "phase_rows": 168,
+  "distinct_fitted_coordinates": 161,
+  "phase_rows": 169,
   "section_counts": {
-    "complete": 122,
+    "complete": 123,
     "partial": 38
   },
   "prior_phase_sha256": "a421c535c66cf8e840aaa01c5c7c68b8be01f12a2e478a28c205eb19ce64a3da",
   "source_sha256": {
-    "audits/B-Tm/two-phase/japan.csv": "e4b4a3d51f4989d07da25d29524a4af413728e210dba33427a2e82bf950980ed",
+    "audits/B-Tm/two-phase/japan.csv": "86ecb64e1a3739d840fcc6df2d96b6024aa32f90d7315d89bec3330123a77d94",
     "https://www.jstage.jst.go.jp/article/jaqua1957/39/5/39_5_471/_pdf/-char/ja": "11f30448f6b786b7cadffa7b496127ddf5cbc3619d03a1dd69dbf9036030e5bb",
     "https://www.jstage.jst.go.jp/article/grj/86/3/86_229/_pdf/-char/en": "9e5a723f0541d79977e427240c4f8c37db28f229510817e8684128de8291dee5",
-    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/75/4/75_266/_pdf/-char/ja": "ec1563276f4a31d06e3031163b88e4ee8dc30e8974f6004a1fe1c38ec6bf8b1a"
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/75/4/75_266/_pdf/-char/ja": "ec1563276f4a31d06e3031163b88e4ee8dc30e8974f6004a1fe1c38ec6bf8b1a",
+    "https://www.jstage.jst.go.jp/article/hgs1959/1999/73/1999_85/_pdf/-char/ja": "e33550422a1d8e4db12e530642d270f90cdf8e8be6f7b24872788f90d2c0e22a",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/41/1/41_1_11/_pdf/-char/ja": "c0a9616b388db13c202568478fa0bf41f5f09cd8ae92c905a97a97bc97935055"
   },
   "files": {
     "audits/B-Tm/two-phase/transect-provenance.json": "191b3481e6a1ba4df3a29da35a56f69d1376a21f2d2496772ea31c5a139b5c58",
     "audits/B-Tm/two-phase/shiriyazaki.png": "653d20683acd8ac9d9b216849c0b0a357817778ede6c8e0220a4f43aec6e4669",
     "audits/B-Tm/two-phase/shiriyazaki-controls.csv": "639a9a55185e7060ca61b2ff42026bd372cb6f55748d8a74f3abcfc8464cc2ed",
     "audits/B-Tm/two-phase/shimokita.csv": "5407833c19e0ad986876a3cd279e8afb9dcfd943b5204aecbbfcf60faca69b49",
-    "inputs/b-tm-shimokita-reported.csv": "d02b6f025d1f3c7e6fcbafe4e142afd9482379ba38818b2491dbd27609dd74d1",
-    "inputs/b-tm-shimokita-fitting.csv": "58e0659c0a52164d3d878d4aa96ee79449643a0235e206e6b60ee12ec10e7d4d",
-    "inputs/b-tm-phases.csv": "b22d742402ccb2cf12c6c746ee7beeeee543448acd4dcfb7b2db03b065752d01"
+    "inputs/b-tm-shimokita-reported.csv": "d5fb3c3eb32c653f5118fce76826942d2f24e04c51c3aa9c30e6ff057d1dd547",
+    "inputs/b-tm-shimokita-fitting.csv": "3d102d99c60eda8bda0952c61b086a563fd84ab469ce5fdf81dab327b7af73aa",
+    "inputs/b-tm-phases.csv": "ab252f621eb1e496ecbdc64b36be8a9dd791a9eb61bbab5a472cdeabbc91c4f5",
+    "audits/B-Tm/two-phase/japan.csv": "86ecb64e1a3739d840fcc6df2d96b6024aa32f90d7315d89bec3330123a77d94"
   },
   "principal_limits": [
     {
@@ -149,11 +152,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 122,
+      "complete": 123,
       "partial": 38
     },
     "phase_rows": {
-      "complete": 129,
+      "complete": 130,
       "partial": 39
     }
   }

@@ -1,6 +1,8 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [380 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
+**Current primary survey** · [392 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
+
+The [four distal records](LAKE-TRANSECT.md) extend the [preceding survey](SYCAN.md) to 605 readings at 401 sections. The two lake ceilings assume retention of the initial fall. In particular the 85 cm enclosure at Beauvais Lake revises the 26 December decision below. The pulse at each of the four sites remains unresolved.
 
 The [Deschutes County profiles](DESCHUTES.md) add three conditional ceilings to the preceding [Oregon soil survey](OREGON-SOILS.md). The subsequent [Paulina](PAULINA.md) and [Blue Mountains](BLUES.md) surveys add nine and twenty complete local packages by inference. The [Kweo pit](KWEO.md) and [Washington and Alberta cores](PEAT-CORES.md) add four more. Two more [preserved minima](TWO-RIVERS.md) bring the register to 593 readings at 389 sections.
 

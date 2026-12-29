@@ -66,7 +66,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/hudson-1991-phases.csv) · [139 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 101 complete, 38 partial
 
-The 2 cm outline encloses 125 of 134 survey sites. The southeastern lobe gives about 7.5 cm across the six CCL3 grass pits. The sharp local variability and possible flooding at two pits limit interpretation. A sector proxy locates the northeast Phase I minimum. Distal support is sparse. **Sparse training data required radial predictions in 1 held-out fold.**
+The 2 cm contour encloses 125 of 134 survey sites. The elongate southeast lobe leaves the northern fall poorly constrained. Four readings at LLP04 span 42–180 mm within one tube. Nearby lake and woodland values need separate preservation checks despite smooth regional contours. **Sparse training data required radial predictions in 1 held-out fold.**
 
 The 2 cm outer contour encloses 125 of 134 accepted records. The largest gap between station bearings spans 192.7° clockwise from 169.1°. It accounts for **0.147 km³ (3.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -1772,6 +1772,9 @@ def test_new_registers_cover_every_field_station(slug):
         key = r["EvidenceID"]
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
+        if slug == "ytt" and key == "T062":
+            assert xy == ("37.7", "-3.32")
+            xy = ("37.70403", "-3.31676")
         if slug == "ytt" and key == "P01":
             assert xy == ("99.794", "-0.875")
             xy = ("99.79430", "-0.87510")
@@ -2028,7 +2031,11 @@ def test_ytt_hole_register_and_contact_ranges():
     assert old.keys() == baseline.keys()
     prior = {r["EvidenceID"]: r for r in read(DATA / unit2["reported_file"])}
     assert all(prior[k] == v for k, v in baseline.items())
-    assert current == dict(prior, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"))
+    assert current == dict(prior, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"),
+                           T062=dict(prior["T062"], Lon="37.70403", Lat="-3.31676"))
+    chala, = groups["T062"]
+    assert "DCH-CHL16-1B-21H-2" in chala["Reference"] and "ICDP5061EH43001" in chala["Reference"]
+    assert chala["Thickness"] == current["T062"]["Thickness"] == "0.03"
     assert current.keys() - old.keys() == {"BN26-1", "BN26-2"}
     for key in current.keys() - old.keys():
         bed, = groups[key]

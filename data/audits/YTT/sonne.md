@@ -1,8 +1,10 @@
 # Youngest Toba Tuff in SONNE piston cores
 
-**One station position changes.** The [six-event ledger](sonne.csv) cross-checks the cruise, cast number, time and gear against PANGAEA on 28 December 2026 UTC. The [survey](../../inputs/ytt-sonne-reported.csv) retains 111 sites and the [register](../../inputs/ytt-phases.csv) retains 118 sections. All thicknesses, bounds, section flags and phase assignments are unchanged.
+[Lake Chala](chala.md) updates the position of T062 in the current survey. The comparisons below refer to the preceding edition.
 
-[Fitting survey](../../inputs/ytt-sonne-fitting.csv) · [Checksums](sonne-provenance.json) · [Previous edition](unit2.md) · [Earlier marine review](marine.md)
+**One station position changes.** The [six-event ledger](sonne.csv) cross-checks the cruise, cast number, time and gear against PANGAEA on 28 December 2026 UTC. The [survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a6b6c0ead1c08509cd3a3303e80615601e62cd77/data/inputs/ytt-sonne-reported.csv) retains 111 sites and the [register](../../inputs/ytt-phases.csv) retains 118 sections. All thicknesses, bounds, section flags and phase assignments are unchanged.
+
+[Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a6b6c0ead1c08509cd3a3303e80615601e62cd77/data/inputs/ytt-sonne-fitting.csv) · [Checksums](sonne-provenance.json) · [Previous edition](unit2.md) · [Earlier marine review](marine.md)
 
 ## Sumatra
 
