@@ -8,7 +8,7 @@
 
 [Joint SPS](../docs/methods/joint-sps.md) gives [component, subtotal and summed volumes](joint-volumes.csv) with [paired prediction errors and coverage](joint-scores.csv). Only rows marked `additive=True` enter a sum. For an inferred excess, compare `complete_sections_for_reach` with `positive_locations`. The former counts logs used to constrain the footprint and the latter counts distinct locations that seeded it. See [how the fit uses complete sections](../docs/methods/joint-sps.md#how-complete-sections-constrain-the-footprint) for `reach_decision`. A fitted excess has no unique stratigraphic interpretation.
 
-The primary catalogue has 83 cases and 7,898 observations. [Compare the maps and prediction scores](../docs/methods/steered-single-field.md#prediction-and-geological-review). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 84 cases and 8,021 observations. [Compare the maps and prediction scores](../docs/methods/steered-single-field.md#prediction-and-geological-review). The field audits below retain the sensitivity tests for their original models.
 
 The latest field review adds 12 observations. Six [Tokachi sections](../data/audits/toya/tokachi.md) constrain Tōya and Shikotsu. Three [Oregon profiles](../data/audits/Mazama/OREGON-SOILS.md) supply conditional Mazama ceilings. [Nomuka-iki](../data/audits/hunga-2022/PHASES.md) preserves a late ash remnant. The [Brazo Rincón core](../data/audits/cordon-caulle-2011/RINCON.md) records two separate eruptions. The 1 cm Cordón Caulle bed lies well below the local median. At [Calbuco](../data/audits/calbuco-2015/TEPU.md), preserving the measured beds allows two interpretations of the pulse boundary without changing site totals.
 

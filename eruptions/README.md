@@ -4,9 +4,9 @@
 
 [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/steered-single-field.md) · [Earlier Regional Reach maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c494a31a826e40affeac36cdbec86d88bb882677/eruptions/README.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**83 eruptions · 8,167 usable sections.** The [single field](../docs/methods/section-evidence.md) targets the whole sequence. The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.
+**84 eruptions · 8,200 usable sections.** The [single field](../docs/methods/section-evidence.md) targets the whole sequence. The atlas opens on the joint map for multiple components. A named subtotal may omit fallout. Never add these two estimates. See [component volumes](../comparisons/joint-volumes.csv) and [matched predictions](../comparisons/joint-scores.csv). A dash means no supported joint map.
 
-Each case also preserves the source survey with its own target, 95% coverage, geological review and sensitivity tests. Its average absolute log errors are 0.929 in spatial blocks and 1.103 in the outer band.
+Each case also preserves the source survey with its own target, 95% coverage, geological review and sensitivity tests. Its average absolute log errors are 0.923 in spatial blocks and 1.097 in the outer band.
 
 | Eruption | Sections | Minima | Single km³ | Extrapolated | Joint km³ |
 |---|---:|---:|---:|---:|---:|
@@ -72,6 +72,7 @@ Each case also preserves the source survey with its own target, 95% coverage, ge
 | [El Reventador (Ecuador) · 3 November 2002](reventador-2002/README.md) · **check warnings** | 66 | 44 | [0.1139](https://siyulai21.github.io/tephra-fallout-isopachs/#reventador-2002/Single) | 41.0% | — |
 | [Sakurajima An-ei eruption · 1779–1782 CE](sakurajima-anei/README.md) · **check warnings** | 101 | 9 | [1.953](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-anei/Single) | 73.2% | — |
 | [Sakurajima Bunmei eruption · 1471–1476 CE](sakurajima-bunmei/README.md) · **check warnings** | 121 | 4 | [0.7032](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-bunmei/Single) | 24.7% | — |
+| [Sakurajima, Takatoge 6 (P17), southern Kyushu · c. 26,000 cal yr BP](sakurajima-p17/README.md) | 33 | 0 | [0.3419](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-p17/Single) | 41.3% | — |
 | [Sakurajima Satsuma eruption · 12.8 cal ka BP](sakurajima-satsuma/README.md) | 76 | 6 | [8.135](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) | 47.8% | [7.494](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) |
 | [Salak Orange Tuff (West Java, Indonesia) · 34.3–17.2 cal ka BP](salak-orange-tuff/README.md) · **check warnings** | 102 | 29 | [2.156](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Single) | 24.5% | [2.166](https://siyulai21.github.io/tephra-fallout-isopachs/#salak-orange-tuff/Joint) |
 | [Santa María (Guatemala) · 1902–1903](santa-maria-1902/README.md) · **check warnings** | 74 | 32 | [6.212](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Single) | 8.1% | [7.916](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) |
