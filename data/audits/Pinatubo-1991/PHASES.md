@@ -2,7 +2,7 @@
 
 ## What each sample measures · 29 December 2026
 
-The updated register carries sample and recovery qualifications for **12 terrestrial totals and 21 marine beds** into the cited downloads. The primary whole-section SPS fit remains 8.014 km³ and the joint estimate remains 5.715 km³. No numerical reading, phase partition or local completeness changed.
+The [sample and cast ledger](sample-support.csv) links each reading to its sample, core or location proxy. The register carries these qualifications for **12 terrestrial totals and 21 marine beds** into the cited downloads. The primary whole-section SPS fit remains 8.014 km³ and the joint estimate remains 5.715 km³. No numerical reading, phase partition or local completeness changed.
 
 ### Six composites and six vertical profiles
 

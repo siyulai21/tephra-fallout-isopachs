@@ -1251,71 +1251,11 @@ def _pinatubo_phases(reported):
                                 f"{ref}, ash {start}–{end} cm", scope="phase_subset", attribution="unknown")
 
 
-def pinatubo_sample_support(readings):
-    """Tie section totals to the physical samples and flag coordinate-only casts."""
-    samples = defaultdict(list)
-    for row in rows(SOURCE / "context/paladio-table-2-subsamples.csv"):
-        key = row["unique_section_id"]
-        if Decimal(row["published_total_cm"]) != Decimal(readings[key]["Thickness"]):
-            raise ValueError(f"Check layer C total at {key}")
-        samples[key].append(row["published_sample"])
-    for key, names in samples.items():
-        if len(names) == 1 and names[0].endswith("C"):
-            detail = f"whole C composite {names[0]}"
-        else:
-            profile = sorted(names)
-            if profile != [profile[0][:-1] + str(i) for i in range(1, len(names) + 1)]:
-                raise ValueError(f"Check vertical sampling at {key}")
-            detail = f"one C total for {profile[0]} through {profile[-1]} (grain-size samples, base up)"
-        readings[key]["Reference"] += f", {detail}"
-
-    # The ship survey logs surface condition by station. The ash study
-    # distinguishes even the two separately positioned cores at 17953.
-    surface = index(rows(PIN / "reaudit/so95-surface.csv"), "station")
-    for row in rows(SOURCE / "wiesner-wang-table-1.csv"):
-        if not row["core"]:
-            continue  # trap array
-        station = row["station"].split("-")[0]
-        site = surface.get(station)
-        if station == "17953":
-            note = "silt to clay, pooled petrography for cores 5 and 6. SO95 patch observation has no cast ID"
-        elif station == "17923":
-            note = "conditional recovery. SO95 ship lists report zero recovery, no matching surface log"
-        else:
-            note = f"SO95 surface Table 1, {site['surface']}, ash entry {site['ash']}"
-            if station == "17921":
-                note += " (burial depth only)"
-            elif station == "17956":
-                note += ". Fig. 2A shows burrows and a local sharp base"
-        bed = readings["WW-" + row["station"]]
-        bed["Reference"] += (f". Wiesner & Wang (1996), Table 1, core {row['core']} at {row['water_depth_m']} m "
-                             f"water depth, mean of caliper readings. {note}")
-
-    casts = index(rows(SOURCE / "pangaea-coring-events.csv"), "event")
-    for row in rows(SOURCE / "wiesner-2004-table-1.csv"):
-        bed = readings["W04-" + row["station"]]
-        cast = casts[row["coordinate_event"]]
-        if any(Decimal(bed[a]) != Decimal(cast[b]) for a, b in (("Lat", "latitude"), ("Lon", "longitude"))):
-            raise ValueError(f"Check station proxy at {row['station']}")
-        if bed["Kind"] == "interval":
-            if not Decimal(bed["Lower_cm"]) <= Decimal(row["bulk_mm"]) / 10 <= Decimal(bed["Upper_cm"]):
-                raise ValueError(f"Check bulk reading against range at {row['station']}")
-            bed["Reference"] += f". Includes Wiesner et al. (2004) Table 1 bulk {row['bulk_mm']} mm"
-        note = (f"PANGAEA station proxy {cast['event']} ({cast['gear']}, {cast['timestamp'][:10]}, "
-                f"{-int(cast['elevation_m'])} m water depth)")
-        if cast["comment"] == "empty":
-            note += ", empty cast supplies location only. Recovery unverified"
-        elif row["alternate_events"]:
-            other = casts[row["alternate_events"]]
-            note += f". Alternate {other['event']} ({other['gear']})"
-            note += " was empty" if other["comment"] == "empty" else ", source cast unresolved"
-        bed["Reference"] += ". " + note
-
-
 def pinatubo_phases(reported):
     """Assign field dots corroborated on two registered layers of the same base map."""
     readings = index(list(_pinatubo_phases(reported)), "EvidenceID")
-    pinatubo_sample_support(readings)
+    for key, field in index(rows(PIN / "sample-support.csv"), "EvidenceID").items():
+        readings[key]["Reference"] += (", " if key.startswith("P2-") else ". ") + field["Qualification"]
     links = index(rows(PIN / "paladio-overlay.csv"), "EvidenceID")
     for key, link in links.items():
         anchor = readings[link["SectionID"]]

@@ -285,6 +285,32 @@ def test_pinatubo_field_markers_and_partial_packages():
     assert len(design(t, names).assumed_totals) == 45
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 469 and len({r["SectionID"] for r in p.values()}) == 293
+    support = inv.index(inv.rows(inv.PIN / "sample-support.csv"), "EvidenceID")
+    samples = inv.rows(inv.SOURCE / "context/paladio-table-2-subsamples.csv")
+    cores = inv.rows(inv.SOURCE / "wiesner-wang-table-1.csv")
+    stations = inv.rows(inv.SOURCE / "wiesner-2004-table-1.csv")
+    expected = {r["unique_section_id"] for r in samples}
+    expected.update("WW-" + r["station"] for r in cores if r["core"])
+    expected.update("W04-" + r["station"] for r in stations)
+    assert set(support) == expected
+    for key, row in support.items():
+        assert row["Qualification"] and row["Qualification"] in p[key]["Reference"]
+    for sample in samples:
+        key = sample["unique_section_id"]
+        assert sample["published_sample"] in support[key]["SampleOrLocator"].split(" | ")
+        assert float(p[key]["Thickness"]) == float(sample["published_total_cm"])
+    for core in cores:
+        if core["core"]:
+            assert support["WW-" + core["station"]]["SampleOrLocator"] == "Core " + core["core"]
+    casts = inv.index(inv.rows(inv.SOURCE / "pangaea-coring-events.csv"), "event")
+    for source in stations:
+        key = "W04-" + source["station"]
+        assert support[key]["SampleOrLocator"] == source["coordinate_event"]
+        cast = casts[source["coordinate_event"]]
+        assert float(p[key]["Lat"]) == float(cast["latitude"])
+        assert float(p[key]["Lon"]) == float(cast["longitude"])
+        if p[key]["Kind"] == "interval":
+            assert float(p[key]["Lower_cm"]) <= float(source["bulk_mm"]) / 10 <= float(p[key]["Upper_cm"])
     assert "whole C composite CAB 1C" in p["P2-CAB-1"]["Reference"]
     assert "KLN 12C1 through KLN 12C4" in p["P2-KLN-12"]["Reference"]
     assert p["P2-KLN-12"]["Thickness"] == "25.0"
