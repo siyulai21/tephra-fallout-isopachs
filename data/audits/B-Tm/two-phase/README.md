@@ -1,8 +1,8 @@
 # Millennium Eruption airfall, second field audit
 
-[Changbaishan (Paektu) Millennium Eruption field update](shimokita.md) · [Source ledger](shimokita.csv) · [Provenance](shimokita-provenance.json)
+[Changbaishan (Paektu) Millennium Eruption field update](shimokita.md) · [Daisetsuzan ledger](japan.csv) · [Shimokita ledger](shimokita.csv) · [Provenance](shimokita-provenance.json)
 
-The current survey uses 160 observations. The 168-row phase register has SHA-256 `b22d742402ccb2cf12c6c746ee7beeeee543448acd4dcfb7b2db03b065752d01`. Earlier counts and hashes below refer to their respective editions.
+The current survey uses 161 observations including the 1 cm fall at Mt Chubetsu. The 169-row phase register has SHA-256 `ab252f621eb1e496ecbdc64b36be8a9dd791a9eb61bbab5a472cdeabbc91c4f5`. Earlier counts and hashes below refer to their respective editions.
 
 The [Japanese transect](japan.md) extends the field to 158 sites on 28 December 2026. See the [current SPS results](../../../../eruptions/b-tm/README.md) for the new fit.
 

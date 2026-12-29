@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "8c3317552a7559a90fea2daab2f1d15f767f46833b34994493cb6cb80dca13e6",
+      "definition": "Primary YTT airfall at 111 sites. The two Unit 2 ash beds give approximate minima conditional on a fallout origin. Exclude enclosing flows. Use SO189/2_036 navigation for P01. Locate T062 at ICDP 5061 hole 1B, the source of the measured DCH-67.55 bed."
+    }
+  },
+  "accounts": "audits/YTT/chala.md",
+  "previous_audit": "audits/YTT/sonne-provenance.json",
+  "previous_revision": "a6b6c0ead1c08509cd3a3303e80615601e62cd77",
+  "phase_register": "inputs/ytt-phases.csv",
+  "phase_sha256": "0eb23f1e738784d63f823505af1522cf4f27f873531ebc6eb38353c1dd694fba",
+  "fitting_sha256": "0d560bb115796a912355419f9b8bbbe458be2ec75762394fcef1f00ea48e12fa",
+  "rows_fitted": 111,
+  "reported_events": {
+    "measurement": 69,
+    "interval": 18,
+    "upper_limit": 19,
+    "lower_limit": 5
+  },
+  "distinct_fitted_coordinates": 111,
+  "phase_rows": 118,
+  "section_counts": {
+    "complete": 74,
+    "partial": 44
+  },
+  "prior_phase_sha256": "2ed49a7c925deb7781056119fa76cc6dfcfcbf48a9eaa3fd2b86f4f05cdd11fc",
+  "source_sha256": {
+    "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_HOLES.TXT": "04930282544a71746a9361990234956d44b29376eba7dfb056cdaba4a6843457",
+    "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_1_B_DRILLER_REPORTS.TXT": "a1596b56e7a7ea26b50bc438ede09774dfb511de40b9f25a481ea42fc1222cc9",
+    "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_1_B_CORES.TXT": "19e0efdd67619f9262709d0fd30fc10a364d208e5bf542c0e5c7129b0a08c988",
+    "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_SITES.TXT": "4764aac25eb3b368f3eab98e588aa31d554f24b927ce3031e9b8817a9dca32c5",
+    "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_1_B_CORE_SECTIONS.TXT": "da9c1ecb39efe8bbeabd088de72531445e08156a05acb73a3e34a933a70f9369",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13440512/": "64f87d8681046a8e0fd7bf32cbd239361a66aef055e1f9524469815fa1025982",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10412447/": "642a4d7a2a94ffaa08173a6fea9d5c81258fc8b6c46cf655ca1edba11dbc897a",
+    "https://www.pangaea.de/expeditions/events/V19?format=textfile": "2a8eef399a58e19fe271080e026db0cb37082fbf547a9884769be55ece652006",
+    "https://www.pangaea.de/expeditions/events/V24?format=textfile": "68ec2e27c2e2833291ad5c3a0372528cfa1b4a216841f8fd7dcf02c1872f6ddb",
+    "https://www.pangaea.de/expeditions/events/V28?format=textfile": "d55427f583ae196ccefb03e0bb5c86cbadf0c35c900cb73d7bafee1a63b021ff",
+    "https://www.pangaea.de/expeditions/events/V29?format=textfile": "0b07a3e293d2414012e4b1ecf0744ab6d67edc35f46852a96ed27c11947b6575",
+    "https://www.pangaea.de/expeditions/events/RC12?format=textfile": "1af79277ae2b0277c29e3725dd3a92a8941fcb36a45091950ca7e608e6702f3e",
+    "https://www.pangaea.de/expeditions/events/RC14?format=textfile": "65e66c24f1175b5b2980f790fa7a61deb759fdef23e85781886564ae28526734",
+    "https://www.pangaea.de/expeditions/events/RC17?format=textfile": "df1135f9ff2d303613db4b1d4757ddd78c5d716114d2a5ccb6e580b54ce8f1b2",
+    "https://www.pangaea.de/expeditions/events/SO93%2F1?format=textfile": "18288c4f15145db932677aed170e23ec8b98c2ab40485d0bf2d2f7050a4b4e92",
+    "https://www.pangaea.de/expeditions/events/SO93%2F2?format=textfile": "c182d21478136aa71e8c2ef6e81a780d909b768d34aae2295cf1004ece150648",
+    "https://www.pangaea.de/expeditions/events/SO93%2F3?format=textfile": "e14753275f3bf9d2e80fc5e73224d8603f94342da5100351b871c03ce5e8af5c",
+    "https://www.pangaea.de/expeditions/events/SO184%2F1?format=textfile": "a95a5c2fc8135902af6d80c39386e4f46e1b66e7040d66d13e6695296c86a49a"
+  },
+  "files": {
+    "audits/YTT/sonne-provenance.json": "788cbbf385b12c174c0d684f834e654253bd831b53080df71882efbc422d652a",
+    "inputs/ytt-sonne-reported.csv": "8c3317552a7559a90fea2daab2f1d15f767f46833b34994493cb6cb80dca13e6",
+    "inputs/ytt-sonne-fitting.csv": "0d560bb115796a912355419f9b8bbbe458be2ec75762394fcef1f00ea48e12fa",
+    "inputs/ytt-phases.csv": "0eb23f1e738784d63f823505af1522cf4f27f873531ebc6eb38353c1dd694fba"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "T052",
+      "interpreted_upper_cm": 8.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 20–28 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 8 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T053",
+      "interpreted_upper_cm": 13.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 112–125 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 13 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T055",
+      "interpreted_upper_cm": 10.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 20–30 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 10 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T056",
+      "interpreted_upper_cm": 12.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 14–26 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 12 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T057",
+      "interpreted_upper_cm": 5.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 30–35 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 5 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T058",
+      "interpreted_upper_cm": 8.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 18–26 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 8 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T059",
+      "interpreted_upper_cm": 8.0,
+      "source_observation": "Pattan et al. Table 1 brackets the light-grey macroscopic ash-bearing zone at 6–14 cm inside the recovered section. Fresh rhyolitic shards and major/trace elements support YTT. Bulk contains host sediment and biogenic material. Treat 8 cm as the capacity of the interior host interval.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "T063",
+      "interpreted_upper_cm": 0.1,
+      "source_observation": "Sharp basal influx in laminated diatomaceous mud at 28.08–28.10 mblf. Chorn Appendices A and B give 5,954.51 shard·cm/g wet in the fine scan and 6,182.11 including four flanking screens. The separate ~1 mm M151 bed at 29.22 mblf supplies the local wet-count calibration.",
+      "handling": "Equal count response gives 0.38 or 0.60 mm with the extended inventory and the two M151 scans. The 1 mm ceiling requires at least 60.3% of the coarse reference response (38.0% of the fine response, rounded). Pumice versus platy glass, missing fines, capture, wet host density and compaction affect the transfer. See malawi-profile.md for the response threshold, the weaker cases and the measured-component calculation."
+    },
+    {
+      "evidence_id": "N007",
+      "interpreted_upper_cm": 19.0,
+      "source_observation": "Qiu et al. Fig. 2 and §2 identify YTT Layer A at 92–111 cm with gradational contacts on both sides, peak at 101–105 cm; oxygen isotopes plus glass support correlation. Use gross 19 cm host capacity under local retention. Separate underlying B and C.",
+      "handling": "The nearly pure >63 µm decarbonated fraction at peak supplies no 4 cm pure-bed measurement. Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "N008",
+      "interpreted_upper_cm": 56.0,
+      "source_observation": "Tripathi et al. pp. 13–14 and Fig. 4 define pale-grey Layer A at 210–266 cm. They sampled the full core every 2 cm. Glass shards dominate 210–236 cm, with pumice increasing below and two ash peaks separated by clayey silt. Use the 56 cm enclosing host capacity under local retention.",
+      "handling": "The authors assign Layer A to YTT above the ~0.12 Ma biostratigraphic datum. EDX and morphology support a Toba source but give limited eruption specificity. The >63 µm treated fraction cannot yield a bulk fraction. Omit this ceiling if erosion, export or independent pulses invalidate closure."
+    },
+    {
+      "evidence_id": "X008",
+      "interpreted_upper_cm": 7.0,
+      "source_observation": "Shipboard YTT crosses 1H-4, 147 cm to 1H-5, 4 cm. Section 4 offset from 140 cm at 5.61 m = 4.21 m; section 5 offset from 119 cm at 6.90 m = 5.71 m. Contacts are 5.68 and 5.75 m, 7 cm gross.",
+      "handling": "Slide at 1H-5, 2 cm is described as diatom-rich clay. Use right endpoint as gross host capacity; preserve ash-body contact uncertainty. The 20–40 cm oxidized tops in holes A/B/C are unrelated."
+    },
+    {
+      "evidence_id": "X010",
+      "interpreted_upper_cm": 15.0,
+      "source_observation": "The core investigators identify a discrete younger Toba layer and say the RC14-37 layer is thicker. RC14-37 has 15 cm of continuous ash. Use 15 cm as a comparative upper on the visible RC14-44 bed, conditional on similar postdepositional retention.",
+      "handling": "Comparative preserved-bed constraint, not a newly measured thickness. No original local bulk limit if appreciable ash escaped the visible bed; omit in weaker-transfer case. Provisional comparison from a research prospectus. Omit with the other weaker archive transfers."
+    },
+    {
+      "evidence_id": "A01",
+      "interpreted_upper_cm": 3.0,
+      "source_observation": "624–627 cm, peak at 625–626 cm. Authors reconstruct 0.3–1.3 ×10^4 shards/m² >30 µm, assuming one year of fallout. Local bioturbation over a few cm. Use 3 cm capacity of the primary pulse, conditional on local inventory retention.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "A06",
+      "interpreted_upper_cm": 34.0,
+      "source_observation": "Dispersed ash zone at 290–324 cm in the complete recovered core, major/trace glass chemistry and REE attributed to YTT. The 34 cm zone is bulk host capacity under local retention.",
+      "handling": "Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+    },
+    {
+      "evidence_id": "L02",
+      "interpreted_upper_cm": 21.0,
+      "source_observation": "Figs. 1–2 log an enriched ash-bearing zone at 120–141 cm. Matrix includes silty clay and bioclasts, sparse shards elsewhere. Only the peak zone is tabulated. Use gross 21 cm as a conditional ceiling if the sparse tails and lateral loss are negligible relative to the host capacity.",
+      "handling": "Upper bound on primary is conditional; no uniform detection threshold for GC-1/4."
+    },
+    {
+      "evidence_id": "L03",
+      "interpreted_upper_cm": 19.0,
+      "source_observation": "Figs. 1–2 log an enriched ash-bearing zone at 120–139 cm. Matrix includes silty clay and bioclasts, sparse shards elsewhere. Only the peak zone is tabulated. Use gross 19 cm as a conditional ceiling if the sparse tails and lateral loss are negligible relative to the host capacity.",
+      "handling": "Upper bound on primary is conditional; no uniform detection threshold for GC-1/4."
+    },
+    {
+      "evidence_id": "L05",
+      "interpreted_upper_cm": 24.0,
+      "source_observation": "Figs. 1–2 log an enriched ash-bearing zone at 132–156 cm. Matrix includes silty clay and bioclasts, sparse shards elsewhere. Only the peak zone is tabulated. Use gross 24 cm as a conditional ceiling if the sparse tails and lateral loss are negligible relative to the host capacity.",
+      "handling": "Upper bound on primary is conditional; no uniform detection threshold for GC-1/4."
+    },
+    {
+      "evidence_id": "L06",
+      "interpreted_upper_cm": 18.0,
+      "source_observation": "Figs. 1–2 log an enriched ash-bearing zone at 100–118 cm. Matrix includes silty clay and bioclasts, sparse shards elsewhere. Only the peak zone is tabulated. Use gross 18 cm as a conditional ceiling if the sparse tails and lateral loss are negligible relative to the host capacity.",
+      "handling": "Upper bound on primary is conditional; no uniform detection threshold for GC-1/4."
+    },
+    {
+      "evidence_id": "L07",
+      "interpreted_upper_cm": 20.0,
+      "source_observation": "Figs. 1–2 log an enriched ash-bearing zone at 95–115 cm. Matrix includes silty clay and bioclasts, sparse shards elsewhere. Only the peak zone is tabulated. Use gross 20 cm as a conditional ceiling if the sparse tails and lateral loss are negligible relative to the host capacity.",
+      "handling": "Upper bound on primary is conditional; no uniform detection threshold for GC-1/4."
+    }
+  ]
+}

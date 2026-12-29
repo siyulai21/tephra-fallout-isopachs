@@ -610,7 +610,7 @@ def mazama_phases(reported):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
-JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01")
+JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -2323,13 +2323,17 @@ def sonne_positions():
             for r in rows(DATA / "audits/YTT/sonne.csv") if r["Decision"] == "refine"}
 
 
+CHALA_POSITION = {"T062": (("37.7", "-3.32"), ("37.70403", "-3.31676"))}
+
+
 def ytt_survey(reported, phases):
     """Keep the marine ranges. Either Unit 2 interbed alone bounds its local total."""
     markers = index(phases, "EvidenceID")
-    for key, (_, position) in sonne_positions().items():
+    for key, (_, position) in (sonne_positions() | CHALA_POSITION).items():
         bed = markers[key]
-        if (bed["Lon"], bed["Lat"]) != position or "SO189/2_036" not in bed["Reference"]:
-            raise ValueError(f"Check SONNE station {key}")
+        station = "ICDP5061EH43001" if key in CHALA_POSITION else "SO189/2_036"
+        if (bed["Lon"], bed["Lat"]) != position or station not in bed["Reference"]:
+            raise ValueError(f"Check YTT station {key}")
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
         reported[i] = dict(reported[i], Lon=position[0], Lat=position[1])
     for loc in rows(DATA / "audits/YTT/unit2.csv"):
@@ -2432,7 +2436,7 @@ def verify_companions():
                 if slug == "shikotsu-1":
                     positions = SHIKOTSU_POSITIONS
                 if slug == "ytt":
-                    positions = sonne_positions()
+                    positions = sonne_positions() | CHALA_POSITION
                 for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:

@@ -37,7 +37,7 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 168, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
+    ("b-tm", 169, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
     ("mazama", 601, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS |
      {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 37, 173),
@@ -68,7 +68,8 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 107
+    assert len(fields.assumed_totals) == 108
+    assert "BT-CHU8" in fields.assumed_totals
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
@@ -113,7 +114,7 @@ def test_millennium_northeast_assignment(tmp_path):
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 160),
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 161),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                                 SYCAN_AND_SICAMOUS, 388)):
         record = grouped[slug]
@@ -127,6 +128,8 @@ def test_expanded_field_editions():
             assert changed == BTM_POSITIONS.keys() | {"kase-nakanogawa", "old-052"}
             port = current["old-052"]
             assert (port["Kind"], port["Thickness"], port["Lower_cm"], port["Upper_cm"]) == ("interval", "", "2", "3")
+            chubetsu = current["BT-CHU8"]
+            assert (chubetsu["Lat"], chubetsu["Lon"], chubetsu["Thickness"]) == ("43.5783", "142.8942", "1")
             assert current["BT-HK33"]["Thickness"] == "4"
             assert current["BT-TH01"]["Lat"] == "40.950145"
             assert current["BT-HK10"]["Upper_cm"] == "1"
