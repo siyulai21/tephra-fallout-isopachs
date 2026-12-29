@@ -591,6 +591,8 @@ def build():
           "KA-KSM2", "KA-KSM3", "KA-KOK-K2", "KA-NIH5"]),
         ("inland", "shinji", "85db8d620349241472f733a4d072d799d6ceea80",
          ["KA-KASH94", "KA-AYA33", "KA-NB3"]),
+        ("okinawa", "inland", "d5b63bd1ea3b8ce9c9dc5c381de2f930199c7dcb",
+         ["KA-KR07-12-PC01", "KA-KY07-04-01"]),
     )
     for edition, previous, revision, expected in editions:
         ledger = audit / f"{edition}.csv"

@@ -1039,6 +1039,7 @@ def aira_phases(reported):
     yield from rows(DATA / "audits/aira-osumi/kozushima.csv")
     yield from rows(DATA / "audits/aira-osumi/iyo.csv")
     yield from rows(DATA / "audits/aira-osumi/seto.csv")
+    yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
 
 
 def ulleung_at(path, vent):
@@ -2149,7 +2150,7 @@ def expanded_phase_bytes(slug, phases, survey):
     complete, partial = set(), set()
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
-                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-"))
+                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
                 or key in {"AT-AYA33", "AT-KASH94"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)

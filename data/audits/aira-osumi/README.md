@@ -1,6 +1,8 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
-The [252-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
+The [Ishikawa sections](ishikawa.md) and [Okinawa Trough piston core](../kikai-akahoya/okinawa.md) add 13 distal AT beds to the [Seto survey](seto.md). The 322 phase rows describe 290 sections, 101 complete and 189 partial. Of these, 267 constrain the current single field.
+
+The [272-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
 
 ## Local section coverage
 

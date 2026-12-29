@@ -135,9 +135,25 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     numbered = {key for key in rows if key.removeprefix("OL-").isdigit() and len(key) == 6}
     assert numbered == {f"OL-{i:03}" for i in range(1, 147) if i not in {109, 141, 146}}
     assert marks | {"OL-W", "OL-S", "OL-E", "OL-N"} <= rows.keys()
-    assert sum(rows[i]["Limit_cm"] == "10" and rows[i]["Kind"] == "lower_limit" for i in marks) == 7
-    assert sum(rows[i]["Limit_cm"] == "3" and rows[i]["Kind"] == "upper_limit" for i in marks) == 5
-    assert sum((rows[i]["Lower_cm"], rows[i]["Upper_cm"]) == ("3", "10") for i in marks) == 12
+    # Require the new intervals to stay within the original field classes.
+    with (data_directory() / "audits/oldoinyo-lengai-2007/a4-ledger.csv").open() as stream:
+        ledger = {r["ID"]: r for r in csv.DictReader(stream)}
+    assert set(ledger) == marks | {"OL-A4-W1"}
+    assert Counter(ledger[k]["D9_cm"] for k in marks) == {">10": 7, "<3": 5, "3–10": 12}
+    assert sum(item["decision"] == "Refine" for item in ledger.values()) == 20
+    for k, item in ledger.items():
+        r = rows[k]
+        assert not r["Thickness"] and r["Kind"] in {"interval", "upper_limit"}
+        lo, hi = float(r["Lower_cm"] or 0), float(r["Upper_cm"] or r["Limit_cm"])
+        assert item["retained_cm"] == (f"<{hi:g}" if lo == 0 else f"{lo:g}–{hi:g}")
+        if item["D9_cm"] == "<3":
+            assert 0 <= lo < hi <= 3
+        elif item["D9_cm"] == "3–10":
+            assert 3 <= lo < hi <= 10
+        else:
+            assert (lo, hi) == (11.7, 34)
+        if item["decision"] == "Refine":
+            assert float(item["offset_px"]) <= 1.5
     assert rows["OL-066"]["Lon"] == "35.88070000"
     assert rows["OL-068"]["Thickness"] == "8.7"
     assert rows["OL-122"]["Limit_cm"] == "2.7"
@@ -151,7 +167,7 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     near = phases["OL-N"]
     assert (near["Lower_cm"], near["Upper_cm"]) == ("5", "6")
     assert (near["SequenceScope"], near["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
-    for key in marks | {"OL-N"}:
+    for key in marks | {"OL-N", "OL-A4-W1"}:
         assert phases[key]["SectionID"] == key
         for field in ("Lat", "Lon", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
             assert rows[key][field] == phases[key][field]

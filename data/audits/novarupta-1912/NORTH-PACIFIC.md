@@ -60,6 +60,8 @@ Checked contemporary Victoria press reports in the June 8–29 *Daily Times* and
 | By 12, day uncertain | Bella Coola, *Venture*, [Colonist, June 13, p. 16 col. 3](https://archive.org/details/dailycolonist57155uvic/page/n15/mode/1up) | Fine dust coated decks at this stop before arrival in Victoria. No clean start or thickness. |
 | 12, inferred from “last Wednesday” | Aboard *Prince George* between Prince Rupert and Victoria, [Colonist, June 18, p. 15 col. 2](https://archive.org/details/dailycolonist57159uvic/page/n14/mode/1up) | Coated decks, funnels and spars about halfway along the route. This is not an inland observation at Prince George. |
 
+[The original dispatch, passenger list, timetable and conditional thickness calculation](CAMOSUN.md) place the June 8 departure and distinguish repeated newspaper accounts from independent observations.
+
 The *Camosun* account spans Saturday morning to midnight Sunday, ending within about 100 miles of Vancouver. If the quoted depth was a single retained blanket on an undrifted patch, removal would make it a minimum for that deck over its exposure. A twofold wind concentration would reduce that conditional equivalent to >1.27 cm. Even perfect retention integrates a moving track, with no allocation along it. The account does not say how much accumulated between sweepings. No point on the route inherits a bound. Do not use ship speed or passage duration as area.
 
 ## Lower Naknek, Bristol Bay

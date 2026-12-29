@@ -2,7 +2,9 @@
 
 ## Local section coverage
 
-The current register has 99 complete local sections and 207 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+The [Okinawa Trough piston cores](okinawa.md) add two complete distal K-Ah beds, 20 and 80 cm, to the whole-eruption register. They leave the opening Unit A survey unchanged. See the [omission and ceiling tests](okinawa.md#sensitivity-of-the-whole-eruption-fit) before using the volume.
+
+The current register has 102 complete local sections and 209 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
 **189 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima, 10 intervals and [one conditional ceiling at Yanagisako](kumano.md#two-beds-at-one-excavation). It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
