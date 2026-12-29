@@ -63,7 +63,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/kurile-lake-ko-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 77 complete, 8 partial
 
-Seven nested loops extend north past Magadan. The western Okhotsk site LV28-43-5 maps at 3.9 cm against a conditional 3 cm minimum. Large gaps remain across the sea and east of the peninsula. **Limited contour support (extended-perimeter).**
+The 1 cm contour encloses 61 of 67 survey sites. Tolmacheva and Mitoga both lie inside the northern lobe. Survey predictions of 12.0 and 12.2 cm exceed the logged 6 and 10 cm. The two probable mixtures supply no component widths. Their attribution changes leave the nested lines and sparse support beyond the Siberian lakes unchanged. **Limited contour support (extended-perimeter).**
 
 The 1 cm outer contour encloses 61 of 67 accepted records. The largest gap between station bearings spans 68.4° clockwise from 20.5°. It accounts for **8.11 km³ (10.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

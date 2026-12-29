@@ -1,5 +1,7 @@
 # Mount St. Helens ash in the Goat Rocks soil pits
 
+[Hanford and Horn Rapids](hanford.md) · Two May 18 estimates add intervals at the plume margin. The survey now has 288 locations and the register 301 readings at 291 sections.
+
 [All 16 pits and coordinates](heard.csv) · [Earlier soil survey](cutler.md) · [Field reconciliation](README.md)
 
 Ten separate soil pits give **conditional minima of 2–8 cm** for airborne fallout on 18 May 1980. The pit logs date from July–September **2010**. Their field attribution is to St. Helens in 1980. The May 18 interpretation and the use of the surviving thickness as a lower bound are inferences.

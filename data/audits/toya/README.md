@@ -1,5 +1,9 @@
 # Tōya ash field audit
 
+[Iwami River, Akita](iwami.md) · Two M2 terrace observations bring the survey to 144 sites. The shared maximum supplies two conditional ceilings.
+
+## Earlier additions
+
 [Midorigaoka, Iwanai and Abira](ishikari.md) · Four core beds, a graphical range and two conditional bounds bring the survey to 142 sites.
 
 [Iwanai quarry and Kakumazaki type section](iwanai.md) · [Source ledger](iwanai.csv) · [Provenance](iwanai-provenance.json)

@@ -168,6 +168,23 @@ def test_distal_beds_keep_original_bounds(slug, site, kind, cm):
     assert bed["SectionCompleteness"] == ("partial" if kind == "lower_limit" else "complete")
 
 
+def test_sehmel_station_deposits():
+    slug = "mount-st-helens-1980"
+    groups = sections(slug)
+    survey = expanded_rows(slug)
+    readings = read(DATA / "audits" / slug / "hanford.csv")
+    assert {r["SectionID"] for r in readings} == {"MSH-SEH-HMS", "MSH-SEH-HRD"}
+    for row in readings:
+        key = row["SectionID"]
+        bed, = groups[key]
+        assert bed == row
+        low, high = {"MSH-SEH-HMS": (3, 4), "MSH-SEH-HRD": (1, 2)}[key]
+        for observation in (bed, survey[key]):
+            assert observation["Kind"] == "interval" and not observation["Thickness"]
+            assert Decimal(observation["Lower_cm"]) * 10 == low
+            assert Decimal(observation["Upper_cm"]) * 10 == high
+
+
 def test_freezer_slab_intervals():
     slug = "mount-st-helens-1980"
     groups = sections(slug)
@@ -1226,6 +1243,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+                              "MSH-SEH-HMS", "MSH-SEH-HRD",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
@@ -2827,6 +2845,11 @@ def test_kurile_lake_ko_sections_and_lake_register():
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
     assert len(groups) == 85 and len(survey) == 67 and fits.keys() == survey.keys()
+    for station, cm in (("98KAM2.1", "6"), ("115M-96-2", "10")):
+        bed, = groups[station]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == ("undifferentiated", "ambiguous")
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+        assert bed["Thickness"] == survey[station]["Thickness"] == cm
     key = "LV28-43-5"
     assert groups[key][0]["SectionCompleteness"] == "partial"
     assert survey[key]["Limit_cm"] == fits[key]["Reported_lower_limit_cm"] == "3"
@@ -5090,6 +5113,25 @@ def test_fuji_s17_revised_units_and_graphic_bounds():
             span = float(r["base_px"]) - float(r["top_px"])
             scale = (float(r["end_px"]) - float(r["start_px"])) / float(r["metres"])
             assert 0 < float(bed["Lower_cm"]) < 100 * span / scale < float(bed["Upper_cm"])
+
+
+def test_iwami_ceiling_and_northern_spfa_sections():
+    for slug, source, expected in (
+        ("toya", "iwami.csv", {"SM07-25": ("20", "", ""), "SM07-26": ("20", "", "")}),
+        ("shikotsu-1", "ito-2000.csv", {"I00-J5": ("", "1", "6.5"), "I00-O7": ("", "2.5", "8.5")}),
+    ):
+        stations = sections(slug)
+        survey = expanded_rows(slug)
+        records = read(DATA / "audits" / slug / source)
+        assert {r["EvidenceID"] for r in records} == expected.keys()
+        assert len({(r["Lon"], r["Lat"]) for r in records}) == len(records)
+        for row in records:
+            key = row["EvidenceID"]
+            bed, = stations[key]
+            assert row == bed
+            for r in (bed, survey[key]):
+                assert (r["Limit_cm"], r["Lower_cm"], r["Upper_cm"]) == expected[key]
+                assert not r["Thickness"]
 
 
 def test_ishikari_ash_contacts_and_shikotsu_package():

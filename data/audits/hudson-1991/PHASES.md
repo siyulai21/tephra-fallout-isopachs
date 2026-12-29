@@ -1,8 +1,10 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [134 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
+**Current primary survey** · [136 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
-The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 139 sections including 38 partial ones. The survey has 100 measurements, five intervals and 29 minima.
+The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 141 sections including 41 partial ones. The survey has 100 measurements, four intervals and 32 minima.
+
+The [12–15 August transect](scasso.md) now extends to Estancia El Volcán, about 463 km southeast of the vent. Two new sections and a primary exposure at Perito Moreno supersede the earlier town-only interpretation. The [four section records](scasso.csv) use Phase II once at each location. The [layer readings](scasso-layers.csv) preserve local detail.
 
 ## Northern pits and lake cores · 29 December 2026
 
@@ -152,7 +154,7 @@ Control site 1 on a plateau 20 km from Río Mayo had no evidence of ash and no d
 
 Reopened the [299-record ledger](localities.csv), [prior searches](SEARCH.md), [source inventory](../../sources/hudson-1991/README.md) and [Argentine decisions](argentina/README.md). Followed Hudson, Cerro Hudson, CH1991, Aisén/Aysén, Chile Chico, Los Antiguos, Jeinimeni, Tres Cerros and Santa Cruz with *espesor de cenizas*, *caída*, *agosto 1991*, *estancias*, field sections, mammals, plume, lake cores, marine sediments and boreholes. The first-fall evidence comes from Spanish-language reports. The additional southeast readings come from field ecology.
 
-[Scasso, Corbella & Tiberi (1994)](https://doi.org/10.1007/BF00304107) remains a priority. Publisher and repository previews and the paper collection did not yield a full readable station key. [Scasso & Carey (2005), p. 6](https://lajsba.sedimentologia.org.ar/lajsba/article/download/73/12-1) support nine layers totalling 8 cm at Los Antiguos. Follow-up leads through Arias, Bitschene & Mendía, Oliva & Clifton (1993) and Serret (1992) yielded no further recoverable station-depth pairs. Regional maxima, Craig B.2 farm estimates without unique coordinates, roof loads, shelters and drifts cannot substitute for open-field thicknesses. The [2020 transect, p. 12](https://presentations.copernicus.org/EGU21/EGU21-209_presentation.pdf#page=12) gives one shared 22–60 mm span for S01, S07 and S11. Test that envelope only as a sensitivity. Keep the 3–4 cm Perito Moreno town range undivided.
+The [original Scasso paper](scasso.md) became available after this earlier search. Publisher and repository previews and the paper collection did not yield a full readable station key. [Scasso & Carey (2005), p. 6](https://lajsba.sedimentologia.org.ar/lajsba/article/download/73/12-1) support nine layers totalling 8 cm at Los Antiguos. Follow-up leads through Arias, Bitschene & Mendía, Oliva & Clifton (1993) and Serret (1992) yielded no further recoverable station-depth pairs. Regional maxima, Craig B.2 farm estimates without unique coordinates, roof loads, shelters and drifts cannot substitute for open-field thicknesses. The [2020 transect, p. 12](https://presentations.copernicus.org/EGU21/EGU21-209_presentation.pdf#page=12) gives one shared 22–60 mm span for S01, S07 and S11. Test that envelope only as a sensitivity. Keep the 3–4 cm Perito Moreno town range undivided.
 
 The Atlantic coastal endpoints still lack site-specific depths. Searches for the Falklands, offshore Atlantic, ODP/IODP and Antarctic records yielded no securely correlated August 1991 bed with a local thickness. Older Hudson markers, atmospheric detections and chemistry alone cannot supply one. No marine hole or drill position entered this edition.
 
