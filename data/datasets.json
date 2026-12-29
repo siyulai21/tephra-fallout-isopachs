@@ -5426,6 +5426,23 @@
       "wrapped_archive": false,
       "archive_evidence": "audits/hudson-h2/archive-sites.json",
       "validation_design": "wrapped-outer-only-v1"
+    },
+    {
+      "name": "Hudson H1",
+      "slug": "hudson-h1",
+      "presentation": {
+        "title": "Hudson, H1 eruption (Chile)",
+        "age": "~8,440 cal yr BP (lake chronology)",
+        "target": "All primary H1 fallout across Patagonia and Tierra del Fuego, including undivided distal beds",
+        "age_source": "https://doi.org/10.5027/andgeoV43n1-a01"
+      },
+      "file": "inputs/hudson-h1-fitting.csv",
+      "reported_file": "inputs/hudson-h1-reported.csv",
+      "phases_file": "inputs/hudson-h1-phases.csv",
+      "audit": "audits/hudson-h1/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false,
+      "archive_evidence": "audits/hudson-h1/archive-sites.json"
     }
   ]
 }
