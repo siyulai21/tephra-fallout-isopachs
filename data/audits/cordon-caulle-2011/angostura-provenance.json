@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "328716991626cb73eef74eec6b02dc27339a38415a119b51265f0e158bdcd258",
-      "definition": "Preserved primary fallout including Route 215 and interim minima at Villa La Angostura and both Río Limay grasslands."
+      "sha256": "0bef0d5fc8c165b3d46901636088e9712ff3dcde211608cd4cbe93b61f237c42",
+      "definition": "Preserved primary fallout including Route 215 and interim minima at Villa La Angostura and both Río Limay grasslands. Resolve K2 separately at seven ESM1 sites and add the 30 and 12 cm packages from the Cardenal Samoré trial pit."
     }
   },
   "accounts": "audits/cordon-caulle-2011/ANGOSTURA.md",
   "previous_audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
   "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
   "phase_register": "inputs/cordon-caulle-2011-phases.csv",
-  "phase_sha256": "ee1e1401bbe04c3df671f2bd33679a5912f4dfaac4fc23b993a7e1a1ea8b2856",
-  "fitting_sha256": "487c0ff309982a5b4dbc02eeafd7499d203088923c82f9ffba5a0633acfcd891",
-  "rows_fitted": 113,
+  "phase_sha256": "43fe693fa15047e139c27659a46f6c177404514001a4448d1253263dab170382",
+  "fitting_sha256": "584861484019a3a495c8ae4245ebba5e9eb0da35c712dfba8a2d3c11c4b5471d",
+  "rows_fitted": 114,
   "reported_events": {
-    "measurement": 12,
+    "measurement": 13,
     "lower_limit": 97,
     "upper_limit": 2,
     "interval": 2
   },
-  "distinct_fitted_coordinates": 113,
-  "phase_rows": 383,
+  "distinct_fitted_coordinates": 114,
+  "phase_rows": 392,
   "section_counts": {
-    "complete": 47,
+    "complete": 48,
     "partial": 67
   },
   "prior_phase_sha256": "76f03bbeec17bf6a33ff826a77897d43875a31c617d7c156542563aba9a58aba",
@@ -34,9 +34,10 @@
   "files": {
     "audits/cordon-caulle-2011/ruta215-provenance.json": "7d5f58b6dd517e3373ef43999592a19925d81e6eb4c1110a8b92f034b8617162",
     "audits/cordon-caulle-2011/angostura.csv": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
-    "inputs/cordon-caulle-2011-angostura-reported.csv": "328716991626cb73eef74eec6b02dc27339a38415a119b51265f0e158bdcd258",
-    "inputs/cordon-caulle-2011-angostura-fitting.csv": "487c0ff309982a5b4dbc02eeafd7499d203088923c82f9ffba5a0633acfcd891",
-    "inputs/cordon-caulle-2011-phases.csv": "ee1e1401bbe04c3df671f2bd33679a5912f4dfaac4fc23b993a7e1a1ea8b2856"
+    "inputs/cordon-caulle-2011-angostura-reported.csv": "0bef0d5fc8c165b3d46901636088e9712ff3dcde211608cd4cbe93b61f237c42",
+    "inputs/cordon-caulle-2011-angostura-fitting.csv": "584861484019a3a495c8ae4245ebba5e9eb0da35c712dfba8a2d3c11c4b5471d",
+    "inputs/cordon-caulle-2011-phases.csv": "43fe693fa15047e139c27659a46f6c177404514001a4448d1253263dab170382",
+    "audits/cordon-caulle-2011/k2-checks.csv": "b6a9e13ab6068e2a717937f0dc3b3e675337fa9d205a18841f07a6bf078e47a8"
   },
   "ledger": "audits/cordon-caulle-2011/angostura.csv",
   "ledger_sha256": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
@@ -46,12 +47,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 47,
+      "complete": 48,
       "partial": 67
     },
     "phase_rows": {
-      "complete": 146,
-      "partial": 237
+      "complete": 152,
+      "partial": 240
     }
   },
   "limay_audit": "audits/cordon-caulle-2011/LIMAY.md"

@@ -1,5 +1,7 @@
 # Aso-4 source audit · 8 November 2026
 
+[Pacific core revision](occurrence-review/pacific.md) · The current edition includes KR02-15 and withdraws the mixed MR99-K04 PC-1 sample width.
+
 The 4 December field review supersedes the input and results described on this historical page. It reconciles the Japan Sea holes, the Japanese field guide, the original GIS and the graded compilation. [Current site audit](occurrence-review/README.md) · [Current reconstruction](../../../eruptions/aso-4/README.md)
 
 [Eruption and current results](../../../eruptions/aso-4/README.md) · [Experiments and interpretation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/comparisons/aso-4-audit/README.md) · [Machine-readable provenance](provenance.json)

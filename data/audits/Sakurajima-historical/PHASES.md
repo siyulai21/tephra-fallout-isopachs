@@ -1,6 +1,8 @@
 # Two historical Sakurajima sequences at Kurokami
 
-[Futamata core](futamata.md) · [Ōiwata log correction](../sakurajima-bunmei/oiwata.md) · **Current primary survey** · [120 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Earlier three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/README.md)
+[Sakamoto-A](sakamoto.md) adds one provisional 10–15 cm Bunmei bed. The [An-ei identity check](anei/identities.md) leaves the Kōmen and Sonoyama readings under review.
+
+[Futamata core](futamata.md) · [Ōiwata log correction](../sakurajima-bunmei/oiwata.md) · **Current primary survey** · [121 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Earlier three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/sakurajima-bunmei/README.md)
 
 [Four further excavations in Sōo](bunmei/kagoshima.md) add 5 cm at Yanagisako, 10–20 cm at Karimata, 20–30 cm at Sekiyama-nishi and a conditional minimum of 2 cm at Odoriba. The [receipt](kagoshima-provenance.json) records the new input hashes.
 

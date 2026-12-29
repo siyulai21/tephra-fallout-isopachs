@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "bf5d855b79691c7169de218fe7fc709daabcedfbf72e6aaa993666027fbfd7af",
-      "definition": "P3 fallout with the primary Fukuyamachō roadcut range in place of the nearby unkeyed 40 cm label, the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits."
+      "sha256": "00bcf244d8e900935f81c2ae7161fdd2397d244dfd4aa8534040b89f7e534c1b",
+      "definition": "P3 fallout with the primary Fukuyamachō roadcut range in place of the nearby unkeyed 40 cm label, the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits. Include the Sakamoto-A range once, conditional on preserved eastern patches."
     }
   },
   "accounts": "audits/Sakurajima-historical/futamata.md",
   "previous_audit": "audits/Sakurajima-historical/oiwata-provenance.json",
   "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
   "phase_register": "inputs/sakurajima-bunmei-phases.csv",
-  "phase_sha256": "949df4254acacda1b86e0e14d24fbc2a47e7bccd6edfcbbe5135aa4dc21540a6",
-  "fitting_sha256": "487ce6665d461cf6213ed8975a8f8c14d6c04b2277668510f0bbd4f24c103801",
-  "rows_fitted": 120,
+  "phase_sha256": "f136d57e265d4bfa5b498c2b82545ea70a99dee8bfb89fcb66ea4f0eefbb13dc",
+  "fitting_sha256": "496a73fdde6acd26f284f612b32b1b301e57c112a0841a2d2fb4bb3600a13db1",
+  "rows_fitted": 121,
   "reported_events": {
     "measurement": 106,
     "lower_limit": 3,
-    "interval": 8,
+    "interval": 9,
     "upper_limit": 3
   },
-  "distinct_fitted_coordinates": 120,
-  "phase_rows": 131,
+  "distinct_fitted_coordinates": 121,
+  "phase_rows": 132,
   "section_counts": {
-    "complete": 117,
+    "complete": 118,
     "partial": 4
   },
   "prior_phase_sha256": "5097e60e111feeaba89c9df0213bca918a9e2b5368c837ef4d23a9a2c599c226",
@@ -33,9 +33,9 @@
   "files": {
     "audits/Sakurajima-historical/oiwata-provenance.json": "54d964e41061be3dfb326d6891b2f9ba8c566f0c8de0a49595ecb49b0b0501e8",
     "audits/Sakurajima-historical/futamata.csv": "5dc3f6d0c917f0e76f21e8123a72bbf8358e33b950153d2cd59139dfd44efba0",
-    "inputs/sakurajima-bunmei-futamata-reported.csv": "bf5d855b79691c7169de218fe7fc709daabcedfbf72e6aaa993666027fbfd7af",
-    "inputs/sakurajima-bunmei-futamata-fitting.csv": "487ce6665d461cf6213ed8975a8f8c14d6c04b2277668510f0bbd4f24c103801",
-    "inputs/sakurajima-bunmei-phases.csv": "949df4254acacda1b86e0e14d24fbc2a47e7bccd6edfcbbe5135aa4dc21540a6"
+    "inputs/sakurajima-bunmei-futamata-reported.csv": "00bcf244d8e900935f81c2ae7161fdd2397d244dfd4aa8534040b89f7e534c1b",
+    "inputs/sakurajima-bunmei-futamata-fitting.csv": "496a73fdde6acd26f284f612b32b1b301e57c112a0841a2d2fb4bb3600a13db1",
+    "inputs/sakurajima-bunmei-phases.csv": "f136d57e265d4bfa5b498c2b82545ea70a99dee8bfb89fcb66ea4f0eefbb13dc"
   },
   "principal_limits": [
     {
@@ -53,11 +53,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 117,
+      "complete": 118,
       "partial": 4
     },
     "phase_rows": {
-      "complete": 123,
+      "complete": 124,
       "partial": 8
     }
   }

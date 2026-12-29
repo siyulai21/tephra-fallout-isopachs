@@ -1,5 +1,7 @@
 # An-ei P2 field audit
 
+[Kōmen and Sonoyama](identities.md) · The two 300 cm readings have uncertain eruption identities. See the paired omission test before interpreting the northeast.
+
 The [Seto core](seto.md) adds a second ceiling in the [102-site survey](../../../inputs/sakurajima-anei-seto-reported.csv). The [field ledger](localities.csv) retains the original 306 entries and appends JMA-V43 at survey row 103. Rows 99–102 refer to the [separate pit records](../../../sources/sakurajima-anei/soil-pits.csv). See the [current results](../../../../eruptions/sakurajima-anei/README.md).
 
 ## Previous soil-pit survey

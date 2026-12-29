@@ -6,22 +6,22 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **1.138 km³** · 288 sections, including 191 complete logs and 97 lower bounds. The segmented exponential beyond 0.0186 cm contributes 5.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **1.134 km³** · 289 sections, including 191 complete logs and 98 lower bounds. The segmented exponential beyond 0.0186 cm contributes 5.1%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
-The outer contour encloses 217 of 288 sections.
+The outer contour encloses 218 of 289 sections.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 183 / 183 | 1.234 | 1.301 |
-| Spatial blocks · minimum | 97 / 97 | 0.375 | 0.375 |
-| Spatial blocks · range | 7 / 7 | 0.584 | 0.584 |
-| Spatial blocks · upper | 1 / 1 | 3.292 | 3.292 |
-| Outer quarter · measured | 59 / 59 | 1.524 | 1.737 |
-| Outer quarter · minimum | 10 / 10 | 0.459 | 0.459 |
-| Outer quarter · range | 2 / 2 | 1.146 | 1.146 |
-| Outer quarter · upper | 1 / 1 | 3.873 | 3.873 |
+| Spatial blocks · measured | 183 / 183 | 1.043 | 1.085 |
+| Spatial blocks · minimum | 98 / 98 | 0.342 | 0.342 |
+| Spatial blocks · range | 7 / 7 | 0.744 | 0.744 |
+| Spatial blocks · upper | 1 / 1 | 3.596 | 3.596 |
+| Outer quarter · measured | 59 / 59 | 1.518 | 1.732 |
+| Outer quarter · minimum | 11 / 11 | 0.427 | 0.427 |
+| Outer quarter · range | 2 / 2 | 1.108 | 1.108 |
+| Outer quarter · upper | 1 / 1 | 3.842 | 3.842 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -36,7 +36,7 @@ Unassigned excess with sparse beds (B, C, D). The same field can carry those bed
 | [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 1.002 | 18.8% |
 | [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1886 | 72.0% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/A3) | 0.1886 | 72.0% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.8132 | 6.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.8138 | 6.5% |
 
 All 191 complete sections constrained unassigned fallout. 187 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Only A3 has enough certain locations for a separate footprint. Remaining 18 May ash can include B, C, D, other unresolved fallout and error in the A3 prediction. Eleven of the 13 A3 observations are ranges.
 
@@ -44,12 +44,12 @@ All 191 complete sections constrained unassigned fallout. 187 supplied positive 
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.5689–2.276 km³, based on the whole-section single field (1.138 km³). It applies once to the sum.
+The soft volume range is 0.5671–2.268 km³, based on the whole-section single field (1.134 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 142 / 183 | 1.103 | 1.418 |
-| Outer quarter | 59 / 59 | 2.234 | 1.737 |
+| Spatial blocks | 142 / 183 | 0.925 | 1.135 |
+| Outer quarter | 59 / 59 | 2.242 | 1.732 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -64,9 +64,9 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Reported CSV](../../data/inputs/mount-st-helens-1980-freezer-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-freezer-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) · [Field provenance](../../data/audits/mount-st-helens-1980/freezer-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/HEARD.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [288 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 191 complete, 97 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [289 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 191 complete, 98 partial
 
-The 0.5 cm contour contains 204 of 286 sites at the plotting floor. The narrow east-northeast lobe misses much of the outer arc. At Ritzville R02 the survey gives 2.18 cm and the section fit 3.10 cm, below the preserved 4.37 cm. Local enrichment would weaken that minimum. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 204/286 records.**
+The 0.5 cm contour encloses 204 of 286 survey sites. The early Mount Adams interval supplies a conditional 0.635 cm floor only in the section reconstruction. The whole fit gives 2.79 cm at the terrain proxy. The 286-site survey and A3 attribution are unchanged. Summit-party movement and wind exposure are uncertain. **Limited contour support (extended-perimeter). The 0.5 cm line encloses only 204/286 records.**
 
 The 0.5 cm outer contour encloses 204 of 286 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0164 km³ (1.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
