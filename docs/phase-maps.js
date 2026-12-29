@@ -57,11 +57,18 @@ function logPopup(site) {
   const box = element("div", "");
   box.append(element("b", site.site_name + " · " + site.site_id));
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
-  const text = thickness(site);
-  box.append(element("div", site.origin + " · " + text + " cm"));
-  if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
-  box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
-             coordinates(site.log[0].Lat, site.log[0].Lon));
+  if (site.qualifier === "bed_only") {
+    box.append(element("div", "Only individual beds have upper limits. The total is unknown."),
+      coordinates(site.lat, site.lon));
+    if (site.budget?.carrier === "Pooled known")
+      box.append(element("div", "The sparse-phase pool uses these bed limits."));
+  } else {
+    const text = thickness(site);
+    box.append(element("div", site.origin + " · " + text + " cm"));
+    if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
+    box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
+               coordinates(site.log[0].Lat, site.log[0].Lon));
+  }
   const role = modelRole();
   if (site.fit) {
     const [named, excess] = site.fit;
@@ -122,7 +129,12 @@ function phaseRows(data, key, all, constraints = false) {
   for (const [id, log] of data.logs) {
     const first = log[0];
     const add = (lo, hi, origin, selected) => {
-      if (lo === 0 && !Number.isFinite(hi)) return;
+      if (lo === 0 && !Number.isFinite(hi)) {
+        // Partial, upper-only beds still have locations and phase evidence.
+        rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
+          log, selected, budget: data.budget.get(id), qualifier: "bed_only"});
+        return;
+      }
       const kind = lo === hi ? "measurement" : lo === 0 ? "upper_limit"
         : Number.isFinite(hi) ? "interval" : "lower_limit";
       rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
@@ -200,7 +212,7 @@ function describePhase(data, key, all) {
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
     : pool ? "One constraint per log combines distinct sparse beds. Select a marker to see each source reading and the fitted pool."
     : key === "Unassigned" ? "Squares show inferred positive excess used to build the initial footprint. Choose section totals for all complete constraints."
-    : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
+    : sum ? "Markers give field section totals and bounds for context. A partial stack can give a minimum. Hollow diamonds mark bed limits only. Select a site for its beds."
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
   const total = data.layers.Joint.km3;
@@ -245,20 +257,27 @@ function describePhase(data, key, all) {
 
 function sectionPopup(row, beds) {
   const box = element("article", "");
-  box.append(element("b", row.site_id + " · " + row.site_name),
-    element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
-    element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
-  const evidence = row.evidence.split(" | ");
-  row.source_rows.split(" | ").forEach((n, i) => {
+  box.append(element("b", row.site_id + " · " + row.site_name));
+  if (row.limits) {
+    box.append(element("div", "Partial section. Bed limits do not bound the total, so this site was excluded from the whole-deposit fit."));
+  } else {
+    box.append(element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
+      element("div", row.completeness + " section"));
+  }
+  box.append(coordinates(row.lat, row.lon));
+  const evidence = row.evidence?.split(" | ");
+  const readings = row.limits || row.source_rows.split(" | ").map((n, i) => [n, evidence[i]]);
+  for (const [n, id, limit] of readings) {
     const [phase, citation] = beds[Number(n) - 2];
-    box.append(element("div", phase === "ALL" ? "Whole sequence" : "Phase " + phase));
-    const link = element("a", "Source · " + evidence[i] + " · row " + n);
+    const label = phase === "ALL" ? "Whole sequence" : "Phase " + phase;
+    box.append(element("div", label + (limit ? " · ≤ " + limit + " cm" : "")));
+    const link = element("a", "Source · " + id + " · row " + n);
     link.href = byId("phases").href + "#L" + n;
     link.target = "_blank";
     link.rel = "noopener";
     const doi = citation.match(/10\.\d{4,9}\/[^\s,;]+/i)?.[0].replace(/\.$/, "");
     box.append(link, " · ", doiLink(doi), document.createElement("br"), element("small", citation));
-  });
+  }
   return box;
 }
 
