@@ -4342,3 +4342,36 @@ def test_monte_burney_mb1_sections_and_contacts():
     for key in ("EO-2", "ROH-2", "AR-1"):
         for axis, label in (("Lon", "longitude_W"), ("Lat", "latitude_S")):
             assert abs(float(totals[key][axis]) - signed_degrees(register[key][label])) < 1e-9
+
+
+def test_michinmahuida_lepue_separates_surges_gaps_and_holes():
+    """Reconcile logged fallout with the maxima and incomplete exposures."""
+    slug = "michinmahuida-lepue"
+    case = TABLES[slug]
+    groups = sections(slug)
+    ledger = read((DATA / case["audit"]).parent / "sections.csv")
+    sites = {r["SectionID"]: r for r in ledger if r["Decision"] != "excluded"}
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert sites.keys() == groups.keys() == totals.keys() | {"PIL"}
+    assert len(sites) == 54 and sum(len(g) for g in groups.values()) == 61
+    for key, beds in groups.items():
+        site = sites[key]
+        assert all(all(b[k] == site[k] for k in ("Lon", "Lat", "SectionCompleteness")) for b in beds)
+        if key in totals:
+            assert site["Decision"] == totals[key]["Kind"]
+    assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
+    assert [(b["Phases"], b["Thickness"]) for b in groups["S9D"]] == [("M1", "30"), ("W", "26")]
+    assert totals["S9D"]["Thickness"] == "56"
+    assert [(b["Phases"], endpoints(b)) for b in groups["LZ"]] == [
+        ("M1", (0, 1)), ("W", (2, 2)), ("M2", (8, 8))]
+    assert endpoints(totals["LZ"]) == (10, 11)
+    assert groups["PIL"][0]["SectionCompleteness"] == "partial"
+    assert endpoints(groups["PIL"][0]) == (0, 13)
+    assert {k: int(r["Limit_cm"]) for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
+        "S4": 72, "S6": 105, "S8": 176, "P4": 170, "S1": 54, "S13": 50,
+        "SL2": 5, "SL3": 8, "3098": 30, "3100": 25}
+    assert [(totals[k]["Lat"], totals[k]["Thickness"]) for k in ("1233C", "1233D")] == [
+        ("-41.00005000", "8"), ("-41.00015000", "12")]
+    for key in ("CQR", "PUN"):
+        assert -74 < float(totals[key]["Lon"]) < -73
+    assert not {"P1", "LEP", "TEO", "S9B"} & groups.keys()
