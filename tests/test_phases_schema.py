@@ -240,7 +240,16 @@ def test_ilopango_gravity_corer_positions():
              108: ("SO173/3_17", "11.26317", "-88.21000"), 110: ("M66/3b_222", "11.62250", "-89.12283"),
              111: ("M66/3b_223", "11.91300", "-89.77683"), 112: ("M66/3b_226", "12.37333", "-91.09850"),
              113: ("M66/3b_228", "12.56600", "-92.03350"), 114: ("M66/3b_229", "12.25100", "-91.51083")}
-    assert {k for k in original if survey[k] != original[k]} == {f"SM1-P{i}" for i in casts}
+    stops = read(DATA / "audits/Ilopango-TBJ/petapilla/hart-grid.csv")
+    moved = {s["id"] for s in stops if s["decision"] == "grid" and s["id"] in original}
+    assert {k for k in original if survey[k] != original[k]} == moved | {f"SM1-P{i}" for i in casts}
+    for s in stops:
+        key = s["id"]
+        if key in moved:
+            expected = dict(original[key], Lon=s["longitude"], Lat=s["latitude"])
+            if key == "HS83-25":
+                expected["Limit_cm"] = "42"
+            assert survey[key] == expected
     for i, (label, lat, lon) in casts.items():
         key = f"SM1-P{i}"
         assert survey[key] == dict(original[key], Lat=lat, Lon=lon)
@@ -255,16 +264,30 @@ def test_ilopango_gravity_corer_positions():
 def test_ilopango_field_stops_and_excavations():
     groups = sections("ilopango-tbj")
     base = DATA / "audits/Ilopango-TBJ"
-    stops = read(base / "field-logs/hart-steen-mcintyre-stops.csv")
+    from pyproj import Transformer
+
+    old = {r["id"]: r for r in read(base / "field-logs/hart-steen-mcintyre-stops.csv") if r["sum_cm"]}
+    stops = read(base / "petapilla/hart-grid.csv")
+    assert {s["id"] for s in stops} == old.keys()
+    grid = Transformer.from_crs(5460, 4326, always_xy=True)
     for s in stops:
-        if not s["sum_cm"]:
-            continue
+        prior = old[s["id"]]
+        if s["decision"] == "grid":
+            x, y = (int(n) * 100 for n in s["grid_as_printed"].split(" x "))
+            lon, lat = grid.transform(x, y)
+            assert (s["longitude"], s["latitude"]) == (f"{lon:.5f}", f"{lat:.5f}")
+        else:
+            assert (s["longitude"], s["latitude"]) == (prior["longitude"], prior["latitude"])
+        if s["stop"] != "25":
+            assert s["sum_cm"] == prior["sum_cm"]
         beds = groups[s["id"]]
         assert {(b["Lon"], b["Lat"]) for b in beds} == {(s["longitude"], s["latitude"])}
         # At Laguna Seca the 1983 log uses the higher of two published T1 values.
         endpoint = "Upper_cm" if s["stop"] == "44" else "Lower_cm"
         total = sum(Decimal(b["Thickness"] or b["Limit_cm"] or b[endpoint]) for b in beds)
         assert total == Decimal(s["sum_cm"])
+    assert [(b["Phases"], b["Thickness"], b["SectionCompleteness"]) for b in groups["HS83-25"]] == [
+        ("BasalCoarse", "2", "partial"), ("T2", "40", "partial")]
     assert [b["Thickness"] for b in groups["SM1-P45"]] == ["5", "5", "110"]
     assert groups["SM1-P89"][0]["Thickness"] == "65"
     ledger = {r["id"]: r for r in read(base / "reaudit/workbook-sections.csv")}
@@ -2156,6 +2179,9 @@ def test_cutler_resurvey_keeps_positive_preserved_sites_once():
     assert [int(r["Row"]) for r in ledger] == list(range(2, 88))
     selected = {r["SectionID"] for r in ledger if r["Decision"] == "add"}
     assert len(selected) == 52 and set(list(current)[217:269]) == selected
+    # Cutler et al. (2018), Table 2 gives tenths of a millimetre for Ritzville.
+    ritzville = {f"R{i:02d}": Decimal(mm) for i, mm in enumerate(
+        ("32.3", "43.7", "39.3", "35.7", "33.7", "20.7", "31.0"), 1)}
     for r in ledger:
         src = book[int(r["Row"])]
         assert (src["A"], src["B"], src["C"]) == (r["Site"], r["Team"], r["Year"])
@@ -2167,7 +2193,13 @@ def test_cutler_resurvey_keeps_positive_preserved_sites_once():
         assert (bed["Site"], bed["Kind"], bed["SectionCompleteness"]) == (src["A"], "lower_limit", "partial")
         assert (bed["Lon"], bed["Lat"]) == (f'{float(src["E"]):.6f}', f'{float(src["D"]):.6f}')
         assert Decimal(current[key]["Limit_cm"]) == Decimal(bed["Limit_cm"])
-        assert abs(Decimal(bed["Limit_cm"]) * 10 - Decimal(src["F"])) < Decimal("0.000005")
+        mm = Decimal(bed["Limit_cm"]) * 10
+        if src["A"] in ritzville:
+            assert mm == ritzville[src["A"]]
+            assert round(mm) == Decimal(src["F"])
+            assert "2018), Table 2" in bed["Reference"]
+        else:
+            assert abs(mm - Decimal(src["F"])) < Decimal("0.000005")
         if key in selected:
             assert bed["SequenceScope"] == "undifferentiated_distal"
             assert bed["PhaseAttribution"] == ("ambiguous" if src["B"] == "MSB" else "unknown")

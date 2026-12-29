@@ -30,11 +30,31 @@ Retain one undivided row per new location. The ash described in §§3.1–3.2 an
 
 All 52 entries are partial. Distal sharp contacts are described collectively in §4.1, while §3.1 reports metre-scale discontinuity. Neither the presence of cover nor a nonzero mean demonstrates complete local preservation decades later. The eruption model fits the minimum at its reported value and evaluates withheld minima separately as exceedances.
 
-[Cutler et al. (2021)](https://doi.org/10.1007/s00445-021-01469-w), pp. 3–5, Figs. 1–4, [Newcastle archive](https://doi.org/10.25405/ncl.34427877), file 70014540, revisit 13 locations sampled in August 2015. They describe cutting out the ash after removing litter or a 6–20 mm distal biocrust. Their 39 grain-size samples are replicates, and the biocrust thickness cannot be counted as ash. The proximal GP08, 09, 11, 12, 14–16 and 18 sample comparisons identify grain-size differences without unique phase depths. The [2018 study](https://doi.org/10.1007/s00445-018-1251-z) could not be retrieved anew from Springer or the university records. Its prior [Online Resource 4 review](README.md#comparing-the-preserved-layer) remains separate from the directly checked A.1 data.
+[Cutler et al. (2021)](https://doi.org/10.1007/s00445-021-01469-w), pp. 3–5, Figs. 1–4, [Newcastle archive](https://doi.org/10.25405/ncl.34427877), file 70014540, revisit 13 locations sampled in August 2015. They describe cutting out the ash after removing litter or a 6–20 mm distal biocrust. Their 39 grain-size samples are replicates, and the biocrust thickness cannot be counted as ash. The proximal GP08, 09, 11, 12, 14–16 and 18 sample comparisons identify grain-size differences without unique phase depths. The December 29 review below revisits the earlier [Online Resource 4 assessment](README.md#comparing-the-preserved-layer) using the full 2018 manuscript.
 
 The [earlier search](reinspection/SEARCH.md) covers the full 1980 traverse, original logs, accumulations at towns and lake cores. The [Skille group transcription](../../sources/mount-st-helens-1980/reinspection/skille-1983.csv) includes multiple years and depth categories. Retain the three previously located lake beds. No extra position can be recovered from a group mean alone. The [component audit](preserved-beds.md) remains applicable to the earlier layers. Direct field logs for the two near-vent UA sections and a station-specific trapping diagnosis for GP01–20 would resolve the largest remaining questions in this series.
 
-## Sensitivity of bulk fallout volume
+## Ritzville means and Gifford Pinchot contacts, 29 December 2026
+
+[Cutler et al. (2018), *Tephra transformations*](https://doi.org/10.1007/s00445-018-1251-z), [Edinburgh accepted manuscript](https://www.pure.ed.ac.uk/ws/files/75512092/75511960._Dugmore.pdf#page=49), Table 2, reports the August 2015 mean bed thicknesses to 0.1 mm. The [2020 paper](https://doi.org/10.1016/j.jvolgeores.2020.106883), §§2.1–2.2 and Table A.1, reuses the 2015 survey. All seven Ritzville IDs, latitudes, standard errors and nearest-mm means agree. The [workbook crosswalk](cutler-sites.csv) preserves the later rounded numbers. Retain its positions, including R02 at −118.62556° versus −118.62557° in Table 2, a difference of about 0.76 m. Use the earlier tabulated means divided by ten for the [current bounds](../../inputs/mount-st-helens-1980-freezer-reported.csv). This refines six values by 0.03 cm each, well within the sampling errors. The additional digit preserves the source arithmetic without implying submillimetre accuracy.
+
+| Site | Workbook row | 2020 mm | 2018 mean mm | SE mm | CV % | Minimum cm |
+|---|---:|---:|---:|---:|---:|---:|
+| R01 | 65 | 32 | 32.3 | 3.0 | 16 | 3.23 |
+| R02 | 66 | 44 | 43.7 | 0.9 | 3 | 4.37 |
+| R03 | 67 | 39 | 39.3 | 1.2 | 5 | 3.93 |
+| R04 | 68 | 36 | 35.7 | 1.2 | 6 | 3.57 |
+| R05 | 69 | 34 | 33.7 | 1.2 | 6 | 3.37 |
+| R06 | 70 | 21 | 20.7 | 3.9 | 33 | 2.07 |
+| R07 | 71 | 31 | 31.0 | 1.7 | 10 | 3.10 |
+
+The 2018 manuscript (lines 234–251, 269–273, 325–331, 500–521 and Fig. 6b) reports a fine pale-grey layer at all seven stations under a biocrust. Both contacts were sharp in most cases, with no station key for the exceptions. R06 has especially variable replicates. Even a sharp surviving contact can postdate initial loss or compaction. The authors infer rapid stabilization and limited losses (lines 432–440), without a full contemporaneous log at any of these pits. Retain each station's preserved mean as a conditional minimum on May 18 fallout assuming no net enrichment and the whole section as partial. Neither contact clarity nor the single distal mass loading at R05 resolves an eruptive phase.
+
+The nearby 4.2 cm fresh record cited from IAVCEI (lines 378–382) is consistent with JD_UNKNOWN1, line 126, already included 13.23 km from R01. The paper gives no ID for that comparison. Do not add it again or apply the regional 80% retention estimate to individual pits.
+
+For Gifford Pinchot, lines 253–264, 312–323, 378–384 and 484–490, Table 2 and Fig. 5 distinguish units at specific sections. GP03 was reworked and GP04 lacks a recognized B. GP05 shows A, B and C above the 1980 substrate, while GP19 has an unassigned unit. The figure scale needs independent confirmation. For instance, the GP01 ash column alone spans nearly nine tenths of the 40 cm scale bar, about 36 cm compared with 18.17 cm in Table 2. Relative bar heights cannot resolve possible canopy redistribution or a July 22 contribution. Hold the forest stations pending the original pit measurements and evidence separating May 18 fallout from local accumulation.
+
+## Sensitivity of bulk fallout volume in the 269-site edition
 
 Keep the same SPS method, no extra weights, and vary only which new measurements enter. The 385 × 1,440 polar grid reproduces the released total. A spacing check visits the new records in sheet order and skips any within the stated radius of an earlier or already retained point. No nearby records are averaged.
 

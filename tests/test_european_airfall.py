@@ -230,7 +230,13 @@ def test_pollena_companion_keeps_distal_sections_and_workbook_components_separat
             expected.add(key)
             r = beds[key]
             assert (r["SectionID"], r["Phases"]) == (sid, unit)
-            minimum = cells["M"] == "Y"
+            buried = col == "E" and float(cells.get("F", 0)) > 0 and float(cells.get("G", 0)) > 0
+            minimum = cells["M"] == "Y" and not buried
+            if buried and cells["M"] == "Y":
+                ash = beds[f"{sid}-F"]
+                assert (r["SectionCompleteness"], ash["SectionCompleteness"]) == ("partial", "partial")
+                assert (r["Kind"], ash["Kind"]) == ("measurement", "lower_limit")
+                assert (r["Lat"], r["Lon"]) == (ash["Lat"], ash["Lon"])
             assert r["ThicknessCompleteness"] == ("minimum" if minimum else "complete")
             assert abs(float(r["Limit_cm" if minimum else "Thickness"]) - value) < 1e-9
     assert beds.keys() - expected == {
