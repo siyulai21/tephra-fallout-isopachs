@@ -85,6 +85,8 @@ At HS-87, H18 unit 4 logs 3–8 cm lenses (68W21 and 68W137) in 21 cm of silt. U
 5. All positions pass the full-resolution land mask. This tests the coastline, not individual wetlands. Inspecting the 76, 560 and 3,900 km relief layers revealed no shoreline correction. The inventory references fig. S1 but its map was unavailable in the retrieved supplements. For sites lacking independent station maps the tabulated position remains a locality proxy. No isopach or interpolated field supplied an observation.
 
 ## Remaining evidence
+
+[Proximal location and sensitivity tests for both eruptions](../glacier-peak-b/README.md#proximal-sections-awaiting-verification) leave the published widths unchanged pending access to Bégét’s original sections.
 Searched article supplements, Neotoma, NOAA, library records, OpenAlex, DataCite and Crossref in English and French. No secure offshore width was recovered. See [search details and exclusions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/73319eb8abb679f20f512776f26472d1ffb726b9/data/audits/glacier-peak-g/README.md#search-record-and-remaining-evidence).
 
 ## Where the volume comes from
