@@ -75,11 +75,12 @@ def _term(data, groups, components, weight, *, direction=None):
     return evaluate
 
 
-def _blocks(table, sections, components):
+def _blocks(table, sections, components, *, extra=None):
     """Share operators and location weights between calibration and geometry."""
     owners = tuple(c.owner for c in components)
     rows, groups, labels, sides = [], [], [], []
     open_sections = set()
+    pooled = {}
     for i, r in enumerate(table.readings):
         method, options = operator(r, owners, table.data, i)
         if method in {"section", "cap", "floor"}:
@@ -89,6 +90,14 @@ def _blocks(table, sections, components):
             rows.append(i)
             groups.append(options)
             labels.append(r.section)
+
+        if extra and i in extra:
+            indices, value, minimum = extra[i]
+            pooled[len(rows)] = value, minimum
+            rows.append(i)
+            groups.append((indices,))
+            labels.append(r.section)
+            sides.append(1)
 
     # A complete log supplies a total even when attribution is uncertain.
     # When no unassigned field can be fitted, an unresolved stack can only
@@ -118,6 +127,9 @@ def _blocks(table, sections, components):
         count = Counter(labels)
         weight = np.array([visits[s] / count[s] for s in labels])
         obs = table.data.subset(rows)
+        for k, (lo, minimum) in pooled.items():
+            obs.log_value[k] = lo
+            obs.reported_minimum[k] = minimum
         side = np.asarray(sides)
         high = (side == -1) & obs.interval
         obs.log_value[high] = obs.interval_log_upper[high]
