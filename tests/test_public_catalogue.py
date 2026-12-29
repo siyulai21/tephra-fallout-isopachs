@@ -519,6 +519,10 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
   const event = JSON.parse(fs.readFileSync("events/" + file));
   const data = preparePhases(packet, {...event.features[0].properties, menu: event.menu});
   for (const key of data.keys) {
+    const included = includedLayers(data, key);
+    assert.deepEqual(new Set(included), new Set(data.layers[key].members.filter(k => k !== key)));
+    if (file === "mazama.json" && key === "Joint")
+      assert(!included.includes("LPU") && included.includes("ELPU") && included.includes("NLPU"));
     const label = phaseLabel(key, data);
     const summary = mapSummary(key, data);
     assert(label && summary);

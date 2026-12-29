@@ -271,7 +271,7 @@ function showUnmapped(slug, phase) {
   }));
   const links = byId("unmapped");
   links.hidden = !names.length;
-  links.replaceChildren("These layers have no separate map. Select one to see its observations. ");
+  links.replaceChildren("No individual map. Select a layer to see its observations in All data.");
   for (const name of names) {
     const link = element("a", dataLabel(name, slug));
     link.href = dataHash(slug, new Set([name]));
@@ -654,6 +654,7 @@ async function start(atlas) {
     byId("age").textContent = ageLabel(active.age);
     byId("phase-guide").hidden = !active.joint;
     byId("compare-guide").hidden = !active.joint;
+    byId("ash-guide").hidden = !active.beds.some(([name]) => /CIA|coignimbrite/i.test(name));
     byId("name").textContent = active.title;
     const key = fieldKey;
     const dataOnly = key === "Data";
@@ -701,7 +702,19 @@ async function start(atlas) {
     const unresolved = ["Joint", "Subtotal", "Unassigned"].includes(key) && sparse.unresolved.length;
     byId("unit").textContent = mapSummary(key, phase) + (unresolved ?
       " Some layers cannot be matched reliably to a phase. They have no separate volume estimate." : "");
-    if (key === "Joint" || key === "Subtotal") showUnmapped(active.slug, phase);
+    if (joint) {
+      const included = byId("included");
+      const layers = includedLayers(phase, key);
+      included.hidden = !layers.length;
+      included.replaceChildren(element("strong", "Included in this estimate"));
+      for (const name of layers) {
+        const link = element("a", phaseLabel(name, phase).replace(/^\d+\. /, ""));
+        link.href = "#" + active.slug + "/" + encodeURIComponent(name);
+        included.append(link);
+      }
+      if (key === "Joint" || key === "Subtotal")
+        showUnmapped(active.slug, phase);
+    }
     byId("geology").open = true;
     byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned";
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
@@ -727,7 +740,7 @@ async function start(atlas) {
     const anchor = joint ? phase.components[key]?.anchor_cm : layer.anchor_cm;
     const share = km3 ? tail / km3 : 0;
     byId("basis").textContent = key === "Subtotal" || (key === "Joint" && sparse.kind === "local_only")
-      ? "Partial volume" : "Deposit volume";
+      ? "Partial bulk volume" : "Bulk fallout volume";
     byId("volume").textContent = formatVolume(km3);
     byId("inside").parentElement.hidden = !km3;
     byId("inside").style.width = (100 * (1 - share)) + "%";
@@ -824,7 +837,7 @@ async function start(atlas) {
       drawContours(selected.lines, plot);
       plot();
     }
-    const unit = " sections used in the model";
+    const unit = " sections used in this model";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit +
       (bedOnly.length ? " · " + bedOnly.length + " with bed limits only" : "");
     drawSites(key, joint, keep);
@@ -844,7 +857,8 @@ async function start(atlas) {
     byId("joint").setAttribute("aria-pressed", false);
     byId("joint").hidden = !active.joint;
     byId("layer-choice").hidden = byId("row-options").hidden = true;
-    byId("unit").textContent = "Select a site for its observations and sources. Choose one or more layers below to filter the map. Undifferentiated means the source did not distinguish phases.";
+    byId("unit").textContent = "Observations only, including records outside the models. Select a site for its sources or filter by layer below." +
+      (records.some(r => r.Phases === "undifferentiated") ? " Undifferentiated means the source did not distinguish phases." : "");
     byId("map-label").hidden = false;
     byId("map-label").textContent = "All data";
     byId("levels").replaceChildren();

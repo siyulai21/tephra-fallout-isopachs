@@ -57,12 +57,12 @@
         </div>
         <details class="small" id="guide">
           <summary>How to read this map</summary>
-          <p>A phase is a stage of an eruption. It can leave a layer of debris called a bed. The layers exposed or sampled at one site form a section. Letters and numbers identify layers in the source studies. A plus sign means several layers were measured together. “Or” means the phase identification is uncertain.</p>
+          <p>The letters and numbers come from the source studies. On a site record, “+” groups layers measured together and “or” marks alternative identifications. A section is the sequence of layers recorded at one site.</p>
           <p id="phase-guide">By phase uses measurements of individual layers and the total thickness at each site together. Choose one phase or see how their predicted thicknesses add up. The combined map can omit layers with too few observations.</p>
           <p>Whole deposit estimates total thickness directly, without separating phases. <span id="compare-guide">The two approaches can give different volumes. Never add their estimates together.</span></p>
           <p>All data shows reported observations, even those left out of a model. A minimum means at least that much survived. An upper limit means the deposit was no thicker than that value.</p>
-          <p>Co-ignimbrite ash (CIA) rises from hot flows of gas and volcanic debris and settles back to the ground. Plinian fallout comes from a tall, sustained eruption column.</p>
-          <p>Volume is the space the fallen material occupies, including gaps between grains. One cubic kilometre (km³) would fill a cube one kilometre on each side.</p>
+          <p id="ash-guide">Co-ignimbrite ash (CIA) rises from hot flows of gas and volcanic debris and settles back to the ground. Plinian fallout comes from a tall, sustained eruption column.</p>
+          <p>Volumes are bulk fallout volumes in cubic kilometres (km³), including pore space between grains. They exclude material deposited directly by flows.</p>
         </details>
         <div id="data-filters" hidden>
           <div class="label" id="data-heading">Show readings from any selected group</div>
@@ -72,6 +72,7 @@
         <div id="layer-choice" hidden>
           <label for="field" class="label">Choose a phase or combined map</label>
           <select id="field"></select>
+          <div id="included" class="small" hidden></div>
           <div id="unmapped" class="small" hidden></div>
         </div>
         <div class="estimate">
@@ -83,7 +84,7 @@
         </div>
         <section id="fit">
           <div class="label">How thickness changes with area</div>
-          <p class="small">Each dot represents a contour. Read thickness vertically on a logarithmic scale. The horizontal axis shows the square root of the area inside the contour. For example, 10 km means 100 km².</p>
+          <p class="small">Each dot represents an isopach. Thickness (T) is plotted on a log scale against the square root of the enclosed area (√A). A value of 10 km corresponds to 100 km².</p>
           <div id="curve"></div>
           <label><input type="checkbox" id="fit-lines"> Show contours used for the volume estimate and their extensions on the map</label>
         </section>
