@@ -1,8 +1,8 @@
 # Shikotsu caldera-forming eruption
 
-**Steered Phase Shapes** · 433 accepted observations · ca. 45–46 ka · Preserved fallout including Taiki and adjacent Tokachi sections
+**Steered Phase Shapes** · 434 accepted observations · ca. 45–46 ka · Preserved fallout including Taiki and the Konsen Plateau
 
-**280.3 km³ of bulk fallout** includes 242.1 km³ inside the 0.42 cm isopach and 38.17 km³ (13.6%) in the segmented exponential tail. The extended-perimeter screen retains 42 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 271.9 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 280.3 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 280.1 km³. The pointwise 25th and 75th percentile surfaces integrate to 145.3 and 611.9 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**278.7 km³ of bulk fallout** includes 240.6 km³ inside the 0.42 cm isopach and 38.12 km³ (13.7%) in the segmented exponential tail. The extended-perimeter screen retains 42 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 270.4 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 278.7 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 278.5 km³. The pointwise 25th and 75th percentile surfaces integrate to 144.8 and 607.6 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 242 | 1.197 | 95.2% | 58 | 1.015 | 0.606 |
-| Quadrants | 242 | 1.648 | 97.9% | 58 | 0.991 | 1.077 |
-| Outer distance band | 58 | 1.327 | 93.1% | 4 | 1.366 | 0.779 |
+| Geographic blocks | 242 | 1.201 | 95.2% | 58 | 1.018 | 0.609 |
+| Quadrants | 242 | 1.647 | 97.9% | 58 | 0.991 | 1.076 |
+| Outer distance band | 58 | 1.328 | 93.1% | 4 | 1.374 | 0.781 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,12 +35,12 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 16 | 569 km | 111.5° | 6/191 | 0/54 | 28 | 11 |
-| 32 | 229 km | 119.5° | 17/157 | 1/47 | 20 | 49 |
+| 16 | 567 km | 112.0° | 6/191 | 0/54 | 28 | 11 |
+| 32 | 229 km | 119.5° | 17/157 | 1/47 | 20 | 50 |
 | 64 | 138 km | 118.0° | 7/112 | 1/43 | 7 | 9 |
-| 128 | 89.3 km | 116.0° | 17/90 | 0/32 | 12 | 0 |
-| 256 | 53 km | 111.5° | 19/52 | 7/21 | 11 | 1 |
-| 512 | 24.5 km | 105.0° | 13/16 | 1/2 | 0 | 0 |
+| 128 | 89.3 km | 115.5° | 17/90 | 0/32 | 12 | 0 |
+| 256 | 53 km | 111.0° | 19/52 | 7/21 | 11 | 1 |
+| 512 | 24.4 km | 105.0° | 13/16 | 1/2 | 0 | 0 |
 
 ## Thickness and area
 

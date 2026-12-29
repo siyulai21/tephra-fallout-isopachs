@@ -6,7 +6,7 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "0df7c5b9e2b884c51f13ee491af227a13573f5a21adc27c71640f02098959105",
     "name": "Zavaritskii 1831",
-    "input_sha256": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+    "input_sha256": "47a99238641c0aeecd125b78a7a5ac448dec68a297ccec5703fd92ade4c6d8a5",
     "inventory_sha256": null,
     "presentation": {
       "title": "Zavaritskii caldera (Simushir, Kuril Islands, Russia)",
@@ -14,7 +14,7 @@
       "target": "Zav-1 (ZV-40) primary fallout, including fine ash, pumice and scoria",
       "age_source": "https://doi.org/10.1073/pnas.2416699122"
     },
-    "reported_source_sha256": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45"
+    "reported_source_sha256": "b3907978644d7b4973184f4da302e10c8a87c55c9fbf0575a76ef73b28f7a4df"
   },
   "observations": 36,
   "training_rows": [
@@ -58,7 +58,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+    "input_sha256": "47a99238641c0aeecd125b78a7a5ac448dec68a297ccec5703fd92ade4c6d8a5",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -96,55 +96,55 @@
         0.006415027117142447,
         0.0012145356733820256
       ],
-      "bed_scatter_log": 0.44435245765008624
+      "bed_scatter_log": 0.4502879849381137
     },
     "station_max_error_log10_cm": 0.0006702776593918713
   },
   "validation": {
     "distal": {
-      "measured": 7,
-      "minimum": 2,
+      "measured": 6,
+      "minimum": 3,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 2.90151234113299,
-      "minimum_nll": 3.244983645255494,
+      "measured_nll": 2.922104509111587,
+      "minimum_nll": 3.1412337479651637,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.0,
-      "coverage95": 0.7142857142857143,
-      "measured_absolute_log_error": 3.127152998388443,
+      "coverage95": 0.6666666666666666,
+      "measured_absolute_log_error": 3.1793317578140354,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "geographic": {
-      "measured": 32,
-      "minimum": 4,
+      "measured": 31,
+      "minimum": 5,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.8271640301205903,
-      "minimum_nll": 1.6157609946017086,
+      "measured_nll": 1.8307283211473164,
+      "minimum_nll": 1.6256477988584332,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.4756944444444444,
-      "coverage95": 0.8214285714285714,
-      "measured_absolute_log_error": 1.9703638844037061,
+      "coverage95": 0.8333333333333333,
+      "measured_absolute_log_error": 1.9845342870920668,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "quadrants": {
-      "measured": 32,
-      "minimum": 4,
+      "measured": 31,
+      "minimum": 5,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 2.4119669569272593,
-      "minimum_nll": 2.2126157662900376,
+      "measured_nll": 2.399877491405508,
+      "minimum_nll": 2.256913328714694,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.6666666666666666,
-      "coverage95": 0.8518518518518517,
-      "measured_absolute_log_error": 3.328607923626786,
+      "coverage95": 0.8333333333333334,
+      "measured_absolute_log_error": 3.2728028580403112,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0

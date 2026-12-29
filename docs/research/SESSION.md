@@ -8,13 +8,17 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Field and core checks
+
+[House 31](../../data/audits/zavaritskii-1831/field-check.md) is a reported ≥10 cm. The Dushnaya P symbols lack reliable thicknesses. [Pinatubo](../../data/audits/Pinatubo-1991/PHASES.md) still needs recovery evidence at 17923 and SO-140-03.
+
+[Goat Rocks](../../data/audits/mount-st-helens-1980/HEARD.md) needs an independent check for post-May ash. [Konsen](../../data/audits/shikotsu-1/konsen.md) retains Kikusui as a partial lens. [Hongō](../../data/audits/fuji-1707/excavations.md) has a Pharmacy proxy and competing basal assignments.
+
+[Reclús](../../data/audits/reclus-r1/EBERHARD.md) needs exact raft and bog positions and resolution of the conflicting R1 doublet logs. [Calbuco](../../data/audits/calbuco-2015/CAYUTUE.md) needs the missing CHF12 data and a primary-retention check at Cayutué.
+
 ## Handover on 29 December 2026 UTC · Discovery, Monte Burney MB1
 
 [MB1](../../data/audits/monte-burney-mb1/README.md) adds 21 southern Patagonian sections. Keep the two 4 cm Ruta 257 cuts separate despite the shared position. Check the tentative LMP-3 correlation and Escarpada focusing against new logs. Seek individual widths in BW2, ALTA1 and OTW2. The 8.053 km³ section estimate relies on 72% extrapolated tail and falls to 4.014 without the six Tierra del Fuego sections.
-
-## Handover on 29 December 2026 UTC · Discovery, Zavaritskii
-
-[Zav-1](../../data/audits/zavaritskii-1831/README.md) adds 36 Kuril sites and 42 phase rows for 1831. Recheck B10–11 and the 01118 scoured section against original logs. Look for the KBP profile register, tDAR 376298. The 4.799 km³ section fit falls to 0.758 without the eight Chirpoi and Urup sites. Urup 7508 and 7608 are distinct. Preserve the local 0.5 m scale at 9107. Collect off-axis evidence before interpreting the broad western lobe.
 
 ## Session cadence
 

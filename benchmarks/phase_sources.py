@@ -1254,6 +1254,8 @@ def _pinatubo_phases(reported):
 def pinatubo_phases(reported):
     """Assign field dots corroborated on two registered layers of the same base map."""
     readings = index(list(_pinatubo_phases(reported)), "EvidenceID")
+    for key, field in index(rows(PIN / "sample-support.csv"), "EvidenceID").items():
+        readings[key]["Reference"] += (", " if key.startswith("P2-") else ". ") + field["Qualification"]
     links = index(rows(PIN / "paladio-overlay.csv"), "EvidenceID")
     for key, link in links.items():
         anchor = readings[link["SectionID"]]
@@ -2013,6 +2015,9 @@ def calbuco_survey(phases):
                         or not check["Qualification"] or not reference.endswith(check["Qualification"])):
                     raise ValueError(f"Check the Calbuco station qualifier at {key}")
                 qualifier = ". ".join(filter(None, (qualifier, check["Qualification"])))
+        elif key == "CAY17":
+            basis, date = "Forest floor below mulch", "March 2017"
+            qualifier = "Preserved thickness above older ash. No separate April pulse identified."
         elif key.startswith("C20-"):
             # Cottet pp. 25–26 and logs. The two mixed beds only cap the
             # Calbuco component under the stated retention assumptions.
@@ -2379,6 +2384,15 @@ def verify_companions():
             # The legacy Aso-4 sheet also contains six display-only points.
             opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported if not r.get("Pseudo")}
             expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
+            if slug == "fuji-1707":
+                # The Pharmacy excavation identifies the campus locality.
+                original = index(reported, "EvidenceID")["HO-A-072"]
+                updated = index(survey, "EvidenceID")["HO-072"]
+                if ((original["Lon"], original["Lat"]) != ("139.76639", "35.71071")
+                        or (updated["Lon"], updated["Lat"]) != ("139.76354327", "35.70977285")):
+                    raise ValueError("Check the Hongō campus registration")
+                opening_xy.remove((Decimal(original["Lon"]), Decimal(original["Lat"])))
+                opening_xy.add((Decimal(updated["Lon"]), Decimal(updated["Lat"])))
             if slug == "sakurajima-satsuma":
                 # Yamanokuchi sample B-16 is a mixed, unconfirmed horizon.
                 # Replace the Taguchi site centroid by the logged F-6 cell.

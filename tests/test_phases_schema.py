@@ -918,14 +918,19 @@ def test_reclus_fall_and_section_evidence():
     groups = sections(slug)
     ledger = read(DATA / "audits" / slug / "ledger.csv")
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
-    assert len(ledger) == len(groups) == len(reported) == 32
+    assert len(ledger) == len(groups) == len(reported)
+    for entry in read(DATA / "audits" / slug / "eberhard.csv"):
+        assert {k: entry[k] for k in ledger[0]} in ledger
+    assert reported["LE"]["Kind"] == "upper_limit" and reported["LE"]["Limit_cm"] == "4"
+    assert int(reported["SE"]["Thickness"]) == 560 - 550 - 3
+    assert reported["PD"]["Kind"] == "lower_limit" and reported["PD"]["Limit_cm"] == "7"
     inventory = json.loads((DATA / case["archive_evidence"]).read_text())
     lc, = (r for r in inventory["sites"] if r["id"] == "LC")
     assert (lc["longitude"], lc["latitude"]) == (-64.339083333, -54.76425)
     assert lc["reading"] == "attribution_uncertain" and "LC" not in reported
     assert (reported["SK1"]["Thickness"], reported["SK1"]["Lat"]) == ("0.2", "-52.617529753")
     assert set(groups) == set(reported) == {r["SectionID"] for r in ledger}
-    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 32
+    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == len(ledger)
     for item in ledger:
         key = item["SectionID"]
         beds, total = groups[key], reported[key]
@@ -946,7 +951,7 @@ def test_reclus_fall_and_section_evidence():
             assert bed["SequenceScope"] == "undifferentiated_distal"
             assert bed["PhaseAttribution"] == "unknown"
             assert all(bed[k] == v for k, v in total.items() if k != "Beds_cm")
-    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"VB", "LPA"}
+    assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"VB", "LPA", "PD"}
     assert reported["VB"]["Kind"] == "lower_limit" and reported["VB"]["Limit_cm"] == "40"
     assert reported["CB"]["Thickness"] == "23"
     assert reported["LPA"]["Thickness"] == "5"
@@ -954,7 +959,7 @@ def test_reclus_fall_and_section_evidence():
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in reported.items()
             if r["Kind"] == "interval"} == {
                 "CR": ("2", "3"), "PCH": ("2", "3"), "EO-2": ("1", "2"), "RTB-2": ("1", "3"),
-                "PA": ("5", "8"), "BP": ("10", "14")}
+                "PA": ("5", "8"), "BP": ("10", "14"), "ES": ("3", "4")}
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     assert not set(groups).intersection(r["id"] for r in archive["sites"])
 
@@ -1095,7 +1100,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
+    ("calbuco-2015", {"CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
                        "M-EN02", "TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
@@ -1105,6 +1110,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
+     {r["accepted_id"] for r in read(DATA / "audits/mount-st-helens-1980/heard.csv")
+      if r["decision"] == "conditional_minimum"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
       if r["Decision"] == "add"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
@@ -1301,7 +1308,10 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 273
+    assert len(rows) == len(survey) == len(phases)
+    assert survey["CAY17"]["Thickness"] == "5" and survey["CAY17"]["Measurement_date"] == "March 2017"
+    assert (survey["CAY17"]["Lon"], survey["CAY17"]["Lat"]) == ("-72.289949441", "-41.266228083")
+    assert "D18-MR" not in survey
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -1310,7 +1320,9 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
-    assert sum(bool(r["Measurement_date"]) for r in rows) == 209
+    dated = {k for k, r in survey.items() if r["Measurement_date"]}
+    assert dated == {k for k in survey if k.startswith(("V-", "SA-KAL-", "M-KAL-", "C20-"))} | {
+        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5", "CAY17"}
     assert survey["C20-HUECHU-E-C2-H-T8"]["Thickness"] == "0.3"
     for key, cap in (("C20-HUACA1-HM-T14", "0.1"), ("C20-CA1-C-T70", "0.5")):
         assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("upper_limit", cap)
@@ -1378,7 +1390,10 @@ def test_calbuco_romero_coincident_beds_and_transects():
     groups = sections(case["slug"])
     current = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     old = {r["EvidenceID"]: r for r in read(DATA / "replay/calbuco-2015-pre-romero-reported.csv")}
-    assert len(current) - len(old) == 15
+    assert old.keys() <= current.keys()
+    assert {k for k in current.keys() - old.keys() if k.startswith("RO-")} == {
+        "RO-CB47", "RO-CB15", "RO-DF13", "RO-DF04", "RO-DF05", "RO-J41", "RO-DF01",
+        "RO-DF09", "RO-CB26", "RO-G14", "RO-KAL20"}
     checks = read(DATA / "audits/calbuco-2015/survey-qualifiers.csv")
     revised = {r["EvidenceID"] for r in checks}
     assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"} | revised
@@ -1505,7 +1520,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 113, 12), ("fuji-1707", 162, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 113, 12), ("fuji-1707", 163, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1844,7 +1859,12 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
     route, = groups["TI00-12"]
     assert (route["Kind"], route["Limit_cm"], route["SectionCompleteness"]) == ("lower_limit", "20", "partial")
-    assert len(survey) == 433 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    assert set(survey) == set(groups) - {"OPP-A", "OPP-F", "GUIDE-3", "Y10-04"}
+    assert (survey["N18-05"]["Kind"], survey["N18-05"]["Limit_cm"]) == ("upper_limit", "25")
+    lens, = groups["Y10-04"]
+    assert (lens["Limit_cm"], lens["SectionCompleteness"]) == ("10", "partial")
+    assert endpoints(survey["S202"]) == (8, 10)
+    assert all(groups[k][0]["PhaseAttribution"] == "ambiguous" for k in ("S202", "N18-05", "Y10-04"))
     for site, cm in {199: 35, 170: 250, 233: 400, 171: 140, 188: 240, 299: 220, 298: 260, 229: 80}.items():
         bed, = groups[f"C80-{site}"]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("Spfa1_package", str(cm), "complete")
@@ -1882,7 +1902,13 @@ def test_tajogaite_road_and_conflicting_roof_log():
 
 def test_hongo_and_the_unresolved_ho_i_contact():
     groups = sections("fuji-1707")
-    assert [(r["Phases"], r["Thickness"]) for r in groups["HO-072"]] == [("A", "0.2"), ("post_A", "1.8")]
+    assert [(r["Phases"], r["Thickness"]) for r in groups["HO-072"]] == [
+        ("A|A+B", "0.2"), ("post_basal", "1.8")]
+    for r in groups["HO-072"]:
+        assert (r["Lon"], r["Lat"]) == ("139.76354327", "35.70977285")
+        assert r["PhaseAttribution"] == "ambiguous"
+    tat, = groups["TAT15-II"]
+    assert (tat["Limit_cm"], tat["Kind"], tat["SectionCompleteness"]) == ("42", "lower_limit", "partial")
     assert {r["SectionCompleteness"] for r in groups["HO-072"]} == {"complete"}
     assert groups["HO-060"][0]["SectionCompleteness"] == "partial"
     for key in ("020418-3", "020804-2", "020804-5"):
@@ -2017,7 +2043,20 @@ def test_helens_preserved_beds():
     assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
     assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
         "lower_limit", "undifferentiated_distal", "partial")
-    assert len(current) == 276
+    pits = read(DATA / "audits/mount-st-helens-1980/heard.csv")
+    selected = {r["accepted_id"] for r in pits if r["decision"] == "conditional_minimum"}
+    assert {k for k in current if k.startswith("MSH-H12-")} == selected
+    assert {k for k in groups if k.startswith("MSH-H12-")} == selected
+    for pit in pits:
+        if pit["accepted_id"] not in selected:
+            assert not pit["accepted_id"] and not any(pit["pit"] in r["Site"] for r in current.values())
+            continue
+        bed, = groups[pit["accepted_id"]]
+        top, base = map(int, pit["depth_cm"].split("-"))
+        assert (bed["Lon"], bed["Lat"]) == (pit["longitude"], pit["latitude"])
+        assert (bed["Kind"], bed["SectionCompleteness"], bed["PhaseAttribution"]) == (
+            "lower_limit", "partial", "unknown")
+        assert bed["Limit_cm"] == pit["ash_cm"] == current[pit["accepted_id"]]["Limit_cm"] == str(abs(base - top))
     for key, inches in (("MSH-ST13A1", "2.5"), ("MSH-ST14A2", "3.75"), ("MSH-PF80", "6")):
         pumice, = groups[key]
         assert (pumice["Phases"], pumice["PhaseAttribution"], pumice["SectionCompleteness"]) == (
@@ -4225,8 +4264,12 @@ def test_zavaritskii_1831_sections_and_locations():
     assert groups.keys() == totals.keys() and len(groups) == 36
     assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 36
     assert {k: r["Limit_cm"] for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
-        "SM01118": "90", "B24": "25", "U-KOM1": "7", "U7608": "5",
+        "SM01118": "90", "B24": "25", "U-KOM1": "7", "U7608": "5", "C-31": "10",
     }
+    house, = groups["C-31"]
+    assert house["Limit_cm"] == "10" and house["ThicknessCompleteness"] == "minimum"
+    assert house["SectionCompleteness"] == "partial" and house["PhaseAttribution"] == "ambiguous"
+    assert totals["C-V154"]["Thickness"] == "6.5"
     pairs = {k for k, rows in groups.items() if len(rows) > 1}
     assert pairs == {"SM5607", "SM11607", "SM10007", "SM9107", "SM1607", "SM117"}
     for key in pairs:

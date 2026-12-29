@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+  "input_sha256": "47a99238641c0aeecd125b78a7a5ac448dec68a297ccec5703fd92ade4c6d8a5",
   "median_map_volume_km3": 18.2106115380205,
   "thickness_band": {
     "probabilities": [
@@ -12,48 +12,48 @@
       0.75
     ],
     "volumes_km3": [
-      6.4963313640969345,
+      6.475684716395619,
       18.2106115380205,
-      58.984236746180756
+      59.07305729763827
     ],
     "independent_integrals": [
       {
         "points_per_scramble": 1024,
         "km3": [
           [
-            6.513798161522626,
+            6.493816899637604,
             18.263665395833584,
-            59.20769530550939
+            59.29621126942394
           ],
           [
-            6.486296588388168,
+            6.464964299577333,
             18.178410328022963,
-            58.82856093724823
+            58.917785153345285
           ]
         ],
         "half_grid_km3": [
           [
-            6.50255347305125,
+            6.482134531034534,
             18.330216504920518,
-            59.74122113215422
+            59.83423502762345
           ],
           [
-            6.509944255774116,
+            6.487491564644941,
             18.243887932685702,
-            58.96177267587858
+            59.05489797224958
           ]
         ],
         "relative_change": [
-          0.0042309804141461085,
+          0.004452980510546669,
           0.004678935879319826,
-          0.006424032417317966
+          0.006402391045562661
         ]
       }
     ],
     "relative_ratio_change": [
-      0.0026529006944526756,
+      0.002769776186372974,
       0.0,
-      0.0020103935624720126
+      0.002072724727579578
     ],
     "definition": "Mean of paired integral ratios times the median grid integral",
     "passed": true
@@ -71,7 +71,7 @@
     256.0,
     512.0
   ],
-  "median_grid_sha256": "02724a9012cb6bcc47b6fcdc87185887550e682a6fb7433219ce6aac47453b04",
+  "median_grid_sha256": "1347caef3e1d582d7dbd347c5e142f7a6f244d1b1c587568624eb23cc0371ccf",
   "grid_shape": [
     193,
     720
@@ -365,11 +365,12 @@
     "reported_minima_shown_as_points": [
       18,
       24,
+      31,
       33,
       35
     ],
     "upper_limits": 0,
     "intervals": 0,
-    "reported_source_sha256": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45"
+    "reported_source_sha256": "b3907978644d7b4973184f4da302e10c8a87c55c9fbf0575a76ef73b28f7a4df"
   }
 }
