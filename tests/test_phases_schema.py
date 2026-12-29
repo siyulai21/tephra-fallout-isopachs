@@ -3871,8 +3871,14 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 61 and sum(map(len, logs.values())) == 166
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 40
+    assert len(logs) == 63 and sum(map(len, logs.values())) == 168
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 41
+    tiromoana, = logs["K73-T1"]
+    basal, = logs["K73-TM"]
+    assert (tiromoana["Kind"], tiromoana["Limit_cm"], tiromoana["SectionCompleteness"]) == (
+        "upper_limit", "7", "complete")
+    assert (basal["Kind"], basal["SectionCompleteness"]) == ("lower_limit", "partial")
+    assert Decimal(basal["Limit_cm"]) == (25 + 10 + 25) / 10
     audit = DATA / "audits" / slug
     widths = defaultdict(Decimal)
     last = {}

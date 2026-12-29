@@ -1,10 +1,10 @@
 # Ōruanui fallout across Aotearoa and the southwest Pacific
 
-The [reconstruction](../../../eruptions/taupo-oruanui/README.md) uses **61 sections** from the Ōruanui supereruption of Taupō. It covers Wilson’s fall units 1–10 and the undivided distal Kawakawa Tephra (KOT). This is a separate event from the [232 CE eruption](../../../eruptions/taupo-232/README.md). New Zealand previously had only that younger catalogue entry.
+The [reconstruction](../../../eruptions/taupo-oruanui/README.md) uses **63 sections** from the Ōruanui supereruption of Taupō. It covers Wilson’s fall units 1–10 and the undivided distal Kawakawa Tephra (KOT). This is a separate event from the [232 CE eruption](../../../eruptions/taupo-232/README.md). New Zealand previously had only that younger catalogue entry.
 
-The [two Auckland lakes](hawke.md) and [four South Hawke Bay cores](paoanui.md) constrain two flanks of the deposit. At F681 and F595 the full muddy intervals give conditional ceilings on the preserved ash share. F592 and F591 retain clean beds. The [Mairangi North and Leg 181 records](#mairangi-north-and-leg-181-28-december-2026) constrain the eastern reach. The single field gives **205.0 km³**. The source survey, which fits minima at their stated values, gives **205.1 km³**. Both depend on preservation and sparse offshore sampling. Wilson’s estimate of about 430 km³ incorporates restored sections.
+The [two Auckland lakes](hawke.md) and [four South Hawke Bay cores](paoanui.md) constrain two flanks of the deposit. At F681 and F595 the full muddy intervals give conditional ceilings on the preserved ash share. F592 and F591 retain clean beds. The [Mairangi North and Leg 181 records](#mairangi-north-and-leg-181-28-december-2026) constrain the eastern reach. [Kohn’s logs](kohn.md) add a conditional 7 cm ceiling in Canterbury and a 6 cm minimum at Earthquake Flat. The previous 61-section fits gave 205.0 km³ for the single field and 205.1 km³ for the comparison survey. Both depend on preservation and sparse offshore sampling. Wilson’s estimate of about 430 km³ incorporates restored sections.
 
-[Reported totals](../../inputs/taupo-oruanui-paoanui-reported.csv) · [Fitting values](../../inputs/taupo-oruanui-paoanui-fitting.csv) · [166 phase readings](../../inputs/taupo-oruanui-phases.csv) · [Chatham survey](chatham.md) · [Checksums](paoanui-provenance.json) · [Earlier audit](provenance.json)
+[Reported totals](../../inputs/taupo-oruanui-paoanui-reported.csv) · [Fitting values](../../inputs/taupo-oruanui-paoanui-fitting.csv) · [168 phase readings](../../inputs/taupo-oruanui-phases.csv) · [Chatham survey](chatham.md) · [Checksums](paoanui-provenance.json) · [Earlier audit](provenance.json)
 
 ## Which deposits count?
 
