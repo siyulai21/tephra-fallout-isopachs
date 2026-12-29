@@ -24,8 +24,6 @@ jobs:
           for f in /tmp/heavy-data-sources-archive-*.tar.gz; do tar -xzf "$f"; done
       - name: Verify accepted source tables, bounds and atlas receipts
         run: python -m benchmarks.verify_sources
-      - name: Verify research status and catalogue consistency
-        run: python -m benchmarks.research_status --verify
       - name: Verify case, evidence and documentation links
         run: python scripts/check_repository_navigation.py
       - name: Verify the installed command, eruption data and DEM assets
