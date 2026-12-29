@@ -38,6 +38,17 @@ Use [Ocotepeque 1935 / El Salvador Lambert, EPSG 5460](https://epsg.io/5460), th
 
 Convert the 24 accepted pairs to WGS84 with PROJ 9.8.1 and [EPSG operation 6891](https://epsg.io/6891), geocentric shifts +205, +96, −98 m, nominal operation accuracy 14 m. Five decimals preserve the transformation, with map-scale uncertainty. WGS84 geodesic shifts from the previous inputs span 103–487 m. The two independently logged sections at Comalapa and El Cambio now lie 461 and 291 m from workbook P45 and P89, respectively. Keep each historical position separate in the phase table. The survey still groups the stronger single constraint at each named locality without adding readings from different cuts. Thus 22 survey positions change. The ledger uses the lower endpoints for ranged basal beds and the later 25 cm T1 reading at Stop 44 when checking components against its 50 cm upper endpoint. The phase register now has 150 certain, 29 ambiguous and 68 unknown readings.
 
+**Sensitivity to the log and position.** Refit the same SPS procedure for each combination below. The [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/81bda68cd4973c79efbc7c21a822424277400864/data/inputs/ilopango-tbj-phases.csv) used rounded positions and ≥25 cm at Stop 25. Keep all other beds fixed. Volumes are bulk km³. The tail column is part of the single field.
+
+| Positions | Stop 25 | Single | Tail | Joint |
+|---|---|---:|---:|---:|
+| Earlier | ≥25 | 56.09 | 25.44 | 71.28 |
+| Earlier | ≥42 | 73.43 | 39.15 | 71.38 |
+| Revised | ≥25 | 56.20 | 25.52 | 71.24 |
+| Revised | ≥42 | 56.29 | 25.57 | 71.34 |
+
+Only the second combination switches the single-field support screen from `quarter-perimeter` to `extended-perimeter`. The terminal thickness stays at 3.36 cm, but the square root of its enclosed area increases from about 580 to 659 km. This sensitivity to the tail limits volume precision. Coordinate selection used the printed grid checks alone. With the revised positions, omitting Stop 25 gives 56.08 km³ single and 71.15 km³ joint. Keeping Stop 25 and omitting possible repeats 16 and 48 gives 55.90 and 71.46 km³. The current 183 sections contribute 166 bounded totals, with 17 partial sections lacking a usable whole-deposit bound. Block holdout mean absolute log error on measured sections rises from 1.412 to 1.415.
+
 ### Offshore positions checked on 26 December 2026
 
 For the eight rows below use the gravity corer event, preserving the bed and its qualifier. [SO173/3](https://www.pangaea.de/expeditions/events/SO173/3?format=textfile) and [M66/3b](https://www.pangaea.de/expeditions/events/M66/3b?format=textfile) give one nominal position per cast with no endpoint. Launch, seabed contact and recovery cannot be distinguished. The [receipt](phase-provenance.json) gives SHA-256 values for both TSVs. [Dull et al. (2019), Fig. 7](https://doi.org/10.1016/j.quascirev.2019.07.037) supplies the station and sample cross-check. Sample depths below identify the material only. The M66 events also carry the alternate labels M66/3_nGC.

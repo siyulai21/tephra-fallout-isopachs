@@ -29,9 +29,9 @@ Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.6818 | 33.5% |
-| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.1081 | 22.0% |
-| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.5737 | 35.7% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.664 | 28.2% |
+| [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.1093 | 22.1% |
+| [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.5547 | 29.4% |
 
 No separate excess map is supported. A subtotal can omit fallout. No eligible positive discrepancy remains after the main pumice and ash beds. Thin late fallout may still be missing.
 
@@ -41,8 +41,8 @@ The soft volume range is 0.6104–2.442 km³, based on the whole-section single 
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 37 / 37 | 0.449 | 0.567 |
-| Outer quarter | 9 / 9 | 0.644 | 0.647 |
+| Spatial blocks | 37 / 37 | 0.409 | 0.567 |
+| Outer quarter | 9 / 9 | 0.670 | 0.647 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -59,7 +59,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [128 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 38 complete, 90 partial
 
-The 2 cm contour contains 125 of 127 sites. The ENE extension depends on four distal sections. The mapped thickness falls below Via Cesinali (37 versus 47–61 cm), the theatre (17.8 versus ≥26) and TM-2b (1.76 versus ≥3.5). The two Aeclanum buildings overlap at map scale.
+The 2 cm contour contains 125 of 127 sites. Four distal sections constrain the ENE extension. The survey falls short at Via Cesinali (37 versus 47–61 cm), the theatre (17.8 versus ≥26) and TM-2b (1.76 versus ≥3.5). Reclassifying the buried lower beds changes the joint fit while the section minima stay fixed.
 
 The 2 cm outer contour encloses 125 of 127 accepted records. The largest gap between station bearings spans 222.6° clockwise from 105.6°. It accounts for **0.0647 km³ (7.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
