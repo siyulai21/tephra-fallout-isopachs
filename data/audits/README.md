@@ -37,6 +37,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji, SU-1 | [Eastern scoria fall and cone exclusions](fuji-su-1/README.md) · [GSJ station ledger](fuji-su-1/localities.csv) |
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
+| Glacier Peak G | [Fall in western North America](glacier-peak-g/README.md) · [Station decisions](glacier-peak-g/stations.csv) · [Sensitivity](glacier-peak-g/sensitivity.csv) |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
 | Hudson H1 | [Patagonia and Tierra del Fuego](hudson-h1/README.md) · [Section ledger](hudson-h1/ledger.csv) · [Sensitivity](hudson-h1/sensitivity.csv) |
 | Hudson H2 | [Patagonian sections](hudson-h2/README.md) · [Preservation and contacts](hudson-h2/ledger.csv) |
