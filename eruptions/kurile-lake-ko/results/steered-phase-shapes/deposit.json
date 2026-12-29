@@ -186,6 +186,12 @@
     "tail_levels": 1,
     "max_area_relative_error": 3.1827721236332707e-08
   },
+  "presentation": {
+    "title": "Kurile Lake KO (Kamchatka, Russia)",
+    "age": "8.40 \u00b1 0.02 cal ka BP",
+    "target": "Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk",
+    "age_source": "https://doi.org/10.1594/PANGAEA.995594"
+  },
   "outer_contour": {
     "level_cm": 1.0,
     "target_fraction": 0.9,
@@ -359,6 +365,58 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "63d7ea79642ca3c97fc9bf54cae139d18e818fdb17183f1b3e42dd5b3c085896",
   "eruption": "Kurile Lake KO",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -1171.1428129506535,
+        -556.1104955214228,
+        673.2545535762614,
+        1470.6997973652967
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 66
+    },
+    "proximal": {
+      "bounds_km": [
+        -40.0,
+        -40.0,
+        40.0,
+        40.0
+      ],
+      "visible_levels_cm": [
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 9
+    },
+    "intermediate": {
+      "bounds_km": [
+        -242.54482450592894,
+        -242.54482450592894,
+        242.54482450592894,
+        242.54482450592894
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "sites_in_frame": 24
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 56,
@@ -373,220 +431,5 @@
     "upper_limits": 5,
     "intervals": 6,
     "reported_source_sha256": "8600298491091da6f6c5438212b61ae1d73d4dc190457a5a53183b2620d966da"
-  },
-  "presentation": {
-    "title": "Kurile Lake KO (Kamchatka, Russia)",
-    "age": "8.40 \u00b1 0.02 cal ka BP",
-    "target": "Kurile Lake airfall including the northern Kurils, Magadan and the Sea of Okhotsk",
-    "age_source": "https://doi.org/10.1594/PANGAEA.995594"
-  },
-  "near_half_width_km": 40.0,
-  "near_visible_levels_cm": [
-    32.0,
-    64.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -1171.1428129506535,
-        -556.1104955214228,
-        673.2545535762614,
-        1470.6997973652967
-      ],
-      "sites_in_frame": 66,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "i",
-        "resolution": "intermediate",
-        "km_per_display_pixel": 4.053620585773439,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            63.49235644717737,
-            -274.74333656156114
-          ],
-          "angle_deg": 37.857457373345156
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -61.298104863515164,
-            899.102526239396
-          ],
-          "angle_deg": -5.644529187654914
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -65.29043869599582,
-            514.5562574490496
-          ],
-          "angle_deg": -1.7431631406804364
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            7.4262013308621135,
-            253.9897423343109
-          ],
-          "angle_deg": -30.52782528511026
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -40.0,
-        -40.0,
-        40.0,
-        40.0
-      ],
-      "sites_in_frame": 9,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.16,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            12.503416189357225,
-            -25.429413632237384
-          ],
-          "angle_deg": 50.80378028684338
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            -1.708830603664481,
-            -14.643081608260502
-          ],
-          "angle_deg": -1.6853748894151588
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -242.54482450592894,
-        -242.54482450592894,
-        242.54482450592894,
-        242.54482450592894
-      ],
-      "sites_in_frame": 24,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.9701792980237157,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        1.0,
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            172.6149155226458,
-            -168.70286020412976
-          ],
-          "angle_deg": 51.43201674388558
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            93.89808450739724,
-            -156.4256521531987
-          ],
-          "angle_deg": 48.17151748105672
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            26.906189880744023,
-            -160.6967075762355
-          ],
-          "angle_deg": 40.03278877918413
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -66.72823171661435,
-            -155.5572795146423
-          ],
-          "angle_deg": 3.9088570325633403
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -95.97198319869563,
-            43.72044754079752
-          ],
-          "angle_deg": 78.62317371612454
-        }
-      ]
-    }
-  },
-  "full_sites": 66,
-  "near_sites": 9,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.16,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    1.0,
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0
-  ]
+  }
 }
