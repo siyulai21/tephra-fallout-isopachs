@@ -5390,3 +5390,37 @@ def test_nisyros_upper_pumice_fall_and_core_contacts():
         high = ceil((width + 2) * 1100 / 354)
         assert r["Lower_cm"] == (str(low) if low > 0 else "")
         assert r["Upper_cm" if low > 0 else "Limit_cm"] == str(high)
+
+
+def test_nisyros_panel_registration():
+    import numpy as np
+    from pyproj import Transformer
+
+    slug = "nisyros-upper-pumice"
+    audit = DATA / "audits" / slug
+    points = read(audit / "controls.csv")
+    x, y, u, v = np.array([[float(p[k]) for k in ("PanelX", "PanelY", "MapX", "MapY")]
+                           for p in points]).T
+    panel = np.column_stack((x, y, np.ones(len(points))))
+    grid = np.column_stack((511000 + ((u + 322) / .7 - 500.56) / .188747,
+                            4053000 - ((v + 184) / .7 - 290.24) / .18898))
+    fit = np.array([p["Role"] == "fit" for p in points])
+    assert fit.sum() == 9 and (~fit).sum() == 8
+    transform = np.linalg.lstsq(panel[fit], grid[fit], rcond=None)[0]
+    residual = np.linalg.norm(panel @ transform - grid, axis=1)
+    assert max(residual[~fit]) < 280
+    degrees = Transformer.from_crs(32635, 4326, always_xy=True)
+
+    def location(x, y):
+        utm = np.array([4 * (x - 54), 4 * (y - 310), 1]) @ transform
+        return tuple(f"{a:.6f}" for a in degrees.transform(*utm))
+
+    vent = location(198.736, 389.776)
+    logs = sections(slug)
+    for p in read(audit / "outcrops.csv"):
+        row, = logs[p["EvidenceID"]]
+        cx, cy, dx, dy = (float(p[k]) for k in ("cX_pt", "cY_pt", "dX_pt", "dY_pt"))
+        assert location(cx, cy) == (row["Lon"], row["Lat"]) == (p["Lon"], p["Lat"])
+        assert vent == (row["Vent Lon"], row["Vent Lat"])
+        offset = np.array([dx - 246.756 - cx, dy - cy, 0]) * 4 @ transform
+        assert round(np.linalg.norm(offset), 1) == float(p["Shift_m"])
