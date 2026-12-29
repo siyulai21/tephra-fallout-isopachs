@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 from matplotlib.font_manager import findfont
 
 from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, read_csv
-from benchmarks.source_fixtures import plate_links
+from scripts.wrapped_archive import plate_links
 
 INK = "#173340"
 MARK = "#a72855"

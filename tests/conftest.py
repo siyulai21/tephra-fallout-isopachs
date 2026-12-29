@@ -9,23 +9,12 @@ import pytest
 
 def pytest_sessionstart(session):
     # Older evidence tests read the signed replay fixtures during collection.
-    from benchmarks import source_fixtures as fixtures
+    from scripts import source_fixtures as fixtures
 
     fixtures.prepare_sources()
     for revision in (fixtures.EDITION, fixtures.COMPARISON_EDITION):
         fixtures._restore_tree(fixtures.ROOT, fixtures.ROOT, False, revision, None)
     fixtures._legacy_terrain(False)
-
-    # The frozen catalogue imports two historical link helpers at module load.
-    # Limit compatibility to that import, leaving the installed CLI untouched.
-    import sys
-    from scripts import release_artifacts
-
-    with pytest.MonkeyPatch.context() as links:
-        links.setitem(sys.modules, "scripts.wrapped_archive", fixtures)
-        links.setattr(release_artifacts, "ARCHIVE_RELEASE",
-                      fixtures.REPOSITORY + "/releases/download/atlas-contour-bands/", raising=False)
-        import benchmarks.wrapped_angular.catalogue
 
 
 @pytest.fixture(scope="session")
@@ -33,7 +22,7 @@ def published_artifacts():
     """Use only the signed controls exercised by the regression suite."""
     from hashlib import sha256
     from urllib.request import urlopen
-    from benchmarks import source_fixtures as fixtures
+    from scripts import source_fixtures as fixtures
 
     for slug in ("fuji-1707", "mazama", "mocho-enco", "pinatubo-1991-layer-c", "tambora"):
         folder = fixtures.ROOT / "eruptions" / slug / "results" / fixtures.WRAPPED

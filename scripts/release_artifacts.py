@@ -3,6 +3,8 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Imported by the pinned field-validation catalogue for historical citations.
+ARCHIVE_RELEASE = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-contour-bands/"
 
 
 def ensure_relief(*, offline=False):

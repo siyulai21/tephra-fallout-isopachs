@@ -3,21 +3,14 @@
 from contextlib import contextmanager
 from hashlib import sha1, sha256
 import os
-import posixpath
-import re
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import subprocess
 import tempfile
-from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "https://github.com/siyulai21/tephra-fallout-isopachs"
-EDITION = "c00cc436ec2b43e17f998d075ac5e4f38ca95a0f"
+from scripts.wrapped_archive import EDITION, PLATES, REPLAY_EDITION, REPOSITORY, ROOT, WRAPPED, is_archived
+
 # Last change to the comparison tree, including subsequent documentation fixes.
 COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
-# Last replay compatible with the published archive links. The older benchmark
-# release predates some surveys and cannot reproduce the current receipts.
-REPLAY_EDITION = "15ddfac177b02ea5a233d791fbbda6ffe7fff860"
 # These surveys were current at REPLAY_EDITION. Restore those original
 # blobs under the historical names used by the newer registry.
 PRIOR_SURVEYS = {}
@@ -286,52 +279,11 @@ SURVEY_PATHS = {
         for role in ("phases", "reported", "fitting")
     },
 }
-PLATES = {
-    path: checksum for checksum, path in (
-        line.split("  ", 1) for line in (ROOT / "scripts/audit-plates.sha256").read_text().splitlines()
-    )
-}
 REPLAY_PATHS = (
     *PLATES,
     "benchmarks/wrapped_angular", "data/replay", "data/eruptions",
     "comparisons/phase-fields",
 )
-WRAPPED = "wrapped-angular-covariance"
-CAMPANIAN = frozenset((
-    "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
-    "wrapped-two-reach",
-))
-
-
-def plate_link(folder, name):
-    """Keep the same audit link in a clean checkout and a restored workspace."""
-    relative = Path(folder).relative_to(ROOT).as_posix()
-    path = posixpath.normpath(posixpath.join(relative, name))
-    if path not in PLATES:
-        return name
-    return f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{REPLAY_EDITION}/{quote(path)}"
-
-
-def plate_links(folder, text):
-    return re.sub(r"(?<=\]\()[^()\s]+\.png(?=\))", lambda m: plate_link(folder, m[0]), text)
-
-
-def is_archived(path):
-    parts = PurePosixPath(path).parts
-    return (len(parts) >= 4 and parts[0] == "eruptions" and parts[2] == "results"
-            and (parts[3] == WRAPPED
-                 or (parts[1] == "campanian-ignimbrite" and parts[3] in CAMPANIAN)))
-
-
-def archive_url(path, *, raw=False, fragment=""):
-    """Link to the immutable edition outside the live results tree."""
-    if not is_archived(path):
-        raise ValueError(f"Not a wrapped archive path: {path}")
-    if raw:
-        base = f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{EDITION}"
-    else:
-        base = f"{REPOSITORY}/blob/{EDITION}"
-    return f"{base}/{quote(str(path), safe='/')}" + (f"#{fragment}" if fragment else "")
 
 
 def _cmd(repo, *args):

@@ -191,7 +191,7 @@ def main():
     records = datasets()
     checks = list(plan(records, args.case))
     if not args.list:
-        from benchmarks.source_fixtures import prepare_sources
+        from scripts.source_fixtures import prepare_sources
 
         prepare_sources()
         for record in records:

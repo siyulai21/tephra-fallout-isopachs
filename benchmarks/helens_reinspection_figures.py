@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 from benchmarks.european_airfall import read_csv
 from benchmarks.helens_reinspection_layers import CHANNELS, PLATES
 from benchmarks.sakurajima_satsuma import csv_bytes
-from benchmarks.source_fixtures import plate_links
+from scripts.wrapped_archive import plate_links
 
 # Native source crop (left, top, right, bottom), exclusive right and bottom.
 # The numbered maps are enlarged twice. The numbered columns remain at 1:1.
