@@ -1,4 +1,5 @@
 """Field joins, observation semantics and controls on the Novarupta development case."""
+import json
 from collections import Counter
 from math import exp, log, pi
 
@@ -40,9 +41,12 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 253
+    current = next(r for r in datasets() if r["slug"] == "novarupta-1912")
+    receipt = json.loads((nova.ROOT / "data" / current["audit"]).read_text())
+    assert len(rows) == len(table) == receipt["phase_rows"]
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 136 and len({(r["Lon"], r["Lat"]) for r in table}) == 134
+    assert len(sections) == sum(receipt["section_counts"].values())
+    assert len({(r["Lon"], r["Lat"]) for r in table}) == len(sections) - 2
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -89,7 +93,12 @@ def test_island_logs_and_lower_mageik_revision():
         "FEN2", "FEN3", "FEN4", "FEN5", "FEN6", "FEN7", "SHIP19",
         "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
         "GR-CHIN", "GR-KAL", "G19-02", "G19-11", "G19-12", "G19-13", "G19-14",
-        "G19-15", "G19-16", "G19-20"}
+        "G19-15", "G19-16", "G19-20", "EB-1912", "APA-NAK"}
+    spit = rows["EB-1912"]
+    assert (spit["Kind"], spit["Lower_cm"], spit["Upper_cm"]) == ("interval", "0.6", "1.4")
+    ship, = (r for r in phases if r["SectionID"] == "APA-NAK")
+    assert (ship["Kind"], ship["Limit_cm"], ship["SectionCompleteness"]) == ("lower_limit", "2.54", "partial")
+    assert ship["PhaseAttribution"] == "unknown" and rows["APA-NAK"]["Limit_cm"] == ship["Limit_cm"]
     marks = nova.read_csv(nova.AUDIT / "kashvik.csv")
     assert Counter(r["Decision"] for r in marks) == {"use": 8, "hold": 14}
     assert rows["G19-20"]["Thickness"] == "3.048"

@@ -2309,9 +2309,10 @@ def novarupta_survey(reported, phases):
     mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
     mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
     survey.extend(expedition_totals(phases))
-    # The Kodiak pits and Griggs observations each report one 1912 constraint.
+    # These pits, historical records and coastal sections give one constraint each.
     survey.extend({field: bed[field] for field in reported[0]}
-                  for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-", "G19-")))
+                  for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-", "G19-"))
+                  or bed["EvidenceID"] in {"EB-1912", "APA-NAK"})
     return survey
 
 

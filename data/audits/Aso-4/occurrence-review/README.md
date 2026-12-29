@@ -1,6 +1,6 @@
 # Aso-4 fallout occurrence and field review
 
-The [Umagaeshi core](umagaeshi.md) adds 20 cm at Iwate. The [126-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) and the [123 usable sections](../../../../eruptions/aso-4/README.md) differ sharply in extrapolated volume. See [Nojiri and LM8](nojiri.md) for the previous revision.
+The [Kamoenai M-2 log](kamoenai.md) adds 5 cm of primary Aso-4. The [128-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) and [125 usable sections](../../../../eruptions/aso-4/README.md) differ sharply in extrapolated volume. Earlier revisions cover the [Umagaeshi core](umagaeshi.md) at Iwate and [Nojiri and LM8](nojiri.md).
 
 ## Local section coverage
 

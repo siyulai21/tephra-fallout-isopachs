@@ -2,7 +2,7 @@
 
 [Iwanai quarry and Kakumazaki type section](iwanai.md) · [Source ledger](iwanai.csv) · [Provenance](iwanai-provenance.json)
 
-The current survey uses 126 observations. The 126-row phase register has SHA-256 `49e92f9f110dff4167930344be0958ef61b1a292f4c372c23487f904d5b6815c`. Earlier counts and hashes below refer to their respective editions.
+The [Shakotan and Hokuto review](shakotan-hokuto.md) adds eight sections. The current survey uses 135 observations. The 135-row phase register has SHA-256 `67ea4e7ef7ab67fb88c11ab1aa66c455c1492ec1006df106d67a0fd4084581cc`. Earlier counts and hashes below refer to their respective editions.
 
 The [northern Honshu terrace survey](tsugaru.md) adds **21 sections**. Two further mapped localities may repeat previously reported cuts. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/toya-tsugaru-reported.csv) · [Fitting survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb/data/inputs/toya-tsugaru-fitting.csv) · [Source record](tsugaru-provenance.json)
 

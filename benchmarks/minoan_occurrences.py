@@ -114,8 +114,22 @@ def verify(publisher_workbook=None):
     fixes = {r["RelocatedSection"]: r for r in casts if r["RelocatedSection"]}
     assert fixes.keys() == {"K23-019", "K23-032"}
     source = (ROOT / "data/sources/minoan/pangaea_937486.tsv").read_text()
+    stations = {r["EvidenceID"]: r for r in rows(AUDIT / "field-20261229/stations.csv")}
+    assert stations.keys() == {"K23-060", "K23-061", "K23-062", "K23-063", "K23-087"}
     for row, before in zip(rows(survey), latest.values(), strict=True):
         key = before["EvidenceID"]
+        if key in stations:
+            station = stations[key]
+            assert (before["Lon"], before["Lat"]) == (station["prior_lon"], station["prior_lat"])
+            assert row["Refs"].startswith(before["Refs"] + " | ")
+            expected = dict(before, Lon=station["lon"], Lat=station["lat"], Refs=row["Refs"])
+            if key == "K23-060":
+                assert before["Thickness"] == "22" and station["cm"] == "22.4"
+                expected.update(Thickness=station["cm"], Thickness_basis=row["Thickness_basis"])
+                assert "0.940 to 0.716 m" in row["Thickness_basis"]
+                assert round((0.940 - 0.716) * 100, 1) == float(row["Thickness"])
+            assert row == expected
+            continue
         if key not in fixes:
             assert row == before
             continue
