@@ -128,6 +128,7 @@ CHECKS = (
     Check("sakurajima_historical --verify", ("sakurajima-bunmei", "sakurajima-anei")),
     Check("minimum_fit_inputs --phase-sums atitlan-w", ("atitlan-w",)),
     Check("minimum_fit_inputs --phase-sums sakurajima-p7", ("sakurajima-p7",)),
+    Check("minimum_fit_inputs --phase-sums sakurajima-tenpyo-hoji", ("sakurajima-tenpyo-hoji",)),
     Check("minimum_fit_inputs --phase-sums sakurajima-p12", ("sakurajima-p12",)),
     Check("minimum_fit_inputs --phase-sums sakurajima-p15", ("sakurajima-p15",)),
     Check("minimum_fit_inputs --phase-sums sakurajima-p17", ("sakurajima-p17",)),
