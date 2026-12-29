@@ -5354,3 +5354,39 @@ def test_glacier_peak_b_core_identity_and_bed_bounds():
         matches = [r for r in scores if r["photo_window"] == window]
         assert len(matches) == 8
         assert max(matches, key=lambda r: float(r["correlation"]))["candidate"] == "13-2 second"
+
+
+def test_nisyros_upper_pumice_fall_and_core_contacts():
+    from math import ceil, floor
+
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+
+    slug = "nisyros-upper-pumice"
+    verify_direct_sections(TABLES[slug])
+    audit = DATA / "audits" / slug
+    rows = {k: v[0] for k, v in sections(slug).items()}
+    assert Counter(r["Phases"] for r in rows.values()) == {"A": 13, "undifferentiated": 10}
+    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == {
+        "UP03", "UP04", "UP05", "P51-1", "P53-1"}
+    for station in read(audit / "outcrops.csv"):
+        r = rows[station["EvidenceID"]]
+        assert r["Phases"] == "A" and r["PhaseAttribution"] == "certain"
+        value = station["Reading_m"]
+        field = "Limit_cm" if value.startswith(">") else "Thickness"
+        assert Decimal(r[field]) == 100 * Decimal(value.lstrip(">"))
+    casts = read(audit / "stations.csv")
+    assert len(casts) == 60 and sum(int(c["TableRows"]) for c in casts) == 159
+    for c in casts:
+        if c["EvidenceID"]:
+            r = rows[c["EvidenceID"]]
+            assert (r["Lon"], r["Lat"]) == (c["EventLon"], c["EventLat"])
+    assert rows["P51-1"]["Lat"] == "36.615237"
+    assert rows["P52-1"]["Thickness"] == "8"
+    assert rows["ML01-4"]["Thickness"] == str(1200 - 1189)
+    for band in read(audit / "bands.csv"):
+        r = rows[band["EvidenceID"]]
+        width = int(band["Base_px"]) - int(band["Top_px"])
+        low = floor((width - 2) * 1100 / 354)
+        high = ceil((width + 2) * 1100 / 354)
+        assert r["Lower_cm"] == (str(low) if low > 0 else "")
+        assert r["Upper_cm" if low > 0 else "Limit_cm"] == str(high)
