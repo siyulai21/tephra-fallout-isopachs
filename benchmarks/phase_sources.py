@@ -23,6 +23,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/palmer.csv",
     DATA / "sources/mazama/rainier-guide.csv",
     DATA / "sources/mazama/sycan.csv",
+    DATA / "sources/mazama/lake-transect.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -1738,13 +1739,39 @@ def hudson_southern_support(source):
     return support
 
 
+def hudson_northern_support(source):
+    """Join one account of the four local readings to each retained northern bed."""
+    notes = index(rows(DATA / "audits/hudson-1991/northern.csv"), "Station")
+    support = {}
+    for land in (True, False):
+        file = "terrestrial_measurements.csv" if land else "lake_core_measurements.csv"
+        column = "Thickness measurement" if land else "Thickness"
+        for r in rows(source / file):
+            code = r["Sample_ID" if land else "Core_ID"]
+            if code not in notes:
+                continue
+            mm = [int(r[f"{column} {i} (mm)"]) for i in range(1, 5)]
+            if min(mm) <= 0:
+                raise ValueError(f"Missing thickness for {code}")
+            if land:
+                method = "Four pit faces"
+            else:
+                depth = r["Depth of lake at core location"]
+                method = "Four core readings" + (f" in {depth} m of water" if depth != "NA" else "")
+            key = ("H91-T-" if land else "H91-C-") + code
+            support[key] = f"{method}, {min(mm)}–{max(mm)} mm. " + notes.pop(code)["Qualification"]
+    if notes:
+        raise ValueError(f"Unmatched Hudson observations: {sorted(notes)}")
+    return support
+
+
 def hudson_phases(reported):
     """Separate the northern fall and the southeast sequence, using only solid internal ties."""
     from pyproj import Geod
 
     vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
     source = DATA / "sources/hudson-1991"
-    support = hudson_southern_support(source)
+    support = hudson_southern_support(source) | hudson_northern_support(source)
     units = ("II-A", "II-B", "II-C", "II-late")
     # Kratzmann et al. (2010) Fig. 10. Index of the next package and contact y,
     # measured down from the top. D and the overlying beds stay together.
@@ -1768,7 +1795,7 @@ def hudson_phases(reported):
         if key == "H91-T-LLP_W02":
             # Two of the four faces include 10 mm of undated basal ash.
             yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated", "4.6",
-                            ref + ". Faces 1 and 4 with or without the fine basal unit.",
+                            ref,
                             kind="interval", upper="5.1", scope="undifferentiated_distal", attribution="unknown")
         elif key.startswith(("H91-T-", "H91-C-")) or key in {"H91-LJe14B-E1", "H91-PM"}:
             yield reported_bed(r, vent, ref)
@@ -1788,9 +1815,6 @@ def hudson_phases(reported):
                 raise ValueError(f"Check Phase II column height at {key}")
         else:
             yield reported_bed(r, vent, ref + ". Phase II package.", "+".join(units))
-
-    if support:
-        raise ValueError(f"Missing southern Hudson stations: {sorted(support)}")
 
     # LS01 lacks a field reading. The registered sample and the independent
     # 55 mm circle in the northern survey agree (see the Laguna Serena audit).
@@ -1871,9 +1895,12 @@ def hudson_phases(reported):
         yield phase_row(key, key, f"Laguna Magdalena {code}", pit["E"], pit["N"], vent,
                         "undifferentiated", f"{int(pit['Mean_T (mm)']) / 10:g}",
                         f"Lawson et al. (2024), terrestrial_measurements.csv row {n}, {code}. "
-                        "Distinct coarse bed with soil admixture. "
+                        f"{support.pop(key)} "
                         "Streeter et al. (2024), §§2.4, 3.2–3.3, 4.1 and Fig. 5A.",
                         scope="undifferentiated_distal", attribution="unknown")
+
+    if support:
+        raise ValueError(f"Missing Hudson stations: {sorted(support)}")
 
     for field in rows(DATA / "audits/hudson-1991/Deruelle-1993.csv"):
         key = field["EvidenceID"]

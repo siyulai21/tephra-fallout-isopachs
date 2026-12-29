@@ -30,6 +30,7 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
           "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
+LAKE_TRANSECT = {"W2008-BG04A", "HER2014-STAR", "G1994-RGL2", "P1994-BEAUVAIS"}
 SYCAN_AND_SICAMOUS = {"L2009-BE02", "L2009-BE09", "L2009-BE12", "HB2024-SCL"}
 RIVER_BEDS = {"B2020-089", "B1991-KD", "S1987-PALMER"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
@@ -38,9 +39,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 169, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
-    ("mazama", 601, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     SYCAN_AND_SICAMOUS |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 37, 173),
+    ("mazama", 605, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS | LAKE_TRANSECT |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 38, 175),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -116,7 +117,7 @@ def test_expanded_field_editions():
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 161),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS, 388)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT, 392)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -147,6 +148,11 @@ def test_expanded_field_editions():
             eff = current["D2008-EFFINGHAM"]
             assert eff["Thickness"] == base["D2008-EFFINGHAM"]["Thickness"] == "0.5"
             assert "1646 cm" in eff["Reference"]
+            assert current["HER2014-STAR"]["Thickness"] == str(90 - 73)
+            washington = current["W2008-BG04A"]
+            assert (washington["Lower_cm"], washington["Upper_cm"]) == (str(519 - 514), "6")
+            for key, ceiling in (("G1994-RGL2", 29), ("P1994-BEAUVAIS", 415 - 330)):
+                assert (current[key]["Kind"], current[key]["Limit_cm"]) == ("upper_limit", str(ceiling))
             cores = list(inv.rows(inv.DATA / "sources/mazama/peat-cores.csv"))
             assert {r["EvidenceID"] for r in cores} == PEAT
             for r in cores:
@@ -676,6 +682,12 @@ def test_hudson_two_falls_and_partial_columns():
     assert (fit["H91-SD4"]["Lower_cm"], fit["H91-SD4"]["Upper_cm"]) == ("4", "11")
     land = inv.index(inv.rows(inv.DATA / "sources/hudson-1991/terrestrial_measurements.csv"), "Sample_ID")
     assert "re-working" in land["LS_G04"]["Notes"]
+    northern = inv.hudson_northern_support(inv.DATA / "sources/hudson-1991")
+    assert northern.keys() == {key for key in p if key.startswith(("H91-C-L", "H91-T-L")) and key != "H91-C-LS01"}
+    assert all(note in p[key]["Reference"] for key, note in northern.items())
+    assert "42–180 mm" in northern["H91-C-LLP04"] and survey["H91-C-LLP04"]["Thickness"] == "12.7"
+    assert "169 mm" in northern["H91-C-LM04"] and survey["H91-C-LM04"]["Thickness"] == "16.9"
+    assert p["H91-T-LM_W03"]["SectionCompleteness"] == "partial"
     for code, cm in (("LM_G05", "3.8"), ("LM_G06", "4.8")):
         key, pit = f"H91-T-{code}", land[code]
         assert key not in {r["id"] for r in archive["sites"]}
@@ -695,8 +707,8 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
-    assert OREGON.issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 253 and len(fields.unresolved) == 20
+    assert (OREGON | LAKE_TRANSECT).issubset(fields.assumed_totals)
+    assert len(fields.assumed_totals) == 257 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
