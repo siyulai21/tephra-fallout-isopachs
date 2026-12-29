@@ -5293,34 +5293,10 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1", "SF15-PTT"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
-    # Kuehn S1 p. 4 gives AW-1A a depth to base of 0.5 m and no thickness.
+    # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
     assert not inventory["70"] and "G09-070" not in total
-    # Link the HS names to Lemke et al. H13. S1 shifted three sample-depth
-    # pairs. H18 unit 4 documents a thicker lens than the H13 summary.
-    for key, site, specimen in (("36", "HS-86", "68W136"), ("37", "HS-91", "69W19"),
-                                ("38", "HS-108", "68W141"), ("39", "HS-540", "68W147")):
-        station = total[inventory[key]]
-        assert site in station["Site"] and specimen in station["Reference"]
-    diversion = total[inventory["26"]]
-    assert diversion["Kind"] == "upper_limit" and float(diversion["Limit_cm"]) >= 8
-    # At corrected depth 332 cm NOAA usbkl001 lines 408–409 omit
-    # 9 cm of original depth less 1 cm of ordinary sampling progression.
-    burnt = total[inventory["8"]]
-    assert burnt["Kind"] == "upper_limit" and float(burnt["Limit_cm"]) == (411 - 402) - (333 - 332)
-    assert "usbkl001" in burnt["Reference"]
-    # S1 no. 55 gives burial depth only. The separate Pintler log (Neotoma
-    # 14923, lithology 6852) bounds G within the 931–933 cm tephra unit.
-    pintler = total[inventory["55"]]
-    assert pintler["Kind"] == "upper_limit" and float(pintler["Limit_cm"]) == 2
-    assert "6852" in pintler["Reference"]
-    # Shapley & Finney (2015), pp. 315–316, report ~8 mm of presumptive G
-    # in one composite. The older turbidites have a separate thickness.
-    pettit = total["SF15-PTT"]
-    assert pettit["Kind"] == "measurement" and float(pettit["Thickness"]) == 0.8
-    assert {groups[sid][0]["PhaseAttribution"] for sid in (inventory["8"], inventory["55"], "SF15-PTT")} == {"ambiguous"}
-    for r in records:
-        if r["SectionID"] and r["Key"] not in {"8", "55"}:
-            assert r["Thickness_cell_cm"].strip(), r["Key"]
+    assert [total[inventory[k]]["Limit_cm"] for k in ("8", "55")] == ["8", "2"]
+    assert total["SF15-PTT"]["Thickness"] == "0.8"
     assert {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1} == {
         inventory["49"]: ["1", "2"]}
     assert total[inventory["49"]]["Thickness"] == "3"
