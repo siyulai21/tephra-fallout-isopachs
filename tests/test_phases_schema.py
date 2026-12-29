@@ -4441,3 +4441,44 @@ def test_sakurajima_p15_fall_inventory():
         row = rows[r["SectionID"]]
         assert round(span * 100 / 208) == int(row["Thickness"]) == int(r["Thickness_cm"])
         assert (row["Lon"], row["Lat"]) == (r["Lon"], r["Lat"])
+
+
+def test_sakurajima_p12_uwaba_inventory():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p12"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    ledger = read(audit / "stations.csv")
+    marks = {int(r["Mark"]): r for r in ledger}
+    assert len(ledger) == 29
+    assert set(marks) == set(range(23, 30)) | set(range(30, 58, 2)) | set(range(58, 66))
+    assert {i for i, r in marks.items() if not r["SectionID"]} == {23, 24, 27, 28, 29, 60}
+    beds = read(DATA / record["phases_file"])
+    rows = {r["SectionID"]: r for r in beds}
+    assert len(beds) == len(rows) == len({(r["Lon"], r["Lat"]) for r in beds}) == 22
+    assert {r["SectionCompleteness"] for r in beds} == {"complete"}
+    assert {r["Kind"] for r in beds} == {"measurement"}
+    assert {i for i, r in marks.items() if r["Decision"] == "repeat"} == {40, 52}
+    for repeated, kept, first, selected in [(40, 61, "22", "15"), (52, 25, "8", "8")]:
+        key = marks[kept]["SectionID"]
+        assert marks[repeated]["SectionID"] == key
+        assert marks[repeated]["Reread_cm"] == first
+        assert not marks[repeated]["Kind"]
+        assert rows[key]["Thickness"] == selected
+        assert rows[key]["Lon"] == marks[kept]["NativeLon"]
+    for r in ledger:
+        if r["Kind"]:
+            row = rows[r["SectionID"]]
+            assert all(row[k] == r[k] for k in ("Kind", "Lon", "Lat"))
+            assert row["Thickness"] == r["Selected_cm"] == r["Reread_cm"]
+    assert [rows[f"P12-{i}"]["Thickness"] for i in (46, 54, 56)] == ["42", "15", "10"]
+    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {
+        "P12-54", "P12-56", "P12-58", "P12-59", "P12-61", "P12-62", "P12-63",
+        "P12-64", "P12-65", "P12-core-B"}
+    core, = read(audit / "cores.csv")
+    row = rows["P12-core-B"]
+    span = float(core["Fig2_base"]) - float(core["Fig2_top"])
+    assert round(span * 100 / 208) == int(row["Thickness"]) == 58
+    assert (row["Lon"], row["Lat"]) == (core["Lon"], core["Lat"])
