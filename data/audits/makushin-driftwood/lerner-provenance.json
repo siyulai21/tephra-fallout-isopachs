@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Driftwood fallout across PL, PM, PU and Mcap. Preserve incomplete local sequences as minima. Exclude flows, older ash and reworking.",
-      "sha256": "72e6936b4629e1cc87bdbd26e3335be4d94545dee1022e54af8007b00e395826"
+      "sha256": "40a55ec995a9e557abb7a7f17ea9001340bd4b0e6e050fd60d571b72552df8ea"
     }
   },
-  "fitting_sha256": "bebc46c9923f853c28348718b07e50b607632c5b1510ad9011bc4717f14b0a1b",
+  "fitting_sha256": "d6602bfeb3f3a6a56cc14777d538ddde2f5c0f3ce6a5195c687ee60822dbb3c2",
   "rows_fitted": 85,
   "distinct_fitted_coordinates": 85,
   "reported_events": {
-    "measurement": 23,
-    "lower_limit": 58,
+    "measurement": 24,
+    "lower_limit": 57,
     "interval": 4
   },
   "vent_lonlat": [
@@ -21,12 +21,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 27,
-      "partial": 58
+      "complete": 28,
+      "partial": 57
     },
     "phase_rows": {
-      "complete": 58,
-      "partial": 79
+      "complete": 59,
+      "partial": 78
     }
   },
   "phase_units": [
@@ -75,11 +75,12 @@
     "10.26022/IEDA/111584 1584-8_Makushin2015samples.pdf": "f5f3df641de8033aaa9cf429b7bf417024e18f0ccad7aa89036c10d53592df0c"
   },
   "files": {
-    "inputs/makushin-driftwood-lerner-reported.csv": "72e6936b4629e1cc87bdbd26e3335be4d94545dee1022e54af8007b00e395826",
-    "inputs/makushin-driftwood-lerner-phases.csv": "9fe21db12a4ade973eb6830d8b09adfb2e9959b1a470e738607ea2c575f89d8a",
-    "audits/makushin-driftwood/lerner-layers.csv": "e3e7a71d71efee0d142e782e3f6d4b172d2d0025efaa02e1996d68adc8d7f63b",
+    "inputs/makushin-driftwood-lerner-reported.csv": "40a55ec995a9e557abb7a7f17ea9001340bd4b0e6e050fd60d571b72552df8ea",
+    "inputs/makushin-driftwood-lerner-phases.csv": "a302e308dc053c6f47bc81c483537ce9c2ff8c851eecad5dfed567f2b27cc379",
+    "audits/makushin-driftwood/lerner-layers.csv": "5199b9774801fe1f030e5f43f01445e86ad8deb1a41437a00d3c04ad5d0f153c",
     "audits/makushin-driftwood/bean.csv": "46bfa8e70cb83dd2f43505ace06348521f4f2930aeaa20773c4539c2944945b2",
-    "audits/makushin-driftwood/lerner.csv": "2ce299302386fbf557255adccc354400bede4fac0e6755cdae3b3ee0c854e3c9"
+    "audits/makushin-driftwood/lerner.csv": "2ce299302386fbf557255adccc354400bede4fac0e6755cdae3b3ee0c854e3c9",
+    "inputs/makushin-driftwood-lerner-fitting.csv": "d6602bfeb3f3a6a56cc14777d538ddde2f5c0f3ce6a5195c687ee60822dbb3c2"
   },
   "previous_edition": {
     "commit": "815f20d49435d62e877b513f346eacced81519de",

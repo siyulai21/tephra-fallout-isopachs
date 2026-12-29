@@ -3115,11 +3115,18 @@ def test_driftwood_station_register_and_disjoint_fall():
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert len(reported) == len(beds) == 85
     assert sum(len(group) for group in beds.values()) == 137
-    assert sum(group[0]["SectionCompleteness"] == "complete" for group in beds.values()) == 27
+    assert sum(group[0]["SectionCompleteness"] == "complete" for group in beds.values()) == 28
 
     src = DATA / "sources" / "unalaska-holocene"
     layers = {r["row"]: r for r in read(src / "layers.csv")}
     gps = {r["row"]: r for r in read(src / "stations.csv")}
+    assert layers["895"]["layer_type"] == "soil" and layers["895"]["thickness_typical"] == "28"
+    assert layers["896"]["contact_upper"] == layers["896"]["contact_lower"] == "planar parallel"
+    marker, = beds["D0896"]
+    assert marker["SectionCompleteness"] == marker["ThicknessCompleteness"] == "complete"
+    assert reported["D0896"]["Thickness"] == marker["Thickness"] == layers["896"]["thickness_typical"] == "2"
+    assert "NOT THE TOP" in layers["97"]["stratlayer_desc"] and reported["D0097"]["Limit_cm"] == "17"
+    assert layers["876"]["stratlayer_color"].strip() == "orange" and "orange" in reported["D0876"]["Reference"]
     ledger = read(DATA / "audits" / slug / "lerner-layers.csv")
     candidates = {k for k, r in layers.items()
                   if "drift" in (r["tephra_guess"] + r["stratlayer_desc"]).lower()}
