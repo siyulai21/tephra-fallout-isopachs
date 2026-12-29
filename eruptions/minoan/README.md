@@ -6,7 +6,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **32.19 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.21 cm contributes 14.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **32.2 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.21 cm contributes 14.4%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -14,11 +14,11 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 86 / 86 | 0.904 | 0.882 |
+| Spatial blocks · measured | 86 / 86 | 0.904 | 0.883 |
 | Spatial blocks · minimum | 90 / 90 | 0.845 | 0.845 |
-| Spatial blocks · range | 11 / 11 | 0.626 | 0.630 |
+| Spatial blocks · range | 11 / 11 | 0.627 | 0.630 |
 | Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
-| Outer quarter · measured | 35 / 35 | 1.063 | 0.940 |
+| Outer quarter · measured | 35 / 35 | 1.063 | 0.941 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
 | Outer quarter · range | 8 / 8 | 0.477 | 0.477 |
 | Outer quarter · upper | 3 / 3 | 0.484 | 0.320 |
@@ -33,22 +33,22 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.82 | 49.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.08 | 75.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.81 | 49.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.09 | 75.3% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.18 | 67.5% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 8.905 | 84.3% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.74 | 7.3% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 8.912 | 84.3% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.72 | 7.3% |
 
 All 100 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 16.1–64.39 km³, based on the whole-section single field (32.19 km³). It applies once to the sum.
+The soft volume range is 16.1–64.39 km³, based on the whole-section single field (32.2 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 86 / 86 | 1.101 | 0.882 |
-| Outer quarter | 35 / 35 | 0.755 | 0.940 |
+| Spatial blocks | 86 / 86 | 1.102 | 0.883 |
+| Outer quarter | 35 / 35 | 0.754 | 0.941 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -59,13 +59,13 @@ Precursory, Plinian and co-ignimbrite airfall · 168 sites
 
 The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **35.75 km³ of bulk fallout** includes 29.18 km³ inside the 0.21 cm isopach and 6.569 km³ (18.4%) in the segmented exponential tail. The extended-perimeter screen retains 44 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.81 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 35.75 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **35.74 km³ of bulk fallout** includes 29.17 km³ inside the 0.21 cm isopach and 6.566 km³ (18.4%) in the segmented exponential tail. The extended-perimeter screen retains 44 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 34.81 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 35.74 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/poseidon.md)
+[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/field-20261229/README.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [191 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 100 complete, 91 partial
 
-The 2 cm outline encloses 154 of 168 sites. The 128 cm line lies east of the caldera centre. In the eastern Aegean the median reaches 13.6 and 14.4 cm at relocated POS513-34 and -51 against 22 and 12 cm. It still reaches only 13.8 cm at the conditional 80 cm minimum at V10-50. Remobilisation could invalidate that bound. **Limited contour support (extended-perimeter).**
+The 2 cm contour encloses 154 of 168 survey locations. The east-southeast lobe broadens away from closely clustered near-vent sections. LC21 remains locally underestimated at 11.0 cm in the survey and 11.7 cm in the section fit versus 22.4 cm. Treat the Black Sea reach as extrapolation. See the core omission tests. **Limited contour support (extended-perimeter).**
 
 The 2 cm outer contour encloses 154 of 168 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.678 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
@@ -82,9 +82,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 86 | 1.533 | 95.8% | 66 | 1.573 | 0.872 |
-| Quadrants | 86 | 1.588 | 99.3% | 66 | 1.783 | 0.997 |
-| Outer distance band | 31 | 1.662 | 96.8% | 0 | — | 1.002 |
+| Geographic blocks | 86 | 1.534 | 95.8% | 66 | 1.573 | 0.872 |
+| Quadrants | 86 | 1.588 | 99.3% | 66 | 1.783 | 0.998 |
+| Outer distance band | 31 | 1.662 | 96.8% | 0 | — | 1.003 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -92,7 +92,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 45.59 | 35.26 | 128.1 | 33.02 |
+| 45.58 | 35.26 | 128.1 | 33.01 |
 
 All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 24.2 and 124 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 

@@ -1,5 +1,7 @@
 # Minoan eruption field and core audit
 
+The [core audit](field-20261229/README.md) refines five positions and the LC21 thickness. The phase table has 216 entries, including unresolved and partial beds.
+
 ## Corrected POS513 deployments
 
 The [cruise check](poseidon.md) relocates stations 34 and 51 and identifies both replicate beds at station 15 as Plinian. See the [cast ledger](poseidon.csv) and [current receipt](poseidon-provenance.json). The corrections supersede the positions in the compiler tables.
@@ -120,7 +122,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `73acc84b649168bf68a61e02682cb527fe7083f96514fa38c24d622fa8cc3cc9`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `84db15f3ccb8c79b09ae6ea6edf168429e2c67fd8156377cd1f302f9835e2b4a`.
 
 ## Where the original site records change the input
 

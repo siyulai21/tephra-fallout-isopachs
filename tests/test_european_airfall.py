@@ -16,7 +16,11 @@ def test_raw_sources_reproduce_every_registered_row():
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 171, CI: 223}[slug]
+        from src.empirical_isopach.core.catalog import dataset_record
+
+        case = dataset_record(resolve_dataset(slug))
+        survey = read_csv(ROOT / "data" / case["reported_file"])
+        assert len(observations.xy) == len({r["EvidenceID"] for r in survey}) == len(survey)
 
 
 def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
@@ -47,12 +51,22 @@ def test_core_contacts_components_and_table_overlap():
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
     prior = read_csv(ROOT / "data/replay/campanian-ignimbrite-pre-aegean398-fitting.csv")
     assert len({(r["Lat"], r["Lon"]) for r in prior}) == 219
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 221
+    field = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv")
+    assert {r["EvidenceID"] for r in field} == {
+        "S2-Romania1", "ENG-KET-8022", "ENG-DED-8708", "RO-VLA", "RO-SAG"}
+    for site in field:
+        current = campanian[site["EvidenceID"]]
+        assert (current["Lon"], current["Lat"]) == (site["lon"], site["lat"])
+    assert campanian["RO-VLA"]["Reported_lower_limit_cm"] == "5"
+    assert campanian["RO-SAG"]["Thickness"] == "54"
+    assert (campanian["S2-Romania1"]["Lower_cm"], campanian["S2-Romania1"]["Upper_cm"]) == ("10", "30")
     cores = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/aegean398.csv")
     assert [r["EvidenceID"] for r in cores] == ["U1598A", "U1599A"]
-    assert list(campanian.values()) == prior + [
-        {k: core.get(k, "") for k in prior[0]} for core in cores
-    ]
+    earlier = prior + [{k: core.get(k, "") for k in prior[0]} for core in cores]
+    touched = {s["EvidenceID"] for s in field}
+    assert [r for k, r in campanian.items() if k not in touched] == [
+        r for r in earlier if r["EvidenceID"] not in touched]
+    assert campanian.keys() == {r["EvidenceID"] for r in earlier} | touched
     assert "OH-NE" not in campanian
     assert [campanian[k]["Thickness"] for k in ("OH-Co1200", "OH-Co1201")] == ["35", "16"]
     core = campanian["PRAD-1653"]

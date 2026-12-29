@@ -1,6 +1,8 @@
 # Novarupta · What do the 1912 sections measure?
 
-**Current survey.** The [expedition sections](FENNER.md) add seven positions to the [Pike Lake survey](PIKE.md), bringing the reconstruction to 91 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 235 readings at 118 sections. The original survey and subsequent extensions follow.
+**Current survey.** The [Washington and North Pacific review](NORTH-PACIFIC.md) adds two coastal constraints to the [108-site Katmai survey](KASHVIK.md). The survey now covers 110 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) contains 255 readings at 138 sections. See the [offshore checks](NORTH-PACIFIC.md#marine-and-core-checks) before using the older marine leads below.
+
+**Earlier survey.** The [expedition sections](FENNER.md) add seven positions to the [Pike Lake survey](PIKE.md), bringing the reconstruction to 91 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 235 readings at 118 sections. The original survey and subsequent extensions follow.
 
 ## Local section coverage
 

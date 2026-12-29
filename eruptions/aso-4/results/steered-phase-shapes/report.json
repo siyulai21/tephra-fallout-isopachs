@@ -6,17 +6,17 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "0df7c5b9e2b884c51f13ee491af227a13573f5a21adc27c71640f02098959105",
     "name": "Aso-4",
-    "input_sha256": "acbb22d52c71e39b959fdefeb4931904a47389092afa9d004ea299d942353ded",
+    "input_sha256": "47dfc28184d2d78ed81e504bbcaae2fcfb44f975dcbbed828629b5d2451634f7",
     "inventory_sha256": "d2337d560c4e763efa3e3b2a9638d3dacb4a50091155ff3d85c58b73ea44b9f8",
     "presentation": {
       "title": "Aso-4 caldera-forming eruption",
       "age": "86.4 \u00b1 1.1 ka",
-      "target": "Aso-4 fallout including 4X, LM8, the Nojiri host limit and Kabuto-numa \u00b7 127 sites",
+      "target": "Aso-4 fallout including 4X, LM8, the Nojiri host limit and Kamoenai \u00b7 128 sites",
       "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
     },
-    "reported_source_sha256": "09fc6de5cd1508dbcb7a117b8522f979fa1bce26b49733985f7c3a8d116d6162"
+    "reported_source_sha256": "e6b77673bde29c0b200aff62e510d5f5558a7e5b288ab663346ceadfb0934ab7"
   },
-  "observations": 127,
+  "observations": 128,
   "training_rows": [
     102,
     86,
@@ -89,6 +89,7 @@
     75,
     94,
     95,
+    129,
     10,
     74,
     79,
@@ -149,7 +150,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "acbb22d52c71e39b959fdefeb4931904a47389092afa9d004ea299d942353ded",
+    "input_sha256": "47dfc28184d2d78ed81e504bbcaae2fcfb44f975dcbbed828629b5d2451634f7",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -159,7 +160,7 @@
       "minimum_support": false,
       "transport": true,
       "narrow_crest": false,
-      "contrast": 0.9178601135765407,
+      "contrast": 0.9128767053426579,
       "radial_weights": [
         0.0,
         0.0,
@@ -179,7 +180,7 @@
         0.0,
         0.0,
         0.0,
-        0.4835873436724848,
+        0.5136351147666491,
         0.0,
         0.0,
         0.0,
@@ -187,9 +188,9 @@
         0.0,
         0.0
       ],
-      "bed_scatter_log": 0.6952178210862265
+      "bed_scatter_log": 0.6939487531747759
     },
-    "station_max_error_log10_cm": 0.00028080235362343275
+    "station_max_error_log10_cm": 0.0002897038160057652
   },
   "validation": {
     "distal": {
@@ -197,45 +198,45 @@
       "minimum": 1,
       "upper": 2,
       "interval": 5,
-      "measured_nll": 2.078963635606572,
-      "minimum_nll": 3.3942662702655166,
-      "upper_nll": 0.01729578922199711,
-      "interval_nll": 2.6384369268073264,
+      "measured_nll": 1.9923792353240113,
+      "minimum_nll": 3.181758664540888,
+      "upper_nll": 0.02499099447401417,
+      "interval_nll": 2.506423843194841,
       "coverage50": 0.375,
       "coverage95": 0.7083333333333334,
-      "measured_absolute_log_error": 1.0167945288072056,
+      "measured_absolute_log_error": 0.9883775985227071,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "geographic": {
-      "measured": 90,
+      "measured": 91,
       "minimum": 6,
       "upper": 14,
       "interval": 17,
-      "measured_nll": 1.6117261606398707,
-      "minimum_nll": 1.516125179383056,
-      "upper_nll": 0.3545242597695279,
-      "interval_nll": 1.9819638410684868,
-      "coverage50": 0.4057142857142857,
+      "measured_nll": 1.565794305169558,
+      "minimum_nll": 1.497982053985185,
+      "upper_nll": 0.32141059709388353,
+      "interval_nll": 1.9462810650128444,
+      "coverage50": 0.40409090909090906,
       "coverage95": 0.9045454545454545,
-      "measured_absolute_log_error": 1.1382062872655505,
+      "measured_absolute_log_error": 1.0797382719318278,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "quadrants": {
-      "measured": 90,
+      "measured": 91,
       "minimum": 6,
       "upper": 14,
       "interval": 17,
-      "measured_nll": 1.8117172708075007,
-      "minimum_nll": 0.8694046755123843,
+      "measured_nll": 1.812364696782042,
+      "minimum_nll": 0.8671448390331137,
       "upper_nll": 0.6046395586325393,
       "interval_nll": 2.048041824047285,
-      "coverage50": 0.5406626506024097,
+      "coverage50": 0.5416666666666666,
       "coverage95": 1.0,
-      "measured_absolute_log_error": 1.665469405091923,
+      "measured_absolute_log_error": 1.6705970977658344,
       "checks": true,
       "radial_folds": 1,
       "minimum_support": 0

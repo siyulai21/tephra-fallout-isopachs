@@ -1751,7 +1751,9 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 127
+    ash, = aso["KAM-M-2"]
+    assert endpoints(ash) == endpoints(expanded_rows("aso-4")["KAM-M-2"]) == (5, 5)
+    assert ash["SectionCompleteness"] == "complete" and "9.50–9.55" in ash["Reference"]
     kabuto, = read(DATA / "audits/Aso-4/occurrence-review/mizuho.csv")
     assert aso["MIURA95-3"] == [kabuto]
     assert endpoints(kabuto) == endpoints(expanded_rows("aso-4")["MIURA95-3"]) == (2, 2)
@@ -1777,7 +1779,14 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 127
+    assert toya.keys() == survey.keys()
+    for key, limit in zip(("1-2", "1-3", "1-6", "M-1", "M-3"), (20, 50, 17, 10, 5), strict=True):
+        site = "KAM-" + key
+        ash, = toya[site]
+        assert ash["Kind"] == survey[site]["Kind"] == "upper_limit"
+        assert ash["Limit_cm"] == survey[site]["Limit_cm"] == str(limit)
+    for site, cm in (("HKTO-04", 10), ("HKTO-05", 10), ("HKTO-06", 30)):
+        assert endpoints(toya[site][0]) == endpoints(survey[site]) == (cm, cm)
     for field in read(DATA / "audits/toya/ottomo.csv"):
         key = field["EvidenceID"]
         assert toya[key] == [field]
@@ -2504,8 +2513,24 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
                 editions = {e["file"]: e for e in case["previous_inputs"]}
                 ohrid = read(DATA / editions["replay/campanian-ignimbrite-pre-aegean398-fitting.csv"][table])
                 marine = read(DATA / editions["replay/campanian-ignimbrite-pre-ohrid-fitting.csv"][table])
-                assert current[:-2] == ohrid
-                assert [r[field] for r in current[-2:]] == ["U1598A", "U1599A"]
+                stations = read(DATA / "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv")
+                revised = {r["EvidenceID"] for r in stations if r["prior_kind"]}
+                extra = [r["EvidenceID"] for r in stations if not r["prior_kind"]]
+                assert [r[field] for r in current[len(ohrid):]] == ["U1598A", "U1599A", *extra]
+                for before, after in zip(ohrid, current[:len(ohrid)], strict=True):
+                    key = before[field]
+                    if key not in revised:
+                        assert before == after
+                        continue
+                    allowed = {"Reference", "Lon", "Lat"}
+                    if key == "S2-Romania1":
+                        allowed = {"Reference", "Kind", "Limit_cm", "Lower_cm", "Upper_cm", "ThicknessCompleteness"}
+                        assert endpoints(after) == (10, 30)
+                    assert {k for k in before if before[k] != after[k]} <= allowed
+                for station in stations:
+                    point, = (r for r in current if r[field] == station["EvidenceID"])
+                    assert (point["Lon"], point["Lat"], point["Kind"]) == (
+                        station["lon"], station["lat"], station["kind"])
                 current = ohrid
                 cores = {"OH-Co1200", "OH-Co1201"}
                 assert [r for r in current if r[field] not in cores] == [
