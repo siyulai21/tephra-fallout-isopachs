@@ -22,11 +22,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.6565 | 68.0% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/Joint) | 0.6565 | 68.0% |
 | [US2-A](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-2/US2-A) | 0.6565 | 68.0% |
 
 No separate excess map is supported. A subtotal can omit fallout. US2-A is the only mappable package. Anafi adds a 20 cm marine bed east of the two Anhydros minima. Its pulse is unresolved. The single field is sensitive to this correlation and extrapolation.
@@ -42,7 +44,7 @@ The soft volume range is 0.9855–3.942 km³, based on the whole-section single 
 | Spatial blocks | 11 / 11 | 2.798 | 2.132 |
 | Outer quarter | 6 / 6 | 3.968 | 3.301 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

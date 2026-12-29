@@ -27,21 +27,25 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (CIA). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 138 | 30.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 37.06 | 26.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 138 | 30.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 37.06 | 26.5% |
 | [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2452 | 37.3% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1605 | 48.3% |
 | [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 4.927 | 0.0% |
 | [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.512 | 5.8% |
 | [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.585 | 13.8% |
 | [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 28.14 | 32.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 100.9 | 31.8% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 100.9 | 31.8% |
 
-All 250 complete sections constrained unassigned fallout. 82 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The three Rainier beds and the Palmer Lake ceiling constrain the whole climactic blanket. None separates distal fine pumice from co-ignimbrite ash. The bulk of joint volume remains unassigned.
+All 250 complete sections constrained unassigned fallout. 82 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The three Rainier beds and the Palmer Lake ceiling constrain the whole climactic blanket. None separates distal fine pumice from co-ignimbrite ash. The bulk of joint volume remains unassigned.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -52,7 +56,7 @@ The soft volume range is 68.45–273.8 km³, based on the whole-section single f
 | Spatial blocks | 54 / 54 | 1.247 | 1.219 |
 | Outer quarter | 24 / 24 | 1.061 | 0.909 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

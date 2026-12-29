@@ -24,17 +24,21 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (P14C, P14E, P14F, P14G, P14H, P14I, P14J, P14K, P14L, P14M, P14N, P14O, P14P, P14Q). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown. Unresolved correlations (Sa-1pfa) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.494 | 56.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.747 | 63.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.494 | 56.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.747 | 63.9% |
 | [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.8905 | 53.3% |
 | [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8562 | 74.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.747 | 54.0% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.747 | 54.0% |
 
-All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
+All 70 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. Fine fallout between the mapped P14A and P14D beds may contribute. The distal southeast spread is poorly constrained offshore.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -45,7 +49,7 @@ The soft volume range is 4.067–16.27 km³, based on the whole-section single f
 | Spatial blocks | 34 / 61 | 0.648 | 0.520 |
 | Outer quarter | 16 / 16 | 1.072 | 1.150 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

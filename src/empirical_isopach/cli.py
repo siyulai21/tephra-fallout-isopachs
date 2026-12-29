@@ -42,8 +42,8 @@ def main(argv=None):
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
     sections = commands.add_parser("sections", help="Reconstruct registered section and joint SPS fields")
     sections.add_argument("slug", help="Eruption slug in the catalogue")
-    sections.add_argument("--known-beds", action="store_true",
-                          help="Test conditional accounting for sparse beds in a joint fit")
+    sections.add_argument("--known-beds", action="store_true", default=True,
+                          help="Account for sparse beds in joint SPS (included by default)")
     sections.add_argument("--output", type=Path, required=True, help="Empty or new directory")
     joint = commands.add_parser("joint", help="Develop a joint field from a phase register")
     joint.add_argument("source", help="Slug with registered phases_file or source phase CSV")
@@ -124,8 +124,8 @@ def main(argv=None):
             result = export(args.slug, args.output, known_beds=args.known_beds)
         except (ValueError, FileNotFoundError) as exc:
             parser.error(str(exc))
-        if args.known_beds:
-            print("Development scenario.", result["update"]["sparse"]["scope"])
+        if sparse := result["update"].get("joint", {}).get("sparse"):
+            print(sparse["scope"])
         for key, volume in result["volumes_km3"].items():
             print(f"{key}  {volume:.6g} km³")
         return

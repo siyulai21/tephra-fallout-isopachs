@@ -23,11 +23,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.6818 | 33.5% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/Joint) | 0.6818 | 33.5% |
 | [472_ASH](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_ASH) | 0.1081 | 22.0% |
 | [472_PRIM](https://siyulai21.github.io/tephra-fallout-isopachs/#vesuvius-pollena-472/472_PRIM) | 0.5737 | 35.7% |
 
@@ -42,7 +44,7 @@ The soft volume range is 0.6104–2.442 km³, based on the whole-section single 
 | Spatial blocks | 37 / 37 | 0.449 | 0.567 |
 | Outer quarter | 9 / 9 | 0.644 | 0.647 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

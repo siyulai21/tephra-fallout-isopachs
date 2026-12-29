@@ -23,15 +23,19 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped subtotal. Sparse beds (BU1) have local constraints only. Their volume is missing from this sum.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.7987 | 55.6% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/Joint) | 0.7987 | 55.6% |
 | [P1A](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1A) | 0.7594 | 55.6% |
 | [P1C](https://siyulai21.github.io/tephra-fallout-isopachs/#pelee-p1/P1C) | 0.03936 | 55.2% |
 
 No separate excess map is supported. A subtotal can omit fallout. Only one positive location remains after P1A and P1C. Limits on basal ash cannot define another dispersal direction.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -39,10 +43,10 @@ The soft volume range is 0.2064–0.8256 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 4 / 4 | 0.479 | 0.442 |
+| Spatial blocks | 4 / 4 | 0.732 | 0.442 |
 | Outer quarter | 0 / 0 | — | — |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

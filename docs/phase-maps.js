@@ -10,9 +10,26 @@ function preparePhases(data, event) {
   if (data.slug !== event.slug || data.sha256 !== event.joint.sha256 ||
       data.method !== "anchored segmented exponential") throw Error("Different phase edition");
   const records = data.readings.map(row => Object.fromEntries(data.columns.map((col, i) => [col, row[i]])));
+  const sparse = data.update.sparse;
+  if (!sparse || sparse.kind !== event.joint.scope ||
+      (data.components.Unassigned && data.components["Pooled known"]))
+    throw Error("Inconsistent sparse phase accounting");
+  const budget = new Map(sparse.local_budgets.map(row => [row.section, row]));
+  const known = new Set(sparse.known);
+  const mixed = new Set(sparse.mixed_evidence);
   const logs = new Map();
   for (const row of records) {
     const key = row.SectionID.trim();
+    const direct = row.PhaseAttribution === "certain" &&
+      ["single_phase", "phase_subset"].includes(row.SequenceScope) &&
+      row.Phases.trim().split("+").every(name => known.has(name));
+    row.sparse_use = mixed.has(row.EvidenceID.trim())
+      ? (data.components.Unassigned ? "Combined lower bound on mapped phases plus excess" : "Mixed package")
+      : direct && budget.has(key) ? ({
+        conditional_pool: "Conditional pool of sparse phases",
+        shared_excess: "Sparse bed within unassigned excess",
+        local_only: "Local constraint only, no mapped contribution"
+      })[sparse.kind] : "";
     if (!logs.has(key)) logs.set(key, []);
     logs.get(key).push(row);
   }
@@ -26,7 +43,8 @@ function preparePhases(data, event) {
   const keys = Object.keys(event.menu);
   if (keys.length !== Object.keys(data.layers).length || keys.some(k => !Object.hasOwn(data.layers, k)))
     throw Error("Different phase menu edition");
-  return {...data, records, logs, keys, menu: event.menu};
+  return {...data, records, logs, keys, budget, menu: event.menu,
+          columns: [...data.columns, "sparse_use"]};
 }
 
 function sourceValue(r) {
@@ -54,6 +72,12 @@ function logPopup(site) {
       : "This section constrained the fit without supplying a positive difference.";
     role.append(element("small", initial));
   }
+  if (site.budget) {
+    const b = site.budget;
+    if (b.carrier) role.append(element("div", b.carrier + " at this location · " + fmt(b.carrier_cm) + " cm"));
+    if (b.deficit_cm > 1e-8) role.append(element("small", "Sparse bed shortfall · " +
+      fmt(b.deficit_cm) + " cm. This local difference adds no separate volume."));
+  }
   if (site.components) {
     role.append(element("div", "Modelled at this section (cm)"));
     for (const [name, value] of site.components)
@@ -67,7 +91,8 @@ function logPopup(site) {
     part.append(element("div", r.PhaseAttribution + " attribution · " + r.SectionCompleteness + " section"));
     const op = {package: "Named constraint", mixture: "Alternatives", floor: "Floor on",
                 cap: "Ceiling on", section: "Section only"}[r.operator];
-    role.append(element("div", [phase, op, r.mapped, r.section_use].filter(Boolean).join(" · ")));
+    const mapped = r.sparse_use && op === "Section only" ? "" : op;
+    role.append(element("div", [phase, mapped, r.mapped, r.sparse_use, r.section_use].filter(Boolean).join(" · ")));
     const link = element("a", r.EvidenceID + " · row " + r.source_row);
     link.href = byId("phases").href + "#L" + r.source_row;
     link.target = "_blank";
@@ -101,12 +126,17 @@ function phaseRows(data, key, all, constraints = false) {
       const kind = lo === hi ? "measurement" : lo === 0 ? "upper_limit"
         : Number.isFinite(hi) ? "interval" : "lower_limit";
       rows.push({lon: +first.Lon, lat: +first.Lat, site_name: first.Site, site_id: id,
-        log, origin, selected,
+        log, origin, selected, budget: data.budget.get(id),
         components: data.fitted[id] && data.component_order.map((name, i) => [name, data.fitted[id][i]]),
         fit: data.section_fit?.[id], seed: data.residual[id], qualifier: kind, thickness_cm: lo || hi, lower_cm: lo, upper_cm: hi});
     };
     if (all) {
       for (const r of log) add(...ends(r), r.Phases, [r]);
+    } else if (key === "Pooled known" && !constraints) {
+      const b = data.budget.get(id);
+      if (!b) continue;
+      add(b.lower_cm, b.upper_cm ?? Infinity, "Sparse bed constraint",
+          log.filter(r => r.sparse_use === "Conditional pool of sparse phases"));
     } else if (key === "Unassigned" && !constraints) {
       // Only positive initial differences define the excess footprint.
       // The complete-section fit and CSV also include zero-difference sites.
@@ -141,7 +171,15 @@ function describePhase(data, key, all) {
   const c = data.components[key];
   const sum = ["Joint", "Subtotal"].includes(key);
   let info;
-  if (sum) {
+  const sparse = data.update.sparse;
+  const pool = key === "Pooled known";
+  if (pool) {
+    info = "The pooled beds have a common footprint. Their individual areas and volumes are unresolved.";
+  } else if (key === "Joint" && sparse.kind === "conditional_pool") {
+    info = "The named maps and conditional pool add at every location.";
+  } else if (key === "Joint" && sparse.kind === "local_only") {
+    info = "The mapped phases form a subtotal. The omitted beds still constrain local thickness.";
+  } else if (sum) {
     info = key === "Joint" && data.components.Unassigned
       ? "The named fields and conditional excess add at every location."
       : "This sum covers the named packages only. Other fallout may be missing.";
@@ -160,11 +198,16 @@ function describePhase(data, key, all) {
     info = "Markers show directly attributed readings for this package. Section totals constrain phase amounts and reach through their sum. Choose section totals to inspect them.";
   }
   byId("row-note").textContent = all ? "Colours refer to individual beds. Select a site for the source log."
+    : pool ? "One constraint per log combines distinct sparse beds. Select a marker to see each source reading and the fitted pool."
     : key === "Unassigned" ? "Squares show inferred positive excess used to build the initial footprint. Choose section totals for all complete constraints."
     : sum ? "Markers give field section totals and bounds for context. A partial stack gives a minimum. Select a site for its beds."
     : "Select a marker to inspect its section, assignment and source.";
   const warnings = [];
   const total = data.layers.Joint.km3;
+  if (field.members.includes("Pooled known"))
+    warnings.push("Conditional pool. No independent thin-side bracket. Both reach and volume depend on assumed dispersal.");
+  if (sparse.kind === "local_only" && key === "Joint")
+    warnings.push("This subtotal excludes unmapped beds (" + sparse.known.join(", ") + ").");
   if (field.members.some(k => data.components[k].screen === "one-sided scenario"))
     warnings.push("A component lacks a resolved thin-side band. Its volume depends on the assumed missing fraction and model slope.");
   if (c && c.screen === "model-slope") warnings.push("Only one interval between contours supports the outer estimate.");
@@ -189,7 +232,7 @@ function describePhase(data, key, all) {
     field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
   const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
-  const messages = ["Exploratory fit. Errors compare the joint total with the whole deposit model on matched measured sections. Individual components lack independent validation."];
+  const messages = ["Primary joint SPS. Held-out errors compare the joint sum with the single field on the same measured sections. Individual components lack independent validation."];
   for (const d of ["block", "distal"]) {
     const s = errors.find(r => r.design === d);
     const label = d === "block" ? "Spatial blocks" : "Outer quarter";

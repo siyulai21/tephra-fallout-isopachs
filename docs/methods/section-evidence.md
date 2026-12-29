@@ -2,7 +2,7 @@
 
 [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Sequence volumes](../../comparisons/principal-volumes.csv) · [Individual volumes](../../comparisons/joint-volumes.csv) · [Joint scores](../../comparisons/joint-scores.csv)
 
-The same register now supplies the primary single field and any mappable components. **Single field** always targets the sequence, including at Kikai–Akahoya, Neltume, Huilo and Enco. **Joint phases** opens first when the fit resolves several packages or a package and unassigned fallout. A named subtotal can omit fallout. **Source survey** preserves the earlier signed result for its original target, which can be one unit.
+The same register now supplies the primary single field and any mappable components. **Single field** always targets the sequence, including at Kikai–Akahoya, Neltume, Huilo and Enco. **Joint fit** opens first when the fit resolves several packages, including a [conditional pool](known-beds.md), or a package and unassigned fallout. A named subtotal can omit fallout. **Source survey** preserves the earlier signed result for its original target, which can be one unit.
 
 The single field and joint sum are alternative reconstructions. Never add their volumes. No result here identifies an unassigned deposit as co-ignimbrite ash or supplies a joint uncertainty interval.
 
@@ -12,7 +12,7 @@ The single field and joint sum are alternative reconstructions. Never add their 
 2. Treat a complete undifferentiated log as evidence on the sum, regardless of correlation confidence. The [intake rules](../NEW_ERUPTION.md) classify lower-only readings as partial. Even if a research table labels a minimum complete, the solver infers no finite ceiling. A partial log never establishes absence.
 3. Fit A+B jointly when both fields exist. Their nonnegative sum constrains each member from above when a finite upper endpoint exists. Never split a pooled bed equally. If B is missing from the model, only the upper bound can constrain A. A direct A reading can put a floor on an inseparable A+B map. An explicit A|B alternative uses an equal likelihood mixture when both interpretations are evaluable. Unknown attribution contributes to section evidence without identifying a phase.
 4. Share one unit of weight across visits to a coordinate. Divide the visit weight between a derived total and its direct bed evidence when both enter. Share the bed weight between readings. Do not count initial excesses as independent measurements.
-5. Use the [published initialization](joint-sps.md#how-complete-sections-constrain-the-footprint) with positive differences seeding an excess field only when independently mappable. Complete sections with no remaining thickness still constrain it. Without an excess map, an unresolved whole section can cap the represented subtotal. It cannot force the mapped phases to fill missing units.
+5. Use the [published initialization](joint-sps.md#how-complete-sections-constrain-the-footprint) with positive differences seeding an excess field only when independently mappable. Complete sections with no remaining thickness still constrain it. Without an excess map, an unresolved whole section can cap the represented subtotal. Distinct sparse beds then enter the [conditional pooling step](known-beds.md). It cannot force the mapped phases to fill missing units.
 
 For example, a complete 10 cm section containing a resolved A+B interval of 6–8 cm leaves at most 4 cm for everything else. Even if the model currently predicts just 2 cm for A+B, those other components cannot claim 8 cm of room without a penalty.
 
@@ -37,7 +37,7 @@ Here φ and Φ are the standard normal density and CDF, and φ with a subscript 
 
 Thresholds still locate positive observations, initialize parameters, centre log coordinates and weight bearings for steering. They do not become exact thickness targets in the primary fit. The optional peak correction requires direct measurements. For a steered field with angular zoom z ≥ 1, the penalty on reversal of the native log-radius slope begins when steering cancels 0.85/z^(1/4) of that decline. This regularizes very narrow tips. It leaves the broad-plume penalty unchanged and does not set a minimum absolute thinning rate. A terminal band needs finite thin-side evidence at every tier. When that fails for a field with minima, the traditional threshold ranks may delimit a **one-sided scenario**. This conditional extrapolation reports zero verified thin-side support. Both angle and volume can be sensitive to the preservation prior. With neither a bracket nor a usable scenario, withhold the map. Only the signed source survey retains the point convention for historical replay.
 
-**Joint field.** Fit a log amplitude and a smooth change in radial reach per field. Each component starts from its own footprint. The whole-section field contributes a soft volume range of half to twice its estimate on the sum, once. It supplies no phase direction. All components use the same bracketing and segmented law as the single field. A component can additionally use a single verified bracket and a model-based slope.
+**Joint field.** Fit a log amplitude and a smooth change in radial reach per field. Each component starts from its own footprint. The whole-section field contributes a soft volume range of half to twice its estimate on the sum, once. It supplies no phase direction. Resolved components use the single-field segmented law and can additionally use a single verified bracket and a model-based slope. A conditional sparse pool has a separate model-based join without independent thin-side support.
 
 At a finite section ceiling U, form the sum B after replacing each disjoint resolved package's prediction by the larger of that value and its reported lower endpoint. For a pooled bed apply this once to the sum. Penalize half the squared positive part of log(B/U)/σ in addition to the observation loss. Only components with room to change contribute derivatives of this penalty. A zero or negative initial remainder never becomes an observation of zero. The constraints are soft because section and model errors can be large.
 
@@ -104,11 +104,11 @@ The [previous results on 82 registers](https://github.com/siyulai21/tephra-fallo
 
 ## Sparse named beds in joint SPS
 
-The [optional known-bed fit](known-beds.md) reserves space for distinct beds without
+The [primary known-bed fit](known-beds.md) reserves space for distinct beds without
 individual maps. It tests whether an existing remainder can carry them. When no
 remainder exists, the fit can estimate a conditional pool from several sites or
 report only local constraints. A mapped subtotal can still omit known material.
-The published fit and single-field estimates are unchanged.
+The single-field estimate stays independent of this allocation.
 
 ## Reproduce
 

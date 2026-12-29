@@ -21,17 +21,19 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess only. No distinct sparse beds were identified for this field. Unresolved correlations (LU, MU) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Joint) | 0.03274 | 37.4% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Subtotal) | 0.005865 | 16.5% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Joint) | 0.03274 | 37.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Subtotal) | 0.005865 | 16.5% |
 | [LU1.1+LU1.2](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.1%2BLU1.2) | 0.00197 | 2.6% |
 | [LU1.3+LU1.4+LU1.5](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.3%2BLU1.4%2BLU1.5) | 0.0008622 | 35.2% |
 | [LU1.6](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU1.6) | 0.001942 | 25.7% |
 | [LU2.1+LU2.2+LU2.3+LU2.4](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/LU2.1%2BLU2.2%2BLU2.3%2BLU2.4) | 0.001091 | 10.6% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02687 | 42.0% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#tajogaite-2021/Unassigned) | 0.02687 | 42.0% |
 
 All 265 complete sections constrained unassigned fallout. 265 supplied positive differences for the initial shape. The initial footprint was stationary. Overlapping pulses and distal fine ash could contribute. Measurements stop at the coastline, leaving the inferred southwest spread largely untested.
 
@@ -44,7 +46,7 @@ The soft volume range is 0.0163–0.06518 km³, based on the whole-section singl
 | Spatial blocks | 263 / 263 | 0.608 | 0.535 |
 | Outer quarter | 72 / 72 | 1.203 | 1.063 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

@@ -25,16 +25,18 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess only. No distinct sparse beds were identified for this field. Unresolved correlations (BasalCoarse, BasalFine, T1fall, T2) add no separate volume.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 71.28 | 71.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 19.08 | 55.0% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 71.28 | 71.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 19.08 | 55.0% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.6231 | 90.3% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3805 | 56.0% |
 | [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 18.08 | 53.7% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 52.2 | 77.2% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 52.2 | 77.2% |
 
 All 75 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
 
@@ -49,7 +51,7 @@ The soft volume range is 28.04–112.2 km³, based on the whole-section single f
 | Spatial blocks | 63 / 63 | 1.568 | 1.412 |
 | Outer quarter | 30 / 30 | 1.427 | 1.545 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

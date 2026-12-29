@@ -27,19 +27,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (A0, A2, D). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 141.5 | 9.5% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.526 | 10.6% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 141.5 | 9.5% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.526 | 10.6% |
 | [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4477 | 12.4% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04178 | 83.8% |
 | [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.878 | 5.1% |
 | [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.159 | 12.1% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 134.9 | 9.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 134.9 | 9.4% |
 
-All 100 complete sections constrained unassigned fallout. 97 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Lake Shinji, the Nishikawatsu trenches and the Kyushu beds constrain undivided K-Ah. Only the basal 20 cm at Kokubu supplies a minimum. Partial ceilings cannot bound the whole sequence. The WB6 patch supports occurrence alone. None isolates opening Unit A.
+All 100 complete sections constrained unassigned fallout. 97 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Lake Shinji, the Nishikawatsu trenches and the Kyushu beds constrain undivided K-Ah. Only the basal 20 cm at Kokubu supplies a minimum. Partial ceilings cannot bound the whole sequence. The WB6 patch supports occurrence alone. None isolates opening Unit A.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -52,7 +56,7 @@ The soft volume range is 77.54–310.1 km³, based on the whole-section single f
 | Spatial blocks | 85 / 85 | 1.123 | 1.550 |
 | Outer quarter | 55 / 55 | 1.794 | 2.764 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

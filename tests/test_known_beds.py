@@ -76,7 +76,7 @@ def case(slug):
 
 def test_okmok_disjoint_pool_no_excess_and_volume_conservation():
     t = case("okmok-ii")
-    sec, _, base, joint, _ = evidence.reconstruct(t, resolution=(161, 240))
+    sec, _, base, joint, _ = evidence.reconstruct(t, resolution=(161, 240), known_beds=False)
     model, b, status = known.complete(t, sec, base, joint)
     assert status == "conditional pool" and b.labels == ("A1", "A2")
     assert EXCESS not in model.owners and known.POOL not in joint.owners
@@ -94,7 +94,7 @@ def test_okmok_disjoint_pool_no_excess_and_volume_conservation():
 
 def test_existing_excess_has_no_second_carrier():
     t = case("fuji-1707")
-    sec, _, base, joint, _ = evidence.reconstruct(t, resolution=(161, 240))
+    sec, _, base, joint, _ = evidence.reconstruct(t, resolution=(161, 240), known_beds=False)
     model, b, status = known.complete(t, sec, base, joint)
     assert status.startswith("shared remainder") and b.floors()
     assert model.owners == joint.owners
@@ -116,3 +116,44 @@ def test_mixed_plus_unmapped_observations_do_not_spend_remainder_twice():
     assert np.exp(extra[4][1]) == pytest.approx(13.)
     with pytest.raises(ValueError):
         known.inventory(t, ("A", known.POOL))
+
+
+def test_new_observations_promote_units_and_shrink_then_retire_the_pool():
+    # A progressively better exposed synthetic section. The same driver also
+    # sees the sparse version when a spatial fold removes enough reports.
+    xy, z, rows = [], [], []
+    for i in range(18):
+        angle, r = i * 2.4, 1. + i * 1.7
+        for j, phase in enumerate("ABC"):
+            xy.append([r * np.sin(angle), r * np.cos(angle)])
+            z.append(5. - .16 * r - .4 * j + .035 * xy[-1][j % 2])
+            rows.append(Reading(f"{i}-{phase}", f"s{i}", phase, "single_phase", "certain",
+                                (np.exp(z[-1]),), "complete"))
+    zero = np.zeros(len(z))
+    table = PhaseTable(Observations(np.array(xy), np.array(z), zero.astype(bool),
+                                    zero, np.arange(len(z))), tuple(rows), (0., 0.), "synthetic")
+    for sparse in ("BC", "C", ""):
+        selected = table.select([r.phases not in sparse or i//3 % 3 == 0 for i, r in enumerate(rows)])
+        _, single, base, joint, info = evidence.reconstruct(selected, resolution=(81, 120))
+        detail = info["joint"]["sparse"]
+        assert detail["known"] == tuple(sparse)
+        assert joint.owners.count(known.POOL) == bool(sparse)
+        assert set(joint.owners) - {known.POOL} == set("ABC") - set(sparse)
+        assert detail["kind"] == ("conditional_pool" if sparse else "mapped_only")
+        assert joint.volume_km3 == pytest.approx(sum(joint.volumes.values()))
+        from src.empirical_isopach.joint_sps import validation
+        results = list(validation.records(table, single.components[0], base, joint))
+        first = next(row for row in results if row["scope"] == "section")
+        assert first["free"] == pytest.approx(base.log_total(table.data.xy[:1])[0])
+        assert first["joint"] == pytest.approx(joint.log_total(table.data.xy[:1])[0])
+
+
+def test_sparse_labels_distinguish_carriers_and_forbid_double_counting():
+    # The excess can outlast the last sparse bed without keeping ownership.
+    assert known.inventory(register(), ("A", "B", EXCESS)).labels == ("C",)
+    assert known.inventory(register(), ("A", "B", "C", EXCESS)).labels == ()
+    assert known.classification(("A", EXCESS), ("B",)) == "shared_excess"
+    assert known.classification(("A", EXCESS), ()) == "unassigned_only"
+    assert known.classification(("A",), ("B",)) == "local_only"
+    with pytest.raises(ValueError, match="twice"):
+        known.classification(("A", EXCESS, known.POOL), ("B",))

@@ -349,7 +349,8 @@ def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_
     assert set(notes) == {r["eruption"] for r in layer_rows}
     with (export.ROOT / "comparisons/joint-volumes.csv").open(newline="") as f:
         for row, public in zip(layer_rows, csv.DictReader(f), strict=True):
-            for key in ("eruption", "layer", "estimator", "product_sha256", "phase_sha256"):
+            for key in ("eruption", "layer", "estimator", "product_sha256", "phase_sha256",
+                        "joint_scope", "layer_label", "sparse_beds", "unresolved_correlations"):
                 assert row[key] == public[key]
             assert float(public["volume_km3"]) == pytest.approx(row["volume_km3"], rel=1e-12)
             assert public["prior_source"] == row["prior_source"]
@@ -419,6 +420,8 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         single = json.loads((docs / "sections" / f"{slug}.json").read_bytes())
         assert event["km3"] == pytest.approx(single["km3"])
         assert event["opening"] in {"Joint", "Single"}
+        if event["opening"] == "Single":
+            assert event["opening_km3"] == pytest.approx(single["km3"])
         assert event["year"] is not None
         for row in single["rows"]:
             for number in row["source_rows"].split(" | "):
@@ -426,6 +429,9 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
                 assert phase and citation
         if "joint" in props:
             packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
+            assert event["joint_kind"] == packet["update"]["sparse"]["kind"]
+            if event["opening"] == "Joint":
+                assert event["opening_km3"] == pytest.approx(packet["layers"]["Joint"]["km3"])
             assert detail["menu"].keys() == packet["layers"].keys()
             keys = list(detail["menu"])
             totals = [k for k in ("Subtotal", "Unassigned", "Joint") if k in keys]
@@ -501,7 +507,20 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     if (["Joint", "Subtotal"].includes(key)) continue;
     const rows = phaseRows(data, key, false);
     assert.ok(rows.length);
-    if (key === "Unassigned") {
+    if (key === "Pooled known") {
+      assert.equal(data.update.sparse.kind, "conditional_pool");
+      assert(!data.components.Unassigned);
+      assert.equal(rows.length, data.budget.size);
+      assert(data.menu[key].includes("Conditional pool"));
+      for (const row of rows) {
+        assert(row.selected.length > 0);
+        assert(row.selected.every(r => r.Phases.split("+").every(k => data.update.sparse.known.includes(k))));
+        assert.equal(row.lower_cm, row.budget.lower_cm);
+        assert.equal(row.upper_cm, row.budget.upper_cm ?? Infinity);
+        assert.equal(row.budget.carrier, key);
+      }
+    } else if (key === "Unassigned") {
+      assert(data.menu[key].includes(data.update.sparse.known.length ? "with sparse beds" : "excess only"));
       assert.deepEqual(rows.map(r => r.site_id).sort(), Object.keys(data.residual).sort());
       assert.equal(phaseRows(data, key, false, true).length, data.reach.sections);
       for (const row of rows) {

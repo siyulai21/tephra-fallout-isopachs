@@ -25,14 +25,18 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped subtotal. Sparse beds (B, C1, IA) have local constraints only. Their volume is missing from this sum.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Joint) | 0.3779 | 22.9% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/Joint) | 0.3779 | 22.9% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#askja-1875/D) | 0.3779 | 22.9% |
 
 No separate excess map is supported. A subtotal can omit fallout. The mapped D fall cannot represent all the opening beds or C fallout. Most sections give minima. Inspect the sharp 16 cm tip and the low coverage of measured totals.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -43,7 +47,7 @@ The soft volume range is 0.2374–0.9498 km³, based on the whole-section single
 | Spatial blocks | 1 / 1 | 0.183 | 0.683 |
 | Outer quarter | 1 / 1 | 0.212 | 0.643 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

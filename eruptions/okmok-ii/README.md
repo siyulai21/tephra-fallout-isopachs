@@ -29,18 +29,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Conditional pool of sparse phases (A1, A2). One mapped contribution, with no separate excess. Its reach and volume depend on the assumed dispersal.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 0.2644 | 55.3% |
+| [Joint sum with conditional pool](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 0.8741 | 19.8% |
 | [B1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B1) | 0.01146 | 26.5% |
 | [B2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B2) | 0.04511 | 30.6% |
 | [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C1) | 0.1008 | 59.2% |
 | [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C2) | 0.01294 | 62.1% |
 | [C3](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C3) | 0.09411 | 65.6% |
+| [Conditional pool of sparse phases (A1 + A2)](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Pooled%20known) | 0.6097 | 4.4% |
 
-No separate excess map is supported. A subtotal can omit fallout. Some early A units lack separate fields. Four positive locations cannot resolve their footprint independently of the B and C units.
+The pooled contribution has no independent thin-side bracket. Its slope is model-based. In the first pooled reconstruction of A1 + A2, six detections and 13 upper limits left the northward reach uncertain. About 58% of the pool volume lay beyond the farthest detection. OK-A09 had a prediction of 2.69 cm against a 0.4 cm upper limit.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -48,10 +53,10 @@ The soft volume range is 0.2493–0.9974 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 3 / 3 | 0.622 | 1.219 |
-| Outer quarter | 1 / 1 | 0.571 | 1.845 |
+| Spatial blocks | 3 / 3 | 0.346 | 1.219 |
+| Outer quarter | 1 / 1 | 0.514 | 1.845 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

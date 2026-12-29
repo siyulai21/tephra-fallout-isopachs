@@ -26,19 +26,23 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (Coignimbrite, E). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 359.1 | 35.6% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.96 | 81.7% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 359.1 | 35.6% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 16.96 | 81.7% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 5.336 | 75.3% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 6.079 | 83.2% |
 | [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.164 | 92.6% |
 | [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 4.377 | 84.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 342.2 | 33.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 342.2 | 33.3% |
 
-All 164 complete sections constrained unassigned fallout. 146 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The two Lake Ohrid terraces and both provisional Aegean Y-5 ties lack a Plinian versus co-ignimbrite split. B, C and D remain sparsely resolved. The joint estimate depends heavily on unassigned fallout.
+All 164 complete sections constrained unassigned fallout. 146 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. The two Lake Ohrid terraces and both provisional Aegean Y-5 ties lack a Plinian versus co-ignimbrite split. B, C and D remain sparsely resolved. The joint estimate depends heavily on unassigned fallout.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -51,7 +55,7 @@ The soft volume range is 232.2–928.7 km³, based on the whole-section single f
 | Spatial blocks | 122 / 144 | 1.476 | 1.601 |
 | Outer quarter | 52 / 52 | 0.577 | 0.911 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

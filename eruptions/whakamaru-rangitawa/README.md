@@ -22,15 +22,17 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess only. No distinct sparse beds were identified for this field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 963 | 48.3% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 486.7 | 38.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 963 | 48.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 486.7 | 38.3% |
 | [Basal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Basal) | 67.36 | 21.3% |
 | [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 419.4 | 41.0% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 476.3 | 58.6% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 476.3 | 58.6% |
 
 All 30 complete sections constrained unassigned fallout. 20 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ten logs separate the crystal-rich base from later fallout. The latter combines several pulses. The 2 cm bed at PS75/100-4 constrains undivided ash south of the main axis. Only eight of 28 measured sections could be scored in spatial blocks. The large offshore remainder has weak support.
 
@@ -43,7 +45,7 @@ The soft volume range is 511.1–2044 km³, based on the whole-section single fi
 | Spatial blocks | 8 / 28 | 1.179 | 3.335 |
 | Outer quarter | 9 / 9 | 2.168 | 2.228 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

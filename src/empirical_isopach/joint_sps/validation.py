@@ -48,10 +48,16 @@ def records(test, reference, free=None, joint=None):
             for name, logs in predictions.items():
                 if name.startswith("survey"):
                     z = logs[i, 0]
-                elif indices:
-                    z = logsumexp(logs[i, list(indices)])
                 else:
-                    continue
+                    # A sparse pool may first appear after the control fit.
+                    # Each model scores only the fields it actually owns.
+                    selected = indices
+                    if name == "free":
+                        selected = (tuple(range(len(free.owners))) if scope == "section"
+                                    else resolve(label, free.owners))
+                    if not selected:
+                        continue
+                    z = logsumexp(logs[i, list(selected)])
                 out[name] = z
                 out[name + "_error"] = z - np.clip(z, lo, hi)
             yield out

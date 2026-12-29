@@ -25,16 +25,20 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (A, R, S). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 7.916 | 6.8% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5513 | 37.2% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 7.916 | 6.8% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5513 | 37.2% |
 | [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5513 | 37.2% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 7.365 | 4.5% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 7.365 | 4.5% |
 
-All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
+All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -42,10 +46,10 @@ The soft volume range is 3.106–12.42 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 36 / 36 | 1.148 | 0.953 |
+| Spatial blocks | 36 / 36 | 1.146 | 0.953 |
 | Outer quarter | 17 / 17 | 0.993 | 1.017 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

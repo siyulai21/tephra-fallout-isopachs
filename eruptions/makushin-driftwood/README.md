@@ -23,11 +23,13 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3045 | 65.0% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3045 | 65.0% |
 | [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.06758 | 73.3% |
 | [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02691 | 74.3% |
 | [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1593 | 56.8% |
@@ -48,7 +50,7 @@ The soft volume range is 0.4497–1.799 km³, based on the whole-section single 
 | Spatial blocks | 23 / 23 | 0.875 | 0.559 |
 | Outer quarter | 6 / 6 | 1.877 | 1.015 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison

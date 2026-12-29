@@ -23,12 +23,14 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ### Joint SPS by phase
 
-The joint fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
+
+Unassigned excess with sparse beds (F1, F2, F4). The same field can carry those beds and other unresolved fallout. Their individual volumes are unknown.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Joint) | 232.5 | 49.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Subtotal) | 204.3 | 51.0% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Joint) | 232.5 | 49.0% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Subtotal) | 204.3 | 51.0% |
 | [F10](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F10) | 66.37 | 40.7% |
 | [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F3) | 6.148 | 37.9% |
 | [F5](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F5) | 4.791 | 39.5% |
@@ -36,9 +38,11 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 | [F7](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F7) | 6.032 | 50.0% |
 | [F8](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F8) | 17.99 | 25.9% |
 | [F9](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/F9) | 99.39 | 64.3% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Unassigned) | 28.24 | 34.7% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Unassigned) | 28.24 | 34.7% |
 
-All 40 complete sections constrained unassigned fallout. 21 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Seven units support maps, including F8 to the east and widespread F9 and F10. F1, F2 and F4 remain in the section evidence. The Auckland beds and Hawke Bay cores constrain undivided fallout. The two muddy intervals bound only the preserved share under local retention. The two clean beds carry mineral support.
+All 40 complete sections constrained unassigned fallout. 21 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Seven units support maps, including F8 to the east and widespread F9 and F10. F1, F2 and F4 remain in the section evidence. The Auckland beds and Hawke Bay cores constrain undivided fallout. The two muddy intervals bound only the preserved share under local retention. The two clean beds carry mineral support.
+
+[Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -49,7 +53,7 @@ The soft volume range is 147.6–590.2 km³, based on the whole-section single f
 | Spatial blocks | 35 / 35 | 1.325 | 1.343 |
 | Outer quarter | 15 / 15 | 1.438 | 2.675 |
 
-Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
+Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
 
 ## Source survey comparison
