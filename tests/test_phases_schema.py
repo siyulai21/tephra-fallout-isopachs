@@ -5402,11 +5402,14 @@ def test_nisyros_upper_pumice_fall_and_core_contacts():
         assert r["Upper_cm" if low > 0 else "Limit_cm"] == str(high)
 
 
-def test_nisyros_panel_registration():
+@pytest.mark.parametrize("slug,panels,dy_pt,vent_pt", [
+    ("nisyros-upper-pumice", "cd", 0, (198.736, 389.776)),
+    ("nisyros-lower-pumice", "ab", 240.949, (401.647 - 246.756, 217.038)),
+])
+def test_nisyros_panel_registration(slug, panels, dy_pt, vent_pt):
     import numpy as np
     from pyproj import Transformer
 
-    slug = "nisyros-upper-pumice"
     audit = DATA / "audits" / slug
     points = read(audit / "controls.csv")
     x, y, u, v = np.array([[float(p[k]) for k in ("PanelX", "PanelY", "MapX", "MapY")]
@@ -5422,17 +5425,17 @@ def test_nisyros_panel_registration():
     degrees = Transformer.from_crs(32635, 4326, always_xy=True)
 
     def location(x, y):
-        utm = np.array([4 * (x - 54), 4 * (y - 310), 1]) @ transform
+        utm = np.array([4 * (x - 54), 4 * (y + dy_pt - 310), 1]) @ transform
         return tuple(f"{a:.6f}" for a in degrees.transform(*utm))
 
-    vent = location(198.736, 389.776)
+    vent = location(*vent_pt)
     logs = sections(slug)
     for p in read(audit / "outcrops.csv"):
         row, = logs[p["EvidenceID"]]
-        cx, cy, dx, dy = (float(p[k]) for k in ("cX_pt", "cY_pt", "dX_pt", "dY_pt"))
-        assert location(cx, cy) == (row["Lon"], row["Lat"]) == (p["Lon"], p["Lat"])
+        x1, y1, x2, y2 = (float(p[panel + key]) for panel in panels for key in ("X_pt", "Y_pt"))
+        assert location(x1, y1) == (row["Lon"], row["Lat"]) == (p["Lon"], p["Lat"])
         assert vent == (row["Vent Lon"], row["Vent Lat"])
-        offset = np.array([dx - 246.756 - cx, dy - cy, 0]) * 4 @ transform
+        offset = np.array([x2 - 246.756 - x1, y2 - y1, 0]) * 4 @ transform
         assert round(np.linalg.norm(offset), 1) == float(p["Shift_m"])
 
 
@@ -5502,3 +5505,9 @@ def test_nisyros_lower_pumice_1991_label_registration():
                 z = transform[0] * complex(int(pick["X_px"]), -int(pick["Y_px"])) + transform[1]
                 assert tuple(f"{v:.6f}" for v in degrees.transform(z.real, z.imag)) == (
                     pick["Lon"], pick["Lat"])
+    logs = sections("nisyros-lower-pumice")
+    for key, x, y in [("GH-b", 506, 207), ("GH-c", 708, 231)]:
+        row, = logs[key]
+        east = 511000 + (1300 + x / 3 - 500.56) / .188747
+        north = 4053000 - (1530 + y / 3 - 290.24) / .18898
+        assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
