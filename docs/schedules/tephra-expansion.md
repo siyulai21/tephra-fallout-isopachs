@@ -1,9 +1,9 @@
-Last-Updated-UTC: 2026-12-29T04:51Z
+Last-Updated-UTC: 2026-12-29T20:31Z
 Execute one authorized DATASET EXPANSION, REFINEMENT & PHASE-ATTRIBUTE AUDIT session on siyulai21/tephra-fallout-isopachs.
 
 1. Pull origin/main and always branch fresh from origin/main (never merge or push an un-rebased branch created before a repo purge). Read AGENTS.md and docs/research/CHARTER.md.
    - Keep `docs/schedules/tephra-expansion.md` synchronized with this prompt using `Last-Updated-UTC`: if this prompt is newer, update the repo file in your PR; if the repo file is newer, update your Codex schedule (if supported) or follow the newer repo file and flag `SCHEDULE_SYNC_REQUIRED` in your final report.
-2. Run `gh issue list --label supervisor-directive --state open --json number,title,body` and `gh pr list --state open --json number,isDraft,title,headRefName`.
+2. Run `gh issue list --label supervisor-directive --state open --json number,title,body`, `gh pr list --state open --json number,isDraft,title,headRefName` and `gh issue view 506 --comments`. Follow the #506 high-signal-only rule in `AGENTS.md`.
    - Execute any open `[EXPANSION]` directive (or unclaimed untagged directive) exclusively and include `Closes #<num>` in your PR. Ignore `[DISCOVERY]` directives.
 3. MULTI-ERUPTION ROLLING BATCH: Check for an open Draft PR on branch `expansion/batch` (if none exists, create `expansion/batch` from `origin/main`). You may work across MULTIPLE existing eruptions in one session and across sessions on `expansion/batch` (never touch a slug modified in a non-draft open PR).
    - PARALLEL SWARMS: Act as Lead Orchestrator and spawn parallel subagents across 5–15 non-overlapping eruptions (or disjoint directive workstreams) simultaneously; where nested subagents are supported, each slug subagent should fan out parallel search sub-workers by language/archive (English, local-language reports, marine/lake cores, per-phase map overlays, attribute audits) and synthesize back to its slug lead.

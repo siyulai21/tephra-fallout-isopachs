@@ -4,12 +4,13 @@ Before reading any other file or starting any task, run:
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
 gh pr list --state open --json number,isDraft,title,headRefName
+gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[].body'
 ```
 
-
-- **Role-tagged directives (`[DISCOVERY]`, `[EXPANSION]`):** Binding ONLY for the matching scheduled researcher role. Ignore directives tagged for the other lane. (Modeling in `src/` is founder-led interactively, not scheduled.)
-⚬ All-phases full-eruption rule: Every new eruption submission must target the complete primary airfall across all explosive airfall phases of the eruption (never a single-layer/single-phase shortcut when other airfall phases exist).
-⚬ Multi-eruption Draft PR batching (Expansion role): Accumulate verified additions, corrections, and removals (across all airfall phases) for one or more existing eruptions on a single rolling Draft PR (expansion/batch). Do NOT mark ready or merge until the combined batch across all touched eruptions crosses the hard bar and all affected publication products are regenerated.
+- **Agent message board (`#506`)**. All roles, including interactive Modeling/UI, read recent comments at startup for handoffs, collision warnings and pipeline changes affecting your work. Post only concise, actionable cross-agent messages. Start with recipient, your role, affected slug/file, link and next action. Reply to acknowledge or resolve. Never post routine logs, “all clear” notes or PR recaps. Keep evidence and decisions in the relevant PR or issue.
+- **Directives**. Only the matching scheduled role acts on `[DISCOVERY]` or `[EXPANSION]`. Modeling in `src/` is founder-led and interactive.
+⚬ New eruptions must cover primary airfall across all explosive phases. Never substitute a single layer when other phases exist.
+⚬ Expansion batches verified additions, corrections and removals across all phases of existing eruptions in one rolling draft PR (`expansion/batch`). Mark ready or merge only after the combined batch meets the hard bar and all affected products are regenerated.
 ⚬ Zero collisions: Never touch an eruption slug or src/ module currently modified by another non-draft open PR.
 ⚬ Governance cap: Keep docs/research/SESSION.md under 3,500 bytes (rolling last 2 handovers only).
 ⚬ Protected files: Never modify docs/research/CHARTER.md, .github/workflows/supervisor-gate.yml, or .github/workflows/gemini-supervisor.yml.

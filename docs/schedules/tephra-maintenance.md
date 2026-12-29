@@ -1,8 +1,8 @@
-Last-Updated-UTC: 2026-12-28T23:50Z
+Last-Updated-UTC: 2026-12-29T20:31Z
 Execute one authorized REPOSITORY MAINTENANCE & COHERENCE session on siyulai21/tephra-fallout-isopachs.
 
 1. Pull `origin/main` and branch fresh on `maintenance/sync`. Read `AGENTS.md`, `docs/research/CHARTER.md`, and `docs/research/DECISIONS.md`. Keep `docs/schedules/tephra-maintenance.md` synced via `Last-Updated-UTC` (flag `SCHEDULE_SYNC_REQUIRED` if any schedule file is newer or updated).
-2. Run `gh issue list --label supervisor-directive --state open --json number,title,body` and `gh pr list --state open --json number,isDraft,title,headRefName`. Execute any open `[MAINTENANCE]` directive exclusively (`Closes #<num>`). Ignore `[DISCOVERY]`/`[EXPANSION]` directives and never touch files or slugs edited by another open PR.
+2. Run `gh issue list --label supervisor-directive --state open --json number,title,body`, `gh pr list --state open --json number,isDraft,title,headRefName` and `gh issue view 506 --comments`. Follow the #506 high-signal-only rule in `AGENTS.md`. Execute any open `[MAINTENANCE]` directive exclusively (`Closes #<num>`). Ignore `[DISCOVERY]`/`[EXPANSION]` directives and never touch files or slugs edited by another open PR.
 3. **Trace recent changes and their intention**: Find the last `[MAINTENANCE]` commit on `origin/main` (`git log --first-parent --grep='[MAINTENANCE]' -n 1 --format=%H`, else `origin/main~20`). Read every merged PR (title, body, files) and commit diff since then so you understand *what changed and why*—propagating intentional changes forward and never reverting an intentional removal or migration.
 4. **Think like a systems-coherence auditor** across the entire repository using three general lenses (do not limit yourself to obvious errors):
    - **Single source of truth**: Code, CLI, scripts, publication outputs, interactive atlas, schemas, tests, docs, and *all* agent lanes/instructions must tell one consistent story. Any disagreement—between code and docs, between what different agent lanes do, between generators and consumers, or between active and retired conventions—is a defect.

@@ -1,10 +1,10 @@
-Last-Updated-UTC: 2026-12-29T04:51Z
+Last-Updated-UTC: 2026-12-29T20:31Z
 Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallout-isopachs.
 
 
 1. Pull origin/main and always branch fresh from origin/main (never merge or push an un-rebased branch created before a repo purge). Read AGENTS.md and docs/research/CHARTER.md.
    - Keep `docs/schedules/tephra-discovery.md` synchronized with this prompt using `Last-Updated-UTC`: if this prompt is newer, update the repo file in your PR; if the repo file is newer, update your Codex schedule (if supported) or follow the newer repo file and flag `SCHEDULE_SYNC_REQUIRED` in your final report.
-2. Run `gh issue list --label supervisor-directive --state open --json number,title,body` and `gh pr list --state open --json number,isDraft,title,headRefName`.
+2. Run `gh issue list --label supervisor-directive --state open --json number,title,body`, `gh pr list --state open --json number,isDraft,title,headRefName` and `gh issue view 506 --comments`. Follow the #506 high-signal-only rule in `AGENTS.md`.
    - Execute any open `[DISCOVERY]` directive (or unclaimed untagged directive) exclusively and include `Closes #<num>` in your PR. Ignore `[EXPANSION]` directives.
 3. Otherwise, inspect `data/datasets.json` and `eruptions/README.md` to find and compile ONE new explosive airfall eruption missing from `eruptions/`, prioritizing regions, volcanic arcs, or magnitude/age classes that are currently underrepresented in the catalogue.
 4. FIELD & MULTI-PHASE STANDARDS (from `docs/NEW_ERUPTION.md`):
