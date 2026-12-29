@@ -1,10 +1,12 @@
 # Mazama field evidence
 
+The [distal transect](LAKE-TRANSECT.md) adds four sections from Washington to Alberta to the [Sycan and Sicamous edition](SYCAN.md). The [392-site survey](../../../eruptions/mazama/README.md) includes 58 measurements, 34 intervals, 133 minima and 167 ceilings. The [phase register](PHASES.md) contains 605 readings in 401 sections.
+
 [Three buried Rainier exposures](GUIDE.md) · [Source ledger](rainier-guide.csv) · [Provenance](rainier-guide-provenance.json)
 
-The current survey uses 384 observations. The 597-row phase register has SHA-256 `b2469bc88d55040f416d0175744d5b41133bb7b8aba554e8525d69e067853fab`. Earlier counts and hashes below refer to their respective editions.
+The Rainier survey used 384 observations. Its 597-row phase register had SHA-256 `b2469bc88d55040f416d0175744d5b41133bb7b8aba554e8525d69e067853fab`. Earlier counts and hashes below refer to their respective editions.
 
-The [current fit](../../../eruptions/mazama/README.md) uses **380 sites**. The [phase register](PHASES.md) covers 593 readings at 389 sections. See [Two Rivers and Killarney Lake](TWO-RIVERS.md), the [Washington and Alberta cores](PEAT-CORES.md), [Kweo pit](KWEO.md), [Blue Mountains and Oregon upland profiles](BLUES.md), [Paulina area](PAULINA.md), [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
+The earlier Two Rivers edition used **380 sites**. The [phase register](PHASES.md) covers 593 readings at 389 sections. See [Two Rivers and Killarney Lake](TWO-RIVERS.md), the [Washington and Alberta cores](PEAT-CORES.md), [Kweo pit](KWEO.md), [Blue Mountains and Oregon upland profiles](BLUES.md), [Paulina area](PAULINA.md), [Deschutes County](DESCHUTES.md), the [earlier Oregon profiles](OREGON-SOILS.md), [Glacier National Park](GLACIER-BOGS.md), [Mount Rainier](RAINIER.md) and [Paisley Cave 2](PHASES.md#paisley-cave-2) for changes since the 324-site survey.
 
 The 324-site survey removes the [30 m fen minimum](PHASES.md#round-meadow-pumice-and-the-excluded-fen-boring) and adds two Saanich drill sites, the Twin Lakes trench, five conditional [Montana limits](PHASES.md#montana-ash-beds) and 13 conditional [Idaho limits](PHASES.md#idaho-ash-beds) to the earlier climactic reconstruction. Each ceiling depends on local retention of fallout.
 

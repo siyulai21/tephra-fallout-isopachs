@@ -18,6 +18,10 @@ The former position, 37.70° E, 3.32° S, agrees after rounding. The [site row](
 
 [Baxter et al. (2023), Methods](https://doi.org/10.1038/s41586-023-06272-5) explain expansion on recovery and place DCH-67.55 at 67.55 m composite depth, equivalent to 62.36 m event-free depth. Use section identity across these depth scales. Park's two sharp margins enclose a roughly **0.3 mm** deposit. Keep 0.03 cm once as a complete local marker. The roughly 0.04 mm organic interruption provides no separate eruptive assignments or individual ash widths. The authors' rounded estimate stands. Exclude the overlying 2.5 cm shard tail attributed to wash-in or redistribution, the 0.5 cm sampling increment and the deeper 1 mm East African Rift tephra DCH-67.56. Neither a duplicate among the other five holes nor an independent fallout measurement in them follows from the composite sequence.
 
+## Effect of the position change
+
+At the earlier lake position the primary whole-section fit gives 1496.0833 km³. With the [revised inputs](../../../eruptions/ytt/README.md) it gives 1496.0788 km³, with 0.0144 cm predicted at the hole. Measured block and distal mean absolute log errors change by less than 0.0001 on 66 and five readings respectively. Omitting T062 gives 1539.4204 km³. The large effect of omitting an isolated distal station warrants more East African cores even though the shift within the lake has little effect.
+
 ## Other checks on 29 December 2026 UTC
 
 Cross-matching the [field ledger](second-review/sites.csv) by cruise, station and gear against the PANGAEA event lists in the [checksum file](chala-provenance.json) gave 44 matches, including occurrences and comparisons.

@@ -16,6 +16,14 @@ Register spot heights 1745 and 1633 from (739,1098.5) and (932,1209.5) to (318,1
 
 **Kurodake, Loc. 4.** The same authors identify B-Tm at this second locality on p. 89. Fig. 2 puts the bed at about 50 cm depth. Its 6 px band near (626,511) would imply about 1 cm by the 278 px depth axis. However, the two 1 cm ashes at Loc. 1 occupy about 6 and 11 px and the reported 20 cm separation occupies about 11 cm on that axis. A second inspection of the scan confirms the widths. Retain this occurrence without a numerical bound pending the original field log. Locs. 2, 3, 5, 6 and 7 show Ko-c2, unidentified Hkn or Ta-a without a measured B-Tm layer. [Sasaki et al. (2012)](https://doi.org/10.14866/ajg.2012s.0_100251) confirm B-Tm in parts of Haku-un Cirque. The soil depth cannot constrain the ash. Keep the separate [HK-15](japan.md) identification open.
 
+### Sensitivity to Chubetsu
+
+[Whole-section and joint results](../../../../eruptions/b-tm/README.md) · [Register](../../../inputs/b-tm-phases.csv)
+
+Omitting BT-CHU8 gives 33.150 km³ for the whole section and 27.283 km³ for the joint reconstruction. With 1 cm the estimates are 33.553 and 35.200 km³. The fitted whole section is just 0.60 cm at the new station. Block and distal mean absolute log errors on measurements change from 0.823 to 0.828 and 0.677 to 0.695, each set gaining one measurement.
+
+The joint change lies in the **unassigned volume**, which rises from 23.680 to 31.651 km³. P1 and P2 together fall from 3.603 to 3.549 km³. The ash supplies no new phase identification. Using 43.57755° N, 142.89451° E from the verbal distance gives 33.552 and 35.199 km³. Substituting the upper end of the later 1–2 cm description at the mapped location gives 33.954 and 35.437 km³. Adding or omitting the station matters far more for the joint estimate than the registration offset.
+
 ### Other station checks
 
 J-STAGE and CiNii searches included 白頭山 テフラ 北海道, 大雪山主稜線付近に分布する完新世テフラ, 白頭山 苫小牧 津波, 日本海 白頭山 and 一ノ目潟. [Okushiri](https://doi.org/10.5575/geosoc.2016.0042), Figs. 2–4, records intrusion into the ash by TS2, fragments in TS1 and poor continuity on the left bank. Recover intact contact pairs from the pit logs before transferring a thickness. At [Kiritappu](https://doi.org/10.4116/jaqua.58.303) the authors could not see the bed. Neither this nor the [Saroma](https://doi.org/10.4116/jaqua.40.423) cores ending in Ma-b establishes a ceiling. [Ichi-no-Megata](https://www.jstage.jst.go.jp/article/geosocabst/2024/0/2024_272/_pdf/-char/ja) has three recent short cores. Their event beds cannot refine the older long-core measurement.

@@ -1,6 +1,6 @@
 # Youngest Toba Tuff eruption (YTT)
 
-**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
+**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall including two Unit 2 ash beds with revised SO189/2 and Lake Chala positions. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
 
 The heading describes the source survey. The primary reconstruction uses the full section register.
 
@@ -26,17 +26,17 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-Primary YTT airfall including two Unit 2 ash beds and the SO189/2 station fix
+Primary YTT airfall including two Unit 2 ash beds with revised SO189/2 and Lake Chala positions
 
 The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 111 observations · **1316 km³ of bulk fallout** includes 1219 km³ inside the 0.5 cm isopach and 97 km³ (7.4%) in the segmented exponential tail. The extended-perimeter screen retains 21 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1301 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1316 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
-[Reported CSV](../../data/inputs/ytt-sonne-reported.csv) · [Fitting CSV](../../data/inputs/ytt-sonne-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt) · [Field provenance](../../data/audits/YTT/sonne-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/sonne.md)
+[Reported CSV](../../data/inputs/ytt-sonne-reported.csv) · [Fitting CSV](../../data/inputs/ytt-sonne-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ytt) · [Field provenance](../../data/audits/YTT/chala-provenance.json) · [Field audit and sensitivity](../../data/audits/YTT/chala.md)
 
 [Phase observations](../../data/inputs/ytt-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 74 complete, 44 partial
 
-The 0.5 cm outline encloses 103 of 111 sites. The far western lobe spans sparsely sampled ocean. The 35 m position correction south of the equator at 36KL leaves the 4 cm bed unchanged and has little effect on this regional surface. **Limited contour support (extended-perimeter).**
+The 0.5 cm contour encloses 103 of 111 survey sites. The broad oval extends northwest of Sumatra and beyond the ocean core network. The East African glass bed lies outside that line and constrains the thin tail. The new drill fix has little effect compared with removing the isolated observation. **Limited contour support (extended-perimeter).**
 
 The 0.5 cm outer contour encloses 103 of 111 accepted records. The largest gap between station bearings spans 68.0° clockwise from 81.9°. It accounts for **139 km³ (10.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

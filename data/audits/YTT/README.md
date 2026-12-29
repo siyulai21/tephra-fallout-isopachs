@@ -1,5 +1,7 @@
 # YTT thickness audits
 
+The [Lake Chala hole register](chala.md) locates T062 at the drill hole that yielded the glass layer. The 0.03 cm measurement remains unchanged.
+
 The [SONNE event check](sonne.md) refines the position of SO189-2 36KL. Its 4 cm ash interval and the other 110 observations are unchanged.
 
 The [Unit 2 review](unit2.md) adds two interbeds at Lake Toba to give 111 survey sites and 118 logged sections.

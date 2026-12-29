@@ -1,5 +1,13 @@
 # Spfa-1 excavations, field-guide stops and eastern Hokkaido
 
+## Nishicha terrace · 29 December 2026
+
+[Sakai & Kanie (1986), *Geology of the Nishicha district*, pp. 78–79, §VI.1, Fig. 59](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02066_1986_D.pdf#page=85) describe approximately **50 cm of Spfa-1** over about 4 m of gravel on the high terrace (t₂, Hirakawa T5) along the middle Hidaka-Horobetsu River. The photograph is near the Hidaka stud farm. The thickness comes from the text on p. 78. The neighbouring descriptions of the highest and middle terraces concern other surfaces.
+
+The [geological sheet](https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02066_1986_200dpi.jpg) places a candidate reach near 42.202° N, 142.857° E. This approximate location only tests overlap. It is about 1.4 km from the [Yamagata symbol](map-registration.csv) Y00-073 at 42.2051° N, 142.8734° E, within the [3.5 km screening radius](second-review.md). Its 30 cm differs from the photographed exposure. Neither account ties the cut to a unique joint survey identifier. Keep the 50 cm as a lead until a bank or terrace log fixes the exposure. Leave Y00-073 unchanged and avoid constructing a 30–50 cm interval across possible separate sites.
+
+The GSJ PDF, printed pp. 78–79 on leaves 85–86, has SHA-256 `8a843274f94f0a4710bf1d6bdeec03befc2e7abb5437968a1fe52060cd13e25a`.
+
 The 6 December 2026 review revisits the 45–46 ka Shikotsu caldera-forming eruption and its attributed pumice and ash fallout. That edition contained 290 independent observations from 397 reviewed records. The [7 December Yamagata review](yamagata-review.md) brings the current input to 292. Thirteen additional located records have predictions only. Most ages are stratigraphic correlations to the eruption. The field ledger preserves each original thickness and the evidence for primary deposition, preservation and position. [Complete ledger](localities.csv) · [Quantitative input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/Shikotsu_1.csv) · [Preceding 286-site release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbcefb894f5fc99bbbd240be39680266323a619d/data/audits/shikotsu-1)
 
 ## Excavation and exposure evidence
