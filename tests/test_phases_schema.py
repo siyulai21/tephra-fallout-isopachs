@@ -5132,3 +5132,50 @@ def test_hudson_h1_disjoint_sections_and_contact_limits():
     assert [groups["GC2"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["0.1", "0.2"]
     archive = json.loads((audit / "archive-sites.json").read_text())
     assert set(groups).isdisjoint(site["id"] for site in archive["sites"])
+
+
+def test_fuji_ginmeisui_summit_stacks_and_prime_correlations():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from benchmarks.pacific_fuji_miyaji import bounds
+
+    slug = "fuji-ginmeisui"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    reported = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    stations = read(audit / "stations.csv")
+    trenches = read(audit / "trenches.csv")
+    historical = read(audit / "historical.csv")
+    assert (len(stations), len(trenches), len(historical)) == (236, 20, 21)
+    ids = [r["SectionID"] for r in stations + trenches + historical if r["SectionID"]]
+    assert len(ids) == len(set(ids)) == len(groups) == 32
+    assert set(ids) == set(groups) == set(reported)
+    assert {s for s in ids if groups[s][0]["SectionCompleteness"] == "partial"} == {
+        "FJ626-010825-6", "FJ702-057", "FJ702-058"}
+    stacks = {k: [r["Thickness"] for r in v] for k, v in groups.items() if len(v) > 1}
+    assert stacks == {"FJ702-055": ["50", "230", "200"], "FJ702-059": ["170", "30"],
+                      "FJ702-093": ["120", "100"]}
+    assert sum(bool(r["AE_cm"]) for r in stations) == 24
+    assert sum(bool(r["OFR732_log"]) for r in stations) == 18
+    for r in stations:
+        if r["OFR732_log"] or r["OFR626_page"]:
+            value = reported[r["SectionID"]]
+            assert Decimal(r["Base_cm"]) - Decimal(r["Top_cm"]) == Decimal(
+                value["Thickness"] or value["Limit_cm"])
+    assert reported["FJ702-058"]["Limit_cm"] == "100"
+    assert reported["FJ702-125"]["Thickness"] == "10"
+    assert reported["FJ732-201005-1"]["Thickness"] == "8"
+    assert {"FJ702-092", "MY88-573", "MY88-356"}.isdisjoint(groups)
+    assert {r["station"] for r in historical if r["SectionID"]} == {"100", "883"}
+    assert {r["key"] for r in trenches if r["SectionID"]} == {"A05", "A06"}
+    for r in historical:
+        if r["SectionID"]:
+            bed, = groups[r["SectionID"]]
+            assert bounds(float(r["top_px"]), float(r["base_px"])) == (
+                int(bed["Lower_cm"]), int(bed["Upper_cm"]))
+    for r in trenches:
+        if r["SectionID"]:
+            bed, = groups[r["SectionID"]]
+            span = float(r["base_px"]) - float(r["top_px"])
+            scale = (float(r["end_px"]) - float(r["start_px"])) / float(r["metres"])
+            assert 0 < float(bed["Lower_cm"]) < 100 * span / scale < float(bed["Upper_cm"])
