@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Zav-1 (ZV-40) primary airfall, including basal ash, pumice and scoria. Excludes lahars, currents and redeposition.",
-      "sha256": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45"
+      "sha256": "b3907978644d7b4973184f4da302e10c8a87c55c9fbf0575a76ef73b28f7a4df"
     }
   },
-  "fitting_sha256": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
+  "fitting_sha256": "47a99238641c0aeecd125b78a7a5ac448dec68a297ccec5703fd92ade4c6d8a5",
   "rows_fitted": 36,
   "distinct_fitted_coordinates": 36,
   "reported_events": {
-    "measurement": 32,
-    "lower_limit": 4
+    "measurement": 31,
+    "lower_limit": 5
   },
   "vent_lonlat": [
     151.9518,
@@ -28,20 +28,20 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 32,
-      "partial": 4
+      "complete": 31,
+      "partial": 5
     },
     "phase_rows": {
-      "complete": 38,
-      "partial": 4
+      "complete": 37,
+      "partial": 5
     }
   },
   "files": {
-    "inputs/zavaritskii-1831-reported.csv": "63a31e1c8e30a8487aa22c4a36a883ada2a9d9507de272fd263ecc55862e4e45",
-    "inputs/zavaritskii-1831-fitting.csv": "35b20670483bf733e70df859d136821cb8310210714ec44be48ea2fd62b56c74",
-    "inputs/zavaritskii-1831-phases.csv": "a3a4460f0e7ef5c6ac349e646fb9ddcdb587a4b9a3eb7c953ba082673ad68f92",
+    "inputs/zavaritskii-1831-reported.csv": "b3907978644d7b4973184f4da302e10c8a87c55c9fbf0575a76ef73b28f7a4df",
+    "inputs/zavaritskii-1831-fitting.csv": "47a99238641c0aeecd125b78a7a5ac448dec68a297ccec5703fd92ade4c6d8a5",
+    "inputs/zavaritskii-1831-phases.csv": "695c79ba4741e5f42de85b5f7831c5d6ea1070adad387156b1ef23c0a796443c",
     "audits/zavaritskii-1831/controls.csv": "ff26e3ce9e19d1464f9b12d1a0ab8c061dad4a4e0704b3d4e3ecb4caef3cd017",
-    "audits/zavaritskii-1831/marks.csv": "b2bd2173452805932301d1de4414728d324def5c07a3687ea3e917591dd01f49"
+    "audits/zavaritskii-1831/marks.csv": "8e87f18ab96df683f01257624f7e1bec84fbeb7f7a584122d8a25e64dfd650ec"
   },
   "source_sha256": {
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11725861.1/pnas.2416699122.sd03.xlsx": "b76a3df658c6a90da2bcfb82e4011093312305153206def4a4ca2421dc33f51d",
@@ -53,5 +53,10 @@
     "10.6067/XCV8668F2H": "c93d5351bfdfd96a24b21a32aeeb0d302285a5c3133bd900ffa6fa23aab86d65",
     "S6 JPEG": "1e9ebde801d233da85f37fc10e7c799c785934111363eba72f8c098e28c52a5d",
     "Urup Fig. 2 JPEG": "e819351ddac65908fb0c10ef15647bc1aa8e5f5ea7ef1e7749b1bc45ce53f5f2"
+  },
+  "phase_rows": 42,
+  "section_counts": {
+    "complete": 31,
+    "partial": 5
   }
 }

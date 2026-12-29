@@ -68,7 +68,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [293 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 251 partial
 
-The central contours open west-southwest over the sea. Marine sites constrain the long axis, while the southern width and thin end remain uncertain. The map pools the preserved units.
+The 1 cm survey outline contains 243 of 268 sites. The compact inner contours broaden west into the marine lobe. Thin patchy box-core beds lie beyond it. The 0.43 cm survey median at SO-140-03 depends on an empty cast for station position. At 17923 the fit gives 1.62 cm against a conditional 2.1 cm. Check cruise recovery before using either as a distal anchor.
 
 The 1 cm outer contour encloses 243 of 268 accepted records. The largest gap between station bearings spans 31.3° clockwise from 312.0°. It accounts for **0.286 km³ (4.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

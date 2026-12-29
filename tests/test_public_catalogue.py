@@ -418,6 +418,17 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         assert all(f["properties"]["slug"] == slug for f in detail["features"])
         assert len(detail["sources"]) == len(sites["properties"]["sites"]) == event["sites"]
         single = json.loads((docs / "sections" / f"{slug}.json").read_bytes())
+        partial = detail.get("bed_only", [])
+        assert sorted(r["site_id"] for r in partial) == sorted(single["unbounded"])
+        with (export.DATA / props["phases_file"]).open(encoding="utf-8-sig") as stream:
+            readings = list(csv.DictReader(stream))
+        assert {r["SectionID"].strip() for r in readings} == {
+            r["site_id"] for r in single["rows"] + partial}
+        for site in partial:
+            assert site["qualifier"] == "bed_only" and "thickness_cm" not in site
+            assert site["limits"] == [[i, r["EvidenceID"], r["Limit_cm"]]
+                                      for i, r in enumerate(readings, 2)
+                                      if r["SectionID"].strip() == site["site_id"]]
         assert event["km3"] == pytest.approx(single["km3"])
         assert event["opening"] in {"Joint", "Single"}
         if event["opening"] == "Single":
@@ -504,8 +515,44 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
   const event = JSON.parse(fs.readFileSync("events/" + file));
   const data = preparePhases(packet, {...event.features[0].properties, menu: event.menu});
   for (const key of data.keys) {
-    if (["Joint", "Subtotal"].includes(key)) continue;
+    const markers = constraintRows(data, key);
+    const shown = new Map(markers.map(r => [r.site_id, r]));
+    assert.equal(shown.size, markers.length);
+    assert(markers.every(r => r.log.length && r.log.every(b => b.SectionID.trim() === r.site_id)));
+    if (key === "Unassigned") {
+      for (const id of Object.keys(data.section_fit)) assert(shown.has(id));
+    }
+    if (key === "Pooled known") {
+      for (const id of data.budget.keys()) assert(shown.has(id));
+    }
+    if (file === "okmok-ii.json") {
+      assert.equal(shown.has("OK-A15"), ["Joint", "Pooled known"].includes(key));
+    }
+    for (const [id, log] of data.logs) {
+      const route = log[0].section_use;
+      if (key !== "Pooled known" && (route.startsWith("total ") || route.includes("ceiling")))
+        assert(shown.has(id), file + " " + key + " " + id);
+      if (route === "covered by package" && key !== "Pooled known" &&
+          !log.some(r => r.sparse_use) && !data.section_fit?.[id]) {
+        const included = log.some(r => r.mapped.split("|").some(group =>
+          data.layers[key].members.some(name => ("+" + group + "+").includes("+" + name + "+"))));
+        assert.equal(shown.has(id), included);
+      }
+    }
     const rows = phaseRows(data, key, false);
+    if (["Joint", "Subtotal"].includes(key)) {
+      assert.deepEqual(rows.map(r => r.site_id).sort(), [...data.logs.keys()].sort());
+      assert.deepEqual(rows.filter(r => r.qualifier === "bed_only").map(r => r.site_id).sort(),
+        (event.bed_only || []).map(r => r.site_id).sort());
+      if (file === "okmok-ii.json" && key === "Joint") {
+        const site = rows.find(r => r.site_id === "OK-A15");
+        assert.equal(site.qualifier, "bed_only");
+        assert.equal(site.budget.carrier, "Pooled known");
+        assert.equal(site.thickness_cm, undefined);
+        assert.deepEqual(site.log.map(r => r.Limit_cm), ["2", "2"]);
+      }
+      continue;
+    }
     assert.ok(rows.length);
     if (key === "Pooled known") {
       assert.equal(data.update.sparse.kind, "conditional_pool");
@@ -572,3 +619,83 @@ for (const {slug, packages} of read("atlas-index").events) {
 """
     subprocess.run(["node"], cwd=docs, input=(docs / "prediction.js").read_text() + check,
                    text=True, check=True)
+
+
+def test_atlas_all_data_and_sum_areas():
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node needed to exercise the frontend")
+    docs = export.DOCS
+    program = """
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const read = name => JSON.parse(fs.readFileSync(name + ".json"));
+const index = read("atlas-index");
+for (const entry of index.events) {
+  const {slug, vent} = entry;
+  const event = read("events/" + slug);
+  const decoded = decode({...index, features: event.features}, {[slug]: event.sources}).get(slug);
+  decoded.bedOnly = event.bed_only || [];
+  const phases = entry.packages ? read("phases/" + slug) : null;
+  const records = phases ? preparePhases(phases, {...decoded, menu: event.menu}).records :
+    readBedTable(event.table);
+  const rows = allObservations(decoded, records);
+  assert.equal(records.length, event.beds.length);
+  assert.equal(rows.filter(r => r.evidence).length, records.length);
+  assert(rows.every(r => r.source && Number.isFinite(+r.lon) && Number.isFinite(+r.lat)));
+  const sites = new Set(rows.map(r => r.site_id));
+  const single = read("sections/" + slug);
+  assert(single.unbounded.every(id => sites.has(id)));
+  if (slug === "okmok-ii") {
+    assert(!single.rows.some(r => r.site_id === "OK-A15"));
+    assert.deepEqual(rows.filter(r => r.site_id === "OK-A15").map(r => r.phase), ["A1", "A2"]);
+  }
+  if (!phases) continue;
+  for (const [key, layer] of Object.entries(phases.layers)) {
+    if (phases.components[key]) continue;
+    let previous = Infinity;
+    for (const line of layer.lines) {
+      const root = contourRoot(vent, line.paths);
+      assert(root > 0 && root < previous, slug + " " + key);
+      previous = root;
+    }
+  }
+}
+const ring = [[179, 1], [181, 1], [181, -1], [179, -1], [179, 1]];
+const root = contourRoot([180, 0], [ring]);
+assert(Math.abs(root - 221.9) < 0.1);
+assert.equal(contourRoot([180, 0], [ring.slice(0, 3), ring.slice(2)]), root);
+"""
+    functions = (docs / "atlas.js").read_text().split('loadLayer("atlas-index.json")')[0]
+    scripts = "".join((docs / name).read_text() for name in ["phase-maps.js", "prediction.js"])
+    subprocess.run(["node"], input=functions + scripts + program, text=True, cwd=docs, check=True)
+
+
+def test_refresh_only_new_or_changed_fields(tmp_path, monkeypatch):
+    from scripts import build_atlas_fits
+
+    monkeypatch.setattr(export, "DOCS", tmp_path)
+    calls = []
+    monkeypatch.setattr(build_atlas_fits, "build", lambda record: calls.append(record["slug"]))
+    props = dict(slug="test", phases_file="test.csv", section_digest="first")
+    points = [dict(geometry=dict(type="Point"), properties=props)]
+    export.refresh_atlas_fits(points)
+    assert calls == ["test"]
+    grid = tmp_path / "fits/test.bin"
+    grid.write_bytes(b"grid")
+    packet = dict(sections="first", prediction_digest=sha256(grid.read_bytes()).hexdigest())
+    (tmp_path / "fits/test.json").write_text(json.dumps(packet))
+    export.refresh_atlas_fits(points)
+    assert calls == ["test"]
+    props["joint"] = {"digest": "joint"}
+    export.refresh_atlas_fits(points)
+    assert calls == ["test", "test"]
+    props.pop("joint")
+    props["section_digest"] = "second"
+    export.refresh_atlas_fits(points)
+    assert calls == ["test"] * 3
+    grid.write_bytes(b"wrong grid")
+    with pytest.raises(ValueError, match="Stale prediction grid"):
+        export.refresh_atlas_fits(points)

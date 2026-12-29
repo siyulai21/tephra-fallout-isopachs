@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Lepué, c. 11 cal ka BP. Primary dry and wet fallout across the full eruption. Include incomplete logs as minima. Exclude surges, Amarillo ignimbrite, colluvium and reworked beds.",
+      "sha256": "902c636b50ca6ac249b9646bf9987683bcccaf14ee7bcb842f7a4a4abdd9df7a"
+    }
+  },
+  "fitting_sha256": "dbd6f976dce3ab448a162cbb22fc9745be3ec9c30d07ba712449f2329a0b8c27",
+  "phase_sha256": "e97753b3bb2bd16800052938dd24a892d3b73874506185f6d747a6abfd397706",
+  "rows_fitted": 53,
+  "distinct_fitted_coordinates": 53,
+  "reported_events": {
+    "measurement": 24,
+    "lower_limit": 10,
+    "interval": 1,
+    "upper_limit": 18
+  },
+  "vent_lonlat": [
+    -72.445,
+    -42.799
+  ],
+  "vent_basis": "Smithsonian GVP 358040, Michinmahuida massif proxy for unknown vent beneath ice",
+  "unit": "cm",
+  "phase_units": [
+    "M1",
+    "W",
+    "M2"
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 43,
+      "partial": 11
+    },
+    "phase_rows": {
+      "complete": 49,
+      "partial": 12
+    }
+  },
+  "files": {
+    "inputs/michinmahuida-lepue-reported.csv": "902c636b50ca6ac249b9646bf9987683bcccaf14ee7bcb842f7a4a4abdd9df7a",
+    "inputs/michinmahuida-lepue-fitting.csv": "dbd6f976dce3ab448a162cbb22fc9745be3ec9c30d07ba712449f2329a0b8c27",
+    "inputs/michinmahuida-lepue-phases.csv": "e97753b3bb2bd16800052938dd24a892d3b73874506185f6d747a6abfd397706",
+    "audits/michinmahuida-lepue/sections.csv": "37c9cd7f779b17dbcbb867f879c3c8d9f8114d8e1a6fc282d90f8a39ad527496"
+  },
+  "source_sha256": {
+    "A17": "16e932a898d9dd40d9b89c1dd25359359a5bee00f47c3b7abe03c094d7e1c8fb",
+    "Q17": "f16cb92b4402d8001b4a3ca74704e49718977628ec34b8244eb565ae26a0a1ef",
+    "M21": "869d753f49b1e84fe9575c52a2429a49cff2c54146a6c06cc9f7903c52c14c20",
+    "ODP": "e566571c75aa84ea543b3976155a319776afce55086209a4e5a69b7db2830591",
+    "Amigo 2013": "a00ce09b6c93776e6b4f24949277ec1460b3a70f2840789b4ac3ff0df1bf8f6a",
+    "GVP Holocene": "ad042a3aa56595da208b618950b7ebaa45a97963bdd88c852618c3ee324cbbd4",
+    "BOOM 6971f2d": "2122dfd29c9aad78f7e71a5f68a85373de9c28af243dd282d5cf80305e8c1dd0",
+    "PANGAEA.797334": "9bffb2326742d0572a17308ad9fe9c6e4797c27c30afc75bd752f826b7c44059",
+    "PANGAEA.266508": "eaaf9a4ee778c3f9437c36461330f4b76467255c81bd9ec4ae3809f0f1a8b6b2",
+    "PANGAEA.932310": "e17a2569d20bd793dc818340b230c9e986c13366094c7febc3d6cafef06058f2",
+    "PANGAEA.917844": "137305fa60524a9f96f918ce2ebba2ea4410cfd5209cffc9a56ebf64b50a0fbe"
+  },
+  "main_affine_1_x_y": [
+    [
+      -74.42865551971212,
+      -39.936924705001594
+    ],
+    [
+      0.004651316716924108,
+      -0.00026867231622565
+    ],
+    [
+      -0.00014136028793895644,
+      -0.003545399043313381
+    ]
+  ]
+}

@@ -49,6 +49,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [El Toro drive boundary](maca-mac1/core-review.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | [Rainier trail and roadcuts](Mazama/GUIDE.md) · [Palmer Lake quarry](Mazama/palmer.md) · [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) · [Valley and core assignments](mentolat-men1/core-review.md) |
+| Michinmahuida, Lepué | [Dry and wet fallout in northern Patagonia](michinmahuida-lepue/README.md) · [Station ledger](michinmahuida-lepue/sections.csv) |
 | Monte Burney MB1 | [Early Holocene fallout in southern Patagonia](monte-burney-mb1/README.md) · [Section contacts and positions](monte-burney-mb1/sections.csv) |
 | Monte Burney MB2 | [Lake Stewart drill marks](monte-burney-mb2/basin.md) · [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |
@@ -72,6 +73,8 @@ An audit traces a published measurement or bound to a site, records its units an
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
+| Sakurajima P12 | [Uwaba](sakurajima-p12/README.md) · [Station inventory](sakurajima-p12/stations.csv) |
+| Sakurajima P15 | [Takatoge 4](sakurajima-p15/README.md) · [Station marks and soil bounds](sakurajima-p15/stations.csv) |
 | Sakurajima P17 | [Takatoge 6](sakurajima-p17/README.md) · [Station marks and bounds](sakurajima-p17/stations.csv) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |

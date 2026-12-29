@@ -1,7 +1,8 @@
 """Rebuild the public observation table and the interactive atlas from a checkout.
 
 Run python -m scripts.build_catalogue [--verify] at the repository root.
-Published grids suffice. No posteriors, source downloads or refits are needed.
+Write mode refreshes missing or superseded fit overlays from published inputs.
+Verification is read-only and does not refit any field.
 """
 
 import argparse
@@ -494,6 +495,48 @@ def catalogue_dates():
     return added, edited
 
 
+def refresh_atlas_fits(sites):
+    """Refresh only new or changed publications. Never repair corrupt bytes silently."""
+    from scripts import build_atlas_fits
+
+    folder = DOCS / "fits"
+    folder.mkdir(exist_ok=True)
+    for feature in sites:
+        if feature["geometry"]["type"] != "Point":
+            continue
+        p = feature["properties"]
+        slug = p["slug"]
+        overlay = folder / f"{slug}.json"
+        grid = folder / f"{slug}.bin"
+        if overlay.exists() and grid.exists():
+            packet = json.loads(overlay.read_bytes())
+            if sha256(grid.read_bytes()).hexdigest() != packet["prediction_digest"]:
+                raise ValueError(f"Stale prediction grid for {slug}")
+            if (packet["sections"] == p["section_digest"]
+                    and packet.get("phases") == p.get("joint", {}).get("digest")):
+                continue
+        build_atlas_fits.build(dict(slug=slug, phases_file=p["phases_file"]))
+
+
+def check_atlas_readings(slug, readings, single, phases):
+    """Fail publication if any source log or constraint route would disappear."""
+    ids = {row["SectionID"].strip() for row in readings}
+    fitted = {row["site_id"] for row in single["rows"]}
+    excluded = set(single["unbounded"])
+    if fitted & excluded or fitted | excluded != ids:
+        raise ValueError(f"Section coverage mismatch for {slug}")
+    if phases is None:
+        return
+    routes = {"total measured", "total floor", "total range", "total upper",
+              "subtotal ceiling", "named sum and overall ceiling", "reference only",
+              "covered by package", "unbounded partial section"}
+    for source, values in zip(readings, phases["readings"], strict=True):
+        row = dict(zip(phases["columns"], values, strict=True))
+        if (any(row[k] != v for k, v in source.items()) or row["section_use"] not in routes
+                or row["operator"] not in {"package", "mixture", "floor", "cap", "section"}):
+            raise ValueError(f"Unrecognised or stale Atlas constraint for {slug} {source['EvidenceID']}")
+
+
 def web_assets(sites, sources, tables):
     """Build verified per-eruption downloads directly from the registered surveys."""
     atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
@@ -521,12 +564,33 @@ def web_assets(sites, sources, tables):
         public_vent = dict(vent, properties={k: p[k] for k in keys if k in p})
         detail = dict(features=[public_vent, features[1]], sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
         with (DATA / p["phases_file"]).open(encoding="utf-8-sig", newline="") as stream:
-            detail["beds"] = [[r["Phases"], r["Reference"]]
-                              for r in csv.DictReader(stream)]
+            readings = list(csv.DictReader(stream))
+        detail["beds"] = [[r["Phases"], r["Reference"]] for r in readings]
+        # Keep partial upper limits visible without changing the fitted rows.
+        single = json.loads((DOCS / "sections" / f"{slug}.json").read_bytes())
+        missing = set(single["unbounded"])
+        limits = {}
+        for number, r in enumerate(readings, 2):
+            sid = r["SectionID"].strip()
+            if sid not in missing:
+                continue
+            if r["Kind"] != "upper_limit" or r["SectionCompleteness"] != "partial":
+                raise ValueError(f"Unexpected unbounded reading for {slug} {sid}")
+            site = limits.setdefault(sid, dict(site_id=sid, site_name=r["Site"],
+                                               lat=float(r["Lat"]), lon=float(r["Lon"]),
+                                               qualifier="bed_only", limits=[]))
+            site["limits"].append([number, r["EvidenceID"], r["Limit_cm"]])
+        if limits.keys() != missing:
+            raise ValueError(f"Missing partial section for {slug}")
+        if limits:
+            detail["bed_only"] = list(limits.values())
+        phases = None
         if "joint" in p:
             audit = (DATA / records[slug]["audit"]).with_name("PHASES.md")
             text = audit.read_text(encoding="utf-8") if audit.exists() else ""
-            detail["menu"] = phase_menu(json.loads((joint.FILES / f"{slug}.json").read_bytes()), text)
+            phases = json.loads((joint.FILES / f"{slug}.json").read_bytes())
+            detail["menu"] = phase_menu(phases, text)
+        check_atlas_readings(slug, readings, single, phases)
         raw = encode(detail)
         yield DOCS / "events" / f"{slug}.json", raw
         row = volumes[slug]
@@ -535,7 +599,7 @@ def web_assets(sites, sources, tables):
         grid_path = DOCS / "fits" / f"{slug}.bin"
         if sha256(grid_path.read_bytes()).hexdigest() != fits["prediction_digest"]:
             raise ValueError(f"Stale prediction grid for {slug}")
-        if fits["sections"] != p["section_digest"] or ("joint" in p and
+        if fits["sections"] != p["section_digest"] or (("phases" in fits) != ("joint" in p)) or ("joint" in p and
                 fits.get("phases") != sha256((joint.FILES / f"{slug}.json").read_bytes()).hexdigest()):
             raise ValueError(f"Rebuild fit overlays with python -m scripts.build_atlas_fits {slug}")
         index.append(dict(slug=slug, added=added[slug], edited=edited[slug],
@@ -560,6 +624,7 @@ def main():
         if MASTER.read_bytes() != table:
             raise SystemExit(f"Stale export: {MASTER}")
     else:
+        refresh_atlas_fits(sites)
         MASTER.write_bytes(table)
     print(f"{MASTER.relative_to(ROOT)}  {len(table):,} bytes")
     for path, content in web_assets(sites, sources, tables):

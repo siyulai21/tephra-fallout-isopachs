@@ -1,12 +1,14 @@
 # Campanian Ignimbrite worldwide occurrence review
 
+The [field and station audit](field-20261229/README.md) adds Vlasca and Săgeata, narrows the Rasova limit to 10–30 cm and updates two Tyrrhenian stations. The current survey covers 225 sections with 261 phase rows. The phase SHA-256 is `e44d6c8662032f7c4c6782c0f1ddfd7ee91bb43df0a7fb7d81659d4a39a9c6ca`.
+
 ## Marine transect across the southern Aegean
 
-The [Expedition 398 logs and glass comparisons](aegean398.md) support a conditional 24 cm ceiling in U1598A and a 12 cm ash bed in U1599A. Both assignments to Y-5 are provisional. Neither resolves an eruptive pulse. The survey now covers 223 observations, with 259 phase rows. The earlier counts and hashes below refer to prior editions.
+The [Expedition 398 logs and glass comparisons](aegean398.md) support a conditional 24 cm ceiling in U1598A and a 12 cm ash bed in U1599A. Both assignments to Y-5 are provisional. Neither resolves an eruptive pulse. That edition covered 223 observations, with 259 phase rows. The earlier counts and hashes below refer to prior editions.
 
 [Reported observations](../../../inputs/campanian-ignimbrite-aegean398-reported.csv) · [Fitting input](../../../inputs/campanian-ignimbrite-aegean398-fitting.csv) · [Current receipt](aegean398-provenance.json)
 
-Current [phase register](../../../inputs/campanian-ignimbrite-phases.csv) SHA-256 `1f9dd20c9289012e985b688a56234931cb169dd1aa508594f315f0b6844530ff`.
+Expedition 398 [phase register](../../../inputs/campanian-ignimbrite-phases.csv) SHA-256 `1f9dd20c9289012e985b688a56234931cb169dd1aa508594f315f0b6844530ff`.
 
 ## Lake Ohrid terrace cores
 
@@ -16,7 +18,7 @@ Current [phase register](../../../inputs/campanian-ignimbrite-phases.csv) SHA-25
 
 The Lake Ohrid edition applies the [two core records](ohrid/stations.csv) after the [marine station corrections](marine-stations.csv) to the [earlier ledger](localities.csv). It retains 281 locality decisions, 221 accepted sections at 219 positions and 60 archive probes. The survey contains 144 measurements, 55 minima, 12 upper limits and 10 two-ended ranges. The phase table has 257 readings in 162 complete and 59 partial sections. No phase subdivision was inferred at Ohrid.
 
-Current phase SHA-256 is `c29efa6cebd13ccccef0baa67002f101d4cacc058512eac4eaed6e710b29e74c`. See [the previous tables and figures](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs). The remaining sections describe the preceding reviews and their original sample counts.
+Ohrid phase SHA-256 is `c29efa6cebd13ccccef0baa67002f101d4cacc058512eac4eaed6e710b29e74c`. See [the previous tables and figures](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs). The remaining sections describe the preceding reviews and their original sample counts.
 
 ## Core positions checked against cruise records
 

@@ -2,10 +2,10 @@
   "cases": {
     "principal": {
       "definition": "Preserved A–D fallout from 268 sites including 229 minima. Combine coincident Paladio-Melosantos field markers and same-visit Koyaguchi beds.",
-      "sha256": "53447825a3296fe1942c9152b6146b986e224ab4300e85511c40a66ec0439109"
+      "sha256": "2e8f683a24170b143039eca8e64a28a67c71fc3df3e236e8f165d3915eb089dc"
     }
   },
-  "fitting_sha256": "e5b95e22fa8d720586a5bcb37da9b6e60e701231ef361f09c99c40eafa9a42bb",
+  "fitting_sha256": "76962ba8036eca816ffc49955f7a24d507a31946fbad7c14322c56585c7561a0",
   "rows_fitted": 268,
   "reported_events": {
     "lower_limit": 229,
@@ -15,7 +15,7 @@
   },
   "accounts": "audits/Pinatubo-1991/PHASES.md",
   "phase_register": "inputs/pinatubo-1991-layer-c-phases.csv",
-  "phase_sha256": "cbdeac03307cb89feb1bfa158b5e6d8d967bcf46f6bf1a87298d8b4ee68cadfa",
+  "phase_sha256": "7db4bb8c2b99809482fcb4b9dbdad738cdaadf637c082b8aca1be89756ecb43f",
   "previous_audit": "audits/Pinatubo-1991/pre-overlay-provenance.json",
   "principal_limits": [
     {
@@ -34,5 +34,32 @@
       "evidence_id": "SO95-17962",
       "interpreted_upper_cm": 20
     }
-  ]
+  ],
+  "files": {
+    "inputs/pinatubo-1991-layer-c-phases.csv": "7db4bb8c2b99809482fcb4b9dbdad738cdaadf637c082b8aca1be89756ecb43f",
+    "inputs/pinatubo-1991-layer-c-expanded-reported.csv": "2e8f683a24170b143039eca8e64a28a67c71fc3df3e236e8f165d3915eb089dc",
+    "inputs/pinatubo-1991-layer-c-expanded-fitting.csv": "76962ba8036eca816ffc49955f7a24d507a31946fbad7c14322c56585c7561a0",
+    "sources/pinatubo-1991/context/paladio-table-2-subsamples.csv": "5cfa686375a54595732ea52ac70e42722510b4a8f6f42da98246c4cc22eef472",
+    "sources/pinatubo-1991/pangaea-coring-events.csv": "d1f3a85ab88a7b7a5094727132a996453afa9664b555898e8e8f94561674420f",
+    "sources/pinatubo-1991/wiesner-2004-table-1.csv": "fb0a16b6a165f451adfcd51330137b893f5314eec122f58607a74329d339dbe0",
+    "sources/pinatubo-1991/wiesner-wang-table-1.csv": "8cf8ed820d66535ce98ca463f7c5fe3e2bd2912949723d18002e1b15fcd3f5d4",
+    "audits/Pinatubo-1991/reaudit/so95-surface.csv": "6a0557ac6daa840e073af7caa11391be0cabb8e6c1b6700207f012cea182e87b",
+    "audits/Pinatubo-1991/sample-support.csv": "f6651731ca578d6c0868349386c828063c7e0480a309202719f45c4ee09698d1"
+  },
+  "phase_rows": 469,
+  "section_counts": {
+    "partial": 251,
+    "complete": 42
+  },
+  "section_completeness": {
+    "sections": {
+      "partial": 251,
+      "complete": 42
+    },
+    "phase_rows": {
+      "partial": 427,
+      "complete": 42
+    }
+  },
+  "distinct_fitted_coordinates": 268
 }

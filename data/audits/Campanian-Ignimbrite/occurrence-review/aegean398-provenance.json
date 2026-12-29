@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "c37ccf3c2225ee12ce4d38b21deec8c6ba1604c869d1104e5a8bb3e3b5374bb2",
-      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout. Include two tentative CA8 ties in Expedition 398, one conditional mixed-host ceiling and one logged ash bed."
+      "sha256": "388dff1a7d8e981f2e19589cc8f691e188129ca768f033a1bf7a25e4421196a9",
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout. Include two tentative CA8 ties in Expedition 398, one conditional mixed-host ceiling and one logged ash bed. Include Vlasca and Săgeata, bound Rasova at 10–30 cm and refine the DED and KET positions."
     }
   },
-  "accounts": "audits/Campanian-Ignimbrite/occurrence-review/aegean398.md",
+  "accounts": "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/README.md",
   "previous_audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
   "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
   "phase_register": "inputs/campanian-ignimbrite-phases.csv",
-  "phase_sha256": "1f9dd20c9289012e985b688a56234931cb169dd1aa508594f315f0b6844530ff",
-  "fitting_sha256": "9a2aef76ce10433bb12a60ef4c3b38c9f1ecfbdbfe20100cc6d002d819d565dc",
-  "rows_fitted": 223,
+  "phase_sha256": "e44d6c8662032f7c4c6782c0f1ddfd7ee91bb43df0a7fb7d81659d4a39a9c6ca",
+  "fitting_sha256": "2eddb3407bf8fd9275b2f47a176cd21e8f2cd8c0f60c037ba9704a91aea26cbb",
+  "rows_fitted": 225,
   "reported_events": {
-    "measurement": 145,
-    "lower_limit": 55,
-    "interval": 10,
-    "upper_limit": 13
+    "measurement": 146,
+    "lower_limit": 56,
+    "interval": 11,
+    "upper_limit": 12
   },
-  "distinct_fitted_coordinates": 221,
-  "phase_rows": 259,
+  "distinct_fitted_coordinates": 223,
+  "phase_rows": 261,
   "section_counts": {
-    "complete": 164,
-    "partial": 59
+    "complete": 165,
+    "partial": 60
   },
   "prior_phase_sha256": "c29efa6cebd13ccccef0baa67002f101d4cacc058512eac4eaed6e710b29e74c",
   "source_sha256": {
@@ -42,21 +42,19 @@
     "https://publications.iodp.org/proceedings/398/EXP_REPT/CORES/CORU1600.PDF": "79e9bd968318a6d70a66b1bff0a9a60350abead1e429fd407fb713b9d08b63aa",
     "10.14379/iodp.proc.398.112.2024 Tables ZIP": "5b2b73666b4aace5d2552edddc18ed8f3d5e0fa02044b6c9637dbaf75b6e76b1",
     "10.14379/iodp.proc.398.113.2024 Tables ZIP": "bc72ec84aa3d00e42d3ceca68f79e6f69e2b52f544cb1cfe705b9aa31e7e08bb",
-    "10.14379/iodp.proc.398.102.2024 Fig. F6 PNG": "ebe69cf254b5c347c2e9cb4badd18ebbec39c41c4ffa9d26203e19871f19054f"
+    "10.14379/iodp.proc.398.102.2024 Fig. F6 PNG": "ebe69cf254b5c347c2e9cb4badd18ebbec39c41c4ffa9d26203e19871f19054f",
+    "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/editions.csv": "90bac0c9707e081a640ca2644f458f239984c5b0c513119b4e498440f4102661",
+    "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv": "f7a096810b2fdcfe2aeeb094f4064ef2bc34e9c286ce6771a7a9b4365fd0ede9"
   },
   "files": {
     "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json": "861953a9acf8b75a081e901280bdc0b3f35a6ba079f5dacd4ddd078f5937c20b",
     "audits/Campanian-Ignimbrite/occurrence-review/aegean398.csv": "d7ef9b178419910b701b1f45fb3aaead88f0d33c8bff0dd6e5d5a9f915cb54cd",
-    "inputs/campanian-ignimbrite-aegean398-reported.csv": "c37ccf3c2225ee12ce4d38b21deec8c6ba1604c869d1104e5a8bb3e3b5374bb2",
-    "inputs/campanian-ignimbrite-aegean398-fitting.csv": "9a2aef76ce10433bb12a60ef4c3b38c9f1ecfbdbfe20100cc6d002d819d565dc",
-    "inputs/campanian-ignimbrite-phases.csv": "1f9dd20c9289012e985b688a56234931cb169dd1aa508594f315f0b6844530ff"
+    "inputs/campanian-ignimbrite-aegean398-reported.csv": "388dff1a7d8e981f2e19589cc8f691e188129ca768f033a1bf7a25e4421196a9",
+    "inputs/campanian-ignimbrite-aegean398-fitting.csv": "2eddb3407bf8fd9275b2f47a176cd21e8f2cd8c0f60c037ba9704a91aea26cbb",
+    "inputs/campanian-ignimbrite-phases.csv": "e44d6c8662032f7c4c6782c0f1ddfd7ee91bb43df0a7fb7d81659d4a39a9c6ca",
+    "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv": "f7a096810b2fdcfe2aeeb094f4064ef2bc34e9c286ce6771a7a9b4365fd0ede9"
   },
   "principal_limits": [
-    {
-      "evidence_id": "S2-Romania1",
-      "interpreted_upper_cm": 30.0,
-      "interpretation": "The 30 cm S2 point matches the rounded field locality and maximum. Sharp basal contact, diffuse loess-rich upper boundary and 21 analyzed shards. Replace the point with the reported maximum conditional on an intact local deposit."
-    },
     {
       "evidence_id": "M72-24-GC3",
       "interpreted_upper_cm": 44.0,
@@ -126,12 +124,20 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 164,
-      "partial": 59
+      "complete": 165,
+      "partial": 60
     },
     "phase_rows": {
-      "complete": 170,
-      "partial": 89
+      "complete": 171,
+      "partial": 90
     }
-  }
+  },
+  "interpreted_intervals": [
+    {
+      "evidence_id": "S2-Romania1",
+      "lower_cm": 10,
+      "upper_cm": 30,
+      "interpretation": "At Rasova the clean lower bed spans 6.07–5.97 m. Use the 30 cm maximum along the same exposure as a conditional ceiling. See the field account for retention and lateral variability."
+    }
+  ]
 }

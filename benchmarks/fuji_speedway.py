@@ -389,8 +389,22 @@ def build():
     # across both editions when assembling the current table.
     receipt["phases_sha256"] = sha256(phases).hexdigest()
     files[DATA / "replay" / f"{SLUG}-pre-tsuya-phases.csv"] = phases
+    # The Pharmacy locator changes both complementary beds, never the
+    # pre-Tsuya evidence or the total. Tatsumichi is a separate minimum.
+    current = index([*records, *hoei_sections()], "EvidenceID")
+    for entry in read_csv(DATA / "audits/fuji-1707/excavations.csv"):
+        key = entry["EvidenceID"]
+        if entry["Decision"] == "replace":
+            prior = current[key]
+            if (prior["SectionID"] != entry["SectionID"] or prior["SectionID"] != "HO-072"
+                    or Decimal(prior["Thickness"]) != Decimal(entry["Thickness"])):
+                raise ValueError(f"Check the Hongō interval at {key}")
+        elif entry["Decision"] != "add" or key in current:
+            raise ValueError(f"Check excavation identity at {key}")
+        current[key] = {k: entry[k] for k in entry if k not in {
+            "Decision", "Original_position", "Source_url", "Qualifier"}}
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phase_bytes(
-        [*records, *hoei_sections()], complete=complete, partial=partial)
+        list(current.values()), complete=complete, partial=partial)
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"
     for p in (groups, logs / "observations.csv", logs / "sites.csv",
               logs.parent / "miyaji-review/marks.csv", logs.parent / "station-registration/positions.csv"):

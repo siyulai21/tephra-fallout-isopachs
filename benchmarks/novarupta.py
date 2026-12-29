@@ -1,7 +1,7 @@
 """Reconstruct the primary June 1912 Novarupta airfall evidence, including all three episodes."""
 import argparse
 from collections import Counter
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -477,6 +477,25 @@ def kashvik_beds():
                    SectionCompleteness="complete")
 
 
+def coastal_beds():
+    """Keep the scaled English Bay bed separate from the Naknek overnight minimum."""
+    for row in read_csv(AUDIT / "coastal-readings.csv"):
+        key = row["EvidenceID"]
+        if row["AtLeast_in"]:
+            value = ">" + str(Decimal(row["AtLeast_in"]) * Decimal("2.54"))
+        else:
+            # Round the full optical envelope outwards to tenths of a cm.
+            scale = Decimal(row["Scale_cm"]) / Decimal(row["Scale_px"])
+            low = scale * (int(row["BaseMin_px"]) - int(row["TopMax_px"]))
+            high = scale * (int(row["BaseMax_px"]) - int(row["TopMin_px"]))
+            tenth = Decimal("0.1")
+            value = f"{low.quantize(tenth, ROUND_FLOOR)}-{high.quantize(tenth, ROUND_CEILING)}"
+        obs = observation(dict(id=key, site=row["Site"], longitude=row["Lon"],
+                               latitude=row["Lat"], reference=row["Reference"]), value)
+        yield dict(phase(obs, key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness=row["SectionCompleteness"])
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -561,6 +580,7 @@ def build():
     if tentative["Phases"] != "F+G" or tentative["Reference"].count("?") != 3:
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")
     tentative["PhaseAttribution"] = "ambiguous"
+    current_parts.extend(coastal_beds())
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)

@@ -1,0 +1,306 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v2",
+  "model": "steered-phase-shapes",
+  "model_label": "Steered Phase Shapes",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "5bd9127f5820313d1ea6a02e95c008cad468f07ec84dc96144e15c0c3feacc6a",
+  "median_map_volume_km3": 0.19491024606235682,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      0.10764749262379256,
+      0.19491024606235682,
+      0.43147939629667637
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 1024,
+        "km3": [
+          [
+            0.10750201330040215,
+            0.19484794004368594,
+            0.43262103606326213
+          ],
+          [
+            0.10847175356655978,
+            0.19620018172850884,
+            0.43304652156634
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            0.10782142855716563,
+            0.19713041361794859,
+            0.4394874998462742
+          ],
+          [
+            0.1074202278537538,
+            0.19276395186133521,
+            0.4262824138749998
+          ]
+        ],
+        "relative_change": [
+          0.008980167177016203,
+          0.006915986087311503,
+          0.0009830228690628953
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      0.0020642131400771856,
+      0.0,
+      0.005932973302185819
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+  ],
+  "median_grid_sha256": "89c1d1babf04b59d00754032ac336967795de54373da1ddbfb0768b939c6f87f",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 1024,
+      "km3": [
+        0.19484794004368594,
+        0.19620018172850884
+      ],
+      "half_grid_km3": [
+        0.19713041361794859,
+        0.19276395186133521
+      ],
+      "relative_change": 0.006915986087311503
+    }
+  ],
+  "coarse_grid_volume_km3": 0.19475164138246048,
+  "lower_quadrature_order_volume_km3": 0.1949102345945628,
+  "field_replay_relative_difference": 0.0031393313997203354,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 3.0677405056618796,
+  "antipodal_ring_maximum_cm": 3.0997756770280067e-10,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      1.7292061746653105
+    ],
+    [
+      0.5533337230231572,
+      0.9764257416811516,
+      1.6505469579801926
+    ],
+    [
+      2.2517345814276903,
+      1.3242189929178971,
+      1.6387708397223726
+    ],
+    [
+      6.077553152790048,
+      0.052951868708507085,
+      1.5851075451859713
+    ],
+    [
+      12.30242063819991,
+      -6.949070997887008,
+      1.3465735646546881
+    ],
+    [
+      16.68442194070016,
+      -28.278528532922188,
+      0.22187876123729974
+    ],
+    [
+      0.6671640603300669,
+      -76.32527459455531,
+      -3.680558177927945
+    ],
+    [
+      -87.55442509486623,
+      -154.50060407242495,
+      -6.446165116568913
+    ],
+    [
+      -356.29371307065645,
+      -209.532200551921,
+      -8.69169508769171
+    ],
+    [
+      -961.6559593888246,
+      -8.378615344718433,
+      -10.444436465738207
+    ],
+    [
+      -1946.6215801340793,
+      1099.5569054408472,
+      -11.828854819614985
+    ],
+    [
+      -2639.989052315616,
+      4474.533550389006,
+      -12.856281680597878
+    ],
+    [
+      -105.56588784614696,
+      12077.007525988845,
+      -13.423221692547544
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "sparse-brackets",
+    "rate_per_km": 0.07002177959062099,
+    "distal_km3": 0.17594755188397296,
+    "volume_km3": 0.2868491753742419,
+    "ranks": 6,
+    "inner_cm": 26.908685288118864,
+    "rank_fit_rmse_log_cm": 0.010774563933567387,
+    "one_octave_km3": 0.23384215893115018,
+    "outer_cm": 11.313708498984761,
+    "outer_sqrt_area_km": 22.999323822449277,
+    "mapped_core_km3": 0.11090162349026897,
+    "bracketed_ranks": 6,
+    "thicker_sites": 8,
+    "thinner_sites": 1,
+    "perimeter_in_hull": 0.07303361088365452,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 0.2868490511838194,
+    "tail_levels": 5,
+    "max_area_relative_error": 4.15682675614093e-07
+  },
+  "presentation": {
+    "title": "Sakurajima, Takatoge 4 (P15), southern Kyushu",
+    "age": "c. 24,000 cal yr BP",
+    "target": "P15 (Sz-Tk4) pumice fall with associated ash and lithics, whole local deposit",
+    "age_source": "https://doi.org/10.3389/feart.2022.988373"
+  },
+  "outer_contour": {
+    "level_cm": 4.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 12,
+    "accepted_rows": 13,
+    "inside": 13,
+    "target_met": true,
+    "next_level_inside": 11,
+    "row_ids": [
+      12,
+      13,
+      11,
+      5,
+      6,
+      14,
+      7,
+      4,
+      8,
+      9,
+      10,
+      3,
+      2
+    ],
+    "mapped_log10_cm": [
+      1.4916611058360862,
+      1.474540158827388,
+      1.3886690748636135,
+      1.3413804290091664,
+      1.3895324315036621,
+      1.3496061553028111,
+      1.3560594024411448,
+      1.350931699316702,
+      1.2531986098204237,
+      0.9829368303807199,
+      1.142601809216545,
+      0.6417510814045905,
+      0.632403402258565
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 16.0,
+    "inside": 9,
+    "row_ids": [
+      12,
+      13,
+      11,
+      5,
+      6,
+      14,
+      7,
+      4,
+      8
+    ]
+  },
+  "full_bounds_km": [
+    -7.723883644446552,
+    -30.79377388977288,
+    48.9708082845228,
+    16.37633785595746
+  ],
+  "near_bounds_km": [
+    -20.0,
+    -20.0,
+    20.0,
+    20.0
+  ],
+  "reached_antipodal_rim": false,
+  "thickness_area_sha256": "c706b4c60943b27a74beec27f4039188f6ff1e06cc85ecae9f7569f67f3bcf97",
+  "eruption": "Sakurajima Takatoge 4 (P15)",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -7.723883644446552,
+        -30.79377388977288,
+        48.9708082845228,
+        16.37633785595746
+      ],
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 13
+    },
+    "proximal": {
+      "bounds_km": [
+        -20.0,
+        -20.0,
+        20.0,
+        20.0
+      ],
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 9
+    },
+    "intermediate": {
+      "bounds_km": [
+        -23.810647183344127,
+        -23.810647183344127,
+        23.810647183344127,
+        23.810647183344127
+      ],
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0
+      ],
+      "sites_in_frame": 11
+    }
+  }
+}

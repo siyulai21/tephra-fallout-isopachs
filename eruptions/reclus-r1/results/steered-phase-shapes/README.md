@@ -1,8 +1,8 @@
 # Reclús, R1
 
-**Steered Phase Shapes** · 32 accepted observations · ~14.9 cal ka BP · Whole primary R1 fall, including three successive beds at Lago Dorotea
+**Steered Phase Shapes** · 33 accepted observations · ~14.9 cal ka BP · Whole primary R1 fall, including three successive beds at Lago Dorotea
 
-**14.67 km³ of bulk fallout** includes 10.67 km³ inside the 2 cm isopach and 3.993 km³ (27.2%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 13.72 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 14.67 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 26.66 km³. The pointwise 25th and 75th percentile surfaces integrate to 11.5 and 82.95 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**16.57 km³ of bulk fallout** includes 10.67 km³ inside the 2 cm isopach and 5.905 km³ (35.6%) in the segmented exponential tail. The extended-perimeter screen retains 13 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 14.97 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 16.57 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 20.94 km³. The pointwise 25th and 75th percentile surfaces integrate to 9.481 and 65.05 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (extended-perimeter). Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 25 | 1.695 | 95.0% | 1 | 2.275 | 0.805 |
+| Geographic blocks | 23 | 1.675 | 95.0% | 2 | 1.434 | 0.770 |
 | Quadrants | No eligible split | — | — | — | — | — |
-| Outer distance band | 6 | 0.895 | 100.0% | 0 | — | 0.398 |
+| Outer distance band | 6 | 1.013 | 100.0% | 0 | — | 0.463 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,17 +29,17 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 318.1° clockwise from 149.7°. It accounts for **5.97 km³ (40.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 318.1° clockwise from 149.7°. It accounts for **6.59 km³ (39.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 721 km | 119.5° | 0/24 | 0/1 | 1 | 0 |
-| 2 | 569 km | 119.5° | 1/21 | 0/1 | 1 | 0 |
-| 4 | 412 km | 119.5° | 4/15 | 0/1 | 1 | 2 |
-| 8 | 266 km | 119.5° | 0/8 | 0/1 | 3 | 0 |
-| 16 | 144 km | 119.5° | 0/5 | 0/1 | 1 | 0 |
+| 1 | 861 km | 116.0° | 0/22 | 0/2 | 1 | 0 |
+| 2 | 664 km | 116.0° | 1/19 | 0/2 | 1 | 0 |
+| 4 | 465 km | 116.0° | 4/14 | 0/2 | 1 | 2 |
+| 8 | 267 km | 115.5° | 0/7 | 0/1 | 3 | 1 |
+| 16 | 118 km | 115.5° | 0/4 | 0/1 | 2 | 1 |
 
 ## Thickness and area
 
