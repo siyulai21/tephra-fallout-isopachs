@@ -252,6 +252,12 @@
     "tail_levels": 5,
     "max_area_relative_error": 6.422728522359478e-07
   },
+  "presentation": {
+    "title": "Somma\u2013Vesuvius, Pollena eruption",
+    "age": "5 November 472 CE",
+    "target": "Main fallout sequence and late ash including the distal Italian sections",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions"
+  },
   "outer_contour": {
     "level_cm": 2.0,
     "target_fraction": 0.9,
@@ -542,6 +548,62 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "a8f9bb73ef0596b932e6bb35b50ede4adebc866736eaa153b9fad9084d2aa65b",
   "eruption": "Somma\u2013Vesuvius, Pollena eruption",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -22.819056945969685,
+        -15.310460690946702,
+        140.14290822259406,
+        62.89007701442351
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 127
+    },
+    "proximal": {
+      "bounds_km": [
+        -10.0,
+        -10.0,
+        10.0,
+        10.0
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 24
+    },
+    "intermediate": {
+      "bounds_km": [
+        -37.43566591134637,
+        -37.43566591134637,
+        37.43566591134637,
+        37.43566591134637
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 123
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 126,
@@ -639,283 +701,5 @@
     "upper_limits": 0,
     "intervals": 1,
     "reported_source_sha256": "a3ba2773fc4206abdac22db80622ef4e602b732f6962e497515e358c273478c5"
-  },
-  "presentation": {
-    "title": "Somma\u2013Vesuvius, Pollena eruption",
-    "age": "5 November 472 CE",
-    "target": "Main fallout sequence and late ash including the distal Italian sections",
-    "age_source": "https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions"
-  },
-  "near_half_width_km": 10.0,
-  "near_visible_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -22.819056945969685,
-        -15.310460690946702,
-        140.14290822259406,
-        62.89007701442351
-      ],
-      "sites_in_frame": 127,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "vesuvius-southern-italy.npz",
-        "key": "elevation",
-        "sha256": "c6c3e8cd5f49590815c7031957b458dbcdb0fa38ba024f1ab0b0c6d4503894a2"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.3259239303371275,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            48.85074862110585,
-            -4.348848306635489
-          ],
-          "angle_deg": 12.558071671117876
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            79.52934002481362,
-            45.54769722101162
-          ],
-          "angle_deg": 1.8453119387179564
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            65.54827819341926,
-            36.38751960294209
-          ],
-          "angle_deg": -0.11984623017537295
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            39.195190434749634,
-            26.396923353678886
-          ],
-          "angle_deg": 10.968771384019137
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            26.965737363581923,
-            17.117914665143388
-          ],
-          "angle_deg": 10.569302705303054
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -10.0,
-        -10.0,
-        10.0,
-        10.0
-      ],
-      "sites_in_frame": 24,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "isopach-campanian-ignimbrite-proximal.npz",
-        "key": "elevation",
-        "sha256": "81c2badf073097b9c0b75f6d7f98cc05ebda6f7ef9451e36db0718a6d3527d38"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.04,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -2.6868259297811967,
-            -6.442294054925036
-          ],
-          "angle_deg": -25.674940626019666
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            0.2605467125555201,
-            -6.478897713089864
-          ],
-          "angle_deg": -13.026307639308142
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            4.275577283570282,
-            -5.9233744997776725
-          ],
-          "angle_deg": 0.6710576671506973
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            6.281047704682745,
-            -4.66487421738784
-          ],
-          "angle_deg": 8.530888994489462
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            2.2342339128322806,
-            -4.091759187807
-          ],
-          "angle_deg": -0.29956072597207534
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            6.265786387926916,
-            -1.512775587819263
-          ],
-          "angle_deg": 36.74514666590084
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            1.5947667615776133,
-            -1.7817280049235045
-          ],
-          "angle_deg": 5.02059541986422
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -37.43566591134637,
-        -37.43566591134637,
-        37.43566591134637,
-        37.43566591134637
-      ],
-      "sites_in_frame": 123,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "campanian-ignimbrite.npz",
-        "key": "campanian_ignimbrite_near_vent",
-        "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.14974266364538547,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            20.503843454817712,
-            31.539937224988833
-          ],
-          "angle_deg": 31.466387010026466
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            26.411581315473796,
-            31.10045767211375
-          ],
-          "angle_deg": 26.37816814717734
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            31.748057995366736,
-            29.335541557584776
-          ],
-          "angle_deg": 20.827898747630538
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            24.921349045157427,
-            22.293784242533917
-          ],
-          "angle_deg": 20.6056596572372
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            26.79728248217677,
-            3.559840518440822
-          ],
-          "angle_deg": 23.226431356615628
-        }
-      ]
-    }
-  },
-  "full_sites": 127,
-  "near_sites": 24,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.04,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ]
+  }
 }

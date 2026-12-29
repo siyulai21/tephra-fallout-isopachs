@@ -178,8 +178,16 @@ def pollena_phases(rows, *, irpinia=False):
                    f"{col}{row['workbook_row']} ({row[field]} m), ID {row['source_id']}, M={flag}")
             if sid == "DV472-146":
                 ref += ". US1 main only. Alternative to US2 at this excavation. Ash disputed."
+            # M marks erosion at the site. A surviving upper ash below the lahar
+            # protects the main fall in the revised reading (see the section crosswalk).
+            minimum = flag == "Y"
+            if (irpinia and minimum and col == "E" and centimetres(row["ash_m"] or "0")
+                    and Decimal(row["syn_lahar_m"] or "0") > 0):
+                minimum = False
+                ref += (". Main fallout beneath recorded late ash. Bed completeness inferred "
+                        "from Di Vito et al. (2024), sections 4.1 and C1.")
             beds.append(phase_row(f"{sid}-{col}", sid, row["site"], row["longitude"], row["latitude"],
-                                  vent, unit, cm, ref, kind="lower_limit" if flag == "Y" else "measurement"))
+                                  vent, unit, cm, ref, kind="lower_limit" if minimum else "measurement"))
 
     # Keep the town proxy only for replay of the original edition.
     for sid, unit, cm, upper, note in (

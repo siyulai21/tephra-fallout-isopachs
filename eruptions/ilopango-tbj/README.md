@@ -6,7 +6,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Single) · **56.09 km³** · 166 sections, including 75 complete logs and 91 lower bounds. The segmented exponential beyond 3.36 cm contributes 45.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Single) · **56.29 km³** · 166 sections, including 75 complete logs and 91 lower bounds. The segmented exponential beyond 3.36 cm contributes 45.4%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -14,12 +14,12 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 63 / 63 | 1.211 | 1.412 |
-| Spatial blocks · minimum | 91 / 91 | 0.468 | 0.566 |
-| Spatial blocks · range | 12 / 12 | 1.133 | 1.173 |
-| Outer quarter · measured | 30 / 30 | 0.646 | 1.545 |
-| Outer quarter · minimum | 9 / 9 | 0.315 | 2.310 |
-| Outer quarter · range | 2 / 2 | 2.168 | 2.024 |
+| Spatial blocks · measured | 63 / 63 | 1.211 | 1.415 |
+| Spatial blocks · minimum | 91 / 91 | 0.470 | 0.569 |
+| Spatial blocks · range | 12 / 12 | 1.138 | 1.179 |
+| Outer quarter · measured | 30 / 30 | 0.644 | 1.547 |
+| Outer quarter · minimum | 9 / 9 | 0.312 | 2.312 |
+| Outer quarter · range | 2 / 2 | 2.168 | 2.023 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,12 +31,12 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 71.28 | 71.3% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 19.08 | 55.0% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.6231 | 90.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Joint) | 71.34 | 71.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Subtotal) | 19.12 | 54.9% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/A) | 0.6233 | 90.3% |
 | [B](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/B) | 0.3805 | 56.0% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 18.08 | 53.7% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 52.2 | 77.2% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/G) | 18.12 | 53.7% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj/Unassigned) | 52.22 | 77.2% |
 
 All 75 complete sections constrained unassigned fallout. 36 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Later fine ash and fallout from pyroclastic currents could contribute over the Pacific. Historical T2 may overlap the modern units and is not added separately.
 
@@ -44,12 +44,12 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for A.
 
-The soft volume range is 28.04–112.2 km³, based on the whole-section single field (56.09 km³). It applies once to the sum.
+The soft volume range is 28.15–112.6 km³, based on the whole-section single field (56.29 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 63 / 63 | 1.568 | 1.412 |
-| Outer quarter | 30 / 30 | 1.427 | 1.545 |
+| Spatial blocks | 63 / 63 | 1.568 | 1.415 |
+| Outer quarter | 30 / 30 | 1.430 | 1.547 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -60,15 +60,15 @@ Total primary airfall
 
 The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **47.47 km³ of bulk fallout** includes 23.74 km³ inside the 2.38 cm isopach and 23.72 km³ (50.0%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.34 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 47.47 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 168 observations · **47.91 km³ of bulk fallout** includes 23.96 km³ inside the 2.38 cm isopach and 23.95 km³ (50.0%) in the segmented exponential tail. The quarter-perimeter screen retains 25 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 45.83 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 47.91 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#ilopango-tbj) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Ilopango-TBJ/petapilla/README.md)
 
 [Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 108 partial
 
-The near-vent oval opens southeast and the thin line broadens offshore. Southern marine readings help constrain reach, but there is little control on the western shoulder.
+The 4 cm contour contains 158 of 168 survey sites. Inner lines extend southeast, with sparse offshore support to the southwest. At Stop 25 the survey gives 35.4 cm against ≥42 cm. The whole-section field gives 48.3 cm. The outer tail is sensitive to the historical grid positions.
 
-The 4 cm outer contour encloses 158 of 168 accepted records. The largest gap between station bearings spans 19.2° clockwise from 202.0°. It accounts for **3.21 km³ (6.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 158 of 168 accepted records. The largest gap between station bearings spans 19.2° clockwise from 202.0°. It accounts for **3.22 km³ (6.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -83,9 +83,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 65 | 1.941 | 90.3% | 84 | 1.513 | 1.296 |
-| Quadrants | 65 | 1.569 | 100.0% | 84 | 1.459 | 1.054 |
-| Outer distance band | 31 | 1.335 | 96.8% | 8 | 0.848 | 0.612 |
+| Geographic blocks | 65 | 1.943 | 90.3% | 84 | 1.509 | 1.296 |
+| Quadrants | 65 | 1.560 | 100.0% | 84 | 1.456 | 1.048 |
+| Outer distance band | 31 | 1.340 | 96.8% | 8 | 0.846 | 0.607 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -93,9 +93,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 128.4 | 48.31 | 451.2 | 67.29 |
+| 129.9 | 48.87 | 452.2 | 66.11 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 57.7 and 324 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 58.3 and 328 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

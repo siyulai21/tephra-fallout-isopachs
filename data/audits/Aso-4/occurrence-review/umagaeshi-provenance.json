@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "e6b77673bde29c0b200aff62e510d5f5558a7e5b288ab663346ceadfb0934ab7",
-      "definition": "Aso-4 fallout including 2 cm at Kabuto-numa, Umagaeshi, the revised LM8 contact, Nozuka interval and conditional NJ88 and Hiroo ceilings. Add the distinct 5 cm ash bed in Kamoenai borehole M-2."
+      "sha256": "12f729f35c1840477b159bf25896026ebb705ab3d5c4a0f5eb751a764a367aaa",
+      "definition": "Aso-4 fallout including 2 cm at Kabuto-numa, Umagaeshi, the revised LM8 contact, Nozuka interval and conditional NJ88 and Hiroo ceilings. Add the distinct 5 cm ash bed in Kamoenai borehole M-2. Include the 17 cm Aso-4 bed at KT99-14 P-9 on Yamato Bank."
     }
   },
-  "accounts": "audits/Aso-4/occurrence-review/kamoenai.md",
+  "accounts": "audits/Aso-4/occurrence-review/README.md",
   "previous_audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
   "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
   "phase_register": "inputs/aso-4-phases.csv",
-  "phase_sha256": "6d97cb31e793d0baa2d1dc34eb42ea09daba7fdb5a3bcfd8d37958ba318c1c09",
-  "fitting_sha256": "47dfc28184d2d78ed81e504bbcaae2fcfb44f975dcbbed828629b5d2451634f7",
-  "rows_fitted": 128,
+  "phase_sha256": "7f6cd538a5e6c83d756145742915668904c9b37f79db082358cfdb86367c1b49",
+  "fitting_sha256": "4d4458f3c06966ad2f790129253ae130e0c791bf09918853596105253fccb1d8",
+  "rows_fitted": 129,
   "reported_events": {
-    "measurement": 91,
+    "measurement": 92,
     "lower_limit": 6,
     "interval": 17,
     "upper_limit": 14
   },
-  "distinct_fitted_coordinates": 128,
-  "phase_rows": 128,
+  "distinct_fitted_coordinates": 129,
+  "phase_rows": 129,
   "section_counts": {
-    "complete": 119,
+    "complete": 120,
     "partial": 9
   },
   "prior_phase_sha256": "5a9c1c6edff09c3cba7f76305d806c7becec1f30d794c81098f154a15d98e94f",
@@ -29,14 +29,16 @@
     "NJ88 position, Kumon et al. (2003)": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_05.pdf": "8f5a41fcda6cabede06ce73b16e6455e0813306d4cf155cb7d39794456806f6d",
-    "audits/Aso-4/occurrence-review/mizuho.csv": "9a83a6289418ee6cbaa1614cede5fa6d69b5462e9dc20e94f762ce876e85d7cd"
+    "audits/Aso-4/occurrence-review/mizuho.csv": "9a83a6289418ee6cbaa1614cede5fa6d69b5462e9dc20e94f762ce876e85d7cd",
+    "https://kanazawa-u.repo.nii.ac.jp/record/29569/files/AN00186289-34-55.pdf": "e1b5a83ecf8e57cd33dba0349135bdd003020a39cd1c31d184e7eada5dbbf7f4",
+    "https://kanazawa-u.repo.nii.ac.jp/record/29587/files/AN00186289-32-1.pdf": "c9d78d7fd67b2e454dfdbc3f05fc78486e72d5e76c8dd65b134b6f94817c5820"
   },
   "files": {
     "audits/Aso-4/occurrence-review/nojiri-provenance.json": "83c54087d925320ca086173f19dddedb112dabe54d61e8dd1643a48757725264",
     "audits/Aso-4/occurrence-review/umagaeshi.csv": "600c55cc72aba58da0acfd3b66daf229d9031ac70732bea575fe7051f2f7a418",
-    "inputs/aso-4-umagaeshi-reported.csv": "e6b77673bde29c0b200aff62e510d5f5558a7e5b288ab663346ceadfb0934ab7",
-    "inputs/aso-4-umagaeshi-fitting.csv": "47dfc28184d2d78ed81e504bbcaae2fcfb44f975dcbbed828629b5d2451634f7",
-    "inputs/aso-4-phases.csv": "6d97cb31e793d0baa2d1dc34eb42ea09daba7fdb5a3bcfd8d37958ba318c1c09",
+    "inputs/aso-4-umagaeshi-reported.csv": "12f729f35c1840477b159bf25896026ebb705ab3d5c4a0f5eb751a764a367aaa",
+    "inputs/aso-4-umagaeshi-fitting.csv": "4d4458f3c06966ad2f790129253ae130e0c791bf09918853596105253fccb1d8",
+    "inputs/aso-4-phases.csv": "7f6cd538a5e6c83d756145742915668904c9b37f79db082358cfdb86367c1b49",
     "audits/Aso-4/occurrence-review/mizuho.csv": "9a83a6289418ee6cbaa1614cede5fa6d69b5462e9dc20e94f762ce876e85d7cd"
   },
   "ledger": "audits/Aso-4/occurrence-review/umagaeshi.csv",
@@ -47,11 +49,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 119,
+      "complete": 120,
       "partial": 9
     },
     "phase_rows": {
-      "complete": 119,
+      "complete": 120,
       "partial": 9
     }
   }

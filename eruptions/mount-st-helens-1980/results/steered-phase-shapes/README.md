@@ -2,7 +2,7 @@
 
 **Steered Phase Shapes** · 286 accepted observations · 18 May 1980 · May 18 fallout including conditional Goat Rocks and Paradise Falls minima
 
-**0.9076 km³ of bulk fallout** includes 0.8509 km³ inside the 0.0186 cm isopach and 0.05666 km³ (6.2%) in the segmented exponential tail. The extended-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8963 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9076 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.9202 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.6877 and 1.402 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
+**0.9075 km³ of bulk fallout** includes 0.8509 km³ inside the 0.0186 cm isopach and 0.05666 km³ (6.2%) in the segmented exponential tail. The extended-perimeter screen retains 33 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.8962 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.9075 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit. The native SPS grid integrates directly to 0.9201 km³. The pointwise 25th and 75th percentile surfaces integrate to 0.6876 and 1.402 km³. These describe local uncertainty. The pointwise uncertainty and withheld event probabilities use a spatial covariance reference and its disagreement with the fitted median. The model supplies no joint volume interval.
 
 **Check before use.** Limited contour support (extended-perimeter). The 0.5 cm line encloses only 204/286 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 183 | 1.635 | 93.0% | 94 | 0.990 | 0.967 |
+| Geographic blocks | 183 | 1.635 | 93.0% | 94 | 0.989 | 0.967 |
 | Quadrants | 183 | 2.536 | 93.6% | 94 | 1.791 | 3.041 |
-| Outer distance band | 59 | 2.460 | 74.6% | 10 | 1.455 | 1.759 |
+| Outer distance band | 59 | 2.459 | 74.6% | 10 | 1.455 | 1.759 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
