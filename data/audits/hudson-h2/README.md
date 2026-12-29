@@ -28,7 +28,7 @@ The new observations come from three independent publications, checked on 29 Dec
 
 ### Recheck the Lago Elizalde interval
 
-N98 Fig. 3 on [p. 294](https://link.springer.com/content/pdf/10.1007/s004450050193.pdf#page=4) shows four logs. The first three have widths in L16. For **94T-39/66** the N98 text, Tables 1–3, L16 and the BOOM chemistry records provide no station-specific total. The 4 cm at Elizalde is a maximum clast diameter. Do not infer a station from the 42 cm at 55 km on p. 301 or read the Fig. 9 contours. The full pumice stack lies directly above the carbonised wood dated 3670 ± 70 radiocarbon yr BP and below soil. Exclude the next scoria layer and debris flows.
+N98 Fig. 3 on [p. 294](https://link.springer.com/content/pdf/10.1007/s004450050193.pdf#page=4) shows four logs. The first three have widths in L16. For **94T-39/66** the N98 text, Tables 1–3, L16 and the BOOM chemistry records provide no station-specific total. The 4 cm at Elizalde is a maximum clast diameter. The authors place Elizalde 55 km east of Hudson and describe 42 cm at 55 km on p. 301. The distance and direction support that identification, but the passage lacks a site code. Use 42 cm as a sensitivity check. No reading comes from the Fig. 9 contours. The full pumice stack lies directly above the carbonised wood dated 3670 ± 70 radiocarbon yr BP and below soil. Exclude the next scoria layer and debris flows.
 
 Reproduce the full original and the four close-ups locally with Poppler and ImageMagick. The publisher's image remains with the source. Use the [N98 PDF hash](provenance.json), page 4, unrotated 595 × 842 pt page, object 23 at 400 dpi, 2772 × 1866 pixels. Index pixels from zero at top left, x right, y down.
 
@@ -49,7 +49,7 @@ A first visual check on a 2000 px page render gave 60 px over a 130 px metre, ab
 | 2 · 94T-45 | 820–964 | 531.5, 623 | 30.1 | 30 |
 | 3 · 94T-49/59 | 1410–1579 | 1183.5, 1260.5 | 25.3 | 26 |
 
-The wavy boundary below the fall marks erosion of the substrate. The logged package above it ends below soil. We infer local coverage for this preserved bed. Use the extreme observed scales with the contact strokes. Round 139 × 24 / 86.5 and 143 × 26 / 77 outward to **38–49 cm**. This range covers graphical interpretation, without allowing for unmeasured compaction or spatial variation.
+The horizontal basal contact overlies the short strokes for carbonised wood (Fig. 3 legend and Table 1, sample 94T-39). The logged package ends below soil. Both contacts support local coverage of this preserved bed. Use the extreme observed scales with the contact strokes. Round 139 × 24 / 86.5 and 143 × 26 / 77 outward to **38–49 cm**. This range covers graphical interpretation, without allowing for unmeasured compaction or spatial variation.
 
 ### Two additional core records
 
