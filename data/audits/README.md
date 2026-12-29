@@ -26,6 +26,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |
 | Cordón Caulle 2011 | [Villa La Angostura](cordon-caulle-2011/ANGOSTURA.md) · [Airfall phases](cordon-caulle-2011/README.md) · [Forest soils](cordon-caulle-2011/FOREST.md) |
 | Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths across Layers 3 and 5. [Layer 3 pumice](cotopaxi-layer-3/README.md) has 18 whole-bed readings. [Layer 5 scoria](cotopaxi-layer-5/README.md) has 27 including two extra transect outcrops. |
+| Deception Island, 1967 | [Telefon Bay fallout](deception-island-1967/README.md) · [Survey](deception-island-1967/stations.csv) · [Yellow bed transect](deception-island-1967/logs.csv) |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | [Tsuya stations and southern Hōei sections](fuji-1707/speedway/tsuya.md) · Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
