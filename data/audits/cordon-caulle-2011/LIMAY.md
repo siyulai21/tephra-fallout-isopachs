@@ -98,3 +98,5 @@ Each check refits Steered Phase Shapes on the phase register with the publicatio
 | Both, published means | 3.058 | 2.421 |
 
 The whole-section field predicts 4.04 cm at Rincón Grande and 3.98 cm at San Ramón. It falls slightly below the first nominal minimum. Its outer 1 cm line encloses 109 of 114 sections. The extrapolated tail contributes 1.77 km³, so the fit remains sensitive to eastern coverage. On measured sections the mean absolute log error declines from 0.929 to 0.883 for spatial blocks and from 1.731 to 1.610 for the nine distal readings. These refits test the inclusion choice. They do not establish preservation.
+
+The Río Limay edition extends the [111-site Angostura survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/70ea4c82f3e26379aaea0c04cdb239e5b7ad6fcb/data/inputs/cordon-caulle-2011-angostura-reported.csv). The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/70ea4c82f3e26379aaea0c04cdb239e5b7ad6fcb/data/inputs/cordon-caulle-2011-phases.csv) gives the omission comparison above. The spatial block error on minima moves from 0.858 to 0.841 with the two additions.
