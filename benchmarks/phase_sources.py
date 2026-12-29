@@ -907,8 +907,16 @@ def aira_phases(reported):
     folder = DATA / "sources/aira-osumi"
     sites = index(rows(DATA / "audits/aira-osumi/localities.csv"), "id")
     vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    onami, *additional = rows(DATA / "audits/aira-osumi/tokara.csv")
+    if onami["SectionID"] != "K83-02":
+        raise ValueError("Check the Ōnami-ike field tie")
     for r in reported:
-        if r["EvidenceID"] == "SG06-AOS":
+        if r["EvidenceID"] == "K83-02":
+            # The original log locates this same 25 cm fall at the crater lake.
+            if r["Thickness"] != onami["Thickness"]:
+                raise ValueError("Check the Ōnami-ike depth")
+            yield onami
+        elif r["EvidenceID"] == "SG06-AOS":
             yield reported_bed(r, vent, r["Reference"] + ", preserved package ceiling 35.1 minus 7.9")
         else:
             attr = "ambiguous" if r["EvidenceID"] == "SER-HOSB" else "certain"
@@ -1043,6 +1051,7 @@ def aira_phases(reported):
     yield from rows(DATA / "audits/aira-osumi/seto.csv")
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
     yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
+    yield from additional
 
 
 def ulleung_at(path, vent):
@@ -1505,6 +1514,7 @@ def taupo_phases(reported):
                     "Lake proxy, ~6 cm primary Y2–Y5 and umbrella traces, excluding reworked cap.",
                     scope="phase_subset")
     yield from rows(DATA / "audits/taupo-232/rijkse.csv")
+    yield from rows(DATA / "audits/taupo-232/vucetich.csv")
 
 
 def taupo_survey(phases):
@@ -2183,7 +2193,7 @@ def expanded_phase_bytes(slug, phases, survey):
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
                 key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
-                or key in {"AT-AYA33", "AT-KASH94"}
+                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue

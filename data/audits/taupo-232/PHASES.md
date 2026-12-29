@@ -1,8 +1,8 @@
 # Taupō 232 CE · Airfall from the opening ash through the late ash cloud
 
-**Current primary survey** · [267 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
+**Current primary survey** · [268 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
 
-The current [register](../../inputs/taupo-232-phases.csv) has **1,330 readings at 276 sections or visits** at 274 positions. Seven positions supply only component ceilings. Of 267 sites in the fit, 254 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section.
+The current [register](../../inputs/taupo-232-phases.csv) has **1,331 readings at 277 sections or visits** at 275 positions. Seven positions supply only component ceilings. Of 268 sites in the fit, 255 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. [Galatea School](KAINGAROA.md) contributes another intact lapilli bed from a partial section. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section.
 
 ## Offshore Tp across the date line
 

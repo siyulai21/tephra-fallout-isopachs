@@ -2,13 +2,13 @@
   "cases": {
     "principal": {
       "sha256": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
-      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions."
+      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum."
     }
   },
   "accounts": "audits/Minoan/occurrence-review/field-20261229/README.md",
   "previous_audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
   "phase_register": "inputs/minoan-phases.csv",
-  "phase_sha256": "84db15f3ccb8c79b09ae6ea6edf168429e2c67fd8156377cd1f302f9835e2b4a",
+  "phase_sha256": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
   "fitting_sha256": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24",
   "rows_fitted": 168,
   "reported_events": {
@@ -28,15 +28,16 @@
     "sources/minoan/pangaea_937486.tsv": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326",
     "audits/Minoan/occurrence-review/karstens-crosswalk.csv": "8332482597b1fc9ad9670d05c61e2acfe8a44fbd3ab634f346dcfb8deb1c2cc5",
     "audits/Minoan/occurrence-review/field-20261229/editions.csv": "fb5467a188b3a375d3967f4b594e5ab4a529d9d327376e0a757fac07e884c229",
-    "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1"
+    "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1",
+    "audits/Minoan/occurrence-review/grain-modes.md": "e33e7fcc06148933e73a3b745adb10f52d158a728989c77b73b559d2163a9842"
   },
   "files": {
-    "inputs/minoan-phases.csv": "84db15f3ccb8c79b09ae6ea6edf168429e2c67fd8156377cd1f302f9835e2b4a",
+    "inputs/minoan-phases.csv": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
     "inputs/minoan-poseidon-reported.csv": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
     "inputs/minoan-poseidon-fitting.csv": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24",
     "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1"
   },
-  "phase_rows": 216,
+  "phase_rows": 217,
   "section_counts": {
     "partial": 91,
     "complete": 100
@@ -48,7 +49,7 @@
     },
     "phase_rows": {
       "partial": 94,
-      "complete": 122
+      "complete": 123
     }
   },
   "distinct_fitted_coordinates": 168

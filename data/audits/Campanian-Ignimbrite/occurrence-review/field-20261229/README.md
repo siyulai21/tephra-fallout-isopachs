@@ -1,5 +1,7 @@
 # Lower Danube ash beds and two Tyrrhenian cores
 
+See [the piston-core and grain-size review](../grain-modes.md) for the revised phase evidence. Include V10-64 once and use the observed grading breaks at RC9-189 and RC9-191 for the phase register.
+
 29 December 2026 UTC · [Five section decisions](stations.csv) · [Input hashes](editions.csv)
 
 The combined Plinian and co-ignimbrite survey now has **225 sections at 223 positions**. The 146 measurements, 56 minima, 12 ceilings and 11 intervals include two new Romanian sections. The [phase register](../../../../inputs/campanian-ignimbrite-phases.csv) has 261 rows in 165 complete and 60 partial sections. These five entries each describe one undifferentiated distal bed. All old field and station ledgers remain historical. The [revised survey](../../../../inputs/campanian-ignimbrite-aegean398-reported.csv) preserves minima. The [survey replay](../../../../inputs/campanian-ignimbrite-aegean398-fitting.csv) uses their numerical floors.

@@ -210,7 +210,9 @@ def test_campanian_medial_layers():
 
 # Martí Table 1 resolves two source populations with a different sum
 # from the logged bed at these four cores.
-CI_UNSPLIT = {"TR172-42", "TR171-21", "RC9-189", "RC9-190"}
+CI_MODE_CONFLICTS = {"TR172-42", "TR171-21", "RC9-189", "RC9-190"}
+# Sparks & Huang Fig. 4 supplies a physical break independent of modal estimates.
+CI_CONTACTS = {"RC9-189": ["1.5", "7.5"], "RC9-191": ["1.5", "2.5"]}
 
 
 def test_campanian_only_partitions_matching_beds():
@@ -218,7 +220,13 @@ def test_campanian_only_partitions_matching_beds():
     for r in read(DATA / "sources/campanian-ignimbrite/Marti-Table1.csv"):
         beds = groups["T1-" + r["Sample"]]
         pair = [r["Thickness Plinian (cm)"], r["Thickness Co-ignimbrite (cm)"]]
-        if r["Sample"] in CI_UNSPLIT:
+        if r["Sample"] in CI_CONTACTS:
+            assert [b["Thickness"] for b in beds] == CI_CONTACTS[r["Sample"]]
+            assert [b["Phases"] for b in beds] == ["A+B+C+D+E", "Coignimbrite"]
+            assert all(b["PhaseAttribution"] == "ambiguous" and "Fig. 4" in b["Reference"] for b in beds)
+            assert (sum(map(Decimal, pair)) != sum(map(Decimal, CI_CONTACTS[r["Sample"]]))) == (
+                r["Sample"] in CI_MODE_CONFLICTS)
+        elif r["Sample"] in CI_MODE_CONFLICTS:
             single, = beds
             assert single["Phases"] == "undifferentiated"
             assert (single["SequenceScope"], single["PhaseAttribution"]) == (
@@ -581,7 +589,10 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 124
+    atoe, = read(DATA / "audits/kikai-akahoya/atoe.csv")
+    assert atoe["SectionID"] == "KA-MIK2" and groups["KA-MIK2"] == [atoe]
+    assert endpoints(atoe) == (0, 53 + 46) and atoe["SectionCompleteness"] == "partial"
+    assert "KA-MIK2" not in original and len(groups.keys() - original) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
@@ -659,7 +670,7 @@ def test_kikai_components_and_distal_markers():
             key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
-                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3"})
+                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -2301,6 +2312,8 @@ def test_bounded_distal_beds_and_interim_ash():
     assert all(len({b["SectionCompleteness"] for b in beds}) == 1 for beds in groups.values())
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == (
         {f"S{i}" for i in range(1, 48) if i not in (4, 5)} | {"SEQU"})
+    assert "20% of the uncompacted thickness" in groups["S31"][0]["Reference"]
+    assert "5 November" in groups["S50"][0]["Reference"] and "6 November" in groups["S50"][0]["Reference"]
     for number in range(37, 48):
         bed, = groups[f"S{number}"]
         assert "5 November" in bed["Reference"]
@@ -2681,7 +2694,19 @@ def test_sunset_crater_samples_have_no_invented_depths():
             assert unit not in bed["Phases"].split("+")
 
 
-def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
+def test_minoan_contacts_and_mode_qualifiers():
+    groups = sections("minoan")
+    assert [(b["Phases"], b["Thickness"]) for b in groups["D26-175"]] == [("A", "8"), ("CIA", "54")]
+    assert all(b["ThicknessCompleteness"] == b["SectionCompleteness"] == "complete"
+               and b["PhaseAttribution"] == "ambiguous" for b in groups["D26-175"])
+    for key in ("D26-130", "K23-052", "D26-075"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
+    vema, = groups["K23-059"]
+    assert (vema["Phases"], vema["Limit_cm"], vema["SectionCompleteness"]) == ("CIA|A+CIA", "59", "partial")
+
+
+def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
     positions = {}
     for slug, count in (("campanian-ignimbrite", 27), ("minoan", 4)):
         case = TABLES[slug]
@@ -2699,9 +2724,35 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
                 stations = read(DATA / "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv")
                 revised = {r["EvidenceID"] for r in stations if r["prior_kind"]}
                 extra = [r["EvidenceID"] for r in stations if not r["prior_kind"]]
-                assert [r[field] for r in current[len(ohrid):]] == ["U1598A", "U1599A", *extra]
-                for before, after in zip(ohrid, current[:len(ohrid)], strict=True):
+                # Compare the two earlier surveys by physical section. Y-5 at
+                # RC9-189 now has two entries in the register, one in the survey.
+                vema = current[-1]
+                assert (vema[field], vema["Lon"], vema["Lat"], vema["Thickness"]) == (
+                    "SH80-V10-64", "24.1", "34.383", "4")
+                tail = ["U1598A", "U1599A", *extra, vema[field]]
+                assert [r[field] for r in current[-len(tail):]] == tail
+                earlier = current[:-len(tail)]
+                if table == "phases_file":
+                    contact_keys = {"T1-" + name for name in CI_CONTACTS}
+                    for key in contact_keys:
+                        old_beds = [r for r in ohrid if r[field] == key]
+                        new_beds = [r for r in earlier if r[field] == key]
+                        for beds in (old_beds, new_beds):
+                            assert {(r["Lon"], r["Lat"]) for r in beds} == {
+                                (old_beds[0]["Lon"], old_beds[0]["Lat"])}
+                            assert {r["SectionCompleteness"] for r in beds} == {"complete"}
+                        assert sum(Decimal(r["Thickness"]) for r in old_beds) == sum(
+                            Decimal(r["Thickness"]) for r in new_beds)
+                    earlier = [r for r in earlier if r[field] not in contact_keys]
+                    ohrid_compare = [r for r in ohrid if r[field] not in contact_keys]
+                else:
+                    ohrid_compare = ohrid
+                for before, after in zip(ohrid_compare, earlier, strict=True):
                     key = before[field]
+                    if table == "phases_file" and key in {"ENG-RC9-179", "ENG-RC9-181", "ENG-V14-132"}:
+                        assert after == dict(before, PhaseAttribution="ambiguous", Reference=after["Reference"])
+                        assert "Fig. 5b" in after["Reference"]
+                        continue
                     if key not in revised:
                         assert before == after
                         continue
@@ -2740,7 +2791,7 @@ def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
             for orig, row in zip(read(DATA / archive[table]), current, strict=True):
                 key = row[field]
                 if (slug == "campanian-ignimbrite" and table == "phases_file"
-                        and key in {"T1-" + name for name in CI_UNSPLIT}):
+                        and key in {"T1-" + name for name in CI_MODE_CONFLICTS}):
                     assert orig["PhaseAttribution"] == "unknown"
                     orig = dict(orig, PhaseAttribution="ambiguous")
                 if key not in shifts:
@@ -3951,8 +4002,14 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 63 and sum(map(len, logs.values())) == 168
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 41
+    assert len(logs) == 68 and sum(map(len, logs.values())) == 173
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 44
+    for key, lo, hi in (("BH", 6, 6), ("CF", 7, 7), ("LF", 0, 5), ("OT", 0, 7)):
+        bed, = logs["PB84-" + key]
+        assert endpoints(bed) == (lo, hi)
+        assert bed["SectionCompleteness"] == ("complete" if lo else "partial")
+    table_flat, = logs["CS75-TF"]
+    assert endpoints(table_flat) == (155 - 125, 165 - 115)
     tiromoana, = logs["K73-T1"]
     basal, = logs["K73-TM"]
     assert (tiromoana["Kind"], tiromoana["Limit_cm"], tiromoana["SectionCompleteness"]) == (

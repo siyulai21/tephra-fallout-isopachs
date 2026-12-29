@@ -1,20 +1,46 @@
 {
   "cases": {
     "principal": {
-      "sha256": "338249f4ae39e552f4da68e25ff3cbeb24428f8e7f3ead1427f24f7a6e1b1264",
-      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals."
+      "sha256": "9174a064796f89c149ab651308f87c374192267381cf0d7fff11544dcaa43116",
+      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals. The 12 inch Galatea School lapilli bed adds a sixth soil minimum."
     }
   },
   "accounts": "audits/taupo-232/PHASES.md",
   "previous_audit": "audits/taupo-232/phase-provenance.json",
   "phase_register": "inputs/taupo-232-phases.csv",
-  "phase_sha256": "9d3e2a2e71db52bf054f06eecc9c92ca2119a6e70a0211c29fb06d579c14600c",
-  "fitting_sha256": "ffb0fbb726c3a797107d7e065f24fb032f1be08c6047f07671e3b69e6f3ef5a4",
-  "rows_fitted": 267,
+  "phase_sha256": "c27a25bc9f7b511f9ed9add80138e52a40c9f0f531f7856609b30ef8d2160441",
+  "fitting_sha256": "ad055f8a7d848757fab652ac540825311e43e273139a25a2ac720fbc3f663351",
+  "rows_fitted": 268,
   "reported_events": {
-    "lower_limit": 254,
+    "lower_limit": 255,
     "interval": 2,
     "measurement": 11
   },
-  "rijkse_sha256": "7767d4262354cb517c42fdb89669b0013271e7d12c6250fbb813e37ca42317fe"
+  "rijkse_sha256": "7767d4262354cb517c42fdb89669b0013271e7d12c6250fbb813e37ca42317fe",
+  "phase_rows": 1331,
+  "section_counts": {
+    "partial": 264,
+    "complete": 13
+  },
+  "distinct_fitted_coordinates": 268,
+  "section_completeness": {
+    "sections": {
+      "partial": 264,
+      "complete": 13
+    },
+    "phase_rows": {
+      "partial": 1318,
+      "complete": 13
+    }
+  },
+  "source_sha256": {
+    "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll22/id/51/download": "d1cb7120bbd4209ef7cd1a3224ea4b83bf8c90b1dbf07800248fa87a27095803",
+    "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll7/id/123/download": "38488d3a11f2533efac093b162e26572d6a7a0811c71fa8c93171f64986677e8"
+  },
+  "files": {
+    "inputs/taupo-232-phases.csv": "c27a25bc9f7b511f9ed9add80138e52a40c9f0f531f7856609b30ef8d2160441",
+    "inputs/taupo-232-expanded-reported.csv": "9174a064796f89c149ab651308f87c374192267381cf0d7fff11544dcaa43116",
+    "inputs/taupo-232-expanded-fitting.csv": "ad055f8a7d848757fab652ac540825311e43e273139a25a2ac720fbc3f663351",
+    "audits/taupo-232/vucetich.csv": "5f66191418b1b5b41a60b218fd7802f2052f9603f42028baec6c1d9861d4c74d"
+  }
 }

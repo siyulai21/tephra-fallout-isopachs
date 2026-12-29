@@ -1,6 +1,6 @@
 # Minoan eruption field and core audit
 
-The [core audit](field-20261229/README.md) refines five positions and the LC21 thickness. The phase table has 216 entries, including unresolved and partial beds.
+The [core audit](field-20261229/README.md) refines five positions and the LC21 thickness. The [Bayır log and offshore review](grain-modes.md) bring the phase table to 217 entries, including unresolved and partial beds.
 
 ## Corrected POS513 deployments
 
@@ -90,7 +90,7 @@ Evans’s separate field survey records the early deposits exposed beneath the m
 
 ## Phase register and field coverage
 
-The [phase table](../../../inputs/minoan-phases.csv) has **216 rows under 191 section identifiers**. It includes 167 main-stage survey positions, 25 positive precursor marker groups and two further Plinian profiles. Marker identifiers need not represent independent exposures. The [exposure overlay](precursor/README.md#four-pulses-at-one-exposure) supports one additional section for a total of 168 fitted observations.
+The [phase table](../../../inputs/minoan-phases.csv) has **217 rows under 191 section identifiers**. It includes 167 main-stage survey positions, 25 positive precursor marker groups and two further Plinian profiles. Marker identifiers need not represent independent exposures. The [exposure overlay](precursor/README.md#four-pulses-at-one-exposure) supports one additional section for a total of 168 fitted observations.
 
 * **Early fallout P1–P4.** The [numbered Evans maps and detail sheets](precursor/README.md) locate 5, 6, 6 and 8 eligible groups. Use the five printed P1 values. For P2 the Fig. 14 caption bounds each positive at 0.5–4.5 cm. For P3 and P4 carry each visible positive class or envelope where colours overlap. The 147 non-detections give no calibrated threshold. Nine positive groups have northern or quarry emplacement and preservation concerns. Keep those outside the register. Combine only the isolated coincidence confirmed by Fig. 11. All four contributions form a partial section because they exclude the main pumice.
 * **Plinian A.** The [Bond & Sparks symbol audit](bond-1976/README.md) supports 42 measured beds, four eroded minima and two exclusions for slippage. Wulf’s Phira and Tema’s Megalochori thicknesses also measure A. All constrain only part of the local sequence. Keep the Akrotiri building minimum. At Pelekita Cave retain the measured range within a probably eroded section.
@@ -122,7 +122,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `84db15f3ccb8c79b09ae6ea6edf168429e2c67fd8156377cd1f302f9835e2b4a`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c`.
 
 ## Where the original site records change the input
 

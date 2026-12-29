@@ -1,5 +1,7 @@
 # El Reventador on 3 November 2002
 
+[Rain compaction and sample timing](rain.md) clarifies the denominator in Appendix A1 and checks the overlapping samples against A2, A3 and Figs. 4, 5 and 9. Retain each field mean once.
+
 ## Local section coverage
 
 **reventador-2002** · Of the previously undecided sections, 22 were judged complete and 11 partial. In Le Pennec et al. Appendix A1 the observers still saw aggregate fallout on 5 November. Treat S37–47 as interim. Infer that the final traverse on 6 November (S48–69) captured the rain-compacted local sheet. Station end times remain uncertain.

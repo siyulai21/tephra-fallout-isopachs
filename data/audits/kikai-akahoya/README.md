@@ -1,5 +1,7 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
+[Atoe MIK2](atoe.md) adds a partial host ceiling to the phase register. No opening-unit or whole-section value is inferred.
+
 ## Local section coverage
 
 The [Okinawa Trough piston cores](okinawa.md) add two complete distal K-Ah beds, 20 and 80 cm, to the whole-eruption register. They leave the opening Unit A survey unchanged. See the [omission and ceiling tests](okinawa.md#sensitivity-of-the-whole-eruption-fit) before using the volume.
