@@ -4817,3 +4817,47 @@ def test_sakurajima_p11_sueyoshi_sections():
     span = float(core["Fig2_base"]) - float(core["Fig2_top"])
     assert round(span * 100 / float(core["PixelsPerMetre"])) == int(row["Thickness"]) == 10
     assert (core["Lon"], core["Lat"]) == (row["Lon"], row["Lat"])
+
+
+def test_sakurajima_p13_overlay_and_preservation():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p13"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    marks = {int(r["Mark"]): r for r in read(audit / "stations.csv")}
+    assert set(marks) == set(range(21, 29)) | set(range(29, 157, 2)) | set(range(157, 174))
+    totals = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
+    assert len(totals) == len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 80
+    for i, j in [(35, 163), (49, 165), (117, 167), (133, 158)]:
+        assert marks[i]["SectionID"] == marks[j]["SectionID"] == f"P13-{j}"
+        assert marks[i]["Decision"] == "repeat" and not marks[i]["Kind"]
+    assert marks[49]["Reread_cm"] == "65" and totals["P13-165"]["Thickness"] == "13"
+    for m in marks.values():
+        if m["Kind"]:
+            r = totals[m["SectionID"]]
+            assert all(m[k] == r[k] for k in ("Lon", "Lat", "Kind"))
+            assert m["Selected_cm"] == (r["Thickness"] or r["Limit_cm"])
+    beds = defaultdict(list)
+    for r in read(DATA / record["phases_file"]):
+        beds[r["SectionID"]].append(r)
+    assert beds.keys() == totals.keys()
+    assert {k for k, v in beds.items() if v[0]["SectionCompleteness"] == "partial"} == {
+        "P13-65", "P13-9-2",
+    }
+    assert beds["P13-65"][0]["Thickness"] == totals["P13-65"]["Limit_cm"] == "12"
+    assert beds["P13-9-2"][0]["ThicknessCompleteness"] == "minimum"
+    assert totals["P13-9-2"]["Limit_cm"] == "28"
+    assert {k for k, v in totals.items() if v["Kind"] == "upper_limit"} == {"P13-25", "P13-26"}
+    logs = read(audit / "logs.csv")
+    assert [r["Section_cm"] for r in logs] == ["88", "23", "42", "37", "7", "10", "13", "19"]
+    for log in logs:
+        parts = beds[log["SectionID"]]
+        assert all(r["SequenceScope"] == "single_phase" for r in parts)
+        assert "+".join(r["Phases"] for r in parts) == log["BaseToTop_units"]
+        assert "+".join(r["Thickness"] for r in parts) == log["BaseToTop_cm"]
+        assert totals[log["SectionID"]]["Thickness"] == log["Section_cm"]
+    for c in read(audit / "cores.csv"):
+        span = float(c["Fig2_base"]) - float(c["Fig2_top"])
+        assert round(100 * span / float(c["PixelsPerMetre"])) == int(totals[c["SectionID"]]["Thickness"])
