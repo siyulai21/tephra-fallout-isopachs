@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Full primary S-17 scoria and ash fall, including the summit equivalents. Exclude S-16 and S-17 prime.",
+      "sha256": "62e585bc652c5d003fd8103a67c6ddf796b8a33db3790917810ec25bd4fc3ab1"
+    }
+  },
+  "fitting_sha256": "b8fd1e5047cbea2966292b12d92e7d02ae005595aa107a5ee84d48efd9be7f32",
+  "rows_fitted": 29,
+  "distinct_fitted_coordinates": 29,
+  "reported_events": {
+    "lower_limit": 3,
+    "measurement": 17,
+    "upper_limit": 1,
+    "interval": 8
+  },
+  "vent_lonlat": [
+    138.730920105,
+    35.362832811
+  ],
+  "vent_basis": "Summit crater per GSJ 71.517 §4.12. OFR 777 C036 inner rim 56 centroid proxy.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 3,
+      "complete": 26
+    },
+    "phase_rows": {
+      "partial": 3,
+      "complete": 31
+    }
+  },
+  "phase_units": [
+    "DN48",
+    "DN49",
+    "DN50",
+    "DN51",
+    "SK100",
+    "SK80m",
+    "SK80t"
+  ],
+  "ambiguous_phase_rows": [
+    "FJTK-A04",
+    "FJTK-A05",
+    "FJTK-A09",
+    "FJ702-181",
+    "MY88-100",
+    "MY88-980",
+    "MY88-514",
+    "MY88-507",
+    "MY88-883",
+    "MY88-917"
+  ],
+  "source_sha256": {
+    "GSJ OFR 691": "b87691b370229603a8646d8b0cbc30aed593c53eaafb4b40d66217d51f2fe5e6",
+    "GSJ OFR 626": "85ded76016e0cccb54e2e3366a70cbadf3ad6e9f19f9f6060fa10290e450aaa0",
+    "GSJ 57.329": "209b0e437b72b2f827bb735380462900cff2460f15a3d1e4418de38e252a76ba",
+    "Miyaji 1988": "40c8f641406cb929168143c4327f3499c0c7bbb52b578ed4f2099d8c073c72b8",
+    "GSJ 71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
+    "Kaneko et al. 2014": "85d1c30f51799f804d6426d7ed86b52f5540d68d74f220c19fa9ee8a88c96931",
+    "Izumi et al. 1977": "3a8442614cd2604b27a72700ac513a8b324063b1e4cb9ac95c8f933ce8eb7086",
+    "Uesugi et al. 1987": "dc9d72c0ddc3c1d9801728a1c35a45b50fb44dcdf6b66dadbc98ac07f3a356dc",
+    "Geological Map of Fuji Volcano 2016": "6253f2fc9bb96040b0451f44f3ba46a93853d6f707c41e2642e3f8cfd542a9c0",
+    "Fuji_craters.zip": "12d52a5417e2c8a2d9c3ee0212992d54f7dde665d2f9fee7bddff320817bfa95",
+    "OpenFile_Fuji_Craters_Eruptions.xlsx": "a968e6164333073cdc1a1b222945f37c8f0143434bc016cdc9a8ad8244a04123",
+    "gsj_openfile_601.xlsx": "80021cec33df369075ab28ea69caf50c02c9e7876d6613b3c9d95b0071605d56",
+    "gsj_openfile_702_1.xlsx": "8576dd7e086a1fbf7ad30673fd9651a5bd2577f1997e460013b7a9786516f9aa",
+    "gsj_openfile_702_3.xlsx": "27b13a1467f75561f118d6d9a1a5f597b7e98a34519d80a7e30d9575d3b339ff",
+    "gsj_openfile_702_4.xlsx": "5b32f5d799a6eb77348bd8d2900ae9cf287de6e755626c8d7fcb9030ffdf0c2f",
+    "gsj_openfile_732_1.xlsx": "f13aadca613a56a013a4ff69ad40f4ddd9e271568a0999d32e5865b7864863c1",
+    "gsj_openfile_732_2.xlsx": "d91c943d79d178e7cf2adc574ec65663273f01c903d5253e4190696df5f42341",
+    "gsj_openfile_732_3.xlsx": "012c58542e75d85f95e1f28121eac0cfa91376ba983f3aed1324057aae649cfd"
+  },
+  "files": {
+    "inputs/fuji-s17-reported.csv": "62e585bc652c5d003fd8103a67c6ddf796b8a33db3790917810ec25bd4fc3ab1",
+    "inputs/fuji-s17-phases.csv": "50b93019bb844de6b554d7576d109341f75f434ca3f4166be1c13dcd52ed66e3",
+    "audits/fuji-s17/stations.csv": "b3eb60053bb3cbdc2e5efdaaeb4d5f1389fbd6a5967fda67e5284951f88492e9",
+    "audits/fuji-s17/historical.csv": "c8eb3b92ade67da278fcdba041d40dcfe8758838c3cec163b3fef513d7032f17",
+    "audits/fuji-s17/trenches.csv": "f8d9b1bf0f6a06ffd799efff19161cd688d80e781203cc8a8461823c52962704"
+  }
+}

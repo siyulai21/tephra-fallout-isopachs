@@ -4861,3 +4861,49 @@ def test_sakurajima_p13_overlay_and_preservation():
     for c in read(audit / "cores.csv"):
         span = float(c["Fig2_base"]) - float(c["Fig2_top"])
         assert round(100 * span / float(c["PixelsPerMetre"])) == int(totals[c["SectionID"]]["Thickness"])
+
+
+def test_fuji_s17_revised_units_and_graphic_bounds():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+    from benchmarks.pacific_fuji_miyaji import bounds
+
+    slug = "fuji-s17"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    reported = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    stations = read(audit / "stations.csv")
+    trenches = read(audit / "trenches.csv")
+    historical = read(audit / "historical.csv")
+    assert (len(stations), len(trenches), len(historical)) == (234, 20, 21)
+    ids = [r["SectionID"] for r in stations + trenches + historical if r["SectionID"]]
+    assert len(ids) == len(set(ids)) == len(groups) == 29
+    assert set(ids) == set(groups) == set(reported)
+    assert {s for s in ids if groups[s][0]["SectionCompleteness"] == "partial"} == {
+        "FJ702-055", "MY88-917", "MY88-980"}
+    assert [r["Thickness"] for r in groups["FJ702-059"]] == ["100", "80", "80"]
+    assert [r["Thickness"] for r in groups["FJ702-124"]] == ["12", "2.5", "5", "10"]
+    assert len([r for r in stations if r["OFR732_log"]]) == 16
+    for r in stations:
+        if r["OFR732_log"]:
+            assert Decimal(r["Base_cm"]) - Decimal(r["Top_cm"]) == Decimal(r["Accepted_cm"])
+            assert min(Decimal(r["Soil_above_cm"]), Decimal(r["Soil_below_cm"])) > 0
+    assert reported["FJ702-115"]["Thickness"] == "2.5"
+    assert reported["FJ732-201005-1"]["Thickness"] == "6"
+    assert reported["FJ702-055"]["Limit_cm"] == "400"
+    assert reported["FJ702-117"]["Kind"] == "upper_limit"
+    assert reported["FJ702-117"]["Limit_cm"] == "300"
+    assert "MY88-573" not in groups and "FJ702-109" not in groups
+    assert {r["station"] for r in historical if r["SectionID"]} == {
+        "100", "507", "514", "883", "917", "980"}
+    for r in historical:
+        if r["SectionID"]:
+            bed, = groups[r["SectionID"]]
+            assert bounds(float(r["top_px"]), float(r["base_px"])) == (
+                int(bed["Lower_cm"]), int(bed["Upper_cm"]))
+    for r in trenches:
+        if r["SectionID"]:
+            bed, = groups[r["SectionID"]]
+            span = float(r["base_px"]) - float(r["top_px"])
+            scale = (float(r["end_px"]) - float(r["start_px"])) / float(r["metres"])
+            assert 0 < float(bed["Lower_cm"]) < 100 * span / scale < float(bed["Upper_cm"])
