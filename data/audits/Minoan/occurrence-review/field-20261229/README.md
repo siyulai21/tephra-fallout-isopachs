@@ -1,5 +1,7 @@
 # Five eastern Mediterranean and Black Sea core positions
 
+See [the piston-core and grain-size review](../grain-modes.md) for the revised phase evidence. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum.
+
 29 December 2026 UTC · [Five station decisions](stations.csv) · [Input hashes](editions.csv)
 
 The [reported survey](../../../../inputs/minoan-poseidon-reported.csv) and [replay](../../../../inputs/minoan-poseidon-fitting.csv) retain 168 sections. LC21 gains a more precise bed thickness. All five coordinates now match the named core records to the published station precision, including four cores shared with the [Campanian review](../../../Campanian-Ignimbrite/occurrence-review/README.md). These updates supersede the corresponding fields in the [locality inventory](../localities.csv). The [phase register](../../../../inputs/minoan-phases.csv) still contains 216 rows under 191 identifiers. No new components or sections enter. The [crosswalk](stations.csv) gives WGS84 geodesic offsets and checks the distance to the nearest other survey section.

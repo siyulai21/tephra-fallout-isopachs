@@ -246,6 +246,12 @@
     "tail_levels": 0,
     "max_area_relative_error": 0.0
   },
+  "presentation": {
+    "title": "El Reventador (Ecuador)",
+    "age": "3 November 2002",
+    "target": "Ash fall observed 3\u20136 November, mixed compaction",
+    "age_source": "https://doi.org/10.1016/j.jsames.2026.105997"
+  },
   "outer_contour": {
     "level_cm": 0.5,
     "target_fraction": 0.9,
@@ -427,18 +433,6 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "5a47b3e8d9c9bbee4fa1187959c4e779c452f524e3df3ac819e9b9bf06f725e1",
   "eruption": "El Reventador, 3 November 2002",
-  "presentation": {
-    "title": "El Reventador (Ecuador)",
-    "age": "3 November 2002",
-    "target": "Ash fall observed 3\u20136 November, mixed compaction",
-    "age_source": "https://doi.org/10.1016/j.jsames.2026.105997"
-  },
-  "near_half_width_km": 22.359969576561717,
-  "near_visible_levels_cm": [
-    0.5,
-    1.0,
-    2.0
-  ],
   "map_views": {
     "full": {
       "bounds_km": [
@@ -447,53 +441,12 @@
         14.575263715442048,
         19.908685963731784
       ],
-      "sites_in_frame": 60,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "ecuador-region.npz",
-        "key": "elevation",
-        "sha256": "8ba0e86501358538b9244f29a896480fa0a3596e56db5725b98895daa9d9415e"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.22359969576561717,
-        "raster_long_side": 901
-      },
       "visible_levels_cm": [
         0.5,
         1.0,
         2.0
       ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            -26.05841353228226,
-            -26.835287084526
-          ],
-          "angle_deg": 14.856942186734988
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -29.007566653556864,
-            12.409749904626977
-          ],
-          "angle_deg": -0.15024658942935779
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -33.91692666756745,
-            -19.545002133633687
-          ],
-          "angle_deg": 0.2825691288723793
-        }
-      ]
+      "sites_in_frame": 60
     },
     "proximal": {
       "bounds_km": [
@@ -502,53 +455,12 @@
         22.359969576561717,
         22.359969576561717
       ],
-      "sites_in_frame": 2,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "ecuador-survey.npz",
-        "key": "elevation",
-        "sha256": "d540fda8fe18bda7e3607f862404010f3476fc4dc264778795ce933421980361"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.08943987830624686,
-        "raster_long_side": 901
-      },
       "visible_levels_cm": [
         0.5,
         1.0,
         2.0
       ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            -0.7061366407909233,
-            -14.376544856521782
-          ],
-          "angle_deg": 42.713018417981104
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -4.68707319623541,
-            -14.939336597912941
-          ],
-          "angle_deg": 33.111468966793474
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -15.16778209161211,
-            9.20444929045155
-          ],
-          "angle_deg": -7.096951948768379
-        }
-      ]
+      "sites_in_frame": 2
     },
     "intermediate": {
       "bounds_km": [
@@ -557,68 +469,12 @@
         46.625516019409154,
         46.625516019409154
       ],
-      "sites_in_frame": 3,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "ecuador-region.npz",
-        "key": "elevation",
-        "sha256": "8ba0e86501358538b9244f29a896480fa0a3596e56db5725b98895daa9d9415e"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.18650206407763661,
-        "raster_long_side": 901
-      },
       "visible_levels_cm": [
         0.5,
         1.0,
         2.0
       ],
-      "contour_labels": [
-        {
-          "thickness_cm": 0.5,
-          "xy_km": [
-            -31.713598459104503,
-            -28.14438062325192
-          ],
-          "angle_deg": 11.30760194118463
-        },
-        {
-          "thickness_cm": 1.0,
-          "xy_km": [
-            -40.35990531776673,
-            -24.87109558062248
-          ],
-          "angle_deg": 1.6638638717712404
-        },
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -30.454773659500745,
-            -19.437916203976314
-          ],
-          "angle_deg": 3.360989658793075
-        }
-      ]
+      "sites_in_frame": 3
     }
-  },
-  "full_sites": 60,
-  "near_sites": 2,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.08943987830624686,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    0.5,
-    1.0,
-    2.0
-  ]
+  }
 }

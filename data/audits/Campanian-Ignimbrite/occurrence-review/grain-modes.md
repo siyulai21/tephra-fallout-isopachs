@@ -1,0 +1,34 @@
+# Vema and Conrad piston cores south of Crete and Italy
+
+29 December 2026 UTC. [Sparks & Huang (1980), Geological Magazine 117, pp. 426–434](https://doi.org/10.1017/S0016756800028533) identify Y-5 by marker stratigraphy and glass affinity with Campanian Ignimbrite. Their historical age estimates do not date individual deposits. Table 1 identifies 12 Y-5 cores among the two eruptions. Fig. 4 supplies six Y-5 sections. Inspect the lithology bars separately from the adjacent grain-size axes and analytical brackets. The arrows give depths below the seafloor. Use the length axes beside each bed for thickness.
+
+| Fig. 4 core | Base depth in cm | Bed evidence and decision |
+|---|---:|---|
+| V10-64 | 94 | New **4 cm** sheet. Top and bottom are drawn, with one sample bracket over the bed. No internal contact or reported truncation. Infer complete local recovery conditional on limited redistribution. The paired modes at Fig. 5b no. 8 allow mixed origins without a reliable split. |
+| RC9-191 | 310 | **1.5 cm** basal coarse and **2.5 cm** overlying finer ash. Use these contacts in place of 1.56 and 2.44 cm from grain sizes. |
+| RC9-189 | 138 | **1.5 cm** basal coarse and **7.5 cm** finer ash. Retain 9 cm overall. The mode estimates of 5.2 and 4.8 cm would instead sum to 10 cm. |
+| V10-67 | 130 | Normally graded and bimodal through much of the 4.5 cm layer. Retain the existing inferred components. No sharp internal boundary is reported. |
+| TR171-27 | 112 | Roughly 2 cm graphically. Retain the explicit 1.5 cm in Engwell Table 1 no. 17, depth 113 cm. |
+| TR172-19 | 128 | Roughly 1.5 cm graphically. Retain the explicit 1 cm in Engwell Table 1 no. 22. Do not combine repeated readings. |
+
+The other six Y-5 entries in Table 1 are RC9-179, RC9-181, RC9-185, RC9-190, V14-132 and TR172-21. All have existing site IDs. Do not create a second bed from a mode. Compare [Engwell et al., Table 1](https://doi.org/10.1144/SP398.7) to [Martí et al., Table 1](https://doi.org/10.1038/srep21220). Engwell nos. 30 and 32 independently tabulate the two totals and base depths. Sparks & Huang §4b describes the sharp breaks and §5a assigns the basal units to Plinian fall. The finer package may contain both modes. Co-ignimbrite ash can itself include coarse particles. Keep both assignments ambiguous and test the inherited mode estimates and unsplit alternative. A through E denote the unresolved Plinian package. Both bounded local sheets support inferred complete sections. Net concentration, marine sorting or loss could affect the logged thicknesses. Omit V10-64 and both Conrad pairs separately.
+
+## Recheck the contacts
+
+For the inspected PDF, p. 431, render PDF page 7 at 144 dpi in the displayed orientation (1446 × 978 px). Read the first and last bed lines at their centres, with pixel y increasing down. Fig. 4 has repeated labelled centimetre scales. On V10-64 the 0 and 3 cm ticks at y ≈ 145 and 230 span 85 px. The contacts at y ≈ 143 and 258 therefore give 4.06 cm. RC9-191 has a 3 cm scale at y ≈ 218–303 and contacts near 218, 289 and 331. RC9-189 has the 3 cm scale at 518–603 and contacts near 517, 731 and 774. These give upper and lower spans of 2.5 and 1.5 cm, then 7.5 and 1.5 cm to the nearest half centimetre. The zero at the top is a local ruler origin. No contours or grain-size percentages enter these calculations. The publisher's figure remains outside the repository.
+
+## Station identities and sources
+
+[PANGAEA V10](https://www.pangaea.de/expeditions/events/V10?format=textfile) records V10-64 on 17 August 1956 at 34.38300° N, 24.10000° E, water depth 2,133 m. Fig. 1b no. 8 places the station south of Crete. Its approximate 1,100 km source range agrees at regional scale with 1,132.46 km on WGS84 from the registered vent, azimuth 126.00°. [GEBCO 2020](https://api.opentopodata.org/v1/gebco2020?locations=34.383,24.100%7C34.617,23.417%7C34.117,26.317) and [ETOPO1](https://api.opentopodata.org/v1/etopo1?locations=34.383,24.100%7C34.617,23.417%7C34.117,26.317) give 2,053 and 2,052 m below sea level at this position, about 80 m shallower than the cast. These regional grids provide a broad depth check. Adjacent V10-63 and V10-65 are different casts. The nearest earlier survey site is RC9-183 64.10 km away. The Minoan catalogue's lack of Z-2 at V10-64 concerns another horizon. Its position at 34.383333° N, 24.1° E (Duman row 183) is 37 m away. [PANGAEA RC09](https://www.pangaea.de/expeditions/events/RC09?format=textfile) confirms RC09-189 at 36.983° N, 19.683° E, 3,378 m on 23 July 1965 and RC09-191 at 38.200° N, 18.033° E, 2,345 m on 24 July.
+
+Searches for Campanian Ignimbrite, Y-5, C-13, ignimbrite campana spessore pomici, and Minoan deep-sea ash led from Crossref and the earlier Minoan review to the companion Y-5 logs in the 1980 paper. Silleni et al. [supplement, Table S2](https://doi.org/10.1130/GSAB.S.25620768) lists primary pumice fall at Baiano without a separate thickness. Combined current and fall columns elsewhere do not resolve the primary fall either. The [Megali Limni reanalysis](https://doi.org/10.1016/j.quascirev.2024.108714) located the lake but did not supply four separate coring positions. Retain the existing shared interval. Downey (2011), p. 154 quotes 603 cm total recovery at V10-58, shorter than the 680 cm Y-5 depth in Engwell no. 38. The upper Minoan bed is independent. Seek the drive and depth registers before reassigning the deeper observation.
+
+SHA-256 of inspected Sparks & Huang PDF was `f866d1118bdf969966f44f445c29ff3378d5bb67159fdfb81c6f3607375b35d0`, V10 event text `3de3f6c9992062e4a48adbf925ed649d114c1c9e9599bdb7a2d07c80cf902809`, RC09 event text `35d8890b51eacc9382e8da371f7b1b86375c387361f6f35c9f931ec6b775ae75`.
+
+## Interpreting grain sizes
+
+[Sparks & Huang (1980), Table 1, Fig. 5 and §5a](https://doi.org/10.1017/S0016756800028533) plot both coarse and fine modes for these individual cores. In the Campanian panel these are RC9-179, RC9-181 and V14-132 (1, 2 and 10) in addition to the previously interpreted pairs and V10-64. In the Minoan panel TR171-28 and TR172-10 (12 and 14) also have both modes. The authors consider an early Plinian contribution to the coarse mode and later co-ignimbrite ash to the fine mode. They explicitly allow co-ignimbrite ash itself to carry both. Use ambiguous attribution with undifferentiated distal scope. No mode supplies a bed boundary, a quantity, or a whole-section completeness revision. The Y-5 and Z-2 layers in TR171-28 are distinct.
+
+## Sensitivity of the section fits
+
+With V10-64 the single and joint results are 474.23 and 359.87 km³. Omitting V10-64 reproduces 473.28 and 359.71. Reverting just the RC9 partitions leaves both volumes unchanged. The ambiguous contacts inform the register but cannot anchor a direct phase map. Measured spatial-block mean absolute log error rises from 1.442 to 1.455 and distal error moves from 0.835 to 0.834.

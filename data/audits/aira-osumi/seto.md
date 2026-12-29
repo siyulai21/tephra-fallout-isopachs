@@ -1,5 +1,7 @@
 # Aira-Tn in the Seto Inland Sea region and the Sugihara valley
 
+[Ōnami-ike, Takasu, Takao and Nakanoshima](tokara.md) revises one locality and adds three logged falls.
+
 [Seven sections](seto.csv) · [Previous edition](iyo.md) · [Phase review](PHASES.md)
 
 Two buried beds, three outcrop ranges and two conditional ceilings add seven localities. All preserve undifferentiated AT. Neither the basal Ōsumi contribution nor the later pulses can be isolated at these sites. Infer whole local coverage only for the five discrete interbeds described below. The maxima constrain retained material in partial sections. Each ceiling transfers to primary fallout only if local ash survived without substantial loss or compaction. Otherwise keep occurrence alone.

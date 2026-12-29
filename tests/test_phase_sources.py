@@ -184,7 +184,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (178, 18, 18), 294, 99, 274),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (179, 18, 18), 297, 101, 277),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -198,6 +198,12 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
     for r in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
+        if slug == "aira-osumi" and r["EvidenceID"] == "K83-02":
+            site = registered["K83-02"]
+            assert (r["Lon"], r["Lat"], r["Thickness"]) == ("130.8483", "31.9337", "25")
+            assert (site["Lon"], site["Lat"], site["Thickness"]) == ("130.8499727", "31.9219915", "25")
+            assert (site["Phases"], site["SectionCompleteness"]) == ("AT1", "partial")
+            continue
         assert all(registered[r["EvidenceID"]][k] == r[k] for k in r if k != "Reference")
     survey = inv.rows(inv.DATA / record["reported_file"])
     assert len(inv.index(survey, "EvidenceID")) == len({(r["Lon"], r["Lat"]) for r in survey}) == survey_size
@@ -469,10 +475,10 @@ def test_taupo_unit_y_sections_and_boundaries():
     record = inv.index(datasets(), "slug")["taupo-232"]
     path = inv.DATA / record["phases_file"]
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 1330 and len({r["SectionID"] for r in p.values()}) == 276
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 274
+    assert len(p) == 1331 and len({r["SectionID"] for r in p.values()}) == 277
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 275
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1066, "interval": 89, "upper_limit": 45, "lower_limit": 130}
+        "measurement": 1067, "interval": 89, "upper_limit": 45, "lower_limit": 130}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
@@ -502,7 +508,7 @@ def test_taupo_offshore_and_lake_contacts():
     record = inv.index(datasets(), "slug")["taupo-232"]
     phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
     survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
-    assert [r for key, r in survey.items() if not key.startswith(("TP-", "R87-"))] == inv.rows(
+    assert [r for key, r in survey.items() if key != "V60-GAL" and not key.startswith(("TP-", "R87-"))] == inv.rows(
         inv.DATA / record["previous_inputs"][0]["reported_file"])
     for station, start, stop, west in (("S936", 2, 6, 178 + 57/60), ("R646", 0, 5, 177.5),
                                        ("S932", 5, 20, 176 + 11.9/60)):
@@ -540,8 +546,13 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 267
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 254, "measurement": 11, "interval": 2}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 268
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 255, "measurement": 11, "interval": 2}
+    bed, = inv.rows(inv.DATA / "audits/taupo-232/vucetich.csv")
+    assert bed["Phases"] == inv.PLINIAN and bed["ThicknessCompleteness"] == "complete"
+    assert bed["SectionCompleteness"] == "partial"
+    assert survey["V60-GAL"]["Kind"] == "lower_limit"
+    assert survey["V60-GAL"]["Limit_cm"] == bed["Thickness"] == "30.48"
     assert not {"T23-E", "W20-7", "T23-J17", "T23-J10"} & survey.keys()
     for key, low in {"T23-A": 15.5, "T23-G": 181.5, "T23-F": 13.1, "W20-2": 146, "W20-4": 98,
                      "RNC-174": 400, "TUT-4": 5, "T23-415": 41, "WW-30": 65}.items():

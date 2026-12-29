@@ -33,13 +33,13 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.81 | 49.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 19.09 | 75.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.18 | 67.5% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 8.912 | 84.3% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11.72 | 7.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.75 | 52.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 20.67 | 75.8% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.67 | 67.7% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 10.01 | 84.5% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.08 | 5.9% |
 
-All 100 complete sections constrained unassigned fallout. 59 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
+All 100 complete sections constrained unassigned fallout. 57 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -47,8 +47,8 @@ The soft volume range is 16.1–64.39 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 86 / 86 | 1.102 | 0.883 |
-| Outer quarter | 35 / 35 | 0.754 | 0.941 |
+| Spatial blocks | 86 / 86 | 1.097 | 0.883 |
+| Outer quarter | 35 / 35 | 0.750 | 0.941 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -65,7 +65,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [191 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 100 complete, 91 partial
 
-The 2 cm contour encloses 154 of 168 survey locations. The east-southeast lobe broadens away from closely clustered near-vent sections. LC21 remains locally underestimated at 11.0 cm in the survey and 11.7 cm in the section fit versus 22.4 cm. Treat the Black Sea reach as extrapolation. See the core omission tests. **Limited contour support (extended-perimeter).**
+The 2 cm contour encloses 154 of 168 survey sites. The inner contours turn southeast and the outer lobe spans widely spaced offshore cores. At Bayır the signed survey gives 8.4 cm against 62 cm. The two beds preserve that total. The whole-section field also falls far below the 59 cm minimum at V10-58. Treat local maxima and the Black Sea reach cautiously. **Limited contour support (extended-perimeter).**
 
 The 2 cm outer contour encloses 154 of 168 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.678 km³ (1.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

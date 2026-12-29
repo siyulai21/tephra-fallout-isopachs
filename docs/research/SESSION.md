@@ -8,13 +8,17 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Expansion, loess and core contacts
+
+[Ōruanui](../../data/audits/taupo-oruanui/loess.md) gains three totals, two partial host ceilings. Single 280.08 → 264.45 km³, distal error 2.71 → 2.91. Check southern erosion. [Galatea](../../data/audits/taupo-232/KAINGAROA.md) adds an intact 30.48 cm Y5 package in a partial section. Seek the Pekepeke junction.
+
+[Aira](../../data/audits/aira-osumi/tokara.md) moves Ōnami-ike and gains three sites. Without either Takao or Nakanoshima, single rises from 296 to about 327 km³. Check Takasu against K83-74. [Kikai](../../data/audits/kikai-akahoya/atoe.md) MIK2 bounds the preserved share only.
+
+[Y-5](../../data/audits/Campanian-Ignimbrite/occurrence-review/grain-modes.md) adds 4 cm at V10-64 and two RC9 contact partitions. [Minoan](../../data/audits/Minoan/occurrence-review/grain-modes.md) Bayır splits into 8 and 54 cm. Phase origins remain ambiguous. [Reventador](../../data/audits/reventador-2002/rain.md) rain fractions refer to uncompacted thickness. Check S50 sample date. [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) textures do not date beds.
+
 ## Handover on 29 December 2026 UTC · Discovery, Fuji Ginmeisui S-17′
 
 [Ginmeisui](../../data/audits/fuji-ginmeisui/README.md) adds 32 sections including three terminal summit logs. Single gives 0.09594 km³ and reaches 21.5 km at 4 cm. The far eastern 4 cm site is 27.7 km away. Omitting the summit gives 0.1542 km³. Recheck the Loc. 58 and 92–93 station assignments against the notebooks if recovered. Keep the older S-17 separate.
-
-## Handover on 29 December 2026 UTC · Discovery, Hudson H1
-
-[H1](../../data/audits/hudson-h1/README.md) covers 43 sections with two truncated lake beds. Single gives 61.93 km³, rising to 122.53 without GC2. Seek the original Gran Campo peat log, individual Tranquilo and Chacabuco widths and near-vent stations. Large gaps on both flanks leave the offshore contours uncertain.
 
 ## Session cadence
 
