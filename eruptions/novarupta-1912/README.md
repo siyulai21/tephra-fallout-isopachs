@@ -6,18 +6,18 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Single) · **30.65 km³** · 135 sections, including 85 complete logs and 50 lower bounds. The segmented exponential beyond 1.19 cm contributes 39.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Single) · **30.85 km³** · 136 sections, including 85 complete logs and 51 lower bounds. The segmented exponential beyond 1.19 cm contributes 39.1%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 75 / 75 | 0.920 | 0.926 |
-| Spatial blocks · minimum | 50 / 50 | 0.440 | 0.440 |
-| Spatial blocks · range | 8 / 8 | 0.700 | 0.700 |
-| Spatial blocks · upper | 2 / 2 | 0.160 | 0.160 |
-| Outer quarter · measured | 29 / 29 | 0.874 | 1.192 |
-| Outer quarter · minimum | 4 / 4 | 0.635 | 0.865 |
+| Spatial blocks · measured | 75 / 75 | 0.917 | 0.920 |
+| Spatial blocks · minimum | 51 / 51 | 0.485 | 0.485 |
+| Spatial blocks · range | 8 / 8 | 0.744 | 0.744 |
+| Spatial blocks · upper | 2 / 2 | 0.205 | 0.205 |
+| Outer quarter · measured | 29 / 29 | 0.848 | 1.154 |
+| Outer quarter · minimum | 4 / 4 | 0.608 | 0.838 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -28,24 +28,24 @@ The joint fit uses bed constraints as well as section totals and bounds. Add onl
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 42.21 | 48.0% |
-| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.567 | 56.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4133 | 58.5% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9244 | 53.2% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1296 | 58.8% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.09971 | 71.9% |
-| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 40.64 | 47.6% |
+| [Named sum + excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 42.16 | 47.9% |
+| [Named subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.603 | 56.1% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4156 | 58.5% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9582 | 53.1% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1293 | 58.8% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.09961 | 71.9% |
+| [Unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 40.56 | 47.6% |
 
 All 85 complete sections constrained unassigned fallout. 81 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The 1919 district readings, Kodiak soils, Kalsin hill and Chinitna ceiling lack internal episode ties. Named beds A, C, E and H cover parts of Episodes I–III. Much of the volume remains unassigned.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 15.33–61.31 km³, based on the whole-section single field (30.65 km³). It applies once to the sum.
+The soft volume range is 15.42–61.69 km³, based on the whole-section single field (30.85 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 75 / 75 | 1.123 | 0.926 |
-| Outer quarter | 29 / 29 | 1.515 | 1.192 |
+| Spatial blocks | 75 / 75 | 1.122 | 0.920 |
+| Outer quarter | 29 / 29 | 1.520 | 1.154 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These exploratory scores cannot validate the individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -60,7 +60,7 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Reported CSV](../../data/inputs/novarupta-1912-kashvik-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-kashvik-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912) · [Field provenance](../../data/audits/novarupta-1912/kashvik-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/KASHVIK.md)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [135 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 85 complete, 50 partial
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [136 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 85 complete, 51 partial
 
 The 1 cm outline encloses 107 of 108 sites and extends far into the Gulf of Alaska. The 1919 labels have kilometre-scale location uncertainty. Omitting G19-02 and G19-20 together moves the survey tail anchor from 1.19 to 1.41 cm. **Limited contour support (extended-perimeter).**
 

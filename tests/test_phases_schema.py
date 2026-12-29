@@ -343,6 +343,11 @@ def test_kurokami_excavation_uses_separate_horizons():
         bed, = bunmei[key]
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("ALL", "cumulative_all", "certain")
         assert bed["Thickness"] == cm and bed["SectionCompleteness"] == "complete"
+    roadcut, = bunmei["I16-2701"]
+    assert (roadcut["Lon"], roadcut["Lat"]) == ("130.836778", "31.617778")
+    assert endpoints(roadcut) == (20, 40)
+    assert (roadcut["SectionCompleteness"], roadcut["PhaseAttribution"]) == ("complete", "unknown")
+    assert "P3-L39" not in bunmei and "P3-L39" not in expanded_rows("sakurajima-bunmei")
     oiwata, = bunmei["P3-L06"]
     assert oiwata["Thickness"] == expanded_rows("sakurajima-bunmei")["P3-L06"]["Thickness"] == str(63 - 51)
     assert "Table" in oiwata["Reference"] and oiwata["Phases"] == "undifferentiated"
@@ -1019,6 +1024,28 @@ def test_novarupta_buried_sections_keep_their_distal_scope():
     assert groups["656K2"][0]["SectionCompleteness"] == "partial"
 
 
+def test_kelud_unit_b_sample_registration():
+    import numpy as np
+
+    audit = DATA / "audits/kelud-2014"
+    marks = {r["ID"]: r for r in read(audit / "marks.csv") if r["figure"] == "M2"}
+    samples = read(audit / "unit-b.csv")
+    assert len(samples) == len({r["Fig2"] for r in samples}) == 44
+    control = np.array([r["purpose"] == "control" for r in samples])
+    assert control.sum() == 9
+    xy = np.array([(r["x12"], r["y12"], 1) for r in samples], float)
+    target = np.array([(marks[r["Fig2"]]["x"], marks[r["Fig2"]]["y"]) for r in samples], float)
+    transform, *_ = np.linalg.lstsq(xy[control], target[control], rcond=None)
+    errors = np.linalg.norm(xy @ transform - target, axis=1)
+    assert errors[~control].max() < 2.083
+    np.testing.assert_allclose(errors, [float(r["residual_px2"]) for r in samples], atol=.00051)
+    assert sum(bool(r["pumice_cm"]) for r in samples) == 18
+    assert sum(bool(r["lithic_cm"]) for r in samples) == 5
+    bed, = sections("kelud-2014")["N75"]
+    assert bed["Thickness"] == "1.5" and "C06" in bed["Reference"]
+    assert bed["PhaseAttribution"] == "unknown"
+
+
 def test_kelud_largest_clasts_do_not_replace_blanket_thickness():
     groups = sections("kelud-2014")
     sizes = 0
@@ -1066,7 +1093,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
                              "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P",
-                             "M18-CS1", "M18-CS2", "R24-215", "C12-TC", "C12-CPEM")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
+                             "M18-CS1", "M18-CS2", "R24-215", "C12-TC", "C12-CPEM", "L19-RG", "L19-SR")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -1110,8 +1137,13 @@ def test_caulle_station_columns_and_limits():
     table = read(DATA / "audits/cordon-caulle-2011/layer-table.csv")
     stations = {"PC-" + r["station"].split(" (")[0].replace(" ", "").upper(): r for r in table}
     distal = {"PC-VE12-CCT15": "0.1", "PC-LL12-CCT16": "0.1", "PC-SR2011": "3.4",
+              "PC-L19-RG": "4.2", "PC-L19-SR": "3.4",
               "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5",
               "PC-C12-TC": "30", "PC-C12-CPEM": "30"}
+    assert len({(groups[k][0]["Lon"], groups[k][0]["Lat"])
+                for k in ("PC-SR2011", "PC-L19-RG", "PC-L19-SR")}) == 3
+    for k in ("PC-L19-RG", "PC-L19-SR"):
+        assert "S1 Table" in groups[k][0]["Reference"] and groups[k][0]["PhaseAttribution"] == "unknown"
     t6, = groups.pop("L24-PIE1-10422-T6")
     assert (t6["Thickness"], t6["SectionCompleteness"]) == ("3.5", "complete")
     for key, cm in (("DV14-2", 43), ("DV14-3", 12), ("DV14-4", 10), ("S23-PT", 5)):
@@ -1328,7 +1360,15 @@ def test_calbuco_romero_coincident_beds_and_transects():
     current = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     old = {r["EvidenceID"]: r for r in read(DATA / "replay/calbuco-2015-pre-romero-reported.csv")}
     assert len(current) - len(old) == 15
-    assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"}
+    checks = read(DATA / "audits/calbuco-2015/survey-qualifiers.csv")
+    revised = {r["EvidenceID"] for r in checks}
+    assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"} | revised
+    for r in checks:
+        key = r["EvidenceID"]
+        previous = old[key]
+        qualifier = ". ".join(filter(None, (previous["Qualification"], r["Qualification"])))
+        assert current[key] == dict(previous, Qualification=qualifier,
+                                    Reference=previous["Reference"] + " " + r["Qualification"])
     assert old["RO-DF08"]["Thickness"] == "6"
     # DF08 follows the text in section 4.1 and the station label on Fig. 5B.
     stacks = {
@@ -1350,6 +1390,34 @@ def test_calbuco_romero_coincident_beds_and_transects():
         bed, = groups["RO-" + site]
         assert bed["Thickness"] == thickness
         assert "Fig. 5" in bed["Reference"]
+
+
+def test_calbuco_field_dates_and_grain_samples_are_not_pulse_assignments():
+    audit = DATA / "audits/calbuco-2015"
+    field = {r["EvidenceID"]: r for r in read(audit / "field-notes.csv")}
+    checks = read(audit / "survey-qualifiers.csv")
+    groups = sections("calbuco-2015")
+    survey = expanded_rows("calbuco-2015")
+    assert len(checks) == len({r["EvidenceID"] for r in checks}) == 97
+    assert len({r["Distal_row"] for r in checks if r["Distal_row"]}) == 31
+    for r in checks:
+        key = r["EvidenceID"]
+        bed, = groups[key]
+        assert all(r[k] == field[key][k] for k in ("S3_row", "Map_row"))
+        note = r["Qualification"]
+        assert bed["Reference"].endswith(note) and survey[key]["Qualification"].endswith(note)
+        if "before the 30 April eruption" in note:
+            assert field[key]["Measurement_date"] in {"27 Apr 2015", "28 Apr 2015", "29 Apr 2015"}
+        if r["Distal_row"]:
+            assert f'CalbucoMapLocs M{r["Map_row"]} and CalbucoMapDistalGS K{r["Distal_row"]}' in note
+    assert sum("before the 30 April eruption" in r["Qualification"] for r in checks) == 20
+    assert sum("Visit day" in r["Qualification"] for r in checks) == 41
+    assert "Possible contamination" in survey["V-CAL034"]["Qualification"]
+    assert "flagged as contaminated" in survey["V-CAL065"]["Qualification"]
+    assert "ash identification" in survey["V-CAL080"]["Qualification"]
+    for k in ("V-CAL094", "V-CAL095"):
+        assert "two phases" in survey[k]["Qualification"]
+        assert groups[k][0]["PhaseAttribution"] == "unknown"
 
 
 def test_calbuco_workbook_qualifiers_and_units():
@@ -1418,7 +1486,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 111, 12), ("fuji-1707", 162, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 113, 12), ("fuji-1707", 162, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1717,6 +1785,10 @@ def test_joetsu_and_shimokita_horizons():
         assert bed["PhaseAttribution"] == "ambiguous" and "|" in bed["Phases"]
     assert toya["T054"][0]["Thickness"] == "6.5"
     assert endpoints(toya["T050"][0]) == (14, 22)
+    shiomi, = sections("shikotsu-1")["S073"]
+    assert (shiomi["Phases"], shiomi["PhaseAttribution"], shiomi["Limit_cm"]) == (
+        "Spfa1_package", "certain", "100")
+    assert shiomi["SectionCompleteness"] == "partial"
     bibi, = sections("shikotsu-1")["S074"]
     assert (bibi["Phases"], bibi["PhaseAttribution"], bibi["Limit_cm"]) == ("Spfa1_package", "certain", "300")
     g2, = sections("shikotsu-1")["S201"]

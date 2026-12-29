@@ -1,5 +1,7 @@
 # Three Villa La Angostura sampling points
 
+The [Río Limay survey](LIMAY.md) adds two laterally distinct 2011 grassland samples. The current survey has 113 locations. Its section register includes both logs at Meliquina. The Villa La Angostura comparisons below refer to the survey before the two Limay additions.
+
 On 28 December 2026 UTC we reviewed [Canafoglia et al. (2012)](https://revistas.unlp.edu.ar/domus/article/view/467), *AUGMDOMUS* 4, 1–11, [CONICET 11336/150520](https://hdl.handle.net/11336/150520). Read the original pp. 2–3 across the page break and Table 1 on p. 3, which is an image. The authors describe roughly 30 cm of material at **each** of three sampling points (*en cada punto de muestreo*) five months after 4 June 2011, approximately November. Their Fig. 2 on p. 4 confirms all three IDs. Apply the shared approximation to TC and CPEM alone. See the position checks below. It carries less precision than three independent ruler readings.
 
 | ID | Table 1 location | Latitude S | Longitude W | Elevation m |

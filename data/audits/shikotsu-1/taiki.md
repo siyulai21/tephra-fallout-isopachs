@@ -2,7 +2,7 @@
 
 **17 additional beds** bring the [survey](../../inputs/shikotsu-1-taiki-reported.csv) to 433 sites. Four have printed thicknesses, including the primary fall below a dune at Memu. Thirteen have intervals read from scaled columns. The [ledger](taiki.csv) also records 49 holds. The [phase register](../../inputs/shikotsu-1-phases.csv) keeps one certain Spfa-1 package per new section. The contacts bracket that local bed. A complete bed can record just a subset of the eruption.
 
-[Fitting inputs](../../inputs/shikotsu-1-taiki-fitting.csv) · [Source credits](../../sources/shikotsu-1/README.md) · [Checksums](taiki-provenance.json) · [Earlier survey](kamisatsunai.md) · [Results and withheld scores](../../../eruptions/shikotsu-1/README.md)
+[Fitting inputs](../../inputs/shikotsu-1-taiki-fitting.csv) · [Source credits](../../sources/shikotsu-1/README.md) · [Checksums](taiki-provenance.json) · [Earlier survey](kamisatsunai.md) · [Results and withheld scores](../../../eruptions/shikotsu-1/README.md) · [Shiomi phase check](PHASES.md#shiomi-cliff-and-the-southern-shikotsu-logs--29-december-2026)
 
 ## Inspect an entry
 
@@ -60,3 +60,7 @@ Least squares gives *X* = 0.8337894*x* − 0.5325476*y* + 2641.3855 and *Y* = 0.
 ## Sensitivity
 
 Refitting the signed survey at 1,440 bearings and 385 radii gives 280.25 km³ with all 17 additions and 282.67 without. Omit Me-01 alone for 280.73, Aikawa alone for 280.29 or the Nozuka and Toyoni readings together for 280.23. Dropping the thicker sites 32, 25 and 41 gives 280.72. Dropping 50 and 56, one of each close pair, gives 280.70. Widening each new scaled interval by 2 cm at both ends gives 280.28. The additions constrain the onshore portion. The long offshore lobe remains weakly supported. See the linked reconstruction for the full-resolution estimate and the separate whole-section fit.
+
+## Shiomi control on the joint fit
+
+The [Shiomi map and log comparison](PHASES.md#shiomi-cliff-and-the-southern-shikotsu-logs--29-december-2026) ties S073 to a named fall package. The 100 cm lower limit and partial section stand. Refit with the previous unknown attribution and the same station to obtain 213.421 km³ jointly. The supported package minimum gives 211.067 km³ jointly. Both whole-section fits give 345.808 km³, including the same residual thickness evidence. The separate source-survey comparison above uses a different observation set.

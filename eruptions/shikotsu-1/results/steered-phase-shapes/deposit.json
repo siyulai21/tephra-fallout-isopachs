@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "c82b2383f5e94eb45ae33fffc13d200e04f5e74124946a507230a741eb885bb8",
+  "input_sha256": "cc1f3137115952d251f4c81aacbc6feeb3468f3491bfde9026114a96bb055a6f",
   "median_map_volume_km3": 280.0552835350526,
   "thickness_band": {
     "probabilities": [
@@ -106,7 +106,7 @@
     512.0,
     1024.0
   ],
-  "median_grid_sha256": "b5293a49bc864273c3b9d1561005c6cf3daddd8229e556b79cf281086410bf06",
+  "median_grid_sha256": "56266e242f5d3853740b50ade8cb4f0207c7e8c892abd5ea95fa67bf077964da",
   "grid_shape": [
     193,
     720
@@ -221,6 +221,12 @@
     "quadrature_km3": 280.2708322722326,
     "tail_levels": 0,
     "max_area_relative_error": 0.0
+  },
+  "presentation": {
+    "title": "Shikotsu caldera-forming eruption",
+    "age": "ca. 45\u201346 ka",
+    "target": "Preserved fallout including Taiki and adjacent Tokachi sections",
+    "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
   },
   "outer_contour": {
     "level_cm": 16.0,
@@ -1126,6 +1132,59 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "42369845a203662ddc7481de360c2c9326a42c75b83b87b51dfe5a95f10241f7",
   "eruption": "Shikotsu caldera-forming eruption",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -67.7858040414219,
+        -300.25599207085924,
+        587.7416916427323,
+        105.36296663554992
+      ],
+      "visible_levels_cm": [
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0
+      ],
+      "sites_in_frame": 411
+    },
+    "proximal": {
+      "bounds_km": [
+        -20.0,
+        -20.0,
+        20.0,
+        20.0
+      ],
+      "visible_levels_cm": [
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0
+      ],
+      "sites_in_frame": 11
+    },
+    "intermediate": {
+      "bounds_km": [
+        -108.41971145900844,
+        -108.41971145900844,
+        108.41971145900844,
+        108.41971145900844
+      ],
+      "visible_levels_cm": [
+        16.0,
+        32.0,
+        64.0,
+        128.0,
+        256.0,
+        512.0
+      ],
+      "sites_in_frame": 202
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 300,
@@ -1191,247 +1250,6 @@
     ],
     "upper_limits": 6,
     "intervals": 127,
-    "reported_source_sha256": "74aef33195228d3660a27f13f32c2ff1e8b8a13fe4bab5038c994b99976d991a"
-  },
-  "presentation": {
-    "title": "Shikotsu caldera-forming eruption",
-    "age": "ca. 45\u201346 ka",
-    "target": "Preserved fallout including Taiki and adjacent Tokachi sections",
-    "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
-  },
-  "near_half_width_km": 20.0,
-  "near_visible_levels_cm": [
-    16.0,
-    32.0,
-    64.0,
-    128.0,
-    256.0,
-    512.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -67.7858040414219,
-        -300.25599207085924,
-        587.7416916427323,
-        105.36296663554992
-      ],
-      "sites_in_frame": 411,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "isopach-b-tm-full.npz",
-        "key": "elevation",
-        "sha256": "e02ae258e59d4d3bbddacc0990ee819cb0e55d5f5eb1bec5877c6d1f7da2bf26"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 1.3110549913683085,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            239.61929113393415,
-            -241.648475660023
-          ],
-          "angle_deg": -16.792086132560677
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            137.40390428750135,
-            -130.97582385713702
-          ],
-          "angle_deg": -7.467563710132992
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            50.45852826694181,
-            -70.14249764544934
-          ],
-          "angle_deg": -24.322591112197692
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -20.0,
-        -20.0,
-        20.0,
-        20.0
-      ],
-      "sites_in_frame": 11,
-      "dem": {
-        "source": "Copernicus GLO-90",
-        "arcseconds": 3,
-        "file": "shikotsu-1-field-area.npz",
-        "key": "elevation",
-        "sha256": "a8f521421e965e21379262bb967e0ef152a2ebe677f898e0a95510db373a0371"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.08,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -3.6532148283575623,
-            12.318526603311675
-          ],
-          "angle_deg": 56.29533618796149
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            -2.810859484711365,
-            8.126743115352056
-          ],
-          "angle_deg": 58.15252694625915
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            -5.973608177832283,
-            -5.743643798747556
-          ],
-          "angle_deg": 85.34387180646642
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            7.385643214230257,
-            13.01131869773161
-          ],
-          "angle_deg": 29.33818285245051
-        },
-        {
-          "thickness_cm": 256.0,
-          "xy_km": [
-            11.992122606806163,
-            11.04110826599483
-          ],
-          "angle_deg": 11.61210335134111
-        },
-        {
-          "thickness_cm": 512.0,
-          "xy_km": [
-            4.92773309156496,
-            -9.20740541456587
-          ],
-          "angle_deg": -30.870733617931737
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -108.41971145900844,
-        -108.41971145900844,
-        108.41971145900844,
-        108.41971145900844
-      ],
-      "sites_in_frame": 202,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 15,
-        "file": "shikotsu-1-hokkaido.npz",
-        "key": "elevation",
-        "sha256": "fa4e9d965770f9c602563d6585c6c3a774f642e3c3a81113180817b1640e6ac2"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "h",
-        "resolution": "high",
-        "km_per_display_pixel": 0.4336788458360338,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        16.0,
-        32.0,
-        64.0,
-        128.0,
-        256.0,
-        512.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -1.9119989254353413,
-            -66.85084994843578
-          ],
-          "angle_deg": -64.44959547056649
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            18.47172462326057,
-            -67.05214959399672
-          ],
-          "angle_deg": -47.30092084756145
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            45.64770481815458,
-            -67.83594958685435
-          ],
-          "angle_deg": -26.724748457019526
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            28.796070917072484,
-            -42.72067490380718
-          ],
-          "angle_deg": -25.97854938965204
-        }
-      ]
-    }
-  },
-  "full_sites": 411,
-  "near_sites": 11,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.08,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    16.0,
-    32.0,
-    64.0,
-    128.0,
-    256.0,
-    512.0
-  ]
+    "reported_source_sha256": "beefef558314d9b26982eedefe6bf5f4bbc8bb070c6363776a72116fd2eb7b5a"
+  }
 }

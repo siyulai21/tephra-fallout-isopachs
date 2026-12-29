@@ -1911,6 +1911,7 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
 def calbuco_survey(phases):
     """Use the depth actually retained at each site. Contains data supplied by UKRI."""
     notes = index(rows(DATA / "audits/calbuco-2015/field-notes.csv"), "EvidenceID")
+    checks = index(rows(DATA / "audits/calbuco-2015/survey-qualifiers.csv"), "EvidenceID")
     kal = index([r for r in rows(DATA / "audits/calbuco-2015/Segura-KAL.csv")
                  if r["decision"] in {"match", "add"}], "SectionID")
     for row in section_survey(phases, use_coverage=True, preserve_single=True):
@@ -1936,6 +1937,12 @@ def calbuco_survey(phases):
                 # CAL112 has a separate original estimate. The surviving range
                 # supplies only a floor for the complete airfall in this edition.
                 basis = "preserved"
+            if key in checks:
+                check = checks.pop(key)
+                if (any(check[k] != field[k] for k in ("S3_row", "Map_row"))
+                        or not check["Qualification"] or not reference.endswith(check["Qualification"])):
+                    raise ValueError(f"Check the Calbuco station qualifier at {key}")
+                qualifier = ". ".join(filter(None, (qualifier, check["Qualification"])))
         elif key.startswith("C20-"):
             # Cottet pp. 25–26 and logs. The two mixed beds only cap the
             # Calbuco component under the stated retention assumptions.
@@ -1959,6 +1966,8 @@ def calbuco_survey(phases):
             basis = "logged fall beds"
         row.update(Thickness_basis=basis, Measurement_date=date, Qualification=qualifier)
         yield row
+    if checks:
+        raise ValueError(f"Unmatched Calbuco station qualifiers: {sorted(checks)}")
     if kal:
         raise ValueError(f"Unmatched KAL stations: {sorted(kal)}")
     if notes:
@@ -2320,6 +2329,18 @@ def verify_companions():
                     "GSJ-1D-08": (("131.37379899999999", "32.003500000000003"),
                                   ("131.37349", "31.99062")),
                 }
+                if slug == "sakurajima-bunmei":
+                    # Ikuta's logged range replaces a nearby unkeyed map label.
+                    # A shared section is possible but the identity is unproved.
+                    old = original["P3-L39"]
+                    log = current["I16-2701"]
+                    if ("P3-L39" in current or (old["Lon"], old["Lat"], old["Thickness"])
+                            != ("130.8361", "31.6165", "40")
+                            or (log["Lon"], log["Lat"], log["Lower_cm"], log["Upper_cm"])
+                            != ("130.836778", "31.617778", "20", "40")):
+                        raise ValueError("Check the Fukuyamachō roadcut and P3-L39")
+                    opening_xy.remove((Decimal(old["Lon"]), Decimal(old["Lat"])))
+                    opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
                 if slug == "shikotsu-1":
                     positions = SHIKOTSU_POSITIONS
                 if slug == "ytt":

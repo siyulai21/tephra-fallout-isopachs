@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "2b489341d2859a025c6653b35d958093cd033614747392b49f146f4f0fd69fea",
+  "input_sha256": "771efdc6be08fb2ade59471b7d3d5f0a385826a258e7289b1afd2ad78086014d",
   "median_map_volume_km3": 0.36772216562475096,
   "thickness_band": {
     "probabilities": [
@@ -70,7 +70,7 @@
     128.0,
     256.0
   ],
-  "median_grid_sha256": "6e8e095ee4a0bdc2dd22294bdf6e37c490349600de39184cd4fd7aa5da6174f3",
+  "median_grid_sha256": "222c51c40785ca799b9e5f17f67717786e1c5185cde128027014078b7de48573",
   "grid_shape": [
     193,
     720
@@ -185,6 +185,12 @@
     "quadrature_km3": 0.018085994950873957,
     "tail_levels": 2,
     "max_area_relative_error": 5.599320225257998e-07
+  },
+  "presentation": {
+    "title": "Oldoinyo Lengai (Tanzania)",
+    "age": "2007\u201308 CE",
+    "target": "Cumulative ash and lapilli fall across all explosive phases",
+    "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
   },
   "outer_contour": {
     "level_cm": 2.0,
@@ -563,6 +569,56 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "1da5191cbad0db0f1803da63f9360ab679d81c00f40fa1a59a228f3813f9ef46",
   "eruption": "Oldoinyo Lengai, 2007\u201308",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -16.045290411927088,
+        -9.99396663702131,
+        7.620108803594086,
+        3.3605276367505255
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 167
+    },
+    "proximal": {
+      "bounds_km": [
+        -4.0,
+        -4.0,
+        4.0,
+        4.0
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 113
+    },
+    "intermediate": {
+      "bounds_km": [
+        -8.011314601718519,
+        -8.011314601718519,
+        8.011314601718519,
+        8.011314601718519
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0
+      ],
+      "sites_in_frame": 170
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 125,
@@ -591,242 +647,6 @@
     ],
     "upper_limits": 5,
     "intervals": 41,
-    "reported_source_sha256": "dcd440c611c0c99ae24561a92f78b2a4bcab8e7c75df8a429e81be5d0279167d"
-  },
-  "presentation": {
-    "title": "Oldoinyo Lengai (Tanzania)",
-    "age": "2007\u201308 CE",
-    "target": "Cumulative ash and lapilli fall across all explosive phases",
-    "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
-  },
-  "near_half_width_km": 4.0,
-  "near_visible_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -16.045290411927088,
-        -9.99396663702131,
-        7.620108803594086,
-        3.3605276367505255
-      ],
-      "sites_in_frame": 167,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "fine-20.npz",
-        "key": "crop_73",
-        "sha256": "1222340efcb6ced20f605d18dbaa0382c6d20a4c43f8f97e239bb0c9e1013a23"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.04733079843104235,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -1.538065871876558,
-            -8.078525079633081
-          ],
-          "angle_deg": 15.174650432812276
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -3.0368331524899546,
-            -4.186674067556034
-          ],
-          "angle_deg": -2.49432619100182
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -0.4180436911145655,
-            -2.3634787467293243
-          ],
-          "angle_deg": 5.321098698234457
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            0.4376106163230915,
-            -1.3552418232974226
-          ],
-          "angle_deg": 23.409157661859936
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            -0.5986039818776909,
-            -0.934896387649303
-          ],
-          "angle_deg": -16.968308647500677
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -4.0,
-        -4.0,
-        4.0,
-        4.0
-      ],
-      "sites_in_frame": 113,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "fine-20.npz",
-        "key": "crop_73",
-        "sha256": "1222340efcb6ced20f605d18dbaa0382c6d20a4c43f8f97e239bb0c9e1013a23"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.016,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -1.0613350910484725,
-            2.2292422779138885
-          ],
-          "angle_deg": 0.06761748511302582
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            0.7602446901420894,
-            1.0421181517632547
-          ],
-          "angle_deg": -20.83783492379418
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -0.6255245679802766,
-            -2.3773048390221154
-          ],
-          "angle_deg": 3.0653584339541657
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            -1.2395509167027416,
-            -1.3627369337751976
-          ],
-          "angle_deg": -18.658025707610886
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            -0.8727504309548522,
-            -0.8247663940530074
-          ],
-          "angle_deg": -30.460387643079766
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -8.011314601718519,
-        -8.011314601718519,
-        8.011314601718519,
-        8.011314601718519
-      ],
-      "sites_in_frame": 170,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 60,
-        "file": "fine-20.npz",
-        "key": "crop_73",
-        "sha256": "1222340efcb6ced20f605d18dbaa0382c6d20a4c43f8f97e239bb0c9e1013a23"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.032045258406874076,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            -0.1461735313843633,
-            2.2000697360556387
-          ],
-          "angle_deg": -4.859383899869533
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -3.133519969458291,
-            -4.183349510826316
-          ],
-          "angle_deg": -3.2652651047759123
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -0.42450706937162863,
-            -2.364071043305252
-          ],
-          "angle_deg": 5.436492889581361
-        }
-      ]
-    }
-  },
-  "full_sites": 167,
-  "near_sites": 113,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.016,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0
-  ]
+    "reported_source_sha256": "81f776cbd26035a287d5e1318e89c8a90fc432c2c1980a6e26e4d995cb395dbf"
+  }
 }

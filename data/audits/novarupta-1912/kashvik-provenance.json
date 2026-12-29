@@ -9,7 +9,7 @@
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "416b944d06ac616826c61466e8e5d0c09d43f54385c44188610c77a5e7eda98f",
+  "phase_sha256": "6b5ee7da8e26dbd0e98075257040f95d0659e9e22715267f5b8475943a993740",
   "fitting_sha256": "4bae96b4fe02b4077e52b0c0a582f5f06d930bff9ef60a10b36baf4689636ff5",
   "rows_fitted": 108,
   "reported_events": {
@@ -19,9 +19,9 @@
     "upper_limit": 2
   },
   "distinct_fitted_coordinates": 108,
-  "phase_rows": 252,
+  "phase_rows": 253,
   "section_counts": {
-    "partial": 50,
+    "partial": 51,
     "complete": 85
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
@@ -29,14 +29,16 @@
     "Griggs (1919), scientificresult00natirich.pdf": "91d439e20a87eefc48e7bfea7c48fb49e617c14c1a876fdf1359f527c7aab215",
     "Griggs (1922), valleyoftenthous00grig.pdf": "85280f563dac07e0ea4ed0658937d37fc02bfdd9b5970bdce64442522823f86b",
     "Alaska GNIS DomesticNames_AK_Text.zip": "f955feecacd4e62edb1b86f55cf490daba3c70c4433b191e5136f567483322ff",
-    "PP1791, 795250655.pdf": "e2fdedb34c0ab3166e0a1d057876d28157f7a7d7ae455401eee13f5c4a41c57c"
+    "PP1791, 795250655.pdf": "e2fdedb34c0ab3166e0a1d057876d28157f7a7d7ae455401eee13f5c4a41c57c",
+    "DGGS MP164 ZIP": "b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4",
+    "DGGS MP165 XLS": "499b1ae2ce50ef690da6f86eb318806d4464dc66fbbe6f37532b87adfc331d24"
   },
   "files": {
     "audits/novarupta-1912/griggs-provenance.json": "8c64bac368c39016d19d34e12f3dd23f707a546d613ce25c692b172d2b01912b",
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
     "inputs/novarupta-1912-kashvik-reported.csv": "0f4e035dcf190b560ad6e2b03a78058c77ff8318e29ddcf731d4a9019fb0d17d",
     "inputs/novarupta-1912-kashvik-fitting.csv": "4bae96b4fe02b4077e52b0c0a582f5f06d930bff9ef60a10b36baf4689636ff5",
-    "inputs/novarupta-1912-phases.csv": "416b944d06ac616826c61466e8e5d0c09d43f54385c44188610c77a5e7eda98f",
+    "inputs/novarupta-1912-phases.csv": "6b5ee7da8e26dbd0e98075257040f95d0659e9e22715267f5b8475943a993740",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
@@ -44,5 +46,16 @@
     "audits/novarupta-1912/kashvik/district.png": "58eb13d7bfe7f813ab4370bb653bf0fa3c51878c2bae58578f52f891049f40e5",
     "audits/novarupta-1912/kashvik/marks.jpg": "4698f65b6cd0bc9f0a0658091bb4b65c03143ea8deac255c6a95f71db283f8f3"
   },
-  "phase_review": "audits/novarupta-1912/KASHVIK.md"
+  "phase_review": "audits/novarupta-1912/KASHVIK.md",
+  "glacier_review": {
+    "previous_phase_sha256": "416b944d06ac616826c61466e8e5d0c09d43f54385c44188610c77a5e7eda98f",
+    "evidence_id": "PP124-undifferentiated",
+    "primary": "Hildreth and Fierstein (2012) PP1791 pp. 124, 155 and Fig. 5",
+    "raw": "10 m dacite fall",
+    "proxy_km": 3,
+    "proxy_bearing_deg": 90,
+    "possible_overlap": [
+      "S78"
+    ]
+  }
 }
