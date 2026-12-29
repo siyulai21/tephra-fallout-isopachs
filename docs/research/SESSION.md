@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Discovery, Atitlán W
+
+[Atitlán W](../../data/audits/atitlan-w/README.md) adds 25 sections at 24 positions. Four Gulf W1 correlations control much of the 240 km³ Single estimate. Without them it falls to 42 km³. Recover the Rabek core table, check RC-12-32 at 242 cm depth and identify the disputed 3 cm Pacific label. The Meteor log documents C22 at 230.
+
 ## Handover on 29 December 2026 UTC · Discovery, Takatoge 2
 
 [Sakurajima P7](../../data/audits/sakurajima-p7/README.md) adds 34 sections, including three Kimotsuki peat sites. The 0.426 km³ single field scores all 31 measured beds in blocks but misses high local thicknesses and extrapolates west. Check the northern 12 cm reading against the original column and the unusually thick Fukaminato section. Core A alone separates two beds.
-
-## Handover on 29 December 2026 UTC · Discovery, Uwaba
-
-[Sakurajima P12](../../data/audits/sakurajima-p12/README.md) adds 22 fall sections including the two Shinjima exposures and Takano core B. The 0.531 km³ fit extrapolates 87% of volume and scores only ten blocked sections. Seek the original log for the southeastern 42 cm mark, the drill survey and distal measurements beyond 23 km.
 
 ## Session cadence
 
