@@ -665,6 +665,17 @@ const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
 const volume = e => Math.max(e.km3, e.joint_km3 ?? -Infinity);
+const original = JSON.stringify(index.events);
+const groups = volcanoGroups(index.events);
+assert.equal(JSON.stringify(index.events), original);
+assert.deepEqual(groups.flatMap(g => g.events.map(e => e.slug)).sort(), index.events.map(e => e.slug).sort());
+const groupFor = slug => groups.find(g => g.events.some(e => e.slug === slug));
+for (const [a,b] of [["fuji-1707","fuji-omuro"], ["sakurajima-anei","sakurajima-p7"],
+    ["minoan","cape-tripiti"], ["taupo-232","taupo-oruanui"], ["hudson-1991","hudson-ho"]])
+  assert.equal(groupFor(a), groupFor(b));
+for (const [a,b] of [["minoan","kolumbo-1650"], ["aira-osumi","sakurajima-p7"], ["mazama","ytt"]])
+  assert.notEqual(groupFor(a), groupFor(b));
+assert.notDeepEqual(groupFor("fuji-1707").center, index.events.find(e => e.slug === "fuji-1707").vent);
 const ranked = sortedEruptions([...index.events], "volume", false);
 assert(ranked.every((e, i) => !i || volume(ranked[i-1]) >= volume(e)));
 for (const e of ranked)
