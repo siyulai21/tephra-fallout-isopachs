@@ -4676,3 +4676,52 @@ def test_tenpyo_hoji_stations_and_log_picks():
             assert row["Kind"] == "lower_limit" and int(row["Limit_cm"]) == int(cm) == 8
         else:
             assert int(row["Thickness"]) == round(cm) == 19
+
+
+def test_take_pumice_beds_and_map_totals():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-take"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert totals.keys() == groups.keys()
+    assert len(groups) == len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 21
+    assert {k for k, v in groups.items() if v[0]["SectionCompleteness"] == "partial"} == {
+        "P5-T03", "P5-T04"}
+    marks = read(audit / "stations.csv")
+    assert len(marks) == 24
+    assert {int(m["Mark"]) for m in marks if not m["SectionID"]} == {18, 19, 20, 21, 24, 27}
+    for m in marks:
+        if key := m["SectionID"]:
+            row = totals[key]
+            assert all(m[k] == row[k] for k in ("Lon", "Lat", "Kind"))
+            assert m["Selected_cm"] == (row["Thickness"] or row["Lower_cm"] + "–" + row["Upper_cm"])
+    logs = defaultdict(list)
+    for r in read(audit / "logs.csv"):
+        key = r["SectionID"]
+        width = float(r["Fig2_base"]) - float(r["Fig2_top"])
+        assert int(r["Scaled_cm"]) == round(width * 500 / 472)
+        if r["Mark"]:
+            assert float(r["Offset_m"]) < 45 and float(r["LeaveOut_m"]) < 88
+        if r["Decision"] == "phase":
+            logs[key].append(r)
+        elif r["Decision"] == "check only":
+            assert abs(int(r["Scaled_cm"]) - int(totals[key]["Thickness"])) <= 1
+        else:
+            assert r["Unit"] == "T03g" and r["Decision"] == "unresolved ash"
+    assert set(logs) == {k for k, v in groups.items() if len(v) > 1} == {
+        "P5-T03", "P5-T04", "P5-T05"}
+    for key, beds in logs.items():
+        assert all(float(a["Fig2_top"]) >= float(b["Fig2_base"]) for a, b in zip(beds, beds[1:]))
+        assert [r["Unit"] for r in beds] == [r["Phases"] for r in groups[key]]
+        expected = [int(r["Scaled_cm"]) for r in beds]
+        if key == "P5-T05":  # Preserve the more precise mapped sum.
+            expected = [round(169 * width / (59 + 100)) for width in (59, 100)]
+        assert [int(r["Thickness"]) for r in groups[key]] == expected
+    assert totals["P5-T03"]["Limit_cm"] == "161"
+    assert totals["P5-T04"]["Limit_cm"] == "66"
+    assert totals["P5-T05"]["Thickness"] == "169"
+    assert totals["P5-core-B"]["Kind"] == "upper_limit"
+    assert totals["P5-core-B"]["Limit_cm"] == "60"

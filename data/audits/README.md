@@ -75,6 +75,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
 | Sakurajima P4 | [Tenpyō-hōji](sakurajima-tenpyo-hoji/README.md) · [Station inventory](sakurajima-tenpyo-hoji/stations.csv) · [Section logs](sakurajima-tenpyo-hoji/logs.csv) |
+| Sakurajima P5 | [Take](sakurajima-take/README.md) · [Stations](sakurajima-take/stations.csv) · [Fall beds](sakurajima-take/logs.csv) |
 | Sakurajima P7 | [Takatoge 2](sakurajima-p7/README.md) · [Station inventory](sakurajima-p7/stations.csv) |
 | Sakurajima P12 | [Uwaba](sakurajima-p12/README.md) · [Station inventory](sakurajima-p12/stations.csv) |
 | Sakurajima P15 | [Takatoge 4](sakurajima-p15/README.md) · [Station marks and soil bounds](sakurajima-p15/stations.csv) |
