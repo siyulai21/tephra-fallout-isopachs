@@ -2101,8 +2101,19 @@ def test_helens_preserved_beds():
     editions = [item for item in TABLES[slug]["previous_inputs"] if item.get("reported_file")]
     prior = read(DATA / editions[7]["reported_file"])
     current = expanded_rows(slug)
+    # The historical editions use the later workbook's whole-mm values.
+    # Only the Ritzville reference and precision changed. Test the original
+    # tenths against Table 2 in the Cutler resurvey check below.
+    ritzville = {f"MSH-NAC-R{i:02d}" for i in range(1, 8)}
     for count, edition in zip((274, 273, 271, 269, 217, 216, 213), editions[:7], strict=True):
-        assert list(current.values())[:count] == read(DATA / edition["reported_file"])
+        earlier = read(DATA / edition["reported_file"])
+        for now, then in zip(list(current.values())[:count], earlier, strict=True):
+            if then["EvidenceID"] in ritzville:
+                assert "Cutler et al. (2020)" in then["Reference"]
+                assert "Cutler et al. (2018), Table 2" in now["Reference"]
+                assert round(Decimal(now["Limit_cm"]) * 10) == Decimal(then["Limit_cm"]) * 10
+                then = dict(then, Limit_cm=now["Limit_cm"], Reference=now["Reference"])
+            assert now == then
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
     for suffix, mm in {"3166": "20", "3167": "5", "3168": "0.25", "3180": "5", "3186": "7"}.items():
