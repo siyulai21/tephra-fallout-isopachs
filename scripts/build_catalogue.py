@@ -608,6 +608,7 @@ def web_assets(sites, sources, tables):
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
                           opening_km3=float(row["joint_km3" if row["opening_view"] == "Joint" else "principal_volume_km3"]),
+                          joint_km3=phases["layers"]["Joint"]["km3"] if phases else None,
                           joint_kind=p.get("joint", {}).get("scope"),
                           grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
     yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))

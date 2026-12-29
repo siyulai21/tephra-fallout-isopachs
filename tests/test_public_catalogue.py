@@ -430,6 +430,7 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
                                       for i, r in enumerate(readings, 2)
                                       if r["SectionID"].strip() == site["site_id"]]
         assert event["km3"] == pytest.approx(single["km3"])
+        assert (event["joint_km3"] is not None) == ("joint" in props)
         assert event["opening"] in {"Joint", "Single"}
         if event["opening"] == "Single":
             assert event["opening_km3"] == pytest.approx(single["km3"])
@@ -441,6 +442,7 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
         if "joint" in props:
             packet = json.loads((docs / "phases" / f"{slug}.json").read_bytes())
             assert event["joint_kind"] == packet["update"]["sparse"]["kind"]
+            assert event["joint_km3"] == packet["layers"]["Joint"]["km3"]
             if event["opening"] == "Joint":
                 assert event["opening_km3"] == pytest.approx(packet["layers"]["Joint"]["km3"])
             assert detail["menu"].keys() == packet["layers"].keys()
@@ -650,6 +652,15 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
+const volume = e => Math.max(e.km3, e.joint_km3 ?? -Infinity);
+const ranked = sortedEruptions([...index.events], "volume", false);
+assert(ranked.every((e, i) => !i || volume(ranked[i-1]) >= volume(e)));
+for (const e of ranked)
+  assert.equal(volumeView(e) === "Joint" ? e.joint_km3 : e.km3, volume(e));
+for (const sort of ["title", "volume", "year", "added", "edited", "sites"]) {
+  const forward = sortedEruptions([...index.events], sort, false);
+  assert.deepEqual(sortedEruptions([...index.events], sort, true), forward.reverse());
+}
 // Exercise the actual link renderer for every newly published phase package.
 const links = {replaceChildren() {this.items = []}, append(item) {this.items.push(item)}};
 const summary = {textContent: "", replaceChildren(...items) {this.items = items}};

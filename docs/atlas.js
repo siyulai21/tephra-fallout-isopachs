@@ -44,8 +44,19 @@ function ageLabel(age) {
     .replace(/\bka\b/, "thousand years ago");
 }
 
-function openingVolume(event) {
-  const joint = event.opening === "Joint";
+function volumeView(event) {
+  return event.joint_km3 > event.km3 ? "Joint" : "Single";
+}
+
+function sortedEruptions(events, sort, reverse) {
+  const value = e => sort === "volume" ? Math.max(e.km3, e.joint_km3 ?? -Infinity) : e[sort] ?? -Infinity;
+  events.sort((a, b) => (sort === "title" ? 0 : value(b) - value(a)) || a.title.localeCompare(b.title));
+  return reverse ? events.reverse() : events;
+}
+
+function openingVolume(event, largest = false) {
+  const joint = (largest ? volumeView(event) : event.opening) === "Joint";
+  const volume = largest ? (joint ? event.joint_km3 : event.km3) : event.opening_km3;
   const label = joint ? ({
     conditional_pool: "Includes grouped layers",
     local_only: "Mapped phases only · incomplete",
@@ -53,7 +64,7 @@ function openingVolume(event) {
     unassigned_only: "Includes unassigned ash",
     mapped_only: "Mapped phases"
   })[event.joint_kind] || "By phase" : "Whole deposit";
-  return label + " · " + formatVolume(event.opening_km3);
+  return label + " · " + formatVolume(volume);
 }
 
 function formatVolume(km3) {
@@ -506,19 +517,22 @@ async function start(atlas) {
     const result = byId("list");
     result.replaceChildren();
     const sort = byId("sort").value;
-    matches.sort((a, b) => (sort === "title" ? 0 : (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity))
-      || a.title.localeCompare(b.title));
+    byId("sort-note").hidden = sort !== "volume";
+    sortedEruptions(matches, sort, byId("reverse").getAttribute("aria-pressed") === "true");
     for (const event of matches) {
       const button = element("button", "", "row");
       const name = element("span", "");
-      name.append(element("b", event.title), element("small", openingVolume(event)),
+      name.append(element("b", event.title), element("small", openingVolume(event, sort === "volume")),
                   element("small", ageLabel(event.age) + " · " + event.section_count + " sections used in the model" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
       }
       button.append(name, element("span", "→", "arrow"));
-      button.onclick = () => go(event);
+      button.onclick = () => {
+        if (sort === "volume") location.hash = event.slug + "/" + volumeView(event);
+        else go(event);
+      };
       result.append(button);
     }
     if (!matches.length) result.append(element("p", "No match. Try another volcano, eruption or year."));
@@ -1108,6 +1122,13 @@ async function start(atlas) {
 
   byId("show-sites").onchange = displaySites;
   byId("sort").onchange = list;
+  const reverse = byId("reverse");
+  reverse.onclick = () => {
+    reverse.setAttribute("aria-pressed", reverse.getAttribute("aria-pressed") !== "true");
+    for (const option of byId("sort").options)
+      [option.textContent, option.dataset.reverse] = [option.dataset.reverse, option.textContent];
+    list();
+  };
   byId("filter").oninput = list;
   window.addEventListener("hashchange", () => render());
   window.addEventListener("resize", () => {
