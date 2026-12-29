@@ -126,6 +126,7 @@ CHECKS = (
     Check("ilopango", ("ilopango-tbj",)),
     Check("ilopango_total_airfall", ("ilopango-tbj",)),
     Check("sakurajima_historical --verify", ("sakurajima-bunmei", "sakurajima-anei")),
+    Check("minimum_fit_inputs --phase-sums sakurajima-p15", ("sakurajima-p15",)),
     Check("minimum_fit_inputs --phase-sums sakurajima-p17", ("sakurajima-p17",)),
     Check("sakurajima_satsuma", ("sakurajima-satsuma",)),
     Check("ytt", ("ytt",)),

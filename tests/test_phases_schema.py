@@ -4375,3 +4375,44 @@ def test_michinmahuida_lepue_separates_surges_gaps_and_holes():
     for key in ("CQR", "PUN"):
         assert -74 < float(totals[key]["Lon"]) < -73
     assert not {"P1", "LEP", "TEO", "S9B"} & groups.keys()
+
+
+def test_sakurajima_p15_fall_inventory():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "sakurajima-p15"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    ledger = read(audit / "stations.csv")
+    marks = {int(r["Mark"]): r for r in ledger}
+    assert len(ledger) == 25
+    assert set(marks) == set(range(17, 25)) | set(range(25, 42, 2)) | set(range(43, 51))
+    assert marks[41]["Decision"] == "density current" and not marks[41]["SectionID"]
+    assert marks[47]["Reread_cm"] == "scat" and marks[47]["Decision"] == "repeat"
+    assert marks[27]["SectionID"] == marks[47]["SectionID"] == "P15-27"
+    beds = read(DATA / record["phases_file"])
+    rows = {r["SectionID"]: r for r in beds}
+    assert len(beds) == len(rows) == 13
+    assert rows["P15-27"]["Thickness"] == "11"
+    assert rows["P15-27"]["Lon"] == marks[47]["NativeLon"]
+    assert {k: r["Limit_cm"] for k, r in rows.items() if r["Kind"] == "upper_limit"} == {
+        "P15-18": "15", "P15-19": "11"}
+    assert rows["P15-18"]["PhaseAttribution"] == "ambiguous"
+    assert {r["SectionCompleteness"] for r in beds} == {"complete"}
+    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {
+        "P15-45", "P15-46", "P15-core-A", "P15-core-B"}
+    assert {i for i, r in marks.items() if r["Kind"]} == {
+        18, 19, 25, 27, 29, 31, 33, 35, 37, 45, 46}
+    for r in ledger:
+        if r["Kind"]:
+            row = rows[r["SectionID"]]
+            assert all(row[key] == r[key] for key in ("Kind", "Lon", "Lat"))
+            assert (row["Limit_cm"] or row["Thickness"]) == r["Selected_cm"]
+    cores = read(audit / "cores.csv")
+    assert {r["SectionID"] for r in cores} == {"P15-core-A", "P15-core-B"}
+    for r in cores:
+        span = float(r["Fig2_base"]) - float(r["Fig2_top"])
+        row = rows[r["SectionID"]]
+        assert round(span * 100 / 208) == int(row["Thickness"]) == int(r["Thickness_cm"])
+        assert (row["Lon"], row["Lat"]) == (r["Lon"], r["Lat"])

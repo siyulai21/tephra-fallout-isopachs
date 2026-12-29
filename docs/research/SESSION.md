@@ -8,17 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Discovery, Takatoge 4
+
+[Sakurajima P15](../../data/audits/sakurajima-p15/README.md) adds eleven fall thicknesses and two ceilings. The single field extrapolates 61% of the volume and lacks a distal holdout prediction. Seek the original Moriwaki columns, a survey fix and independent depth log for core A, and western sections. P16 needs stronger evidence to constrain the outer slope.
+
 ## Handover on 29 December 2026 UTC · Discovery, Lepué
 
 [Lepué](../../data/audits/michinmahuida-lepue/README.md) adds 53 section observations and the separate PIL partial ceiling. W resolves in the joint map. Seek dry return logs beyond La Zeta, station coordinates for the 12 map transfers and confirmation of the Pacific correlations. Removing four cores lowers the section estimate from 18.68 to 10.07 km³. Keep the two Site 1233 holes distinct.
-
-## Handover on 29 December 2026 UTC · Field and core checks
-
-[House 31](../../data/audits/zavaritskii-1831/field-check.md) is a reported ≥10 cm. The Dushnaya P symbols lack reliable thicknesses. [Pinatubo](../../data/audits/Pinatubo-1991/PHASES.md) still needs recovery evidence at 17923 and SO-140-03.
-
-[Goat Rocks](../../data/audits/mount-st-helens-1980/HEARD.md) needs an independent check for post-May ash. [Konsen](../../data/audits/shikotsu-1/konsen.md) retains Kikusui as a partial lens. [Hongō](../../data/audits/fuji-1707/excavations.md) has a Pharmacy proxy and competing basal assignments.
-
-[Reclús](../../data/audits/reclus-r1/EBERHARD.md) needs exact raft and bog positions and resolution of the conflicting R1 doublet logs. [Calbuco](../../data/audits/calbuco-2015/CAYUTUE.md) needs the missing CHF12 data and a primary-retention check at Cayutué.
 
 ## Session cadence
 
