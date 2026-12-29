@@ -49,6 +49,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Macá MAC1 | [Field sections and core contacts](maca-mac1/README.md) · [El Toro drive boundary](maca-mac1/core-review.md) · [Two road cuts, eleven lakes and one fjord](maca-mac1/ledger.csv) |
 | Mazama | [Rainier trail and roadcuts](Mazama/GUIDE.md) · [Palmer Lake quarry](Mazama/palmer.md) · [Kweo](Mazama/KWEO.md) · Climactic fallout, Bolan Lake, three overprinted Young sections and [Oregon mantle limits](Mazama/BLUES.md). [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Mentolat MEN1 | [Central Patagonia](mentolat-men1/README.md) · [Edita core contacts](mentolat-men1/EDITA.md) · [Valley and core assignments](mentolat-men1/core-review.md) |
+| Michinmahuida, Lepué | [Dry and wet fallout in northern Patagonia](michinmahuida-lepue/README.md) · [Station ledger](michinmahuida-lepue/sections.csv) |
 | Monte Burney MB1 | [Early Holocene fallout in southern Patagonia](monte-burney-mb1/README.md) · [Section contacts and positions](monte-burney-mb1/sections.csv) |
 | Monte Burney MB2 | [Lake Stewart drill marks](monte-burney-mb2/basin.md) · [Drill sites and measured beds](monte-burney-mb2/README.md) · [Section evidence](monte-burney-mb2/ledger.csv) |
 | Middle Pumice | [MP-A, MP-C and marine ash](middle-pumice/README.md) · [Rim stations](middle-pumice/rim.png) · [POS513 inventory](middle-pumice/stations.csv) |

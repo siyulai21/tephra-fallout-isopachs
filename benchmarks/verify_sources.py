@@ -65,6 +65,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums makushin-driftwood", ("makushin-driftwood",)),
     Check("minimum_fit_inputs --phase-sums makushin-valley", ("makushin-valley",)),
     Check("minimum_fit_inputs --phase-sums misti-sacarosa", ("misti-sacarosa",)),
+    Check("minimum_fit_inputs --phase-sums michinmahuida-lepue", ("michinmahuida-lepue",)),
     Check("minimum_fit_inputs --phase-sums monte-burney-mb1", ("monte-burney-mb1",)),
     Check("minimum_fit_inputs --phase-sums pelee-p1", ("pelee-p1",)),
     Check("minimum_fit_inputs --phase-sums zavaritskii-1831", ("zavaritskii-1831",)),
