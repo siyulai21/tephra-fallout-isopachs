@@ -97,8 +97,21 @@ def test_shikotsu_core_constraints_and_archived_station_order():
         assert int(field["Upper_cm"]) == -(-100 * (span + 6) // (scale - 4))
     assert {"NU89-02", "NU89-15"}.isdisjoint(tokachi)
     assert {"CH03-12", "CH03-15", "CH03-17"}.isdisjoint(churui)
-    assert list(current) == [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
-                             *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai, *taiki]
+    # Check the archived sequence independently of subsequent survey additions.
+    archive = [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
+               *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai, *taiki]
+    archived_ids = set(archive)
+    assert [k for k in current if k in archived_ids] == archive
+    reported = read_csv(ROOT / "data" / case["reported_file"])
+    assert list(current) == [r["EvidenceID"] for r in reported]
+    for field in read_csv(ROOT / "data/audits/shikotsu-1/konsen.csv"):
+        key = field["EvidenceID"]
+        if field["SectionCompleteness"] == "partial" and field["Kind"] == "upper_limit":
+            assert key not in current  # A lens alone cannot cap the whole local fall.
+            continue
+        assert (key in archived_ids) == (field["Decision"] == "update")
+        for column in ("Lon", "Lat", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
+            assert current[key][column] == field[column]
     for key, log in (taisho | obihiro | churui | tokachi | kamisatsunai | taiki).items():
         row = current[key]
         assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
