@@ -9,9 +9,9 @@ const shapes = {
   upper_limit: ["Upper limit", "M1 2H15L8 15Z"],
   interval: ["Interval", "M8 1L15 8L8 15L1 8Z"],
   bed_only: ["Bed limits only", "M8 1L15 8L8 15L1 8Z M8 5L5 8L8 11L11 8Z"],
-  packages: ["Bed constraints", "M1 5H15V7H1Z M1 9H15V11H1Z"],
-  inferred: ["Inferred excess", "M2 2H14V14H2Z"],
-  mixed: ["Mixed", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
+  packages: ["Individual layers only", "M1 5H15V7H1Z M1 9H15V11H1Z"],
+  inferred: ["Estimated unassigned ash", "M2 2H14V14H2Z"],
+  mixed: ["Several readings", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
 
 function symbol(kind) {
@@ -34,15 +34,25 @@ function swatch(color) {
   return chip;
 }
 
+function ageLabel(age) {
+  return age.replace(/^(?:ca?\. |~)/, "about ").replace("ka cal BP", "cal ka BP")
+    .replace("cal ka BP", "thousand calendar years before 1950")
+    .replace("cal yr BP", "calendar years before 1950")
+    .replace("ka BP", "thousand years before 1950")
+    .replace("yr BP", "years before 1950").replace("cal BCE", "calendar years BCE")
+    .replace("ka (radiocarbon BP)", "thousand radiocarbon years before 1950")
+    .replace(/\bka\b/, "thousand years ago");
+}
+
 function openingVolume(event) {
   const joint = event.opening === "Joint";
   const label = joint ? ({
-    conditional_pool: "Joint with conditional pool",
-    local_only: "Subtotal with missing phases",
-    shared_excess: "Joint with excess and sparse beds",
-    unassigned_only: "Joint with excess",
+    conditional_pool: "Includes grouped layers",
+    local_only: "Mapped phases only · incomplete",
+    shared_excess: "Includes unassigned ash",
+    unassigned_only: "Includes unassigned ash",
     mapped_only: "Mapped phases"
-  })[event.joint_kind] || "Joint fit" : "Single field";
+  })[event.joint_kind] || "By phase" : "Whole deposit";
   return label + " · " + formatVolume(event.opening_km3);
 }
 
@@ -108,7 +118,7 @@ const eventNames = {measurement: "Measured thickness", lower_limit: "Minimum thi
 
 function modelRole(text) {
   const role = element("details", "");
-  role.append(element("summary", "Model role"));
+  role.append(element("summary", "How the model uses this site"));
   if (text) role.append(text);
   return role;
 }
@@ -143,8 +153,8 @@ function coordinates(lat, lon) {
 }
 
 function doiLink(doi) {
-  if (!doi) return element("small", "No source DOI recorded");
-  const link = element("a", "Source DOI");
+  if (!doi) return element("small", "See source citation below");
+  const link = element("a", "Open publication");
   link.href = "https://doi.org/" + doi;
   link.title = doi;
   link.target = "_blank";
@@ -229,12 +239,6 @@ function phaseNames(records) {
   return [...names].sort((a, b) => order(a) - order(b) || a.localeCompare(b, "en", {numeric: true}));
 }
 
-function dataLabel(name) {
-  if (name === "ALL") return "Whole sequence";
-  if (name === "undifferentiated") return "Undifferentiated";
-  return name;
-}
-
 function filterReadings(rows, names, definite) {
   if (!names.size) return rows;
   return rows.filter(row => {
@@ -261,28 +265,28 @@ function showUnmapped(slug, phase) {
   const tokens = summary.textContent.split(/([\s,;()+|]+)/);
   summary.replaceChildren(...tokens.map(token => {
     if (!names.includes(token)) return token;
-    const link = element("a", token);
+    const link = element("a", dataLabel(token, slug));
     link.href = dataHash(slug, new Set([token]));
     return link;
   }));
   const links = byId("unmapped");
   links.hidden = !names.length;
-  links.replaceChildren("No separate map · view observations ");
+  links.replaceChildren("No individual map. Select a layer to see its observations in All data.");
   for (const name of names) {
-    const link = element("a", name);
+    const link = element("a", dataLabel(name, slug));
     link.href = dataHash(slug, new Set([name]));
     links.append(link);
   }
 }
 
-function observationPopup(row) {
+function observationPopup(row, slug) {
   const box = element("article", "");
-  const label = row.phase ? dataLabel(row.phase).replaceAll("|", " or ") : "Catalogue reading";
+  const label = row.phase ? dataLabel(row.phase, slug) : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", label + " · " + thickness(row) + " cm"),
     element("div", eventNames[row.qualifier]), coordinates(row.lat, row.lon));
   if (row.attribution && row.attribution !== "certain")
-    box.append(element("div", "Attribution · " + row.attribution));
+    box.append(element("div", "Phase identification · " + row.attribution));
   if (row.evidence) box.append(element("div", row.evidence));
   box.append(element("small", row.source));
   return box;
@@ -360,16 +364,14 @@ function drawCurve(profile, meta) {
     point.append(title);
   });
   if (!meta) {
-    curve.replaceChildren(svg, element("p", "Modelled sum · dots match the visible contour colours. The sum has no separate exponential fit.", "small"));
+    curve.replaceChildren(svg, element("p", "Dot colours match the contours you see on the map. This curve adds the mapped layers. No separate exponential curve was fitted to the sum.", "small"));
     return;
   }
   const legend = element("div", "", "small");
-  legend.append(element("strong", meta.screen === "conditional sparse pool" ? "● Conditional model slope" : meta.screen === "model-slope" ? "● Anchor + model slope" : "● Fit contours (" + count + ")", "fit-key"),
+  legend.append(element("strong", meta.screen === "conditional sparse pool" ? "● Assumed thinning rate" : meta.screen === "model-slope" ? "● Model thinning rate" : "● Contours used for fitting (" + count + ")", "fit-key"),
     element("strong", "● Extrapolated", "tail-key"));
-  const slope = meta.screen === "conditional sparse pool" ? "Model guide · assumed join " : "Dashed slope fit · anchor ";
-  const note = element("p", slope + fmt(anchor) + " cm at √A " + fmt(start) +
-    " km. Volume uses the mapped interior and the segmented tail. First " + (lines.length - count) +
-    " outer breaks shown.", "small");
+  const note = element("p", "The dashed line shows the thinning rate. Beyond the " + fmt(anchor) +
+    " cm contour (√A = " + fmt(start) + " km), the model estimates volume by extending the thinning trend in exponential segments.", "small");
   byId("curve").replaceChildren(svg, legend, note);
 }
 
@@ -378,7 +380,7 @@ async function start(atlas) {
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
-  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " fitted sections";
+  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " sections used in the model";
 
   for (const [kind, [name]] of Object.entries(shapes)) {
     const item = element("span", name);
@@ -479,7 +481,7 @@ async function start(atlas) {
   function vent(event) {
     const node = element("button", "", active ? "selected" : "eruption");
     node.append(element("span", "", "vent"));
-    const caption = e => fieldKey === "Data" ? e.title : [e.title, e.age, openingVolume(e)].join(" · ");
+    const caption = e => fieldKey === "Data" ? e.title : [e.title, ageLabel(e.age), openingVolume(e)].join(" · ");
     vents.set(event, node);
     markerAt(node, event.vent, caption(event), () => {
       if (active && !prediction) return;
@@ -510,7 +512,7 @@ async function start(atlas) {
       const button = element("button", "", "row");
       const name = element("span", "");
       name.append(element("b", event.title), element("small", openingVolume(event)),
-                  element("small", event.age + " · " + event.section_count + " fitted sections" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " package" : " packages") : "")));
+                  element("small", ageLabel(event.age) + " · " + event.section_count + " sections used in the model" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
@@ -649,7 +651,10 @@ async function start(atlas) {
   }
 
   function showCase(phase, keep, filters, definite) {
-    byId("age").textContent = active.age;
+    byId("age").textContent = ageLabel(active.age);
+    byId("phase-guide").hidden = !active.joint;
+    byId("compare-guide").hidden = !active.joint;
+    byId("ash-guide").hidden = !active.beds.some(([name]) => /CIA|coignimbrite/i.test(name));
     byId("name").textContent = active.title;
     const key = fieldKey;
     const dataOnly = key === "Data";
@@ -694,24 +699,31 @@ async function start(atlas) {
     byId("map-label").hidden = false;
     byId("map-label").textContent = joint ? phaseLabel(key, phase) : "Whole deposit";
     const sparse = joint ? phase.update.sparse : null;
-    const summaries = {
-      Single: "Total fallout across the eruption, fitted to whole sections and partial records.",
-      Joint: sparse?.scope,
-      Subtotal: "Combined mapped phases excluding the excess field and any sparse contribution it carries.",
-      Unassigned: sparse?.scope,
-      "Pooled known": sparse?.scope
-    };
-    byId("unit").textContent = summaries[key] || "Fallout attributed to " + phaseLabel(key, phase) + ".";
-    if (key === "Joint" || key === "Subtotal") showUnmapped(active.slug, phase);
+    const unresolved = ["Joint", "Subtotal", "Unassigned"].includes(key) && sparse.unresolved.length;
+    byId("unit").textContent = mapSummary(key, phase) + (unresolved ?
+      " Some layers cannot be matched reliably to a phase. They have no separate volume estimate." : "");
+    if (joint) {
+      const included = byId("included");
+      const layers = includedLayers(phase, key);
+      included.hidden = !layers.length;
+      included.replaceChildren(element("strong", "Included in this estimate"));
+      for (const name of layers) {
+        const link = element("a", phaseLabel(name, phase).replace(/^\d+\. /, ""));
+        link.href = "#" + active.slug + "/" + encodeURIComponent(name);
+        included.append(link);
+      }
+      if (key === "Joint" || key === "Subtotal")
+        showUnmapped(active.slug, phase);
+    }
     byId("geology").open = true;
     byId("shapes").children[Object.keys(shapes).indexOf("inferred")].hidden = key !== "Unassigned";
     const partial = single && layer.rows.filter(r => r.completeness === "partial").length;
-    byId("review").textContent = joint ? active.joint.note :
-      "The model combines distinct beds at each site. " + partial + " of " + layer.rows.length +
-      " sections are partial. Missing beds can make a reported thickness a minimum.";
+    byId("review").textContent = joint ? reviewText(active.joint.note, active.slug) :
+      "The model adds the thickness of the recorded layers at each site. " + partial + " of " + layer.rows.length +
+      " sections are incomplete. At those sites the original deposit may have been thicker.";
     let warning = joint ? describePhase(phase, key) : describeSingle(layer);
     if (single && active.joint_kind === "local_only")
-      warning += " The joint map covers a subtotal. Some beds lack enough evidence for a spatial estimate.";
+      warning += " The phase map leaves out layers with too few observations to estimate their extent.";
     if (layer.tail_km3 > layer.km3/2) warning += " Over half of this volume is extrapolated.";
     byId("warning").textContent = warning;
     byId("warning").hidden = !warning;
@@ -727,29 +739,26 @@ async function start(atlas) {
     const {km3, tail_km3: tail} = layer;
     const anchor = joint ? phase.components[key]?.anchor_cm : layer.anchor_cm;
     const share = km3 ? tail / km3 : 0;
-    byId("basis").textContent = key === "Pooled known" ? "Conditional pool" :
-      key === "Unassigned" ? (sparse.kind === "shared_excess" ? "Excess with sparse beds" : "Unassigned only") :
-      key === "Joint" && sparse.kind === "conditional_pool" ? "Sum with conditional pool" :
-      joint && (key === "Subtotal" || (key === "Joint" && !phase.components.Unassigned)) ?
-        "Named subtotal" : "Bulk fallout";
+    byId("basis").textContent = key === "Subtotal" || (key === "Joint" && sparse.kind === "local_only")
+      ? "Partial bulk volume" : "Bulk fallout volume";
     byId("volume").textContent = formatVolume(km3);
     byId("inside").parentElement.hidden = !km3;
     byId("inside").style.width = (100 * (1 - share)) + "%";
     byId("partition-labels").hidden = !km3;
-    const how = anchor ? "the " + Number(anchor.toPrecision(3)) + " cm contour" : "the individual component joins";
+    const how = anchor ? "beyond the " + Number(anchor.toPrecision(3)) + " cm contour" : "by extending each layer beyond its own outer reference contour";
     byId("volume-note").textContent = km3
-      ? (100 * share).toFixed(1) + "% of the volume is estimated beyond " + how + "."
-      : "Too few supported contours for a volume estimate.";
+      ? (100 * share).toFixed(1) + "% of the volume is estimated " + how + "."
+      : "Too few observations to draw the contours needed for a volume estimate.";
     const home = repo + "/tree/main/eruptions/" + active.slug;
     byId("case").href = home;
     byId("packet").href = joint ? repo + "/blob/main/docs/methods/joint-sps.md" : repo + "/blob/main/docs/methods/section-evidence.md";
-    byId("packet").textContent = joint ? "How the phases add" : "Method and results";
+    byId("packet").textContent = joint ? "How the layers add up" : "Method and results";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     const phases = byId("phases");
     phases.hidden = !active.phases_file;
     if (active.phases_file) phases.href = repo + "/blob/main/data/" + active.phases_file;
     else phases.removeAttribute("href");
-    byId("download").textContent = single ? "Sites CSV · fitted sections ↓" : "Observations CSV ↓";
+    byId("download").textContent = single ? "Sites CSV · sections used in the model ↓" : "Observations CSV ↓";
     if (single) download(byId("download"), Object.keys(layer.rows[0]).filter(k => k !== "band"),
                          layer.rows, active.slug + "-sections.csv");
     else download(byId("download"), columns, active.rows, active.slug + "-observations.csv");
@@ -817,7 +826,7 @@ async function start(atlas) {
           cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
         })).filter(line => line.paths.length) : selected.lines;
         drawContours(selected.displayLines);
-        byId("map-label").textContent = overlay.checked ? "Volume fit · " + label : label;
+        byId("map-label").textContent = overlay.checked ? "Volume contours · " + label : label;
       };
       overlay.onchange();
     } else {
@@ -828,7 +837,7 @@ async function start(atlas) {
       drawContours(selected.lines, plot);
       plot();
     }
-    const unit = single ? " fitted sections" : " constraining sections";
+    const unit = " sections used in this model";
     byId("count").textContent = selected.rows.length.toLocaleString("en-US") + unit +
       (bedOnly.length ? " · " + bedOnly.length + " with bed limits only" : "");
     drawSites(key, joint, keep);
@@ -848,7 +857,8 @@ async function start(atlas) {
     byId("joint").setAttribute("aria-pressed", false);
     byId("joint").hidden = !active.joint;
     byId("layer-choice").hidden = byId("row-options").hidden = true;
-    byId("unit").textContent = "All reported beds and distinct catalogue readings, including partial sections and limits. Select a site for sources.";
+    byId("unit").textContent = "Observations only, including records outside the models. Select a site for its sources or filter by layer below." +
+      (records.some(r => r.Phases === "undifferentiated") ? " Undifferentiated means the source did not distinguish phases." : "");
     byId("map-label").hidden = false;
     byId("map-label").textContent = "All data";
     byId("levels").replaceChildren();
@@ -869,7 +879,7 @@ async function start(atlas) {
     const scroll = options.scrollTop;
     options.replaceChildren();
     function option(name, pressed) {
-      const button = element("button", name ? dataLabel(name) : "All data");
+      const button = element("button", name ? dataLabel(name, active.slug) : "All data");
       button.setAttribute("aria-pressed", pressed);
       button.onclick = () => {
         const next = new Set(chosen);
@@ -888,8 +898,8 @@ async function start(atlas) {
     byId("definite").onchange = e => { location.hash = dataHash(active.slug, chosen, e.target.checked); };
     if (chosen.size) {
       byId("map-label").textContent = chosen.size > 3 ? chosen.size + " selected groups" :
-        [...chosen].map(dataLabel).join(" · ");
-      byId("unit").textContent = "Readings that include any selected phase. Combined beds retain their reported thickness." +
+        [...chosen].map(name => dataLabel(name, active.slug)).join(" · ");
+      byId("unit").textContent = "Each reading includes at least one selected group. If several layers were measured together, the value is their combined thickness." +
         (matching.length > certain.length && !onlyCertain ? " Possible assignments are included." : "");
     }
     selected = {rows, lines: []};
@@ -929,7 +939,7 @@ async function start(atlas) {
       if (sameBand) glyph.style.color = site.band.color;
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
       const reading = site.qualifier === "bed_only" ? "Bed limits only" :
-        site.qualifier === "packages" ? "Bed constraints" :
+        site.qualifier === "packages" ? "Individual layers only" :
         (site.shared ? "Section · " : "") + thickness(site) + " cm";
       const tag = element("span", site.site_id + " · " + reading +
         (rows.length > 1 ? " +" + (rows.length - 1) : ""), "site-tag");
@@ -945,7 +955,7 @@ async function start(atlas) {
         if (point.y < 215 || point.y > height - 200 || point.x < 160 || point.x > width - 160)
           map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
         for (const row of distinct) {
-          const part = key === "Data" ? observationPopup(row) : joint ? logPopup(row) : sectionPopup(row, active.beds);
+          const part = key === "Data" ? observationPopup(row, active.slug) : joint ? logPopup(row, active.slug) : sectionPopup(row, active.beds, active.slug);
           if (prediction) part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
           if (row === first) info.prepend(part);
           else info.append(part);
