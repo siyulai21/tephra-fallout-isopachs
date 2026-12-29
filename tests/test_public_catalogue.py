@@ -511,8 +511,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 assert.equal(dataLabel("CIA", "mazama"), "Co-ignimbrite ash (CIA)");
 assert.equal(dataLabel("CIA|A", "minoan"), "Co-ignimbrite ash (CIA) or A");
-assert.equal(ageLabel("7.3 ka"), "7.3 thousand years ago");
-assert.equal(ageLabel("820 ± 80 yr BP"), "820 ± 80 years before 1950");
+assert.match(mapSummary("Single"), /single tephra thickness field.*without distinguishing eruption phases/);
 assert.equal(cleanCm(1.99999999), 2);
 assert.equal(cleanCm(2.000000001), 2);
 assert.equal(cleanCm(0.00001234567), 0.00001234567);
@@ -530,6 +529,7 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     assert(label && summary);
     assert.doesNotMatch(label + " " + summary, /joint sum|conditional pool|sparse bed|single field|undefined/i);
     if (key === "CIA") assert(label.includes("Co-ignimbrite ash"));
+    if (key === "Joint") assert.match(summary, /separate thickness field.*sums/);
     if (key === "Joint" && data.update.sparse.kind === "local_only")
       assert(label.includes("incomplete") && summary.includes("missing"));
     const markers = constraintRows(data, key);

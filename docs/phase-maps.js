@@ -59,24 +59,25 @@ function includedLayers(data, key) {
 }
 
 function mapSummary(key, data) {
-  if (key === "Single") return "One map estimates total fallout thickness from the layers recorded at each site. It treats incomplete sections as minimum thicknesses.";
+  if (key === "Single") return "The model combines the recorded layers at each site and fits a single tephra thickness field to the site totals, without distinguishing eruption phases. Incomplete sections give minimum thicknesses.";
   if (data.slug === "mazama" && key === "LPU")
     return "The lower pumice map combines two inferred lobes. Their volumes are already included here and in the eruption total.";
   if (data.slug === "mazama" && ["ELPU", "NLPU"].includes(key))
     return "The model divides the lower pumice deposit into two lobes. The measurements are for the combined deposit. This lobe’s thickness is inferred.";
   const sparse = data.update.sparse;
   const names = sparse.known.map(name => key === "Joint" ? name : dataLabel(name, data.slug)).join(", ");
-  if (key === "Subtotal") return "This map adds the thicknesses of the individually mapped phases. It excludes ash that could not be assigned to them.";
+  if (key === "Subtotal") return "This subtotal sums the separately fitted phase thicknesses at each location. It excludes the unassigned ash estimate.";
   if (key === "Pooled known") return "Too few sites record " + names + " to map them separately. This map estimates their combined thickness. How far they spread depends on the assumed dispersal pattern.";
   if (key === "Unassigned" || (key === "Joint" && data.components.Unassigned)) {
-    const intro = key === "Joint" ? "This total adds unassigned ash to the mapped phases. " : "";
-    return intro + "The model estimates unassigned ash from the extra thickness found where the entire deposit was recorded. " +
+    const intro = key === "Joint" ? "The model fits a separate thickness field for each mappable phase and for unassigned ash, then sums them at each location. " : "";
+    return intro + "Unassigned ash accounts for excess thickness in complete sections that the mapped phases cannot explain. " +
       (names ? "It may include " + names + " and other fallout. Their separate volumes are unknown." : "It may come from several phases.");
   }
   if (key === "Joint") {
-    if (sparse.kind === "local_only") return "Too few sites record " + names + " to estimate how far the material spread. Its volume is missing from this total.";
-    if (sparse.kind === "conditional_pool") return "This map adds the predicted thickness of each mapped phase. Layers " + names + " share one map because too few sites record them separately.";
-    return "This map adds the predicted thicknesses of the mapped phases at each location. It includes no separate estimate for unassigned ash.";
+    const combined = "The model fits a separate thickness field for each mappable phase and sums the fields at each location. ";
+    if (sparse.kind === "local_only") return combined + "Too few sites record " + names + " to estimate how far the material spread. Its volume is missing from this total.";
+    if (sparse.kind === "conditional_pool") return combined + "Layers " + names + " share one map because too few sites record them separately.";
+    return combined + "There is no separate estimate for unassigned ash.";
   }
   return "Estimated fallout thickness for " + phaseLabel(key, data).replace(/^\d+\. /, "") + ". Select a site to see which layers were measured there.";
 }
