@@ -373,11 +373,14 @@ def survey(component):
     return model, dict(status="field", gain=0.)
 
 
-def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True):
+def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True,
+                axial_support=None):
     """Fit both section products from one training register.
 
     Return the reduction, single field, pre-update joint fit, final joint fit
     and decisions. A missing supported field stays absent in held-out folds.
+    Optional axial support tests operate on the two final models only. Keep
+    their calibration reference and the pre-update control unchanged.
     """
     prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude)
     sections, _, reference, named, _ = prepared
@@ -393,5 +396,11 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
             from . import known
             joint, beds, status = known.complete(table, sections, base, joint,
                                                 exclude=exclude, confirmed=confirmed)
-            decisions["joint"]["sparse"] = known.description(joint, beds, status, table)
+    if axial_support is not None:
+        from .axial import continue_model
+        single = continue_model(single, axial_support)
+        joint = continue_model(joint, axial_support)
+    if named and known_beds:
+        # Local budgets must describe the exported continuation.
+        decisions["joint"]["sparse"] = known.description(joint, beds, status, table)
     return sections, single, base, joint, decisions

@@ -108,12 +108,29 @@ def segmented_drop(distance):
     return i * STEP + (distance - left) / stretch
 
 
+def profile_drop(estimate, distance):
+    """Evaluate an explicit segmented curve or the regular two-octave law."""
+    if "profile" in estimate:
+        x, drop = estimate["profile"]
+        return np.interp(distance, x, drop)
+    return segmented_drop(estimate["rate_per_km"] * distance)
+
+
 def segmented_tail(estimate, stop):
-    """Use exactly the same breakpoints as segmented_drop for the volume."""
+    """Use exactly the same breakpoints as profile_drop for the volume."""
     x = estimate["outer_sqrt_area_km"]
     log_t = np.log(estimate["outer_cm"])
     rate = estimate["rate_per_km"]
     tail = 0.
+    if "profile" in estimate:
+        distances, drops = estimate["profile"]
+        if not np.isclose(x + distances[-1], stop, rtol=1.e-10):
+            raise ValueError("Explicit profile belongs to a different Earth domain")
+        rates = np.diff(drops) / np.diff(distances)
+        for j, k in enumerate(rates):
+            tail += exponential_integral(log_t - drops[j], x + distances[j], x + distances[j+1], k)
+        return dict(estimate, segmented=True, method=SEGMENTED, distal_km3=tail,
+                    volume_km3=estimate["mapped_core_km3"] + tail)
     while x < stop:
         end = min(x + STEP / rate, stop)
         if end <= x:

@@ -13,14 +13,15 @@ from .surveys import primary
 from .templates import EXCESS
 
 
-def export(slug, output, *, known_beds=True):
+def export(slug, output, *, known_beds=True, axial_support=None):
     record = next((r for r in datasets() if r["slug"] == slug), None)
     if not record or not record.get("phases_file"):
         raise ValueError(f"No registered phase evidence for {slug}")
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Use a new or empty output directory")
     table = read_phases(data_directory() / record["phases_file"])
-    sections, single, _, joint, decisions = reconstruct(table, known_beds=known_beds, **primary(slug))
+    sections, single, _, joint, decisions = reconstruct(
+        table, known_beds=known_beds, axial_support=axial_support, **primary(slug))
     if not single:
         raise ValueError(f"No supported single field for {slug}")
     output.mkdir(exist_ok=True, parents=True)
@@ -57,5 +58,23 @@ def export(slug, output, *, known_beds=True):
     report = dict(slug=slug, observation_model=JOINT_POLICY if joint and known_beds else POLICY, phase_sha256=table.sha256, vent=table.vent, method=SEGMENTED,
                   fields=files, volumes_km3=volumes, update=decisions,
                   additive_components=list(joint.volumes) if joint else [], unbounded=sections.unbounded)
+    if axial_support is not None:
+        changed = {}
+        for model in (single, joint):
+            if model is None:
+                continue
+            for part, offset in zip(model.components, model.offsets, strict=True):
+                t = part.terminal
+                if "axial" in t:
+                    label = "Single" if model is single else part.name
+                    meta = t["axial"].copy()
+                    before = meta.pop("original_cm")
+                    if "profile" in t:
+                        distances, drops = t["profile"]
+                        meta.update(sqrt_area_increment_km=distances.tolist(), log_drop=drops.tolist())
+                    changed[label] = dict(**meta, original_join_cm=before * np.exp(offset),
+                                          join_cm=t["outer_cm"] * np.exp(offset),
+                                          final_rate_per_km=t["rate_per_km"])
+        report["experiment"] = dict(axial_support=axial_support, changed_fields=changed)
     (output / "fields.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     return report
