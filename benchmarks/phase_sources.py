@@ -1963,10 +1963,20 @@ def hudson_phases(reported):
 
     yield from columns.values()
 
+    # All visible beds were logged here. The August 8–9 fall went north of this trench.
+    key = "H91-JA12"
+    yield phase_row(key, key, "Juncal Alto bog", "-71.9438000", "-46.2515000", vent,
+                    "+".join(units), "4",
+                    "Lachowycz (2016), 10.5287/ora-jvy17qav5, Table S4.1 p. 266, JA12. "
+                    "About 4 cm of white lapilli, base 6 cm. Fig. 4.2b(iii), pp. 117, 127, 129–130. "
+                    "Phase II bed inferred to cover local fallout. Exclude older JA11.",
+                    scope="phase_subset")
+
 
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""
-    for r in section_survey(t for t in phases if t["Phases"] != "II-in-progress"):
+    final = (t for t in phases if t["Phases"] != "II-in-progress")
+    for r in section_survey(final, retained={"H91-JA12"}):
         if r["EvidenceID"].startswith("H91-K"):
             number = r["EvidenceID"][5:]
             r["Reference"] = (f"Minimum from Phase II column L{number}, Kratzmann (2009), Appendix A, "
@@ -2257,7 +2267,7 @@ def expanded_phase_bytes(slug, phases, survey):
         # Streeter §§2.3–2.4, 3.2–3.3 and Lawson's contact notes, plus Fagel
         # Fig. 2. The whole local layer can be visible without a pulse tie.
         if slug == "hudson-1991" and key in {
-                "H91-C-LM06a", "H91-PC0607B",
+                "H91-C-LM06a", "H91-PC0607B", "H91-JA12",
                 *(f"H91-T-CCL3_G{i:02d}" for i in (1, 5, 6, 7)),
                 *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
                   for i in range(1, 7) if (lake, i) != (2, 6)),

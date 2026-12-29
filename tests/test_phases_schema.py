@@ -5183,7 +5183,11 @@ def test_hudson_h2_separate_cores_and_preserved_bounds():
     audit = DATA / "audits" / slug
     groups = sections(slug)
     ledger = read(audit / "ledger.csv")
-    assert len(groups) == len(ledger) == 18
+    assert len(groups) == len(ledger) == 24
+    assert [groups[k][0]["Thickness"] for k in ("RI3", "JA4", "94T-47", "MP-473", "Mir-1")] == [
+        "39", "17", "24", "25", "8"]
+    assert [groups["94T-39/66"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["38", "49"]
+    assert all(groups[k][0]["PhaseAttribution"] == "ambiguous" for k in ("CAS-09-1", "MP-473", "Mir-1"))
     for site in ledger:
         row, = groups[site["SectionID"]]
         assert row["SequenceScope"] == "undifferentiated_distal"
@@ -5214,14 +5218,18 @@ def test_hudson_h1_disjoint_sections_and_contact_limits():
     groups = sections(slug)
     ledger = read(audit / "ledger.csv")
     assert {site["SectionID"] for site in ledger} == set(groups)
-    assert len(groups) == len(ledger) == 43
+    assert len(groups) == len(ledger) == 57
+    assert [groups[k][0]["Thickness"] for k in ("RI2", "JA1", "94T-47", "LME-CP")] == [
+        "81", "6", "95", "14.5"]
+    assert [groups[k][0]["Thickness"] for k in ("CAR98-2L", "CAR99-7P", "CAR99-9P")] == ["1", "6", "2"]
+    assert [groups[k][0]["Thickness"] for k in ("LF06-PC16", "LF06-PC12")] == ["4.5", "3.5"]
     for site in ledger:
         row, = groups[site["SectionID"]]
         assert (row["Phases"], row["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
         assert all(row[k] == site[k] for k in ("Lon", "Lat", "SectionCompleteness"))
         assert (row["SectionCompleteness"] == "partial") == (row["Kind"] == "lower_limit")
     assert {k: r["Limit_cm"] for k, (r,) in groups.items() if r["Kind"] == "lower_limit"} == {
-        "LMA0608B": "10", "LLA0607A": "9"}
+        "LMA0608B": "10", "LLA0607A": "9", "94T-65": "50"}
     # Stern (1992) Table 1 locates the two Ruta 257 cuts about 3 km apart.
     route = [groups[k][0] for k in ("90-22", "90-23G")]
     assert len({(r["Lon"], r["Lat"]) for r in route}) == 1

@@ -676,13 +676,13 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 158 and len({r["SectionID"] for r in p.values()}) == 141
+    assert len(p) == 159 and len({r["SectionID"] for r in p.values()}) == 142
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
     assert tuple(strict.direct(i).sum() for i in range(5)) == (3, 7, 6, 4, 4)
-    assert strict.operators.count(((1, 2, 3, 4),)) == 22
+    assert strict.operators.count(((1, 2, 3, 4),)) == 23
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
     interim = {f"H91-I0{i}" for i in range(1, 6)}
@@ -696,8 +696,13 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 136
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 32, "interval": 4, "measurement": 100}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 137
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 32, "interval": 4, "measurement": 101}
+    ja = p["H91-JA12"]
+    assert ja["Phases"] == "+".join(phases[1:])
+    assert (ja["ThicknessCompleteness"], ja["SectionCompleteness"]) == ("complete", "complete")
+    assert survey["H91-JA12"]["Thickness"] == ja["Thickness"] == "4"
+    assert survey["H91-K17"]["Limit_cm"] == "54.0" and "H91-RI4" not in survey
     for key, cm in (("H91-LA91", "8"), ("H91-PM", "5"), ("H91-EV94", "11")):
         bed = p[key]
         assert (bed["Phases"], bed["Thickness"]) == ("+".join(phases[1:]), cm)

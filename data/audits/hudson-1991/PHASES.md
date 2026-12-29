@@ -1,10 +1,20 @@
 # Hudson, 8–15 August 1991
 
-**Current primary survey** · [136 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
+**Current primary survey** · [137 sites and holdout scores](../../../eruptions/hudson-1991/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
 
-The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 141 sections including 41 partial ones. The survey has 100 measurements, four intervals and 32 minima.
+The [northeast lapilli section](fissure.md) adds a 10 cm minimum from the first fall. The [current register](fissure-provenance.json) has 142 sections including 41 partial ones. The survey has 101 measurements, four intervals and 32 minima.
 
 The [12–15 August transect](scasso.md) now extends to Estancia El Volcán, about 463 km southeast of the vent. Two new sections and a primary exposure at Perito Moreno supersede the earlier town-only interpretation. The [four section records](scasso.csv) use Phase II once at each location. The [layer readings](scasso-layers.csv) preserve local detail.
+
+## Juncal Alto and Río Ibáñez
+
+**H91-JA12, about 4 cm.** [Lachowycz (2016)](https://doi.org/10.5287/ora-jvy17qav5), Supplementary Table 4.1, p. 266, gives the base of the white medium lapilli at 6 cm in the Juncal Alto peat trench (46.2515° S, 71.9438° W). This leaves about 2 cm of cover. The team sampled each visible layer from top to bottom (p. 117, Fig. 4.2b iii). Stratigraphic order and glass composition tie JA12 to 1991. JA11 lies deeper, and the authors infer that 1971 is absent from this trench (Table 4.2, pp. 129–130). They place the mafic first fall north of both sections (pp. 123, 127). Count one complete Phase II package with no internal split. Infer complete local coverage from the buried bed and full inventory. Young roots complicate dating and wind loss before burial remains possible.
+
+[Naranjo & Stern (1998), p. 294, Fig. 3](https://doi.org/10.1007/s004450050193) show a 1991 cap above T9 (1971) at the same bog, 94T-49/59. No independent trench position supports a second reading. Assuming WGS84, JA12 lies 88.48 km from Hudson and 4.55 km from the nearest fitted station, H91-N04. The unresolved [Puerto Ibáñez circles](localities.csv) B02 and B03 lie 2.10 and 2.23 km away.
+
+**Río Ibáñez.** Lachowycz revisited roadcut 94T-45 (p. 117, Fig. 4.2a). Table 4.1 of the supplement, p. 265, gives 40 cm for RI4 at 46.1231° S, 72.5603° W. Its listed basal depth of 12 cm conflicts with that thickness. The roadcut is only 43 m from H91-K17 and shares the H1, H2 and 1991 sequence. Treat RI4 as a likely repeat and retain the earlier [54 cm subdivided column](#recovering-the-southeast-beds) once. The 28 Kratzmann Phase II entries add no widths. Laguna Alta groups HUD110 with stations 3 and 4 without a Phase I thickness.
+
+Compare omission of JA12, partial local coverage and substitution of RI4 for the entire K17 column. Use the same standard holdout designs for publication and retain the Phase II package as one observation in the joint map.
 
 ## Northern pits and lake cores · 29 December 2026
 

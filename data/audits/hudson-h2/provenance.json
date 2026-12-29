@@ -2,17 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Total primary airfall of Hudson H2 across all pulses, excluding flows and secondary material.",
-      "sha256": "bbae3e3f7b8aa2169d78408e306c7b1db635d94a6be1b75c8e09dfc16d1935eb"
+      "sha256": "9ac0a0fffe7c0777fe51640949174d4f2f1308a8508a8e4388fa46dfacd446c1"
     }
   },
-  "fitting_sha256": "17894b797e3d67d9a93f7a5e25b761bcd9c7d002351c4d06d4a73435af843c5d",
-  "rows_fitted": 18,
-  "distinct_fitted_coordinates": 18,
+  "fitting_sha256": "422fe64d40a1754dd331f6f8c8013ebd8dfaec203c4761ad68138d734b381bc7",
+  "rows_fitted": 24,
+  "distinct_fitted_coordinates": 24,
   "reported_events": {
-    "measurement": 11,
+    "measurement": 16,
     "lower_limit": 3,
     "upper_limit": 3,
-    "interval": 1
+    "interval": 2
   },
   "vent_lonlat": [
     -72.97,
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 15,
+      "complete": 21,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 15,
+      "complete": 21,
       "partial": 3
     }
   },
@@ -34,11 +34,14 @@
   "ambiguous_phase_rows": [
     "PC1105B",
     "LEs14",
+    "CAS-09-1",
     "MD07-3117",
     "PC0904B",
     "SCH",
     "RC",
-    "WP542"
+    "WP542",
+    "MP-473",
+    "Mir-1"
   ],
   "source_sha256": {
     "W15": "02a207589d7722e14fd35e165263181f2da1f46d2322e7bb77cc350d6447218c",
@@ -77,13 +80,21 @@
     "W15 64312.xlsx": "9ce532fc2ea0039ba9dda8e45869671bf9f97b39e79fb2449389bbb6a8e0f01a",
     "W15 64313.xlsx": "9ce532fc2ea0039ba9dda8e45869671bf9f97b39e79fb2449389bbb6a8e0f01a",
     "W15 64314.xlsx": "8f3a9918d747839598ded480f131a33c64036bfc409794bd0289d40979614d18",
-    "R25 supplement": "b9d5bf2d76f2b42ed40cfa174c9b852e6262ab2408e88fbdc0cc78ce021b5a20"
+    "R25 supplement": "b9d5bf2d76f2b42ed40cfa174c9b852e6262ab2408e88fbdc0cc78ce021b5a20",
+    "L16": "e6363e6111720fc741fee57b98e7c7cdeb8c93a2e877f40bfd6f37f9f92510ee",
+    "N98": "da7e34e145082515c2987204b0d9c2a1b83183dae439814ecb12962eb7df92a2",
+    "H00": "85f32d2afa2cba3d66cb8419f8574fd81adb0de337b6771a2f8a4f1173b79009",
+    "P25": "98b9a4b2dfc010e35af85f36efa0c3fda78d1a0d55d8ef99015ef8d6c3fed163",
+    "P25 Dataset 2": "2ed01d2b5caf46ca776dc442f366e9bb6f094b014d0f78814fce2eddb645d4b6",
+    "K09": "2e3e518a728b299a2d76e5d055d6a948021506f87e4d635a5de5a69f3fbba894",
+    "Kratzmann-locations.csv": "8b952b7e89bdb10de70c15a0457e07ff4f3bc4f24615e9c01ed97568f453dda7",
+    "K09 Table S1": "c2716b345a8284f6f6a60f44949a0dcb45caff6431aed16e9506f6dfbeaf69d5"
   },
   "files": {
-    "inputs/hudson-h2-reported.csv": "bbae3e3f7b8aa2169d78408e306c7b1db635d94a6be1b75c8e09dfc16d1935eb",
-    "inputs/hudson-h2-phases.csv": "5463a5a538c9206585ad53eb0d948c3cc824fd948f615034204f32ab9a0b4bc9",
-    "audits/hudson-h2/ledger.csv": "9e907d6050bf1e430550d2c0fad58eff6d15b437ad0391e99ec92a6be3d757e9",
-    "audits/hudson-h2/archive-sites.json": "b259831b5b44fa1ebeb7c550c4b2373189514a681162e2e6801efd1b134247ec",
+    "inputs/hudson-h2-reported.csv": "9ac0a0fffe7c0777fe51640949174d4f2f1308a8508a8e4388fa46dfacd446c1",
+    "inputs/hudson-h2-phases.csv": "4e048e901520e45e8db4cc7bca367373a1f0b925ae4c29bdbbf88d08e255a947",
+    "audits/hudson-h2/ledger.csv": "5a5d55b2158bbbbb02f610f3069b82961b6b93b5f3f9fef2d9433682e9dae138",
+    "audits/hudson-h2/archive-sites.json": "ad9ce4d06fe95bc671d5abff6d8ba672715d54c516ff44f69c56267b7e46469d",
     "audits/hudson-h2/wp542.jpg": "702cf53a1f37d4c7cce566f54708d6b153c06fdcd897c3476ccbbf3bbe41d4e4"
   }
 }
