@@ -47,11 +47,24 @@ def test_interval_score_in_mixture_and_normal_likelihood():
         np.exp(normal_log_event(y, means[0], sd[0], cens, lower, upper)[3]), expected[0]
     )
 
+def _assert_mazama_retained(current, archived):
+    """Only the Effingham source description changed among these earlier rows."""
+    for row, old in zip(current, archived, strict=True):
+        if old["EvidenceID"] != "D2008-EFFINGHAM":
+            assert row == old
+            continue
+        assert row.keys() == old.keys()
+        assert {k for k in old if row[k] != old[k]} == {"Reference", "Evidence", "Qualification"}
+        assert "1646 cm" in row["Reference"] and "X-radiographs" in row["Reference"]
+        assert "microprobe" in row["Evidence"]
+        assert "whole local coverage" in row["Qualification"]
+
+
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (384, 188, 32, 0, 164)
-    assert meta["n_reported_measurements"] == 55 and data.reported_minimum.sum() == 133
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (388, 190, 33, 0, 165)
+    assert meta["n_reported_measurements"] == 57 and data.reported_minimum.sum() == 133
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
     pre_rivers = data_directory() / "replay/mazama-pre-two-rivers-fitting.csv"
@@ -90,7 +103,7 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     with (data_directory() / pre_soils["file"]).open(newline="") as stream:
         bogs = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
     assert len(bogs) == 339 and sum(r["Kind"] == "upper_limit" for r in bogs.values()) == 124
-    assert {key: latest[key] for key in bogs} == bogs
+    _assert_mazama_retained((latest[key] for key in bogs), bogs.values())
     ceilings = {"NRCS-STEIGER": "124.46", "NRCS-SHUKASH": "99.06", "NRCS-DEEPDISH": "259.08",
                 "NRCS-FREMKLE": "35.56", "NRCS-WANOGA": "60.96", "NRCS-SISTERS": "58.42",
                 "NRCS-BROWLO": "68", "NRCS-DEADWILMA": "62", "NRCS-KAWAK": "41",
@@ -101,7 +114,7 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     with (data_directory() / pre_blues["file"]).open(newline="") as stream:
         paulina = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
     assert len(paulina) == 354 and paulina.keys() - bogs.keys() == ceilings.keys()
-    assert {key: latest[key] for key in paulina} == paulina
+    _assert_mazama_retained((latest[key] for key in paulina), paulina.values())
     for key, limit in ceilings.items():
         assert (latest[key]["Kind"], latest[key]["Limit_cm"]) == ("upper_limit", limit)
     assert {key: bogs[key] for key in rainier} == rainier
@@ -144,14 +157,28 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
     with (root / "replay/mazama-pre-two-rivers-fitting.csv").open(newline="") as stream:
         with_peat = list(csv.DictReader(stream))
     assert with_peat[:len(with_kweo)] == with_kweo
-    assert current[:len(with_peat)] == with_peat
+    _assert_mazama_retained(current[:len(with_peat)], with_peat)
     with (root / "sources/mazama/two-rivers.csv").open(newline="") as stream:
         beds = list(csv.DictReader(stream))
     assert [r["EvidenceID"] for r in beds] == ["B2020-089", "B1991-KD"]
     with (root / "replay/mazama-pre-palmer-fitting.csv").open(newline="") as stream:
         with_rivers = list(csv.DictReader(stream))
-    assert current[:len(with_rivers)] == with_rivers
-    palmer, buck, meadow, ricksecker = current[len(with_rivers):]
+    _assert_mazama_retained(current[:len(with_rivers)], with_rivers)
+    palmer, buck, meadow, ricksecker, *sycan_and_sicamous = current[len(with_rivers):]
+    with (root / "sources/mazama/sycan.csv").open(newline="") as stream:
+        additions = list(csv.DictReader(stream))
+    assert [r["EvidenceID"] for r in additions] == ["L2009-BE02", "L2009-BE09", "L2009-BE12", "HB2024-SCL"]
+    for log, row in zip(additions, sycan_and_sicamous, strict=True):
+        for key in ("EvidenceID", "Lon", "Lat", "Site", "Reference", "Evidence", "Qualification",
+                    "Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm", "ReportedLower_cm", "ReportedUpper_cm"):
+            assert row[key] == log[key]
+    assert [(r["Kind"], r["Thickness"], r["Limit_cm"], r["Lower_cm"], r["Upper_cm"])
+            for r in sycan_and_sicamous] == [
+        ("measurement", "5", "", "", ""),
+        ("interval", "", "", "1.5", "5"),
+        ("upper_limit", "", "12", "", ""),
+        ("measurement", "2.5", "", "", ""),
+    ]
     assert (palmer["EvidenceID"], palmer["Kind"], palmer["Limit_cm"]) == (
         "S1987-PALMER", "upper_limit", "72")
     assert (buck["EvidenceID"], buck["Kind"], buck["Thickness"]) == ("VS2022-BUCK", "measurement", "2")
