@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Total primary airfall of Hudson H1 across all pulses, excluding flows and secondary material.",
-      "sha256": "1ad4a9b1f55e41e3c705c2cf7f842221a93182625bd10f76ec0b7d8703ebd3bd"
+      "sha256": "85a1e555aad5e8c767381c806cab27c5bd9390d63b6abc6d85d9d091351d3c67"
     }
   },
-  "fitting_sha256": "904883d18360834a54ddb6f5e739e40674902887966d47839d085556a3f35bc8",
-  "rows_fitted": 43,
-  "distinct_fitted_coordinates": 42,
+  "fitting_sha256": "01869f27ca3535517075d8724c4579ed848f2e04b0552d5663a4c3e8dff9fe0d",
+  "rows_fitted": 57,
+  "distinct_fitted_coordinates": 55,
   "reported_events": {
-    "measurement": 38,
-    "lower_limit": 2,
+    "measurement": 51,
+    "lower_limit": 3,
     "interval": 3
   },
   "vent_lonlat": [
@@ -21,12 +21,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 41,
-      "partial": 2
+      "complete": 54,
+      "partial": 3
     },
     "phase_rows": {
-      "complete": 41,
-      "partial": 2
+      "complete": 54,
+      "partial": 3
     }
   },
   "phase_units": [],
@@ -42,7 +42,16 @@
     "EO-2",
     "ROH-2",
     "AR-1",
-    "CAS"
+    "CAS",
+    "PC0904B",
+    "MCa",
+    "CAR98-2L",
+    "CAR99-7P",
+    "CAR99-9P",
+    "PdHII",
+    "LF06-PC16",
+    "LF06-PC12",
+    "GM-457.5"
   ],
   "source_sha256": {
     "S16": "104134d90c75dcafae97a1e16accc7968a41bd034feab42505974beafc350fbc",
@@ -79,12 +88,23 @@
     "H07": "d02e95e3c2d30b68f53e5b937c22ca75ee8f93bc44ed2bcf582961883e2beac4",
     "U10": "d4b2a8d364b1c16dad849a5e72c170c04ebeadf838b405dc496c1a3404e2763b",
     "PANGAEA.932196": "18ae4b0473fe6e50271ba88163ac00a0d5d5bed7f64777771864161d5b828c6e",
-    "V16": "009bcd77d56f7ae1ce17256871377ef65d7c8f88a2f859d5d43b9f222b2f86f7"
+    "V16": "009bcd77d56f7ae1ce17256871377ef65d7c8f88a2f859d5d43b9f222b2f86f7",
+    "N98": "da7e34e145082515c2987204b0d9c2a1b83183dae439814ecb12962eb7df92a2",
+    "B95": "6a0709a30cc118f6742e4f62ae43889671b04e60637cb3cc1c312c90b266cb69",
+    "F24": "47abf34a3723ffc329376e7f94ebea3d42d9cf0bac8a07f37c519e4340c8090c",
+    "H12": "fb14c0ca5905f9dd2329a20725222e69dcf0b3411f1335a4b02c60f4a2918dff",
+    "H12 Table S2": "5a59322d6091279a84955a0076d4bc48dfc4f46e87e8ef105373877245e9d386",
+    "L16": "e6363e6111720fc741fee57b98e7c7cdeb8c93a2e877f40bfd6f37f9f92510ee",
+    "PANGAEA.961940": "8ca2a074b1e4638e8efbce3f02bd73d6e60e1241ff1a6967560d60c9dcaa3ef0",
+    "Neotoma 11932": "b3198444edb0d963b2249c1028c86563ffa36ae6ede46abde0357c29f64fcef7",
+    "K09 station transcript": "8b952b7e89bdb10de70c15a0457e07ff4f3bc4f24615e9c01ed97568f453dda7",
+    "PANGAEA.840654": "d6aeaafe8c72f9ee844d9bccc87eb086f563d0a8b1316e1db32b0c841cf2d5cf",
+    "Waldmann 2010 QSR": "cff7e311af697fa54e5046a554a74160795d0ec08864c8f7381473a4b2fc8f9e"
   },
   "files": {
-    "inputs/hudson-h1-reported.csv": "1ad4a9b1f55e41e3c705c2cf7f842221a93182625bd10f76ec0b7d8703ebd3bd",
-    "inputs/hudson-h1-phases.csv": "4861426eb827770d8357b32233a4c9135d19004e5ebe5989933729c71b63006c",
-    "audits/hudson-h1/ledger.csv": "e183ac0f4570718564c21c8a223ea1879a8e3e418bc4f54cbbee6299ca96cdca",
-    "audits/hudson-h1/archive-sites.json": "90774041b0f367e4eee52e0d1ca27838d8fe6b37c72ffd2b973f57b956f18a77"
+    "inputs/hudson-h1-reported.csv": "85a1e555aad5e8c767381c806cab27c5bd9390d63b6abc6d85d9d091351d3c67",
+    "inputs/hudson-h1-phases.csv": "c01481bc2333773e9f0e70c9a671581fe5fe8bdc3ef0e1cc9c36168c588aacc5",
+    "audits/hudson-h1/ledger.csv": "c5386739b31f00ce65b40a1a0d28241924d39f215fc2246143862913d7d239b3",
+    "audits/hudson-h1/archive-sites.json": "197b2481ce1359d2d41341693baf020aca9666cad48d7fa3b470c638de06a10a"
   }
 }

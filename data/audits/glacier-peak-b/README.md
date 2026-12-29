@@ -58,7 +58,53 @@ The three Jenny positions are the south shelf, east shelf and central basin. Use
 
 English searches used Glacier Peak B, GP-B, Phelps Creek, Late Wisconsin tephra, Rocky Reach, bog, fen, core, borehole and lake names, cruise TT063-13 and Pacific margin drilling, including ODP and IODP. English is the publication and regional language for the US transect. Canadian work was also sought with French terms including *cendres volcaniques*, *téphra*, *tourbière* and *carotte*. I checked USGS, Crossref, OpenAlex, DataCite, library material, Neotoma chronology and site records, NOAA, and the cited field supplements. Some search requests were rate limited. No marine or drilling record yielded both an identified B section and a defensible width. The Porter survey, original Gough logs, McFeely Road and Zangar Junction remain priorities. The older [G inventory](../glacier-peak-g/README.md) also records the blocked map leads.
 
-The [Sheep Mountain study](https://doi.org/10.1016/0033-5894%2884%2990087-5) reports **8 mm** of graded G and an overlying 8 mm redeposit. S1 lists 8 cm there. Flag this for a separate G audit. No Sheep Mountain bed enters B. In the combined download the primary width at Frank–Dot cites Morgan. Pole Creek has a direct thesis link in the citation with no verified primary DOI.
+The [Sheep Mountain study](https://doi.org/10.1016/0033-5894%2884%2990087-5) reports **8 mm** of graded G and an overlying 8 mm redeposit. S1 lists 8 cm there. The [G audit](../glacier-peak-g/README.md#field-changes) now carries the 0.8 cm primary bed. No Sheep Mountain bed enters B. In the combined download the primary width at Frank–Dot cites Morgan. Pole Creek has a direct thesis link in the citation with no verified primary DOI.
+
+## Proximal sections awaiting verification
+
+The [29 December 2026 handoff](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8201064133)
+transcribes seven widths from [Bégét (1982), OFR 82-830](https://doi.org/10.3133/ofr82830).
+The [location worksheet](locator.csv) pairs each **unverified** reading with a trial position.
+Page numbers refer to the report PDF. The USGS file and archived scan were inaccessible.
+Kuehn S1 p. 4, u08 confirms both units at Carne Mountain but supplies no width.
+Check the [report](https://pubs.usgs.gov/of/1982/0830/report.pdf) or the 1981 Washington
+thesis (QE3 B416j 1981) for contacts, preservation, orientation and cut locations before
+changing either inventory. No trial point enters the catalogue.
+
+**Location tests.** Reproject the USGS historical GeoPDFs at 200 dpi into WGS84 UTM
+zone 10N. Read the approximate sheet controls in metres, then convert the offsets to
+longitude and latitude. The digits allow repetition of the test. They overstate field precision.
+
+* §1, p. 14. [Holden](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Holden_241545_1949_62500_geo.pdf) and [Trinity](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Trinity_244343_1988_24000_geo.pdf) show headwaters and trails.
+  The description of a stream cut 30 m south of the trail leaves multiple possibilities.
+  Use u08 once, keeping the Trinity station separate.
+* §2, p. 15. Use the [Suiattle Pass](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Suiattle%20Pass_244086_1988_24000_geo.pdf) trail junction checked against Holden.
+  The identity of the historic paths still needs confirmation.
+* §§4 and 15, pp. 24–25 and 56. On [Glacier Peak](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Glacier%20Peak_241305_1950_62500_geo.pdf) use a trial point
+  southeast of the 6549 ft label and trace Chocolate Creek from the old crossing.
+  Verify the spot height, direction of offset and crossing. Treat the two cuts as a group.
+
+**Conditional SPS volumes (km³).** Append each unit to its own register once, with
+the three open minima as partial lower limits and the four finite widths as complete
+measurements. Exclude intervening ash and leave G absent at §4. Hold the vent and
+estimator fixed. Each alternative below starts with all trial readings.
+
+| Scenario | G | B |
+|---|---:|---:|
+| Published, no trial readings | 70.91 | 15.77 |
+| All trial readings | 32.81 | 36.42 |
+| Omit §15 | 31.19 | 37.06 |
+| Omit both Chocolate cuts | 31.19 | 21.91 |
+| Shift together N, E, S or W by the worksheet distances | 32.18–33.46 | 36.05–36.80 |
+| Assume vertical widths on a 20° slope at §15, multiply by cos 20° | 32.83 | 36.32 |
+| Exclude the 8 cm matrix-rich base of B at §15 | 32.81 | 36.36 |
+
+The open B minimum at §4 has appreciable leverage. The cardinal offsets test sensitivity
+to location alone. With all trial readings, the segmented tails still contribute 23.52 km³
+for G and 17.11 km³ for B. Predicted G at Dome and Frank–Dot remains 12.92 and
+12.84 mm, respectively. B gives 6.03 and 5.88 mm. Each exceeds the entire 1–2 mm
+bed reported at its [Yellowstone Lake core](../glacier-peak-g/README.md#southeast-transects).
+Do not count these beds a second time in G. The volume response cannot confirm a field reading.
 
 ## Map and validation
 
