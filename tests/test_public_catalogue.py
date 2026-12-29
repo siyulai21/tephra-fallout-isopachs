@@ -628,11 +628,20 @@ def test_atlas_all_data_and_sum_areas():
     if not shutil.which("node"):
         pytest.skip("Node needed to exercise the frontend")
     docs = export.DOCS
+    html = (docs / "index.html").read_text()
+    assert html.index('id="joint"') < html.index('id="single"') < html.index('id="data"')
     program = """
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
+// Exercise the actual link renderer for every newly published phase package.
+const links = {replaceChildren() {this.items = []}, append(item) {this.items.push(item)}};
+const summary = {textContent: "", replaceChildren(...items) {this.items = items}};
+globalThis.document = {
+  createElement: tag => ({tag}),
+  getElementById: id => ({unit: summary, unmapped: links})[id]
+};
 for (const entry of index.events) {
   const {slug, vent} = entry;
   const event = read("events/" + slug);
@@ -644,7 +653,10 @@ for (const entry of index.events) {
   const rows = allObservations(decoded, records);
   assert.equal(records.length, event.beds.length);
   assert.equal(filterReadings(rows, new Set(), false), rows);
-  for (const name of phaseNames(records)) {
+  const reported = new Set(records.flatMap(r => r.Phases.split("|")
+    .flatMap(group => group.split("+").map(s => s.trim()))));
+  assert.deepEqual(new Set(phaseNames(records)), reported, slug);
+  for (const name of reported) {
     const filtered = filterReadings(rows, new Set([name]), false);
     const expected = records.filter(r => r.Phases.split("|").some(g =>
       g.split("+").map(s => s.trim()).includes(name)));
@@ -671,6 +683,15 @@ for (const entry of index.events) {
     assert.deepEqual(rows.filter(r => r.site_id === "OK-A15").map(r => r.phase), ["A1", "A2"]);
   }
   if (!phases) continue;
+  const missing = [...reported].filter(name => name !== "ALL" &&
+    name !== "undifferentiated" && !(name in phases.layers));
+  summary.textContent = missing.join(", ");
+  showUnmapped(slug, {...phases, records});
+  assert.equal(links.hidden, !missing.length, slug);
+  assert.deepEqual(links.items.map(a => a.href).sort(),
+    missing.map(name => "#" + slug + "/Data/" + encodeURIComponent(name)).sort(), slug);
+  if (slug === "aniakchak-1931-t1")
+    assert(summary.items.some(a => a.href === "#aniakchak-1931-t1/Data/T3"));
   for (const [key, layer] of Object.entries(phases.layers)) {
     if (phases.components[key]) continue;
     let previous = Infinity;
