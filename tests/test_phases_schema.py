@@ -5222,7 +5222,9 @@ def test_hudson_h1_disjoint_sections_and_contact_limits():
     assert [groups[k][0]["Thickness"] for k in ("RI2", "JA1", "94T-47", "LME-CP")] == [
         "81", "6", "95", "14.5"]
     assert [groups[k][0]["Thickness"] for k in ("CAR98-2L", "CAR99-7P", "CAR99-9P")] == ["1", "6", "2"]
-    assert [groups[k][0]["Thickness"] for k in ("LF06-PC16", "LF06-PC12")] == ["4.5", "3.5"]
+    fagnano = [groups[k][0] for k in ("LF06-PC16", "LF06-PC12")]
+    assert [(float(r["Lon"]), float(r["Lat"]), r["Thickness"]) for r in fagnano] == [
+        (-67.52290, -54.56452, "4.5"), (-67.91520, -54.56845, "3.5")]
     for site in ledger:
         row, = groups[site["SectionID"]]
         assert (row["Phases"], row["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
