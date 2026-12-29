@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Early Holocene Monte Burney MB1. Whole undifferentiated primary fallout at each section. Excludes preceding Burney beds, Hudson, later Burney falls and reworked material.",
+      "sha256": "7599055ea1801b16ed59e7bc2e7ff0bbcf2f6d755203cb8d078f1e8f3f8516f4"
+    }
+  },
+  "fitting_sha256": "7be82c99aca0009a7d3ace885f14ad4fb30691355a9403e989c5d697f4e59461",
+  "phase_sha256": "268449162714bbd52c9857f105203b7b6500282d4a1fb8541a2251334d4cd27a",
+  "rows_fitted": 21,
+  "distinct_fitted_coordinates": 20,
+  "reported_events": {
+    "measurement": 15,
+    "lower_limit": 1,
+    "interval": 5
+  },
+  "vent_lonlat": [
+    -73.4,
+    -52.33
+  ],
+  "vent_basis": "Smithsonian GVP 358070, Monte Burney modern vent as proxy",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 20,
+      "partial": 1
+    },
+    "phase_rows": {
+      "complete": 20,
+      "partial": 1
+    }
+  },
+  "files": {
+    "inputs/monte-burney-mb1-reported.csv": "7599055ea1801b16ed59e7bc2e7ff0bbcf2f6d755203cb8d078f1e8f3f8516f4",
+    "inputs/monte-burney-mb1-fitting.csv": "7be82c99aca0009a7d3ace885f14ad4fb30691355a9403e989c5d697f4e59461",
+    "inputs/monte-burney-mb1-phases.csv": "268449162714bbd52c9857f105203b7b6500282d4a1fb8541a2251334d4cd27a",
+    "audits/monte-burney-mb1/sections.csv": "1c496c1026101f4c1455de6410531eeb545ca38ffea8c5f24e04c1eea962c21c"
+  },
+  "source_sha256": {
+    "S08 Table 4": "56ed87528d4966e77b2598cbb8e219380f746a06eab6600f673f5d18f808f435",
+    "S08 Table 6": "3d0b6eaf6d2748212b4a503a4e072b1a02984bafc0941a3099de69f87f36d62d",
+    "S08 Fig. 1": "1e067fdc273e9a95e45643b5f716bd41ce0bd27dfef131751b27e5f8c892ca6b",
+    "S91": "04068d0bb748f2d005cbc504d4335f08621fa0f26c5c24ae69346ca5c1e96f94",
+    "S92": "6edceb3c554ee68a3f45ec71320cd929071e992dcc1ee0035c4478b45818a246",
+    "K03": "687db9893c817c09a1710744959169a14cb937485cd2c8ad6a5511988c3eef78",
+    "K03 Table 1a": "b3a29e574e9c2e3d37b7f5ab58509af71802aea8e3995dc0fdb05966de7cf048",
+    "K03 Table 1b": "8760f07330ecbd7876e75c696be72445bfe9003a314ca92ee2bd66055002c12f",
+    "K13": "104c856d20ee5765cc76eaec6d4ad7e75a1d39a37bcd083ababbf9869f8efa64",
+    "D18": "ab9c4b46262e06abaf91d50b8c28827e98bf0a7823b41984b3add9cc1cfd2b58",
+    "Smith 2019": "edd75e9b2d7d18c1d4a2a9587e55583a99fae1972c727ebffe0747e27e110558",
+    "Smith 2019 supplement": "ee6fd52d8b5904dcb53bd5cadc7859e7d0a27187c506fe746943ec0f11ec3b5e",
+    "B05": "d60cc5be06d387afcfadea9e33683dcb135f1e1e7d03dcd532bd46119f46e142",
+    "Massone excavation": "4c969e1d8facf771b0c5aca3f8bef9e406ec0072bca4f1f83ade744b4dc95f37",
+    "Massone correlation": "281e3f14ba762a5e6d4f2f9ab1f57dd1bad625dc6dec483da169417388fa5f88",
+    "Fesq-Martin": "7480313917b18dc0bceccb0b4de6cad3b5dacc2e5f33a439c59c4902a559f2bc",
+    "Aracena 2015": "ca1e6c96f81dd2fc5ebae88557ddc3d549392448f1d8daf8716bdff942a662e5",
+    "Mansilla 2015": "8a649d9ca65f9c9c66feb3eb5a38977ac1897b0943c454551ced899aa9af39e9",
+    "BOOM 6971f2d": "2122dfd29c9aad78f7e71a5f68a85373de9c28af243dd282d5cf80305e8c1dd0",
+    "NOAA clrrb001": "f21e1e35acad059729efcbaffcdda9d48fa6e83147ee40db16dfc90b194f5e40",
+    "GVP Holocene": "ad042a3aa56595da208b618950b7ebaa45a97963bdd88c852618c3ee324cbbd4",
+    "K03 Fig. 1": "c5bbf27dd8a072c810baeb2a3e54b32581ebbf0c21c7542ab9efbd14b623741f",
+    "K03 Fig. 2": "d216d5f6229a7b81d23c78989e33d8acb339dab0bce72ec34c5b599916526145",
+    "K03 Fig. 3": "c6e77476205c2abea96ed1d31730c9bfef1172fe642d754192a910783edb4439",
+    "K03 Fig. 4": "8a3a2a8106afb54014056afd6b47b96723d06d6d89a677cc3502a8bf1da7a7df",
+    "PANGAEA.760024": "4adc20eda90fa149079787e693b517512190176a30d02bce140dc3e4bc73a462",
+    "PANGAEA.760025": "f47e15fc85c4f8287131453bef7900248a2c70aa6189380370919ab8d997132d",
+    "PANGAEA.760026": "dd464b941a436a7de4b306862987dc5ae53ca69df24b0e41b4f8283142ccea11",
+    "PANGAEA.760027": "edb4e1a4f29b5e6b9f168dbb12b166bca0b8e2d3e1d5fbff587b666240d61a8b",
+    "PANGAEA.760028": "2ca7a9b323d36c21911a5bcd74a88818d8cc7b32b269f72637efef7494caafad",
+    "PANGAEA.901831": "2a5f3c6956d769f0e8988bbcfb36f0281ccca880f6936572f73281f743a43b73"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "protocol": "steered-phase-shapes-single-field-v2",
+  "model": "steered-phase-shapes",
+  "model_label": "Steered Phase Shapes",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "7be82c99aca0009a7d3ace885f14ad4fb30691355a9403e989c5d697f4e59461",
+  "median_map_volume_km3": 9.131109101207553,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      3.5413292833334182,
+      9.131109101207553,
+      44.5689020681615
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 1024,
+        "km3": [
+          [
+            3.5407335450846236,
+            9.139612940873587,
+            44.5827965959112
+          ],
+          [
+            3.537619134731248,
+            9.111533631034991,
+            44.500882128728435
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            3.4823958876638725,
+            8.957692549347133,
+            44.11798929623261
+          ],
+          [
+            3.625040985864341,
+            9.258153553380408,
+            44.490015165515196
+          ]
+        ],
+        "relative_change": [
+          0.004108892990776658,
+          0.003076991325226018,
+          0.005339634259628578
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      0.005993707588504371,
+      0.0,
+      0.003210854235463745
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+  ],
+  "median_grid_sha256": "3eeb6352ff1325636322af90002474c2a09fa6a35cd5df89b899be28860f1097",
+  "grid_shape": [
+    193,
+    720
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 1024,
+      "km3": [
+        9.139612940873587,
+        9.111533631034991
+      ],
+      "half_grid_km3": [
+        8.957692549347133,
+        9.258153553380408
+      ],
+      "relative_change": 0.003076991325226018
+    }
+  ],
+  "coarse_grid_volume_km3": 9.135733068295572,
+  "lower_quadrature_order_volume_km3": 9.131109289134363,
+  "field_replay_relative_difference": 0.0006066265734543386,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 0.8258421428909245,
+  "antipodal_ring_maximum_cm": 0.0003162085856419325,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      0.8554377055340339
+    ],
+    [
+      0.9849820605569839,
+      1.7394914031329636,
+      0.8416181704467426
+    ],
+    [
+      3.804557708108019,
+      2.239178294865542,
+      0.8417060426317186
+    ],
+    [
+      9.746788467492877,
+      0.08498767552276727,
+      0.8394701736217314
+    ],
+    [
+      18.727040245735303,
+      -10.586373330114236,
+      0.7713569078642946
+    ],
+    [
+      24.10657619221281,
+      -40.89056021103563,
+      0.39290748317822316
+    ],
+    [
+      0.9149614749689634,
+      -104.75636625116205,
+      -0.6559260789391936
+    ],
+    [
+      -113.97092222034635,
+      -201.2741625947195,
+      -2.211141011696939
+    ],
+    [
+      -440.2201501907588,
+      -259.0922469565572,
+      -3.9867456502190954
+    ],
+    [
+      -1127.7875149306185,
+      -9.833807278901835,
+      -5.503130821631415
+    ],
+    [
+      -2166.880121712144,
+      1224.934726953027,
+      -6.765212854128705
+    ],
+    [
+      -2789.3388420170068,
+      4731.3905947921785,
+      -7.744522394588916
+    ],
+    [
+      -105.8689363736533,
+      12121.215348171907,
+      -8.355920988806993
+    ]
+  ],
+  "terminal": {
+    "method": "anchored segmented exponential",
+    "screen": "quarter-perimeter",
+    "rate_per_km": 0.004711214956215498,
+    "distal_km3": 5.996153162505718,
+    "volume_km3": 8.010841282981097,
+    "ranks": 5,
+    "inner_cm": 4.0,
+    "rank_fit_rmse_log_cm": 0.0031614409116545593,
+    "one_octave_km3": 5.973708039175904,
+    "outer_cm": 2.0,
+    "outer_sqrt_area_km": 254.03537412916538,
+    "mapped_core_km3": 2.01468812047538,
+    "bracketed_ranks": 5,
+    "thicker_sites": 11,
+    "thinner_sites": 4,
+    "perimeter_in_hull": 0.27241716534061483,
+    "segmented": true
+  },
+  "segmented_map": {
+    "quadrature_km3": 8.01083746396382,
+    "tail_levels": 2,
+    "max_area_relative_error": 4.55048286829296e-08
+  },
+  "presentation": {
+    "title": "Monte Burney MB1 (southern Patagonia, Chile)",
+    "age": "c. 9.05 cal ka BP",
+    "target": "Early Holocene MB1 fallout in southern Chile and Argentina, including Tierra del Fuego and the Skyring fjord system",
+    "age_source": "https://doi.org/10.4067/S0718-686X2013000200001"
+  },
+  "outer_contour": {
+    "level_cm": 1.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 19,
+    "accepted_rows": 21,
+    "inside": 19,
+    "target_met": true,
+    "next_level_inside": 14,
+    "row_ids": [
+      18,
+      14,
+      4,
+      16,
+      17,
+      5,
+      2,
+      6,
+      15,
+      19,
+      7,
+      11,
+      21,
+      22,
+      10,
+      12,
+      3,
+      20,
+      8,
+      9,
+      13
+    ],
+    "mapped_log10_cm": [
+      0.20013739282080925,
+      0.28124815840149725,
+      0.2817347068281405,
+      0.4018627521965368,
+      0.6601570311392331,
+      0.6796998688166295,
+      0.6506135937767684,
+      0.6697413737382476,
+      0.6058527769562878,
+      0.5253019110798813,
+      0.49734939686719054,
+      -0.1530174715444889,
+      0.5049846801460036,
+      0.5279148966079769,
+      0.18771980304161637,
+      -0.08595969755471018,
+      0.5156705350189588,
+      0.3426223448927516,
+      0.33039948288424753,
+      0.33039948288424753,
+      0.01684286723666718
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 4.0,
+    "inside": 5,
+    "row_ids": [
+      17,
+      5,
+      2,
+      6,
+      15
+    ]
+  },
+  "full_bounds_km": [
+    -90.87951752950391,
+    -188.60360167781673,
+    720.654148701746,
+    194.19529748786718
+  ],
+  "near_bounds_km": [
+    -100.0,
+    -100.0,
+    100.0,
+    100.0
+  ],
+  "reached_antipodal_rim": false,
+  "thickness_area_sha256": "2c271a812c076ee1b0a7e7314a414dd128ac678b401657700eb716886063ccbc",
+  "eruption": "Monte Burney MB1",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -90.87951752950391,
+        -188.60360167781673,
+        720.654148701746,
+        194.19529748786718
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "sites_in_frame": 21
+    },
+    "proximal": {
+      "bounds_km": [
+        -100.0,
+        -100.0,
+        100.0,
+        100.0
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "sites_in_frame": 8
+    },
+    "intermediate": {
+      "bounds_km": [
+        -268.4500230399964,
+        -268.4500230399964,
+        268.4500230399964,
+        268.4500230399964
+      ],
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "sites_in_frame": 20
+    }
+  },
+  "observation_policy": {
+    "name": "lower-only-at-reported-minimum-v1",
+    "fitted_points": 16,
+    "reported_minima_shown_as_points": [
+      3
+    ],
+    "upper_limits": 0,
+    "intervals": 5,
+    "reported_source_sha256": "7599055ea1801b16ed59e7bc2e7ff0bbcf2f6d755203cb8d078f1e8f3f8516f4"
+  }
+}

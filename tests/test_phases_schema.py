@@ -4262,3 +4262,40 @@ def test_zavaritskii_1831_sections_and_locations():
     assert "B10" not in totals and "B11" not in totals
     assert totals["SM117"]["Thickness"] == "50"
     assert totals["SM34"]["Thickness"] == "30"
+
+
+def test_monte_burney_mb1_sections_and_contacts():
+    """Keep the two Ruta 257 cuts separate and preserve the field bounds."""
+    slug = "monte-burney-mb1"
+    case = TABLES[slug]
+    groups = sections(slug)
+    audit = (DATA / case["audit"]).parent
+    sites = {r["SectionID"]: r for r in read(audit / "sections.csv")}
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(groups) == 21 and groups.keys() == sites.keys() == totals.keys()
+    positions = defaultdict(set)
+    for key, (r,) in groups.items():
+        assert r["Phases"] == "undifferentiated" and r["SequenceScope"] == "undifferentiated_distal"
+        assert r["SectionCompleteness"] == sites[key]["SectionCompleteness"] == (
+            "partial" if key == "TG" else "complete")
+        assert all(r[k] == sites[key][k] == totals[key][k] for k in ("Lon", "Lat"))
+        positions[r["Lon"], r["Lat"]].add(key)
+    assert [keys for keys in positions.values() if len(keys) > 1] == [{"R21", "R23"}]
+    assert totals["R21"]["Thickness"] == totals["R23"]["Thickness"] == "4"
+    assert totals["TG"]["Kind"] == "lower_limit" and totals["TG"]["Limit_cm"] == "5"
+    assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in totals.items() if r["Kind"] == "interval"} == {
+        "GC2": ("0.1", "0.2"), "SK1": ("2", "3"), "EO-2": ("2", "5"),
+        "ROH-2": ("3", "5"), "AR-1": ("10", "12"),
+    }
+    for key, top, bottom in (("CH1", "515.1", "515.3"), ("PBR", "368", "371"),
+                             ("ES1", "302", "328"), ("LMP3", "47.5", "50")):
+        assert Decimal(totals[key]["Thickness"]) == Decimal(bottom) - Decimal(top)
+
+    def signed_degrees(dms):
+        degree, minute, second = map(float, dms.split())
+        return -(degree + minute / 60 + second / 3600)
+
+    register = {r["station"]: r for r in read(DATA / "sources/reclus-r1/D18-sites.csv")}
+    for key in ("EO-2", "ROH-2", "AR-1"):
+        for axis, label in (("Lon", "longitude_W"), ("Lat", "latitude_S")):
+            assert abs(float(totals[key][axis]) - signed_degrees(register[key][label])) < 1e-9
