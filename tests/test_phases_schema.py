@@ -4211,3 +4211,54 @@ def test_misti_sacarosa_station_registration_and_logged_beds():
         for row in [totals[key], *groups[key]]:
             assert np.allclose([float(row["Lon"]), float(row["Lat"])],
                                utm.transform(e, n), rtol=0, atol=6e-8)
+
+
+def test_zavaritskii_1831_sections_and_locations():
+    """Replay station registration and the two depth scales at Vodopadny."""
+    import numpy as np
+
+    slug = "zavaritskii-1831"
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).parent
+    groups = sections(slug)
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert groups.keys() == totals.keys() and len(groups) == 36
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 36
+    assert {k: r["Limit_cm"] for k, r in totals.items() if r["Kind"] == "lower_limit"} == {
+        "SM01118": "90", "B24": "25", "U-KOM1": "7", "U7608": "5",
+    }
+    pairs = {k for k, rows in groups.items() if len(rows) > 1}
+    assert pairs == {"SM5607", "SM11607", "SM10007", "SM9107", "SM1607", "SM117"}
+    for key in pairs:
+        basal, upper = groups[key]
+        assert (basal["Phases"], upper["Phases"]) == ("BasalAsh", "CoarseFall")
+        assert Decimal(basal["Thickness"]) + Decimal(upper["Thickness"]) == Decimal(totals[key]["Thickness"])
+
+    logs = {r["Pick"]: r for r in read(audit / "logs.csv")}
+    for key, row in logs.items():
+        height = float(row["Base"]) - float(row["Top"])
+        span = float(row["TickEnd"]) - float(row["Tick0"])
+        assert abs(height * float(row["Axis_span_cm"]) / span - float(row["Read_cm"])) < .16, key
+        event = totals[row["SectionID"]]
+        assert Decimal(row["Used_cm"]) == Decimal(event["Thickness"] or event["Limit_cm"])
+    assert logs["D09"]["Read_cm"] == "13.3"
+    assert totals["SM9107"]["Thickness"] == "6.5"
+    assert [totals["U" + k]["Lon"] for k in ("7508", "7608", "8108")] == [
+        "150.3186333", "150.3191", "150.32035",
+    ]
+
+    controls = read(audit / "controls.csv")
+    marks = read(audit / "marks.csv")
+    assert len({r["ID"] for r in marks}) == len(marks) == 49
+    for mark in marks:
+        for axis, coord, component in (("E", "X", "Lon"), ("N", "Y", "Lat")):
+            points = [(float(r["Position"]), float(r["Degrees"])) for r in controls
+                      if r["Panel"] == mark["Panel"] and r["Axis"] == axis]
+            line = np.polyfit(*zip(*points), 1)
+            estimate = np.polyval(line, float(mark[coord]))
+            assert abs(estimate - float(mark["Map" + component])) < 5.1e-7
+            if mark["SectionID"] == mark["ID"] or mark["ID"] in {"R11607", "R9107"}:
+                assert totals[mark["SectionID"]][component] == mark["Map" + component]
+    assert "B10" not in totals and "B11" not in totals
+    assert totals["SM117"]["Thickness"] == "50"
+    assert totals["SM34"]["Thickness"] == "30"
