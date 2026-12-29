@@ -490,12 +490,59 @@ def test_soo_excavations_distinguish_bunmei_and_akahoya():
     assert (survey["P3-ODOR"]["Kind"], survey["P3-ODOR"]["Limit_cm"]) == ("lower_limit", "2")
 
 
+def test_ishikawa_and_okinawa_core_contacts():
+    at = sections("aira-osumi")
+    ka = sections("kikai-akahoya")
+    for i, cm in enumerate((10, 15, 14, 11, 11, 5, 11, 12), start=1):
+        bed, = at[f"AT-HON-{i}"]
+        assert int(bed["Thickness"]) == cm  # 5 and 7 use vertical thickness
+        assert bed["SectionCompleteness"] == "complete"
+    beds = read(DATA / "audits/aira-osumi/ishikawa.csv")
+    assert len(beds) == len({(r["Lon"], r["Lat"]) for r in beds}) == 13
+    assert all(at[r["SectionID"]] == [r] for r in beds)
+    kr_at, = at["AT-KR07-12-PC01"]
+    kr_ka, = ka["KA-KR07-12-PC01"]
+    ky, = ka["KA-KY07-04-01"]
+    assert (kr_at["Lon"], kr_at["Lat"]) == (kr_ka["Lon"], kr_ka["Lat"])
+    for bed, top, base in [(kr_at, "947.5", "990.3"), (kr_ka, "98", "118"), (ky, "408.5", "488.5")]:
+        assert Decimal(bed["Thickness"]) == Decimal(base) - Decimal(top)
+        assert bed["PhaseAttribution"] == "unknown"
+    for bed, nearby in [(kr_ka, "KA-U1428A"), (ky, "KA-MD98-2195")]:
+        other, = ka[nearby]
+        assert (bed["Lon"], bed["Lat"]) != (other["Lon"], other["Lat"])
+
+
+def test_kikai_okinawa_publications():
+    """Distal cores constrain the section models independently of the Unit A survey."""
+    slug = "kikai-akahoya"
+    case = TABLES[slug]
+    survey = DATA / case["file"]
+    receipt = ROOT / "eruptions" / slug / "results/steered-phase-shapes/artifacts.json"
+    identity = json.loads(receipt.read_bytes())["identity"]
+    assert identity["input_sha256"] == sha256(survey.read_bytes()).hexdigest()
+    survey_ids = {row["EvidenceID"] for row in read(survey)}
+    register = sha256((DATA / case["phases_file"]).read_bytes()).hexdigest()
+    whole = json.loads((ROOT / f"docs/sections/{slug}.json").read_bytes())
+    joint = json.loads((ROOT / f"docs/phases/{slug}.json").read_bytes())
+    assert whole["sha256"] == joint["sha256"] == register
+    totals = {row["site_id"]: row for row in whole["rows"]}
+    for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
+        key = bed["SectionID"]
+        assert bed["EvidenceID"] not in survey_ids
+        assert key in joint["fitted"]
+        assert totals[key]["thickness_cm"] == pytest.approx(float(bed["Thickness"]))
+
+
 def test_kikai_components_and_distal_markers():
     groups = sections("kikai-akahoya")
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 120
+    assert len(groups.keys() - original) == 122
+    for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
+        key = bed["SectionID"]
+        assert key not in original and groups[key] == [bed]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
     for field in read(DATA / "audits/kikai-akahoya/inland.csv"):
         key = field["SectionID"]
         assert key not in original and groups[key] == [field]

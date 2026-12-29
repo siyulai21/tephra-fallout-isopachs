@@ -6,7 +6,7 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Single) · **1022 km³** · 37 sections, including 30 complete logs and 7 lower bounds. The segmented exponential beyond 8 cm contributes 38.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Single) · **1023 km³** · 37 sections, including 30 complete logs and 7 lower bounds. The segmented exponential beyond 8 cm contributes 38.7%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -15,7 +15,7 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 | Spatial blocks · measured | 28 / 28 | 1.033 | 1.824 |
 | Spatial blocks · minimum | 7 / 7 | 0.592 | 0.592 |
 | Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · measured | 9 / 9 | 0.937 | 2.228 |
+| Outer quarter · measured | 9 / 9 | 0.937 | 2.229 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -28,22 +28,22 @@ Unassigned excess only. No distinct sparse beds were identified for this field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 963 | 48.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 963.4 | 48.3% |
 | [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 486.7 | 38.3% |
 | [Basal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Basal) | 67.36 | 21.3% |
 | [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 419.4 | 41.0% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 476.3 | 58.6% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 476.6 | 58.6% |
 
 All 30 complete sections constrained unassigned fallout. 20 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Ten logs separate the crystal-rich base from later fallout. The latter combines several pulses. The 2 cm bed at PS75/100-4 constrains undivided ash south of the main axis. Only eight of 28 measured sections could be scored in spatial blocks. The large offshore remainder has weak support.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 511.1–2044 km³, based on the whole-section single field (1022 km³). It applies once to the sum.
+The soft volume range is 511.4–2046 km³, based on the whole-section single field (1023 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 28 | 1.179 | 3.335 |
-| Outer quarter | 9 / 9 | 2.168 | 2.228 |
+| Spatial blocks | 8 / 28 | 1.180 | 3.336 |
+| Outer quarter | 9 / 9 | 2.169 | 2.229 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -54,15 +54,15 @@ Crystal-rich basal fall and all later Rangitawa ash, including the Kohioawa sequ
 
 The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
-**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **867.2 km³ of bulk fallout** includes 511.2 km³ inside the 8 cm isopach and 356.1 km³ (41.1%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 873 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 867.2 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
+**[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 37 observations · **867.9 km³ of bulk fallout** includes 511.4 km³ inside the 8 cm isopach and 356.4 km³ (41.1%) in the segmented exponential tail. The quarter-perimeter screen retains 20 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 873.7 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 867.9 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
 [Reported CSV](../../data/inputs/whakamaru-rangitawa-wu-reported.csv) · [Fitting CSV](../../data/inputs/whakamaru-rangitawa-wu-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa) · [Field provenance](../../data/audits/whakamaru-rangitawa/wu-provenance.json) · [Field audit and sensitivity](../../data/audits/whakamaru-rangitawa/README.md)
 
 [Phase observations](../../data/inputs/whakamaru-rangitawa-phases.csv) · [37 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 7 partial
 
-The 4 cm line encloses 34 of 37 sites and extends east across an unsampled ocean sector. The 256 cm line misses both 350 cm measurements. At PS75/100-4 the field gives 7.3 cm against a diffuse 2 cm bed. At DSDP 591 it gives 2 cm against 25 cm. The poorly constrained outer tail supplies 41% of the estimate.
+The 4 cm line encloses 34 of 37 sites. The seven nested contours extend east across a sparse Pacific sector. The revised RC9-115 position maps at 2.3 cm against a 2 cm bed. The diffuse 2 cm PS75/100-4 bed maps at 6.6 cm. The offshore reach is sensitive to omission of the four Conrad cores.
 
-The 4 cm outer contour encloses 34 of 37 accepted records. The largest gap between station bearings spans 71.2° clockwise from 330.2°. It accounts for **116 km³ (13.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 34 of 37 accepted records. The largest gap between station bearings spans 71.2° clockwise from 330.2°. It accounts for **117 km³ (13.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -87,7 +87,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Native SPS integral | Fitted segments (comparison) | Power law | Weibull |
 |---:|---:|---:|---:|
-| 2435 | 954.9 | 1945 | 1945 |
+| 2436 | 955.6 | 1947 | 1947 |
 
 All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 1.08e+03 and 6.24e+03 km³. The model supplies no joint volume interval. The three alternatives use the **quarter-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 

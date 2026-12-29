@@ -1,22 +1,22 @@
 {
   "cases": {
     "principal": {
-      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data.",
-      "sha256": "81f776cbd26035a287d5e1318e89c8a90fc432c2c1980a6e26e4d995cb395dbf"
+      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e and Stadlin (2015), Fig. A.4. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data.",
+      "sha256": "7c88b43aefcd2e898af43334dd3d4101f3756d64cd96afe1c309b27bb863a299"
     }
   },
-  "fitting_sha256": "771efdc6be08fb2ade59471b7d3d5f0a385826a258e7289b1afd2ad78086014d",
+  "fitting_sha256": "6739f4b79353fbb4a530e71824fd5a2cabb9cc0f0daf0635247f5c4aed1415fb",
   "vent_lonlat": [
     35.91412,
     -2.75973
   ],
-  "rows_fitted": 171,
-  "distinct_fitted_coordinates": 171,
+  "rows_fitted": 172,
+  "distinct_fitted_coordinates": 172,
   "reported_events": {
-    "interval": 41,
+    "interval": 52,
     "measurement": 104,
-    "lower_limit": 21,
-    "upper_limit": 5
+    "lower_limit": 14,
+    "upper_limit": 2
   },
   "archive_records": 1,
   "source_sha256": {
@@ -39,11 +39,13 @@
     "BGVN200902-222120_Fig121_3402odl5.jpg": "530048d5ce2e70b3a68111bc6c4ad35e281df0bf00f6333000d8a888a73083ed"
   },
   "files": {
-    "inputs/oldoinyo-lengai-2007-phases.csv": "e5ba507acf1a0b6fe6ae20874ae5572c8aa465bd9ba6797a8f1760d34220c6ec",
+    "inputs/oldoinyo-lengai-2007-phases.csv": "0c85355795f11d78ddd24f9f68a97e81092f9ec9327f000420393a52de1fdbd1",
     "audits/oldoinyo-lengai-2007/archive-sites.json": "8cdf5a95260755928664b94505e88ff930c93cd7d384f2cee86c89b93c4bf864",
     "audits/oldoinyo-lengai-2007/fieldmarks/figure-9.png": "06e220bc441c8cf259767cbbc4bf056d121cc5b0d836b4cf8e415392ad09ba53",
     "audits/oldoinyo-lengai-2007/fieldmarks/registration.csv": "8b34a6c8fd481ac802135307140f56046d62942416c3afdab8053ad6804cee0c",
-    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "81f776cbd26035a287d5e1318e89c8a90fc432c2c1980a6e26e4d995cb395dbf"
+    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "7c88b43aefcd2e898af43334dd3d4101f3756d64cd96afe1c309b27bb863a299",
+    "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "6739f4b79353fbb4a530e71824fd5a2cabb9cc0f0daf0635247f5c4aed1415fb",
+    "audits/oldoinyo-lengai-2007/a4-ledger.csv": "55c672e2215de7250ccb9504e465cd52bb91482cc770a51e8d1cbfc9037aeb27"
   },
   "bed_sums": {
     "components": 429,
@@ -80,13 +82,14 @@
       "OL-D076",
       "OL-D084",
       "OL-D097",
-      "OL-N"
+      "OL-N",
+      "OL-A4-W1"
     ],
     "phase_events": {
-      "interval": 74,
+      "interval": 85,
       "measurement": 360,
-      "lower_limit": 17,
-      "upper_limit": 5
+      "lower_limit": 10,
+      "upper_limit": 2
     }
   },
   "figure_9e": {

@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9676d69fde8dcefc66b658a9587ff58bfc7b9dde86d19f308226dd4a4627a55e",
-      "definition": "Ōsumi and subsequent primary fallout with distal Aira-Tn in the Seto Inland Sea region and five Hyōgo exposures."
+      "sha256": "7d82e98f89d006bcebfd05527399d9e8d484b24f8c86fb0adbde2db025348683",
+      "definition": "Ōsumi and subsequent primary fallout including distal Aira-Tn in the Seto Inland Sea region, Hyōgo, Ishikawa and the northern Okinawa Trough."
     }
   },
   "accounts": "audits/aira-osumi/seto.md",
   "previous_audit": "audits/aira-osumi/kozushima-provenance.json",
   "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
   "phase_register": "inputs/aira-osumi-phases.csv",
-  "phase_sha256": "203a9eb0ee7beb00b9be89df4e1d9903bd898eb3a402556d427c5b69133bc4fb",
-  "fitting_sha256": "3faa4666692ac6af662de20475e3a61091cab41b9ea00edf25db84ec4b81b5e5",
-  "rows_fitted": 259,
+  "phase_sha256": "0eedb5f20430e150c3ea265c466953a1755ec2b85bbaca75812b3a2d639ee8ba",
+  "fitting_sha256": "317431535ea66109488f1b5773567097b34658c76c7c5103c9daa54b106d7b49",
+  "rows_fitted": 272,
   "reported_events": {
     "lower_limit": 160,
     "interval": 21,
-    "measurement": 69,
+    "measurement": 82,
     "upper_limit": 9
   },
-  "distinct_fitted_coordinates": 259,
-  "phase_rows": 309,
+  "distinct_fitted_coordinates": 272,
+  "phase_rows": 322,
   "section_counts": {
     "partial": 189,
-    "complete": 88
+    "complete": 101
   },
   "prior_phase_sha256": "629342d045089709c8aa04d299fee7b02b95564c4527e4c947bbcfeef42fb650",
   "source_sha256": {
@@ -31,15 +31,22 @@
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_07.pdf": "cfd8ae68270e6cc178d9ca79549db9f00c60ae3573bda003ef1479b3d423bcd4",
     "https://doi.org/10.4116/jaqua.48.379": "e073abd78c2b80a38d298a83c261b716477ab95de14f6f30139ccaf80b14bbeb",
-    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2"
+    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2",
+    "audits/aira-osumi/ishikawa.csv": "d1aa9fe103e98cdc2c8dc26abead5df2786f3d0daaf7c07e89c4050b634a8fda",
+    "AIST H22-2": "ed71c35889af9615a61abbd4b5aac964412c807c1dee606b48eee571fac55842",
+    "NRA100007118 document 1-1": "ecf47148fe9d57fc74eb20978528a8542f55592c4fb853df97cad754a5115f02",
+    "NRA100014243 document 1-1": "abe0d85bb771d16fd9a062b305d23549d69f0d822f245c8e86c73cf57aa69f77",
+    "NRA100007118 supplement": "b14f0b70be997a441aa6a5956f55a7cd06a4a1d57c1bd92ecbf471756ca10d1c",
+    "Kubota 2019": "88759f1fe4b6916774d7563a2fd19e6aaa045db9fe5d5486c30773a349169b59"
   },
   "files": {
     "audits/aira-osumi/kozushima-provenance.json": "83ed7544fb0db242cbb2383c9e76e4fcec4e7ffb6be00aeb79e4b3a64502aff1",
     "audits/aira-osumi/iyo.csv": "0c584ced99cfda7b666512fb1b2149e4762408b2a7989899bd513bc5f7d287f7",
-    "inputs/aira-osumi-iyo-reported.csv": "9676d69fde8dcefc66b658a9587ff58bfc7b9dde86d19f308226dd4a4627a55e",
-    "inputs/aira-osumi-iyo-fitting.csv": "3faa4666692ac6af662de20475e3a61091cab41b9ea00edf25db84ec4b81b5e5",
-    "inputs/aira-osumi-phases.csv": "203a9eb0ee7beb00b9be89df4e1d9903bd898eb3a402556d427c5b69133bc4fb",
-    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2"
+    "inputs/aira-osumi-iyo-reported.csv": "7d82e98f89d006bcebfd05527399d9e8d484b24f8c86fb0adbde2db025348683",
+    "inputs/aira-osumi-iyo-fitting.csv": "317431535ea66109488f1b5773567097b34658c76c7c5103c9daa54b106d7b49",
+    "inputs/aira-osumi-phases.csv": "0eedb5f20430e150c3ea265c466953a1755ec2b85bbaca75812b3a2d639ee8ba",
+    "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2",
+    "audits/aira-osumi/ishikawa.csv": "d1aa9fe103e98cdc2c8dc26abead5df2786f3d0daaf7c07e89c4050b634a8fda"
   },
   "principal_limits": [
     {
@@ -57,11 +64,11 @@
   "section_completeness": {
     "sections": {
       "partial": 189,
-      "complete": 88
+      "complete": 101
     },
     "phase_rows": {
       "partial": 197,
-      "complete": 112
+      "complete": 125
     }
   }
 }

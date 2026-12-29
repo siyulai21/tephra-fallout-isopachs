@@ -44,7 +44,7 @@ All 29 observations in M12 Table 3 can be accounted for separately from its vent
 
 ## Marine evidence
 
-The [core ledger](wu-cores.csv) gives adopted positions and WGS84 offsets. Its first eight entries give the M26 positions and extreme sampled centimetres within each section or piston core (M26 Fig. 1 and Table 2). Sample windows identify the material and need not equal bed thickness. For PS75/100-4 the offset refers to Wu et al. and the separate `Bed_depth_cm` column gives their layer interval. The register numbers identify PANGAEA records or DSDP chapters.
+The [core ledger](wu-cores.csv) gives adopted positions and WGS84 offsets. Its first eight entries give the M26 positions and extreme sampled centimetres within each section or piston core (M26 Fig. 1 and Table 2). Sample windows identify the material and need not equal bed thickness. For PS75/100-4 the offset refers to Wu et al. and the separate `Bed_depth_cm` column gives their layer interval. The register identifies M12, PANGAEA records or DSDP chapters.
 
 ### PS75/100-4 on the southern Chatham Rise
 
@@ -56,12 +56,41 @@ The [core ledger](wu-cores.csv) gives adopted positions and WGS84 offsets. Its f
 
 Wu et al. p. 6, Fig. 5e–f, interpret both silt peaks as evidence against current sorting of the tephras. The named bed, stratigraphic separation and lack of a reported cut support an inferred complete local section with unknown phase membership. Mixing and focusing remain possible. The two peaks have tuned ages of about 344 and 361–363 ka, respectively. The lower peak predates the catalogue age of 349 ± 4 ka on this scale. Table 1 brackets it with Sr correlations to Antarctic ice at 12.17 and 14.17 m. There is no direct local date. Give the published glass correlation priority over age proximity and keep this discrepancy explicit.
 
+### Four Conrad piston cores
+
+[M12, Table 3, p. 61](https://doi.org/10.1016/j.quaint.2011.07.010) supplies the positions. Convert its west and south angles as −(degrees + minutes/60 + seconds/3600). At RC9-115 the printed 22′60″ is 23′00″. The [ledger](wu-cores.csv) records WGS84 geodesic offsets from M26. The last digits implement the conversion. Navigation accuracy in the 1960s remains uncertain.
+
+I matched the four piston samples in [NOAA IMLGS, Lamont export](https://www.ngdc.noaa.gov/mgg/geology/data/g00028/geomapapp/imlgs_ldeo_samples.txt) to [PANGAEA RC09](https://doi.org/10.1594/PANGAEA.832499) and [RC12](https://doi.org/10.1594/PANGAEA.58365) on vessel, cruise, number, date, water depth and recovery. Exclude the associated trigger weights. The last two columns measure displacement from earlier PANGAEA coordinates and separation from the Lamont fix, in metres. Coordinates are latitude S and longitude W.
+
+| Core and IGSN | Date, depth m, recovery cm | M12 | PANGAEA | IMLGS | Shift m | Gap m |
+|---|---|---|---|---|---:|---:|
+| RC9-113 DSR000N76 | 1965-03-29, 4751, 482 | 36°44′12″ 167°02′54″ | 36.72 167.10 | 36.717 167.050 | 4972 | 2188 |
+| RC9-114 DSR000N77 | 1965-03-30, 5453, 1032 | 33°41′24″ 165°02′48″ | 33.68 165.10 | 33.683 165.050 | 5068 | 836 |
+| RC9-115 DSR000N78 | 1965-03-31, 5376, 1074 | 31°22′60″ 163°43′06″ | 31.38 163.70 | 31.383 163.717 | 1783 | 132 |
+| RC12-215 DSR000JR5 | 1968-11-13, 4912, 1043 | 35°28′00″ 167°53′30″ | 35.47 167.90 | 35.467 167.900 | 842 | 757 |
+
+[Watkins & Huang (1977), Table 1, p. 183](https://doi.org/10.1080/00288306.1977.10431599) independently gives exactly the M12 angles in decimal minutes for RC9-114 and RC12-215. Their RC9-114 depth is 5443 m, a 10 m discrepancy with matching recovery. A possible conversion problem affects all three RC09 rows in M26. Reading 41.4′ as 41′04″ instead of 41′24″ and 2.8′ as 2′08″ instead of 2′48″ reproduces the M26 RC9-114 coordinates. The same substitution reproduces all six RC09 decimals at printed precision. The provenance of that discrepancy is unconfirmed.
+
+The [RC0906 seismic line records](https://www.marine-geo.org/tools/search/Events.php?event_set_uid=2476) show gaps between lines 009/010 on March 29 at 07:32–11:45, 010/011 on March 30 at 06:07–11:48 and 011/012 on March 31 at 01:51–07:14. [RC1212](https://www.marine-geo.org/tools/search/Events.php?event_set_uid=2516) lines 024/025 end and resume on November 13 at 23:42:30 and November 14 at 03:29. All four published M12 fixes and Lamont coordinates lie between the corresponding endpoint latitudes and longitudes. PANGAEA 113 and 114 round west of the 167.0987° W and 165.0681° W endpoints. These are broad checks only. The [1965](https://doi.org/10.1594/IEDA/310624) and [1968](https://doi.org/10.1594/IEDA/310710) navigation file requests failed, leaving the one-minute latitude difference at 113 unresolved. Do not interpolate a coring fix across a gap.
+
+Keep the two studies’ bed widths. The 113 mixed-layer ceiling and the disjoint 114, 115 and 215 beds are unchanged. Watkins & Huang pp. 184–191 give no additional secure width for this eruption in RC12-216–218 or V18-231. Scour, older intervals, polarity problems and tentative correlations limit those ties.
+
+| SPS coordinates or omission | Whole km³ | Joint km³ |
+|---|---:|---:|
+| Earlier PANGAEA | 1022.25 | 963.02 |
+| M12 adopted | 1022.75 | 963.36 |
+| Lamont piston register | 1022.75 | 963.37 |
+| M26 for these four only | 1022.96 | 963.56 |
+| Omit these four | 764.81 | 617.89 |
+
+The choice of coordinates changes the whole volume by less than 0.1%. Removing these four sections reduces it by 25.2% and reduces the joint volume by 35.9%. The southwest Pacific tail still depends on a small set of distant cores. The whole field gives 6.38 cm for the 15 cm RC12-215 bed.
+
 ### Earlier marine records
 
 * [Leg 90, site 591](https://www.deepseadrilling.org/90/volume/dsdp90pt1_07.pdf) and [site 594](https://www.deepseadrilling.org/90/volume/dsdp90pt1_10.pdf) give the original degrees and decimal minutes. [Nelson et al. (1986)](https://www.deepseadrilling.org/90/volume/dsdp90pt2_26.pdf), Table 1 and Fig. 3, describe T5 and T13. The soft T13 is 10 cm even though samples span 19 cm. Both M12 and M26 omit or downweight the exceptional 25 cm NW bed in their reconstructions. T5 has a sharp base and grades into ooze. M26 finds all four main glass groups there. Retain the observation and test both a cap and omission.
 * [1122C](https://doi.org/10.1594/PANGAEA.799678) at Bounty Fan has a [logged 2 cm layer](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1122.PDF#page=32) at 18X-1, 134–136 cm. The M26 glass sample touches its base. The [photo](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1122C18X.PDF) and discrete ash description distinguish this from neighbouring turbidites. Use 2 cm in preference to the older AT-282 assignment of 11 cm.
 * [1124D](https://doi.org/10.1594/PANGAEA.270684) has a [section start](https://doi.org/10.1594/PANGAEA.254933) of 23.48 m composite at 1H-4. The three working-half sample starts fall at 23.97, 24.16 and 24.36 m. Compare [Alloway et al. A1](https://doi.org/10.1594/PANGAEA.743489) AT-413 to AT-415 at 24.00, 24.17 and 24.38 m with a combined Rangitawa/Onepuhi attribution. The [shipboard log](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/COR_1124.PDF#page=52) and [photograph](https://www-odp.tamu.edu/publications/181_IR/VOLUME/CORES/IMAGES/1124D1H.PDF) show separate features and potential bioturbation. The M26 38 cm value equals the older depth span. Use it only as a ceiling for the whole mixed package and test 10 cm from M12. Do not add AT-483 or material from adjacent holes.
-* Match the [RC09 positions](https://doi.org/10.1594/PANGAEA.832499) and [RC12-215](https://doi.org/10.1594/PANGAEA.58365) by cruise and station, cross-checked against M12 Fig. 2 and M26 Fig. 1. The two tables agree on all four bed widths. Use the event coordinates at their published precision. M26 §4.1.2 and the separate RC9-113 glass sheet identify younger Matahina contamination, so 10 cm caps the whole mixed bed. Neither a proportion of counted shards nor a sample depth difference estimates its primary part. M26 found no matching contaminant in the other three beds. Keep these as best local totals with uncertain marine preservation.
+* Use the [four Conrad station matches](#four-conrad-piston-cores) for RC09 and RC12, retaining M26 bed readings and the RC9-113 mixed-ash cap.
 
 ### Checking the 1124D sample intervals
 
