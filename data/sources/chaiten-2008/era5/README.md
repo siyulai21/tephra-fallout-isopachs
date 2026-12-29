@@ -9,7 +9,7 @@ Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A., Muñoz Sabate
 
 Both products are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We used the hourly 37-level datasets publicly mirrored by [WeatherBench 2](https://weatherbench2.readthedocs.io/en/latest/data-guide.html), described by [Rasp et al.](https://doi.org/10.1029/2023MS004019). This is a geographic and temporal subset, with variables selected, coordinate longitudes signed west, and arrays converted into a table. No endorsement is implied.
 
-[Analysis and caveats](../../../audits/chaiten-2008/west/transport/era5/README.md) · [Fixed design](../../../audits/chaiten-2008/west/transport/era5/PLAN.md) · [Source table](era5.csv.gz) · [Artifact identity](archive.json) · [Remote objects and byte ranges](retrieval.csv)
+[Analysis and caveats](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/era5/README.md) · [Fixed design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/era5/PLAN.md) · [Source table](era5.csv.gz) · [Artifact identity](archive.json) · [Remote objects and byte ranges](retrieval.csv)
 
 ## Content
 

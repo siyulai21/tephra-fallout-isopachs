@@ -33,5 +33,5 @@ python -m scripts.build_catalogue --verify
 |---|---|
 | Unit A fitting table | `75233c1283bbec9248411ab2e8c8cb049dff38469c478210bff7dfe837c1a66f` |
 | Primary artifacts.json | `622722dbfe5f880fab5ed71ce510327226a737175470d9f5c1f08380349aeeff` |
-| Primary deposit.png | `af6af8c739483ff4f1ecd3c89b8351a55c54b72c2da80dbc9ef4689950d163a7` |
+| Original primary map image | `af6af8c739483ff4f1ecd3c89b8351a55c54b72c2da80dbc9ef4689950d163a7` |
 | Updated phase table | `1153c6729a62398309f9ad2e2ed43f0195f3c65442a3a2c51fd7541e9f04e69a` |

@@ -6,9 +6,10 @@ import math
 
 import pytest
 
-from benchmarks.wrapped_angular import field_validation as fv
+from benchmarks.wrapped_angular import field_validation as fv, wrapped_records
+from src.empirical_isopach.core.catalog import datasets
 from benchmarks.wrapped_angular.field_validation import REPORT, ROOT, holdout_summary, input_kinds, render
-from benchmarks.wrapped_angular.catalogue import SUMMARY, catalogue_row
+from benchmarks.wrapped_angular.catalogue import catalogue_row
 
 
 def test_source_minimum_uses_survival_probability_not_point_density():
@@ -47,18 +48,18 @@ def test_catalogue_uses_geographic_field_qualifiers_only():
     with (ROOT / REPORT).open(encoding="utf-8") as handle:
         field = {r["eruption"]: r for r in csv.DictReader(handle)
                  if r["design"] == "geographic" and r["fold"] == "mean"}
-    with SUMMARY.open(encoding="utf-8") as handle:
-        volumes = {r["eruption"]: r for r in csv.DictReader(handle)}
+    # Compare the tabulator with the independent, retained fold scores.
+    volumes = {record["slug"]: catalogue_row(record) for record in wrapped_records(datasets())}
     assert volumes.keys() == field.keys()
     for slug, row in volumes.items():
         expected = field[slug]
-        assert row["geographic_measured_n"] == expected["measured"]
-        assert row["geographic_minimum_n"] == expected["minima"]
-        assert row["observations"] == expected["held_out"]
+        assert row["geographic_measured_n"] == int(expected["measured"])
+        assert row["geographic_minimum_n"] == int(expected["minima"])
+        assert row["observations"] == int(expected["held_out"])
         for key in ("measured_negative_log_score", "measured_coverage95", "minimum_negative_log_score"):
             value = row[f"geographic_{key}"]
             if expected[key] == "":
-                assert value == ""
+                assert math.isnan(value)
             else:
                 assert float(value) == pytest.approx(float(expected[key]), rel=1e-10)
 

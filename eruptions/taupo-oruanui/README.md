@@ -54,9 +54,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-oruanui/Survey) · Ōruanui fall units 1–10 and undivided Kawakawa Tephra
+Ōruanui fall units 1–10 and undivided Kawakawa Tephra
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 61 observations · **205.1 km³ of bulk fallout** includes 118.8 km³ inside the 3.36 cm isopach and 86.28 km³ (42.1%) in the segmented exponential tail. The extended-perimeter screen retains 15 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 188.3 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 205.1 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -65,8 +65,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/taupo-oruanui-phases.csv) · [61 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 40 complete, 21 partial
 
 The 2 cm outline encloses 60 of 61 sites. The southeastern lobe extends across Chatham Rise. At F681 and F595 the map gives 17.3 and 15.5 cm against 2 cm muddy host ceilings. It also exceeds the 2 and 3 cm clean beds at F592 and F591. Local retention and the extrapolated tail remain uncertain. **Limited contour support (extended-perimeter).**
-
-![Taupō, Ōruanui eruption (New Zealand) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 60 of 61 accepted records. The largest gap between station bearings spans 43.5° clockwise from 291.1°. It accounts for **3.55 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

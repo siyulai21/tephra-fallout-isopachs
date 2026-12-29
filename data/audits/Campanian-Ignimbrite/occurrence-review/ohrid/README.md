@@ -2,7 +2,7 @@
 
 [Numbered maps](index.jpg) · [Original bay map](fig3.jpg) · [Original basin map](fig2.png) · [Station ledger](stations.csv) · [Parent survey](../README.md) · [Input provenance](../ohrid-provenance.json)
 
-Two white dots on the bay survey map resolve the single **OH-NE** symbol used in the [earlier reconstruction](../../../../replay/campanian-ignimbrite-pre-ohrid-reported.csv). The two cores lie about **1.1 km apart** on separate terraces. Each has its own field measurements. Remove the earlier 16–35 cm interval at 41.1108° N, 20.7973° E when using the two sections below.
+Two white dots on the bay survey map resolve the single **OH-NE** symbol used in the [earlier reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-occurrence-review-reported.csv). The two cores lie about **1.1 km apart** on separate terraces. Each has its own field measurements. Remove the earlier 16–35 cm interval at 41.1108° N, 20.7973° E when using the two sections below.
 
 | Map key and enlarged original | Core and terrace | Depth below core top | Main Y-5 bed | Latitude N | Longitude E |
 |---|---|---|---|---:|---:|
@@ -105,7 +105,7 @@ The following refits test the **regional survey** with all other localities held
 | Input | Rows | Bulk volume (km³) | Distal part (km³) | Area ≥1 cm (km²) |
 |---|---:|---:|---:|---:|
 | Two separate cores | 221 | 413.514 | 133.550 | 8,529,247 |
-| [Earlier pooled interval](../../../../replay/campanian-ignimbrite-pre-ohrid-fitting.csv) | 220 | 415.346 | 135.767 | 8,604,855 |
+| [Earlier pooled interval](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d9b2fd7a97667dd0424d68138be385a6cad6041d/data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) | 220 | 415.346 | 135.767 | 8,604,855 |
 | Omit lower terrace Co1201 | 220 | 415.495 | 135.022 | 8,587,332 |
 | Omit upper terrace Co1200 | 220 | 414.803 | 136.372 | 8,612,085 |
 | Omit both terrace sites | 219 | 416.737 | 137.918 | 8,671,158 |

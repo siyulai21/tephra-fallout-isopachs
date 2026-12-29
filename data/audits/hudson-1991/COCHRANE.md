@@ -74,7 +74,7 @@ on what the source data establish.
 
 ## Regional fit after the field review
 
-The [current map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-1991/results/angular-reach+regional-flanks/deposit.png) uses 129 regional observations. There are 151 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [5.3165 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/hudson-1991/results/angular-reach+regional-flanks/README.md) to **5.4752 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-1991/README.md) uses 129 regional observations. There are 151 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [5.3165 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/hudson-1991/results/angular-reach+regional-flanks/README.md) to **5.4752 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The 2 cm outline encloses 123 of 129 sites, with a long southeastern tail. At the Anónima bog the median is 0.63 cm against a 1 cm bed. The bog enters the distal holdout. Western closure spans a 205° gap and quadrant loss remains large.
 

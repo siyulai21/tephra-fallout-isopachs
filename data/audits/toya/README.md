@@ -18,11 +18,11 @@ The [northern Honshu terrace survey](tsugaru.md) adds **21 sections**. Two furth
 
 [Tokachi field review](tokachi.md) · Four additional terrace sections and one inland fan section give three graphical intervals and two conditional ceilings. [Phase register](../../inputs/toya-phases.csv)
 
-**Current primary survey** · [120 sites and holdout scores](../../../eruptions/toya/README.md) · [Three-scale map](../../../eruptions/toya/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [120 sites and holdout scores](../../../eruptions/toya/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#toya)
 
 ## Previous reconstruction · 26 December 2026
 
-The 26 December comparison used 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **40.127 km³**, compared with [40.204 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/results/angular-reach+regional-flanks/report.json)
+The 26 December comparison used 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **40.127 km³**, compared with [40.204 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/report.json) on the previous survey. [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/README.md) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/toya/results/angular-reach+regional-flanks/report.json)
 
 The [T-H2 section on Ōnodai](#takanosu-basin-high-terraces) adds the 15–20 cm range once. The median at its proxy is 8.73 cm. The 90% threshold shifts from 4 to 2 cm. Only the 2 cm level now meets the connected display rule, with 76 of 77 sites inside. The change in the plotted outline accompanies a small volume difference. Much of the offshore reach remains unconstrained.
 
@@ -51,7 +51,7 @@ The tables give negative log loss by observation type and nominal 95% coverage f
 The median map integrates to **40.20 km³**. The coverage threshold rose
 from 2 to 4 cm. It covers 69 of 76 sites, but the current method finds
 no level at or above that threshold sharing a connected vent and
-observation footprint. The [published panels](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/deposit.png)
+observation footprint. The [published panels](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/README.md)
 therefore show stations without contour lines. The heading describes the
 coverage test. Inspect the [area table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/thickness-area.csv)
 for the gridded field. In separate exploratory refits with the same method, omitting all four Rokkasho sections gives 40.09 km³. Omitting Naganuma alone gives 39.98 km³. The station data remain in the primary estimate.

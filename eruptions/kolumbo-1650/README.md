@@ -22,9 +22,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#kolumbo-1650/Survey) · Primary fallout from all September–December explosions in undivided marine ash beds
+Primary fallout from all September–December explosions in undivided marine ash beds
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 13 observations · **3.758 km³ of bulk fallout** includes 0.6151 km³ inside the 2.38 cm isopach and 3.143 km³ (83.6%) in the segmented exponential tail. The limited-perimeter screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 2.619 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.758 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -33,8 +33,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/kolumbo-1650-phases.csv) · [13 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 2 partial
 
 The 1 cm outline encloses 12 of 13 sites. Only one site constrains much of the northern extension. U1592A adds a 6 cm bed east of the vent. The inferred airfall share and long outer tail remain uncertain. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation.**
-
-![Kolumbo (Aegean Sea, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 12 of 13 accepted records. The largest gap between station bearings spans 122.4° clockwise from 108.7°. It accounts for **0.331 km³ (8.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

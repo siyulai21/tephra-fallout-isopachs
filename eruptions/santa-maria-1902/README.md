@@ -50,9 +50,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Survey) · Plinian pumice, alternating sands and late ash
+Plinian pumice, alternating sands and late ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 73 observations · **5.74 km³ of bulk fallout** includes 5.239 km³ inside the 0.125 cm isopach and 0.5009 km³ (8.7%) in the segmented exponential tail. The quarter-perimeter screen retains 40 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 5.652 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 5.74 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -61,8 +61,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/santa-maria-1902-phases.csv) · [74 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 32 partial
 
 The proximal contours open northwest and the thin end broadens offshore. The half-centimetre boundary crosses long gaps between field localities and excludes many thin reports. **The 0.5 cm line encloses only 54/73 records.**
-
-![Santa María (Guatemala) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 0.5 cm outer contour encloses 54 of 73 accepted records. The largest gap between station bearings spans 61.8° clockwise from 67.0°. It accounts for **0.0452 km³ (0.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-aramaki/Survey) · Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits
+Aramaki scoria fall from basal lapilli through upper bomb-rich beds and undivided flank deposits
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 17 observations · **0.01474 km³ of bulk fallout** includes 0.007716 km³ inside the 19 cm isopach and 0.007023 km³ (47.6%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.01299 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.01474 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/fuji-aramaki-phases.csv) · [17 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 16 complete, 1 partial
 
 The six nested loops extend east with no flagged bends. At the summit the 128 cm line misses two measured stations. Bombs contribute to proximal thickness. At intermediate scale the 32 cm line encloses the 18 cm Hōei wall bed. At full extent 4 cm encloses all sites but the mapped median at Dainichidō is only 4.2 cm against 18 cm. With the outer band withheld the median there falls to 0.76 cm. Wide predictive intervals, a 144° western gap and a 48% extrapolated tail limit the volume estimate. **Sparse training data required radial predictions in 1 held-out fold.**
-
-![Fuji, Aramaki eruption (Japan) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 17 of 17 accepted records. The largest gap between station bearings spans 143.5° clockwise from 170.8°. It accounts for **0.000223 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -2,7 +2,7 @@
 
 **27 December 2026** · [Field edition at 59 sections](FIELD.md) · [Catalogue maps](../../../eruptions/aniakchak-1931-t1/README.md). The earlier survey and diagnostics below preserve the preceding interpretation.
 
-**Previous primary survey** · 58 sites and holdout scores · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
+**Previous primary survey** · 58 sites and holdout scores · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aniakchak-1931-t1/README.md)
 
 Earlier comparisons below retain their original targets and methods.
 

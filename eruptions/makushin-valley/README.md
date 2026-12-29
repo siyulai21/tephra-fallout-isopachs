@@ -47,9 +47,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Survey) · Makushin Valley lower and upper fall packages through terminal ash, including airborne co-ignimbrite ash
+Makushin Valley lower and upper fall packages through terminal ash, including airborne co-ignimbrite ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 34 observations · **1.199 km³ of bulk fallout** includes 0.9451 km³ inside the 5.66 cm isopach and 0.2537 km³ (21.2%) in the segmented exponential tail. The extended-perimeter screen retains 18 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.152 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.199 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -58,8 +58,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/makushin-valley-phases.csv) · [34 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 23 partial
 
 The 1 cm survey line encloses 32 of 34 logs. Nested contours open toward the northeast before closing far over the Bering Sea. Only two tentative northwest scoria ties oppose the eastern cluster. Their joint omission roughly halves survey volume. Keep the extension provisional. The upper scoria and unassigned sum predicts distal sections poorly. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (extended-perimeter).**
-
-![Makushin, Makushin Valley eruption (Aleutian Islands, Alaska) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 1 cm outer contour encloses 32 of 34 accepted records. The largest gap between station bearings spans 191.6° clockwise from 99.8°. It accounts for **0.0385 km³ (3.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

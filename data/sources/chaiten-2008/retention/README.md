@@ -2,7 +2,7 @@
 
 Tarabini, M., Gomez, F. and La Manna, L. (2019). [Ceniza volcánica reciente como indicadora de retención de partículas en los suelos de la Patagonia Andina](https://hdl.handle.net/11336/155406). *Ciencia del Suelo* 37(1), 101–112. [CONICET full text](https://ri.conicet.gov.ar/server/api/core/bitstreams/5ad7e59c-5120-4330-8ce6-167214979b0c/content), accessed 14 December 2026 UTC. The PDF has 541,802 bytes and SHA-256 `d4b9edad470c1a21effd57fc9d480bdb9af86168a0446bfcb328f734730d4795`. Only selected numerical facts and marker readings are included here. No source image or author-linked paired dataset is distributed.
 
-[Assessment and counterexamples](../../../audits/chaiten-2008/retention/README.md) · [Verification code](../../../../benchmarks/andes_chaiten_retention.py)
+[Assessment and counterexamples](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/retention/README.md) · [Verification code](../../../../benchmarks/andes_chaiten_retention.py)
 
 ## Measurements and locators
 

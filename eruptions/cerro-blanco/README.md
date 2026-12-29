@@ -21,9 +21,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cerro-blanco/Survey) · Caldera-forming CB2 fallout, including basal CB21 and sustained CB22
+Caldera-forming CB2 fallout, including basal CB21 and sustained CB22
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 18 observations · **98.21 km³ of bulk fallout** includes 11.45 km³ inside the 22.6 cm isopach and 86.76 km³ (88.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 65.59 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 98.21 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -32,8 +32,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/cerro-blanco-phases.csv) · [18 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 15 complete, 3 partial
 
 The 16 cm contour extends 371 km east but misses CB54 to the southeast (14.5 cm mapped, 20 cm logged). The 32 cm line stops at 135 km, short of four thick Santa María sections and CB55. The map smooths 18 and 45 cm at adjacent CB38 and CB37 to about 30 cm. Withholding the outer band yields only 1.3 cm at CB54 despite nominal 95% coverage. The estimate relies on the segmented tail (88%) and on primary preservation in the valleys. Omitting the five Santa María pairs lowers the estimate from 98.2 to about 47 km³. Exclude the suspect Tafí accumulations. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
-
-![Cerro Blanco (Catamarca, Argentina) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 16 cm outer contour encloses 17 of 18 accepted records. The largest gap between station bearings spans 159.5° clockwise from 194.0°. It accounts for **1.1 km³ (1.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

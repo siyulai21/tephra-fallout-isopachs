@@ -42,9 +42,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-5/Survey) · Entire Layer 5 black scoria fall
+Entire Layer 5 black scoria fall
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 27 observations · **0.2194 km³ of bulk fallout** includes 0.1151 km³ inside the 11.3 cm isopach and 0.1043 km³ (47.5%) in the segmented exponential tail. The extended-perimeter screen retains 7 ranks. The outermost 7 set the initial slope. A single exponential fitted over one doubling gives 0.1893 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.2194 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -53,8 +53,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/cotopaxi-layer-5-phases.csv) · [27 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 0 partial
 
 The more rounded western lobe retains a steep eastern side. The 8 cm contour bridges a broad southern gap between stations. **Limited contour support (extended-perimeter).**
-
-![Cotopaxi Layer 5 (Ecuador) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 8 cm outer contour encloses 27 of 27 accepted records. The largest gap between station bearings spans 220.3° clockwise from 352.9°. It accounts for **0.02 km³ (9.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#cape-tripiti/Survey) · Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)
+Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 9 observations · **1.559 km³ of bulk fallout** includes 0.8274 km³ inside the 3.36 cm isopach and 0.7314 km³ (46.9%) in the segmented exponential tail. The sparse-brackets screen retains 17 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 1.456 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.559 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/cape-tripiti-phases.csv) · [9 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 2 partial
 
 The 2 cm outline encloses all nine sites. U1600A constrains the ridge to the northeast but its CA5 correlation remains tentative. The broad southern arc has few controls. Omitting the ridge bed raises the survey estimate by about 7%. **Sparse training data required radial predictions in 6 held-out folds. Limited contour support (sparse-brackets).**
-
-![Cape Tripiti (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 9 of 9 accepted records. The largest gap between station bearings spans 131.3° clockwise from 152.1°. It accounts for **0.155 km³ (9.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

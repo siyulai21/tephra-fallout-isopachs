@@ -6,7 +6,7 @@
 
 **Check before use.** Sparse training data required radial predictions in 1 held-out fold. The 0.5 cm line encloses only 170/273 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015) for the whole section and any supported phases. The statistics here describe the source survey.
 
 ## Withheld field observations
 

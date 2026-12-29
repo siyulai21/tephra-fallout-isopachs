@@ -48,9 +48,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#corbetti-wkyp/Survey) · Wendo Koshe Younger Pumice and its distal ash
+Wendo Koshe Younger Pumice and its distal ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 44 observations · **3.267 km³ of bulk fallout** includes 1.985 km³ inside the 2 cm isopach and 1.281 km³ (39.2%) in the segmented exponential tail. The quarter-perimeter screen retains 28 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.093 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.267 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -59,8 +59,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/corbetti-wkyp-phases.csv) · [44 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 31 complete, 13 partial
 
 The proximal contours extend east from the vent. The wide 2 cm oval encloses both lakes and much unsampled ground beyond the dense central cluster.
-
-![Corbetti (Ethiopia) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 40 of 44 accepted records. The largest gap between station bearings spans 98.6° clockwise from 244.7°. It accounts for **0.292 km³ (8.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

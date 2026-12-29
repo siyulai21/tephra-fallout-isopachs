@@ -1,13 +1,14 @@
-"""Draw the primary median and evaluate geometry and numerical sensitivity."""
+"""Publish the primary median and evaluate geometry and numerical sensitivity."""
 
 import csv
 import numpy as np
 
+from ..core.fitting import map_observation_policy
 from ..models.review import support
 from ..visualization.contour_limits import inner_contour, near_frame, outer_contour
-from ..visualization.deposit import describe_surface, publish_plate, write_json
+from ..visualization.deposit import describe_surface, write_json
 from ..visualization.deposit_field import PolarField, digest, doubling_levels, write_map_grid
-from ..visualization.deposit_maps import frames
+from ..visualization.deposit_maps import frames, intermediate_half_width, proximal_half_width, regular_axes
 from ..visualization.thickness_band import median_trials
 from ..models import STEERED
 from ..thickness_area.contours import rank_table
@@ -34,7 +35,7 @@ def thickness_band(check, volume):
 
 
 def render(folder, data, meta, name, field, info):
-    """Reuse the equal-area quadrature, contour policy and three-scale map renderer."""
+    """Compute the equal-area quadrature and the levels used by the atlas."""
     levels = doubling_levels(10.**max(field.log10_cm.max(), data.log_value.max() / np.log(10.)))
     outer = outer_contour(field, data)
     bounds = frames(field, data, outer["level_cm"])[0]
@@ -52,6 +53,25 @@ def render(folder, data, meta, name, field, info):
         ranks, _, _ = rank_table(field, data)
         receipt["terminal"] = segmented_estimate(ranks, np.sqrt(np.pi)*field.radii[-1])
     return publish_map(folder, data, meta, name, field, receipt)
+
+
+def atlas_views(native, data, bounds, half, levels, thresholds, outer, inner):
+    """Keep the three survey windows and the contour visibility test independent of raster rendering."""
+    mid = intermediate_half_width(half, bounds)
+    selected = [(cm, np.log10(t)) for cm, t in zip(levels, thresholds, strict=True)
+                if inner is not None and outer <= cm <= inner and t > 0]
+    views = {}
+    for key, box in (("full", bounds), ("proximal", np.array([-half, -half, half, half])),
+                     ("intermediate", np.array([-mid, -mid, mid, mid]))):
+        z = native.on_grid(*regular_axes(box, 650 if key == "full" else 520))
+        finite = z[np.isfinite(z)]
+        visible = []
+        if finite.size:
+            low, high = finite.min(), finite.max()
+            visible = [cm for cm, t in selected if low < t < high]
+        inside = np.all((data.xy >= box[:2]) & (data.xy <= box[2:]), axis=1)
+        views[key] = dict(bounds_km=box.tolist(), visible_levels_cm=visible, sites_in_frame=int(inside.sum()))
+    return views
 
 
 def publish_map(folder, data, meta, name, native, receipt):
@@ -92,11 +112,16 @@ def publish_map(folder, data, meta, name, native, receipt):
         for cm, a, b, threshold, original in zip(levels, area, small, thresholds, raw, strict=True):
             status = "grid sensitive" if abs(a-b) > max(1., .05*a) else "resolved"
             writer.writerow([cm, a, np.sqrt(a), b, status if a else "no sampled exceedance", threshold, original])
+    near = proximal_half_width(near, bounds)
+    views = atlas_views(native, data, bounds, near, levels, thresholds, outer["level_cm"], inner["level_cm"])
+    if presentation := meta.get("presentation"):
+        title = presentation["title"] if name == meta["catalogue_name"] else name
+        receipt["presentation"] = {**presentation, "title": title}
     receipt.update(outer_contour=outer, inner_contour=inner, full_bounds_km=bounds.tolist(),
                    near_bounds_km=[-near, -near, near, near], reached_antipodal_rim=rim,
                    maximum_display_edge_cm=maximum, thickness_area_sha256=digest(table))
-    publish_plate(folder, data, meta, name, receipt, field=field, wrapped_page=False)
-    views = receipt["map_views"]
+    receipt.update(eruption=name, map_views=views, **map_observation_policy(data, meta))
+    write_json(folder / "deposit.json", receipt)
     shown = sorted({cm for view in views.values() for cm in view["visible_levels_cm"]})
     diagnostics = support(field, data, views, shown)
     thin = support(field, data, {}, (.1, .25, .5))

@@ -78,7 +78,7 @@ tied to the fallout section is still needed.
 
 ## Regional fit after the field review
 
-The [current map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) uses 257 regional observations. There are 279 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [0.3825 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/calbuco-2015/results/angular-reach+regional-flanks/README.md) to **0.3827 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
+The [archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/calbuco-2015/README.md) uses 257 regional observations. There are 279 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [0.3825 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/calbuco-2015/results/angular-reach+regional-flanks/README.md) to **0.3827 km³**. The prior fit omits only the new observation, so the volume comparison also measures its influence.
 
 The nested northeast lobe reaches across the lake district, but the 1 cm display floor encloses just 110 of 257 sites. The 0.48 cm median at Bahía Craft fits the 0.3–1 cm interval beyond the plotted line. The unsampled 239° sector and weak quadrant coverage limit extrapolation.
 

@@ -1,6 +1,6 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [380 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [380 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
 
 The [Deschutes County profiles](DESCHUTES.md) add three conditional ceilings to the preceding [Oregon soil survey](OREGON-SOILS.md). The subsequent [Paulina](PAULINA.md) and [Blue Mountains](BLUES.md) surveys add nine and twenty complete local packages by inference. The [Kweo pit](KWEO.md) and [Washington and Alberta cores](PEAT-CORES.md) add four more. Two more [preserved minima](TWO-RIVERS.md) bring the register to 593 readings at 389 sections.
 
@@ -12,7 +12,7 @@ The [Mount Rainier logs](RAINIER.md) add five layer O localities and relocate th
 
 The earlier comparisons below retain their original targets and methods.
 
-**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 323 sites · **98.765 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/mazama/README.md)** · Angular Reach with regional flanks · 323 sites · **98.765 km³** of bulk fallout
 
 Removing the [mislocated shelter record](#paisley-cave-2) lowers the range count by one. The 30 cm primary minimum at [section 104](#youngs-sampled-horizons-and-the-reworked-cap-at-section-104) remains in the survey. The median there is 32.0 cm. The Montana and Idaho upper limits still assume local retention.
 

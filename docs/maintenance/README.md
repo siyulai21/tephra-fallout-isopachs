@@ -22,7 +22,7 @@ When release assets change, update [the release checksums](../../scripts/release
 
 ### Upload without a personal token
 
-The [draft uploader](../../.github/workflows/upload-release-assets.yml) uses a short-lived repository token on GitHub's runner. Its first push from the approved cleanup revision rebuilds the two historical bundles for [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258). The release targets stay at `8f623984`. Rerunning that job resumes partial uploads after checking names, sizes and SHA-256 values.
+> **Retired workflow.** The repository no longer provides the draft uploader. The dispatch commands below are obsolete.
 
 For case releases the owner runs `gh workflow run upload-release-assets.yml --ref "$BRANCH" -f build_case="$SLUG"` after reviewing the branch, inputs and rights. Target a new draft at the run’s full head SHA. Download the review and release bundles with `gh run download "$RUN_ID" --dir "$FRESH_DIRECTORY"`. Review both artifact IDs, archive digests and member names. Verify each ZIP against the API digest. Preserve the complete review packet and check the fit, forecasts, receipts, grid, integration sample counts and input identity.
 

@@ -48,9 +48,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Survey) · Preserved fallout at 104 sites including five surveyed soil profiles
+Preserved fallout at 104 sites including five surveyed soil profiles
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 104 observations · **0.4142 km³ of bulk fallout** includes 0.285 km³ inside the 13.5 cm isopach and 0.1291 km³ (31.2%) in the segmented exponential tail. The quarter-perimeter screen retains 12 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.3881 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.4142 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -59,8 +59,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [104 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 96 partial
 
 The 8 cm contour encloses 94 of 104 sites. The lobe widens eastward with sparse outer control. Along the northern traverse the map gives 2.81, 4.57 and 5.00 cm at pits 103, 104 and 115 against preserved minima of 3 cm each.
-
-![Sunset Crater (Arizona, USA) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 8 cm outer contour encloses 94 of 104 accepted records. The largest gap between station bearings spans 35.4° clockwise from 308.4°. It accounts for **0.0156 km³ (3.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

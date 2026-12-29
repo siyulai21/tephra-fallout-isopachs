@@ -26,9 +26,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-nateekin/Survey) · Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines
+Nateekin and correlated Reef Bight fall from basal ash through coarse beds and upper fines
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 35 observations · **1.477 km³ of bulk fallout** includes 0.6509 km³ inside the 9.51 cm isopach and 0.8257 km³ (55.9%) in the segmented exponential tail. The limited-perimeter screen retains 6 ranks. The outermost 6 set the initial slope. A single exponential fitted over one doubling gives 1.229 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 1.477 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -37,8 +37,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/akutan-nateekin-phases.csv) · [35 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 25 complete, 10 partial
 
 Reef Bight and the Akutan Bay sections support a thick inner fall, but the 32 cm loop misses both measured beds that thick. The median gives 11.7 cm at the 46 cm graded section on Unalaska. The 4 and 8 cm lines reach southwest beyond the cluster, across unsampled water and land. Their smooth closure and the northern margin are weakly constrained. The intermediate and proximal panels show the same nested contours and closely spaced markers. Four provisional scoria ties on Akutan affect the volume. Without any Akutan sections, the segmented estimate loses support. The unstable power-law tail gives a total of 67.89 km³ for the selected six ranks and 46.26 km³ for the five ranks bracketed by sites. **Sparse training data required radial predictions in 1 held-out fold. Limited contour support (limited-perimeter). More than half of the estimate depends on extrapolation.**
-
-![Akutan, Nateekin tephra (Aleutian Islands, Alaska) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 35 of 35 accepted records. The largest gap between station bearings spans 163.5° clockwise from 268.6°. It accounts for **0.197 km³ (13.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

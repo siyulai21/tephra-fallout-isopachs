@@ -2,7 +2,7 @@
 
 The [coastal extension](west/README.md) documents the new mainland observation at Chumildén, the reason to exclude the ship's numerical depth from Talcán and the original Chilean reports and gazetteers. The following register applies to the earlier 328 sites, all retained.
 
-[Original file identifiers, dates and SHA-256](originals.csv) · [Checksums of the reusable evidence](SHA256SUMS) · [Field decisions](../../audits/chaiten-2008/README.md) · [Survey search record](../../audits/chaiten-2008/SEARCH_AND_GAPS.md)
+[Original file identifiers, dates and SHA-256](originals.csv) · [Checksums of the reusable evidence](SHA256SUMS) · [Field decisions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/README.md) · [Survey search record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/SEARCH_AND_GAPS.md)
 
 The 36 entries in `originals.csv` identify the editions inspected. `local_name` is a reproducible scratch filename. `public_locator` gives a public landing page or download. Obtain the stated edition under its own terms. A repository cover page or replacement supplementary file can change the hash, PDF page numbers and figure paths. If a hash differs, check which edition changed before updating any marks. Do not store private papers, page crops or account-specific links in this project.
 
@@ -10,18 +10,18 @@ The 36 entries in `originals.csv` identify the editions inspected. `local_name` 
 
 | Keys in originals.csv | Factual records | Location in the source |
 |---|---|---|
-| W | [Appendix G](Watt-G.csv), [photographs](Watt-photos.csv), [Fig. 5.3 paths](../../audits/chaiten-2008/watt/README.md) | DPhil pp. 353–355, PDF 189–191, both groups of four columns, and figure captions in the Chaitén chapter. Thickness in mm. |
+| W | [Appendix G](Watt-G.csv), [photographs](Watt-photos.csv), [Fig. 5.3 paths](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/watt/README.md) | DPhil pp. 353–355, PDF 189–191, both groups of four columns, and figure captions in the Chaitén chapter. Thickness in mm. |
 | M, M1, M2 | [Both supplements](Martin-S1-S2.csv) | Seven lake-survey columns in supplementary Table 1 and 50 vegetation entries in Table 2. Parentheses retain the later resurvey. |
 | A3 | [UTM](Alfano-thesis-sites.csv), [cells](Alfano-thesis-cells.csv), [second reading](Alfano-thesis-check.txt) | [UNIGE 18489](https://archive-ouverte.unige.ch/unige:18489), pp. 82–87, PDF 101–106 including the repository cover. Tables A3.1–6. Layer thickness in cm. |
 | A11 | [Location map](Alfano-1.csv), [logs](Alfano-bars.csv), [contacts](Alfano-contacts.csv), [phase labels](Alfano-4.csv), [composite symbols](Alfano-5-markers.csv), [labels](Alfano-5-labels.csv), [leaders](Alfano-5-leaders.csv), [associations](Alfano-5-links.csv) | [UNIGE 30282](https://archive-ouverte.unige.ch/unige:30282), Figs. 1–5 on PDF pages 4, 5, 7, 10 and 11. [Location rereads](Alfano-1-reread.csv) and [log assignments](Alfano-2-3.csv) preserve manual decisions. |
-| A16, A16-S1, A16-S2 | [SM1.A](Alfano-SM1.A.csv), [SM2](Alfano-SM2.csv), [load inversion](../../audits/chaiten-2008/loads/README.md), [cross-plots](../../audits/chaiten-2008/loads/crosschecks/README.md) | Supplementary PDF pp. 1–2 and spreadsheet `Convolution` C:X proximal and Y:BN distal. Raw OOXML values in rows 21, 22 and 26. Keep printed mass units and coordinates separate. |
+| A16, A16-S1, A16-S2 | [SM1.A](Alfano-SM1.A.csv), [SM2](Alfano-SM2.csv), [load inversion](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/loads/README.md), [cross-plots](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/loads/crosschecks/README.md) | Supplementary PDF pp. 1–2 and spreadsheet `Convolution` C:X proximal and Y:BN distal. Raw OOXML values in rows 21, 22 and 26. Keep printed mass units and coordinates separate. |
 | S, J, P | [Transects](Swanson-4.csv), [sections](sections.csv), [first and second picks](figure-picks.csv) | Swanson Tables 2 and 4, Figs. 1–2, Major Fig. 12, Pierson Figs. 1–2 and section descriptions listed by page. |
 | D, O | [Fall samples](Durant-2.csv) | Durant Table 2. Keep printed time, degrees and date anomalies. Check Osores for the same eruption and model inputs. |
 | GB, TH, TA, B1–B3 | [Sample provenance](Shovel-provenance.csv) | Chemical signatures, sample codes, coordinate and locality conflicts. Page and table details accompany the field decisions. |
 | AG0, AG, LA, SOIL | [Farm reports](Craig-farms.csv), [sampling sites](La-Manna-1.csv), [soil profiles](Forest-profiles.csv), [micromorphology](Forest-micromorphology.csv) | Craig supplementary PDF p. 6, La Manna Table 1 and Mendeley data v2. Preserve the decimal commas and separate sample hierarchies. |
-| SA, SA1, VR, RV, FU | [Port records](Salgado-ports.csv), [forest plots](../../audits/chaiten-2008/forest/README.md) and [evidence ledger](../../audits/chaiten-2008/localities.csv) | Regional checks for distal fallout, vegetation, rivers and lakes. |
+| SA, SA1, VR, RV, FU | [Port records](Salgado-ports.csv), [forest plots](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/forest/README.md) and [evidence ledger](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/localities.csv) | Regional checks for distal fallout, vegetation, rivers and lakes. |
 | A12, MAV, GVP | Chronology, comparisons and vent | Companion paper, later summary and the Global Volcanism Program Chaitén record, volcano 358041. |
-| DEM, DEM-S, DEME, DEME-S | [Registration materials](../../audits/chaiten-2008/GEOMETRY.md) | Four GLO-30 tiles for the two western longitude bands, 72–73° W and 71–72° W, over 42–44° S. |
+| DEM, DEM-S, DEME, DEME-S | [Registration materials](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/GEOMETRY.md) | Four GLO-30 tiles for the two western longitude bands, 72–73° W and 71–72° W, over 42–44° S. |
 
 ## Verify the field data without external documents
 
@@ -61,9 +61,9 @@ python -m benchmarks.andes_chaiten_registration --dem \
 python -m benchmarks.andes_chaiten_terrain5 "$CARDS" --dem "$ORIGINALS"
 ```
 
-The A3 extractor checks the layer rules crossing each heading in the sideways tables. Station order runs along decreasing y and layer order along increasing x in native unrotated PDF coordinates. The A11 extractor reads the printed paths, text and glyph positions, writes five numbered pages and a `native-index.csv` for 526 pairs of unmarked and marked crops. Coordinates refer to the native page, from the top left at 72 points per inch. A1 raw pixels are related to their actual image rectangle on PDF page 4. The other panels use PDF points directly. At a map mark the crop extends 45 points to either side and 35 up and down, rendered at 8 pixels per point. Each section crop extends 30 points to either side of the bar and from y=341 to 731 at 4 pixels per point. The marked version overlays the actual source raster. The paired images and full pages stay with the reader. The [public index](../../audits/chaiten-2008/visual-check/README.md) carries the equivalent assignments, station diagrams and decisions.
+The A3 extractor checks the layer rules crossing each heading in the sideways tables. Station order runs along decreasing y and layer order along increasing x in native unrotated PDF coordinates. The A11 extractor reads the printed paths, text and glyph positions, writes five numbered pages and a `native-index.csv` for 526 pairs of unmarked and marked crops. Coordinates refer to the native page, from the top left at 72 points per inch. A1 raw pixels are related to their actual image rectangle on PDF page 4. The other panels use PDF points directly. At a map mark the crop extends 45 points to either side and 35 up and down, rendered at 8 pixels per point. Each section crop extends 30 points to either side of the bar and from y=341 to 731 at 4 pixels per point. The marked version overlays the actual source raster. The paired images and full pages stay with the reader. The [public index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/visual-check/README.md) carries the equivalent assignments, station diagrams and decisions.
 
-The manual evidence includes figure transcription and text interpretation. Byte-identical table checks do not independently establish a station name, a marker's meaning, how much reworking occurred or the correctness of a published layer boundary. Consult the independent readings and [open decisions](../../audits/chaiten-2008/SEARCH_AND_GAPS.md) when revisiting those judgments.
+The manual evidence includes figure transcription and text interpretation. Byte-identical table checks do not independently establish a station name, a marker's meaning, how much reworking occurred or the correctness of a published layer boundary. Consult the independent readings and [open decisions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/SEARCH_AND_GAPS.md) when revisiting those judgments.
 
 ## Open figure sources and attribution
 
@@ -82,7 +82,7 @@ pdfimages -f 3 -l 3 -j "$ORIGINALS/Pierson-2013.pdf" pierson
 pdfimages -f 5 -l 5 -j "$ORIGINALS/Pierson-2013.pdf" pierson-fig2
 ```
 
-The [forest audit](../../audits/chaiten-2008/forest/README.md#attribution-and-replay) gives an additional CC BY 4.0 figure, citation, page, source image checksums and extraction command for Moreno-Gonzalez et al. (2025).
+The [forest audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/forest/README.md#attribution-and-replay) gives an additional CC BY 4.0 figure, citation, page, source image checksums and extraction command for Moreno-Gonzalez et al. (2025).
 
 ## Terrain
 

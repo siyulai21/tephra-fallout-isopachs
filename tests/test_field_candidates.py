@@ -107,26 +107,19 @@ def test_aniakchak_preserves_each_incomplete_bed_and_interval():
                 assert obs[col] == mapped[col]
 
 
-def test_identify_the_lake_panel_even_when_counts_tie():
-    import csv
-    import io
-
-    from benchmarks import andes_chaiten_teo as teo
-
-    entry = fixture_entry(dict(
-        file=f"replay/{teo.FITTING.name}", reported_file=f"replay/{teo.REPORTED.name}",
-        audit="audits/chaiten-2008/teo/provenance.json", audit_case="principal",
-        archive_evidence="audits/chaiten-2008/teo/archive-sites.json",
-    ))
-    assert entry["sites"] == 330
+def test_candidate_identity_does_not_rely_on_site_count(tmp_path):
+    entry = example()
     bodies = fc.inputs(entry, fc.ROOT / "data")
-    for kind in ("file", "reported_file"):
-        rows = list(csv.DictReader(io.StringIO(bodies[kind].decode("utf-8-sig"))))
-        assert [r["EvidenceID"] for r in rows[-2:]] == ["S18-Chumilden", "LT-LTT-1"]
-        assert float(rows[-1]["Thickness"]) == 3
-    receipt = json.loads(bodies["audit"])
-    assert receipt["cases"]["principal"]["sha256"] == entry["sha256"]["reported_file"]
-    assert receipt["fitting_sha256"] == entry["sha256"]["file"]
+    for role, data in bodies.items():
+        path = tmp_path / entry["record"][role]
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(data)
+    assert fc.inputs(entry, tmp_path) == bodies
+    table = tmp_path / entry["record"]["file"]
+    header, first, second, *rest = table.read_bytes().splitlines(keepends=True)
+    table.write_bytes(b"".join([header, second, first, *rest]))
+    with pytest.raises(ValueError, match="Wrong edition"):
+        fc.inputs(entry, tmp_path)
 
 
 def test_standalone_no_history_no_results_or_packages(tmp_path):

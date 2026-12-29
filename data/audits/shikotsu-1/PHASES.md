@@ -2,7 +2,7 @@
 
 [Obihiro](obihiro.md) adds 21 bounded Spfa1 beds and one open minimum to the [Taishō edition](taisho.md). The [phase register](../../inputs/shikotsu-1-phases.csv) now holds 366 readings at 358 sections, including three sections outside the quantitative survey. The Obihiro logs constrain the local pumice package. They do not resolve the individual pulses or verify that every eruptive phase reached these sites.
 
-**Current primary survey** · [355 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/steered-phase-shapes/deposit.png)
+**Current primary survey** · [355 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1)
 
 [The 1996 guide](outcrops.md) identifies the pumice below Spfl at S071 and S072, two measured 15 cm beds in partial sections. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-fitting.csv)
 
@@ -12,7 +12,7 @@
 
 **Earlier reconstruction.** Correcting the source page for S129 changes only the input citation. The new run reproduces every value in the median field, the **155.047 km³** bulk volume and all three holdout results. The median at S129 is 48.6 cm, above the logged 10–40 cm. Earlier comparisons below retain their original targets and methods.
 
-**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/README.md)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
 
 The [Pacific core review](README.md#pacific-core-corrections), 360 cm Opoppu minimum and six basal packages fitted at their minima are unchanged. The map gives 244 cm against the Fumonke minimum of 140 cm. Adding this near-source exposure moves Y00-080 into the outer holdout. The measured loss there changes from 1.631 to 1.622. The 95% intervals now cover 62 of 63 measured beds in that band, up from 60 of 62.
 
@@ -202,7 +202,7 @@ The expanded median gives 459 cm at Opoppu against the 360 cm minimum and 12.0 c
 
 ## Regional fit after the field review
 
-The [current map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png) uses 296 regional observations. There are 307 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [154.6924 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) to **155.0469 km³**. Exploratory omission of `H01-GZ` keeps the Bibi record and both Kondo sections. The median integral becomes 154.905 km³. This checks the effect of giving the nearby pit a separate observation. The field descriptions determine inclusion. Each check removes the named rows before fitting, without moving neighbouring sites. Use the primary model and the same whole-Earth integration settings.
+The [archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/README.md) uses 296 regional observations. There are 307 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [154.6924 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) to **155.0469 km³**. Exploratory omission of `H01-GZ` keeps the Bibi record and both Kondo sections. The median integral becomes 154.905 km³. This checks the effect of giving the nearby pit a separate observation. The field descriptions determine inclusion. Each check removes the named rows before fitting, without moving neighbouring sites. Use the primary model and the same whole-Earth integration settings.
 
 The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sampled Pacific. Medians of 330 cm at Gozensui and 309 cm at Shizukawa fall below the 490 cm minimum and 670 cm borehole reading. At Karumai 218 cm falls below the graphical 230–250 cm bracket. Retain the distal minimum warning.
 

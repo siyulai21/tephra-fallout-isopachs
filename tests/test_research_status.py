@@ -5,10 +5,11 @@ import csv
 import pytest
 
 from benchmarks.research_status import (
-    check_extent, check_files, check_rows, check_sources, check_summary, digest, status,
+    check_extent, check_files, check_rows, check_sources, check_summary, digest, document, read_table, status,
 )
 from benchmarks.verify_sources import CHECKS, SENSITIVITY, plan, validate
 from benchmarks.wrapped_angular import wrapped_records
+from scripts import publish_catalogue as catalogue
 from src.empirical_isopach.core.catalog import datasets
 
 
@@ -95,18 +96,26 @@ def test_recovery_detects_damaged_receipts_and_missing_files(tmp_path):
         check_files(tmp_path, {"../wrong": "0"}, verify=False)
 
 
-def test_catalogue_status_includes_warnings_without_hiding_checked_cases(published_artifacts):
+def _published_inventory(record):
+    folder = catalogue.folder_for(record)
+    receipt = document(folder, "artifacts.json")
+    probe = document(folder, "archive-probes.json")
+    return check_sources(record, catalogue.ROOT / "data", receipt["identity"], probe)
+
+
+def test_catalogue_status_includes_warnings_without_hiding_checked_cases():
     records = datasets()
-    result = status(records)
-    assert not result["errors"]
-    archived = sorted(wrapped_records(records), key=lambda r: r["slug"])
-    for row, record in zip(result["cases"], archived, strict=True):
-        assert row["slug"] == record["slug"]
-        if row["slug"] == "calbuco-2015":
-            assert row["sites"] == 205
-        assert ("source audit pending" in row["warnings"]) == ("audit" not in record)
-        assert (row["inventory_sha256"] is not None) == ("archive_evidence" in record)
-        assert 0 <= row["beyond_farthest"] <= row["outside_hull"] + 1e-9
+    rows = read_table(catalogue.SUMMARY)
+    assert rows.keys() == {record["slug"] for record in records}
+    for record in records:
+        row = rows[record["slug"]]
+        folder = catalogue.folder_for(record)
+        report = document(folder, "report.json")
+        assert int(row["observations"]) == report["observations"]
+        assert row["source_audit_pending"] == str(not record.get("audit"))
+        assert row["warnings"] == catalogue.caution(document(folder, "deposit.json"), report)
+        assert (_published_inventory(record) is not None) == ("archive_evidence" in record)
+        assert 0 <= float(row["section_tail_km3"]) <= float(row["principal_volume_km3"])
 
 
 def test_davis_check_runs_with_the_full_case_and_respects_case_selection():
@@ -205,18 +214,19 @@ def test_bad_survey_structure_cannot_report_consistent_cases(tmp_path, body):
     assert not report["cases"] and list(report["errors"]) == ["extent"]
 
 
-def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch, published_artifacts):
+def test_published_inventory_drift_is_local_to_the_affected_case(monkeypatch):
     from benchmarks import research_status
 
     records = datasets()
-    archived = wrapped_records(records)
-    changed = next(r for r in archived if r.get("archive_evidence"))
-    path = research_status.ROOT / "data" / changed["archive_evidence"]
+    changed = next(r for r in records if r.get("archive_evidence"))
+    path = catalogue.ROOT / "data" / changed["archive_evidence"]
     monkeypatch.setattr(research_status, "digest", lambda p: "a" * 64 if p == path else digest(p))
-    report = status(records)
-    assert list(report["errors"]) == [changed["slug"]]
-    assert "inventory" in report["errors"][changed["slug"]]
-    assert len(report["cases"]) + 1 == len(archived)
+    for record in records:
+        if record == changed:
+            with pytest.raises(ValueError, match="inventory"):
+                _published_inventory(record)
+        else:
+            _published_inventory(record)
 
 
 @pytest.mark.parametrize("change", ["reorder", "substitute", "count", "repeat", "true", "survey"])

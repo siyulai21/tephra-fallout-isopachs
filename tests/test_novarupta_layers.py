@@ -76,7 +76,12 @@ def test_same_layer_marginals_can_give_different_tails():
 
 
 def test_inside_radius_lower_bound_survives_numerical_and_rounding_errors():
-    row = pd.read_csv(draws.ROOT / "comparisons/survey-extent.csv").set_index("eruption").loc[draws.SLUG]
+    from benchmarks.wrapped_angular import wrapped_records
+    from benchmarks.wrapped_angular.survey_extent import case_result
+    from src.empirical_isopach.core.catalog import datasets
+
+    record, = [r for r in wrapped_records(datasets()) if r["slug"] == draws.SLUG]
+    row = pd.Series(case_result(record))
     low, high = report(draws.PACKET)["below_km3"]
     assert low < row.thin_km3 < high
     # Direct check inside a slightly smaller disk, independent of the hull integrator.

@@ -1,6 +1,6 @@
 # Novarupta 1912 · Where does the extra fallout go?
 
-[Map and field evidence](../../eruptions/novarupta-1912/README.md) · [Original studies and arithmetic](READINGS.md) · [All 35 maps](../survey-extent.md#is-thin-fallout-always-far-away) · [Study design](PLAN.md)
+[Map and field evidence](../../eruptions/novarupta-1912/README.md) · [Original studies and arithmetic](READINGS.md) · [All 35 maps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/fea776a7dbccc85af3688a57fa5afac9869ffbed/comparisons/README.md#catalogue-results) · [Study design](PLAN.md)
 
 **A smaller outer tail alone cannot bring the map into agreement with the 1992 layer curves.** The median map puts 6.62 km³ where the whole deposit is thinner than 1 cm. Even inside the radius of the farthest station it puts 2.01 km³ there. The corresponding limit from the four published thinning curves is **1.86 km³ for the entire deposit**, allowing for rounding and any overlap.
 
@@ -38,7 +38,7 @@ The [printed volumes](READINGS.md#which-volume) give the sharper estimate of the
 | Outside that hull but within 643.18 km | 1.858 |
 | Beyond the farthest site at 643.18 km | 4.607 |
 
-Radius is measured in the [equal-area chart](../survey-extent.md#quantities-and-limitations). All of the exterior is thinner than 1 cm. The interior alone contributes 5.072 km³ to $C$. Cutting the exterior to 27.3% of its volume could match **17.18 km³ overall**. Even deleting it entirely leaves too much in the first centimetre. A direct [integration bound](../../tests/test_novarupta_layers.py) at just 643 km puts $D$ between 2.0065 and 2.0199 km³. The hull by itself leaves ample room for reconciliation.
+Radius is measured in the [equal-area chart](https://github.com/siyulai21/tephra-fallout-isopachs/blob/fea776a7dbccc85af3688a57fa5afac9869ffbed/comparisons/README.md#catalogue-results). All of the exterior is thinner than 1 cm. The interior alone contributes 5.072 km³ to $C$. Cutting the exterior to 27.3% of its volume could match **17.18 km³ overall**. Even deleting it entirely leaves too much in the first centimetre. A direct [integration bound](../../tests/test_novarupta_layers.py) at just 643 km puts $D$ between 2.0065 and 2.0199 km³. The hull by itself leaves ample room for reconciliation.
 
 The [historical area check](READINGS.md#how-large-was-the-1-cm-footprint) finds a second problem. The paper reports 120,000 km² above 1 cm, the figure suggests roughly 219,000 km² and the grid gives 305,739 km². At the grid area, the upper limit on $C$ alone implies $D\le 1.383$ km³. The main comparison needs no choice of historical area.
 

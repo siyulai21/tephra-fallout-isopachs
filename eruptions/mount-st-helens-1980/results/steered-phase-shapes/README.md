@@ -6,7 +6,7 @@
 
 **Check before use.** Limited contour support (extended-perimeter). The 0.5 cm line encloses only 193/276 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
-![Median isopachs at three scales](deposit.png)
+[Open the interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980) for the whole section and any supported phases. The statistics here describe the source survey.
 
 ## Withheld field observations
 

@@ -23,9 +23,9 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#maca-mac1/Survey) · Entire MAC1 fall from basal dark ash through light pumice, including distal D3
+Entire MAC1 fall from basal dark ash through light pumice, including distal D3
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 14 observations · **2.442 km³ of bulk fallout** includes 0.9683 km³ inside the 4 cm isopach and 1.473 km³ (60.3%) in the segmented exponential tail. The sparse-brackets screen retains 5 ranks. The outermost 5 set the initial slope. A single exponential fitted over one doubling gives 1.984 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 2.442 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -34,8 +34,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/maca-mac1-phases.csv) · [14 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 1 partial
 
 Provisional. All 14 sites lie inside the 2 cm loop. The three nested contours extend east across the lakes, with little western control at either closer scale. The median at La Trapananda is 4.44 cm against 3–4 cm. Only 9.3% of the terminal 4 cm perimeter lies within the station hull. Sparse brackets and a conditional fjord ceiling leave the tail, 60% of the volume, poorly constrained. Distal coverage is 2/4. **Limited contour support (sparse-brackets). More than half of the estimate depends on extrapolation.**
-
-![Macá MAC1 (Chile) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 2 cm outer contour encloses 14 of 14 accepted records. The largest gap between station bearings spans 300.9° clockwise from 154.6°. It accounts for **1 km³ (41.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

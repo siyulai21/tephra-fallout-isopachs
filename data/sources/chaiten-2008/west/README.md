@@ -1,6 +1,6 @@
 # Western Chaitén evidence
 
-[Source editions and exact query URLs](originals.csv) · [Dated reports and source units](dispatches.csv) · [Geographic features](places.csv) · [Checksums](SHA256SUMS) · [Independent reading checklist](../../../audits/chaiten-2008/west/CHECKLIST.md)
+[Source editions and exact query URLs](originals.csv) · [Dated reports and source units](dispatches.csv) · [Geographic features](places.csv) · [Checksums](SHA256SUMS) · [Independent reading checklist](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/CHECKLIST.md)
 
 ## Observation
 

@@ -43,9 +43,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#raluan-scoria/Survey) · Entire basaltic Raluan Scoria Fall Member
+Entire basaltic Raluan Scoria Fall Member
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 26 observations · **0.1619 km³ of bulk fallout** includes 0.1408 km³ inside the 9.51 cm isopach and 0.0211 km³ (13.0%) in the segmented exponential tail. The quarter-perimeter screen retains 11 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 0.1601 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 0.1619 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -54,8 +54,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/raluan-scoria-phases.csv) · [26 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 24 complete, 2 partial
 
 The tight eastern edge tracks the coastline and the contours open west-southwest. Most sites lie south of the inferred axis, leaving the northern flank poorly sampled. **Sparse training data required radial predictions in 1 held-out fold.**
-
-![Raluan Scoria (New Britain, Papua New Guinea) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 25 of 26 accepted records. The largest gap between station bearings spans 291.2° clockwise from 285.9°. It accounts for **0.0522 km³ (32.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 

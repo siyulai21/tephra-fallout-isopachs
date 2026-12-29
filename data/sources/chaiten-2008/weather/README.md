@@ -1,6 +1,6 @@
 # Weather and viewing evidence for western Chaitén
 
-**These are diagnostics of transport and possible remobilization. No image or weather observation enters the thickness table.** See the [transport audit](../../../audits/chaiten-2008/west/transport/README.md), [finer ERA5 fields](../era5/README.md), [path inputs](../kinematics/README.md) and [station evidence](../west/README.md).
+**These are diagnostics of transport and possible remobilization. No image or weather observation enters the thickness table.** See the [transport audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/README.md), [finer ERA5 fields](../era5/README.md), [path inputs](../kinematics/README.md) and [station evidence](../west/README.md).
 
 [Original requests, files, sizes and SHA-256](originals.csv) · [Pressure and sigma winds](wind-grids.csv.gz) · [Hourly near-surface data](surface.csv.gz) · [Visual readings](scenes.csv) · [Candidate acquisition metadata](granules.csv).
 
@@ -28,9 +28,9 @@ Support for the Twentieth Century Reanalysis Project dataset is provided by the 
 | 858340 | Isla Huafo | 74.833 | 43.567 | 0 |
 | 858360 | Alto Palena | 71.817 | 43.617 | 41 |
 
-These are station-history locations. The 858300 observation file uses a different longitude, about 1.39 km west of the history entry. The 2008 WMO number also appears in the revised DMC airport catalogue. See the [station identity and report check](../../../audits/chaiten-2008/west/transport/rain/airport/README.md) before assigning the historical reports to a particular instrument.
+These are station-history locations. The 858300 observation file uses a different longitude, about 1.39 km west of the history entry. The 2008 WMO number also appears in the revised DMC airport catalogue. See the [station identity and report check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/rain/airport/README.md) before assigning the historical reports to a particular instrument.
 
-The [2008 Ancud/Pupelde file](https://www.ncei.noaa.gov/pub/data/noaa/2008/858180-99999-2008.gz) returned HTTP 404. The Isla Huafo annual file returned no records during the window. Neither contributes a negative observation. The IGRA period archive is continually updated. We preserve a [digest of the actual 36-day block](../../../audits/chaiten-2008/west/transport/wind/igra-period.sha256) in addition to the whole-file digest.
+The [2008 Ancud/Pupelde file](https://www.ncei.noaa.gov/pub/data/noaa/2008/858180-99999-2008.gz) returned HTTP 404. The Isla Huafo annual file returned no records during the window. Neither contributes a negative observation. The IGRA period archive is continually updated. We preserve a [digest of the actual 36-day block](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/wind/igra-period.sha256) in addition to the whole-file digest.
 
 ## Modeled local weather
 
@@ -45,7 +45,7 @@ These data run through 5 June 23 UTC. Airfield, vent, intermediate and village a
 We acknowledge the use of imagery from [NASA EOSDIS Global Imagery Browse Services](https://www.earthdata.nasa.gov/engage/open-data-services-software/global-imagery-browse-services) and acquisition metadata from the [NASA Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), with MODIS Terra and Aqua data supplied by [LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/). The project stores readings and derived statistics. The WMS true-color renderings remain at GIBS. Obtain them via the registered requests. A daily rendering can blend several swaths.
 
 * One WMS 1.1.1 display per platform per UTC date over 75–70°W, 44.2–41.2°S, EPSG:4326, 1344 × 1080 pixels. Readings are qualitative interpretations of shape and contrast. `sector` concerns visibility across the study area (clear, partial, blocked). `apparent` names a feature's extension from the vent area or an ambiguous, hidden or absent feature. These are neither calibrated reflectances nor ash labels.
-* CMR granule metadata for MOD03 (C1379767668-LAADS), MOD02QKM (C1378579425-LAADS), MYD03 (C1379841358-LAADS), MYD02QKM (C1379759127-LAADS), version 6.1. The search box 72.83–72.63°W, 42.88–42.48°S spans both points. Daytime geolocation and radiance granules pair by platform, exact times and identical footprint vertices. The factual table uses CMR IDs and the four corner coordinates in original order. We did not process raw Level 1 radiances. See the [acquisition and parallax audit](../../../audits/chaiten-2008/west/transport/modis/README.md) for viewing uncertainty.
+* CMR granule metadata for MOD03 (C1379767668-LAADS), MOD02QKM (C1378579425-LAADS), MYD03 (C1379841358-LAADS), MYD02QKM (C1379759127-LAADS), version 6.1. The search box 72.83–72.63°W, 42.88–42.48°S spans both points. Daytime geolocation and radiance granules pair by platform, exact times and identical footprint vertices. The factual table uses CMR IDs and the four corner coordinates in original order. We did not process raw Level 1 radiances. See the [acquisition and parallax audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6964d35c8ba4e8b76575727ebc828cd6692d620e/data/audits/chaiten-2008/west/transport/modis/README.md) for viewing uncertainty.
 
 ## Reproduction
 

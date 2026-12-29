@@ -50,9 +50,9 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Source survey comparison
 
-[Open the survey map](https://siyulai21.github.io/tephra-fallout-isopachs/#middle-pumice/Survey) · MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash
+MP-A (including basal Aspronisi fall) and MP-C, with undifferentiated marine ash
 
-The figure, uncertainty, geological review and sensitivity tests below apply to this survey target.
+The uncertainty, geological review and sensitivity tests below apply to this survey target.
 
 **[Steered Phase Shapes](../../docs/methods/steered-single-field.md)** · 35 observations · **3.799 km³ of bulk fallout** includes 1.825 km³ inside the 8 cm isopach and 1.974 km³ (52.0%) in the segmented exponential tail. The extended-perimeter screen retains 23 ranks. The outermost 9 set the initial slope. A single exponential fitted over one doubling gives 3.621 km³. Outside that anchor each line follows the native SPS contour enclosing the area required by the segmented law. Integrating the mapped field gives 3.799 km³. The station table separates the native fit from this continuation. Withheld scores evaluate the native fit.
 
@@ -61,8 +61,6 @@ The figure, uncertainty, geological review and sensitivity tests below apply to 
 [Phase observations](../../data/inputs/middle-pumice-phases.csv) · [35 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 30 partial
 
 The 4 cm outline encloses 32 of 35 sites. Thick pumice follows the east rim. The outer lobe runs southwest toward Crete despite sparse offshore control. The tentative 4 cm Anafi assignment shifts the segmented tail anchor. **Limited contour support (extended-perimeter). More than half of the estimate depends on extrapolation.**
-
-![Middle Pumice (Santorini, Greece) at full, proximal and intermediate scales](results/steered-phase-shapes/deposit.png)
 
 The 4 cm outer contour encloses 32 of 35 accepted records. The largest gap between station bearings spans 69.7° clockwise from 288.8°. It accounts for **0.0974 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
