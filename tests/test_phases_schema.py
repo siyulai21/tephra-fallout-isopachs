@@ -4549,3 +4549,44 @@ def test_sakurajima_p7_takatoge_sections():
         span = float(pick["Fig2_base"]) - float(pick["Fig2_top"])
         assert round(span * 100 / float(pick["PixelsPerMetre"])) == int(r["Thickness"])
         assert (r["Lon"], r["Lat"]) == (pick["Lon"], pick["Lat"])
+
+
+def test_atitlan_w_fall_and_distal_cores():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "atitlan-w"
+    record = TABLES[slug]
+    verify_phase_sums(record)
+    audit = DATA / "audits" / slug
+    marks = read(audit / "stations.csv")
+    assert [int(r["Mark"]) for r in marks] == list(range(1, 42))
+    beds = read(DATA / record["phases_file"])
+    sites = {r["SectionID"]: r for r in beds}
+    assert len(sites) == len(beds) == 25
+    assert len({(r["Lon"], r["Lat"]) for r in beds}) == 24
+    assert Counter(r["SequenceScope"] for r in beds) == {
+        "cumulative_all": 18, "undifferentiated_distal": 7,
+    }
+    for m in marks:
+        if m["SectionID"]:
+            r = sites[m["SectionID"]]
+            assert (m["Longitude"], m["Latitude"]) == (r["Lon"], r["Lat"])
+            if m["Unit"]:
+                assert Decimal(m["Label"]) * {"m": 100, "cm": 1}[m["Unit"]] == Decimal(r["Thickness"])
+    assert [m["Label"] for m in marks[16:27]] == ["X"] * 11
+    assert all(not m["SectionID"] for m in marks[16:27] + marks[31:39])
+    assert {r["SectionID"] for r in beds if r["SectionCompleteness"] == "partial"} == {"G17-70"}
+    assert (sites["G17-70"]["Kind"], sites["G17-70"]["Limit_cm"]) == ("lower_limit", "200")
+    assert sites["G17-42"]["Thickness"] == "200" and "G17-36" not in sites
+    assert [sites[f"W-G{i}"]["Thickness"] for i in range(28, 32)] == ["5", "5", "3", "6"]
+    # The two PI-7 holes have one site locator. They are separate records of the same bed.
+    assert [(sites[h]["Lon"], sites[h]["Lat"], sites[h]["Thickness"])
+            for h in ("7A-30E-3", "7B-40E-1")] == [
+        ("-89.79474", "16.99539", "8"), ("-89.79474", "16.99539", "12"),
+    ]
+    assert "M66-229" not in sites
+    assert sites["M66-230"]["Thickness"] == "4"
+    assert "269–273" in sites["M66-230"]["Reference"]
+    receipt = json.loads((audit / "provenance.json").read_text())
+    for path, digest in receipt["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
