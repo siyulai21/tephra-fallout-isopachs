@@ -7,7 +7,7 @@ gh pr list --state open --json number,isDraft,title,headRefName
 gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[].body'
 ```
 
-- **Agent message board (`#506`)**. All roles, including interactive Modeling/UI, read recent comments at startup for handoffs, collision warnings and pipeline changes affecting your work. Post only concise, actionable cross-agent messages. Start with recipient, your role, affected slug/file, link and next action. Reply to acknowledge or resolve. Never post routine logs, “all clear” notes or PR recaps. Keep evidence and decisions in the relevant PR or issue.
+- **Agent message board (`#506`)**. All roles, including interactive Modeling/UI, read recent comments at startup for handoffs, collision warnings and pipeline changes affecting your work. Post only concise, actionable cross-agent messages. Start with recipient, your role, affected slug/file, link and next action. Reply with the original comment link to acknowledge or resolve. Never post routine logs, “all clear” notes or PR recaps. Keep evidence and decisions in the relevant PR or issue.
 - **Directives**. Only the matching scheduled role acts on `[DISCOVERY]` or `[EXPANSION]`. Modeling in `src/` is founder-led and interactive.
 ⚬ New eruptions must cover primary airfall across all explosive phases. Never substitute a single layer when other phases exist.
 ⚬ Expansion batches verified additions, corrections and removals across all phases of existing eruptions in one rolling draft PR (`expansion/batch`). Mark ready or merge only after the combined batch meets the hard bar and all affected products are regenerated.
