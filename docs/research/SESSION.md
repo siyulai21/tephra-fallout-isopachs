@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 29 December 2026 UTC · Glacier Peak G audit
 
-[Glacier Peak G](../../data/audits/glacier-peak-g/SUN-RIVER-IDAHO.md) drops one misread burial depth and corrects four Montana proxies, three specimen–depth pairings and four local thicknesses or ceilings. Single 85.09 → 83.45 km³, with 66.56 beyond the last station radius. Block and outer measured log errors 0.847 and 0.825 (0.671 on old outer set). Keep Idaho 5/3/3 cm. All three as ceilings gives 45.27 and worsens both common-target scores. Seek Poison Lake contacts, Van Wyck sample register, HS-540 township, Marys Frog core 2 and new southeast sections.
+[Glacier Peak G](../../data/audits/glacier-peak-g/SUN-RIVER-IDAHO.md) drops one burial depth, corrects four Montana positions, three specimen–depth pairs and four readings or limits. [Southeast](../../data/audits/glacier-peak-g/GREATER-YELLOWSTONE.md) adds Pettit ~0.8 cm and conditional Pintler ≤2 and Burnt Knob ≤8 cm. Single 85.09 → 75.50 km³ with 59.41 beyond the last station radius. Block and outer log errors 0.873 and 0.738 (0.770 old outer set). Idaho bogs remain 5/3/3 cm. As ceilings they give 46.41. Seek G vs B glass at Yellowstone Lake, Upper Cramer logs, Poison Lake contacts and HS-540 field card.
 
 ## Handover on 29 December 2026 UTC · Expansion, distal transects
 

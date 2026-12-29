@@ -56,19 +56,21 @@ Read the quarter descriptions in H13 from the inside out. Compare [Fig. 2, H4–
 
 ## What the bounds would change
 
-These are exploratory trials. Hold the revised coordinates, eruption assignments and all other observations fixed. For each of the eight subsets of the three bogs, replace only the chosen measurements by upper limits at the same values. Keep the same spatial folds. Compare the segmented whole-section predictions against identical measured targets outside the three bogs. Exclude all three from scoring in every run, including the baseline. Mean absolute log error is lower for closer predictions.
+These are exploratory trials. Hold the revised coordinates, eruption assignments and all other observations fixed, including [Pettit, Pintler and Burnt Knob](GREATER-YELLOWSTONE.md). For each of the eight subsets of the three bogs, replace only the chosen measurements by upper limits at the same values. Keep the same spatial folds. Compare the segmented whole-section predictions against identical measured targets outside the three bogs. Exclude all three from scoring in every run, including the baseline. Mean absolute log error is lower for closer predictions.
 
-| Bog readings treated as ceilings | Bulk km³ | Block error, 23 targets | Outer error, 5 targets |
+| Bog readings treated as ceilings | Bulk km³ | Block error, 24 targets | Outer error, 6 targets |
 |---|---:|---:|---:|
-| None | 83.45 | 0.805 | 0.825 |
-| McCall | 74.10 | 0.823 | 0.760 |
-| Poison Lake | 73.87 | 0.824 | 0.749 |
-| Van Wyck | 73.28 | 0.823 | 0.749 |
-| McCall and Poison Lake | 60.25 | 0.858 | 0.839 |
-| McCall and Van Wyck | 59.69 | 0.857 | 0.839 |
-| Poison Lake and Van Wyck | 59.31 | 0.855 | 0.816 |
-| All three | 45.27 | 0.900 | 0.947 |
+| None | 75.50 | 0.866 | 0.738 |
+| McCall | 62.14 | 0.869 | 0.963 |
+| Poison Lake | 62.37 | 0.874 | 0.881 |
+| Van Wyck | 61.82 | 0.873 | 0.879 |
+| McCall and Poison Lake | 48.86 | 0.881 | 0.700 |
+| McCall and Van Wyck | 48.50 | 0.881 | 0.699 |
+| Poison Lake and Van Wyck | 48.93 | 0.882 | 0.694 |
+| All three | 46.41 | 0.893 | 0.710 |
 
-See [the numerical results](idaho-tests.csv) for the trial settings, predicted centimetres at each bog and maximum 1 cm reach on the equal-area grid. The five outer measurements favour some single switches while the 23 block measurements favour retaining all three readings. Neither test identifies focusing. Treating all three as ceilings reduces the extrapolated tail from 61.82 to 35.24 km³. The large southeast extension remains poorly constrained.
+See [the numerical results](idaho-tests.csv) for the trial settings, predicted centimetres at each bog and maximum 1 cm reach on the equal-area grid. The 24 block targets favour retaining the three readings. The six outer measurements favour some paired or combined ceilings. Neither test identifies focusing. The three ceilings together reduce the extrapolated tail from 56.67 to 34.64 km³. The large southeast extension remains poorly constrained.
 
-In [the full trial table](sensitivity.csv), `cap-two-lakes` denotes Poison Lake and Van Wyck. `hs91-pod` uses 2.5 cm as a ceiling (82.48 km³), `hs91-point` as a measurement (86.09). `hs87-table` uses the 6.1 cm summary ceiling (83.36), `hs87-lenses` the 3–8 cm interval (87.96). The alternate northern position for HS-540 gives 83.45. Restoring all four S1 HS coordinates alone gives 83.24. Using ceilings for HS-108 and HS-540 gives 72.65, or 39.08 if the three Idaho records are also omitted. The Gibson-only ceiling trial uses 5 cm. No scenario adds a second observation at any of these sites.
+Before the three new lake constraints, the measured and ceiling trials gave 83.45 and 45.27 km³ respectively. Their errors were 0.805 and 0.900 on 23 other block targets and 0.825 and 0.947 on five outer targets. Adding the lakes changes the folds and the outer comparison. Do not read changes in the target set as evidence about sediment transport.
+
+In [the full trial table](sensitivity.csv), `cap-two-lakes` denotes Poison Lake and Van Wyck. `hs91-pod` uses 2.5 cm as a ceiling (74.54 km³), `hs91-point` as a measurement (75.25). `hs87-table` uses the 6.1 cm summary ceiling (75.41), `hs87-lenses` the 3–8 cm interval (81.50). The alternate northern position for HS-540 gives 75.49. Restoring all four S1 HS coordinates alone gives 75.26. Using ceilings for HS-108 and HS-540 gives 63.80, or 33.71 if the three Idaho records are also omitted. The Gibson-only ceiling trial uses 5 cm. No scenario adds a second observation at any of these sites.
