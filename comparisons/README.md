@@ -120,7 +120,7 @@ The [La Palma study](../eruptions/tajogaite-2021/README.md) illustrates why loca
 
 At [Veiðivötn](../data/audits/veidivotn-1477/RESULTS.md) the reconstructed area at 1 cm exceeds the published area by a third. At 10 cm it falls to less than a third of the published area. Integrating just the thickness increments between 2 and 1,000 cm gives 2.36 km³, below the 3.88 km³ minimum implied by the published contours. This comparison needs no extrapolation beyond these contour levels.
 
-The [January 2020 Taal comparison](taal-2020/README.md) checks a published map against its fitted curve. The outer contour encloses about 8,600 km², close to the sum of seven entries. The plot uses the last entry alone, about 3,865 km². See how that choice and the thickness assumed inside the first contour affect three volume estimates. Taal remains outside the fitted catalogue.
+The [January 2020 Taal comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/comparisons/taal-2020/README.md) checks a published map against its fitted curve. The outer contour encloses about 8,600 km², close to the sum of seven entries. The plot uses the last entry alone, about 3,865 km². See how that choice and the thickness assumed inside the first contour affect three volume estimates. Taal remains outside the fitted catalogue.
 
 ## Where predictions fail
 

@@ -54,8 +54,8 @@ def _baseline(record, reference, meta, baseline):
     folder = Path(reference) / record["slug"] / "results" / baseline
     receipt_path = folder / "deposit.json"
     if baseline == FAMILY and not receipt_path.is_file():
-        raise FileNotFoundError(f"Missing Wrapped reference at {folder}. Restore it with "
-                                "scripts/wrapped_archive.py or pass its eruptions directory as --reference.")
+        raise FileNotFoundError(f"Missing Wrapped reference at {folder}. Pass the archived "
+                                "eruption directory as --reference.")
     receipt = json.loads(receipt_path.read_bytes())
     path = folder / "median-grid.npz"
     if receipt["input_sha256"] != meta["input_sha256"] or digest(path) != receipt["median_grid_sha256"]:

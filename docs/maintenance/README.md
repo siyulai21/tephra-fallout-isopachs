@@ -18,23 +18,7 @@ New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/in
 
 Publish interactive maps from the verified web export. Keep historical release assets and their checksums available for replay.
 
-When release assets change, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view "$TAG" --json isDraft,assets` and test the public links. A [local replay](../methods/model-retirement.md#reproduce-or-retrieve-an-older-result) can succeed using Git history even while an upload is missing.
-
-### Upload without a personal token
-
-> **Retired workflow.** The repository no longer provides the draft uploader. The dispatch commands below are obsolete.
-
-For case releases the owner runs `gh workflow run upload-release-assets.yml --ref "$BRANCH" -f build_case="$SLUG"` after reviewing the branch, inputs and rights. Target a new draft at the run’s full head SHA. Download the review and release bundles with `gh run download "$RUN_ID" --dir "$FRESH_DIRECTORY"`. Review both artifact IDs, archive digests and member names. Verify each ZIP against the API digest. Preserve the complete review packet and check the fit, forecasts, receipts, grid, integration sample counts and input identity.
-
-Dispatch the upload on `main` with the numeric **release-assets** artifact ID and draft ID. Use only the reviewed, unexpired artifact from this repository at the draft's exact commit. The artifact must contain one flat set of approved files and a sorted `SHA256SUMS` in the format produced by GNU `sha256sum`. Check transfer rights, verify the artifact against the fitted receipts and compute the SHA-256 of the checksum file independently before dispatch.
-
-```sh
-gh workflow run upload-release-assets.yml --ref main \
-  -f draft_id="$DRAFT_ID" -f artifact_id="$ARTIFACT_ID" \
-  -f manifest_sha256="$REVIEWED_SHA256SUMS_DIGEST"
-```
-
-The [upload script](../../scripts/upload_release_assets.py) stops on extra or conflicting files. It cannot read files from a local checkout during a remote dispatch. Check the returned draft ID, tag, target, asset sizes and hashes, then publish separately. Include the tag and target SHA explicitly when updating a draft. Verify public downloads with an empty destination. Keep older editions recoverable. [Example build](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50472935664) · [Example upload](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50473876310)
+Run `python -m scripts.release_artifacts --relief` to cache and verify regional elevation grids. Repeat with `--offline` to confirm local availability. For a changed section or joint map, run `python -m scripts.build_atlas_fits SLUG` before rebuilding the [atlas index](../atlas-index.json). Verify publication and web assets with `python -m scripts.publish_catalogue --verify` and `python -m scripts.build_catalogue --verify`.
 
 ## Checking a map
 

@@ -68,7 +68,7 @@ python -m scripts.release_artifacts --relief --offline
 
 The default cache is `$XDG_CACHE_HOME/tephra-fallout-isopachs/v0-regional-relief` with `~/.cache` as the fallback base. Set `TEPHRA_RELIEF_CACHE` to select a different directory. Set `TEPHRA_OFFLINE=1` to disable terrain downloads during plotting. The installed package and checkout share the cache.
 
-The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) indexes 89 large review plates. Both releases use GitHub’s tagged source archives with direct links for individual files. Download links in audit guides preserve the original pixels. Run `python -m scripts.wrapped_archive --comparisons` for historical source checks. This restores [the signed plates](audit-plates.sha256) from the pinned replay commit and places verified terrain copies at the paths expected by the archived verifier. Restored files stay outside the Git index and wheel. For the earlier raw scans, download the separately attached `heavy-data-sources-archive-*.tar.gz` from the source release. Extract it at the repository root in a clean checkout as in the [verification workflow](../.github/workflows/tests.yml).
+The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) indexes 89 large review plates. Run `python -m benchmarks.verify_sources` to check registered sources. It retrieves pinned survey inputs and [review plates](audit-plates.sha256) for field checks. Extract the public `heavy-data-sources-archive-*.tar.gz` attachments at the repository root first, as in the [verification workflow](../.github/workflows/tests.yml). Keep local copies out of Git and the wheel.
 
 ## Research packets
 

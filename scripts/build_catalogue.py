@@ -1,4 +1,4 @@
-"""Rebuild the public observation table and the static atlas from a checkout.
+"""Rebuild the public observation table and the interactive atlas from a checkout.
 
 Run python -m scripts.build_catalogue [--verify] at the repository root.
 Published grids suffice. No posteriors, source downloads or refits are needed.
@@ -35,11 +35,7 @@ from src.empirical_isopach.visualization.deposit_maps import colours, observatio
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 MASTER = DATA / "all-observations.csv"
-SUMMARY = ROOT / "docs/catalogue.geojson"
-ISOPACHS = ROOT / "docs/isopachs.geojson"
-ISOPACHS_M_Z = ROOT / "docs/isopachs-m-z.geojson"
-REFERENCES = ROOT / "docs/site-sources.json"
-PHASE_TABLES = ROOT / "docs/phase-tables.json"
+DOCS = ROOT / "docs"
 COLUMNS = ("eruption_slug", "site_id", "lat", "lon", "thickness_cm", "qualifier",
            "source_doi", "lower_cm", "upper_cm", "site_name", "source_row")
 KINDS = ("measurement", "lower_limit", "upper_limit", "interval")
@@ -198,7 +194,7 @@ def feature(slug, kind, coordinates, **properties):
             "geometry": {"type": kind, "coordinates": coordinates}}
 
 
-def map_features(record, meta, rows, coverage):
+def map_features(record, meta, rows, coverage, *, survey_contours=False):
     slug = record["slug"]
     base = ROOT / "eruptions" / slug / "results" / MODEL
     deposit = json.loads((base / "deposit.json").read_bytes())
@@ -323,14 +319,17 @@ def map_features(record, meta, rows, coverage):
         for entry in sites:
             entry[0] = entry[0][len(prefix):]
     yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois, **metadata)
-    field = displayed(read_grid(grid), deposit["terminal"])
     if deposit["terminal"] and "segmented_map" not in deposit:
         raise ValueError(f"Redraw {slug} before exporting the segmented map")
+    # Only the geometry regression suite uses signed survey lines.
+    if not survey_contours:
+        return
+    field = displayed(read_grid(grid), deposit["terminal"])
     for level, paths in contours(field, levels, meta["transform_inv"]):
         yield feature(slug, "MultiLineString", paths, cm=level)
 
 
-def compile_catalogue():
+def compile_catalogue(*, survey_contours=False):
     if data_directory() != DATA:
         raise RuntimeError("Run from the source checkout")
     with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
@@ -351,7 +350,8 @@ def compile_catalogue():
         data, meta = audited_data(record["path"])
         rows = observations(record, set(data.row_ids), sources)
         writer.writerows(rows)
-        vent, stations, *paths = map_features(record, meta, rows, coverage[record["slug"]])
+        vent, stations, *paths = map_features(
+            record, meta, rows, coverage[record["slug"]], survey_contours=survey_contours)
         slug = record["slug"]
         references[slug] = site_sources(record, rows, data)
         # Joint layers already carry all original phase rows, including citations.
@@ -360,25 +360,7 @@ def compile_catalogue():
         sites.extend([vent, stations])
         lines.extend(paths)
 
-    # Keep both layers valid GeoJSON and retain the full station and line precision.
-    def encode(features, **metadata):
-        collection = dict(type="FeatureCollection", contour_policy="segmented-sps-v1", **metadata, features=features)
-        return json.dumps(collection, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
-
-    grids = {v["properties"]["slug"]: v["properties"]["median_grid_sha256"] for v in sites[::2]}
-    def bundle(content):
-        return (json.dumps(content, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
-
-    refs, phases = bundle(references), bundle(phase_tables)
-    summary = encode(sites, columns=COLUMNS, qualifiers=KINDS,
-                     sources_sha256=sha256(refs).hexdigest(), phase_tables_sha256=sha256(phases).hexdigest())
-
-    # Keep whole eruptions together so each layer can verify its own grid editions.
-    def line_layer(second):
-        subset = {slug: digest for slug, digest in grids.items() if (slug >= "m") == second}
-        return encode([f for f in lines if f["properties"]["slug"] in subset], grids=subset)
-
-    return output.getvalue().encode(), summary, line_layer(False), line_layer(True), refs, phases
+    return output.getvalue().encode(), sites, lines, references, phase_tables
 
 
 def same_atlas(published, rebuilt):
@@ -487,7 +469,7 @@ def catalogue_dates():
 
     # Release archives and shallow CI checkouts lack full Git history.
     if not (ROOT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == "true":
-        events = json.loads((SUMMARY.parent / "atlas-index.json").read_bytes())["events"]
+        events = json.loads((DOCS / "atlas-index.json").read_bytes())["events"]
         return ({e["slug"]: e["added"] for e in events},
                 {e["slug"]: e["edited"] for e in events})
     added, edited = {}, {}
@@ -505,15 +487,11 @@ def catalogue_dates():
     return added, edited
 
 
-def web_assets():
-    """Slice the verified public exports, retaining the exact published coordinates."""
-    atlas = json.loads(SUMMARY.read_bytes())
-    references, phase_tables = REFERENCES.read_bytes(), PHASE_TABLES.read_bytes()
-    if (sha256(references).hexdigest() != atlas["sources_sha256"] or
-            sha256(phase_tables).hexdigest() != atlas["phase_tables_sha256"]):
-        raise ValueError("Survey citations and tables belong to a different edition")
-    sources, tables = json.loads(references), json.loads(phase_tables)
-    terrain = json.loads((SUMMARY.parent / "terrain/index.json").read_bytes())
+def web_assets(sites, sources, tables):
+    """Build verified per-eruption downloads directly from the registered surveys."""
+    atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
+                 columns=COLUMNS, qualifiers=KINDS)
+    terrain = json.loads((DOCS / "terrain/index.json").read_bytes())
     with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
         volumes = {r["eruption"]: r for r in csv.DictReader(stream)}
 
@@ -521,23 +499,8 @@ def web_assets():
         return (json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
 
     groups = {}
-    for feature in atlas.pop("features"):
+    for feature in sites:
         groups.setdefault(feature["properties"]["slug"], []).append(feature)
-    grids = {}
-    for path in (ISOPACHS, ISOPACHS_M_Z):
-        layer = json.loads(path.read_bytes())
-        if layer["contour_policy"] != atlas["contour_policy"] or grids.keys() & layer["grids"].keys():
-            raise ValueError(f"Mixed contour editions in {path}")
-        grids.update(layer["grids"])
-        for feature in layer["features"]:
-            slug = feature["properties"]["slug"]
-            if slug not in layer["grids"]:
-                raise ValueError(f"Missing contour grid for {slug}")
-            # Validate the signed replay grids without serving their model results.
-            if slug not in groups:
-                raise ValueError(f"Unregistered contour group {slug}")
-    if grids != {slug: rows[0]["properties"]["median_grid_sha256"] for slug, rows in groups.items()}:
-        raise ValueError("Contour grids and vents belong to different editions")
     records = {r["slug"]: r for r in json.loads((DATA / "datasets.json").read_bytes())["datasets"]}
     added, edited = catalogue_dates()
     index = []
@@ -558,11 +521,11 @@ def web_assets():
             text = audit.read_text(encoding="utf-8") if audit.exists() else ""
             detail["menu"] = phase_menu(json.loads((joint.FILES / f"{slug}.json").read_bytes()), text)
         raw = encode(detail)
-        yield SUMMARY.parent / "events" / f"{slug}.json", raw
+        yield DOCS / "events" / f"{slug}.json", raw
         row = volumes[slug]
-        packet = (SUMMARY.parent / "fits" / f"{slug}.json").read_bytes()
+        packet = (DOCS / "fits" / f"{slug}.json").read_bytes()
         fits = json.loads(packet)
-        grid_path = SUMMARY.parent / "fits" / f"{slug}.bin"
+        grid_path = DOCS / "fits" / f"{slug}.bin"
         if sha256(grid_path.read_bytes()).hexdigest() != fits["prediction_digest"]:
             raise ValueError(f"Stale prediction grid for {slug}")
         if fits["sections"] != p["section_digest"] or ("joint" in p and
@@ -574,27 +537,23 @@ def web_assets():
                           section_count=p["section_count"], packages=p.get("joint", {}).get("packages"),
                           km3=float(row["principal_volume_km3"]), opening=row["opening_view"],
                           grid=p["median_grid_sha256"], digest=sha256(raw).hexdigest()))
-    yield SUMMARY.parent / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
+    yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
     args = parser.parse_args()
-    paths = (MASTER, SUMMARY, ISOPACHS, ISOPACHS_M_Z, REFERENCES, PHASE_TABLES)
-    for path, content in zip(paths, compile_catalogue(), strict=True):
-        geo = path in (SUMMARY, ISOPACHS, ISOPACHS_M_Z)
-        if len(content) >= (1_000_000 if geo else 2_000_000):
-            raise ValueError(f"Catalogue exceeds size limit ({path.name}, {len(content)} bytes)")
-        if args.verify:
-            saved = path.read_bytes()
-            if saved != content and (not geo or not same_atlas(saved, content)):
-                raise SystemExit(f"Stale export: {path}")
-        else:
-            path.write_bytes(content)
-        print(f"{path.relative_to(ROOT)}  {len(content):,} bytes")
-
-    for path, content in web_assets():
+    table, sites, _, sources, tables = compile_catalogue()
+    if len(table) >= 2_000_000:
+        raise ValueError("Observation table exceeds size limit")
+    if args.verify:
+        if MASTER.read_bytes() != table:
+            raise SystemExit(f"Stale export: {MASTER}")
+    else:
+        MASTER.write_bytes(table)
+    print(f"{MASTER.relative_to(ROOT)}  {len(table):,} bytes")
+    for path, content in web_assets(sites, sources, tables):
         if len(content) >= 2_000_000:
             raise ValueError(f"Atlas asset exceeds size limit: {path}")
         if args.verify:

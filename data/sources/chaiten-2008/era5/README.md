@@ -19,7 +19,7 @@ The sampling grid and requested times are fixed before interpreting this archive
 
 ## Reproduction
 
-[The reader](../../../../benchmarks/andes_chaiten_era5.py) validates the Zarr shape, dimensions, codecs and coordinate arrays against the expected UTC and pressure axes. It reads the specific C-Blosc v1 blocks needed for the subset via HTTP ranges and decodes the shuffled little-endian float32 byte lanes. The manifest records all requested objects or inclusive byte intervals, size and SHA-256. For 28 May 2008 12 UTC, direct full-array decoding through numcodecs agrees byte for byte at all 196 U-component values and 49 surface pressures. This controls the byte offsets, payload decoding and indexing. It cannot check biases in ERA5.
+[The reader](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/andes_chaiten_era5.py) validates the Zarr shape, dimensions, codecs and coordinate arrays against the expected UTC and pressure axes. It reads the specific C-Blosc v1 blocks needed for the subset via HTTP ranges and decodes the shuffled little-endian float32 byte lanes. The manifest records all requested objects or inclusive byte intervals, size and SHA-256. For 28 May 2008 12 UTC, direct full-array decoding through numcodecs agrees byte for byte at all 196 U-component values and 49 surface pressures. This controls the byte offsets, payload decoding and indexing. It cannot check biases in ERA5.
 
 Run from the project root. Only fresh extraction requires the extra codecs. The public download is about 437 MB before HTTP overhead. A cached rerun takes no network access.
 

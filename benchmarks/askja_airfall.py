@@ -15,7 +15,7 @@ from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, 
 from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.nz_airfall import font, numbered_map, png
 from benchmarks.sakurajima_satsuma import csv_bytes
-from scripts.wrapped_archive import PLATES, plate_links
+from benchmarks.source_fixtures import PLATES, plate_links
 from src.empirical_isopach.visualization.shorelines import geometry
 
 SLUG = "askja-1875"

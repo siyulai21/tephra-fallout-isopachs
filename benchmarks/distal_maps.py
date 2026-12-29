@@ -1,13 +1,16 @@
 """Reconstruct the missing training-only median maps for the 35 archived distal splits."""
 
 import argparse
+import csv
+import io
 import json
+import subprocess
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from benchmarks.distal_tail_replay import study_roster
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
@@ -21,6 +24,37 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "comparisons/distal-tails"
 NOVARUPTA = "novarupta-1912"
 ENGINE = "6aa38834e898f125e9d373b9a7b13b995472c4d0d5d2625573f7e304bc316abb"
+
+
+CATALOGUE = "c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867"
+# Freeze membership independently of the experiment outputs at 24e9d953.
+DISTAL_CASES = frozenset("""
+aira-osumi aniakchak-1931-t1 askja-1875 aso-4 b-tm calbuco-2015 campanian-ignimbrite
+cordon-caulle-2011 el-chichon-1982 fuji-1707 hudson-1991 hunga-2022 ilopango-tbj kikai-akahoya
+laacher-see mazama minoan mocho-enco mocho-huilo mocho-neltume mocho-pirehueico
+mount-st-helens-1980 novarupta-1912 pinatubo-1991-layer-c sakurajima-anei sakurajima-bunmei
+sakurajima-satsuma shikotsu-1 tajogaite-2021 tambora taupo-232 toya veidivotn-1477
+vesuvius-pollena-472 ytt
+""".split())
+
+
+def study_roster():
+    """Permit new catalogue rows only if the original CSV is recoverable byte for byte."""
+    with io.StringIO(subprocess.check_output(
+            ["git", "show", "28e0cbbea61bfec63c531d5b7d2e333d393e1e1f:comparisons/wrapped-volumes.csv"],
+            cwd=ROOT, text=True)) as stream:
+        reader = csv.DictReader(stream)
+        original = io.StringIO(newline="")
+        writer = csv.DictWriter(original, fieldnames=reader.fieldnames, lineterminator="\n")
+        writer.writeheader()
+        cases = {}
+        for row in reader:
+            if row["eruption"] in DISTAL_CASES:
+                cases[row["eruption"]] = row["input_sha256"]
+                writer.writerow(row)
+    if len(cases) != 35 or sha256(original.getvalue().encode()).hexdigest() != CATALOGUE:
+        raise ValueError("Use the catalogue identified in comparisons/distal-tails/PLAN.md")
+    return cases
 
 
 def roster():

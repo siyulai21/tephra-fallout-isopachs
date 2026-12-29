@@ -11,7 +11,7 @@ from benchmarks import helens_reinspection as h
 from benchmarks import helens_reinspection_layers as layers
 from benchmarks import helens_volume_check as volume
 from benchmarks.european_airfall import read_csv
-from scripts.wrapped_archive import plate_link
+from benchmarks.source_fixtures import plate_link
 
 
 def ledger(name):

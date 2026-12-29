@@ -1,4 +1,4 @@
-"""Restore missing release artifacts and replay field checks in a checkout or CI."""
+"""Verify registered field evidence and sensitivity checks in a checkout or CI."""
 
 import argparse
 from dataclasses import dataclass
@@ -19,7 +19,6 @@ class Check:
 
     command: str
     cases: tuple[str, ...]
-    needs_posterior: bool = False
 
     def argv(self):
         return (sys.executable, "-m", "benchmarks." + self.command.split()[0], *self.command.split()[1:])
@@ -28,8 +27,6 @@ class Check:
 JAPAN = ("aira-osumi", "shikotsu-1")
 MOCHO = ("mocho-neltume", "mocho-pirehueico", "mocho-huilo", "mocho-enco")
 TOYA_CAULLE = ("toya", "cordon-caulle-2011")
-SURVEYS = ("askja-1875", "el-chichon-1982", "fuji-1707", "mount-st-helens-1980", "hudson-1991",
-           "kikai-akahoya", "vesuvius-pollena-472", "vesuvius-1631", "taupo-232", *MOCHO)
 # Source replay and field sensitivity are distinct. The names are explicit so
 # removing a check or adding an edition without replay is visible in review.
 CHECKS = (
@@ -136,18 +133,9 @@ CHECKS = (
     Check("tambora_trenches", ("tambora",)),
 )
 SENSITIVITY = (
-    Check("wrapped_angular.tambora_effects", ("tambora",)),
-    Check("tajogaite_profiles --verify", ("tajogaite-2021",), needs_posterior=True),
+    Check("tajogaite_profiles --verify", ("tajogaite-2021",)),
     Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
     Check("helens_wood --verify --fit", ("mount-st-helens-1980",)),
-    Check("wrapped_angular.toya_caulle_sensitivity --verify", TOYA_CAULLE),
-    Check("wrapped_angular.survey_sensitivity --verify", SURVEYS),
-    *(Check(f"wrapped_angular.japanese_caldera_sensitivity {s} --verify", (s,)) for s in JAPAN),
-    Check("wrapped_angular.minoan_occurrences verify", ("minoan",)),
-    Check("wrapped_angular.campanian_occurrences verify", ("campanian-ignimbrite",)),
-    Check("wrapped_angular.aso_occurrences verify", ("aso-4",)),
-    *(Check(f"wrapped_angular.core_reinspection {s} --verify", (s,), needs_posterior=True)
-      for s in ("toya", "aso-4")),
 )
 PENDING = frozenset()
 
@@ -203,16 +191,12 @@ def main():
     records = datasets()
     checks = list(plan(records, args.case))
     if not args.list:
-        from scripts.wrapped_archive import restore
+        from benchmarks.source_fixtures import prepare_sources
 
-        restore(comparisons=any(c.command.startswith("wrapped_angular.") for c in checks))
+        prepare_sources()
         for record in records:
             if not args.case or record["slug"] in args.case:
                 check_source_files(record)
-    if not args.list and any(check.needs_posterior for check in checks):
-        from scripts.release_artifacts import ensure_artifacts
-
-        ensure_artifacts()
     if not args.list and (not args.case or "mazama" in args.case):
         from benchmarks.source_documents import check_document
 

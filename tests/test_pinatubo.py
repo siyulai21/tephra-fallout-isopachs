@@ -10,7 +10,7 @@ import sys
 import pytest
 
 from benchmarks.pinatubo import AUDIT, INPUT, SOURCE, products
-from scripts.wrapped_archive import plate_link
+from benchmarks.source_fixtures import plate_link
 
 
 def rows(path):

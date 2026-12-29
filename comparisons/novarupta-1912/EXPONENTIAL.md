@@ -50,7 +50,6 @@ For anchors below 1 cm, subtract the mapped volume enclosed at 1 cm from the exp
 Use revision `b6db2bcd911d5685750c50400b17e2b0b14fa94f` with the [tested packages](../../benchmarks/README.md). Use `--output results/exponential-check` instead of `--verify` for a fresh table and graphic. Each principal row is marked in `exponentials.csv`. The threshold file gives nested volumes. Do not add them.
 
 ```sh
-python -m benchmarks.research_status --verify
 python -m benchmarks.wrapped_angular.survey_extent --verify --cross-check
 python -m benchmarks.novarupta_exponential --verify
 python -m pytest -q tests/test_novarupta_exponential.py

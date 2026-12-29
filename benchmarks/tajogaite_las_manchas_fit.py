@@ -16,7 +16,7 @@ import numpy as np
 
 from benchmarks import tajogaite_las_manchas as lm
 from benchmarks.european_airfall import ROOT, read_csv
-from scripts.wrapped_archive import archive_url
+from benchmarks.source_fixtures import archive_url
 from src.Laea import make_laea_transform
 from src.empirical_isopach.models.wrapped_angular import packet
 from src.empirical_isopach.models.wrapped_angular.field import Deposit, RegionalField

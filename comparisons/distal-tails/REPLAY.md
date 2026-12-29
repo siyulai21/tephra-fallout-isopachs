@@ -2,11 +2,11 @@
 
 Use this study's edition of the repository. Its [design](PLAN.md) fixes the model, data and archived partitions. The two main programs are [map reconstruction](../../benchmarks/distal_maps.py) and [area ranks and scoring](../../benchmarks/distal_tails.py) at `7b789f2ff975aa2ac9c062c760f3eafe8c1e0800`. The [additional geographic blocks](GEOGRAPHY.md) use Novarupta only.
 
-Later catalogues can add surveys without changing this experiment. The [roster check](../../benchmarks/distal_tail_replay.py) selects the original 35 cases by name and verifies the full SHA-256 of the study catalogue reconstructed in its original order. It stops if an original row changes or disappears.
+Later catalogues can add surveys without changing this experiment. The [roster check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/distal_tail_replay.py) selects the original 35 cases by name and verifies the full SHA-256 of the study catalogue reconstructed in its original order. It stops if an original row changes or disappears.
 
 ## Start with the published numbers
 
-From the repository root with standard Python 3.11 or later, run
+In a separate checkout of the [archived verification tools](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/distal_tail_replay.py), run
 
 ~~~sh
 python -S -m benchmarks.distal_tail_replay --show novarupta-1912
@@ -14,7 +14,7 @@ python -S -m benchmarks.distal_tail_replay --show novarupta-1912
 
 Replace `novarupta-1912` with any survey slug for a station table in centimetres. Novarupta also shows the matched geographic predictions. Omit `--show` for just the checks and summary.
 
-The [short check](../../benchmarks/distal_tail_replay.py) joins each logical CSV row (header is 1) to the registered input and split. It recomputes the exponential from the stored area rank and anchor, checks classifications, errors, counts and survey averages, then compares the two weighting rules. It checks the order of the stored ranks at distinct outer site predictions. It takes the areas and direct predictions as given. It flags failed training checks, differences above 0.001 from archived log medians, and numerical controls that reverse a survey contrast or change it by more than 0.01. Inspect any flag before interpretation. Changed inputs or masks require the historical edition.
+The [short check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d317c468ea8a4a73135f3886cc95ff0c9b1e2857/benchmarks/distal_tail_replay.py) joins each logical CSV row (header is 1) to the registered input and split. It recomputes the exponential from the stored area rank and anchor, checks classifications, errors, counts and survey averages, then compares the two weighting rules. It checks the order of the stored ranks at distinct outer site predictions. It takes the areas and direct predictions as given. It flags failed training checks, differences above 0.001 from archived log medians, and numerical controls that reverse a survey contrast or change it by more than 0.01. Inspect any flag before interpretation. Changed inputs or masks require the historical edition.
 
 [Surveys](surveys.csv) and [sites](sites.csv) hold the distal comparison. [Blocks](geographic.csv) and [matched sites](geographic-sites.csv) hold the Novarupta follow-up. In the latter pair, `held` counts the full geographic test block, `measured` counts only measurements shared with the distal test. A block average and an average across matched measurements need not agree.
 

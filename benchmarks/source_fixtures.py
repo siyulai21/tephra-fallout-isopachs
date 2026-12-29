@@ -1,6 +1,5 @@
-"""Restore signed Wrapped maps, their historical surveys and the numerical replay."""
+"""Pinned inputs for registered field checks and numerical regression tests."""
 
-import argparse
 from contextlib import contextmanager
 from hashlib import sha1, sha256
 import os
@@ -9,7 +8,6 @@ import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import tempfile
-import sys
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +55,12 @@ BOREHOLE_EDITION = "0da40736e8bf73a73e6bc0af6c7d543f88983109"
 TSUYA_EDITION = "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb"
 HAWKE_EDITION = "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842"
 RAINIER_EDITION = "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1"
+CONTROL_EDITION = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 SURVEY_PATHS = {
+    CONTROL_EDITION: {
+        "eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz":
+        "eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz"
+    },
     RAINIER_EDITION: {
         f"data/inputs/{slug}{suffix if role != 'phases' else ''}-{role}.csv":
         f"data/replay/{slug}-pre-{edition}-{role}.csv"
@@ -285,7 +288,7 @@ SURVEY_PATHS = {
 }
 PLATES = {
     path: checksum for checksum, path in (
-        line.split("  ", 1) for line in Path(__file__).with_name("audit-plates.sha256").read_text().splitlines()
+        line.split("  ", 1) for line in (ROOT / "scripts/audit-plates.sha256").read_text().splitlines()
     )
 }
 REPLAY_PATHS = (
@@ -389,20 +392,11 @@ def _entries(repo, revision, slugs):
     return entries
 
 
-def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=False):
-    """Materialize only missing archived files. Existing fits are never replaced."""
-    root = Path(root).resolve()
-    output = Path(output).resolve() if output is not None else root
-    slugs = set(slugs) if slugs is not None else None
-    count = _restore_tree(root, output, offline, EDITION, slugs)
-    if slugs is None or comparisons:
-        for revision in SURVEY_PATHS:
-            count += _restore_tree(root, output, offline, revision, None)
-    if comparisons:
-        count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
-        if root == output == ROOT:
-            _legacy_terrain(offline)
-    return count
+def prepare_sources():
+    """Field checks need historical input editions, plates and the Tajogaite control."""
+    for revision in SURVEY_PATHS:
+        _restore_tree(ROOT, ROOT, False, revision, None)
+    _restore_tree(ROOT, ROOT, False, EDITION, {"tajogaite-2021"})
 
 
 def _legacy_terrain(offline):
@@ -479,19 +473,3 @@ def _restore_tree(root, output, offline, revision, slugs):
                 if batch.wait():
                     raise RuntimeError("Wrapped archive replay failed")
         return len(missing)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", action="append", help="Restore only these eruption slugs")
-    parser.add_argument("--output", type=Path, help="Workspace for the historical results; defaults to the checkout")
-    parser.add_argument("--offline", action="store_true", help="Use local Git history only")
-    parser.add_argument("--comparisons", action="store_true", help="Include legacy numerical test fixtures")
-    args = parser.parse_args()
-    sys.path.insert(0, str(ROOT))
-    count = restore(output=args.output, slugs=args.case, offline=args.offline, comparisons=args.comparisons)
-    print(f"Restored {count} archived files")
-
-
-if __name__ == "__main__":
-    main()

@@ -9,17 +9,47 @@ import pytest
 
 def pytest_sessionstart(session):
     # Older evidence tests read the signed replay fixtures during collection.
-    from scripts.wrapped_archive import restore
+    from benchmarks import source_fixtures as fixtures
 
-    restore(comparisons=True)
+    fixtures.prepare_sources()
+    for revision in (fixtures.EDITION, fixtures.COMPARISON_EDITION):
+        fixtures._restore_tree(fixtures.ROOT, fixtures.ROOT, False, revision, None)
+    fixtures._legacy_terrain(False)
+
+    # The frozen catalogue imports two historical link helpers at module load.
+    # Limit compatibility to that import, leaving the installed CLI untouched.
+    import sys
+    from scripts import release_artifacts
+
+    with pytest.MonkeyPatch.context() as links:
+        links.setitem(sys.modules, "scripts.wrapped_archive", fixtures)
+        links.setattr(release_artifacts, "ARCHIVE_RELEASE",
+                      fixtures.REPOSITORY + "/releases/download/atlas-contour-bands/", raising=False)
+        import benchmarks.wrapped_angular.catalogue
 
 
 @pytest.fixture(scope="session")
 def published_artifacts():
-    """Restore the signed files once for tests that replay a published fit."""
-    from scripts.release_artifacts import ensure_artifacts
+    """Use only the signed controls exercised by the regression suite."""
+    from hashlib import sha256
+    from urllib.request import urlopen
+    from benchmarks import source_fixtures as fixtures
 
-    ensure_artifacts()
+    for slug in ("fuji-1707", "mazama", "mocho-enco", "pinatubo-1991-layer-c", "tambora"):
+        folder = fixtures.ROOT / "eruptions" / slug / "results" / fixtures.WRAPPED
+        path = folder / "posterior.npz"
+        expected = json.loads((folder / "artifacts.json").read_bytes())["artifacts_sha256"][path.name]
+        if path.is_symlink() or path.resolve() != path:
+            raise ValueError(path)
+        if not path.exists():
+            tag = "artifacts-tambora-1815" if slug == "tambora" else "artifacts-latest"
+            with urlopen(f"{fixtures.REPOSITORY}/releases/download/{tag}/{slug}-posterior.npz", timeout=120) as response:
+                data = response.read()
+            if sha256(data).hexdigest() != expected:
+                raise ValueError(path)
+            with path.open("xb") as stream:
+                stream.write(data)
+        assert sha256(path.read_bytes()).hexdigest() == expected
 
 
 @pytest.fixture

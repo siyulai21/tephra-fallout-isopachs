@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from benchmarks.distal_maps import fold
-from benchmarks.distal_tail_replay import study_roster
+from benchmarks.distal_maps import fold, study_roster
 from benchmarks.distal_tails import compare
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets

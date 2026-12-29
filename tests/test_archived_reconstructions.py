@@ -5,8 +5,8 @@ import subprocess
 
 import pytest
 
-from scripts import wrapped_archive
-from scripts.wrapped_archive import archive_url, is_archived
+from benchmarks import source_fixtures as wrapped_archive
+from benchmarks.source_fixtures import archive_url, is_archived
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.publication import MODEL
 
