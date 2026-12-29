@@ -43,8 +43,6 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness and area
 
-![Bulk volume sensitivity to thinning law](volume-methods/thickness-area.png)
-
 [Volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Doubling levels](thickness-area.csv)
 
 The alternative thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.

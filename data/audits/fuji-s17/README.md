@@ -12,7 +12,7 @@ Near-vent facies support the summit crater. Use the [GSJ 777](../../sources/fuji
 
 ## Recovering the field sections
 
-[GSJ reports and workbooks](../../sources/fuji-holocene/README.md) · [All 233 survey localities and one extra log](stations.csv) · [Numbered Fig. 27 and enlarged controls](stations.png)
+[GSJ reports and workbooks](../../sources/fuji-holocene/README.md) · [All 233 survey localities and one extra log](stations.csv) · [Numbered Fig. 27 and enlarged controls](stations.webp)
 
 **Eastern flank.** Read [OFR 702 Table 1](../../sources/fuji-holocene/gsj_openfile_702_1.xlsx) at row Loc. + 3. AC gives whole thickness in cm at 17 sites, including two summit localities. AD gives clast size. Its `n.d.` at 210 and 211 has no bearing on thickness. Blank AC conveys no bound. The duplicated latitude at 96 is retained for traceability only. Read the positive longitudes east despite the W header, as confirmed by the later register and Fig. 27.
 
@@ -34,7 +34,7 @@ Only 59 and 124 resolve multiple disjoint layers. Each layer has a local identif
 
 ### Independent check of the station identities
 
-The [station plot and close-ups](stations.png) use the 2213 × 928 native Fig. 27 stream (PDF page 34, object 195). Read the 16 small black dots and their cm labels. The open summit circle and the 8, 16 and 32 cm contours supply no data. Loc. 55 and 117 come from the summit sections outside this set of dots. Read the image array from the upper left, with x right and y down. At each manually identified centre take the rounded mean position of dark pixels (mean RGB below 95 in an 11 × 11 window). The ledger stores those centres. The blue pointers identify localities. Orange circles show the register positions predicted by omitting that locality from the alignment.
+The [station plot and close-ups](stations.webp) use the 2213 × 928 native Fig. 27 stream (PDF page 34, object 195). Read the 16 small black dots and their cm labels. The open summit circle and the 8, 16 and 32 cm contours supply no data. Loc. 55 and 117 come from the summit sections outside this set of dots. Read the image array from the upper left, with x right and y down. At each manually identified centre take the rounded mean position of dark pixels (mean RGB below 95 in an 11 × 11 window). The ledger stores those centres. The blue pointers identify localities. Orange circles show the register positions predicted by omitting that locality from the alignment.
 
 For the cross-check only, fit the two pixel coordinates by ordinary least squares to the 16 OFR 702 longitude and latitude pairs in degrees. The full fit gives
 

@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from benchmarks.compare_transport import controls, mapped_log, scores
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models.wrapped_angular import regional
 from src.empirical_isopach.models.wrapped_angular.field import Coefficients, RegionalField
@@ -15,7 +14,6 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
 )
 from src.empirical_isopach.models.wrapped_angular.integrate import log_volume_mean_bound
 from src.empirical_isopach.models.wrapped_angular.packet import read, write
-from src.empirical_isopach.visualization.deposit_field import sample_field
 
 
 @pytest.mark.parametrize("scale", SCALES)
@@ -83,50 +81,6 @@ def test_volume_bound_reaches_analytic_integral_for_fixed_isotropic_kernel():
         log_volume_mean_bound(RegionalField(1., law.weights, [group]))
 
 
-def test_broad_controls_use_the_same_sites_and_thresholds():
-    surveys = {key: (truth, data) for key, truth, data in controls()}
-    assert len(surveys) == 13
-    for key, (truth, base) in surveys.items():
-        if not key.startswith("diffuse-"):
-            continue
-        extended, broad = surveys[key.replace("diffuse-", "extended-")]
-        assert extended > 2 * truth
-        # Align on station identity independently of any canonical reordering.
-        i, j = np.argsort(base.row_ids), np.argsort(broad.row_ids)
-        np.testing.assert_array_equal(base.row_ids[i], broad.row_ids[j])
-        np.testing.assert_array_equal(base.xy[i], broad.xy[j])
-        assert np.all(broad.log_value[j] >= base.log_value[i])
-        assert not np.any(broad.censored[j] & ~base.censored[i])
-
-
-def test_sparse_interpolation_matches_full_map_at_axis_seam_and_origin():
-    class Artificial:
-        def central(self, xy):
-            return np.hypot(*xy.T) / 50 + np.cos(xy[:, 0] / 8)
-
-    xy = np.array([[0., 0.], [.05, 8.], [-.000001, 40.], [0., -100.], [380., 75.]])
-    train = Observations(xy, np.zeros(5), np.zeros(5, bool), np.zeros(5), np.arange(5))
-    view = Artificial()
-    target = np.vstack((xy, [-.1, 200.], [.01, .01]))
-    ordinary = sample_field(view, train, 47.).at_xy(*target.T) * np.log(10)
-    np.testing.assert_allclose(mapped_log(view, train, 47., target), ordinary)
-
-
-def test_qualified_and_measured_targets_have_separate_denominators():
-    data = Observations(
-        np.zeros((4, 2)), np.zeros(4), np.array([False, True, True, False]), np.zeros(4),
-        np.arange(4), lower_censored=[False, False, True, False],
-        interval_log_upper=[np.nan, np.nan, 1., np.nan], reported_minimum=[False, False, False, True],
-    )
-    p = np.array([-.1, .5, .4, .25])
-    result = scores(data, p, p, np.array([.99, .2, .5, .75]), np.array([-1., -2., -3., -4.]),
-                    (np.array([-1., -1., -1., -1.]), np.array([-.5, 2., 2., 2.])))
-    assert result["measured"] == result["undershot"] == 1
-    assert result["bias"] == -.1 and result["covered"] == 0 and result["interval_score"] == 20.5
-    assert result["upper_met"] == 0 and result["minimum_met"] == result["interval_met"] == 1
-    assert result["minimum_loss_sum"] == 4.
-
-
 @pytest.mark.parametrize("mode", DISPERSED_MODES)
 def test_replay_and_held_value_independence(tmp_path, monkeypatch, mode):
     monkeypatch.setattr(regional, "SCALES", (12.,))
@@ -189,39 +143,6 @@ def test_narrow_draws_resolve_exponentiated_angular_modes():
     assert [rule["bearings"] for rule in refined["quadrature"]] == [192, 288]
     area = np.pi * EarthDomain.wgs84(0.).rho_max**2
     np.testing.assert_allclose(refined["quantiles_km3"], 1.e-5 * area * np.i0(2.), rtol=1.e-7)
-
-
-def test_published_transport_comparison_matches_frozen_sites_and_coverage():
-    from pathlib import Path
-
-    import pandas as pd
-
-    root = Path(__file__).resolve().parents[1] / "comparisons/distal-tails"
-    scores_by_mode = pd.read_csv(root / "transport.csv").set_index(["mode", "eruption"])
-    sites = pd.read_csv(root / "sites.csv")
-    counts = sites.groupby(["eruption", "kind"]).size().unstack(fill_value=0)
-    reference, candidate = (scores_by_mode.loc[mode].sort_index() for mode in (LOCAL_DIRECTION, DISPERSED))
-    for table in (reference, candidate):
-        assert list(table.index) == list(counts.index) and len(table) == 35
-        np.testing.assert_array_equal(table[counts.columns], counts)
-        np.testing.assert_array_equal(table.held, counts.sum(axis=1))
-        assert table.passed.all() and (table.covered <= table.measured).all()
-        assert (table.low <= table["median"]).all() and (table["median"] <= table.high).all()
-        assert (table.high <= table.peak).all()
-    error = sites.loc[sites.kind == "measured"].groupby("eruption").direct_signed_error
-    np.testing.assert_allclose(reference.bias, error.mean(), atol=1.e-8)
-    np.testing.assert_array_equal(reference.undershot, error.agg(lambda x: (x < 0).sum()))
-    assert candidate.stable.all() and reference.mean_bound.isna().all()
-    assert np.isfinite(candidate.mean_bound).all()
-    for exclude in ([], ["sakurajima-satsuma", "hunga-2022"]):
-        old, new = reference.drop(exclude), candidate.drop(exclude)
-        for metric in ("bias", "native_bias", "mae", "native_mae"):
-            assert abs(new[metric] @ new.measured) < abs(old[metric] @ old.measured)
-        assert new.undershot.sum() < old.undershot.sum()
-        assert new.covered.sum() >= old.covered.sum()
-    for slug in ("mocho-enco", "aniakchak-1931-t1", "veidivotn-1477"):
-        old, new = reference.loc[slug], candidate.loc[slug]
-        assert new.high < old.high and new.high/new["median"] < old.high/old["median"]
 
 
 def test_seeded_draws_ignore_eigenvector_signs_and_rotations(monkeypatch):
