@@ -70,6 +70,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
+| Sakurajima P17 | [Takatoge 6](sakurajima-p17/README.md) · [Station marks and bounds](sakurajima-p17/stations.csv) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Santa María, October 1902 | [Field logs and regional returns](santa-maria-1902/README.md), [map stations](santa-maria-1902/marks.csv) and [place matches](santa-maria-1902/places.csv). |
