@@ -227,3 +227,7 @@ summary { cursor: pointer; font-weight: 640; }
   padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px; background: white; }
 #data-phases button[aria-pressed="true"] { color: white; background: var(--teal); border-color: var(--teal); }
 #certainty input { accent-color: var(--teal); }
+
+.volcano-list button { display: block; width: 100%; border-top: 1px solid var(--line); }
+.volcano-list button:hover, .volcano-list button:focus-visible { background: #e7f1ed; }
+.volcano-list small { display: block; color: #455d61; }
