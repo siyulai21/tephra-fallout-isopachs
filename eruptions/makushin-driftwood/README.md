@@ -6,17 +6,17 @@ The heading describes the source survey. The primary reconstruction uses the ful
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Single) · **0.8994 km³** · 85 sections, including 27 complete logs and 58 lower bounds. The segmented exponential beyond 3.36 cm contributes 41.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Single) · **0.8582 km³** · 85 sections, including 28 complete logs and 57 lower bounds. The segmented exponential beyond 3.36 cm contributes 40.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 23 / 23 | 0.427 | 0.559 |
-| Spatial blocks · minimum | 58 / 58 | 0.158 | 0.310 |
-| Spatial blocks · range | 4 / 4 | 0.210 | 0.461 |
-| Outer quarter · measured | 6 / 6 | 0.507 | 1.015 |
-| Outer quarter · minimum | 13 / 13 | 0.173 | 0.657 |
+| Spatial blocks · measured | 24 / 24 | 0.412 | 0.581 |
+| Spatial blocks · minimum | 57 / 57 | 0.162 | 0.301 |
+| Spatial blocks · range | 4 / 4 | 0.207 | 0.458 |
+| Outer quarter · measured | 7 / 7 | 0.444 | 1.024 |
+| Outer quarter · minimum | 12 / 12 | 0.188 | 0.622 |
 | Outer quarter · range | 3 / 3 | 0.230 | 0.565 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -29,11 +29,11 @@ Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3045 | 65.0% |
-| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.06758 | 73.3% |
-| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02691 | 74.3% |
-| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1593 | 56.8% |
-| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.05075 | 74.8% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Joint) | 0.3017 | 65.1% |
+| [Mcap](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/Mcap) | 0.0678 | 73.3% |
+| [PL](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PL) | 0.02694 | 74.3% |
+| [PM](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PM) | 0.1562 | 56.8% |
+| [PU](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood/PU) | 0.05071 | 74.8% |
 
 No separate excess map is supported. A subtotal can omit fallout. The Lerner sections resolve PL, PM, PU and Mcap separately. The northern valleys dominate the partition. Thick eastern beds near Dutch Harbor contrast with nearby thin markers. Both blocked and distal errors on measured sections exceed those of the single field.
 
@@ -41,14 +41,14 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for PL.
 
-The soft volume range is 0.4497–1.799 km³, based on the whole-section single field (0.8994 km³). It applies once to the sum.
+The soft volume range is 0.4291–1.716 km³, based on the whole-section single field (0.8582 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 0.34 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 0.35 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 23 / 23 | 0.875 | 0.559 |
-| Outer quarter | 6 / 6 | 1.877 | 1.015 |
+| Spatial blocks | 24 / 24 | 0.926 | 0.581 |
+| Outer quarter | 7 / 7 | 1.911 | 1.024 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -63,9 +63,9 @@ The uncertainty, geological review and sensitivity tests below apply to this sur
 
 [Reported CSV](../../data/inputs/makushin-driftwood-lerner-reported.csv) · [Fitting CSV](../../data/inputs/makushin-driftwood-lerner-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-driftwood) · [Field provenance](../../data/audits/makushin-driftwood/lerner-provenance.json) · [Field audit and sensitivity](../../data/audits/makushin-driftwood/README.md)
 
-[Phase observations](../../data/inputs/makushin-driftwood-lerner-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 58 partial
+[Phase observations](../../data/inputs/makushin-driftwood-lerner-phases.csv) · [85 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 28 complete, 57 partial
 
-The 2 cm contour encloses 79 of 85 sites. The 128 cm loop sits in the northern valleys and the long north-northeast lobe projects over unsampled sea. The model gives 2.48 and 2.64 cm at AL09-18 and AL09-19, far below the reported 15 cm minimum and 19 cm measurement near Dutch Harbor. The perimeter required extension. **Limited contour support (extended-perimeter).**
+The 2 cm contour encloses 79 of 85 survey sites. The northern lobe extends over unsampled water. The survey gives 1.81 cm against 2 cm at Overland Drive. It gives 2.48 and 2.64 cm at AL09-18 and AL09-19, far below ≥15 and 19 cm near Dutch Harbor. The perimeter required extension. **Limited contour support (extended-perimeter).**
 
 The 2 cm outer contour encloses 79 of 85 accepted records. The largest gap between station bearings spans 57.7° clockwise from 177.7°. It accounts for **0.0118 km³ (1.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
@@ -82,9 +82,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ | Mean absolute log error ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| Geographic blocks | 23 | 1.172 | 95.8% | 58 | 1.028 | 0.503 |
-| Quadrants | 23 | 1.354 | 97.9% | 58 | 1.087 | 0.555 |
-| Outer distance band | 6 | 1.473 | 83.3% | 13 | 1.105 | 0.629 |
+| Geographic blocks | 24 | 1.151 | 96.4% | 57 | 1.035 | 0.492 |
+| Quadrants | 24 | 1.354 | 97.9% | 57 | 1.096 | 0.552 |
+| Outer distance band | 7 | 1.402 | 85.7% | 12 | 1.114 | 0.588 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/steered-phase-shapes/folds.csv) · [Fit diagnostics](results/steered-phase-shapes/report.json) · [Map checks](results/steered-phase-shapes/deposit.json)
 
@@ -94,7 +94,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 |---:|---:|---:|---:|
 | 1.105 | 0.619 | 5.611 | 5.611 |
 
-All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.38 and 4.48 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The native pointwise quartile maps integrate to 0.38 and 4.47 km³. The model supplies no joint volume interval. The three alternatives use the **extended-perimeter** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/steered-phase-shapes/volume-methods/thickness-area.png)
 

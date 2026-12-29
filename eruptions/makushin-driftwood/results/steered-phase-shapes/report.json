@@ -4,9 +4,9 @@
     "protocol": "steered-phase-shapes-single-field-v2",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "411f5ee8fed80843740fa5e9a089a7657f385c6e71ed6738ff7a23f0bb042ca5",
+    "engine_sha256": "0df7c5b9e2b884c51f13ee491af227a13573f5a21adc27c71640f02098959105",
     "name": "Makushin Driftwood",
-    "input_sha256": "bebc46c9923f853c28348718b07e50b607632c5b1510ad9011bc4717f14b0a1b",
+    "input_sha256": "d6602bfeb3f3a6a56cc14777d538ddde2f5c0f3ce6a5195c687ee60822dbb3c2",
     "inventory_sha256": null,
     "presentation": {
       "title": "Makushin, Driftwood Pumice (Unalaska, Alaska)",
@@ -14,7 +14,7 @@
       "target": "Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)",
       "age_source": "https://doi.org/10.14509/32059"
     },
-    "reported_source_sha256": "72e6936b4629e1cc87bdbd26e3335be4d94545dee1022e54af8007b00e395826"
+    "reported_source_sha256": "40a55ec995a9e557abb7a7f17ea9001340bd4b0e6e050fd60d571b72552df8ea"
   },
   "observations": 85,
   "training_rows": [
@@ -107,7 +107,7 @@
   "fit": {
     "model": "steered-phase-shapes",
     "protocol": "steered-phase-shapes-single-field-v2",
-    "input_sha256": "bebc46c9923f853c28348718b07e50b607632c5b1510ad9011bc4717f14b0a1b",
+    "input_sha256": "d6602bfeb3f3a6a56cc14777d538ddde2f5c0f3ce6a5195c687ee60822dbb3c2",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "steered",
@@ -145,55 +145,55 @@
         0.0013470892987822187,
         0.0002540188765067086
       ],
-      "bed_scatter_log": 0.5237641865890958
+      "bed_scatter_log": 0.5149617882880457
     },
     "station_max_error_log10_cm": 0.0004977827161007919
   },
   "validation": {
     "distal": {
-      "measured": 6,
-      "minimum": 13,
+      "measured": 7,
+      "minimum": 12,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.4729016844207408,
-      "minimum_nll": 1.1051552440084964,
+      "measured_nll": 1.402000474946975,
+      "minimum_nll": 1.1135959740402865,
       "upper_nll": null,
       "interval_nll": 2.1753455860624418,
-      "coverage50": 0.8333333333333334,
-      "coverage95": 0.8333333333333334,
-      "measured_absolute_log_error": 0.6294652268944311,
+      "coverage50": 0.8571428571428571,
+      "coverage95": 0.8571428571428571,
+      "measured_absolute_log_error": 0.5882630878771823,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "geographic": {
-      "measured": 23,
-      "minimum": 58,
+      "measured": 24,
+      "minimum": 57,
       "upper": 0,
       "interval": 4,
-      "measured_nll": 1.1722089457295906,
-      "minimum_nll": 1.0284209777497941,
+      "measured_nll": 1.1512157245778951,
+      "minimum_nll": 1.0350079174736762,
       "upper_nll": null,
-      "interval_nll": 2.1874848218999268,
-      "coverage50": 0.7708333333333334,
-      "coverage95": 0.9583333333333334,
-      "measured_absolute_log_error": 0.5027202795268473,
+      "interval_nll": 2.1830510200149282,
+      "coverage50": 0.7767857142857143,
+      "coverage95": 0.9642857142857143,
+      "measured_absolute_log_error": 0.49241974477253514,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0
     },
     "quadrants": {
-      "measured": 23,
-      "minimum": 58,
+      "measured": 24,
+      "minimum": 57,
       "upper": 0,
       "interval": 4,
-      "measured_nll": 1.3542073722631291,
-      "minimum_nll": 1.0874024825856414,
+      "measured_nll": 1.3544522443248932,
+      "minimum_nll": 1.0958393144370326,
       "upper_nll": null,
-      "interval_nll": 2.423891342585476,
+      "interval_nll": 2.4307920608690003,
       "coverage50": 0.8125,
       "coverage95": 0.9791666666666666,
-      "measured_absolute_log_error": 0.5554440240202393,
+      "measured_absolute_log_error": 0.5520626487052227,
       "checks": true,
       "radial_folds": 0,
       "minimum_support": 0

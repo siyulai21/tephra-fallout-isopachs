@@ -3,7 +3,7 @@
   "model": "steered-phase-shapes",
   "model_label": "Steered Phase Shapes",
   "domain": "WGS84 whole Earth",
-  "input_sha256": "bebc46c9923f853c28348718b07e50b607632c5b1510ad9011bc4717f14b0a1b",
+  "input_sha256": "d6602bfeb3f3a6a56cc14777d538ddde2f5c0f3ce6a5195c687ee60822dbb3c2",
   "median_map_volume_km3": 1.1046009704371629,
   "thickness_band": {
     "probabilities": [
@@ -12,48 +12,48 @@
       0.75
     ],
     "volumes_km3": [
-      0.38007513551745054,
+      0.3802709689666985,
       1.1046009704371629,
-      4.475675886221751
+      4.4712198604797715
     ],
     "independent_integrals": [
       {
         "points_per_scramble": 1024,
         "km3": [
           [
-            0.3797228173615798,
+            0.37992101821053437,
             1.1025565455274218,
-            4.4707639621086095
+            4.466332705660636
           ],
           [
-            0.37952928137230707,
+            0.37972228121793394,
             1.1040364338588433,
-            4.47001216769344
+            4.4655418751863
           ]
         ],
         "half_grid_km3": [
           [
-            0.3803413073754386,
+            0.38054179302178637,
             1.1143089630932237,
-            4.544438541313346
+            4.540154533166952
           ],
           [
-            0.37612465266781914,
+            0.37631305843750334,
             1.0936341275070056,
-            4.42292230583098
+            4.418540441973161
           ]
         ],
         "relative_change": [
-          0.003669583126968301,
+          0.0036707333182253166,
           0.0013413333090846263,
-          0.0029734238903109667
+          0.003002773275689208
         ]
       }
     ],
     "relative_ratio_change": [
-      0.004244099171540894,
+      0.004245375303418397,
       0.0,
-      0.002320315807045281
+      0.002349417506628315
     ],
     "definition": "Mean of paired integral ratios times the median grid integral",
     "passed": true
@@ -71,7 +71,7 @@
     256.0,
     512.0
   ],
-  "median_grid_sha256": "2bbbf18ec1c2c2fc4e3b6817b9b3ec4392bb57c4bdaefb1190d59d911a19bb0e",
+  "median_grid_sha256": "63e7ff5b0de29bfbd4d5d23076fbb081ffa538b99c4a5994f41f008ac5394efb",
   "grid_shape": [
     193,
     720
@@ -178,7 +178,7 @@
     "mapped_core_km3": 0.3752324054369757,
     "bracketed_ranks": 23,
     "thicker_sites": 65,
-    "thinner_sites": 3,
+    "thinner_sites": 4,
     "perimeter_in_hull": 0.13465545650226923,
     "segmented": true
   },
@@ -186,6 +186,12 @@
     "quadrature_km3": 0.646608955650901,
     "tail_levels": 3,
     "max_area_relative_error": 7.195703266571485e-08
+  },
+  "presentation": {
+    "title": "Makushin, Driftwood Pumice (Unalaska, Alaska)",
+    "age": "c. 7.9 cal ka BP",
+    "target": "Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)",
+    "age_source": "https://doi.org/10.14509/32059"
   },
   "outer_contour": {
     "level_cm": 2.0,
@@ -394,6 +400,61 @@
   "reached_antipodal_rim": false,
   "thickness_area_sha256": "2922ba9b8cddc6fa10d4fc1652fdf71a60903fe9f1d29e97fec707a1ffb6fe06",
   "eruption": "Makushin Driftwood",
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -40.05205992272318,
+        -28.42781983394122,
+        85.29165454980645,
+        109.31252574026718
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 85
+    },
+    "proximal": {
+      "bounds_km": [
+        -9.0,
+        -9.0,
+        9.0,
+        9.0
+      ],
+      "visible_levels_cm": [
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 35
+    },
+    "intermediate": {
+      "bounds_km": [
+        -31.365789192405227,
+        -31.365789192405227,
+        31.365789192405227,
+        31.365789192405227
+      ],
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "sites_in_frame": 84
+    }
+  },
   "observation_policy": {
     "name": "lower-only-at-reported-minimum-v1",
     "fitted_points": 81,
@@ -410,7 +471,6 @@
       19,
       20,
       21,
-      24,
       26,
       28,
       29,
@@ -459,260 +519,6 @@
     ],
     "upper_limits": 0,
     "intervals": 4,
-    "reported_source_sha256": "72e6936b4629e1cc87bdbd26e3335be4d94545dee1022e54af8007b00e395826"
-  },
-  "presentation": {
-    "title": "Makushin, Driftwood Pumice (Unalaska, Alaska)",
-    "age": "c. 7.9 cal ka BP",
-    "target": "Driftwood pumice and scoria (PL, PM, PU) and capping ash (Mcap)",
-    "age_source": "https://doi.org/10.14509/32059"
-  },
-  "near_half_width_km": 9.0,
-  "near_visible_levels_cm": [
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ],
-  "map_views": {
-    "full": {
-      "bounds_km": [
-        -40.05205992272318,
-        -28.42781983394122,
-        85.29165454980645,
-        109.31252574026718
-      ],
-      "sites_in_frame": 85,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.2754806911484168,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            26.852690315533238,
-            91.07813255078776
-          ],
-          "angle_deg": 34.86788627900192
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            27.221860782524004,
-            62.76549518525644
-          ],
-          "angle_deg": 0.8987340810375677
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            9.90206276865689,
-            36.25591737559961
-          ],
-          "angle_deg": 34.07973495913576
-        }
-      ]
-    },
-    "proximal": {
-      "bounds_km": [
-        -9.0,
-        -9.0,
-        9.0,
-        9.0
-      ],
-      "sites_in_frame": 35,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.036,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            7.675545779221736,
-            -7.810238369842011
-          ],
-          "angle_deg": 31.434835501402016
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            -5.070248566428589,
-            -6.328874552228836
-          ],
-          "angle_deg": -47.52074263214362
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            0.5008436728508023,
-            -4.973286185474308
-          ],
-          "angle_deg": -0.6918952295682929
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            0.23025380530370754,
-            -3.0799596739048205
-          ],
-          "angle_deg": -0.08421141636656274
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            3.313933138190489,
-            0.0972108023176439
-          ],
-          "angle_deg": 49.99894388483945
-        },
-        {
-          "thickness_cm": 64.0,
-          "xy_km": [
-            -1.4698994616167944,
-            3.7652013511616538
-          ],
-          "angle_deg": 80.22488227218885
-        },
-        {
-          "thickness_cm": 128.0,
-          "xy_km": [
-            2.3067207497849616,
-            1.48230025614372
-          ],
-          "angle_deg": 60.7509884419272
-        }
-      ]
-    },
-    "intermediate": {
-      "bounds_km": [
-        -31.365789192405227,
-        -31.365789192405227,
-        31.365789192405227,
-        31.365789192405227
-      ],
-      "sites_in_frame": 84,
-      "dem": {
-        "source": "NOAA ETOPO 2022",
-        "arcseconds": 120,
-        "inventory_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
-      },
-      "shoreline": {
-        "source": "GSHHG 2.3.7",
-        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-        "tier": "f",
-        "resolution": "full",
-        "km_per_display_pixel": 0.12546315676962091,
-        "raster_long_side": 901
-      },
-      "visible_levels_cm": [
-        2.0,
-        4.0,
-        8.0,
-        16.0,
-        32.0,
-        64.0,
-        128.0
-      ],
-      "contour_labels": [
-        {
-          "thickness_cm": 2.0,
-          "xy_km": [
-            8.999975968941271,
-            -16.84987712925468
-          ],
-          "angle_deg": 8.590203307117346
-        },
-        {
-          "thickness_cm": 4.0,
-          "xy_km": [
-            0.44237506745068345,
-            -9.35096181656047
-          ],
-          "angle_deg": -9.14081360919335
-        },
-        {
-          "thickness_cm": 8.0,
-          "xy_km": [
-            -1.9293974828540854,
-            20.856746846302272
-          ],
-          "angle_deg": 65.69008951497155
-        },
-        {
-          "thickness_cm": 16.0,
-          "xy_km": [
-            13.522804330401698,
-            19.373352815775135
-          ],
-          "angle_deg": 87.0381036338165
-        },
-        {
-          "thickness_cm": 32.0,
-          "xy_km": [
-            4.128077571375712,
-            17.444483547328645
-          ],
-          "angle_deg": 36.606781721018415
-        }
-      ]
-    }
-  },
-  "full_sites": 85,
-  "near_sites": 35,
-  "near_shoreline": {
-    "source": "GSHHG 2.3.7",
-    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
-    "tier": "f",
-    "resolution": "full",
-    "km_per_display_pixel": 0.036,
-    "raster_long_side": 901
-  },
-  "full_levels_cm": [
-    2.0,
-    4.0,
-    8.0,
-    16.0,
-    32.0,
-    64.0,
-    128.0
-  ]
+    "reported_source_sha256": "40a55ec995a9e557abb7a7f17ea9001340bd4b0e6e050fd60d571b72552df8ea"
+  }
 }
