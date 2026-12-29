@@ -5402,11 +5402,14 @@ def test_nisyros_upper_pumice_fall_and_core_contacts():
         assert r["Upper_cm" if low > 0 else "Limit_cm"] == str(high)
 
 
-def test_nisyros_panel_registration():
+@pytest.mark.parametrize("slug,panels,dy_pt,vent_pt", [
+    ("nisyros-upper-pumice", "cd", 0, (198.736, 389.776)),
+    ("nisyros-lower-pumice", "ab", 240.949, (401.647 - 246.756, 217.038)),
+])
+def test_nisyros_panel_registration(slug, panels, dy_pt, vent_pt):
     import numpy as np
     from pyproj import Transformer
 
-    slug = "nisyros-upper-pumice"
     audit = DATA / "audits" / slug
     points = read(audit / "controls.csv")
     x, y, u, v = np.array([[float(p[k]) for k in ("PanelX", "PanelY", "MapX", "MapY")]
@@ -5422,15 +5425,89 @@ def test_nisyros_panel_registration():
     degrees = Transformer.from_crs(32635, 4326, always_xy=True)
 
     def location(x, y):
-        utm = np.array([4 * (x - 54), 4 * (y - 310), 1]) @ transform
+        utm = np.array([4 * (x - 54), 4 * (y + dy_pt - 310), 1]) @ transform
         return tuple(f"{a:.6f}" for a in degrees.transform(*utm))
 
-    vent = location(198.736, 389.776)
+    vent = location(*vent_pt)
     logs = sections(slug)
     for p in read(audit / "outcrops.csv"):
         row, = logs[p["EvidenceID"]]
-        cx, cy, dx, dy = (float(p[k]) for k in ("cX_pt", "cY_pt", "dX_pt", "dY_pt"))
-        assert location(cx, cy) == (row["Lon"], row["Lat"]) == (p["Lon"], p["Lat"])
+        x1, y1, x2, y2 = (float(p[panel + key]) for panel in panels for key in ("X_pt", "Y_pt"))
+        assert location(x1, y1) == (row["Lon"], row["Lat"]) == (p["Lon"], p["Lat"])
         assert vent == (row["Vent Lon"], row["Vent Lat"])
-        offset = np.array([dx - 246.756 - cx, dy - cy, 0]) * 4 @ transform
+        offset = np.array([x2 - 246.756 - x1, y2 - y1, 0]) * 4 @ transform
         assert round(np.linalg.norm(offset), 1) == float(p["Shift_m"])
+
+
+def test_nisyros_lower_pumice_distinct_lobes_and_partial_contacts():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    slug = "nisyros-lower-pumice"
+    verify_phase_sums(TABLES[slug])
+    audit = DATA / "audits" / slug
+    logs = sections(slug)
+    assert all(len(group) == 1 for group in logs.values())
+    rows = {key: group[0] for key, group in logs.items()}
+    assert len({(r["Lon"], r["Lat"]) for r in rows.values()}) == len(rows) == 97
+    assert Counter(r["Phases"] for r in rows.values()) == {
+        "U3a+U3b": 39, "U4": 54, "U3a": 1, "U3b": 1, "undifferentiated": 2}
+    assert {k: (r["Kind"], r["Limit_cm"]) for k, r in rows.items()
+            if r["SectionCompleteness"] == "partial"} == {
+        "GH-b": ("lower_limit", "10"), "GH-c": ("upper_limit", "200"),
+        "LP09": ("lower_limit", "300"), "LP13": ("lower_limit", "600"),
+        "P52-1": ("lower_limit", "21")}
+    casts = read(audit / "stations.csv")
+    assert len(casts) == 60 and sum(int(r["TableRows"]) for r in casts) == 159
+    for cast in casts:
+        if cast["EvidenceID"]:
+            r = rows[cast["EvidenceID"]]
+            assert r["SequenceScope"] == "undifferentiated_distal"
+            assert (r["Lon"], r["Lat"]) == (cast["EventLon"], cast["EventLat"])
+            assert Decimal(r["Thickness"] or r["Limit_cm"]) == Decimal(cast["Source_cm"].lstrip(">"))
+    assert rows["P39-2"]["Thickness"] == str(458 - 450)
+    assert rows["P52-1"]["Limit_cm"] == str(300 - 279)
+    labels = read(audit / "labels.csv")
+    assert {r["EvidenceID"] for r in labels if not r["Lon"]} == {"C2", "C8"}
+    for pick in labels + read(audit / "outcrops.csv"):
+        key = pick["EvidenceID"]
+        if key in {"C2", "C8"}:
+            assert key not in rows
+            continue
+        row = rows[key]
+        assert (row["Lon"], row["Lat"]) == (pick["Lon"], pick["Lat"])
+        assert row["Phases"] == ("U3a+U3b" if key.startswith("U3-") else "U4")
+        value = pick["Reading_m"]
+        assert value == pick["Review_m"]
+        assert Decimal(row["Limit_cm" if value.startswith(">") else "Thickness"]) == (
+            Decimal(value.lstrip(">")) * 100)
+
+
+def test_nisyros_lower_pumice_1991_label_registration():
+    import numpy as np
+    from pyproj import Transformer
+
+    audit = DATA / "audits" / "nisyros-lower-pumice"
+    degrees = Transformer.from_crs(32635, 4326, always_xy=True)
+    controls = read(audit / "landmarks.csv")
+    for unit, origin, scale, tolerance in [("3", (730, 970), 1, 54), ("4", (1150, 245), 1.6, 201)]:
+        marks = [c for c in controls if c["Unit"] == unit]
+        x, y, u, v = np.array([[float(c[k]) for k in ("X", "Y", "U", "V")] for c in marks]).T
+        east = 511000 + (origin[0] + u / scale - 500.56) / .188747
+        north = 4053000 - (origin[1] + v / scale - 290.24) / .18898
+        design = np.column_stack((x - 1j * y, np.ones(len(marks))))
+        fit = np.array([c["Role"] == "fit" for c in marks])
+        assert fit.sum() == 5 and (~fit).sum() == 4
+        grid = east + 1j * north
+        transform = np.linalg.lstsq(design[fit], grid[fit], rcond=None)[0]
+        assert max(abs(design[~fit] @ transform - grid[~fit])) < tolerance
+        for pick in read(audit / "labels.csv"):
+            if pick["EvidenceID"].startswith("U" + unit):
+                z = transform[0] * complex(int(pick["X_px"]), -int(pick["Y_px"])) + transform[1]
+                assert tuple(f"{v:.6f}" for v in degrees.transform(z.real, z.imag)) == (
+                    pick["Lon"], pick["Lat"])
+    logs = sections("nisyros-lower-pumice")
+    for key, x, y in [("GH-b", 506, 207), ("GH-c", 708, 231)]:
+        row, = logs[key]
+        east = 511000 + (1300 + x / 3 - 500.56) / .188747
+        north = 4053000 - (1530 + y / 3 - 290.24) / .18898
+        assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
