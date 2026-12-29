@@ -52,12 +52,18 @@
         <p id="unit"></p>
         <div id="mode" role="group" aria-label="Map view" hidden>
           <button id="joint" aria-pressed="false">Joint fit</button>
-          <button id="data" aria-pressed="false">All data</button>
           <button id="single" aria-pressed="false">Single field</button>
+          <button id="data" aria-pressed="false">All data</button>
+        </div>
+        <div id="data-filters" hidden>
+          <div class="label" id="data-heading">Show observations</div>
+          <div id="data-phases" role="group" aria-labelledby="data-heading"></div>
+          <label id="certainty" class="small" hidden><input id="definite" type="checkbox"> Definite matches only</label>
         </div>
         <div id="layer-choice" hidden>
           <label for="field" class="label">Phase or sum</label>
           <select id="field"></select>
+          <div id="unmapped" class="small" hidden></div>
         </div>
         <div class="estimate">
           <div class="row-title"><span class="label" id="basis">Bulk fallout</span><strong id="volume"></strong></div>

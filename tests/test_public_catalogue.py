@@ -643,6 +643,24 @@ for (const entry of index.events) {
     readBedTable(event.table);
   const rows = allObservations(decoded, records);
   assert.equal(records.length, event.beds.length);
+  assert.equal(filterReadings(rows, new Set(), false), rows);
+  for (const name of phaseNames(records)) {
+    const filtered = filterReadings(rows, new Set([name]), false);
+    const expected = records.filter(r => r.Phases.split("|").some(g =>
+      g.split("+").map(s => s.trim()).includes(name)));
+    assert.deepEqual(filtered.map(r => r.evidence), expected.map(r => r.EvidenceID));
+    assert.equal(decodeURIComponent(dataHash(slug, new Set([name])).split("/")[2]), name);
+  }
+  if (slug === "aniakchak-1931-t1") {
+    const selected = new Set(["T3"]);
+    assert.equal(dataHash(slug, selected), "#aniakchak-1931-t1/Data/T3");
+    assert.deepEqual(filterReadings(rows, selected, false).map(r => r.phase), ["T3", "T3", "T2|T3"]);
+    assert.deepEqual(filterReadings(rows, selected, true).map(r => r.site_id), ["N03-35", "N03-37"]);
+    selected.add("undifferentiated");
+    assert.equal(filterReadings(rows, selected, false).length, 4);
+    selected.add("T2");
+    assert.equal(filterReadings(rows, selected, false).filter(r => r.phase === "T2|T3").length, 1);
+  }
   assert.equal(rows.filter(r => r.evidence).length, records.length);
   assert(rows.every(r => r.source && Number.isFinite(+r.lon) && Number.isFinite(+r.lat)));
   const sites = new Set(rows.map(r => r.site_id));
