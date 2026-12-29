@@ -1,12 +1,18 @@
 # Askja · Airfall of 28–29 March 1875
 
-**Current primary survey** · [208 sites and holdout scores](../../../eruptions/askja-1875/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/askja-1875/README.md)
+**Current primary survey** · [203 section constraints and holdout scores](../../../eruptions/askja-1875/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/askja-1875/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
 [Case](../../../eruptions/askja-1875/README.md) · [Phase table](../../inputs/askja-1875-phases.csv) · [Expanded survey](../../inputs/askja-1875-expanded-reported.csv) · [Fitting table](../../inputs/askja-1875-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/askja-1875/results/expanded-transport-trend.png)
 
 **211 readings at 208 mapped positions.** The [signed layer D survey](README.md) contributes 136 readings unchanged. We added 66 downwind C readings, three additional beds at X1 and six pits near Seyðisfjörður. The whole local bed at SG-25 is inferred from the description of a distinct 2 cm A-1875 horizon bounded separately from adjacent debris in a later pit. This is the only section treated as complete. None resolves the entire eruptive sequence phase by phase.
+
+## Current section results at the rim
+
+Of the 208 locations in the survey, 203 constrain the whole deposit. The five upper bounds on incomplete beds (SG-21, 24, 28, 34, 35) cannot cap the local total. With only D at 07-61, the [whole field](../../../eruptions/askja-1875/README.md) changes from **0.47489 to 0.47426 km³**. It predicts 492 cm there, above both the old 390 cm and revised 290 cm minima. Omitting 07-61 gives 0.47427. The 2 cm line reaches east beyond the distal pits. The 0.23318 km³ extrapolated beyond 2.38 cm accounts for 49% of the volume. Check the narrow proximal contours against the logs.
+
+The joint map still supports only D (0.37792 km³). Its subtotal omits other falls. The single-field mean log shortfall against minima changes from 0.436 to 0.434 in spatial blocks (202) and 0.334 to 0.330 in the outer quarter (46). Only one section supplies a measured total in either test. Its absolute log errors fall from 0.683 to 0.676 and 0.643 to 0.637. Those changes say little about the regional fit.
 
 ## Earlier expanded survey
 

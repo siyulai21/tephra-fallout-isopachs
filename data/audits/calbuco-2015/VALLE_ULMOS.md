@@ -79,3 +79,24 @@ PY
 ```
 
 The [fit receipt](huechulafquen-provenance.json) identifies the accepted inputs. Reconcile the four P6 entries by EvidenceID against [the log](romero-p6.csv) and the five `add` entries by SectionID, printed label and coordinates rounded to five decimals. Keep these records in the same splits as their own totals. No contour or interpolated value enters the survey.
+
+## Effect of the six sections
+
+The [whole deposit](../../../eruptions/calbuco-2015/README.md) increases from **0.32779 to 0.34858 km³**, with 0.07024 in the extrapolated tail beyond 0.05256 cm. The 0.5 cm display floor encloses 176 of 280 stations. The map shows a narrow northeast lobe and misses many thinner marginal deposits. At P6 the prediction is 49.5 cm for 59 observed. C30 is overpredicted at 35.5 for 15 cm, while C34 and C35 give 58.5 for 70 and 1.20 for 1 cm. The two eastern sites give 1.98 and 2.48 against 2.5 and 4 cm.
+
+The joint total increases from 0.27288 to 0.29983 km³. A, C and D together supply 0.05438. Unassigned accounts for 0.24545 and cannot identify the timing of B. Removing both eastern dots reduces the joint estimate by 0.01943 km³. The change in Single under the same omission is only 0.00044. Treat the outer edge as sensitive to sparse observations.
+
+| Trial with fixed SPS settings | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit C34 | 0.34798 | 0.29908 |
+| Omit C35 | 0.34684 | 0.29746 |
+| Omit P6 | 0.34793 | 0.29902 |
+| Omit E03 and E04 | 0.34814 | 0.28040 |
+| Omit all five map stations | 0.34877 | 0.27483 |
+| Treat all five map stations as minima | 0.35668 | 0.27762 |
+| Omit all six additions | 0.32779 | 0.27288 |
+| Use alternative positions for all six | 0.34865 | 0.29983 |
+
+Reconstruct disjoint phase rows with `joint_sps.evidence.reconstruct` and the same primary options, omitting whole sections or changing only the indicated coverage or coordinates. Sensitivities describe model response to these choices.
+
+For measured sections, mean absolute log error in spatial blocks moves from 0.720 to 0.718 for Single and 0.670 to 0.668 for Joint. The count grows from 202 to 208. Outer-quarter error for 38 measurements changes from 0.984 to 0.972 and 1.021 to 0.979 respectively. Single block error for 54 ranges rises from 0.528 to 0.542. The masks depend on the revised inventory.

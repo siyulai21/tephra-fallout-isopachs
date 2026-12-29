@@ -44,7 +44,7 @@ Unassigned excess with sparse beds (O, P, Q). The same field can carry those bed
 | [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.067 | 58.7% |
 | [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.113 | 27.2% |
 
-All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. Tsuya’s acidic and basaltic layers constrain eight local sums and twelve minima. Their contacts do not resolve the A–Q boundaries. The volumes of C and H depend on extrapolation offshore.
+All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. Tsuya’s opening pumice and later scoria supply eight local sums and twelve minima. The transition across B is uncertain, so these packages contribute only to section constraints. The volumes of C and H depend on extrapolation offshore.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 

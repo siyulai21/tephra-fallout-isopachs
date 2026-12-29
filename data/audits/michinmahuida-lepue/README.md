@@ -1,6 +1,6 @@
 # Lepué Tephra at about 11,000 cal yr BP
 
-Michinmahuida, southern Chile. This reconstruction follows the early Holocene fall into Argentina, across Chiloé and out to the Pacific slope. The preceding 53-location [case](../../../eruptions/michinmahuida-lepue/README.md) gave a joint estimate of **16.49 km³** of bulk fallout. The preceding single field gave **18.68 km³**. Removing the four marine cores gave **8.77 km³** and **10.07 km³** respectively. The source authors warn that valleys and lower slopes along the road network concentrate tephra. Ash concentration in basins, erosion and weak control on the outer footprint also limit this estimate.
+Michinmahuida, southern Chile. This reconstruction follows the early Holocene fall into Argentina, across Chiloé and out to the Pacific slope. The [54-location revision](#effect-of-the-southern-log) gives 18.83 km³ for Single and 17.63 km³ for Joint. The preceding 53-location case gave a joint estimate of **16.49 km³** of bulk fallout. The preceding single field gave **18.68 km³**. Removing the four marine cores gave **8.77 km³** and **10.07 km³** respectively. The source authors warn that valleys and lower slopes along the road network concentrate tephra. Ash concentration in basins, erosion and weak control on the outer footprint also limit this estimate.
 
 [Station ledger](sections.csv) · [Original Fig. 17 check plot](stations.png) · [Hashes and registration](provenance.json) · [Sensitivity](sensitivity.csv) · [Bed readings](../../inputs/michinmahuida-lepue-phases.csv) · [Section observations](../../inputs/michinmahuida-lepue-reported.csv) · [Survey input](../../inputs/michinmahuida-lepue-fitting.csv)
 
@@ -81,6 +81,16 @@ A17 p. 15 and Q17 explicitly reassign Cor-1 to Lepué. The basal lapilli and fin
 Searches for T-20, COR1 and Cor-1 led from BOOM to the journal original. The Oxford Lachowycz thesis yielded no matching marker log. The Universidad de Chile repository searches for tefra Lepué, Proschle and Lago Quilque returned access screens. CONICET restricted the Pichilaguna diatom paper and the northern and southern correlation studies, and the Mendeley file list remained inaccessible. Q17 p. 165 identifies ESP sample 1502AT6, 89–90 cm, as Lepué. Its chemistry interval cannot replace the mapped bed width. ODP Tables T1 and T12 give no further equivalent ash measurement in A, B or E. The 8.78–24.88 mcd span in E groups silt-rich layers.
 
 The sensitivity checks for this revision omit T20 alone, omit T20 with neighbouring S1 and S13, and treat T20 as a complete local fall. In each trial retain the same model settings and use each retained bed once.
+
+## Effect of the southern log
+
+[Section results](../../../eruptions/michinmahuida-lepue/README.md) · [Current map](https://siyulai21.github.io/tephra-fallout-isopachs/#michinmahuida-lepue/Single)
+
+T20 is a **50 cm minimum**. The whole deposit prediction there is 67.5 cm. Single rises from 18.67759 to **18.83241 km³**, with 7.42655 beyond 4 cm. The 4 cm line encloses 49 of 54 stations and stretches northwest over the Pacific. The joint volume rises from 16.48834 to **17.63423 km³**, including W at 4.20730 and unassigned fallout at 13.42693. The joint tail alone supplies 10.67807 km³. The new station increases southern support for W while the far offshore extent remains poorly constrained.
+
+Omitting T20 reproduces the preceding estimates. Omitting S1 and S13 as well gives 16.69410 and 14.24019 km³. Taking W at T20 as the whole local fall instead gives 18.86328 and 17.63777. Use the same reconstruction as the preceding sensitivity tests, removing or changing whole sections. The correlation of these southern sections matters more than the completeness choice at T20.
+
+Mean absolute log error for measured totals in spatial blocks rises from 1.373 to 1.384 for Single (24/24) and from 1.139 to 1.164 for Joint (18/24). In the outer quarter it rises from 1.519 to 1.639 for Single and falls from 1.475 to 1.430 for Joint (8/8). Block shortfall against minima averages 2.773 for Single. Joint scores only four of the eleven minima, so those scores cannot validate the full transect.
 
 ## Map review and uncertainty for the preceding 53-location edition
 

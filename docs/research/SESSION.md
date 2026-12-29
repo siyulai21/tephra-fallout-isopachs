@@ -8,15 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 29 December 2026 UTC · Expansion
+
+[Calbuco](../../data/audits/calbuco-2015/VALLE_ULMOS.md) adds P6 and five mapped readings. Check E03–04 against original field sheets. Omitting them changes Joint from 0.300 to 0.280 km³. [Lepué](../../data/audits/michinmahuida-lepue/README.md#effect-of-the-southern-log) adds T20 ≥50 cm conditional on the Cor-1 reassignment. Single outer error rises to 1.64. [Askja](../../data/audits/askja-1875/PHASES.md#rim-sections) uses the 290 cm D bed as the section minimum at 07-61. [Fuji](../../data/audits/fuji-1707/speedway/tsuya.md#timing-of-the-two-packages) distinguishes opening and later ejecta without assigning a shared B contact. Recheck [Macá T3](../../data/audits/maca-mac1/README.md) against shard chemistry and [Mentolat](../../data/audits/mentolat-men1/core-review.md) against the Maldonado logs.
+
 ## Handover on 29 December 2026 UTC · Discovery, Nisyros Lower Pumice
 
 [Unit 3, Unit 4 and CA14](../../data/audits/nisyros-lower-pumice/README.md) add 95 island sections and two cores. One upper bound applies to a component only. Single gives 2.497 km³ (79% extrapolated), Joint 1.583 km³. Measured block/outer errors are 0.613/0.797 and 0.583/0.895. Both miss 8 cm at POS513_39-2. Check 450–458 against 455–459 cm there and the 279/297 cm conflict in 52_CC. Seek original logs and southwestern sites.
-
-## Handover on 29 December 2026 UTC · Hudson
-
-[H1](../../data/audits/hudson-h1/README.md#map-and-holdouts-for-57-sections) adds 14 sections. Single falls from 61.93 to 44.44 km³. Check Galvarne and GC2, whose separate omissions give 59.00 and 70.66. [H2](../../data/audits/hudson-h2/README.md#map-and-holdouts-for-24-sections) adds six sections and now uses 3,950 cal yr BP. Esponja controls the northern edge. [1991](../../data/audits/hudson-1991/PHASES.md#juncal-alto-and-río-ibáñez) adds JA12 once. Joint retains Phase II and unassigned ash.
-
-[Glacier Peak G and B](../../data/audits/glacier-peak-b/README.md#proximal-sections-awaiting-verification) need the original OFR 82-830 sections 1, 2, 4 and 15. Seven conditional widths give G 32.81 and B 36.42 km³. Both still exceed the Yellowstone Lake beds. Keep them out of the fits pending verification.
 
 ## Session cadence
 
