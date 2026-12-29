@@ -25,7 +25,7 @@ The steering screen and narrow-core eligibility in the underlying shape can stil
 
 ## Comparison with the publication proposal
 
-[Fold results](../../comparisons/steered-survey.csv) match accepted input bytes and both ordered row lists. The first 63 cases compare [Regional Reach at 912b649b](https://github.com/siyulai21/tephra-fallout-isopachs/tree/912b649b760d9f29d3045a90ea0bee73125154c6) with [the original SPS proposal at 4e4216f6](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4e4216f6000b1e4d5a506cd61c455f5d1b2aecb1). Macá MAC1 arrived later at `2b5c35a5`. Its five folds include a fresh fit of the proposal. Blank scores mean no eligible events or an unsupported proposal fold. MAE uses natural logs of measured thickness. Minimum, upper limit and range scores are separate event losses.
+[Fold results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/steered-survey.csv) match accepted input bytes and both ordered row lists. The first 63 cases compare [Regional Reach at 912b649b](https://github.com/siyulai21/tephra-fallout-isopachs/tree/912b649b760d9f29d3045a90ea0bee73125154c6) with [the original SPS proposal at 4e4216f6](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4e4216f6000b1e4d5a506cd61c455f5d1b2aecb1). Macá MAC1 arrived later at `2b5c35a5`. Its five folds include a fresh fit of the proposal. Blank scores mean no eligible events or an unsupported proposal fold. MAE uses natural logs of measured thickness. Minimum, upper limit and range scores are separate event losses.
 
 Measured negative log score, weighted by measured readings on the 503 shared folds of the original 63 cases. Lower is better.
 

@@ -1,6 +1,6 @@
 # Does a compaction correction explain the volume estimate at El Reventador?
 
-Discovery and model development, 19 December 2026 UTC. Base `af441e4d30356151e8cd0dca38bda3932d498dd0`. No reconstruction or model predictions seen at design. Already known from [Le Pennec et al. (2026)](https://doi.org/10.1016/j.jsames.2026.105997) are the measurements, rain-corrected alternatives, maps, thinning laws and volume estimates. Other readers have flagged position errors, the airport, an ice pit and a possible power-law mismatch. The earlier [thin-bed investigation](../../../comparisons/distal-tails/README.md) motivates a direct comparison with the published contours.
+Discovery and model development, 19 December 2026 UTC. Base `af441e4d30356151e8cd0dca38bda3932d498dd0`. No reconstruction or model predictions seen at design. Already known from [Le Pennec et al. (2026)](https://doi.org/10.1016/j.jsames.2026.105997) are the measurements, rain-corrected alternatives, maps, thinning laws and volume estimates. Other readers have flagged position errors, the airport, an ice pit and a possible power-law mismatch. The earlier [thin-bed investigation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5b8efd33623ac9705c0a951ffea4dbf93dd5b3dc/comparisons/distal-tails/README.md) motivates a direct comparison with the published contours.
 
 ## Field decision before fitting
 

@@ -1,12 +1,9 @@
 """Give the training-only exponential the direct map's spatial ordering. Compare distal beds."""
 
-import argparse
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
-from benchmarks.distal_maps import NOVARUPTA, STUDY, recover, roster
+from benchmarks.distal_maps import recover
 from src.empirical_isopach.thickness_area.contours import SCREENS, rank_table, select_ranks, superlevels
 from src.empirical_isopach.thickness_area.estimates import FAMILIES, fit_band
 
@@ -121,73 +118,3 @@ def survey(folder, slug, expected, block=None, match=None):
         row.update(tail_measured=len(tail), tail_delta=tail.delta.mean(),
                    improved=(points.delta < -1e-9).sum(), worsened=(points.delta > 1e-9).sum())
     return row, sites
-
-
-def geographic(folder, expected, match):
-    rows, blocks = [], []
-    for block in range(4):
-        row, table = survey(folder, NOVARUPTA, expected, block, match)
-        rows.append(dict(block=block, **row))
-        table.insert(1, "block", block)
-        blocks.append(table)
-    matched = pd.concat(blocks, ignore_index=True)
-    if sorted(matched.row_id) != sorted(match):
-        raise ValueError("Geographic folds must recover every distal target exactly once")
-    return pd.DataFrame(rows), matched
-
-
-def overview(cases, sites):
-    paired = cases.dropna(subset=["delta"])
-    print(f"Available surveys: {len(paired)} of {len(cases)}")
-    if len(paired) < 2:
-        return
-    d = paired.delta
-    omitted = (d.sum() - d) / (len(paired) - 1)
-    print("Equal survey means")
-    print(paired[["direct_mae", "exponential_mae", "delta", "native_delta", "refined_delta", "tail_delta"]].mean())
-    print(f"Leaving out one survey: {omitted.min():.6f} to {omitted.max():.6f}")
-    print("Pooled measured beds and predictions below anchor")
-    scored = sites.dropna(subset=["delta"])
-    for frame in (scored, scored.dropna(subset=["outer_sqrt_km"])):
-        print(len(frame), frame.delta.mean(), frame.direct_signed_error.mean(),
-              frame.exponential_signed_error.mean())
-    events = sites[(sites.kind != "measured") & sites.exponential_satisfies.notna()]
-    print(events.groupby("kind")[["direct_satisfies", "exponential_satisfies"]].agg(["sum", "size"]))
-    paired_sites = sites.dropna(subset=["exponential_log_cm"])
-    direct_in = paired_sites.direct_log_cm >= 0
-    exp_in = paired_sites.exponential_log_cm >= 0
-    changed = paired_sites[direct_in != exp_in]
-    print("Disagreements on reaching 1 cm, by recorded constraint")
-    print(changed.groupby(["kind", changed.direct_log_cm >= 0, "reaches_1cm"], dropna=False).size())
-    print("Mean delta where both predict below 1 cm")
-    print(paired_sites[~direct_in & ~exp_in].delta.agg(["count", "mean"]))
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("maps", type=Path)
-    target = parser.add_mutually_exclusive_group(required=True)
-    target.add_argument("--output", type=Path)
-    target.add_argument("--verify", action="store_true")
-    args = parser.parse_args()
-    inputs = roster()
-    rows, blocks = zip(*(survey(args.maps, slug, expected) for slug, expected in inputs.items()), strict=True)
-    cases = pd.DataFrame(rows)
-    sites = pd.concat(blocks, ignore_index=True)
-    match = sites.loc[sites.eruption == NOVARUPTA, "row_id"]
-    geo, matched = geographic(args.maps, inputs[NOVARUPTA], match)
-    overview(cases, sites)
-    print("Geographic matched Novarupta", matched.delta.count(), matched.delta.mean())
-    if args.output:
-        args.output.mkdir(parents=True, exist_ok=False)
-    for name, table in [("surveys.csv", cases), ("sites.csv", sites),
-                        ("geographic.csv", geo), ("geographic-sites.csv", matched)]:
-        if args.verify:
-            pd.testing.assert_frame_equal(table, pd.read_csv(STUDY / name), check_dtype=False,
-                                          check_exact=False, rtol=1e-7, atol=1e-8)
-        else:
-            table.to_csv(args.output / name, index=False, float_format="%.12g")
-
-
-if __name__ == "__main__":
-    main()

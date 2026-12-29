@@ -312,7 +312,7 @@ function contourRoot(vent, paths) {
 
 // The volume law starts at the outer supported rank. Inside that anchor the
 // dashed regression estimates the initial slope only, not the mapped volume.
-function drawCurve(profile, meta) {
+function drawCurve(profile, meta, volumes) {
   const curve = byId("curve");
   if (!profile.lines.length) {
     curve.replaceChildren(element("p", "Select a contour below to plot its area.", "small"));
@@ -331,9 +331,7 @@ function drawCurve(profile, meta) {
   const fmt = n => Number(n.toPrecision(4));
   const teal = "#006864", rust = "#b64416";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 320 191");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Log thickness in cm against square root of area in km");
+  svg.setAttribute("viewBox", "0 0 320 303");
   function add(tag, attrs, text) {
     const node = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -342,11 +340,11 @@ function drawCurve(profile, meta) {
     return node;
   }
   add("text", {x: 2, y: 10}, "T (cm, log)");
-  add("text", {x: 145, y: 187}, "√A (km)");
+  add("text", {x: 145, y: 300}, "√A (km)");
   for (let i = 0; i <= 3; i++) {
     if (i && lines.length === 1) break;
     const r = inner + (outer - inner) * i / 3;
-    add("text", {x: x(r), y: 166, "text-anchor": "middle"}, fmt(r));
+    add("text", {x: x(r), y: 278, "text-anchor": "middle"}, fmt(r));
     const t = Math.exp(top + (bottom - top) * i / 3);
     add("line", {x1: 51, x2: 295, y1: y(t), y2: y(t), stroke: "#d7e0de"});
     add("text", {x: 46, y: y(t) + 4, "text-anchor": "end"}, fmt(t));
@@ -364,16 +362,86 @@ function drawCurve(profile, meta) {
     title.textContent = fmt(t) + " cm · √A " + fmt(r) + " km";
     point.append(title);
   });
+  const sorted = [...lines].sort((a,b) => a[0]-b[0]);
+  if (!meta) add("polyline", {points: sorted.map(([r,t]) => x(r)+","+y(t)).join(" "),
+    fill: "none", stroke: teal, "stroke-width": 1.5});
+  const blue = "#354eb1";
+  const readout = element("output", "", "small");
+  const hint = element("p", "Move the pointer, drag or use the arrow keys to read both curves. Cumulative volume estimates how much tephra lies inside that area, starting with the thickest deposits.", "small");
+  const marker = color => add("circle", {r: 4, fill: color, stroke: "white", "stroke-width": 1.5});
+  const dot = marker(teal);
+  let volumeAt, vdot, vy, position = start, status = "Loading volume…";
+  function inspect(r) {
+    position = r;
+    const i = Math.max(0, sorted.findIndex(p => p[0] >= r));
+    const [a,t] = sorted[Math.max(0,i-1)], [b,u] = sorted[i];
+    const thickness = meta && r <= start ? anchor*Math.exp(meta.rate*(start-r))
+      : b === a ? u : t*Math.pow(u/t, (r-a)/(b-a));
+    const show = n => Number(n.toPrecision(6));
+    const label = "√A " + show(r) + " km · A " + show(r*r) + " km²";
+    const detail = "T " + show(thickness) + " cm · " + (volumeAt
+      ? "V ≈ " + show(volumeAt(r)) + " km³" : status);
+    readout.replaceChildren(label, document.createElement("br"), detail);
+    svg.setAttribute("aria-valuenow", r);
+    svg.setAttribute("aria-valuetext", label + " · " + detail);
+    dot.setAttribute("cx", x(r));
+    dot.setAttribute("cy", y(thickness));
+    if (volumeAt) {
+      vdot.setAttribute("cx", x(r));
+      vdot.setAttribute("cy", vy(volumeAt(r)));
+    }
+  }
+  svg.setAttribute("role", "slider");
+  svg.setAttribute("tabindex", "0");
+  svg.setAttribute("aria-valuemin", inner);
+  svg.setAttribute("aria-valuemax", outer);
+  svg.setAttribute("aria-label", "Thickness and cumulative volume by square root of area");
+  svg.style.touchAction = "pan-y";
+  svg.style.cursor = "crosshair";
+  svg.onpointermove = svg.onpointerdown = e => {
+    const px = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
+    inspect(px <= 51 ? inner : px >= 295 ? outer : inner + (outer-inner)*(px-51)/244);
+  };
+  svg.onkeydown = e => {
+    const step = (outer-inner)/500;
+    const r = {ArrowRight: position+step, ArrowLeft: position-step, Home: inner, End: outer}[e.key];
+    if (r === undefined) return;
+    e.preventDefault();
+    inspect(Math.min(outer,Math.max(inner,r)));
+  };
+  inspect(start);
+  volumes.then(fn => {
+    if (!svg.isConnected) return;
+    volumeAt = fn;
+    const max = fn(outer) || 1;
+    vy = v => 260-80*v/max;
+    svg.setAttribute("viewBox","0 0 320 303");
+    add("text", {x: 2, y: 168, style: "fill:"+blue}, "Cumulative volume (km³)");
+    for (const v of [0,max/2,max]) {
+      add("line", {x1:51,x2:295,y1:vy(v),y2:vy(v),stroke:"#d7e0de"});
+      add("text", {x:46,y:vy(v)+4,"text-anchor":"end"}, Number(v.toPrecision(3)));
+    }
+    const points = Array.from({length:245}, (_,i) => {
+      const r = inner+(outer-inner)*i/244;
+      return x(r)+","+vy(fn(r));
+    });
+    add("polyline", {points:points.join(" "), fill:"none", stroke:blue, "stroke-width":2});
+    vdot = marker(blue);
+    inspect(position);
+  }).catch(() => {
+    status = "Volume unavailable. Reload to try again.";
+    inspect(position);
+  });
   if (!meta) {
-    curve.replaceChildren(svg, element("p", "Dot colours match the contours you see on the map. This curve adds the mapped layers. No separate exponential curve was fitted to the sum.", "small"));
+    curve.replaceChildren(svg, readout, hint, element("p", "Dot colours match the contours you see on the map. The line connects mapped thicknesses on the log scale. No separate exponential curve was fitted to the sum.", "small"));
     return;
   }
   const legend = element("div", "", "small");
   legend.append(element("strong", meta.screen === "conditional sparse pool" ? "● Assumed thinning rate" : meta.screen === "model-slope" ? "● Model thinning rate" : "● Contours used for fitting (" + count + ")", "fit-key"),
     element("strong", "● Extrapolated", "tail-key"));
-  const note = element("p", "The dashed line shows the thinning rate. Beyond the " + fmt(anchor) +
+  const note = element("p", "The dashed line shows the fitted trend. The dots show the model contours. Beyond the " + fmt(anchor) +
     " cm contour (√A = " + fmt(start) + " km), the model estimates volume by extending the thinning trend in exponential segments.", "small");
-  byId("curve").replaceChildren(svg, legend, note);
+  byId("curve").replaceChildren(svg, readout, hint, legend, note);
 }
 
 // Group by source volcano, never by screen distance. Santorini's eruption
@@ -431,6 +499,10 @@ async function start(atlas) {
     return marker;
   }
   let prediction, gridRequest;
+  function currentGrid() {
+    if (gridRequest?.event !== active) gridRequest = {event: active, data: predictionGrid(active)};
+    return gridRequest;
+  }
   function predictedAt(point, row) {
     const {label, members, phase} = prediction;
     const line = element("div", "Getting prediction…", "prediction");
@@ -447,8 +519,7 @@ async function start(atlas) {
       show(members.reduce((v, name) => v + amounts[phase.component_order.indexOf(name)], 0));
     } else {
       // Keep only the last eruption’s grid. A late result updates only its own popup.
-      if (gridRequest?.event !== active) gridRequest = {event: active, data: predictionGrid(active)};
-      const request = gridRequest;
+      const request = currentGrid();
       request.data.then(grid => {
         const polar = polarLocation(grid.vent, point.lng, point.lat);
         const values = members.map(name => fieldThickness(grid, name,
@@ -849,8 +920,12 @@ async function start(atlas) {
     const overlay = byId("fit-lines");
     overlay.parentElement.hidden = !fit;
     if (!keep || !fit) overlay.checked = false;
+    const meta = fit && (single ? phase : phase.components[key]);
+    const request = currentGrid();
+    const volumes = request.data.then(grid => enclosedVolume(grid, members, phase, meta));
+    volumes.catch(() => { if (gridRequest === request) gridRequest = null; });
     if (fit) {
-      drawCurve(fit, single ? phase : phase.components[key]);
+      drawCurve(fit, meta, volumes);
       overlay.onchange = () => {
         selected.displayLines = overlay.checked ? fit.lines.map(([,cm,paths], i) => ({
           cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
@@ -863,7 +938,7 @@ async function start(atlas) {
       overlay.onchange = null;
       const points = selected.lines.map(({cm, paths}, i) =>
         [contourRoot(active.vent, paths), cm, bands[i + 1].color]);
-      const plot = visible => drawCurve({lines: points.filter(([,cm]) => !visible || visible.has(cm))});
+      const plot = visible => drawCurve({lines: points.filter(([,cm]) => !visible || visible.has(cm))}, null, volumes);
       drawContours(selected.lines, plot);
       plot();
     }
