@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "131cdb2904d48a4df04e4d0a83f47b9a65f6df65b7782df4e4a5f888144d946a",
-      "definition": "Hōei fallout including Tatsumichi, the Hongō Pharmacy section and six historical locality minima from the 2006 Cabinet Office report."
+      "sha256": "5b3dff1b8fedf56ecf5e0d88043b75267824902a1ab9f82065350840b12a36ae",
+      "definition": "Hōei fallout including Tatsumichi, Hongō Pharmacy, village totals and time-limited accounts from the 2006 Cabinet Office report."
     }
   },
   "accounts": "audits/fuji-1707/excavations.md",
   "previous_audit": "audits/fuji-1707/speedway/phase-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/fuji-1707-phases.csv",
-  "phase_sha256": "7a0574bb1932ce7de3a61f4cec98803b3480e9882dcc12c92e5a0f60101e193b",
-  "fitting_sha256": "0b5295560a60c8e22f4dc2ed74d298ec8095cec4db2c90efed541e3b402cc6d8",
-  "rows_fitted": 169,
+  "phase_sha256": "0c7dab581692299ffd9844af08a5d2349390c1cea4d451d1bcb82ae4106f514b",
+  "fitting_sha256": "6248ed13eec8d1d8434252b75f6d3387a6e8c432a8b1dce475e680d4e655c6bc",
+  "rows_fitted": 210,
   "reported_events": {
-    "lower_limit": 152,
-    "measurement": 16,
-    "interval": 1
+    "lower_limit": 163,
+    "measurement": 22,
+    "interval": 25
   },
-  "distinct_fitted_coordinates": 169,
-  "phase_rows": 522,
+  "distinct_fitted_coordinates": 210,
+  "phase_rows": 563,
   "section_counts": {
-    "complete": 63,
-    "partial": 106
+    "complete": 93,
+    "partial": 117
   },
   "prior_phase_sha256": "858bf43f5484617131920f21f2fe4ef7df5f3a6fa22e8f9a6f70e28e8a831bc1",
   "source_sha256": {
@@ -38,7 +38,51 @@
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%80%97%E5%AD%90%E5%B8%82%E6%A1%9C%E5%B1%B1": "bbe11916744705625da531f509f465c4e985467d50a054ba1cf62985f4885074",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B9%B3%E5%A1%9A%E5%B8%82%E5%8C%97%E9%87%91%E7%9B%AE": "6ef6e190d609d4b9177102912644331a18a0c362fca85679a37eb346e7ca0df9",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E7%BE%BD%E9%B3%A5": "08c98ace5438c351fdb74df60f81380ae43caa298db5e7e9fd4d8d062e915705",
-    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%AD%B7%E5%9B%BD%E5%AF%BA": "1cb3c0f2f377ac888010a84975b73f13f7090313e4e76b78a66502f10edef179"
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%AD%B7%E5%9B%BD%E5%AF%BA": "1cb3c0f2f377ac888010a84975b73f13f7090313e4e76b78a66502f10edef179",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_07_chap3.pdf": "82ffcafa6774bf673f5aa93551d94f871a2c56ad1dde0628001d274fc9aa0bd7",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_08_chap4.pdf": "4a7ed21c44395406815778981fb79f76975ae3746ae0c6723477c6c9d442113c",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_09_chap5.pdf": "259e20efdab662b267dafe54d29aa7e8612495e9a84448824a71dd4da7af0af1",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E9%A0%88%E8%B5%B0": "23e3da56beb874a349a437c2f498528803f5f2a1131019ad5bdce95b2fc8e1dc",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E8%97%A4%E6%9B%B2": "a4cd531cb278d6a97f6ca946370a84c96811e2c9732963bf3667a405ac5da5ec",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E6%B9%AF%E8%88%B9": "402cf10a6786928ff6e74d883fa3f2830461381e16cfc2718c30f5e672e5efe6",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E5%90%89%E4%B9%85%E4%BF%9D": "51ae95f29d60661ba8f7cf115cea6a7aa189ab92153687c04e69073aa905ac89",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E7%94%A8%E6%B2%A2": "3fac5a1b5c7654efcde120f16fda3d903904c180f7af802d692d8fd7e9b19334",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E6%A3%9A%E9%A0%AD": "88977e4e537be71cd1bd18a4825199eaafeacb235c9fca76cec70b81f79878a6",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E9%98%BF%E5%A4%9A%E9%87%8E%E6%96%B0%E7%94%B0": "bb93fadd1533f0c1ff4c840870fa98adb611b1f9e3033bbc0f54f6bfbc6872be",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E6%9F%B3%E5%B3%B6": "c586dc7b39b6041b5f98e0ad3a550aa642c09cb9e0304ee2bd8482d282edab2c",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E5%A4%A7%E5%BE%A1%E7%A5%9E": "a721a037c2202d4832befb4b8066e01e4acb54e3fe469a1f26160deb8cda0efc",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E4%B8%AD%E6%97%A5%E5%90%91": "c7266284ec4fff3b1a7d81d430c798dc9d1d1138e0d06afe47e19ec0a18bedf4",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E5%B1%B1%E7%94%BA%E8%8F%85%E6%B2%BC": "7455202d70f47ab6717d2a86eb6a3b03a37870a7bf7146b1ebc2c8d454e47b4d",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E8%8C%B1%E8%90%B8%E6%B2%A2": "21e80b4ff692ad769080d8b287aecdb0e70a2032e5b4c3bab20c571568f22017",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%B1%B1%E5%B0%BE%E7%94%B0": "ac14ebc96a04944d47c941534833781388a93cf785ec041cdf5949b0c354d5e1",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B8%85%E5%BE%8C": "99fd556db1fc37d6a6fb118087a4b272b93ff4ec0b1c2a527f223bdbf84725f0",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%B7%9D%E6%9F%B3%E6%96%B0%E7%94%B0": "54c0bf404cf87895249fa2d5f473c40d40af9b387626439ece249e2b54419c20",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%85%AD%E6%97%A5%E5%B8%82%E5%A0%B4": "33eaa4caeef6608a4620ed83e413a30e90efb77cc84292a41941c6b39f329eca",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E4%B8%AD%E7%95%91": "ae6758f42dfdfe2a11d67ed1066d279f5ae301708c9cbc64acb7b0ea565c9d4e",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E4%BB%81%E6%9D%89": "d8301e8451e3c7b200e26a0bc0d17ce364e86100ee4447d31a95077ba09c9194",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%9F%B4%E6%80%92%E7%94%B0": "1f64585ab09300b235f26b12a5e8bfbcc8fcf9b7cda396e3a3e7eceb01c7b209",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B0%B4%E5%9C%9F%E9%87%8E%E6%96%B0%E7%94%B0": "e36ad91d66371e4525c39e9567f1bf950f872b2644440f35290a81977b08ae1e",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B2%BC%E7%94%B0": "fb2a46ba9b81a0f635d9f3013c3228358914f06249d445b4a2fe18c3d1d0e27e",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%9D%89%E5%90%8D%E6%B2%A2": "88815af714330680a2ea6a3a37414f0c4a58f5345ef64e2b8a2dc7c338a2e1d3",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%A4%A7%E5%A0%B0": "5fcfbda36d6dde9d69f6e81b44e82b90ce947a76f3f8426afc71c97c12f76f57",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E4%B8%AD%E4%B8%B8": "724dcf2991e44dbe2baaf49473ffa54b56401c82ea8409f596965e69d9f68ecf",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E7%A5%9E%E5%A0%B4": "0a41bfb3ed86e576da1529c0ef70815ef5bc1e11ea8678b17b52ec1f5c4ae9f0",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B0%B8%E5%A1%9A": "48b96f6b1c9f8f8fe1a72ca2634d220df41cecb5f6708a5df22a145b819bd595",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%97%E8%B6%B3%E6%9F%84%E5%B8%82%E5%8D%83%E6%B4%A5%E5%B3%B6": "55a8d543a32c298de5a877e2c536d04e459fe8c759974ca19b9b5a82c5effb13",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%97%E8%B6%B3%E6%9F%84%E5%B8%82%E7%9F%A2%E5%80%89%E6%B2%A2": "b5dd031fb3ce95915ce2f04e656c61d1b24f63402f9d895df25fa73e081f300e",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%97%E8%B6%B3%E6%9F%84%E5%B8%82%E4%B8%AD%E6%B2%BC": "9fd8963b7218786222eb9595ed1049ad5988b2d1dc85b7d777a4b46107f9edc9",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%97%E8%B6%B3%E6%9F%84%E5%B8%82%E9%96%A2%E6%9C%AC": "9eae62f5f2285ca4256d4ece5ef2047143d9aab54fec6b6ac36d8d74b1fb0071",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8D%97%E8%B6%B3%E6%9F%84%E5%B8%82%E5%A3%97%E4%B8%8B": "f15813ab602acef5ab3e6f179695c6ba7bb097f148ee0d57dd667205a9b01ea0",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%A6%E9%87%8E%E5%B8%82%E6%9B%BD%E5%B1%8B": "ea53a5641f9f765b0b03a3e65b0c1aaf79f6260f2166fde086893a64cfed0f8b",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8E%9A%E6%9C%A8%E5%B8%82%E4%B8%8A%E8%90%BD%E5%90%88": "fe403793f449a5d727724053ae5f8934e45dd6a95066d94e32226f53f7b51f65",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BC%8A%E5%8B%A2%E5%8E%9F%E5%B8%82%E8%A5%BF%E5%AF%8C%E5%B2%A1": "c106ace56edf9ffb79f7a785dbfa8cb59a5c9f2a205e22e7d2d761e3775ea8f1",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%B8%82%E6%B0%B8%E5%A1%9A": "391a97e1afc56b2ffdc241ea308965b00522528d7059c33be165fb4c3057375b",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E4%BA%95%E7%94%BA%E7%AF%A0%E7%AA%AA": "edecc91119958c04448beaded5513ecd3a25a2fcede03f67a674355c92c06852",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%8C%E5%AE%AE%E7%94%BA%E4%B8%AD%E9%87%8C": "25b8420a44bd2a853f746588383a6f7bcfabb620a19753791e935c7faa2c84d3",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E5%8C%97%E7%94%BA%E7%9A%86%E7%80%AC%E5%B7%9D": "5e159fc5e4a3fd4647e03e250bbaf4a0845c6f5afedc7cbbee1cf6563e3f0012",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E5%8C%97%E7%94%BA%E6%B9%AF%E8%A7%A6": "22d9135a8fb80a16d0147b72ee59fc24d48edf180eccd1f65ac989a4595b9f07",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E5%8C%97%E7%94%BA%E5%B1%B1%E5%8C%97": "2a2645a22ba7b6c4fffe556d6307bc52cd205e655e6615f33e0ad1cd537e25c6",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%B8%82%E5%B0%8F%E8%88%B9": "c61ebc593b679e3e8df6fb483b24c5aa0666f3e6e3ba4dde0f5d4a5d16de409f"
   },
   "files": {
     "audits/fuji-1707/speedway/phase-provenance.json": "6bd9e524382ab27dc717fd75a2daf13d735845397fb5e6b4ca24c8b15e5e7131",
@@ -47,10 +91,10 @@
     "audits/fuji-hoei-revision/southern-trenches/graphic-depths.csv": "b9e44f424c948801ff3a49ceadaf1705fe186a1105787dded30ca3b5eb625c02",
     "audits/fuji-hoei-revision/southern-trenches/positions.csv": "6d1eb8f206b3300e752487d0b67557a09ad17e8d5e6240d596a504f01109ff94",
     "audits/fuji-1707/speedway/tsuya.csv": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
-    "inputs/fuji-1707-tsuya-reported.csv": "131cdb2904d48a4df04e4d0a83f47b9a65f6df65b7782df4e4a5f888144d946a",
-    "inputs/fuji-1707-tsuya-fitting.csv": "0b5295560a60c8e22f4dc2ed74d298ec8095cec4db2c90efed541e3b402cc6d8",
-    "inputs/fuji-1707-phases.csv": "7a0574bb1932ce7de3a61f4cec98803b3480e9882dcc12c92e5a0f60101e193b",
-    "audits/fuji-1707/excavations.csv": "921ff85360fdc0d220223d75bf084e7dac8a3c1f163e0892848df7de1c503793",
+    "inputs/fuji-1707-tsuya-reported.csv": "5b3dff1b8fedf56ecf5e0d88043b75267824902a1ab9f82065350840b12a36ae",
+    "inputs/fuji-1707-tsuya-fitting.csv": "6248ed13eec8d1d8434252b75f6d3387a6e8c432a8b1dce475e680d4e655c6bc",
+    "inputs/fuji-1707-phases.csv": "0c7dab581692299ffd9844af08a5d2349390c1cea4d451d1bcb82ae4106f514b",
+    "audits/fuji-1707/excavations.csv": "864fbd11119f48b2edf1ab46caf93c5787b511897618c9fd51dbeaf2cdac79fa",
     "sources/fuji-hoei-revision/tsuya-1955/juvenile.csv": "365f6b3ef42d67eca4cdc7ea3f43d76dffbd810632315a3c59cb5a1813d50fa9",
     "sources/fuji-hoei-revision/nihon-2011/panels.json": "6b1617d1d8412914fe8f879bdc883fa5ecc9edfb4fefd070cd82be6d10e327cb",
     "audits/fuji-hoei-revision/gsj-review/observations.csv": "50790a95504a1c9c100c3a7c01a9abb05716930a03f310ac5135cca1f7ba1130"
@@ -63,12 +107,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 63,
-      "partial": 106
+      "complete": 93,
+      "partial": 117
     },
     "phase_rows": {
-      "complete": 234,
-      "partial": 288
+      "complete": 264,
+      "partial": 299
     }
   },
   "vent_basis": "Hōei crater 1, GSJ OFR 777 C001 ring 82. Ho-III and IV source used for the full sequence. Ho-I and II had lower vents. See audits/vent-locations.md."
