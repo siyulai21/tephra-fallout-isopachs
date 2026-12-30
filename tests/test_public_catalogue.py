@@ -124,6 +124,34 @@ def catalogue():
     return export.compile_catalogue(include_contours=True)
 
 
+@pytest.mark.parametrize("cm, expected, inside", [
+    ([.25, 1] + [2] * 18, 1, 19),  # 2 cm covers only 90%
+    ([.25] + [4] * 19, 4, 19),     # exactly 95%, including ties
+    ([1] + [4] * 18, 1, 19),       # fewer than 20 sites requires all
+    ([.1, .2] + [8] * 18, .5, 18),  # minimum display level
+])
+def test_atlas_outer_contour(cm, expected, inside):
+    from types import SimpleNamespace
+    from scripts.publish_phases import atlas_outer_contour
+
+    grid = SimpleNamespace(central=lambda xy: np.log10(cm))
+    result = atlas_outer_contour(grid, SimpleNamespace(xy=None))
+    assert result["level_cm"] == expected
+    assert result["inside"] == inside
+
+
+def test_published_section_limits_use_the_thickest_eligible_contour():
+    for record in datasets():
+        path = export.DOCS / "sections" / (record["slug"] + ".json")
+        field = json.loads(path.read_bytes())
+        cm = np.array([row["fitted_cm"] for row in field["rows"]])
+        level = field["lines"][0]["cm"]
+        assert level >= .5
+        assert field["enclosed"] == np.count_nonzero(cm >= level - 1e-12), path
+        assert level == .5 or field["enclosed"] >= .95 * len(cm), path
+        assert np.count_nonzero(cm >= 2 * level - 1e-12) < .95 * len(cm), path
+
+
 def test_downloads_and_every_published_level(catalogue):
     table, sites, lines, sources, unlayered = catalogue
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000

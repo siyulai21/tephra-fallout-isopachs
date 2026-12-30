@@ -18,7 +18,7 @@ from src.empirical_isopach.joint_sps.surveys import folds, primary
 from src.empirical_isopach.models.review import support
 from src.empirical_isopach.publication.segmented import SegmentedMap
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
-from src.empirical_isopach.visualization.contour_limits import inner_contour, near_levels, outer_contour
+from src.empirical_isopach.visualization.contour_limits import inner_contour, near_levels
 from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
 
 LAYERS = ROOT / "docs/phases"
@@ -55,8 +55,22 @@ def summarize(frame):
     return singles, paired
 
 
+def atlas_outer_contour(grid, data):
+    """Use the thickest doubling level covering 95% of mapped rows, down to 0.5 cm."""
+    mapped = grid.central(data.xy) if hasattr(grid, "central") else grid.at_xy(*data.xy.T)
+    if not len(mapped) or not np.isfinite(mapped).all():
+        raise ValueError("Every Atlas observation needs a finite modeled thickness")
+    # At most one row in twenty may fall outside, including for small samples.
+    cutoff = np.sort(mapped)[len(mapped) // 20]
+    exponent = int(np.floor((cutoff + 1e-12) / np.log10(2.)))
+    level = 2. ** max(-1, exponent)
+    inside = np.count_nonzero(mapped >= np.log10(level) - 1e-12)
+    return dict(level_cm=level, inside=int(inside), accepted_rows=len(mapped),
+                mapped_log10_cm=mapped.tolist())
+
+
 def field_layer(grid, data, inverse):
-    outer = outer_contour(grid, data)
+    outer = atlas_outer_contour(grid, data)
     inner = inner_contour(grid, data, outer)
     levels = near_levels(grid, outer["level_cm"], inner["level_cm"])
     colors = colours(len(levels) + int(np.log2(2*outer["level_cm"])))

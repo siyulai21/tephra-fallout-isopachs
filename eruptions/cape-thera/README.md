@@ -10,6 +10,8 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 **Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
 
+The outer contour encloses 28 of 30 sections.
+
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 5 / 5 | 1.655 | 3.108 |

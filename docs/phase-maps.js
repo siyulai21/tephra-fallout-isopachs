@@ -395,7 +395,7 @@ function describePhase(data, key) {
   const action = {geometry: "adjusted phase reach and amounts", amount: "adjusted amounts only",
                   retained: "kept the original maps"}[data.update.status] || "kept the original maps";
   byId("phase-info").textContent = info + " Fitting the phases together " + action + ".";
-  if (field.enclosed < .9*field.stations) warnings.push("The outer contour encloses " +
+  if (field.enclosed < .95 * field.stations) warnings.push("The 0.5 cm contour falls short of the 95% target. It encloses " +
     field.enclosed + " of " + field.stations + (key === "Unassigned" ? " initial positive records." : " supporting records."));
   if (!field.lines.length) warnings.push("No supported contour at the display levels.");
   const errors = data.scores.filter(r => r.scope === "section" && r.kind === "measured");
@@ -451,7 +451,7 @@ function describeSingle(data) {
   else if (minima && data.rows.filter(r => ["measurement", "interval"].includes(r.qualifier)).length < 8)
     warnings.push("Few sections constrain both ends of the thickness range. Recovery assumptions can strongly affect volume.");
   if (!data.lines.length) warnings.push("No supported contour at the display levels.");
-  if (data.enclosed < .9 * data.stations) warnings.push("The outer contour encloses " +
+  if (data.enclosed < .95 * data.stations) warnings.push("The 0.5 cm contour falls short of the 95% target. It encloses " +
     data.enclosed + " of " + data.stations + " section constraints.");
   if (data.screen === "extended-perimeter") warnings.push("Few sites support the outer contours.");
   return warnings.join(" ");

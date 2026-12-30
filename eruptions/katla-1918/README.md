@@ -8,6 +8,8 @@
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
+The outer contour encloses 244 of 265 sections.
+
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 239 / 239 | 0.538 | 0.620 |

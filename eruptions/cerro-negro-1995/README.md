@@ -12,6 +12,8 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 **No resolved thin-side band.** Volume depends on the assumed missing fraction and model slope.
 
+The outer contour encloses 78 of 86 sections.
+
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · minimum | 86 / 86 | 0.097 | 0.145 |
