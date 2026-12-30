@@ -642,7 +642,7 @@ def build():
         ("fuse", "machida", "0902c3de120f86c4fe9020507c06aec5a8f54754",
          ["KA-T82-D", "KA-T82-06", "KA-T82-08", "KA-T82-12A", "KA-U06-T2"]),
         ("pollen", "fuse", "f950df79fd8d772b80d26cf62ad1f0850bf54e47",
-         ["KA-IKENOKOC", "KA-YAMAKADO", "KA-TORIHAMA", "KA-YACHIDAI", "KA-HS-M82"]),
+         ["KA-IKENOKOC", "KA-YAMAKADO", "KA-TORIHAMA", "KA-YACHIDAI", "KA-HS-M82", "KA-IWAYA"]),
     )
     for edition, previous, revision, expected in editions:
         ledger = audit / f"{edition}.csv"

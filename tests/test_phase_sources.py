@@ -22,6 +22,7 @@ BTM_POSITIONS = {
 
 
 CORE_LOGS = {r["EvidenceID"] for r in inv.rows(inv.DATA / "sources/mazama/core-logs.csv")}
+MARKERS = {r["EvidenceID"] for r in inv.rows(inv.DATA / "sources/mazama/marker-cores.csv")}
 PEAT = {"T2001-ML01-4", "L2011-LPB-09-02", "M1980-WEDGE"}
 OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
@@ -43,9 +44,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 179, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 651, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 184),
+    ("mazama", 663, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 193),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -143,7 +144,7 @@ def test_expanded_field_editions():
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 171),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS, 438)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS, 450)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -176,7 +177,20 @@ def test_expanded_field_editions():
             assert current["BRILES2005-BOLAN"]["Thickness"] == base["BRILES2005-BOLAN"]["Thickness"] == "0.5"
             assert all(current[k]["Kind"] == "upper_limit" for k in WESTERN_LAKES)
             assert len(CORE_LOGS) == 32
-            assert current.keys().isdisjoint({"NEO-8105", "NEO-8739"})
+            # Reject the archived longitudes east of the Maligne Range. Keep
+            # the two explicitly logged beds at distinct drainage proxies.
+            for key, lon, lat, width in (("NEO-8105", "-117.887", "52.811", 70 - 66),
+                                         ("NEO-8739", "-117.833", "52.788", 39 - 37)):
+                row = current[key]
+                assert (row["Lon"], row["Lat"], row["Thickness"]) == (lon, lat, str(width))
+            assert current["NEO-42559"]["Thickness"] == "2"
+            controls = inv.rows(inv.DATA / "audits/Mazama/marker-cores.csv")
+            assert {r["EvidenceID"] for r in controls} == MARKERS
+            for marker in controls:
+                if marker["EvidenceID"] in {"NEO-8105", "NEO-8739", "NEO-42559"}:
+                    continue
+                row = current[marker["EvidenceID"]]
+                assert (row["Kind"], row["Limit_cm"]) == ("upper_limit", marker["Width_cm"])
             assert current["N2004-CASTOR"]["Limit_cm"] == "30"
             assert current["S2019-SCANLON"]["Thickness"] == str(489 - 480)
             assert current["NEO-14883"]["Thickness"] == str(223 - 221)
@@ -218,7 +232,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (199, 18, 18), 333, 115, 310),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (199, 18, 18), 334, 116, 311),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -931,7 +945,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 303 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 315 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

@@ -1,26 +1,26 @@
 {
   "cases": {
     "principal": {
-      "sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
-      "definition": "Entire regional Aguilera A1 primary airfall, unresolved within each distal bed. Include Laguna Chiquita as a mixed-bed ceiling conditional on retention."
+      "sha256": "772420ce83d5ef8be2a2df2afa736e014fc35b8b5c167bfe09e563dddccd9f7b",
+      "definition": "Entire regional Aguilera A1 primary airfall, unresolved within each distal bed. Include Laguna Chiquita as a mixed-bed ceiling conditional on retention. Include the 1 cm La Discordia peat bed conditionally on the original field attribution despite a conflicting glass sample."
     }
   },
   "accounts": "audits/aguilera-a1/CHIQUITA.md",
   "previous_audit": "audits/aguilera-a1/provenance.json",
   "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
   "phase_register": "inputs/aguilera-a1-phases.csv",
-  "phase_sha256": "f3c1154fb7dac9596847750759a4bc46f63a8ff5310e7b768e729d3818c89edf",
-  "fitting_sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
-  "rows_fitted": 20,
+  "phase_sha256": "2d462464938281937dda125ef3b1da85be22b35c861aa7f6993c7b2c287f4df7",
+  "fitting_sha256": "772420ce83d5ef8be2a2df2afa736e014fc35b8b5c167bfe09e563dddccd9f7b",
+  "rows_fitted": 21,
   "reported_events": {
-    "measurement": 15,
+    "measurement": 16,
     "interval": 4,
     "upper_limit": 1
   },
-  "distinct_fitted_coordinates": 20,
-  "phase_rows": 20,
+  "distinct_fitted_coordinates": 21,
+  "phase_rows": 21,
   "section_counts": {
-    "complete": 20
+    "complete": 21
   },
   "prior_phase_sha256": "c73ed2d99d81dd2d2eac8c0b691694f16ad5cba8e335c77af154d21788b3c39b",
   "source_sha256": {
@@ -43,14 +43,28 @@
     "Neotoma 11932": "b3198444edb0d963b2249c1028c86563ffa36ae6ede46abde0357c29f64fcef7",
     "10.1002/jqs.3638 Merino-Campos et al. (2024) author HTML": "0c6903da5ac7355157345173abcce05f5d04dda9c454b013e5827465601f1211",
     "10.1007/s10933-019-00088-y accepted PDF": "d8c80fd23c62236e99a72f416b475cca8fbf89049067f7f48f59e003fd42ec4c",
-    "Merino-Campos (2020) CONICET meeting PDF": "65e9ef997da96f0c976d8efbe89d25da27bb4503aec28df181a4de89475279e8"
+    "Merino-Campos (2020) CONICET meeting PDF": "65e9ef997da96f0c976d8efbe89d25da27bb4503aec28df181a4de89475279e8",
+    "S08 current HTML article": "45a1030d2f02dd692aac546d07e7d71859dba02b16fe3c8045b2d676a598675d",
+    "S08 current HTML Table 10": "e85828cf186c5a9ab9a9321030d76f61aa1e08b5237168529ae959475235aaff",
+    "S08 current HTML Table 11": "d181a09ea9d40adf1b8826d18b648f67edde3750227d0800a072cfe13402671f",
+    "S08 current HTML Table 12": "84137a74b22ae597d5c6f24e68de15c4f31133314b7da67e22f9f2e66202e8c4",
+    "Smith 2019 thesis DOI 10.5287/ora-gpwkzxpej, prior PDF": "0f33918df7e0d39dfe770e07d36afcd7bf349e7ea350288d7fd82ec3f31d8cb7",
+    "Neotoma 18121 geochronology": "bd2bc8bd552b18bd66724b4aeab0521c7274af085c331f1489e8c69dd630c997",
+    "Echeverría 2016 11336/92013": "8c2b98579f30462cbdd0675b651f5ad628896a9be578ce58738203c2e9db0b3a",
+    "Echeverría et al. 11336/88066": "545791b1104fa11baf8159e2eb4c1944e2883fccc7ac38a8bd45f4fc3a215bb2",
+    "Sottile et al. 11336/141218": "8d257f333f471e13ca3507be4eaaa851b655753f102581a7fcc5bb9e434611c3",
+    "Franco et al. 11336/41231 version D": "91d988c078711a38aa54d8c5fffe81d177136b6198f199a84013a27206caa652",
+    "Laprida et al. 11336/143221": "9ad3d6db4c160966a1ff5242f2c275e06e81eb59c760758aa1760bc61bb3a028",
+    "Panaretos et al. 2025 NERC": "98b9a4b2dfc010e35af85f36efa0c3fda78d1a0d55d8ef99015ef8d6c3fed163",
+    "Río Bote 11336/164265": "8761897c54599f200a3709d5de45a78f2780bacaf989912294e2a196432d0085"
   },
   "files": {
     "audits/aguilera-a1/provenance.json": "c8a95b246e73c8bf017a35f7e0d5d308b8d943fa9b6c376812c70db90c5eb270",
     "audits/aguilera-a1/chiquita.csv": "77b66516d48a980b98b0ed1f135788138862318e5a5abc6236ba23048731f9af",
-    "inputs/aguilera-a1-chiquita-reported.csv": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
-    "inputs/aguilera-a1-chiquita-fitting.csv": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
-    "inputs/aguilera-a1-phases.csv": "f3c1154fb7dac9596847750759a4bc46f63a8ff5310e7b768e729d3818c89edf"
+    "inputs/aguilera-a1-chiquita-reported.csv": "772420ce83d5ef8be2a2df2afa736e014fc35b8b5c167bfe09e563dddccd9f7b",
+    "inputs/aguilera-a1-chiquita-fitting.csv": "772420ce83d5ef8be2a2df2afa736e014fc35b8b5c167bfe09e563dddccd9f7b",
+    "inputs/aguilera-a1-phases.csv": "2d462464938281937dda125ef3b1da85be22b35c861aa7f6993c7b2c287f4df7",
+    "audits/aguilera-a1/stern.csv": "cd6996b4de35186636bc14d7e1b87878622c4d87fdf23bbe4d3841f8267909ee"
   },
   "vent_basis": "Smithsonian GVP 358062, Aguilera, Holocene volcano register.",
   "unit": "cm",
@@ -70,10 +84,17 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 20
+      "complete": 21
     },
     "phase_rows": {
-      "complete": 20
+      "complete": 21
     }
+  },
+  "preceding_edition": {
+    "revision": "e54af722c0e3370efee29fe8b577d279dcb5751d",
+    "reported_sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+    "fitting_sha256": "09889545696ff39c41ee29b7d2639781b84c32313c1bd29797d0b2c69c36c858",
+    "phase_sha256": "f3c1154fb7dac9596847750759a4bc46f63a8ff5310e7b768e729d3818c89edf",
+    "audit_sha256": "330a4e2d316e4527586b323d48eab21f40d6c63fc680ba3ff503c8eca898565e"
   }
 }

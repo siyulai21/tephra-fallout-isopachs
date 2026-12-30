@@ -2,7 +2,7 @@
 
 The [current Aso-4 origin](../../vent-locations.md#aso-4) is the area centroid of the mapped caldera rim. It replaces the Nakadake reference. Earlier fits on this page retain their original source geometry.
 
-The [131-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) has 93 measurements, six minima, 18 intervals and 14 ceilings. The [phase register](../../../inputs/aso-4-phases.csv) retains 122 complete and nine partial sections. Six partial logs constrain the total from below, giving [128 usable sections](../../../../eruptions/aso-4/README.md). The [Pacific review](pacific.md) adds three Kairei sites, reconciles six Mirai records and withdraws the thickness of a mixed core-catcher sample. Earlier reviews cover [Kamoenai M-2](kamoenai.md), [Umagaeshi](umagaeshi.md) and [Nojiri and LM8](nojiri.md).
+The [134-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) has 93 measurements, six minima, 21 intervals and 14 ceilings. The [phase register](../../../inputs/aso-4-phases.csv) retains 125 complete and nine partial sections. Six partial logs constrain the total from below, giving [131 usable sections](../../../../eruptions/aso-4/README.md). The [Kenebetsu review](kenebetsu.md) adds [three eastern Hokkaido sections](kenebetsu.csv) to the [earlier survey](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e54af722c0e3370efee29fe8b577d279dcb5751d/eruptions/aso-4). The [Pacific review](pacific.md) adds three Kairei sites, reconciles six Mirai records and withdraws the thickness of a mixed core-catcher sample. Earlier reviews cover [Kamoenai M-2](kamoenai.md), [Umagaeshi](umagaeshi.md) and [Nojiri and LM8](nojiri.md).
 
 ## Southern Yatsugatake and Nagate · 30 December 2026 UTC
 

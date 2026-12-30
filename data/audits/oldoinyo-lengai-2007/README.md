@@ -1,5 +1,7 @@
 # Oldoinyo Lengai, Tanzania, 2007–08
 
+[Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
+
 ### Checking the eruption dates against particle textures, 29 December 2026 UTC
 
 [Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), §2.3.4, pp. 33–34, and [Table 3.4, p. 80](https://www.research-collection.ethz.ch/bitstreams/e63f8009-3600-4c4b-a780-7b944b1396bc/download#page=101) measure vesicles in the melt around crystals. At OL-003 the three samples LA07_2a–c give 19.32%, 17.38% and 20.64% from top to base. The basal layer has the highest value. All three exceed both 836 (10.58%) and BD4496 (12.26%). The general increase described on pp. 54–55 and the December comparison on p. 144 cannot date these beds. LA07_10 (13.19%) still lacks a unique position among the five beds at 046. The 421 retained A.1 depths and 420 available grain codes match. [De Moor (2013)](https://digitalrepository.unm.edu/eps_etds/16/), pp. 8, 237 and 242–243, places OL-W-B02–08 months before collection without identifying either proposed early-2008 scoria horizon by contact. Keep the 5 April cap and the seven older beds as registered.
@@ -10,11 +12,73 @@
 
 The target is the entire explosive sequence. Ash first fell to the north during the night of 3–4 September 2007. Activity intensified in late September and again in February–March 2008. Renewed April explosions and the minor ash emissions later in 2008 also count. The main activity ended in April. Reports differ on when intermittent emissions ceased, before effusion resumed late in the year. See [Kervyn et al. (2010)](https://doi.org/10.1007/s00445-010-0360-0), [De Schutter et al. (2015), pp. 3–4](https://doi.org/10.1186/s13617-015-0032-z) and the [2008 observations](https://doi.org/10.5479/si.GVP.BGVN200808-222120).
 
-**172 constraints** comprise 104 measurements, 52 intervals, 14 minima and two upper limits. The [paired map review](LENGAI-A4.md) narrows 20 classes and adds one western station. The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-sequence-reported.csv) contributed 146. The [review of De Schutter et al. Fig. 9e](fieldmarks/README.md) adds 24 field stations, including a cluster of western readings originally open above 10 cm and a northwestern range 5.53 km from the vent. See the [numbered source](fieldmarks/numbered.png), [survey overlay](fieldmarks/overlay.png), [ledger](fieldmarks/marks.csv) and [replay](fieldmarks/README.md#reading-and-replay).
+**173 constraints** comprise 104 measurements, 52 intervals, 15 minima and two upper limits. The [December profiles](#lesele-and-engare-sero-south) add the Lesele minimum and relocate the Engare Sero relic. The [paired map review](LENGAI-A4.md) narrows 20 classes and adds one western station. The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-sequence-reported.csv) contributed 146. The [review of De Schutter et al. Fig. 9e](fieldmarks/README.md) adds 24 field stations, including a cluster of western readings originally open above 10 cm and a northwestern range 5.53 km from the vent. See the [numbered source](fieldmarks/numbered.png), [survey overlay](fieldmarks/overlay.png), [ledger](fieldmarks/marks.csv) and [replay](fieldmarks/README.md#reading-and-replay).
 
 Post-eruption sections integrate the local ash and lapilli fall, including any late ash retained there. The number of beds records changes in grain size. A local bed cannot generally be assigned to a particular explosion or traced across the cone. A complete section at one site does not imply complete preservation elsewhere. There is no separate measured thickness for the late minor emissions.
 
-The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) has 457 records. The 429 beds and two direct constraints in the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-phases.csv) retain their bounds and phase judgments. The 25 map stations and the [Naiyobi field measurement](NAIYOBI.md) each contribute one undifferentiated local reading. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at a village proxy. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, the west cap has a published date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) has 458 records. OL-Bo-B01 contributes a single early range at Lesele. The 429 beds and two direct constraints in the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-phases.csv) retain their bounds and phase judgments. The 25 map stations and the [Naiyobi field measurement](NAIYOBI.md) each contribute one undifferentiated local reading. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at the approximate Engare Sero-South sample site. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, the west cap has a published date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
+
+## Lesele and Engare Sero-South
+
+On 30 December 2026 UTC we recovered the publisher’s HTML for [Keller et al. (2010), Bulletin of Volcanology 72, 893–912](https://doi.org/10.1007/s00445-010-0371-x). [Table 2](https://link.springer.com/article/10.1007/s00445-010-0371-x/tables/2) ties **three December collections** to [Fig. 1](https://link.springer.com/article/10.1007/s00445-010-0371-x/figures/1), [Figs. 2e–f](https://link.springer.com/article/10.1007/s00445-010-0371-x/figures/2) and [Figs. 3a–b](https://link.springer.com/article/10.1007/s00445-010-0371-x/figures/3). [The December field report](https://doi.org/10.5479/si.GVP.BGVN200802-222120), section “Keller and Klaudius fieldwork”, identifies the same visit. This resolves one missing western section and relocates one northern observation. All depths come from the field accounts.
+
+| Fig. 1 mark | Evidence and decision |
+|---|---|
+| K1–K3 | The three small stars near the village identify Mattsson and Reusser's collection sites. The symbols do not individually key the three canisters. No extra field depth. |
+| K4 · **OL-E** | OL 842-4, Engare Sero-South, collected 10 December. The text ties the December relic of the **4 September** fall in Fig. 2e to this sample. The field report estimates about 1 cm originally from local remnants, consistent with village interviews. Keep the single conditional ≥1 cm for the sequence. An approximate original estimate may overstate what survived. |
+| K5 · **OL-Bo** | At Lesele on 6 December OL 830-1 samples Bo 1 and OL 846-2 spans Bo 1–3. These overlap. The “Boma profile” section gives **about 5–6 cm** at the boma and nearby parking. Fig. 2f reports 5 cm at the boma, consistent with the field report. Fig. 3b shows Bo 1 above soil, then Bo 2/3, 4 and 5. Keep one local range and use ≥5 cm for the full sequence because explosive activity continued. |
+| K6 · **OL-S** | OL 833-1 through 833-5, sampled 7 December on the southeast rim, 16–20 cm to buried vegetation and soil. The map point falls 103 m from OL-S. The site cannot be distinguished at this scale from the later crater locality. Keep 84–85 cm once at the documented 2009 position. No subtraction or second fitted site. |
+
+The authors assign the basal Bo fall to 4 September by comparison with the SC profile above a common pre-eruptive surface. They describe persistent ash during the first days and intermittent drift afterward. The slightly cemented roof does not resolve how much arrived later. Preserve the alternatives `Opening|Opening+EarlyAsh`, where EarlyAsh means subsequent primary fallout through the 6 December visit. Do not assign all five units to the first day or infer individual depths from the oblique photographs. The minimum assumes no net thickening from wind concentration or surface crusts. The parking place has no separate star. Its possible overlap with later measurements precludes a second reading.
+
+### Position checks
+
+[All six picks](keller-sites.csv) · [Unmarked source GIF](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-010-0371-x/MediaObjects/445_2010_371_Fig1_HTML.gif) · [Source and input hashes](naiyobi-provenance.json)
+
+We checked the article, Tables 1–2, the bulletin, Kervyn et al., Belton's 2007–08 news, the USGS field-file review below and Crossref queries for OL 842-4, OL 830-1, Lesele, Engare Sero, Asche, Mächtigkeit and “Lengai Lesele majivu mlipuko”. DataCite returned no Lesele–Lengai records and timed out on the sample codes. OpenAlex rate-limited the Natron search. The article PDF did not download. No coordinate table or separate field log emerged. Use the large stars only for missing positions. Reopen with field GPS records, particularly for the parking place.
+
+The publisher GIF is 397 × 688. Use pixel centres from (0.5, 0.5), x right, y down. Interpret the one-minute ticks as geographic coordinates, WGS84 assumed. Interpolate separately between x 50 and 343.5 at 35°53′–59′ E and y 50.5 and 638 at 2°35′–47′ S. The four endpoints fit exactly by construction. Withhold x = 99, 148, 197, 246, 294.5 and y = 99.5, 148.5, 197.5, 246.5, 295, 344, 393, 442, 491, 540, 589. RMS residuals are 0.21 and 0.16 px respectively, maxima 0.33 and 0.29 px. These are graticule checks only. K1, K2, K4 and K5 lie west of the first fitted tick, still within the frame. The 5 km bar spans about 134 px, consistent with the tick scale of about 38 m/px.
+
+K5 at (33, 524.5) gives east minutes 53 + (33 − 50) × 6 / 293.5 and south minutes 35 + (524.5 − 50.5) × 12 / 587.5. Thus 35.87754117° E, 2.74469504° S. In a same-reader check the three large red centres, using four-connected pixels with R > 210 and G, B < 80, gave (33.96, 197.85), (32.94, 524.47) and (152.50, 583.00). All six centres agreed with the picks within 0.3 px. The large symbols span about 23 px tip to tip. Geographic uncertainty is hundreds of metres.
+
+Using a 6,371 km sphere, K5 is 4.39 km from the registered vent versus 4.2 km in the text. K6 is 0.71 km versus 0.7 km and [local relief](terrain.json) gives about 2,830 m versus 2,800 m. K5 lies 1.86 and 1.64 km from 68 and 108. The closest recorded log, 133, lies 425 m away with 4.5 cm. Proximity at the star radius warrants an omission check. The distinct named exposure, survey dates and positions support retaining K5 separately. K4 is 14.60 km from the vent, 1.95 km south of the previous OL-GATE proxy. The 18 km in the caption disagrees even with the village position at 16.36 km. Prefer the explicitly keyed sample south of the village and test the old proxy and omission. Neither the village nor its 11 October report supplies another thickness.
+
+### Private visual replay
+
+The figures are © Springer-Verlag 2010. From this audit folder use an authorized copy of the original GIF in a private directory outside Git. Set `work` to that directory. This produces the numbered plate, the untouched pixel crops and nearest-neighbour review cards K1–K6 there. Keep these materials private. The [ledger](keller-sites.csv) contains the factual readings.
+
+~~~sh
+python - "$work" <<'PY'
+import csv,hashlib,sys
+from pathlib import Path
+from PIL import Image,ImageDraw
+out=Path(sys.argv[1])
+source=out/'445_2010_371_Fig1_HTML.gif'
+assert hashlib.sha256(source.read_bytes()).hexdigest()=='cbaf6eec11c486a3903023b97735badf4c395467f216731ec498c8392fc55113'
+im=Image.open(source).convert('RGB')
+assert im.size==(397,688)
+marked=im.copy()
+pen=ImageDraw.Draw(marked)
+for r in csv.DictReader(open('keller-sites.csv')):
+    x,y=float(r['x_px']),float(r['y_px'])
+    assert round(35+(53+(x-50)*6/293.5)/60,8)==float(r['lon'])
+    assert round(-2-(35+(y-50.5)*12/587.5)/60,8)==float(r['lat'])
+    a,b=round(x),round(y)
+    name=r['mark']
+    crop=im.crop((a-24,b-24,a+24,b+24))
+    crop.save(out/(name+'.png'))
+    card=Image.new('RGB',(480,560),'white')
+    card.paste(crop.resize((480,480),Image.Resampling.NEAREST))
+    d=ImageDraw.Draw(card)
+    for j,s in enumerate([f'{name} Fig. 1 ({x},{y})',r['collection'],r['observation'],r['decision']]):
+        d.text((8,485+17*j),s,fill='black')
+    card.save(out/(name+'-review.png'))
+    rad=7 if name in ['K1','K2','K3'] else 12
+    pen.ellipse((x-rad,y-rad,x+rad,y+rad),outline='#0044ff')
+    pen.text((x-26,y-7) if name=='K2' else (x+8,y-20),name,fill='#0044ff',stroke_width=1,stroke_fill='white')
+marked.save(out/'keller-check.png')
+PY
+~~~
 
 ## Southwest field measurement
 
@@ -105,12 +169,12 @@ The complete text of the ETH field register matched the archived layout hash bel
 
 [Stadlin (2015), ETH thesis 22259](https://doi.org/10.3929/ethz-a-010474108), pp. 25–26, 47–51 and Appendix A.3, Table A.1 (pp. 150–155), is the primary field register. May 2011 mapping and May 2013 follow-up targeted the 2007–08 deposit. The investigators sought sites free from downslope grain flow, especially on lower slopes. They could positively exclude reworking at 16 sampled sites. Erosion, loss of soluble material and unresolved redistribution remain possible elsewhere. Treat the field as preserved fallout, without a correction for compaction or missing mass.
 
-The 146 numbered rows contain 145 quantitative logs with 424 bed entries. The suffix of each numeric `OL-` ID is the original row. We retained 143 logs, replaced one by an earlier section, withheld one position and kept one unmeasurable site outside the fit. The 143 logs supply 421 beds after removing the one soil mixture. Adding the eight beds at OL-W gives 429 components. OL-S and OL-E each supply one direct local constraint.
+The 146 numbered rows contain 145 quantitative logs with 424 bed entries. The suffix of each numeric `OL-` ID is the original row. We retained 143 logs, replaced one by an earlier section, withheld one position and kept one unmeasurable site outside the fit. The 143 logs supply 421 beds after removing the one soil mixture. Adding the eight beds at OL-W and the one measured package at OL-Bo gives 430 components. OL-S and OL-E each supply one direct local constraint.
 
 * In `Beds_cm`, a plus separates disjoint beds from top to base. Divide each Table A.1 entry by ten (mm to cm). A slash or hyphen in the grain-size column indicates a lens or mixture within one bed. Count its thickness once, as at 47 and 48. Row 21 lacks elevation and row 84 lacks a grain class, but both report thickness. A single undivided log gives the local aggregate unless there is evidence of incompleteness. Shorter profiles alone do not prove that a pulse is missing.
 * Sum both endpoints separately. At 1, (6–7) + (1–2) + (5–7) mm gives 1.2–1.6 cm. At 68 all seven beds give 8.7 cm. At 13, (23–24) + (2–3) + >14 mm gives a 3.9 cm lower threshold. Open bases at 13–15, 34–36, 39, 42 and 89 retain the `>` sign in the components. A blank lower bed column supplies no additional thickness.
 * Vegetation makes recovery uncertain at 7 (6 + 6 + 9 mm) and 112 (3–6 + 2–7 mm on a patchy gully margin). Use 2.1 and 0.5 cm minima. Both have samples in Table 2.1. At 122 discard the basal 23 mm ash/soil mixture and keep at least 2.7 cm above it. At 108 the observer reports 80 mm between dead trees without a lost contact.
-* Follow the [minimum rule](../../../docs/methods/reported-minimum-fitting.md) for the nine open bases and five interpreted minima. The fitting input uses the threshold as a point, preserving the original limit. Held-out minima score the probability of meeting the limit. Intervals retain both endpoints.
+* Follow the [minimum rule](../../../docs/methods/reported-minimum-fitting.md) for the nine open bases and six interpreted minima. The fitting input uses the threshold as a point, preserving the original limit. Held-out minima score the probability of meeting the limit. Intervals retain both endpoints.
 
 ### Resolving overlapping observations
 
@@ -119,7 +183,8 @@ The 146 numbered rows contain 145 quantitative logs with 424 bed entries. The su
 | OL-W, west slope | [de Moor, 7 April 2008, Fig. 115](https://doi.org/10.5479/si.GVP.BGVN200808-222120) (print Fig. 21) records eight contacts at 0.05, 8, 17, 23.5, 26.5, 35.5, 43 and 51 cm below the surface. Difference each against the preceding depth. The eighth bed reaches the pre-eruption surface. Use ≥51 cm because eruptions continued on 8 April. The lowest two units include a poorly sorted matrix-supported layer and a sorted lapilli bed filling relief. Their fall origin is less secure, so test just the upper six. |
 | Table A.1 no. 109 | A 17 mm section at 02°45.398′ S, 35°54.434′ E, 2,422 m lies about 6 m from OL-W (2.75664° S, 35.90729° E, 2,428 m). Local variability or erosion could account for the difference. The survey cannot resolve two independent exposures. Use the earlier, stratified section once. |
 | OL-S, inactive South Crater | [Fischer, Fig. 133](https://doi.org/10.5479/si.GVP.BGVN200908-222120) explicitly identifies a complete 84 cm sequence on 11–12 June 2009. [de Moor (2013), §1.2.1, printed p. 8, PDF p. 25](https://digitalrepository.unm.edu/eps_etds/16/) reports 85 cm at 02°45.88′ S, 35°55.04′ E in July 2009 and 51 cm at the west profile in April 2008. Give the closest documented position to the shared South Crater locality and retain 84–85 cm once. The month and centimetre discrepancies remain unresolved. The two sampled scoria horizons are already in these sections. No duplicate summit value. |
-| OL-E, Engare Sero | [Keller and Klaudius, December visit](https://doi.org/10.5479/si.GVP.BGVN200802-222120) describe remnants toward the village consistent with about 1 cm from the opening ashfall. Use a conditional ≥1 cm at the area proxy OL-GATE (02°36.962′ S, 35°52.752′ E, Table 2.1). This is a sampling point in the village, 16.36 km NNW of the source. The relic bed is not individually geolocated. The three 7 September collections OL-GATE, SCHOOL and CLINIC, and the rounded 18–20 km literature accounts, provide no additional independent depths. Check omission. |
+| OL-E, Engare Sero-South | Keep the opening relic once at the [mapped December collection](#lesele-and-engare-sero-south). The three 7 September canisters supply no extra depth. |
+| OL-Bo, Lesele | Keep the one [early stack](#lesele-and-engare-sero-south) above soil and vegetation. Do not add overlapping samples or a second depth from the nearby parking site. |
 
 ## Positions and exclusions
 
@@ -136,7 +201,7 @@ We compared all 145 published elevations to [SRTM 30 m via Open Topo Data](https
 
 On 22 December 2026 we searched ETH Research Collection, the University of New Mexico repository, the Smithsonian bulletin and weekly reports, USGS publications and English and Swahili web results. Searches included “Oldonyo / Oldoinyo / Ol Doinyo Lengai 2007 2008 ash thickness”, “Bosshard-Stadlin LA07_21”, “de Moor 19 ash thickness”, “Boma Lesele parking GPS”, “Engaresero / Engare Sero ash”, “Lake Eyasi Ngorongoro ash mm”, “Naiyobi Kapenjiro” and “mlipuko mlima Oldonyo Lengai majivu unene kijiji”. No separate quantitative distal core or village register surfaced. Eyasi and Ngorongoro have regional reports of fine fallout without site-specific measured beds. The evidence does not define an outer limit.
 
-[Keller et al. (2010), Fig. 3 and profiles](https://doi.org/10.1007/s00445-010-0371-x) report 16–20 cm on the southern rim and about 1 cm at the eastern start of the trail. These opening deposits predate the complete South Crater section. An elevation of about 1,200 m does not uniquely locate the eastern trailhead. The Lesele boma and nearby west parking profiles (5–6 cm) overlap the sampling area of 68 and 108, respectively 4.10 and 4.29 km almost due west. Without an individual tie, retain the early readings as corroboration only. Sample suffixes and unsized collections including STOP3, LA07_13, BD4465, BD4468, BD4496 and OL836–837 supply no independent new thickness.
+[Keller et al. (2010), Fig. 3 and profiles](https://doi.org/10.1007/s00445-010-0371-x) report 16–20 cm on the southern rim and about 1 cm at the eastern start of the trail. These opening deposits predate the complete South Crater section. An elevation of about 1,200 m does not uniquely locate the eastern trailhead. The earlier review grouped Lesele and the nearby west parking profiles with the western traverse. [Fig. 1 and Table 2](#lesele-and-engare-sero-south) now distinguish the boma from that traverse. Sample suffixes and unsized collections including STOP3, LA07_13, BD4465, BD4468, BD4496 and OL836–837 supply no independent new thickness.
 
 [January 2009 field report, Figs. 117–121](https://doi.org/10.5479/si.GVP.BGVN200902-222120) gives a western maximum of 17 cm at 4 km with no unique station. The 5–6 cm measurement near Naiyobi is 5.6 km NW in the text, NNW in the caption, with the volcano reported 6.5 km NE. The [skyline check](NAIYOBI.md) supports an area proxy between the village and the summit. The precise field position remains unresolved. The USGS pamphlet repeats the interval. The direct USGS download returned HTTP 403. The [archived GIS check](#checking-the-january-2009-reports-against-the-usgs-field-files) follows below.
 
@@ -146,7 +211,7 @@ De Schutter et al. report 105 Bosshard-Stadlin locations, 20 Sherrod observation
 
 On 27 December 2026 we recovered the [OFR 2013-1306 pamphlet, map, GIS and metadata](https://pubs.usgs.gov/of/2013/1306/) through the Internet Archive. The nine point workbooks contain no January 2009 thickness register. Three checks matter here.
 
-* The Mosonik quadrangle's Engare Sero village point in `ODL_GeogrNames.xls` row 2 (35.8791° E, 2.6158° S, WGS84) lies 28 m from OL-E on a 6,371 km sphere. This supports the village proxy. Stadlin §3.4.2, p. 50 describes the 7 September samples as 24-hour canister collections. They cannot place the 4 September relic bed at that exact position or supply a second thickness.
+* The Mosonik quadrangle's Engare Sero village point in `ODL_GeogrNames.xls` row 2 (35.8791° E, 2.6158° S, WGS84) lies 28 m from the former OL-GATE village proxy (02°36.962′ S, 35°52.752′ E) on a 6,371 km sphere. The [sample map](#lesele-and-engare-sero-south) places the relic further south. Stadlin §3.4.2, p. 50 describes the 7 September samples as 24-hour canister collections. They cannot place the 4 September relic bed at that exact position or supply a second thickness.
 * `ODL_NotableSites.xls` row 9 gives site 8 at 35.86622° E, 2.76092° S, 5.32 km from the survey vent. The authors photographed that escarpment from a distance (pp. 31–32, Fig. 23). The thick tuff sequence is undated across several units. There is no tie to the 17 cm western measurement. The 11 tephra and scoria samples in `ODL_geochem_new.xls` rows 6–16 (assignment 2), including S10-L259 on the NW flank, are geochemistry locations without 2007–08 bed depths.
 * The 5–6 cm near Naiyobi on p. 45 has no station coordinates. Fig. 40 shows western ash on January 19. Fig. 41 gives regional distribution. Neither identifies the January 22 exposure. The village distance of 12 km cannot resolve its bearing. In the North Crater, the March 2010 estimate of at most 30 cm in most places (Fig. 51 and accompanying text) concerns ash coating vent-building beds. The time span and the original thickness at a specific site remain unresolved.
 

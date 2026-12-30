@@ -1,6 +1,6 @@
 # Aso-4 ash in the Jōetsu cores
 
-[Kairei and Mirai](pacific.md) · 131 rows, 122 locally complete. Distal chemistry supports Aso-4 without isolating an eruptive phase.
+[Kenebetsu](kenebetsu.md) and [Kairei and Mirai](pacific.md) · 134 rows, 125 locally complete. Distal chemistry supports Aso-4 without isolating an eruptive phase.
 
 [Southern Tokachi terrace logs](tokachi.md) add three Aso-4 beds to the survey below.
 

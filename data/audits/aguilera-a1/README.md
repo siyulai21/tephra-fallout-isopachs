@@ -1,6 +1,6 @@
 # Aguilera A1 in southern Patagonia
 
-[Laguna Chiquita](CHIQUITA.md) adds a **conditional 2 cm ceiling** to the north, bringing the survey to 20 sections. All remain undifferentiated. The Laguna Gemelas Este sample has no secure bed tie.
+**21 sections.** [Río Tres Brazos](DISCORDIA.md) contributes a disputed 1 cm peat horizon. The 20-section [Laguna Chiquita edition](CHIQUITA.md) added a conditional 2 cm ceiling to the north. All remain undifferentiated. The Laguna Gemelas Este sample has no secure bed tie.
 
 [Reported totals](../../inputs/aguilera-a1-chiquita-reported.csv) · [Fitting input](../../inputs/aguilera-a1-chiquita-fitting.csv) · [Receipt](chiquita-provenance.json) · [Current estimates](../../../eruptions/aguilera-a1/README.md)
 
@@ -67,7 +67,7 @@ the whole local bed where contact descriptions are absent.
 | VN108, LG1508 | Separate 2 cm buried horizons in two Paine archives. See the position check below. |
 | LE307 | Preserve 1 cm at 307 cm in PS-0504D. The Laguna Escondida name and core ID distinguish it from the Escarpada marine drive, despite the ES1 shorthand on p. 22 of Kilian et al. (2013). |
 | ES283 | Exclude the old 2 cm Skyring entry. The revised correlation assigns the deep horizon to Hudson. Use only the much thinner shallow bed in ES1 below. |
-| 90-01 | Smith et al. Table 1 and note a reassign this Río Tres Brazos sample to Reclús R1. Do not silently swap in 90-02. See the [R1 review](../reclus-r1/del-carlo/README.md). |
+| 90-01 | Excluded in this earlier survey. [Current field decision](DISCORDIA.md) uses the 1 cm A1 peat bed conditionally. Smith et al. Table 1 and note a reassign this Río Tres Brazos sample to Reclús R1. Do not silently swap in 90-02. See the [R1 review](../reclus-r1/del-carlo/README.md). |
 
 ### Torres del Paine
 
@@ -183,8 +183,7 @@ concerns Hudson H2. No ocean drilling coordinates were used.
   with enclosing plant fibres dated 4750 ± 30 radiocarbon yr BP.
   This is a sampled depth interval with a different age.
 - The evidence includes the publisher's Tables 10–11, abstract and Fig. 1
-  of Stern (2008). The full text and Table 12 were unavailable for
-  independent checking. Site-specific cores underlying personal
+  of Stern (2008). The [later check](DISCORDIA.md) recovered the full text and Table 12. Site-specific cores underlying personal
   communications and the Paine field sheets remain useful leads.
   No published isopach supplies a station or a width. The original photos,
   maps, PDFs and analytical databases remain at the providers.
@@ -219,7 +218,7 @@ Point nor Canopus Hill supplies an AF1 tie in this study.
 
 For the mainland comparison, Panaretos et al. report a recalibrated
 4410–4160 cal yr BP range for the [Río Bote 1 rockshelter](https://doi.org/10.1017/laq.2017.35).
-The original full text was restricted at Cambridge and CONICET.
+A [later review](DISCORDIA.md) recovered the original text from CONICET.
 [Guarido (2020), p. 28](https://plarci.org/index.php/lazarandadeideas/article/download/668/658)
 describes a thin ash deposit beneath burial J. The nearby **25–30 cm**
 refers to covering rocks. No numerical ash depth, undisturbed fallout

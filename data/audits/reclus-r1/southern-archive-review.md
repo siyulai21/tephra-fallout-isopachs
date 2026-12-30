@@ -15,3 +15,31 @@ There is a separate eruption-identity problem. S92 Table 3 gives POR-560 limitin
 OpenAIRE, DataCite and Crossref searches included `Reclus tephra`, `Volcán Reclús`, `Oreste bog`, `Seno Skyring Holocene`, `Monte Burney`, `Potrok Aike tephra`, `Represa Porvenir Markgraf` and `tefra Patagonia austral`. Universidad de Magallanes searches for `ceniza turba`, `tefrocronología`, `Tefras`, `Porvenir turba`, `Cabo Boquerón`, `Burney` and `Reclús` led to S92 and H89. Tuhkanen (1997), pp. 109–110 and Fig. 5, reviews Auer’s La Misión profile and warns about regional correlations. No unique eruption correlation could be taken from the numbering. Massone's Boquerón survey, Clapperton's 1992 deglaciation paper and Prieto's 1992 Quaternary survey provided no new ash width in the searchable text. Neotoma name searches for Porvenir, Represa, Esmeralda and Otway yielded no core match. Springer returned HTTP 503 for S08. The 1998, 2001 and 2005 Stirling full texts required login. Reopen with Markgraf’s log, a contact-specific redating or the Dawson site logs.
 
 The S92, H89 and BOOM hashes agree with the existing records. Smith thesis PDF SHA-256 `0f33918df7e0d39dfe770e07d36afcd7bf349e7ea350288d7fd82ec3f31d8cb7`. Edinburgh manuscript SHA-256 on this retrieval `89568b67c7ab385a173e911d71ecc08e4fd4a548c8aff2ab4dc372eedbe7e511` differs from the earlier provenance receipt. The printed section captions and the relevant measurements agree.
+
+## Reading the Reclús chemical table
+
+A fresh check of [Stern 2008, Table 2](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/2) on 30 December resolves a systematic disagreement in the bulk analyses. In the published HTML, retain the empty Rb, Sr, Y and Zr cells beneath the final glass heading, Kilian. Reading across from the next heading (2HR) gives the bulk values below. [BOOM](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) places each successive four-element combination one sample earlier, leaving 93-29 blank. An empty cell supplies no analysis. The row numbers count the header as 1.
+
+| S08 sample | Rb/Sr/Y/Zr, ppm | BOOM row under this name | Its chemical values correspond to |
+|---|---|---:|---|
+| 2HR | 28/486/10/144 | 15862 | 90-02 |
+| 90-02 | 29/411/10/122 | 15865 | 90-05 |
+| 90-05 | 37/414/11/125 | 15866 | 90-06 |
+| 90-06 | 33/505/10/146 | 15867 | ALL |
+| ALL | 32/456/11/134 | 15871 | CS-102 |
+| CS-102 | 32/450/10/131 | 15872 | 90-08 |
+| 90-08 | 29/475/9/135 | 15868 | POR560 |
+| POR560 | 32/381/12/125 | 15879 | 93-27 |
+| 93-27 | 33/412/10/133 | 15869 | 011198-3 |
+| 011198-3 | 30/423/9/131 | 15861 | 93-29 |
+| 93-29 | 34/442/10/129 | 15870 | blank |
+
+Read thickness and host separately from [Table 1](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/1). The mismatch in chemistry does not move a measured section or explain every thickness conflict. In particular, the 4 cm POR560 core still lacks a secure R1 date. Keep the 5 cm photographed outcrop once. At La Discordia the original 3 cm R1 and the [conditional 1 cm A1 bed](../aguilera-a1/DISCORDIA.md) have distinct field evidence. Exclude the younger sample from R1 despite the reported glass correlation. Neither source gives a new R1 phase.
+
+**Seno Otway.** [Uribe 1982, p. 109](https://bibliotecadigital.umag.cl/server/api/core/bitstreams/b14cf1c1-0365-4f5c-95c0-f9bb961e65a3/content) describes [Mercer's 1970](https://doi.org/10.2475/ajs.269.1.1) 6 cm ash near the peat surface. The 12,460 ± 190 year determination is basal. [McCulloch et al. 2024](https://doi.org/10.1016/j.quascirev.2024.108866), discussion of Stage D and Fig. 1 site B, report R1 above clay and silt in the outlet channel. These descriptions do not tie the 6 cm in peat to that R1 contact. Searches for Seno Otway, ceniza, meltwater channel and Dawson in the UMAG catalogue, OpenAIRE and Neotoma supplied no matching drive. The 1970 journal link and 2005 Stirling text were inaccessible. Reopen with a common dated section or a measured channel log. Laguna Carmen's candidate R2 and R3 signals are younger.
+
+SHA-256 hashes for the retrieved S08 HTML tables [1](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/1), [2](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/2) and [3](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/3) appear below in that order. They include dynamic page content.
+
+- `f6400069ada02dcf77dc3b6d5c737578390f5b821934e5ec88a002dadabbe430`
+- `6aed03fac268d334a6a71a70b26bbc38320b9b5dd3641cfdee3cb5c7486fdf11`
+- `308571c82936b5d33b8ee47c3bfc140a99b2d8ea2908b57478a2f61e6caf4425`

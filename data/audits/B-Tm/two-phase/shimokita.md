@@ -1,5 +1,13 @@
 # B-Tm in the Japan Basin and northern Japan
 
+## Peat separating B-Tm from Towada-a · 30 December 2026 UTC
+
+At [Yabitsuyachi](pollen.md), the [Neotoma 15709 download](https://api.neotomadb.org/v2.0/data/downloads/15709) records peat at **52–54 cm** between B-Tm at 50–52 cm and To-A at 54–60 cm. Chronology 8342, control 34146, gives midpoint 53 cm, thickness 2 cm and GaK-9206, 1,450 ± 190 conventional radiocarbon years BP. This separate peat sample supports the bed boundary. Its age does not independently date the ash. Retain one 2 cm undivided fall.
+
+The north-side core has a reported elevation of 1,053 m. [GSI terrain](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=140.900000&lat=40.61667&outtype=JSON) gives 1,050.1 m at the minute-rounded archive point. The [矢櫃萢 place name](https://msearch.gsi.go.jp/address-search/AddressSearch?q=矢櫃萢) falls 0.40 km farther south at [1,068.7 m](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=140.8992825&lat=40.61308938&outtype=JSON). Retain the archive position with its rounding uncertainty.
+
+The [Japanese Pollen Database](https://api.neotomadb.org/v2.0/data/datasets?database=Japanese+Pollen+Database&limit=1000) also gives a 4 cm tephra control at 70 cm in [Hachiman-Numa](https://api.neotomadb.org/v2.0/data/downloads/13079). Its calendar assignment of 1,035 years BP also occurs at [Kurikigahara](https://api.neotomadb.org/v2.0/data/downloads/15657), where the 5 cm marker is identified as Towada-a. Neither provides a B-Tm thickness or absence.
+
 ## Shizukari Marsh and a Japan Basin core check · 30 December 2026 UTC
 
 [New field entry BT-SHZ](japan.csv) · [Survey](../../../inputs/b-tm-shimokita-reported.csv) · [Phase register](../../../inputs/b-tm-phases.csv) · [Receipt](shimokita-provenance.json) · [Previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/bc668d4cfdefa149d81eab314831263e3f8a2b1a/data/audits/B-Tm/two-phase) · [Results](../../../../eruptions/b-tm/README.md)
