@@ -1,14 +1,61 @@
 # B-Tm in the Japan Basin and northern Japan
 
+## Sekinehama, northern Shimokita · 30 December 2026 UTC
+
+[Six sections](japan.csv) add three measured beds, one interval and two conditional ceilings. The [survey](../../../inputs/b-tm-shimokita-reported.csv) now has **169 sections** with 83 measurements, 36 ranges, 34 minima and 16 ceilings. Of these, 131 are complete and 38 partial. [177 phase rows](../../../inputs/b-tm-phases.csv) still contain 15 direct P1 and 28 direct P2 readings. Each new section constrains the whole local deposit once. No individual phase has an independent thickness here. The Japan Basin core below retains its apparent width with a new coring warning. [Prior edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/data/audits/B-Tm/two-phase) · [Receipt](shimokita-provenance.json) · [Current results](../../../../eruptions/b-tm/README.md)
+
+[Ishimura, Ishizawa, Yamada, Aoki & Sato (2022)](https://doi.org/10.1186/s40645-022-00529-9), *Progress in Earth and Planetary Science* 9, 69, separated the fine volcanic ash in the marsh from the sandy washover beds. Read [Table 2, pp. 7–8](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/2) for thickness, Figs. 4–5 for preservation and [Table 3](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/3) for sample depths. Section 5.1 and [Table 4](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/4) match SKN-W and GS1 at 88–89 cm by two glass populations. Mean SiO₂ pairs are 75.0 and 67.6 versus 74.8 and 67.8 wt%. The authors extend the correlation below E1 by stratigraphy, shard morphology and elemental peaks. Neither counts nor glass classes partition the bed.
+
+### Reading key
+
+[Full numbered Fig. 1](sekinehama-map.png) · [Enlargements](sekinehama-cards.png) · [Unmarked original](https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig1_HTML.png) · [Core logs](https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig5_HTML.png)
+
+Prefix field names with SKN- and quantitative IDs with BT-SKN-. Depths are centimetres below each core top. Percentages count glass in the 62–120 µm fraction. The six accepted observations span about 490 m. The nearest earlier site, BT-SH07, is about 18.5 km east-northeast. Shared marsh conditions and closely spaced cores warrant omitting the cluster together.
+
+| Map | Site | E, N | Table 2 ash (cm) | Sample depth and glass | Treatment |
+|---|---|---|---|---|---|
+| 01 | W | 141.24470, 41.36143 | 2 | Two compositional groups | Conditional ceiling 2 |
+| 02 | E | 141.24650, 41.36111 | — | Older To-Cu and U-2 | No B-Tm reading |
+| 03 | GS9 | 141.24797, 41.36024 | 3 | 86.5–89, 86.0% | Curved, bounded bed, use 3 |
+| 04 | GS8 | 141.24824, 41.36019 | 3 and laminated 2 | 108–111, 88.8% and 115–117, 90.0% | Downward migration possible, keep components only |
+| 05 | GS1 | 141.24859, 41.36014 | 4 | 87–89, 90.0% | Very fine ash, use 4 |
+| 06 | GS7 | 141.24874, 41.35992 | <1 | Visible at 67–68, 88.2% and invisible at 70–72, 85.0% | Ceiling on a patch only |
+| 07 | GS6 | 141.24902, 41.35989 | 2–3 | 83–85, 76.4% | Use full range |
+| 08 | GS5 | 141.24922, 41.35974 | — | Invisible at 36–37, 41.9% | Occurrence only |
+| 09 | GS4 | 141.24949, 41.35967 | — | Invisible at 40–43, 54.5% | Occurrence only |
+| 10 | GS3 | 141.24973, 41.35959 | 10, unclear in XCT log | 72–73, 82.4% | Conditional ceiling 10 |
+| 11 | GS2 | 141.24995, 41.35948 | 5 | 68–71, 90.0% | Use 5 with depth caveat |
+| 12–15 | Locs. 1–4 | See cards | — | Modern sediment controls, §4.3 | No target sections |
+
+**Preservation.** Fig. 5 shows distinct fine or very fine beds in GS9, GS1, GS6 and GS2 enclosed between sandy events E1 and E2. Treat both contacts as preserved, with local redistribution possible. The E1 scour surfaces in the first three lie above the ash. GS2 bulk dates 16 and 17 are 1003 ± 21 and 1239 ± 21 radiocarbon years BP. Section 5.2 and Fig. 5 place them on either side. The lower 70–71 cm sample in Table 5 overlaps the glass sample in Table 3. The dates support order but cannot locate exact contacts. Keep the field thickness independently of this discrepancy.
+
+**Ceilings.** The normally graded SKN-W bed between E5 and E6 in Fig. 4a–b is laterally traceable. Kobayashi (2019), cited in §4.1.2, also found To-a shards in its lower part. At GS3 the 10 cm XCT interval encloses a much smaller ash lens in organic sediment. Use each enclosing width once if the ash is retained there with no net thinning from loss or compaction. The surrounding sediment and other shards can inflate that width. Neither component has a calibrated share. Omit both ceilings if retention fails.
+
+**Other occurrences.** GS8 has similar glass in two separated layers. Section 5.1 suggests downward bioturbation. The inclined upper bed can lose or receive material and the lower one may repeat that fall. Neither 3 cm nor their sum gives a secure minimum. GS7 has abundant deeper shards beyond the patch. The printed ceiling cannot cover all local ash. For GS4 and GS5, multiplying the printed percentages by bin width gives 163.5 and 41.9 percent-centimetres respectively. Missing tails, size-fraction yields and packing prevent a bulk transfer, even against GS1. Exclude GS5 at 170–172 cm, a separate To-Cu horizon. The two additional short cores SKN-W-GS1 and SKN-W-GS2 in Fig. 4c stop before W's marker. This accounts for all eleven Geoslicer cores and both outcrops.
+
+### Position replay
+
+The paper, OxCal file and supplementary scans and grain statistics were checked against the p. 25 availability statement. CiNii searches included 関根浜 B-Tm, 関根浜 火山灰 津波, SKN-GS1, SKN-GS6, SKN-GS9 and SKN-W Kobayashi. No collar table surfaced. Kobayashi's 2019 Shimokita Geopark report remains a lead for W. Use Fig. 1c for location only. The larger white circles are outcrops and smaller ones are individual cores. Rechecking the original centres against Fig. 5 order and Fig. 10a confirmed the nine distinct collars in the mapped valley. This was a self-check. Fig. 1a–b supply regional context.
+
+Read pixel centres right and down from the top left of the publisher's 1960 × 2271 PNG, without rotation. The cards give the source picks and double 180 × 86 pixel windows by nearest neighbour. The numbered map rings project rounded fixes back to within 1.1 source pixels of the picks. © Ishimura et al. 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), GSI elevation data. The review images add pointer marks, numbering and captions, crop the details and reduce the colour palette.
+
+Use the [GSI aerial mosaic](https://maps.gsi.go.jp/#17/41.36111/141.24650/&base=seamlessphoto) with upper left tile (116960, 48966), 256 px tiles, zoom 17. Pair the centreline ends of the first three detached breakwaters east of Sekinehama port. The source pairs (400,1215), (543,1276), (569,1289), (735,1353), (772,1371), (1002,1457) match aerial pixels (145,184), (246,227), (265,236), (381,282), (408,294), (572,357). Hold north fixed and convert the 300 m scale bar (475 px) at 41.361° N to 0.704559718 target pixels per source pixel. Mean translation gives **u = 0.704559718x − 136.005771, v = 0.704559718y − 671.499986**. Invert Web Mercator at tile coordinates (116960 + u/256, 48966 + v/256). GS1 at (1298,1712) gives (778.5,534.7) and 141.24859 E, 41.36014 N.
+
+Maximum fitted offset is 2.82 target pixels (2.5 m). The unused west end of the fourth structure at (1049,1475) misses (603,369) by 1.28 px (1.2 m). The W and E fixes are roughly 160 and 310 m east of the river mouth, consistent with §§4.1.1–2. The controls lie seaward and mainly west of the cores. Allow roughly 25 m for marker diameter (22–30 px), map datum, local scale and extrapolation. Relative identities follow core codes even where positional uncertainty overlaps. The [receipt](shimokita-provenance.json) records the source and tile hashes. Replay the phase and survey transfer with `PYTHONPATH=.:src python -m benchmarks.phase_sources --verify-companions`.
+
 ## Japan Basin and Misawa · 30 December 2026 UTC
 
-Two new local sections bring the [survey](../../../inputs/b-tm-shimokita-reported.csv) to 80 measurements, 35 ranges, 34 minima and 14 ceilings. Of 163 sections, 125 are complete and 38 partial. The [171 phase rows](../../../inputs/b-tm-phases.csv) include the same 15 direct P1 and 28 direct P2 readings as the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/b-tm). Both additions constrain total thickness with unknown phase contributions. [Japanese readings](japan.csv) · [Source and input hashes](shimokita-provenance.json)
+Two new local sections brought the [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/134863493834ab4b48cedc0709c809658c7ea073/data/inputs/b-tm-shimokita-reported.csv) to 80 measurements, 35 ranges, 34 minima and 14 ceilings. Of 163 sections, 125 were complete and 38 partial. The [171 phase rows](https://github.com/siyulai21/tephra-fallout-isopachs/blob/134863493834ab4b48cedc0709c809658c7ea073/data/inputs/b-tm-phases.csv) included the same 15 direct P1 and 28 direct P2 readings as the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/b-tm). Both additions constrain total thickness with unknown phase contributions. [Japanese readings](japan.csv) · [Source and input hashes](shimokita-provenance.json)
 
-### BT-GH93-816 · 3 cm
+### BT-GH93-816 · apparent 3 cm
 
 [Nakajima & Kanai (1995), pp. 223–225, 227 and Figs. 1–2](https://doi.org/10.4294/zisin1948.48.2_223) report a 392 cm gravity core in 3282 m water depth. Their 40°47.734′ N, 139°02.721′ E convert to **40.795567 N, 139.045350 E** by dividing minutes by 60. [Fig. 1](https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/en#page=2) confirms the station just east of 139° and south of 41°. The coordinates have no stated datum or cable offset. GH89-4-35 (old-022), 11.7 km away, is a different core.
 
-The abstract, body and [Fig. 2 log](https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/en#page=3) place grey, glass-rich silty ash **68–71 cm** below the top. The predominantly pumiceous glass has refractive indices 1.509–1.522 with modes at 1.510–1.512 and 1.518–1.521. The authors identify B-Tm. The modes give no partition of the bed into P1 and P2. All five graded turbidites lie above the ash. Turbidite 5 directly caps it. The authors infer limited erosion from comparison of hemipelagic accumulation with a nearby high. Use both contacts and infer a complete local bed. Test omission and a 3 cm minimum if scour removed part of the top.
+The abstract, body and [Fig. 2 log](https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/en#page=3) place grey, glass-rich silty ash **68–71 cm** below the top. The predominantly pumiceous glass has refractive indices 1.509–1.522 with modes at 1.510–1.512 and 1.518–1.521. The authors identify B-Tm. The modes give no partition of the bed into P1 and P2. All five graded turbidites lie above the ash. Turbidite 5 directly caps it. The authors infer limited erosion from comparison of hemipelagic accumulation with a nearby high.
+
+**Same core, independent check.** [Kanai & Nakajima (1996), §2, pp. 378–379, Figs. 1–2](https://www.gsj.jp/data/bull-gsj/47-07_02.pdf#page=2) repeat the coordinates, total length, water depth and grey silty glass-rich B-Tm interval. Their 0.3–1.0 cm sampling increments apply above the ash. Section 3.1, p. 380, contrasts its higher Na₂O, K₂O and Zn with the overlying turbidites. The last two rows in [Table 1, p. 381](https://www.gsj.jp/data/bull-gsj/47-07_02.pdf#page=5) are 68–70 and 70–71 cm. They subdivide the same logged 3 cm, without defining eruption phases. The other core, OS-2 (23 cm), supplies no B-Tm thickness.
+
+**Recovery disturbance.** The [curator's radiograph review](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8209100737) identifies coring disturbance in the ash and basal T5 in [Goldfinger (2009), Fig. 2B.16, p. 147](https://doi.org/10.1016/S0074-6142(09)95050-1), after Nakajima & Kanai (2000). The linked book copy returned HTTP 403. This image interpretation relies on the curator. The GSJ lithological log cannot independently resolve the deformation. Natural scour and coring have different implications. A recovered thickness of 71 − 68 = **3 cm** represents the apparent bed between the two logged contacts. Mark that section complete at the observed scale. Coring could bias either contact, with unknown direction and size. Retain the identification and width once, with omission as the alternative. The earlier minimum test below assumed scour alone and has no support as a bound from the coring evidence.
 
 The comparison core is GH92-724 in Fig. 1 and GH82-724 on p. 227. Its 6–7 cm measures hemipelagic sediment **above** B-Tm. Neither spelling yields another thickness. The [2000 follow-up](https://doi.org/10.1016/S0037-0738(00)00059-2) also covers GH93-816. Its full text remained unverified.
 
@@ -34,12 +81,18 @@ Station numbers here count from the west. The two x lists pair corresponding mar
 
 ### Other checks
 
+Additional searches on 30 December included CiNii 白頭山苫小牧火山灰 日本海, B-Tm 海底, GH93-816, GH92-724 and タービダイト 日本海 中嶋. GSJ GEOLIS indexes the [GH93 cruise report](https://darc.gsj.jp/archives/detail?cls=geolis&pkey=199806285), [GH92](https://darc.gsj.jp/archives/detail?cls=geolis&pkey=199304598), [GH91/92](https://darc.gsj.jp/archives/detail?cls=geolis&pkey=199302755) and [GH90/89-4](https://darc.gsj.jp/archives/detail?cls=geolis&pkey=199102638). Station-by-station ash contacts and the comparison core identity remain open pending the cruise logs.
+
+At Jigokunuma the [Hakkōda sheet, pp. 58–60, Figs. 5.44–46](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05030_2004_D.pdf#page=68) places B-Tm between Hk-J3 and To-a. The 0.5–1.5 cm describes Hk-J3. No clear pair of B-Tm contacts emerged. The [2000](https://doi.org/10.18940/kazan.45.5_315) and [2003](https://doi.org/10.5575/geosoc.109.151) field reports remained inaccessible on J-STAGE. [Fukusawa et al. (1998), pp. 55–62](https://ir.lib.shimane-u.ac.jp/3018/files/11525) confirm about 2 cm at 345 cm in OGA95-2, already ogawara95. The similar bed at 358 cm is To-a.
+
 CiNii, J-STAGE and OpenAlex searches included B-Tm 青森, 三沢市 イベント堆積物 B-Tm, 織笠 津波堆積物 青森県, 日本海盆 テフラ 対比 and the three GH core spellings above. No independent Misawa position or thickness table surfaced. OpenAlex throttled some requests.
 
 * [Nanayama et al. (2009), pp. 251–252 and Figs. 3, 5](https://doi.org/10.5575/geosoc.115.249) describe mixed B-Tm and Ma-b in LM-G1 at Gakkarahama (43.178886 N, 145.347856 E). The 50 mm sampling tube limits the sampled mixed layer only. Do not transfer that limit to total fallout or the Nanbuto Shig trench (43.321764 N, 145.618314 E).
 * [Kabari west](https://doi.org/10.1371/journal.pone.0298720) repeats the 1–2 cm at naka-31. No separate eastern thickness emerged. [Sawada et al. (2018)](https://fukuoka-u.repo.nii.ac.jp/record/4509/files/S4802_0043.pdf) date wood in the Unit H lahar. Exclude the schematic column and isopachs from the field observations.
 
 ### Section SPS checks
+
+These comparisons refer to the [163-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/eruptions/b-tm).
 
 The previous register gives 33.55 km³ for Single and 35.20 for Joint. The full register including the two new beds gives 34.50 and 28.50. Just 3.60 of the new joint estimate is assigned to P1 and P2 together. With other evidence and settings fixed, dropping GH93-816 gives 30.68 and 28.38, while treating it as a 3 cm minimum gives 34.55 and 28.63. Dropping Misawa gives 33.63 and 27.28. Capping it at 9 cm gives 33.59 and 27.27.
 

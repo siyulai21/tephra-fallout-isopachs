@@ -1,32 +1,32 @@
 {
   "cases": {
     "principal": {
-      "sha256": "ea49ebb590903ac80388ad565fbb05a85d980f07f76a3892357739b4387cfff8",
-      "definition": "Preserved Millennium fallout including the Shimokita Peninsula and Daisetsuzan plus GH93-816 and the Orikasa pit A interval at Misawa."
+      "sha256": "433fbaa99c2c9ef3e9e42e3bdf2f10dd9f04b357fb78cdafc600b630200b33db",
+      "definition": "Preserved Millennium fallout including six Sekinehama sections and the apparent GH93-816 core width. Two additional conditional ceilings assume retention."
     }
   },
   "accounts": "audits/B-Tm/two-phase/shimokita.md",
   "previous_audit": "audits/B-Tm/two-phase/transect-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/b-tm-phases.csv",
-  "phase_sha256": "803ae79be54ff2117eea985c638ab7dcfffee9d19d37099789bdfabbbeaec237",
-  "fitting_sha256": "c96cb91b70f377b7da4025c72a2968c63b47ec670b5b2f7237f0dd06bb1252b6",
-  "rows_fitted": 163,
+  "phase_sha256": "f9dc2167f49ec7df0d33c91684c4fcccbdd89239a9ce4adcdc16e4bb87b5857f",
+  "fitting_sha256": "5f2242e247c9628f4a0521b773f43b0ca8773bddcb6b659d56f9cc8bf32461ff",
+  "rows_fitted": 169,
   "reported_events": {
-    "measurement": 80,
-    "interval": 35,
-    "upper_limit": 14,
+    "measurement": 83,
+    "interval": 36,
+    "upper_limit": 16,
     "lower_limit": 34
   },
-  "distinct_fitted_coordinates": 163,
-  "phase_rows": 171,
+  "distinct_fitted_coordinates": 169,
+  "phase_rows": 177,
   "section_counts": {
-    "complete": 125,
+    "complete": 131,
     "partial": 38
   },
   "prior_phase_sha256": "a421c535c66cf8e840aaa01c5c7c68b8be01f12a2e478a28c205eb19ce64a3da",
   "source_sha256": {
-    "audits/B-Tm/two-phase/japan.csv": "1fbc36b8aa100f2876eca5791c9d83426db9e3780218214589b659f8767e52da",
+    "audits/B-Tm/two-phase/japan.csv": "070c8edd210c6f21aca242bf44b3574ec1b3a0c70aae170ce021106dd19ac6cb",
     "https://www.jstage.jst.go.jp/article/jaqua1957/39/5/39_5_471/_pdf/-char/ja": "11f30448f6b786b7cadffa7b496127ddf5cbc3619d03a1dd69dbf9036030e5bb",
     "https://www.jstage.jst.go.jp/article/grj/86/3/86_229/_pdf/-char/en": "9e5a723f0541d79977e427240c4f8c37db28f229510817e8684128de8291dee5",
     "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/75/4/75_266/_pdf/-char/ja": "ec1563276f4a31d06e3031163b88e4ee8dc30e8974f6004a1fe1c38ec6bf8b1a",
@@ -36,17 +36,44 @@
     "https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja": "139d86e169a732a927021c3f496be3ae6b87d0a6b740bc8ba86caa3f05778ecc",
     "https://www.jstage.jst.go.jp/article/geosoc/115/6/115_6_249/_pdf/-char/ja": "86b851fded3c7517b3ef6ffe91c07d96f139bed4da7f62cd4ba2d831f698ee60",
     "https://fukuoka-u.repo.nii.ac.jp/record/4509/files/S4802_0043.pdf": "f76b3dcb3945a8bc80a63ac753657a0c99b5ccfee7b4192e6aed46434268d59a",
-    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=青森県三沢市織笠": "4a5652053fffbcdf85eabab791da9ffe7e3ce273cbb7fa778a4317026ac4a2a3"
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=青森県三沢市織笠": "4a5652053fffbcdf85eabab791da9ffe7e3ce273cbb7fa778a4317026ac4a2a3",
+    "https://www.gsj.jp/data/bull-gsj/47-07_02.pdf": "150ffd4d15193aa5ac8d12421e0b0914b4e0167174457dd8ca650b4a9e7072a6",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05030_2004_D.pdf": "3e12b567936289ed18548b0ca080604cb2ce47f044c856058fc96b397b11fcd1",
+    "https://ir.lib.shimane-u.ac.jp/3018/files/11525": "2fdf4c7fd99ca034626cdcb56ed124c09d5b0f1a68daa58c9444ebfd0bb2f832",
+    "https://static-content.springer.com/esm/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_MOESM2_ESM.pdf": "bbe6de50b21f60e92504ce92fbb28be68ab7d9ccfc7077e79c28f289d5e02d9f",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116960/48967.jpg": "6662caf1426cbe27beafecc57c88a1a00674cad06cd07a3e4bf2185133aa3531",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116961/48966.jpg": "15be3fe63f8239d5ced313601a524860b88a986d0909b4bc8744a02de9b8b12b",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116960/48966.jpg": "65a5b0ea5204759bf90b4226c9d59892482bb199540df9821ca754c3047f9ee9",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116960/48968.jpg": "3d382f44329377e28d9c4153da5eb67f3274bc4d4f6477ef615058b51e83accd",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116961/48967.jpg": "746f3ed75ff97e2974ad0378a6ba14d8714d12ac3f6734a018bf2f2918026cd9",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116962/48967.jpg": "5de237545a72eb6b98de928a04d1900fc02e5f95379dc7a24f1b690fe1441cde",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116962/48966.jpg": "b2d95504293f8ced0f0214c2551eb73b66c004e80e7a0d2762ad2f6eed699b38",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116963/48966.jpg": "4df668a280e304e6e68ee5e4dc61e3c2bd34dbfbf0c8986f5ade21b53130736e",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116961/48968.jpg": "66ffe262030dcff273a0eddc5f1ca0e818cb5be2d00777e340ee2859adb0ef93",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116962/48968.jpg": "bea03e098d59700ee6c2a503caf5b3decca7021fed8758342f48e84dd08ecc1e",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116963/48968.jpg": "669870509f95b1af4c05106f49d1fe582caf02cb7428cfbb0b9d4bd16f0ef406",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116964/48966.jpg": "724476a99b318ef8dba2c99b55be3151ff2d91e548174e9a90384f3444a52319",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116964/48967.jpg": "c4dc0fc1700c9c1769723c89310b41738f6a922ef5bf2bc52af5f16a44a68474",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116963/48967.jpg": "4d8d7b0895c96a0a206f8405ae9a29cfb75d01383a730f3e47af37ca1be05813",
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/116964/48968.jpg": "bf4ae3a474690ddbf69fa28f60e6efdbb91561bd000f785e76c38ba04e43b5c3",
+    "https://link.springer.com/content/pdf/10.1186/s40645-022-00529-9.pdf": "bb1f188d0ae400c2d0f684c3130be3d96b4569b5f5dc59c2c8f99b4975813a15",
+    "https://static-content.springer.com/esm/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_MOESM1_ESM.pdf": "81e72207f8a424e684a9d020cc4bed241e1b197c7a6400871c66b2834dbcc88b",
+    "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig5_HTML.png": "0d2903e6dd8191b6fe49428cc250c84223eea305a81ba8f38c814bf21d2857d0",
+    "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig10_HTML.png": "eb19949ce70100b5faf92404cd31b298cca5b7cd0396603556dc513f985739af",
+    "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig1_HTML.png": "c1342bc9122a71806691b7213267414cad0e86230e9fa5b719b489f688d2e2a2",
+    "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40645-022-00529-9/MediaObjects/40645_2022_529_Fig4_HTML.png": "06283b180ce4716238c83b8bbbbe6218229a0f862386d84b8fe5a31d7348a98c"
   },
   "files": {
     "audits/B-Tm/two-phase/transect-provenance.json": "191b3481e6a1ba4df3a29da35a56f69d1376a21f2d2496772ea31c5a139b5c58",
     "audits/B-Tm/two-phase/shiriyazaki.png": "653d20683acd8ac9d9b216849c0b0a357817778ede6c8e0220a4f43aec6e4669",
     "audits/B-Tm/two-phase/shiriyazaki-controls.csv": "639a9a55185e7060ca61b2ff42026bd372cb6f55748d8a74f3abcfc8464cc2ed",
     "audits/B-Tm/two-phase/shimokita.csv": "5407833c19e0ad986876a3cd279e8afb9dcfd943b5204aecbbfcf60faca69b49",
-    "inputs/b-tm-shimokita-reported.csv": "ea49ebb590903ac80388ad565fbb05a85d980f07f76a3892357739b4387cfff8",
-    "inputs/b-tm-shimokita-fitting.csv": "c96cb91b70f377b7da4025c72a2968c63b47ec670b5b2f7237f0dd06bb1252b6",
-    "inputs/b-tm-phases.csv": "803ae79be54ff2117eea985c638ab7dcfffee9d19d37099789bdfabbbeaec237",
-    "audits/B-Tm/two-phase/japan.csv": "1fbc36b8aa100f2876eca5791c9d83426db9e3780218214589b659f8767e52da"
+    "inputs/b-tm-shimokita-reported.csv": "433fbaa99c2c9ef3e9e42e3bdf2f10dd9f04b357fb78cdafc600b630200b33db",
+    "inputs/b-tm-shimokita-fitting.csv": "5f2242e247c9628f4a0521b773f43b0ca8773bddcb6b659d56f9cc8bf32461ff",
+    "inputs/b-tm-phases.csv": "f9dc2167f49ec7df0d33c91684c4fcccbdd89239a9ce4adcdc16e4bb87b5857f",
+    "audits/B-Tm/two-phase/japan.csv": "070c8edd210c6f21aca242bf44b3574ec1b3a0c70aae170ce021106dd19ac6cb",
+    "audits/B-Tm/two-phase/sekinehama-map.png": "96e1a02447e8aa20f29fa0b9b78175787faf3239e072c3818b10e295f4043b67",
+    "audits/B-Tm/two-phase/sekinehama-cards.png": "204ee969656caced0882134aec0bbe47409a5e4c4bc97dc8439d4edeb969acef"
   },
   "principal_limits": [
     {
@@ -147,6 +174,22 @@
       "original_reported_limit_cm": null,
       "unconditional_upper_cm": null,
       "handling": "Treat 1 cm as a conditional ceiling on local background thickness if a retained pocket was at least as thick as the local original blanket. Loss from every pocket would invalidate the ceiling. Use omission or weaker retention in sensitivity."
+    },
+    {
+      "evidence_id": "BT-SKN-W",
+      "interpreted_upper_cm": 2.0,
+      "source_observation": "Normally graded 2 cm bed with possible basal To-a shards.",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "Use one ceiling if the enclosing layer retains all local B-Tm without net thinning. Otherwise omit."
+    },
+    {
+      "evidence_id": "BT-SKN-GS3",
+      "interpreted_upper_cm": 10.0,
+      "source_observation": "Unclear 10 cm XCT zone with a smaller visible ash lens.",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "Use one ceiling if the enclosing layer retains all local B-Tm without net thinning. Otherwise omit."
     }
   ],
   "ledger": "audits/B-Tm/two-phase/shimokita.csv",
@@ -157,12 +200,19 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 125,
+      "complete": 131,
       "partial": 38
     },
     "phase_rows": {
-      "complete": 132,
+      "complete": 138,
       "partial": 39
     }
+  },
+  "predecessor_edition": {
+    "revision": "134863493834ab4b48cedc0709c809658c7ea073",
+    "receipt_sha256": "35c072990cd9f51549f6611080aa7f27abd9ff8c414cd2aa0abc2eeafd0b2ecf",
+    "phase_sha256": "803ae79be54ff2117eea985c638ab7dcfffee9d19d37099789bdfabbbeaec237",
+    "fitting_sha256": "c96cb91b70f377b7da4025c72a2968c63b47ec670b5b2f7237f0dd06bb1252b6",
+    "reported_sha256": "ea49ebb590903ac80388ad565fbb05a85d980f07f76a3892357739b4387cfff8"
   }
 }

@@ -1,5 +1,7 @@
 # Mount St. Helens field audit, 18 May 1980
 
+[Dismal and Rocky Ridge Lakes](HERRING.md) · Two Idaho lake markers assigned conditionally to May 18 bring the [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) to 291 locations and the [phase register](../../inputs/mount-st-helens-1980-phases.csv) to 304 readings at 294 sections.
+
 [Hidden Lake deep](preserved-beds.md#hidden-lake-deep-idaho) · One preserved minimum in Idaho brings the survey to 289 locations and the phase register to 302 readings at 292 sections.
 
 [Hanford and Horn Rapids](hanford.md) · Two May 18 estimates added intervals at the plume margin in the 288-location edition.

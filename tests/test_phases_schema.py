@@ -957,7 +957,8 @@ def test_laacher_hesse_pit_midpoint_and_two_transects():
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     probes = {s["id"]: s for s in archive["sites"]}
     groups = sections("laacher-see")
-    assert len(probes) == 494 and probes.keys().isdisjoint(groups)
+    assert len(probes) == 493 and probes.keys().isdisjoint(groups)
+    assert "LST-213" in groups and "LST-224" in probes
     assert "ZWI-B" not in groups and probes["ZWI-B"]["reading"] == "occurrence_only"
     grid = Transformer.from_crs(4326, 31467, always_xy=True)
     for key, cm, east, north in (
@@ -985,7 +986,7 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
     reviewed = ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
     assert reviewed <= groups.keys() and retired.isdisjoint(groups)
-    assert groups.keys() == expanded_rows("laacher-see").keys()
+    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300"}
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -1326,7 +1327,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-SK83-HL", "MSH-SEH-HMS", "MSH-SEH-HRD",
+                              "MSH-SK83-HL", "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
@@ -1864,8 +1865,8 @@ def test_boreholes_dunes_and_maar_campaigns():
     # stricter expanded_rows uniqueness check for surveys without proxies.
     cores = read(DATA / TABLES["laacher-see"]["reported_file"])
     lst = {r["EvidenceID"]: r for r in cores}
-    assert len(cores) == len(lst) == 171
-    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 170
+    assert len(cores) == len(lst) == 172
+    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 171
     assert lst["LST-510"]["Limit_cm"] == str(70 - 55)
     assert lst["MFM84"]["Limit_cm"] == "4" and lst["LST-535"]["Thickness"] == "7"
     assert all(lst["MFM84"][k] == lst["LST-535"][k] for k in ("Lon", "Lat"))
@@ -3733,6 +3734,24 @@ def test_middle_pumice_fall_partition_and_core_contacts():
         row = totals[key]
         assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", low, high)
     assert totals["P40-1"]["Thickness"] == "1" and totals["KL51"]["Thickness"] == "2.5"
+
+
+def test_laacher_paired_lakes_and_schwanengrabenrinne():
+    groups = sections("laacher-see")
+    logs = read(DATA / "audits/Laacher-See/second-review/lotter.csv")
+    assert {r["Core"] for r in logs} == {"AE1", "AE3", "RL250", "RL300", "Schwanengrabenrinne"}
+    for log in logs:
+        bed, = groups[log["SectionID"]]
+        assert all(log[k] == v for k, v in bed.items())
+        cm = (Decimal(log["Base_m"]) - Decimal(log["Top_m"])) * 100
+        assert cm == endpoints(bed)[0]
+        if log["EPD_mm"]:
+            assert cm * 10 == Decimal(log["EPD_mm"])
+        assert bed["SectionCompleteness"] == "complete"
+    assert endpoints(groups["LST-624"][0]) == (Decimal("0.1"), Decimal("0.5"))
+    for first, second in (("LST-611", "AE3"), ("LST-624", "RL300")):
+        assert all(groups[first][0][k] == groups[second][0][k] for k in ("Lon", "Lat"))
+        assert groups[first][0]["SectionID"] != groups[second][0]["SectionID"]
 
 
 def test_laacher_lake_contacts_and_swiss_boreholes():

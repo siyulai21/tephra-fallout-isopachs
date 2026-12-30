@@ -37,7 +37,19 @@ def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
                 if row["Kind"] == "lower_limit":
                     limit = row["Limit_cm"]
                     row.update(Kind="measurement", Thickness=limit, Reported_lower_limit_cm=limit, Limit_cm="")
-        assert read_csv(ROOT / "data" / current[key]) == prior + expected
+        survey = {r["EvidenceID"]: r for r in prior + expected}
+        for core in read_csv(ROOT / "data/audits/Laacher-See/second-review/lotter.csv"):
+            if core["Survey"] == "no":
+                assert core["EvidenceID"] not in survey
+                continue
+            item = core["EvidenceID"]
+            if core["Prior_cm"]:
+                assert survey[item]["Thickness"] == core["Prior_cm"]
+                assert (survey[item]["Lon"], survey[item]["Lat"]) == (core["Prior_lon"], core["Prior_lat"])
+            else:
+                assert item == "LST-213" and item not in survey
+            survey[item] = {k: core.get(k, "") for k in prior[0]}
+        assert read_csv(ROOT / "data" / current[key]) == list(survey.values())
 
 
 def test_core_contacts_components_and_table_overlap():

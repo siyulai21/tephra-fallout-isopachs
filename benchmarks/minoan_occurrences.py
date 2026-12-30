@@ -116,6 +116,8 @@ def verify(publisher_workbook=None):
     source = (ROOT / "data/sources/minoan/pangaea_937486.tsv").read_text()
     stations = {r["EvidenceID"]: r for r in rows(AUDIT / "field-20261229/stations.csv")}
     assert stations.keys() == {"K23-060", "K23-061", "K23-062", "K23-063", "K23-087"}
+    teos, = rows(AUDIT / "teos.csv")
+    assert teos["Core"] == "Teos-2018-02" and teos["EvidenceID"] == "D26-129"
     for row, before in zip(rows(survey), latest.values(), strict=True):
         key = before["EvidenceID"]
         if key in stations:
@@ -129,6 +131,21 @@ def verify(publisher_workbook=None):
                 assert "0.940 to 0.716 m" in row["Thickness_basis"]
                 assert round((0.940 - 0.716) * 100, 1) == float(row["Thickness"])
             assert row == expected
+            continue
+        if key == teos["EvidenceID"]:
+            from pyproj import Transformer
+
+            assert (before["Lon"], before["Lat"]) == (teos["Prior_lon"], teos["Prior_lat"])
+            assert row == {k: teos[k] for k in before}
+            assert row == dict(before, **{k: teos[k] for k in ("Lon", "Lat", "Site", "Refs", "Thickness_basis")})
+            assert row["Thickness"] == "10" and teos["Depth_window_cm"] == "580–600"
+            east, north = Transformer.from_crs(4326, 32635, always_xy=True).transform(
+                float(row["Lon"]), float(row["Lat"]))
+            for prefix, side in (("NW", 1), ("SW", -1)):
+                dx = float(teos[prefix + "_east_m"]) - east
+                dy = float(teos[prefix + "_north_m"]) - north
+                assert dx < 0 and dy * side > 0
+                assert abs(np.hypot(dx, dy) - float(teos[prefix + "_offset_m"])) < 8  # rounded to 0.0001°
             continue
         if key not in fixes:
             assert row == before

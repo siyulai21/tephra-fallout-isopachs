@@ -1,15 +1,15 @@
 {
   "cases": {
     "principal": {
-      "sha256": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
-      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum."
+      "sha256": "e2f76f933cdfb8af1e0bf6f9610ce7607e84116cd4eb994e3c24b50262db74cb",
+      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum. Locate the 10 cm Teos-2018-02 horizon from two published offsets."
     }
   },
-  "accounts": "audits/Minoan/occurrence-review/field-20261229/README.md",
+  "accounts": "audits/Minoan/occurrence-review/teos.md",
   "previous_audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
   "phase_register": "inputs/minoan-phases.csv",
-  "phase_sha256": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
-  "fitting_sha256": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24",
+  "phase_sha256": "9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517",
+  "fitting_sha256": "2fd9c43e316b617f71fadc0eca43c2f2e3275819f4a48b9c250b66e02cf59533",
   "rows_fitted": 168,
   "reported_events": {
     "lower_limit": 66,
@@ -29,13 +29,15 @@
     "audits/Minoan/occurrence-review/karstens-crosswalk.csv": "8332482597b1fc9ad9670d05c61e2acfe8a44fbd3ab634f346dcfb8deb1c2cc5",
     "audits/Minoan/occurrence-review/field-20261229/editions.csv": "fb5467a188b3a375d3967f4b594e5ab4a529d9d327376e0a757fac07e884c229",
     "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1",
-    "audits/Minoan/occurrence-review/grain-modes.md": "e33e7fcc06148933e73a3b745adb10f52d158a728989c77b73b559d2163a9842"
+    "audits/Minoan/occurrence-review/grain-modes.md": "e33e7fcc06148933e73a3b745adb10f52d158a728989c77b73b559d2163a9842",
+    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c"
   },
   "files": {
-    "inputs/minoan-phases.csv": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
-    "inputs/minoan-poseidon-reported.csv": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
-    "inputs/minoan-poseidon-fitting.csv": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24",
-    "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1"
+    "inputs/minoan-phases.csv": "9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517",
+    "inputs/minoan-poseidon-reported.csv": "e2f76f933cdfb8af1e0bf6f9610ce7607e84116cd4eb994e3c24b50262db74cb",
+    "inputs/minoan-poseidon-fitting.csv": "2fd9c43e316b617f71fadc0eca43c2f2e3275819f4a48b9c250b66e02cf59533",
+    "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1",
+    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c"
   },
   "phase_rows": 217,
   "section_counts": {
@@ -52,5 +54,20 @@
       "complete": 123
     }
   },
-  "distinct_fitted_coordinates": 168
+  "distinct_fitted_coordinates": 168,
+  "prior_revision": "134863493834ab4b48cedc0709c809658c7ea073",
+  "prior_sha256": {
+    "inputs/minoan-phases.csv": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
+    "inputs/minoan-poseidon-reported.csv": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
+    "inputs/minoan-poseidon-fitting.csv": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24"
+  },
+  "ledger": "audits/Minoan/occurrence-review/teos.csv",
+  "ledger_sha256": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c",
+  "external_sha256": {
+    "https://dergipark.org.tr/tr/download/article-file/1179458": "3d6ac9d1203b5b8d6d6803ed368b678e71db4b5d09dc93878cf8165c4a579ccd",
+    "https://dergipark.org.tr/tr/download/article-file/691784": "b1307ddb1df3bef4bfd2d908ebee11f5ee7b9d9a636e8f852c982f383dfb9645",
+    "https://dergipark.org.tr/en/download/article-file/690685": "efa6c72f54b705ae8fca1fb14ea4c947593205a40642228d41f28e664ba5ccbf",
+    "https://intchron.org/archive/RESET/RESET/index.json": "57cec1bf6795772bca97d26aec0665392ebc34f47c4e43763e7e9ce6b61acb8f",
+    "https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02028-x/MediaObjects/445_2026_2028_MOESM2_ESM.xlsx": "afd2a8da7fccc63553826718eef2507ecdcd194569c61d46324fd55ab6d23696"
+  }
 }

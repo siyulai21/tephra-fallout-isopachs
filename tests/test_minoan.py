@@ -84,12 +84,16 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     previous = pd.read_csv(home / "data" / earlier["reported_file"])
     old_minima = set(previous.EvidenceID.iloc[original - 2])
     assert len(original) == 63
-    # Follow the Poseidon edition into previous_inputs when the survey changes.
+    # Restore only the former Teos row in memory to check the signed Poseidon edition.
+    from benchmarks.phase_sources import encode, index, rows
+
+    prior = next(r for r in record["previous_inputs"] if "pre-poseidon" in r["file"])
+    teos = index(rows(home / "data" / prior["reported_file"]), "EvidenceID")["D26-129"]
+    stations = rows(home / "data" / record["reported_file"])
+    signed = [teos if r["EvidenceID"] == teos["EvidenceID"] else r for r in stations]
     digest = "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e"
-    editions = (home / "data" / r["reported_file"] for r in [record, *record["previous_inputs"]]
-                if r.get("reported_file"))
-    edition = next(path for path in editions if sha256(path.read_bytes()).hexdigest() == digest)
-    overlay = pd.read_csv(edition)
+    assert sha256(encode(signed)).hexdigest() == digest
+    overlay = pd.DataFrame(signed)
     assert set(overlay.loc[overlay.Kind == "lower_limit", "EvidenceID"]) == old_minima | {
         "EV-S36", "K23-041", "K23-057"}
     assert (overlay.Kind == "interval").sum() == 12

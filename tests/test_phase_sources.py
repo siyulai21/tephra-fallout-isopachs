@@ -30,6 +30,7 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
           "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
+WESTERN_LAKES = {"BRI2008-SAN", "BRI2008-CAM", "BRI2008-TAY", "BRI2008-CED", "L1967-HUNT"}
 GLACIER_PEAK = {"BE82-O02", "BE82-O03", "BE82-O04", "BE82-O12"}
 BANFF = {"K1980-FAN", "K1980-DUMP", "K1980-CASCADE", "K1980-RIDGE"}
 LAKE_TRANSECT = {"W2008-BG04A", "HER2014-STAR", "G1994-RGL2", "P1994-BEAUVAIS", "K2021-SHADOW-WA"}
@@ -40,10 +41,10 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 171, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 39, 14),
-    ("mazama", 614, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 176),
+    ("b-tm", 177, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
+    ("mazama", 619, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 181),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -53,8 +54,12 @@ def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, range
     assert len(table.readings) == n
     omitted = {"old-031"} if slug == "b-tm" else {"W2015-RM-30M", "S2023-CONNLEY2"}
     assert {r.section for r in table.readings} == (raw.keys() - omitted) | extra
+    lake_fixes = inv.index(inv.rows(inv.DATA / "sources/mazama/dismal.csv"), "EvidenceID")
     for r in inv.rows(path):
-        if slug == "b-tm" and r["SectionID"] in BTM_POSITIONS:
+        if slug == "mazama" and r["SectionID"] in lake_fixes:
+            core = lake_fixes[r["SectionID"]]
+            assert (r["Lon"], r["Lat"]) == (core["Lon"], core["Lat"])
+        elif slug == "b-tm" and r["SectionID"] in BTM_POSITIONS:
             assert (r["Lat"], r["Lon"]) == BTM_POSITIONS[r["SectionID"]]
         elif slug == "mazama" and r["SectionID"] == "B2020-104":
             assert (r["Lon"], r["Lat"]) == ("-121.6469", "46.9210")
@@ -71,7 +76,7 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 110
+    assert len(fields.assumed_totals) == 116
     assert {"BT-CHU8", "BT-GH93-816", "BT-ORI-A"} <= set(fields.assumed_totals)
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
@@ -86,6 +91,11 @@ def test_millennium_partitions_and_station_102():
     assert [r["sun-SMFD-P2"][k] for k in ("Lower_cm", "Upper_cm")] == ["125", "145"]
     assert r["machida-11"]["Thickness"] == "130" and r["machida-12-P2"]["Thickness"] == "45"
     assert [r["MORI-3"][k] for k in ("Lower_cm", "Upper_cm")] == ["1", "3"]
+    assert {"BT-SKN-GS7", "BT-SKN-GS8"}.isdisjoint(r)
+    assert r["BT-SKN-GS3"]["Limit_cm"] == "10" and r["BT-SKN-W"]["Limit_cm"] == "2"
+    assert (r["BT-SKN-GS6"]["Lower_cm"], r["BT-SKN-GS6"]["Upper_cm"]) == ("2", "3")
+    assert [r["BT-SKN-" + k]["Thickness"] for k in ("GS9", "GS1", "GS2")] == ["3", "4", "5"]
+    assert all(r[k]["PhaseAttribution"] == "unknown" for k in r if k.startswith("BT-SKN-"))
     coast = r["WASH-2012"]
     assert (coast["Thickness"], coast["SectionCompleteness"], coast["SequenceScope"]) == (
         "2", "complete", "undifferentiated_distal")
@@ -129,9 +139,9 @@ def test_mazama_layer_o_units_and_shared_exposures():
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 163),
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 169),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK, 401)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES, 406)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -158,7 +168,10 @@ def test_expanded_field_editions():
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
-            assert changed == {"Y1990-A104", "B2020-104", "D2008-EFFINGHAM"}
+            assert changed == {"Y1990-A104", "B2020-104", "D2008-EFFINGHAM", "HER2014-DIS", "BRILES2005-BOLAN"}
+            assert current["HER2014-DIS"]["Limit_cm"] == str((640 - 593) + (734 - 660))
+            assert current["BRILES2005-BOLAN"]["Thickness"] == base["BRILES2005-BOLAN"]["Thickness"] == "0.5"
+            assert all(current[k]["Kind"] == "upper_limit" for k in WESTERN_LAKES)
             eff = current["D2008-EFFINGHAM"]
             assert eff["Thickness"] == base["D2008-EFFINGHAM"]["Thickness"] == "0.5"
             assert "1646 cm" in eff["Reference"]
@@ -610,6 +623,61 @@ def test_taupo_partial_sections_and_shared_coordinates():
     assert float(fit["MB3"]["Lat"]) > float(fit["MB2"]["Lat"])
 
 
+def test_askja_station_ties_use_both_panels_and_allow_for_alternatives():
+    import numpy as np
+    from scipy.spatial.distance import cdist
+
+    audit = inv.DATA / "audits/askja-1875"
+    src = inv.DATA / "sources/askja-1875"
+    ties = inv.index(inv.rows(audit / "coincidences.csv"), "C_id")
+    assert set(ties) == {f"ASK-C-{n:03d}" for n in range(20, 88)}
+    phases = inv.index(inv.rows(inv.DATA / "inputs/askja-1875-phases.csv"), "EvidenceID")
+
+    def xy(rows):
+        return np.array([(float(r["x_px"]), float(r["y_px"])) for r in rows])
+
+    def controls(path, lake):
+        return np.vstack([lake, xy(r for r in inv.rows(path) if r["role"] == "fit")])
+
+    b = controls(audit / "layer-c/controls.csv", (276, 1280))
+    a = controls(src / "controls.csv", (257, 631))
+    transform = np.linalg.lstsq(np.c_[b, np.ones(len(b))], a, rcond=None)[0]
+    for panel in ("medial", "regional"):
+        c = [r for r in inv.rows(audit / "layer-c/sparks-figure-10b.csv") if r["panel"] == panel]
+        d = [r for r in inv.rows(src / "sparks-figure-10a.csv") if r["panel"] == panel]
+        x, y = xy(c), xy(d)
+        mapped = x - [18, 653] if panel == "medial" else np.c_[x, np.ones(len(x))] @ transform
+        distance = cdist(mapped, y)
+        nearest = distance.argmin(axis=1)
+
+        def gaps(matrix, i, j):
+            return matrix[i, j], min(np.delete(matrix[i], j)), min(np.delete(matrix[:, j], i))
+
+        def clear(gap, other_d, other_c):
+            return gap <= 5 and min(other_d, other_c) >= max(6, gap + 3)
+
+        held = {"tip_order", "facies", "label"}
+        anchors = [i for i, j in enumerate(nearest) if ties[c[i]["id"]]["decision"] not in held
+                   and distance[i, j] <= 4 and min(gaps(distance, i, j)[1:]) >= 8]
+        for i, j in enumerate(nearest):
+            key = c[i]["id"]
+            tie = ties[key]
+            assert tie["D_id"] == d[j]["id"]
+            candidates = [k for k in anchors if k != i and nearest[k] != j]
+            other = sorted(candidates, key=lambda k: np.linalg.norm(x[k] - x[i]))[:5]
+            shift = np.median(x[other] - y[nearest[other]], axis=0)
+            global_gaps = gaps(distance, i, j)
+            local_gaps = gaps(cdist(x - shift, y), i, j)
+            checks = ("dx_px", "dy_px", "dist_px", "next_D_px", "next_C_px", "local_shift_x",
+                      "local_shift_y", "local_px", "local_next_D_px", "local_next_C_px")
+            np.testing.assert_allclose([float(tie[k]) for k in checks],
+                                       [*(mapped[i] - y[j]), *global_gaps, *shift, *local_gaps], atol=.0051)
+            if key in phases:
+                match = clear(*global_gaps) and clear(*local_gaps) and tie["decision"] not in held
+                assert (tie["decision"] == "pair") == match
+                assert phases[key]["SectionID"] == (d[j]["id"] if match else key)
+
+
 def test_askja_fall_packages_and_distal_pits():
     record = inv.index(datasets(), "slug")["askja-1875"]
     path = inv.DATA / record["phases_file"]
@@ -633,8 +701,22 @@ def test_askja_fall_packages_and_distal_pits():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 208
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 202, "upper_limit": 5, "measurement": 1}
+    layer_c = [r for r in p.values() if r["EvidenceID"].startswith("ASK-C-")]
+    paired = [r for r in layer_c if r["SectionID"] != r["EvidenceID"]]
+    assert Counter(r["Site"].split()[2] for r in paired) == {"medial": 27, "regional": 21}
+    assert len({r["SectionID"] for r in paired}) == len(paired)
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 208 - len(paired)
+    assert Counter(r["Kind"] for r in survey.values()) == {
+        "lower_limit": 202 - len(paired), "upper_limit": 5, "measurement": 1}
+    for c in paired:
+        key = c["SectionID"]
+        d = p[key]
+        assert key.startswith("ASK-D-") and c["EvidenceID"] not in survey
+        assert all(c[k] == d[k] == survey[key][k] for k in ("Site", "Lon", "Lat"))
+        assert c["SectionCompleteness"] == d["SectionCompleteness"] == "partial"
+        assert float(survey[key]["Limit_cm"]) == pytest.approx(float(c["Thickness"]) + float(d["Thickness"]))
+    for key in ("ASK-C-020", "ASK-C-049", "ASK-C-052", "ASK-C-067", "ASK-C-072"):
+        assert p[key]["SectionID"] == key and key in survey
     assert survey["ASK-X1"]["Limit_cm"] == "419"  # D 179 + C1 214 + B 26, no IA ceiling or C2 current
     assert "ASK-0761-C1" not in p  # Meara assigns C1 at this section to a density current.
     assert survey["ASK-0761"]["Limit_cm"] == p["ASK-0761"]["Thickness"] == "290"
@@ -828,8 +910,8 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
-    assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 266 and len(fields.unresolved) == 20
+    assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
+    assert len(fields.assumed_totals) == 271 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
