@@ -477,7 +477,7 @@ async function start(atlas) {
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
-  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " sections used in the model";
+  byId("totals").textContent = all.length + " eruptions  ·  " + all.reduce((n, e) => n + e.section_count, 0).toLocaleString() + " modeled sections";
 
   for (const [kind, [name]] of Object.entries(shapes)) {
     const item = element("span", name);
@@ -615,7 +615,7 @@ async function start(atlas) {
       const button = element("button", "", "row");
       const name = element("span", "");
       name.append(element("b", event.title), element("small", openingVolume(event, sort === "volume")),
-                  element("small", event.age + " · " + event.section_count + " sections used in the model" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
+                  element("small", event.age + " · " + event.section_count + " modeled sections" + (event.packages ? "  ·  " + event.packages + (event.packages === 1 ? " phase group" : " phase groups") : "")));
       if (sort === "added" || sort === "edited") {
         const date = new Date(event[sort] * 1000).toISOString().slice(0, 10);
         name.append(element("small", (sort === "added" ? "Added " : "Phase table edited ") + date));
