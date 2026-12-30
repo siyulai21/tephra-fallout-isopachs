@@ -2379,9 +2379,10 @@ def preserved_survey(slug, phases):
         interim = set()
         if slug == "fuji-1707":
             # Two measured lithologies at one Table II station, or the bounded
-            # Akatsuka profile. Do not reinterpret the older signed minima.
+            # Akatsuka profile. Include village totals documented at or
+            # after cessation. Preserve the earlier time-limited readings.
             published_whole[slug].update(r["SectionID"] for r in phases
-                                         if r["SectionID"].startswith(("TS55-", "TK07-"))
+                                         if r["SectionID"].startswith(("TS55-", "TK07-", "CD06-"))
                                          and r["SectionCompleteness"] == "complete")
         if slug == "cordon-caulle-2011":
             # The January 2012 forest ranges predate the end of fallout.

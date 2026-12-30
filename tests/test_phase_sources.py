@@ -1062,11 +1062,16 @@ def test_hoei_columns_and_distinct_lake_cores():
     assert {r.section for r in table.readings} == set(survey)
     assert "TAT15-II" in fields.unresolved
     assert fields.operators[fields.evidence.index(("HO-A-072",))] == ((0,), (0, 1))
-    assert len(fields.operators) == 395
+    totals = {key for key, r in rows.items() if key.startswith("CD06-") and r["Phases"] == "ALL"}
+    assert len(totals) == 30
+    for key in totals:
+        assert fields.operators[fields.evidence.index((key,))] == (tuple(range(17)),)
+    assert "CD06-KOB" in fields.unresolved
+    assert len(fields.operators) == 395 + len(totals)
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:
         assert fields.operators[fields.evidence.index((name,))] == (tuple(range(17)),)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 393
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 393 + len(totals)
     assert sum(name.startswith("GS732-") and rows[name]["Phases"] == "Ho"
                for name in fields.unresolved) == 16
     for name in ("GS732-020418-3", "GS732-020804-2", "GS732-020804-5"):
@@ -1087,7 +1092,7 @@ def test_hoei_columns_and_distinct_lake_cores():
     assert rows["YAM14-05-D"]["Limit_cm"] == "6.4"
     assert {r.section for r, flag in zip(table.readings, table.data.reported_minimum) if flag} == {
         "YAM14-05", "TAT15-II"}
-    assert {r.section for r in table.readings if r.phases == "ALL"} == {"NK86"}
+    assert {r.section for r in table.readings if r.phases == "ALL"} == {"NK86"} | totals
 
 
 def test_vincent_components_and_partial_day_bounds():

@@ -2,14 +2,14 @@
   "cases": {
     "principal": {
       "definition": "Total primary airfall of Hudson H1 across all pulses, excluding flows and secondary material.",
-      "sha256": "85a1e555aad5e8c767381c806cab27c5bd9390d63b6abc6d85d9d091351d3c67"
+      "sha256": "e74b45d14db3a57f4d6d3bcd8fab59c55e0fad48fa158d02798a7a5ec63a1f4b"
     }
   },
-  "fitting_sha256": "01869f27ca3535517075d8724c4579ed848f2e04b0552d5663a4c3e8dff9fe0d",
-  "rows_fitted": 57,
-  "distinct_fitted_coordinates": 55,
+  "fitting_sha256": "88c23f1bbfd9b4b58b2768290d9c8a0dcf112b7875e8b5935ba2bc182c53b4d2",
+  "rows_fitted": 59,
+  "distinct_fitted_coordinates": 57,
   "reported_events": {
-    "measurement": 51,
+    "measurement": 53,
     "lower_limit": 3,
     "interval": 3
   },
@@ -21,11 +21,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 54,
+      "complete": 56,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 54,
+      "complete": 56,
       "partial": 3
     }
   },
@@ -99,12 +99,33 @@
     "Neotoma 11932": "b3198444edb0d963b2249c1028c86563ffa36ae6ede46abde0357c29f64fcef7",
     "K09 station transcript": "8b952b7e89bdb10de70c15a0457e07ff4f3bc4f24615e9c01ed97568f453dda7",
     "PANGAEA.840654": "d6aeaafe8c72f9ee844d9bccc87eb086f563d0a8b1316e1db32b0c841cf2d5cf",
-    "Waldmann 2010 QSR": "cff7e311af697fa54e5046a554a74160795d0ec08864c8f7381473a4b2fc8f9e"
+    "Waldmann 2010 QSR": "cff7e311af697fa54e5046a554a74160795d0ec08864c8f7381473a4b2fc8f9e",
+    "M16": "36ed434cdb5586f0ef4e8229ae1a2756f74e3ca1b8b2862e0e48cfeb2dd3d3b5",
+    "M13": "57fe45fe065d892eb20df3b2bc022286e4c00adc250d93dea3a51ef2bf6ae525",
+    "M17": "9ff94dd289a1d84221542b51ec2e20b1cc51458bc07d62042a32790e288ce0d7",
+    "Musotto synthesis": "400494944f0bedbce9ec1828a6f926dc4091f7eabc2f5d65401f33eabf6549b9",
+    "F12": "c59e94c880c9cb5ec9acc342d63a11ee8a63be021c3d414b7471914befac5bc7",
+    "R00": "a3c29817bed43e4fe876b9b8d1a0cc53664340609f68c370f1fc75ea1c4b736c",
+    "Z22": "ad97c391cb7094fe496720c9e02c78deb5bafc88b9fdfe46df055b79777bcca0",
+    "Vázquez 2015": "ae695e7030294bd4ece671a24c67808623c097d9382e7ddcb7666b7d02403d8c",
+    "Waldmann 2014": "20a136881542655c8124c841f3dd17b6b4f6ca54dde3094757efd0b4d8c2ec68",
+    "Vanneste 2016 JQS": "c2d5b833267fab8ba674ebc8e5d4e745b1887b33f13f933a7c7057126931bf02",
+    "Eugenia": "ccb3e4dd697568360c2320110456d257c01f1cd776628f5c6f70e286dec8c62b",
+    "Burslem": "2ba9a5ee55a93beb926bac44ebad8678db6179f890e670bdc7d46ed4ccaee7cc",
+    "Terrarium 13/2435/5332": "b7da3c3d68e46956228f6078046d9c9b33c31034ad058a4b3b9b444e69be640a",
+    "Terrarium 13/2436/5331": "47ae30e4ff6dca3d33b47d6a624ddd9407a8be669d731097c17e7ce0efacf4fa",
+    "Terrarium 13/2571/5583": "4dbde4ab8b1f62aab1e935e4444dbf237ae4d790e33089a7286bece145ec61dc",
+    "Terrarium 13/2553/5585": "2919b13aba781d2f461ac9175ad79f5afe02a184beaf420df8db90128f30a94c",
+    "Neotoma downloads 48620": "13fdddf7b4e86b69feaeec7fe6893a25fad6e0f234a80b91a8baa207acb6ceca",
+    "Neotoma downloads 8314": "6a4e831267a4e686f39fad7af6141d0dcf374b7599d7fe4787c9287f44bff36b",
+    "Neotoma datasets 48621": "e84afc06b193862e83512990234aeeed0cd6d12910f3abead966673c2367468b",
+    "IGN MIS": "071c7c006f715aa74ca15ac01bf884ae03797e8f0487710e35b072dbc1a5a7ef",
+    "IGN T1": "17bfeea4a7af170fddacd111d34e9a7bdb4f511df1a848e3abf8a620147d3cc1"
   },
   "files": {
-    "inputs/hudson-h1-reported.csv": "85a1e555aad5e8c767381c806cab27c5bd9390d63b6abc6d85d9d091351d3c67",
-    "inputs/hudson-h1-phases.csv": "c01481bc2333773e9f0e70c9a671581fe5fe8bdc3ef0e1cc9c36168c588aacc5",
-    "audits/hudson-h1/ledger.csv": "c5386739b31f00ce65b40a1a0d28241924d39f215fc2246143862913d7d239b3",
-    "audits/hudson-h1/archive-sites.json": "197b2481ce1359d2d41341693baf020aca9666cad48d7fa3b470c638de06a10a"
+    "inputs/hudson-h1-reported.csv": "e74b45d14db3a57f4d6d3bcd8fab59c55e0fad48fa158d02798a7a5ec63a1f4b",
+    "inputs/hudson-h1-phases.csv": "aa8069f695d1d61404c00f2e06e6ba643a28a99e37568ed34024526c94d03bb3",
+    "audits/hudson-h1/ledger.csv": "563b2e5454a25a32b4c95ccdb8f21d5ecdd251faee72920fe793c7e8c88d2c01",
+    "audits/hudson-h1/archive-sites.json": "88558f64d18b4a51488a80e1f4e1a31503cc3481d57c13fe3443d9be8f21b422"
   }
 }

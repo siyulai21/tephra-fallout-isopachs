@@ -1394,6 +1394,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
+     {r["EvidenceID"] for r in read(DATA / "audits/mount-st-helens-1980/coop.csv")
+      if r["Decision"] in {"include", "phase only"}} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
       if r["Decision"] in {"conditional ceiling", "conditional minimum"}} |
      {r["accepted_id"] for r in read(DATA / "audits/mount-st-helens-1980/heard.csv")
@@ -1927,7 +1929,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 169, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 210, 22)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1949,7 +1951,11 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
         assert {(r["Lon"], r["Lat"]) for r in beds} == {(obs["Lon"], obs["Lat"])}
         if obs["Kind"] in ("upper_limit", "interval"):
             bed, = beds
-            assert key in {"PC-S23-PP", "PC-S23-CNB", "PC-S23-PSC", "PC-S23-PSM", "TK07-021124-02"}
+            if key.startswith("CD06-"):
+                assert slug == "fuji-1707" and obs["Kind"] == "interval"
+                assert bed["SectionCompleteness"] == "complete" and bed["Phases"] == "ALL"
+            else:
+                assert key in {"PC-S23-PP", "PC-S23-CNB", "PC-S23-PSC", "PC-S23-PSM", "TK07-021124-02"}
             assert fit[key]["Kind"] == obs["Kind"] == bed["Kind"]
             assert endpoints(fit[key]) == endpoints(obs) == endpoints(bed)
             continue
@@ -1962,6 +1968,31 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
             assert obs["Kind"] == "lower_limit" and Decimal(obs["Limit_cm"]) == floor
         assert fit[key]["Kind"] == "measurement" and Decimal(fit[key]["Thickness"]) == floor
         assert fit[key]["Reported_lower_limit_cm"] == obs["Limit_cm"]
+
+
+def test_hoei_village_returns_and_interim_collections():
+    groups = sections("fuji-1707")
+    survey = expanded_rows("fuji-1707")
+    logged = {r["EvidenceID"]: r for r in read(DATA / "audits/fuji-1707/excavations.csv")
+              if r["EvidenceID"].startswith("CD06-")}
+    assert logged.keys() == {k for k in groups if k.startswith("CD06-")}
+    for key, source in logged.items():
+        row, = groups[key]
+        assert all(row[k] == source[k] for k in row if k not in ("Vent Lon", "Vent Lat"))
+        if row["SectionCompleteness"] == "complete":
+            assert row["SequenceScope"] == "cumulative_all"
+            assert survey[key]["Kind"] == row["Kind"]
+        else:
+            assert row["PhaseAttribution"] == "unknown"
+            assert survey[key]["Kind"] == "lower_limit"
+    assert logged["CD06-KOB"]["Upper_cm"] == "2.8"
+    assert survey["CD06-KOB"]["Limit_cm"] == "2.5"
+    assert survey["CD06-116"]["Thickness"] == "16.5"
+    assert survey["CD06-016"]["Upper_cm"] == "117"
+    assert survey["CD06-093"]["Limit_cm"] == "48"
+    assert logged["CD06-093"]["Upper_cm"] == "90"
+    assert survey["CD06-123"]["Lower_cm"] == "45"
+    assert survey["CD06-123"]["Upper_cm"] == "48"
 
 
 def test_hoei_lithologies_share_only_their_own_table_station():
@@ -2546,6 +2577,47 @@ def test_helens_preserved_beds():
         assert bed["SequenceScope"] == "undifferentiated_distal"
         assert bed["Kind"] == current[key]["Kind"] == kind
         assert bed[field] == current[key][field] == cm
+
+
+def test_may_1980_cooperative_observer_ash_depths():
+    from fractions import Fraction
+
+    slug = "mount-st-helens-1980"
+    groups = sections(slug)
+    survey = expanded_rows(slug)
+    ledger = read(DATA / "audits" / slug / "coop.csv")
+    accepted = [r for r in ledger if r["Decision"] in ("include", "phase only")]
+    assert len({r["EvidenceID"] for r in accepted}) == len(accepted)
+    assert {k for k in groups if k.startswith("MSH-COOP-")} == {r["EvidenceID"] for r in accepted}
+    for r in accepted:
+        key = "MSH-COOP-" + r["COOPID"]
+        bed, = groups[key]
+        assert bed["EvidenceID"] == key == r["EvidenceID"]
+        assert bed["PhaseAttribution"] == "unknown"
+        assert (bed["Lon"], bed["Lat"]) == (r["Lon"], r["Lat"])
+        assert len(r["PDF_SHA256"]) == len(r["HOMR_SHA256"]) == 64
+        assert r["DocumentURL"] in bed["Reference"]
+        whole = r["Decision"] == "include"
+        assert (key in survey) == whole == (bed["SectionCompleteness"] == "complete")
+        values = [sum(Fraction(x) for x in part.split()) for part in r["Inches"].split("–")]
+        fields = ["Thickness"] if len(values) == 1 else ["Lower_cm", "Upper_cm"]
+        for field, inches in zip(fields, values):
+            assert float(bed[field]) == pytest.approx(2.54 * float(inches), abs=1e-9)
+            if whole:
+                assert survey[key][field] == bed[field]
+    assert "MSH-COOP-246635" not in survey
+    assert survey["MSH-COOP-246640"]["Thickness"] == "0.0254"
+    assert endpoints(survey["MSH-COOP-455608"]) == (Decimal("7.62"), Decimal("12.7"))
+
+
+def test_ishikari_open_profiles_and_provisional_correlations():
+    for slug, key, value in (("shikotsu-1", "H10-54", "75"), ("toya", "H10-31", "20")):
+        bed, = sections(slug)[key]
+        assert (bed["SectionCompleteness"], bed["ThicknessCompleteness"]) == ("partial", "minimum")
+        assert bed["Limit_cm"] == expanded_rows(slug)[key]["Limit_cm"] == value
+    for key in ("S130", "S144"):
+        row, = sections("shikotsu-1")[key]
+        assert (row["Phases"], row["PhaseAttribution"]) == ("Spfa1_package", "ambiguous")
 
 
 def test_cutler_resurvey_keeps_positive_preserved_sites_once():
@@ -5565,7 +5637,12 @@ def test_hudson_h1_disjoint_sections_and_contact_limits():
     groups = sections(slug)
     ledger = read(audit / "ledger.csv")
     assert {site["SectionID"] for site in ledger} == set(groups)
-    assert len(groups) == len(ledger) == 57
+    assert len(groups) == len(ledger) == 59
+    assert [groups[k][0]["Thickness"] for k in ("LC", "TA")] == ["5", "4"]
+    for k, x, y in (("MCa", -72.97522, -47.64356), ("T1", -68.14835335, -54.8198584),
+                    ("MIS", -67.80688477, -53.71741104)):
+        row, = groups[k]
+        assert (float(row["Lon"]), float(row["Lat"])) == (x, y)
     assert [groups[k][0]["Thickness"] for k in ("RI2", "JA1", "94T-47", "LME-CP")] == [
         "81", "6", "95", "14.5"]
     assert [groups[k][0]["Thickness"] for k in ("CAR98-2L", "CAR99-7P", "CAR99-9P")] == ["1", "6", "2"]

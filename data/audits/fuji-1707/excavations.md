@@ -1,5 +1,9 @@
 # Hōei fallout in historical records and excavations
 
+## Village returns and the Kobune collector · 30 December 2026
+
+The [village audit](village-returns.md) adds 41 localities in Shizuoka and Kanagawa. The current register has 563 rows in 210 sections, 93 complete and 117 partial. The survey has 22 point estimates, 25 intervals and 163 minima. The counts below refer to previous editions.
+
 ## Five villages and a Tokyo temple · 30 December 2026
 
 The [field ledger](excavations.csv) adds six partial accumulations under IDs CD06-140 to CD06-155. The [phase register](../../inputs/fuji-1707-phases.csv) has 522 rows in 169 sections. The 63 complete sections are unchanged. The [survey](../../inputs/fuji-1707-tsuya-reported.csv) now has 152 minima, 16 measurements and one interval. Historical accounts lack an A–Q contact and a secure final thickness. Use only the low end of the reported amount in the eruption survey. A local range in the register describes the reports, including possible variation between fields. It cannot cap the final fall.

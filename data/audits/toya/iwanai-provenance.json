@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "f52aa001c4faa8591dfae6dbd30ea671d7f9136e258ee1bcf5f1d80babd80584",
-      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y."
+      "sha256": "f0c4e068969b04f09656e7453a7ca8f57faf2c9ff8ab8a29e61f490049384f55",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y. Add the conditional minimum for Tōya at Tomioka 31."
     }
   },
   "accounts": "audits/toya/shakotan-hokuto.md",
   "previous_audit": "audits/toya/nopporo-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "c7507a2be14112d19661e7a8f0ea78e1361bea6b14957ac26ca97368c65cbd7e",
-  "fitting_sha256": "f57360f33008370d3869229d6dc243530b9376e43baf0f81e660c9684779a7c9",
-  "rows_fitted": 154,
+  "phase_sha256": "dece927c52e87adbdf2ea63196b69a72e2c0b5a3aa6edd90b5068163c1c7eb16",
+  "fitting_sha256": "8c47d8c41c47a44b8003d69766f33aab3577fce678cff0db731aea0490f49c65",
+  "rows_fitted": 155,
   "reported_events": {
     "measurement": 76,
-    "lower_limit": 9,
+    "lower_limit": 10,
     "upper_limit": 18,
     "interval": 51
   },
-  "distinct_fitted_coordinates": 154,
-  "phase_rows": 154,
+  "distinct_fitted_coordinates": 155,
+  "phase_rows": 155,
   "section_counts": {
     "complete": 143,
-    "partial": 11
+    "partial": 12
   },
   "prior_phase_sha256": "e3f958e7a0de56dec9c56f4fc2be5fa05ba0d377b2bf3cac206fdadfc15fd8eb",
   "source_sha256": {
@@ -47,12 +47,13 @@
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "f52aa001c4faa8591dfae6dbd30ea671d7f9136e258ee1bcf5f1d80babd80584",
-    "inputs/toya-iwanai-fitting.csv": "f57360f33008370d3869229d6dc243530b9376e43baf0f81e660c9684779a7c9",
-    "inputs/toya-phases.csv": "c7507a2be14112d19661e7a8f0ea78e1361bea6b14957ac26ca97368c65cbd7e",
+    "inputs/toya-iwanai-reported.csv": "f0c4e068969b04f09656e7453a7ca8f57faf2c9ff8ab8a29e61f490049384f55",
+    "inputs/toya-iwanai-fitting.csv": "8c47d8c41c47a44b8003d69766f33aab3577fce678cff0db731aea0490f49c65",
+    "inputs/toya-phases.csv": "dece927c52e87adbdf2ea63196b69a72e2c0b5a3aa6edd90b5068163c1c7eb16",
     "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
     "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983",
-    "audits/toya/hokkaido.csv": "9b76d863f691eb99096ab1df582f225131c101af0ea55b8335b9761a2a509e2b"
+    "audits/toya/hokkaido.csv": "9b76d863f691eb99096ab1df582f225131c101af0ea55b8335b9761a2a509e2b",
+    "audits/toya/ishikari.md": "fbd00ad6fc6d5636b3476dc8b19e602fe6e287600e5a072e8c5b56dcca786bba"
   },
   "principal_limits": [
     {
@@ -147,11 +148,11 @@
   "section_completeness": {
     "sections": {
       "complete": 143,
-      "partial": 11
+      "partial": 12
     },
     "phase_rows": {
       "complete": 143,
-      "partial": 11
+      "partial": 12
     }
   },
   "field_review": "audits/toya/fault-cores.md",
@@ -168,6 +169,12 @@
     "https://www.hp1039.jishin.go.jp/danso/Akita6/figures/f2-2-1.jpg": "5b9fd7c3890090d34e73e792bf0174f2b98e512bff52ba4fcde3b852ceb43b8d",
     "https://www.hp1039.jishin.go.jp/danso/Akita6/figures/f3-1-1.jpg": "2bce1341122e508ab1688cdfdc82955beb11c4cd7eca7b5545ba6840fc729cce",
     "https://www.hp1039.jishin.go.jp/danso/Akita6/figures/f2-2-9.jpg": "492263ccb3dcaafe4736a4315172e1cf4d2dd0de3cbe4cbdfd8c9773f70dffa8",
-    "https://www.hp1039.jishin.go.jp/danso/Akita6/figures/f2-2-10.jpg": "9995d168e3ab140788161686f50db407581b822e5c741b1dd287af6897193ff4"
-  }
+    "https://www.hp1039.jishin.go.jp/danso/Akita6/figures/f2-2-10.jpg": "9995d168e3ab140788161686f50db407581b822e5c741b1dd287af6897193ff4",
+    "https://www.hp1039.jishin.go.jp/danso/Hokkaido3/figures/f3-1-3-2.jpg": "6292c78140863cdbb9c8dec9020321b275534f3d8b794fe61350183248b371f3",
+    "https://www.hp1039.jishin.go.jp/danso/Hokkaido3/figures/f3-1-3-6.jpg": "fe628a9e7a839b44a121e186bb51b207ac3294e037aafb226ee66d2750428527",
+    "https://www.hp1039.jishin.go.jp/danso/Hokkaido5/figures/f10.jpg": "608c9b505f78dd603922e1e08b9a34c3a28cdbcfafd421074a51b3a93bf9d704",
+    "https://www.hp1039.jishin.go.jp/danso/Hokkaido5/figures/zf6-8.jpg": "fee05befe0ed536374fbad5c41a22682df84d510adcb8442a7c012414ff5b479"
+  },
+  "ishikari_review": "audits/toya/ishikari.md",
+  "ishikari_revision": "52ceffd1dfefbd300329635988a8b314b41f72c3"
 }

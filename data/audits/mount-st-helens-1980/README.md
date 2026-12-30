@@ -1,5 +1,9 @@
 # Mount St. Helens field audit, 18 May 1980
 
+[NOAA weather station logs](COOP.md) · The [430-form ledger](coop.csv) supports 38 survey additions and four interim observations. The survey now has 342 locations and the phase register 359 readings at 349 sections.
+
+## Previous survey editions
+
 [Buried forest litter](FOREST.md) · Twelve conditional ceilings in Washington and Idaho bring the survey to 303 locations and the phase register to 316 readings at 306 sections.
 
 [Dismal and Rocky Ridge Lakes](HERRING.md) · Two Idaho lake markers assigned conditionally to May 18 bring the [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) to 291 locations and the [phase register](../../inputs/mount-st-helens-1980-phases.csv) to 304 readings at 294 sections.

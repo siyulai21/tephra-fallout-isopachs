@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "721b86174cf0a8d1ea231195d6d1c0e87aac692f985efdf213cf3cb26b4aa443",
-      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum."
+      "sha256": "a171827e8e32568de9d1254b581e26cfa2fe5822941ae9d5095d3675165435d9",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only."
     }
   },
   "accounts": "audits/mount-st-helens-1980/HEARD.md",
   "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
   "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
   "phase_register": "inputs/mount-st-helens-1980-phases.csv",
-  "phase_sha256": "501040985fd13f2781c4dc361c036da37c360a6328d607ce2ab6542e223a9078",
-  "fitting_sha256": "f4a63c1b70ea0ba8a4431bd9ed90f2007179f96bd5bf24e34bc002bdcffd876f",
-  "rows_fitted": 304,
+  "phase_sha256": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43",
+  "fitting_sha256": "f257d7e502216e2958bbde1c13a83fd4b43ca7704501a776897810972bb11dc0",
+  "rows_fitted": 342,
   "reported_events": {
-    "measurement": 185,
+    "measurement": 218,
     "lower_limit": 96,
-    "interval": 10,
+    "interval": 15,
     "upper_limit": 13
   },
-  "distinct_fitted_coordinates": 304,
-  "phase_rows": 317,
+  "distinct_fitted_coordinates": 342,
+  "phase_rows": 359,
   "section_counts": {
-    "complete": 207,
-    "partial": 100
+    "complete": 245,
+    "partial": 104
   },
   "prior_phase_sha256": "8cca205bbf916962b38f53dc646e7f56f0405457ad52c639b464db96148e071f",
   "source_sha256": {
@@ -40,20 +40,22 @@
     "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_16079_areawater.zip": "d5b2ea88c5f61e5aad2ed0d0092b2b51466da1422562a9eb5d8870b76e587067",
     "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_16049_areawater.zip": "e93a787b69a351d2d7273a17fd30c556cab470a13ad54f49787a140d6433c255",
     "https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WASKU.html": "fc0e4e1d63b29a653edad976eb9b55bb1e736e87a990f59d66b69720156f6595",
-    "Copernicus_DSM_COG_30_N46_00_W122_00_DEM.tif": "b2d42e907352389935058ed602468df93fcdb0445aea983c38dde40e3dfcaa17"
+    "Copernicus_DSM_COG_30_N46_00_W122_00_DEM.tif": "b2d42e907352389935058ed602468df93fcdb0445aea983c38dde40e3dfcaa17",
+    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158"
   },
   "files": {
     "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
     "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
-    "inputs/mount-st-helens-1980-freezer-reported.csv": "721b86174cf0a8d1ea231195d6d1c0e87aac692f985efdf213cf3cb26b4aa443",
-    "inputs/mount-st-helens-1980-freezer-fitting.csv": "f4a63c1b70ea0ba8a4431bd9ed90f2007179f96bd5bf24e34bc002bdcffd876f",
-    "inputs/mount-st-helens-1980-phases.csv": "501040985fd13f2781c4dc361c036da37c360a6328d607ce2ab6542e223a9078",
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "a171827e8e32568de9d1254b581e26cfa2fe5822941ae9d5095d3675165435d9",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "f257d7e502216e2958bbde1c13a83fd4b43ca7704501a776897810972bb11dc0",
+    "inputs/mount-st-helens-1980-phases.csv": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43",
     "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782",
     "audits/mount-st-helens-1980/heard.csv": "d7bebabb3d877b5ac54860eec97d7ec726e50818079b7f3ad4d228e70b649f14",
     "audits/mount-st-helens-1980/hanford.csv": "3e844f9f1c81e9435fc18b14a622466c45db0e9ddfe8ddf5026213b5664ca29f",
     "sources/mount-st-helens-1980/reinspection/skille-1983.csv": "ae9036af625a2d283546e278d911841b7fd05f3a8488d69c95c5f372587273ba",
     "audits/mount-st-helens-1980/herring.csv": "7bdfc8a4fa16138bff870f81d695623fd1a7c8219ec4b62eca54e4eb3a5857a2",
-    "audits/mount-st-helens-1980/forest-pedons.csv": "710104bb45bbd39f4cf096013240feb90f0f7c503a4a501591515cf5dffa40c0"
+    "audits/mount-st-helens-1980/forest-pedons.csv": "710104bb45bbd39f4cf096013240feb90f0f7c503a4a501591515cf5dffa40c0",
+    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158"
   },
   "ledger": "audits/mount-st-helens-1980/freezer.csv",
   "ledger_sha256": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
@@ -63,12 +65,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 207,
-      "partial": 100
+      "complete": 245,
+      "partial": 104
     },
     "phase_rows": {
-      "complete": 216,
-      "partial": 101
+      "complete": 254,
+      "partial": 105
     }
   },
   "prior_qualification_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710",
@@ -147,5 +149,12 @@
     "inputs/mount-st-helens-1980-phases.csv": "5fe211ef63058b4a6f615b77549729e243de9a7ee778040bbb0e931b1cb1a5a3"
   },
   "soil_screen_revision": "50c7c3ea",
-  "wasku_audit": "audits/mount-st-helens-1980/HEARD.md"
+  "wasku_audit": "audits/mount-st-helens-1980/HEARD.md",
+  "prior_coop_screen": {
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "721b86174cf0a8d1ea231195d6d1c0e87aac692f985efdf213cf3cb26b4aa443",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "f4a63c1b70ea0ba8a4431bd9ed90f2007179f96bd5bf24e34bc002bdcffd876f",
+    "inputs/mount-st-helens-1980-phases.csv": "501040985fd13f2781c4dc361c036da37c360a6328d607ce2ab6542e223a9078"
+  },
+  "coop_screen_revision": "52ceffd1dfefbd300329635988a8b314b41f72c3",
+  "coop_audit": "audits/mount-st-helens-1980/COOP.md"
 }
