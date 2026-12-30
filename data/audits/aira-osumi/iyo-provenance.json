@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "3453ba8a45d921a920763f4cdb8814ae3ea2657ad13bd44e0a973e3229e80b3a",
-      "definition": "Ōsumi and subsequent primary fallout including distal Aira-Tn in the Seto Inland Sea region, Hyōgo, Ishikawa, the northern Okinawa Trough, Hosoike and Lake Biwa. Retain one southwest-shore record at Ōnami-ike. Include the provisional Takasu site and two distal logs. Include the peat exposure at Hakoi and the two Oda terrace logs."
+      "sha256": "6262f82e82cd1c821689c677bdd3133b037aac8e9985e42044eaeb601579d644",
+      "definition": "Ōsumi and subsequent primary fallout including distal Aira-Tn in the Seto Inland Sea region, Hyōgo, Ishikawa, the northern Okinawa Trough, Hosoike and Lake Biwa. Retain one southwest-shore record at Ōnami-ike. Include the provisional Takasu site and two distal logs. Include the peat exposure at Hakoi and the two Oda terrace logs. Add Sueyoshi Ōsumi point labels and ten distal GSJ logs. The two minus signs constrain only AT1."
     }
   },
-  "accounts": "audits/aira-osumi/hakoi.md",
+  "accounts": "audits/aira-osumi/sueyoshi.md",
   "previous_audit": "audits/aira-osumi/kozushima-provenance.json",
   "previous_revision": "237449cfdecf3286955b6f1d50e394a9ef0c4b69",
   "phase_register": "inputs/aira-osumi-phases.csv",
-  "phase_sha256": "8de9ccab9b55b163cb51c3a59224cbd361808a3cf27ca978ebf094d3fe6c69fb",
-  "fitting_sha256": "aadc20d026860861932ad32a0f8c815ebcccc3cdd38a38df6896e405c816b724",
-  "rows_fitted": 280,
+  "phase_sha256": "641623a2252139a0d7da2564378e9373b9585a22217c808c460833f34a94ddcb",
+  "fitting_sha256": "9bf9e2e972ecf3ba79d7e413b2968a18b12be20c8b33fc1eede0e3032dc45172",
+  "rows_fitted": 308,
   "reported_events": {
-    "lower_limit": 162,
-    "interval": 22,
-    "measurement": 87,
-    "upper_limit": 9
+    "lower_limit": 180,
+    "interval": 27,
+    "measurement": 90,
+    "upper_limit": 11
   },
-  "distinct_fitted_coordinates": 280,
-  "phase_rows": 332,
+  "distinct_fitted_coordinates": 308,
+  "phase_rows": 362,
   "section_counts": {
-    "partial": 191,
-    "complete": 109
+    "partial": 213,
+    "complete": 117
   },
   "prior_phase_sha256": "13989a2bd6080924fbb1f9e7de224ac1f1ff8f4f5c2c137b9a2d7307f2f9ef7d",
   "source_sha256": {
@@ -46,26 +46,65 @@
     "https://www.jstage.jst.go.jp/article/kazanc/27/1/27_KJ00003269687/_pdf/-char/ja": "a73c7870e3731d0d66fdb5ff26ed128c57e07bebaf4546c5a3be47e1f02fbb51",
     "https://www.jstage.jst.go.jp/article/jaqua1957/34/5/34_5_377/_pdf/-char/ja": "4293bdcf611683faa2207d9b3a65e7206852b3b59fdf77ab82458423f19a7278",
     "https://www.jstage.jst.go.jp/article/jaqua/64/1/64_64.2402/_pdf/-char/ja": "7ca91280b884a3f3a77e7a6f70494b5d4a09d1f409dc1d8291edd54e38989b2f",
-    "https://www.jstage.jst.go.jp/article/jaqua/48/4/48_4_271/_pdf/-char/ja": "ee350b5894faf2e9bae9571a90892f9a841e3efce48e7ea4589a95571c28567b"
+    "https://www.jstage.jst.go.jp/article/jaqua/48/4/48_4_271/_pdf/-char/ja": "ee350b5894faf2e9bae9571a90892f9a841e3efce48e7ea4589a95571c28567b",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_15060_1991_D.pdf": "2649589f7c975688284a6d04dbdd48f9a53d1adf4f58585635b798b4607f57a3",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_15100_2005_D.pdf": "6a23574bc287b9cf6e2cccc43e3a6de795d3fee1f339c208734d5927d2270ade",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_15090_1994_D.pdf": "5727d8207648fdef3e12d107d05e26b57937ace3f93a32e0f078ceead222d18a",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_11025_1993_D.pdf": "716caa2d0d91e7f6134656fab480a6a69ed1eaeb5e1e9b07939d72d1e34ff7d0",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_11027_1989_D.pdf": "22aa4eda8a6226cbf89f8d55d49ace0bf3b442b2cac153d2ca3fa8d92b15cc63",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_11040_2013_D.pdf": "e73ded94ecaf83fa855fd9f55af199b816e5d422ed89f10ba791d9d5920d45d1",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_11064_2001_D.pdf": "06d8416d1a3a19f0b2ff4d137c024553afb9759f151c5cce389aa647f220ec6a",
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_11081_2004_D.pdf": "f383f1219f7f8a27dd8d997b9a6573df8f11656fe6706d4e9f289aba9b73eaf1",
+    "https://www.gsj.jp/Map/JP/download.html": "7c47e1bbece83d71ef9cf2d6a2c9961a76e0d4b390c47001c4df8045cdaaf39a",
+    "https://www.gsj.jp/en/license/index.html": "45b88b6f502e92bea7f681d46c0ffe3c97c894b03ebc1e847e4fb6c7f4f53070",
+    "https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_15090_1994_200dpi.jpg": "cc5857e6dbbe5ed622d98f952cc95977a74cd48e1c7a2c7bf4b21aa2a2b65d38",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市北区衣笠鏡石町": "c492a9eb2577608fdc28086ebc6acee56d646a80b61c1e0f64d7f9e1fe28b191",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市中京区壬生坊城町": "83cecad95553085f866308eae68043e2e05ff0d6179af12754086714ba900f93",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市北区大将軍東鷹司町": "1f7422bca435334094b559236635b0e0ff3f36bad0496daa10a5c640c08f6185",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市中京区西ノ京桑原町": "f5bb822ed980614c0887de00ee53baafedd3ed9adb9cba991bea2d494c6757b1",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=亀岡市保津町今石": "1e2daba9bf0a30888711dd80f0eccb7a048fa9fc4277b8b0dbfc82060373affe",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=亀岡市曽我部町南条大谷": "3b19a1ed8a4ae92da6e53b358172a429d865627c8b8dcc6226595cddd91cb5e7",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨越畑南之町": "f19189005b91415c6b5f623b656add1a8e8410c23f373b4e3995c187f2fb51e5",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=兵庫県丹波篠山市今田町辰巳": "bcef86a0ae2de80ac51425c2b187f44379a2999e8d1eaa6681a9cd8b2996bc70",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都府綴喜郡宇治田原町禅定寺": "02128d180ddc2c4b862204bf2cafe98eec664ced464313ad8c9660131c35ad1d",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=鹿児島県曽於市久保": "31168865a5ad885eeaedd4488f25783ca9c25241c0d6c67b72c2e1c56b54be25"
   },
   "files": {
     "audits/aira-osumi/kozushima-provenance.json": "83ed7544fb0db242cbb2383c9e76e4fcec4e7ffb6be00aeb79e4b3a64502aff1",
     "audits/aira-osumi/iyo.csv": "0c584ced99cfda7b666512fb1b2149e4762408b2a7989899bd513bc5f7d287f7",
-    "inputs/aira-osumi-iyo-reported.csv": "3453ba8a45d921a920763f4cdb8814ae3ea2657ad13bd44e0a973e3229e80b3a",
-    "inputs/aira-osumi-iyo-fitting.csv": "aadc20d026860861932ad32a0f8c815ebcccc3cdd38a38df6896e405c816b724",
-    "inputs/aira-osumi-phases.csv": "8de9ccab9b55b163cb51c3a59224cbd361808a3cf27ca978ebf094d3fe6c69fb",
+    "inputs/aira-osumi-iyo-reported.csv": "6262f82e82cd1c821689c677bdd3133b037aac8e9985e42044eaeb601579d644",
+    "inputs/aira-osumi-iyo-fitting.csv": "9bf9e2e972ecf3ba79d7e413b2968a18b12be20c8b33fc1eede0e3032dc45172",
+    "inputs/aira-osumi-phases.csv": "641623a2252139a0d7da2564378e9373b9585a22217c808c460833f34a94ddcb",
     "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2",
     "audits/aira-osumi/ishikawa.csv": "d1aa9fe103e98cdc2c8dc26abead5df2786f3d0daaf7c07e89c4050b634a8fda",
     "audits/aira-osumi/hosoike.csv": "6391d401f245e5cd4baee765d2958745169557ab0d047d1568880a5ef1105ff9",
     "audits/aira-osumi/tokara.csv": "0ec13e6a5a5193a7757ce7243bbb0a483b59a5a139d162a477085280b04d07dc",
     "audits/aira-osumi/tokara-sources.csv": "45ce0b7aee3576d6bc193a33a0bf4d2693bf234bcbad82bb436c6664413d747c",
-    "audits/aira-osumi/hakoi.csv": "ea679aa2d29dd8683964e225242a27e376e1958a055116c984bb850061379725"
+    "audits/aira-osumi/hakoi.csv": "ea679aa2d29dd8683964e225242a27e376e1958a055116c984bb850061379725",
+    "audits/aira-osumi/sueyoshi.csv": "48bba4dc703623cd36c35549bbb6c73a716a3bcbd6518320d61afa327d6086b5",
+    "audits/aira-osumi/sueyoshi-map.png": "72c06395dced14ad84a11cc74e2f0c9e8d841475bed446d7e31e854c3d35d4db",
+    "audits/aira-osumi/sueyoshi-original.png": "7e2d236c411fc1b066623987f4f690921ef23bfcf80450b94db6844e9e433414",
+    "audits/aira-osumi/sueyoshi-cards.png": "74553fcc9987b6920404f2994a318568bcff2239d04d15478d3757c8aa5599a4",
+    "audits/aira-osumi/kyoto-gsj-original.png": "6c9775dd7f96946fc2a4785f9d34c2db72bbc1fe430c0709e1531f6bd4a66ef4",
+    "audits/aira-osumi/kyoto-gsj-cards.png": "78844249ea82a6bd39d362052b3d891fb3618ac420c6587f4a7a46a62dfef625",
+    "audits/aira-osumi/kyoto-gsj-log.png": "b13279e835188bf353a7d843aecdf9649f12d52f1ea85b4b35de19c092b7c837",
+    "audits/aira-osumi/kyoto-gsj-map.png": "500f6cd8d4af3b2eb857164c93c18f2d35eb7bae5f06fe2614d14491ea44d667"
   },
   "principal_limits": [
     {
       "evidence_id": "JMA-V35",
       "interpreted_upper_cm": 57,
       "derivation": "Itō, Nakada & Saito (2011), JMA Core Analysis Group, core_07.pdf, pp. 293–294, 298, JMA-V35-21-3 (V35-S-03). AT glass in weathered ash soil, 62.53–63.10 m. Conditional host ceiling assuming retention."
+    },
+    {
+      "evidence_id": "AT-GSJ-KAG",
+      "interpreted_upper_cm": 30.0,
+      "derivation": "Imoto et al. (1989), GSJ 11-027, pp. 48–49. Poorly sorted AT in talus. Maximum 30 cm conditional on retention. GSI district proxy."
+    },
+    {
+      "evidence_id": "AT-GSJ-MIB",
+      "interpreted_upper_cm": 15.0,
+      "derivation": "Imoto et al. (1989), GSJ 11-027, p. 49. Lens in clay near 3 m depth. Local maximum 15 cm conditional on retention. Fig. 23."
     }
   ],
   "ledger": "audits/aira-osumi/iyo.csv",
@@ -76,13 +115,20 @@
   ],
   "section_completeness": {
     "sections": {
-      "partial": 191,
-      "complete": 109
+      "partial": 213,
+      "complete": 117
     },
     "phase_rows": {
-      "partial": 199,
-      "complete": 133
+      "partial": 221,
+      "complete": 141
     }
   },
-  "vent_basis": "Caldera source for Ito after Aramaki (1984), Figs. 6 and 8. Central star in Kobayashi et al. (1983), Fig. 3. The opening Ōsumi vent lay farther south. See audits/vent-locations.md."
+  "vent_basis": "Caldera source for Ito after Aramaki (1984), Figs. 6 and 8. Central star in Kobayashi et al. (1983), Fig. 3. The opening Ōsumi vent lay farther south. See audits/vent-locations.md.",
+  "predecessor_edition": {
+    "revision": "bc668d4cfdefa149d81eab314831263e3f8a2b1a",
+    "receipt_sha256": "29b935a6b4537d5e517a2ceb49c68df90af43475eee5ac034923c27a475dde2b",
+    "phase_sha256": "8de9ccab9b55b163cb51c3a59224cbd361808a3cf27ca978ebf094d3fe6c69fb",
+    "fitting_sha256": "aadc20d026860861932ad32a0f8c815ebcccc3cdd38a38df6896e405c816b724",
+    "reported_sha256": "3453ba8a45d921a920763f4cdb8814ae3ea2657ad13bd44e0a973e3229e80b3a"
+  }
 }

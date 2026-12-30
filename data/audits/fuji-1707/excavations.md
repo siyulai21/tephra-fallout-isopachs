@@ -1,8 +1,35 @@
-# Hōei fallout in two excavations
+# Hōei fallout in historical records and excavations
+
+## Five villages and a Tokyo temple · 30 December 2026
+
+The [field ledger](excavations.csv) adds six partial accumulations under IDs CD06-140 to CD06-155. The [phase register](../../inputs/fuji-1707-phases.csv) has 522 rows in 169 sections. The 63 complete sections are unchanged. The [survey](../../inputs/fuji-1707-tsuya-reported.csv) now has 152 minima, 16 measurements and one interval. Historical accounts lack an A–Q contact and a secure final thickness. Use only the low end of the reported amount in the eruption survey. A local range in the register describes the reports, including possible variation between fields. It cannot cap the final fall.
+
+[Central Disaster Management Council, Japan, March 2006, 富士山宝永噴火, appendix 2, p. 181](https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_11_shiryo.pdf#page=11) compiles deposit depths from old documents. Checked the original page image, Japanese numerals, conversion columns, attribution and adjoining entries. This is a published transcription. The underlying family and village manuscripts were not inspected. Follow the appendix's rounded convention of 30 cm per shaku, 3 per sun and 0.3 per bu. The [chronology, p. 186](https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_12_sheet.pdf) spans lunar month 11 day 23 through month 12 day 9. A dated account can stop before the eruption ended.
+
+| No. | Reading | Interpretation at the locality proxy |
+|---|---|---|
+| 140 | 新橋村 七寸, about 21 cm | Fujisawa history and the Kannonji account in Totsuka history agree. Repeated coarse and fine fall over several days. Use one modern Shinbashi district fix in Izumi, Yokohama. The temple record does not specify the exact plot. |
+| 143 | 日野村 六,七寸, 18–21 cm | The document 宝永砂降一件文書 identifies Hino. Use the present Konan district locality, separate from neighbouring Seki. No collection date or named parcel. |
+| 149 | 桜山村 二,三寸余, about 6–9 cm or more | Ishiwata family record in Zushi history. Daytime stones then night sand over fields through lunar 12/8. The table prints **3–9 cm**, but two sun give 6 cm and the separate three-sun entry gives 9 cm. Keep the original wording and test 3 cm as the weaker minimum. The modern municipality column pairs Sakurayama with Hayama and Horiuchi with Zushi. Use Sakurayama in Zushi from the name and cited city history. Exclude later sand removal. |
+| 151 | 北金目村 七,八寸, 21–24 cm | The return from Kitakaname is dated the intercalary first month of Hōei 5. This dates the report alone. No local depth is inferred from the obstructed irrigation ditch at neighbouring Minamihara. |
+| 153 | 羽鳥村, 18–30 cm | Village draft 18–27, two accounts 24–30 and one 21–30 cm. Take the envelope once. The full shaku in the latter accounts is the upper endpoint. Keep blocked drains in Ōba separate. HO-070 at Fujisawa-Ōba, 1.836 km away, records A alone. No addition or reassignment. |
+| 155 | 護国寺 二分～三分, about 0.6–0.9 cm | Shimodzuru's entry names Gokokuji temple, Bunkyo. The conversion cells are empty. Interpret 分 as length. The temple and Pharmacy excavation HO-072 are 3.744 km apart. |
+
+[Chapter 2, pp. 41–42](https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_06_chap2.pdf#page=13) and [Koyama et al. (2001), p. 83](https://www.histeq.jp/kaishi/HE17/HE17_080_088_Koyama.pdf#page=4) describe two or three bu in Edo on the first day and night. This supports the unit reading. Nothing there identifies Gokokuji as Itō's observing site. The same number may have circulated. Do not assign the temple reading to day one, add another Edo site or sum successive city reports. [Inō family records, Koyama et al. (2004), PDF leaves 8–9](https://www.histeq.jp/kaishi/HE19/08-Koyama.pdf#page=8) repeat inspectors' estimates at Subashiri in continuing fall. House eaves and buried shrine roofs provide no independent ground point at Tsuya 10.
+
+### Locality checks and limits
+
+The original-position column for these six additions gives the exact Japanese [GSI address search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%AD%B7%E5%9B%BD%E5%AF%BA) query. Credit the Geospatial Information Authority of Japan. Read GeoJSON longitude then latitude from the sole match, except for 護国寺 where the exact title and address code 13105 select the temple. Round to seven decimals for replay. [Response and report hashes](speedway/tsuya-provenance.json) cover the saved bytes. All coordinates are modern proxies, possibly offset by kilometres from historical properties. The closest earlier section is HO-070 to Hatori. Kitakaname lies 2.274 km from HO-074. The other village proxies are each over 10 km from earlier sections. Distances use WGS84.
+
+Of nos. 140–157, retain named original-document entries with a specific usable locality and explicit accumulation, plus the named temple. Nos. 141, 144, 145 and 157 lack amounts. Nos. 142, 146, 148, 150, 152 and 154 lack an identifiable recording site or original account to separate local accumulation from regional or drainage reports. No. 147 combines uncertain village names and city accounts. No. 156 gives Nagoya without enough location or attribution evidence. Earlier entries remain leads, particularly named returns in western Kanagawa. Different copies, local removal, drifting and later redistribution can bias even a village minimum. Applying it assumes no net addition and comparable bulk thickness. Test all six by omission and test 149 separately. No historical estimate labels a specific phase.
+
+CiNii searches included 宝永噴火 史料, 宝永火山灰, 宝永スコリア and アラク遺跡. The Nara reports for Araku, Masagocho, Kamikasuya and Yachimata could not be fetched. The abstracts describe disturbed or buried archaeology without a verified separate thickness. The [Miura soils article](https://doi.org/10.18920/pedologist.69.1_44) remains a lead pending a measured primary contact. No village report was assigned to a mapped isopach.
+
+## Earlier excavation revision
 
 [Field decisions](excavations.csv) · [Field survey and review of 28 package assignments](speedway/tsuya.md#timing-of-the-two-packages) · [Hongō site registration](../fuji-hoei-revision/hongo-2002/README.md)
 
-The ledger adds one partial section and revises the location of two intervals in one earlier section. Replace by evidence ID. No extra measurement enters at Hongō.
+In the excavation revision the ledger added one partial section and revised the location of two intervals in one earlier section. Replace by evidence ID. No extra measurement enters at Hongō.
 
 ## Tatsumichi, 立道遺跡, TAT15-II
 

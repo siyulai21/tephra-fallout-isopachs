@@ -25,7 +25,13 @@ Use the individual jumbo piston cores (JPC) from cruise RR0503. [Sikes et al., N
 
 The other Group 2b occurrences are mixed or transported. Core 19 has a 1–4 mm pod and 120 and 30 mm turbidites (t2–4). Core 28 has a 3 mm pod (t8). Core 30 has a 50 mm turbidite (t11), a 2–5 mm TVC pod (t12, eruption unresolved), and mixed glass in t13.4. Their widths or sampled spans cannot determine airborne thickness. The [joint inventory](../taupo-232/PACIFIC.md) accounts for the remaining 21-core survey.
 
-### Locating core 7
+### Ship position and identification of core 7
+
+Use **175.34000° E, 41.77633° S** from [Barnes et al. (2017), Tangaroa TAN1613 Voyage Report, Table 4-1](https://webstatic.niwa.co.nz/static/web/Vessels/TAN1613-Voyage-Report_Hikurangi-Subduction-Zone-web.pdf#page=20) and the [core card](https://webstatic.niwa.co.nz/static/web/Vessels/TAN1613-Voyage-Report_Hikurangi-Subduction-Zone-web.pdf#page=75). The station is 4.44 km north-northeast of the map estimate on WGS84. The recorded ship position carries no stated correction for wire drift. TAN1613-07 recovered 4.90 m in five sections at 1,408 m water depth on the south terrace of upper Opouawe Canyon, 11 November 2016 at 11:10 (labelled NZST). The narrative on PDF p. 29 reverses the Opouawe 1 and 2 names for 04 and 07. The station number, Opouawe 1 label in the tables and log, and tephra depth jointly identify the record.
+
+The card flags possible tephra at 476.5 cm in section 5 (400–490 cm), in hemipelagite with muddy turbidites. [Table 4-2, t01, photo 46](https://webstatic.niwa.co.nz/static/web/Vessels/TAN1613-Voyage-Report_Hikurangi-Subduction-Zone-web.pdf#page=37) records very fine yellow-cream ash, 1–2 mm thick, with a preliminary “Waimihia?” identification. The later glass study above addresses that same horizon. Prefer its Group 2b tie, retain the interval once and leave the Ōruanui pulse unresolved. Independent analyses could still change the correlation.
+
+### Superseded map estimate
 
 [Full source, Fig. 1B](https://researchspace.auckland.ac.nz/server/api/core/bitstreams/5340ec35-5b9b-4705-8881-3f1533650d3e/content#page=7) · [All 21 numbered picks](tan1613.png) · [Source digests](paoanui-provenance.json)
 
@@ -41,19 +47,19 @@ convert check.png -fill none -stroke cyan -strokewidth 2 -draw 'circle 90,90 118
 
 Use an approximate local linear graticule. Top ticks at x ≈ 299.5, 497, 693.5, 890 give 176–179° E. Side ticks at y ≈ 211 and 222 (39° S), 472 and 475 (40° S) average to 216.5 and 473.5. Thus 176 + (167 − 299.5)/197 = **175.32741° E** and 39 + (940 − 216.5)/257 = **41.81518° S**. Nominal scale is ~0.43 km/px, with a ~10 km symbol. Assume a modern geographic datum. Tick differences reach 5.5 px (~2.4 km) in the fitted band. This southwestern position extrapolates on both axes. The anomalous 41° label near y = 782 gives ~0.20° less southing if used as the anchor with the same scale. Test 41.60° S as a weaker position check.
 
-Compare independent stations in [Pizer et al. (2024), Table 1](https://doi.org/10.1016/j.quascirev.2024.108942) and [McDonald et al. (2024), Table 1](https://doi.org/10.1002/jqs.3653). Errors in km for 24, 25, 29, 36, 40 and 46 are 14.66, 1.05, 0.45, 1.85, 2.26 and 2.41, using the parent marks 35 and 39 for repeats. Station 24 differs by about a tenth of a degree on both axes. The southern extrapolation is less secure still. Retain the provisional offshore fix until voyage report GNS17302 or a station card resolves it.
+Compare independent stations in [Pizer et al. (2024), Table 1](https://doi.org/10.1016/j.quascirev.2024.108942) and [McDonald et al. (2024), Table 1](https://doi.org/10.1002/jqs.3653). Errors in km for 24, 25, 29, 36, 40 and 46 are 14.66, 1.05, 0.45, 1.85, 2.26 and 2.41, using the parent marks 35 and 39 for repeats. Station 24 differs by about a tenth of a degree on both axes. The southern extrapolation is less secure still. The ship position above now replaces this estimate.
 
 ## Search record, 30 December 2026
 
 Checked the university archives at Auckland, Canterbury, Massey and Waikato, NOAA Paleo, SESAR, PANGAEA, DataCite, Crossref and the paper collection. Queries included “Kawakawa tephra”, “RR0503-79JPC”, “Opouawe”, “TAN1613-7”, “TAN1613 voyage”, “Pizer turbidite”, “Kawakawa tephra Chatham Rise”, “Hikurangi tephra”, “pungarehu puia Taupō Ōruanui roto kūkūwai” and the core codes. Auckland returned primary logs. Canterbury, Massey and Waikato search endpoints failed. Neotoma site queries for Onepoto, Taupo and Kaipo returned no matches. IntChron queries returned metadata only. Māori queries did not recover further field widths.
 
-The original Shane and Sikes papers, the Barnes voyage report, Camp's Hawke Bay thesis and McKeown's Madden Canyon log were unavailable through the attempted routes. Pizer's [core property files](https://doi.org/10.6084/m9.figshare.26828248) provide proxy series, without a station 7 fix. The paper collection returned the already reconciled Mairangi and Onepoto publications. Reopen for original contacts in 79, 87 and 125JPC, a TAN1613 station register, revised glass assignments or a complete Molloy thickness table. Repeated age ties alone cannot close these gaps.
+The original Shane and Sikes papers, Camp's Hawke Bay thesis and McKeown's Madden Canyon log were unavailable through the attempted routes. Pizer's [core property files](https://doi.org/10.6084/m9.figshare.26828248) provide proxy series, without a station 7 fix. The paper collection returned the already reconciled Mairangi and Onepoto publications. Reopen for original contacts in 79, 87 and 125JPC, revised glass assignments or a complete Molloy thickness table. Repeated age ties alone cannot close these gaps.
 
 [Checksums](paoanui-provenance.json) record the source files and previous edition. Only individually interpreted field facts and the original position index are supplied here. No thesis pages, source maps or copied spreadsheets are distributed.
 
-## Effect on the reconstruction
+## Original five-site sensitivity at the map position (PR #532)
 
-**Both correlation and position of TAN1613-07 materially affect the volume.** Single predicts 4.70 cm there, 23.5 times the upper endpoint. With its block withheld, the absolute log distance to the interval is 3.03. Retain the authors’ primary-bed interpretation and both endpoints. A station fix and replicate glass analyses are priorities before treating this reconstruction as stable.
+**Both correlation and position of TAN1613-07 materially affect the volume.** Single predicts 4.70 cm there, 23.5 times the upper endpoint. With its block withheld, the absolute log distance to the interval is 3.03. Retain the authors’ primary-bed interpretation and both endpoints. The position is now resolved. The single glass analysis still warrants caution.
 
 Single falls from 309.22 to 232.82 km³. The tail falls from 163.28 to 100.32. The farthest 4 cm vertex moves from 1,257 km at bearing 131° to 1,224 km at 121° over the Pacific. Joint falls from 215.22 to 198.44 km³, including 20.16 unassigned, while its 2 cm reach increases from 1,240 to 1,253 km. On the same measured sections using the revised folds for both editions, mean absolute log error changes from 2.016 to 2.050 by block (40) and 3.669 to 3.851 distally (18) in Single. Joint changes from 1.317 to 1.315 and 1.546 to 1.704 respectively.
 

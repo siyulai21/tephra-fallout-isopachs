@@ -44,7 +44,8 @@ TESTS = ("V1477-06", *sorted(AUGMENT))
 def inputs(name):
     if name not in CASES:
         raise ValueError(name)
-    rows = read_csv(REPORTED)
+    # This comparison pins the original four surveys by digest below.
+    rows = [r for r in read_csv(REPORTED) if not r["EvidenceID"].startswith("JB81-")]
     omit = AUGMENT if name.startswith("survey") else OMIT.get(name, set())
     rows = [r for r in rows if r["EvidenceID"] not in omit]
     if len(rows) != 43 - len(omit):

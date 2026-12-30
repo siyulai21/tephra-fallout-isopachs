@@ -1,4 +1,4 @@
-"""Reconstruct the 2023–24 V1477 survey and its effective point source."""
+"""Reconstruct the V1477 field surveys and their common point source."""
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import numpy as np
-from pyproj import Geod
+from pyproj import Geod, Transformer
 from scipy.optimize import least_squares
 
 from benchmarks.european_airfall import COLUMNS, ROOT, json_bytes, read_csv
@@ -20,6 +20,9 @@ SLUG = "veidivotn-1477"
 AUDIT = ROOT / "data/audits" / SLUG
 SOURCE = ROOT / "data/sources" / SLUG / "sections.csv"
 PROFILES = SOURCE.with_name("profiles.csv")
+PLATE = AUDIT / "layer-a.csv"
+CONTROLS = AUDIT / "coast.csv"
+CHAPTER = "19cb446b34f138233cb39e8b43ee95a7efd1964a0f3827906921b93cae1021cf"
 BASE = ROOT / "data/inputs" / f"{SLUG}-payet-clerc-2026"
 REPORTED = BASE.with_name(BASE.name + "-reported.csv")
 FITTING = BASE.with_name(BASE.name + "-fitting.csv")
@@ -29,9 +32,10 @@ GEOD = Geod(ellps="WGS84")
 VENT = (-18.811, 64.118)  # Fig. 1 caption, point used by the field authors
 DEFINITION = ("Veiðivötn 1477 CE, preserved basaltic primary fallout across units, "
               "Payet–Clerc et al. (2026), Table S.1 with Askja, southern soils and "
-              "Daðastaðaleiti. Exclude reworked ash, the silicic "
-              "segment and section 6 with a disputed minimum. Five incomplete sections "
-              "enter at their reported minima.")
+              "Daðastaðaleiti and selected soil profiles from Benjamínsson (1981), "
+              "Fig. 1. Exclude reworked ash, the silicic "
+              "segment and section 6 with a disputed minimum. Six lower limits "
+              "enter at their reported endpoints.")
 
 
 def extract(path):
@@ -119,14 +123,46 @@ def phase_register(observations):
     for obs in observations:
         key, ref = obs["EvidenceID"], obs["Reference"]
         if obs["Kind"] == "lower_limit":
-            # S.1 grouped note, sections 32–36. The lost tops have no phase key.
-            beds.append(reported_bed(obs, VENT, ref + ", missing top", scope="phase_subset"))
+            # Only S.1, sections 32–36, specifies why a minimum was given.
+            suffix = ", missing top" if key.startswith("V1477-") else ""
+            beds.append(reported_bed(obs, VENT, ref + suffix, scope="phase_subset"))
         elif key in {"H16-C117", "H16-X101"}:
             beds.append(reported_bed(obs, VENT, ref + ", discontinuous ash"))
         else:
             beds.append(reported_bed(obs, VENT, ref, "ALL"))
     # The trench spans the undisturbed bed even though only its maximum is given.
     return phase_bytes(beds, complete={"F09-DL"}, partial={"H16-C117", "H16-X101"})
+
+
+def layer_a():
+    """Register measured soil-profile symbols on the 600 dpi clockwise plate."""
+    controls = read_csv(CONTROLS)
+    xy = np.array([(r["x_px"], r["y_px"], 1) for r in controls], dtype=float)
+    lon, lat = np.array([(r["lon"], r["lat"]) for r in controls], dtype=float).T
+    fit = np.array([r["role"] == "fit" for r in controls])
+    crs = Transformer.from_crs(4326, 3057, always_xy=True)
+    target = np.column_stack(crs.transform(lon, lat))
+    affine = np.linalg.lstsq(xy[fit], target[fit], rcond=None)[0]
+    errors = np.linalg.norm(xy @ affine - target, axis=1)
+    if not np.allclose(errors, [1000 * float(r["error_km"]) for r in controls], atol=0.51):
+        raise ValueError("Check layer a coastline registration")
+    for mark in read_csv(PLATE):
+        if not mark["accepted_cm"]:
+            continue
+        key, raw = mark["id"], mark["accepted_cm"]
+        if (mark["mark"] != "filled" or mark["review"] not in {"secure", "greater-than"}
+                or mark["label_cm"] != raw or raw.lstrip(">") != mark["independent_cm"]
+                or float(mark["old_km"]) < 3 or mark["close_pick"]):
+            raise ValueError(f"Check layer a symbol and neighbours at {key}")
+        x, y = int(mark["x_px"]), int(mark["y_px"])
+        location = crs.transform(float(mark["lon"]), float(mark["lat"]))
+        if np.linalg.norm([x, y, 1] @ affine - location) > 0.1:
+            raise ValueError(f"Check field mark location at {key}")
+        ref = (f'J. Benjamínsson (1981), Tephra layer "a", pp. 331–332, Fig. 1, '
+               f'doi:10.1007/978-94-009-8537-7_20. Soil profile {key}, {raw} cm. '
+               f'Map position ({x}, {y} px), approximate. V1477 attribution follows '
+               'Payet–Clerc et al. (2026), Fig. S.1, doi:10.1007/s00445-026-01966-w.')
+        yield observation(key, f"Layer a, soil profile {key}", mark["lon"], mark["lat"], ref, raw)
 
 
 def build(rows):
@@ -173,6 +209,9 @@ def build(rows):
     if (len({r["id"] for r in ledger}) != 48 or len(archive) != 5
             or len({(float(r["Lat"]), float(r["Lon"])) for r in observations}) != 43):
         raise ValueError("Reconcile the four field surveys")
+    observations.extend(layer_a())
+    if len({(float(r["Lon"]), float(r["Lat"])) for r in observations}) != len(observations):
+        raise ValueError("Repeated field coordinate in V1477")
     reported = csv_bytes(COLUMNS, observations)
     phases = phase_register(observations)
     with TemporaryDirectory() as tmp:
@@ -183,7 +222,9 @@ def build(rows):
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
                  fitting_sha256=sha256(fitting).hexdigest(), phases_sha256=sha256(phases).hexdigest(),
-                 rows_reviewed=len(ledger),
+                 rows_reviewed=len(ledger) + len(read_csv(PLATE)),
+                 chapter_sha256=CHAPTER, plate_sha256=sha256(PLATE.read_bytes()).hexdigest(),
+                 controls_sha256=sha256(CONTROLS.read_bytes()).hexdigest(),
                  rows_fitted=len(observations), vent_lonlat=VENT, distance_check=position,
                  reported_events=Counter(o["Kind"] for o in observations),
                  supplement_sha256=DOCUMENT, sections_sha256=sha256(survey).hexdigest(),
@@ -207,7 +248,7 @@ def main():
             path.write_bytes(payload)
         if path.read_bytes() != payload:
             raise ValueError(f"Check V1477 evidence at {path}")
-    print("V1477 verified, 48 field records, 43 accepted")
+    print(f"V1477 verified, {len(read_csv(REPORTED))} accepted")
 
 
 if __name__ == "__main__":

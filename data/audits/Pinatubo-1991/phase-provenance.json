@@ -1,21 +1,21 @@
 {
   "cases": {
     "principal": {
-      "definition": "Preserved A–D fallout from 268 sites including 229 minima. Combine coincident Paladio-Melosantos field markers and same-visit Koyaguchi beds.",
-      "sha256": "2e8f683a24170b143039eca8e64a28a67c71fc3df3e236e8f165d3915eb089dc"
+      "definition": "Preserved fallout at 271 sites including 232 minima. Treat the 15–16 June airfield windows as partial accumulations.",
+      "sha256": "3925cfdd55aaaf1a4425f972eee825e7cd4da3d94060f9ba6ecf58e78c75e67c"
     }
   },
-  "fitting_sha256": "76962ba8036eca816ffc49955f7a24d507a31946fbad7c14322c56585c7561a0",
-  "rows_fitted": 268,
+  "fitting_sha256": "908f0655e45572218ea60e69d54a0bd71305ac058af6966712937e64fd7a7567",
+  "rows_fitted": 271,
   "reported_events": {
-    "lower_limit": 229,
+    "lower_limit": 232,
     "measurement": 18,
     "interval": 15,
     "upper_limit": 6
   },
   "accounts": "audits/Pinatubo-1991/PHASES.md",
   "phase_register": "inputs/pinatubo-1991-layer-c-phases.csv",
-  "phase_sha256": "7db4bb8c2b99809482fcb4b9dbdad738cdaadf637c082b8aca1be89756ecb43f",
+  "phase_sha256": "02a2ec5e9b59bfefbd95e07ade96babeeb5367ed5704aa07f1586f62de405a17",
   "previous_audit": "audits/Pinatubo-1991/pre-overlay-provenance.json",
   "principal_limits": [
     {
@@ -36,30 +36,37 @@
     }
   ],
   "files": {
-    "inputs/pinatubo-1991-layer-c-phases.csv": "7db4bb8c2b99809482fcb4b9dbdad738cdaadf637c082b8aca1be89756ecb43f",
-    "inputs/pinatubo-1991-layer-c-expanded-reported.csv": "2e8f683a24170b143039eca8e64a28a67c71fc3df3e236e8f165d3915eb089dc",
-    "inputs/pinatubo-1991-layer-c-expanded-fitting.csv": "76962ba8036eca816ffc49955f7a24d507a31946fbad7c14322c56585c7561a0",
+    "inputs/pinatubo-1991-layer-c-phases.csv": "02a2ec5e9b59bfefbd95e07ade96babeeb5367ed5704aa07f1586f62de405a17",
+    "inputs/pinatubo-1991-layer-c-expanded-reported.csv": "3925cfdd55aaaf1a4425f972eee825e7cd4da3d94060f9ba6ecf58e78c75e67c",
+    "inputs/pinatubo-1991-layer-c-expanded-fitting.csv": "908f0655e45572218ea60e69d54a0bd71305ac058af6966712937e64fd7a7567",
     "sources/pinatubo-1991/context/paladio-table-2-subsamples.csv": "5cfa686375a54595732ea52ac70e42722510b4a8f6f42da98246c4cc22eef472",
     "sources/pinatubo-1991/pangaea-coring-events.csv": "d1f3a85ab88a7b7a5094727132a996453afa9664b555898e8e8f94561674420f",
     "sources/pinatubo-1991/wiesner-2004-table-1.csv": "fb0a16b6a165f451adfcd51330137b893f5314eec122f58607a74329d339dbe0",
     "sources/pinatubo-1991/wiesner-wang-table-1.csv": "8cf8ed820d66535ce98ca463f7c5fe3e2bd2912949723d18002e1b15fcd3f5d4",
     "audits/Pinatubo-1991/reaudit/so95-surface.csv": "6a0557ac6daa840e073af7caa11391be0cabb8e6c1b6700207f012cea182e87b",
-    "audits/Pinatubo-1991/sample-support.csv": "f6651731ca578d6c0868349386c828063c7e0480a309202719f45c4ee09698d1"
+    "audits/Pinatubo-1991/sample-support.csv": "f6651731ca578d6c0868349386c828063c7e0480a309202719f45c4ee09698d1",
+    "audits/Pinatubo-1991/airport-windows.csv": "fab91ab7c623240a8e0fc86816d7282a739a99235bc2d6cba7f205e0d87bd5ea",
+    "sources/pinatubo-1991/casadevall.html.gz": "e3815e9b0354d0f650be8b81ac7cb842822fb1ec4075330e147ae3e509671264",
+    "sources/pinatubo-1991/casadevall-airfields.csv": "939b87038683de18bdc0b75d2348c31fc10fdebf59d3b5339bbc1c82f5042e14"
   },
-  "phase_rows": 469,
+  "phase_rows": 470,
   "section_counts": {
-    "partial": 251,
+    "partial": 252,
     "complete": 42
   },
   "section_completeness": {
     "sections": {
-      "partial": 251,
+      "partial": 252,
       "complete": 42
     },
     "phase_rows": {
-      "partial": 427,
+      "partial": 428,
       "complete": 42
     }
   },
-  "distinct_fitted_coordinates": 268
+  "distinct_fitted_coordinates": 271,
+  "source_sha256": {
+    "https://pubs.usgs.gov/pinatubo/casa/index.html": "817f59f969d12db9b2f45723ea4b21395fe40842c9bd4eb7f1ecf5ff5e0d2c9d",
+    "https://doi.org/10.30909/vol.07.01.117133": "a840c7e6a106b985b979f0c1d2c135e0ca6fe3a4f37f1df838ff6c5b0b01273a"
+  }
 }
