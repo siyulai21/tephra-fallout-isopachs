@@ -77,6 +77,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Okmok II | [Station maps and section decisions](okmok-ii/README.md) · [Seven mapped units at 41 sections](okmok-ii/ledger.csv) · [Reindeer Point](okmok-ii/FIELD.md) |
 | Oldoinyo Lengai 2007–08 | [Naiyobi](oldoinyo-lengai-2007/NAIYOBI.md) · [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
 | Pelée P1 | [Basal ash, two pumice falls and earlier surveys](pelee-p1/README.md) · [Station registration and field readings](pelee-p1/READINGS.md) |
+| Pelée P2 | [Both Plinian pumice falls](pelee-p2/README.md) · [Station readings and registration](pelee-p2/stations.csv) |
 | Nisyros, Lower Pumice | [Fall packages and marine contacts](nisyros-lower-pumice/README.md) · [Unit 3 and 4 labels](nisyros-lower-pumice/labels.csv) · [Paired survey](nisyros-lower-pumice/outcrops.csv) · [POS513](nisyros-lower-pumice/stations.csv) |
 | Nisyros, Upper Pumice | [Fallout and core correlations](nisyros-upper-pumice/README.md) · [Paired outcrops](nisyros-upper-pumice/outcrops.csv) · [POS513](nisyros-upper-pumice/stations.csv) |
 | Novarupta 1912 | [Kodiak soils](novarupta-1912/RIEGER.md) · [Expedition logs](novarupta-1912/FENNER.md) · [Field audit](novarupta-1912/README.md) |

@@ -14,9 +14,9 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 [Four Mazama O beds](../../data/audits/Mazama/README.md#layer-o-on-glacier-peak) leave Single near 147.2 km³. Check focusing at [Hidden Lake](../../data/audits/mount-st-helens-1980/preserved-beds.md#hidden-lake-deep-idaho) before relying on the conditional 0.63 cm Mount St. Helens minimum. [Hōei](../../data/audits/fuji-1707/speedway/README.md#pumice-beneath-scoria) and [Hunga](../../data/audits/hunga-2022/PHASES.md#early-lapilli-in-five-tongatapu-samples) retain unsplit totals. Checks on 421 Lengai depths and 69 Reventador rows supported no changes.
 
-## Handover on 29 December 2026 UTC · Discovery, Deception Island 1967
+## Handover on 30 December 2026 UTC · Discovery, Pelée P2
 
-[Telefon Bay](../../data/audits/deception-island-1967/README.md) adds 90 Antarctic sections, including nine logs across the yellow bed. Recheck E/F against original field coordinates and T04 against the survey notebook. Single gives 0.02242 km³, Joint 0.02608 km³. The southern ceiling is exceeded. Joint scored 22 of 89 measured block holdouts and no distal holdouts. The James Ross ice horizon lacks a bed thickness.
+[Martinique](../../data/audits/pelee-p2/README.md) adds 92 sections, eight with separate P2A and P2C pumice. Single gives 0.270 km³ and Joint 0.330 km³, both below the published 1.3–1.8 km³. Treating 62 more sites as minima more than doubles Single. Seek upper contacts and offshore NNE thicknesses. Check the 66/66b readings and the X40 ring against field sheets, and the old eastern P1 sites against dates and grading.
 
 ## Session cadence
 
