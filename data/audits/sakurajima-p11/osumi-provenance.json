@@ -1,18 +1,18 @@
 {
   "cases": {
     "principal": {
-      "definition": "Sakurajima Sueyoshi (P11), Kitadake, all primary fallout from basal orange pumice through mixed ash and lapilli to upper coarse fall. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Use only the lower endpoints of preserved VIb lenses as minima. Include the scaled VIb Sueyoshi pumice intervals from Sekiyama-nishi. Add Nishiharadan I and Nokakura preserved lens minima.",
-      "sha256": "0cf1f24bdca5e1671298ce4120f226ede23c30b182f668d5e46b45b07136f3c0"
+      "definition": "Sakurajima Sueyoshi (P11), Kitadake, all primary fallout from basal orange pumice through mixed ash and lapilli to upper coarse fall. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Use only the lower endpoints of preserved VIb lenses as minima. Include the scaled VIb Sueyoshi pumice intervals from Sekiyama-nishi. Add Nishiharadan I and Nokakura preserved lens minima. Add Kōkotsuka preserved lens minima.",
+      "sha256": "f7d067aa198fafa49c5727bde9d69a6ed7a970572b4750287e21ea2a43c2df6e"
     }
   },
-  "fitting_sha256": "b135333fe372932cc85a723810b9bd1a92573a786644100d4cd83b8698e720c9",
-  "rows_fitted": 69,
-  "distinct_fitted_coordinates": 69,
+  "fitting_sha256": "fd1697a25c91caca57eb8769234d1cb257ee806c876083af5cdd5f5ec2ea4a58",
+  "rows_fitted": 85,
+  "distinct_fitted_coordinates": 85,
   "reported_events": {
     "measurement": 51,
     "interval": 5,
     "upper_limit": 2,
-    "lower_limit": 11
+    "lower_limit": 27
   },
   "vent_lonlat": [
     130.65666667,
@@ -23,11 +23,11 @@
   "section_completeness": {
     "sections": {
       "complete": 60,
-      "partial": 12
+      "partial": 28
     },
     "phase_rows": {
       "complete": 68,
-      "partial": 12
+      "partial": 28
     }
   },
   "phase_units": [
@@ -58,43 +58,45 @@
     "sources/sakurajima-p11/kiriki.csv": "1b3c30c964390a390750714b0c6aad9feb7b6123eb2cd8e1335d0fdc2b36194a",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf": "0c160b694a78e415c355c586fc6b7414170b1c14211894bda7aa98819f5dfe35",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf": "775a258eaf00f3d7059744a757cc0315a7df0faeff5dbf435f3136e73fc34edf",
-    "sources/sakurajima-p11/osumi.csv": "a6b13a6ed9d01ff19e5e06da18e48ac9d610ceaad8fdeec0afd3b94cef80b74b",
-    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf": "739420e4f62e414316b3437901a0b7a0336ab4e95e4dffbebf2828cf3bd4d5dc"
+    "sources/sakurajima-p11/osumi.csv": "9e19da8c6a4bb24e7c3667d2f2405c3a6206733c947a2c8eb3740a491a4d0ad5",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf": "739420e4f62e414316b3437901a0b7a0336ab4e95e4dffbebf2828cf3bd4d5dc",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf": "f2b57d4f0c7dd2901a3b6f490d2c14a438b4f995b6a8f2e467905f8d98e534cb"
   },
   "files": {
-    "inputs/sakurajima-p11-reported.csv": "0cf1f24bdca5e1671298ce4120f226ede23c30b182f668d5e46b45b07136f3c0",
-    "inputs/sakurajima-p11-phases.csv": "2b57a6a98d7e907cfae2ddcf7226447859f9fa0adcae0919365370a51a666f4a",
+    "inputs/sakurajima-p11-reported.csv": "f7d067aa198fafa49c5727bde9d69a6ed7a970572b4750287e21ea2a43c2df6e",
+    "inputs/sakurajima-p11-phases.csv": "cdbb9a3b8bf7aefaa686b0b4cbac9e11d2fda8d6bf1d63cfeb40f3900712eeb2",
     "audits/sakurajima-p11/stations.csv": "3963272a73accd668ac9100a6d854bd5765a816dbab2bd5a36701945a9d7b9c1",
     "audits/sakurajima-p11/cores.csv": "b5104ee7df5e7f61196c31a44bce80ca73bbd1712072a4146151e0206e791b9b",
     "audits/sakurajima-p11/stations.webp": "6f362eeed65cd1d86b6639b3dc30dfb406f0253cd573c3028fdba0f828fa4b25",
     "audits/sakurajima-p11/cards-1.webp": "da5ca6dbdb01bc97628db994a815e47a09b4bb7d528a42c55dd2b5bd174b84d7",
     "audits/sakurajima-p11/cards-2.webp": "352f7a1d4ab71e1ffebce3e75690afdba186f41c2dc99413c42bfa2530fd47b9",
     "audits/sakurajima-p11/cards-3.webp": "9637fac9297453857687b9b8deb8fcc755bf0b67f3b2556032c278340829eefb",
-    "inputs/sakurajima-p11-fitting.csv": "b135333fe372932cc85a723810b9bd1a92573a786644100d4cd83b8698e720c9",
+    "inputs/sakurajima-p11-fitting.csv": "fd1697a25c91caca57eb8769234d1cb257ee806c876083af5cdd5f5ec2ea4a58",
     "audits/sakurajima-p11/kiriki.md": "059a5379d265030bc43056838731fdc4fb5e47d37e77deb39ecb49acf12a3f91",
     "sources/sakurajima-p11/kiriki.csv": "1b3c30c964390a390750714b0c6aad9feb7b6123eb2cd8e1335d0fdc2b36194a",
     "audits/sakurajima-p11/provenance.json": "295066149c7f97bd68cbc8b9962d7ac38fe8e5f5ab525fefcb0fbde8c91a3878",
-    "sources/sakurajima-p11/osumi.csv": "a6b13a6ed9d01ff19e5e06da18e48ac9d610ceaad8fdeec0afd3b94cef80b74b",
+    "sources/sakurajima-p11/osumi.csv": "9e19da8c6a4bb24e7c3667d2f2405c3a6206733c947a2c8eb3740a491a4d0ad5",
     "audits/sakurajima-p11/kiriki-provenance.json": "8af681b9ad56b9f0dbd6564c04f2e4e11cec26138812c71ded5ccaf98a5b193a",
-    "audits/sakurajima-p11/osumi.md": "afd92c66e81380286474c9b10d3ac4b3b27da8b7848ee9ee8256334b18271143",
+    "audits/sakurajima-p11/osumi.md": "cdc8977be0b632ac6f0c4159f8102d7f1a9088c78a401ea7b77afbdf4e0da468",
     "audits/soo-trenches.md": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2",
-    "audits/nishiharadan.md": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee"
+    "audits/nishiharadan.md": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee",
+    "audits/kokotsuka.md": "5aeda04c69f8ac42a5c45a6fe513ccc0706f6983d22b94c5f6a5fdddeeeeba38"
   },
-  "previous_revision": "094109b776db23369dcef6a4d796c50bb41f095d",
+  "previous_revision": "e87287a3bf1849606043726292f3d9f1a0daee2c",
   "previous_audit": "audits/sakurajima-p11/kiriki-provenance.json",
-  "prior_phase_sha256": "b631751f6efd6cda14cea193ed37bcbca0046e06c342e2318f95412346276365",
-  "prior_reported_sha256": "3f20361ede6c0cf8f4a4e206f245cecb3817cea3fa6425f4639121262b815dc9",
-  "prior_fitting_sha256": "5ae683677426f52faeed3c0b379742e4c2fc526b8a570a6afbf595dcb3daab8f",
+  "prior_phase_sha256": "2b57a6a98d7e907cfae2ddcf7226447859f9fa0adcae0919365370a51a666f4a",
+  "prior_reported_sha256": "0cf1f24bdca5e1671298ce4120f226ede23c30b182f668d5e46b45b07136f3c0",
+  "prior_fitting_sha256": "b135333fe372932cc85a723810b9bd1a92573a786644100d4cd83b8698e720c9",
   "phase_register": "inputs/sakurajima-p11-phases.csv",
-  "phase_sha256": "2b57a6a98d7e907cfae2ddcf7226447859f9fa0adcae0919365370a51a666f4a",
+  "phase_sha256": "cdbb9a3b8bf7aefaa686b0b4cbac9e11d2fda8d6bf1d63cfeb40f3900712eeb2",
   "accounts": "audits/sakurajima-p11/osumi.md",
-  "phase_rows": 80,
+  "phase_rows": 96,
   "section_counts": {
     "complete": 60,
-    "partial": 12
+    "partial": 28
   },
   "ledger": "sources/sakurajima-p11/osumi.csv",
-  "ledger_sha256": "a6b13a6ed9d01ff19e5e06da18e48ac9d610ceaad8fdeec0afd3b94cef80b74b",
+  "ledger_sha256": "9e19da8c6a4bb24e7c3667d2f2405c3a6206733c947a2c8eb3740a491a4d0ad5",
   "additional_sections": {
     "P11-KIRI-T1": {
       "representative": "P11-45",

@@ -322,9 +322,11 @@ def provenance_reader(slug):
                 label = "Lozhkin et al. (2018) · Table 1"
             elif identity == "JUL":
                 label = "Anderson et al. (2010) · Table 1"
+            elif identity == "PRY":
+                label = "Lozhkin, Anderson & Regel (2023) · Table 2 and Fig. 2D"
             elif source.startswith("Lozhkin et al. (2016)"):
                 label = "Lozhkin et al. (2016) · " + {
-                    "PRY": "Fig. 3 and Neotoma PRIYAT 2326–2328", "ALUT": "Fig. 2", "EK4": "EK4",
+                    "ALUT": "Fig. 2", "EK4": "EK4",
                     "GOLUBOY": "GOLUBOY", "ELGENNYA": "ELGENNYA", "SMOR": "SMOR",
                 }[identity]
             elif identity == "Gulb-1":

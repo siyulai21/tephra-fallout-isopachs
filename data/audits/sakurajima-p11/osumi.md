@@ -1,6 +1,6 @@
 # Sueyoshi pumice at Tateyama
 
-Seven [Nishiharadan I and Nokakura lenses](../nishiharadan.md) bring the register to 80 readings in 72 sections. The survey has 69 positions.
+After seven [Nishiharadan I and Nokakura lenses](../nishiharadan.md) and sixteen [Kōkotsuka lenses](../kokotsuka.md), the register has 96 readings in 88 sections. The survey has 85 positions.
 
 The [Sekiyama-nishi cuts](../soo-trenches.md) add three VII-contact intervals. The register now has 73 readings at 65 sections and the survey has 62 positions.
 

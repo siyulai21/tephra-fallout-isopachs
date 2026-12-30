@@ -1,6 +1,6 @@
 # Kikai–Akahoya in eleven Kagoshima excavation profiles
 
-The five [Sōo walls](../soo-trenches.md) and eleven [Shibushi sections](../shibushi-walls.md) record local ash intervals. Nine [Nishiharadan I and Nokakura intervals](../nishiharadan.md) bring the register to 555 readings at 406 sections, 146 complete and 260 partial. The opening survey stays fixed.
+The five [Sōo walls](../soo-trenches.md) and eleven [Shibushi sections](../shibushi-walls.md) record local ash intervals. Nine [Nishiharadan I and Nokakura intervals](../nishiharadan.md) and ten [Kōkotsuka intervals](../kokotsuka.md) bring the register to 565 readings at 416 sections, 146 complete and 270 partial. The opening survey stays fixed.
 
 [Wall readings](futagozuka.csv) · [Reports and SHA-256](futagozuka-sources.csv) · [Receipt](osumi-provenance.json) · [Prior review](osumi.md) · [Previous register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7e7b98421775f74dd63e91fbeb88507dace29068/data/inputs/kikai-akahoya-phases.csv)
 
