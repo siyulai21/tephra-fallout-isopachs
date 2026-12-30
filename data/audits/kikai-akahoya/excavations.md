@@ -9,6 +9,11 @@ complete and 220 partial. As in the [Machida review](machida.md), the historical
 use the new named Kōya beds for the opening fall. Later ash by itself gives
 no opening thickness.
 
+[Unit D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D)
+now has nine named readings. The resulting 18.58 km³ depends heavily on
+extrapolation (96%). Spatial holdouts support a prediction at only one
+of those nine sections. See the [comparison](../field-sections-2026-12-30.md).
+
 ## Sources and interpretation
 
 The [Kagoshima archive](https://www.jomon-no-mori.jp/bunkazai-center/list/)
@@ -49,14 +54,17 @@ at Miyawaki. No ejected sand or redeposited ash enters the thickness.
 
 * **Tachizuka**. P224 pp. 78–79, Table 18 (PDF 97), photos 5–6 and the
   K/L-14/15 wall. VIIIc Kōya pumice 30 and VIIIa ash 35 give a representative
-  65 from a single standard sequence. These are site means. Exclude 0–40 of
-  liquefaction sand VIIIb. Excavation disturbance and local collapse limit
+  65 by summing the two site means in Table 18. VIIIa lies above the
+  stratigraphic position of VIIIb, the local liquefaction sand (0–40).
+  Page 78 reports streaks and rounded intrusions in plan, with no prominent
+  sand layer mapped in the section drawings. Exclude the sand. Excavation disturbance and local collapse limit
   extrapolation. P228 Table 4 p. 18 (PDF 32) repeats this sequence.
 * **Kawakami**. P213 pp. 15, 33, both Tables 1 (PDF 28, 46), list the same
   sequence at Kawakami and Uguisubaru. Page 121 (PDF 133) confirms the shared
   stratigraphy. Enter once. Between soils IX and VII, VIIIc orange pumice 10
   and VIIIa sandy orange ash 30–40 give 40–50. Exclude the intervening
-  white-yellow sand 10–30 from liquefied shirasu (p. 70, PDF 82).
+  white-yellow sand 10–30. The authors infer a secondary shirasu source
+  but could not identify the feeder stratum (p. 70, PDF 82).
 * **Nekozuka**. P213 p. 87 (PDF 99), Table 1, Figs. 2–3 and wall photos.
   VIb 15–20 is primary. Sand ejection and secondary VIa 25–40 preclude
   recovery of the upper fall. Exclude humic V as well.
@@ -65,7 +73,7 @@ at Miyawaki. No ejected sand or redeposited ash enters the thickness.
 
 * **Hosoyamada-dan**. F25 p. 21, Fig. 6 (PDF 31) gives primary Vb 10–20.
   The refractive indices of glass and orthopyroxene in sample 5 support
-  K-Ky (Table 17, pp. 126–128). Exclude secondary Va 10–30.
+  K-Ky (Table 17, p. 126 and Figs. 96–98, pp. 127–128). Exclude secondary Va 10–30.
   F35 vol. 1 p. 20 repeats the profile.
 * **Kawakubo C**. F24 p. 17, Table 3 (PDF 28). Vc survives as blocky
   5–10 remnants. Va and Vb are reworked. F31 p. 20, Table 3 (B and D)
@@ -73,7 +81,10 @@ at Miyawaki. No ejected sand or redeposited ash enters the thickness.
 * **Kawakubo A**. F38 vol. 1 pp. 24–25, Figs. 4–6 (PDF 35–36), including
   J35. F37 Fig. 5 repeats the column. Above blocky Vc 5, two primary Vb
   beds 10–20 and 10–30 bracket expelled gravel Vy 10–20 and sand Vx 30–120.
-  Pool only the two Vb ranges in this profile. The 20–50 envelope allows
+  Pool only the two Vb ranges in this profile. The primary ash contains
+  scattered Kōya pumice (p. 24). D refers to depositional order and the
+  bulk bed, without assigning the clasts to a separate fall.
+  The 20–50 envelope allows
   extremes to coincide without claiming they were seen together. Exclude
   secondary Va 10–30. Patchy basal preservation and reworked cover warrant
   partial status despite evidence of both stages.
@@ -103,6 +114,7 @@ profiles, weaken the two complete plateau profiles to partial or omit all
 nine sections.
 
 P224 p. 24 Table 7 and P232 p. 24 Table 11 repeat a gross 70 at Kubotamaki.
-Whether the 15–40 sand is included in that mean and covers the same area is
-unclear. Avoid subtracting extrema. P223 p. 12 gives horizons without usable
+The 70 cm cell spans the sand row. Sand interrupts VIIb and covers almost
+the whole site (P224 p. 25). Without a matched sand mean, the 15–40 sand
+range cannot establish net mean fallout. P223 p. 12 gives horizons without usable
 thicknesses. P156 returned HTTP 503. The search remains open.

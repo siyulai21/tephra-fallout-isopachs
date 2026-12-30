@@ -1,5 +1,7 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+[Hagigamine](hagigamine.md) exposes at least 30 cm of Ōsumi fall at the excavation floor. [Model comparison](../field-sections-2026-12-30.md).
+
 The [Japanese pollen profiles](pollen.md) document three Aira-Tn beds, two at new positions and one in the 1982 Hosoike core.
 
 The [current whole-event origin](../vent-locations.md#aira) follows the inferred Ito source. The initial Ōsumi interpretation below applies to the opening fall.

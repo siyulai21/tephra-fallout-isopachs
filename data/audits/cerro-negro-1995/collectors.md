@@ -43,6 +43,9 @@ The general location in Strauch’s chapter (p. 12, byte 29128) is 12.508° N, 8
 
 The relative location of F1 is sensitive to the reference point. Using the rounded cone location 12.508° N, 86.702° W (byte 29128) as WGS84 gives 3.249 km at 238°, consistent with the published WSW distance after rounding. The two readings may be at different times on one site. This check changes neither the vent nor the WSW proxy. F4 is 228 m from K59, well outside the stated F4 uncertainty. The field timing also differs. Hotel Europa is more than a kilometre from the nearest K point. Count neither citywide estimate separately.
 
+[The La Mula sensitivity check](../field-sections-2026-12-30.md) compares the
+86-section result with omission and a reduced minimum.
+
 ## Effect on the single field
 
 This comparison covers the earlier 85-section edition before LM. Fit each alternative separately with the registered SPS options. Volumes below are in millions of cubic metres. At the two new sites the whole-section surface predicts 0.428 cm at HE and 44.49 cm at F4. Both are above their minima. The figure for 1995 is sensitive to exposure assumptions because no section supplies an exact total.
