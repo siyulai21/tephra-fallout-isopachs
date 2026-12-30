@@ -1,6 +1,6 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[The Futagozuka review](futagozuka.md) adds 15 readings at eleven sections to the [Ōsumi excavations](osumi.md). The current [phase table](../../inputs/kikai-akahoya-phases.csv) contains 530 readings at 381 sections.
+[The Futagozuka review](futagozuka.md) adds 15 readings at eleven sections to the [Ōsumi excavations](osumi.md). The current [phase table](../../inputs/kikai-akahoya-phases.csv) includes [five more Sōo profiles](../soo-trenches.md) for 535 readings at 386 sections.
 
 [Nine new sections in the Kagoshima excavations](excavations.md) add 19 readings to the [phase register](../../inputs/kikai-akahoya-phases.csv). [Model comparison](../field-sections-2026-12-30.md).
 

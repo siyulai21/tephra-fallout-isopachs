@@ -1,8 +1,10 @@
 # Satsuma ash in the Kagoshima excavations
 
+The [Sekiyama trenches](../soo-trenches.md) add six IX intervals. The register now has 162 readings at 100 sections and the survey has 98 positions.
+
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
-The register has **156 readings at 94 sections**. Two further Kiriki profiles share the published site proxy, leaving 92 locations in the survey. The latest review adds 12 readings at nine locations and changes two measurements to conditional ceilings. All widths below are cm. P denotes Kagoshima Prefectural Archaeological Center reports, F the Kagoshima Cultural Foundation series.
+The preceding register had **156 readings at 94 sections**. Two further Kiriki profiles share the published site proxy, leaving 92 locations in the survey. The latest review adds 12 readings at nine locations and changes two measurements to conditional ceilings. All widths below are cm. P denotes Kagoshima Prefectural Archaeological Center reports, F the Kagoshima Cultural Foundation series.
 
 ## Two original logs behind GSJ 737
 

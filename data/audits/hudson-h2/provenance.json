@@ -2,14 +2,14 @@
   "cases": {
     "principal": {
       "definition": "Total primary airfall of Hudson H2 across all pulses, excluding flows and secondary material.",
-      "sha256": "9ac0a0fffe7c0777fe51640949174d4f2f1308a8508a8e4388fa46dfacd446c1"
+      "sha256": "c202333073a839f23ad1787a845ae9fbf6df04df6f5e87359a52c617e108c46f"
     }
   },
-  "fitting_sha256": "422fe64d40a1754dd331f6f8c8013ebd8dfaec203c4761ad68138d734b381bc7",
-  "rows_fitted": 24,
-  "distinct_fitted_coordinates": 24,
+  "fitting_sha256": "f9e3ad031aa660793ca0947c50322e6d218c5dc79ce4bb662f55dd72c8b752d7",
+  "rows_fitted": 25,
+  "distinct_fitted_coordinates": 25,
   "reported_events": {
-    "measurement": 16,
+    "measurement": 17,
     "lower_limit": 3,
     "upper_limit": 3,
     "interval": 2
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 21,
+      "complete": 22,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 21,
+      "complete": 22,
       "partial": 3
     }
   },
@@ -41,7 +41,8 @@
     "RC",
     "WP542",
     "MP-473",
-    "Mir-1"
+    "Mir-1",
+    "LCA18"
   ],
   "source_sha256": {
     "W15": "02a207589d7722e14fd35e165263181f2da1f46d2322e7bb77cc350d6447218c",
@@ -88,13 +89,18 @@
     "P25 Dataset 2": "2ed01d2b5caf46ca776dc442f366e9bb6f094b014d0f78814fce2eddb645d4b6",
     "K09": "2e3e518a728b299a2d76e5d055d6a948021506f87e4d635a5de5a69f3fbba894",
     "Kratzmann-locations.csv": "8b952b7e89bdb10de70c15a0457e07ff4f3bc4f24615e9c01ed97568f453dda7",
-    "K09 Table S1": "c2716b345a8284f6f6a60f44949a0dcb45caff6431aed16e9506f6dfbeaf69d5"
+    "K09 Table S1": "c2716b345a8284f6f6a60f44949a0dcb45caff6431aed16e9506f6dfbeaf69d5",
+    "PG26": "583e971c506531d29a4ea2d0daf34cf218157062c2736923a46f303d9d89a959",
+    "LCA17": "c34d3fb0b38c1e61b76852a5097940fae2d24774a17066be62b35be66e266086",
+    "LC pollen": "771de70e66dfe6146f3d7073cf43ed4fbc226e48ad22e85a260130ac013d9a87",
+    "CP1": "760b7bc44e69c66e962fed1d421636c4aaaa5837fc46de4109ccd456e7892496",
+    "CP1 stratigraphy": "67a762c4f3bd43cfa691c1d48c34787ca452d5f506542a50ed84da9e6ead18a7"
   },
   "files": {
-    "inputs/hudson-h2-reported.csv": "9ac0a0fffe7c0777fe51640949174d4f2f1308a8508a8e4388fa46dfacd446c1",
-    "inputs/hudson-h2-phases.csv": "4e048e901520e45e8db4cc7bca367373a1f0b925ae4c29bdbbf88d08e255a947",
-    "audits/hudson-h2/ledger.csv": "5a5d55b2158bbbbb02f610f3069b82961b6b93b5f3f9fef2d9433682e9dae138",
-    "audits/hudson-h2/archive-sites.json": "ad9ce4d06fe95bc671d5abff6d8ba672715d54c516ff44f69c56267b7e46469d",
+    "inputs/hudson-h2-reported.csv": "c202333073a839f23ad1787a845ae9fbf6df04df6f5e87359a52c617e108c46f",
+    "inputs/hudson-h2-phases.csv": "7ca86224b3c86601e6d49158f9445e8697078df5de93343a6f36ee99ee51f902",
+    "audits/hudson-h2/ledger.csv": "97095e045a4c531d1d28cd248765c0ec31963f42277e1f909a5c826e601a7feb",
+    "audits/hudson-h2/archive-sites.json": "48da2db09dc8517f67f288460d7c995c781f1472a3b8a4e6d4743ce6d208def4",
     "audits/hudson-h2/wp542.jpg": "702cf53a1f37d4c7cce566f54708d6b153c06fdcd897c3476ccbbf3bbe41d4e4"
   }
 }

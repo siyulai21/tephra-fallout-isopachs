@@ -1,8 +1,10 @@
 # Mount St. Helens field audit, 18 May 1980
 
-[NOAA weather station logs](COOP.md) · The [430-form ledger](coop.csv) supports 38 survey additions and four interim observations. The survey now has 342 locations and the phase register 359 readings at 349 sections.
+[Gasser Point west and Hidden Lake shallow](preserved-beds.md#two-shallow-lake-sections) · Two conditional May 18 minima bring the survey to 344 locations and the phase register to 361 readings at 351 sections.
 
 ## Previous survey editions
+
+[NOAA weather station logs](COOP.md) · The [430-form ledger](coop.csv) supports 38 survey additions and four interim observations. The survey then had 342 locations and the phase register 359 readings at 349 sections.
 
 [Buried forest litter](FOREST.md) · Twelve conditional ceilings in Washington and Idaho bring the survey to 303 locations and the phase register to 316 readings at 306 sections.
 

@@ -1,8 +1,10 @@
 # Kikai–Akahoya in eleven Kagoshima excavation profiles
 
-[15 readings](futagozuka.csv) · [Reports and SHA-256](futagozuka-sources.csv) · [Receipt](osumi-provenance.json) · [Prior review](osumi.md) · [Previous register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7e7b98421775f74dd63e91fbeb88507dace29068/data/inputs/kikai-akahoya-phases.csv)
+The [Sōo walls](../soo-trenches.md) add five partial Vb sections. The register now has 535 readings at 386 sections, 146 complete and 240 partial. The opening survey stays fixed.
 
-The [phase table](../../inputs/kikai-akahoya-phases.csv) has 530 readings at 381 sections, 146 complete and 235 partial. The 189-site opening survey stays unchanged. The new profiles supply three inferred complete stacks, seven minima on whole fall and one partial ceiling without a whole-site constraint. All thicknesses below are in cm.
+[Wall readings](futagozuka.csv) · [Reports and SHA-256](futagozuka-sources.csv) · [Receipt](osumi-provenance.json) · [Prior review](osumi.md) · [Previous register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7e7b98421775f74dd63e91fbeb88507dace29068/data/inputs/kikai-akahoya-phases.csv)
+
+The [phase table](../../inputs/kikai-akahoya-phases.csv) had 530 readings at 381 sections, 146 complete and 235 partial. The 189-site opening survey stays unchanged. The new profiles supply three inferred complete stacks, seven minima on whole fall and one partial ceiling without a whole-site constraint. All thicknesses below are in cm.
 
 ## Reading the logs
 
