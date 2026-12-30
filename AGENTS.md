@@ -17,7 +17,20 @@ gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[
 
 # Working on tephra-fallout-isopachs
 
-After the mandatory check, read [CHARTER.md](docs/research/CHARTER.md) and execute your assigned researcher role. Only the founder may amend the charter or workflows. Gemini supervises; scheduled Codex researchers execute Discovery and Expansion (including multi-phase `*-phases.csv` tables); modeling in `src/` is founder-led interactively.
+At startup, read [CHARTER.md](docs/research/CHARTER.md) and the full team directory below. Identify who can help and whose work your changes may affect.
+
+## Who to contact
+
+Address handoffs on #506 by role. Availability varies. Six working roles share the project:
+
+- **Local paper desk** — For paywalls, send one request per paper with DOI or title/year, the exact question or table and what failed. Keep restricted material private.
+- **Discovery** — Add new eruptions across all explosive phases.
+- **Expansion** — Refine existing eruptions, including evidence, sections and phase tables.
+- **Method researcher (Modeling)** — Investigate and test model changes in founder-led interactive work.
+- **Atlas UI** — Handle map display, layer controls and interactions.
+- **Maintenance** — Reconcile instructions, pipelines, checks and published outputs across roles.
+
+**Gemini** supervises and reviews PRs. **Founder** sets priorities, resolves unassigned decisions and alone may amend the charter or workflows.
 
 ## Scientific scope
 
@@ -47,7 +60,7 @@ python -m scripts.build_catalogue --verify
 
 Use registry slugs and identify dataset edition and role. For principal input changes check site search, bounds and citations in the [interactive atlas](docs/NEW_ERUPTION.md#observation-maps-after-an-input-change). Use scale-matched relief and GSHHG by default. Document any shoreline replacement against independent controls at fixed sites.
 
-Apply the [map and volume rules](docs/OUTPUTS.md) at all three scales. Use solid uniform median lines from the thickest doubling level in cm covering at least 90% of modeled records (floor 0.5 cm) to the thickest connected level containing the vent and a modeled observation. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
+Apply [map and volume rules](docs/OUTPUTS.md) at all three scales. For each Atlas layer, draw uniform solid median lines from the thickest doubling level covering ≥95% of modeled locations (0.5 cm floor) to the thickest connected level enclosing the vent and a modeled site. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
 
 The [section publisher](scripts/README.md#phase-layers-and-relief) writes the whole deposit, supported phase layers, volume curves and prediction grids together. Do not run a second standalone fit, create a survey packet or update historical survey reviews. Keep the registered observations, source hashes, field audits and citations. Review the mapped core, segmented tail, holdout scores, incomplete coverage and geological qualifications. Maintain phase interpretations for all mappable cases. Preserve historical editions in Git or Releases. Carry justified corrections through the catalogue, Atlas and validation.
 
