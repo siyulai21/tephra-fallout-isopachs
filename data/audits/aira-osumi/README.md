@@ -1,10 +1,12 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+The [Japanese pollen profiles](pollen.md) document three Aira-Tn beds, two at new positions and one in the 1982 Hosoike core.
+
 The [current whole-event origin](../vent-locations.md#aira) follows the inferred Ito source. The initial Ōsumi interpretation below applies to the opening fall.
 
 The [Ishikawa sections](ishikawa.md) and [Okinawa Trough piston core](../kikai-akahoya/okinawa.md) add 13 distal AT beds to the [Seto survey](seto.md). [Hosoike and Karasuma](../kikai-akahoya/hosoike.md) add four cores at two new positions. [Four Japanese logs](tokara.md) add three localities and correct the Ōnami-ike location. [Hakoi and Oda](hakoi.md) add three intact distal beds. [Sueyoshi and western Honshu](sueyoshi.md) add 20 Ōsumi readings and ten undivided distal AT beds. The 362 phase rows describe 330 sections, 117 complete and 213 partial.
 
-The [308-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
+The [310-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
 
 ## Local section coverage
 

@@ -1,7 +1,7 @@
 {
   "cases": {
     "principal": {
-      "sha256": "dbd90a4cb728f0ff9112378fc7e3388b3f85c7ff21b5300409d846cb09e7f01e",
+      "sha256": "577b036a746b3e238268f248df9b6c212900de1d631c6e8aeaff80c3ed4188ea",
       "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths."
     }
   },
@@ -9,8 +9,8 @@
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292",
-  "fitting_sha256": "843a335502aac82cf46c608bd159f5bfc59ff2e98b57d1d90d47e45e87e13cee",
+  "phase_sha256": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
+  "fitting_sha256": "678c2a09b82d80a9b13ab038178716821672b64a368abc887af4690e8a092387",
   "rows_fitted": 280,
   "distinct_fitted_coordinates": 280,
   "reported_events": {
@@ -40,7 +40,10 @@
     "s3.xlsx": "d106d94b7f884633eb30db05f94d8c81fbab525d344196f167e54987da4d079b",
     "locations-grains.xlsx": "a5e7b36092b52015578ca42f85199eb16a490c891ded03b1760f0821399ed1bc",
     "ESA_WorldCover_10m_2020_v100_S42W072_Map.tif": "e4dae5437646d66f1a4128937bb6b918bcd646aea085e8cf03519f98c481c1b9",
-    "ESA_WorldCover_10m_2021_v200_S42W072_Map.tif": "8252c1824751ca4ab9ddbf7985c21e3622566b987c0392da2281b63c9d4bbff3"
+    "ESA_WorldCover_10m_2021_v200_S42W072_Map.tif": "8252c1824751ca4ab9ddbf7985c21e3622566b987c0392da2281b63c9d4bbff3",
+    "Romero et al. (2016), Manchester accepted manuscript, Fig. 3B check, 30 Dec 2026": "55043ca2a07243a7931352b810c9477611a37243f4bac11611f0c4876400501a",
+    "GeoNames CL.zip, 30 Dec 2026": "3fcba7beb724dcf11db13272bc574220891544add1c09f9a51eeff64422c08d8",
+    "Mingari et al. (2023), doi:10.5194/gmd-16-3459-2023, HTML": "b7174980e9bca98e047371ed66397e548e3fc67b130b3c4f353a1c3831bf6009"
   },
   "source_sha256": {
     "audits/calbuco-2015/ensenada-provenance.json": "6397d9de5225d90f001f988553a33c5850c4bd37124f19283165658f1f7b5ae3",
@@ -53,17 +56,20 @@
     "audits/calbuco-2015/primary/archive-sites.json": "6b5c660335a4e4f509b7cb0c050f57829b25e0935c4a60973e236c19f9c2b2fc",
     "audits/calbuco-2015/survey-qualifiers.csv": "2487d4f04974cd751cf364b9e5c50dea406fcde1d5a61922bf77e20b5b89c7f5",
     "audits/calbuco-2015/romero-chf12.csv": "4d469797772fb60a99ebac3771217d2e3f519d45b19b8ac20d8b576375e2944a",
-    "audits/calbuco-2015/romero-p6.csv": "e94e5e1e756586972ca7df108aafc50092086c042d78ed98e919a163c42ba632"
+    "audits/calbuco-2015/romero-p6.csv": "e94e5e1e756586972ca7df108aafc50092086c042d78ed98e919a163c42ba632",
+    "audits/calbuco-2015/romero-positions.csv": "e61bb134b5276a2c66cc7ff77992d7cf07bb92668cf5947737eac24d2aeb1e29",
+    "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "dbd90a4cb728f0ff9112378fc7e3388b3f85c7ff21b5300409d846cb09e7f01e",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "843a335502aac82cf46c608bd159f5bfc59ff2e98b57d1d90d47e45e87e13cee",
-    "inputs/calbuco-2015-phases.csv": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "577b036a746b3e238268f248df9b6c212900de1d631c6e8aeaff80c3ed4188ea",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "678c2a09b82d80a9b13ab038178716821672b64a368abc887af4690e8a092387",
+    "inputs/calbuco-2015-phases.csv": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
     "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08",
     "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
   },
   "section_counts": {
     "complete": 271,
     "partial": 9
-  }
+  },
+  "prior_phase_sha256": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292"
 }

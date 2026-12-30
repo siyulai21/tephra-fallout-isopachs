@@ -34,7 +34,7 @@ Unassigned excess with sparse beds (I). The same field can carry those beds and 
 | [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.68 | 39.9% |
 | [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 8.752 | 95.9% |
 
-All 101 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. A pooled glass comparison favours II at 14 linked stations. Each bed could include both falls. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
+All 101 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. A pooled glass comparison favours II at 14 linked stations. Laguna sin Nombre preserves three pairs of local beds. Their textures alone cannot identify regional pulses. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 

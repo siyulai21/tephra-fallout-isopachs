@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "7ffc83ceaa27e23fd8cf5edba22e2a67e1fce5f940d5aa73cca916074b099d9b",
-      "definition": "Laacher See fallout including Schwanengrabenrinne and individual Aegelsee and Rotsee profiles. One representative per Swiss pair in the survey."
+      "sha256": "b23d4556e6c7314a21d96df8f8296d973dcaaed004504ea3dfae596891685a02",
+      "definition": "Primary fallout including European peat and lake cores. The survey takes one log per shared bog or lake coordinate for Kienfenn, Aegelsee and Rotsee."
     }
   },
   "accounts": "audits/Laacher-See/second-review/lotter.md",
   "previous_audit": "audits/Laacher-See/second-review/hesse-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/laacher-see-phases.csv",
-  "phase_sha256": "6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc",
-  "fitting_sha256": "80c0d74a7dceeaaf6f42edc1b7e964282f2772b3dc2139a3f0cebbf7e3eff03c",
-  "rows_fitted": 172,
+  "phase_sha256": "6550e8349553c3be2bdaff7eecc8467d4a9048725ae1395bfc67e3c5ae3ecabd",
+  "fitting_sha256": "b8ef717f6981488f7bfb7dc4f69842790f0394314d39c5f7f761cb2705cc6009",
+  "rows_fitted": 182,
   "reported_events": {
-    "interval": 58,
-    "measurement": 90,
+    "interval": 59,
+    "measurement": 99,
     "upper_limit": 13,
     "lower_limit": 11
   },
-  "distinct_fitted_coordinates": 171,
-  "phase_rows": 177,
+  "distinct_fitted_coordinates": 181,
+  "phase_rows": 189,
   "section_counts": {
     "partial": 114,
-    "complete": 60
+    "complete": 72
   },
   "prior_phase_sha256": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c",
   "source_sha256": {
@@ -55,19 +55,23 @@
     "https://doi.pangaea.de/10.1594/PANGAEA.792757?format=textfile": "b2295772d22eaf9b3db9bffd94184b987eb195fa6b49f8cd36ed874bb464886e",
     "https://doi.pangaea.de/10.1594/PANGAEA.792758?format=textfile": "491f7402de035737c62d1b15b80f0938720a7e02215735e412e4878170ac4481",
     "https://doi.pangaea.de/10.1594/PANGAEA.792760?format=textfile": "c2b7ec255a962832196a96e241737fdd194b05910cc195d444997c2e917ce7fc",
-    "https://link.springer.com/content/pdf/10.1007/BF00677991.pdf": "4d7319a13e1642a84c6656807cb42be94a6ad725fb9ed6bd2bc26e4bbb6a00ea"
+    "https://link.springer.com/content/pdf/10.1007/BF00677991.pdf": "4d7319a13e1642a84c6656807cb42be94a6ad725fb9ed6bd2bc26e4bbb6a00ea",
+    "audits/Laacher-See/second-review/pollen-sources.csv": "fa2e8edbfd47b31b19411ac6273309e8b281bceae2dbc7cdebf6c59508ffc3d7",
+    "audits/Laacher-See/second-review/pollen-contacts.csv": "973d861c2fdab44d088aed73e0df8a6e5079f2ec7bec4de42e140f31093417e2"
   },
   "files": {
     "audits/Laacher-See/second-review/hesse-provenance.json": "9f05b2858ba5e3d80418c95ab2cf4e13b169eb6d167a5d9ac7d4c3dcee04a5d9",
-    "audits/Laacher-See/second-review/archive-buchholz.json": "ad47baefed6215d370c9f8e9250b99ee4527764427d8ea7adcf30d039e5128bd",
+    "audits/Laacher-See/second-review/archive-buchholz.json": "7873da0bf8dd3137e2454f607c3bfb64115d5a45a8c7cdbb322bd4e86ce72ca6",
     "audits/Laacher-See/second-review/buchholz.csv": "b9822cf40003924ce214ebdf7c3836c150e60fd3c22a1798c265b107de109aa8",
-    "inputs/laacher-see-buchholz-reported.csv": "7ffc83ceaa27e23fd8cf5edba22e2a67e1fce5f940d5aa73cca916074b099d9b",
-    "inputs/laacher-see-buchholz-fitting.csv": "80c0d74a7dceeaaf6f42edc1b7e964282f2772b3dc2139a3f0cebbf7e3eff03c",
-    "inputs/laacher-see-phases.csv": "6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc",
-    "audits/Laacher-See/second-review/lotter.csv": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138"
+    "inputs/laacher-see-buchholz-reported.csv": "b23d4556e6c7314a21d96df8f8296d973dcaaed004504ea3dfae596891685a02",
+    "inputs/laacher-see-buchholz-fitting.csv": "b8ef717f6981488f7bfb7dc4f69842790f0394314d39c5f7f761cb2705cc6009",
+    "inputs/laacher-see-phases.csv": "6550e8349553c3be2bdaff7eecc8467d4a9048725ae1395bfc67e3c5ae3ecabd",
+    "audits/Laacher-See/second-review/lotter.csv": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138",
+    "audits/Laacher-See/second-review/pollen-sources.csv": "fa2e8edbfd47b31b19411ac6273309e8b281bceae2dbc7cdebf6c59508ffc3d7",
+    "audits/Laacher-See/second-review/pollen-contacts.csv": "973d861c2fdab44d088aed73e0df8a6e5079f2ec7bec4de42e140f31093417e2"
   },
-  "archive_sha256": "ad47baefed6215d370c9f8e9250b99ee4527764427d8ea7adcf30d039e5128bd",
-  "archive_records": 493,
+  "archive_sha256": "7873da0bf8dd3137e2454f607c3bfb64115d5a45a8c7cdbb322bd4e86ce72ca6",
+  "archive_records": 488,
   "ledger": "audits/Laacher-See/second-review/lotter.csv",
   "ledger_sha256": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138",
   "vent_lonlat": [
@@ -77,18 +81,19 @@
   "section_completeness": {
     "sections": {
       "partial": 114,
-      "complete": 60
+      "complete": 72
     },
     "phase_rows": {
       "partial": 117,
-      "complete": 60
+      "complete": 72
     }
   },
-  "prior_revision": "134863493834ab4b48cedc0709c809658c7ea073",
+  "prior_revision": "f950df79fd8d772b80d26cf62ad1f0850bf54e47",
   "prior_sha256": {
-    "inputs/laacher-see-phases.csv": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c",
-    "inputs/laacher-see-buchholz-reported.csv": "4936fe979cd6e1fbe1b6330993a230ebacca51a71991efae7196ea3d0dcd3474",
-    "inputs/laacher-see-buchholz-fitting.csv": "ae4eea1345e466d83f7b189c69ed6310cddb4587be7d9f4238680a4cee399129",
-    "audits/Laacher-See/second-review/archive-buchholz.json": "1f6270bdbf33ae013c61fe9883be00add8beeff41cad947a7c3add2fdb7f40dc"
-  }
+    "inputs/laacher-see-phases.csv": "6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc",
+    "inputs/laacher-see-buchholz-reported.csv": "7ffc83ceaa27e23fd8cf5edba22e2a67e1fce5f940d5aa73cca916074b099d9b",
+    "inputs/laacher-see-buchholz-fitting.csv": "80c0d74a7dceeaaf6f42edc1b7e964282f2772b3dc2139a3f0cebbf7e3eff03c",
+    "audits/Laacher-See/second-review/archive-buchholz.json": "ad47baefed6215d370c9f8e9250b99ee4527764427d8ea7adcf30d039e5128bd"
+  },
+  "pollen_review": "audits/Laacher-See/second-review/pollen.md"
 }

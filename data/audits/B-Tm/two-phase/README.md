@@ -2,7 +2,7 @@
 
 [Changbaishan (Paektu) Millennium Eruption field update](shimokita.md) · [Japanese sections](japan.csv) · [Shiriyazaki ledger](shimokita.csv) · [Provenance](shimokita-provenance.json)
 
-The current survey uses 170 observations including [Shizukari and six Sekinehama sections](shimokita.md). The 178-row [phase register](../../../inputs/b-tm-phases.csv) has SHA-256 `b615e308027c19108748a427b8030208a7e986066213406a4974f5a5f64899db`. Earlier counts and hashes below refer to their respective editions.
+The survey uses 171 observations including [Yabitsuyachi](pollen.md), [Shizukari and six Sekinehama sections](shimokita.md). The 179-row [phase register](../../../inputs/b-tm-phases.csv) has SHA-256 `77ae3beab5be0d5384a01db7c8dbce7d035f1896f4df79b899fbdb8a9762a151`. Earlier counts and hashes below refer to their respective editions.
 
 The [Japanese transect](japan.md) extends the field to 158 sites on 28 December 2026. See the [current SPS results](../../../../eruptions/b-tm/README.md) for the new fit.
 

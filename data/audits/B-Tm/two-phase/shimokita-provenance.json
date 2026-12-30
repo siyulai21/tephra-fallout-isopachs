@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "1c96d79ef368d7f8389a42d0bb06460e6f79d761a220860fb3ad7278c6190ecb",
-      "definition": "Preserved Millennium fallout including six Sekinehama sections and the apparent GH93-816 core width. Two additional conditional ceilings assume retention. Include the probable 1 cm Shizukari peat bed."
+      "sha256": "69d4f46c1a2b993379ef2d7681c9e7e71a75fd0b3b4caa7be72e973ee831108d",
+      "definition": "Preserved Millennium fallout including six Sekinehama sections and the apparent GH93-816 core width. Two additional conditional ceilings assume retention. Include the probable 1 cm Shizukari peat bed. Add the undivided Yabitsuyachi bed."
     }
   },
   "accounts": "audits/B-Tm/two-phase/shimokita.md",
   "previous_audit": "audits/B-Tm/two-phase/transect-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/b-tm-phases.csv",
-  "phase_sha256": "b615e308027c19108748a427b8030208a7e986066213406a4974f5a5f64899db",
-  "fitting_sha256": "e222eeda09938511433021e2e6df4f53522dbb9f92a1b22f8f743d90133da824",
-  "rows_fitted": 170,
+  "phase_sha256": "77ae3beab5be0d5384a01db7c8dbce7d035f1896f4df79b899fbdb8a9762a151",
+  "fitting_sha256": "c9b10dfba73176439e49f6888877b2d689c70ac0e6fe7ef12db49047723e5a51",
+  "rows_fitted": 171,
   "reported_events": {
-    "measurement": 84,
+    "measurement": 85,
     "interval": 36,
     "upper_limit": 16,
     "lower_limit": 34
   },
-  "distinct_fitted_coordinates": 170,
-  "phase_rows": 178,
+  "distinct_fitted_coordinates": 171,
+  "phase_rows": 179,
   "section_counts": {
-    "complete": 132,
+    "complete": 133,
     "partial": 38
   },
   "prior_phase_sha256": "a421c535c66cf8e840aaa01c5c7c68b8be01f12a2e478a28c205eb19ce64a3da",
@@ -65,19 +65,25 @@
     "https://cyberjapandata.gsi.go.jp/xyz/std/14/14583/6046.png": "a833ebfa8a9de42a4677a522eb8babfe0e3e0764e2cdc9fd8135ca8c790f7ddd",
     "https://cir.nii.ac.jp/opensearch/articles?q=静狩湿原&format=json&count=150": "baf037690de63bf6119411fa6f54fc134f46169ab7cd4e5b34466bca47a15cfd",
     "https://cir.nii.ac.jp/opensearch/articles?q=静狩湿原+テフラ&format=json&count=150": "d7304c86ca5d06635250f9994f1e27c629f72c31d1cb8a0934216e60aeefa5fe",
-    "https://cir.nii.ac.jp/opensearch/articles?q=静狩湿原+田代+林崎&format=json&count=150": "8de6e9545dabd730af27cbf8926302e50e6548465029ae4e5e2d3eae3f78e766"
+    "https://cir.nii.ac.jp/opensearch/articles?q=静狩湿原+田代+林崎&format=json&count=150": "8de6e9545dabd730af27cbf8926302e50e6548465029ae4e5e2d3eae3f78e766",
+    "audits/B-Tm/two-phase/pollen-sources.csv": "8a1187ce3d808723a36cc4ef70455bf0d5ffa33daa17174ef7208adbea473c78",
+    "audits/B-Tm/two-phase/pollen-contacts.csv": "2bc46407c5a67c856e0985b502139eb31dab604e6011df51b34ab124b55d0eb3",
+    "audits/B-Tm/two-phase/pollen.csv": "887e3467ea57af4143a7e31f39f9cbffbc47491c393fd2d39b6b86dcf908b07f"
   },
   "files": {
     "audits/B-Tm/two-phase/transect-provenance.json": "191b3481e6a1ba4df3a29da35a56f69d1376a21f2d2496772ea31c5a139b5c58",
     "audits/B-Tm/two-phase/shiriyazaki.png": "653d20683acd8ac9d9b216849c0b0a357817778ede6c8e0220a4f43aec6e4669",
     "audits/B-Tm/two-phase/shiriyazaki-controls.csv": "639a9a55185e7060ca61b2ff42026bd372cb6f55748d8a74f3abcfc8464cc2ed",
     "audits/B-Tm/two-phase/shimokita.csv": "5407833c19e0ad986876a3cd279e8afb9dcfd943b5204aecbbfcf60faca69b49",
-    "inputs/b-tm-shimokita-reported.csv": "1c96d79ef368d7f8389a42d0bb06460e6f79d761a220860fb3ad7278c6190ecb",
-    "inputs/b-tm-shimokita-fitting.csv": "e222eeda09938511433021e2e6df4f53522dbb9f92a1b22f8f743d90133da824",
-    "inputs/b-tm-phases.csv": "b615e308027c19108748a427b8030208a7e986066213406a4974f5a5f64899db",
+    "inputs/b-tm-shimokita-reported.csv": "69d4f46c1a2b993379ef2d7681c9e7e71a75fd0b3b4caa7be72e973ee831108d",
+    "inputs/b-tm-shimokita-fitting.csv": "c9b10dfba73176439e49f6888877b2d689c70ac0e6fe7ef12db49047723e5a51",
+    "inputs/b-tm-phases.csv": "77ae3beab5be0d5384a01db7c8dbce7d035f1896f4df79b899fbdb8a9762a151",
     "audits/B-Tm/two-phase/japan.csv": "14307497c0778f03e1d155b90c217556305bb21b4f162446e016aa58377b1417",
     "audits/B-Tm/two-phase/sekinehama-map.png": "96e1a02447e8aa20f29fa0b9b78175787faf3239e072c3818b10e295f4043b67",
-    "audits/B-Tm/two-phase/sekinehama-cards.png": "204ee969656caced0882134aec0bbe47409a5e4c4bc97dc8439d4edeb969acef"
+    "audits/B-Tm/two-phase/sekinehama-cards.png": "204ee969656caced0882134aec0bbe47409a5e4c4bc97dc8439d4edeb969acef",
+    "audits/B-Tm/two-phase/pollen-sources.csv": "8a1187ce3d808723a36cc4ef70455bf0d5ffa33daa17174ef7208adbea473c78",
+    "audits/B-Tm/two-phase/pollen-contacts.csv": "2bc46407c5a67c856e0985b502139eb31dab604e6011df51b34ab124b55d0eb3",
+    "audits/B-Tm/two-phase/pollen.csv": "887e3467ea57af4143a7e31f39f9cbffbc47491c393fd2d39b6b86dcf908b07f"
   },
   "principal_limits": [
     {
@@ -204,11 +210,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 132,
+      "complete": 133,
       "partial": 38
     },
     "phase_rows": {
-      "complete": 139,
+      "complete": 140,
       "partial": 39
     }
   },
@@ -218,5 +224,12 @@
     "phase_sha256": "f9dc2167f49ec7df0d33c91684c4fcccbdd89239a9ce4adcdc16e4bb87b5857f",
     "fitting_sha256": "5f2242e247c9628f4a0521b773f43b0ca8773bddcb6b659d56f9cc8bf32461ff",
     "reported_sha256": "433fbaa99c2c9ef3e9e42e3bdf2f10dd9f04b357fb78cdafc600b630200b33db"
-  }
+  },
+  "prior_revision": "f950df79fd8d772b80d26cf62ad1f0850bf54e47",
+  "prior_sha256": {
+    "inputs/b-tm-phases.csv": "b615e308027c19108748a427b8030208a7e986066213406a4974f5a5f64899db",
+    "inputs/b-tm-shimokita-reported.csv": "1c96d79ef368d7f8389a42d0bb06460e6f79d761a220860fb3ad7278c6190ecb",
+    "inputs/b-tm-shimokita-fitting.csv": "e222eeda09938511433021e2e6df4f53522dbb9f92a1b22f8f743d90133da824"
+  },
+  "pollen_review": "audits/B-Tm/two-phase/pollen.md"
 }

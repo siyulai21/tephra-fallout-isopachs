@@ -1,8 +1,8 @@
 # Laacher See airfall
 
-[Swiss and Brandenburg profiles](lotter.md) · [Latest ledger](lotter.csv) · [Buchholz and Meerfelder Maar](buchholz.md) · [Earlier ledger](buchholz.csv) · [Provenance](buchholz-provenance.json)
+[Peat and lake cores](pollen.md) · [Current contact log](pollen-contacts.csv) · [Swiss and Brandenburg profiles](lotter.md) · [Swiss and Brandenburg ledger](lotter.csv) · [Buchholz and Meerfelder Maar](buchholz.md) · [Earlier ledger](buchholz.csv) · [Provenance](buchholz-provenance.json)
 
-The current survey uses 172 observations. The 177-row phase register covers 174 sections and has SHA-256 `6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc`. Earlier counts and hashes below refer to their respective editions.
+The survey uses 182 observations. The 189-row phase register covers 186 sections and has SHA-256 `6550e8349553c3be2bdaff7eecc8467d4a9048725ae1395bfc67e3c5ae3ecabd`. Earlier counts and hashes below refer to their respective editions.
 
 ## Current field review
 
