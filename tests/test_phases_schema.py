@@ -1830,7 +1830,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 163, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 169, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -4220,7 +4220,9 @@ def test_oruanui_contacts_and_core_qualifiers():
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
     assert endpoints(logs["RR0503-83JPC"][0]) == (6, 6)
-    assert endpoints(logs["TAN1613-07"][0]) == (Decimal("0.1"), Decimal("0.2"))
+    station, = logs["TAN1613-07"]
+    assert (station["Lon"], station["Lat"]) == ("175.34000", "-41.77633")
+    assert endpoints(station) == (Decimal("0.1"), Decimal("0.2"))
     assert logs["ZG12-PUK"][0]["Kind"] == "lower_limit"
     for key, minimum in (("TK73-PO", 57), ("TK73-TS", 30), ("T73-164", 11)):
         bed, = logs[key]

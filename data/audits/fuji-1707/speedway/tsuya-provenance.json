@@ -1,33 +1,44 @@
 {
   "cases": {
     "principal": {
-      "sha256": "7a0283d6104afc0df08ca71a78a0b436c548ad01548780e0061f44732d032268",
-      "definition": "Hōei fallout including the surviving Tatsumichi bed and the two complementary readings at the Hongō Pharmacy site."
+      "sha256": "131cdb2904d48a4df04e4d0a83f47b9a65f6df65b7782df4e4a5f888144d946a",
+      "definition": "Hōei fallout including Tatsumichi, the Hongō Pharmacy section and six historical locality minima from the 2006 Cabinet Office report."
     }
   },
   "accounts": "audits/fuji-1707/excavations.md",
   "previous_audit": "audits/fuji-1707/speedway/phase-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/fuji-1707-phases.csv",
-  "phase_sha256": "8ec89a923015e01fa2ea69d257325248db37dd67c0b186f2ed8f891b5fce07e6",
-  "fitting_sha256": "216b754c0dbb3705575cfa35093ef03bd98cdd40d71354a18fd03909ce9f58fe",
-  "rows_fitted": 163,
+  "phase_sha256": "7a0574bb1932ce7de3a61f4cec98803b3480e9882dcc12c92e5a0f60101e193b",
+  "fitting_sha256": "0b5295560a60c8e22f4dc2ed74d298ec8095cec4db2c90efed541e3b402cc6d8",
+  "rows_fitted": 169,
   "reported_events": {
-    "lower_limit": 146,
+    "lower_limit": 152,
     "measurement": 16,
     "interval": 1
   },
-  "distinct_fitted_coordinates": 163,
-  "phase_rows": 516,
+  "distinct_fitted_coordinates": 169,
+  "phase_rows": 522,
   "section_counts": {
     "complete": 63,
-    "partial": 100
+    "partial": 106
   },
   "prior_phase_sha256": "858bf43f5484617131920f21f2fe4ef7df5f3a6fa22e8f9a6f70e28e8a831bc1",
   "source_sha256": {
     "https://repository.dl.itc.u-tokyo.ac.jp/record/34019/files/ji0333008.pdf": "82f3f9dc8d73de33f65fcac2439bd3e466397817fb5eda0cc8d16a70abae0799",
     "https://doi.org/10.9795/bullgsj.57.329": "209b0e437b72b2f827bb735380462900cff2460f15a3d1e4418de38e252a76ba",
-    "https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf": "19382a66d75c68a90e13a753bc23d670454aab92d986b140a920e09c68ae1bcc"
+    "https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf": "19382a66d75c68a90e13a753bc23d670454aab92d986b140a920e09c68ae1bcc",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_11_shiryo.pdf": "f5d3e8de8ca8c37b8e6a1ed68736b09ab68f983ac4e29fc2a32b2747011e29bf",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_06_chap2.pdf": "d4fb8932e4618da2f450f491c4bb7a51e8c33fa13bcefe63aceca1039306d217",
+    "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1707_houei_fujisan_funka/pdf/1707-houei-fujisanFUNKA_12_sheet.pdf": "0dd986cfd794829de464fb0de3f0a724233e8f2cc1e77549805feacae5540dee",
+    "https://www.histeq.jp/kaishi/HE17/HE17_080_088_Koyama.pdf": "940507cbe2c7fa2387c3607dd9a01ef32c5c81e4df0e52ad52e5cf493544edbe",
+    "https://www.histeq.jp/kaishi/HE19/08-Koyama.pdf": "b238dd31b8e4ca6076b1bd314e857f837fc8af9757c908ca25de2fb05952e8ab",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B3%89%E5%8C%BA%E6%96%B0%E6%A9%8B%E7%94%BA": "2169c3a9ee2e8a6c644ec2ae086cf7d13d8bd5a2e71444c7a1891728af8ddf77",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8D%97%E5%8C%BA%E6%97%A5%E9%87%8E": "a5b21b85a09f1fa8c2b42d709fc0cf68aec08c502d3003a7e3d57d637ff2bd57",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E9%80%97%E5%AD%90%E5%B8%82%E6%A1%9C%E5%B1%B1": "bbe11916744705625da531f509f465c4e985467d50a054ba1cf62985f4885074",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B9%B3%E5%A1%9A%E5%B8%82%E5%8C%97%E9%87%91%E7%9B%AE": "6ef6e190d609d4b9177102912644331a18a0c362fca85679a37eb346e7ca0df9",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E7%BE%BD%E9%B3%A5": "08c98ace5438c351fdb74df60f81380ae43caa298db5e7e9fd4d8d062e915705",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%AD%B7%E5%9B%BD%E5%AF%BA": "1cb3c0f2f377ac888010a84975b73f13f7090313e4e76b78a66502f10edef179"
   },
   "files": {
     "audits/fuji-1707/speedway/phase-provenance.json": "6bd9e524382ab27dc717fd75a2daf13d735845397fb5e6b4ca24c8b15e5e7131",
@@ -36,10 +47,10 @@
     "audits/fuji-hoei-revision/southern-trenches/graphic-depths.csv": "b9e44f424c948801ff3a49ceadaf1705fe186a1105787dded30ca3b5eb625c02",
     "audits/fuji-hoei-revision/southern-trenches/positions.csv": "6d1eb8f206b3300e752487d0b67557a09ad17e8d5e6240d596a504f01109ff94",
     "audits/fuji-1707/speedway/tsuya.csv": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
-    "inputs/fuji-1707-tsuya-reported.csv": "7a0283d6104afc0df08ca71a78a0b436c548ad01548780e0061f44732d032268",
-    "inputs/fuji-1707-tsuya-fitting.csv": "216b754c0dbb3705575cfa35093ef03bd98cdd40d71354a18fd03909ce9f58fe",
-    "inputs/fuji-1707-phases.csv": "8ec89a923015e01fa2ea69d257325248db37dd67c0b186f2ed8f891b5fce07e6",
-    "audits/fuji-1707/excavations.csv": "f4d60d0f09fc413419d780a8326c46899943d0428db66aa8bac84b4b23bc49fe",
+    "inputs/fuji-1707-tsuya-reported.csv": "131cdb2904d48a4df04e4d0a83f47b9a65f6df65b7782df4e4a5f888144d946a",
+    "inputs/fuji-1707-tsuya-fitting.csv": "0b5295560a60c8e22f4dc2ed74d298ec8095cec4db2c90efed541e3b402cc6d8",
+    "inputs/fuji-1707-phases.csv": "7a0574bb1932ce7de3a61f4cec98803b3480e9882dcc12c92e5a0f60101e193b",
+    "audits/fuji-1707/excavations.csv": "921ff85360fdc0d220223d75bf084e7dac8a3c1f163e0892848df7de1c503793",
     "sources/fuji-hoei-revision/tsuya-1955/juvenile.csv": "365f6b3ef42d67eca4cdc7ea3f43d76dffbd810632315a3c59cb5a1813d50fa9",
     "sources/fuji-hoei-revision/nihon-2011/panels.json": "6b1617d1d8412914fe8f879bdc883fa5ecc9edfb4fefd070cd82be6d10e327cb",
     "audits/fuji-hoei-revision/gsj-review/observations.csv": "50790a95504a1c9c100c3a7c01a9abb05716930a03f310ac5135cca1f7ba1130"
@@ -53,11 +64,11 @@
   "section_completeness": {
     "sections": {
       "complete": 63,
-      "partial": 100
+      "partial": 106
     },
     "phase_rows": {
       "complete": 234,
-      "partial": 282
+      "partial": 288
     }
   },
   "vent_basis": "Hōei crater 1, GSJ OFR 777 C001 ring 82. Ho-III and IV source used for the full sequence. Ho-I and II had lower vents. See audits/vent-locations.md."

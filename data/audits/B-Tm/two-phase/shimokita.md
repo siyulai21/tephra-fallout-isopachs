@@ -1,8 +1,44 @@
 # B-Tm in the Japan Basin and northern Japan
 
+## Shizukari Marsh and a Japan Basin core check · 30 December 2026 UTC
+
+[New field entry BT-SHZ](japan.csv) · [Survey](../../../inputs/b-tm-shimokita-reported.csv) · [Phase register](../../../inputs/b-tm-phases.csv) · [Receipt](shimokita-provenance.json) · [Previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/bc668d4cfdefa149d81eab314831263e3f8a2b1a/data/audits/B-Tm/two-phase) · [Results](../../../../eruptions/b-tm/README.md)
+
+The current survey has **170 sections**, with 84 measurements, 36 ranges, 34 minima and 16 ceilings. There are 132 complete sections and 38 partial. The 178 phase rows still include 15 direct P1 and 28 direct P2 readings. The new ash bed gives one undivided local width. The checks at GH93-816 leave its apparent width unchanged. Results in the earlier field notes below refer to those editions.
+
+### White ash in peat
+
+[林崎 涼, 田代 崇 & 船引 彩子 (2020)](https://doi.org/10.14866/ajg.2020a.0_114), Japanese Geographical Society autumn meeting, abstract 114, [Japanese text, §§1–3](https://cir.nii.ac.jp/crid/1391975276380462080), report a white ash layer **about 1 cm thick** in a Shizukari Marsh boring. Peat overlies basal sand at 1.2 m down. The ash is about 10 cm above this boundary. Only the 1 cm width measures the ash. Abundant bubble-wall and pumice-type glass, sparse other minerals and a bimodal dehydrated refractive index of 1.497–1.511 led the authors to correlate the ash with AD 946 B-Tm. The two modes give no thickness split. Feldspar pIRIR₁₈₀ ages of 3.14 ± 0.25 ka uncorrected and 3.26 ± 0.26 ka after fading correction date the underlying **sand**. No precise eruption age follows from this test.
+
+Treat the described white layer within peat as a complete local bed. This is a probable correlation from a conference report. A geochemical fingerprint, contact photograph and precise boring location remain unverified. The [companion abstract, §2](https://cir.nii.ac.jp/crid/1390849376473625600) by 船引 et al. ([2020, no. 190](https://doi.org/10.14866/ajg.2020a.0_190)) links the boring study to remnant peat west of the innermost beach ridge. Drainage and reclamation reduced the wetland from 221 ha in 1953 to 6 ha in 1990. Compaction or local loss could affect the retained width. Omit BT-SHZ to test attribution or preservation.
+
+**Position.** Use a proxy in the [remnant wetland](https://maps.gsi.go.jp/#14/42.571603/140.430508/) west of the coastal ridges, between Farm Roads 11 and 13. On the [GSI standard map](https://cyberjapandata.gsi.go.jp/xyz/std/14/14583/6046.png) the pick is (38,219) in zoom 14 tile (14583,6046), pixels right and down from the upper left. Invert Web Mercator at (14583 + 38/256, 6046 + 219/256) to obtain 140.430508 E, 42.571603 N. Allow roughly 1 km. The closest earlier stations are Kyoritsu old-072 at 2.09 km and Oshamanbe old-071 at 4.64 km. Nakanishi et al. (2020), Table 2 localities 11 and 10, also report 1 cm. Their mapped sites are distinct from this inland peat boring. Shared local conditions still warrant a joint regional omission check.
+
+### Influence of Shizukari
+
+Using the [current reconstruction](../../../../eruptions/b-tm/README.md), adding this one probable bed changes Single from 32.304 to 32.316 km³ and Joint from 40.171 to 40.342 km³. Single 1 cm reach extends only about 3 km farther east, from 1,898 to 1,901 km. The two phases together account for 4.38 km³ of the joint total, with the remaining 35.97 km³ unassigned. The peat cannot determine how much belongs to either phase.
+
+Measured block mean absolute log error moves from 0.713 to 0.595 for Single, or 0.726 to 0.599 on 83 common cases with the updated folds. Outer-quarter error increases slightly from 0.717 to 0.725. Joint block scores cover only 77 of 84 measured sections (0.711 compared with 0.712 on 76 of 83 previously). Neither test establishes the correlation.
+
+### GH93-816 recovered interval
+
+[Issue 506](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8209100737) flags coring disturbance at the B-Tm and basal T5 contact. Rechecked [Kanai & Nakajima (1996), §2, pp. 378–379](https://www.gsj.jp/data/bull-gsj/47-07_02.pdf#page=2), §3.1 and the last three rows of [Table 1, p. 381](https://www.gsj.jp/data/bull-gsj/47-07_02.pdf#page=5). Their bulk chemical analyses distinguish the upper ash sample most clearly.
+
+| Depth in cm | Na₂O % | K₂O % | Zn ppm | TiO₂ % | V ppm |
+|---|---|---|---|---|---|
+| 67–68 | 3.83 | 2.31 | 96 | 0.59 | 109 |
+| 68–70 | 5.54 | 4.68 | 183 | 0.39 | 21 |
+| 70–71 | 4.24 | 2.48 | 115 | 0.53 | 109 |
+
+The lower centimetre is less distinct. Bulk compositions cannot quantify disturbance or justify moving the logged base to 70 cm. Retain **3 cm apparent recovered thickness** from the two logged contacts, once. Direction and magnitude of recovery bias remain unknown. The radiograph interpretation remains attributable to the curator as described below. Neither the book mirror nor the publisher pages yielded the image on recheck. The data support testing omission of GH93-816. No inequality or correction follows from this evidence.
+
+### Other leads
+
+Japanese searches included 白頭山苫小牧火山灰 海底, 層厚, 津波, 湖, 断層, 遺跡, 白頭山 軽石 降下 炭化木 and 静狩湿原 テフラ. Korean and Chinese searches included 백두산 화산재 퇴적물 동해 and 长白山 天池 千年 喷发 厚度. OpenAlex rate-limited requests. The [Shimokita offshore core abstract](https://cir.nii.ac.jp/crid/1390001205732748800) describes 1 cm sampling intervals. Those do not establish a B-Tm thickness. [Nakamura (2006), §4](https://cir.nii.ac.jp/crid/1390001205692493184), gives 2–3 cm in black soil below Ko-d on the western flank of Hokkaido Komagatake. The summary does not locate a single measured section. In [northern Akita](https://doi.org/10.18920/pedologist.68.1_19), the upper 30 cm represents a soil sampling window. Glass in a selected grain size does not isolate the B-Tm contacts. Retain both as leads only. No additional site-specific P1 or P2 width was verified.
+
 ## Sekinehama, northern Shimokita · 30 December 2026 UTC
 
-[Six sections](japan.csv) add three measured beds, one interval and two conditional ceilings. The [survey](../../../inputs/b-tm-shimokita-reported.csv) now has **169 sections** with 83 measurements, 36 ranges, 34 minima and 16 ceilings. Of these, 131 are complete and 38 partial. [177 phase rows](../../../inputs/b-tm-phases.csv) still contain 15 direct P1 and 28 direct P2 readings. Each new section constrains the whole local deposit once. No individual phase has an independent thickness here. The Japan Basin core below retains its apparent width with a new coring warning. [Prior edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/data/audits/B-Tm/two-phase) · [Receipt](shimokita-provenance.json) · [Current results](../../../../eruptions/b-tm/README.md)
+[Six sections](japan.csv) add three measured beds, one interval and two conditional ceilings. The [earlier survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bc668d4cfdefa149d81eab314831263e3f8a2b1a/data/inputs/b-tm-shimokita-reported.csv) had **169 sections** with 83 measurements, 36 ranges, 34 minima and 16 ceilings. Of these, 131 are complete and 38 partial. [177 phase rows](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bc668d4cfdefa149d81eab314831263e3f8a2b1a/data/inputs/b-tm-phases.csv) then contained 15 direct P1 and 28 direct P2 readings. Each new section constrains the whole local deposit once. No individual phase has an independent thickness here. The Japan Basin core below retains its apparent width with a new coring warning. [Prior edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/data/audits/B-Tm/two-phase) · [Receipt](shimokita-provenance.json) · [Current results](../../../../eruptions/b-tm/README.md)
 
 [Ishimura, Ishizawa, Yamada, Aoki & Sato (2022)](https://doi.org/10.1186/s40645-022-00529-9), *Progress in Earth and Planetary Science* 9, 69, separated the fine volcanic ash in the marsh from the sandy washover beds. Read [Table 2, pp. 7–8](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/2) for thickness, Figs. 4–5 for preservation and [Table 3](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/3) for sample depths. Section 5.1 and [Table 4](https://link.springer.com/article/10.1186/s40645-022-00529-9/tables/4) match SKN-W and GS1 at 88–89 cm by two glass populations. Mean SiO₂ pairs are 75.0 and 67.6 versus 74.8 and 67.8 wt%. The authors extend the correlation below E1 by stratigraphy, shard morphology and elemental peaks. Neither counts nor glass classes partition the bed.
 

@@ -62,6 +62,7 @@ SURVEY_PATHS = {
             ("monte-burney-mb2", "-tamar", "basin"),
             ("taupo-oruanui", "-hawke", "paoanui"),
             ("toya", "-nopporo", "iwanai"),
+            ("veidivotn-1477", "-payet-clerc-2026", "layer-a"),
         )
         for role in ("phases", "reported", "fitting")
     },

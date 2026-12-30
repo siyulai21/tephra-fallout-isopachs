@@ -2,9 +2,9 @@
 
 [Mount Fuji Hōei eruption field update](tsuya.md) · [Source ledger](tsuya.csv) · [Provenance](tsuya-provenance.json)
 
-The current survey uses 163 observations. The [516-row phase register](../../../inputs/fuji-1707-phases.csv) has SHA-256 `8ec89a923015e01fa2ea69d257325248db37dd67c0b186f2ed8f891b5fce07e6`. Earlier counts and hashes below refer to their respective editions.
+The current survey uses 169 observations including [six historical minima](../excavations.md). The [522-row phase register](../../../inputs/fuji-1707-phases.csv) has SHA-256 `7a0574bb1932ce7de3a61f4cec98803b3480e9882dcc12c92e5a0f60101e193b`. Earlier counts and hashes below refer to their respective editions.
 
-**Current primary survey** · [163 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)
+**Current primary survey** · [169 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

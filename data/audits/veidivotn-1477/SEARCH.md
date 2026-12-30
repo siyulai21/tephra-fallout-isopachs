@@ -1,6 +1,10 @@
 # Which other sections could change the Iceland map?
 
-**The original field registers behind the older maps have the greatest potential.** They include ground west and north of the point source where our survey has little control. A second priority is an original phase and station key for the 2023–24 fieldwork. The [43-site release](README.md) uses four traceable sources and does not claim exhaustive Icelandic coverage.
+**The original field registers behind the older maps have the greatest potential.** They include ground west and north of the point source where our survey has little control. A second priority is an original phase and station key for the 2023–24 fieldwork. The [156-site release](README.md) still lacks an exhaustive field register.
+
+## Eastern and northern profiles on 30 December 2026 UTC
+
+We recovered [113 profiles from the 1981 chapter](LAYER-A.md), following the Icelandic layer a references through the 1985 NVI report, the original plate, the Payet–Clerc supplement and the station list in Guichard et al. The checks below describe the earlier 43-site version. The most useful remaining evidence would be the original thickness logs and locations behind Benjamínsson’s survey, particularly for the overlapping and unlabelled stations. The grouped regional loads cannot replace these records.
 
 ## Phase and station check on 23 December 2026 UTC
 
