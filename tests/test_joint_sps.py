@@ -176,16 +176,10 @@ def test_package_hinges_preserve_intervals_and_do_not_pull_a_feasible_sum():
     assert d.interval[0] and d.log_value[0] == np.log(2.)
 
 
-def test_component_and_section_joins_match_single_field_before_joint_calibration():
+def _check_component_joins(joint):
     from src.empirical_isopach.thickness_area.contours import rank_table
     from src.empirical_isopach.thickness_area.terminal import segmented_estimate
 
-    table = case("mazama")
-    args = templates.prepare(table, resolution=(161, 240), **scenarios("mazama")["split"])
-    free, joint = fit.assemble(table, *args, published_km3=10.)
-    assert joint.prior_km3 == 10. and joint.prior_km3 != joint.reference.volume()
-    assert 2. * joint.prior_km3 < joint.volume_km3 < free.volume_km3
-    assert templates.EXCESS in joint.owners
     extended = set()
     for c in (joint.reference, *joint.components):
         ranks, _, _ = rank_table(c.field, c.observations)
@@ -198,7 +192,40 @@ def test_component_and_section_joins_match_single_field_before_joint_calibration
         if ref["screen"] == "extended-perimeter":
             extended.add(c.name)
         assert c.terminal == ref
-    assert templates.EXCESS in extended and len(extended - {templates.EXCESS, "Survey"}) > 0
+    return extended
+
+
+def test_component_and_section_joins_match_single_field_before_joint_calibration():
+    table = case("mazama")
+    args = templates.prepare(table, resolution=(161, 240), **scenarios("mazama")["split"])
+    free, joint = fit.assemble(table, *args, published_km3=10.)
+    assert joint.prior_km3 == 10. and joint.prior_km3 != joint.reference.volume()
+    assert 2. * joint.prior_km3 < joint.volume_km3 < free.volume_km3
+    assert templates.EXCESS in joint.owners
+    assert any(c.owner != templates.EXCESS for c in joint.components)
+    _check_component_joins(joint)
+
+
+def test_extended_perimeter_applies_to_named_and_unassigned_ash():
+    # Two full rings establish the inner band. A narrow distal fan supplies
+    # thin-side brackets with limited hull coverage. Rotate the total stations
+    # so they are distinct from the named beds and give them a positive excess.
+    ring = np.arange(0., 360., 45.)
+    bearings = np.r_[ring, ring, np.linspace(-30., 30., 5)]
+    radii = np.repeat([20., 80., 200.], [len(ring), len(ring), 5])
+    angles = np.deg2rad(np.r_[bearings, bearings + 10.])
+    xy = np.tile(radii, 2)[:, None] * np.c_[np.cos(angles), np.sin(angles)]
+    bed = 100. * np.exp(-radii / 40.)
+    thickness = np.r_[bed, 3. * bed]
+    rows = tuple(Reading(str(i), str(i), "A" if i < len(bed) else "ALL",
+                         "single_phase" if i < len(bed) else "cumulative_all",
+                         "certain", (v,), "complete") for i, v in enumerate(thickness))
+    n = len(rows)
+    data = Observations(xy, np.log(thickness), np.zeros(n, bool), np.zeros(n), np.arange(n))
+    table = PhaseTable(data, rows, (0., 0.), "synthetic")
+    args = templates.prepare(table, resolution=(161, 240))
+    _, joint = fit.assemble(table, *args, published_km3=10.)
+    assert {"A", templates.EXCESS} <= _check_component_joins(joint)
 
 
 def test_section_warp_orders_every_ray_and_respects_the_angular_seam():
