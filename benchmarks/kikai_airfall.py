@@ -692,7 +692,7 @@ def build():
                        ledger=f"audits/{SLUG}/{ledger.name}",
                        ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
         if edition == "osumi":
-            # Eleven more sections in the Kagoshima excavation series.
+            # The Kagoshima ledger includes the Sōo wall sections.
             # Preserve the earlier receipt digest before extending its ledger.
             previous_receipt = sha256(json_bytes(current)).hexdigest()
             extra = audit / "futagozuka.csv"
@@ -711,7 +711,9 @@ def build():
                            source_ledger=f"audits/{SLUG}/{reports.name}",
                            source_ledger_sha256=sha256(reports.read_bytes()).hexdigest(),
                            phase_rows=len(all_beds), section_counts=Counter(sections.values()),
-                           previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt)
+                           previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt,
+                           wall_audit="audits/soo-trenches.md",
+                           wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files
