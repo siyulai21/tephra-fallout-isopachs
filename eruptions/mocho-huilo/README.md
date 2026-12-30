@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/Single) · **2.448 km³** · 37 sections, including 2 complete logs and 35 lower bounds. The segmented exponential beyond 19 cm contributes 15.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/Single) · **2.419 km³** · 37 sections, including 2 complete logs and 35 lower bounds. The segmented exponential beyond 19 cm contributes 14.5%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -14,11 +14,11 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 1 / 1 | 0.440 | 0.440 |
-| Spatial blocks · minimum | 35 / 35 | 0.073 | 0.117 |
-| Spatial blocks · range | 1 / 1 | 2.811 | 2.542 |
-| Outer quarter · minimum | 9 / 9 | 0.000 | 0.105 |
-| Outer quarter · range | 1 / 1 | 2.443 | 1.776 |
+| Spatial blocks · measured | 1 / 1 | 0.499 | 0.499 |
+| Spatial blocks · minimum | 35 / 35 | 0.075 | 0.118 |
+| Spatial blocks · range | 1 / 1 | 2.879 | 2.622 |
+| Outer quarter · minimum | 9 / 9 | 0.000 | 0.085 |
+| Outer quarter · range | 1 / 1 | 2.484 | 1.845 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -30,20 +30,20 @@ Mapped subtotal. Sparse beds (MC9B) have local constraints only. Their volume is
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/Joint) | 1.542 | 23.9% |
-| [MC9A](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/MC9A) | 1.542 | 23.9% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/Joint) | 1.518 | 22.9% |
+| [MC9A](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-huilo/MC9A) | 1.518 | 22.9% |
 
-No separate excess map is supported. A subtotal can omit fallout. The mapped MC9A pumice excludes a separate estimate for MC9B. Two complete logs cannot establish its reach.
+No separate excess map is supported. A subtotal can omit fallout. MC9A uses the Mocho cone centre. MC9B may come from a nearby scoria cone and has no separate map. Two complete logs cannot establish its reach.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 1.224–4.896 km³, based on the whole-section single field (2.448 km³). It applies once to the sum.
+The soft volume range is 1.21–4.839 km³, based on the whole-section single field (2.419 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 1 / 1 | 0.160 | 0.440 |
+| Spatial blocks | 1 / 1 | 0.114 | 0.499 |
 | Outer quarter | 0 / 0 | — | — |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

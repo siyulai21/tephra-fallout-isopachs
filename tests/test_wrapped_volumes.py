@@ -129,10 +129,13 @@ def test_ring_fissure_moments_and_phase_metadata(tmp_path):
         read()
 
 
-def test_registered_volume_records_are_tied_to_native_mesh():
+def test_registered_volume_records_are_tied_to_native_mesh(mocho_replay):
     from benchmarks.wrapped_angular import wrapped_records
     from benchmarks.wrapped_angular.volume_replay import verify_volumes
     from src.empirical_isopach.core.catalog import datasets
 
     for record in wrapped_records(datasets()):
+        # Pirehueico already uses its own earlier edition through wrapped_records.
+        if record["slug"] in {"mocho-neltume", "mocho-huilo", "mocho-enco"}:
+            record = {**record, "path": mocho_replay(record["slug"])}
         verify_volumes(record)

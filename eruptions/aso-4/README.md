@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **693.1 km³** · 128 sections, including 122 complete logs and 6 lower bounds. The segmented exponential beyond 2.38 cm contributes 54.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4/Single) · **694 km³** · 128 sections, including 122 complete logs and 6 lower bounds. The segmented exponential beyond 2.38 cm contributes 54.5%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -12,13 +12,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 93 / 93 | 1.057 | 1.017 |
-| Spatial blocks · minimum | 6 / 6 | 0.980 | 0.980 |
+| Spatial blocks · measured | 93 / 93 | 1.056 | 1.016 |
+| Spatial blocks · minimum | 6 / 6 | 0.981 | 0.981 |
 | Spatial blocks · range | 18 / 18 | 0.535 | 0.535 |
 | Spatial blocks · upper | 11 / 11 | 0.003 | 0.003 |
-| Outer quarter · measured | 26 / 26 | 0.919 | 0.919 |
+| Outer quarter · measured | 26 / 26 | 0.918 | 0.918 |
 | Outer quarter · minimum | 1 / 1 | 1.185 | 1.185 |
-| Outer quarter · range | 5 / 5 | 0.884 | 0.891 |
+| Outer quarter · range | 5 / 5 | 0.883 | 0.890 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.

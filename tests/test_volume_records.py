@@ -67,7 +67,7 @@ def test_log_tail_is_checked_even_when_linear_probability_underflows():
         records.pooling(rows)
 
 
-def test_mislabelled_stream_cannot_replace_a_missing_one(tmp_path):
+def test_mislabelled_stream_cannot_replace_a_missing_one(tmp_path, di_vito_replay):
     stem = "enco-local-direction"
     out = tmp_path / "replication" / "draws"
     out.mkdir(parents=True)

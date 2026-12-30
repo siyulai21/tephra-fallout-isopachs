@@ -1,5 +1,7 @@
 # Two field surveys of the Hōei fallout
 
+The [full-sequence reference](../../vent-locations.md#fuji-hōei) is now Hōei crater 1. Craters 2 and 3 supplied the earlier fall. The measurements below are unchanged.
+
 [30 new readings](tsuya.csv) · [Current section constraints](../../../inputs/fuji-1707-tsuya-reported.csv) · [Fitting input](../../../inputs/fuji-1707-tsuya-fitting.csv) · [Source hashes](tsuya-provenance.json) · [Case and holdouts](../../../../eruptions/fuji-1707/README.md)
 
 This survey added **22 sections** before the [excavation revision](../excavations.md). Eight paired measurements supply local totals, one log supplies a range and thirteen incomplete records supply minima. None gives a new thickness for A alone. The previous [opening-fall review](../../fuji-hoei-revision/EVIDENCE.md) separated that question from the amount deposited over the full eruption.

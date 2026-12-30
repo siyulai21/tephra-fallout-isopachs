@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Single) · **0.3148 km³** · 163 sections, including 63 complete logs and 100 lower bounds. The segmented exponential beyond 11.3 cm contributes 18.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Single) · **0.2866 km³** · 163 sections, including 63 complete logs and 100 lower bounds. The segmented exponential beyond 11.3 cm contributes 19.6%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 61 / 61 | 0.671 | 0.714 |
-| Spatial blocks · minimum | 100 / 100 | 0.206 | 0.286 |
-| Spatial blocks · range | 2 / 2 | 1.013 | 1.013 |
-| Outer quarter · measured | 15 / 15 | 0.418 | 0.562 |
-| Outer quarter · minimum | 26 / 26 | 0.175 | 0.274 |
+| Spatial blocks · measured | 61 / 61 | 0.615 | 0.635 |
+| Spatial blocks · minimum | 100 / 100 | 0.224 | 0.320 |
+| Spatial blocks · range | 2 / 2 | 0.922 | 0.922 |
+| Outer quarter · measured | 15 / 15 | 0.412 | 0.551 |
+| Outer quarter · minimum | 26 / 26 | 0.158 | 0.280 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -26,25 +26,25 @@ Unassigned excess with sparse beds (O, P, Q). The same field can carry those bed
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.496 | 78.8% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.383 | 83.0% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.04709 | 28.3% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.03297 | 40.6% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.3056 | 93.1% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.07324 | 94.3% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1004 | 76.6% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1097 | 95.2% |
-| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01162 | 47.8% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.2823 | 97.8% |
-| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1152 | 89.1% |
-| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.05528 | 53.5% |
-| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.03341 | 68.5% |
-| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.07625 | 59.8% |
-| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.07312 | 89.0% |
-| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.067 | 58.7% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.113 | 27.2% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 1.608 | 79.8% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.478 | 84.5% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.05084 | 32.7% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.04447 | 45.6% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.3064 | 93.4% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.08513 | 95.2% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.1432 | 83.5% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.122 | 95.9% |
+| [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01129 | 49.3% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.2797 | 98.0% |
+| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1179 | 90.4% |
+| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.0561 | 60.3% |
+| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.03849 | 77.0% |
+| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.07455 | 62.9% |
+| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.07784 | 89.7% |
+| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.07012 | 60.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.1298 | 26.2% |
 
-All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. Tsuya’s opening pumice and later scoria supply eight local sums and twelve minima. The transition across B is uncertain, so these packages contribute only to section constraints. The volumes of C and H depend on extrapolation offshore.
+All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The shared origin is Hōei crater 1. The early pumice came from lower craters 2 and 3. Tsuya’s eight sums and twelve minima constrain sections because the transition across B is uncertain. C and H depend on extrapolation offshore.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -52,14 +52,14 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for F, D, H.
 
-The soft volume range is 0.1574–0.6296 km³, based on the whole-section single field (0.3148 km³). It applies once to the sum.
+The soft volume range is 0.1433–0.5732 km³, based on the whole-section single field (0.2866 km³). It applies once to the sum.
 
-**Extrapolation warning.** The sum is 4.75 times the reference and falls outside this range.
+**Extrapolation warning.** The sum is 5.61 times the reference and falls outside this range.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 61 / 61 | 0.725 | 0.714 |
-| Outer quarter | 15 / 15 | 0.655 | 0.562 |
+| Spatial blocks | 61 / 61 | 0.742 | 0.635 |
+| Outer quarter | 15 / 15 | 0.685 | 0.551 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

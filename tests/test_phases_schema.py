@@ -547,6 +547,12 @@ def test_soo_excavations_distinguish_bunmei_and_akahoya():
     assert (survey["P3-ODOR"]["Kind"], survey["P3-ODOR"]["Limit_cm"]) == ("lower_limit", "2")
 
 
+def beds_with_current_origin(slug, source):
+    """Keep every source field except the two superseded model coordinates."""
+    from benchmarks.phase_sources import with_model_origin
+    return with_model_origin(slug, read(DATA / source))
+
+
 def test_ishikawa_and_okinawa_core_contacts():
     at = sections("aira-osumi")
     ka = sections("kikai-akahoya")
@@ -554,7 +560,7 @@ def test_ishikawa_and_okinawa_core_contacts():
         bed, = at[f"AT-HON-{i}"]
         assert int(bed["Thickness"]) == cm  # 5 and 7 use vertical thickness
         assert bed["SectionCompleteness"] == "complete"
-    beds = read(DATA / "audits/aira-osumi/ishikawa.csv")
+    beds = beds_with_current_origin("aira-osumi", "audits/aira-osumi/ishikawa.csv")
     assert len(beds) == len({(r["Lon"], r["Lat"]) for r in beds}) == 13
     assert all(at[r["SectionID"]] == [r] for r in beds)
     kr_at, = at["AT-KR07-12-PC01"]
@@ -1970,7 +1976,7 @@ def test_joetsu_and_shimokita_horizons():
     ash, = aso["KAM-M-2"]
     assert endpoints(ash) == endpoints(expanded_rows("aso-4")["KAM-M-2"]) == (5, 5)
     assert ash["SectionCompleteness"] == "complete" and "9.50–9.55" in ash["Reference"]
-    kabuto, = read(DATA / "audits/Aso-4/occurrence-review/mizuho.csv")
+    kabuto, = beds_with_current_origin("aso-4", "audits/Aso-4/occurrence-review/mizuho.csv")
     assert aso["MIURA95-3"] == [kabuto]
     assert endpoints(kabuto) == endpoints(expanded_rows("aso-4")["MIURA95-3"]) == (2, 2)
     assert endpoints(aso["HOK-SHIBETSU"][0]) == (10, 15)
@@ -4520,7 +4526,7 @@ def test_shinji_and_kyushu_sections_are_distinct_from_unit_a_and_iyo():
         assert (bed["Kind"], bed["SectionCompleteness"]) == ("upper_limit", "partial")
     aira = sections("aira-osumi")
     survey = expanded_rows("aira-osumi")
-    for bed in read(DATA / "audits/aira-osumi/seto.csv"):
+    for bed in beds_with_current_origin("aira-osumi", "audits/aira-osumi/seto.csv"):
         key = bed["EvidenceID"]
         assert aira[key] == [bed]
         assert endpoints(bed) == endpoints(survey[key])

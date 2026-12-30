@@ -1,5 +1,7 @@
 # Aso-4 fallout occurrence and field review
 
+The [current Aso-4 origin](../../vent-locations.md#aso-4) is the area centroid of the mapped caldera rim. It replaces the Nakadake reference. Earlier fits on this page retain their original source geometry.
+
 The [131-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) has 93 measurements, six minima, 18 intervals and 14 ceilings. The [phase register](../../../inputs/aso-4-phases.csv) retains 122 complete and nine partial sections. Six partial logs constrain the total from below, giving [128 usable sections](../../../../eruptions/aso-4/README.md). The [Pacific review](pacific.md) adds three Kairei sites, reconciles six Mirai records and withdraws the thickness of a mixed core-catcher sample. Earlier reviews cover [Kamoenai M-2](kamoenai.md), [Umagaeshi](umagaeshi.md) and [Nojiri and LM8](nojiri.md).
 
 ## Yamato Bank KT99-14 P-9

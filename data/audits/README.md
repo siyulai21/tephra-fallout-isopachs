@@ -1,5 +1,7 @@
 # Field audits
 
+[Vent locations](vent-locations.md) · [Source decisions for 105 eruptions](vent-locations.csv)
+
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
 An audit traces a published measurement or bound to a site, records its units and explains why it enters the eruption dataset. The accepted dataset index links each fitting table to its audit. [Accepted datasets](../inputs/README.md) · [Source collections](../sources/README.md) · [Map digitization protocol](../../docs/methods/map-digitization.md)
