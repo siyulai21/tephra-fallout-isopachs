@@ -14,6 +14,12 @@ Rain, run-off, early removal and compaction can reduce a retained depth. Wind dr
 
 **Other searches.** Crossref and CiNii searches for Luzon soil profiles, Zambales ash depth, kapal, abo, ピナツボ 火山灰 土壌 and ピナツボ 降灰 led to damage, recovery and mineral analyses. USGS live chapter requests failed, so the stored chapter was checked. [Harris et al. (2024)](https://doi.org/10.30909/vol.07.01.117133), Fig. 2 p. 120 and Table 1 p. 122, list eleven archive samples. P22692-2E describes an upper 1 cm bed on the southwest flank without establishing whether a complete independent layer was sampled. The other two P22692 entries add no depth. The 3292 blast above tephra is unsafe to use. The Clark caption assigns 910819-2 and -3 to late 12 June while Table 1 gives 15 June. Neither lists a thickness. The other sample labels lack measured local thicknesses. Seek the sample notebook before using the southwest bed or splitting Clark. No isopach was read.
 
+### Contribution of the three airport records
+
+The partial 15–16 June intervals constrain whole-deposit minima. No specific C1 or C2 depth follows from the airport dates. [Single](../../../eruptions/pinatubo-1991-layer-c/README.md) changes from 8.014 to 8.199 km³ (tail 1.673 to 1.743) and Joint from 5.715 to 5.812 km³ (tail 0.775 to 0.801). The western 1 cm extent stays near 427 km for Single and 471 km for Joint. The unassigned joint volume of 4.26 km³ limits interpretation by layer.
+
+Leaving out Cubi alone yields 8.180 and 5.789 km³. Leaving out all three gives 8.014 and 5.715 km³. The grouped Metro Manila report thus matters more than Cubi. For measured sections the block log error declines from 0.539 to 0.500 and 1.007 to 0.964. Outer-quarter errors remain high at 3.623 and 3.606, previously 3.677 and 3.692. Single gives the same outer score on the same updated split. Block minimum violations increase slightly for both.
+
 ## What each sample measures · 29 December 2026
 
 The [sample and cast ledger](sample-support.csv) links each reading to its sample, core or location proxy. The register carries these qualifications for **12 terrestrial totals and 21 marine beds** into the cited downloads. The primary whole-section SPS fit remains 8.014 km³ and the joint estimate remains 5.715 km³. No numerical reading, phase partition or local completeness changed.

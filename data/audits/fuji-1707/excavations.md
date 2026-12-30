@@ -25,6 +25,12 @@ Of nos. 140–157, retain named original-document entries with a specific usable
 
 CiNii searches included 宝永噴火 史料, 宝永火山灰, 宝永スコリア and アラク遺跡. The Nara reports for Araku, Masagocho, Kamikasuya and Yachimata could not be fetched. The abstracts describe disturbed or buried archaeology without a verified separate thickness. The [Miura soils article](https://doi.org/10.18920/pedologist.69.1_44) remains a lead pending a measured primary contact. No village report was assigned to a mapped isopach.
 
+### How the six partial records affect the map
+
+[Single](../../../eruptions/fuji-1707/README.md) rises from 0.287 to 0.332 km³, its tail from 0.056 to 0.090 km³. The 8 cm footprint extends east to about 50 km from 39 km. Joint rises from 1.608 to 1.890 km³. Its tail accounts for 1.573 km³ (83%), so the spread between fits mainly reflects extrapolation. Neither the dates nor the historical units support dividing these six local amounts among the eruption's individual beds.
+
+Removing Sakurayama (149) gives 0.341 and 1.868 km³ for Single and Joint. Removing Gokokuji (155) gives 0.335 and 1.891 km³. The new minima are harder to satisfy in blocks (Single log violation 0.320 to 0.440, Joint 0.083 to 0.104). Measured block error barely changes for Single (0.635 to 0.634) and increases for Joint (0.742 to 0.756). Measured outer error rises from 0.551 to 0.581 and 0.685 to 0.775 with 11 measured tests instead of 15. Single is unchanged to three decimals when both versions use the same 11. Treat the distal tail as weakly constrained.
+
 ## Earlier excavation revision
 
 [Field decisions](excavations.csv) · [Field survey and review of 28 package assignments](speedway/tsuya.md#timing-of-the-two-packages) · [Hongō site registration](../fuji-hoei-revision/hongo-2002/README.md)

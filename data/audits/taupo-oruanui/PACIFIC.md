@@ -57,6 +57,12 @@ The original Shane and Sikes papers, Camp's Hawke Bay thesis and McKeown's Madde
 
 [Checksums](paoanui-provenance.json) record the source files and previous edition. Only individually interpreted field facts and the original position index are supplied here. No thesis pages, source maps or copied spreadsheets are distributed.
 
+## Effect on the reconstruction
+
+**The station fix settles the location better than the correlation.** Moving TAN1613-07 from the map estimate to the ship position changes [Single](../../../eruptions/taupo-oruanui/README.md) from 232.82 to 233.18 km³ and Joint from 198.44 to 198.34 km³. The corresponding tails move from 100.32 to 100.65 and 102.35 to 102.31 km³. The southeast 2 cm reach of Single changes by less than 1 km. The glass assignment relies on one analysis. Omitting the record entirely still gives 331.78 and 215.16 km³ because the remaining observations are identical to the omission below. Replication of that analysis and confirmation of primary deposition matter much more than extra coordinate decimals. No pulse gains an independent measurement.
+
+Measured block and outer-quarter mean absolute log errors for Single move from 1.955 to 1.951 and 3.851 to 3.839. Joint changes from 1.297 to 1.298 and 1.704 to 1.706. The outer quarter remains very poorly predicted in both models.
+
 ## Original five-site sensitivity at the map position (PR #532)
 
 **Both correlation and position of TAN1613-07 materially affect the volume.** Single predicts 4.70 cm there, 23.5 times the upper endpoint. With its block withheld, the absolute log distance to the interval is 3.03. Retain the authors’ primary-bed interpretation and both endpoints. The position is now resolved. The single glass analysis still warrants caution.

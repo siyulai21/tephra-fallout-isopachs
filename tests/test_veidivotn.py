@@ -28,6 +28,10 @@ def test_v1477_support_and_inventory():
     picks = field.read_csv(field.PLATE)
     assert len(picks) == len({m["id"] for m in picks}) == 183
     assert len(reported) == 156
+    roster = field.read_csv(field.AUDIT / "localities.csv")
+    assert len(roster) == report["rows_reviewed"] == 231
+    assert {r["accepted_id"]: r["reference"] for r in roster if r["accepted_id"]} == {
+        key: site["Reference"] for key, site in reported.items()}
     assert {k for k in reported if k.startswith("JB81-")} == {m["id"] for m in picks if m["accepted_cm"]}
     assert reported["JB81-094"]["Thickness"] == reported["JB81-096"]["Thickness"] == "12"
     assert reported["JB81-156"]["Thickness"] == "6.4"

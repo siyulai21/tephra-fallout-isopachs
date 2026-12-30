@@ -209,7 +209,16 @@ def build(rows):
     if (len({r["id"] for r in ledger}) != 48 or len(archive) != 5
             or len({(float(r["Lat"]), float(r["Lon"])) for r in observations}) != 43):
         raise ValueError("Reconcile the four field surveys")
-    observations.extend(layer_a())
+    profiles = {r["EvidenceID"]: r for r in layer_a()}
+    observations.extend(profiles.values())
+    for mark in read_csv(PLATE):
+        key = mark["id"]
+        reading = profiles.get(key)
+        ledger.append(dict(id=key, latitude=mark["lat"], longitude=mark["lon"],
+                           reported_cm=mark["label_cm"], distance_residual_km="",
+                           reference=reading["Reference"] if reading else
+                           f"Benjamínsson (1981), Fig. 1, {key}. See layer-a.csv.",
+                           decision=mark["decision"], accepted_id=key if reading else ""))
     if len({(float(r["Lon"]), float(r["Lat"])) for r in observations}) != len(observations):
         raise ValueError("Repeated field coordinate in V1477")
     reported = csv_bytes(COLUMNS, observations)
@@ -222,7 +231,7 @@ def build(rows):
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
                  fitting_sha256=sha256(fitting).hexdigest(), phases_sha256=sha256(phases).hexdigest(),
-                 rows_reviewed=len(ledger) + len(read_csv(PLATE)),
+                 rows_reviewed=len(ledger),
                  chapter_sha256=CHAPTER, plate_sha256=sha256(PLATE.read_bytes()).hexdigest(),
                  controls_sha256=sha256(CONTROLS.read_bytes()).hexdigest(),
                  rows_fitted=len(observations), vent_lonlat=VENT, distance_check=position,

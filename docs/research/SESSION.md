@@ -8,19 +8,17 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Expansion, seven eruptions
+
+Added 183 sections, revised four. Check [Iceland's eastern soils](../../data/audits/veidivotn-1477/LAYER-A.md) first. Single is 10.25 km³, 12.73 without the 61 eastern picks. Resolve 59 withheld marks against the original field register. The 20 [Sueyoshi readings](../../data/audits/aira-osumi/sueyoshi.md) move Aira Single from 280.93 without the sheet to 309.87 km³. Verify the two provisional ceilings. Seek chemistry for [seven Mazama cores](../../data/audits/Mazama/CORE-LOGS.md). Joint block error rose to 1.661.
+
+Keep [Pinatubo airport windows](../../data/audits/Pinatubo-1991/PHASES.md) separate from C. Revisit [Shizukari](../../data/audits/B-Tm/two-phase/shimokita.md) and the [six Hōei proxies](../../data/audits/fuji-1707/excavations.md). The TAN1613-07 ship fix puts Ōruanui at 233.18 km³, with identification still critical.
+
 ## Handover on 30 December 2026 UTC · Expansion, Pacific sections
 
-Recover the station fix and replicate glass for [TAN1613-07](../../data/audits/taupo-oruanui/PACIFIC.md#effect-on-the-reconstruction). The 1–2 mm bed rests on one analysis. Ōruanui Single is 232.82 km³, 331.78 without the bed and 386.09 on moving it 10 km northwest. Confirm [Pupuke 35a](../../data/audits/taupo-232/PACIFIC.md) before relying on Taupō's increase from 78.55 to 104.36 km³.
+Station fix recovered this session. Replicate glass for [TAN1613-07](../../data/audits/taupo-oruanui/PACIFIC.md#effect-on-the-reconstruction). The 1–2 mm bed rests on one analysis. Under the earlier map fix Ōruanui Single was 232.82 km³, 331.78 without the bed and 386.09 on moving it 10 km northwest. Confirm [Pupuke 35a](../../data/audits/taupo-232/PACIFIC.md) before relying on Taupō's increase from 78.55 to 104.36 km³.
 
 Check concentration at [Hyōgo 8 and 12A](../../data/audits/kikai-akahoya/fuse.md), the four [Pireco bank](../../data/audits/cordon-caulle-2011/PIRECO.md) contacts and possible [Tokachi](../../data/audits/shikotsu-1/ono.md) reuse. The [12 forest ceilings](../../data/audits/mount-st-helens-1980/FOREST.md) depend on retention.
-
-## Handover on 30 December 2026 UTC · Expansion
-
-[Askja](../../data/audits/askja-1875/PHASES.md) pairs 48 C and D stations. The 211 readings now describe 160 positions. Single rises from 0.474 to 0.547 km³ with only one complete log. Check the survey field keys before resolving the 18 remaining C positions.
-
-[Six Sekinehama sections](../../data/audits/B-Tm/two-phase/shimokita.md) shift B-Tm Joint from 28.50 to 40.17 km³, including 35.79 unassigned. With just one of the six, Joint ranges from 28.29 to 35.72. Seek independent Pacific cores. Check GH93-816 recovery on the original radiograph before changing its apparent width.
-
-[Idaho](../../data/audits/mount-st-helens-1980/HERRING.md) needs day-specific evidence for two 1980 beds. [Mazama](../../data/audits/Mazama/WESTERN-LAKES.md) uses five conditional ceilings. Recover the RL250 contacts for [Laacher See](../../data/audits/Laacher-See/second-review/lotter.md) and a surveyed position and glass tie at [Teos](../../data/audits/Minoan/occurrence-review/teos.md).
 
 ## Session cadence
 

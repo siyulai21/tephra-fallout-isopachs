@@ -1,6 +1,6 @@
 # B-Tm source audit
 
-The [169-section audit](two-phase/shimokita.md) adds six Sekinehama sections and flags the apparent width at GH93-816. [Reported survey](../../inputs/b-tm-shimokita-reported.csv) · [Phase register](../../inputs/b-tm-phases.csv) · [Results](../../../eruptions/b-tm/README.md)
+The [170-section audit](two-phase/shimokita.md) includes six Sekinehama sections, a probable Shizukari peat bed and the apparent recovered width at GH93-816. [Reported survey](../../inputs/b-tm-shimokita-reported.csv) · [Phase register](../../inputs/b-tm-phases.csv) · [Results](../../../eruptions/b-tm/README.md)
 
 The earlier 150-locality edition combined the primary airborne deposits of both phases of the 946 CE Millennium Eruption, including the airfall that Sun et al. assigned to later events. The second field audit accepted **150 quantitative localities** and gave the decisions for 272 evidence records. [Second field audit](two-phase/README.md) · [Reported measurements and bounds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_two_phase.csv) · [Fitting table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/eruptions/B-Tm_two_phase_minimum_fit.csv)
 
