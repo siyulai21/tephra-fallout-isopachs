@@ -9,7 +9,7 @@
   "previous_audit": "audits/hudson-1991/ibanez-provenance.json",
   "previous_revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
   "phase_register": "inputs/hudson-1991-phases.csv",
-  "phase_sha256": "3f5c57373bd31d4928faa77c8f7940da446cbd7923dd224552e828292dffda6d",
+  "phase_sha256": "8bc4518b54e4dd764c678a2a9c6cce4beec626bc2d935ea74802ce8a386517b3",
   "fitting_sha256": "b1dfac6514ec6d239a9074b0fb083481f5f9cc6894a060b8d24d5a75240f6756",
   "rows_fitted": 139,
   "reported_events": {
@@ -40,20 +40,22 @@
     "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
     "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799",
     "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323",
-    "audits/hudson-1991/glass.csv": "8f81be6e0cc1632c7646ea7c5e2c80120ee1a9ebb5059237be68345d2b77b768"
+    "audits/hudson-1991/glass.csv": "8f81be6e0cc1632c7646ea7c5e2c80120ee1a9ebb5059237be68345d2b77b768",
+    "audits/hudson-1991/horizon-links.csv": "58392f7389affdfb249a9e7f7deb55f6acde64d0780b3e5e69c8a4a8447f8ac2"
   },
   "files": {
     "audits/hudson-1991/ibanez-provenance.json": "42a33f6b4adec8a6e2c38d07c0996669b01a34b2dfef45f969d339b4eb739593",
     "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
     "inputs/hudson-1991-fissure-reported.csv": "2bff24674c1dc4bc99b17787a49c3271df2169161866ac37500f146193349ce4",
     "inputs/hudson-1991-fissure-fitting.csv": "b1dfac6514ec6d239a9074b0fb083481f5f9cc6894a060b8d24d5a75240f6756",
-    "inputs/hudson-1991-phases.csv": "3f5c57373bd31d4928faa77c8f7940da446cbd7923dd224552e828292dffda6d",
+    "inputs/hudson-1991-phases.csv": "8bc4518b54e4dd764c678a2a9c6cce4beec626bc2d935ea74802ce8a386517b3",
     "sources/hudson-1991/terrestrial_measurements.csv": "28048f7436aa3f5fff04f6ad1461894b7d0b326ff7054667d6170029577eb15c",
     "sources/hudson-1991/lake_core_measurements.csv": "065c25b49c7d3842880420cbe9bc1be6cacfd6023bb4a2a7037bcf9c2750b00a",
     "audits/hudson-1991/northern.csv": "bd3e8f3ee27c9fb1dc7d885929963ee2532ce0022c9bde36925a45b214d6d9ce",
     "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323",
     "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799",
-    "audits/hudson-1991/archive-epma.json": "5fb50b745d16bf2b8982b736b67a510b93c3727c019456f67f5c817aad0e886d"
+    "audits/hudson-1991/archive-epma.json": "5fb50b745d16bf2b8982b736b67a510b93c3727c019456f67f5c817aad0e886d",
+    "audits/hudson-1991/horizon-links.csv": "58392f7389affdfb249a9e7f7deb55f6acde64d0780b3e5e69c8a4a8447f8ac2"
   },
   "ledger": "audits/hudson-1991/fissure.csv",
   "ledger_sha256": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
@@ -85,5 +87,11 @@
       "evidence_id": "H91-C-LM02",
       "interpreted_upper_cm": 9
     }
-  ]
+  ],
+  "contact_control": {
+    "revision": "7e7b98421775f74dd63e91fbeb88507dace29068",
+    "phase_sha256": "3f5c57373bd31d4928faa77c8f7940da446cbd7923dd224552e828292dffda6d",
+    "inferred_links": 20,
+    "sample_sections": 4
+  }
 }
