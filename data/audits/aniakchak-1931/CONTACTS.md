@@ -68,6 +68,8 @@ Files checked on 26 December 2026 match the [registered PR126 hashes](../../sour
 | 733541 | 60,747 | `8163031f0ef27f4b9d7cd9646d7798f97666ed20284c3ff521d1b6ecc7da80a6` |
 | 733535 | 83,763 | `66216be6c1285c000cf5f764c3a1ee80213cb4863e344fd49efce7ed28bd1057` |
 
+**30 December 2026 · Nearby exposures.** Transect 30.01, 0.77 km from 30.02, also has 7 cm of topsoil over lapilli and ash. Its 7–14 cm C horizon is on a solifluction lobe with no logged basal contact or eruption date (site line 18, environment 162, soil 454 and 168). [Nicholson, p. 161](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci#page=175) records 6–7 cm of T2 ash grading into soil at AC-05, 1.03 km from 30.02, and 15 cm of T2 including lapilli at AC-04, 1.31 km away. Individual T2 beds correlate poorly beyond 1 km (p. 48). Even if the 5 cm horizon at 30.02 dates to 1931, the drainageway could concentrate or lose tephra. Neither a floor nor a ceiling on original fallout follows.
+
 ## Which fallout is represented at Surprise Cone?
 
 [Browne et al. (2022)](https://doi.org/10.14509/30839), pp. 18–20, Fig. 9 and [Appendix A, row 56](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-A.zip) place ANI-07-00 at 02ANBLB007, on the Surprise Cone rim about 4.9 km east of the 1931 Main Crater. The column separates 50 cm of 1931 deposits from the older Brown Pumice succession below. The authors identify lithic-rich fall with black, tan and banded pumice lapilli beneath breadcrust ballistics. The sample itself represents bombs. It cannot establish the composition or depth of a separate fall layer.

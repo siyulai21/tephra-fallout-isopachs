@@ -379,9 +379,9 @@ def test_hudson_glass_correlations_preserve_section_contacts():
                   if r["EarthChem"] == "yes" and r["SESAR_year"] == "1991" and r["Fitted"] == "yes")
     assert len(linked) == 18
     indirect = read(DATA / "audits/hudson-1991/horizon-links.csv")
-    assert len(indirect) == 20 and {r["SampleFieldID"] for r in indirect} <= linked
+    assert len(indirect) == 22 and {r["SampleFieldID"] for r in indirect} <= linked
     linked.update(r["FieldID"] for r in indirect)
-    assert len(linked) == 38
+    assert len(linked) == 40
     for key in linked:
         bed, = groups[key]
         assert bed["PhaseAttribution"] == "ambiguous"
@@ -457,6 +457,22 @@ def test_sekiyama_wall_contacts_and_positions():
             else:
                 assert row["Kind"] == "interval"
     assert len(positions) == len(set(positions.values())) == 14
+
+
+def test_shibushi_walls_preserve_separate_eruption_intervals():
+    satsuma = sections("sakurajima-satsuma")
+    akahoya = sections("kikai-akahoya")
+    for wall in ("04", "05", "06", "07", "08", "09", "N"):
+        s, = satsuma["P14-SHM" + wall]
+        a, = akahoya["KA-SHM" + wall]
+        assert (s["Lon"], s["Lat"]) == (a["Lon"], a["Lat"])
+        assert s["ThicknessCompleteness"] == a["ThicknessCompleteness"] == "range"
+        assert (s["SectionCompleteness"], a["SectionCompleteness"]) == ("complete", "partial")
+    assert endpoints(satsuma["P14-SHM05"][0]) == (31, 41)
+    assert endpoints(akahoya["KA-SHM05"][0]) == (11, 21)
+    assert endpoints(akahoya["KA-SHMW"][0]) == (5, 14)
+    assert endpoints(satsuma["P14-MIY88"][0]) == (15, 15)
+    assert endpoints(satsuma["GSJ-1A-18"][0]) == (12, 12)
 
 
 def test_satsuma_fall_only_and_profile_bounds():
@@ -738,7 +754,10 @@ def test_kikai_components_and_distal_markers():
     logs = read(DATA / "audits/kikai-akahoya/futagozuka.csv")
     added = {r["SectionID"] for r in logs}
     walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
-    assert len(added - walls) == 11 and not added & (revised | sites | original)
+    shibushi = {f"KA-SHM{i:02}" for i in range(4, 11)} | {"KA-SHMN", "KA-SHMS", "KA-SHMW", "KA-YMD38"}
+    assert shibushi <= added and len(added - walls - shibushi) == 11
+    assert not added & (revised | sites | original)
+    assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
     assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in walls)
     for key in added:
@@ -2201,6 +2220,13 @@ def test_new_registers_cover_every_field_station(slug):
             held, = (row for row in archive["sites"] if row["id"] == key)
             assert held["reading"] == "occurrence_only" and held["reported_fallout_limit_cm"] is None
             continue
+        if slug == "shikotsu-1" and key == "S139":
+            assert Decimal(r["Thickness"]) == 14
+            assert key not in groups and key not in expanded_rows(slug)
+            archive = json.loads((DATA / TABLES[slug]["archive_evidence"]).read_text())
+            held, = (row for row in archive["sites"] if row["id"] == key)
+            assert held["reading"] == "attribution_uncertain" and "M-2-03" in held["inspection"]
+            continue
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
         if slug == "ytt" and key == "T062":
@@ -2685,6 +2711,11 @@ def test_ishikari_open_profiles_and_provisional_correlations():
         bed, = sections(slug)[key]
         assert (bed["SectionCompleteness"], bed["ThicknessCompleteness"]) == ("partial", "minimum")
         assert bed["Limit_cm"] == expanded_rows(slug)[key]["Limit_cm"] == value
+    toya = sections("toya")
+    for key in ("MID-1", "MID-2", "MID-3", "MID-4", "H10-61", "H10-31"):
+        row, = toya[key]
+        assert (row["Phases"], row["SequenceScope"], row["PhaseAttribution"]) == (
+            "U2_ash|U5_U6_ash", "phase_subset", "ambiguous")
     for key in ("S130", "S144"):
         row, = sections("shikotsu-1")[key]
         assert (row["Phases"], row["PhaseAttribution"]) == ("Spfa1_package", "ambiguous")

@@ -101,7 +101,8 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     archive = [*old, "IRG-2020", "K83-SZ", "K83-KR", "H01-GZ", "N00-02",
                *chitose, *taisho, *obihiro, *churui, *tokachi, *kamisatsunai, *taiki]
     archived_ids = set(archive)
-    assert [k for k in current if k in archived_ids] == archive
+    assert "S139" in archived_ids and "S139" not in current
+    assert [k for k in current if k in archived_ids] == [k for k in archive if k != "S139"]
     reported = read_csv(ROOT / "data" / case["reported_file"])
     assert list(current) == [r["EvidenceID"] for r in reported]
     for field in read_csv(ROOT / "data/audits/shikotsu-1/konsen.csv"):
