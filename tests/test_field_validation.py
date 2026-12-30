@@ -33,8 +33,8 @@ def test_source_minimum_uses_survival_probability_not_point_density():
         input_kinds(b"Kind,Thickness,Reported_lower_limit_cm\nmeasurement,20,40\n")
 
 
-def test_published_field_validation_replays_archived_predictions():
-    assert (ROOT / REPORT).read_text(encoding="utf-8") == render(ROOT)
+def test_published_field_validation_replays_archived_predictions(wrapped_root):
+    assert (ROOT / REPORT).read_text(encoding="utf-8") == render(wrapped_root)
 
 
 def test_catalogue_refuses_to_relabel_an_existing_map():
@@ -44,12 +44,18 @@ def test_catalogue_refuses_to_relabel_an_existing_map():
         catalogue_row(changed)
 
 
-def test_catalogue_uses_geographic_field_qualifiers_only():
+def test_catalogue_uses_geographic_field_qualifiers_only(wrapped_root, monkeypatch):
+    from benchmarks.wrapped_angular import catalogue
+
+    monkeypatch.setattr(catalogue, "ROOT", wrapped_root)
     with (ROOT / REPORT).open(encoding="utf-8") as handle:
         field = {r["eruption"]: r for r in csv.DictReader(handle)
                  if r["design"] == "geographic" and r["fold"] == "mean"}
     # Compare the tabulator with the independent, retained fold scores.
-    volumes = {record["slug"]: catalogue_row(record) for record in wrapped_records(datasets())}
+    volumes = {}
+    for record in wrapped_records(datasets()):
+        path = wrapped_root / "data" / record["file"]
+        volumes[record["slug"]] = catalogue_row(dict(record, path=path))
     assert volumes.keys() == field.keys()
     for slug, row in volumes.items():
         expected = field[slug]
@@ -182,8 +188,8 @@ def test_paired_scores_and_exact_median_error_arithmetic():
         fv.mean_log_ratio([1 + 1 / big])
 
 
-def test_matched_catalogue_and_influence():
-    results = fv.paired(ROOT)
+def test_matched_catalogue_and_influence(wrapped_root):
+    results = fv.paired(wrapped_root)
     dg = results["distal-geographic"]
     overall = dg["pooled"]
     assert len(dg["surveys"]) == 38
@@ -234,10 +240,10 @@ def test_matched_catalogue_and_influence():
         assert (198 * previous[key] - 10 * alaska[key]) / 188 == pytest.approx(earlier)
 
 
-def test_depth_stress_changes_bounds_only():
+def test_depth_stress_changes_bounds_only(wrapped_root):
     with pytest.raises(ValueError, match="factor"):
-        fv.paired(ROOT, F(99, 100))
-    result = fv.paired(ROOT, F(21, 20))["distal-geographic"]
+        fv.paired(wrapped_root, F(99, 100))
+    result = fv.paired(wrapped_root, F(21, 20))["distal-geographic"]
     s = result["sensitivity"]
     assert result["pooled"]["point_loss"] == pytest.approx(.1405072567)
     assert result["pooled"]["point_error"] == pytest.approx(.0742025715)

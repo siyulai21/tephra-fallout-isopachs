@@ -66,8 +66,8 @@ def test_corrupt_reconstruction_fails(problem):
         list(c.summaries(rows, saved, plan, kinds))
 
 
-def test_signed_folds_and_published_table():
-    rows = c.audit()
+def test_signed_folds_and_published_table(wrapped_root):
+    rows = c.audit(wrapped_root)
     assert c.render(rows) == (c.ROOT / c.RESULT).read_bytes()
     c.check_pages(c.ROOT, rows)
     ytt = next(

@@ -43,19 +43,44 @@ def published_artifacts():
 
 @pytest.fixture
 def mocho_replay(tmp_path, monkeypatch):
-    """Reconstruct the original cone reference only for the signed volume studies."""
+    """Reconstruct both original tables for studies signed at the former cone reference."""
     from benchmarks import mocho_airfall
 
     def survey(slug):
-        name = f"{slug}-field-sections-fitting.csv"
         with monkeypatch.context() as archive:
             archive.setattr(mocho_airfall, "VENT", (-72.027, -39.927))
-            content = mocho_airfall.build(slug)[mocho_airfall.ROOT / "data/inputs" / name]
-        path = tmp_path / name
-        path.write_bytes(content)
-        return path
+            tables = mocho_airfall.build(slug)
+        for role in ("reported", "fitting"):
+            name = f"{slug}-field-sections-{role}.csv"
+            (tmp_path / name).write_bytes(tables[mocho_airfall.ROOT / "data/inputs" / name])
+        return tmp_path / f"{slug}-field-sections-fitting.csv"
 
     return survey
+
+
+@pytest.fixture
+def wrapped_root(tmp_path, mocho_replay):
+    """Give archived comparisons their original survey pairs without changing the registry."""
+    from benchmarks.wrapped_angular import wrapped_records
+    from scripts.source_fixtures import ROOT
+    from src.empirical_isopach.core.catalog import datasets
+
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("comparisons", "eruptions", "data/datasets.json"):
+        (tmp_path / name).symlink_to(ROOT / name, target_is_directory=(ROOT / name).is_dir())
+
+    # Pirehueico already has its earlier edition registered in previous_inputs.
+    for record in wrapped_records(datasets()):
+        original = record["slug"] in {"mocho-neltume", "mocho-huilo", "mocho-enco"}
+        if original:
+            mocho_replay(record["slug"])
+        for role in ("file", "reported_file"):
+            if role in record:
+                path = data / record[role]
+                path.parent.mkdir(exist_ok=True)
+                path.symlink_to(tmp_path / path.name if original else ROOT / "data" / record[role])
+    return tmp_path
 
 
 @pytest.fixture
