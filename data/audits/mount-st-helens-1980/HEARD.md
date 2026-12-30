@@ -1,6 +1,8 @@
 # Mount St. Helens ash in the Goat Rocks soil pits
 
-[Hanford and Horn Rapids](hanford.md) · Two May 18 estimates add intervals at the plume margin. The survey now has 288 locations and the register 301 readings at 291 sections.
+[Hidden Lake deep](preserved-beds.md#hidden-lake-deep-idaho) · One preserved minimum in Idaho brings the survey to 289 locations and the phase register to 302 readings at 292 sections.
+
+[Hanford and Horn Rapids](hanford.md) · Two May 18 estimates added intervals at the plume margin in the 288-location edition.
 
 [All 16 pits and coordinates](heard.csv) · [Earlier soil survey](cutler.md) · [Field reconciliation](README.md)
 

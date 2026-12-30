@@ -2,17 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "c081744e062c4145e35312684450e8169f19097bce626b0e7f2e069e51ab4bf3"
+      "sha256": "d8165ab5964977431885d200597e649a8482a853372b972d02d3128e7c3705be"
     }
   },
-  "fitting_sha256": "aa27f35d230da142b70108769767bc60526a75438b8ee703737b1b1f2506af5c",
-  "rows_fitted": 48,
-  "distinct_fitted_coordinates": 46,
+  "fitting_sha256": "b5ef36718a814efed5ef391b18eb84b21f3de0c5bd844b78883275ae248340e8",
+  "rows_fitted": 51,
+  "distinct_fitted_coordinates": 49,
   "reported_events": {
     "upper_limit": 10,
-    "measurement": 27,
+    "measurement": 28,
     "interval": 8,
-    "lower_limit": 3
+    "lower_limit": 5
   },
   "vent_lonlat": [
     -121.113,
@@ -22,12 +22,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 45,
-      "partial": 3
+      "complete": 46,
+      "partial": 5
     },
     "phase_rows": {
-      "complete": 46,
-      "partial": 3
+      "complete": 47,
+      "partial": 5
     }
   },
   "phase_units": [
@@ -102,14 +102,21 @@
     "Morgan et al. GSA Bulletin via UNL": "84f0840901fad45a4258bab2d55eac92da5ba1c7ed369c40297a5a84e013a392",
     "Brunelle and Whitlock NOAA usbkl001": "15e5fddd5297cee5a431d3f82b2f74ba3949fc926666d04c69c9e657ac180c1b",
     "Mehringer, Sheppard and Foit 1984 Crossref abstract": "c779383e4564bc74ae122a72bc5c8860853974a7ac0447bbe3b43affcef3efee",
-    "Mehringer et al. 1984 Cambridge abstract S003358940001629X": "8c75ec5311238b4cd013d6757124dc2cf7fe51506574d2795b78f73ebc6b0ba1"
+    "Mehringer et al. 1984 Cambridge abstract S003358940001629X": "8c75ec5311238b4cd013d6757124dc2cf7fe51506574d2795b78f73ebc6b0ba1",
+    "Bégét 1982 OFR 82-830, Skagit River History scan": "b32bd38ce34c58409021bd588c61eaffcda62537f0087d13b1c4b85ce29b5db0",
+    "USGS HTMC 241545": "a1db30bf81f98c8c64853d1bc65d4684b4a03073c13cf95bb4d76881a280e40f",
+    "USGS HTMC 244343": "fce47f5e1c4920015bfe908ebee285e6479ad05c3f1be5eb5909f9a4d953c401",
+    "USGS HTMC 244086": "5a00ef33799d0a46f3550f10834574a5cc978b8a16e6eb6d538a6dadd79cec96",
+    "USGS HTMC 241305": "1b972c4ea58e51c0e082962cfbc8f6d3a1de7141b4e876fe45199b3c5beb9770",
+    "USGS HTMC 241286": "a4f210cc4f7b746b65fe9813adc77abcdbe70b1619649da721ec7b117173bfe4"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "c081744e062c4145e35312684450e8169f19097bce626b0e7f2e069e51ab4bf3",
-    "inputs/glacier-peak-g-phases.csv": "04cb7ab47d38407d7cb5712215cd393e50d2b119f6b4c47a34a1dc63991c857a",
-    "audits/glacier-peak-g/stations.csv": "b03741ccfb730555c371cc12b2fd09bff156f361a217eb6a565581bf20e1c8f0",
+    "inputs/glacier-peak-g-reported.csv": "d8165ab5964977431885d200597e649a8482a853372b972d02d3128e7c3705be",
+    "inputs/glacier-peak-g-phases.csv": "4a70dc2b3b65e7a8b3df3a5c64f92b4b5245e53350f51f6991dc5f40f9dfb7e8",
+    "audits/glacier-peak-g/stations.csv": "03967214ffffca810588e01c59f610b235812e6411d32983201c874438e82001",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
-    "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c"
+    "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
+    "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5"
   },
   "accounts": "audits/glacier-peak-g/README.md"
 }

@@ -2,17 +2,17 @@
 
 [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-b/Single) · [Results and validation](../../../eruptions/glacier-peak-b/README.md) · [Reported sections](../../inputs/glacier-peak-b-reported.csv) · [Survey input](../../inputs/glacier-peak-b-fitting.csv) · [Phase register](../../inputs/glacier-peak-b-phases.csv) · [Station decisions](stations.csv) · [Sources and hashes](provenance.json) · [Sensitivity](sensitivity.csv)
 
-**Steered Phase Shapes Single estimates 15.77 km³ of bulk airfall** from 26 sections at 24 positions. The extrapolation beyond 0.707 cm adds 6.29 km³ (39.9%). Many eastern beds could instead be G. Removing the six Wyoming beds explicitly labelled B or G gives 12.10 km³. Withholding the western block leaves too little information to fit Single. The spatial score thus excludes the three thickest observations.
+**Four measured sections east of Glacier Peak bring the B inventory to 30 sections at 28 positions.** The closest section exposes more than 200 cm of pumice. The log ends within B, so this is a minimum. See the [original logs and positions](#proximal-sections) and [current results](../../../eruptions/glacier-peak-b/README.md).
 
 ## Eruption boundary
 
 The [USGS eruption history](https://www.usgs.gov/volcanoes/glacier-peak/science/eruption-history-glacier-peak) distinguishes six explosive eruptions late in the Pleistocene. [Porter (1978)](https://doi.org/10.1016/0033-5894%2878%2990011-X) documents intervening beds and different dispersal directions. [Carrara (1989)](https://doi.org/10.3133/b1902), pp. 9–10 and fig. 4, describes distinct G and B plumes and identifies B toward Lost Trail and Cub Creek. [Kuehn et al. (2009)](https://doi.org/10.1016/j.yqres.2008.11.003) give 13,710–13,410 cal yr BP as a shared two-sigma age bracket. The chronology alone cannot distinguish the eruptions.
 
-This edition takes the entire younger **B** fall. The Phelps Creek section records B above T, M, N–C–F, [G](../glacier-peak-g/README.md) and I. Those other beds, including the chemically distinct Irvine deposit, supply no thickness to B. No source resolves an internal package of B that can be mapped independently. The three western B totals use `ALL` and `cumulative_all`. The 23 distal sections retain `undifferentiated_distal` with ambiguous B attribution in 21. No internal pulse can be assigned even at Wildcat and Williams. There is one Single layer and no joint interpretation.
+This edition takes the entire younger **B** fall. The Phelps Creek section records B above T, M, N–C–F, [G](../glacier-peak-g/README.md) and I. Those other beds, including the chemically distinct Irvine deposit, supply no thickness to B. No source resolves an internal package of B that can be mapped independently. Seven western B records use `ALL` and `cumulative_all` for the named bed. One has an open lower limit. The 23 distal sections retain `undifferentiated_distal` with ambiguous B attribution in 21. No internal pulse can be assigned even at Wildcat and Williams. There is one Single layer and no joint interpretation.
 
 ## Inventory and coordinates
 
-Read the [Kuehn station table S1](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup001.pdf) alongside [glass analyses S2](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup002.pdf) and [dated horizons S3](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup003.pdf). The publisher declined fresh supplement requests. I re-extracted S1 from the archived copy and used the earlier S2 and S3 text extractions. The [shared inventory](../glacier-peak-g/stations.csv) retains S1 page, N, positive W, bed and literal thickness cell for every key. Join by Key to the [B decisions](stations.csv) for depth to base in metres and the B selection. The 135 numbered sites skip 64 and 110, site 51 adds two more logs and u01–u21 are unnumbered. Of 158 records, 20 contribute, 30 lack a B width, 58 concern other beds, 29 are unresolved and 21 have explicit holds. Six further sections come from Morgan and Larsen.
+Read the [Kuehn station table S1](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup001.pdf) alongside [glass analyses S2](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup002.pdf) and [dated horizons S3](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup003.pdf). The publisher declined fresh supplement requests. I re-extracted S1 from the archived copy and used the earlier S2 and S3 text extractions. The [shared inventory](../glacier-peak-g/stations.csv) retains S1 page, N, positive W, bed and literal thickness cell for every key. Join by Key to the [B decisions](stations.csv) for depth to base in metres and the B selection. The 135 numbered sites skip 64 and 110, site 51 adds two more logs and u01–u21 are unnumbered. Of 158 records, 21 contribute including the Carne match, 29 remain occurrences without a B width, 58 concern other beds, 29 are unresolved and 21 have explicit holds. Morgan and Larsen supply six more sections. Bégét supplies the width at Carne and three more sections.
 
 Read each multi-line cell horizontally and keep the **cm** column separate from depth in **m**. Preserve approximate readings in the notes, including each of the six separate ~1 cm entries. Blanks, depths, names, sample codes and occurrences carry no implied thickness. Elkwater sample B is G. Cold Springs Canyon conflicts with UA1409 G. Yakima Canyon's 1.1 and the offshore TT063-13 interval 4.01–4.05 are in the depth column. No contour supplied an observation.
 
@@ -20,11 +20,11 @@ Use the [Glacier Peak summit](https://volcano.si.edu/volcano.cfm?vn=321020) at 4
 
 ## How each section enters
 
-The section flag describes local preservation. For all 26 I judge the reported B horizon to be captured, conditional on its identification and on retention at the site. This includes ceilings where the recovered material may exceed primary deposition. None of the retained logs reports a missing B contact from erosion, excavation or a core ending in the ash. A bounded thickness need not be a precise primary measurement. The fit uses 14 measurements, three ranges and nine upper limits.
+The register contains 17 measurements, three ranges, nine upper limits and one minimum. In 29 sections the log supports a complete B horizon, conditional on attribution and retention. This includes ceilings where recovered material may exceed primary deposition. The Chocolate Glacier log ends within B. Preserve the open minimum in the phase and reported tables. The fitting CSV marks the endpoint for survey replay only.
 
 ### Washington and Montana
 
-* Trinity (116) has 111 cm of B, UA147, above T. The detailed succession and finite thickness support using the full bed despite incomplete information on cover. Its position is 128 m from Trinity and 19.95 km from the vent. It is the only section within 80 km.
+* Trinity (116) has 111 cm of B, UA147, above T. The detailed succession and finite thickness support using the full bed despite incomplete information on cover. Its position is 128 m from Trinity and 19.95 km from the vent. Four more sections now lie within 80 km.
 * Chelan Falls and Orondo (76 and 103) report about 30–40 and 18 cm of B. Gough's separate B identifiers T-1.2.4 and T-2.4.1, the underlying M and G beds and charcoal 95 and 75 cm above B (S3 Beta-61557 and Beta-66788) support complete sections. They are 17.805 km apart despite the repeated **G** key T-1.2.6. Town centres are 5.19 and 3.74 km away. Neither point was moved to the town.
 * [Foit et al. (1993)](https://doi.org/10.1139/e93-042) report two Glacier Peak beds at Kearns, Lost Trail, Marys, Wildcat and Williams and caution that conventional microprobe chemistry alone does not identify B. Use the upper bed with the separate G below and sediment above. S3 places dated material around the pairs. Keep Kearns' third, basal trace separate. Wildcat falls within Neotoma site 10416. Williams lies 2.25 km from the lake centre, in the fen locality. S2 calls UA1292 distal B. At Wildcat the B ceiling is 0.2 cm, distinct from the 0.1 cm G ceiling.
 * The three Marys logs share S1's rounded coordinates 0.53 km from Lolo Pass. S3 WSU-4260 and WSU-3866 concern separate cores. Core 1 has possible rewash at 3.36 m above B at 3.55 m. Core 2 lists B and G depths only 2 cm apart despite a G minimum over 5 cm. Do not derive a width from that spacing. Retain the explicit 5 and 10 cm B readings as conditional ceilings because both could include focusing relative to the nearby fen (<0.2 cm). Leave the upper rewash out. Keep all three IDs together in each split.
@@ -60,63 +60,39 @@ English searches used Glacier Peak B, GP-B, Phelps Creek, Late Wisconsin tephra,
 
 The [Sheep Mountain study](https://doi.org/10.1016/0033-5894%2884%2990087-5) reports **8 mm** of graded G and an overlying 8 mm redeposit. S1 lists 8 cm there. The [G audit](../glacier-peak-g/README.md#field-changes) now carries the 0.8 cm primary bed. No Sheep Mountain bed enters B. In the combined download the primary width at Frank–Dot cites Morgan. Pole Creek has a direct thesis link in the citation with no verified primary DOI.
 
-## Proximal sections awaiting verification
+## Proximal sections
 
-The [29 December 2026 handoff](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8201064133)
-transcribes seven widths from [Bégét (1982), OFR 82-830](https://doi.org/10.3133/ofr82830).
-The [location worksheet](locator.csv) pairs each **unverified** reading with a trial position.
-Page numbers refer to the report PDF. The USGS file and archived scan were inaccessible.
-Kuehn S1 p. 4, u08 confirms both units at Carne Mountain but supplies no width.
-Check the [report](https://pubs.usgs.gov/of/1982/0830/report.pdf) or the 1981 Washington
-thesis (QE3 B416j 1981) for contacts, preservation, orientation and cut locations before
-changing either inventory. No trial point enters the catalogue.
+On 30 December 2026 we checked the [original scan](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf) of [Bégét (1982), USGS OFR 82-830](https://doi.org/10.3133/ofr82830) against the two Kuehn inventories. The [worksheet](locator.csv) links the four cuts to seven measurements or limits, each in its own eruption. Printed pages are four below PDF page numbers. The first three logs use centimetres and the last uses metres.
 
-**Location tests.** Reproject the USGS historical GeoPDFs at 200 dpi into WGS84 UTM
-zone 10N. Read the approximate sheet controls in metres, then convert the offsets to
-longitude and latitude. The digits allow repetition of the test. They overstate field precision.
+| Section and printed page | G | B | Evidence for preservation |
+|---|---|---|---|
+| [1, Carne Mountain, p. 10](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf#page=14) | Unit 1 >70 cm | Unit 7, 40 cm | Log ends in G below N. B lies above T and beneath 30 cm of colluvium. The 1.5 cm in the B description is mean clast diameter. |
+| [2, Buck Creek Pass, p. 11](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf#page=15) | Unit 1 >100 cm | Unit 7, 120 cm | Log ends in G below N. A separate 19 cm of reworked cover overlies B. |
+| [4, Chocolate Glacier, pp. 20–21](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf#page=24) | Unexposed | Unit 1 >200 cm | The lowest exposed unit is pumice lapilli and bombs. Exclude the ash-cloud deposits above it and all reworked pumice. |
+| [15, Chocolate Creek, pp. 51–52](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf#page=55) | Unit 6, 1.80 m | Unit 15, 2.10 m | Both beds drape conformably and dip 10–20° east. The erosional break lies above unit 16. |
 
-* §1, p. 14. [Holden](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Holden_241545_1949_62500_geo.pdf) and [Trinity](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Trinity_244343_1988_24000_geo.pdf) show headwaters and trails.
-  The description of a stream cut 30 m south of the trail leaves multiple possibilities.
-  Use u08 once, keeping the Trinity station separate.
-* §2, p. 15. Use the [Suiattle Pass](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Suiattle%20Pass_244086_1988_24000_geo.pdf) trail junction checked against Holden.
-  The identity of the historic paths still needs confirmation.
-* §§4 and 15, pp. 24–25 and 56. On [Glacier Peak](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Glacier%20Peak_241305_1950_62500_geo.pdf) use a trial point
-  southeast of the 6549 ft label and trace Chocolate Creek from the old crossing.
-  Verify the spot height, direction of offset and crossing. Treat the two cuts as a group.
+For sections 1 and 2, distinct finite B widths between T and colluvium support a complete bed by inference. No erosion of B is logged, though reworking of the cover leaves some risk of loss. Page 7 describes minor breaks within set M and no soil or weathering in the late-glacial sequence at Buck Creek Pass. Exclude the N–C–F, M and T beds from both eruptions. At section 15, retain the logged thicknesses without a dip correction because the measurement orientation is unspecified. B includes an 8 cm basal zone with clay and silt in the matrix. Bégét groups it with the otherwise commonly openwork lapilli. The intervening tephras (units 7–14) belong to neither named bed here. Exclude the underlying ash-cloud beds 4–5 and overlying ash 16. Section 4 provides no constraint on G.
 
-**Conditional SPS volumes (km³).** Append each unit to its own register once, with
-the three open minima as partial lower limits and the four finite widths as complete
-measurements. Exclude intervening ash and leave G absent at §4. Hold the vent and
-estimator fixed. Each alternative below starts with all trial readings.
+### Historical positions
 
-| Scenario | G | B |
-|---|---:|---:|
-| Published, no trial readings | 70.91 | 15.77 |
-| All trial readings | 32.81 | 36.42 |
-| Omit §15 | 31.19 | 37.06 |
-| Omit both Chocolate cuts | 31.19 | 21.91 |
-| Shift together N, E, S or W by the worksheet distances | 32.18–33.46 | 36.05–36.80 |
-| Assume vertical widths on a 20° slope at §15, multiply by cos 20° | 32.83 | 36.32 |
-| Exclude the 8 cm matrix-rich base of B at §15 | 32.81 | 36.36 |
+The locations reproduce the prose offsets to the precision of a locality. No field coordinates are available. Reproject the linked USGS GeoPDFs at 200 dpi to WGS84 UTM zone 10N with bilinear resampling. The worksheet records approximate controls in metres and the geographic proxies. Its test distances describe shifts for sensitivity, without assigning a statistical error.
 
-The open B minimum at §4 has appreciable leverage. The cardinal offsets test sensitivity
-to location alone. With all trial readings, the segmented tails still contribute 23.52 km³
-for G and 17.11 km³ for B. Predicted G at Dome and Frank–Dot remains 12.92 and
-12.84 mm, respectively. B gives 6.03 and 5.88 mm. Each exceeds the entire 1–2 mm
-bed reported at its [Yellowstone Lake core](../glacier-peak-g/README.md#southeast-transects).
-Do not count these beds a second time in G. The volume response cannot confirm a field reading.
+* **Carne Mountain, 22.72 km from the vent.** Page 7 says northwest of Carne and 24 km east of Glacier Peak. The section heading says southwest and about 20 km. [Holden, 1949](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Holden_241545_1949_62500_geo.pdf) places the old trail south of the 7,085 ft lookout. [Trinity, 1988](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Trinity_244343_1988_24000_geo.pdf) shows the headwater southwest of that summit. Use the stream near the cirque floor about 0.7 km SW as in the log. The mapped trails differ, so the reported 30 m southward offset cannot fix a unique cut. Northwest toward Box Creek lacks a comparable trail by the stream near that distance. S1 p. 4, u08 cites Bégét (1984) and gives the same cirque and bed order at 48.09° N, 120.81° W, 626 m from this proxy. Count the locality once. S1 gives no second width or independent exposure. Trinity Mine is 3.17 km away and has a different succession.
+* **Buck Creek Pass, 11.79 km.** The log gives 12 km east, versus 8 km on p. 7. On [Suiattle Pass, 1988](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Suiattle%20Pass_244086_1988_24000_geo.pdf) follow the junction at the saddle between Flower Dome and Helmet Butte, near BM 5787. Offset 100 m southeast as described. Holden also shows paths converging at this pass. Neither sheet establishes the historic trail numbers 1513 and 787.
+* **Chocolate Glacier, 4.17 km.** Use the cross marking 6,549 ft on the cited [Glacier Peak 15-minute sheet, 1950](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Glacier%20Peak_241305_1950_62500_geo.pdf). The previous trial used the numerals farther east. Move 250 m southeast from the cross. The corresponding [Glacier Peak East, 1988](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Glacier%20Peak%20East_241286_1988_24000_geo.pdf) spot height is about 32 m from the earlier mark and a headwater lies just south of the proxy. The reported kilometre south of the ice terminus is approximate and the ice margin changes.
+* **Chocolate Creek, 6.04 km.** The 1950 sheet shows the Suiattle River trail crossing the channel. Trace the mapped bends about 1.2 km upstream and place the site on the south bank. The 1988 trail ends north of the creek here. Channel and trail changes limit precision. The two Chocolate exposures are 2.45 km apart with distinct overburden. Keep them separate and test their joint omission.
 
-## Map and validation
+### Additional leads
 
-I checked the 76, 560 and 3,900 km relief tiers with and without stations. All eight 0.5–64 cm levels close. The 64 cm loop reaches about 37 km, supported by Trinity alone at the thick end (111 cm observed, 99.8 fitted). Single fits 17.3 cm at Chelan Falls versus 30–40 observed. Wildcat is 2.36 cm against a 0.2 cm ceiling. The 1 cm loop reaches about 577 km ESE and misses 9 of 12 qualifying measurements. The 0.5 cm loop reaches 953 km toward 110° and encloses 18 of 26 sections. It misses four nominal 1 cm beds in Wyoming. The fit carries a limited-perimeter warning. At Frank–Dot and the dome the fit is about 0.53–0.54 cm, greater than the observed 0.1–0.2 cm. All positions lie between 102° and 132° from the summit after rounding. The opposite flank and crosswind return of the contours have little direct support.
+Searching all measured sections for pumice, late Pleistocene tephra and layers G and B found no further site-specific G or B widths. Section 3 unit 1 is reworked colluvium. Section 12 includes pumice-bearing flows. The eastern White Chuck cinder cone mantle reaches 50 cm locally, but p. 58 leaves the number and identity of contributing eruptions unresolved. Page 61 gives altitude limits on the northern, southern and eastern flanks. Neither these occurrences nor the regional values in table 1 or figures 3 and 19 provide individual widths. The 1981 Washington thesis (QE3 B416j 1981), Bégét's later field reports and the original several dozen stations mentioned on p. 7 remain leads for other logs or better positions.
 
-The full-resolution GSHHG mask returns water for the two Yellowstone Lake holes and Alder. Small inland water bodies, fens and shore sites including Jenny, Taggart, Lewis and Cub Creek are generalized as land there. The core registers, site maps and local controls take precedence. No shoreline or station was shifted. The atlas groups 26 sections at 24 locations and preserves all three Marys records. Checks covered the extent with the vent, name and ID searches, popup citations, censored qualifiers, map predictions and both observation and bed downloads.
+## Earlier map and validation
 
-The [primary results](../../../eruptions/glacier-peak-b/README.md) give mean absolute log errors of **0.726** across 11 of 14 measured beds in spatial blocks and **1.058** for all five distal measurements. The unsupported block includes the three near sections, Wildcat, Williams and all three Marys logs. The two scored ranges average 1.414. Five scored block ceilings and the one outer ceiling have zero violation. Jenny stations can straddle blocks. Neither split is independent validation of a new lake basin.
+The [previous 26-section fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/eruptions/glacier-peak-b/README.md) gave 15.77 km³, including 6.29 km³ in the tail. Its spatial validation omitted the western block for lack of support, and the score covered 11 of 14 measurements. See the [earlier map checks and conditional trials](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/data/audits/glacier-peak-b/README.md#map-and-validation). The current register supersedes those trial positions at Carne Mountain and Chocolate Glacier.
 
-## Sensitivity and replay
+## Earlier sensitivity and replay
 
-The [69 runs](sensitivity.csv) fix the data choices, splits and thresholds before fitting. Reconstruct the registered phase table with `joint_sps.evidence.reconstruct` using default resolution. Evaluate the segmented Single at all original positions, including any withheld one. R1 and R2 use maximum outer crossings in the fitted projection. V, R1 and R2 flag changes above 20% relative to base. A local flag means a factor above two at any position. Blank results marked unsupported have no fitted field. No scenario determined the accepted reading.
+The [69 runs](sensitivity.csv) refer to the previous 26 sections. Reconstruct the [earlier phase table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/data/inputs/glacier-peak-b-phases.csv) with `joint_sps.evidence.reconstruct` using default resolution. Evaluate the segmented Single at all original positions, including any withheld one. R1 and R2 use maximum outer crossings in the fitted projection. V, R1 and R2 flag changes above 20% relative to base. A local flag means a factor above two at any position. Blank results marked unsupported have no fitted field. No scenario determined the accepted reading.
 
 * Omit the listed IDs for each individual or group deletion. Single omissions span 15.18–22.89 km³. Wildcat has the greatest upward effect when removed. Removing all Wyoming, all ambiguous attributions or the proximal three leaves no supported estimate. Removing all upper limits gives 19.91 km³.
 * `old-pole` and `old-fd` replace the respective logs with S1's 3 cm, giving 18.40 and 18.38 km³. Both together give 24.27. `pole-1` uses rounded depths. `inventory-fixes` restores S1 coordinates for Alder and FD. `vent` and `registration` shift the vent or all sites 2 km in the named direction. Both sets stay within 15.34–16.44 km³.
