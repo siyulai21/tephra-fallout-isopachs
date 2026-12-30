@@ -372,7 +372,8 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
         rows = {r["EvidenceID"]: r for r in csv.DictReader(f)}
     with (root / record["audit"]).with_name("utm.csv").open(encoding="utf-8", newline="") as f:
         native = list(csv.DictReader(f))
-    assert len(native) == 81 and len(rows) == 85
+    assert len(native) == 81
+    assert rows.keys() - {r["SectionID"] for r in native} == {"MP", "WSW", "HE", "F4", "LM"}
     assert all(row["Kind"] == "lower_limit" for row in rows.values())
     grid = Transformer.from_crs(26716, 4326, always_xy=True, allow_ballpark=False,
                                 area_of_interest=AreaOfInterest(-87., 12.3, -86.6, 12.65))
@@ -392,7 +393,7 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
                                atol=5.1e-7, rtol=0)
     with (root / record["audit"]).with_name("controls.csv").open(encoding="utf-8", newline="") as f:
         controls = list(csv.DictReader(f))
-    assert len(controls) == 11 and "F1" not in rows and "F2" not in rows
+    assert len(controls) == 12 and "F1" not in rows and "F2" not in rows
     hotel = [r for r in controls if r["Station"] == "HE"][:3]
     assert all(a["window_end_local"] <= b["window_start_local"] for a, b in zip(hotel, hotel[1:]))
     assert sum(float(r["thickness_printed"]) for r in hotel) / 10 == float(rows["HE"]["Limit_cm"])
@@ -402,7 +403,10 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
             lonlat = grid.transform(float(point["UTM16N_NAD27_E_m"]), float(point["UTM16N_NAD27_N_m"]))
             np.testing.assert_allclose(lonlat, [float(rows[point["Station"]][k]) for k in ("Lon", "Lat")],
                                        atol=5.1e-7, rtol=0)
-    assert len(table.readings) == 87
+    assert len(table.readings) == len(rows) + 2  # WSW has three distinct readings
+    front, = [r for r in controls if r["Station"] == "LM"]
+    assert front["reported_cm"] == rows["LM"]["Limit_cm"] == "5"
+    assert {r.phases for r in table.readings if r.section == "LM"} == {"A+B+M|A+M|B+M|M"}
     assert {r.phases for r in table.readings if r.section == "HE"} == {"M"}
     assert {r.phases for r in table.readings if r.section == "WSW"} == {"A", "B", "M"}
     assert {r.phases for r in table.readings if r.section == "MP"} == {"P"}
@@ -412,7 +416,7 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
         ("phase_subset", "ambiguous", "A+B+M|A+M|B+M|M")
     }
     op = design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)
-    assert len(op.operators) == 87 and not op.unresolved
+    assert len(op.operators) == len(table.readings) and not op.unresolved
 
 
 def test_sii_aks_reconcile_survey_positions_and_fall_qualifiers():

@@ -8,17 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Excavations and lava cover
+
+[23 readings at 13 sections](../../data/audits/field-sections-2026-12-30.md). Kikai D maps for the first time, with 96% of its volume extrapolated and one of nine withheld D readings predictable. Seek independent distal D logs. The matched Single outer error rises after the join, while Joint improves. Check pit coordinates above Half Cone and the origin of scoria at Cerro La Mula. [Reventador town reports](../../data/audits/reventador-2002/towns.md) supply no thickness.
+
 ## Handover on 30 December 2026 UTC · Road cuts and excavation logs
 
 [49 sections added, 16 revised and 15 source checks](../../data/audits/section-review-2026-12-30.md). Keep the eight Kiriki trench logs separate at their site proxies. Seek surveyed offsets and test any ties to regional phases before naming them. The early An-ei reports give minima and 74% of Single comes from the tail.
 
 Seek measured bulk densities or separate airfall widths at [Kaingaroa](../../data/audits/taupo-232/PULLAR.md), particularly sections 6 and 19. The 31 conditional ceilings do little to test the distal field. Taupō spatial error rises on matched holdouts. Check the historic Terraces Hotel quarry and Waitahanui cliff against Smith's sections.
-
-## Handover on 30 December 2026 UTC · Distal markers and field profiles
-
-[22 sections added, one relocated](../../data/audits/field-checks-2026-12-30.md). Check the link from the printed Aso-4 range to [Betsukai](../../data/audits/Aso-4/occurrence-review/kenebetsu.md). Single falls from 697.57 to 599.47 km³ and misses all three intervals. Resolve the glass sample identity at [La Discordia](../../data/audits/aguilera-a1/DISCORDIA.md) before relying on the southern A1 lobe.
-
-Seek the original logs for nine conditional [Mazama ceilings](../../data/audits/Mazama/CORE-LOGS.md) and hole locations for Excelsior and Watchtower. Keep Iwaya's AT and K-Ah separate from the intervening U-Oki. Check wind redistribution at the Sunset soil pits and the early Lengai relic at Engare Sero-South.
 
 ## Session cadence
 

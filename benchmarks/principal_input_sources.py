@@ -225,8 +225,9 @@ def provenance_reader(slug):
             figure = "8b" if "Fig. 8b" in source else "6"
             label = f"Fernández-Turiel et al. (2019) · Fig. {figure}"
         elif slug == "cerro-negro-1995":
-            label = {"MP": "GVP (1995) · town", "WSW": "Hill et al. (1998) · bearing"}.get(
-                identity, "Hill et al. (1998) · survey")
+            label = {"MP": "GVP (1995) · town", "WSW": "Hill et al. (1998) · bearing",
+                     "HE": "INETER (1995) · Hotel Europa", "F4": "INETER (1995) · F4",
+                     "LM": "INETER (1995) · La Mula"}.get(identity, "Hill et al. (1998) · survey")
         elif slug == "sii-aks-1700":
             label = ("Osman et al. (2026) · S1" if identity.startswith("T")
                      else "Gallo (2018) · Fig. 3.3")

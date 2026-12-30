@@ -1,8 +1,8 @@
 # Cerro Negro, Nicaragua · 1995 fall deposit
 
-**Every one of the 85 sections provides a minimum for the full sequence.** Most of the evidence describes a western deposit from November and early December. Only one depth constrains the separate northern ash of June. The surface describes the deposits recovered from those windows. It cannot resolve the mass of every burst.
+**Every one of the 86 sections provides a minimum for the full sequence.** Most of the evidence describes a western deposit from November and early December. Only one depth constrains the separate northern ash of June. The surface describes the deposits recovered from those windows. It cannot resolve the mass of every burst.
 
-[Case and maps](../../../eruptions/cerro-negro-1995/README.md) · [83 locations on 16 plates](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cc88d77707dea45c151218f0f8aaba049f6127f5/eruptions/cerro-negro-1995/observations/README.md) · [Source values](../../inputs/cerro-negro-1995-reported.csv) · [Fit input](../../inputs/cerro-negro-1995-fitting.csv) · [85 phase readings](../../inputs/cerro-negro-1995-phases.csv) · [Checksums](provenance.json)
+[Case and maps](../../../eruptions/cerro-negro-1995/README.md) · [83 locations on 16 plates](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cc88d77707dea45c151218f0f8aaba049f6127f5/eruptions/cerro-negro-1995/observations/README.md) · [Source values](../../inputs/cerro-negro-1995-reported.csv) · [Fit input](../../inputs/cerro-negro-1995-fitting.csv) · [88 phase readings](../../inputs/cerro-negro-1995-phases.csv) · [Checksums](provenance.json)
 
 ## What the layers record
 
@@ -31,7 +31,7 @@ The 5 km break in the previous register described where the early beds were conc
 * [Van Wyk de Vries, 25–26 November field report](https://www.geo.mtu.edu/volcanoes/central_america/nicaragua/cerro_negro/updates/cerro_negro.002.html) places ash reports at León and Corinto before the sustained plume. The observer encountered a lull near León at 09:30 on the 25th. This evidence allows early ash well beyond 5 km. Neither report identifies an individual K station or resolves the two early beds.
 * Use `A+B+M|A+M|B+M|M` for all 81 K sections. M is inferred from the plume survey designation. The alternatives retain the uncertainty about earlier fallout. Preserve the 47 local package measurements and the 34 distal minima without assigning shares. The nominal ash package ends at the 2 December transition. [INETER’s field diary](collectors.md) dates measurements to 5–7 December. Individual K collection times remain unlinked. A trace of T or remobilized ash cannot be separated at individual stations without dated collection logs. Reopen any affected minimum if such material is documented. There is no evidence to add a thickness for T or the rain-eroded P.
 
-With `design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)` all 87 readings supply constraints, including 82 ambiguous packages. The default gives the same result. No verified `cumulative_all` section exists. Only the three distinct layers at WSW contribute to a multi-row sum. The [dated collectors](collectors.md) add two sites to the preceding 83. HE preserves ≥0.225 cm of M at Hotel Europa in León. F4 records ≥42.5 cm before later intermittent activity. The fitting table uses the [stated minima](../../../docs/methods/reported-minimum-fitting.md), with one-sided validation. Replay with `python -m benchmarks.minimum_fit_inputs --bed-sums cerro-negro-1995`.
+With `design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)` all 88 readings supply constraints, including 83 ambiguous packages. The default gives the same result. No verified `cumulative_all` section exists. Only the three distinct layers at WSW contribute to a multi-row sum. The [dated collectors](collectors.md) add two sites to the preceding 83. HE preserves ≥0.225 cm of M at Hotel Europa in León. F4 records ≥42.5 cm before later intermittent activity. [LM, the 86th section](collectors.md#cerro-la-mula-30-november-1995), supplies ≥5 cm on 30 November if the scoria over the lava front is primary fall. The fitting table uses the [stated minima](../../../docs/methods/reported-minimum-fitting.md), with one-sided validation. Replay with `python -m benchmarks.minimum_fit_inputs --bed-sums cerro-negro-1995`.
 
 ## Coordinates and station checks
 
@@ -57,7 +57,7 @@ The source checksums refer to the retrieved numerical files, comparison index, G
 
 ## Earlier 83-site map and volume review
 
-For the 85-section update see the [collector sensitivity](collectors.md#effect-on-the-single-field) and [current scores](../../../eruptions/cerro-negro-1995/README.md).
+See the [85-section collector comparison](collectors.md#effect-on-the-single-field) and [current 86-section scores](../../../eruptions/cerro-negro-1995/README.md).
 
 ![All 83 locations, K59 and the main western fan on modern relief](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/cerro-negro-1995/terrain-check.png)
 

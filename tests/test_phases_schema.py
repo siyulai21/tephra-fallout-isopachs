@@ -671,7 +671,19 @@ def test_kikai_components_and_distal_markers():
     pollen = read(DATA / "audits/kikai-akahoya/pollen.csv")
     for bed in pollen:
         assert groups[bed["SectionID"]] == [bed]
-    before = groups.keys() - {r["SectionID"] for r in pollen}
+    excavations = read(DATA / "audits/kikai-akahoya/excavations.csv")
+    sites = {bed["SectionID"] for bed in excavations}
+    assert len(sites) == 9 and not sites & (original | stations | fuse.keys())
+    for key in sites:
+        assert groups[key] == [bed for bed in excavations if bed["SectionID"] == key]
+    for face, total in (("E", 28), ("T9", 16), ("T10", 17)):
+        beds = groups["KA-KIRI-" + face]
+        assert sum(int(r["Thickness"]) for r in beds) == total
+        assert all(r["SectionCompleteness"] == "complete" for r in beds)
+    assert [endpoints(bed) for bed in groups["KA-TACHI"]] == [(30, 30), (35, 35)]
+    assert [endpoints(bed) for bed in groups["KA-KAWA-A"]] == [(5, 5), (20, 50)]
+    assert {r["SectionCompleteness"] for r in groups["KA-KAWA-A"]} == {"partial"}
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen}
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -743,7 +755,7 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    for key in groups.keys() - original - stations:
+    for key in groups.keys() - original - stations - sites:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (

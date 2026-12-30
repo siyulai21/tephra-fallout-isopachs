@@ -1,4 +1,34 @@
-# Aniakchak 1931 · what survives at Sites 15 and 38
+# Aniakchak 1931 · all-phase field evidence
+
+30 December 2026 UTC · [Reported](../../inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting](../../inputs/aniakchak-1931-t1-field-fitting.csv) · [Components](../../inputs/aniakchak-1931-t1-phases.csv) · [Receipt](field-provenance.json) · [Contact review](CONTACTS.md)
+
+## The pit above Half Cone and the Cobweb flow
+
+The two field localities below bring the [previous 59-section edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ae0f2a4b660dd50675555a69a5e51dfd98dfa661/data/inputs/aniakchak-1931-t1-phases.csv) to **61 sections and 94 rows**. The survey has 58 lower limits, two measurements and one upper limit. The two sites already have IDs in the [historical opening-unit inventory](localities.csv). Neither supplies a separate T1, T2 or T3 thickness. Both enter the whole-deposit constraints and can affect the joint calibration.
+
+### PP1810B-28 · approximately 200 cm of fall
+
+[Bacon et al. (2014), USGS Professional Paper 1810](https://doi.org/10.3133/pp1810), pp. 28–29, describe the 1931 fall and refer explicitly to **Fig. 15A**. The caption states “Total thickness of fall deposit is ~200 cm here.” Only the basal part is illustrated. The yellow tape is about 35 cm long. Use the reported total once, with no measurement from the tape or allocation among colours. The authors restrict T3 to the Main Crater wall. Its 41 m and the underlying 40 m of T2 in panel B belong to that separate exposure.
+
+Use the [B1 row 28](../../sources/aniakchak-1931-t1/checks/pp1810-b1.csv) position of 98ANB65A, **56.930° N, 158.204° W**, as a locality proxy. It is the only [basal sample](reconstruction/basal.csv) from a [trench above Half Cone](ash/evidence/appendix.csv) in the selected 1931 records. [PR126 Appendix F](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-F.zip), lines 188–200 including header, describes 98ANB-65a as basal 1931 lapilli above Half Cone at the same coordinates. Its 10 cm locates the sampled material. No part of it is added. The caption lacks a station number, so the exact pit identity and positional accuracy remain uncertain.
+
+Infer a complete local stack from the authors’ total. No erosion, mixed bed or omitted interval is specified at this pit. Its roof has no independent photographic check. Record one approximate measurement (`ALL`, `cumulative_all`). This judgment concerns local coverage, with no requirement that all regional phases reached this point. Test a 200 cm minimum if the roof was stripped, and omission if the location tie fails.
+
+**Contrast with Site 45.** The nearest earlier station is about 515 m northwest. Nicholson's numbered log is on ice, with a different position and depth. I rechecked [pp. 25–28 and 137–139](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci#page=151) and the [component sum](CONTACTS.md#site-45-and-the-limits-of-a-preserved-section). Its 164 cm T1 lies below 220 cm of T2. Even with a 13 cm surficial cover, Fig. 11 explicitly treats the latter as a minimum. Keep **≥384 cm** and a partial section at N03-45. This direction applies to Nicholson’s T2 map readings. It does not establish erosion at the independently reported pit.
+
+### PP1810B-18 · conditional minimum of 47 cm
+
+[Browne et al. (2022), DGGS PR126](https://doi.org/10.14509/30839), p. 24 and Fig. 3C, describe thick 1931 fall over the older Cobweb lava and tuff cone. PP1810, p. 27, also identifies the cover. In Appendix F, file `pr126-appendix_f_FeTi_oxides_data.csv`, match station `97ANB-45` and the 1931 eruptive system. Rows 167–175 place lapilli sample **45a at 47–50 cm above the base of the tephra**. Rows 176–187 place 45f at the base on the same flow. Both descriptions spell the flow “Cowbweb”. These 21 rows, including four weighted averages, represent two samples from one station. Use B1 row 18 at 56.917560560° N, 158.177968683° W, consistent with the rounded 56.9176° N, 158.178° W in F. Both surveys use NAD83, taken as WGS84 at field precision. The nearest accepted logs, 56 and 3, lie about 535 and 548 m away. Neither supplies an endpoint for this site.
+
+Take only the lower height of the upper sample, **≥47 cm** of undifferentiated proximal fall, assuming a common basal datum and uninterrupted primary deposition to that level. The 3 cm sample window and the basal “few cm” supply no additional depth. No interbed is identified, but there is no continuous measured log. Redistribution in hollows on the lava, a break in deposition, or nonfall material between samples would undermine the transfer. Omit the site to test this assumption. The [basal chemistry review](reconstruction/READINGS.md#four-likely-t1-occurrences) remains applicable to T1. Neither sample locates its upper contact.
+
+### Cross-checks and gaps
+
+* The [oxide chronology conflict](reconstruction/READINGS.md#four-likely-t1-occurrences) persists. Analysis dates in F precede the 1997 and 1998 collecting years in B1. The station, author, coordinates, material and 1931 assignments agree. Treat dates as unresolved. Test omission of both sections together. Other 1931 entries in F describe bombs and lava. The 50 cm position in brown scoria at 97ANB-32 cannot isolate fall. B1 rows 246 and 269 lack a usable height.
+* Checked [AVO 121421](https://avo.alaska.edu/geochem/sample/121421), [121521](https://avo.alaska.edu/geochem/sample/121521) and [MP164](https://doi.org/10.14509/29847). These repeat the two basal specimens. No quantitative threshold follows from “few” alone. Searches by 1931, Ugashik, Meshik, Chignik, Аниакчак пепел and publisher PII S0377027311002204 covered DataCite, Internet Archive, newspaper OCR, publisher records and a paper collection. OpenAlex was rate-limited. Neither a verified 2011 station list nor a dispatch resolving the [historical conflict](SEARCH.md#resolve-timing-and-locality-before-using-the-historical-reports) emerged.
+* N03, PR126 and MP164 matched the [source hashes](../../sources/aniakchak-1931-t1/sources.csv). Appendix F ZIP, 37,038 bytes, SHA-256 `9d17049e72be00a3b4ec4a1ed9202cf831be4e68d80add149c01fa7fe21bb94f`. For PP1810 I used the accessible text of a 41,751,520-byte copy and the registered B1 extracts. I could not verify byte identity with the archived PDF or redownload B1. For the Fig. 15A caption from “Basal fall deposit” through “200 cm here.” inclusive, collapse whitespace to single spaces, use ASCII tildes and hash UTF-8 without a trailing newline. SHA-256 is `2ae0469b361a9c23ea9ceb5bc2c32b45725d84efd54e129e692cb6d2e31e9234`.
+
+## Previous field edition · Sites 15 and 38
 
 27 December 2026 UTC · [Reported](../../inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting](../../inputs/aniakchak-1931-t1-field-fitting.csv) · [Components](../../inputs/aniakchak-1931-t1-phases.csv) · [Receipt](field-provenance.json) · [Previous survey](PHASES.md) · [Contact review](CONTACTS.md)
 
@@ -36,7 +66,7 @@ The [historical reports](../../sources/aniakchak-1931-t1/historical.csv), [prior
 
 Crossref and DataCite searches included Aniakchak 1931, Meshik, Ugashik, lake and marine ash, and Аниакчак пеплопад 1931. The [Chukchi Sea occurrence](https://doi.org/10.5194/cp-13-303-2017) and Greenland correlation concern the older caldera eruption about 3,600 years ago. Half Cone ash near Mother Goose Lake also predates 1931. The [2011 paper](https://doi.org/10.1016/j.jvolgeores.2011.08.002) was inaccessible at the publisher. No located 1931 marine or lake thickness could be verified in this pass. Missing reports supply no absence constraints.
 
-## Influence on bulk volume
+## Earlier 59-section edition and influence on bulk volume
 
 These Steered Phase Shapes checks use 1,440 angles, 385 radii and anchored segmented extrapolation. Small differences from the published grid reflect the diagnostic resolution.
 

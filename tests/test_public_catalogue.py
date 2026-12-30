@@ -720,7 +720,11 @@ for (const entry of index.events) {
     assert.deepEqual(filterReadings(rows, selected, false).map(r => r.phase), ["T3", "T3", "T2|T3"]);
     assert.deepEqual(filterReadings(rows, selected, true).map(r => r.site_id), ["N03-35", "N03-37"]);
     selected.add("undifferentiated");
-    assert.equal(filterReadings(rows, selected, false).length, 4);
+    const mixed = filterReadings(rows, selected, false).map(r => r.evidence);
+    const undivided = records.filter(r => r.Phases === "undifferentiated").map(r => r.EvidenceID);
+    assert(undivided.includes("PP1810B-18"));
+    assert.deepEqual(mixed.sort(), ["N03-35-T3", "N03-37-T3", "N03-NA02-10C-fall", ...undivided].sort());
+    assert(!mixed.includes("PP1810B-28"));  // An explicit total is not a T3 reading.
     selected.add("T2");
     assert.equal(filterReadings(rows, selected, false).filter(r => r.phase === "T2|T3").length, 1);
   }
