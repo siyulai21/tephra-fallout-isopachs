@@ -349,8 +349,16 @@ def test_ilopango_field_stops_and_excavations():
             assert bed["SectionCompleteness"] == "partial"
 
 
-def test_hudson_section_contacts_do_not_assign_pulses():
+def test_hudson_glass_correlations_preserve_section_contacts():
     groups = sections("hudson-1991")
+    linked = {"H91-AY20", "H91-LJe14B-E1"}
+    linked.update(r["FieldID"] for r in read(DATA / "audits/hudson-1991/glass.csv")
+                  if r["EarthChem"] == "yes" and r["SESAR_year"] == "1991" and r["Fitted"] == "yes")
+    assert len(linked) == 16
+    for key in linked:
+        bed, = groups[key]
+        assert bed["PhaseAttribution"] == "ambiguous"
+        assert bed["SectionCompleteness"] == ("partial" if key == "H91-T-CCL3_G04" else "complete")
     for key in ("H91-C-LM06a",
                 *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
                   for i in range(1, 7) if (lake, i) != (2, 6)),
@@ -358,7 +366,8 @@ def test_hudson_section_contacts_do_not_assign_pulses():
                 *(f"H91-T-CCL{lake}_G{i:02d}" for lake in (1, 2) for i in range(1, 7)),
                 *(f"H91-T-LS_W{i:02d}" for i in range(1, 7)), "H91-T-LS_G05", "H91-T-LS_G06"):
         bed, = groups[key]
-        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["PhaseAttribution"] == ("ambiguous" if key in linked else "unknown")
     assert groups["H91-T-CCL2_S06"][0]["SectionCompleteness"] == "partial"
     assert groups["H91-T-LM_W03"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
@@ -366,7 +375,7 @@ def test_hudson_section_contacts_do_not_assign_pulses():
     for i in (1, 3, 4, 5, 6, 7):
         bed, = groups[f"H91-T-CCL3_G{i:02d}"]
         assert bed["SectionCompleteness"] == ("partial" if i in (3, 4) else "complete")
-        assert bed["PhaseAttribution"] == "unknown"
+        assert bed["PhaseAttribution"] == ("ambiguous" if i == 4 else "unknown")
         assert "4 readings" in bed["Reference"]
     assert "23–30 mm" in groups["H91-T-CCL3_G01"][0]["Reference"]
     assert "one extruded reading of 70 mm" in groups["H91-C-CCL1_01"][0]["Reference"]
@@ -619,7 +628,9 @@ def test_kikai_components_and_distal_markers():
     atoe, = read(DATA / "audits/kikai-akahoya/atoe.csv")
     assert atoe["SectionID"] == "KA-MIK2" and groups["KA-MIK2"] == [atoe]
     assert endpoints(atoe) == (0, 53 + 46) and atoe["SectionCompleteness"] == "partial"
-    assert "KA-MIK2" not in original and len(groups.keys() - original) == 125
+    stations = {key for key in groups if key.startswith("KA-M78-")}
+    assert len(stations) == 28 and not stations & original
+    assert "KA-MIK2" not in original and len(groups.keys() - original - stations) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
@@ -690,7 +701,7 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    for key in groups.keys() - original:
+    for key in groups.keys() - original - stations:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -705,6 +716,42 @@ def test_kikai_components_and_distal_markers():
     assert groups["KA-SG06-0967"][0]["Thickness"] == "2.8"
     assert endpoints(groups["KA-MD98-2195"][0]) == (0, 90)
     assert endpoints(groups["KA-T-1"][0]) == (0, 40)
+
+
+def test_machida_fall_pairs_exclude_currents_and_keep_distal_limits():
+    groups = sections("kikai-akahoya")
+    sites = {k.removeprefix("KA-M78-"): v for k, v in groups.items() if k.startswith("KA-M78-")}
+    assert sum(map(len, sites.values())) == 31
+    assert not {"710-9", "64-3", "62-2", "52-11"} & sites.keys()
+    for key, a, d in (("62-5", 45, 25), ("52-7", 23, 35), ("82-12", 5, 9)):
+        pumice, ash = sites[key]
+        assert (pumice["Phases"], ash["Phases"]) == ("A0+A1+A2+A3+A4a+A4b", "D")
+        assert endpoints(pumice) == (a, a) and endpoints(ash) == (d, d)
+        assert pumice["SectionCompleteness"] == ash["SectionCompleteness"] == "complete"
+    assert {k for k, v in sites.items() if v[0]["SectionCompleteness"] == "partial"} == {
+        "65-15", "62-26", "62-9", "Be4", "74-1"}
+    for key, cm in (("Be4", "30"), ("74-1", "10")):
+        assert sites[key][0]["Kind"] == "lower_limit" and sites[key][0]["Limit_cm"] == cm
+    assert endpoints(sites["67-7"][0]) == (0, 95)
+    assert endpoints(sites["67-20"][0]) == (20, 40)
+    assert endpoints(sites["80203"][0]) == (Decimal("0.5"), Decimal("0.6"))
+    assert sites["P-73"][0]["Thickness"] == "0.2"
+    assert float(sites["59-28"][0]["Lat"]) == pytest.approx(33.406658, abs=1e-6)
+
+
+def test_hokkaido_section_ledgers():
+    for slug, ledger, count in (("toya", "hokkaido", 9), ("shikotsu-1", "boreholes", 8)):
+        groups = sections(slug)
+        additions = read(DATA / "audits" / slug / (ledger + ".csv"))
+        assert len(additions) == count
+        for bed in additions:
+            assert groups[bed["SectionID"]] == [bed]
+    groups = sections("shikotsu-1")
+    for n in range(21, 28):
+        bed, = groups[f"S{n:03}"]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "certain")
+        assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("complete", "partial")
+    assert groups["I20-MZ"][0]["Limit_cm"] == "100"
 
 
 def test_marine_markers_share_a_core_but_keep_their_own_intervals():
@@ -4079,8 +4126,14 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 68 and sum(map(len, logs.values())) == 173
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 44
+    assert len(logs) == 74 and sum(map(len, logs.values())) == 179
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 47
+    for key, minimum in (("TK73-PO", 57), ("TK73-TS", 30), ("T73-164", 11)):
+        bed, = logs[key]
+        assert (bed["Kind"], bed["Limit_cm"]) == ("lower_limit", str(minimum))
+    for key, cm in (("T73-455", 13), ("T73-456", 13), ("T73-505", 18)):
+        bed, = logs[key]
+        assert endpoints(bed) == (cm, cm) and bed["SectionCompleteness"] == "complete"
     for key, lo, hi in (("BH", 6, 6), ("CF", 7, 7), ("LF", 0, 5), ("OT", 0, 7)):
         bed, = logs["PB84-" + key]
         assert endpoints(bed) == (lo, hi)

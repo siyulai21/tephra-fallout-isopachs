@@ -510,10 +510,10 @@ def test_taupo_unit_y_sections_and_boundaries():
     record = inv.index(datasets(), "slug")["taupo-232"]
     path = inv.DATA / record["phases_file"]
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 1331 and len({r["SectionID"] for r in p.values()}) == 277
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 275
+    assert len(p) == 1344 and len({r["SectionID"] for r in p.values()}) == 283
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 281
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1067, "interval": 89, "upper_limit": 45, "lower_limit": 130}
+        "measurement": 1072, "interval": 89, "upper_limit": 45, "lower_limit": 138}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
@@ -522,7 +522,7 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert design(table, names).unresolved == ("TP-E4",)
     assert len(design(table, names).assumed_totals) == 12
     assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
-        31, 9, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
+        31, 13, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
     for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         r = p[original["EvidenceID"]]
         assert r["Phases"] == "RnC" and all(r[k] == v for k, v in original.items())
@@ -543,7 +543,8 @@ def test_taupo_offshore_and_lake_contacts():
     record = inv.index(datasets(), "slug")["taupo-232"]
     phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
     survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
-    assert [r for key, r in survey.items() if key != "V60-GAL" and not key.startswith(("TP-", "R87-"))] == inv.rows(
+    assert [r for key, r in survey.items() if key != "V60-GAL"
+            and not key.startswith(("TP-", "R87-", "C87-", "TK73-"))] == inv.rows(
         inv.DATA / record["previous_inputs"][0]["reported_file"])
     for station, start, stop, west in (("S936", 2, 6, 178 + 57/60), ("R646", 0, 5, 177.5),
                                        ("S932", 5, 20, 176 + 11.9/60)):
@@ -581,8 +582,11 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 268
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 255, "measurement": 11, "interval": 2}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 274
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 261, "measurement": 11, "interval": 2}
+    for key, cm in {"TK73-KR": 4, "C87-01": 300, "C87-02": 180, "C87-04a": 100,
+                    "C87-16": 200, "C87-16a": 150}.items():
+        assert survey[key]["Kind"] == "lower_limit" and float(survey[key]["Limit_cm"]) == cm
     bed, = inv.rows(inv.DATA / "audits/taupo-232/vucetich.csv")
     assert bed["Phases"] == inv.PLINIAN and bed["ThicknessCompleteness"] == "complete"
     assert bed["SectionCompleteness"] == "partial"
@@ -724,7 +728,9 @@ def test_hudson_two_falls_and_partial_columns():
     interim = {f"H91-I0{i}" for i in range(1, 6)}
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     assert set(design(table, phases).unresolved) == interim
-    assert len(strict.unresolved) == 109
+    assert len(strict.unresolved) == 93
+    assert strict.operators.count(((0,), (0, 1, 2, 3, 4))) == 1
+    assert strict.operators.count(((1, 2, 3, 4), (0, 1, 2, 3, 4))) == 15
     assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
@@ -753,7 +759,18 @@ def test_hudson_two_falls_and_partial_columns():
     assert (bed["Lower_cm"], bed["Upper_cm"], bed["SectionCompleteness"]) == ("110", "130", "partial")
     assert survey["H91-DB93"]["Limit_cm"] == fit["H91-DB93"]["Reported_lower_limit_cm"] == "110"
     ay = p["H91-AY20"]
-    assert (ay["SequenceScope"], ay["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
+    assert (ay["SequenceScope"], ay["SectionCompleteness"]) == ("phase_subset", "complete")
+    assert ay["Phases"] == "I|I+II-A+II-B+II-C+II-late"
+    assert p["H91-LJe14B-E1"]["Phases"] == "II-A+II-B+II-C+II-late|I+II-A+II-B+II-C+II-late"
+    glass = inv.rows(inv.DATA / "audits/hudson-1991/glass.csv")
+    assert len(glass) == 21 and sum(r["EarthChem"] == "yes" for r in glass) == 19
+    hits = {r["IGSN"][-1]: r["FieldID"] for r in glass if r["FieldID"] in p
+            and p[r["FieldID"]]["PhaseAttribution"] == "ambiguous"}
+    assert set(hits) == set("136789ADEGIJKL")
+    for suffix, key in hits.items():
+        assert p[key]["Phases"] == p["H91-LJe14B-E1"]["Phases"]
+        assert "10.58052/IERTS000" + suffix in p[key]["Reference"]
+    assert p["H91-T-LS_W03"]["PhaseAttribution"] == "unknown"  # 1971 sampled
     for row in (ay, survey["H91-AY20"], fit["H91-AY20"]):
         assert (row["Lon"], row["Lat"]) == ("-72.949", "-45.435")
         assert (row["Kind"], row["Lower_cm"], row["Upper_cm"]) == ("interval", "1.5", "2.5")

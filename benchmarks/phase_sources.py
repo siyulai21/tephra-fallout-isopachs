@@ -1530,6 +1530,7 @@ def taupo_phases(reported):
                     scope="phase_subset")
     yield from rows(DATA / "audits/taupo-232/rijkse.csv")
     yield from rows(DATA / "audits/taupo-232/vucetich.csv")
+    yield from rows(DATA / "audits/taupo-232/tongariro.csv")
 
 
 def taupo_survey(phases):
@@ -1985,6 +1986,34 @@ def hudson_phases(reported):
                     scope="phase_subset")
 
 
+def hudson_glass(phases):
+    """Apply glass correlations after reconstructing the original unsplit field survey."""
+    beds = index([dict(r) for r in phases], "EvidenceID")
+    ii = "II-A+II-B+II-C+II-late"
+
+    def assign(key, contributor, evidence):
+        bed = beds[key]
+        if bed["Phases"] != "undifferentiated" or bed["PhaseAttribution"] != "unknown":
+            raise ValueError(f"Recheck the unsplit Hudson bed at {key}")
+        choices = ("I" if contributor == "I" else ii) + "|I+" + ii
+        bed.update(SequenceScope="phase_subset", Phases=choices, PhaseAttribution="ambiguous",
+                   Reference=bed["Reference"].rstrip(".") + ". " + evidence)
+
+    assign("H91-AY20", "I", "Basaltic trachyandesite glass supports I, with II unresolved. "
+           "Kratzmann (2009), doi:10.23860/diss-2317, p. 71.")
+    assign("H91-LJe14B-E1", "II", "Also §§4.3, 5.1, pp. 6–7, 9. E1 at 4.5–5 cm, sharp base. "
+           "Glass supports II, with I unresolved. Kratzmann (2009), doi:10.23860/diss-2317, p. 71.")
+    for sample in rows(DATA / "audits/hudson-1991/glass.csv"):
+        if sample["EarthChem"] != "yes" or sample["SESAR_year"] != "1991" or sample["Fitted"] != "yes":
+            continue
+        key = sample["FieldID"]
+        if any(Decimal(sample[k]) != Decimal(beds[key][k]) for k in ("Lon", "Lat")):
+            raise ValueError(f"Check Hudson sample {key}")
+        assign(key, "II", f"Sample {sample['IGSN']} linked by IEDA 113146. "
+               "Streeter et al. (2024), §3.5, Fig. 8. Pooled glass supports II, with I unresolved.")
+    return list(beds.values())
+
+
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""
     final = (t for t in phases if t["Phases"] != "II-in-progress")
@@ -2354,6 +2383,8 @@ def expanded_phase_bytes(slug, phases, survey):
         else:
             raise ValueError(f"Review section coverage for {slug} at {key}")
         (complete if whole else partial).add(key)
+    if slug == "hudson-1991":
+        phases = hudson_glass(phases)
     return phase_bytes(phases, complete=complete, partial=partial)
 
 

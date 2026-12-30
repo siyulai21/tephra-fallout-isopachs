@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "504a69529ec0cee625bec73e2d9d426f313078aed4585ad5d63c75a594766ec5",
-      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each."
+      "sha256": "228518cf28083bd7423064ceeeb0cbd2fbcefe672e03a527d8eef7f8660ae908",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals."
     }
   },
   "accounts": "audits/toya/shakotan-hokuto.md",
   "previous_audit": "audits/toya/nopporo-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "c1a1e18261ccaa3ba2956814f71995099e96541f66a7ba56ee09e9d06cefc030",
-  "fitting_sha256": "a46ec30bd7d8b66a3f437ce0f8a54f612bdc2dea74f82ff20b7ce2470f9c8b0f",
-  "rows_fitted": 144,
+  "phase_sha256": "e3f958e7a0de56dec9c56f4fc2be5fa05ba0d377b2bf3cac206fdadfc15fd8eb",
+  "fitting_sha256": "dd7a80e69a3aa2185896437dff775e8f302d170e962f6910f4ebdcc69b917891",
+  "rows_fitted": 153,
   "reported_events": {
-    "measurement": 71,
+    "measurement": 75,
     "lower_limit": 9,
     "upper_limit": 18,
-    "interval": 46
+    "interval": 51
   },
-  "distinct_fitted_coordinates": 144,
-  "phase_rows": 144,
+  "distinct_fitted_coordinates": 153,
+  "phase_rows": 153,
   "section_counts": {
-    "complete": 133,
+    "complete": 142,
     "partial": 11
   },
-  "prior_phase_sha256": "85c4a591168fa121217023167aab8ee98edb76aae969b5f7359b2d3e70889b82",
+  "prior_phase_sha256": "c1a1e18261ccaa3ba2956814f71995099e96541f66a7ba56ee09e9d06cefc030",
   "source_sha256": {
     "fall-points.zip": "c7aa01dea9ab742ea170ba36366ed72a24a1a34ffc024e895c91867e51c626e3",
     "ichinohe/field-119.png": "21903fb9eb335f3e591ba01376bdd1619b94a4b171e220479a96517063b2d3d6",
@@ -40,17 +40,19 @@
     "https://www.jstage.jst.go.jp/article/jaqua1957/38/1/38_1_29/_pdf/-char/ja": "cc62ec3c81c597a8fb11aa7a5e7e15d15e4c5f5b318f98472e93f98a66ba6358",
     "https://www.jstage.jst.go.jp/article/jaqua1957/26/2/26_2_129/_pdf/-char/ja": "ee04a5708a1c19bfbe759fc3baf1adbe2d98399f99bccd80e2f8b6eeeb8442d0",
     "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
-    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983"
+    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983",
+    "audits/toya/hokkaido.csv": "9b76d863f691eb99096ab1df582f225131c101af0ea55b8335b9761a2a509e2b"
   },
   "files": {
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "504a69529ec0cee625bec73e2d9d426f313078aed4585ad5d63c75a594766ec5",
-    "inputs/toya-iwanai-fitting.csv": "a46ec30bd7d8b66a3f437ce0f8a54f612bdc2dea74f82ff20b7ce2470f9c8b0f",
-    "inputs/toya-phases.csv": "c1a1e18261ccaa3ba2956814f71995099e96541f66a7ba56ee09e9d06cefc030",
+    "inputs/toya-iwanai-reported.csv": "228518cf28083bd7423064ceeeb0cbd2fbcefe672e03a527d8eef7f8660ae908",
+    "inputs/toya-iwanai-fitting.csv": "dd7a80e69a3aa2185896437dff775e8f302d170e962f6910f4ebdcc69b917891",
+    "inputs/toya-phases.csv": "e3f958e7a0de56dec9c56f4fc2be5fa05ba0d377b2bf3cac206fdadfc15fd8eb",
     "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
-    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983"
+    "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983",
+    "audits/toya/hokkaido.csv": "9b76d863f691eb99096ab1df582f225131c101af0ea55b8335b9761a2a509e2b"
   },
   "principal_limits": [
     {
@@ -144,13 +146,20 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 133,
+      "complete": 142,
       "partial": 11
     },
     "phase_rows": {
-      "complete": 133,
+      "complete": 142,
       "partial": 11
     }
   },
-  "field_review": "audits/toya/ishikari.md"
+  "field_review": "audits/toya/hokkaido.md",
+  "field_revision": "0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe",
+  "upstream_sha256": {
+    "https://www.jstage.jst.go.jp/article/jaqua/51/3/51_175/_pdf/-char/ja": "2a07b15bdf2903c2a5f25657a47ae59ab77aa68b3523f7b2cc8b7ad7b2cd2aee",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/34/1/34_KJ00005302981/_pdf/-char/ja": "c0f788318c5be21d07d79f1c1190ffbd94fac240012d9f8ede25afc4d19b0417",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/55/6/55_KJ00004412001/_pdf/-char/ja": "20d451e415a3080740b9ed840becacc0cd22a83b4911c215c1d5bc06d772ce61",
+    "https://www.jstage.jst.go.jp/article/geosoc/111/10/111_10_581/_pdf/-char/ja": "ac865c2d535981192bda0097aed6ca0d1616fefe5d879035615a3ffd952a44ef"
+  }
 }

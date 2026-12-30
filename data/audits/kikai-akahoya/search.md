@@ -1,5 +1,7 @@
 # Kikai Unit A · source search and gaps
 
+The [1978 station review](machida.md) now recovers separate fall readings from Tables 2 and 4. The following search describes the earlier Unit A edition.
+
 The quantitative edition covers the 2026 outcrop survey and an independent excavation with an explicit local pumice-fall thickness. [Field decisions](README.md) · [Source files and hashes](../../sources/kikai-akahoya/README.md)
 
 ## Finding the target phase

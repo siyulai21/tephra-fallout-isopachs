@@ -1,8 +1,8 @@
 # Taupō 232 CE · Airfall from the opening ash through the late ash cloud
 
-**Current primary survey** · [268 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
+**Current primary survey** · [274 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
 
-The current [register](../../inputs/taupo-232-phases.csv) has **1,331 readings at 277 sections or visits** at 275 positions. Seven positions supply only component ceilings. Of 268 sites in the fit, 255 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. [Galatea School](KAINGAROA.md) contributes another intact lapilli bed from a partial section. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section.
+The current [register](../../inputs/taupo-232-phases.csv) has **1,344 readings at 283 sections or visits** at 281 positions. Seven positions supply only component ceilings. Of 274 sites in the fit, 261 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. [Galatea School](KAINGAROA.md) contributes another intact lapilli bed from a partial section. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section. [Kepa Road and Chernet’s field sections](TONGARIRO.md) add 13 Y2–Y4 widths and six minima.
 
 ## Offshore Tp across the date line
 
@@ -29,7 +29,7 @@ The late cloud adds an eighteenth possible component, `umbrella`. LT24 supplies 
 
 ## Offshore sensitivity
 
-**The eastern extent depends heavily on the three marine beds.** The current median map integrates to 44.003 km³, up from 8.416 km³ for the 257-site regional-flank fit. A check retaining the new lakes but withholding the marine cores gives 7.46 km³. Omitting S932 alone gives 25.30 km³. Treating 15 cm there as a ceiling instead gives 24.28 km³. That sensitivity assumes net enrichment and does not establish a bound on the primary ash. At S936, R646 and S932 the fitted medians are 3.81, 3.12 and 2.50 cm respectively. Even the extended 4 cm line misses all three. Redistribution and the wide unsampled sector make this an uncertain reconstruction of preserved deposits. The offshore extent cannot establish a total erupted volume.
+**The eastern extent depends heavily on the three marine beds.** The earlier 262-site median map integrated to 44.003 km³, up from 8.416 km³ for the 257-site regional-flank fit. A check retaining the new lakes but withholding the marine cores gives 7.46 km³. Omitting S932 alone gives 25.30 km³. Treating 15 cm there as a ceiling instead gives 24.28 km³. That sensitivity assumes net enrichment and does not establish a bound on the primary ash. At S936, R646 and S932 the fitted medians are 3.81, 3.12 and 2.50 cm respectively. Even the extended 4 cm line misses all three. Redistribution and the wide unsampled sector make this an uncertain reconstruction of preserved deposits. The offshore extent cannot establish a total erupted volume.
 
 Outer 95% coverage changes from 2/7 to 3/11 measurements and log loss from 4.770 to 4.725. The five new sites replace RNC-092, 102, 128 and 129 in the outer band. Geographic block coverage falls from 100% to 83%. These tests reuse the catalogue design with changed partitions.
 

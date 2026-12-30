@@ -1,8 +1,10 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Teuri and Kawajiri](northern-clay.md) · Two interpreted Spfa-1 intervals bring the survey to 438 sites and the register to 450 readings at 442 sections.
+[Seven lowland boreholes and the Mizuho scarp](boreholes.md) · 439 survey sites and 451 readings at 443 sections. Seven measured pumice beds now constrain total fallout from below. The scarp adds one minimum.
 
 ## Earlier additions
+
+[Teuri and Kawajiri](northern-clay.md) · Two interpreted Spfa-1 intervals bring the survey to 438 sites and the register to 450 readings at 442 sections.
 
 [Mirai PC-02 No. 3](../Aso-4/occurrence-review/pacific.md#shikotsu-pc-02-no-3) · The 27 cm bed at 647.5–674.5 cm adds one marine site. The 436-site survey has 448 phase rows at 440 sections. The chemistry leaves the component attribution open.
 
