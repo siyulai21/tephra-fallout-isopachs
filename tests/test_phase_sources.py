@@ -883,13 +883,13 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 164 and len({r["SectionID"] for r in p.values()}) == 144
+    assert len(p) == 176 and len({r["SectionID"] for r in p.values()}) == 156
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
-    assert tuple(strict.direct(i).sum() for i in range(5)) == (3, 7, 6, 4, 4)
-    assert strict.operators.count(((1, 2, 3, 4),)) == 23
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (7, 7, 6, 4, 4)
+    assert strict.operators.count(((1, 2, 3, 4),)) == 31
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
     interim = {f"H91-I0{i}" for i in range(1, 6)}
@@ -911,13 +911,21 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 139
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 151
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 32, "interval": 4, "measurement": 101, "upper_limit": 2}
+        "lower_limit": 44, "interval": 4, "measurement": 101, "upper_limit": 2}
     for core, limit in (("LM01a", "11"), ("LM02", "9")):
         key = "H91-C-" + core
         for row in (p[key], survey[key], fit[key]):
             assert (row["Kind"], row["Limit_cm"], row["Thickness"]) == ("upper_limit", limit, "")
+    fields = inv.rows(inv.DATA / "audits/hudson-1991/aysen-fields.csv")
+    assert Counter(r["Phases"] for r in fields) == {"I": 4, "+".join(phases[1:]): 8}
+    for field in fields:
+        key = field["EvidenceID"]
+        assert p[key]["SectionCompleteness"] == "partial" and p[key]["PhaseAttribution"] == "certain"
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", field["Lower_cm"])
+        assert p[key]["Upper_cm"] == field["Upper_cm"]
+    assert (p["H91-EA17"]["Lower_cm"], p["H91-EA17"]["Upper_cm"]) == ("32", "59")
     ja = p["H91-JA12"]
     assert ja["Phases"] == "+".join(phases[1:])
     assert (ja["ThicknessCompleteness"], ja["SectionCompleteness"]) == ("complete", "complete")

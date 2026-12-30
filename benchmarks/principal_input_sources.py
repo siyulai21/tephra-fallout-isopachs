@@ -177,6 +177,12 @@ def provenance_reader(slug):
                       else ("ichinohe.csv", "Candidate"))
         with (AUDITS / slug / table).open(encoding="utf-8", newline="") as f:
             additional = lookup(csv.DictReader(f), key)
+        if slug == "hudson-1991":
+            with (AUDITS / slug / "aysen-fields.csv").open(encoding="utf-8", newline="") as f:
+                fields = lookup(csv.DictReader(f), key)
+            if additional.keys() & fields.keys():
+                raise ValueError("Duplicate Hudson field identifier")
+            additional.update(fields)
 
     def get(raw, number):
         identity = raw.get("EvidenceID", "")
