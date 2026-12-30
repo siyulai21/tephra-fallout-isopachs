@@ -41,3 +41,19 @@ Read printed degrees and decimal minutes in N,E order. Divide minutes by 60. Ass
 ## Reproduction and checks
 
 Run `python -m benchmarks.kikai_airfall --verify`. The [source and register hashes](machida-provenance.json) link the field ledger to the previous register. Check exclusion of currents, same-section sums, both one-sided limits and the degree repair in `tests/test_phases_schema.py`. Compare omission of the three closest accepted pumice sites, omission of the alluvial group, omission of Ōe alone, removal of both sub-centimetre sites, loss of the three pair tops, and a common change to the datum assumption. Compare measured prediction error at shared sites under the revised block and outer masks. Treat the trials as sensitivity checks, with no selection by fit.
+
+### Effect on the maps
+
+[Single](../../../eruptions/kikai-akahoya/README.md) falls from 116.56 to 112.58 km³ and Joint from 141.90 to 134.27 km³. Single’s tail contracts from 36.39 to 27.13 km³. The field still exceeds the thin deposits at Ozegahara (0.50 cm predicted against 0.20) and Shirouma (0.70 against 0.50–0.60). Keep the opening pumice survey separate. The 28 sites enter the section register and its citation download.
+
+| One change to the adopted inputs | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit 65-15, 62-5 and 52-7 | 112.60 | 135.28 |
+| Omit 59-28, Be4 and S-3 together | 119.63 | 135.23 |
+| Omit 59-28 alone | 112.73 | 134.20 |
+| Omit 80203 and P-73 | 112.07 | 135.96 |
+| Keep the three A and D pairs in partial sections | 112.77 | 136.38 |
+| Retain only A in those three partial sections | 112.53 | 136.25 |
+| Read the minutes directly on WGS84, retaining the degree repair | 112.52 | 134.21 |
+
+The alluvial group has more influence on Single than either the degree repair or the two thin beds. With both editions assigned to the revised folds, mean absolute log error on the same 89 measured block targets changes from 1.608 to 1.549 for Single and from 1.012 to 1.296 for Joint. At 54 shared outer targets it falls from 2.569 to 2.091 for Single and from 1.748 to 1.421 for Joint. Outer prediction improved in both, with a cost to Joint elsewhere.

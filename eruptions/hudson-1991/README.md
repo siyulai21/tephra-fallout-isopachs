@@ -29,12 +29,12 @@ Unassigned excess with sparse beds (I). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 10.08 | 85.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.675 | 39.9% |
-| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.675 | 39.9% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 8.408 | 95.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 10.43 | 86.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.68 | 39.9% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.68 | 39.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 8.752 | 95.9% |
 
-All 101 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The 10 cm northeast bed constrains Phase I alone at an approximate location. The Río Ibáñez interval constrains Phase II alone. At Juncal Alto the ~4 cm Phase II bed likely records the entire local fall. The first plume passed to the north. Sparse Phase I controls and extrapolated tails make the joint estimate especially uncertain.
+All 101 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. A pooled glass comparison favours II at 14 linked stations. Each bed could include both falls. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -46,8 +46,8 @@ The soft volume range is 2.727–10.91 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 97 / 97 | 0.412 | 0.379 |
-| Outer quarter | 22 / 22 | 0.477 | 0.573 |
+| Spatial blocks | 97 / 97 | 0.413 | 0.379 |
+| Outer quarter | 22 / 22 | 0.483 | 0.573 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -49,3 +49,9 @@ Allow about 3 km per location. Use the [Chitose sheet Shinkawa district](../shik
 ## Search scope
 
 On 30 December 2026 UTC, parallel CiNii, J-STAGE and OpenAlex searches included 洞爺火山灰, 洞爺テフラ, 亀田半島 テフラ 段丘, 尾札部 テフラ, 筑上川 駒ヶ岳, 剣淵盆地 花粉分析, 美唄 テフラ, 厚真降下火山灰, Aafa2, 軽舞 火山灰 and Toya tephra Hokkaido Pacific Sea Okhotsk. The earlier Kenbuchi vegetation study concerns the short core. No further position table emerged for the coastal or Ishikari faces. The Aafa2 search returned the already reviewed Naganuma work. MD179 and the RC1408 chronology furnished no new local interval here. Reopen the conflicting C and 21 readings when exposure-level ties become available.
+
+## Sensitivity to the sections read from figures
+
+[Single](../../../eruptions/toya/README.md) moves from 32.97 to 32.90 km³. Omitting all five K80 intervals raises it to 33.19, omitting just 22 and 23 gives 33.09 and setting both upper endpoints to 30 cm gives 32.92. Withhold the two Kameda stations E and F and the result is 32.72. Omitting T005 gives 32.75 and substituting C’s 10 cm at T005 for comparison gives 32.81. Neither trial establishes that the faces coincide. Omitting the lens at KS43 or Site 2 at Kenbuchi separately gives 32.94 or 33.14 km³.
+
+With both editions assigned to the revised geographic folds, mean absolute log error moves from 1.025 to 1.012 on 70 common measured block targets and from 0.381 to 0.392 on 20 common outer targets. Both changes are small and opposite in direction to the unmatched scores. The beds still support only the whole-deposit map.

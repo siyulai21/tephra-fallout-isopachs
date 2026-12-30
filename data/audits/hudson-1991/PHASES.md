@@ -22,6 +22,12 @@ The [contacts](#southern-field-sheets) stand independently. For example, LS_G01 
 
 Crossref searches included `Hudson 1991 tephra phase fissure I II Aysen` and `Hudson 1991 erupcion espesor fase ceniza Aisen`. DataCite `Hudson 1991 tephra Streeter` recovered IEDA 113146. OpenAlex rate-limited the searches. The Scasso and Streeter papers repeat surveyed areas, with no new distal station key. [Source hashes](fissure-provenance.json) cover the papers and IEDA DataCite record. The crosswalk records the SHA-256 of each DataCite JSON and SESAR page retrieved by sample DOI. A linked sample supplies no new thickness.
 
+### How much depends on the shared glass evidence?
+
+[Single](../../../eruptions/hudson-1991/README.md) remains 5.455 km³ because every section total and bound is unchanged. Joint rises from 10.083 to 10.432 km³. Keeping only the two direct revisions and reverting all 14 linked assignments to unknown gives 10.323 km³. Much of the increase is in the unassigned component, which grows from 8.408 to 8.752 km³ in the full revision. No station gains a measured split.
+
+The measured section targets and folds are unchanged. Single retains mean absolute log errors of 0.379 across blocks and 0.573 at the outer sites. Joint changes from 0.4122 to 0.4129 across 97 measurements and from 0.477 to 0.483 at 22 outer sites. The attribution change offers no clear gain in section prediction.
+
 ## Juncal Alto and Río Ibáñez
 
 **H91-JA12, about 4 cm.** [Lachowycz (2016)](https://doi.org/10.5287/ora-jvy17qav5), Supplementary Table 4.1, p. 266, gives the base of the white medium lapilli at 6 cm in the Juncal Alto peat trench (46.2515° S, 71.9438° W). This leaves about 2 cm of cover. The team sampled each visible layer from top to bottom (p. 117, Fig. 4.2b iii). Stratigraphic order and glass composition tie JA12 to 1991. JA11 lies deeper, and the authors infer that 1971 is absent from this trench (Table 4.2, pp. 129–130). They place the mafic first fall north of both sections (pp. 123, 127). Count one complete Phase II package with no internal split. Infer complete local coverage from the buried bed and full inventory. Young roots complicate dating and wind loss before burial remains possible.

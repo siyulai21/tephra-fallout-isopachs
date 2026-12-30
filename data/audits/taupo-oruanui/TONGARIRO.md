@@ -34,3 +34,19 @@ For NZMS 1 EEE NNN, add 100 × EEE and 100 × NNN yards to (300000, 300000) on s
 * The 30 December 2026 search included Ōruanui/Oruanui Ash, Tongariro, Aokautere, Kawakawa, Ohakea Loess and Chatham Rise across New Zealand repositories, OpenAlex, Crossref and DataCite. Publisher access failed for the Campbell and Palmer papers listed in the [land leads](README.md). The [Chatham](chatham.md) and [Leg 181](README.md#mairangi-north-and-leg-181-28-december-2026) contact problems remain. No new quantitative station follows from a core sample interval alone.
 
 The [receipt](paoanui-provenance.json) records the earlier table digests under **before_tongariro** and the [thesis PDF](https://ndownloader.figshare.com/files/34208948) SHA-256 under **source_sha256**. Run `python -m benchmarks.minimum_fit_inputs --phase-sums taupo-oruanui` to verify the [phase register](../../inputs/taupo-oruanui-phases.csv) against all 72 reported constraints and the two excluded partial ceilings.
+
+## Sensitivity to the Poutu contact
+
+The [revised fit](../../../eruptions/taupo-oruanui/README.md) raises Single from 264.45 to 309.22 km³. The extrapolated tail accounts for 37.22 km³ of that increase, growing from 126.06 to 163.28 km³. Joint falls from 224.62 to 215.22 km³. The maps still resolve the southern sites poorly. Single predicts about 28 cm at each 13 cm Ohakune bed and 26.56 cm at the 18 cm Rangatau bed.
+
+Vary one assumption at a time in the section register, retaining the same model settings. Values are bulk km³. These checks test possible errors in reading the exposures. They give no confidence limits.
+
+| Alternative | Single | Joint |
+|---|---:|---:|
+| Use just the basal ≥26 cm at Poutu | 267.98 | 214.76 |
+| Omit Te Ponanga Saddle | 307.13 | 215.15 |
+| Omit west rim 455 | 303.32 | 218.58 |
+| Omit south rim 456 | 303.26 | 218.58 |
+| Treat 455, 456 and 505 as partial sections | 256.41 | 225.96 |
+
+The outer holdout also changes from 16 to 18 measured sections. To isolate the data change, assign both editions to the revised geographic folds by section ID and compare mean absolute log error on common measurements. On 37 block targets Single moves from 1.762 to 1.798 and Joint from 1.372 to 1.387. On 18 outer targets Single moves from 3.556 to 3.687 and Joint from 1.943 to 1.548. The apparent improvement in published block scores disappears on the common targets. Check the origin of the upper 310 mm at Poutu before giving weight to the larger distal volume.

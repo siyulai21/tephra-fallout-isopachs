@@ -8,15 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Expansion
+
+**60 new readings at 50 sections and 23 revised assignments.** Check the upper 310 mm at [Poutu](../../data/audits/taupo-oruanui/TONGARIRO.md) first. Ōruanui Single rises from 264.45 to 309.22 km³, mainly in the tail. Using only the lower 26 cm gives 267.98. Joint falls to 215.22 and improves on matched outer measurements. [Taupō Y](../../data/audits/taupo-232/TONGARIRO.md) still underpredicts station 4a despite six new minima.
+
+[Kikai](../../data/audits/kikai-akahoya/machida.md) adds 28 sections including three paired falls. Verify the three alluvial records before refining the distal tail. [Shikotsu](../../data/audits/shikotsu-1/boreholes.md) gains Mizuho and separates seven measured Spfa1 beds from partial sections. Seek surveyed fixes for the five [Tōya](../../data/audits/toya/hokkaido.md) intervals and site-specific glass checks on the 14 linked [Hudson](../../data/audits/hudson-1991/PHASES.md#glass-chemistry-and-the-two-august-falls) assignments. Two other Hudson revisions have direct glass evidence. Calbuco review left inputs intact.
+
 ## Handover on 30 December 2026 UTC · Discovery, Pelée P5
 
 [Martinique](../../data/audits/pelee-p5/README.md) adds 47 sections with P5A pumice, nine also with P5i opening ash interpreted as fall. Single gives 0.541 km³ and Joint 0.479 km³. Check sample 6 at 197 first. Using 30 cm from the map instead of the table's 5 raises Joint to 0.589 km³. Seek basal contacts, western ash logs and dated offshore sections to the northeast.
-
-## Handover on 30 December 2026 UTC · Expansion
-
-**12 new constraints and 15 phase refinements.** Bégét's [four proximal sections](../../data/audits/glacier-peak-b/README.md#proximal-sections) add four B and three G readings. G falls from 70.91 to 33.02 km³ and B rises from 15.77 to 36.51. Block error rises in both even on matched sites. [G and B together](../../data/audits/glacier-peak-g/README.md#southeast-transects) still predict nearly 19 mm at each Yellowstone Lake core against a conditional 2 mm ceiling. Seek separate preserved horizons and check eastern control before interpreting either distal reach.
-
-[Four Mazama O beds](../../data/audits/Mazama/README.md#layer-o-on-glacier-peak) leave Single near 147.2 km³. Check focusing at [Hidden Lake](../../data/audits/mount-st-helens-1980/preserved-beds.md#hidden-lake-deep-idaho) before relying on the conditional 0.63 cm Mount St. Helens minimum. [Hōei](../../data/audits/fuji-1707/speedway/README.md#pumice-beneath-scoria) and [Hunga](../../data/audits/hunga-2022/PHASES.md#early-lapilli-in-five-tongatapu-samples) retain unsplit totals. Checks on 421 Lengai depths and 69 Reventador rows supported no changes.
 
 ## Session cadence
 
