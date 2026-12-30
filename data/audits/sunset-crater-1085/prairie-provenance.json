@@ -1,11 +1,11 @@
 {
   "cases": {
     "principal": {
-      "sha256": "a18976dbfa327f89899f4e384fd8e926d6a8643ed3f65dde09815d03d4aab79e",
-      "definition": "Preserved bulk fall at 104 stations including three conditional surface minima on the Wupatki uplands."
+      "sha256": "a21b806fc3892e3b9a860778f0269510115091091f15b0a18cc03e58b7b44946",
+      "definition": "Preserved fallout at 104 stations. The three Pasdeloup pits with reported primary totals support complete local deposits. The five other I–V logs supply conditional minima."
     }
   },
-  "fitting_sha256": "22598209bed21373524c46bdd444232b27c42667b6525f4ecd3428cb270d4a44",
+  "fitting_sha256": "61fcfc3cafdb7645b573e09fe7f4b892a77c6cc27025fb56cfbd01c9e35888f4",
   "vent_lonlat": [
     -111.502778,
     35.364167
@@ -13,8 +13,8 @@
   "rows_fitted": 104,
   "distinct_fitted_coordinates": 104,
   "reported_events": {
-    "lower_limit": 96,
-    "measurement": 8
+    "lower_limit": 101,
+    "measurement": 3
   },
   "archive_records": 27,
   "bed_sums": {
@@ -69,6 +69,11 @@
       "T60",
       "T61",
       "H14",
+      "SC034",
+      "SC001",
+      "SC014",
+      "SC028",
+      "SC029",
       "D-060904"
     ],
     "direct_totals": [
@@ -118,10 +123,10 @@
       "NRCS-104",
       "NRCS-115"
     ],
-    "components": 189,
+    "components": 187,
     "phase_events": {
-      "measurement": 188,
-      "lower_limit": 45,
+      "measurement": 185,
+      "lower_limit": 46,
       "interval": 1
     }
   },
@@ -148,33 +153,42 @@
     "SUNSETCRATER.html": "b53a7bc1f2c0e62a8f755af390268e96a1208882a44811de6e247b474af57e78",
     "usda-soil-survey-of-wupatki-national-monument-arizona.pdf": "dfd52301d11db5ba93c570f3a0a0fe722d24626cfd4c0acccffb4a2902c02e36",
     "PESHLAKI.html": "6c7f71f848ec75121c81c0844a16f7357ee2a757a727e5daa4e5467cf4e58b58",
-    "soilsurveyranges00depa_djvu.txt": "da9684cf17fbb6537883a509d7c4e4793ef41188fe293f98fd99421a6f93e7fc"
+    "soilsurveyranges00depa_djvu.txt": "da9684cf17fbb6537883a509d7c4e4793ef41188fe293f98fd99421a6f93e7fc",
+    "s00445-026-02042-z.pdf": "4e7e5e61ce8e39e6d99be10f8a1e206446ccdfb32431bf09fb046d3be260d3a5",
+    "445_2026_2042_Fig5_HTML.png": "a5b40476415bbe0f62b8be33c7e70775fabab41381b39102fd90e8c9c5b50853"
   },
   "files": {
-    "inputs/sunset-crater-1085-phases.csv": "e651ec60b2e0e39c66c2b1640d0d17a5d6010651a3811c8364d27c6b40d29bca",
+    "inputs/sunset-crater-1085-phases.csv": "e62600bfd57800e707c5bcb252c7543ffc35b93931ee79b8a9597db31d4ff6f6",
     "audits/sunset-crater-1085/archive-sites.json": "0f8819f04b0bf9f49d0a4b2b7719e22358e2e022ce66092e5e55ec5c08c49c1e",
-    "audits/sunset-crater-1085/columns.csv": "ddfad265aa790bbe7983f5a885c8912bb92fc61caead457f0030ab31f6dcf7ca",
+    "audits/sunset-crater-1085/columns.csv": "0a09a473227919a506dbec3b581b0cca1ea101145dd5968c505246bf908ed502",
     "audits/sunset-crater-1085/stations.csv": "8e7bfa20ed779d784699c1305fcc53cfef4280ad2607fb66e0431fe0dbe346f3",
     "audits/sunset-crater-1085/sampled-units.csv": "0b384312f7a3d3d55a737a0bdcafa40379c719cdcc7088180d4994a2af1ff14e",
     "audits/sunset-crater-1085/pits.csv": "e7e762722b17d6a12538cba9df7a669df1d0fd1e409e9b54c63b137346584772",
     "audits/sunset-crater-1085/register.png": "5efb5e4f8117a3b89817a041644f08edbfc4f4cb9b8247f8e00aaf4675905141",
     "audits/sunset-crater-1085/sensitivity.csv": "aea0cf19ff9302721499311b9d5e141be4d4b16e836c2787e07e2efc94b2a0c3",
-    "inputs/sunset-crater-1085-prairie-reported.csv": "a18976dbfa327f89899f4e384fd8e926d6a8643ed3f65dde09815d03d4aab79e",
-    "inputs/sunset-crater-1085-prairie-fitting.csv": "22598209bed21373524c46bdd444232b27c42667b6525f4ecd3428cb270d4a44",
+    "inputs/sunset-crater-1085-prairie-reported.csv": "a21b806fc3892e3b9a860778f0269510115091091f15b0a18cc03e58b7b44946",
+    "inputs/sunset-crater-1085-prairie-fitting.csv": "61fcfc3cafdb7645b573e09fe7f4b892a77c6cc27025fb56cfbd01c9e35888f4",
     "audits/sunset-crater-1085/wupatki-pedons.csv": "299a7f0587db54bf59e104e6b6286a7550c2c56d27113ed1742ebdd67e5aa4e6"
   },
   "section_completeness": {
     "sections": {
-      "partial": 96,
-      "complete": 8
+      "partial": 101,
+      "complete": 3
     },
     "phase_rows": {
-      "partial": 182,
-      "complete": 52
+      "partial": 215,
+      "complete": 17
     }
   },
   "previous_audit": "audits/sunset-crater-1085/soil-provenance.json",
   "accounts": "audits/sunset-crater-1085/README.md",
   "phase_register": "inputs/sunset-crater-1085-phases.csv",
-  "phase_sha256": "e651ec60b2e0e39c66c2b1640d0d17a5d6010651a3811c8364d27c6b40d29bca"
+  "phase_sha256": "e62600bfd57800e707c5bcb252c7543ffc35b93931ee79b8a9597db31d4ff6f6",
+  "prior_inputs": {
+    "revision": "f4138b79b8a80c5b101da072d3eecc1c15eef2c3",
+    "phase_sha256": "e651ec60b2e0e39c66c2b1640d0d17a5d6010651a3811c8364d27c6b40d29bca",
+    "reported_sha256": "a18976dbfa327f89899f4e384fd8e926d6a8643ed3f65dde09815d03d4aab79e",
+    "fitting_sha256": "22598209bed21373524c46bdd444232b27c42667b6525f4ecd3428cb270d4a44",
+    "columns_sha256": "ddfad265aa790bbe7983f5a885c8912bb92fc61caead457f0030ab31f6dcf7ca"
+  }
 }

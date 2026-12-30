@@ -75,15 +75,19 @@ def component_register(record, audit, rows):
             scopes = {p["SequenceScope"] for p in parts}
             if "single_phase" in scopes:
                 # A dated bed can sit above older, individually undated beds.
-                named = [p for p in parts if p["SequenceScope"] == "single_phase"]
-                labels = {p["Phases"] for p in named}
-                assert len(labels) == len(named) and not labels & {"ALL", "undifferentiated"}
-                assert all(p["PhaseAttribution"] == "certain" for p in named)
-                assert all(re.fullmatch(r"[^+|\s]+", label) for label in labels)
+                used = set()
                 for p in parts:
-                    if p["SequenceScope"] != "single_phase":
-                        assert (p["SequenceScope"], p["Phases"], p["PhaseAttribution"]) == (
-                            "phase_subset", "undifferentiated", "unknown")
+                    if p["Phases"] == "undifferentiated":
+                        assert (p["SequenceScope"], p["PhaseAttribution"]) == ("phase_subset", "unknown")
+                        continue
+                    # Some logs give one joint thickness for several interbeds.
+                    labels = p["Phases"].split("+")
+                    assert p["SequenceScope"] == ("single_phase" if len(labels) == 1 else "phase_subset")
+                    assert p["PhaseAttribution"] == "certain"
+                    for label in labels:
+                        assert label not in {"ALL", "undifferentiated"} and label not in used
+                        assert re.fullmatch(r"[^+|\s]+", label)
+                        used.add(label)
             else:
                 assert scopes == {"phase_subset"}
 

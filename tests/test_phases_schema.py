@@ -94,6 +94,19 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
     for key, beds in sections(slug).items():
         if beds[0]["SectionCompleteness"] != "complete":
             continue
+        if slug == "ilopango-tbj" and key not in totals:
+            # Separate excavations share regional coordinates, never a thickness sum.
+            parent, lo, hi = {
+                "I18-T25": ("SM1-P67", 20, 22),
+                "SH18-T06": ("SM1-P67", 20, 20),
+                "SH18-T07": ("SM1-P67", 20, 20),
+                "S02-CBM1": ("SH-CASA4N", 20, 20),
+                "S21-CB2": ("SH-CASA4N", 12, 12),
+            }[key]
+            bed, = beds
+            assert endpoints(bed) == (lo, hi)
+            assert all(bed[c] == totals[parent][c] for c in ("Lon", "Lat"))
+            continue
         if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1"}:
             assert key not in totals and totals["AT-HS-B1"]["Thickness"] == "10"
             assert all(beds[0][coord] == totals["AT-HS-B1"][coord] for coord in ("Lon", "Lat"))
@@ -1942,9 +1955,9 @@ def test_new_registers_cover_every_field_station(slug):
         if r.get("Pseudo"):
             continue
         key = r["EvidenceID"]
-        if slug == "aso-4" and key == "ASO-LEGACY-036":
-            # A-No.10 at 468–470 cm is a sample from a mixed core catcher.
-            assert Decimal(r["Thickness"]) == 2
+        if slug == "aso-4" and key in {"ASO-LEGACY-036", "ASO-LEGACY-065"}:
+            # Mixed catcher sample and secondary underwater deposit at Nagate.
+            assert Decimal(r["Thickness"]) == {"ASO-LEGACY-036": 2, "ASO-LEGACY-065": 18}[key]
             assert key not in groups and key not in expanded_rows(slug)
             archive = json.loads((DATA / TABLES[slug]["archive_evidence"]).read_text())
             held, = (row for row in archive["sites"] if row["id"] == key)
@@ -1998,6 +2011,11 @@ def test_new_registers_cover_every_field_station(slug):
             bed, = beds
             assert r["Kind"] == "measurement" and Decimal(r["Thickness"]) == 4
             assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", "4", "partial")
+            continue
+        if slug == "ytt" and key in {"T023", "N006"}:
+            bed, = beds
+            assert bed["Lower_cm"] == r["Thickness"] and bed["Kind"] == "interval"
+            assert endpoints(bed) == endpoints(expanded_rows(slug)[key])
             continue
         if slug == "ytt" and key in {"P13", "T028"}:
             # A regional interval spans two drilled holes. Each has its own local log.
@@ -2225,7 +2243,9 @@ def test_ytt_hole_register_and_contact_ranges():
     assert old.keys() == baseline.keys()
     prior = {r["EvidenceID"]: r for r in read(DATA / unit2["reported_file"])}
     assert all(prior[k] == v for k, v in baseline.items())
-    assert current == dict(prior, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"),
+    contacts = {k: dict(prior[k], Kind="interval", Thickness="", Lower_cm=prior[k]["Thickness"], Upper_cm=v)
+                for k, v in (("T023", "7.5"), ("N006", "23.5"))}
+    assert current == dict(prior, **contacts, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"),
                            T062=dict(prior["T062"], Lon="37.70403", Lat="-3.31676"))
     chala, = groups["T062"]
     assert "DCH-CHL16-1B-21H-2" in chala["Reference"] and "ICDP5061EH43001" in chala["Reference"]
@@ -2274,9 +2294,13 @@ def test_revisited_marine_and_terrace_logs():
 def test_ytt_companion_recoveries_are_not_extra_regional_stations():
     groups = sections("ytt")
     regional = expanded_rows("ytt")
-    assert groups.keys() - regional.keys() == {"N004", "U1443D", "K01", "K05", "K06", "K07", "K09"}
-    positions = read(DATA / "audits/YTT/core-positions.csv")
-    assert len({r["hole"] for r in positions}) == len(positions) == 9
+    assert groups.keys() - regional.keys() == {
+        "N004", "U1443D", "K01", "K04", "K05", "K06", "K07", "K09", "T024"}
+    assert endpoints(groups["K04"][0]) == (5, Decimal("5.5"))
+    assert groups["T024"][0]["Thickness"] == "6"
+    assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in ("K04", "T024"))
+    positions = read(DATA / "audits/YTT/core-positions.csv") + read(DATA / "audits/YTT/companion-353.csv")
+    assert len({r["hole"] for r in positions}) == len(positions) == 11
     for r in positions:
         row, = groups[r["SectionID"]]
         assert r["regional_id"] in regional
@@ -2845,6 +2869,13 @@ def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
                 extra = [r["EvidenceID"] for r in stations if not r["prior_kind"]]
                 # Compare the two earlier surveys by physical section. Y-5 at
                 # RC9-189 now has two entries in the register, one in the survey.
+                if table == "phases_file":
+                    companion = current.pop()
+                    assert companion["SectionID"] == "ODP-964B"
+                    assert endpoints(companion) == (1, Decimal("3.5"))
+                    assert companion["SectionCompleteness"] == "partial"
+                    assert companion["Lon"] != next(r["Lon"] for r in current if r[field] == "ODP-964A")
+                    assert "ODP-964B" not in expanded_rows(slug)
                 vema = current[-1]
                 assert (vema[field], vema["Lon"], vema["Lat"], vema["Thickness"]) == (
                     "SH80-V10-64", "24.1", "34.383", "4")

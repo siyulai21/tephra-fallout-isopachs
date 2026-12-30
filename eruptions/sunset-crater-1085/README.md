@@ -4,16 +4,18 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Single) · **0.6749 km³** · 104 sections, including 8 complete logs and 96 lower bounds. The segmented exponential beyond 22.6 cm contributes 27.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Single) · **0.6649 km³** · 104 sections, including 3 complete logs and 101 lower bounds. The segmented exponential beyond 90.5 cm contributes 55.4%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
+**Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
+
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 8 / 8 | 0.689 | 0.683 |
-| Spatial blocks · minimum | 96 / 96 | 0.102 | 0.174 |
-| Outer quarter · measured | 5 / 5 | 0.206 | 0.126 |
-| Outer quarter · minimum | 21 / 21 | 0.032 | 0.087 |
+| Spatial blocks · measured | 3 / 3 | 0.610 | 0.591 |
+| Spatial blocks · minimum | 101 / 101 | 0.089 | 0.144 |
+| Outer quarter · measured | 2 / 2 | 0.345 | 0.121 |
+| Outer quarter · minimum | 24 / 24 | 0.026 | 0.128 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -21,30 +23,30 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 The primary joint SPS fit uses bed constraints as well as section totals and bounds. Add only individual components. Summed maps already include their members.
 
-Conditional pool of sparse phases (B23, B34, B45). One mapped contribution, with no separate excess. Its reach and volume depend on the assumed dispersal.
+Conditional pool of sparse phases (B23, B34, B45, UpperAsh). One mapped contribution, with no separate excess. Its reach and volume depend on the assumed dispersal.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with conditional pool](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4491 | 28.1% |
-| [Conditional pool of sparse phases (B23 + B34 + B45)](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Pooled%20known) | 0.008866 | 12.2% |
-| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04146 | 42.6% |
-| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.0435 | 27.8% |
-| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1154 | 30.2% |
-| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1339 | 31.4% |
-| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.106 | 17.5% |
+| [Joint sum with conditional pool](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Joint) | 0.4943 | 29.8% |
+| [Conditional pool of sparse phases (B23 + B34 + B45 + UpperAsh)](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/Pooled%20known) | 0.03195 | 43.8% |
+| [U1](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U1) | 0.04517 | 37.8% |
+| [U2](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U2) | 0.04476 | 28.6% |
+| [U3](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U3) | 0.1186 | 30.3% |
+| [U4](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U4) | 0.1384 | 31.6% |
+| [U5](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085/U5) | 0.1154 | 20.5% |
 
-The pooled contribution has no independent thin-side bracket. Its slope is model-based. In the first pooled reconstruction, seven logs of B23, B34 and B45 could not establish separate axes. The eastward footprint depended on the directional prior. A prior centred on zero drift allowed much greater northwestern spread.
+The pooled contribution has no independent thin-side bracket. Its slope is model-based. Only three pits constrain the whole preserved stack. At SC006 and SC012 the primary totals constrain grouped thin falls by subtraction. Most sections supply minima. Sparse intervening ash and the unresolved upper ash leave dispersal and volume sensitive to the fitted trends.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.3374–1.35 km³, based on the whole-section single field (0.6749 km³). It applies once to the sum.
+The soft volume range is 0.3325–1.33 km³, based on the whole-section single field (0.6649 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 8 | 0.422 | 0.683 |
-| Outer quarter | 5 / 5 | 0.482 | 0.126 |
+| Spatial blocks | 3 / 3 | 0.548 | 0.591 |
+| Outer quarter | 2 / 2 | 0.785 | 0.121 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -55,4 +57,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/sunset-crater-1085-prairie-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-prairie-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/prairie-provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
-[Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [104 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 96 partial
+[Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [104 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 3 complete, 101 partial

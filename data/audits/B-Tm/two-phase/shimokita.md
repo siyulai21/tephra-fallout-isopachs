@@ -1,8 +1,53 @@
-# B-Tm at Daisetsuzan and on the Shimokita Peninsula
+# B-Tm in the Japan Basin and northern Japan
+
+## Japan Basin and Misawa · 30 December 2026 UTC
+
+Two new local sections bring the [survey](../../../inputs/b-tm-shimokita-reported.csv) to 80 measurements, 35 ranges, 34 minima and 14 ceilings. Of 163 sections, 125 are complete and 38 partial. The [171 phase rows](../../../inputs/b-tm-phases.csv) include the same 15 direct P1 and 28 direct P2 readings as the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/b-tm). Both additions constrain total thickness with unknown phase contributions. [Japanese readings](japan.csv) · [Source and input hashes](shimokita-provenance.json)
+
+### BT-GH93-816 · 3 cm
+
+[Nakajima & Kanai (1995), pp. 223–225, 227 and Figs. 1–2](https://doi.org/10.4294/zisin1948.48.2_223) report a 392 cm gravity core in 3282 m water depth. Their 40°47.734′ N, 139°02.721′ E convert to **40.795567 N, 139.045350 E** by dividing minutes by 60. [Fig. 1](https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/en#page=2) confirms the station just east of 139° and south of 41°. The coordinates have no stated datum or cable offset. GH89-4-35 (old-022), 11.7 km away, is a different core.
+
+The abstract, body and [Fig. 2 log](https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/en#page=3) place grey, glass-rich silty ash **68–71 cm** below the top. The predominantly pumiceous glass has refractive indices 1.509–1.522 with modes at 1.510–1.512 and 1.518–1.521. The authors identify B-Tm. The modes give no partition of the bed into P1 and P2. All five graded turbidites lie above the ash. Turbidite 5 directly caps it. The authors infer limited erosion from comparison of hemipelagic accumulation with a nearby high. Use both contacts and infer a complete local bed. Test omission and a 3 cm minimum if scour removed part of the top.
+
+The comparison core is GH92-724 in Fig. 1 and GH82-724 on p. 227. Its 6–7 cm measures hemipelagic sediment **above** B-Tm. Neither spelling yields another thickness. The [2000 follow-up](https://doi.org/10.1016/S0037-0738(00)00059-2) also covers GH93-816. Its full text remained unverified.
+
+### BT-ORI-A · 7–9 cm from a scaled log
+
+[Tanigawa et al. (2014), pp. 55–59](https://doi.org/10.4116/jaqua.53.55) investigated 26 stations and four pits at Orikasa (織笠), Misawa, east of Lake Ogawara. Identification used glass major elements and mineral composition. Pit A shows B-Tm in lower sandy silt between event sands S2 above and S1 below. Exclude the much deeper mixed To-H and To-Cu deposit. The [wall photograph](https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja#page=4) and detailed log support two contacts. Table 1 dates seeds at 31–32 and 39–40 cm as modern. The authors flag disturbance above the ash. Infer a complete local bed cautiously. Cultivation and redistribution may affect this unusually thick reading. Compare omission and, if excess material accumulated without loss, a conditional 9 cm ceiling.
+
+For the numbered checks below, use `pdfimages -f 2 -l 5 -png source.pdf mis` on the linked J-STAGE PDF. Pixel centres start at the upper left of the unrotated images, x right and y down. Crops are for visual review. All picks use the uncropped image. The source plates and GSI tiles remain with their providers.
+
+1. **[Fig. 4, p. 59](https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja#page=5).** In `mis-004.png` (1713 × 1078, crop `360x450+10+0`), the 0, 50 and 100 cm ticks have y = 13, 428 and 844, allowing 2 px each. At x = 270, the B-Tm contact lines occupy y = 350–353 and 417–420, about 41–49 cm depth. The extreme separations give `100 × 64/835` to `100 × 70/827` cm, bracketed by 7.6–8.5 cm. Round outwards to whole centimetres. S1 at y = 634–757 reads 14.8 cm against the field interval 75–89 cm on p. 58. As a second check, render leaf 5 with Poppler at 2350 px long edge and crop `810x830+95+220`. In that crop y = 333–385 against ticks 70, 393 and 715 gives 8.1 cm.
+2. **[Fig. 2, p. 57](https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja#page=3).** In `mis-002.png` (1418 × 891, crop `485x140+886+355`), station 19 at x = 992.5 carries pit A. The 1500 and 1000 m ticks at x = 474.5 and 1064 place it 1061 m inland. Fig. 1d at x = 652 against 0 and 1000 m at x = 1198 and 682 gives 1058 m. The ash bands taper between station lines. Elsewhere the V symbols and line widths obscure individual contacts. Do not assign the pit width to adjacent cores or treat unmarked sites as zeroes.
+3. **[Fig. 1, p. 56](https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja#page=2).** In `mis-000.png` (1607 × 898), map the Fig. 1c frame (691,3)–(1604,525) linearly onto its Fig. 1b box (532,299)–(655,369). Station 19 (1145,269) maps to (593.16,334.67). Tick x = 538 gives 141°23′ E and y = 104 gives 40°50′ N. With 48 px/km, add the x offset divided by 48 × 84.4 and subtract the y offset divided by 48 × 111.05. Use **141.3970 E, 40.7901 N**. The [GSI map](https://maps.gsi.go.jp/#13/40.7901/141.3970/) places the point about 0.9 km inland, at (657,695) relative to tile (7311,3075), with shoreline near x = 719. [織笠](https://msearch.gsi.go.jp/address-search/AddressSearch?q=青森県三沢市織笠) confirms the district. Allow 0.3 km for transferring the inset and an unstated datum. The lake cores ogawara95 and ogawara12 lie 4.9 and 7.1 km away.
+
+Station numbers here count from the west. The two x lists pair corresponding marks in order.
+
+| Stations | Fig. 2 x | Fig. 1c x | Disposition |
+| --- | --- | --- | --- |
+| 01–10 | 22, 85, 139, 177, 232, 307, 347, 410, 459, 491 | 865, 883, 899, 911, 929, 948, 960, 978, 992, 1002 | No B-Tm reading |
+| 11–17 | 532, 579, 663, 713, 750, 784, 861 | 1013, 1028, 1052, 1067, 1077, 1088, 1110 | Includes pits D and C, no reading |
+| 18–20 | 921, 992, 1060 | 1125, 1145, 1168 | B-Tm, pit B at 18, quantify only pit A at 19 |
+| 21 | 1122 | 1186 | Gap |
+| 22–26 | 1176, 1210, 1276, 1303, 1344 | 1202, 1212, 1228, 1238, 1247 | B-Tm, individual widths unresolved |
+
+### Other checks
+
+CiNii, J-STAGE and OpenAlex searches included B-Tm 青森, 三沢市 イベント堆積物 B-Tm, 織笠 津波堆積物 青森県, 日本海盆 テフラ 対比 and the three GH core spellings above. No independent Misawa position or thickness table surfaced. OpenAlex throttled some requests.
+
+* [Nanayama et al. (2009), pp. 251–252 and Figs. 3, 5](https://doi.org/10.5575/geosoc.115.249) describe mixed B-Tm and Ma-b in LM-G1 at Gakkarahama (43.178886 N, 145.347856 E). The 50 mm sampling tube limits the sampled mixed layer only. Do not transfer that limit to total fallout or the Nanbuto Shig trench (43.321764 N, 145.618314 E).
+* [Kabari west](https://doi.org/10.1371/journal.pone.0298720) repeats the 1–2 cm at naka-31. No separate eastern thickness emerged. [Sawada et al. (2018)](https://fukuoka-u.repo.nii.ac.jp/record/4509/files/S4802_0043.pdf) date wood in the Unit H lahar. Exclude the schematic column and isopachs from the field observations.
+
+### Section SPS checks
+
+The previous register gives 33.55 km³ for Single and 35.20 for Joint. The full register including the two new beds gives 34.50 and 28.50. Just 3.60 of the new joint estimate is assigned to P1 and P2 together. With other evidence and settings fixed, dropping GH93-816 gives 30.68 and 28.38, while treating it as a 3 cm minimum gives 34.55 and 28.63. Dropping Misawa gives 33.63 and 27.28. Capping it at 9 cm gives 33.59 and 27.27.
+
+On 79 common measured sections using the revised spatial blocks, Single mean absolute log error rises from 0.816 to 0.823 while Joint falls from 0.775 to 0.755. The outer intervals worsen in both fields as the sample rises from 12 to 13. Transport, scour and the proportion of unassigned ash limit interpretation.
 
 ## Mt Chubetsu, central Hokkaido · 29 December 2026
 
-[BT-CHU8](japan.csv) adds a **1 cm** bed in alpine black soil. The nearest previous section, Kn-3, lies 112.6 km away. The survey now contains 79 measurements, 34 ranges, 34 minima and 14 ceilings. Of 161 sections, 123 are complete and 38 partial. The 169 phase rows still include 15 direct P1 and 28 direct P2 readings.
+[BT-CHU8](japan.csv) adds a **1 cm** bed in alpine black soil. The nearest previous section, Kn-3, lies 112.6 km away. The survey then contained 79 measurements, 34 ranges, 34 minima and 14 ceilings. Of 161 sections, 123 were complete and 38 partial. The 169 phase rows included 15 direct P1 and 28 direct P2 readings.
 
 [Nakamura, Katayama, Hirakawa & Ishikawa (1999)](https://doi.org/10.14917/hgs1959.1999.85), p. 89, left column under 白頭山苫小牧, give **層厚1 cm** at Loc. 1. About 20 cm separates it from the younger Ko-c2. Fig. 2 brackets this lowest of three ashes with black soil on both sides. Table 1 and Fig. 3 identify very fine glass-rich ash with bimodal refractive indices after dehydration. Table 1 repeats 上位 (upper) in its B-Tm row. The lower label in Fig. 3, Fig. 2 and the text agree on the order. Use one complete preserved bed with unknown phase composition. The two glass populations cannot partition bulk thickness. Their AD 947 is the historical age assigned to this same marker.
 
