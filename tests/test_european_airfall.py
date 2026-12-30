@@ -49,13 +49,27 @@ def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
             else:
                 assert item == "LST-213" and item not in survey
             survey[item] = {k: core.get(k, "") for k in prior[0]}
+        for core in read_csv(ROOT / "data/audits/Laacher-See/second-review/pollen-contacts.csv"):
+            item = core["EvidenceID"]
+            if core["Prior_cm"]:
+                assert survey[item]["Thickness"] == core["Prior_cm"]
+            else:
+                assert item not in survey
+            if core["Survey"] == "yes":
+                survey[item] = {k: core.get(k, "") for k in prior[0]}
+        profile = survey["LST-327"]
+        assert profile["Thickness"] == "5" and profile["Lon"].startswith("9.80638")
+        profile.update(Lon="9.9847", Lat="50.4685",
+                       Reference="Riede (2024), LSTbase row 327, Beug (1957). Profile II primary 5 cm only. "
+                                 "Rotes Moor proxy from Profile I, https://doi.org/10.1594/PANGAEA.717623, "
+                                 "allow 2 km. Exclude the mixed Profile I bed and secondary 7 cm.")
         assert read_csv(ROOT / "data" / current[key]) == list(survey.values())
 
 
 def test_core_contacts_components_and_table_overlap():
     rows = {r["EvidenceID"]: r for r in read_csv(resolve_dataset(LST))}
     assert rows["LST-476"]["Thickness"] == "0.05"
-    assert rows["LST-481"]["Thickness"] == "25" and "LST-482" not in rows
+    assert rows["LST-481"]["Thickness"] == "24.5" and "LST-482" not in rows
     assert rows["LST-503"]["Reported_lower_limit_cm"] == rows["LST-503"]["Thickness"] == "60"
     campanian = {r["EvidenceID"]: r for r in read_csv(resolve_dataset(CI))}
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian

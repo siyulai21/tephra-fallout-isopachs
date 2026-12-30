@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "d8165ab5964977431885d200597e649a8482a853372b972d02d3128e7c3705be"
+      "sha256": "4829c122fae57b97e986c2fa4b2a7b1db8b3fd822f141bbe9b4ede4037f903b3"
     }
   },
-  "fitting_sha256": "b5ef36718a814efed5ef391b18eb84b21f3de0c5bd844b78883275ae248340e8",
-  "rows_fitted": 51,
-  "distinct_fitted_coordinates": 49,
+  "fitting_sha256": "a6257e920013985551f150092fa6e501dc6d3935bbecbd34f1ff07139da92039",
+  "rows_fitted": 59,
+  "distinct_fitted_coordinates": 57,
   "reported_events": {
-    "upper_limit": 10,
-    "measurement": 28,
+    "upper_limit": 15,
+    "measurement": 31,
     "interval": 8,
     "lower_limit": 5
   },
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 46,
+      "complete": 54,
       "partial": 5
     },
     "phase_rows": {
-      "complete": 47,
+      "complete": 55,
       "partial": 5
     }
   },
@@ -52,7 +52,15 @@
     "G09-059",
     "G09-061",
     "HER14-DIS",
-    "SF15-PTT"
+    "SF15-PTT",
+    "BTP08B-G",
+    "G09-021",
+    "NT-844",
+    "NT-2634",
+    "NT-49414",
+    "NT-49416",
+    "NT-46292",
+    "NT-46730"
   ],
   "source_sha256": {
     "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
@@ -108,15 +116,50 @@
     "USGS HTMC 244343": "fce47f5e1c4920015bfe908ebee285e6479ad05c3f1be5eb5909f9a4d953c401",
     "USGS HTMC 244086": "5a00ef33799d0a46f3550f10834574a5cc978b8a16e6eb6d538a6dadd79cec96",
     "USGS HTMC 241305": "1b972c4ea58e51c0e082962cfbc8f6d3a1de7141b4e876fe45199b3c5beb9770",
-    "USGS HTMC 241286": "a4f210cc4f7b746b65fe9813adc77abcdbe70b1619649da721ec7b117173bfe4"
+    "USGS HTMC 241286": "a4f210cc4f7b746b65fe9813adc77abcdbe70b1619649da721ec7b117173bfe4",
+    "Neotoma v2 downloads/20308": "98ba7b7425a86a618933ea31d4e29d5fa63591b114f2e49408c914c36cba0b61",
+    "Neotoma v2 datasets/20308/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "Neotoma v2 sites/273/chronologies": "c5d236071246929b51cac9db56cc933b827c9151b2f1da4219c72d6b4f6798c4",
+    "Neotoma v2 downloads/14884": "92cd040635f49b893925f31d680100aa996a060311b2943cc0648eb0faf0dfef",
+    "Neotoma v2 datasets/14884/lithology": "3ac811deb610c169990349e21329079c949887c44452371ce9cb2314ade6d9ad",
+    "Neotoma v2 sites/9974/chronologies": "9282110d68a07d1c1af1ab64a4f05d8acc9615ef7320b9cf33fc740f42fbf464",
+    "Neotoma v2 downloads/844": "7f5d88550170bb02f7889ca2a3633bb6d1bc145765c998164368662e42be87ce",
+    "Neotoma v2 datasets/844/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "Neotoma v2 sites/818/chronologies": "a83ee6f74e3d14762be8935c1cbd1073386c6e6037317087e9438c3f0c5dede6",
+    "Neotoma v2 downloads/2634": "f733f9d336e4499092fa150ce565016068a703ce1584d0bb9f8bd10a8247268e",
+    "Neotoma v2 datasets/2634/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "Neotoma v2 sites/2544/chronologies": "c1fc48d5b6d57e6542f1efb261ea8ef54466a6ea8c116619b434326c849b423e",
+    "Neotoma v2 downloads/49414": "148d0972af85e6a5b6725976a320466db9d2ed0644c1e844b2b6052dea127bfb",
+    "Neotoma v2 datasets/49414/lithology": "4063f4bd097065949cca8b2d7c96439ec159f8cb5dba197007b18dfc336476a2",
+    "Neotoma v2 sites/27510/chronologies": "eb03355dbf449e91b01a9f15ce4a991694ca9a62b1901deba1dc94ff6442fdc9",
+    "Neotoma v2 downloads/49416": "3b4da43a5da03d6bab28577590ff8d83fd030802b950d234ddb9b0f50c85d723",
+    "Neotoma v2 datasets/49416/lithology": "f7fb03f36aececda8de66530d9085daf6bad0f7f4e1574b8210b245274ddc1ab",
+    "Neotoma v2 sites/27511/chronologies": "95fba34f1606f0cf0c00876a0aed6f7ce639e1c034821872eb4f7cb5f8a06a41",
+    "Neotoma v2 downloads/46292": "72870e8eb2b75ad99520093cc3b950bab8bad440a6897c1734b9c3cb80681b94",
+    "Neotoma v2 datasets/46292/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "Neotoma v2 sites/26558/chronologies": "39988dea77397a4714d8be7295594bfb4c30a146b3fc895fe72a8df4823c64be",
+    "Neotoma v2 downloads/46730": "bbc2e64a3c6f6883eb5b7ef8141f5ea9162d102c92e65aac02f2d5f1ccac8494",
+    "Neotoma v2 datasets/46730/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "Neotoma v2 sites/26678/chronologies": "6e154a676436a3796e23963def27f0c8e87d96ad39514df2e4e7d77891e0a2cf",
+    "Neotoma v2 downloads/15747": "5a07db2c589b3f3a3012ab639ef769006be056b668acde6007f9473fd68e43f8",
+    "Neotoma v2 datasets/15747/lithology": "3805bda1dbf915ae6a8131afaa91f0a765ca66da6ce59f0be455acdfd417f66b",
+    "Neotoma v2 downloads/991": "26102f5689e49e1f8e98325ef1511230b8cf22e953a123c1080af3d64a646703",
+    "Neotoma v2 datasets/991/lithology": "ce5a2442a0abc4385b247be0a895893d14756c233b5865fcfab394a75530a969",
+    "Neotoma v2 sites/960/chronologies": "f1f0569de757dcbcb790896133b5ca12c04733f13f6fcff9ae938832839d654e",
+    "Semantic Scholar Kuehn citation contexts, offset 0, limit 400": "ddc64623135d841cc7c673e3101600a11636db8e8eec3084fbadc07fb97d430b",
+    "Neotoma v2 downloads/53962": "23cb00371099aa1b505a7d2b530f15942e08fd09be961fccd9ea42ae78d23919",
+    "Neotoma v2 downloads/55951": "e1ee092b3476274004d4ee5506d24de1b7c107e6973b7e17c5a5ac1ae2fb4c09",
+    "Spaulding 2020 extracted text beauty.txt": "6ccc008204ec853b7e6a7b053f284ebe5f26156e840c870b01604bc059f79425",
+    "Spaulding 2020 extracted text bsupp.txt": "08b82577a443cedbef2b8cf816d10ed562daef7750b0d0d5057c60ce9537e5af"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "d8165ab5964977431885d200597e649a8482a853372b972d02d3128e7c3705be",
-    "inputs/glacier-peak-g-phases.csv": "4a70dc2b3b65e7a8b3df3a5c64f92b4b5245e53350f51f6991dc5f40f9dfb7e8",
-    "audits/glacier-peak-g/stations.csv": "03967214ffffca810588e01c59f610b235812e6411d32983201c874438e82001",
+    "inputs/glacier-peak-g-reported.csv": "4829c122fae57b97e986c2fa4b2a7b1db8b3fd822f141bbe9b4ede4037f903b3",
+    "inputs/glacier-peak-g-phases.csv": "767637f586057d670c33b32168dd907a76c55d89d7808e08d034214db4e450a5",
+    "audits/glacier-peak-g/stations.csv": "cc7dec360f032ae6935b95cd2603c5691c12a414441d5bb73a8da71252369b43",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
     "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
-    "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5"
+    "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
+    "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b"
   },
   "accounts": "audits/glacier-peak-g/README.md"
 }

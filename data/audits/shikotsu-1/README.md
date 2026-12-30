@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Monbetsu borehole B-3-3](fault-cores.md) · 34 cm of sorted Spfa-1 at 2.77–3.11 m. The survey has **444 sites** and the register has **456 readings at 448 sections**. [Source and input hashes](taiki-provenance.json)
+
 [Western and southern Tokachi](ono.md) · Four Spfa1 beds bring the survey to **443 sites** and the register to **455 readings at 447 sections**. [Eleven columns and the type exposure](ono.csv) · [Hashes](taiki-provenance.json)
 
 [Seven lowland boreholes and the Mizuho scarp](boreholes.md) · 439 survey sites and 451 readings at 443 sections. Seven measured pumice beds now constrain total fallout from below. The scarp adds one minimum.
