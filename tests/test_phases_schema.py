@@ -435,7 +435,13 @@ def check_section_counts(slug, groups):
 def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
-    assert len(survey) == 76 and groups.keys() == survey.keys() | {"P14-KIRI-T1", "P14-KIRI-T9"}
+    osumi = read(DATA / "sources/sakurajima-satsuma/osumi.csv")
+    assert [endpoints(bed) for bed in groups["P14-KAJI"]] == [(10, 10), (30, 30)]
+    assert survey["P14-KAJI"]["Thickness"] == "40"
+    assert survey["P14-KAWA-A"]["Limit_cm"] == "20"
+    assert endpoints(groups["P14-KAWA-A"][0]) == (20, 40)
+    assert len(survey) == 76 + len({r["SectionID"] for r in osumi})
+    assert groups.keys() == survey.keys() | {"P14-KIRI-T1", "P14-KIRI-T9"}
     for key, widths in {"GSJ-1A-04": [8, 10], "GSJ-1A-06": [7, 21],
                         "P14-KIRI-T1": [4, 10], "P14-KIRI-T9": [5, 9]}.items():
         assert [int(r["Thickness"]) for r in groups[key]] == widths
@@ -683,7 +689,16 @@ def test_kikai_components_and_distal_markers():
     assert [endpoints(bed) for bed in groups["KA-TACHI"]] == [(30, 30), (35, 35)]
     assert [endpoints(bed) for bed in groups["KA-KAWA-A"]] == [(5, 5), (20, 50)]
     assert {r["SectionCompleteness"] for r in groups["KA-KAWA-A"]} == {"partial"}
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen}
+    osumi = read(DATA / "audits/kikai-akahoya/osumi.csv")
+    revised = {r["SectionID"] for r in osumi}
+    for key in revised:
+        assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
+    assert [endpoints(bed) for bed in groups["KA-NAGA1"]] == [(5, 15), (20, 20)]
+    assert [endpoints(bed) for bed in groups["KA-NAGA2"]] == [(8, 8), (40, 40)]
+    assert groups["KA-NAGA1"][0]["Lat"] != groups["KA-NAGA2"][0]["Lat"]
+    assert groups["KA-TERA"][0]["Kind"] == "upper_limit"
+    assert groups["KA-TERA"][0]["SectionCompleteness"] == "partial"
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"})
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -723,7 +738,7 @@ def test_kikai_components_and_distal_markers():
     for key, cm in (("KA-1A-20", "10"), ("KA-1B-04", "20")):
         bed, = groups[key]
         assert key not in original and bed["Thickness"] == cm
-        assert bed["SectionCompleteness"] == "complete"
+        assert bed["SectionCompleteness"] == ("partial" if key == "KA-1A-20" else "complete")
     assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
     assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
     assert groups["KA-MW97"][0]["Thickness"] == "20"
@@ -755,7 +770,9 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    for key in groups.keys() - original - stations - sites:
+    for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
+        assert groups[key][0]["SectionCompleteness"] == "partial"
+    for key in groups.keys() - original - stations - sites - revised:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -1330,7 +1347,8 @@ def test_kelud_unit_b_sample_registration():
     assert sum(bool(r["lithic_cm"]) for r in samples) == 5
     bed, = sections("kelud-2014")["N75"]
     assert bed["Thickness"] == "1.5" and "C06" in bed["Reference"]
-    assert bed["PhaseAttribution"] == "unknown"
+    assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+        "ALL", "cumulative_all", "certain")
 
 
 def test_kelud_largest_clasts_do_not_replace_blanket_thickness():
@@ -1359,7 +1377,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
     assert {r["Phases"] for r in groups["GT1"]} == {"TFa", "TFb", "B"}
     plot, = groups["N97"]
     assert (plot["Thickness"], plot["SectionCompleteness"], plot["PhaseAttribution"]) == (
-        "4.5", "complete", "unknown")
+        "4.5", "complete", "certain")
+    assert (plot["Phases"], plot["SequenceScope"]) == ("ALL", "cumulative_all")
 
 
 @pytest.mark.parametrize("slug,extra", [
@@ -4300,8 +4319,13 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 79 and sum(map(len, logs.values())) == 184
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 51
+    waipara = read(DATA / "audits/taupo-oruanui/waipara.csv")
+    assert len(logs) == 79 + len(waipara) and sum(map(len, logs.values())) == 184 + len(waipara)
+    for row in waipara:
+        assert logs[row["SectionID"]] == [row]
+    assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
+        (5, 5), (5, 5), (0, 11), (0, 13)]
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 51 + len(waipara)
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
@@ -4795,6 +4819,15 @@ def test_shinji_and_kyushu_sections_are_distinct_from_unit_a_and_iyo():
     assert expanded_rows("aira-osumi")["AT-IYO8"]["Thickness"] == "50"
 
 
+def excavation_caps(slug):
+    groups = sections(slug)
+    walls = read(DATA / "sources" / slug / "excavations.csv")
+    for bed in walls:
+        assert groups[bed["SectionID"]] == [bed]
+        assert bed["Kind"] == "upper_limit" and bed["SectionCompleteness"] == "complete"
+    return {r["SectionID"]: r["Limit_cm"] for r in walls}
+
+
 def test_sakurajima_p17_inventory():
     from benchmarks.minimum_fit_inputs import verify_phase_sums
 
@@ -4802,16 +4835,21 @@ def test_sakurajima_p17_inventory():
     verify_phase_sums(TABLES[slug])
     ledger = read(DATA / "audits" / slug / "stations.csv")
     marks = {int(r["Mark"]): r for r in ledger}
+    caps = excavation_caps("sakurajima-p17")
     assert len(marks) == len(ledger) == 48
     assert set(marks) == set(range(24, 40)) | set(range(40, 86, 2)) | set(range(86, 95))
     rows = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     kept = [r for r in ledger if r["Kind"]]
-    assert len(kept) == 31 and len(rows) == 33
-    assert rows.keys() - {r["SectionID"] for r in kept} == {"P17-core-A", "P17-core-B"}
+    assert len(kept) == 31 and len(rows) == len(kept) + 2 + len(caps) - 1
+    assert rows.keys() - {r["SectionID"] for r in kept} == {"P17-core-A", "P17-core-B"} | (caps.keys() - {"P17-27"})
     for r in kept:
         row = rows[r["SectionID"]]
         assert all(row[f] == r[f] for f in ("Kind", "Lon", "Lat"))
-        assert (row["Limit_cm"] or row["Thickness"]) == r["Selected_cm"]
+        if r["SectionID"] == "P17-27":
+            assert r["Selected_cm"] == "13"
+            assert row["Limit_cm"] == str(9 + 13 + 6)
+        else:
+            assert (row["Limit_cm"] or row["Thickness"]) == r["Selected_cm"]
     for copy, original in [(66, 29), (91, 44)]:
         assert marks[copy]["Decision"] == "repeat"
         assert marks[copy]["SectionID"] == marks[original]["SectionID"]
@@ -4820,12 +4858,12 @@ def test_sakurajima_p17_inventory():
     assert rows["P17-58"]["Thickness"] == "8" and marks[35]["Decision"] == "occurrence"
     assert marks[84]["Decision"] == "density current" and not marks[84]["SectionID"]
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Kind"] == "upper_limit"} == {
-        "P17-26": "16", "P17-27": "13", "P17-36": "35", "P17-80": str(371 - 361)}
+        "P17-26": "16", **caps, "P17-36": "35", "P17-80": str(371 - 361)}
     beds = read(DATA / TABLES[slug]["phases_file"])
     assert {r["SectionID"] for r in beds if r["SequenceScope"] == "cumulative_all"} == {
         "P17-87", "P17-88", "P17-89", "P17-90", "P17-core-B"}
     cores = read(DATA / "audits" / slug / "cores.csv")
-    assert len(cores) == 4 and len(beds) == 35
+    assert len(cores) == 4 and len(beds) == 35 + len(caps) - 1
     indexed = {r["EvidenceID"]: r for r in beds}
     for pick in cores:
         row = indexed[pick["EvidenceID"]]
@@ -5031,6 +5069,7 @@ def test_sakurajima_p15_fall_inventory():
     audit = DATA / "audits" / slug
     ledger = read(audit / "stations.csv")
     marks = {int(r["Mark"]): r for r in ledger}
+    caps = excavation_caps("sakurajima-p15")
     assert len(ledger) == 25
     assert set(marks) == set(range(17, 25)) | set(range(25, 42, 2)) | set(range(43, 51))
     assert marks[41]["Decision"] == "density current" and not marks[41]["SectionID"]
@@ -5038,11 +5077,11 @@ def test_sakurajima_p15_fall_inventory():
     assert marks[27]["SectionID"] == marks[47]["SectionID"] == "P15-27"
     beds = read(DATA / record["phases_file"])
     rows = {r["SectionID"]: r for r in beds}
-    assert len(beds) == len(rows) == 13
+    assert len(beds) == len(rows) == 13 + len(caps)
     assert rows["P15-27"]["Thickness"] == "11"
     assert rows["P15-27"]["Lon"] == marks[47]["NativeLon"]
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Kind"] == "upper_limit"} == {
-        "P15-18": "15", "P15-19": "11"}
+        "P15-18": "15", "P15-19": "11", **caps}
     assert rows["P15-18"]["PhaseAttribution"] == "ambiguous"
     assert {r["SectionCompleteness"] for r in beds} == {"complete"}
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {
@@ -5072,14 +5111,15 @@ def test_sakurajima_p12_uwaba_inventory():
     audit = DATA / "audits" / slug
     ledger = read(audit / "stations.csv")
     marks = {int(r["Mark"]): r for r in ledger}
+    caps = excavation_caps("sakurajima-p12")
     assert len(ledger) == 29
     assert set(marks) == set(range(23, 30)) | set(range(30, 58, 2)) | set(range(58, 66))
     assert {i for i, r in marks.items() if not r["SectionID"]} == {23, 24, 27, 28, 29, 60}
     beds = read(DATA / record["phases_file"])
     rows = {r["SectionID"]: r for r in beds}
-    assert len(beds) == len(rows) == len({(r["Lon"], r["Lat"]) for r in beds}) == 22
+    assert len(beds) == len(rows) == len({(r["Lon"], r["Lat"]) for r in beds}) == 22 + len(caps)
     assert {r["SectionCompleteness"] for r in beds} == {"complete"}
-    assert {r["Kind"] for r in beds} == {"measurement"}
+    assert all(row["Kind"] == "measurement" for k, row in rows.items() if k not in caps)
     assert {i for i, r in marks.items() if r["Decision"] == "repeat"} == {40, 52}
     for repeated, kept, first, selected in [(40, 61, "22", "15"), (52, 25, "8", "8")]:
         key = marks[kept]["SectionID"]
@@ -5113,6 +5153,7 @@ def test_sakurajima_p7_takatoge_sections():
     audit = DATA / "audits" / slug
     ledger = read(audit / "stations.csv")
     marks = {int(r["Mark"]): r for r in ledger}
+    caps = excavation_caps("sakurajima-p7")
     assert len(ledger) == len(marks) == 40
     assert set(marks) == set(range(21, 31)) | set(range(31, 69, 2)) | set(range(69, 80))
     assert {i for i, r in marks.items() if not r["SectionID"]} == {21, 23, 25, 27, 29, 30, 69, 76}
@@ -5122,8 +5163,8 @@ def test_sakurajima_p7_takatoge_sections():
     by_site = defaultdict(list)
     for r in beds:
         by_site[r["SectionID"]].append(r)
-    assert len(beds) == 35
-    assert len(by_site) == len({(r["Lon"], r["Lat"]) for r in beds}) == 34
+    assert len(beds) == 35 + len(caps)
+    assert len(by_site) == len({(r["Lon"], r["Lat"]) for r in beds}) == 34 + len(caps)
     assert {r["SectionID"] for r in beds if r["SectionCompleteness"] == "partial"} == {"P7-41"}
     assert by_site["P7-41"][0]["Limit_cm"] == "22"
     assert by_site["P7-41"][0]["Kind"] == "lower_limit"
@@ -5299,9 +5340,12 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert marks[85]["Decision"] == "repeat" and not marks[85]["Kind"]
     beds = read(DATA / record["phases_file"])
     rows = {r["SectionID"]: r for r in beds}
-    assert len(beds) == 67 and len(rows) == 59
-    assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56
-    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == {"P11-129", "P11-KIRI-T1"}
+    walls = read(DATA / "sources/sakurajima-p11/osumi.csv")
+    assert len(beds) == 67 + len(walls) and len(rows) == 59 + len(walls)
+    assert [endpoints(r) for r in walls] == [(21, 29), (27, 35), (21, 29)]
+    assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
+    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
+        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in walls})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
@@ -5335,9 +5379,10 @@ def test_sakurajima_p13_overlay_and_preservation():
     verify_phase_sums(record)
     audit = DATA / "audits" / slug
     marks = {int(r["Mark"]): r for r in read(audit / "stations.csv")}
+    caps = excavation_caps("sakurajima-p13")
     assert set(marks) == set(range(21, 29)) | set(range(29, 157, 2)) | set(range(157, 174))
     totals = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
-    assert len(totals) == len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 80
+    assert len(totals) == len({(r["Lon"], r["Lat"]) for r in totals.values()}) == 80 + len(caps)
     for i, j in [(35, 163), (49, 165), (117, 167), (133, 158)]:
         assert marks[i]["SectionID"] == marks[j]["SectionID"] == f"P13-{j}"
         assert marks[i]["Decision"] == "repeat" and not marks[i]["Kind"]
@@ -5357,7 +5402,7 @@ def test_sakurajima_p13_overlay_and_preservation():
     assert beds["P13-65"][0]["Thickness"] == totals["P13-65"]["Limit_cm"] == "12"
     assert beds["P13-9-2"][0]["ThicknessCompleteness"] == "minimum"
     assert totals["P13-9-2"]["Limit_cm"] == "28"
-    assert {k for k, v in totals.items() if v["Kind"] == "upper_limit"} == {"P13-25", "P13-26"}
+    assert {k for k, v in totals.items() if v["Kind"] == "upper_limit"} == {"P13-25", "P13-26"} | caps.keys()
     logs = read(audit / "logs.csv")
     assert [r["Section_cm"] for r in logs] == ["88", "23", "42", "37", "7", "10", "13", "19"]
     for log in logs:

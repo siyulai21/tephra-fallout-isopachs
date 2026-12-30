@@ -186,6 +186,11 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert (boma["Phases"], boma["PhaseAttribution"]) == ("Opening|Opening+EarlyAsh", "ambiguous")
     assert (boma["Lower_cm"], boma["Upper_cm"], boma["SectionCompleteness"]) == ("5", "6", "partial")
     assert (rows["OL-Bo"]["Kind"], rows["OL-Bo"]["Limit_cm"]) == ("lower_limit", "5")
+    east = subsets.pop("OL-East-B01")
+    assert (east["Thickness"], east["SectionCompleteness"], east["PhaseAttribution"]) == (
+        "1", "partial", "ambiguous")
+    assert east["Phases"] == "Opening|EarlyAsh|Opening+EarlyAsh"
+    assert (rows["OL-East"]["Kind"], rows["OL-East"]["Limit_cm"]) == ("lower_limit", "1")
     assert all(p["PhaseAttribution"] == "unknown" for p in subsets.values())
     assert (rows["OL-E"]["Lon"], rows["OL-E"]["Lat"]) == ("35.87788189", "-2.63354610")
     cap = phases["OL-W-B01"]
@@ -566,7 +571,7 @@ def test_kelud_field_table_sections_and_receiving_sites():
     phases = read_phases(root / record["phases_file"])
     assert len(phases.readings) == 159
     joint = design(phases, ["TFa", "TFb", "B", "D1", "D2", "K115"], undifferentiated_as_total=False)
-    assert len(joint.operators) == 108 and len(joint.unresolved) == 51
+    assert len(joint.operators) == 110 and len(joint.unresolved) == 49
 
     # Reconstitute the BOM, header and original CRLF separators of MOESM4.
     assert list(table) == [f"U{i:02}" for i in range(1, 82)]
