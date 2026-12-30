@@ -50,3 +50,25 @@ Checked the university archives at Auckland, Canterbury, Massey and Waikato, NOA
 The original Shane and Sikes papers, the Barnes voyage report, Camp's Hawke Bay thesis and McKeown's Madden Canyon log were unavailable through the attempted routes. Pizer's [core property files](https://doi.org/10.6084/m9.figshare.26828248) provide proxy series, without a station 7 fix. The paper collection returned the already reconciled Mairangi and Onepoto publications. Reopen for original contacts in 79, 87 and 125JPC, a TAN1613 station register, revised glass assignments or a complete Molloy thickness table. Repeated age ties alone cannot close these gaps.
 
 [Checksums](paoanui-provenance.json) record the source files and previous edition. Only individually interpreted field facts and the original position index are supplied here. No thesis pages, source maps or copied spreadsheets are distributed.
+
+## Effect on the reconstruction
+
+**Both correlation and position of TAN1613-07 materially affect the volume.** Single predicts 4.70 cm there, 23.5 times the upper endpoint. With its block withheld, the absolute log distance to the interval is 3.03. Retain the authors’ primary-bed interpretation and both endpoints. A station fix and replicate glass analyses are priorities before treating this reconstruction as stable.
+
+Single falls from 309.22 to 232.82 km³. The tail falls from 163.28 to 100.32. The farthest 4 cm vertex moves from 1,257 km at bearing 131° to 1,224 km at 121° over the Pacific. Joint falls from 215.22 to 198.44 km³, including 20.16 unassigned, while its 2 cm reach increases from 1,240 to 1,253 km. On the same measured sections using the revised folds for both editions, mean absolute log error changes from 2.016 to 2.050 by block (40) and 3.669 to 3.851 distally (18) in Single. Joint changes from 1.317 to 1.315 and 1.546 to 1.704 respectively.
+
+| Alternative | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit TAN1613-07 | 331.78 | 215.16 |
+| Add only TAN1613-07 to the earlier register | 241.90 | 197.64 |
+| Omit 79JPC | 233.23 | 198.53 |
+| Omit 83JPC | 233.82 | 198.56 |
+| Omit both Bay of Plenty sections | 236.68 | 198.68 |
+| Treat all 41 cm at 79JPC as measured fall | 247.19 | 199.97 |
+| Omit both Auckland lakes | 242.37 | 197.40 |
+| Omit Pūkaki | 240.31 | 198.44 |
+| Raise the Pūkaki minimum to 1 cm | 234.88 | 198.92 |
+
+Exploratory checks following the large omission effect used the same model. Replacing the interval at core 7 with a point at 0.1 or 0.2 cm gives Single 236.65 or 248.81 km³. Marking the interval partial gives 280.72 km³. For a spatial stress test, displace the adopted point along each diagonal on WGS84 by 14.66 km, the largest discrepancy among the six controls. This distance is only a test scale. The northeast, southeast and southwest positions give 234.34, 232.91 and 231.45 km³. The northwest position gives **385.42 km³**, including 213.82 in the tail. At 1, 2.5 and 5 km northwest the total stays near 232.8, then reaches 386.09 at 10 km. Joint ranges from 198.22 to 199.06 across the four diagonal endpoints. All four are offshore. The trial latitude 41.60° S at the same longitude is inland on GSHHG and is excluded. These trials diagnose sensitivity and supply no new station or statistical uncertainty interval.
+
+[Case, scores and map](../../../eruptions/taupo-oruanui/README.md)

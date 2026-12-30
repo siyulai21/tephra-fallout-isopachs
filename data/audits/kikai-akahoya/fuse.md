@@ -37,3 +37,13 @@ CiNii searches included 鬼界アカホヤ ボーリング, アカホヤ 層厚 
 * [Nishi-Fukase, Takatomi](https://doi.org/10.4157/grj.77.924) describes K-Ah glass at 1.30–1.31 m. No separate visible contacts were established. [Urabe & Kataoka (2013)](https://doi.org/10.4116/jaqua.52.241) mention **0.2 mm** of ash 8 cm below T3 at Mt Tairappyō, citing [Kariya et al. (1998)](https://doi.org/10.5026/jgeography.107.92). This would mean 0.02 cm, outside [KT-9’s 0.1–1.5 cm](README.md#six-further-japanese-field-sections). The 1998 PDF returned 503. Keep the published KT-9 interval pending a check of the original units and whether the trail sections coincide.
 
 Run `python -m benchmarks.kikai_airfall --verify`. Check removal of the four Hyōgo entries together, each of the poorly located site 8 and the sole Toyama bed, and the mixed gravel alone. Compare an upper-bound interpretation at 8 and 12a if the layers contain extra sediment. Keep the other sections fixed.
+
+## Effect on the reconstruction
+
+Four additions contribute to the whole deposit. Removing the partial Todoroki gravel alone leaves both volumes unchanged. Single rises from 112.58 to 131.52 km³, including a tail increase from 27.13 to 32.92. Its eastern 2 cm contour reaches 929 km, up from 834 km, well beyond dense control. Joint falls from 134.27 to 127.73 km³ with 121.24 unassigned, and its 2 cm reach contracts from 956 to 892 km. These beds give little information on partitioning the deposit.
+
+Single predicts 2.47–2.51 cm against 10, 10 and 15–18 cm in Hyōgo, and 0.67 cm against 1 cm at Fuse. Removing Hyōgo gives 113.17 km³ in Single and 134.76 in Joint. Using ceilings of 10 and 18 cm at 08 and 12A gives 112.08 and 133.72 respectively. Removing 08 alone gives 134.36 and 128.49, removing Fuse alone 130.32 and 128.02. Local accumulation in Hyōgo is a material uncertainty.
+
+Single's published mean absolute log error on measurements falls from 1.492 to 1.441 by block and from 2.035 to 1.874 distally. Much of this difference comes from the evaluation set. Using the revised folds for both editions, Single changes from 1.457 to 1.455 on 106 common measurements by block and stays at 1.873 on 57 distal measurements. Joint changes from 1.210 to 1.207 by block.
+
+[Case, scores and map](../../../eruptions/kikai-akahoya/README.md)

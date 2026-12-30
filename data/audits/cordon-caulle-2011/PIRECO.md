@@ -131,3 +131,22 @@ The IGN layer identifiers and original controls permit replay without transferri
 | 4924/10225 | `240bb292320c58f47275d2efabe068d26c0ba6994169c1a42da3c19c7ecd58db` |
 | 4924/10226 | `bdd1c90e332f26b1c99c89e53a6fe8050f0b1be442507366a62a50cb48548583` |
 | 4924/10227 | `d71e5d484ec799a36495262633e288803aef045573348d6b1391380b117d98d8` |
+
+## Effect on the reconstruction
+
+Single predicts 26.29, 24.93, 23.77 and 23.84 cm against 40, 24, 12 and 20 cm at Puyehue, Pantojo, Pereyra II and I. It gives 36.70 cm at Laguna Piré, consistent with the interim minimum. The 1 cm line still reaches 455 km east-southeast and 1.766 of 3.077 km³ lies in the tail. The previous total was 3.048. Joint changes from 2.483 to 2.420 km³, including 0.122 unassigned. Its 2 cm reach contracts from 185 to 182 km. Recombining A–F at 026 and 027 leaves Single unchanged and gives 2.432 km³ in Joint.
+
+| Alternative | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit four banks | 3.066 | 2.476 |
+| Omit Puyehue and Pantojo | 3.086 | 2.431 |
+| Omit both Pereyra reaches | 3.063 | 2.463 |
+| Treat four banks as partial | 3.045 | 2.562 |
+| Use Fig. 2.2 pointers | 3.066 | 2.413 |
+| Subtract 0.50 cm from each bank as a Calbuco scenario | 3.078 | 2.418 |
+| Omit Laguna Piré | 3.059 | 2.418 |
+| Shift Laguna Piré 0.009° north or south | 3.072–3.080 | 2.419–2.420 |
+
+The bank preservation assumption matters most for Joint. No Calbuco subtraction enters the release. On unchanged measurements with the revised fold assignments in both editions, Single mean absolute log error improves from 0.912 to 0.901 by block (42), but worsens from 1.735 to 1.793 distally (9). Joint changes from 0.761 to 0.739 by block and 0.737 to 0.736 distally.
+
+[Case, scores and map](../../../eruptions/cordon-caulle-2011/README.md)

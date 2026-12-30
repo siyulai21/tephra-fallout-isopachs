@@ -35,3 +35,11 @@ The younger T03 mud in 29, 36 and 40 might contain Unit Y but may also carry old
 | 7, 19, 28, 30 | [Older or unresolved t1–4, t8, t11–12](../taupo-oruanui/PACIFIC.md#hikurangi-margin). |
 
 On 30 December 2026 the Auckland thesis and article archive returned these records for “Taupo tephra lake”, “TAN1613”, “Hikurangi tephra” and “Pizer turbidite”. The [station index and further searches](../taupo-oruanui/PACIFIC.md) cover both eruptions. [Pouderoux et al. (2012)](https://doi.org/10.5194/nhess-12-2077-2012), MD06-3003, gives a Taupo marker at 205 cm and corrected depth 97 cm. These are different depth scales for one horizon. No layer width follows. The Carter H209/H210 conflicts remain open. Piva's discussion on pp. 241–242 supports keeping LT16 distinct from LT24. [Checksums and prior revision](hikurangi-provenance.json) preserve the preceding tables.
+
+## Effect on the reconstruction
+
+Pupuke increases Single from 78.55 to 104.36 km³. The tail rises from 47.69 to 60.33 km³ even as the farthest 8 cm contour vertex retreats from 380 to 373 km east-northeast across the date line. Of 277 contributing sections, 263 give only minima. Joint falls from 64.39 to 60.59 km³, of which 51.51 km³ remains unassigned to a specific phase. Treating Pupuke as partial gives 103.47 km³ in Single and 67.59 in Joint. Omitting it recovers both earlier estimates.
+
+Single predicts 0.31 cm at the 0.1 cm bed. Its absolute log error with the block withheld is 4.56. Holding the revised blocks fixed across both editions, the mean error on the same 11 measured sections rises from 3.689 to 4.005 in Single and falls from 3.670 to 3.517 in Joint. The corresponding distal means stay at 4.670 and 3.585. The extra bed extends coverage, but the outlying estimates remain weak. Independent confirmation of the Y correlation matters to the volume.
+
+[Case, scores and map](../../../eruptions/taupo-232/README.md)

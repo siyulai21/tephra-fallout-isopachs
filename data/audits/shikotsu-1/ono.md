@@ -104,3 +104,13 @@ overlay.save('locations.png')
 ## Search on 30 December 2026 UTC
 
 CiNii searches included Spfa 小野 十勝平野, 十勝平野 西南部 小野 平川, Spfa1 広野 十勝 札内川, 中野 十勝 野川 火山灰, 支笏火山 噴火 堆積物, 支笏 降下 軽石 段丘 十勝 and Spfa1 海底 堆積物. [Coastal sampling](https://doi.org/10.14866/ajg.2024s.0_77) concerns 18 samples from three sites. The 20 m refers to terrace gravel. [Toyohira, Fujino](https://doi.org/10.18999/nagubc.1.92) describes a dated underlying horizon without a fall width in the abstract. The Nagoya full text timed out. The [additional chronology](https://doi.org/10.4157/grj.47.607) returned 503 on J-STAGE. Follow-up searches for Russia and the Sea of Okhotsk encountered CiNii 403 and OpenAlex 429. No further station could be resolved on that evidence.
+
+## Effect on the reconstruction
+
+Single predicts 35.56, 33.62, 25.54 and 29.80 cm at 04, 07, 09 and 10 respectively. The first lies just above the read interval, the next two below it and the last inside it. Adding all four changes Single from 354.35 to 354.09 km³, including 44.43 in the tail. Joint rises from 236.15 to 238.83 km³ with 218.43 unassigned. The 16 cm contour reaches 869 km east-southeast in Single and 346 km in Joint, formerly 868 and 344 km. Much of the offshore reach is extrapolation.
+
+Omitting 04 and 07 together for possible reuse gives 354.22 km³ in Single and 237.79 in Joint. Extending all intervals by 5 cm at each end gives 354.03 and 238.42. Leaving the Tokyo coordinates untransformed gives 354.09 and 238.81. Removing all four recovers both earlier estimates.
+
+The published Single block error for intervals drops from 0.395 across 128 to 0.389 across 132. On unchanged measurements using the revised folds for both editions, Single mean absolute log error rises from 0.648 to 0.650 by block (234) and from 1.671 to 1.676 distally (58). Joint rises from 0.685 to 0.693 by block and 2.058 to 2.083 distally.
+
+[Case, scores and map](../../../eruptions/shikotsu-1/README.md)

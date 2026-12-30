@@ -28,3 +28,20 @@ On 30 December 2026 UTC screen the [OSDRegistry snapshot](https://github.com/ncs
 * The other 25 records lack a site-specific 1980 horizon in the example pedon. “Some pedons” at Quinnamose (0.25–0.75 in) and Swakane (6–18 mm) are regional leads only. Lahar or avalanche parent materials provide no fallout depth.
 
 Compare omission of all 12, the steeper group, both Washington sites and Sharptop alone. Test W and 4W in place of 2W, spanning full retention through a quarter under a pure-ash end member. Use the same folds for paired errors at unchanged sections. Review outer reach and supported phase layers without selecting the assumptions by fit.
+
+## Effect on the reconstruction
+
+Single predicts 0.098–1.334 cm at the 12 sites, below all conditional limits. Sharptop gives 1.203 cm despite a nearby 3 cm minimum at UA3165. Retaining all 12 changes Single from 1.16682 to 1.1670 km³, with the tail falling from 0.068 to 0.062. Joint changes from 1.00817 to 1.0077 km³. Only about 0.1895 km³ is assigned to A3. The eastern 0.5 cm reach changes from 547 to 545 km in Single and remains near 496 km in Joint.
+
+| Alternative | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit all 12 | 1.16682 | 1.00817 |
+| Omit slopes above 20% | 1.16731 | 1.00807 |
+| Omit both Washington sites | 1.16703 | 1.00765 |
+| Omit Sharptop | 1.16705 | 1.00767 |
+| Use W | 1.16510 | 1.00399 |
+| Use 4W | 1.16681 | 1.00815 |
+
+The drop in Single's block error for ceilings from 3.362 to 0.274 largely reflects the increase from one to 13 sites. With the revised folds applied to both editions the sole common ceiling, MSH-BC87-NE, scores 3.559 both times. Mean absolute log error on the same measurements changes from 1.282 to 1.275 by block (185) and stays at 1.806 distally (55). Only 141 measured sections have paired Joint block predictions. Their mean changes from 1.429 to 1.428. The loose ceilings give little leverage on volume and cannot establish how much ash each forest retained.
+
+[Case, scores and map](../../../eruptions/mount-st-helens-1980/README.md)
