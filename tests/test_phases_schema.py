@@ -643,7 +643,14 @@ def test_kikai_components_and_distal_markers():
     assert endpoints(atoe) == (0, 53 + 46) and atoe["SectionCompleteness"] == "partial"
     stations = {key for key in groups if key.startswith("KA-M78-")}
     assert len(stations) == 28 and not stations & original
-    assert "KA-MIK2" not in original and len(groups.keys() - original - stations) == 125
+    fuse = {r["SectionID"]: r for r in read(DATA / "audits/kikai-akahoya/fuse.csv")}
+    assert not (original | stations) & fuse.keys()
+    for key, field in fuse.items():
+        assert groups[key] == [field]
+    assert endpoints(fuse["KA-U06-T2"]) == (1, 1)
+    assert endpoints(fuse["KA-T82-12A"]) == (15, 18)
+    assert fuse["KA-T82-06"]["SectionCompleteness"] == "partial"
+    assert "KA-MIK2" not in original and len(groups.keys() - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
@@ -721,7 +728,8 @@ def test_kikai_components_and_distal_markers():
             key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
-                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2"})
+                    "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2",
+                    "KA-T82-06"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -1331,6 +1339,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
+     {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
+      if r["Decision"] == "conditional ceiling"} |
      {r["accepted_id"] for r in read(DATA / "audits/mount-st-helens-1980/heard.csv")
       if r["decision"] == "conditional_minimum"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
@@ -1340,7 +1350,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                              "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
                              "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM",
                              "C14-PU", "C14-PC", "C14-CHA", "B16-MEL-W", "B16-MEL-P",
-                             "M18-CS1", "M18-CS2", "R24-215", "C12-TC", "C12-CPEM", "L19-RG", "L19-SR")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
+                             "M18-CS1", "M18-CS2", "R24-215", "C12-TC", "C12-CPEM", "L19-RG", "L19-SR",
+                             "C12-LP", "C19-PI", "C19-PII", "C19-PA", "C19-PU")} | {"L24-PIE1-10422-T6", "D18-TOT90217-T4"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -1381,6 +1392,25 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
                 assert sum(Decimal(r["Thickness"]) for r in opening) == Decimal(total)
 
 
+def test_forest_limits_use_buried_host_and_a_single_section():
+    groups = sections("mount-st-helens-1980")
+    ledger = read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
+    for site in ledger:
+        if site["Decision"] != "conditional ceiling":
+            assert not site["SectionID"] and not site["Upper_cm"]
+            continue
+        bed, = groups[site["SectionID"]]
+        assert site["Horizon"] == "Oe" and Decimal(site["Top"]) > 0
+        scale = {"in": Decimal("2.54"), "cm": Decimal(1)}[site["Unit"]]
+        width = (Decimal(site["Base"]) - Decimal(site["Top"])) * scale
+        assert Decimal(site["Host_cm"]) == width
+        assert Decimal(site["Upper_cm"]) == 2 * width == Decimal(bed["Limit_cm"])
+        assert bed["Kind"] == "upper_limit" and not bed["Thickness"]
+        assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "unknown"
+        assert site["URL"] in bed["Reference"]
+        assert (bed["Lon"], bed["Lat"]) == (site["Lon"], site["Lat"])
+
+
 def test_caulle_station_columns_and_limits():
     groups = sections("cordon-caulle-2011")
     table = read(DATA / "audits/cordon-caulle-2011/layer-table.csv")
@@ -1388,7 +1418,7 @@ def test_caulle_station_columns_and_limits():
     distal = {"PC-VE12-CCT15": "0.1", "PC-LL12-CCT16": "0.1", "PC-SR2011": "3.4",
               "PC-L19-RG": "4.2", "PC-L19-SR": "3.4",
               "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5",
-              "PC-C12-TC": "30", "PC-C12-CPEM": "30"}
+              "PC-C12-TC": "30", "PC-C12-CPEM": "30", "PC-C12-LP": "30"}
     assert len({(groups[k][0]["Lon"], groups[k][0]["Lat"])
                 for k in ("PC-SR2011", "PC-L19-RG", "PC-L19-SR")}) == 3
     for k in ("PC-L19-RG", "PC-L19-SR"):
@@ -1427,6 +1457,14 @@ def test_caulle_station_columns_and_limits():
     assert sum(Decimal(b["Thickness"]) for b in ruta) == 49
     assert {b["SectionCompleteness"] for b in ruta} == {"partial"}
     assert expanded_rows("cordon-caulle-2011")["PC-R24-215"]["Limit_cm"] == "49"
+    for code, depth in (("PU", 40), ("PA", 24), ("PII", 12), ("PI", 20)):
+        bed, = groups.pop("PC-C19-" + code)
+        assert endpoints(bed) == (depth, depth)
+        assert bed["SectionCompleteness"] == "complete"
+    for key in ("PC-026", "PC-027"):
+        unit = groups[key][:2]
+        assert [b["Phases"] for b in unit] == ["A+B", "C+D+E+F"]
+        assert sum(Decimal(b["Thickness"]) for b in unit) == Decimal(stations[key]["A-F"])
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -1792,7 +1830,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 114, 13), ("fuji-1707", 163, 16)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 163, 16)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -4176,8 +4214,14 @@ def test_oruanui_contacts_and_core_qualifiers():
     slug = "taupo-oruanui"
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
-    assert len(logs) == 74 and sum(map(len, logs.values())) == 179
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 47
+    assert len(logs) == 79 and sum(map(len, logs.values())) == 184
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 51
+    for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
+        assert logs[bed["SectionID"]] == [bed]
+    assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
+    assert endpoints(logs["RR0503-83JPC"][0]) == (6, 6)
+    assert endpoints(logs["TAN1613-07"][0]) == (Decimal("0.1"), Decimal("0.2"))
+    assert logs["ZG12-PUK"][0]["Kind"] == "lower_limit"
     for key, minimum in (("TK73-PO", 57), ("TK73-TS", 30), ("T73-164", 11)):
         bed, = logs[key]
         assert (bed["Kind"], bed["Limit_cm"]) == ("lower_limit", str(minimum))
@@ -4618,7 +4662,11 @@ def test_toya_terrace_scales_and_repeat_screen():
 
 def test_field_sections_at_villa_la_angostura():
     logs = sections("cordon-caulle-2011")
-    assert "PC-C12-LP" not in logs
+    # The lake and road are at 43 minutes south of 40°S, two minutes north of print.
+    lake, = logs["PC-C12-LP"]
+    assert float(lake["Lat"]) == pytest.approx(-40 - 43/60 - 12/3600, abs=1e-8)
+    assert float(lake["Lon"]) == pytest.approx(-71 - 47/60 - 51/3600, abs=1e-8)
+    assert (lake["Kind"], lake["Limit_cm"], lake["SectionCompleteness"]) == ("lower_limit", "30", "partial")
     for key, seconds in (("PC-C12-TC", (19, 39, 50)), ("PC-C12-CPEM", (55, 38, 49))):
         bed, = logs[key]
         lat_sec, lon_min, lon_sec = seconds

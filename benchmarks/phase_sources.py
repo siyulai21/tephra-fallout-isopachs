@@ -1537,6 +1537,7 @@ def taupo_phases(reported):
     yield from rows(DATA / "audits/taupo-232/rijkse.csv")
     yield from rows(DATA / "audits/taupo-232/vucetich.csv")
     yield from rows(DATA / "audits/taupo-232/tongariro.csv")
+    yield from rows(DATA / "audits/taupo-232/pacific.csv")
 
 
 def taupo_survey(phases):

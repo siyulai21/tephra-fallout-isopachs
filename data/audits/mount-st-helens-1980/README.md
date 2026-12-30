@@ -1,5 +1,7 @@
 # Mount St. Helens field audit, 18 May 1980
 
+[Buried forest litter](FOREST.md) · Twelve conditional ceilings in Washington and Idaho bring the survey to 303 locations and the phase register to 316 readings at 306 sections.
+
 [Dismal and Rocky Ridge Lakes](HERRING.md) · Two Idaho lake markers assigned conditionally to May 18 bring the [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) to 291 locations and the [phase register](../../inputs/mount-st-helens-1980-phases.csv) to 304 readings at 294 sections.
 
 [Hidden Lake deep](preserved-beds.md#hidden-lake-deep-idaho) · One preserved minimum in Idaho brings the survey to 289 locations and the phase register to 302 readings at 292 sections.

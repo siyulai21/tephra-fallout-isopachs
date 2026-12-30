@@ -2,11 +2,13 @@
 
 [Samoré](TRIAL.md) contributes 30 cm of Unit I and 12 cm of Unit III. The [K2 audit](K2.md) recovers seven measured components without altering local sums. These decisions supersede the earlier choice to leave those packages intact.
 
-**Current primary survey** · [114 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
+[Pireco basin and Laguna Piré](PIRECO.md) add four bank measurements and one interim minimum. The same review separates A–B from C–F at 026 and 027. This supersedes the earlier coverage counts and partition decisions for those sites.
+
+**Current primary survey** · [119 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#cordon-caulle-2011)
 
 [Río Limay](LIMAY.md) adds two grassland means as interim minima, 4.2 and 3.4 cm.
 
-[Villa La Angostura](ANGOSTURA.md) adds two interim minima. The location of a third measurement at Laguna Piré remains unresolved.
+[Villa La Angostura](ANGOSTURA.md) first added two interim minima. The [new Laguna Piré position](PIRECO.md#laguna-piré) supports the third.
 
 [Route 215](RUTA215.md) adds one section with an approximate 49 cm
 minimum through the late L layer. The [section review](#same-section-subtotals-and-the-late-cap) now

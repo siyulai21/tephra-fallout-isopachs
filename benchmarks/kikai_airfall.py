@@ -638,43 +638,38 @@ def build():
          ["KA-KR07-12-PC01", "KA-KY07-04-01"]),
         ("hosoike", "okinawa", "7fc1d628117f13d133320324c07a8820679192ce", ["KA-HS-B3", "KA-HS-C1"]),
         ("atoe", "hosoike", "8164a7a89ac6785d3dfb79a0001b87d720c5f83d", ["KA-MIK2"]),
+        ("machida", "atoe", "0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe", None),
+        ("fuse", "machida", "0902c3de120f86c4fe9020507c06aec5a8f54754",
+         ["KA-T82-D", "KA-T82-06", "KA-T82-08", "KA-T82-12A", "KA-U06-T2"]),
     )
     for edition, previous, revision, expected in editions:
         ledger = audit / f"{edition}.csv"
-        sources = audit / f"{edition}-sources.csv"
-        beds = read_csv(ledger)
-        if [r["SectionID"] for r in beds] != expected:
-            raise ValueError(f"Check the {edition} K-Ah register")
+        if edition == "machida":
+            # This ledger partitions some sections into separate opening and ash beds.
+            beds = list(machida_beds(ledger))
+            reviewed = len(read_csv(ledger))
+            current.pop("source_ledger")
+            current.pop("source_ledger_sha256")
+            current["distal_sources"]["10.4116/jaqua.17.143"] = (
+                "247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d")
+        else:
+            sources = audit / f"{edition}-sources.csv"
+            beds = read_csv(ledger)
+            reviewed = len(beds)
+            if [r["SectionID"] for r in beds] != expected:
+                raise ValueError(f"Check the {edition} K-Ah register")
+            current.update(source_ledger=f"audits/{SLUG}/{sources.name}",
+                           source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
         register += phase_bytes(beds).split(b"\n", 1)[1]
         current.update(previous_revision=revision,
                        previous_audit=f"audits/{SLUG}/{previous}-provenance.json",
                        accounts=f"audits/{SLUG}/{edition}.md",
-                       rows_reviewed=current["rows_reviewed"] + len(beds),
+                       rows_reviewed=current["rows_reviewed"] + reviewed,
                        prior_phase_sha256=current["phases_sha256"],
                        phases_sha256=sha256(register).hexdigest(),
                        ledger=f"audits/{SLUG}/{ledger.name}",
-                       ledger_sha256=sha256(ledger.read_bytes()).hexdigest(),
-                       source_ledger=f"audits/{SLUG}/{sources.name}",
-                       source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
+                       ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
-    # Keep the signed opening-only field survey. The later edition contributes
-    # disjoint fall pairs, selected beds and undivided ash to the active register.
-    ledger = audit / "machida.csv"
-    beds = list(machida_beds(ledger))
-    register += phase_bytes(beds).split(b"\n", 1)[1]
-    current.pop("source_ledger")
-    current.pop("source_ledger_sha256")
-    current["distal_sources"]["10.4116/jaqua.17.143"] = (
-        "247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d")
-    current.update(previous_revision="0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe",
-                   previous_audit=f"audits/{SLUG}/atoe-provenance.json",
-                   accounts=f"audits/{SLUG}/machida.md",
-                   rows_reviewed=current["rows_reviewed"] + len(read_csv(ledger)),
-                   prior_phase_sha256=current["phases_sha256"],
-                   phases_sha256=sha256(register).hexdigest(),
-                   ledger=f"audits/{SLUG}/{ledger.name}",
-                   ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
-    files[audit / "machida-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files
 

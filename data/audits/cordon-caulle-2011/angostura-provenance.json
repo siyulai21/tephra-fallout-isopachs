@@ -1,59 +1,63 @@
 {
   "cases": {
     "principal": {
-      "sha256": "0bef0d5fc8c165b3d46901636088e9712ff3dcde211608cd4cbe93b61f237c42",
-      "definition": "Preserved primary fallout including Route 215 and interim minima at Villa La Angostura and both Río Limay grasslands. Resolve K2 separately at seven ESM1 sites and add the 30 and 12 cm packages from the Cardenal Samoré trial pit."
+      "sha256": "59ec468acd4f4646a0f4bd04f8f06ced63e3cedee6f4854dc05b207d4eba20bc",
+      "definition": "Preserved primary fallout including Route 215 and interim minima at Villa La Angostura and both Río Limay grasslands. Resolve K2 separately at seven ESM1 sites and add the 30 and 12 cm packages from the Cardenal Samoré trial pit. Include four Pireco basin bank profiles and the inferred Laguna Piré position. Separate the merged A–B layer at 026 and 027."
     }
   },
   "accounts": "audits/cordon-caulle-2011/ANGOSTURA.md",
   "previous_audit": "audits/cordon-caulle-2011/ruta215-provenance.json",
   "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
   "phase_register": "inputs/cordon-caulle-2011-phases.csv",
-  "phase_sha256": "43fe693fa15047e139c27659a46f6c177404514001a4448d1253263dab170382",
-  "fitting_sha256": "584861484019a3a495c8ae4245ebba5e9eb0da35c712dfba8a2d3c11c4b5471d",
-  "rows_fitted": 114,
+  "phase_sha256": "ee8787a49113e55fd5837a99711b0b1182c93200a16d4de0bb580d3aa8fa93bb",
+  "fitting_sha256": "96256297934aa9a054235a57d9c2df546132923f4c56ee09a322e8f790dbfc87",
+  "rows_fitted": 119,
   "reported_events": {
-    "measurement": 13,
-    "lower_limit": 97,
+    "measurement": 17,
+    "lower_limit": 98,
     "upper_limit": 2,
     "interval": 2
   },
-  "distinct_fitted_coordinates": 114,
-  "phase_rows": 392,
+  "distinct_fitted_coordinates": 119,
+  "phase_rows": 399,
   "section_counts": {
-    "complete": 48,
-    "partial": 67
+    "complete": 52,
+    "partial": 68
   },
   "prior_phase_sha256": "76f03bbeec17bf6a33ff826a77897d43875a31c617d7c156542563aba9a58aba",
   "source_sha256": {
     "audits/cordon-caulle-2011/layer-table.csv": "bd80ee4f6437458d59156178ab52f27cc84f2711c61babe3af869b7eab05208b",
     "https://hdl.handle.net/11336/150520": "39cc8bd1af80f60a793847f594dd0e4d28f5ca78796004d1a267c240464e54a2",
     "https://doi.org/10.1371/journal.pone.0213311": "5099088d0f563be7185b1bb6482701ccca00c240fe2da9f8fec3db5969d5bda8",
-    "https://doi.org/10.1371/journal.pone.0213311.s001": "346f77294cec36013d01323e9d1eba444570d3c8ae66acfb9cc866ce540c84ff"
+    "https://doi.org/10.1371/journal.pone.0213311.s001": "346f77294cec36013d01323e9d1eba444570d3c8ae66acfb9cc866ce540c84ff",
+    "https://hdl.handle.net/11336/83740": "f956087ccdb93750200fca487b0b572b96ecdf2b14adb03388fe9372cf53923e",
+    "Pistolesi et al. (2015), 10.1007/s00445-014-0898-3, published PDF": "6cc5bf55ea1be32e9592c0d47316efee7210272b1c5a5253e51056a3c072316f",
+    "Pistolesi et al. (2015), 10.1007/s00445-014-0898-3, ESM1 docx": "2b93c35bb01bd3c6384e31cbdab69fbe5504ceea14db154684b82f3be3460943"
   },
   "files": {
     "audits/cordon-caulle-2011/ruta215-provenance.json": "7d5f58b6dd517e3373ef43999592a19925d81e6eb4c1110a8b92f034b8617162",
-    "audits/cordon-caulle-2011/angostura.csv": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
-    "inputs/cordon-caulle-2011-angostura-reported.csv": "0bef0d5fc8c165b3d46901636088e9712ff3dcde211608cd4cbe93b61f237c42",
-    "inputs/cordon-caulle-2011-angostura-fitting.csv": "584861484019a3a495c8ae4245ebba5e9eb0da35c712dfba8a2d3c11c4b5471d",
-    "inputs/cordon-caulle-2011-phases.csv": "43fe693fa15047e139c27659a46f6c177404514001a4448d1253263dab170382",
+    "audits/cordon-caulle-2011/angostura.csv": "60d4a088aab032b32928406f52ba1eb6e19aeb65e4b6afca65473e22dce9f700",
+    "inputs/cordon-caulle-2011-angostura-reported.csv": "59ec468acd4f4646a0f4bd04f8f06ced63e3cedee6f4854dc05b207d4eba20bc",
+    "inputs/cordon-caulle-2011-angostura-fitting.csv": "96256297934aa9a054235a57d9c2df546132923f4c56ee09a322e8f790dbfc87",
+    "inputs/cordon-caulle-2011-phases.csv": "ee8787a49113e55fd5837a99711b0b1182c93200a16d4de0bb580d3aa8fa93bb",
     "audits/cordon-caulle-2011/k2-checks.csv": "b6a9e13ab6068e2a717937f0dc3b3e675337fa9d205a18841f07a6bf078e47a8"
   },
   "ledger": "audits/cordon-caulle-2011/angostura.csv",
-  "ledger_sha256": "93a1fa8f8a1198c05c3de009a1dfe26ff4cb63eb57969be2cd498e3da5d7fc9c",
+  "ledger_sha256": "60d4a088aab032b32928406f52ba1eb6e19aeb65e4b6afca65473e22dce9f700",
   "vent_lonlat": [
     -72.133333333,
     -40.533333333
   ],
   "section_completeness": {
     "sections": {
-      "complete": 48,
-      "partial": 67
+      "complete": 52,
+      "partial": 68
     },
     "phase_rows": {
-      "complete": 152,
-      "partial": 240
+      "complete": 157,
+      "partial": 242
     }
   },
-  "limay_audit": "audits/cordon-caulle-2011/LIMAY.md"
+  "limay_audit": "audits/cordon-caulle-2011/LIMAY.md",
+  "pireco_audit": "audits/cordon-caulle-2011/PIRECO.md"
 }
