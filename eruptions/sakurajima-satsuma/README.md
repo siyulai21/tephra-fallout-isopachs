@@ -4,19 +4,19 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **7.299 km³** · 112 sections, including 102 complete logs and 10 lower bounds. The segmented exponential beyond 6.73 cm contributes 46.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **7.071 km³** · 120 sections, including 110 complete logs and 10 lower bounds. The segmented exponential beyond 6.73 cm contributes 46.1%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 67 / 67 | 0.786 | 0.860 |
-| Spatial blocks · minimum | 10 / 10 | 0.759 | 0.829 |
-| Spatial blocks · range | 30 / 30 | 0.329 | 0.350 |
-| Spatial blocks · upper | 5 / 5 | 0.064 | 0.064 |
-| Outer quarter · measured | 16 / 16 | 0.509 | 1.234 |
-| Outer quarter · minimum | 1 / 1 | 0.000 | 0.414 |
-| Outer quarter · range | 10 / 10 | 0.494 | 0.915 |
+| Spatial blocks · measured | 67 / 67 | 0.797 | 0.886 |
+| Spatial blocks · minimum | 10 / 10 | 0.780 | 0.869 |
+| Spatial blocks · range | 38 / 38 | 0.345 | 0.366 |
+| Spatial blocks · upper | 5 / 5 | 0.061 | 0.061 |
+| Outer quarter · measured | 16 / 16 | 0.593 | 1.254 |
+| Outer quarter · minimum | 1 / 1 | 0.000 | 0.349 |
+| Outer quarter · range | 12 / 12 | 0.437 | 0.780 |
 | Outer quarter · upper | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -29,24 +29,24 @@ Unassigned excess with sparse beds (P14C, P14E, P14F, P14G, P14H, P14I, P14J, P1
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.857 | 56.5% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.654 | 64.3% |
-| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.8159 | 53.4% |
-| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8377 | 75.0% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 6.203 | 54.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 7.657 | 56.1% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.674 | 64.3% |
+| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.828 | 53.4% |
+| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.8465 | 75.0% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 5.982 | 53.8% |
 
-All 102 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 70.7% weight in log thickness. The estimate uses 97 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Fine fallout between the mapped P14A and P14D beds may contribute. The Kiriki ash and pumice have only local correlations. Kajikibori records 10 cm of basal fallout and 30 cm above it. At Kawakubo only VIIIa constrains the minimum in area A. Kimori, Makiyama and the eastern Mikaeri excavation preserve paired beds totalling 35, 25 and 40 cm. The western Mikaeri profile includes humic material and gives only a ceiling. Six Sekiyama cuts add local ranges for IX, including two cracked beds. Shimohara preserves seven VIII beds. Layer IX varies along the Yamanokuchi cuts and averages 15 cm at Miyawaki. These local markers leave the P14 pulses unresolved. The distal southeast spread is poorly constrained offshore.
+All 110 complete sections constrained unassigned fallout. 102 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 71.6% weight in log thickness. The estimate uses 105 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Fine fallout between the mapped P14A and P14D beds may contribute. The Kiriki ash and pumice have only local correlations. Kajikibori records 10 cm of basal fallout and 30 cm above it. At Kawakubo only VIIIa constrains the minimum in area A. Kimori, Makiyama and the eastern Mikaeri excavation preserve paired beds totalling 35, 25 and 40 cm. The western Mikaeri profile includes humic material and gives only a ceiling. Six Sekiyama cuts add local ranges for IX, including two cracked beds. Shimohara preserves seven VIII beds. Layer IX varies along the Yamanokuchi cuts and averages 15 cm at Miyawaki. These local markers leave the P14 pulses unresolved. The distal southeast spread is poorly constrained offshore. Buried IX reaches 46–54 cm at Nishiharadan I cut 8. The local thickening over a short distance need not represent a broader lobe.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 3.649–14.6 km³, based on the whole-section single field (7.299 km³). It applies once to the sum.
+The soft volume range is 3.536–14.14 km³, based on the whole-section single field (7.071 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 27 / 67 | 0.489 | 0.444 |
-| Outer quarter | 16 / 16 | 0.959 | 1.234 |
+| Spatial blocks | 24 / 67 | 0.568 | 0.481 |
+| Outer quarter | 16 / 16 | 0.933 | 1.254 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -57,4 +57,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma) · [Field provenance](../../data/audits/sakurajima-satsuma/osumi-provenance.json) · [Field audit and sensitivity](../../data/audits/sakurajima-satsuma/osumi.md)
 
-[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [112 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 102 complete, 10 partial
+[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [120 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 110 complete, 10 partial
