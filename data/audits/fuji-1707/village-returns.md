@@ -1,6 +1,6 @@
 # Hōei fallout recorded by villages east of Fuji
 
-The [ledger](excavations.csv) adds 41 independent localities to the [register](../../inputs/fuji-1707-phases.csv). Each line gives the reported amount, alternatives, locality search and source page. Several accounts share a document or an administrative procedure. Their errors can be correlated. The six earlier [p. 181 readings](excavations.md) remain partial.
+The [ledger](excavations.csv) adds 41 distinct localities to the [register](../../inputs/fuji-1707-phases.csv). Each line gives the reported amount, alternatives, locality search and source page. Several accounts share a document or an administrative procedure. Their errors can be correlated. The six earlier [p. 181 readings](excavations.md) remain partial.
 
 ## Evidence and scope
 
