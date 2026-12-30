@@ -16,7 +16,7 @@
     "lower_limit": 105,
     "measurement": 3
   },
-  "archive_records": 28,
+  "archive_records": 51,
   "bed_sums": {
     "incomplete_sections": [
       "T01",
@@ -163,11 +163,12 @@
     "KANA@A.html": "383ea5fb12f56f594862d370fe7f409a993f0aca67da393615ce36b108bdac79",
     "CINDERHILL.html": "d6c37e5608d0f195e2de8c87d0186ebab8512706236b77be6637f01f5aef03ea",
     "nrr-2018-1837.pdf": "42d3e854f3077c6211a326945e50db928d88781064b9087d8d850c9d69453e73",
-    "Overpass amenity centres 35.36,-111.53,35.376,-111.506 at 2026-12-30T15:09:13Z": "27c40335216e8b159dd4a9e3622d4c2959002638138633fc223e53dbb320543b"
+    "Overpass amenity centres 35.36,-111.53,35.376,-111.506 at 2026-12-30T15:09:13Z": "27c40335216e8b159dd4a9e3622d4c2959002638138633fc223e53dbb320543b",
+    "DataCite search for Sunset Crater, 170 records, 30 December 2026": "41a6f0b7728a1bf69372d2b2e2ccbe12d499d55508fd47105e859788646a06a8"
   },
   "files": {
     "inputs/sunset-crater-1085-phases.csv": "b3c826097b9bbec4ff58e3c695d40274b720503a15e0e8ecf11870c864dd6e0a",
-    "audits/sunset-crater-1085/archive-sites.json": "587832b3b7715c039a69ad592470f5210a1d0721000dc0e5f55d339efd00a452",
+    "audits/sunset-crater-1085/archive-sites.json": "f76d035b204516e0b1ba1102b93a1144f05372676bca5eb8ac96df81b938f1a9",
     "audits/sunset-crater-1085/columns.csv": "0a09a473227919a506dbec3b581b0cca1ea101145dd5968c505246bf908ed502",
     "audits/sunset-crater-1085/stations.csv": "8e7bfa20ed779d784699c1305fcc53cfef4280ad2607fb66e0431fe0dbe346f3",
     "audits/sunset-crater-1085/sampled-units.csv": "0b384312f7a3d3d55a737a0bdcafa40379c719cdcc7088180d4994a2af1ff14e",
@@ -176,7 +177,8 @@
     "audits/sunset-crater-1085/sensitivity.csv": "aea0cf19ff9302721499311b9d5e141be4d4b16e836c2787e07e2efc94b2a0c3",
     "inputs/sunset-crater-1085-prairie-reported.csv": "8ade7ac35e92305f8283a4590d6760693670c83e98a0d9c3de99b855f70bf875",
     "inputs/sunset-crater-1085-prairie-fitting.csv": "6ec56a779d0cb41eba2cae45d425d3f66d43964ad907276c616ee50d0e16687d",
-    "audits/sunset-crater-1085/wupatki-pedons.csv": "299a7f0587db54bf59e104e6b6286a7550c2c56d27113ed1742ebdd67e5aa4e6"
+    "audits/sunset-crater-1085/wupatki-pedons.csv": "299a7f0587db54bf59e104e6b6286a7550c2c56d27113ed1742ebdd67e5aa4e6",
+    "audits/sunset-crater-1085/sesar.csv": "33cb56606048ec35b61440a3c2872174eb4b48c8b156d8b0eb930dd7304fa676"
   },
   "section_completeness": {
     "sections": {
@@ -214,5 +216,30 @@
     "pits_sha256": "51fe93059bda18f5a4ae8dae8f329e0c7a6da2084c1dc2c63eba06846ddfd8a3",
     "archive_sites_sha256": "0f8819f04b0bf9f49d0a4b2b7719e22358e2e022ce66092e5e55ec5c08c49c1e",
     "audit_sha256": "afd3c69d7f2a1c017ff9148fbfa94b939220f079d9e131925a40cca52752b8d3"
+  },
+  "before_sesar_archive_sha256": "587832b3b7715c039a69ad592470f5210a1d0721000dc0e5f55d339efd00a452",
+  "sesar": {
+    "source": "Clarke (2020), SESAR. DOI and printed UTM fields in sesar.csv.",
+    "catalogue": "https://api.datacite.org/dois?query=titles.title:%22Sunset%20Crater%22&page%5Bsize%5D=300",
+    "retrieved": "2026-12-30",
+    "source_fields_sha256": "301fd754b76667a5634a9bb0ac76898b8771398326807a3436695dd41ecfd72d",
+    "method": "Tab-separated UTF-8 sample, doi, easting_m, northing_m, zone_printed in ledger order, no header, LF after each row.",
+    "assumed_crs": "EPSG:32612",
+    "affine_EN1_to_SM2_EN": [
+      [
+        1.0749076439253733,
+        -0.004642562975058258
+      ],
+      [
+        0.0002838523721968283,
+        1.0068065261336174
+      ],
+      [
+        -36133.28198931616,
+        -24513.51645146611
+      ]
+    ],
+    "archived_new": 23,
+    "new_occurrence_classifications": 15
   }
 }
