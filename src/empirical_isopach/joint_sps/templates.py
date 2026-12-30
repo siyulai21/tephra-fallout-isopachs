@@ -66,11 +66,11 @@ class Pooled:
         return logsumexp(self.components(xy), axis=1, keepdims=True)
 
 
-def split_unit(data, latitude, bearing, xy):
+def split_unit(data, latitude, bearing, xy, *, ring_support=False):
     """Two orientation hypotheses. Fit the shared SPS radial correction to their sum."""
     earth = EarthDomain.wgs84(latitude)
     data = footprints.FieldEvidence.from_rows(data)
-    base = footprints.infer(data, earth, bisector=bearing)
+    base = footprints.infer(data, earth, bisector=bearing, ring_support=ring_support)
     score = np.column_stack([s.log_cm(data.xy) for s in base])
     memberships = np.exp(score - logsumexp(score, axis=1, keepdims=True))
     shapes = tuple(replace(s, guard=phase_flanks.learn(data, earth, m))
@@ -134,7 +134,7 @@ def survey_template(table, *, resolution=(289, 480), ring_support=True):
     return sections, mesh, reference
 
 
-def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
+def prepare(table, *, resolution=(193, 240), split=None, exclude=(), named_directional=False):
     """Fit every owner at its own locations. Withhold an unresolved terminal band."""
     sections, mesh, reference = survey_template(table, resolution=resolution)
     named, failed = [], []
@@ -142,7 +142,8 @@ def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
         if split and label == split[0]:
             _, angle, east, north = split
             try:
-                pair = list(split_unit(data, mesh.latitude, angle, mesh.xy))
+                pair = list(split_unit(data, mesh.latitude, angle, mesh.xy,
+                                       ring_support=named_directional))
             except ValueError as err:
                 if "positive support on both sides" not in str(err):
                     raise
@@ -152,7 +153,7 @@ def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
                 if all(lobes):
                     named.extend(lobes)
                     continue
-        component = mesh.one(label, data)
+        component = mesh.one(label, data, ring_support=named_directional)
         if component is None:
             failed.append(label)
         else:

@@ -33,6 +33,49 @@ def test_joint_uses_the_directional_single_field_only_for_the_reference(monkeypa
     assert all(label != "Survey" and not enabled for label, enabled in calls[1:])
 
 
+def test_named_directional_uses_only_the_package_training_rows(monkeypatch):
+    table = case("mount-st-helens-1980")
+    calls = {}
+
+    def record(self, label, data, subtotals=None, *, ring_support=False):
+        calls[label] = (ring_support, data.xy)
+
+    monkeypatch.setattr(templates.Mesh, "one", record)
+    has_package = []
+    for _, mask in folds(table):
+        train = table.select(~mask)
+        calls.clear()
+        templates.prepare(train, named_directional=True)
+        assert calls.pop("Survey")[0]
+        packages = templates.packages(train)
+        assert calls.keys() == packages.keys()
+        has_package.append(bool(calls))
+        for label, (enabled, xy) in calls.items():
+            assert enabled
+            np.testing.assert_array_equal(xy, packages[label].xy)
+            assert not set(map(tuple, xy)).intersection(map(tuple, table.data.xy[mask]))
+    assert any(has_package)
+
+
+def test_named_directional_keeps_the_reference_and_residual_fit_separate(monkeypatch):
+    calls = []
+    original = templates.Mesh.one
+
+    def observe(self, label, data, subtotals=None, *, ring_support=False):
+        calls.append((label, ring_support))
+        return original(self, label, data, subtotals, ring_support=ring_support)
+
+    from src.empirical_isopach.joint_sps.evidence import reconstruct
+    monkeypatch.setattr(templates.Mesh, "one", observe)
+    _, single, base, model, _ = reconstruct(case("mount-st-helens-1980"),
+                                            resolution=(161, 240), named_directional=True)
+    assert base.reference.field is single.components[0].field
+    assert model.prior_km3 == single.volume_km3
+    assert calls[0] == ("Survey", True)
+    assert calls[-1] == (templates.EXCESS, False)
+    assert len(calls) > 2 and all(flag for _, flag in calls[1:-1])
+
+
 def test_segmented_primitive_matches_maps_at_joins_and_inside_last_segment():
     k = .03
     x = 11.

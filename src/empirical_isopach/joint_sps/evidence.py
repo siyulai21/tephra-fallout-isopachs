@@ -373,13 +373,17 @@ def survey(component):
     return model, dict(status="field", gain=0.)
 
 
-def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True):
+def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True,
+                named_directional=False):
     """Fit both section products from one training register.
 
     Return the reduction, single field, pre-update joint fit, final joint fit
     and decisions. A missing supported field stays absent in held-out folds.
+    Set named_directional to test the survey's directional penalty separately
+    on each directly observed named package. The joint operators stay fixed.
     """
-    prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude)
+    prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude,
+                           named_directional=named_directional)
     sections, _, reference, named, _ = prepared
     single = base = joint = None
     decisions = {}

@@ -102,3 +102,40 @@ The largest improvement is in spatially withheld joint sections (3.3%). Distal s
 At 1 cm, Glacier Peak B's farthest bearing moves from 84° to 107.25° clockwise from north and Reclús R1 from 114.75° to 126.75°. The unassigned tip at Mount St Helens extends from 412 to 433 km. The southern reach of the Millennium unassigned contour contracts from 340 to 292 km while its tip reaches 1,678 km. In the 177 displayed unassigned contours the sharp outward turns at 4 cm for Mount St Helens and 2 and 4 cm for Millennium follow narrow plumes. Retain those flags for inspection. All displayed single-field and individual component contours have one resolved loop each.
 
 Seventeen single-field and 32 joint volumes change. Glacier Peak B shifts from 36.38 to 12.53 km³ and R1 from 17.41 to 9.81 km³. Changes can go either way in the joint fit. Hudson 1991 shifts from 10.43 to 5.56 km³, Novarupta from 48.56 to 31.78 km³ and Taupō 232 from 60.59 to 91.98 km³. Large changes show sensitivity to the extrapolated footprint. Holdout performance alone cannot establish volume accuracy or identify the source of unresolved ash.
+
+## Named-phase experiment
+
+The published joint fit keeps the directional check on its single-field reference. To test the same penalty within each directly supported named package, use the optional argument in [reconstruct](../../src/empirical_isopach/joint_sps/evidence.py).
+
+```python
+from empirical_isopach.joint_sps import evidence, surveys
+
+options = surveys.primary(slug)
+control = evidence.reconstruct(table, **options)
+trial = evidence.reconstruct(table, named_directional=True, **options)
+```
+
+Estimate the near and far directions from each package's own training positions, including lower limits as positive occurrences. Use only measured marks to test the transverse gradient. Each component retains its own thinning law. For a bed resolved into two latent lobes, apply one penalty to the log of their summed thickness. The chain rule distributes the gradient between lobes in proportion to their local thicknesses. This avoids counting a measured bed twice or inferring two observed bearings. Mazama's lower pumice is such a bed.
+
+The phase-table reduction, calibration against section and subset evidence, sparse-bed rules, unassigned geometry procedure, shared shape constraint, volume range and segmented extrapolation remain fixed. Refit all of them. A changed named geometry can alter the residual and other calibrated maps. Neither the sparse pool nor the unassigned field receives a new directional penalty.
+
+### Paired development check at e87287a
+
+Replay the [publication folds](../../scripts/publish_phases.py) with each setting. Keep all visits at an omitted location together. Rebuild the reference and package eligibility within each training set at 161 × 240. Apply the publisher's common availability mask and take the absolute natural-log distance from each prediction to its admissible interval. The two designs overlap.
+
+| Target | Omission | Paired / eligible | Current | Trial | Relative change |
+|---|---|---:|---:|---:|---:|
+| Package | Spatial block | 5,625 / 6,893 | 0.758932 | 0.758376 | −0.073% |
+| Package | Outer quarter | 723 / 765 | 0.750506 | 0.750680 | +0.023% |
+| Section | Spatial block | 6,769 / 7,269 | 0.589337 | 0.590602 | +0.215% |
+| Section | Outer quarter | 1,793 / 1,816 | 1.039140 | 1.039109 | −0.003% |
+
+No gain or loss in paired availability. Of the 55 published joint cases, 41 map multiple components and 32 map multiple named components. Among the latter 32, spatial error changes by −0.09% for packages and +0.33% for sections. Only 49 of the 55 eruptions have spatial package pairs and 36 have distal package pairs. Resampling eruptions 8,000 times with seed 534 gives 95% intervals of [−0.00201, +0.00045] for the spatial package change and [+0.00006, +0.00358] for sections.
+
+Full fits use 289 × 480. Eleven of 160 initial named fields differ by more than 1e−9 in log10 thickness somewhere, including numerical differences too small to see. Across these nine eruptions, spatial package error falls 0.35% while section error rises 1.08%. After joint calibration, 40 named contour sets differ at publication precision, ten directly and thirty indirectly. Eight joint contour sets change. All component lists, single-field references and prediction masks match. All joint sums equal the sum of their component volumes.
+
+Reviewing the union of displayed levels (95% target with a 0.5 cm floor) plus 0.1, 0.25 and 0.5 cm yields 1,103 named contours per fit. Each has one closed loop enclosing the vent. No named contour changes the count of inward turns over 45° or outward turns over 90° at 1%, 2% or 5% of perimeter. Askja D retains the 16 cm tip flag. Spurr's sum gains an inward turn at the junction between lobes at 0.5 cm (1% scale) and 1 cm (2%). Its individual shapes remain smooth.
+
+- Kikai A4a's 2 cm tip retreats from 130 to 115 km. Its volume falls 20.65% with little change in spatial prediction. The joint volume falls 0.21%. Much of the outline remains offshore.
+- Spurr's June 1 cm tip turns clockwise by 9°. June volume falls 14.01% and the joint volume falls 4.67%. The lone distal June prediction already falls far below the reading and its error rises from 5.237 to 5.313. Both this turn and the Kikai retreat persist at 577 × 960.
+- Calbuco improves 2.03% on spatial package tests yet loses 4.06% on sections. Fuji B loses 2.60% on its 35 spatial pairs. The direction change alone offers no general predictive advantage. Keep the experiment opt-in.
