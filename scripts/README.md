@@ -22,7 +22,7 @@ See [archive replay](../docs/methods/model-retirement.md#reproduce-or-retrieve-a
 
 ## Public observations and web atlas
 
-After updating the registered inputs, [DOI matches](../data/README.md#combined-observation-table), phase interpretations, section and phase products and volume table, run `python -m scripts.build_catalogue`. Use `--verify` to check the combined table and atlas exports on the same stack. No posterior download is required.
+After updating inputs, [DOI matches](../data/README.md#combined-observation-table), interpretations, layers or volumes, run `python -m scripts.build_catalogue`, then repeat with `--verify`. Rebuild after rebasing input commits because Git dates feed the Atlas index. No posterior download is required.
 
 The [hosted atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) reads [atlas-index.json](../docs/atlas-index.json), then loads the selected eruption’s observations and citations from `events/`, fit overlays and prediction grids from `fits/`, and the requested field from `sections/` or `phases/`. The [builder](build_catalogue.py) checks packet hashes and records SHA-256 digests in the index.
 
