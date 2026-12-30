@@ -1,5 +1,7 @@
 # Petapilla 2 field coordinates
 
+[Coastal beds and excavation profiles](excavations.md) add two survey sites and five further pit sections. The Atlas takes citations from the current phase register for all 170 survey positions, including the two missing from the earlier Petapilla ledger. The preceding Petapilla edition is the source baseline.
+
 ## Local section coverage
 
 **ilopango-tbj** · Of the previously undecided sections, 63 are now judged complete and 20 partial. Infer whole local deposits for the undivided Pedrazzi, Kitamura and distal bed inventories, including bounded local alternatives. Use partial for the uncertain bases at P27 and P77, the 65 cm bed at P89 within a ≥118 cm survey entry and the P26, P66, San Andrés, R10-108 and Trapiche ceilings. Those exposures constrain possible airfall within a deposit of uncertain origin or extent.
