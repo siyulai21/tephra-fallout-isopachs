@@ -1,5 +1,7 @@
 # La Discordia and the A1 age controls
 
+[Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
+
 **Include one conditional 1 cm A1 bed at Río Tres Brazos, 90-01.** The original field inventory separates a younger ash in bog peat from an older 3 cm Reclús R1 bed in fluvial–glacial sediment. A later glass analysis challenges the identification of the peat bed. Confidence depends on which material was analysed.
 
 [Station ledger](stern.csv) · [Report](../../inputs/aguilera-a1-chiquita-reported.csv) · [Fit](../../inputs/aguilera-a1-chiquita-fitting.csv) · [Sections](../../inputs/aguilera-a1-phases.csv) · [Source hashes](chiquita-provenance.json)

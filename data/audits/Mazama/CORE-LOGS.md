@@ -1,5 +1,7 @@
 # Mazama in western North American core logs
 
+[Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
+
 **30 December 2026 UTC.** [Thirty-two additional sites](../../sources/mazama/core-logs.csv) yield 29 measurements of preserved beds and three conditional maxima. One [Castor Lake cross-check](../../sources/mazama/core-revisions.csv) retains its prior position and maximum. The new decisions supersede the corresponding open leads in the historical locality ledgers. None of the cores resolves the individual climactic phases. Each contribution describes a single local marker of unknown phase attribution.
 
 The [contact ledger](core-contacts.csv) links the 31 archive records to the collection, core handle, lithological unit, chronology, control and cited dataset. At 30 of these sites subtract the upper contact from the lower contact in centimetres. At McCall Fen use a separately reported package width. At Scanlon Lake use the printed log below. A local measurement describes what survived at that point. Its use for fallout assumes adequate retention and little net change from concentration by catchment runoff, sediment focusing, erosion, mixing or compaction. An upper limit assumes the full local fall lies within the enclosing unit and any additions offset thinning. No lake-wide average, density conversion or sediment correction is implied.

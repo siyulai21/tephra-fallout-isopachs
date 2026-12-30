@@ -1,5 +1,7 @@
 # Sunset Crater, Arizona · c. 1085 CE
 
+[Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
+
 ## Local section coverage
 
 **Three excavations give the preserved primary stack.** The other 104 sites give lower bounds, including [three additional Kana’a profiles](#three-kanaa-profiles-north-and-northeast-of-the-vent). In particular, Pasdeloup et al. report 84 cm including upper ash at SC006. Their overview of units I–V omits that ash. The excavation at SC034 stopped inside unit I. See the [pit reconciliation](#transect-of-measured-columns) for the five changes to coverage and the unit arithmetic. The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/data/inputs/sunset-crater-1085-phases.csv) treated all eight columns as complete. Its input digests are in `prior_inputs` in the receipt.

@@ -1,6 +1,6 @@
 # Four Aira-Tn contacts in western Honshu
 
-[Contact register](pollen-contacts.csv) · [Source URLs and SHA-256](pollen-sources.csv) · [Sensitivity and holdouts](../core-review-2026-12-30.md)
+[Contact register](pollen-contacts.csv) · [Source URLs and SHA-256](pollen-sources.csv) · [Earlier sensitivity and holdouts](../core-review-2026-12-30.md) · [Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
 
 The archive names AT at all four sites. It does not separate the Osumi fall from the other contributors to the distal package. Keep each total undifferentiated. In the point survey add the first two positions and Iwaya and retain B1 as the Hosoike representative.
 

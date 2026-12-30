@@ -1,5 +1,7 @@
 # Oldoinyo Lengai, Tanzania, 2007–08
 
+[Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
+
 ### Checking the eruption dates against particle textures, 29 December 2026 UTC
 
 [Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), §2.3.4, pp. 33–34, and [Table 3.4, p. 80](https://www.research-collection.ethz.ch/bitstreams/e63f8009-3600-4c4b-a780-7b944b1396bc/download#page=101) measure vesicles in the melt around crystals. At OL-003 the three samples LA07_2a–c give 19.32%, 17.38% and 20.64% from top to base. The basal layer has the highest value. All three exceed both 836 (10.58%) and BD4496 (12.26%). The general increase described on pp. 54–55 and the December comparison on p. 144 cannot date these beds. LA07_10 (13.19%) still lacks a unique position among the five beds at 046. The 421 retained A.1 depths and 420 available grain codes match. [De Moor (2013)](https://digitalrepository.unm.edu/eps_etds/16/), pp. 8, 237 and 242–243, places OL-W-B02–08 months before collection without identifying either proposed early-2008 scoria horizon by contact. Keep the 5 April cap and the seven older beds as registered.

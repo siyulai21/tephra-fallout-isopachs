@@ -1,6 +1,6 @@
 # Kikai-Akahoya in six Japanese pollen profiles
 
-[Contact register](pollen-contacts.csv) · [Source URLs and SHA-256](pollen-sources.csv) · [Sensitivity and holdouts](../core-review-2026-12-30.md)
+[Contact register](pollen-contacts.csv) · [Source URLs and SHA-256](pollen-sources.csv) · [Earlier sensitivity and holdouts](../core-review-2026-12-30.md) · [Directional SPS sensitivity and matched holdouts](../field-checks-2026-12-30.md)
 
 These profiles register undivided K-Ah in the section reconstruction. The point survey covers Unit A and stays separate. No named K-Ah horizon alone proves a particular source phase. Japanese place names, K-Ah, Akahoya, archive handles and associated glass and pollen records were checked against the existing sections.
 
