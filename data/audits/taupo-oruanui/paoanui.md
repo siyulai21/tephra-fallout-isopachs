@@ -1,6 +1,6 @@
 # Ōruanui in South Hawke Bay · core log review
 
-[Table Flat and the Wairarapa transect](loess.md) add three whole-section constraints and two partial host ceilings.
+[Table Flat and the Wairarapa transect](loess.md) add three whole-section constraints and two partial host ceilings. [Topping’s six land sections](TONGARIRO.md) extend the survey southwest of Taupō.
 
 **The two 2 cm spans in the Paoanui Depression contain mud.** They give conditional ceilings on the ash preserved there. The 2 and 3 cm beds farther south have stronger evidence for discrete ash and for their attribution to Ōruanui. This replaces the group interpretation of four measured ash beds in the [Hawke survey](hawke.md). The two Auckland readings and all other sections retain their original qualifiers.
 

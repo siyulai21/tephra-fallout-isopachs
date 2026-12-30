@@ -1,46 +1,58 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9174a064796f89c149ab651308f87c374192267381cf0d7fff11544dcaa43116",
-      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals. The 12 inch Galatea School lapilli bed adds a sixth soil minimum."
+      "sha256": "5e33ce3f5f622897317c22db6f558d4bacf275e7cf4565a34d48691980fcbcca",
+      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals. The 12 inch Galatea School lapilli bed adds a sixth soil minimum. Use six section minima from Kepa Road and the Chernet logs, excluding flow deposits."
     }
   },
   "accounts": "audits/taupo-232/PHASES.md",
   "previous_audit": "audits/taupo-232/phase-provenance.json",
   "phase_register": "inputs/taupo-232-phases.csv",
-  "phase_sha256": "c27a25bc9f7b511f9ed9add80138e52a40c9f0f531f7856609b30ef8d2160441",
-  "fitting_sha256": "ad055f8a7d848757fab652ac540825311e43e273139a25a2ac720fbc3f663351",
-  "rows_fitted": 268,
+  "phase_sha256": "53b4cb8a4fc94fa480b61a5c463404ae97bb5c972881268ecbb1e5e0a1a35cd2",
+  "fitting_sha256": "a1344d7125ea25fe23e2bb71292b94ce497277a03132b0bd79b2def15e9ba267",
+  "rows_fitted": 274,
   "reported_events": {
-    "lower_limit": 255,
+    "lower_limit": 261,
     "interval": 2,
     "measurement": 11
   },
   "rijkse_sha256": "7767d4262354cb517c42fdb89669b0013271e7d12c6250fbb813e37ca42317fe",
-  "phase_rows": 1331,
+  "phase_rows": 1344,
   "section_counts": {
-    "partial": 264,
+    "partial": 270,
     "complete": 13
   },
-  "distinct_fitted_coordinates": 268,
+  "distinct_fitted_coordinates": 274,
   "section_completeness": {
     "sections": {
-      "partial": 264,
+      "partial": 270,
       "complete": 13
     },
     "phase_rows": {
-      "partial": 1318,
+      "partial": 1331,
       "complete": 13
     }
   },
   "source_sha256": {
     "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll22/id/51/download": "d1cb7120bbd4209ef7cd1a3224ea4b83bf8c90b1dbf07800248fa87a27095803",
-    "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll7/id/123/download": "38488d3a11f2533efac093b162e26572d6a7a0811c71fa8c93171f64986677e8"
+    "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll7/id/123/download": "38488d3a11f2533efac093b162e26572d6a7a0811c71fa8c93171f64986677e8",
+    "https://ndownloader.figshare.com/files/34208948": "4be2f9cd868a2f7e2eae7cb79eebf10d3d4ade2554cf4e30ff7f67ecbf307034",
+    "https://ndownloader.figshare.com/files/31449034": "25a24e5b8264c7aeaedc4e0ee4d78888af2e43bc90c30edf0e9b5f9313509a61",
+    "https://ndownloader.figshare.com/files/31352716": "af0e62306df53689787825def37ceae21e7d40ab2c037328b60149bfd7831eab"
   },
   "files": {
-    "inputs/taupo-232-phases.csv": "c27a25bc9f7b511f9ed9add80138e52a40c9f0f531f7856609b30ef8d2160441",
-    "inputs/taupo-232-expanded-reported.csv": "9174a064796f89c149ab651308f87c374192267381cf0d7fff11544dcaa43116",
-    "inputs/taupo-232-expanded-fitting.csv": "ad055f8a7d848757fab652ac540825311e43e273139a25a2ac720fbc3f663351",
-    "audits/taupo-232/vucetich.csv": "5f66191418b1b5b41a60b218fd7802f2052f9603f42028baec6c1d9861d4c74d"
+    "inputs/taupo-232-phases.csv": "53b4cb8a4fc94fa480b61a5c463404ae97bb5c972881268ecbb1e5e0a1a35cd2",
+    "inputs/taupo-232-expanded-reported.csv": "5e33ce3f5f622897317c22db6f558d4bacf275e7cf4565a34d48691980fcbcca",
+    "inputs/taupo-232-expanded-fitting.csv": "a1344d7125ea25fe23e2bb71292b94ce497277a03132b0bd79b2def15e9ba267",
+    "audits/taupo-232/vucetich.csv": "5f66191418b1b5b41a60b218fd7802f2052f9603f42028baec6c1d9861d4c74d",
+    "audits/taupo-232/tongariro.csv": "b7f4765c1d77913a973784f7a54a177e86fc6954b62f73f1fcd65caaeab25d2b"
+  },
+  "before_tongariro": {
+    "revision": "0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe",
+    "files": {
+      "inputs/taupo-232-phases.csv": "c27a25bc9f7b511f9ed9add80138e52a40c9f0f531f7856609b30ef8d2160441",
+      "inputs/taupo-232-expanded-reported.csv": "9174a064796f89c149ab651308f87c374192267381cf0d7fff11544dcaa43116",
+      "inputs/taupo-232-expanded-fitting.csv": "ad055f8a7d848757fab652ac540825311e43e273139a25a2ac720fbc3f663351"
+    }
   }
 }

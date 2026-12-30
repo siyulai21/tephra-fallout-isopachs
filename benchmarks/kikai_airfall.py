@@ -7,6 +7,8 @@ from hashlib import sha256
 import json
 import re
 
+from pyproj import Transformer
+
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import GEOD, publication_files
 from benchmarks.phase_sources import phase_bytes, phase_row, reported_bed
@@ -412,6 +414,47 @@ def phase_register(rows, groups, profiles, yana):
     return kagoshima, phase_bytes(beds, complete=whole, partial=partial)
 
 
+def machida_beds(ledger):
+    """Read the cm columns of Tables 2 and 4, leaving currents out of both falls."""
+    to_wgs = Transformer.from_crs(4301, 4326, always_xy=True)
+
+    def angle(value):
+        deg, minutes = value.split(":")
+        return int(deg) + float(minutes) / 60
+
+    for r in read_csv(ledger):
+        use, number = r["Use"], r["Sample"]
+        if use == "hold":
+            continue
+        key = "KA-M78-" + number
+        north = angle(r["North"]) + (1 if number == "59-28" else 0)
+        lon, lat = to_wgs.transform(angle(r["East"]), north)
+        page = "148" if r["Table"] == "2" else "156" if number in {"80203", "P-73"} else "155"
+        ref = (f"Machida & Arai (1978), doi:10.4116/jaqua.17.143, Table {r['Table']}, "
+               f"p. {page}, {number}. {r['Note']} Tokyo datum assumed.")
+        status = "partial" if use in {"A", "D"} or r["afa_cm"].startswith(">") else "complete"
+        for column, suffix, units, scope in (
+            ("pfa_cm", "-A", UNIT_A, "phase_subset"),
+            ("afa_cm", "-D", "D", "single_phase"),
+        ):
+            value = r[column]
+            if not value:
+                continue
+            kind, upper = "measurement", None
+            if value[0] in "<>":
+                kind = "lower_limit" if value[0] == ">" else "upper_limit"
+                value = value[1:]
+            elif "-" in value:
+                kind = "interval"
+                value, upper = sorted(value.split("-"), key=Decimal)
+            if use == "bed":
+                suffix, units, scope = "", "undifferentiated", "undifferentiated_distal"
+            yield dict(phase_row(key + suffix, key, r["Site"], f"{lon:.6f}", f"{lat:.6f}", VENT,
+                                 units, value, ref, kind=kind, upper=upper, scope=scope,
+                                 attribution="unknown" if use == "bed" else "certain"),
+                       SectionCompleteness=status)
+
+
 def nearby_sites(rows):
     """Locate the three nearest accepted outcrops for each non-quantitative station."""
     accepted = [r for r in rows if r["kind"]]
@@ -614,6 +657,24 @@ def build():
                        source_ledger=f"audits/{SLUG}/{sources.name}",
                        source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
+    # Keep the signed opening-only field survey. The later edition contributes
+    # disjoint fall pairs, selected beds and undivided ash to the active register.
+    ledger = audit / "machida.csv"
+    beds = list(machida_beds(ledger))
+    register += phase_bytes(beds).split(b"\n", 1)[1]
+    current.pop("source_ledger")
+    current.pop("source_ledger_sha256")
+    current["distal_sources"]["10.4116/jaqua.17.143"] = (
+        "247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d")
+    current.update(previous_revision="0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe",
+                   previous_audit=f"audits/{SLUG}/atoe-provenance.json",
+                   accounts=f"audits/{SLUG}/machida.md",
+                   rows_reviewed=current["rows_reviewed"] + len(read_csv(ledger)),
+                   prior_phase_sha256=current["phases_sha256"],
+                   phases_sha256=sha256(register).hexdigest(),
+                   ledger=f"audits/{SLUG}/{ledger.name}",
+                   ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
+    files[audit / "machida-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files
 

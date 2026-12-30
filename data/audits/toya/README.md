@@ -1,8 +1,10 @@
 # Tōya ash field audit
 
-[Iwami River, Akita](iwami.md) · Two M2 terrace observations bring the survey to 144 sites. The shared maximum supplies two conditional ceilings.
+[Hokkaidō sections](hokkaido.md) · Four measured beds and five Aafa2 intervals bring the survey to 153 sites. The [nine records](hokkaido.csv) include Kenbuchi peat and a local lens at Koshunai.
 
 ## Earlier additions
+
+[Iwami River, Akita](iwami.md) · Two M2 terrace observations bring the survey to 144 sites. The shared maximum supplies two conditional ceilings.
 
 [Midorigaoka, Iwanai and Abira](ishikari.md) · Four core beds, a graphical range and two conditional bounds bring the survey to 142 sites.
 
