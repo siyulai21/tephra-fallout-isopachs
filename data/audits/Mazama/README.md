@@ -1,8 +1,14 @@
 # Mazama field evidence
 
+## Western North American core logs
+
+[The core review](CORE-LOGS.md) adds 32 sections, including 29 measured beds and three conditional ceilings. The [archive crosswalk](core-contacts.csv) separates physical contacts from chronology controls. Scanlon contributes 9 cm after excluding 11 cm of reworked material. The Castor cross-check preserves a single 30 cm ceiling. Seven correlations are provisional.
+
+The [survey](../../inputs/mazama-rainier-guide-reported.csv) has **438 positions** and the [register](../../inputs/mazama-phases.csv) has **651 readings at 447 sections**. The accounts below document earlier editions.
+
 ## Western lake cores
 
-[Four California cores and Hunt Point](WESTERN-LAKES.md) add conditional upper limits. The detailed Dismal Lake log excludes 20 cm of organic sediment, reducing its ceiling to 121 cm. Dismal and Bolan now use positions within the lake polygons. The [survey](../../inputs/mazama-rainier-guide-reported.csv) includes **406 positions** and the [register](../../inputs/mazama-phases.csv) has **619 readings at 415 sections**.
+[Four California cores and Hunt Point](WESTERN-LAKES.md) add conditional upper limits. The detailed Dismal Lake log excludes 20 cm of organic sediment, reducing its ceiling to 121 cm. Dismal and Bolan now use positions within the lake polygons. That edition comprised **406 positions** and **619 readings at 415 sections**.
 
 ## Layer O on Glacier Peak
 

@@ -27,6 +27,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/banff.csv",
     DATA / "sources/mazama/glacier-peak.csv",
     DATA / "sources/mazama/western-lakes.csv",
+    DATA / "sources/mazama/core-logs.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -454,7 +455,8 @@ def mazama_retained(reported):
     # Mullineaux (1974), measured sections A–D, and the two Rainier
     # pedons. D is the primary log for the compiled McNeeley reading.
     sites = index(retained, "EvidenceID")
-    for core in rows(DATA / "sources/mazama/dismal.csv"):
+    for core in chain(rows(DATA / "sources/mazama/dismal.csv"),
+                      rows(DATA / "sources/mazama/core-revisions.csv")):
         sites[core["EvidenceID"]].update(core)
     sites["D2008-EFFINGHAM"].update(
         Reference="Dallimore et al. (2008), doi:10.1139/E08-042, pp. 1348–1349, 1351–1352 and Table 2. "
@@ -618,7 +620,7 @@ def mazama_phases(reported):
 
 JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8",
                   "BT-GH93-816", "BT-ORI-A", "BT-SKN-W", "BT-SKN-GS9", "BT-SKN-GS1", "BT-SKN-GS6",
-                  "BT-SKN-GS3", "BT-SKN-GS2")
+                  "BT-SKN-GS3", "BT-SKN-GS2", "BT-SHZ")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -1072,6 +1074,7 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
     yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
     yield from rows(DATA / "audits/aira-osumi/hakoi.csv")
+    yield from rows(DATA / "audits/aira-osumi/sueyoshi.csv")
     yield from additional
 
 
@@ -1327,6 +1330,7 @@ def pinatubo_phases(reported):
         bed = readings[key]
         bed["PhaseAttribution"] = "ambiguous"
         bed["Reference"] += ". Marine correlation: " + note
+    readings.update(index(rows(PIN / "airport-windows.csv"), "EvidenceID"))
     return list(readings.values())
 
 
@@ -2302,7 +2306,7 @@ def expanded_phase_bytes(slug, phases, survey):
     complete, partial = set(), set()
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
-                key.startswith(("AT-J96-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
+                key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
                 or key in {"AT-AYA33", "AT-KASH94", "AT-NK7"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)

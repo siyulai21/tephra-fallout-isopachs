@@ -25,9 +25,20 @@ def test_v1477_support_and_inventory():
                         "B21-KMK": "unclear_thickness"}
     reported = {r["EvidenceID"]: r for r in field.read_csv(field.REPORTED)}
     assert set(reported).isdisjoint(withheld)
-    assert len(reported) == 43
+    picks = field.read_csv(field.PLATE)
+    assert len(picks) == len({m["id"] for m in picks}) == 183
+    assert len(reported) == 156
+    roster = field.read_csv(field.AUDIT / "localities.csv")
+    assert len(roster) == report["rows_reviewed"] == 231
+    assert {r["accepted_id"]: r["reference"] for r in roster if r["accepted_id"]} == {
+        key: site["Reference"] for key, site in reported.items()}
+    assert {k for k in reported if k.startswith("JB81-")} == {m["id"] for m in picks if m["accepted_cm"]}
+    assert reported["JB81-094"]["Thickness"] == reported["JB81-096"]["Thickness"] == "12"
+    assert reported["JB81-156"]["Thickness"] == "6.4"
+    assert (reported["JB81-063"]["Kind"], reported["JB81-063"]["Limit_cm"]) == ("lower_limit", "3")
+    assert reported.keys().isdisjoint({"JB81-006", "JB81-128", "JB81-147", "JB81-174"})
     assert [r["Limit_cm"] for r in reported.values() if r["Kind"] == "lower_limit"] == [
-        "192", "46", "56", "55", "17.50"]
+        "192", "46", "56", "55", "17.50", "3"]
     assert [r["Limit_cm"] for r in reported.values() if r["Kind"] == "upper_limit"] == ["0.7", "2"]
     assert (reported["B21-SD"]["Lower_cm"], reported["B21-SD"]["Upper_cm"]) == ("6", "7")
     assert float(reported["B21-RV"]["Lon"]) == pytest.approx(-16 - 3.245/60, abs=1e-8)

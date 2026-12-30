@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477/Single) · **10.64 km³** · 42 sections, including 36 complete logs and 6 lower bounds. The segmented exponential beyond 1.68 cm contributes 34.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477/Single) · **10.25 km³** · 155 sections, including 148 complete logs and 7 lower bounds. The segmented exponential beyond 1.19 cm contributes 17.8%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -12,12 +12,12 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 21 / 21 | 0.672 | 0.783 |
-| Spatial blocks · minimum | 6 / 6 | 0.362 | 0.362 |
-| Spatial blocks · range | 14 / 14 | 0.304 | 0.347 |
-| Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · measured | 8 / 8 | 0.515 | 0.574 |
-| Outer quarter · range | 3 / 3 | 0.034 | 0.034 |
+| Spatial blocks · measured | 133 / 133 | 0.473 | 0.470 |
+| Spatial blocks · minimum | 7 / 7 | 1.314 | 1.314 |
+| Spatial blocks · range | 14 / 14 | 0.871 | 0.801 |
+| Spatial blocks · upper | 1 / 1 | 0.039 | 0.039 |
+| Outer quarter · measured | 38 / 38 | 0.437 | 0.437 |
+| Outer quarter · range | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -28,4 +28,4 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 [Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Field provenance](../../data/audits/veidivotn-1477/provenance.json)
 
-[Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 7 partial
+[Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [156 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 148 complete, 8 partial

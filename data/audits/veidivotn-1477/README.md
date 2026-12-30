@@ -6,18 +6,19 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**43 sites in four field sources support a provisional reconstruction of the basaltic fall across units.** The evidence includes five missing tops and two discontinuous deposits. Treat the thickness as preserved primary fallout. Wind redistribution and incomplete preservation can make it differ from deposition during the eruption. Neither the silicic segment at Torfajökull nor reworked ash is included.
+**156 sites in five field sources support a provisional reconstruction of the basaltic fall across units.** The evidence includes five missing tops and two discontinuous deposits. Treat the thickness as preserved primary fallout. Wind redistribution and incomplete preservation can make it differ from deposition during the eruption. Neither the silicic segment at Torfajökull nor reworked ash is included.
 
-[Published reconstruction](../../../eruptions/veidivotn-1477/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Sources and replay](../../sources/veidivotn-1477/README.md) · [Field decisions](localities.csv) · [Search beyond the four sources](SEARCH.md) · [Experimental results](RESULTS.md)
+[Published reconstruction](../../../eruptions/veidivotn-1477/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) · [Sources and replay](../../sources/veidivotn-1477/README.md) · [Field decisions](localities.csv) · [Search for additional sources](SEARCH.md) · [Experimental results](RESULTS.md)
 
 | Field evidence | Quantitative sites | What enters once per site |
 |---|---:|---|
+| [Benjamínsson (1981), Fig. 1](LAYER-A.md) | 113 | 112 measured profiles and one explicit lower limit |
 | [Payet–Clerc et al. (2026)](https://doi.org/10.1007/s00445-026-01966-w) | 35 | 18 single readings, 12 ranges and five marked minima |
 | [Bonatotzky (2021)](https://opinvisindi.is/server/api/core/bitstreams/d4ccf56b-bd49-4fd7-ad12-d137be5d31ee/content) | 4 | Three contact differences and a 6–7 cm interpretive interval |
 | [Hartley et al. (2016)](https://doi.org/10.1007/s00445-016-1022-7) | 3 | Two ranges and one upper limit |
 | [Friðriksson (2009)](https://fornleif.is/is/reports/fs412/report.pdf#page=8) | 1 | Upper limit from an excavation |
 
-The [48-record ledger](localities.csv) covers all S.1 outcrops, five southern soils, six explicit V1477 records in the Askja logs and the northern excavation. [Five other readings](archive-sites.json) remain outside the likelihood. No calibrated visibility scenario is available. All 43 accepted coordinate pairs are distinct and on land under the full GSHHG mask. The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) lists each CSV line as the source row. Row 6 represents **section 5** (V1477-05).
+The [231-record ledger](localities.csv) covers 183 candidate map marks, all S.1 outcrops, five southern soils, six explicit V1477 records in the Askja logs and the northern excavation. For the 70 map marks excluded from the quantitative record, see [the profile review and location checks](LAYER-A.md). [Five other readings](archive-sites.json) remain outside the likelihood. No calibrated visibility scenario is available. All 156 accepted coordinate pairs are distinct and on land under the full GSHHG mask. The [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#veidivotn-1477) lists each CSV line as the source row. Row 6 represents **section 5** (V1477-05).
 
 ## What can be summed?
 
@@ -25,6 +26,7 @@ The [phase register](../../inputs/veidivotn-1477-phases.csv) contains one record
 
 | Sections | Local coverage | Evidence for the decision |
 |---|---|---|
+| JB81 | 112 complete, 1 partial | Totals for the local bed in soil profiles. At 063 only a lower limit is reported. Individual contacts remain unverified. |
 | S.1, 01–31 except 06 | 30 complete | The survey integrates the basaltic deposit. Fig. 3A, C and D illustrate how the authors delimit primary material at 05, 28 and 10. Apply their whole-deposit protocol to the unflagged sections, including ranges. Individual photographs are unavailable for most sites. |
 | S.1, 32–36 | 5 partial | One merged comment in the original supplement documents eroded tops at all five. Keep the minimum for the surviving subset. Which pulses are missing is unknown. |
 | KF, RV, KV, SD and 29-08-06 | 5 complete | Both contacts in the soil profiles below, and the massive Askja bed between older ash and the tentative A1510 horizon. The SD contact disagreement and 8–12 cm range at Askja survive. |
