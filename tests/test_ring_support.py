@@ -6,7 +6,7 @@ import pytest
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models import footprints
-from src.empirical_isopach.models.ring_support import RingSupport
+from src.empirical_isopach.models.ring_support import RingSupport, _alignment, _lagged, _stability
 
 
 def _xy(distance, angle):
@@ -17,9 +17,62 @@ def _rings():
     return _xy(np.geomspace(5., 300., 5)[:, None], np.arange(48)*np.pi/24)
 
 
+def _initial(angle=.65, sharpness=10.):
+    return np.tile(sharpness*np.cos(np.arange(48)*np.pi/24 - angle), (5, 1))
+
+
+def _survey():
+    r = np.array([1., 2., 3., 4., 30., 50., 70., 100., 180.])
+    x = _xy(r, [.7, .6, .6, .7, .01, -.02, .02, -.01, 0.])
+    return x, 4. - np.log(r)
+
+
+def test_only_correct_a_crest_lagging_the_turn_in_the_survey():
+    x, z = _survey()
+    fit = _initial()
+    ring = RingSupport.from_training(x, x, z, _rings(), fit)
+    assert ring.score(fit)[0] > 0.
+    # Very diffuse, centered plume and a narrow plume turning past the
+    # stations. Neither displacement is evidence of proximal bias.
+    for initial in (_initial(0., .1), _initial(-.65)):
+        other = RingSupport.from_training(x, x, z, _rings(), initial)
+        np.testing.assert_array_equal(other.precision, 0.)
+        assert other.score(fit)[0] == 0.
+    # Limits participate in the footprint likelihood but a single
+    # measured location, even if revisited, cannot check a contrast.
+    few = RingSupport.from_training(x, x[[0, 0]], z[[0, 0]], _rings(), fit)
+    assert few.score(fit)[0] == 0.
+
+
+def test_stability_matches_explicit_deletion_and_preserves_bearing():
+    # One proximal site creates the turn. Dropping it removes support.
+    unit = _xy(1., [.7, 0., 0., 0.])
+    outer = np.array([[.01, .7, .85, .9]])
+    inner = 1. - outer
+    resolution = (2*np.pi/48)**2/12.
+    fit = _xy(1., [.5])
+    decisions = []
+    for i in range(len(unit)):
+        use = np.arange(len(unit)) != i
+        near = np.average(unit[use], axis=0, weights=inner[0, use])
+        far = np.average(unit[use], axis=0, weights=outer[0, use])
+        decisions.append(_lagged(near, far, fit[0], resolution))
+    assert decisions == [False, True, True, True]
+    for power in (1., .2):
+        actual = _stability(inner, outer, unit, fit*power, resolution)
+        np.testing.assert_allclose(actual, np.mean(decisions))
+
+
+def test_no_steering_on_a_radially_balanced_survey():
+    r = np.repeat(np.geomspace(1., 200., 6), 2)
+    x = _xy(r, np.tile([-.1, .1], 6))
+    ring = RingSupport.from_training(x, x, np.log(r), _rings(), _initial())
+    np.testing.assert_array_equal(ring.precision, 0.)
+
+
 def test_log_gradient_both_sides_of_spread_and_free_amplitude():
-    points = np.array([[.2, 5.], [-1., 8.], [2., 22.], [-.2, 48.]])
-    ring = RingSupport.from_training(points, points[:0], np.array([]), _rings())
+    points, marks = _survey()
+    ring = RingSupport.from_training(points, points, marks, _rings(), _initial())
     angles = np.arange(48)*np.pi/24
     z = 40.*np.cos(angles - np.linspace(0., 2., 5)[:, None])
     value, gradient = ring.score(z)
@@ -35,16 +88,17 @@ def test_distance_units_orientation_and_duplicate_visits():
     p = np.array([[2., 0.], [0., 40.], [1., 70.], [0., 100.], [-2., 200.]])
     z = np.array([3., 2., 0., 1., -1.])
     r = _rings()
-    one = RingSupport.from_training(p, p, z, r)
+    one = RingSupport.from_training(p, p, z, r, _initial())
+    assert one.precision.max() > 0.
     assert one.mean[-1, 0] < one.mean[0, 0]
     rot = np.array([[.6, -.8], [.8, .6]])
     ix = [3, 2, 1, 0, 4, 0, 0]
     q = 1000.*p[ix] @ rot
-    two = RingSupport.from_training(q, q, z[ix], 1000.*r @ rot)
+    two = RingSupport.from_training(q, q, z[ix], 1000.*r @ rot, _initial())
     logs = np.random.default_rng(43).normal(size=(5, 48))
     assert one.score(logs)[0] == pytest.approx(two.score(logs)[0])
     np.testing.assert_allclose(one.score(logs)[1], two.score(logs)[1], atol=1.e-10)
-    single = RingSupport.from_training(p[:1], p[:0], z[:0], r)
+    single = RingSupport.from_training(p[:1], p[:0], z[:0], r, _initial())
     assert single.score(logs)[0] == 0.
 
 
@@ -53,10 +107,12 @@ def test_crosswind_gradient_discourages_following_a_flank():
     angle = np.tile([-.1, 0., .1], 6)
     x = _xy(r, angle)
     radial = 5. - np.log(r)
-    centered = RingSupport.from_training(x, x, radial, _rings())
-    flank = RingSupport.from_training(x, x, radial + 3.*np.sin(angle), _rings())
-    assert np.all(centered.precision > 0.)
-    np.testing.assert_allclose(flank.precision, 0., atol=1.e-9)
+    radii = np.linalg.norm(_rings()[:, 0], axis=1)
+    mean = np.tile([0., 1.], (len(radii), 1))
+    centered = _alignment(x, radial, radii, mean)
+    flank = _alignment(x, radial + 3.*np.sin(angle), radii, mean)
+    assert np.all(centered > 0.)
+    np.testing.assert_allclose(flank, 0., atol=1.e-9)
 
 
 def test_direction_uses_positive_locations_but_only_measured_marks(monkeypatch):
@@ -71,9 +127,9 @@ def test_direction_uses_positive_locations_but_only_measured_marks(monkeypatch):
     calls = []
     original = RingSupport.from_training
 
-    def inspect(positive, measured, logs, rings):
+    def inspect(positive, measured, logs, rings, initial):
         calls.append((positive, measured, logs))
-        return original(positive, measured, logs, rings)
+        return original(positive, measured, logs, rings, initial)
 
     monkeypatch.setattr(RingSupport, "from_training", staticmethod(inspect))
     earth = EarthDomain.wgs84(0.)

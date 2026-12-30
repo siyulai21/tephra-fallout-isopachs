@@ -337,10 +337,11 @@ def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
         if isinstance(data, FieldEvidence):
             measured &= ~np.isin(data.row_ids, list(data.subtotals))
         outer = nodes.reshape(-1, BEARINGS, 2)[-OUTER_RINGS:]
-        rings = RingSupport.from_training(x[ids], x[measured], data.log_value[measured], outer)
+        initial = profile(nodes, params[0])
+        rings = RingSupport.from_training(x[ids], x[measured], data.log_value[measured], outer, initial)
         # The added loss is nonnegative. Keep an unpenalized optimum exactly
         # when its loss is zero, avoiding optimizer noise on dispersed surveys.
-        if rings.score(profile(nodes, params[0]))[0] > 0.:
+        if rings.score(initial)[0] > 0.:
             params = solve(rings)
     if n == 2:
         order = (params[:, 3:5]+params[:, 5:7]) @ normal
