@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#cotopaxi-layer-3/Single) · **0.6252 km³** · 18 sections, including 18 complete logs and 0 lower bounds. The segmented exponential beyond 26.9 cm contributes 36.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|

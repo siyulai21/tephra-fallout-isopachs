@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#nisyros-upper-pumice/Single) · **12.82 km³** · 23 sections, including 18 complete logs and 5 lower bounds. The segmented exponential beyond 13.5 cm contributes 68.2%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|

@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#atitlan-w/Single) · **240.4 km³** · 25 sections, including 24 complete logs and 1 lower bound. The segmented exponential beyond 5.66 cm contributes 49.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|

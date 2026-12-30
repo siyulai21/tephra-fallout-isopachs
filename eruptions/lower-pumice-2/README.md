@@ -6,15 +6,15 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#lower-pumice-2/Single) · **3.179 km³** · 21 sections, including 20 complete logs and 1 lower bound. The segmented exponential beyond 45.3 cm contributes 47.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 19 / 19 | 0.604 | 0.956 |
 | Spatial blocks · minimum | 1 / 1 | 0.539 | 0.539 |
 | Spatial blocks · range | 1 / 1 | 0.495 | 0.495 |
-| Outer quarter · measured | 5 / 5 | 1.993 | 4.613 |
-| Outer quarter · range | 1 / 1 | 1.832 | 3.492 |
+| Outer quarter · measured | 5 / 5 | 1.993 | 4.614 |
+| Outer quarter · range | 1 / 1 | 1.832 | 3.493 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 

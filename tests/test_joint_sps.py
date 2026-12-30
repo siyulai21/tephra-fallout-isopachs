@@ -20,6 +20,19 @@ def case(slug):
     return read_phases(data_directory()/row["phases_file"])
 
 
+def test_joint_uses_the_directional_single_field_only_for_the_reference(monkeypatch):
+    calls = []
+
+    def record(self, label, data, subtotals=None, *, ring_support=False):
+        calls.append((label, ring_support))
+
+    monkeypatch.setattr(templates.Mesh, "one", record)
+    templates.prepare(case("mount-st-helens-1980"))
+    assert calls[0] == ("Survey", True)
+    assert len(calls) > 1
+    assert all(label != "Survey" and not enabled for label, enabled in calls[1:])
+
+
 def test_segmented_primitive_matches_maps_at_joins_and_inside_last_segment():
     k = .03
     x = 11.
@@ -238,9 +251,20 @@ def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set():
     initial = fit.calibrate(t, sections, fixed)
     seeds = templates.excess_support(t, sections, fixed, initial)
     original = mesh.one(templates.EXCESS, seeds).segmented()
+    # In the shared fit all intact sections are evaluated. The second
+    # proposal can now lose on cost after borrowing whole-section shape.
     _, result = fit.assemble(t, *args)
+    assert 0. < result.sharing["applied"] <= 1.
+    assert result.prior_km3 == pytest.approx(args[2].segmented().volume())
+    assert result.reach["status"] == "retained" and result.reach["gain"] < 0.
+    # Isolate the intact-section step on the original unshared seed too.
+    parts = fixed + (original,)
+    offsets = fit.calibrate(t, sections, parts, result.prior_km3)
+    control = geo.refine(t, sections, replace(result, components=parts, offsets=offsets,
+                                              sharing=None, reach=None))
+    assert control.reach["status"] == "updated" and control.reach["gain"] > 0.
+    assert not np.allclose(control.components[-1].field.log10_cm, original.field.log10_cm)
     assert result.reach["sections"] == sections.completeness.count("complete") > len(seeds.xy)
-    assert result.reach["status"] == "updated" and result.reach["gain"] > 0.
     assert not np.allclose(result.components[-1].field.log10_cm, original.field.log10_cm)
     np.testing.assert_array_equal(result.components[-1].observations.row_ids, seeds.row_ids)
     for a, b in zip(result.components[:-1], fixed, strict=True):
@@ -275,3 +299,62 @@ def test_minima_only_extrapolation_cannot_claim_a_thin_side():
     assert sections.data.reported_minimum.all()
     assert reference.terminal["screen"] == "one-sided scenario"
     assert reference.terminal["thinner_sites"] == reference.terminal["bracketed_ranks"] == 0
+
+
+def test_sharing_uses_bounded_open_sections_including_nonpositive_differences():
+    class Named:
+        owner = "A"
+
+        def logs(self, xy):
+            return np.log(np.full(len(xy), 2.))
+
+    # At 2 cm of modeled A, the 8–12 interval leaves 75% at its lower end.
+    # The exact 2 and 1 leave zero. The ceiling, partial and allocated A
+    # cannot set a fraction, even where a large deposit was measured.
+    readings = tuple(Reading(str(i), str(i), "A" if i == 5 else "ALL",
+                             "single_phase" if i == 5 else "cumulative_all",
+                             "certain", (1.,), "partial" if i == 4 else "complete")
+                     for i in range(6))
+    i = np.arange(6)
+    upper = np.full(6, np.nan)
+    upper[0] = np.log(12.)
+    d = Observations(np.c_[i, i], np.log([8., 2., 1., 9., 10., 12.]), (i == 0) | (i == 3),
+                     np.zeros(6), i, lower_censored=i == 0, interval_log_upper=upper)
+    table = PhaseTable(d, readings, (0., 0.), "example")
+    seeds, weight, n = templates.excess_evidence(table, reduce_sections(table), [Named()], np.zeros(1))
+    assert n == 3 and weight == pytest.approx(.25)
+    np.testing.assert_array_equal(seeds.row_ids, [0])
+    np.testing.assert_allclose(np.exp(seeds.log_value), [6.])
+
+
+def test_shape_sharing_centres_once_and_requires_a_new_supported_anchor(monkeypatch):
+    from src.empirical_isopach.visualization.deposit_field import PolarField
+    from types import SimpleNamespace
+
+    obs = SimpleNamespace(xy=np.array([[0., 0.], [1., 0.]]))
+
+    def field(z, at_sites):
+        grid = PolarField(np.array([0., 1.]), np.asarray(z), 1.)
+
+        def logs(xy, *, native):
+            assert native and xy is obs.xy
+            return np.log(10.)*np.array(at_sites)
+        return SimpleNamespace(observations=obs, field=grid, logs=logs)
+    extra = field([[2., 2.], [1., 0.]], [2., 1.])
+    single = field([[4., 4.], [1., 2.]], [4., 1.])
+    assert templates.share_shape(extra, None, .5) == (extra, 0.)
+    assert templates.share_shape(extra, single, 0.) == (extra, 0.)
+
+    def screen(name, owner, grid, data, *, allow_short):
+        assert name == owner == templates.EXCESS and data is obs and allow_short
+        return grid
+    monkeypatch.setattr(templates, "project", screen)
+    g, w = templates.share_shape(extra, single, .5)
+    assert w == .5
+    np.testing.assert_allclose(g.log10_cm, [[2.5, 2.5], [.5, .5]])
+    # A common change of scale on the reference cannot change the result.
+    shifted = field(single.field.log10_cm + 3., [7., 4.])
+    again, _ = templates.share_shape(extra, shifted, .5)
+    np.testing.assert_allclose(again.log10_cm, g.log10_cm)
+    monkeypatch.setattr(templates, "project", lambda *a, **kw: None)
+    assert templates.share_shape(extra, single, .5) == (extra, 0.)

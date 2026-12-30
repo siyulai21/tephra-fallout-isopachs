@@ -4,19 +4,19 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-nateekin/Single) · **1.787 km³** · 36 sections, including 26 complete logs and 10 lower bounds. The segmented exponential beyond 11.3 cm contributes 50.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-nateekin/Single) · **1.678 km³** · 36 sections, including 26 complete logs and 10 lower bounds. The segmented exponential beyond 11.3 cm contributes 51.3%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 17 / 17 | 1.113 | 1.096 |
-| Spatial blocks · minimum | 10 / 10 | 0.136 | 0.137 |
-| Spatial blocks · range | 7 / 7 | 0.388 | 0.392 |
+| Spatial blocks · measured | 17 / 17 | 1.112 | 1.095 |
+| Spatial blocks · minimum | 10 / 10 | 0.139 | 0.140 |
+| Spatial blocks · range | 7 / 7 | 0.380 | 0.384 |
 | Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · measured | 3 / 3 | 0.622 | 0.620 |
-| Outer quarter · minimum | 2 / 2 | 0.116 | 0.150 |
-| Outer quarter · range | 2 / 2 | 0.070 | 0.093 |
+| Outer quarter · measured | 3 / 3 | 0.626 | 0.625 |
+| Outer quarter · minimum | 2 / 2 | 0.086 | 0.114 |
+| Outer quarter · range | 2 / 2 | 0.049 | 0.069 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.

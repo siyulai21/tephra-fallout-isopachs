@@ -4,16 +4,16 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Single) · **0.5995 km³** · 15 sections, including 11 complete logs and 4 lower bounds. The segmented exponential beyond 2 cm contributes 12.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Single) · **0.514 km³** · 15 sections, including 11 complete logs and 4 lower bounds. The segmented exponential beyond 1.68 cm contributes 10.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 8 / 8 | 1.125 | 1.152 |
-| Spatial blocks · minimum | 4 / 4 | 1.098 | 1.098 |
-| Spatial blocks · range | 3 / 3 | 0.668 | 0.768 |
-| Outer quarter · measured | 4 / 4 | 1.045 | 1.130 |
+| Spatial blocks · measured | 8 / 8 | 1.069 | 1.108 |
+| Spatial blocks · minimum | 4 / 4 | 1.094 | 1.094 |
+| Spatial blocks · range | 3 / 3 | 0.617 | 0.672 |
+| Outer quarter · measured | 4 / 4 | 0.857 | 0.925 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 

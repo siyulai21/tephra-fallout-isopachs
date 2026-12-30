@@ -4,15 +4,15 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Single) · **6.124 km³** · 20 sections, including 20 complete logs and 0 lower bounds. The segmented exponential beyond 0.5 cm contributes 26.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aguilera-a1/Single) · **6.116 km³** · 20 sections, including 20 complete logs and 0 lower bounds. The segmented exponential beyond 0.5 cm contributes 26.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 The outer contour encloses 14 of 20 sections.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 15 / 15 | 0.801 | 0.987 |
+| Spatial blocks · measured | 15 / 15 | 0.828 | 1.036 |
 | Spatial blocks · range | 4 / 4 | 0.535 | 0.621 |
 | Spatial blocks · upper | 1 / 1 | 0.000 | 0.000 |
 | Outer quarter · measured | 2 / 2 | 1.576 | 1.911 |

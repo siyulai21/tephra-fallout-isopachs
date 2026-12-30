@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Single) · **6.212 km³** · 74 sections, including 42 complete logs and 32 lower bounds. The segmented exponential beyond 0.125 cm contributes 8.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 The outer contour encloses 56 of 74 sections.
 
@@ -29,12 +29,12 @@ Unassigned excess with sparse beds (A, R, S). The same field can carry those bed
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 7.916 | 6.8% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5513 | 37.2% |
-| [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5513 | 37.2% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 7.365 | 4.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Joint) | 7.112 | 9.5% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Subtotal) | 0.5081 | 36.9% |
+| [P](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/P) | 0.5081 | 36.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#santa-maria-1902/Unassigned) | 6.603 | 7.3% |
 
-All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
+All 42 complete sections constrained unassigned fallout. 37 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 80.4% weight in log thickness. The estimate uses 38 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The P pumice forms the named map. The unassigned contribution may include repeated sand and ash falls, late fine ash and pumice beyond the mapped lobe. It cannot distinguish these sources.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -44,8 +44,8 @@ The soft volume range is 3.106–12.42 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 36 / 36 | 1.146 | 0.953 |
-| Outer quarter | 17 / 17 | 0.993 | 1.017 |
+| Spatial blocks | 36 / 36 | 0.918 | 0.953 |
+| Outer quarter | 17 / 17 | 0.912 | 1.017 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

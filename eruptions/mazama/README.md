@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Single) · **149.6 km³** · 446 sections, including 300 complete logs and 146 lower bounds. The segmented exponential beyond 1.19 cm contributes 22.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 1 section supplies no usable sequence bound.
 
@@ -31,17 +31,17 @@ Unassigned excess with sparse beds (CIA). The same field can carry those beds an
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 153.5 | 31.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 37.47 | 26.9% |
-| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2457 | 37.3% |
-| [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1606 | 48.3% |
-| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 4.912 | 0.0% |
-| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.298 | 5.3% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.386 | 13.0% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 28.76 | 33.0% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 116 | 33.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 145.2 | 25.5% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 35.6 | 26.4% |
+| [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2459 | 37.4% |
+| [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1603 | 48.3% |
+| [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 4.868 | 0.0% |
+| [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.144 | 5.1% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.276 | 12.8% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 27.04 | 32.6% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 109.6 | 25.2% |
 
-All 300 complete sections constrained unassigned fallout. 121 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The Klamath profiles and Hunt Point peat cap preserved ash under retention assumptions. Dismal Lake excludes an organic interbed. Peat and lake logs bound the preserved bed. Age markers alone give provisional correlations. Distal beds seldom separate fine pumice from co-ignimbrite ash. Much of the joint volume remains unassigned.
+All 300 complete sections constrained unassigned fallout. 121 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 89.9% weight in log thickness. The estimate uses 125 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The Klamath profiles and Hunt Point peat cap preserved ash under retention assumptions. Dismal Lake excludes an organic interbed. Peat and lake logs bound the preserved bed. Age markers alone give provisional correlations. Distal beds seldom separate fine pumice from co-ignimbrite ash. Much of the joint volume remains unassigned.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -51,8 +51,8 @@ The soft volume range is 74.8–299.2 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 90 / 90 | 1.661 | 0.876 |
-| Outer quarter | 39 / 39 | 0.896 | 0.840 |
+| Spatial blocks | 90 / 90 | 1.088 | 0.876 |
+| Outer quarter | 39 / 39 | 0.848 | 0.840 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

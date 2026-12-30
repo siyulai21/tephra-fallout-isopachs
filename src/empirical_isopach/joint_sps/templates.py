@@ -116,8 +116,8 @@ class Mesh:
         return self.project(label, label, data, thinning.apply(raw, model.pivot[0], earth.rho(self.xy)))
 
 
-def survey_template(table, *, resolution=(289, 480), ring_support=False):
-    """Build just the section template, optionally testing radial directional support.
+def survey_template(table, *, resolution=(289, 480), ring_support=True):
+    """Build the section template with distance-dependent directional support.
 
     Returns the sections, mesh and native component. Use component.segmented()
     before computing predictions or volumes. The joint publisher uses the default.
@@ -160,7 +160,7 @@ def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
     return sections, mesh, reference, tuple(named), tuple(failed)
 
 
-def excess_support(table, sections, named, offsets):
+def excess_evidence(table, sections, named, offsets):
     """Only intact positive discrepancies with open attribution can seed a map."""
     owners = tuple(c.owner for c in named)
     eligible = {r.section for r in table.readings if not certain(r) or not resolve(r.phases, owners)}
@@ -168,4 +168,35 @@ def excess_support(table, sections, named, offsets):
                     zip(sections.ids, sections.completeness, strict=True)])
     data = sections.data.subset(use)
     background = logsumexp(np.column_stack([c.logs(data.xy) for c in named]) + offsets, axis=1)
-    return unresolved_ash._support(data, background).canonical()
+    positive = unresolved_ash._support(data, background).canonical()
+    # A finite lower and upper endpoint are required for a share. Use the
+    # reported lower endpoint of a range, as for the positive residuals.
+    # Zero and negative discrepancies stay in the denominator.
+    bounded = (~data.censored & ~data.reported_minimum) | data.interval
+    residual = -np.expm1(np.minimum(0., background[bounded] - data.log_value[bounded]))
+    weight = float(residual.mean()) if residual.size else 0.
+    return positive, weight, int(residual.size)
+
+
+def excess_support(table, sections, named, offsets):
+    """The observed support alone, for diagnostics and historical comparisons."""
+    return excess_evidence(table, sections, named, offsets)[0]
+
+
+def share_shape(excess, reference, weight):
+    """Borrow native geometry at a single matched log amplitude, then re-screen.
+
+    Both fields come from the same training mesh. The positive residuals
+    still supply the rank brackets. The blend never adds survey thickness
+    or replaces the observations with samples from a predicted surface.
+    """
+    if reference is None or weight == 0.:
+        return excess, 0.
+    data = excess.observations
+    delta = excess.logs(data.xy, native=True) - reference.logs(data.xy, native=True)
+    aligned = reference.field.log10_cm + delta.mean() / np.log(10.)
+    values = (1. - weight)*excess.field.log10_cm + weight*aligned
+    field = replace(excess.field, log10_cm=values)
+    candidate = project(EXCESS, EXCESS, field, data, allow_short=True)
+    # A lost anchor cannot silently remove a previously mappable component.
+    return (candidate, weight) if candidate is not None else (excess, 0.)

@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Single) · **1.167 km³** · 306 sections, including 207 complete logs and 99 lower bounds. The segmented exponential beyond 0.0186 cm contributes 5.3%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 The outer contour encloses 232 of 306 sections.
 
@@ -31,12 +31,12 @@ Unassigned excess with sparse beds (B, C, D). The same field can carry those bed
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 1.008 | 18.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1895 | 71.9% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/A3) | 0.1895 | 71.9% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.8181 | 6.4% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Joint) | 1.149 | 16.0% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Subtotal) | 0.1716 | 71.7% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/A3) | 0.1716 | 71.7% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mount-st-helens-1980/Unassigned) | 0.9772 | 6.2% |
 
-All 207 complete sections constrained unassigned fallout. 191 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. Only A3 maps separately, with 11 ranges among 13 observations. The 1980 lake markers may include later ash. Litter ceilings in Washington and Idaho depend on retention. Other beds and A3 prediction error can contribute to the excess.
+All 207 complete sections constrained unassigned fallout. 191 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 90.7% weight in log thickness. The estimate uses 194 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Only A3 maps separately, with 11 ranges among 13 observations. The 1980 lake markers may include later ash. Litter ceilings in Washington and Idaho depend on retention. Other beds and A3 prediction error can contribute to the excess.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -46,8 +46,8 @@ The soft volume range is 0.5835–2.334 km³, based on the whole-section single 
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 141 / 185 | 1.428 | 1.399 |
-| Outer quarter | 55 / 55 | 2.147 | 1.806 |
+| Spatial blocks | 141 / 185 | 1.312 | 1.399 |
+| Outer quarter | 55 / 55 | 1.793 | 1.806 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

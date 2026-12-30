@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Single) · **31.9 km³** · 138 sections, including 86 complete logs and 52 lower bounds. The segmented exponential beyond 1.19 cm contributes 40.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
@@ -29,15 +29,15 @@ Unassigned excess with sparse beds (B, B1, B2, B3, D, F, F1, F2, G). The same fi
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 48.56 | 48.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.599 | 56.1% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4147 | 58.5% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.9551 | 53.1% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1295 | 58.9% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.09915 | 71.9% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 46.96 | 48.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Joint) | 31.78 | 42.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Subtotal) | 1.482 | 56.2% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/A) | 0.4018 | 58.4% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/C) | 0.843 | 52.9% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/E) | 0.1356 | 58.9% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/H) | 0.1013 | 71.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912/Unassigned) | 30.3 | 41.5% |
 
-All 86 complete sections constrained unassigned fallout. 82 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. The 1919 district readings, Kodiak soils, Kalsin hill and Chinitna ceiling lack internal episode ties. Named beds A, C, E and H cover parts of Episodes I–III. Much of the volume remains unassigned.
+All 86 complete sections constrained unassigned fallout. 82 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 86.6% weight in log thickness. The estimate uses 84 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The 1919 district readings, Kodiak soils, Kalsin hill and Chinitna ceiling lack internal episode ties. Named beds A, C, E and H cover parts of Episodes I–III. Much of the volume remains unassigned.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -47,8 +47,8 @@ The soft volume range is 15.95–63.8 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 75 / 75 | 1.114 | 0.871 |
-| Outer quarter | 28 / 28 | 1.449 | 0.972 |
+| Spatial blocks | 75 / 75 | 0.945 | 0.871 |
+| Outer quarter | 28 / 28 | 1.133 | 0.972 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

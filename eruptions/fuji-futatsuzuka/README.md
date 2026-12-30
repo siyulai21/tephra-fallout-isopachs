@@ -4,13 +4,13 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Single) · **0.08799 km³** · 12 sections, including 11 complete logs and 1 lower bound. The segmented exponential beyond 11.3 cm contributes 52.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-futatsuzuka/Single) · **0.07825 km³** · 12 sections, including 11 complete logs and 1 lower bound. The segmented exponential beyond 11.3 cm contributes 51.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 9 / 11 | 0.453 | 0.438 |
+| Spatial blocks · measured | 9 / 11 | 0.448 | 0.428 |
 | Spatial blocks · minimum | 0 / 1 | — | — |
 | Outer quarter · measured | 3 / 3 | 0.752 | 0.578 |
 

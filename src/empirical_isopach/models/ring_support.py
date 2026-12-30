@@ -1,4 +1,4 @@
-"""Experimental directional support for a single observed SPS field."""
+"""Distance-dependent directional support for a single observed SPS field."""
 
 from dataclasses import dataclass
 

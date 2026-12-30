@@ -1,8 +1,12 @@
 # Directional support at different distances in single-field SPS
 
-**Development result. Keep the published fit.** Only steer an outer ring if the initial axis still leans toward the near-source observations after the more distant observations have turned away. This preserves the first draft’s changes at Glacier Peak B and Reclús R1, restores a lost holdout and removes most of the spatial prediction penalty. All 17 changed full-data volumes decrease. That systematic effect needs independent investigation before adoption.
+**Primary section fit.** Steer an outer ring only when its initial axis still leans toward nearby stations after the more distant observations turn away. Repeat this check within every training split. A gap in sampling supplies no invented observation.
 
-This option applies to the observed single field alone. The published single and joint fits, segmented exponential continuation and terminal support screen stay unchanged. Comparisons use the 109 registers at `f950df7` and replay the first draft (`3305e4a`) against those same data.
+[Joint SPS](joint-sps.md#unassigned-shape) uses the same single field for its soft volume range and for the starting geometry of an independently supported unassigned field. Named components keep their individual evidence. The segmented continuation and support screen are unchanged. See the [combined publication check](#combined-publication-check) for the current comparison.
+
+## Earlier single-field experiment
+
+The development checks below compare 109 registers at `f950df7` with the previous method and the first draft (`3305e4a`) replayed on those inputs. Ten registers subsequently changed. The earlier Glacier Peak B numbers document the original test.
 
 ## Why a crest can miss the deposit
 
@@ -30,7 +34,7 @@ Within the observed spread this costs zero. A single position or exactly isotrop
 
 ## Glacier Peak B
 
-| Full-section diagnostic | Current SPS | Ring support |
+| Full-section diagnostic | Previous SPS | Ring support |
 |---|---:|---:|
 | 1 cm tip bearing clockwise from north | 84.75° | 108.75° |
 | 1 cm reach / transverse span in km | 952 / 431 | 505 / 248 |
@@ -49,7 +53,7 @@ For the directional check use [Kuehn et al. (2009)](https://doi.org/10.1016/j.yq
 
 Across 109 registers, fit each training split independently. Use [four spatial blocks and the distal quarter](../../src/empirical_isopach/joint_sps/surveys.py) plus the nearest quarter of distinct radii. Count a range or bound as satisfied inside its allowed set. Average absolute natural-log distance over paired sections. Folds use 193 × 240 grids and complete maps use 289 × 480. The designs overlap.
 
-| Omitted positions | Sections available to all three | Current SPS | First draft | Revised |
+| Omitted positions | Sections available to all three | Previous SPS | First draft | Revised |
 |---|---:|---:|---:|---:|
 | Spatial block | 9,804 | 0.639637 | 0.642766 | 0.639845 |
 | Farthest quarter | 2,428 | 1.015652 | 1.016886 | 1.015677 |
@@ -77,3 +81,24 @@ for record in datasets():
         sections, mesh, raw = survey_template(table, ring_support=enabled)
         print(record["slug"], enabled, raw.segmented().volume() if raw else None)
 ```
+
+## Combined publication check
+
+For the previous publication and its registered data, see [904ca02](https://github.com/siyulai21/tephra-fallout-isopachs/tree/904ca028534668df7e81995d4ba4b5266c90adc4).
+
+Rebuild all 109 single fields and 55 joint fits on that same input revision. For each training set, estimate the reference from the retained sections and recompute the unassigned shape weight. The table pools available predictions by count. Loss is absolute natural-log distance to the reported value or admissible interval, zero inside a bound. The splits informed development. These comparisons measure regressions on known cases and need a future independent test.
+
+| Target | Holdout | Scored / eligible in both | Previous | Published |
+|---|---|---:|---:|---:|
+| Single field | Spatial blocks | 9,847 / 9,921 | 0.639124 | 0.639298 |
+| Single field | Distal | 2,437 / 2,492 | 0.990213 | 0.990170 |
+| Joint section | Spatial blocks | 6,498 / 6,965 | 0.628527 | 0.607549 |
+| Joint section | Distal | 1,719 / 1,742 | 1.077246 | 1.083562 |
+| Joint package | Spatial blocks | 5,627 / 6,833 | 0.787353 | 0.791118 |
+| Joint package | Distal | 907 / 950 | 0.711759 | 0.715642 |
+
+The largest improvement is in spatially withheld joint sections (3.3%). Distal section and both package errors rise by about 0.5–0.6%. The count available in each eruption, split, target and observation class stays the same. All 30 existing unassigned maps have positive sharing weight. Component membership and sparse-bed classifications stay unchanged.
+
+At 1 cm, Glacier Peak B's farthest bearing moves from 84° to 107.25° clockwise from north and Reclús R1 from 114.75° to 126.75°. The unassigned tip at Mount St Helens extends from 412 to 433 km. The southern reach of the Millennium unassigned contour contracts from 340 to 292 km while its tip reaches 1,678 km. In the 177 displayed unassigned contours the sharp outward turns at 4 cm for Mount St Helens and 2 and 4 cm for Millennium follow narrow plumes. Retain those flags for inspection. All displayed single-field and individual component contours have one resolved loop each.
+
+Seventeen single-field and 32 joint volumes change. Glacier Peak B shifts from 36.38 to 12.53 km³ and R1 from 17.41 to 9.81 km³. Changes can go either way in the joint fit. Hudson 1991 shifts from 10.43 to 5.56 km³, Novarupta from 48.56 to 31.78 km³ and Taupō 232 from 60.59 to 91.98 km³. Large changes show sensitivity to the extrapolated footprint. Holdout performance alone cannot establish volume accuracy or identify the source of unresolved ash.

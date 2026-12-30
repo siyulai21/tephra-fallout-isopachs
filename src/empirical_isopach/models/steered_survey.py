@@ -177,6 +177,7 @@ def fit(data, latitude):
     earth = EarthDomain.wgs84(latitude)
     x = footprints._chart(data.xy, earth)
     reference = survey_uncertainty.reference(data, x)
+    # Retain the signed source-survey replay. Primary section fits use survey_template.
     model = _shape(data, earth)
     thinning = None if model is None else _thinning(data, earth, model)
     result = Survey(earth, model, reference, .6, thinning)

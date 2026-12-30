@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Single) · **104.4 km³** · 277 sections, including 14 complete logs and 263 lower bounds. The segmented exponential beyond 2 cm contributes 57.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 7 sections supply no usable sequence bound.
 
@@ -29,27 +29,27 @@ Unassigned excess with sparse beds (Y5base, umbrella). The same field can carry 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 60.59 | 41.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 9.086 | 53.9% |
-| [HaA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaA) | 0.1441 | 12.9% |
-| [HaB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaB) | 0.8142 | 21.8% |
-| [HaC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaC) | 0.1602 | 22.0% |
-| [HaD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaD) | 0.8331 | 29.6% |
-| [RnA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnA) | 0.1323 | 10.7% |
-| [RnB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnB) | 0.1939 | 16.7% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Joint) | 91.98 | 52.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Subtotal) | 8.412 | 51.9% |
+| [HaA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaA) | 0.1439 | 12.9% |
+| [HaB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaB) | 0.7971 | 21.7% |
+| [HaC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaC) | 0.1587 | 21.9% |
+| [HaD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/HaD) | 0.8153 | 26.3% |
+| [RnA](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnA) | 0.1322 | 10.7% |
+| [RnB](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnB) | 0.1936 | 16.7% |
 | [RnC](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnC) | 0.04441 | 33.6% |
-| [RnD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnD) | 0.1567 | 23.5% |
-| [RnE](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnE) | 0.4581 | 25.5% |
+| [RnD](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnD) | 0.1566 | 23.5% |
+| [RnE](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnE) | 0.4616 | 25.7% |
 | [RnF](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnF) | 0.111 | 18.0% |
-| [RnG1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG1) | 0.004229 | 6.0% |
-| [RnG2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG2) | 0.0062 | 30.8% |
-| [RnG3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG3) | 0.01341 | 73.3% |
+| [RnG1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG1) | 0.00423 | 6.0% |
+| [RnG2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG2) | 0.006202 | 30.8% |
+| [RnG3](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/RnG3) | 0.01339 | 73.3% |
 | [Y1](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y1) | 0.02443 | 25.3% |
-| [Y2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y2) | 1.727 | 33.2% |
-| [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 4.263 | 84.2% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 51.51 | 39.2% |
+| [Y2](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y2) | 1.635 | 32.9% |
+| [Y5main](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Y5main) | 3.714 | 84.2% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#taupo-232/Unassigned) | 83.57 | 52.2% |
 
-All 14 complete sections constrained unassigned fallout. 14 supplied positive differences for the initial shape. The initial footprint was stationary. The sparse constraints left the fitted excess unchanged. Lake Pupuke records an undivided millimetre bed. Southern exposures give minima for Hatepe and Rotongaio. Unresolved late ash, including fallout from pyroclastic currents, could extend east. Few complete sections separate it from the mapped beds.
+All 14 complete sections constrained unassigned fallout. 14 supplied positive differences for the initial shape. The initial footprint was stationary. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 87.0% weight in log thickness. The estimate uses 14 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Lake Pupuke records an undivided millimetre bed. Southern exposures give minima for Hatepe and Rotongaio. Unresolved late ash, including fallout from pyroclastic currents, could extend east. Few complete sections separate it from the mapped beds.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -61,7 +61,7 @@ The soft volume range is 52.18–208.7 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 12 / 12 | 3.556 | 4.051 |
+| Spatial blocks | 12 / 12 | 2.832 | 4.051 |
 | Outer quarter | 12 / 12 | 3.692 | 4.752 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

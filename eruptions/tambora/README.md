@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Single) · **84.17 km³** · 81 sections, including 20 complete logs and 61 lower bounds. The segmented exponential beyond 5.66 cm contributes 68.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
@@ -27,15 +27,15 @@ Unassigned excess with sparse beds (F5, F6, SU_F5). The same field can carry tho
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 96.89 | 69.3% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.471 | 50.6% |
-| [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07522 | 3.0% |
-| [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.4158 | 22.7% |
-| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.3497 | 58.2% |
-| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.63 | 58.3% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 94.42 | 69.8% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Joint) | 92.52 | 69.8% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Subtotal) | 2.446 | 50.6% |
+| [F1](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F1) | 0.07495 | 3.0% |
+| [F2](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F2) | 0.4133 | 22.7% |
+| [F3](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F3) | 0.3475 | 58.1% |
+| [F4](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/F4) | 1.611 | 58.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#tambora/Unassigned) | 90.07 | 70.4% |
 
-All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
+All 20 complete sections constrained unassigned fallout. 18 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 82.7% weight in log thickness. The estimate uses 20 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Ash lofted during caldera collapse could be mixed with Plinian fallout far from the vent. F1–F4 are compact. About three quarters of the excess volume is extrapolated. The fitted sum still exceeds the 11 and 15 cm observations near Moyo at TB-080 and TB-093.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -45,7 +45,7 @@ The soft volume range is 42.09–168.3 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 19 / 19 | 0.888 | 0.958 |
+| Spatial blocks | 19 / 19 | 0.977 | 0.958 |
 | Outer quarter | 15 / 15 | 4.291 | 3.861 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

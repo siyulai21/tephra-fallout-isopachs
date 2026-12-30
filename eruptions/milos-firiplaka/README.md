@@ -6,11 +6,11 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#milos-firiplaka/Single) · **1.934 km³** · 15 sections, including 13 complete logs and 2 lower bounds. The segmented exponential beyond 1 cm contributes 18.0%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 13 / 13 | 0.942 | 0.953 |
+| Spatial blocks · measured | 13 / 13 | 0.858 | 0.870 |
 | Spatial blocks · minimum | 2 / 2 | 0.660 | 0.660 |
 | Outer quarter · measured | 4 / 4 | 0.822 | 0.814 |
 

@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-h2/Single) · **12.68 km³** · 24 sections, including 21 complete logs and 3 lower bounds. The segmented exponential beyond 2.38 cm contributes 17.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
@@ -14,9 +14,9 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 | Spatial blocks · minimum | 3 / 3 | 0.717 | 0.782 |
 | Spatial blocks · range | 2 / 2 | 0.976 | 0.976 |
 | Spatial blocks · upper | 3 / 3 | 0.000 | 0.000 |
-| Outer quarter · measured | 2 / 2 | 0.267 | 0.398 |
-| Outer quarter · minimum | 1 / 1 | 1.617 | 1.317 |
-| Outer quarter · range | 1 / 1 | 1.587 | 1.484 |
+| Outer quarter · measured | 2 / 2 | 0.270 | 0.367 |
+| Outer quarter · minimum | 1 / 1 | 1.615 | 1.322 |
+| Outer quarter · range | 1 / 1 | 1.583 | 1.486 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.

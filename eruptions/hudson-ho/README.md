@@ -4,14 +4,14 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho/Single) · **15.41 km³** · 11 sections, including 10 complete logs and 1 lower bound. The segmented exponential beyond 2.38 cm contributes 11.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-ho/Single) · **15.04 km³** · 11 sections, including 10 complete logs and 1 lower bound. The segmented exponential beyond 2.38 cm contributes 11.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 7 / 9 | 0.369 | 0.369 |
-| Spatial blocks · minimum | 1 / 1 | 0.466 | 0.466 |
+| Spatial blocks · measured | 7 / 9 | 0.364 | 0.364 |
+| Spatial blocks · minimum | 1 / 1 | 0.465 | 0.465 |
 | Spatial blocks · range | 0 / 1 | — | — |
 | Outer quarter · measured | 0 / 2 | — | — |
 | Outer quarter · range | 0 / 1 | — | — |
