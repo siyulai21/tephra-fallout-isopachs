@@ -4191,7 +4191,7 @@ def test_aguilera_a1_stern_inventory_and_southern_markers():
     slug = "aguilera-a1"
     verify_phase_sums(TABLES[slug])
     survey = sections(slug)
-    assert len(survey) == 20
+    assert len(survey) == 21
     assert all(len(v) == 1 for v in survey.values())
     beds = {k: v[0] for k, v in survey.items()}
     assert {(r["SequenceScope"], r["SectionCompleteness"]) for r in beds.values()} == {
@@ -4200,7 +4200,8 @@ def test_aguilera_a1_stern_inventory_and_southern_markers():
     audit = DATA / "audits" / slug
     inventory = read(audit / "stern.csv")
     assert len(inventory) == 17
-    assert {r["Key"] for r in inventory if r["Decision"] != "use"} == {"ES283", "90-01", "LR-1"}
+    assert {r["Key"] for r in inventory if r["Decision"] != "use"} == {"ES283", "LR-1"}
+    assert beds["90-01"]["Thickness"] == "1"
     used = {r["Key"] for r in inventory if r["Decision"] == "use"}
     assert used == set(beds) - {"LCHG", "CH1", "SK1", "BW2", "ES1", "OTW2"}
     for entry in inventory:

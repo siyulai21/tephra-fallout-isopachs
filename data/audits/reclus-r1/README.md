@@ -1,6 +1,6 @@
 # Reclús R1 in southern Patagonia
 
-[Porvenir and Stanley Common](southern-archive-review.md) · The older Reclus core at the reservoir has conflicting assignments. A mixed peat sample from Stanley Common provides no thickness.
+[Porvenir, Stanley Common and the corrected chemical assignments](southern-archive-review.md) · The older Reclus core at the reservoir has conflicting assignments. A mixed peat sample from Stanley Common provides no thickness.
 
 ## Local section coverage
 
@@ -8,7 +8,7 @@
 
 Stern et al. (2011), Tables 1–2 and §3.3.2, describe contacts at Vega Benítez (VB) but give only >40 cm. The minimum leaves VB partial. The [Eberhard and Dumestre logs](EBERHARD.md) support a partial reading at PD. Together with LPA this gives three partial and 30 complete sections, including SK1 and the [Beef-Penguin core](#beef-penguin-peatland).
 
-The [Pampa Alegre log](#pampa-alegre) supplies a 5–8 cm range for one of the complete sections. The survey now has 23 measurements, seven ranges, two minima and one ceiling. The mire coordinate places PH on land.
+The [Pampa Alegre log](#pampa-alegre) supplies a 5–8 cm range for one of the complete sections. The survey records 23 measurements, seven ranges, two minima and one ceiling. In the section fit LPA becomes a third minimum, leaving 22 measured totals. The mire coordinate places PH on land.
 
 [Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-hambre-reported.csv) · [Fitting](../../inputs/reclus-r1-hambre-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](hambre-provenance.json)
 
@@ -139,7 +139,7 @@ The 27 December 2026 review followed `tephrochronology`, `tefrocronología`, `Re
 
 * PA has a single bed sampled as ALL and 90-05/06. At POR use the [photographed 011198-3](https://link.springer.com/article/10.1007/s00445-007-0148-z/figures/5) at 5 cm. The 93–29 peat record gives 5 cm and the 560 cm core gives 4 cm at the same minute. Keep both alternatives in the audit only. Neither is proven coincident with the photographed bed. Table 3 labels a Porvenir date 93–27B while Table 1 assigns 93–27 to Cabo Cameron. No cross-site transfer.
 * ORO is the 5 cm 90-08 loess exposure in Fig. 5a at Río del Oro. A similar 3 cm occurrence in H89 lacks a separate fix or confirmed tie. CAB is CS-102 in soil on bedrock. Use 2–3 cm at CR from the original measured section and photograph, retaining both endpoints despite the later 3 cm listing. The sampled slice includes peat. The Spanish abstract transposes a date. See [the two QL contacts](ages/CONTACTS.md).
-* RT uses the 3 cm 90-02 record at La Discordia and S08’s 53°16′ S. BOOM gives 53°36′. Smith et al. Table 1 assigns 90-01 at this locality to R1 and gives 1 cm. The [1992 sample inventory](del-carlo/README.md) separates those labels, compositions and limiting ages. The young control on 90-01 contradicts R1. Do not sum or transfer the 1 cm. PH uses the 3 cm bed in HE98-1C at 230 cm in [Fig. 6](https://link.springer.com/article/10.1007/s00445-007-0148-z/figures/6). Ages at 685 and 711 cm do not define a bed.
+* RT uses the 3 cm 90-02 record at La Discordia and S08’s 53°16′ S. BOOM gives 53°36′. Smith et al. Table 1 assigns 90-01 at this locality to R1 and gives 1 cm. The [1992 sample inventory](del-carlo/README.md) separates those labels, compositions and limiting ages. The young control on 90-01 contradicts R1. The [A1 review](../aguilera-a1/DISCORDIA.md) retains that peat thickness conditionally for Aguilera alone. Do not sum or transfer the 1 cm. PH uses the 3 cm bed in HE98-1C at 230 cm in [Fig. 6](https://link.springer.com/article/10.1007/s00445-007-0148-z/figures/6). Ages at 685 and 711 cm do not define a bed.
 
 **New logs and separate cores.** [Mansilla 2015](https://dspace.stir.ac.uk/handle/1893/21979), pp. 34–42, 69 and 74, Figs. 2.1, 2.4, 2.7–8 and Table 3.1, reports the visible cream silt in three bog cores. RG is 567–568.5 cm, PY 929–930 and LL 903.5–904.5. The adjacent analysis columns sample different windows. Use the physical intervals. [McCulloch et al. 2023](https://doi.org/10.1016/j.palaeo.2023.111822), sections 2–3, Fig. 3 and Table 1, describe a 632 cm Russian core taken in 1998. Its 575–578 cm bed is distinct from the older Punta Arenas core sampled at 671 cm. The two entries for the 1998 bed are age ties. The old sampler may have smeared strata. [McCulloch et al. 2021](../../sources/reclus-r1/benitez/README.md), sections 2–3, Fig. 3 and Table 1, confirm the CB bed at 1,011–1,034 cm in the Stirling manuscript.
 
@@ -215,7 +215,7 @@ S11 gives **>5 km³**. The [area check](area/README.md) and [volume audit](volum
 
 For the [earlier survey with PA at 6 cm](skyring-provenance.json), the comparison fit with Sky-E1 at the dissertation position gave **11.223 km³**, compared with 12.309 before adding the core. An independent fit using the original Figure 2 registration for the same 2 mm bed gives 11.244 km³. At the preferred position the regional median of 3.69 cm exceeds the recovered 0.2 cm by more than a factor of 18. The section lies toward the edge of the observed sector. Its thin bed remains in the data. There is no eligible quadrant split in the [revised validation](../../../eruptions/reclus-r1/README.md).
 
-The following sensitivity tests and model comparisons describe the original **30-section survey**, before adding SK1 and revising PA. The [current publication](../../../eruptions/reclus-r1/README.md) uses all 32 sections.
+The following sensitivity tests and model comparisons describe the original **30-section survey**, before adding SK1 and revising PA. The [current publication](../../../eruptions/reclus-r1/README.md) uses all 33 sections.
 
 The largest change comes from dropping 18 sediment records. The gap-thinning integral rises from 16.57 to 25.93 km³. The reduced survey loses six of the eight sites within 130 km and all three sites beyond 390 km. This comparison cannot distinguish sediment bias from spatial coverage. Switching the LPA reading to 1.5 cm lowers the same integral by 10.0%. Dropping the four positions that plot in water lowers it by 13.4%. The site positions and field interpretations were fixed before scoring. None of these substitutions sets the published inputs.
 

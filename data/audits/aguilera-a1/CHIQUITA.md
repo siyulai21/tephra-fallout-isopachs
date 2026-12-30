@@ -1,5 +1,7 @@
 # Aguilera A1 north of Lago Viedma
 
+[La Discordia and the A1 age controls](DISCORDIA.md) adds one conditional 1 cm peat bed to the 20 sections reviewed here. The Chiquita ceiling is unchanged. [Current reconstruction](../../../eruptions/aguilera-a1/README.md)
+
 **Use one conditional upper limit of 2 cm at Laguna Chiquita (LCHG).**
 The gravity core contains a mixed bed bounded by silt on both sides.
 The authors identify an Aguilera A1 component. The original fraction

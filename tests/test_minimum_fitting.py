@@ -181,8 +181,13 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert phases["OL-S"]["SequenceScope"] == "cumulative_all"
     assert phases["OL-013-B03"]["Limit_cm"] == "1.4"
     assert phases["OL-112-B02"]["Upper_cm"] == "0.7"
-    assert all(p["PhaseAttribution"] == "unknown" for p in phases.values()
-               if p["SequenceScope"] == "phase_subset")
+    subsets = {k: p for k, p in phases.items() if p["SequenceScope"] == "phase_subset"}
+    boma = subsets.pop("OL-Bo-B01")
+    assert (boma["Phases"], boma["PhaseAttribution"]) == ("Opening|Opening+EarlyAsh", "ambiguous")
+    assert (boma["Lower_cm"], boma["Upper_cm"], boma["SectionCompleteness"]) == ("5", "6", "partial")
+    assert (rows["OL-Bo"]["Kind"], rows["OL-Bo"]["Limit_cm"]) == ("lower_limit", "5")
+    assert all(p["PhaseAttribution"] == "unknown" for p in subsets.values())
+    assert (rows["OL-E"]["Lon"], rows["OL-E"]["Lat"]) == ("35.87788189", "-2.63354610")
     cap = phases["OL-W-B01"]
     assert (cap["Thickness"], cap["Phases"], cap["PhaseAttribution"], cap["SequenceScope"]) == (
         "0.05", "Apr05", "certain", "single_phase")
@@ -709,13 +714,13 @@ def test_sunset_crater_sections_and_station_ledger():
     ledger = read(folder / "stations.csv")
     pits = read(folder / "pits.csv")
     logs = read(folder / "columns.csv")
-    assert len(archive) == 27 and len(sites) == 104 and not archive.intersection(sites)
+    assert len(archive) == 27 and len(sites) == 107 and not archive.intersection(sites)
     assert {r["SectionID"] for r in ledger + pits + logs} == sites.keys() | archive
     assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
     phases = root / record["phases_file"]
     names = ["U1", "U2", "U3", "U4", "U5"]
     op = design(read_phases(phases), names + ["B23", "B34", "B45", "UpperAsh"], undifferentiated_as_total=False)
-    assert len(op.operators) == 184 and len(op.unresolved) == 48
+    assert len(op.operators) == 184 and len(op.unresolved) == 51
     parts = {k: [] for k in sites}
     statuses = {}
     for r in read(phases):
@@ -729,9 +734,11 @@ def test_sunset_crater_sections_and_station_ledger():
     assert {k for k, v in statuses.items() if v == "complete"} == {
         "SC006", "SC012", "SC039"}
     assert all(statuses[k] == "partial" for k in sites if k.startswith("A"))
-    assert sum(v == "partial" for v in statuses.values()) == 101
+    assert sum(v == "partial" for v in statuses.values()) == 104
     nrcs = Transformer.from_crs(26912, 4269, always_xy=True)
     for k, east, north, depth in [
+            ("NRCS-21", 454864, 3915025, "152"), ("NRCS-24", 455675, 3915239, "152"),
+            ("NRCS-26", 454122, 3915679, "152"),
             ("NRCS-29", 451778, 3915583, "46"), ("NRCS-30", 451533, 3913204, "30"),
             ("NRCS-103", 451999, 3933159, "3"), ("NRCS-104", 456474, 3933159, "3"),
             ("NRCS-115", 459137, 3933788, "3")]:

@@ -1,4 +1,4 @@
-# Kikai-Akahoya in five Japanese pollen profiles
+# Kikai-Akahoya in six Japanese pollen profiles
 
 [Contact register](pollen-contacts.csv) · [Source URLs and SHA-256](pollen-sources.csv) · [Sensitivity and holdouts](../core-review-2026-12-30.md)
 
@@ -10,7 +10,13 @@ These profiles register undivided K-Ah in the section reconstruction. The point 
 * [Yachidaira](https://doi.org/10.21233/yg79-k481). [Morita (1984)](https://doi.org/10.18960/seitai.34.3_347), central mire, 1982 Hiller, 1,500 m. The marker log lists K-Ah at 164–165 cm below Nm-NK at 143–147. No host description or independent pulse identification. The nearest prior K-Ah point is about 46 km away. Omitting this distal tie gives 127.84 km³ Single.
 * [Hosoike](https://doi.org/10.21233/aetg-rg52). Miyoshi, 1982, 70–75 cm between peats. [EDS 145310](https://doi.org/10.21233/fttg-c872), analysis unit 113251 at 72.5 cm, thickness 5 cm, SiO₂ 76.19%, FeO 4.23%. Use the [same moor proxy as AT](../aira-osumi/pollen.md#location-of-miyoshis-core) for this drive. Moving the Hosoike group to the alternative moor position gives 131.33 km³ Single.
 
-The archive contacts are the evidence for thickness. Article metadata alone cannot verify preservation. Weakening all four apparent thicknesses to conditional ceilings together gives 109.99 km³ Single and 127.97 Joint. Neither outcome calibrates peat loss.
+The archive contacts are the evidence for thickness. Article metadata alone cannot verify preservation. In the original five-site review, weakening all four apparent thicknesses to conditional ceilings together gives 109.99 km³ Single and 127.97 Joint. Neither outcome calibrates peat loss.
+
+## Iwaya in the Mikata lowland
+
+[H. Takahara, IWAYA](https://doi.org/10.21233/bzy2-pe09), unit 10839, 16 May 1986. The Hiller log records **2 cm** at 358–360 cm, silty peat over ash on organic clay. Lithology 6600 and the extent of analysis unit 97785 agree. In Neotoma `eventchronology`, control 30316 maps to event 43 (Kikai-Akahoya). The next marker between AT and K-Ah is U-Oki at 488–490 cm, control 30317. None of the three is added to another. Use the whole preserved local bed. The log gives no evidence of truncation or separate eruptive pulses. Compaction and redistribution in the basin remain possible.
+
+The archive point represents the basin, west of centre per the collection notes. [Takahara & Takeoka (1992)](https://doi.org/10.1007/BF02347104) identify Iwaya in the abstract. The numerical contacts come from the released core, not an inferred width from that paper. The 1985 Torihama riverbed and later Lake Mikata cores are distinct. The companion plant macrofossil release 14133 is the same recovery. This addition postdates the linked sensitivity review.
 
 ## How to check the readings
 

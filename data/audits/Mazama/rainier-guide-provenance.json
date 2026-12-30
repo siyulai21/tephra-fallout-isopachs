@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9ce30776d02ba3650da515be038efdf40fc99f93ede55bce910a07ae5216713d",
-      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres. Add conditional enclosures at four California lakes and Hunt Point. Exclude the organic interbed at Dismal Lake and correct the Dismal and Bolan positions. Include the western North American core logs, qualifying inferred correlations and excluding the reworked Scanlon cap. Retain one Castor Lake recovery."
+      "sha256": "42d5af478fd1687c2a5db6f52d0ea188651d23756949f7e9670bad2ad63792a3",
+      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres. Add conditional enclosures at four California lakes and Hunt Point. Exclude the organic interbed at Dismal Lake and correct the Dismal and Bolan positions. Include the western North American core logs, qualifying inferred correlations and excluding the reworked Scanlon cap. Retain one Castor Lake recovery. Include the Whitebark bed, two Jasper basin proxies and conditional bounds from named Mazama markers."
     }
   },
   "accounts": "audits/Mazama/LAKE-TRANSECT.md",
   "previous_audit": "audits/Mazama/palmer-provenance.json",
-  "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+  "previous_revision": "e54af722c0e3370efee29fe8b577d279dcb5751d",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "f37863fdec299926dd1a8b8f03b45fca5ad23dbd752f5a45b2f46e3c5d57ac7d",
-  "fitting_sha256": "46fecfd228550f00d7ea2272affc2a603ff983b68f88235e12f457f2d75984a5",
-  "rows_fitted": 438,
+  "phase_sha256": "d82a6926695e708b17f70858b592fa13d19152c62fb9b3689f4cf5a0c7223411",
+  "fitting_sha256": "8c5856e2fa3359ab7bf4d5f88fcac896849e5e22ede382df0208d9afa3a6fd7c",
+  "rows_fitted": 450,
   "reported_events": {
-    "upper_limit": 176,
+    "upper_limit": 185,
     "interval": 36,
     "lower_limit": 133,
-    "measurement": 93
+    "measurement": 96
   },
-  "distinct_fitted_coordinates": 438,
-  "phase_rows": 651,
+  "distinct_fitted_coordinates": 450,
+  "phase_rows": 663,
   "section_counts": {
     "partial": 147,
-    "complete": 300
+    "complete": 312
   },
-  "prior_phase_sha256": "96475ad5fa5044f96bd0d6650abb092adb05a8b8a613ec3bd794285a1a606c9d",
+  "prior_phase_sha256": "f37863fdec299926dd1a8b8f03b45fca5ad23dbd752f5a45b2f46e3c5d57ac7d",
   "source_sha256": {
     "audits/Mazama/oregon-soils.csv": "dd40244dc02c07af58c07de2a2426fbfc5905631dcac166b219b52ce6501246b",
     "audits/Mazama/deschutes-soils.csv": "b1d8e9ffdb41d68c16f1386676e9a7eab645b96907c48f00cfc2b3ec1e491815",
@@ -269,15 +269,69 @@
     "https://api.datacite.org/dois/10.21233/n31w7z": "40bd78833bace3532ea0c4f2e440c8e951d31a7d154c9f268d6e9ddf42f8d716",
     "https://api.neotomadb.org/v2.0/data/datasets/1656/lithology": "18ff175e0fd241d06c9228e1c04ca90472e0004ff1ad82c0161912c6cc169230",
     "https://api.datacite.org/dois/10.21233/q20r-m406": "d1fc21463f2c3381934c3bcb250fc6d03f3b73155dd9cd80f0e107e9d4e120d4",
-    "https://api.neotomadb.org/v2.0/data/datasets/19993/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc"
+    "https://api.neotomadb.org/v2.0/data/datasets/19993/lithology": "d03c69384b381b33eebcf23efb790306d581e65dbe81f2d719a4f2cdaaa776bc",
+    "sources/mazama/marker-cores.csv": "3071000aac051605aa18101d25ce941fff9551c15cacc69883fe51d7d79f8c24",
+    "audits/Mazama/marker-cores.csv": "a6df272c73f888d24f770a5ee1a0262266ce3de453a69214fb3f7d286cf4b800",
+    "https://api.neotomadb.org/v2.0/data/datasets/52209": "c1e8aadb9d83864ee037b8745da9a7310788c1163a56e38ac7c9c3f022526f39",
+    "https://api.neotomadb.org/v2.0/data/datasets/52209/publications": "5243276b8ad263a6e645400a7b3e4280fc84c9e78c713691ca035e78c4afbdeb",
+    "https://api.neotomadb.org/v2.0/data/downloads/52209": "72bf8e74182d01380fd33aad14d3ed381138c8f1068ca372d7e34e1dd64a0658",
+    "https://api.datacite.org/dois/10.21233/0nsq-9a39": "de925daa4f9f2f35db190dd8b163cd2d4168181407446fcdf2c1b7c6e027a7ab",
+    "https://api.neotomadb.org/v2.0/data/dbtables/events?limit=5000&offset=0": "22cb3bbfd1010825e15f6439934b7a98dd325fb78edc7e34f91dd03ddb8a9b5f",
+    "https://api.neotomadb.org/v2.0/data/dbtables/eventchronology?limit=5000&offset=0": "38775c87cd525f54a5e8e408970b86ea41080d2efda77decbc1e473117e6699c",
+    "https://api.neotomadb.org/v2.0/data/dbtables/tephras?limit=5000&offset=0": "5fa06a3794961c1725712e5d03dd2d0516186af9d0a0446ae1e09a529431173b",
+    "https://api.neotomadb.org/v2.0/data/datasets/15214": "8ac472c26d36f9c39367de6f847e7cde3cd6c966f202b85ac4817de0fb40f7c1",
+    "https://api.neotomadb.org/v2.0/data/datasets/15214/publications": "81aa3be87e798642a84fef98e983c507e27e5fa387973df20ce9886521d1049e",
+    "https://api.neotomadb.org/v2.0/data/downloads/15214": "06ad6165083169faecc779739d21db6254e108a1e8fdcf8a89421d374547f0e5",
+    "https://api.datacite.org/dois/10.21233/w5rw-qd24": "59ab9ed8e4a9e87fc356f938b288284cf3ca7daafb62fb57abcdd125679f1df0",
+    "https://api.neotomadb.org/v2.0/data/datasets/15713": "2746ececbbb0eb174ffe6f004defd364bf90f8f128eba2e7ecc04cfdfbc2dd62",
+    "https://api.neotomadb.org/v2.0/data/datasets/15713/publications": "dc4a3cdff4ca2d265d2afefffa51b63f8a4edb0f09181dceb6ebb23de96ff0cf",
+    "https://api.neotomadb.org/v2.0/data/downloads/15713": "945d46fcc88fb50453c2cadb9c5fc91595bee810d1c483cd830b691eab124620",
+    "https://api.datacite.org/dois/10.21233/sn81-zc38": "b344794ec5a23186a88aef9684b17eb35b235cc1f7abf624ed96e997e41687a0",
+    "https://api.neotomadb.org/v2.0/data/datasets/20609": "114268a68940eb1d3a1834eae2598ea68db854f84a530d24a81bf71fce493ab1",
+    "https://api.neotomadb.org/v2.0/data/datasets/20609/publications": "c83ccf7185f51a49a3c3520db386de691562a4b193e47900548985038da5f034",
+    "https://api.neotomadb.org/v2.0/data/downloads/20609": "6d59238a35263715309c4d9cf79fd36c1d8c0f0395b7ef28fe505f1f6e84e5b0",
+    "https://api.datacite.org/dois/10.21233/2snx-0849": "350522f7fd48ec68fe3b7d0615b33ea1b5e73ad4dad5641d8394faf47006ef9c",
+    "https://api.neotomadb.org/v2.0/data/datasets/2879": "e56cef8495e9819a8e57d3ae26ebb70d697581f6437587f90b7d0e5a1985eff3",
+    "https://api.neotomadb.org/v2.0/data/datasets/2879/publications": "faf000b832c6a72ca0ec7ba7538c400d98bf96c7d37e04bf6a67207b0b6f849a",
+    "https://api.neotomadb.org/v2.0/data/downloads/2879": "b9c0597948d7e5c9fbe59865c5b84fd7450c54947f11371797d45c723ff4791b",
+    "https://api.datacite.org/dois/10.21233/n3320n": "4a84c8a0d3d843cf19199d6de6404543e6deed12c32c324e694c78de5ab412c8",
+    "https://api.neotomadb.org/v2.0/data/datasets/2955/lithology": "ccdf4ae487fccb8f1e8147257c761b9bbe690c472e3308374941dfc745c8af19",
+    "https://api.neotomadb.org/v2.0/data/datasets/2955": "85d9a65da95255a981276ad72b1867621fd4ded0a5bf2222fb31877ffbf9debd",
+    "https://api.neotomadb.org/v2.0/data/datasets/2955/publications": "5158b7669e7f5cbe655d66d8214e6e5b3ec25bf1b16ac3f620916e395f695e1f",
+    "https://api.neotomadb.org/v2.0/data/downloads/2955": "b19ef9f1152ee8e4c68bef29fbd3d9d2260c511f0f532ccefe26f02b1de984f3",
+    "https://api.datacite.org/dois/10.21233/n31r32": "c69fae103fec68c01b52b7c0654eebd6954fd93fa51d9efcee47626ded396cf8",
+    "https://api.neotomadb.org/v2.0/data/datasets/844": "763a461addfb9c60f242ef98aab41f4ff239e8743f97484908840234349f6762",
+    "https://api.neotomadb.org/v2.0/data/datasets/844/publications": "290a4405905bc168a4363cb17a52f1ee0eca283509a5c88f7332f6afe010da7f",
+    "https://api.neotomadb.org/v2.0/data/downloads/844": "7f5d88550170bb02f7889ca2a3633bb6d1bc145765c998164368662e42be87ce",
+    "https://api.datacite.org/dois/10.21233/n32s6v": "3eb5409c1ece5a3f9c81da590b6a5782be97e7bb158c2d3f38fea1c43159d495",
+    "https://api.neotomadb.org/v2.0/data/datasets/2634": "62e369af63c32b94529d6edaa3922360855cc0017b008aa7b25859508008e291",
+    "https://api.neotomadb.org/v2.0/data/datasets/2634/publications": "524dd5ee786f2c618ffbccf8454ade34eed4eb298125cd8ec87a9c0d919f3886",
+    "https://api.neotomadb.org/v2.0/data/downloads/2634": "f733f9d336e4499092fa150ce565016068a703ce1584d0bb9f8bd10a8247268e",
+    "https://api.datacite.org/dois/10.21233/n3376n": "028dcc71f49814419a74981f11251cd9cad25c05d38e8492f89227a45200b9f8",
+    "https://api.neotomadb.org/v2.0/data/datasets/49451/lithology": "edd8ebc04c3865cdfa2811e41fd5ffd5d2aa90492c2882ed0aa534e72b96e898",
+    "https://api.neotomadb.org/v2.0/data/datasets/49451": "d1e070d6ae7870c8a127a5d01d80b52229b4943cefbd51c4be2de05d2fa7c847",
+    "https://api.neotomadb.org/v2.0/data/datasets/49451/publications": "19ff8caccaca2f377cb2def8a455751f8531f7ef931bdac7a0039d250dd076d0",
+    "https://api.neotomadb.org/v2.0/data/downloads/49451": "cb7a943f1972c944c2f2a994157fb2537aed6db11a1690c992be3733fd335843",
+    "https://api.datacite.org/dois/10.21233/wf8d-pm30": "8a8a4a0fd9094e15b38397e84de5d6409e885c3732782dbd1e6513b371164514",
+    "https://api.neotomadb.org/v2.0/data/datasets/42559": "126d989e1b316df632efe40eebef75d3ff849f3a44b17a32e936e3f6618413fd",
+    "https://api.neotomadb.org/v2.0/data/datasets/42559/publications": "48b4b5aae40cd72ff8b4ce188e7e4defb6fea9f531021a96b7e9554d24a82f81",
+    "https://api.neotomadb.org/v2.0/data/downloads/42559": "331619745960fdf93f229d0068fd332af89396faadc8d783548d040261eaebd5",
+    "https://api.datacite.org/dois/10.21233/asm4-3r71": "060cb1b25b9e06b3d13ff60229268601a468c5cbcb527947d0650eab6979ae08",
+    "https://api.neotomadb.org/v2.0/data/datasets/815": "789494bd6866588cb4d3e5f431a0c3e8ac62a4e29d40fdc1c29dcc06f53c053c",
+    "https://api.neotomadb.org/v2.0/data/datasets/815/publications": "f9dd15328335adc8816b6d0ad8d1fa4f91f89dbd6de88b62c6cab0027f99acd7",
+    "https://api.neotomadb.org/v2.0/data/downloads/815": "a0e82387e2576551a1310d38d4187ae7e9fd82316e493ca90892f3ba20d7a238",
+    "https://api.neotomadb.org/v2.0/data/datasets/2925": "9610b35a4bafed09315a273b1f62ae236285d61807eea7db0c66e5b0263e075c",
+    "https://api.neotomadb.org/v2.0/data/datasets/2925/publications": "8e3dbc0898488a20ad9000c27c169ba04c17d9891cc5734e499fa7a58c08cdc7",
+    "https://api.neotomadb.org/v2.0/data/downloads/2925": "3501ab238e985e4f4e225fb53c737736d20105a6ac206b886f3e003f63613b7c",
+    "https://krex.k-state.edu/server/api/core/bitstreams/a0bc1771-48a3-4b9a-9cfc-960fbd757082/content": "9ff0222a616db8dfa92ada4082f6b7d05ca6c601f218e59237edd3086d55bcaa"
   },
   "files": {
     "audits/Mazama/palmer-provenance.json": "b66cfa7969c0857b7ea0857e10e9f7b4b3b083ccb23dc06d776be8e943d81132",
     "sources/mazama/rainier-guide.csv": "ed342c38322ec83f58409b45dbbc84cea8cc25b8293c0a3615385d8e6f04f556",
     "audits/Mazama/rainier-guide.csv": "6474ca9e3e617acb7b8eb18e7e508133e1f37470a565cee7f7842d3cd26d3f94",
-    "inputs/mazama-rainier-guide-reported.csv": "9ce30776d02ba3650da515be038efdf40fc99f93ede55bce910a07ae5216713d",
-    "inputs/mazama-rainier-guide-fitting.csv": "46fecfd228550f00d7ea2272affc2a603ff983b68f88235e12f457f2d75984a5",
-    "inputs/mazama-phases.csv": "f37863fdec299926dd1a8b8f03b45fca5ad23dbd752f5a45b2f46e3c5d57ac7d",
+    "inputs/mazama-rainier-guide-reported.csv": "42d5af478fd1687c2a5db6f52d0ea188651d23756949f7e9670bad2ad63792a3",
+    "inputs/mazama-rainier-guide-fitting.csv": "8c5856e2fa3359ab7bf4d5f88fcac896849e5e22ede382df0208d9afa3a6fd7c",
+    "inputs/mazama-phases.csv": "d82a6926695e708b17f70858b592fa13d19152c62fb9b3689f4cf5a0c7223411",
     "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121",
     "sources/mazama/lake-transect.csv": "3afef811b960737fd5017f3bbbbe24521c64a7e0d5b199533ab7b5f4fe49c915",
     "sources/mazama/banff.csv": "c67174a4facea07ded1953f76d11caf5b2af66a3423b1eb32063be68214c394d",
@@ -286,7 +340,9 @@
     "sources/mazama/dismal.csv": "4b994d094b61b204a82028af4f9e6eea04e903f42afa7c0478e3932424ebefc5",
     "sources/mazama/core-logs.csv": "ae775a2338a83a5fe18952b3ce23afee568f11b1eda2b85d73dc72fba89b5b3a",
     "sources/mazama/core-revisions.csv": "4d9dba13a86209f8031b8a9ee0333af178398d1c4704bc03c6350554f87743d7",
-    "audits/Mazama/core-contacts.csv": "4dfca7194269cfdc75d3e42a222052e6cb7447fae173535130f38488e217e5b7"
+    "audits/Mazama/core-contacts.csv": "4dfca7194269cfdc75d3e42a222052e6cb7447fae173535130f38488e217e5b7",
+    "sources/mazama/marker-cores.csv": "3071000aac051605aa18101d25ce941fff9551c15cacc69883fe51d7d79f8c24",
+    "audits/Mazama/marker-cores.csv": "a6df272c73f888d24f770a5ee1a0262266ce3de453a69214fb3f7d286cf4b800"
   },
   "principal_limits": [
     {
@@ -1337,6 +1393,60 @@
       "interpreted_upper_cm": 40.0,
       "derivation": "330–370 cm. Mazama between calcareous organic units. Controls 38260 and 38265 mark the top and base.",
       "qualifications": "Unusually thick accumulation in the deepest basin. Each 1 cm age tie marks a contact. Conditional ceiling if the retained package includes the full local fall and additions offset any compaction or loss."
+    },
+    {
+      "evidence_id": "NEO-52209",
+      "interpreted_upper_cm": 12.0,
+      "derivation": "Named Mazama control at 629 cm spans 12 cm. Deepest part, 2000. Chemistry similarity 0.99. The archive assigns widths of 5 and 10 cm to separate St Helens markers. The 1 cm pollen series brackets this unit at 621.5 and 638.5 cm.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-15214",
+      "interpreted_upper_cm": 3.0,
+      "derivation": "Named Mazama control at 612.5 cm spans 3 cm. 1993 deep basin. Compare the younger 1.5 cm ash marker and 1 cm pollen cuts. Possible focusing.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-15713",
+      "interpreted_upper_cm": 9.0,
+      "derivation": "Named Mazama control at 225.5 cm spans 9 cm. 1995 piston core. Compare 2 cm at 149 cm. Control 104253 carries no usable width. Pollen at 222 and 227.5 cm could be within the marker envelope.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-20609",
+      "interpreted_upper_cm": 8.0,
+      "derivation": "Named Mazama control at 351 cm spans 8 cm. 2003 near centre. The 345 and 358 cm samples bracket this unit. Controls 41430 and 109021 repeat the same width. Younger ashes and pollen cuts are 1 cm.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-2879",
+      "interpreted_upper_cm": 3.0,
+      "derivation": "Named Mazama control at 326.5 cm spans 3 cm. Mazama named in chronology notes. Single 3 cm marker between the 320 and 330 cm samples. Distinct handle, depth and basin from DUNBAR at 73–76 cm.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-2955",
+      "interpreted_upper_cm": 2.0,
+      "derivation": "Named Mazama control at 174 cm spans 2 cm. Both the named chronology tie and 7457 refer to the same material. Inside calcareous silt below the 171 cm contact. Sampled at 168 and 176 cm.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-844",
+      "interpreted_upper_cm": 15.0,
+      "derivation": "Named Mazama control at 80.5 cm spans 15 cm. 1978 piston core. Notes identify Mazama at 6850 BP. Compare the separate 1 cm Glacier Peak marker at 147 cm. Several 1 cm pollen cuts overlap the 15 cm envelope.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-2634",
+      "interpreted_upper_cm": 2.5,
+      "derivation": "Named Mazama control at 198 cm spans 2.5 cm. 1978 piston core. Notes identify Mazama at 6850 BP. Separate 2 cm Glacier Peak marker at 506 cm. The 197 cm pollen cut may include part of the upper margin.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
+    },
+    {
+      "evidence_id": "NEO-49451",
+      "interpreted_upper_cm": 2.0,
+      "derivation": "Named Mazama control at 233 cm spans 2 cm. 2006, southern shore. Bedded marl division. The 229 and 237 cm samples bracket the marker. The older half-centimetre Glacier Peak marker is separate.",
+      "qualifications": "Conditional maximum only if this span encloses the full local fall with no net loss. No independent bed contacts."
     }
   ],
   "ledger": "audits/Mazama/rainier-guide.csv",
@@ -1348,15 +1458,15 @@
   "section_completeness": {
     "sections": {
       "partial": 147,
-      "complete": 300
+      "complete": 312
     },
     "phase_rows": {
       "partial": 351,
-      "complete": 300
+      "complete": 312
     }
   },
-  "prior_reported_sha256": "02ad6f0c2fa117b8bb2f3499a2895d1ba5c827d6abfee2f556f8f88ef3abf43e",
+  "prior_reported_sha256": "9ce30776d02ba3650da515be038efdf40fc99f93ede55bce910a07ae5216713d",
   "western_lakes_audit": "audits/Mazama/WESTERN-LAKES.md",
-  "prior_fitting_sha256": "5244c66d36ad666364acd62044ee061757a3d06b0c42fe20f2cd358da78e9fb3",
+  "prior_fitting_sha256": "46fecfd228550f00d7ea2272affc2a603ff983b68f88235e12f457f2d75984a5",
   "core_logs_audit": "audits/Mazama/CORE-LOGS.md"
 }

@@ -28,6 +28,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/glacier-peak.csv",
     DATA / "sources/mazama/western-lakes.csv",
     DATA / "sources/mazama/core-logs.csv",
+    DATA / "sources/mazama/marker-cores.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -2403,7 +2404,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
                 "AT-KUSADANIHARA", "MK09-20", "AT-IYO8", "AT-HAKOI", "AT-OD1", "AT-OD4",
                 "AT-HS-B1", "AT-HS-B3", "AT-HS-C1", "AT-KR39E",
-                "AT-HACHIHAM", "AT-YAMAKADO", "AT-HS-M82"}:
+                "AT-HACHIHAM", "AT-YAMAKADO", "AT-HS-M82", "AT-IWAYA"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
