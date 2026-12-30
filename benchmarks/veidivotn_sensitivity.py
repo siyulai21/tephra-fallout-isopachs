@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from benchmarks.veidivotn import (
-    AUDIT, COLUMNS, FITTING, GEOD, PROFILES, REPORTED, ROOT, SLUG, VENT,
+    AUDIT, COLUMNS, GEOD, PROFILES, ROOT, SLUG, VENT,
     csv_bytes, fitting_bytes, json_bytes, observation, profile, read_csv,
 )
 from src.Laea import make_laea_transform
@@ -21,6 +21,9 @@ from src.empirical_isopach.models.wrapped_angular.packet import effective_mode, 
 from src.empirical_isopach.models.wrapped_angular.report import digest, engine_sha256, numerical_checks
 
 ENGINE = "6aa38834e898f125e9d373b9a7b13b995472c4d0d5d2625573f7e304bc316abb"
+# Use the signed survey pair even when the active field register grows.
+REPORTED = ROOT / "data" / "replay" / f"{SLUG}-pre-layer-a-reported.csv"
+FITTING = ROOT / "data" / "replay" / f"{SLUG}-pre-layer-a-fitting.csv"
 INPUT = "d385f0fb8bc7ed3163a68bac332f1e6a782012cf04a9d26d7eb72a2e8b2ab450"
 PACKET = ROOT / "eruptions" / SLUG / "results/wrapped-angular-covariance"
 OMIT = {
@@ -44,8 +47,7 @@ TESTS = ("V1477-06", *sorted(AUGMENT))
 def inputs(name):
     if name not in CASES:
         raise ValueError(name)
-    # This comparison pins the original four surveys by digest below.
-    rows = [r for r in read_csv(REPORTED) if not r["EvidenceID"].startswith("JB81-")]
+    rows = read_csv(REPORTED)
     omit = AUGMENT if name.startswith("survey") else OMIT.get(name, set())
     rows = [r for r in rows if r["EvidenceID"] not in omit]
     if len(rows) != 43 - len(omit):

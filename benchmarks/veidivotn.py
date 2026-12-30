@@ -209,6 +209,8 @@ def build(rows):
     if (len({r["id"] for r in ledger}) != 48 or len(archive) != 5
             or len({(float(r["Lat"]), float(r["Lon"])) for r in observations}) != 43):
         raise ValueError("Reconcile the four field surveys")
+    # The comparison tests retain the four surveys as they were before layer a.
+    earlier = sha256(csv_bytes(COLUMNS, observations)).hexdigest()
     profiles = {r["EvidenceID"]: r for r in layer_a()}
     observations.extend(profiles.values())
     for mark in read_csv(PLATE):
@@ -229,7 +231,13 @@ def build(rows):
         fitting = fitting_bytes(path)
     survey = csv_bytes(FIELDS, rows)
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
-    audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
+    cases = {
+        "principal": dict(definition=DEFINITION, sha256=sha256(reported).hexdigest()),
+        "pre_layer_a": dict(definition="Basaltic fall across units in the original four surveys "
+                                      "(Payet–Clerc, Hartley, Bonatotzky and Friðriksson).",
+                            sha256=earlier),
+    }
+    audit = dict(cases=cases,
                  fitting_sha256=sha256(fitting).hexdigest(), phases_sha256=sha256(phases).hexdigest(),
                  rows_reviewed=len(ledger),
                  chapter_sha256=CHAPTER, plate_sha256=sha256(PLATE.read_bytes()).hexdigest(),

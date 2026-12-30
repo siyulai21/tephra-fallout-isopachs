@@ -3497,7 +3497,27 @@
       "phases_file": "inputs/veidivotn-1477-phases.csv",
       "audit": "audits/veidivotn-1477/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/veidivotn-1477/archive-sites.json"
+      "archive_evidence": "audits/veidivotn-1477/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "replay/veidivotn-1477-pre-layer-a-fitting.csv",
+          "reported_file": "replay/veidivotn-1477-pre-layer-a-reported.csv",
+          "phases_file": "replay/veidivotn-1477-pre-layer-a-phases.csv",
+          "audit": "audits/veidivotn-1477/provenance.json",
+          "audit_case": "pre_layer_a",
+          "archive_evidence": "audits/veidivotn-1477/archive-sites.json",
+          "presentation": {
+            "title": "Veiðivötn, 1477 CE",
+            "age": "1477 CE",
+            "target": "Basaltic primary fallout across units",
+            "age_source": "https://doi.org/10.1007/s00445-026-01966-w"
+          },
+          "revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+          "sha256": "d385f0fb8bc7ed3163a68bac332f1e6a782012cf04a9d26d7eb72a2e8b2ab450",
+          "reported_sha256": "d48dc21d60cbc8e87f799bec48fed487e829582e53e2cfaf6425648f46e88180",
+          "wrapped_archive": true
+        }
+      ]
     },
     {
       "name": "Hunga Tonga–Hunga Haʻapai, 15 January 2022",
