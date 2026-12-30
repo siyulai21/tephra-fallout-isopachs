@@ -1,0 +1,16 @@
+# Buried fallout in the Kaingaroa deep pits
+
+Wim Rijkse’s [Kaingaroa profile descriptions](https://ndownloader.figshare.com/files/48640627), p. 1, in [Garrett, Ford-Robertson & Robertson, version 2](https://doi.org/10.6084/m9.figshare.24635583.v2) distinguish three named airfall beds in each of two pits. Depths below the surface are in cm. Retain the undivided Y2, Y4 and Y5 packages as in the [earlier profiles](RIJKSE.md) and [Tongariro field logs](TONGARIRO.md).
+
+| Log | Hatepe Lapilli Y2 | Rotongaio Ash Y4 | Taupō Lapilli Y5 | Local minimum |
+|---|---|---|---|---|
+| P0501, pine | 140–144 | 138–140 | 88–138 | 4 + 2 + 50 = 56 cm |
+| F0801, pasture | 113–122 | 111–113 | 66–111 | 9 + 2 + 45 = 56 cm |
+
+Use [P0501](deep-pits.csv) once for the paired site. Both pits show three contiguous layers between older tephra and overlying Taupō Ignimbrite. The named intervals have two logged boundaries each. Count each preserved package as measured. The older unit is Mapara at P0501 and Waimihia at F0801. Leave the 15–88 and 20–66 cm ignimbrite intervals out. The gap at 182–229 cm in P0501 is below the relevant beds. There is no isolated Y1, Y3 or late cloud thickness. The flow could have removed or incorporated upper lapilli. Treat the three-bed subtotal as a minimum, conditional on limited redistribution of the named falls.
+
+[Scott et al. (1999)](https://doi.org/10.3402/tellusb.v51i2.16301), [Table 1 and §2.2, p. 329](https://b.tellusjournals.se/articles/1338/files/submission/proof/1338-1-13978-1-10-20221116.pdf#page=4), give 38°30′ S, 176°31′ E for five pits in pine and five in adjacent pasture. The single minute-rounded position represents both groups, with unknown offsets to the individual pits. At 52.91 km from the vent the nearest earlier fitted position is P80-35, 4.52 km away. The two named pits are distinct. Preserve F0801 here as an alternative at the shared location. Prefer P0501 since Rijkse p. 2 flags possible topsoil redistribution during pasture development. The buried ash may be unaffected. Check omission and substitute the F0801 partition without changing the total. Never sum across pits.
+
+The [workbook](https://ndownloader.figshare.com/files/56018072) ties P0501 to pine pit 5 and F0801 to pasture pit 3. In Soil Data rows 295–300 and 173–177 the sample IDs append a depth digit. The collection date is 15 January 1996. Faces and sampling intervals are soil carbon observations. The eight additional Kaingaroa pits have no corresponding contact logs in the profile description. Ngaumu is a different paired site. Scott’s Puruki and Tikitere sampling did not supply further widths.
+
+The 30 December 2026 UTC search covered Wellington, Auckland and Lincoln repositories, Figshare and Crossref using “Kaingaroa”, “Taupo pumice”, “Taupo tephra”, “Pungarehu puia” and the paired-site investigators. The Wellington catalogue lists [McIntosh (1978)](https://hdl.handle.net/123456789/30058), a lead for additional pits and locations. The regional 30 mm maximum in the [Poukawa study](../taupo-oruanui/poukawa.md) lacks a pit-specific width. Reopen for measured contacts or separate pit positions. See [source and prior input hashes](hikurangi-provenance.json). Only attributed field facts and calculations are included.

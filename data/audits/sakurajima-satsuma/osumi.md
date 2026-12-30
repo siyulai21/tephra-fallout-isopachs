@@ -1,6 +1,6 @@
 # Satsuma ash in the Kagoshima excavations
 
-After the six [Sekiyama trenches](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md) add eleven wall intervals and one site mean. The register has 174 readings at 112 sections and the survey has 110 positions.
+After the six [Sekiyama trenches](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md) add eleven wall intervals and one site mean. Eight [Nishiharadan I and Nokakura intervals](../nishiharadan.md) bring the register to 182 readings at 120 sections and the survey to 118 positions.
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 

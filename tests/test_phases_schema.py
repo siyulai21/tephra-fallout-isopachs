@@ -459,6 +459,33 @@ def test_sekiyama_wall_contacts_and_positions():
     assert len(positions) == len(set(positions.values())) == 14
 
 
+def test_nishiharadan_and_nokakura_shared_cuts():
+    positions = {}
+    for slug, prefix, count, span in (
+        ("sakurajima-bunmei", "P3", 5, (24, 32)),
+        ("kikai-akahoya", "KA", 9, (20, 28)),
+        ("sakurajima-p11", "P11", 7, (28, 36)),
+        ("sakurajima-satsuma", "P14", 8, (25, 33)),
+    ):
+        groups = sections(slug)
+        survey = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+        cuts = {k for k in groups if k.startswith((prefix + "-NHD", prefix + "-NOK"))}
+        assert len(cuts) == count and endpoints(groups[prefix + "-NHDC2"][0]) == span
+        for key in cuts:
+            bed, = groups[key]
+            xy = bed["Lon"], bed["Lat"]
+            assert positions.setdefault(key.split("-", 1)[1], xy) == xy
+            assert bed["Kind"] == "interval" and bed["ThicknessCompleteness"] == "range"
+            assert bed["SectionCompleteness"] == ("partial" if prefix in {"KA", "P11"} else "complete")
+            if prefix == "KA":
+                assert key not in survey
+            elif prefix == "P11":
+                assert survey[key]["Kind"] == "lower_limit" and survey[key]["Limit_cm"] == bed["Lower_cm"]
+            else:
+                assert endpoints(survey[key]) == endpoints(bed)
+    assert len(positions) == len(set(positions.values())) == 15
+
+
 def test_shibushi_walls_preserve_separate_eruption_intervals():
     satsuma = sections("sakurajima-satsuma")
     akahoya = sections("kikai-akahoya")
@@ -755,7 +782,8 @@ def test_kikai_components_and_distal_markers():
     added = {r["SectionID"] for r in logs}
     walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
     shibushi = {f"KA-SHM{i:02}" for i in range(4, 11)} | {"KA-SHMN", "KA-SHMS", "KA-SHMW", "KA-YMD38"}
-    assert shibushi <= added and len(added - walls - shibushi) == 11
+    soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK"))}
+    assert shibushi <= added and len(added - walls - shibushi - soo) == 11
     assert not added & (revised | sites | original)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
     assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
@@ -1462,7 +1490,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
-    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+    ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
@@ -3381,7 +3409,10 @@ def test_kurile_lake_ko_sections_and_lake_register():
     assert survey["K05"]["Limit_cm"] == "380"
     assert endpoints(fits["K06"]) == (490, 498)
 
-    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che84": "3", "ALUT": "2", "PRY": "14",
+    pry, = groups["PRY"]
+    assert endpoints(pry) == endpoints(survey["PRY"]) == endpoints(fits["PRY"]) == (Decimal("10.5"), 14)
+    assert pry["SectionCompleteness"] == "complete" and pry["SequenceScope"] == "undifferentiated_distal"
+    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che84": "3", "ALUT": "2",
                      "GOLUBOY": "12", "JUL": "0.2", "ELGENNYA": "1.3", "SMOR": "0.1"}.items():
         bed, = groups[core]
         assert bed["Thickness"] == cm and bed["SequenceScope"] == "undifferentiated_distal"
@@ -4493,12 +4524,16 @@ def test_oruanui_contacts_and_core_qualifiers():
     verify_phase_sums(TABLES[slug])
     logs = sections(slug)
     waipara = read(DATA / "audits/taupo-oruanui/waipara.csv")
-    assert len(logs) == 79 + len(waipara) and sum(map(len, logs.values())) == 184 + len(waipara)
-    for row in waipara:
+    poukawa = read(DATA / "audits/taupo-oruanui/poukawa.csv")
+    additions = waipara + poukawa
+    assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
+    assert endpoints(logs["HR80-TA"][0]) == (30, 30)
+    assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"
+    for row in additions:
         assert logs[row["SectionID"]] == [row]
     assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
         (5, 5), (5, 5), (0, 11), (0, 13)]
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 51 + len(waipara)
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara)
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
@@ -5517,11 +5552,12 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert len(beds) == 67 + len(walls) and len(rows) == 59 + len(walls)
     tateyama = [r for r in walls if r["SectionID"].startswith("P11-TATE")]
     assert [endpoints(r) for r in tateyama] == [(21, 29), (27, 35), (21, 29)]
-    assert [endpoints(r) for r in walls if r not in tateyama] == [(21, 29), (31, 38), (13, 20)]
+    assert [endpoints(r) for r in walls if r["SectionID"].startswith("P11-SN")] == [(21, 29), (31, 38), (13, 20)]
     assert all(rows[r["SectionID"]] == r for r in walls)
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
-        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama})
+        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama}
+        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK"))})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths

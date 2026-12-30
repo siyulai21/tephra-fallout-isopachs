@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "f5359a6a6d20cdb43c62ae92281f32d1669ae2960e17d1dd193bbce2a25d0b86",
-      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only. Add conditional minima from Gasser Point west and Hidden Lake shallow, and place the earlier Hidden Lake deep observation on the western side of that profile."
+      "sha256": "834ccf66ecd29a0de4105b696aad5e34a9d47b6f4890ba638b28ed605f054c0f",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only. Add conditional minima from Gasser Point west and Hidden Lake shallow, and place the earlier Hidden Lake deep observation on the western side of that profile. Use the full 1980 Elkprairie cover over a buried soil as a conditional upper limit on May 18 primary fallout."
     }
   },
   "accounts": "audits/mount-st-helens-1980/HEARD.md",
   "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
-  "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
+  "previous_revision": "094109b776db23369dcef6a4d796c50bb41f095d",
   "phase_register": "inputs/mount-st-helens-1980-phases.csv",
-  "phase_sha256": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
-  "fitting_sha256": "6402b72934bfffcb62d6581e5fa18bebac79f8f506d2407b9eb873b8095bbe38",
-  "rows_fitted": 344,
+  "phase_sha256": "c0179dbb60b67e220daf889e9527f314abe780909fa4be6b61e5d3f371f2aae2",
+  "fitting_sha256": "21067f52abe82d39cbd6328d1c5dab5d412912e98d70db71b1399ec0af89d5ec",
+  "rows_fitted": 345,
   "reported_events": {
     "measurement": 218,
     "lower_limit": 98,
     "interval": 15,
-    "upper_limit": 13
+    "upper_limit": 14
   },
-  "distinct_fitted_coordinates": 344,
-  "phase_rows": 361,
+  "distinct_fitted_coordinates": 345,
+  "phase_rows": 362,
   "section_counts": {
-    "complete": 245,
+    "complete": 246,
     "partial": 106
   },
-  "prior_phase_sha256": "8cca205bbf916962b38f53dc646e7f56f0405457ad52c639b464db96148e071f",
+  "prior_phase_sha256": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
   "source_sha256": {
     "https://objects.lib.uidaho.edu/iwdl/iwdl-cda_bender_1991.pdf": "bc1219f68f0919550533e03185382b95512e12b9ad2f3841a9212919e0d4864c",
     "https://doi.org/10.3133/ofr801078": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b",
@@ -41,21 +41,34 @@
     "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_16049_areawater.zip": "e93a787b69a351d2d7273a17fd30c556cab470a13ad54f49787a140d6433c255",
     "https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WASKU.html": "fc0e4e1d63b29a653edad976eb9b55bb1e736e87a990f59d66b69720156f6595",
     "Copernicus_DSM_COG_30_N46_00_W122_00_DEM.tif": "b2d42e907352389935058ed602468df93fcdb0445aea983c38dde40e3dfcaa17",
-    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158"
+    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/E/ELKPRAIRIE.html": "d52e7d797f1bdfa2e4870df745c54be9175dfea5fd7b47914abd2e762be705ef",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KAAT.html": "da80fceaf3b018c08ad48d25518535842e9a291d3e9ba13fd58c9b24c9e170c8",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/V/VANSON.html": "38245b371c128a02d38a70b1a6fe70fd7942b9b43265d1510e7e305a612569e3",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/P/POLEPATCH.html": "430eb6d28821e26c89e887c4caea557116d369c15a741017ed88a5586ae5104e",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/L/LONESTAR.html": "8b7fea1c9d16c783229011d64acbfce442055342a52572d18f2c779cebcf3acc",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27WA330100N0040E0SN250%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "690564969261937a0427d66bb548f0c7feec7530f2f081f964837fa67cb05d80",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27WA330100N0120E0SN240%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "d499380c56bec5388489c0b9ec6c09e8467a34de9441cfc3219b39d2238e0c4a",
+    "https://epqs.nationalmap.gov/v1/json?x=-122.2448536&y=46.3205982&wkid=4326&units=Meters&includeDate=true": "54e3f2e99a505de20325c2e1b06565f6d635826e26d6c15991d582a680db5d35",
+    "https://epqs.nationalmap.gov/v1/json?x=-121.2505638&y=46.3377802&wkid=4326&units=Meters&includeDate=true": "8454a2fd8c0c78ddb367653cffb4f36b43018cea6db8c3f8341ddf1aed80293e",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_W123_00_DEM/Copernicus_DSM_COG_10_N46_00_W123_00_DEM.tif": "3f4a235346ab1c1e3abf5c31f35cd9216af7269a965af55299ab66e2abd14c9a",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_W122_00_DEM/Copernicus_DSM_COG_10_N46_00_W122_00_DEM.tif": "8f3c1e2957879151d5e9a2018725d19a48d4bc2d3a9a4b92d8fc87245d9c2458",
+    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b"
   },
   "files": {
     "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
     "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
-    "inputs/mount-st-helens-1980-freezer-reported.csv": "f5359a6a6d20cdb43c62ae92281f32d1669ae2960e17d1dd193bbce2a25d0b86",
-    "inputs/mount-st-helens-1980-freezer-fitting.csv": "6402b72934bfffcb62d6581e5fa18bebac79f8f506d2407b9eb873b8095bbe38",
-    "inputs/mount-st-helens-1980-phases.csv": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "834ccf66ecd29a0de4105b696aad5e34a9d47b6f4890ba638b28ed605f054c0f",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "21067f52abe82d39cbd6328d1c5dab5d412912e98d70db71b1399ec0af89d5ec",
+    "inputs/mount-st-helens-1980-phases.csv": "c0179dbb60b67e220daf889e9527f314abe780909fa4be6b61e5d3f371f2aae2",
     "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782",
     "audits/mount-st-helens-1980/heard.csv": "d7bebabb3d877b5ac54860eec97d7ec726e50818079b7f3ad4d228e70b649f14",
     "audits/mount-st-helens-1980/hanford.csv": "3e844f9f1c81e9435fc18b14a622466c45db0e9ddfe8ddf5026213b5664ca29f",
     "sources/mount-st-helens-1980/reinspection/skille-1983.csv": "ae9036af625a2d283546e278d911841b7fd05f3a8488d69c95c5f372587273ba",
     "audits/mount-st-helens-1980/herring.csv": "7bdfc8a4fa16138bff870f81d695623fd1a7c8219ec4b62eca54e4eb3a5857a2",
-    "audits/mount-st-helens-1980/forest-pedons.csv": "710104bb45bbd39f4cf096013240feb90f0f7c503a4a501591515cf5dffa40c0",
-    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158"
+    "audits/mount-st-helens-1980/forest-pedons.csv": "cfa16b1d2591bd96e400049a37843ee71743a537651d309cccbd2bd318eb22c7",
+    "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158",
+    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b"
   },
   "ledger": "audits/mount-st-helens-1980/freezer.csv",
   "ledger_sha256": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
@@ -65,20 +78,20 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 245,
+      "complete": 246,
       "partial": 106
     },
     "phase_rows": {
-      "complete": 254,
+      "complete": 255,
       "partial": 107
     }
   },
   "prior_qualification_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710",
   "ritzville_audit": "audits/mount-st-helens-1980/cutler.md",
   "hidden_lake_audit": "audits/mount-st-helens-1980/preserved-beds.md",
-  "prior_reported_sha256": "ab68ef35272e4d5938ed9def39c9895d73613ce8a0bb46059e9ec3cb34b874d1",
+  "prior_reported_sha256": "f5359a6a6d20cdb43c62ae92281f32d1669ae2960e17d1dd193bbce2a25d0b86",
   "idaho_lakes_audit": "audits/mount-st-helens-1980/HERRING.md",
-  "prior_fitting_sha256": "978b6967ad3b60828b166b9002919e1c66a6b1aad46e5167208e0759b92220ea",
+  "prior_fitting_sha256": "6402b72934bfffcb62d6581e5fa18bebac79f8f506d2407b9eb873b8095bbe38",
   "forest_revision": "0902c3de120f86c4fe9020507c06aec5a8f54754",
   "forest_audit": "audits/mount-st-helens-1980/FOREST.md",
   "principal_limits": [
@@ -141,6 +154,12 @@
       "evidence_id": "MSH-OSD-TANEY",
       "interpreted_upper_cm": 4.0,
       "derivation": "NRCS TANEY, Typical Pedon, buried Oe. Twice the 2 cm host width using PP 1250 p. 581 as a conditional retention scale. See FOREST.md."
+    },
+    {
+      "evidence_id": "MSH-ELKPRAIRIE",
+      "interpreted_upper_cm": 58.42,
+      "derivation": "C1 through C4 from surface to the abrupt smooth contact on buried 2Ab at 23 inches. Remarks attribute these horizons to 1980. 23 × 2.54 cm.",
+      "qualifications": "Requires local May 18 fall preserved within the package and net loss or compaction no greater than additions. No separation of blast, later ash or individual pulses. Approximate location."
     }
   ],
   "prior_soil_screen": {
@@ -163,5 +182,6 @@
     "inputs/mount-st-helens-1980-phases.csv": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43"
   },
   "shallow_profiles_revision": "7da2b4bba45e43fbc5fd084c530cdc9acb0d25d5",
-  "shallow_profiles_audit": "audits/mount-st-helens-1980/preserved-beds.md"
+  "shallow_profiles_audit": "audits/mount-st-helens-1980/preserved-beds.md",
+  "elkprairie_audit": "audits/mount-st-helens-1980/FOREST.md"
 }

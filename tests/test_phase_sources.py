@@ -32,7 +32,8 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-HARL", "NRCS-REBARROW", "NRCS-SHARPRIDGE", "NRCS-SLAUGHTERHOUSE", "NRCS-STALTER",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
-          "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
+          "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO",
+          "NRCS-KIDNAPSPRING"}
 WESTERN_LAKES = {"BRI2008-SAN", "BRI2008-CAM", "BRI2008-TAY", "BRI2008-CED", "L1967-HUNT"}
 GLACIER_PEAK = {"BE82-O02", "BE82-O03", "BE82-O04", "BE82-O12"}
 BANFF = {"K1980-FAN", "K1980-DUMP", "K1980-CASCADE", "K1980-RIDGE"}
@@ -45,9 +46,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 179, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 665, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+    ("mazama", 666, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 195),
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 196),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -145,7 +146,7 @@ def test_expanded_field_editions():
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 171),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED, 452)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED, 453)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -590,12 +591,12 @@ def test_taupo_unit_y_sections_and_boundaries():
         assert int(site["Zero_px"]) < int(site["Top_px"]) < int(site["Base_px"])
         assert int(site["Two_m_px"]) - int(site["Zero_px"]) in range(256, 264)
     assert p["P80-06"]["Limit_cm"] == "20" and p["P80-78"]["Limit_cm"] == "130"
-    for r in inv.rows(inv.TAUPO / "wairoa.csv"):
+    for r in inv.rows(inv.TAUPO / "wairoa.csv") + inv.rows(inv.TAUPO / "deep-pits.csv"):
         assert p[r["EvidenceID"]] == r
-    assert len(p) == 1381 and len({r["SectionID"] for r in p.values()}) == 320
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 318
+    assert len(p) == 1384 and len({r["SectionID"] for r in p.values()}) == 321
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 319
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1077, "interval": 89, "upper_limit": 76, "lower_limit": 139}
+        "measurement": 1080, "interval": 89, "upper_limit": 76, "lower_limit": 139}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
@@ -607,7 +608,7 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
     assert pupuke["PhaseAttribution"] == "unknown"
     assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
-        31, 13, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
+        31, 14, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
     for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         r = p[original["EvidenceID"]]
         assert r["Phases"] == "RnC" and all(r[k] == v for k, v in original.items())
@@ -628,7 +629,7 @@ def test_taupo_offshore_and_lake_contacts():
     record = inv.index(datasets(), "slug")["taupo-232"]
     phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
     survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
-    additional = {r["SectionID"] for r in inv.rows(inv.TAUPO / "wairoa.csv")}
+    additional = {r["SectionID"] for r in inv.rows(inv.TAUPO / "wairoa.csv")} | {"DP-P0501"}
     assert [r for key, r in survey.items() if key != "V60-GAL" and key not in additional
             and not key.startswith(("TP-", "R87-", "C87-", "TK73-", "P80-"))] == inv.rows(
         inv.DATA / record["previous_inputs"][0]["reported_file"])
@@ -668,9 +669,10 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 311
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 312
+    assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 262, "measurement": 16, "interval": 2, "upper_limit": 31}
+        "lower_limit": 263, "measurement": 16, "interval": 2, "upper_limit": 31}
     for key, inches in (("KR", 6), ("WT", 4), ("RR", 4), ("AE", 8)):
         item = survey["PA65-" + key]
         assert item["Kind"] == "measurement"
@@ -1002,7 +1004,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 315 + len(PAIRED) and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 316 + len(PAIRED) and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

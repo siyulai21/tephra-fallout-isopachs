@@ -30,6 +30,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/core-logs.csv",
     DATA / "sources/mazama/marker-cores.csv",
     DATA / "sources/mazama/paired-cores.csv",
+    DATA / "sources/mazama/kidnapspring.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -1589,6 +1590,7 @@ def taupo_phases(reported):
                         "including soil and possible flow. Assumes retention and compatible packing.",
                         kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
     yield from rows(TAUPO / "wairoa.csv")
+    yield from rows(TAUPO / "deep-pits.csv")
 
 
 def taupo_survey(phases):

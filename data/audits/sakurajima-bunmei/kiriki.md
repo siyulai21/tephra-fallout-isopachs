@@ -1,5 +1,7 @@
 # Four Bunmei columns at Kiriki
 
+Five [Nishiharadan I and Nokakura cuts](../nishiharadan.md) bring the register to 149 readings in 138 sections. The survey has 134 positions.
+
 The [Sekiyama walls](../soo-trenches.md) add seven intervals and one minimum. The register now has 144 readings at 133 sections and the survey has 129 positions.
 
 The [excavation appendix](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-3.pdf#page=397) reports four distinct sections of Sz-3. The 25 cm register entry now cites a printed thickness at Trench 10. Three more columns enter the [phase register](../../inputs/sakurajima-bunmei-phases.csv). The [survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) continues to represent Kiriki once at 25 cm. Its other stations, including the [Futamata core](../Sakurajima-historical/futamata.md), are unchanged. The Kiriki edition contained 125 sections, 120 complete and five partial. [Column records](../../sources/sakurajima-bunmei/kiriki.csv) · [Source hashes](kiriki-provenance.json).

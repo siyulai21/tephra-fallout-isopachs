@@ -1,5 +1,7 @@
 # Mazama field evidence
 
+[Kidnapspring, Oregon](BLUES.md#kidnapspring-on-a-depositional-backslope) adds a conditional 30.48 cm ceiling from a mixed mantle above buried soil. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now contains 453 positions and the [phase register](../../inputs/mazama-phases.csv) has 666 readings at 462 sections.
+
 ## Burnt Knob and Beauty lake cores
 
 The [two additional upper limits](../../sources/mazama/paired-cores.csv) bring the [survey](../../inputs/mazama-rainier-guide-reported.csv) to 452 positions and the [phase register](../../inputs/mazama-phases.csv) to 665 readings at 461 sections. Both cores include a separate, older [Glacier Peak marker](../glacier-peak-g/README.md#new-lake-and-marsh-sections). Neither lake resolves individual Mazama phases. The working interpretation is complete local preservation within the interval, with no net thinning after capture. Omit either bound if a splice, compaction, an unrecorded margin or loss defeats enclosure. Neither limit establishes a local positive thickness. Test omission of both, the smaller Burnt Knob exclusion and the wider Beauty bracket below.

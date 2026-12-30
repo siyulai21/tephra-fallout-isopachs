@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "47fe8998372f08a1099526efd664fe5c84b84db97beddda35596028f57660328",
-      "definition": "P3 fallout with the primary Fukuyamachō roadcut range in place of the nearby unkeyed 40 cm label, the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits. Include the Sakamoto-A range once, conditional on preserved eastern patches. At the GSJ 1A-06 proxy retain the 25 cm source-survey representative. Resolve four independent local sections at that position in the phase register. Include the scaled II Bunmei pumice intervals from Sekiyama."
+      "sha256": "f78b150d5d17c2eb50cb0322ae1838c2bee8b21b907bc1213614622f6a75a722",
+      "definition": "P3 fallout with the primary Fukuyamachō roadcut range in place of the nearby unkeyed 40 cm label, the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits. Include the Sakamoto-A range once, conditional on preserved eastern patches. At the GSJ 1A-06 proxy retain the 25 cm source-survey representative. Resolve four independent local sections at that position in the phase register. Include the scaled II Bunmei pumice intervals from Sekiyama. Add Nishiharadan I and Nokakura wall intervals."
     }
   },
   "accounts": "audits/sakurajima-bunmei/kiriki.md",
   "previous_audit": "audits/Sakurajima-historical/futamata-provenance.json",
-  "previous_revision": "7da2b4bba45e43fbc5fd084c530cdc9acb0d25d5",
+  "previous_revision": "094109b776db23369dcef6a4d796c50bb41f095d",
   "phase_register": "inputs/sakurajima-bunmei-phases.csv",
-  "phase_sha256": "b888dbd180c3ff2c75d95e5a483c6b744504c750675d1c4cc703f557d502b1fc",
-  "fitting_sha256": "f40dc240b140cbf743f47860a23e291ae508aec71aa9530b85c267294f8b81ee",
-  "rows_fitted": 129,
+  "phase_sha256": "502ab22b5e6af708c4d4c47d55d86bbf9d1fbe97c7ef8f4b43d5577e02c2dad7",
+  "fitting_sha256": "bc7e70c9bad9520119e9aaafad7e4a7ae5def06542de64912aa807161ee8028d",
+  "rows_fitted": 134,
   "reported_events": {
     "measurement": 106,
     "lower_limit": 4,
-    "interval": 16,
+    "interval": 21,
     "upper_limit": 3
   },
-  "distinct_fitted_coordinates": 129,
-  "phase_rows": 144,
+  "distinct_fitted_coordinates": 134,
+  "phase_rows": 149,
   "section_counts": {
-    "complete": 127,
+    "complete": 132,
     "partial": 6
   },
-  "prior_phase_sha256": "4023e8a09ce5daa53bcb4d8ea75f09e3c6e0861816338189edb26a936cbc1888",
+  "prior_phase_sha256": "b888dbd180c3ff2c75d95e5a483c6b744504c750675d1c4cc703f557d502b1fc",
   "source_sha256": {
     "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
@@ -34,20 +34,22 @@
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-1.pdf": "ad1160b83cac8f8148206fddf8459086e1e3cc270a77c59e9fc209af6e0853f2",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-2.pdf": "abdfbf39e944372cbec2a5f29de0b2f256268c539f3c09949f677027e04e144d",
     "sources/sakurajima-bunmei/kiriki.csv": "5137ac3723d52a4b74fbfcf68856d1fddea044ef77d7b6b5eeb289a227c3eb3f",
-    "sources/sakurajima-bunmei/sekiyama.csv": "1cf4b2f75184544484c21023169382d77092d0d1cc47ccc6289364e89c8cb11f",
-    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf": "f49e254e32b5d5a17e501e76254b24a18414b5d23bbbb80df09f89f9825f154e"
+    "sources/sakurajima-bunmei/sekiyama.csv": "8eba57aee2d68075e09a2e07a97b17ef6d8e6aeebd68c6144bd341906b8bb8da",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf": "f49e254e32b5d5a17e501e76254b24a18414b5d23bbbb80df09f89f9825f154e",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf": "0c160b694a78e415c355c586fc6b7414170b1c14211894bda7aa98819f5dfe35"
   },
   "files": {
     "audits/Sakurajima-historical/oiwata-provenance.json": "54d964e41061be3dfb326d6891b2f9ba8c566f0c8de0a49595ecb49b0b0501e8",
     "audits/Sakurajima-historical/futamata.csv": "5dc3f6d0c917f0e76f21e8123a72bbf8358e33b950153d2cd59139dfd44efba0",
-    "inputs/sakurajima-bunmei-futamata-reported.csv": "47fe8998372f08a1099526efd664fe5c84b84db97beddda35596028f57660328",
-    "inputs/sakurajima-bunmei-futamata-fitting.csv": "f40dc240b140cbf743f47860a23e291ae508aec71aa9530b85c267294f8b81ee",
-    "inputs/sakurajima-bunmei-phases.csv": "b888dbd180c3ff2c75d95e5a483c6b744504c750675d1c4cc703f557d502b1fc",
+    "inputs/sakurajima-bunmei-futamata-reported.csv": "f78b150d5d17c2eb50cb0322ae1838c2bee8b21b907bc1213614622f6a75a722",
+    "inputs/sakurajima-bunmei-futamata-fitting.csv": "bc7e70c9bad9520119e9aaafad7e4a7ae5def06542de64912aa807161ee8028d",
+    "inputs/sakurajima-bunmei-phases.csv": "502ab22b5e6af708c4d4c47d55d86bbf9d1fbe97c7ef8f4b43d5577e02c2dad7",
     "audits/Sakurajima-historical/futamata-provenance.json": "b619b21cdc1f6b10eb69758f77d6f8103a4f68b43557e8ab648b6c9e26e330dc",
     "sources/sakurajima-bunmei/kiriki.csv": "5137ac3723d52a4b74fbfcf68856d1fddea044ef77d7b6b5eeb289a227c3eb3f",
-    "audits/sakurajima-bunmei/kiriki.md": "505c9694f87f88d98fcfbf8639849d2dd1657d986125af76d04beb51cdb85e07",
-    "sources/sakurajima-bunmei/sekiyama.csv": "1cf4b2f75184544484c21023169382d77092d0d1cc47ccc6289364e89c8cb11f",
-    "audits/soo-trenches.md": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2"
+    "audits/sakurajima-bunmei/kiriki.md": "d41bd1760c4c660ad72ec33f12f0d732c478d4829983f69929e8a9e1cd776a42",
+    "sources/sakurajima-bunmei/sekiyama.csv": "8eba57aee2d68075e09a2e07a97b17ef6d8e6aeebd68c6144bd341906b8bb8da",
+    "audits/soo-trenches.md": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2",
+    "audits/nishiharadan.md": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee"
   },
   "principal_limits": [
     {
@@ -65,16 +67,16 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 127,
+      "complete": 132,
       "partial": 6
     },
     "phase_rows": {
-      "complete": 134,
+      "complete": 139,
       "partial": 10
     }
   },
-  "prior_reported_sha256": "87234c2d9912913fa89f8cd894497710a363eaee9aa25ddf877c00af55c2c1ca",
-  "prior_fitting_sha256": "c4cf940ce6120582ca2fcc00f24ad293c34d465bc090bb0c5728077826a9cc01",
+  "prior_reported_sha256": "47fe8998372f08a1099526efd664fe5c84b84db97beddda35596028f57660328",
+  "prior_fitting_sha256": "f40dc240b140cbf743f47860a23e291ae508aec71aa9530b85c267294f8b81ee",
   "wall_ledger": "sources/sakurajima-bunmei/sekiyama.csv",
-  "wall_ledger_sha256": "1cf4b2f75184544484c21023169382d77092d0d1cc47ccc6289364e89c8cb11f"
+  "wall_ledger_sha256": "8eba57aee2d68075e09a2e07a97b17ef6d8e6aeebd68c6144bd341906b8bb8da"
 }

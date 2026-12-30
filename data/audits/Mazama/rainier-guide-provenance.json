@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "0d51782b81680195cf0279497818e4ef34c3dee9c3019573bdfb0cc9d59a79c7",
-      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres. Add conditional enclosures at four California lakes and Hunt Point. Exclude the organic interbed at Dismal Lake and correct the Dismal and Bolan positions. Include the western North American core logs, qualifying inferred correlations and excluding the reworked Scanlon cap. Retain one Castor Lake recovery. Include the Whitebark bed, two Jasper basin proxies and conditional bounds from named Mazama markers. Include two conditional ceilings at western lake sites with separately identified older markers."
+      "sha256": "906164ff82d3e745833c7ef406eff332b1cff6cbeaa7ed5bf4814adcb7173473",
+      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres. Add conditional enclosures at four California lakes and Hunt Point. Exclude the organic interbed at Dismal Lake and correct the Dismal and Bolan positions. Include the western North American core logs, qualifying inferred correlations and excluding the reworked Scanlon cap. Retain one Castor Lake recovery. Include the Whitebark bed, two Jasper basin proxies and conditional bounds from named Mazama markers. Include two conditional ceilings at western lake sites with separately identified older markers. Include a conditional ceiling for the covered Kidnapspring mantle using the wider of two logged spans."
     }
   },
   "accounts": "audits/Mazama/LAKE-TRANSECT.md",
   "previous_audit": "audits/Mazama/palmer-provenance.json",
-  "previous_revision": "7e7b98421775f74dd63e91fbeb88507dace29068",
+  "previous_revision": "094109b776db23369dcef6a4d796c50bb41f095d",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "756db1b28a2e7b86fc1e6ca37d73d11e32b41de9910a4ecdb58745a027180df8",
-  "fitting_sha256": "93e964eace1156bd924e3dedb3d0201e92706fd6a2a7314fcbd85b50c6e5b042",
-  "rows_fitted": 452,
+  "phase_sha256": "1f0d4aae61f01006eb941d715d978a6e713bd3db1120f6e216eced17f6e60c9f",
+  "fitting_sha256": "cc850e2ce4d61d253dd1ea9b7a1a3b867a60833347ada23495c2ec79c54fd51d",
+  "rows_fitted": 453,
   "reported_events": {
-    "upper_limit": 187,
+    "upper_limit": 188,
     "interval": 36,
     "lower_limit": 133,
     "measurement": 96
   },
-  "distinct_fitted_coordinates": 452,
-  "phase_rows": 665,
+  "distinct_fitted_coordinates": 453,
+  "phase_rows": 666,
   "section_counts": {
     "partial": 147,
-    "complete": 314
+    "complete": 315
   },
-  "prior_phase_sha256": "d82a6926695e708b17f70858b592fa13d19152c62fb9b3689f4cf5a0c7223411",
+  "prior_phase_sha256": "756db1b28a2e7b86fc1e6ca37d73d11e32b41de9910a4ecdb58745a027180df8",
   "source_sha256": {
     "audits/Mazama/oregon-soils.csv": "dd40244dc02c07af58c07de2a2426fbfc5905631dcac166b219b52ce6501246b",
     "audits/Mazama/deschutes-soils.csv": "b1d8e9ffdb41d68c16f1386676e9a7eab645b96907c48f00cfc2b3ec1e491815",
@@ -341,15 +341,39 @@
     "https://api.neotomadb.org/v2.0/data/downloads/543": "525c067faa7b50abdeb37cb8b0b9ba7771f040f04c39747ff1d36fcaa48ac457",
     "https://api.neotomadb.org/v2.0/data/downloads/2576": "692e04abda2f5b50de938c8ae8ad4019fadc1ed6c1637600f3be1b97074ac378",
     "https://api.neotomadb.org/v2.0/data/datasets/14803/lithology": "91a61e8f48027b3f3571b33fa9a932640cb38512730380ff8fb36d57c4aeafc8",
-    "https://api.neotomadb.org/v2.0/data/datasets/15870/lithology": "99c139ee2085c08a7899a32f193042674bfc0425375b1738d3fd7fdd251f3873"
+    "https://api.neotomadb.org/v2.0/data/datasets/15870/lithology": "99c139ee2085c08a7899a32f193042674bfc0425375b1738d3fd7fdd251f3873",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KIDNAPSPRING.html": "eaf08e3d15593079dae760ed185b2627a00a5d70f04f97bb08bd32a69c0ba099",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/COTAY.html": "f9c784ba79505cecd70ad6a7870e36c7f298c49c5c0b9bc89df05a6b53c10b8f",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/COUGARROCK.html": "9d7fb1c2b9d98f8fcee57f5e95030ac10a43ded7b83d60fc32d8c02b7856bba2",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/O/OCHOCO.html": "6875a49ab1e0196a938238c3616149f0bf4e30dc356cc31c26ee99b2c862d5c8",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/N/NORLO.html": "ee0089d625bb4d1112cb9430f9297c62d59a06c4f21bac67f734f5c065c33326",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CRACKERCREEK.html": "0062b5d85f6da59a5de47dbbce23e54517e0c82a19c4249f4aa9787eabbd5347",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/B/BTREE.html": "2c275f730475c090196783cc214b387843b6bc75facb04539d201789d1f47f2d",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CROSSWHITE.html": "9786b82f6c0f67fc3bf7103913bc73ed474fca1283caae5df0fde9f4a2a1cd37",
+    "https://soilseries.sc.egov.usda.gov/OSD_Docs/M/MEAUFUN.html": "625c2241a53cfcaa2434b7e1fe0d2808887c63b0275038c20c873ef2349bee39",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27OR330120S0170E0SN040%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "0e9e913b36aaa94e2373c91be6348ed5e801f0f5e9637f73418277470a607133",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27OR330100S0340E0SN360%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "8766fdf5ffb55a0220209aee9cd9dfc56ae0f77f7eb39817be466cdcac25b157",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27OR330080S0350E0SN250%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "4b22cec43c46b6fdf11715e96383cdb69f6e0a20dc0f245f3102ab670ceecad7",
+    "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_PLSS/MapServer/4/query?f=json&where=FRSTDIVID+IN+%28%27OR330140S0150E0SN130%27%29&outFields=%2A&returnGeometry=true&outSR=4326": "2818f39313646cf81018e7241cabf789b7bdbd40cd776dca99a875d2e73e0bd7",
+    "https://epqs.nationalmap.gov/v1/json?x=-120.8749570&y=44.3528283&wkid=4326&units=Meters&includeDate=true": "602bc2c6303f2923e7b050a4821416b1b8d11199c5d0ba842c8b0c0e17385ffa",
+    "https://epqs.nationalmap.gov/v1/json?x=-120.6917855&y=44.5482852&wkid=4326&units=Meters&includeDate=true": "60efb80e8decd6be4e853e39362a174b85fc1a4ded874c9488a98195226233b0",
+    "https://epqs.nationalmap.gov/v1/json?x=-120.6906873&y=44.5465156&wkid=4326&units=Meters&includeDate=true": "a832c48923fe4a44fe3bc7d29be3842459def052d54ffe793d458bc4f37779b2",
+    "https://epqs.nationalmap.gov/v1/json?x=-118.5617147&y=44.6563332&wkid=4326&units=Meters&includeDate=true": "b149d0a5b17390600520c3775ce1d2babfd34559de0105669f6243a58b61aab3",
+    "https://epqs.nationalmap.gov/v1/json?x=-118.4512321&y=44.8475757&wkid=4326&units=Meters&includeDate=true": "2e826139b4308c1ee27b0ffdabb43922e7d54931850be8c2947dd771999a7838",
+    "https://epqs.nationalmap.gov/v1/json?x=-118.5607697&y=44.6759495&wkid=4326&units=Meters&includeDate=true": "9d8191e288df747405f802ce51ae71cda40d64ccb367a52356b8a1e5ed0fd0fb",
+    "https://epqs.nationalmap.gov/v1/json?x=-118.4637120&y=44.8469482&wkid=4326&units=Meters&includeDate=true": "9e3c14b2e81e108aab144fadb2d7376bac7c280881ba3a1191adc5fb780c3dbd",
+    "https://epqs.nationalmap.gov/v1/json?x=-120.6948553&y=44.5488625&wkid=4326&units=Meters&includeDate=true": "62ba0d8dc5c2a5f4df9338f9278137e58f2f00439da1d175e7d122191b061669",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_W121_00_DEM/Copernicus_DSM_COG_10_N44_00_W121_00_DEM.tif": "3a990738061b631ba3407290582e4b6d6f4344f1812a98a16b66704577e6f6b0",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_W119_00_DEM/Copernicus_DSM_COG_10_N44_00_W119_00_DEM.tif": "9a8ae81e3c911d557d491ce711cc838757afdeb2720da48efce57c12a6997620",
+    "sources/mazama/kidnapspring.csv": "4929c6d80f104d1fb154bccfb5a74dbd5ae6170e34fbfed73f94990c9e08eb16"
   },
   "files": {
     "audits/Mazama/palmer-provenance.json": "b66cfa7969c0857b7ea0857e10e9f7b4b3b083ccb23dc06d776be8e943d81132",
     "sources/mazama/rainier-guide.csv": "ed342c38322ec83f58409b45dbbc84cea8cc25b8293c0a3615385d8e6f04f556",
     "audits/Mazama/rainier-guide.csv": "6474ca9e3e617acb7b8eb18e7e508133e1f37470a565cee7f7842d3cd26d3f94",
-    "inputs/mazama-rainier-guide-reported.csv": "0d51782b81680195cf0279497818e4ef34c3dee9c3019573bdfb0cc9d59a79c7",
-    "inputs/mazama-rainier-guide-fitting.csv": "93e964eace1156bd924e3dedb3d0201e92706fd6a2a7314fcbd85b50c6e5b042",
-    "inputs/mazama-phases.csv": "756db1b28a2e7b86fc1e6ca37d73d11e32b41de9910a4ecdb58745a027180df8",
+    "inputs/mazama-rainier-guide-reported.csv": "906164ff82d3e745833c7ef406eff332b1cff6cbeaa7ed5bf4814adcb7173473",
+    "inputs/mazama-rainier-guide-fitting.csv": "cc850e2ce4d61d253dd1ea9b7a1a3b867a60833347ada23495c2ec79c54fd51d",
+    "inputs/mazama-phases.csv": "1f0d4aae61f01006eb941d715d978a6e713bd3db1120f6e216eced17f6e60c9f",
     "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121",
     "sources/mazama/lake-transect.csv": "3afef811b960737fd5017f3bbbbe24521c64a7e0d5b199533ab7b5f4fe49c915",
     "sources/mazama/banff.csv": "c67174a4facea07ded1953f76d11caf5b2af66a3423b1eb32063be68214c394d",
@@ -361,7 +385,8 @@
     "audits/Mazama/core-contacts.csv": "4dfca7194269cfdc75d3e42a222052e6cb7447fae173535130f38488e217e5b7",
     "sources/mazama/marker-cores.csv": "3071000aac051605aa18101d25ce941fff9551c15cacc69883fe51d7d79f8c24",
     "audits/Mazama/marker-cores.csv": "a6df272c73f888d24f770a5ee1a0262266ce3de453a69214fb3f7d286cf4b800",
-    "sources/mazama/paired-cores.csv": "ef241d93ace2ca6e680e1ab3057f1e72a1c680426afdfd6873a4491d3af85e54"
+    "sources/mazama/paired-cores.csv": "ef241d93ace2ca6e680e1ab3057f1e72a1c680426afdfd6873a4491d3af85e54",
+    "sources/mazama/kidnapspring.csv": "4929c6d80f104d1fb154bccfb5a74dbd5ae6170e34fbfed73f94990c9e08eb16"
   },
   "principal_limits": [
     {
@@ -1478,6 +1503,12 @@
       "interpreted_upper_cm": 4.0,
       "derivation": "Mazama ash at 78.25 cm. Enclose the outer edges of the 0.5 cm sediment cuts at 76.25 and 79.75 cm, giving 80 − 76 = 4 cm.",
       "qualifications": "Requires complete capture within those samples. The sediment analyses do not resolve bed contacts. Lake position used as a proxy."
+    },
+    {
+      "evidence_id": "NRCS-KIDNAPSPRING",
+      "interpreted_upper_cm": 30.48,
+      "derivation": "Under 2 inches of litter, A and Bw span 2–12 inches above buried 2Eb. Remarks assign 2–14 inches to the ash mantle. Enclose both alternatives with 12 × 2.54 cm.",
+      "qualifications": "Mixed Mazama ash on a depositional backslope. Assumes that the retained package including added slope material is at least as thick as the original fall. The reported angular position is invalid."
     }
   ],
   "ledger": "audits/Mazama/rainier-guide.csv",
@@ -1489,16 +1520,17 @@
   "section_completeness": {
     "sections": {
       "partial": 147,
-      "complete": 314
+      "complete": 315
     },
     "phase_rows": {
       "partial": 351,
-      "complete": 314
+      "complete": 315
     }
   },
-  "prior_reported_sha256": "42d5af478fd1687c2a5db6f52d0ea188651d23756949f7e9670bad2ad63792a3",
+  "prior_reported_sha256": "0d51782b81680195cf0279497818e4ef34c3dee9c3019573bdfb0cc9d59a79c7",
   "western_lakes_audit": "audits/Mazama/WESTERN-LAKES.md",
-  "prior_fitting_sha256": "8c5856e2fa3359ab7bf4d5f88fcac896849e5e22ede382df0208d9afa3a6fd7c",
+  "prior_fitting_sha256": "93e964eace1156bd924e3dedb3d0201e92706fd6a2a7314fcbd85b50c6e5b042",
   "core_logs_audit": "audits/Mazama/CORE-LOGS.md",
-  "paired_cores_audit": "audits/Mazama/README.md"
+  "paired_cores_audit": "audits/Mazama/README.md",
+  "kidnapspring_audit": "audits/Mazama/BLUES.md"
 }
