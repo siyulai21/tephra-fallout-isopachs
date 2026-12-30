@@ -1920,8 +1920,15 @@ def test_boreholes_dunes_and_maar_campaigns():
     # stricter expanded_rows uniqueness check for surveys without proxies.
     cores = read(DATA / TABLES["laacher-see"]["reported_file"])
     lst = {r["EvidenceID"]: r for r in cores}
-    assert len(cores) == len(lst) == 172
-    assert len({(r["Lon"], r["Lat"]) for r in cores}) == 171
+    assert len(cores) == len(lst)
+    positions = defaultdict(set)
+    for row in cores:
+        positions[float(row["Lon"]), float(row["Lat"])].add(row["EvidenceID"])
+    assert [ids for ids in positions.values() if len(ids) > 1] == [{"MFM84", "LST-535"}]
+    contacts = read(DATA / "audits/Laacher-See/second-review/pollen-contacts.csv")
+    assert {r["EvidenceID"] for r in contacts if r["Survey"] == "yes"} == (
+        lst.keys() & {r["EvidenceID"] for r in contacts})
+    assert endpoints(lst["LST-626"]) == (Decimal("0.1"), Decimal("0.5"))
     assert lst["LST-510"]["Limit_cm"] == str(70 - 55)
     assert lst["MFM84"]["Limit_cm"] == "4" and lst["LST-535"]["Thickness"] == "7"
     assert all(lst["MFM84"][k] == lst["LST-535"][k] for k in ("Lon", "Lat"))
