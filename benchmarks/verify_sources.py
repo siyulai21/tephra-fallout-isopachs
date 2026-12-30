@@ -78,6 +78,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums monte-burney-mb1", ("monte-burney-mb1",)),
     Check("minimum_fit_inputs --phase-sums pelee-p1", ("pelee-p1",)),
     Check("minimum_fit_inputs --phase-sums pelee-p2", ("pelee-p2",)),
+    Check("minimum_fit_inputs --phase-sums pelee-p5", ("pelee-p5",)),
     Check("minimum_fit_inputs --phase-sums zavaritskii-1831", ("zavaritskii-1831",)),
     Check("minimum_fit_inputs --direct-sections mentolat-men1", ("mentolat-men1",)),
     Check("minimum_fit_inputs --direct-sections monte-burney-mb2", ("monte-burney-mb2",)),

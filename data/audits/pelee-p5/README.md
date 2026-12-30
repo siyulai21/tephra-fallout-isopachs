@@ -1,0 +1,19 @@
+# Montagne Pelée P5 · Martinique
+
+[Station ledger](stations.csv) · [Input and source hashes](provenance.json) · [Disjoint beds](../../inputs/pelee-p5-phases.csv) · [Frozen comparisons](design.json)
+
+At **47 outcrops** the main Plinian pumice fall P5A has a reported thickness or minimum. Nine also preserve a measurable opening ash P5i. Count these two beds once each, in stratigraphic order. There are 21 complete local sections and 26 minima. Neither the valley-fill deposit nor any contour contributes thickness.
+
+## Event and field interpretation
+
+[Carazzo, Michaud-Dubuy, Bellier and Vittecoq (2025)](https://doi.org/10.1016/j.jvolgeores.2025.108295), JVGR 461, 108295, describe a VEI 4 eruption with a short opening, a sustained plume reaching 26 km and collapse as discharge increased. Use c. 2500 BCE. In the [supplement](https://ars.els-cdn.com/content/image/1-s2.0-S0377027325000319-mmc1.pdf), Table S2 and Fig. S3 combine three charcoal ages at 4036 ± 51 radiocarbon years BP. The principal calibrated interval is 2701–2460 BCE (85.9%). The older soil dates at 118 and 183 were excluded by the authors. The P5 age is roughly 4.5 ka before present.
+
+I interpret the opening fine ash as primary fallout. The parting in [Fig. 3d](https://ars.els-cdn.com/content/image/1-s2.0-S0377027325000319-gr3_lrg.jpg) drapes the underlying surface. [Fig. 5](https://ars.els-cdn.com/content/image/1-s2.0-S0377027325000319-gr5_lrg.jpg) places it between soil and the pumice at 141, 168 and 179. The measured thickness decreases southward across several outcrops, from 11 and 9 cm to 6, 5, 5 and 1 cm. It crosses drainage divides and differs spatially from the high-concentration currents in Fig. 6d. These observations support a thin southwestern fall. They cannot exclude a dilute current contribution. Test the effect of dropping the opening ash entirely.
+
+P5A is the widespread pumice fallout in Figs. 3 and 5. Fig. 3e and the log at 168 place P5B above it. The flow texture there, mapped valley deposits and the collapse sequence warrant excluding B throughout, including the >200 cm sample at 232. The centimetres in Fig. 6c describe clasts. Fig. 7 uses integrated areas and Fig. 8 compares dispersal axes. None supplies new points.
+
+## Evidence fixed before fitting
+
+[Figure 2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027325000319-gr2_lrg.jpg) supplies the common station register. Match the same symbol on both [Fig. 6a and 6b](https://ars.els-cdn.com/content/image/1-s2.0-S0377027325000319-gr6_lrg.jpg). The 55 matches include eight without a numerical fall thickness. Table S1 names the unit at each of twelve grain-size sites. Eleven are A and one B. Prioritize those printed A thicknesses at the corresponding sites, retaining one-sided information from the map. Separate readings in the ledger are competing estimates of the same bed. Hold station geography fixed in the principal edition, including the [distance conflict](../pelee-p5-a/RANGES.md) at 229.
+
+The [design](design.json) records the input digest, geographic holdouts, decisions and alert thresholds. Use the same section reconstruction for each screen. Omit each site in turn and test the listed groups. Compare alternate map registrations, four uniform 250 m shifts, the S1 and modern summit proxies, and the printed ranges along the modern bearings for 229 alone or all sampled sites. Vary conflicting S1 thicknesses at 116, 197 and 218 separately and together. Test western ash assignments, 84/e, 251/ζ, q/δ, g/l, the 218/o bound, and 55 cm at d. Pool paired sums, drop i, weaken its preservation, treat exact A-only packages as locally complete, reduce A to minima at current-prone positions or keep only Fig. 5 sections as candidates for complete status. Preserve minima in pooled sums. Score held-out readings only for the fixed principal interpretation.

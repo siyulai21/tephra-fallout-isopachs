@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Opening P5i ash treated as fallout plus Plinian P5A. Exclude P5B currents. One local sum or minimum per outcrop.",
+      "sha256": "17d08c6d42099be881298915b84a5a485c4d5f637d8f025d5b1f7e11ca072f5e"
+    }
+  },
+  "fitting_sha256": "8b2cfd26d7956ca647ec6d1283b402b791b45fd3fa0e8c8dbea72db6cba68be7",
+  "rows_fitted": 47,
+  "distinct_fitted_coordinates": 47,
+  "phase_units": [
+    "P5i",
+    "P5A"
+  ],
+  "reported_events": {
+    "lower_limit": 26,
+    "measurement": 21
+  },
+  "vent_lonlat": [
+    -61.167229,
+    14.809959
+  ],
+  "vent_basis": "Carazzo et al. (2025) Fig. 2 summit fill centroid. Ancient outlet approximate.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 26,
+      "complete": 21
+    },
+    "phase_rows": {
+      "partial": 27,
+      "complete": 29
+    }
+  },
+  "source_sha256": {
+    "1-s2.0-S0377027325000319-gr2_lrg.jpg": "0eabfa015ef572c610638c7cf522094e065955b402b9adc0bdfcfa6f1c4b079b",
+    "1-s2.0-S0377027325000319-gr3_lrg.jpg": "7b140e597dad8449b3b1f530224443ae37cf782028854820a7d503d5b55e043f",
+    "1-s2.0-S0377027325000319-gr5_lrg.jpg": "03cbcc2b77ab9476b3290ec217a998ede3345bc4e476709228ce9cf1ed75b412",
+    "1-s2.0-S0377027325000319-gr6_lrg.jpg": "41f1361e386ec6ddc74fcef0d46cfff1379826845f10ca6a7d41b21f2882495b",
+    "1-s2.0-S0377027325000319-gr7_lrg.jpg": "7dc8ddb876cf5ce6255d9539f8888c6dfd1d3a9acba0ab6c516f4732bae397b7",
+    "1-s2.0-S0377027325000319-gr8_lrg.jpg": "5749d8974ee0a0027f6b95dabafd373211659c3e62f9c96148d7e243c3dafd0e",
+    "1-s2.0-S0377027325000319-mmc1.pdf": "3bc744f5f5bdec7c3950ba0a089c2d82d7f7d3e5e743531a8c028522a3fdf12e",
+    "10.1016/0377-0273(89)90027-9": "3d13c8dd6a131f64e8d615fa225289922dfacee23d9056305e082cf406939793",
+    "10.1016/0377-0273(83)90066-5": "bd59412c8ddfb60628876764de7cf466ff0fbbfb58a87730be72e077fb015bcf",
+    "10.3389/feart.2022.767485": "ef544a7e821c822e4bf33f9798ee8689daa9c118fade6d7ac4133c1d19d50f0f",
+    "data/sources/pelee-p5-a/range-anchors.csv": "65a3f2f3154321e5210630032502e89f4fed58b0ec9054b17eca2dac7caa0f87",
+    "data/sources/pelee-p5-a/table-s1.csv": "22f57b36a7c40d8c9c0e7fe885708806bbf4f69c441c0dcfe2893de3d1fad03e",
+    "data/sources/pelee-p5-a/range-summits.csv": "e7ff155ef72bee2be648a53e56b8c95f890e7f2d8332c258155cf105dc5867b3",
+    "data/sources/pelee-p5-a/range-controls.csv": "e37bf584eafda2e186c68fd9649b88f723953e7389e246c7adc4e32eee22bc5d"
+  },
+  "files": {
+    "inputs/pelee-p5-reported.csv": "17d08c6d42099be881298915b84a5a485c4d5f637d8f025d5b1f7e11ca072f5e",
+    "inputs/pelee-p5-phases.csv": "8283b02d844f094f609931fce365a8cf4c99db68f5a8fb669d83b2b7fa05c53d",
+    "audits/pelee-p5/stations.csv": "f019bfd2d486efac056baa2b2dea4fdcfd907d2dda358de47aa4a5a1886757ca"
+  }
+}
