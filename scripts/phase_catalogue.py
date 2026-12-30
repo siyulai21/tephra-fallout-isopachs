@@ -326,7 +326,7 @@ def single_page(single, row):
         count = len(single["unbounded"])
         subject = "1 section supplies" if count == 1 else f"{count} sections supply"
         lines.extend([f"{subject} no usable sequence bound.", ""])
-    if single["enclosed"] < .9 * single["stations"]:
+    if single["enclosed"] < .95 * single["stations"]:
         lines.extend([f"The outer contour encloses {single['enclosed']} of {single['stations']} sections.", ""])
     lines.extend(["| Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |",
                   "|---|---:|---:|---:|"])

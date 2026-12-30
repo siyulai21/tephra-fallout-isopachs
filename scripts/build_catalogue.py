@@ -515,6 +515,10 @@ def web_assets(sites, sources, tables):
             phases = json.loads((joint.FILES / f"{slug}.json").read_bytes())
             detail["menu"] = phase_menu(phases, text)
         check_atlas_readings(slug, readings, single, phases)
+        for layer in [single, *(phases["layers"].values() if phases else ())]:
+            if (layer["lines"] and layer["lines"][0]["cm"] > .5
+                    and 20 * layer["enclosed"] < 19 * layer["stations"]):
+                raise ValueError(f"Rebuild {slug} with the 95% Atlas contour rule")
         raw = encode(detail)
         yield DOCS / "events" / f"{slug}.json", raw
         packet = (DOCS / "fits" / f"{slug}.json").read_bytes()
