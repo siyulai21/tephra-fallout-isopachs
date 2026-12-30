@@ -2385,13 +2385,14 @@ def preserved_survey(slug, phases):
         # Neither a bulk reading nor that sum establishes intact contacts.
         # A cap-only ceiling at either Araon box core cannot bound a
         # missing sequence. section_survey drops these partial ceilings.
+        retained, incomplete = set(), set()
         if slug == "sakurajima-satsuma":
             # The 2004 Kiriki east wall represents the site in this survey.
             phases = [r for r in phases if r["SectionID"] not in {"P14-KIRI-T1", "P14-KIRI-T9"}]
-        retained = {"S2-T8", "S2-T19"} if slug == "sakurajima-satsuma" else set()
-        # Intact widths of a surviving interval cannot cap the entire fall.
-        incomplete = {r["SectionID"] for r in phases if slug == "sakurajima-satsuma"
-                      and r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"}
+            retained = {"S2-T8", "S2-T19"}
+            # An interval on a surviving bed cannot cap the entire fall.
+            incomplete = {r["SectionID"] for r in phases
+                          if r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"}
         return list(section_survey(phases, use_coverage=True, retained=retained,
                                    preserve_single=True, interim=incomplete))
     if slug == "fuji-1707":

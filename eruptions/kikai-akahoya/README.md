@@ -4,22 +4,22 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **132.3 km³** · 355 sections, including 143 complete logs and 212 lower bounds. The segmented exponential beyond 1 cm contributes 25.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **134.1 km³** · 365 sections, including 146 complete logs and 219 lower bounds. The segmented exponential beyond 1 cm contributes 25.8%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
-15 sections supply no usable sequence bound.
+16 sections supply no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 118 / 118 | 1.432 | 1.444 |
-| Spatial blocks · minimum | 212 / 212 | 0.089 | 0.089 |
-| Spatial blocks · range | 20 / 20 | 1.199 | 1.199 |
-| Spatial blocks · upper | 5 / 5 | 1.527 | 1.527 |
-| Outer quarter · measured | 65 / 65 | 1.284 | 1.843 |
-| Outer quarter · minimum | 3 / 3 | 0.639 | 2.488 |
-| Outer quarter · range | 11 / 11 | 1.226 | 0.795 |
-| Outer quarter · upper | 4 / 4 | 1.674 | 0.010 |
+| Spatial blocks · measured | 120 / 120 | 1.484 | 1.497 |
+| Spatial blocks · minimum | 219 / 219 | 0.099 | 0.099 |
+| Spatial blocks · range | 21 / 21 | 1.217 | 1.217 |
+| Spatial blocks · upper | 5 / 5 | 1.558 | 1.558 |
+| Outer quarter · measured | 67 / 67 | 1.379 | 1.680 |
+| Outer quarter · minimum | 4 / 4 | 0.445 | 1.721 |
+| Outer quarter · range | 11 / 11 | 1.264 | 0.840 |
+| Outer quarter · upper | 4 / 4 | 1.699 | 0.025 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,16 +31,16 @@ Unassigned excess with sparse beds (A0, A2). The same field can carry those beds
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 167 | 29.8% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 28.1 | 75.9% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4271 | 12.5% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04117 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.701 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.133 | 12.2% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 21.8 | 94.7% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 138.9 | 20.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 163.9 | 28.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 27.32 | 72.1% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.427 | 12.5% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04118 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.707 | 5.5% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.137 | 12.2% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 21.01 | 90.5% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 136.6 | 20.2% |
 
-All 143 complete sections constrained unassigned fallout. 129 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 71.9% weight in log thickness. The estimate uses 138 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Tachizuka separates 30 cm of opening pumice and 35 cm of ash. The total excludes sand expelled between falls. At Kawakubo the surviving beds constrain a minimum. Three Kiriki profiles share a map position but retain separate totals. Their local beds do not identify individual Unit A pulses. At Nagayoshi the opening pumice and ash total 25–35 cm in one trench and 48 cm in the other. Both totals exclude injected sand. Reworking above the Tenjindan bed leaves only a minimum there.
+All 146 complete sections constrained unassigned fallout. 131 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 69.7% weight in log thickness. The estimate uses 141 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Tachizuka separates 30 cm of opening pumice and 35 cm of ash. The total excludes sand expelled between falls. At Kawakubo the surviving beds constrain a minimum. Three Kiriki profiles share a map position but retain separate totals. Their local beds do not identify individual Unit A pulses. At Nagayoshi the opening pumice and ash total 25–35 cm in one trench and 48 cm in the other. Both totals exclude injected sand. Reworking above the Tenjindan bed leaves only a minimum there. Basal pumice and ash at Futagozuka B and Maki B total 40 cm apiece. At Tachionobori the two beds give 30–45 cm. The local A and D correlations depend on superposition.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -48,12 +48,12 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for D, A3.
 
-The soft volume range is 66.16–264.7 km³, based on the whole-section single field (132.3 km³). It applies once to the sum.
+The soft volume range is 67.03–268.1 km³, based on the whole-section single field (134.1 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 118 / 118 | 1.104 | 1.444 |
-| Outer quarter | 65 / 65 | 0.948 | 1.843 |
+| Spatial blocks | 120 / 120 | 1.120 | 1.497 |
+| Outer quarter | 67 / 67 | 1.117 | 1.680 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -62,6 +62,6 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/osumi-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/osumi.md)
+[Reported CSV](../../data/inputs/kikai-akahoya-kagoshima-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-kagoshima-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya) · [Field provenance](../../data/audits/kikai-akahoya/osumi-provenance.json) · [Field audit and sensitivity](../../data/audits/kikai-akahoya/futagozuka.md)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [370 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 143 complete, 227 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [381 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 146 complete, 235 partial

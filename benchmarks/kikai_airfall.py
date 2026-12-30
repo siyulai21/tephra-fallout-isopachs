@@ -2,7 +2,7 @@
 import argparse
 import csv
 import io
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from decimal import Decimal
 from hashlib import sha256
@@ -691,6 +691,27 @@ def build():
                        phases_sha256=sha256(register).hexdigest(),
                        ledger=f"audits/{SLUG}/{ledger.name}",
                        ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
+        if edition == "osumi":
+            # Eleven more sections in the Kagoshima excavation series.
+            # Preserve the earlier receipt digest before extending its ledger.
+            previous_receipt = sha256(json_bytes(current)).hexdigest()
+            extra = audit / "futagozuka.csv"
+            reports = audit / "futagozuka-sources.csv"
+            additions = read_csv(extra)
+            register += phase_bytes(additions).split(b"\n", 1)[1]
+            all_beds = list(csv.DictReader(io.StringIO(register.decode())))
+            sections = {r["SectionID"]: r["SectionCompleteness"] for r in all_beds}
+            current.update(previous_revision="7e7b98421775f74dd63e91fbeb88507dace29068",
+                           accounts=f"audits/{SLUG}/futagozuka.md",
+                           rows_reviewed=current["rows_reviewed"] + len(additions),
+                           prior_phase_sha256=current["phases_sha256"],
+                           phases_sha256=sha256(register).hexdigest(),
+                           ledger=f"audits/{SLUG}/{extra.name}",
+                           ledger_sha256=sha256(extra.read_bytes()).hexdigest(),
+                           source_ledger=f"audits/{SLUG}/{reports.name}",
+                           source_ledger_sha256=sha256(reports.read_bytes()).hexdigest(),
+                           phase_rows=len(all_beds), section_counts=Counter(sections.values()),
+                           previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt)
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files
