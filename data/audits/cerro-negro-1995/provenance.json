@@ -2,18 +2,18 @@
   "cases": {
     "principal": {
       "definition": "Full 1995 primary fallout of Cerro Negro from the phreatic opening in May through the final December bursts. All sites are partial-sequence minima. Excludes surges, lava, bombs and reworked material.",
-      "sha256": "541d9da94006c597971da0b76a20f2e74925c65dc835c13f0ff9388f303efbb3"
+      "sha256": "9ab5465fe75195c853bde35c0fb468111c92f2e0a9cefc4c7a286d33403f43e7"
     }
   },
-  "fitting_sha256": "b0e91f724b942dc55fff1301a2ce7be2a6169527f0be7f5de12366a1c0f36596",
+  "fitting_sha256": "250bc5d8e789f2c0b9dff08bc1f42cfd7b03867b1a0cb097b9c2306fba3ba060",
   "vent_lonlat": [
     -86.702,
     12.506
   ],
-  "rows_fitted": 85,
-  "distinct_fitted_coordinates": 85,
+  "rows_fitted": 86,
+  "distinct_fitted_coordinates": 86,
   "reported_events": {
-    "lower_limit": 85
+    "lower_limit": 86
   },
   "archive_records": 3,
   "bed_sums": {
@@ -104,11 +104,12 @@
       "K81",
       "MP",
       "HE",
-      "F4"
+      "F4",
+      "LM"
     ],
     "components": 50,
     "phase_events": {
-      "lower_limit": 37,
+      "lower_limit": 38,
       "measurement": 50
     }
   },
@@ -124,14 +125,17 @@
     "NI.txt": "a3cfce9b363a3be494d1f58e1357f72c0152203ae8912b8c113f7938bd81e2be",
     "Report.wpd": "4efe7b9c23eb1ba64d566d01f34c71fa4fc32f15b9302f1201e6962a51ae8ae7",
     "Resumen.wpd": "6329a7493cfcfdb276837585534cee556766c1992e6e128846966366c00cb8c0",
-    "erupcion-cngn9506.htm": "03f714bca5c7a0974b18aeac787f9b76af42c37dc2ccb0ac73f5d9426d5244c4"
+    "erupcion-cngn9506.htm": "03f714bca5c7a0974b18aeac787f9b76af42c37dc2ccb0ac73f5d9426d5244c4",
+    "hillgsa-98.pdf": "fb3239a44906380593e7aa5a45a578f5861693c031eb455187173eb0c46c1760",
+    "14neg11f.png": "4cb6ae321313233f3e8a21fe1cda1dd868d780b7257d3732382edcde7d316d63",
+    "cerro_negro.002.html": "6548d1bd116256fe600f4eedec5ed0a85afd0ca93c48f02ac46551fccfda76cf"
   },
   "files": {
-    "inputs/cerro-negro-1995-reported.csv": "541d9da94006c597971da0b76a20f2e74925c65dc835c13f0ff9388f303efbb3",
-    "inputs/cerro-negro-1995-phases.csv": "1c8e23267f6750b32a9a88a0e26b780c1bf9be09758d2235244b5e0517e61930",
+    "inputs/cerro-negro-1995-reported.csv": "9ab5465fe75195c853bde35c0fb468111c92f2e0a9cefc4c7a286d33403f43e7",
+    "inputs/cerro-negro-1995-phases.csv": "881fb2ecfce6704224f8b8c30fb3f624b7b76196bfa87576eb85bef2624690f6",
     "audits/cerro-negro-1995/archive-sites.json": "77ecedba80f630c3fafbe5be1eb8c76bb300f38fd76364deab0b93147367e782",
     "audits/cerro-negro-1995/utm.csv": "bdd27c5760e41833a1308d9fe102c639eb3b8213da3e265f268e0eeb30ec2b30",
-    "inputs/cerro-negro-1995-fitting.csv": "b0e91f724b942dc55fff1301a2ce7be2a6169527f0be7f5de12366a1c0f36596",
-    "audits/cerro-negro-1995/controls.csv": "40d7f82c363d80df2af4dced9f578e897f64e51063a27fdbd16fead79a7e7e20"
+    "inputs/cerro-negro-1995-fitting.csv": "250bc5d8e789f2c0b9dff08bc1f42cfd7b03867b1a0cb097b9c2306fba3ba060",
+    "audits/cerro-negro-1995/controls.csv": "eee0e923cae3039febbf240105a8cc23a5eb1e1c74697698912211da03065f30"
   }
 }

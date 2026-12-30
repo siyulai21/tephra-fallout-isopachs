@@ -911,6 +911,22 @@ def aniakchak_phases(reported):
                                s["reference"] + ", gray ash, 5.5 cm is separation",
                                scope="undifferentiated_distal", attribution="unknown")
 
+    # The PP1810 samples locate the sections. The constraints come from
+    # the sampling height in PR126 and the caption in PP1810 respectively.
+    cobweb = dict(sites["PP1810B-18"], site="Cobweb flow 97ANB-45")
+    yield locality_bed(
+        cobweb, vent, "", "undifferentiated", "47",
+        "Browne et al. (2022) PR126 App. F rows 167–187, 97ANB-45a and f. Conditional minimum to "
+        "47–50 cm above tephra base if uninterrupted 1931 fall. Bacon et al. (2014) PP1810 p. 27 "
+        "and B1 row 18. Oxide dates conflict.",
+        kind="lower_limit", scope="phase_subset", attribution="unknown")
+    pit = dict(sites["PP1810B-28"], site="Pit above Half Cone (98ANB65A proxy)")
+    yield locality_bed(
+        pit, vent, "", "ALL", "200",
+        "Bacon et al. (2014) PP1810 pp. 28–29, Fig. 15A. Approximate local fall total ~200 cm. "
+        "Location inferred from B1 row 28 and Browne et al. (2022) PR126 App. F rows 188–200. "
+        "The ~35 cm tape is a scale.", scope="cumulative_all")
+
 
 def with_model_origin(slug, beds):
     """Apply the current source decision after reconstructing the historical readings."""
@@ -1079,6 +1095,7 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/sueyoshi.csv")
     yield from additional
     yield from rows(DATA / "audits/aira-osumi/pollen.csv")
+    yield from rows(DATA / "audits/aira-osumi/hagigamine.csv")
 
 
 def ulleung_at(path, vent):
@@ -2714,6 +2731,9 @@ def verify_companions():
                 site = {key: row.get(key, "") for key in survey[0]}
                 site["Pseudo"] = "No"
                 survey.append(site)
+        elif slug == "aniakchak-1931-t1":
+            # Preserve the cited minimum at Cobweb and explicit total at Half Cone.
+            survey = list(section_survey(phases, bed_bounds={"PP1810B-18", "PP1810B-28"}))
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":

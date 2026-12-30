@@ -232,8 +232,8 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (199, 18, 18), 334, 116, 311),
-    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (200, 18, 18), 335, 116, 312),
+    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 61, 2, 61),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
     record = inv.index(datasets(), "slug")[slug]
@@ -241,10 +241,20 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
     assert tuple(strict.direct(i).sum() for i in range(3)) == counts
-    assert not strict.assumed_totals and not any(r.phases == "ALL" for r in table.readings)
+    assert not strict.assumed_totals
+    totals = {r.section for r in table.readings if r.phases == "ALL"}
+    assert totals == ({"PP1810B-28"} if slug == "aniakchak-1931-t1" else set())
     assert len(design(table, names).assumed_totals) == unknown
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
+    if slug == "aniakchak-1931-t1":
+        cobweb, pit = registered["PP1810B-18"], registered["PP1810B-28"]
+        assert (cobweb["Limit_cm"], cobweb["PhaseAttribution"], cobweb["SectionCompleteness"]) == (
+            "47", "unknown", "partial")
+        assert (pit["Thickness"], pit["SectionCompleteness"]) == ("200", "complete")
+    else:
+        hagi = registered["AT-HAGI"]
+        assert (hagi["Phases"], hagi["Limit_cm"], hagi["SectionCompleteness"]) == ("AT1", "30", "partial")
     opening = inv.rows(inv.DATA / inv.baseline(record)["reported_file"])
     if slug == "aira-osumi":
         # The early survey used Minamidake. Only the event origin is superseded.
