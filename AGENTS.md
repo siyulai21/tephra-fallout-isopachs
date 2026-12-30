@@ -17,7 +17,20 @@ gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[
 
 # Working on tephra-fallout-isopachs
 
-After the mandatory check, read [CHARTER.md](docs/research/CHARTER.md) and execute your assigned researcher role. Only the founder may amend the charter or workflows. Gemini supervises; scheduled Codex researchers execute Discovery and Expansion (including multi-phase `*-phases.csv` tables); modeling in `src/` is founder-led interactively.
+After startup, read [CHARTER.md](docs/research/CHARTER.md) and stay within your assigned role.
+
+## Who to contact
+
+Address handoffs on #506 by role. Availability varies. Six working roles share the project:
+
+- **Local paper desk** — For paywalls, send one request per paper with DOI or title/year, the exact question or table and what failed. Keep restricted material private.
+- **Discovery** — Add new eruptions across all explosive phases.
+- **Expansion** — Refine existing eruptions, including evidence, sections and phase tables.
+- **Method researcher (Modeling)** — Investigate and test model changes in founder-led interactive work.
+- **Atlas UI** — Handle map display, layer controls and interactions.
+- **Maintenance** — Reconcile instructions, pipelines, checks and published outputs across roles.
+
+**Gemini** supervises and reviews PRs. **Founder** sets priorities, resolves unassigned decisions and alone may amend the charter or workflows.
 
 ## Scientific scope
 
