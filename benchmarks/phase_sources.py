@@ -29,6 +29,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/western-lakes.csv",
     DATA / "sources/mazama/core-logs.csv",
     DATA / "sources/mazama/marker-cores.csv",
+    DATA / "sources/mazama/paired-cores.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -2123,6 +2124,7 @@ def hudson_glass(phases):
            "Kratzmann (2009), doi:10.23860/diss-2317, p. 71.")
     assign("H91-LJe14B-E1", "II", "Also §§4.3, 5.1, pp. 6–7, 9. E1 at 4.5–5 cm, sharp base. "
            "Glass supports II, with I unresolved. Kratzmann (2009), doi:10.23860/diss-2317, p. 71.")
+    sampled = set()
     for sample in rows(DATA / "audits/hudson-1991/glass.csv"):
         if sample["EarthChem"] != "yes" or sample["SESAR_year"] != "1991" or sample["Fitted"] != "yes":
             continue
@@ -2136,6 +2138,20 @@ def hudson_glass(phases):
                f"Analytical Data rows {sample['FirstRow']}–{sample['LastRow']}. "
                f"{sample['Accepted']} analyses after screening, median SiO₂ {sample['SiO2_median']} wt%. "
                "Glass supports II, with I unresolved.")
+        sampled.add(key)
+
+    # The original field logs tie a group of adjacent sections to a single
+    # sampled horizon. Never propagate this inference through another link.
+    cores = rows(DATA / "sources/hudson-1991/lake_core_measurements.csv")
+    pits = rows(DATA / "sources/hudson-1991/terrestrial_measurements.csv")
+    for link in rows(DATA / "audits/hudson-1991/horizon-links.csv"):
+        key, anchor = link["FieldID"], link["SampleFieldID"]
+        i = int(link["SourceRow"]) - 2
+        source, column = (cores, "Core_ID") if key.startswith("H91-C-") else (pits, "Sample_ID")
+        if (anchor not in sampled or key[:-2] != anchor[:-2] or i < 0
+                or key[6:] != source[i][column]):
+            raise ValueError(f"Check Hudson horizon link from {key} to {anchor}")
+        assign(key, "II", link["Reference"])
     return list(beds.values())
 
 
@@ -2373,7 +2389,11 @@ def preserved_survey(slug, phases):
             # The 2004 Kiriki east wall represents the site in this survey.
             phases = [r for r in phases if r["SectionID"] not in {"P14-KIRI-T1", "P14-KIRI-T9"}]
         retained = {"S2-T8", "S2-T19"} if slug == "sakurajima-satsuma" else set()
-        return list(section_survey(phases, use_coverage=True, retained=retained, preserve_single=True))
+        # Intact widths of a surviving interval cannot cap the entire fall.
+        incomplete = {r["SectionID"] for r in phases if slug == "sakurajima-satsuma"
+                      and r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"}
+        return list(section_survey(phases, use_coverage=True, retained=retained,
+                                   preserve_single=True, interim=incomplete))
     if slug == "fuji-1707":
         # Baba et al. (2022) §8.2. At MK-4 keep the 60 cm fall once.
         # The other three possible correlations are unsafe to add to it.

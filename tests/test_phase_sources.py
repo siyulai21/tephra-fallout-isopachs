@@ -23,6 +23,7 @@ BTM_POSITIONS = {
 
 CORE_LOGS = {r["EvidenceID"] for r in inv.rows(inv.DATA / "sources/mazama/core-logs.csv")}
 MARKERS = {r["EvidenceID"] for r in inv.rows(inv.DATA / "sources/mazama/marker-cores.csv")}
+PAIRED = {"BKNOB97-M", "BTY07-M"}
 PEAT = {"T2001-ML01-4", "L2011-LPB-09-02", "M1980-WEDGE"}
 OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
@@ -44,9 +45,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 179, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 663, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 193),
+    ("mazama", 665, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 195),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -144,7 +145,7 @@ def test_expanded_field_editions():
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 171),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS, 450)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED, 452)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -184,6 +185,8 @@ def test_expanded_field_editions():
                 row = current[key]
                 assert (row["Lon"], row["Lat"], row["Thickness"]) == (lon, lat, str(width))
             assert current["NEO-42559"]["Thickness"] == "2"
+            for key, span in (("BKNOB97-M", 73), ("BTY07-M", 80 - 76)):
+                assert (current[key]["Kind"], current[key]["Limit_cm"]) == ("upper_limit", str(span))
             controls = inv.rows(inv.DATA / "audits/Mazama/marker-cores.csv")
             assert {r["EvidenceID"] for r in controls} == MARKERS
             for marker in controls:
@@ -891,9 +894,9 @@ def test_hudson_two_falls_and_partial_columns():
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     local = {f"H91-T-CCL1_S0{i}-{unit}" for i in (1, 2, 3) for unit in ("basal", "upper")}
     assert set(design(table, phases).unresolved) == interim | local
-    assert len(strict.unresolved) == 96
+    assert len(strict.unresolved) == 76
     assert strict.operators.count(((0,), (0, 1, 2, 3, 4))) == 1
-    assert strict.operators.count(((1, 2, 3, 4), (0, 1, 2, 3, 4))) == 17
+    assert strict.operators.count(((1, 2, 3, 4), (0, 1, 2, 3, 4))) == 37
     assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
@@ -994,7 +997,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 315 and len(fields.unresolved) == 20
+    assert len(fields.assumed_totals) == 315 + len(PAIRED) and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

@@ -378,6 +378,10 @@ def test_hudson_glass_correlations_preserve_section_contacts():
     linked.update(r["FieldID"] for r in read(DATA / "audits/hudson-1991/glass.csv")
                   if r["EarthChem"] == "yes" and r["SESAR_year"] == "1991" and r["Fitted"] == "yes")
     assert len(linked) == 18
+    indirect = read(DATA / "audits/hudson-1991/horizon-links.csv")
+    assert len(indirect) == 20 and {r["SampleFieldID"] for r in indirect} <= linked
+    linked.update(r["FieldID"] for r in indirect)
+    assert len(linked) == 38
     for key in linked:
         bed, = groups[key]
         assert bed["PhaseAttribution"] == "ambiguous"
@@ -438,6 +442,16 @@ def test_satsuma_fall_only_and_profile_bounds():
     osumi = read(DATA / "sources/sakurajima-satsuma/osumi.csv")
     assert [endpoints(bed) for bed in groups["P14-KAJI"]] == [(10, 10), (30, 30)]
     assert survey["P14-KAJI"]["Thickness"] == "40"
+    for key, cm in (("GSJ-1A-23", 30), ("GSJ-1B-28", 15)):
+        assert endpoints(survey[key]) == (0, cm)
+    for site, widths in (("KIMO", [15, 20]), ("MAKIY", [10, 15]), ("MIKA", [10, 30])):
+        beds = groups["P14-" + site]
+        assert [int(r["Thickness"]) for r in beds] == widths
+        assert survey["P14-" + site]["Thickness"] == str(sum(widths))
+    for site, cm in (("FUTAB", 15), ("SHIMJ", 20), ("TONO", 30)):
+        row = survey["P14-" + site]
+        assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
+    assert groups["P14-MIKA"][0]["Lon"] != groups["GSJ-1A-23"][0]["Lon"]
     assert survey["P14-KAWA-A"]["Limit_cm"] == "20"
     assert endpoints(groups["P14-KAWA-A"][0]) == (20, 40)
     assert len(survey) == 76 + len({r["SectionID"] for r in osumi})
@@ -698,7 +712,17 @@ def test_kikai_components_and_distal_markers():
     assert groups["KA-NAGA1"][0]["Lat"] != groups["KA-NAGA2"][0]["Lat"]
     assert groups["KA-TERA"][0]["Kind"] == "upper_limit"
     assert groups["KA-TERA"][0]["SectionCompleteness"] == "partial"
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"})
+    logs = read(DATA / "audits/kikai-akahoya/futagozuka.csv")
+    added = {r["SectionID"] for r in logs}
+    assert len(added) == 11 and not added & (revised | sites | original)
+    for key in added:
+        assert groups[key] == [r for r in logs if r["SectionID"] == key]
+    for key in ("KA-FUTAB", "KA-MAKIB"):
+        assert [r["SectionCompleteness"] for r in groups[key]] == ["complete", "complete"]
+        assert sum(int(r["Thickness"]) for r in groups[key]) == 40
+    assert endpoints(groups["KA-KISC"][0]) == (0, 20)
+    assert groups["KA-KISC"][0]["SectionCompleteness"] == "partial"
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -772,7 +796,11 @@ def test_kikai_components_and_distal_markers():
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
     for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
         assert groups[key][0]["SectionCompleteness"] == "partial"
-    for key in groups.keys() - original - stations - sites - revised:
+    for key in added - {"KA-FUTAB", "KA-MAKIB", "KA-TONO"}:
+        assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
+    assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
+    assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
+    for key in groups.keys() - original - stations - sites - revised - added:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (

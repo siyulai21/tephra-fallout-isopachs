@@ -1,8 +1,43 @@
-# Satsuma ash in the Ōsumi excavations
+# Satsuma ash in the Kagoshima excavations
 
-[Eight new readings](../../sources/sakurajima-satsuma/osumi.csv) · [Source and input hashes](osumi-provenance.json) · [Previous work](kiriki.md) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
+[Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
-Seven new columns give 85 sections and 144 readings. Only 83 separate locations enter the survey because the two additional Kiriki trenches retain the site proxy. No P14 subunit in these new logs can be matched securely to a specific regional letter. Keep all primary fall, including upper fines. The sites are well beyond the documented near-vent currents discussed in the [field audit](../Sakurajima-Satsuma/README.md). No current or soil thickness is added to the fall.
+The register has **156 readings at 94 sections**. Two further Kiriki profiles share the published site proxy, leaving 92 locations in the survey. The latest review adds 12 readings at nine locations and changes two measurements to conditional ceilings. All widths below are cm. P denotes Kagoshima Prefectural Archaeological Center reports, F the Kagoshima Cultural Foundation series.
+
+## Two original logs behind GSJ 737
+
+* **Mikaeri west, GSJ-1A-23.** W24 gives 30. [F23 pp. 13–16, Figs. 3, 5 and Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0023.pdf#page=20) splits the logged VIII into an upper humified transition from VIIb (サツマ火山灰腐植土) and lower ash. The layout gives a combined mean. It separates the 10 of underlying brown hard soil. Retain ≤30 for the primary ash in that representative section if preserved. There is no quantitative split within the 30. Keep the original GSJ position. Stripping of the top would invalidate an upper bound on initial fallout.
+* **Agricultural development centre, GSJ-1B-28.** W60 cites [P112 p. 6, Fig. 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0112.pdf#page=21). The common upland column describes VI as thin and blocky with 厚い所で15cm程度, about 15 at the thick places. Use ≤15 as an approximate maximum on the retained ash if the thick patches preserve the package. This assumes the recorded maximum covers the representative profile. The GSJ coordinate stands for the project, with four localities in the [abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0112.pdf#page=7) and an area about 2 by 1.5 km. Neither the exact patch nor uniform preservation is established. [P97 p. 5, Fig. 3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0097.pdf#page=19) uses the same wording in the same development. Count it once. Omission tests this geographic and preservation assumption.
+
+## Nine additional profiles
+
+One observation per local bed or package. Paired values come from the same published reference column, including the tabulated means. A total of means describes a representative column, with no implication of one exactly measured trench. The primary ash and pumice are internal divisions of P14 here. Neither texture nor colour establishes a particular regional pulse. Kikai, P11 and younger ashes are separate.
+
+| Profile and report | What the field log supports |
+|---|---|
+| Kimori · [F45 p. 16, `2](https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0045.pdf#page=26) | Xb 15 under hard Xa 20, both labelled P14. Together 35 between XIa and IXb. |
+| Makiyama · [F30 p. 27, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0030.pdf#page=38) | Mean lower VIIIb pumice 10, upper VIIIa ash 15, together 25 between IXa and VIIc. The local distinction varies with pumice abundance. |
+| Mikaeri east · [P206 pp. 14–16, Fig. 6 and photo 2](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0206.pdf#page=23) | Lower VIIIb with orange pumice 10, upper VIIIa with yellow-brown pumice 30. Together 40 between IX and VIIb, matching the independent package description on p. 14. |
+| Futagozuka B · [P233 p. 11, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2025/03/H46001-2-0233.pdf#page=21) | Retain 15 of primary VIIb fall pumice on VIII. The secondary VIIa above contributes none of its 25. Patchy preservation and the disturbed top leave a minimum of 15. |
+| Shimojō · [P235 p. 15, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2026/04/H46001-2-0235.pdf#page=25) | VII is 20–30, explicitly 一部残存 (partly surviving). Retain the interval on the remnant and a whole-fall minimum of 20. The diagram repeats 20. The 3 belongs to Yonemaru. |
+| Tachionobori · [F16 vol. 1 p. 21, Table 3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0016-1.pdf#page=54) | XIII, 30–40 beneath XII, ends the reference column. Only a few features reach this ash. No underlying bed is shown there. Use a partial section, minimum 30. |
+| Sekiyama-nishi · [P126 p. 5, Fig. 1](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=18) | IX is typically 20–25 across most of the site. The description puts indurated ash above pumice with a clast diameter of 3 mm. Use the total away from the pits cutting IX. |
+| Maki B · [P207 p. 12, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0207.pdf#page=20) | IX 30 between VIII and X. Exclude VI and VII with scattered P11 pumice. |
+| Yasura · [F34 p. 20, Table 4](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0034.pdf#page=31) | VIII 30–50 between VII and IX. Keep the range intact. |
+
+### Site registration and limits
+
+Use the site abstracts for Makiyama (203-295), Futagozuka B (468-4), Shimojō (225-131), Sekiyama-nishi (66-167-0), Maki B (217-465) and Yasura (221-192). Convert degrees, minutes and seconds as D + M/60 + S/3600. Use the [same fixes as the Kikai logs](../kikai-akahoya/futagozuka.md#positions-and-checks) where profiles coincide. Precision of these proxies is limited by excavation extent. The nearest older P14 location to Sekiyama-nishi is Kiriki about 0.72 km away. The two reports cover different sites.
+
+* [F23 Fig. 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0023.pdf#page=21) separates the western Foundation area from the eastern Prefectural dig. [P206 p. 14](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0206.pdf#page=21) gives the NE corner of A1 as X −167230, Y 8190 in metres. Offset 125 south and 65 west for the approximate G13 photo position. With Japan zone II (EPSG 6670) this is 131.0855242° E, 31.4906377° N, about 25 m from the GSJ proxy. The printed 130° longitude conflicts with the grid. These are nearby reference columns in distinct footprints. Do not sum the two or treat their difference as a measured gradient.
+* [F45 p. 15](https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0045.pdf#page=25) locates stakes 44 and 45. Their midpoint X −170200.3875, Y 4633.8205 gives 131.048763° E, 31.464992° N. Use it for the excavation, with uncertainty at least on the scale of the 100 m stake spacing. The abstract's 131°52′53″ E falls offshore.
+* At Tachionobori use [F47 abstract 203-384](https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0047.pdf#page=5), 31°26′48″ N rather than 31°36′48″ in [F16](https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0016-1.pdf#page=13). The later abstract agrees with the neighbouring excavation. The difference is 18.5 km.
+
+Screened the [Kagoshima report index](https://www.jomon-no-mori.jp/bunkazai-center/list/) for 桜島薩摩, 薩摩火山灰, サツマ, P14 and local site names. The unscaled regional columns at Karō (P127) and Sekiyama (P125) cannot yield independent thicknesses by themselves. Further scaled trench logs there need registration against earlier Kiriki profiles. P99 still describes a pumice-bearing soil at Nakao. The 2004 reference walls and the 2005 trenches at [Kiriki](kiriki.md) retain their earlier treatment.
+
+## Earlier Ōsumi review
+
+The first seven columns gave 85 sections and 144 readings. Only 83 separate locations entered the survey because the two additional Kiriki trenches retain the site proxy. No P14 subunit in these new logs can be matched securely to a specific regional letter. Keep all primary fall, including upper fines. The sites are well beyond the documented near-vent currents discussed in the [field audit](../Sakurajima-Satsuma/README.md). No current or soil thickness is added to the fall.
 
 ## Three Tateyama walls
 
