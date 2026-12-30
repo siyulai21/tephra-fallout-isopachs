@@ -83,7 +83,7 @@ These are whole-section and, where supported, joint volumes in km³. Each trial 
 
 ## Effect on the maps
 
-The [106 source decisions](vent-locations.csv) record the active origin, its basis and the distance to the nearest registered section. The 105 whole-section prediction grids in the original audit attain their maximum at zero radius at the published precision. A tie can extend beyond the centre. This is a property of these reconstructions and cannot validate an outlet. Check by decoding the signed `Single` grid for each [atlas packet](../../docs/fits/) and comparing its largest log value with that in the first radial row.
+The [106 source decisions](vent-locations.csv) record the active origin, its basis and the distance to the nearest registered section. All 106 whole-section prediction grids attain their maximum at zero radius at the published precision. A tie can extend beyond the centre. This is a property of these reconstructions and cannot validate an outlet. Check by decoding the signed `Single` grid for each [atlas packet](../../docs/fits/) and comparing its largest log value with that in the first radial row.
 
 Only the two vent fields changed in 1,160 phase rows and in the corresponding 744 rows of each survey table. No observation was added, moved or reclassified. All five supported joint maps remain available. The comparison uses the same method and observations as [the previous catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/tree/0dd99a31d827). Arrows show previous → revised. The peaks are whole-deposit model values. The last column holds the site fixed.
 
