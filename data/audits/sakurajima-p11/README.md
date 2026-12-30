@@ -1,6 +1,10 @@
 # Sakurajima P11 · Sueyoshi
 
-[Case and scores](../../../eruptions/sakurajima-p11/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-p11/Single) · [Reported sections](../../inputs/sakurajima-p11-reported.csv) · [Fitting input](../../inputs/sakurajima-p11-fitting.csv) · [Phase register](../../inputs/sakurajima-p11-phases.csv) · [Source and input hashes](provenance.json)
+[New measured beds and source correction at Mimitori and Kiriki](kiriki.md) · [Current input hashes](kiriki-provenance.json). Report 75 supplies the thicknesses at walls 43 and 45. Report 91 adds three trench profiles. The [current case](../../../eruptions/sakurajima-p11/README.md) covers 59 sections.
+
+## Earlier map review of 56 sections
+
+[Case and scores](../../../eruptions/sakurajima-p11/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-p11/Single) · [Reported sections](../../inputs/sakurajima-p11-reported.csv) · [Fitting input](../../inputs/sakurajima-p11-fitting.csv) · [Phase register](../../inputs/sakurajima-p11-phases.csv) · [Earlier source and input hashes](provenance.json)
 
 **About 8,000 calendar years ago, the Sueyoshi eruption (桜島末吉, Sz-Sy) spread pumice and ash across southern Kyushu.** The whole-section model gives **0.446 km³ of bulk fallout**. The evidence lies almost entirely east of Kitadake. The 8 cm contour extends 10 km past the last quantitative site and misses a 30 cm bed to the southeast. About 32% of the model volume comes from the extrapolated tail.
 

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Single) · **5.455 km³** · 141 sections, including 101 complete logs and 40 lower bounds. The segmented exponential beyond 4.76 cm contributes 43.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Single) · **5.452 km³** · 143 sections, including 103 complete logs and 40 lower bounds. The segmented exponential beyond 4.76 cm contributes 43.2%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
@@ -12,12 +12,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 97 / 97 | 0.339 | 0.379 |
-| Spatial blocks · minimum | 40 / 40 | 0.659 | 1.376 |
-| Spatial blocks · range | 4 / 4 | 1.332 | 1.413 |
+| Spatial blocks · measured | 97 / 97 | 0.337 | 0.379 |
+| Spatial blocks · minimum | 40 / 40 | 0.662 | 1.407 |
+| Spatial blocks · range | 4 / 4 | 1.328 | 1.406 |
+| Spatial blocks · upper | 2 / 2 | 0.000 | 0.000 |
 | Outer quarter · measured | 22 / 22 | 0.427 | 0.573 |
-| Outer quarter · minimum | 11 / 11 | 0.415 | 1.333 |
-| Outer quarter · range | 2 / 2 | 1.054 | 2.432 |
+| Outer quarter · minimum | 11 / 11 | 0.417 | 1.338 |
+| Outer quarter · range | 2 / 2 | 1.058 | 2.442 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -29,23 +30,23 @@ Unassigned excess with sparse beds (I). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 5.561 | 60.8% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.503 | 40.3% |
-| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.503 | 40.3% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 4.057 | 68.4% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 5.525 | 60.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.5 | 40.3% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.5 | 40.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 4.025 | 68.3% |
 
-All 101 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 50.7% weight in log thickness. The estimate uses 100 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. A pooled glass comparison favours II at 14 linked stations. Laguna sin Nombre preserves three pairs of local beds. Their textures alone cannot identify regional pulses. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
+All 103 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 50.8% weight in log thickness. The estimate uses 100 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. Individual glass analyses support II at 16 stations but allow an earlier fall. Two mixed Magdalena beds give conditional ceilings. Laguna sin Nombre preserves three pairs of local beds. Their textures alone cannot identify regional pulses. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 2.727–10.91 km³, based on the whole-section single field (5.455 km³). It applies once to the sum.
+The soft volume range is 2.726–10.9 km³, based on the whole-section single field (5.452 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 97 / 97 | 0.424 | 0.379 |
-| Outer quarter | 22 / 22 | 0.481 | 0.573 |
+| Spatial blocks | 97 / 97 | 0.431 | 0.379 |
+| Outer quarter | 22 / 22 | 0.475 | 0.573 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -56,4 +57,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/hudson-1991-fissure-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-fissure-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991) · [Field provenance](../../data/audits/hudson-1991/fissure-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [142 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 101 complete, 41 partial
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [144 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 41 partial
