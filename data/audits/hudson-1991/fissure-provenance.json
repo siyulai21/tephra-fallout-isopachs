@@ -1,58 +1,59 @@
 {
   "cases": {
     "principal": {
-      "sha256": "3cd2386fb34de16aadc1bc4139cf1bfdeab4ebabc8ea4513c720e91cff16aade",
-      "definition": "Both August 1991 falls. A 10 cm Phase I lapilli bed northeast of the volcano supplies a conditional minimum at a sector proxy. Use the original Phase II columns for Los Antiguos and Perito Moreno, the Río Jeinemeni shore section and Estancia El Volcán once each."
+      "sha256": "2bff24674c1dc4bc99b17787a49c3271df2169161866ac37500f146193349ce4",
+      "definition": "Both August 1991 falls. A 10 cm Phase I lapilli bed northeast of the volcano supplies a conditional minimum at a sector proxy. Use the original Phase II columns for Los Antiguos and Perito Moreno, the Río Jeinemeni shore section and Estancia El Volcán once each. The two mixed Magdalena cores supply conditional ceilings. Use the individual glass analyses for phase evidence."
     }
   },
   "accounts": "audits/hudson-1991/PHASES.md",
   "previous_audit": "audits/hudson-1991/ibanez-provenance.json",
   "previous_revision": "31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037",
   "phase_register": "inputs/hudson-1991-phases.csv",
-  "phase_sha256": "b270074880b0b80c9d978724a81b7d5a476d21f5055b3f3676f45fade68b6c74",
-  "fitting_sha256": "239a4d05fcc7e918655c531d7102615d776a319bd5b896996f236d3115adba80",
-  "rows_fitted": 137,
+  "phase_sha256": "3f5c57373bd31d4928faa77c8f7940da446cbd7923dd224552e828292dffda6d",
+  "fitting_sha256": "b1dfac6514ec6d239a9074b0fb083481f5f9cc6894a060b8d24d5a75240f6756",
+  "rows_fitted": 139,
   "reported_events": {
     "measurement": 101,
     "interval": 4,
-    "lower_limit": 32
+    "lower_limit": 32,
+    "upper_limit": 2
   },
-  "distinct_fitted_coordinates": 137,
-  "phase_rows": 162,
+  "distinct_fitted_coordinates": 139,
+  "phase_rows": 164,
   "section_counts": {
-    "complete": 101,
+    "complete": 103,
     "partial": 41
   },
   "section_completeness": {
     "sections": {
-      "complete": 101,
+      "complete": 103,
       "partial": 41
     },
     "phase_rows": {
-      "complete": 104,
+      "complete": 106,
       "partial": 58
     }
   },
-  "archive_records": 79,
-  "prior_phase_sha256": "06b37be7c66e709e65de95d274c47cf55ba7707540aaae2085063e64c0e2ec14",
+  "archive_records": 77,
+  "prior_phase_sha256": "b270074880b0b80c9d978724a81b7d5a476d21f5055b3f3676f45fade68b6c74",
   "source_sha256": {
     "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
     "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799",
     "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323",
-    "audits/hudson-1991/glass.csv": "a6f6ab0379275e320c8f25c9a13c75a7bd98592d734bdc316b3a0602592901f4"
+    "audits/hudson-1991/glass.csv": "8f81be6e0cc1632c7646ea7c5e2c80120ee1a9ebb5059237be68345d2b77b768"
   },
   "files": {
     "audits/hudson-1991/ibanez-provenance.json": "42a33f6b4adec8a6e2c38d07c0996669b01a34b2dfef45f969d339b4eb739593",
     "audits/hudson-1991/fissure.csv": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
-    "audits/hudson-1991/archive-magdalena.json": "564f67c515b074c11456794e80e046a4807c03a1fac38d2495f45bfc8e74333b",
-    "inputs/hudson-1991-fissure-reported.csv": "3cd2386fb34de16aadc1bc4139cf1bfdeab4ebabc8ea4513c720e91cff16aade",
-    "inputs/hudson-1991-fissure-fitting.csv": "239a4d05fcc7e918655c531d7102615d776a319bd5b896996f236d3115adba80",
-    "inputs/hudson-1991-phases.csv": "b270074880b0b80c9d978724a81b7d5a476d21f5055b3f3676f45fade68b6c74",
+    "inputs/hudson-1991-fissure-reported.csv": "2bff24674c1dc4bc99b17787a49c3271df2169161866ac37500f146193349ce4",
+    "inputs/hudson-1991-fissure-fitting.csv": "b1dfac6514ec6d239a9074b0fb083481f5f9cc6894a060b8d24d5a75240f6756",
+    "inputs/hudson-1991-phases.csv": "3f5c57373bd31d4928faa77c8f7940da446cbd7923dd224552e828292dffda6d",
     "sources/hudson-1991/terrestrial_measurements.csv": "28048f7436aa3f5fff04f6ad1461894b7d0b326ff7054667d6170029577eb15c",
     "sources/hudson-1991/lake_core_measurements.csv": "065c25b49c7d3842880420cbe9bc1be6cacfd6023bb4a2a7037bcf9c2750b00a",
-    "audits/hudson-1991/northern.csv": "500dbef09f68d0d38171145ef7bd7bd8c8de9044e77cc566b6b54f8a7ab2941b",
+    "audits/hudson-1991/northern.csv": "bd3e8f3ee27c9fb1dc7d885929963ee2532ce0022c9bde36925a45b214d6d9ce",
     "audits/hudson-1991/scasso.csv": "78d748a019ba4fd78c8360dd28dcfc3b2356d46e05bca72041094354aa0b6323",
-    "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799"
+    "audits/hudson-1991/scasso-layers.csv": "38ed29b9dcc89bda58d8e5153cbe721a6e6332325543c71e2839d84b877ea799",
+    "audits/hudson-1991/archive-epma.json": "5fb50b745d16bf2b8982b736b67a510b93c3727c019456f67f5c817aad0e886d"
   },
   "ledger": "audits/hudson-1991/fissure.csv",
   "ledger_sha256": "307cd6fcf3bbd996fbad2276767696186f5541026365a7e2df651d4df19343de",
@@ -68,6 +69,21 @@
     "Streeter et al. (2024), 10.3389/feart.2024.1433960": "bc8d6103a3d1a9c1456d01fc46e0439741fdec5e07225adc0adc183964bf9fc5",
     "Streeter (2024), DataCite JSON 10.60520/IEDA/113146": "87db41b131fd8198ce200e4caa565e896461fb69097a381130a28ed8045378bb",
     "Wils et al. (2020), 10.1029/2020JB019405": "186e0b827f623e255f6eaefa0d3fbf05da79cc11b35beae80a76dbf372cbcbd9",
-    "Fagel et al. (2021), 10.1016/j.quascirev.2021.107134": "cb6d4972b90fac895004519872ca38c7c0c375cca0f1dac55e88002ac9e75ff2"
-  }
+    "Fagel et al. (2021), 10.1016/j.quascirev.2021.107134": "cb6d4972b90fac895004519872ca38c7c0c375cca0f1dac55e88002ac9e75ff2",
+    "Streeter (2024), 10.60520/IEDA/113146, 3146-1_Tephra_Glass_DATA_Streeter_hudson.xlsx": "f5d41a3a45f590a8be015b71de32322c8bdfb057febe2469a15ccf1acd30c91b",
+    "Streeter et al. (2024), 10.3389/feart.2024.1433960, full HTML 30 December 2026": "076876eb40eae8e3e2cb0384a746f5f37603a8d0f8386f244f39eb77381234cb"
+  },
+  "prior_survey_sha256": "3cd2386fb34de16aadc1bc4139cf1bfdeab4ebabc8ea4513c720e91cff16aade",
+  "prior_fitting_sha256": "239a4d05fcc7e918655c531d7102615d776a319bd5b896996f236d3115adba80",
+  "prior_revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+  "principal_limits": [
+    {
+      "evidence_id": "H91-C-LM01a",
+      "interpreted_upper_cm": 11
+    },
+    {
+      "evidence_id": "H91-C-LM02",
+      "interpreted_upper_cm": 9
+    }
+  ]
 }

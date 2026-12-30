@@ -1,23 +1,23 @@
 {
   "cases": {
     "principal": {
-      "sha256": "577b036a746b3e238268f248df9b6c212900de1d631c6e8aeaff80c3ed4188ea",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths."
+      "sha256": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates."
     }
   },
   "accounts": "audits/calbuco-2015/VALLE_ULMOS.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
-  "fitting_sha256": "678c2a09b82d80a9b13ab038178716821672b64a368abc887af4690e8a092387",
+  "phase_sha256": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
+  "fitting_sha256": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98",
   "rows_fitted": 280,
   "distinct_fitted_coordinates": 280,
   "reported_events": {
     "interval": 54,
-    "measurement": 209,
+    "measurement": 202,
     "lower_limit": 8,
-    "upper_limit": 9
+    "upper_limit": 16
   },
   "acknowledgement": "Contains data supplied by UKRI.",
   "section_completeness": {
@@ -61,9 +61,9 @@
     "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "577b036a746b3e238268f248df9b6c212900de1d631c6e8aeaff80c3ed4188ea",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "678c2a09b82d80a9b13ab038178716821672b64a368abc887af4690e8a092387",
-    "inputs/calbuco-2015-phases.csv": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98",
+    "inputs/calbuco-2015-phases.csv": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
     "audits/calbuco-2015/archive-huechulafquen.json": "8da3504ed0622b03b6839c2731865394e9cef15c388d106d4a15b77daf2cee08",
     "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
   },
@@ -71,5 +71,38 @@
     "complete": 271,
     "partial": 9
   },
-  "prior_phase_sha256": "61d8f5b13d8666b9be8f46e3c66dcb16ba77d8b5c9a2bbe44d9c5b170eeb7292"
+  "prior_phase_sha256": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
+  "prior_survey_sha256": "577b036a746b3e238268f248df9b6c212900de1d631c6e8aeaff80c3ed4188ea",
+  "prior_fitting_sha256": "678c2a09b82d80a9b13ab038178716821672b64a368abc887af4690e8a092387",
+  "prior_revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+  "principal_limits": [
+    {
+      "evidence_id": "V-CAL073",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL074",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL075",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL076",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL077",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL078",
+      "interpreted_upper_cm": 0.1
+    },
+    {
+      "evidence_id": "V-CAL079",
+      "interpreted_upper_cm": 0.1
+    }
+  ]
 }

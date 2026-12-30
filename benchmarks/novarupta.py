@@ -477,6 +477,30 @@ def kashvik_beds():
                    SectionCompleteness="complete")
 
 
+def kodiak_road_soils():
+    """Add disjoint sampled ash horizons, excluding unsampled gaps and buried soils."""
+    for row in read_csv(AUDIT / "road-soils.csv"):
+        key = row["SectionID"]
+        inches = 0
+        previous = 0
+        for span in row["Depths_in"].split(" and "):
+            top, base = map(int, span.split("–"))
+            if not previous <= top < base:
+                raise ValueError(f"Check ash horizons at {key}")
+            inches += base - top
+            previous = base
+        cm = Decimal("2.54") * inches
+        if cm != Decimal(row["Minimum_cm"]):
+            raise ValueError(f"Check Kodiak minimum at {key}")
+        locator = row["Source"] if key == "RW-SH" else "Table 4 " + row["Source"]
+        source = (f"Rieger and Wunderlich (1960), {locator}. {row['Horizon']} at {row['Depths_in']} in only. "
+                  f"Conditional preserved ash minimum. {row['Position_proxy']}.")
+        obs = observation(dict(id=key, site=row["Site"], longitude=row["Lon"],
+                               latitude=row["Lat"], reference=source), ">" + str(cm))
+        yield dict(phase(obs, key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness="partial")
+
+
 def coastal_beds():
     """Keep the scaled English Bay bed separate from the Naknek overnight minimum."""
     for row in read_csv(AUDIT / "coastal-readings.csv"):
@@ -581,6 +605,7 @@ def build():
         raise ValueError("Recheck Baked Mountain tentative beds in Fig. 20")
     tentative["PhaseAttribution"] = "ambiguous"
     current_parts.extend(coastal_beds())
+    current_parts.extend(kodiak_road_soils())
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)

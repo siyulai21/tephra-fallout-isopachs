@@ -1,36 +1,37 @@
 {
   "cases": {
     "principal": {
-      "sha256": "1725b83a53618e9c780524aa525bbb32e6c7ac6b69ddd8429c7af017b83dd8e8",
-      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals. The 12 inch Galatea School lapilli bed adds a sixth soil minimum. Use six section minima from Kepa Road and the Chernet logs, excluding flow deposits. Use the 1 mm Pup 6_06 white bed without reworked tails. Hold TAN1613 Group 1 after the Waimihia revision."
+      "sha256": "0bedb0c62ead5f22d4ba090e2adce958d84be6f51bbfa9b74d265c594e74ae3f",
+      "definition": "Taupō Unit Y airfall. Add lake beds including late cloud ash and compacted marine Tp, with a minimum at the core top. Exclude ignimbrite and secondary deposits. Five additional partial soil profiles preserve minimum Unit Y totals. The 12 inch Galatea School lapilli bed adds a sixth soil minimum. Use six section minima from Kepa Road and the Chernet logs, excluding flow deposits. Use the 1 mm Pup 6_06 white bed without reworked tails. Hold TAN1613 Group 1 after the Waimihia revision. Buried Taupō Pumice formations on the Kaingaroa Plateau supply conditional ceilings only."
     }
   },
   "accounts": "audits/taupo-232/PHASES.md",
   "previous_audit": "audits/taupo-232/phase-provenance.json",
   "phase_register": "inputs/taupo-232-phases.csv",
-  "phase_sha256": "e2c0e0dbadf5ed5a0398711aa3989674c7442112ccac4c5db200ec8b7d0ef84e",
-  "fitting_sha256": "9ed388d31cdf57ac665c7d63f5b2b36cde828416513b9a721cfd52a81b0f6697",
-  "rows_fitted": 275,
+  "phase_sha256": "2671160815fffb46c1e158861dc9cd093e8c4871ac0d76f4b0c16310f27bd5e5",
+  "fitting_sha256": "c96430b75a1185c24230bea3d062c43e5e91fb8385a3a5ceadf2012d525e3547",
+  "rows_fitted": 306,
   "reported_events": {
     "lower_limit": 261,
     "interval": 2,
-    "measurement": 12
+    "measurement": 12,
+    "upper_limit": 31
   },
   "rijkse_sha256": "7767d4262354cb517c42fdb89669b0013271e7d12c6250fbb813e37ca42317fe",
-  "phase_rows": 1345,
+  "phase_rows": 1376,
   "section_counts": {
     "partial": 270,
-    "complete": 14
+    "complete": 45
   },
-  "distinct_fitted_coordinates": 275,
+  "distinct_fitted_coordinates": 306,
   "section_completeness": {
     "sections": {
       "partial": 270,
-      "complete": 14
+      "complete": 45
     },
     "phase_rows": {
       "partial": 1331,
-      "complete": 14
+      "complete": 45
     }
   },
   "source_sha256": {
@@ -44,15 +45,18 @@
     "10.1016/j.quascirev.2020.106500 accepted manuscript 2292/52807": "1f5c0e790f8c93b841632bbdc3cb449a1f90eb4c4fd190133bf5b7a74371a0e1",
     "10.1016/j.quascirev.2020.106500 mmc2.xlsx": "2404f0f23bfcee809741b30cdcdf20ce74936e6917429e14981b18f0c45b0926",
     "10.1016/j.quascirev.2024.108942 PDF 2292/71754": "49839b5650728d60104a00a1f3c09fcf71858be738910651663fcc4a744708e1",
-    "10.1016/j.quascirev.2020.106500 mmc6.xlsx": "867957a88e1d88571efa15214fcad72ebc8fcd24ba1a0001cfd1c719f4e09dcf"
+    "10.1016/j.quascirev.2020.106500 mmc6.xlsx": "867957a88e1d88571efa15214fcad72ebc8fcd24ba1a0001cfd1c719f4e09dcf",
+    "audits/taupo-232/pullar.csv": "21ba2d1d495976ccb3075df0409814b07c9ab6a6a1d1db0403a01473348f3e5b",
+    "https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll2/id/165/download": "9939d0833e3b850c29bfaaf01cd3bbe30c4b051fc15cc3141344ae6d00ef89fd"
   },
   "files": {
-    "inputs/taupo-232-phases.csv": "e2c0e0dbadf5ed5a0398711aa3989674c7442112ccac4c5db200ec8b7d0ef84e",
-    "inputs/taupo-232-expanded-reported.csv": "1725b83a53618e9c780524aa525bbb32e6c7ac6b69ddd8429c7af017b83dd8e8",
-    "inputs/taupo-232-expanded-fitting.csv": "9ed388d31cdf57ac665c7d63f5b2b36cde828416513b9a721cfd52a81b0f6697",
+    "inputs/taupo-232-phases.csv": "2671160815fffb46c1e158861dc9cd093e8c4871ac0d76f4b0c16310f27bd5e5",
+    "inputs/taupo-232-expanded-reported.csv": "0bedb0c62ead5f22d4ba090e2adce958d84be6f51bbfa9b74d265c594e74ae3f",
+    "inputs/taupo-232-expanded-fitting.csv": "c96430b75a1185c24230bea3d062c43e5e91fb8385a3a5ceadf2012d525e3547",
     "audits/taupo-232/vucetich.csv": "5f66191418b1b5b41a60b218fd7802f2052f9603f42028baec6c1d9861d4c74d",
     "audits/taupo-232/tongariro.csv": "b7f4765c1d77913a973784f7a54a177e86fc6954b62f73f1fcd65caaeab25d2b",
-    "audits/taupo-232/pacific.csv": "4485be5da3dbfd17ba9ec52c822d5170da9be3873f84c31a702185703096a38e"
+    "audits/taupo-232/pacific.csv": "4485be5da3dbfd17ba9ec52c822d5170da9be3873f84c31a702185703096a38e",
+    "audits/taupo-232/pullar.csv": "21ba2d1d495976ccb3075df0409814b07c9ab6a6a1d1db0403a01473348f3e5b"
   },
   "before_tongariro": {
     "revision": "0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe",
@@ -69,5 +73,140 @@
       "inputs/taupo-232-expanded-reported.csv": "5e33ce3f5f622897317c22db6f558d4bacf275e7cf4565a34d48691980fcbcca",
       "inputs/taupo-232-expanded-fitting.csv": "a1344d7125ea25fe23e2bb71292b94ce497277a03132b0bd79b2def15e9ba267"
     }
-  }
+  },
+  "before_pullar": {
+    "revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+    "files": {
+      "inputs/taupo-232-phases.csv": "e2c0e0dbadf5ed5a0398711aa3989674c7442112ccac4c5db200ec8b7d0ef84e",
+      "inputs/taupo-232-expanded-reported.csv": "1725b83a53618e9c780524aa525bbb32e6c7ac6b69ddd8429c7af017b83dd8e8",
+      "inputs/taupo-232-expanded-fitting.csv": "9ed388d31cdf57ac665c7d63f5b2b36cde828416513b9a721cfd52a81b0f6697"
+    }
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "P80-03",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-04",
+      "interpreted_upper_cm": 55
+    },
+    {
+      "evidence_id": "P80-05",
+      "interpreted_upper_cm": 60
+    },
+    {
+      "evidence_id": "P80-06",
+      "interpreted_upper_cm": 20
+    },
+    {
+      "evidence_id": "P80-07",
+      "interpreted_upper_cm": 55
+    },
+    {
+      "evidence_id": "P80-08",
+      "interpreted_upper_cm": 55
+    },
+    {
+      "evidence_id": "P80-09",
+      "interpreted_upper_cm": 40
+    },
+    {
+      "evidence_id": "P80-15",
+      "interpreted_upper_cm": 95
+    },
+    {
+      "evidence_id": "P80-18",
+      "interpreted_upper_cm": 70
+    },
+    {
+      "evidence_id": "P80-19",
+      "interpreted_upper_cm": 25
+    },
+    {
+      "evidence_id": "P80-20",
+      "interpreted_upper_cm": 60
+    },
+    {
+      "evidence_id": "P80-21",
+      "interpreted_upper_cm": 70
+    },
+    {
+      "evidence_id": "P80-22",
+      "interpreted_upper_cm": 35
+    },
+    {
+      "evidence_id": "P80-27",
+      "interpreted_upper_cm": 100
+    },
+    {
+      "evidence_id": "P80-28",
+      "interpreted_upper_cm": 85
+    },
+    {
+      "evidence_id": "P80-29",
+      "interpreted_upper_cm": 80
+    },
+    {
+      "evidence_id": "P80-30",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-31",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-35",
+      "interpreted_upper_cm": 120
+    },
+    {
+      "evidence_id": "P80-37",
+      "interpreted_upper_cm": 75
+    },
+    {
+      "evidence_id": "P80-77",
+      "interpreted_upper_cm": 80
+    },
+    {
+      "evidence_id": "P80-78",
+      "interpreted_upper_cm": 130
+    },
+    {
+      "evidence_id": "P80-84",
+      "interpreted_upper_cm": 55
+    },
+    {
+      "evidence_id": "P80-85",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-86",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-87",
+      "interpreted_upper_cm": 50
+    },
+    {
+      "evidence_id": "P80-88",
+      "interpreted_upper_cm": 50
+    },
+    {
+      "evidence_id": "P80-89",
+      "interpreted_upper_cm": 40
+    },
+    {
+      "evidence_id": "P80-90",
+      "interpreted_upper_cm": 60
+    },
+    {
+      "evidence_id": "P80-91",
+      "interpreted_upper_cm": 65
+    },
+    {
+      "evidence_id": "P80-92",
+      "interpreted_upper_cm": 85
+    }
+  ],
+  "pullar_review": "audits/taupo-232/PULLAR.md"
 }
