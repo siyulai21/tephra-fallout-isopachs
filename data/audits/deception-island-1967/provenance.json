@@ -1,0 +1,58 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "December 1967, both Telefon Bay centres. Whole airfall or disjoint fall below, within and above the yellow bed at the same section. Exclude constructional cone sections and later redistribution.",
+      "sha256": "01bcebdafd9f1cd29848911f4487e9a2959e8674142ce37fc957e4621cef6689"
+    }
+  },
+  "fitting_sha256": "01bcebdafd9f1cd29848911f4487e9a2959e8674142ce37fc957e4621cef6689",
+  "rows_fitted": 90,
+  "distinct_fitted_coordinates": 90,
+  "phase_units": [
+    "Below",
+    "Yellow",
+    "Above"
+  ],
+  "ambiguous_phase_rows": [
+    "Log-B-Below",
+    "Log-B-Yellow",
+    "Log-B-Above"
+  ],
+  "reported_events": {
+    "measurement": 89,
+    "upper_limit": 1
+  },
+  "vent_lonlat": [
+    -60.63787,
+    -62.921442
+  ],
+  "vent_basis": "Baker et al. (1975) Fig. 15 land centre. Test island and midpoint separately.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 90,
+      "partial": 0
+    },
+    "phase_rows": {
+      "complete": 108,
+      "partial": 0
+    }
+  },
+  "source_sha256": {
+    "https://nora.nerc.ac.uk/id/eprint/509208/": "4ee95e8a13680f2ff44ec464e639fef0d619aaaf2c6fcb11b47bc0327e38fc3a",
+    "10.1007/s00445-017-1186-9": "4dbd5cea31573543a0c7b101baa9d91eb1e51c1cc6d34332c43578f91038125d",
+    "https://nora.nerc.ac.uk/id/eprint/539689/": "3d70b93fdd2e200b13c82b29d40eab9601fbc69baaecd68cc9b28120fc543d1e",
+    "https://repositorioantartica.umag.cl/handle/20.500.11894/359": "17aa54442ab72c222863d7b6215999f643bae3b9a59955276e37b0be3acadfb2",
+    "https://repositorioantartica.umag.cl/handle/20.500.11894/121": "9e215704edc25c6ea1422b94d043bd9382da0d7a6e8f769239e2e490cb214843",
+    "10.1038/nature11391": "44ca71a44d3413a0b5dc16092aa3de5e47da7ec90326a96192f3ef061bd8b6ab",
+    "NORA 15799": "eda32d5e9324a75136da482b958e3dbcc53210deaa44664b84a4ec7740fa9908",
+    "NORA 19349": "1f995c325667018ee483163ac9ab9f2c322b154edd2b8dae648b2d947ab1ebc1",
+    "10.1016/j.jvolgeores.2022.107516": "ccb19566a87b9724f400dc4905a6fc2201ea2a2e6173aaec143d844576665610"
+  },
+  "files": {
+    "inputs/deception-island-1967-reported.csv": "01bcebdafd9f1cd29848911f4487e9a2959e8674142ce37fc957e4621cef6689",
+    "inputs/deception-island-1967-phases.csv": "fcfe6d47e97e434175d385833242ba795e711e5b0de69fa14927c810c2bf79b9",
+    "audits/deception-island-1967/stations.csv": "1fcb576d99c40ceb9dada82e8983ccb0224faaf12e92aba3b7185cdf0967893f",
+    "audits/deception-island-1967/logs.csv": "00100fff8bbb1c2a7848d9c22b0482a718f12fa39ad2d09013edce36c2dabb4a"
+  }
+}
