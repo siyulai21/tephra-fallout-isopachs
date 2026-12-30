@@ -28,8 +28,8 @@ These four have distinct map positions and no established reuse of one of the re
 | Sketch | Map pixel | Approximate position E, N | Reason to hold |
 |---|---|---|---|
 | Fig. 4A, Loc. 1 | 856,1166 | 143.320, 42.307 | The upper band occupies only a few tens of pixels in a 30 m section. S068 is 0.85 km away. |
-| Fig. 4C, Loc. 3 | 746,1139 | 143.232, 42.322 | Roughly 0.55 m near Nakarakko. S006 gives 61 cm at 0.79 km. |
-| Fig. 9A, Loc. 4 | 611,794 | 143.123, 42.529 | Roughly 0.55 m on the Nakano River. KS79-09 and KS79-08 lie within 1 km with very different widths. The older comparison in Fig. 9B cannot establish a new exposure. |
+| Fig. 4C, Loc. 3 | 746,1139 | 143.232, 42.322 | Roughly 0.55 m near Nakarakko (about 57 px, 104 px/m). S006 gives 61 cm at 0.79 km. |
+| Fig. 9A, Loc. 4 | 611,794 | 143.123, 42.529 | Roughly 0.55 m on the Nakano River (about 55 px, 99 px/m). KS79-09 and KS79-08 lie within 1 km with very different widths. The older comparison in Fig. 9B cannot establish a new exposure. |
 
 ## Position check
 
@@ -45,7 +45,7 @@ east, north = 142.75 + .75*u, 42 + 50/60 - .5*v
 lon, lat = Transformer.from_crs(4301, 4326, always_xy=True).transform(east, north)
 ```
 
-The historical Tokyo datum is an assumption. Compare label centres with the [GSI address search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=新吉野駅), using ellipsoidal WGS84 distances. None of these six checks set the transformation.
+Apply the transformation to unrounded coordinates. The historical Tokyo datum is an assumption. Compare label centres with the [GSI address search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=新吉野駅), using ellipsoidal WGS84 distances. None of these six checks set the transformation.
 
 | GSI search | Pixel | GSI E, N | Corrected km | Printed km |
 |---|---|---|---:|---:|
