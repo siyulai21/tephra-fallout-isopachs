@@ -44,7 +44,7 @@ Unassigned excess with sparse beds (O, P, Q). The same field can carry those bed
 | [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.07012 | 60.9% |
 | [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.1298 | 26.2% |
 
-All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The shared origin is Hōei crater 1. The early pumice came from lower craters 2 and 3. Tsuya’s eight sums and twelve minima constrain sections because the transition across B is uncertain. C and H depend on extrapolation offshore.
+All 63 complete sections constrained unassigned fallout. 40 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. The shared origin is Hōei crater 1. The early pumice came from lower craters 2 and 3. Ten GSJ logs preserve pumice beneath scoria. These and Tsuya’s contacts constrain local totals because the transition across B is uncertain. C and H depend on extrapolation offshore.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 

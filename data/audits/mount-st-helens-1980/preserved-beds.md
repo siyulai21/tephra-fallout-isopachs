@@ -2,7 +2,7 @@
 
 [Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/mount-st-helens-1980-steward-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
 
-This audit records the 217-site edition. The [subsequent resurvey audit](cutler.md) adds 52 sites, including five more locations identified from the typography of Table A.1.
+The historical survey below records the 217-site edition. See [Hidden Lake](#hidden-lake-deep-idaho) for the latest addition. The [subsequent resurvey audit](cutler.md) adds 52 sites, including five more locations identified from the typography of Table A.1.
 
 The 217-site survey adds [one conditional minimum at Chatcolet Lake](#the-deep-chatcolet-lake-bed) to the 216-site Ritzville edition. The [receipt](chatcolet-provenance.json) records the input hashes.
 
@@ -29,6 +29,10 @@ WGS84 geodesic distances are 435.07 km from the vent and 2.60 km from the closes
 **Other sites.** The deep Round Lake ash and overburden means changed from 4.0 and 42.5 mm to 9.5 and 3.2 mm. Fig. 8 labels a middle-of-lake bar but the loss of cover, possible scour and uncertain repeat sampling leave the direction of change unresolved. The transported sediments at Beedle Point and O’Gara Bay (Figs. 10–11) also lack a convincing separation of direct settling from local redistribution. Retain these records outside the fit. A core-specific recovery log or independent check on focusing could change that decision.
 
 **Search on 30 December 2026 UTC.** Rechecked the 26 Table 3 entries against the Skille survey and followed HL, RL, Beedle Point and O’Gara Bay through the figure and appendix records. The USGS downloads for [OFR 93-656](https://doi.org/10.3133/ofr93656) and [Bulletin 1640](https://doi.org/10.3133/b1640) remained inaccessible. The [Dryad forest record](https://doi.org/10.5061/dryad.j2k54s8) describes vegetation cover and identifies only the Pacific Northwest in DataCite. The workbook was inaccessible. An OpenAlex search for the Pullman and Moscow dark and light layers returned [PP 1397](https://doi.org/10.3133/pp1397) and a field guide. Other queries for Bateridge, Packwood, Ritzville and Yakima hit the rate limit. The [timed collections](reinspection/TIMING.md) and [grain-size splits](#seventeen-more-stations-with-grain-size-evidence-for-mixed-fallout) still leave no additional thickness uniquely tied to a pulse.
+
+**Sensitivity and predictions.** Single predicts 1.11 cm at Hidden Lake against the conditional 0.63 cm minimum. The 0.5 cm contour encloses 220 of 292 sections. Single changes from 1.152172 to 1.152170 km³ and Joint from 0.999978 to 1.001817 km³, with 0.18906 in A3 and 0.81276 unassigned. Moving the proxy 450 m in each cardinal direction gives 1.15215–1.15220 and 1.00175–1.00180 respectively. Treating 0.63 cm as the complete fall instead gives 1.14886 and 0.99901.
+
+Published spatial block mean absolute log error for measured totals rises from 1.090 to 1.300 for Single and from 0.976 to 1.144 for Joint. Regrouping the test sections explains nearly all of this. Under the [same revised folds](../glacier-peak-g/README.md#where-the-volume-comes-from), Single changes from 1.3004 to 1.3001 on 183 common measurements and Joint from 1.1436 to 1.1444 on 141. The 59 common distal measurements retain errors of 1.7377 and 2.1146. With the Hidden Lake block withheld, the shortfalls against its minimum are 0.181 and 0.012 in log units.
 
 ## Two deep Lake Coeur d’Alene profiles
 

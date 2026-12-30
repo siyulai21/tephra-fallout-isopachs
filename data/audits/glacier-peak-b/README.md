@@ -86,6 +86,21 @@ The locations reproduce the prose offsets to the precision of a locality. No fie
 
 Searching all measured sections for pumice, late Pleistocene tephra and layers G and B found no further site-specific G or B widths. Section 3 unit 1 is reworked colluvium. Section 12 includes pumice-bearing flows. The eastern White Chuck cinder cone mantle reaches 50 cm locally, but p. 58 leaves the number and identity of contributing eruptions unresolved. Page 61 gives altitude limits on the northern, southern and eastern flanks. Neither these occurrences nor the regional values in table 1 or figures 3 and 19 provide individual widths. The 1981 Washington thesis (QE3 B416j 1981), Bégét's later field reports and the original several dozen stations mentioned on p. 7 remain leads for other logs or better positions.
 
+## Map and validation
+
+**Single increases from 15.77 to 36.51 km³.** The 0.5 cm contour encloses 22 of 30 sections. The farthest 1 cm vertex moves from 577 km at 110° to 953 km at 85° (WGS84), with sparse control to the east. The 8 cm reach extends from 132 to 292 km. The 256 cm contour reaches 4.45 km. The model tail below 0.595 cm grows from 6.29 to 17.15 km³ (47.0%). The [radius check](../glacier-peak-g/README.md#where-the-volume-comes-from) puts 18.22 km³ (49.9%) beyond the outermost section radius of 963.27 km, up from 4.19. This overlaps the tail. Both fields still overshoot the [conditional Yellowstone check](../glacier-peak-g/README.md#southeast-transects) in combination.
+
+| Section | Observed cm | Fitted cm | Volume without that section (km³) |
+|---|---:|---:|---:|
+| 1 Carne Mountain | 40 | 78.6 | 39.94 |
+| 2 Buck Creek Pass | 120 | 123.8 | 36.95 |
+| 4 Chocolate Glacier | >200 | 263.4 | 36.88 |
+| 15 Chocolate Creek | 210 | 210.5 | 37.15 |
+
+Omitting both Chocolate sections together gives 21.81 km³. The small individual changes conceal this dependence. Shifting all four sites in each cardinal direction (1 km for §1, 300 m elsewhere) gives 36.14–36.89. Treating §§1–2 as partial yields 38.57. At §15, multiplying by cos(20°) gives 36.41 and removing the basal 8 cm gives 36.45.
+
+Spatial block mean absolute log error on measured sections rises from 0.726 (11/14 scored) to 1.135 (12/17). Training data outside the block containing the new sections cannot support a prediction there for any of the four. Distal measured error rises from zero on one site to 1.152 on five. With the [same revised folds](../glacier-peak-g/README.md#where-the-volume-comes-from) for both editions, 12 matched measurements worsen from 0.876 to 1.135 in blocks and five from 1.061 to 1.152 in the outer test. Block errors improve for two ranges (1.341 to 0.914) and nine ceilings (0.771 to 0.596). The expanded footprint remains poorly tested along its long axis.
+
 ## Earlier map and validation
 
 The [previous 26-section fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/eruptions/glacier-peak-b/README.md) gave 15.77 km³, including 6.29 km³ in the tail. Its spatial validation omitted the western block for lack of support, and the score covered 11 of 14 measurements. See the [earlier map checks and conditional trials](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/data/audits/glacier-peak-b/README.md#map-and-validation). The current register supersedes those trial positions at Carne Mountain and Chocolate Glacier.

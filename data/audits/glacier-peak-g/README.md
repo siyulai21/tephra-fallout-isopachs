@@ -32,7 +32,24 @@ The [paired logs and historical positions](../glacier-peak-b/README.md#proximal-
 
 The register contains 28 measurements, eight ranges, ten ceilings and five minima. The two Marias laminae supply one of these measurements. Results and sensitivity values below for **48 sections** describe the [previous reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/eruptions/glacier-peak-g/README.md).
 
-## Earlier field changes
+## Where the volume comes from
+
+**The three new sections reduce Single from 70.91 to 33.02 km³.** The 1 cm contour encloses 46 of 51 sections. Its farthest vertex contracts from 1,624 km at 115° to 1,303 km at 106° (WGS84). The 2 and 8 cm contours extend farther, from 302 to 385 km and from 64 to 101 km respectively. The 1–128 cm contours close. The broad thin deposit still drives most of the volume.
+
+| Partition of the whole deposit | Previous km³ | Revised km³ | Revised share |
+|---|---:|---:|---:|
+| Model tail below 1.189 cm | 54.43 | 23.69 | 71.7% |
+| Beyond the farthest section radius of 864.95 km | 55.43 | 22.38 | 67.8% |
+
+These partitions overlap. For the second row and the [B comparison](../glacier-peak-b/README.md#map-and-validation), take the largest section radius from [polarLocation](../../../docs/prediction.js). On each edition's [Single grid](../../../docs/fits/glacier-peak-g.bin), integrate fieldThickness in cm times r dr dθ × 10⁻⁵ inside that circle (projected km and radians). Clip the outer cells at the radius and subtract the integral from the published km³. Three and five Gauss–Legendre nodes per axis agree within 0.001 km³ on each quantized grid. The radius ignores gaps in directional coverage even inside the circle.
+
+**Local checks.** Predictions in cm meet both minima at Carne (109.9 vs >70) and Buck (146.7 vs >100) and exceed Chocolate Creek (254.4 vs 180). Pettit falls from 1.64 to 1.06 against 0.8. Wildcat still gives 2.01 against a 0.1 ceiling and Elkwater 0.36 against 2. Omitting §1, §2 or §15 individually gives 30.27, 38.53 or 31.40 km³. Moving the new sites together in each cardinal direction (1 km for §1 and 300 m elsewhere) gives 32.40–33.66. Using the rounded S1 u08 position gives 32.81. Multiplying §15 by cos(20°) gives 33.04. These alternatives test individual assumptions.
+
+**Prediction away from measured sections.** Published spatial block mean absolute log error rises from 0.829 to 1.246 (27 to 28 measurements). All three new readings fall in block 2. Without them the error at §15 is 3.912, about a factor of 50. Distal measured error changes from 0.748 to 0.745.
+
+To isolate changes in the training data, apply the revised section folds to both editions. Withhold the same original IDs in [the baseline](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d5378a14cd7031938a7c296a01934a7762dc7dfa) and withhold new sections with their block in this edition. Reconstruct each training set at 161 × 240 and average absolute log distances to the admissible values for original sections scored in both runs, separately by observation type. For G, block error rises from 0.763 to 1.147 on 27 measurements and falls from 0.421 to 0.302 on three minima. The six matched outer measurements improve from 0.787 to 0.745. The lower volume still leaves substantial geographic uncertainty.
+
+## Field changes
 
 **25 verified changes** in the [previous phase register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d5378a14cd7031938a7c296a01934a7762dc7dfa/data/inputs/glacier-peak-g-phases.csv), including source attributes in Reference. Count site coordinates as pairs and omit repeat exports. Numbers refer to S1.
 
@@ -48,7 +65,7 @@ The register contains 28 measurements, eight ranges, ten ceilings and five minim
 
 ## Southeast transects
 
-Pettit (666 km, 131°) extends the Idaho bog line (525–551 km, 130–134°). Burnt Knob (538 km, 118°), Pintler (636 km, 111°) and Kearns (696 km, 113°) lie closer to the farthest modeled 1 cm reach at 115°. Use initial WGS84 bearings. All three additions remain tentative G. Both ceilings assume the entire local G fall was retained within the package. Loss or an unrelated marker invalidates them.
+Pettit (666 km, 131°) extends the Idaho bog line (525–551 km, 130–134°). Burnt Knob (538 km, 118°), Pintler (636 km, 111°) and Kearns (696 km, 113°) lay closer to the earlier 1 cm axis at 115°. Use initial WGS84 bearings. All three additions remain tentative G. Both ceilings assume the entire local G fall was retained within the package. Loss or an unrelated marker invalidates them.
 
 * **Pettit.** [Shapley & Finney (2015)](https://doi.org/10.1007/s10933-015-9826-6), pp. 313–316, fig. 3, report about 8 mm of U1 facies D above separate U2 turbidites. G is presumptive here. The direct confirmation refers to Upper Cramer, where a thickness is still needed. Use [PTT07-1A](../Mazama/bounds-and-ranges.csv) once for the composite. The previous fit gave 1.64 cm. Omitting Pettit then gave 75.92 km³.
 * **Pintler.** S1 no. 55 (Pintlar, possible B and G) and [Neotoma 14923, lithology 6852](https://api.neotomadb.org/v2.0/data/datasets/14923/lithology) agree on location and depth. The 931–933 cm tephra bounds G at 2 cm. [Control 31843](https://api.neotomadb.org/v2.0/data/sites/9989/chronologies) uses a nominal 1 cm. WIS-2182 lies 105 cm above the marker centre versus 5 cm in S3.
@@ -56,6 +73,15 @@ Pettit (666 km, 131°) extends the Idaho bog line (525–551 km, 130–134°). B
 * **Yellowstone Lake.** [Morgan et al. (2023)](https://doi.org/10.1130/B36190.1), Fig. 2 and pp. 552, 554, 561, report **1–2 mm each** at YL16-1A (dome, 2 m) and YL92-1A (Frank–Dot, FD-II, 8.54 m). The authors infer sediment loss from the dome. Frank–Dot has small offsets and only 3 cm of core below the ash. Its [S2](https://doi.org/10.1130/GSAB.S.19497224) depth exceeds recovery. Avoid duplicating FD2-92. Neither age nor mean chemistry resolves the eruptions. The two K₂O means (3.36 and 3.24 wt%) fall among Kuehn's proximal G means, while FeO at Frank–Dot (1.16 wt%) resembles B. Obtain individual analyses before splitting the beds. See the [regional field notes before the Sheep Mountain correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/73319eb8abb679f20f512776f26472d1ffb726b9/data/audits/glacier-peak-g/GREATER-YELLOWSTONE.md).
 
 **Check the two fits against one bed per core.** If each bed preserves all local G and B at comparable packing, **G + B ≤ 2 mm** there regardless of the split. At Morgan S1 positions (918–920 km, 112°), the previous 48-section G and 26-section B fields gave 15.64 + 5.39 mm at the dome and 15.66 + 5.35 mm at Frank–Dot. Both sums are about 10.5 times the upper end. At most 9.5% of that combined thickness could be in the bed. No such loss is established. A separate missed horizon would also break the assumption. The [B register](../glacier-peak-b/README.md) conditionally uses the two ranges and six ~1 cm Wyoming B-or-G readings (Kuehn S1 126–129, 131–132). Keep these as conditional checks on G. One unresolved layer supplies no independent second measurement.
+
+For the revised fields, evaluating both grids at the same Morgan S1 coordinates gives the following check.
+
+| Yellowstone Lake core | Longitude, latitude | G (mm) | B (mm) | Sum (mm) | Sum / 2 mm |
+|---|---|---:|---:|---:|---:|
+| Dome YL16-1A | −110.35315, 44.53971 | 12.96 | 6.03 | 18.99 | 9.5 |
+| Frank–Dot YL92-1A | −110.3954, 44.439 | 12.87 | 5.88 | 18.75 | 9.4 |
+
+The discrepancy persists even under the most generous split of each preserved bed. The B fit already uses those ranges conditionally, so the sums provide a consistency check only. No second thickness enters G.
 
 ## Idaho bogs
 S1 p. 1 gives **5, 3 and 3 cm**. S2 explicitly identifies UA1353 and UA1354 as distal G. Mean glass CaO is 1.21 and 1.23 wt% respectively, within the range of the four proximal G sample means (1.18–1.24) and below the four B means (1.40–1.42). This cross-check addresses origin. It cannot establish whether material accumulated later in the basins.

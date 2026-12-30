@@ -1,8 +1,10 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-[Banff area, Alberta](BANFF.md) · Four buried beds bring the survey to 396 sites and the register to 609 readings at 405 sections. Only the Cascade profile has a local magnetite check on the lower layer.
+[Layer O on Glacier Peak](README.md#layer-o-on-glacier-peak) adds four local totals with no resolved pulse. The two measurements, one interval and one ceiling bring the register to 614 rows at 410 sections.
 
-**Current primary survey** · [396 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
+[Banff area, Alberta](BANFF.md) · Four buried beds brought the survey to 396 sites and the register to 609 readings at 405 sections. Only the Cascade profile has a local magnetite check on the lower layer.
+
+**Current primary survey** · [401 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
 
 The [four distal records](LAKE-TRANSECT.md) extend the [preceding survey](SYCAN.md) to 605 readings at 401 sections. The two lake ceilings assume retention of the initial fall. In particular the 85 cm enclosure at Beauvais Lake revises the 26 December decision below. The pulse at each of the four sites remains unresolved.
 
