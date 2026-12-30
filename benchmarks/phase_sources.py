@@ -2745,6 +2745,13 @@ def verify_companions():
                     opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
                 if slug == "shikotsu-1":
                     positions = SHIKOTSU_POSITIONS
+                    # S139 matches a sample interval in an unidentified horizon.
+                    sample = original["S139"]
+                    xy = (Decimal(sample["Lon"]), Decimal(sample["Lat"]))
+                    if ("S139" in current or Decimal(sample["Thickness"]) != 14
+                            or xy != (Decimal("141.772222222"), Decimal("43.171388889"))):
+                        raise ValueError("Check the Midorigaoka sample against GSJ feature 139")
+                    opening_xy.remove(xy)
                 if slug == "ytt":
                     positions = sonne_positions() | CHALA_POSITION
                 for key, (before, after) in positions.items():

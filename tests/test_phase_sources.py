@@ -894,9 +894,14 @@ def test_hudson_two_falls_and_partial_columns():
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     local = {f"H91-T-CCL1_S0{i}-{unit}" for i in (1, 2, 3) for unit in ("basal", "upper")}
     assert set(design(table, phases).unresolved) == interim | local
-    assert len(strict.unresolved) == 76
+    unresolved = {k for k, row in p.items() if row["PhaseAttribution"] == "unknown"}
+    assert set(strict.unresolved) == unresolved | interim
+    for key in ("H91-T-LS_G02", "H91-T-LS_G03"):
+        assert p[key]["Phases"] == p["H91-T-LS_G01"]["Phases"]
+        assert key not in strict.unresolved
     assert strict.operators.count(((0,), (0, 1, 2, 3, 4))) == 1
-    assert strict.operators.count(((1, 2, 3, 4), (0, 1, 2, 3, 4))) == 37
+    linked = inv.rows(inv.DATA / "audits/hudson-1991/horizon-links.csv")
+    assert strict.operators.count(((1, 2, 3, 4), (0, 1, 2, 3, 4))) == 17 + len(linked)
     assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")

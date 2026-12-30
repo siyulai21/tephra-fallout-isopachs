@@ -30,12 +30,12 @@ Unassigned excess with sparse beds (I). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 5.436 | 61.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.488 | 40.1% |
-| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.488 | 40.1% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 3.948 | 70.0% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Joint) | 5.492 | 62.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Subtotal) | 1.491 | 40.1% |
+| [II-A+II-B+II-C+II-late](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/II-A%2BII-B%2BII-C%2BII-late) | 1.491 | 40.1% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991/Unassigned) | 4.001 | 70.5% |
 
-All 103 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 49.9% weight in log thickness. The estimate uses 100 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. Glass at 16 stations supports II. Four of those sites anchor correlations to 20 other lake and pasture logs. A contribution from I remains possible across each group. Two mixed Magdalena beds give conditional ceilings. Laguna sin Nombre preserves three pairs of local beds. Their textures alone cannot identify regional pulses. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
+All 103 complete sections constrained unassigned fallout. 94 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 49.6% weight in log thickness. The estimate uses 100 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Glass supports Phase I at AY20 and Phase II at E1. Glass at 16 stations supports II. Five of those sites anchor correlations to 22 other lake and grassland logs. A contribution from I remains possible across each group. Two mixed Magdalena beds give conditional ceilings. Laguna sin Nombre preserves three pairs of local beds. Their textures alone cannot identify regional pulses. The 10 cm northeast minimum and sparse Phase I sites leave its tail uncertain.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -45,8 +45,8 @@ The soft volume range is 2.726–10.9 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 97 / 97 | 0.439 | 0.379 |
-| Outer quarter | 22 / 22 | 0.491 | 0.573 |
+| Spatial blocks | 97 / 97 | 0.437 | 0.379 |
+| Outer quarter | 22 / 22 | 0.497 | 0.573 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
