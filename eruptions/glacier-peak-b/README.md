@@ -4,19 +4,17 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-b/Single) · **36.38 km³** · 33 sections, including 32 complete logs and 1 lower bound. The segmented exponential beyond 0.707 cm contributes 44.5%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-b/Single) · **12.53 km³** · 33 sections, including 32 complete logs and 1 lower bound. The segmented exponential beyond 0.595 cm contributes 47.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
-
-The outer contour encloses 22 of 33 sections.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 14 / 19 | 0.735 | 1.038 |
+| Spatial blocks · measured | 14 / 19 | 0.708 | 0.851 |
 | Spatial blocks · minimum | 0 / 1 | — | — |
-| Spatial blocks · range | 2 / 3 | 1.173 | 0.888 |
-| Spatial blocks · upper | 10 / 10 | 0.623 | 0.577 |
-| Outer quarter · measured | 5 / 5 | 0.847 | 0.967 |
+| Spatial blocks · range | 2 / 3 | 1.114 | 1.027 |
+| Spatial blocks · upper | 10 / 10 | 0.696 | 0.637 |
+| Outer quarter · measured | 5 / 5 | 0.809 | 0.900 |
 | Outer quarter · upper | 3 / 3 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.

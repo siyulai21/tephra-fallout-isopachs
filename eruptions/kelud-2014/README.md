@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Single) · **0.3675 km³** · 146 sections, including 142 complete logs and 4 lower bounds. The segmented exponential beyond 0.105 cm contributes 42.3%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 2 sections supply no usable sequence bound.
 
@@ -33,12 +33,12 @@ Unassigned excess with sparse beds (D1, D2, K115, TFa, TFb). The same field can 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Joint) | 0.3559 | 66.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Subtotal) | 0.01819 | 67.0% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/B) | 0.01819 | 67.0% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Unassigned) | 0.3378 | 66.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Joint) | 0.3563 | 66.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Subtotal) | 0.01729 | 66.3% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/B) | 0.01729 | 66.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kelud-2014/Unassigned) | 0.339 | 66.3% |
 
-All 142 complete sections constrained unassigned fallout. 115 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. The B pumice map leaves earlier and later fine ash unresolved. Ash from column collapse and uncertainty in the B footprint could both contribute to the excess. The 1 cm joint contour reaches two thick western sites missed by B alone. It also covers N81, U67 and U68 to the north, where only 0.1–0.5 cm was reported. B alone is already too thick at these three sites.
+All 142 complete sections constrained unassigned fallout. 115 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 73.7% weight in log thickness. The estimate uses 123 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The B pumice map leaves earlier and later fine ash unresolved. Ash from column collapse and uncertainty in the B footprint could both contribute to the excess. The 1 cm joint contour reaches two thick western sites missed by B alone. It also covers N81, U67 and U68 to the north, where only 0.1–0.5 cm was reported. B alone is already too thick at these three sites.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -48,8 +48,8 @@ The soft volume range is 0.1838–0.7351 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 87 / 119 | 0.711 | 0.628 |
-| Outer quarter | 19 / 19 | 0.823 | 0.886 |
+| Spatial blocks | 87 / 119 | 0.693 | 0.628 |
+| Outer quarter | 19 / 19 | 0.897 | 0.886 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

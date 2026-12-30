@@ -105,10 +105,10 @@ class Mesh:
         field = PolarField(self.r, values.reshape(-1, self.m) / np.log(10.), self.axis)
         return project(label, owner, field, data, allow_short=label != "Survey")
 
-    def one(self, label, data, subtotals=None):
+    def one(self, label, data, subtotals=None, *, ring_support=False):
         sample = footprints.FieldEvidence.from_rows(data.canonical(), subtotals)
         earth = EarthDomain.wgs84(self.latitude)
-        model = steered_survey._shape(sample, earth)
+        model = steered_survey._shape(sample, earth, ring_support=ring_support)
         if model is None:
             return None
         thinning = steered_survey._thinning(sample, earth, model)
@@ -116,15 +116,27 @@ class Mesh:
         return self.project(label, label, data, thinning.apply(raw, model.pivot[0], earth.rho(self.xy)))
 
 
-def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
-    """Fit every owner at its own locations. Withhold an unresolved terminal band."""
+def survey_template(table, *, resolution=(289, 480), ring_support=True):
+    """Build the section template with distance-dependent directional support.
+
+    Returns the sections, mesh and native component. Use component.segmented()
+    before computing predictions or volumes. The joint publisher uses the default.
+    """
     sections = reduce_sections(table)
     mesh = Mesh(table.data, table.vent[1], resolution)
     limits = {row.evidence for row, flag in zip(table.readings, table.data.reported_minimum, strict=True) if flag}
     observed = [row for row, status, sources in zip(sections.data.row_ids, sections.completeness,
                                                    sections.evidence, strict=True)
                 if status == "partial" and limits.isdisjoint(sources)]
-    reference = mesh.one("Survey", sections.data, observed) if supported(sections.data) else None
+    reference = None
+    if supported(sections.data):
+        reference = mesh.one("Survey", sections.data, observed, ring_support=ring_support)
+    return sections, mesh, reference
+
+
+def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
+    """Fit every owner at its own locations. Withhold an unresolved terminal band."""
+    sections, mesh, reference = survey_template(table, resolution=resolution)
     named, failed = [], []
     for label, data in packages(table, exclude=exclude).items():
         if split and label == split[0]:
@@ -148,7 +160,7 @@ def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
     return sections, mesh, reference, tuple(named), tuple(failed)
 
 
-def excess_support(table, sections, named, offsets):
+def excess_evidence(table, sections, named, offsets):
     """Only intact positive discrepancies with open attribution can seed a map."""
     owners = tuple(c.owner for c in named)
     eligible = {r.section for r in table.readings if not certain(r) or not resolve(r.phases, owners)}
@@ -156,4 +168,35 @@ def excess_support(table, sections, named, offsets):
                     zip(sections.ids, sections.completeness, strict=True)])
     data = sections.data.subset(use)
     background = logsumexp(np.column_stack([c.logs(data.xy) for c in named]) + offsets, axis=1)
-    return unresolved_ash._support(data, background).canonical()
+    positive = unresolved_ash._support(data, background).canonical()
+    # A finite lower and upper endpoint are required for a share. Use the
+    # reported lower endpoint of a range, as for the positive residuals.
+    # Zero and negative discrepancies stay in the denominator.
+    bounded = (~data.censored & ~data.reported_minimum) | data.interval
+    residual = -np.expm1(np.minimum(0., background[bounded] - data.log_value[bounded]))
+    weight = float(residual.mean()) if residual.size else 0.
+    return positive, weight, int(residual.size)
+
+
+def excess_support(table, sections, named, offsets):
+    """The observed support alone, for diagnostics and historical comparisons."""
+    return excess_evidence(table, sections, named, offsets)[0]
+
+
+def share_shape(excess, reference, weight):
+    """Borrow native geometry at a single matched log amplitude, then re-screen.
+
+    Both fields come from the same training mesh. The positive residuals
+    still supply the rank brackets. The blend never adds survey thickness
+    or replaces the observations with samples from a predicted surface.
+    """
+    if reference is None or weight == 0.:
+        return excess, 0.
+    data = excess.observations
+    delta = excess.logs(data.xy, native=True) - reference.logs(data.xy, native=True)
+    aligned = reference.field.log10_cm + delta.mean() / np.log(10.)
+    values = (1. - weight)*excess.field.log10_cm + weight*aligned
+    field = replace(excess.field, log10_cm=values)
+    candidate = project(EXCESS, EXCESS, field, data, allow_short=True)
+    # A lost anchor cannot silently remove a previously mappable component.
+    return (candidate, weight) if candidate is not None else (excess, 0.)

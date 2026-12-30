@@ -6,13 +6,13 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Single) · **131.4 km³** · 338 sections, including 136 complete logs and 202 lower bounds. The segmented exponential beyond 1 cm contributes 25.8%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 14 sections supply no usable sequence bound.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 113 / 113 | 1.399 | 1.414 |
+| Spatial blocks · measured | 113 / 113 | 1.399 | 1.415 |
 | Spatial blocks · minimum | 202 / 202 | 0.141 | 0.141 |
 | Spatial blocks · range | 18 / 18 | 1.231 | 1.231 |
 | Spatial blocks · upper | 5 / 5 | 1.506 | 1.506 |
@@ -31,15 +31,15 @@ Unassigned excess with sparse beds (A0, A2, D). The same field can carry those b
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 127.1 | 8.2% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.494 | 10.6% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4421 | 12.4% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04171 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.869 | 5.0% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.141 | 12.1% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 120.6 | 8.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 180.6 | 19.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 6.21 | 11.0% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4212 | 12.6% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04092 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.63 | 5.6% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.118 | 12.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 174.4 | 20.0% |
 
-All 136 complete sections constrained unassigned fallout. 131 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sparse constraints adjusted the excess field. Three Kyushu profiles separate opening pumice and ash across a flow. The totals exclude the flow. At 65-15, 62-26 and 62-9 only one fall is quantified. The Yachidaira bed extends the distal record. At Yamakado the ash-bearing peat bounds bulk ash only if retained.
+All 136 complete sections constrained unassigned fallout. 131 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 95.5% weight in log thickness. The estimate uses 131 bounded sections with unresolved beds. This weight describes geometry only. Sparse constraints adjusted the excess field. Three Kyushu profiles separate opening pumice and ash across a flow. The totals exclude the flow. At 65-15, 62-26 and 62-9 only one fall is quantified. The Yachidaira bed extends the distal record. At Yamakado the ash-bearing peat bounds bulk ash only if retained.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -51,8 +51,8 @@ The soft volume range is 65.69–262.8 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 113 / 113 | 1.227 | 1.414 |
-| Outer quarter | 63 / 63 | 1.123 | 1.021 |
+| Spatial blocks | 113 / 113 | 1.356 | 1.415 |
+| Outer quarter | 63 / 63 | 1.360 | 1.021 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

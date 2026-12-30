@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#glacier-peak-g/Single) · **32.31 km³** · 59 sections, including 54 complete logs and 5 lower bounds. The segmented exponential beyond 1 cm contributes 71.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|

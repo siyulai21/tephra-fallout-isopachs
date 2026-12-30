@@ -6,14 +6,14 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#zavaritskii-1831/Single) · **5.136 km³** · 36 sections, including 31 complete logs and 5 lower bounds. The segmented exponential beyond 9.51 cm contributes 32.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 31 / 31 | 1.546 | 2.370 |
-| Spatial blocks · minimum | 5 / 5 | 3.815 | 6.774 |
-| Outer quarter · measured | 6 / 6 | 5.149 | 8.275 |
-| Outer quarter · minimum | 3 / 3 | 5.674 | 9.455 |
+| Spatial blocks · measured | 31 / 31 | 1.576 | 2.411 |
+| Spatial blocks · minimum | 5 / 5 | 3.914 | 6.920 |
+| Outer quarter · measured | 6 / 6 | 5.264 | 8.419 |
+| Outer quarter · minimum | 3 / 3 | 5.818 | 9.643 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 

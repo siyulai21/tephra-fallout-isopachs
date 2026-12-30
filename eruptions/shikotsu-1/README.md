@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **353.9 km³** · 443 sections, including 371 complete logs and 72 lower bounds. The segmented exponential beyond 0.5 cm contributes 12.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 5 sections supply no usable sequence bound.
 
@@ -31,12 +31,12 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 239.5 | 19.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.41 | 11.9% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.41 | 11.9% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 219.1 | 20.6% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 201.9 | 15.6% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 19.93 | 12.2% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 19.93 | 12.2% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 182 | 16.0% |
 
-All 371 complete sections constrained unassigned fallout. 136 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Four Tokachi columns constrain Spfa-1 as ranges. Seven Chitose boreholes preserve the package in partial sections. Tokachi B-3-3 preserves 34 cm beneath reworked sand. The Mizuho scarp and Route 38 give minima.
+All 371 complete sections constrained unassigned fallout. 136 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 49.4% weight in log thickness. The estimate uses 163 bounded sections with unresolved beds. This weight describes geometry only. Four Tokachi columns constrain Spfa-1 as ranges. Seven Chitose boreholes preserve the package in partial sections. Tokachi B-3-3 preserves 34 cm beneath reworked sand. The Mizuho scarp and Route 38 give minima.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -44,8 +44,8 @@ The soft volume range is 177–707.9 km³, based on the whole-section single fie
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 235 / 235 | 0.690 | 0.653 |
-| Outer quarter | 58 / 58 | 2.085 | 1.675 |
+| Spatial blocks | 235 / 235 | 0.724 | 0.653 |
+| Outer quarter | 58 / 58 | 2.146 | 1.675 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

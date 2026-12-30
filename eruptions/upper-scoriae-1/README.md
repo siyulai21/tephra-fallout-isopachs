@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#upper-scoriae-1/Single) · **18.77 km³** · 43 sections, including 7 complete logs and 36 lower bounds. The segmented exponential beyond 13.5 cm contributes 75.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 **Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
 

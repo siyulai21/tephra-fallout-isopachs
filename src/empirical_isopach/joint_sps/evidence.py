@@ -15,8 +15,8 @@ from .section_geometry import _radius
 from .templates import certain, resolve
 
 
-POLICY = "sps-section-exposure-v1"
-JOINT_POLICY = POLICY + "+known-beds-v1"
+POLICY = "sps-section-exposure-v1+ring-support-v1"
+JOINT_POLICY = POLICY + "+known-beds-v1+shared-shape-v1"
 
 
 def _reserves(table, owners):
@@ -389,6 +389,8 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
         _, base = fit.assemble(table, *prepared,
                                published_km3=single.volume_km3 if single else None)
         joint, decisions["joint"] = refine(base, table, sections)
+        if base.sharing is not None:
+            decisions["joint"]["shape_sharing"] = base.sharing
         if known_beds:
             from . import known
             joint, beds, status = known.complete(table, sections, base, joint,

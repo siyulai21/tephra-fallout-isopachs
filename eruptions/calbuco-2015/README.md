@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Single) · **0.3486 km³** · 280 sections, including 271 complete logs and 9 lower bounds. The segmented exponential beyond 0.0526 cm contributes 20.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 The outer contour encloses 176 of 280 sections.
 
@@ -31,14 +31,14 @@ Unassigned excess with sparse beds (B). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.2999 | 27.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.05449 | 34.0% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01515 | 28.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.02197 | 34.4% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01736 | 37.9% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2454 | 26.0% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3056 | 22.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.04844 | 34.0% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01335 | 28.4% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.01855 | 34.1% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01655 | 38.3% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2572 | 20.5% |
 
-All 271 complete sections constrained unassigned fallout. 256 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. P6 separates four beds totaling 59 cm. The timing of B remains disputed at P6 and DF05. DF09-1 may include D. R-C6 may record D alone or with B and C. R-C7 and R-C9 tentatively combine B and C. Two mixed Villarrica beds give conditional ceilings.
+All 271 complete sections constrained unassigned fallout. 256 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 78.6% weight in log thickness. The estimate uses 262 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. P6 separates four beds totaling 59 cm. The timing of B remains disputed at P6 and DF05. DF09-1 may include D. R-C6 may record D alone or with B and C. R-C7 and R-C9 tentatively combine B and C. Two mixed Villarrica beds give conditional ceilings.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -48,8 +48,8 @@ The soft volume range is 0.1743–0.6972 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 208 / 208 | 0.667 | 0.718 |
-| Outer quarter | 38 / 38 | 0.979 | 0.972 |
+| Spatial blocks | 208 / 208 | 0.649 | 0.718 |
+| Outer quarter | 38 / 38 | 1.076 | 0.972 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

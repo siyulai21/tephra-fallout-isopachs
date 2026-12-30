@@ -8,7 +8,7 @@ from scipy.optimize import minimize
 from scipy.special import logsumexp
 
 from ..models.footprints import event
-from .templates import EXCESS, atoms, certain, excess_support, prepare, resolve, supported
+from .templates import EXCESS, atoms, certain, excess_evidence, prepare, resolve, share_shape, supported
 
 
 VOLUME_FACTOR = 2.
@@ -204,6 +204,7 @@ class Joint:
     prior_km3: float | None = None
     factor: float | None = None
     reach: dict | None = None
+    sharing: dict | None = None
 
     @property
     def owners(self):
@@ -256,7 +257,8 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
             reference = reference.segmented()
         named = tuple(c.segmented() for c in named)
     initial = calibrate(table, sections, named)
-    positive = excess_support(table, sections, named, initial)
+    positive, weight, bounded = excess_evidence(table, sections, named, initial)
+    sharing = None
     count = len(np.unique(positive.xy, axis=0))
     reason = "Insufficient distinct positive excesses" if count else "No supported positive excess"
     components = tuple(named)
@@ -265,10 +267,13 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
         if excess is None:
             reason = "No resolved excess anchor"
         else:
+            if segmented:
+                excess, applied = share_shape(excess, reference, weight)
+                sharing = dict(bounded_sections=bounded, residual_fraction=weight, applied=applied)
             components += (excess.segmented() if segmented else excess,)
             reason = ""
     free = calibrate(table, sections, components) if not reason else initial
-    joint = Joint(components, free, reference, count, omitted, reason)
+    joint = Joint(components, free, reference, count, omitted, reason, sharing=sharing)
     target = published_km3
     if target is None and reference is not None:
         target = reference.volume()

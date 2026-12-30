@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Single) · **1.035 km³** · 43 sections, including 17 complete logs and 26 lower bounds. The segmented exponential beyond 1.68 cm contributes 24.9%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 7 sections supply no usable sequence bound.
 
@@ -31,16 +31,16 @@ Unassigned excess with sparse beds (A1, A2). The same field can carry those beds
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 2.053 | 13.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Subtotal) | 0.2696 | 55.0% |
-| [B1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B1) | 0.01158 | 26.5% |
-| [B2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B2) | 0.04702 | 30.7% |
-| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C1) | 0.1044 | 59.0% |
-| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C2) | 0.01375 | 62.2% |
-| [C3](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C3) | 0.09295 | 65.4% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Unassigned) | 1.783 | 7.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Joint) | 1.64 | 21.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Subtotal) | 0.2698 | 55.0% |
+| [B1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B1) | 0.01162 | 26.5% |
+| [B2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/B2) | 0.04763 | 30.7% |
+| [C1](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C1) | 0.104 | 59.1% |
+| [C2](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C2) | 0.01377 | 62.2% |
+| [C3](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/C3) | 0.09284 | 65.5% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#okmok-ii/Unassigned) | 1.37 | 14.7% |
 
-All 17 complete sections constrained unassigned fallout. 10 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Sparse constraints adjusted the excess field. In the first pooled reconstruction of A1 + A2, six detections and 13 upper limits left the northward reach uncertain. About 58% of the pool volume lay beyond the farthest detection. OK-A09 had a prediction of 2.69 cm against a 0.4 cm upper limit.
+All 17 complete sections constrained unassigned fallout. 10 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 76.1% weight in log thickness. The estimate uses 10 bounded sections with unresolved beds. This weight describes geometry only. Sparse constraints adjusted the excess field. In the first pooled reconstruction of A1 + A2, six detections and 13 upper limits left the northward reach uncertain. About 58% of the pool volume lay beyond the farthest detection. OK-A09 had a prediction of 2.69 cm against a 0.4 cm upper limit.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -50,7 +50,7 @@ The soft volume range is 0.5175–2.07 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 7 / 7 | 2.251 | 1.390 |
+| Spatial blocks | 7 / 7 | 1.985 | 1.390 |
 | Outer quarter | 4 / 4 | 3.248 | 1.947 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

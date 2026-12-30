@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Single) · **32.2 km³** · 190 sections, including 100 complete logs and 90 lower bounds. The segmented exponential beyond 0.21 cm contributes 14.4%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 1 section supplies no usable sequence bound.
 
@@ -31,13 +31,13 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.75 | 52.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 20.67 | 75.8% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.67 | 67.7% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 10 | 84.5% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.08 | 5.9% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 34.34 | 57.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 23.34 | 79.6% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.64 | 67.6% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 12.69 | 89.8% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 11 | 9.7% |
 
-All 100 complete sections constrained unassigned fallout. 57 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The 10 cm Teos bed has a preliminary Minoan correlation and an inferred drill location. It cannot separate phases. The two station 15 recoveries constrain Plinian ash, while cores 34 and 51 preserve A and CIA. Redistribution and unresolved fallout may contribute to the excess.
+All 100 complete sections constrained unassigned fallout. 57 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 48.7% weight in log thickness. The estimate uses 71 bounded sections with unresolved beds. This weight describes geometry only. The 10 cm Teos bed has a preliminary Minoan correlation and an inferred drill location. It cannot separate phases. The two station 15 recoveries constrain Plinian ash, while cores 34 and 51 preserve A and CIA. Redistribution and unresolved fallout may contribute to the excess.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -45,8 +45,8 @@ The soft volume range is 16.1–64.39 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 86 / 86 | 1.097 | 0.883 |
-| Outer quarter | 35 / 35 | 0.750 | 0.941 |
+| Spatial blocks | 86 / 86 | 1.038 | 0.883 |
+| Outer quarter | 35 / 35 | 0.709 | 0.941 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

@@ -4,14 +4,14 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Single) · **1.494 km³** · 31 sections, including 29 complete logs and 2 lower bounds. The segmented exponential beyond 16 cm contributes 25.1%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-pirehueico/Single) · **1.493 km³** · 31 sections, including 29 complete logs and 2 lower bounds. The segmented exponential beyond 16 cm contributes 25.1%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 27 / 27 | 0.769 | 0.778 |
-| Spatial blocks · minimum | 2 / 2 | 0.501 | 0.501 |
+| Spatial blocks · measured | 27 / 27 | 0.768 | 0.778 |
+| Spatial blocks · minimum | 2 / 2 | 0.500 | 0.500 |
 | Spatial blocks · range | 2 / 2 | 1.071 | 1.307 |
 | Outer quarter · measured | 7 / 7 | 1.216 | 1.301 |
 | Outer quarter · range | 1 / 1 | 0.878 | 2.193 |

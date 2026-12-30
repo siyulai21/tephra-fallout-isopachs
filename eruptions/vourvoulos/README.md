@@ -6,12 +6,12 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#vourvoulos/Single) · **0.1241 km³** · 30 sections, including 30 complete logs and 0 lower bounds. The segmented exponential beyond 6.73 cm contributes 12.5%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
 | Spatial blocks · measured | 30 / 30 | 0.980 | 1.246 |
-| Outer quarter · measured | 8 / 8 | 0.821 | 1.562 |
+| Outer quarter · measured | 8 / 8 | 0.822 | 1.563 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -35,7 +35,7 @@ The soft volume range is 0.06206–0.2482 km³, based on the whole-section singl
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 30 / 30 | 1.228 | 1.246 |
-| Outer quarter | 8 / 8 | 1.494 | 1.562 |
+| Outer quarter | 8 / 8 | 1.494 | 1.563 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

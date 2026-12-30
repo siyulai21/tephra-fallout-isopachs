@@ -74,6 +74,9 @@ def test_reduced_register_matches_every_published_section_and_component():
         assert one["observation_model"] == evidence.POLICY
         assert one["km3"] == pytest.approx(one["quadrature_km3"], rel=1.e-4)
         assert "log_offset" not in one and "baseline_km3" not in one
+        if joint:
+            assert joint["reference_km3"] == one["km3"]
+            assert ("shape_sharing" in joint["update"]) == ("Unassigned" in joint["components"])
         for i, r in enumerate(one["rows"]):
             assert r["completeness"] == sec.completeness[i]
             assert r["evidence"] == " | ".join(sec.evidence[i])

@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Single) · **32.05 km³** · 170 sections, including 133 complete logs and 37 lower bounds. The segmented exponential beyond 0.5 cm contributes 17.6%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 1 section supplies no usable sequence bound.
 
@@ -30,13 +30,13 @@ Unassigned excess only. No distinct sparse beds were identified for this field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 29.31 | 41.3% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 3.6 | 69.8% |
-| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 1.741 | 69.7% |
-| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.86 | 69.9% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 25.71 | 37.3% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Joint) | 27.44 | 31.3% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Subtotal) | 4.016 | 71.6% |
+| [P1](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P1) | 2.222 | 73.1% |
+| [P2](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/P2) | 1.794 | 69.8% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#b-tm/Unassigned) | 23.42 | 24.3% |
 
-All 133 complete sections constrained unassigned fallout. 104 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Sekinehama, Shizukari and Yabitsuyachi record undivided B-Tm. The Yabitsuyachi peat core lies about 7.5 km from Tashiro. Admixture and diffuse contacts make two ceilings conditional. The 3 cm Japan Basin bed shows coring disturbance of unknown sign. Its glass populations cannot apportion thickness between phases.
+All 133 complete sections constrained unassigned fallout. 104 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 92.7% weight in log thickness. The estimate uses 108 bounded sections with unresolved beds. This weight describes geometry only. Sekinehama, Shizukari and Yabitsuyachi record undivided B-Tm. The Yabitsuyachi peat core lies about 7.5 km from Tashiro. Admixture and diffuse contacts make two ceilings conditional. The 3 cm Japan Basin bed shows coring disturbance of unknown sign. Its glass populations cannot apportion thickness between phases.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -44,8 +44,8 @@ The soft volume range is 16.02–64.09 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 78 / 85 | 0.699 | 0.614 |
-| Outer quarter | 21 / 21 | 0.655 | 0.696 |
+| Spatial blocks | 78 / 85 | 0.628 | 0.614 |
+| Outer quarter | 21 / 21 | 0.806 | 0.696 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

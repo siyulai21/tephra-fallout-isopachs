@@ -1,6 +1,6 @@
 # Accepted datasets
 
-Use the phase CSV for publication. The reported and fitting CSVs preserve the original survey. The fitting table treats a reported minimum as a point at that value. The two tables share the same site order. Where one table serves both roles, it appears once.
+Use the phase CSV for publication. The reported and fitting CSVs preserve the original survey. Only the historical fitting table records a minimum as a point. Section SPS fits the lower bound. The two tables share the same site order. Where one table serves both roles, it appears once.
 
 The descriptions identify the source observations. Check the field evidence for incomplete sections and later beds before combining thicknesses.
 

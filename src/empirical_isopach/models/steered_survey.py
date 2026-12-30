@@ -25,13 +25,13 @@ class Profile:
         return self.pivot + offset + shift
 
 
-def _shape(data, earth):
+def _shape(data, earth, *, ring_support=False):
     # Preserve the exposure operator through all primary shape fits. Only
     # the signed source survey replays the historical point convention.
     obs = data if isinstance(data, footprints.FieldEvidence) else replace(data, reported_minimum=None)
     if not footprints.supported(obs):
         return None
-    shape, = footprints.infer(obs, earth)
+    shape, = footprints.infer(obs, earth, ring_support=ring_support)
     shape = phase_transport.fit(shape, data, core=True, backtrack=True)
     names = ("deposit",)
     levels = data.log_value[~data.censored]
@@ -177,6 +177,7 @@ def fit(data, latitude):
     earth = EarthDomain.wgs84(latitude)
     x = footprints._chart(data.xy, earth)
     reference = survey_uncertainty.reference(data, x)
+    # Retain the signed source-survey replay. Primary section fits use survey_template.
     model = _shape(data, earth)
     thinning = None if model is None else _thinning(data, earth, model)
     result = Survey(earth, model, reference, .6, thinning)

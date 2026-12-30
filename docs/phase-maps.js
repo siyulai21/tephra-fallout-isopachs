@@ -249,7 +249,7 @@ function phaseRows(data, key, all, constraints = false) {
       add(b.lower_cm, b.upper_cm ?? Infinity, "Sparse bed constraint",
           log.filter(r => r.sparse_use === "Conditional pool of sparse phases"));
     } else if (key === "Unassigned" && !constraints) {
-      // Only positive initial differences define the excess footprint.
+      // Positive differences identify the seed sites. Shape sharing also uses bounded sections with no excess.
       // The complete-section fit and CSV also include zero-difference sites.
       if (!data.residual[id]) continue;
       add(...data.residual[id], "Inferred initial excess", []);
@@ -357,7 +357,12 @@ function describePhase(data, key) {
       "lost anchor": "Changing the footprint removed a contour supported by observations."
     }[data.reach.status];
     info = "The fit used " + data.reach.sections + " complete sections. " +
-      Object.keys(data.residual).length + " had more ash than the named phases initially predicted. " + outcome;
+      Object.keys(data.residual).length + " supplied positive differences. " + outcome;
+    const weight = data.update.shape_sharing?.applied;
+    if (Number.isFinite(weight)) {
+      info += " The whole-deposit model contributed " + (100 * weight).toFixed(1) +
+        "% of the starting shape in log thickness. This weight describes geometry only.";
+    }
   } else if ((c && c.owner !== key) || field.members.length > 1) {
     info = "Markers show the combined bed thickness. Individual contributions are inferred.";
   } else {

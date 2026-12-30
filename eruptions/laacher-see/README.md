@@ -6,7 +6,7 @@
 
 [Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Single) · **27.1 km³** · 183 sections, including 72 complete logs and 111 lower bounds. The segmented exponential beyond 0.5 cm contributes 15.3%.
 
-The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
+The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 3 sections supply no usable sequence bound.
 
@@ -33,12 +33,12 @@ Unassigned excess with sparse beds (LLST, MLST_A, MLST_B, MLST_C1, MLST_C2, MLST
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 37.58 | 20.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.59 | 14.7% |
-| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.59 | 14.7% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 34.99 | 21.1% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Joint) | 32.62 | 18.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Subtotal) | 2.501 | 15.7% |
+| [ULST](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/ULST) | 2.501 | 15.7% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#laacher-see/Unassigned) | 30.12 | 18.9% |
 
-All 72 complete sections constrained unassigned fallout. 54 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The sparse constraints left the fitted excess unchanged. Only ULST maps separately. Member ties in the Aegelsee and Rotsee profiles are tentative. Kienfenn and Rotsee each have several cores at a shared position. The Loclat interval spans two readings of one bed. Lake focusing can inflate local totals.
+All 72 complete sections constrained unassigned fallout. 54 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 70.9% weight in log thickness. The estimate uses 61 bounded sections with unresolved beds. This weight describes geometry only. Sparse constraints adjusted the excess field. Only ULST maps separately. Member ties in the Aegelsee and Rotsee profiles are tentative. Kienfenn and Rotsee each have several cores at a shared position. The Loclat interval spans two readings of one bed. Lake focusing can inflate local totals.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -48,8 +48,8 @@ The soft volume range is 13.55–54.21 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 44 / 52 | 0.954 | 0.996 |
-| Outer quarter | 4 / 4 | 0.893 | 0.799 |
+| Spatial blocks | 44 / 52 | 1.093 | 0.996 |
+| Outer quarter | 4 / 4 | 0.982 | 0.799 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

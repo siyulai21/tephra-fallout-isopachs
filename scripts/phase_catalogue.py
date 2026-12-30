@@ -133,6 +133,9 @@ def load(record):
                 for values in p["fitted"].values()) or
             set(p["fitted"]) != {r["site_id"] for r in load_single(record)["rows"]}):
         raise ValueError(f"Missing or misaligned contributions for {slug}")
+    sharing = p["update"].get("shape_sharing")
+    if (sharing is not None) != ("Unassigned" in components):
+        raise ValueError(f"Missing or unexpected unassigned shape decision for {slug}")
     named = set(components) - {"Unassigned"}
     if len({components[k]["owner"] for k in named}) < 1:
         raise ValueError(f"Too few named packages for {slug}")
@@ -140,6 +143,10 @@ def load(record):
         cols = p["columns"]
         complete = {r[cols.index("SectionID")].strip() for r in p["readings"]
                     if r[cols.index("SectionCompleteness")] == "complete"}
+        fraction = sharing["residual_fraction"]
+        if not (len(p["residual"]) <= sharing["bounded_sections"] <= len(complete)
+                and 0. <= fraction <= 1. and sharing["applied"] in (0., fraction)):
+            raise ValueError(f"Invalid single-field shape weight for {slug}")
         reach = p.get("reach", {})
         if (set(p.get("section_fit", {})) != complete or reach.get("sections") != len(complete)
                 or not p["residual"].keys() <= complete
@@ -182,6 +189,8 @@ def field_rows(p):
                    complete_sections_for_reach=len(p.get("section_fit", {})),
                    reach_decision=p.get("reach", {}).get("status", "no map"),
                    joint_update=p["update"]["status"],
+                   single_shape_weight=(p["update"]["shape_sharing"]["applied"]
+                                        if key == "Unassigned" else None),
                    training_reference_km3=p["section_reference_km3"], prior_km3=p["reference_km3"],
                    prior_source=p["reference_source"], prior_factor=p["prior_factor"],
                    phase_sha256=p["sha256"],
@@ -219,6 +228,11 @@ def case_section(p):
         }[p["reach"]["status"]]
         reason = (f"All {len(p['section_fit'])} complete sections constrained unassigned fallout. "
                   f"{len(p['residual'])} supplied positive differences for the initial shape. {outcome}")
+        share = p["update"]["shape_sharing"]
+        reason += (f" The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) "
+                   f"gave the single field {share['applied']:.1%} weight in log thickness. "
+                   f"The estimate uses {share['bounded_sections']} bounded sections with unresolved beds. "
+                   "This weight describes geometry only.")
     sparse = p["update"]["sparse"]
     if sparse["kind"] == "conditional_pool":
         reason = "The pooled contribution has no independent thin-side bracket. Its slope is model-based."
@@ -298,7 +312,8 @@ def single_page(single, row):
              f"The segmented exponential beyond {single['anchor_cm']:.3g} cm contributes "
              f"{single['tail_km3']/single['km3']:.1%}.", "",
              "The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. "
-             "A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.", ""]
+             "A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. "
+             "[Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.", ""]
     if row["section_minima"] == row["section_count"]:
         lines.extend(["**Only minima are available.** The data cannot identify a unique deposit volume.", ""])
     elif row["section_minima"] and sum(r["qualifier"] in {"measurement", "interval"} for r in single["rows"]) < 8:
