@@ -2,16 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Total primary airfall of Hudson H1 across all pulses, excluding flows and secondary material.",
-      "sha256": "e74b45d14db3a57f4d6d3bcd8fab59c55e0fad48fa158d02798a7a5ec63a1f4b"
+      "sha256": "8362832f8586876f71917cab467467a4ab75931344caca1f1afa1512afccc0a8"
     }
   },
-  "fitting_sha256": "88c23f1bbfd9b4b58b2768290d9c8a0dcf112b7875e8b5935ba2bc182c53b4d2",
-  "rows_fitted": 59,
-  "distinct_fitted_coordinates": 57,
+  "fitting_sha256": "a14f95c9225860b82425f231c61846befe79c93fc933a44977d85a8e71de4122",
+  "rows_fitted": 64,
+  "distinct_fitted_coordinates": 61,
   "reported_events": {
-    "measurement": 53,
+    "measurement": 56,
+    "interval": 4,
     "lower_limit": 3,
-    "interval": 3
+    "upper_limit": 1
   },
   "vent_lonlat": [
     -72.97,
@@ -21,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 56,
+      "complete": 61,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 56,
+      "complete": 61,
       "partial": 3
     }
   },
@@ -51,7 +52,9 @@
     "PdHII",
     "LF06-PC16",
     "LF06-PC12",
-    "GM-457.5"
+    "GM-457.5",
+    "UDA",
+    "ES1"
   ],
   "source_sha256": {
     "S16": "104134d90c75dcafae97a1e16accc7968a41bd034feab42505974beafc350fbc",
@@ -120,12 +123,17 @@
     "Neotoma downloads 8314": "6a4e831267a4e686f39fad7af6141d0dcf374b7599d7fe4787c9287f44bff36b",
     "Neotoma datasets 48621": "e84afc06b193862e83512990234aeeed0cd6d12910f3abead966673c2367468b",
     "IGN MIS": "071c7c006f715aa74ca15ac01bf884ae03797e8f0487710e35b072dbc1a5a7ef",
-    "IGN T1": "17bfeea4a7af170fddacd111d34e9a7bdb4f511df1a848e3abf8a620147d3cc1"
+    "IGN T1": "17bfeea4a7af170fddacd111d34e9a7bdb4f511df1a848e3abf8a620147d3cc1",
+    "H17": "8dcafdc8ff0d7e66794959a11b03e69edc4ec59ac2bf29bff318e9e796ce8c0c",
+    "Menounos 2013": "85946d3a25431328bb6d972cbad9b87a6c29e715d31a13a7bbaaba0ecdb29ea0",
+    "O16": "f91023dbb59476afc29c2a74cebba579527f13376149bb3c2509321ddeaf3d17",
+    "K13": "104c856d20ee5765cc76eaec6d4ad7e75a1d39a37bcd083ababbf9869f8efa64",
+    "FB25": "e4fa221c204b352e93d1200d078979ef337f869423a0b5a611d94977dd52f12e"
   },
   "files": {
-    "inputs/hudson-h1-reported.csv": "e74b45d14db3a57f4d6d3bcd8fab59c55e0fad48fa158d02798a7a5ec63a1f4b",
-    "inputs/hudson-h1-phases.csv": "aa8069f695d1d61404c00f2e06e6ba643a28a99e37568ed34024526c94d03bb3",
-    "audits/hudson-h1/ledger.csv": "563b2e5454a25a32b4c95ccdb8f21d5ecdd251faee72920fe793c7e8c88d2c01",
-    "audits/hudson-h1/archive-sites.json": "88558f64d18b4a51488a80e1f4e1a31503cc3481d57c13fe3443d9be8f21b422"
+    "inputs/hudson-h1-reported.csv": "8362832f8586876f71917cab467467a4ab75931344caca1f1afa1512afccc0a8",
+    "inputs/hudson-h1-phases.csv": "cd1fdbb38a4c8b44749e72cb498356e0d407cfd53d6b20dd5e2ac71b4b6bc1e5",
+    "audits/hudson-h1/ledger.csv": "a9772cae32f0e0ad11d8487249473793716f749f1174db04937de25f895ebbf2",
+    "audits/hudson-h1/archive-sites.json": "8e81dd93175cccf0d66dbe5e75d3a5b918d0257f9a27ef8de3d381651ec43c56"
   }
 }

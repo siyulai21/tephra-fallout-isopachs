@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "a171827e8e32568de9d1254b581e26cfa2fe5822941ae9d5095d3675165435d9",
-      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only."
+      "sha256": "f5359a6a6d20cdb43c62ae92281f32d1669ae2960e17d1dd193bbce2a25d0b86",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only. Add conditional minima from Gasser Point west and Hidden Lake shallow, and place the earlier Hidden Lake deep observation on the western side of that profile."
     }
   },
   "accounts": "audits/mount-st-helens-1980/HEARD.md",
   "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
   "previous_revision": "43a4a2eb89bd00ee6dfd3ae8cb670f8911916226",
   "phase_register": "inputs/mount-st-helens-1980-phases.csv",
-  "phase_sha256": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43",
-  "fitting_sha256": "f257d7e502216e2958bbde1c13a83fd4b43ca7704501a776897810972bb11dc0",
-  "rows_fitted": 342,
+  "phase_sha256": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
+  "fitting_sha256": "6402b72934bfffcb62d6581e5fa18bebac79f8f506d2407b9eb873b8095bbe38",
+  "rows_fitted": 344,
   "reported_events": {
     "measurement": 218,
-    "lower_limit": 96,
+    "lower_limit": 98,
     "interval": 15,
     "upper_limit": 13
   },
-  "distinct_fitted_coordinates": 342,
-  "phase_rows": 359,
+  "distinct_fitted_coordinates": 344,
+  "phase_rows": 361,
   "section_counts": {
     "complete": 245,
-    "partial": 104
+    "partial": 106
   },
   "prior_phase_sha256": "8cca205bbf916962b38f53dc646e7f56f0405457ad52c639b464db96148e071f",
   "source_sha256": {
@@ -46,9 +46,9 @@
   "files": {
     "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
     "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
-    "inputs/mount-st-helens-1980-freezer-reported.csv": "a171827e8e32568de9d1254b581e26cfa2fe5822941ae9d5095d3675165435d9",
-    "inputs/mount-st-helens-1980-freezer-fitting.csv": "f257d7e502216e2958bbde1c13a83fd4b43ca7704501a776897810972bb11dc0",
-    "inputs/mount-st-helens-1980-phases.csv": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43",
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "f5359a6a6d20cdb43c62ae92281f32d1669ae2960e17d1dd193bbce2a25d0b86",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "6402b72934bfffcb62d6581e5fa18bebac79f8f506d2407b9eb873b8095bbe38",
+    "inputs/mount-st-helens-1980-phases.csv": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
     "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782",
     "audits/mount-st-helens-1980/heard.csv": "d7bebabb3d877b5ac54860eec97d7ec726e50818079b7f3ad4d228e70b649f14",
     "audits/mount-st-helens-1980/hanford.csv": "3e844f9f1c81e9435fc18b14a622466c45db0e9ddfe8ddf5026213b5664ca29f",
@@ -66,11 +66,11 @@
   "section_completeness": {
     "sections": {
       "complete": 245,
-      "partial": 104
+      "partial": 106
     },
     "phase_rows": {
       "complete": 254,
-      "partial": 105
+      "partial": 107
     }
   },
   "prior_qualification_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710",
@@ -156,5 +156,12 @@
     "inputs/mount-st-helens-1980-phases.csv": "501040985fd13f2781c4dc361c036da37c360a6328d607ce2ab6542e223a9078"
   },
   "coop_screen_revision": "52ceffd1dfefbd300329635988a8b314b41f72c3",
-  "coop_audit": "audits/mount-st-helens-1980/COOP.md"
+  "coop_audit": "audits/mount-st-helens-1980/COOP.md",
+  "prior_shallow_profiles": {
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "a171827e8e32568de9d1254b581e26cfa2fe5822941ae9d5095d3675165435d9",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "f257d7e502216e2958bbde1c13a83fd4b43ca7704501a776897810972bb11dc0",
+    "inputs/mount-st-helens-1980-phases.csv": "5254ca8911cb0c57a9614c5b5b469092e3ec94a3dc1417ba6736c27aed54db43"
+  },
+  "shallow_profiles_revision": "7da2b4bba45e43fbc5fd084c530cdc9acb0d25d5",
+  "shallow_profiles_audit": "audits/mount-st-helens-1980/preserved-beds.md"
 }

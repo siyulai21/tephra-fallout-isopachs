@@ -436,6 +436,29 @@ def check_section_counts(slug, groups):
     assert Counter(r["SectionCompleteness"] for b in groups.values() for r in b) == counts["phase_rows"]
 
 
+def test_sekiyama_wall_contacts_and_positions():
+    positions = {}
+    for slug, ledger in (("sakurajima-bunmei", "sources/sakurajima-bunmei/sekiyama.csv"),
+                         ("sakurajima-satsuma", "sources/sakurajima-satsuma/osumi.csv"),
+                         ("sakurajima-p11", "sources/sakurajima-p11/osumi.csv"),
+                         ("kikai-akahoya", "audits/kikai-akahoya/futagozuka.csv")):
+        groups = sections(slug)
+        for row in read(DATA / ledger):
+            key, site = row["SectionID"].split("-", 1)
+            if not site.startswith(("SKY", "SN")):
+                continue
+            assert groups[row["SectionID"]] == [row]
+            xy = (row["Lon"], row["Lat"])
+            assert xy == positions.setdefault(site, xy)
+            assert row["SequenceScope"] == "undifferentiated_distal"
+            if site == "SKYF30":
+                assert (row["Kind"], row["Limit_cm"], row["SectionCompleteness"]) == (
+                    "lower_limit", "15", "partial")
+            else:
+                assert row["Kind"] == "interval"
+    assert len(positions) == len(set(positions.values())) == 14
+
+
 def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
@@ -714,7 +737,10 @@ def test_kikai_components_and_distal_markers():
     assert groups["KA-TERA"][0]["SectionCompleteness"] == "partial"
     logs = read(DATA / "audits/kikai-akahoya/futagozuka.csv")
     added = {r["SectionID"] for r in logs}
-    assert len(added) == 11 and not added & (revised | sites | original)
+    walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
+    assert len(added - walls) == 11 and not added & (revised | sites | original)
+    assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
+    assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in walls)
     for key in added:
         assert groups[key] == [r for r in logs if r["SectionID"] == key]
     for key in ("KA-FUTAB", "KA-MAKIB"):
@@ -1418,7 +1444,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-SK83-HL", "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
+                              "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE",
+                              "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
@@ -2588,6 +2615,12 @@ def test_helens_preserved_beds():
         assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
             "lower_limit", "undifferentiated_distal", "partial")
     assert groups["MSH-SK83-HL"][0]["Lon"] != groups["MSH-SK83-CL"][0]["Lon"]
+    for lake, side in (("GP", "W"), ("HL", "E")):
+        deep, = groups["MSH-SK83-" + lake]
+        shallow, = groups["MSH-SK83-" + lake + side]
+        assert (shallow["Kind"], shallow["Limit_cm"], shallow["SectionCompleteness"]) == (
+            "lower_limit", "0.63", "partial")
+        assert (float(deep["Lon"]) < float(shallow["Lon"])) == (side == "E")
     pits = read(DATA / "audits/mount-st-helens-1980/heard.csv")
     selected = {r["accepted_id"] for r in pits if r["decision"] == "conditional_minimum"}
     assert {k for k in current if k.startswith("MSH-H12-")} == selected
@@ -5451,10 +5484,13 @@ def test_sakurajima_p11_sueyoshi_sections():
     rows = {r["SectionID"]: r for r in beds}
     walls = read(DATA / "sources/sakurajima-p11/osumi.csv")
     assert len(beds) == 67 + len(walls) and len(rows) == 59 + len(walls)
-    assert [endpoints(r) for r in walls] == [(21, 29), (27, 35), (21, 29)]
+    tateyama = [r for r in walls if r["SectionID"].startswith("P11-TATE")]
+    assert [endpoints(r) for r in tateyama] == [(21, 29), (27, 35), (21, 29)]
+    assert [endpoints(r) for r in walls if r not in tateyama] == [(21, 29), (31, 38), (13, 20)]
+    assert all(rows[r["SectionID"]] == r for r in walls)
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
-        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in walls})
+        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
@@ -5639,7 +5675,9 @@ def test_hudson_h2_separate_cores_and_preserved_bounds():
     audit = DATA / "audits" / slug
     groups = sections(slug)
     ledger = read(audit / "ledger.csv")
-    assert len(groups) == len(ledger) == 24
+    assert len(groups) == len(ledger) == 25
+    basal, = groups["LCA18"]
+    assert (basal["Thickness"], basal["PhaseAttribution"]) == ("2", "ambiguous")
     assert [groups[k][0]["Thickness"] for k in ("RI3", "JA4", "94T-47", "MP-473", "Mir-1")] == [
         "39", "17", "24", "25", "8"]
     assert [groups["94T-39/66"][0][k] for k in ("Lower_cm", "Upper_cm")] == ["38", "49"]
@@ -5674,7 +5712,11 @@ def test_hudson_h1_disjoint_sections_and_contact_limits():
     groups = sections(slug)
     ledger = read(audit / "ledger.csv")
     assert {site["SectionID"] for site in ledger} == set(groups)
-    assert len(groups) == len(ledger) == 59
+    assert len(groups) == len(ledger) == 64
+    assert endpoints(groups["PC0902A"][0]) == (14, 18)
+    assert endpoints(groups["ES1"][0]) == (0, 4)
+    assert [groups[k][0]["Thickness"] for k in ("A-DOWN", "A-UP", "D-93692", "UDA")] == [
+        "14", "2", "4", "5"]
     assert [groups[k][0]["Thickness"] for k in ("LC", "TA")] == ["5", "4"]
     for k, x, y in (("MCa", -72.97522, -47.64356), ("T1", -68.14835335, -54.8198584),
                     ("MIS", -67.80688477, -53.71741104)):
@@ -5803,10 +5845,13 @@ def test_glacier_peak_b_core_identity_and_bed_bounds():
     assert len(inventory) == len(keys) == 158
     assert not any(keys[k] for k in ("2", "59", "66", "122", "125", "137"))
     groups = sections(slug)
-    assert len(groups) == 33 and keys["u08"] == "BE82-B01"
+    assert len(groups) == 34 and keys["u08"] == "BE82-B01"
     assert set(groups) - set(keys.values()) == {
         "YL16-1A", "CUB17-1B", "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A",
-        "BE82-B02", "BE82-B04", "BE82-B15", "BTP08B-B", "NT-533", "NT-49451"}
+        "BE82-B02", "BE82-B04", "BE82-B15", "BTP08B-B", "NT-533", "NT-49451", "NT-74625"}
+    rush, = groups["NT-74625"]
+    assert endpoints(rush) == (0, Decimal("576.5") - Decimal("568.0"))
+    assert rush["PhaseAttribution"] == "ambiguous" and "NT-74625" not in sections("glacier-peak-g")
     g = sections("glacier-peak-g")
     for table, key, depth in [(g, "BTP08B-G", "699.5"), (groups, "BTP08B-B", "697.5")]:
         layer, = table[key]
