@@ -324,6 +324,26 @@ def hoei_sections():
         yield dict(bed, SectionCompleteness="partial" if edge else "complete")
 
 
+def review_ho_packages(current):
+    """Use the order of the facies in OFR 732, independently of local preservation."""
+    logs = read_csv(DATA / "audits/fuji-hoei-revision/gsj-review/observations.csv")
+    for key, bed in current.items():
+        if not key.startswith("GS732-") or bed["Phases"] != "Ho":
+            continue
+        record = [r for r in logs if r["book"] == "732_3" and r["site_id"] == key[6:]]
+        if not record or record[0]["unit_cm"] != bed["Thickness"]:
+            raise ValueError(f"Check the preserved Ho depth at {key}")
+        # The seven pumiceous bases and two coarse pumice bases appear
+        # within E5. At 200329-2 the worksheet runs downsection to E7.
+        facies = [r["facies"] for r in record]
+        if ((len(facies) == 1 and "スコリア" in facies[0]
+             and ("基底は軽石質" in facies[0] or "基底部は軽石粗粒火山礫" in facies[0]))
+                or facies == ["成層，暗灰色，緻密スコリア", "暗灰色緻密スコリア＞石質岩片", "白色軽石火山礫"]):
+            # The composite likely spans the opening and subsequent
+            # activity. Neither the B contact nor the terminal unit is fixed.
+            bed["PhaseAttribution"] = "ambiguous"
+
+
 def build():
     """Apply the section measurement once, retaining the original placemark and edition."""
     original = original_edition()
@@ -406,6 +426,7 @@ def build():
             raise ValueError(f"Check excavation identity at {key}")
         current[key] = {k: entry[k] for k in entry if k not in {
             "Decision", "Original_position", "Source_url", "Qualifier"}}
+    review_ho_packages(current)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phase_bytes(
         with_model_origin(SLUG, current.values()), complete=complete, partial=partial)
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"

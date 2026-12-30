@@ -1,8 +1,34 @@
 # Mazama field evidence
 
-[Shadow Lake, King County](shadow.md) · One composite core brings the survey to 397 sites and the register to 610 readings at 406 sections. Upper Hogarth remains outside the fit.
+## Layer O on Glacier Peak
+
+**30 December 2026.** Four sections 575–584 km from Crater Lake bring the [survey](../../inputs/mazama-rainier-guide-reported.csv) to **401 positions** and the [register](../../inputs/mazama-phases.csv) to **614 readings at 410 sections**. For Mazama, these are distal observations. The same exposures can contain proximal deposits of unrelated Glacier Peak eruptions.
+
+[Bégét (1982), USGS OFR 82-830](https://doi.org/10.3133/ofr82830), [printed p. 12](https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf#page=16) identifies O by colour, sorting, mineralogy and glass refractive index. The digit 0 also occurs in text searches. These are the author's field correlations. The report gives neither a glass analysis for each cut nor a local separation of climactic phases. Treat each enclosed O layer as the complete local marker, with unknown phase attribution. The [four readings](../../sources/mazama/glacier-peak.csv) exclude adjacent reworked material and younger falls.
+
+| ID | Printed page, section and unit | O thickness | How the bed was identified |
+|---|---|---|---|
+| BE82-O02 | 11, §2 unit 10 | 10 cm | Explicit Mount Mazama identification, above charcoal-bearing forest duff and below set D. |
+| BE82-O03 | 14, §3 unit 2 | 3 cm | Distinct from colluvium above (4 cm) and below (>50 cm). These contacts carry some risk of mixing. |
+| BE82-O04 | 20–21, §4 unit 10 | 4–8 cm | Entire range between duff and set D. Keep the ash-cloud beds separate. |
+| BE82-O12 | 44–45, §12 unit 6 | ≤10 cm | “As thick as” 0.1 **m** × 100 cm/m. Laminated silt overlies the layer and pyroclastic-flow material underlies it. A maximum on the retained bed can cap local fallout only if net thinning was negligible. |
+
+The [Buck Creek Pass and Chocolate Glacier controls](../glacier-peak-b/README.md#historical-positions) locate §§2 and 4. The Buck Creek exposure near Rainier is a different site. The nearest previous record to all four is W2016-LYMAN, 6.74–22.53 km away. Checking the other sections, Gamma Ridge, the White Chuck fan and the cinder cone found relative ages or occurrences without a further numerical O thickness. An overlying package or soil depth cannot supply one.
+
+**Trail controls.** Positions are proxies from the [1950 Glacier Peak sheet](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/62500/WA_Glacier%20Peak_241305_1950_62500_geo.pdf) and two later USGS sheets. Coordinates below are easting and northing in metres, WGS84 UTM 10N. Allow about 500 m for trail changes, channel position and imprecise offsets.
+
+* §3. Follow the north branch toward Fire Creek Pass about 100 m from the Glacier Ridge trail fork (637034, 5332950) to (637110, 5333030). This lies 4.2 km northwest of Glacier Peak, described as about 5 km. [Lime Mountain, 1988](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Lime%20Mountain_242007_1988_24000_geo.pdf) shows a bend farther southwest and lacks the old western branch.
+* §12. On [Glacier Peak West, 1988](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/WA/24000/WA_Glacier%20Peak%20West_241290_1988_24000_geo.pdf), the trail crosses Baekos at about (636706, 5327514). The reported half kilometre west would extend roughly 200 m beyond the confluence with the White Chuck. Both maps support the north-bank fan near 3,900 ft. Use (636540, 5327460), roughly 180 m west along the lower reach. The exact cut remains uncertain.
+
+**Sensitivity.** Moving §3 to the later trail (−121.1604°, 48.1350°) or §12 to the literal offset (−121.1710°, 48.0863°) separately changes Single by less than 0.001 km³ and Joint by less than 0.004 km³. Omitting §12 gives 147.194 and 145.136 km³ respectively. Omitting the 3 cm layer between colluvial beds gives 147.211 and 143.575 km³. This last record matters more for the allocation of excess volume than its exact coordinates do.
+
+**Effect on the reconstruction.** Single changes from 147.274 to 147.215 km³. Its 1 cm contour encloses 399 of 409 modeled sections. It predicts 4.33 cm at §2 (observed 10), 4.01 at §3 (3), 4.22 at §4 (4–8) and 4.06 at §12 (≤10). Joint changes from 143.854 to 145.091 km³, with unassigned volume rising from 106.663 to 107.876. The four local totals cannot identify the phase responsible for the excess.
+
+Spatial block mean absolute log error on measured totals changes from 1.129 to 1.157 for Single and from 1.220 to 1.189 for Joint (59 to 61 measurements). With the [same revised folds](../glacier-peak-g/README.md#where-the-volume-comes-from) and the 59 common measurements, both improve slightly, from 1.182 to 1.177 and from 1.222 to 1.208 respectively.
 
 ## Earlier additions
+
+[Shadow Lake, King County](shadow.md) · One composite core brought the survey to 397 sites and the register to 610 readings at 406 sections. Upper Hogarth remains outside the fit.
 
 [Banff area, Alberta](BANFF.md) · Four buried beds bring the survey to 396 sites and the register to 609 readings at 405 sections. Only the Cascade profile has a local magnetite check on the lower layer.
 

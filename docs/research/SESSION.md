@@ -8,13 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Expansion
+
+**12 new constraints and 15 phase refinements.** Bégét's [four proximal sections](../../data/audits/glacier-peak-b/README.md#proximal-sections) add four B and three G readings. G falls from 70.91 to 33.02 km³ and B rises from 15.77 to 36.51. Block error rises in both even on matched sites. [G and B together](../../data/audits/glacier-peak-g/README.md#southeast-transects) still predict nearly 19 mm at each Yellowstone Lake core against a conditional 2 mm ceiling. Seek separate preserved horizons and check eastern control before interpreting either distal reach.
+
+[Four Mazama O beds](../../data/audits/Mazama/README.md#layer-o-on-glacier-peak) leave Single near 147.2 km³. Check focusing at [Hidden Lake](../../data/audits/mount-st-helens-1980/preserved-beds.md#hidden-lake-deep-idaho) before relying on the conditional 0.63 cm Mount St. Helens minimum. [Hōei](../../data/audits/fuji-1707/speedway/README.md#pumice-beneath-scoria) and [Hunga](../../data/audits/hunga-2022/PHASES.md#early-lapilli-in-five-tongatapu-samples) retain unsplit totals. Checks on 421 Lengai depths and 69 Reventador rows supported no changes.
+
 ## Handover on 30 December 2026 UTC · Discovery, Pelée P2
 
 [Martinique](../../data/audits/pelee-p2/README.md) adds 92 sections, eight with separate P2A and P2C pumice. Single gives 0.270 km³ and Joint 0.330 km³, both below the published 1.3–1.8 km³. Treating 62 more sites as minima more than doubles Single. Seek upper contacts and offshore NNE thicknesses. Check the 66/66b readings and the X40 ring against field sheets, and the old eastern P1 sites against dates and grading.
-
-## Handover on 29 December 2026 UTC · Discovery, Deception Island 1967
-
-[Telefon Bay](../../data/audits/deception-island-1967/README.md) adds 90 Antarctic sections, including nine logs across the yellow bed. Recheck E/F against original field coordinates and T04 against the survey notebook. Single gives 0.02242 km³, Joint 0.02608 km³. The southern ceiling is exceeded. Joint scored 22 of 89 measured block holdouts and no distal holdouts. The James Ross ice horizon lacks a bed thickness.
 
 ## Session cadence
 

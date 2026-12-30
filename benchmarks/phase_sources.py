@@ -25,6 +25,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/sycan.csv",
     DATA / "sources/mazama/lake-transect.csv",
     DATA / "sources/mazama/banff.csv",
+    DATA / "sources/mazama/glacier-peak.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"

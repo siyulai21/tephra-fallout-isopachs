@@ -8,6 +8,26 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 [67 observations at 65 sections](../../inputs/hunga-2022-phases.csv) · [63 reported positions](../../inputs/hunga-2022-expanded-reported.csv) · [Fitting input](../../inputs/hunga-2022-expanded-fitting.csv)
 
+## Early lapilli in five Tongatapu samples
+
+Five undivided thicknesses have evidence for a possible Stage 3 contribution. Mark attribution `ambiguous` and keep one bulk reading at each site. [Wu et al. (2026), pp. 4–5, §4.1](https://doi.org/10.1016/j.epsl.2026.120041) report lapilli only in S3 among the 15 January fall samples. On Tongatapu the first particles arrived around 04:40–05:00 UTC, followed within minutes by ash. About 5–10 lapilli per square metre left no continuous layer. Neither the maximum particle diameter nor the coarse mass fraction measures bed thickness.
+
+Read [Kelly et al. (2024), Supplemental Table 1](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-024-01744-6/MediaObjects/445_2024_1744_MOESM2_ESM.xlsx) columns C, I–L and S–U. The March dates are collection dates. Column J gives the area brushed. The [field methods, pp. 2–4 and Fig. 2A](https://doi.org/10.1007/s00445-024-01744-6) describe local replicates. A ruler reading and the brushed sample can differ in footprint.
+
+| Sample and row | March 2022 | Surface | Area (cm²) | Depth (cm) | Particle evidence |
+|---|---:|---|---:|---:|---|
+| HT23, 18 | 25 | Kolovai roof | 2,610 | 2.5 | [Supplemental Table 2](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-024-01744-6/MediaObjects/445_2024_1744_MOESM3_ESM.xlsx), Sheet1 G18 and G22 give 3.197 wt% over 2 mm in HT23. |
+| HT42, 24 | 28 | Haʻakame pad | 900 | 2.5 | U24 identifies bulk ash with a maximum diameter of 15 mm. |
+| HT54, 34 | 29 | Nakolo porch | 1,534 | 2 | U34 gives a 6 mm maximum. |
+| HT55, 35 | 29 | Hamula house | 1,600 | 2 | U35 gives 8 mm. Wu S1 row 37 places the same bulk sample in S3–9. |
+| HT59, 38 | 29 | Muʻa station pad | 1,600 | 1.5 | U38 gives 10 mm. T38 independently specifies the depth. |
+
+The HT23 sieve result links coarse material to the measured sample even though HT28 was a separate collection at the same roof. Count HT24 as a replicate. Only HT42 has a reliable field mass flag among the five. Loss of fines, aggregation or foreign grains could exaggerate the apparent contribution from early lapilli. In particular, a maximum in the sample comments gives weaker evidence than a witnessed fall. No sample resolves the later stages, establishes every local contact or changes the existing coverage judgment.
+
+**Checks on nearby and excluded material.** HT46 gives a 15 mm maximum only in the location comment T27. HT82, HT84 and HT100 were selective collections, without an identified match to the brushed area at HT81, HT83a or HT99. Wu S1 gives no separate collection dates. Keep those decisions unchanged. Sheet1 B18–I23 also covers rain-affected HT4, HT7 and HT8 with foreign material and explicit reports of no lapilli, HT6 and HT9 without field depths, and HT89A/B at a locality already represented by the HT89b total. Keep the separate [raft, tsunami and seafloor decisions](README.md#kelly-archive-and-station-recheck). No diameter, grain-size percentage or raft sample adds a thickness or bound.
+
+The five changes reduce unknown phase attributions from 52 to 47. They leave each total intact and supply no independent S3 thickness. Single stays at 3.62753 km³, including 3.0504 km³ in the tail. Spatial block mean absolute log error remains 0.1447 on 38 of 51 measurements. None of the 14 distal measurements receives a held-out prediction, leaving the tail untested there.
+
 ## Late ash on Nomuka-iki · 27 December 2026
 
 [Wu et al. (2026), p. 4](https://doi.org/10.1016/j.epsl.2026.120041) describe a few millimetres of fine ash above the coral sand and debris of tsunami 5* at about 09:00 UTC. [Appendix B, Table S1](https://ars.els-cdn.com/content/image/1-s2.0-S0012821X26002244-mmc2.xlsx), row 21, columns A, C–E and I–K identify **HT118**, Stage 9, at 20.280582° S, 174.805374° W on the low ground. At HT117, about 340 m away, Stages 6–8 overlie the fourth tsunami deposit at about 20 m elevation. Never append HT118 to that section or include the sand. The evidence establishes late ash at a distinct site with incomplete sequence coverage.

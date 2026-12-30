@@ -2,16 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Whole Glacier Peak B eruption. Retain conditional B correlations in the Rockies. Exclude separate G, M and intervening eruptions.",
-      "sha256": "d203f7e4881600f21f16276f7ab415ebef4ea10a33f68b89e3f6389ebcf5999b"
+      "sha256": "81e259735df11726dd825bb73b747291af3401fdbe7d1515bea87ee55670fd52"
     }
   },
-  "fitting_sha256": "d203f7e4881600f21f16276f7ab415ebef4ea10a33f68b89e3f6389ebcf5999b",
-  "rows_fitted": 26,
-  "distinct_fitted_coordinates": 24,
+  "fitting_sha256": "9c741e7a112bfc2d16af49bf8f0f2f9c64dc10f4f7646b649ccdf83c4955a1f3",
+  "rows_fitted": 30,
+  "distinct_fitted_coordinates": 28,
   "reported_events": {
-    "measurement": 14,
+    "measurement": 17,
     "upper_limit": 9,
-    "interval": 3
+    "interval": 3,
+    "lower_limit": 1
   },
   "vent_lonlat": [
     -121.113,
@@ -21,10 +22,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 26
+      "complete": 29,
+      "partial": 1
     },
     "phase_rows": {
-      "complete": 26
+      "complete": 29,
+      "partial": 1
     }
   },
   "phase_units": [],
@@ -86,12 +89,19 @@
     "Mehringer 1984 Crossref": "c779383e4564bc74ae122a72bc5c8860853974a7ac0447bbe3b43affcef3efee",
     "Larsen 2024 supplement": "34df8d721aa195e0f7b97a30fb36978085a7cfb45a5672627688ce9c770ee868",
     "Larsen 2024": "ae5e83c8dceff0e7011bfff23daeef0fe2198cf4c9efdb68665411178c3fcd07",
-    "Larsen 2016": "9f2f8bbd261feb61145e3d3a21fc7ceb59936c9c6c82f4e0f99230584cfe9eed"
+    "Larsen 2016": "9f2f8bbd261feb61145e3d3a21fc7ceb59936c9c6c82f4e0f99230584cfe9eed",
+    "Bégét 1982 OFR 82-830, Skagit River History scan": "b32bd38ce34c58409021bd588c61eaffcda62537f0087d13b1c4b85ce29b5db0",
+    "USGS HTMC 241545": "a1db30bf81f98c8c64853d1bc65d4684b4a03073c13cf95bb4d76881a280e40f",
+    "USGS HTMC 244343": "fce47f5e1c4920015bfe908ebee285e6479ad05c3f1be5eb5909f9a4d953c401",
+    "USGS HTMC 244086": "5a00ef33799d0a46f3550f10834574a5cc978b8a16e6eb6d538a6dadd79cec96",
+    "USGS HTMC 241305": "1b972c4ea58e51c0e082962cfbc8f6d3a1de7141b4e876fe45199b3c5beb9770",
+    "USGS HTMC 241286": "a4f210cc4f7b746b65fe9813adc77abcdbe70b1619649da721ec7b117173bfe4"
   },
   "files": {
-    "inputs/glacier-peak-b-reported.csv": "d203f7e4881600f21f16276f7ab415ebef4ea10a33f68b89e3f6389ebcf5999b",
-    "inputs/glacier-peak-b-phases.csv": "910f0cfe55e512f625c0389c11b33b274b1a8a2c56b3e1de19dd7c15d1fb8d11",
-    "audits/glacier-peak-b/stations.csv": "5f6a9194f7f3573ae3794ad19a2bdc18417e6458ccc6ce3d413fdbeacfcc0e86",
-    "audits/glacier-peak-b/jenny-registration.csv": "cb69eb6530068e2b46d146a7dd6e17738a35ad09f75a5e261246fd53c2ac0b5b"
+    "inputs/glacier-peak-b-reported.csv": "81e259735df11726dd825bb73b747291af3401fdbe7d1515bea87ee55670fd52",
+    "inputs/glacier-peak-b-phases.csv": "8f7fb858e1a1af82194936c68b05181697b1f608496900dbf1d8705e525aeaf6",
+    "audits/glacier-peak-b/stations.csv": "5a46212b841e29110e3a4e59f26b8b2da243702a729abdc547b7c1c158f95d3b",
+    "audits/glacier-peak-b/jenny-registration.csv": "cb69eb6530068e2b46d146a7dd6e17738a35ad09f75a5e261246fd53c2ac0b5b",
+    "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5"
   }
 }

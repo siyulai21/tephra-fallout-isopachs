@@ -30,6 +30,7 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-TERTOO", "NRCS-TURPENTINE", "NRCS-HOPHMAN", "NRCS-HUDSPINE", "NRCS-PISGASHA",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
           "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO"}
+GLACIER_PEAK = {"BE82-O02", "BE82-O03", "BE82-O04", "BE82-O12"}
 BANFF = {"K1980-FAN", "K1980-DUMP", "K1980-CASCADE", "K1980-RIDGE"}
 LAKE_TRANSECT = {"W2008-BG04A", "HER2014-STAR", "G1994-RGL2", "P1994-BEAUVAIS", "K2021-SHADOW-WA"}
 SYCAN_AND_SICAMOUS = {"L2009-BE02", "L2009-BE09", "L2009-BE12", "HB2024-SCL"}
@@ -40,9 +41,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 169, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
-    ("mazama", 610, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 39, 175),
+    ("mazama", 614, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+     SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 176),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -113,12 +114,24 @@ def test_millennium_northeast_assignment(tmp_path):
         r for r in table.readings if r.section not in sites]
 
 
+def test_mazama_layer_o_units_and_shared_exposures():
+    mazama = {
+        row["SectionID"]: row for row in inv.rows(inv.DATA / "inputs/mazama-phases.csv")
+        if row["SectionID"] in GLACIER_PEAK}
+    assert [mazama[k]["Thickness"] for k in ("BE82-O02", "BE82-O03")] == ["10", "3"]
+    assert (mazama["BE82-O04"]["Lower_cm"], mazama["BE82-O04"]["Upper_cm"]) == ("4", "8")
+    assert (mazama["BE82-O12"]["Kind"], mazama["BE82-O12"]["Limit_cm"]) == ("upper_limit", "10")
+    b = inv.index(inv.rows(inv.DATA / "inputs/glacier-peak-b-phases.csv"), "SectionID")
+    for n in ("02", "04"):
+        assert all(mazama["BE82-O" + n][k] == b["BE82-B" + n][k] for k in ("Lon", "Lat"))
+
+
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 161),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
-                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF, 397)):
+                                SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK, 401)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -792,8 +805,8 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
-    assert (OREGON | LAKE_TRANSECT | BANFF).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 262 and len(fields.unresolved) == 20
+    assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK).issubset(fields.assumed_totals)
+    assert len(fields.assumed_totals) == 266 and len(fields.unresolved) == 20
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}

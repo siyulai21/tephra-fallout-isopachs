@@ -1,12 +1,14 @@
 # Mount St. Helens field audit, 18 May 1980
 
-[Hanford and Horn Rapids](hanford.md) · Two May 18 estimates add intervals at the plume margin. The survey now has 288 locations and the register 301 readings at 291 sections.
+[Hidden Lake deep](preserved-beds.md#hidden-lake-deep-idaho) · One preserved minimum in Idaho brings the survey to 289 locations and the phase register to 302 readings at 292 sections.
+
+[Hanford and Horn Rapids](hanford.md) · Two May 18 estimates added intervals at the plume margin in the 288-location edition.
 
 ## Earlier additions
 
 [Mount Adams 50Ea](ADAMS.md) · The revised 299-row register includes the early ¼–⅜ inch reading. The whole section has a conditional minimum and the reading supplies no final thickness.
 
-**First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. Use the [current case](../../../eruptions/mount-st-helens-1980/README.md) for the 276-site fit, including [three lake profiles and eight land minima](preserved-beds.md), [52 further preserved beds](cutler.md), [two Idaho forest stands](bilderback.md), three Forest Service records including [Paradise Falls](PARADISE.md) and [two frozen lake sediment profiles](FREEZER.md). The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
+**First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. The [current case](../../../eruptions/mount-st-helens-1980/README.md) retains the 276-site edition’s [three lake profiles and eight land minima](preserved-beds.md), [52 further preserved beds](cutler.md), [two Idaho forest stands](bilderback.md), three Forest Service records including [Paradise Falls](PARADISE.md) and [two frozen lake sediment profiles](FREEZER.md). The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
 
 [Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Archive checks](archive-sites.json) · [Checksums](provenance.json)
 

@@ -469,6 +469,10 @@ def test_hunga_preserved_stages_and_marine_caps():
     survey = expanded_rows("hunga-2022")
     assert groups.keys() - survey.keys() == {"BC01", "BC07"}
     assert len(survey) == 63
+    for key in ("HT23", "HT42", "HT54", "HT55", "HT59"):
+        bulk, = groups[key]
+        assert (bulk["Phases"], bulk["PhaseAttribution"]) == ("undifferentiated", "ambiguous")
+    assert groups["HT4"][0]["PhaseAttribution"] == "unknown"
     late, = groups["HT118"]
     assert late["Phases"] == "S9" and endpoints(late) == (Decimal("0.1"), 1)
     assert (late["Lon"], late["Lat"]) == ("-174.805374", "-20.280582")
@@ -1123,6 +1127,18 @@ def test_hoei_remaining_gsj_profiles_and_preserved_packages():
         assert {r["SectionCompleteness"] for r in beds} == {status}
 
 
+def test_hoei_unsplit_logs_require_facies_order():
+    groups = sections("fuji-1707")
+    ordered = {"030226-3", "030227-1", "030227-2", "090913-4", "181112-1", "181113-1",
+               "190329-1", "200329-1", "200329-2", "201005-1"}
+    for site in ordered | {"190509-4", "190509-5", "191010-6", "191211-2", "191211-3", "031101-3"}:
+        bulk, = groups["GS732-" + site]
+        assert (bulk["Phases"], bulk["SequenceScope"]) == ("Ho", "phase_subset")
+        assert bulk["PhaseAttribution"] == ("ambiguous" if site in ordered else "unknown")
+    assert groups["GS732-200329-2"][0]["Thickness"] == "78"
+    assert groups["GS732-201005-1"][0]["Thickness"] == "62"
+
+
 def test_millennium_ash_in_japanese_core_logs():
     groups = sections("b-tm")
     # One bounded local deposit per log, with no assumed pulse partition.
@@ -1250,7 +1266,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-SEH-HMS", "MSH-SEH-HRD",
+                              "MSH-SK83-HL", "MSH-SEH-HMS", "MSH-SEH-HRD",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
@@ -2281,14 +2297,15 @@ def test_helens_preserved_beds():
     for key in ("MSH-MORTON", "MSH-MOSSYROCK"):
         bed, = groups[key]
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "ambiguous")
-    key = "MSH-SK83-CL"
-    bed, = groups[key]
-    lake, = (r for r in read(DATA / "sources/mount-st-helens-1980/reinspection/skille-1983.csv")
-             if r["place"] == "Chatcolet Lake" and r["site_type"] == "deep")
-    assert lake["overburden_mm_autumn_1982"] == "12.7"
-    assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
-    assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
-        "lower_limit", "undifferentiated_distal", "partial")
+    skille = read(DATA / "sources/mount-st-helens-1980/reinspection/skille-1983.csv")
+    for key, place in (("MSH-SK83-CL", "Chatcolet Lake"), ("MSH-SK83-HL", "Hidden Lake")):
+        bed, = groups[key]
+        lake, = (r for r in skille if r["place"] == place and r["site_type"] == "deep")
+        assert lake["overburden_mm_autumn_1982"] == "12.7"
+        assert Decimal(bed["Limit_cm"]) == Decimal(current[key]["Limit_cm"]) == Decimal(lake["ash_mm_autumn_1982"]) / 10
+        assert (bed["Kind"], bed["SequenceScope"], bed["SectionCompleteness"]) == (
+            "lower_limit", "undifferentiated_distal", "partial")
+    assert groups["MSH-SK83-HL"][0]["Lon"] != groups["MSH-SK83-CL"][0]["Lon"]
     pits = read(DATA / "audits/mount-st-helens-1980/heard.csv")
     selected = {r["accepted_id"] for r in pits if r["decision"] == "conditional_minimum"}
     assert {k for k in current if k.startswith("MSH-H12-")} == selected
@@ -5340,7 +5357,9 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     inventory = {r["Key"]: r["SectionID"] for r in records}
     assert not any(inventory[i] for i in ("3", "66", "122", "137"))
     groups = sections(slug)
-    assert set(groups) == (set(inventory.values()) - {""}) | {"HER14-DIS", "M14-TU1", "SF15-PTT"}
+    assert inventory["u08"] == "BE82-G01"
+    assert set(groups) == (set(inventory.values()) - {""}) | {
+        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
     # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
@@ -5360,7 +5379,9 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert [r["Limit_cm"] for r in cores] == ["2", "5", ""]
     assert cores[-1]["Thickness"] == "0.4"
     assert {k for k, v in groups.items() if v[0]["SectionCompleteness"] == "partial"} == {
-        inventory["51-1"], inventory["51-2"], "M14-TU1"}
+        inventory["51-1"], inventory["51-2"], "M14-TU1", "BE82-G01", "BE82-G02"}
+    assert [total[k]["Limit_cm"] for k in ("BE82-G01", "BE82-G02")] == ["70", "100"]
+    assert total["BE82-G15"]["Thickness"] == "180"
     assert groups["M14-TU1"][0]["Upper_cm"] == "2"
     assert total["M14-TU1"]["Limit_cm"] == "1"
     assert total["HER14-DIS"]["Limit_cm"] == "24"
@@ -5377,13 +5398,22 @@ def test_glacier_peak_b_core_identity_and_bed_bounds():
     assert len(inventory) == len(keys) == 158
     assert not any(keys[k] for k in ("2", "59", "66", "122", "125", "137"))
     groups = sections(slug)
-    assert len(groups) == 26
+    assert len(groups) == 30 and keys["u08"] == "BE82-B01"
     assert set(groups) - set(keys.values()) == {
-        "YL16-1A", "CUB17-1B", "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A"}
+        "YL16-1A", "CUB17-1B", "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A",
+        "BE82-B02", "BE82-B04", "BE82-B15"}
     assert all(len(beds) == 1 for beds in groups.values())
     rows = {k: v[0] for k, v in groups.items()}
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {
-        keys["76"], keys["103"], keys["116"]}
+        keys["76"], keys["103"], keys["116"], "BE82-B01", "BE82-B02", "BE82-B04", "BE82-B15"}
+    assert [rows[k]["Thickness"] for k in ("BE82-B01", "BE82-B02", "BE82-B15")] == ["40", "120", "210"]
+    floor = rows["BE82-B04"]
+    assert (floor["Limit_cm"], floor["Kind"], floor["SectionCompleteness"]) == ("200", "lower_limit", "partial")
+    g = sections("glacier-peak-g")
+    for n in ("01", "02", "15"):
+        b, other = rows["BE82-B" + n], g["BE82-G" + n][0]
+        assert (b["Lon"], b["Lat"]) == (other["Lon"], other["Lat"])
+    assert "BE82-G04" not in g
     assert rows[keys["116"]]["Thickness"] == "111"
     assert rows[keys["16"]]["Thickness"] == "0.8"
     assert rows[keys["130"]]["Thickness"] == "0.3"

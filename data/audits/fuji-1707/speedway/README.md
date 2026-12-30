@@ -2,9 +2,9 @@
 
 [Mount Fuji Hōei eruption field update](tsuya.md) · [Source ledger](tsuya.csv) · [Provenance](tsuya-provenance.json)
 
-The current survey uses 162 observations. The 515-row phase register has SHA-256 `8e8e679f70587158cd98c4fca5ae2637f58c914a24f729f750c156f5a1fbbb5f`. Earlier counts and hashes below refer to their respective editions.
+The current survey uses 163 observations. The [516-row phase register](../../../inputs/fuji-1707-phases.csv) has SHA-256 `8ec89a923015e01fa2ea69d257325248db37dd67c0b186f2ed8f891b5fce07e6`. Earlier counts and hashes below refer to their respective editions.
 
-**Current primary survey** · [140 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)
+**Current primary survey** · [163 sites and holdout scores](../../../../eruptions/fuji-1707/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/fuji-1707/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -94,9 +94,22 @@ Both Ho-I descriptions mix white and black pumice. Neither supplies an
 isolated Unit A value. Keep the four packages once per pit. Another 19 sheets
 give a preserved Ho thickness from the surface without an intact upper
 contact or a secure A–Q split. Three have the Ho-I alternatives above.
-Keep the other 16 as unresolved local packages (`Ho`), including the single 78 cm over three facies at 200329-2 and the
-62 cm at 201005-1. The parenthetic 6 cm there could describe clast size.
-At 030227-2 the slump is below the deposit.
+Keep the other 16 as unsplit local packages (`Ho`). The order of the facies constrains ten of them.
+
+### Pumice beneath scoria
+
+On 30 December 2026 we checked the [OFR 732 field descriptions](../../fuji-hoei-revision/gsj-review/observations.csv) against workbook 3, columns D–F. The following logs support a likely opening pumice contribution followed by scoria. Mark these ten totals `ambiguous`. [Miyaji et al. (2011), pp. 221–222, §3 and Fig. 2](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=3) and [Tsuya (1955), pp. 355–356, 360 and 365](tsuya.md#timing-of-the-two-packages) explain the sequence. White pumice favours A. The base may include B, scoria already occurs in B, and later falls can carry recycled pumice. No log fixes the final A–Q member or gives a defensible thickness of A alone.
+
+| Sheet in workbook 3 | Preserved Ho, D5 in cm | Facies evidence |
+|---|---|---|
+| 030226-3, 030227-1, 030227-2 | 45, 40, 50 | E5 records dense scoria lapilli with a pumiceous base (基底は軽石質). The slump at 030227-2 is lower in the section. |
+| 090913-4, 181112-1, 181113-1, 190329-1 | 40, 70, 60, 115 | The same order in each E5. The pumiceous texture is weaker evidence than a separate white bed. |
+| 200329-1, 201005-1 | 100, 62 | E5 gives poorly vesicular dark scoria above coarse basal pumice lapilli (基底部は軽石粗粒火山礫). The latter sheet’s parenthetic 6 cm is not a separate thickness cell. |
+| 200329-2 | 78 | E7 white pumice lapilli below E6 and E5 dense dark grey scoria. D5 spans the stack once. |
+
+At 190509-4, 190509-5, 191010-6, 191211-02 (station 191211-2) and 191211-3, 軽石，スコリア lists both materials without their order. E5 at 031101-3 is blank. These six stay `unknown`. A surface start cannot by itself demonstrate loss. Preserve the local survey totals and existing completeness judgments independently of timing.
+
+Both [fits](../../../../eruptions/fuji-1707/README.md) retain their previous volumes (Single 0.28660 km³ and Joint 1.60790 km³) and measured block errors (0.635 and 0.742). The ten composites carry no new certain phase thickness. The large offshore contribution remains poorly constrained.
 
 Of 31 [Hōei profiles](../../fuji-hoei-revision/gsj-review/README.md), eight
 were already represented. Hold 011130-1 (possible repeat of TRB02 with
