@@ -8,15 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Field columns and offshore cores
+
+[35 sections added and four records revised](../../data/audits/field-columns-2026-12-30.md). Check sensitivity of the outer join at Lengai (OL-East about 1 cm, 1.1 cm moves the join) and Ōruanui (one Waipara log versus two). Seek a trailhead fix and independent distal logs. P17-33 has a 12 cm host ceiling and both holdouts predict more. Seek undisturbed fallout near 野方前段 B. Keep Terakami's 10 cm ceiling on the opening only. Check Hokkaido report 277 for B-Tm at 森川6.
+
 ## Handover on 30 December 2026 UTC · Excavations and lava cover
 
 [23 readings at 13 sections](../../data/audits/field-sections-2026-12-30.md). Kikai D maps for the first time, with 96% of its volume extrapolated and one of nine withheld D readings predictable. Seek independent distal D logs. The matched Single outer error rises after the join, while Joint improves. Check pit coordinates above Half Cone and the origin of scoria at Cerro La Mula. [Reventador town reports](../../data/audits/reventador-2002/towns.md) supply no thickness.
-
-## Handover on 30 December 2026 UTC · Road cuts and excavation logs
-
-[49 sections added, 16 revised and 15 source checks](../../data/audits/section-review-2026-12-30.md). Keep the eight Kiriki trench logs separate at their site proxies. Seek surveyed offsets and test any ties to regional phases before naming them. The early An-ei reports give minima and 74% of Single comes from the tail.
-
-Seek measured bulk densities or separate airfall widths at [Kaingaroa](../../data/audits/taupo-232/PULLAR.md), particularly sections 6 and 19. The 31 conditional ceilings do little to test the distal field. Taupō spatial error rises on matched holdouts. Check the historic Terraces Hotel quarry and Waitahanui cliff against Smith's sections.
 
 ## Session cadence
 
