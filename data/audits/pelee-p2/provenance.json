@@ -1,0 +1,65 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "P2 pumice falls P2A and P2C. Exclude P2i, P2B and P2D currents. One sum per section, with incomplete sections represented as minima.",
+      "sha256": "6c31e9929ed52dccc6fcfefe5444968a5a3b6339263cfe7fa02553aba8b1943f"
+    }
+  },
+  "fitting_sha256": "e6e472115a35d6ed7a34d2c5046d380431580f60eae0f75ae31463ea137689a8",
+  "rows_fitted": 92,
+  "distinct_fitted_coordinates": 92,
+  "phase_units": [
+    "P2A",
+    "P2C"
+  ],
+  "ambiguous_phase_rows": [
+    "P2-L05",
+    "P2-L07",
+    "P2-L09",
+    "P2-L10",
+    "P2-L11",
+    "P2-L12",
+    "P2-L13",
+    "P2-L15",
+    "P2-L19"
+  ],
+  "reported_events": {
+    "measurement": 76,
+    "lower_limit": 16
+  },
+  "vent_lonlat": [
+    -61.167485,
+    14.812241
+  ],
+  "vent_basis": "Carazzo et al. (2019) Fig. 7b star on registered shoreline. Summit proxy.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 76,
+      "partial": 16
+    },
+    "phase_rows": {
+      "complete": 84,
+      "partial": 16
+    }
+  },
+  "source_sha256": {
+    "10.1007/s00445-018-1265-6": "c867caadb8470d4e03e5caae09232e6d821ad5e60e7260fd56a72d55a434d4c3",
+    "S1 1-s2.0-S0377027325000319-mmc1.pdf": "3bc744f5f5bdec7c3950ba0a089c2d82d7f7d3e5e743531a8c028522a3fdf12e",
+    "10.1016/0377-0273(89)90027-9": "3d13c8dd6a131f64e8d615fa225289922dfacee23d9056305e082cf406939793",
+    "10.1016/0377-0273(89)90028-0": "952ed0a710a675e12e3f121d7a6e3e0fdee89aa5ae2a4c6e3ae5132abc5fce63",
+    "10.1016/0377-0273(83)90066-5": "bd59412c8ddfb60628876764de7cf466ff0fbbfb58a87730be72e077fb015bcf",
+    "10.1007/s00445-012-0655-4": "6154f598229741485f041616d3bb6ea347a47ba0c4561a04b19e622eb8334f5b",
+    "10.3389/feart.2022.767485": "ef544a7e821c822e4bf33f9798ee8689daa9c118fade6d7ac4133c1d19d50f0f",
+    "data/sources/martinique-2026/limite-terre-mer.csv.gz": "d04fae2bc911a3290de38472a559c3ac7153466aeaaf52e17a26d8352f197b21",
+    "data/sources/martinique-2026/references.csv": "983ca4e301fbd5d9fb2d84288e928f876916bacfcf7abfdad1085da246cbc825",
+    "data/audits/pelee-p5-a/range-positions.csv": "b754bc2f29db348bac154f3543b807952ed503b320072dc8c01d50ac6ed8f2f0",
+    "data/audits/pelee-p1/legacy.csv": "92fdced80125cae56a3652c44bf61e6ade2295da2f7e230d7b17d10611c024a1",
+    "10.1016/j.jvolgeores.2020.107001 mmc1.docx": "6bd9842ee9a71966e548b7610f033574478ec4b1c2c1f1ca1f874be4c3724421"
+  },
+  "files": {
+    "inputs/pelee-p2-reported.csv": "6c31e9929ed52dccc6fcfefe5444968a5a3b6339263cfe7fa02553aba8b1943f",
+    "inputs/pelee-p2-phases.csv": "63c0b1883028ec84dc43a48c77077f440204d064c2add3429f4cd5a66b6451b6",
+    "audits/pelee-p2/stations.csv": "b14abe13d0b0a1ac9de5077d465608fff8bd1ae48fa6fcdb023f7eb154165cb5"
+  }
+}
