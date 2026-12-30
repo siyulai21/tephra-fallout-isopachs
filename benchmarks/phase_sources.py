@@ -1545,6 +1545,22 @@ def taupo_phases(reported):
     yield from rows(DATA / "audits/taupo-232/vucetich.csv")
     yield from rows(DATA / "audits/taupo-232/tongariro.csv")
     yield from rows(DATA / "audits/taupo-232/pacific.csv")
+    # Paleosol-to-paleosol host, with no fall/flow split. See PULLAR.md.
+    for r in rows(TAUPO / "pullar.csv"):
+        key = r["SectionID"]
+        # Outer contact picks and shortest compatible two-metre ruler,
+        # rounded out to the next 5 cm. Each pick allows three pixels.
+        span = int(r["Base_px"]) - int(r["Top_px"]) + 6
+        ruler = int(r["Two_m_px"]) - int(r["Zero_px"]) - 6
+        cm = 5 * -(-40 * span // ruler)
+        if str(cm) != r["Upper_cm"] or min(span, ruler) <= 0:
+            raise ValueError(f"Check Pullar contacts at {key}")
+        yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated", str(cm),
+                        f"Pullar (1980), NZ Soil Bureau Scientific Report 44, DOI 10.7931/DL1-SBSR-44, "
+                        f"Fig. 8 p. {r['Page']}, section {r['Number']}, {r['Grid']}. "
+                        f"Tp between Ka and {r['Below']}. Conditional ceiling from the full formation "
+                        "including soil and possible flow. Assumes retention and compatible packing.",
+                        kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
 
 
 def taupo_survey(phases):
@@ -1989,6 +2005,21 @@ def hudson_phases(reported):
                         "Streeter et al. (2024), §§2.4, 3.2–3.3, 4.1 and Fig. 5A.",
                         scope="undifferentiated_distal", attribution="unknown")
 
+    # Mixed layers in two Magdalena drives. Use the largest enclosing width,
+    # conditional on retention and comparable packing (PHASES.md).
+    for n, core in enumerate(rows(source / "lake_core_measurements.csv"), 2):
+        code = core["Core_ID"]
+        if code not in {"LM01a", "LM02"}:
+            continue
+        key = "H91-C-" + code
+        mm = [int(core[f"Thickness {i} (mm)"]) for i in range(1, 5)]
+        yield phase_row(key, key, f"Laguna Magdalena {code}", core["E"], core["N"], vent,
+                        "undifferentiated", f"{max(mm) / 10:g}",
+                        f"Lawson et al. (2024), lake_core_measurements.csv row {n}, {code}. "
+                        f"{support.pop(key)} Streeter et al. (2024), §§2.4–2.5, 4.3 and Table 2. "
+                        "Assume local retention within the mixed bed and compatible packing.",
+                        kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
+
     if support:
         raise ValueError(f"Missing Hudson stations: {sorted(support)}")
 
@@ -2071,8 +2102,13 @@ def hudson_glass(phases):
         key = sample["FieldID"]
         if any(Decimal(sample[k]) != Decimal(beds[key][k]) for k in ("Lon", "Lat")):
             raise ValueError(f"Check Hudson sample {key}")
-        assign(key, "II", f"Sample {sample['IGSN']} linked by IEDA 113146. "
-               "Streeter et al. (2024), §3.5, Fig. 8. Pooled glass supports II, with I unresolved.")
+        if not (int(sample["LastRow"]) - int(sample["FirstRow"]) + 1 == int(sample["Analyses"])
+                and int(sample["Accepted"]) >= int(sample["II_window"]) > 0 and sample["I_window"] == "0"):
+            raise ValueError(f"Check the station glass analyses for {key}")
+        assign(key, "II", f"Sample {sample['IGSN']}. Streeter (2024), doi:10.60520/IEDA/113146, "
+               f"Analytical Data rows {sample['FirstRow']}–{sample['LastRow']}. "
+               f"{sample['Accepted']} analyses after screening, median SiO₂ {sample['SiO2_median']} wt%. "
+               "Glass supports II, with I unresolved.")
     return list(beds.values())
 
 
@@ -2296,7 +2332,10 @@ def preserved_survey(slug, phases):
     if slug == "sakurajima-bunmei":
         # Matsumoto, Fig. 43. Only trench 6 brackets the thin white ash.
         # Keep 17-E as a second log within the same excavation footprint.
-        phases = [r for r in phases if r["SectionID"] != "MAT-17E"]
+        # The four Kiriki logs also share one site proxy. Use Trench 10,
+        # whose stated 25 cm confirms the GSJ representative reading.
+        others = {"MAT-17E", "P3-KIRI-C11", "P3-KIRI-R13", "P3-KIRI-T15"}
+        phases = [r for r in phases if r["SectionID"] not in others]
     if slug in {"sakurajima-satsuma", "sakurajima-bunmei", "hunga-2022"}:
         # Preserve the field team's undivided readings, including ranges and
         # ceilings. Two S2 columns bound the surviving fallout between PDCs.

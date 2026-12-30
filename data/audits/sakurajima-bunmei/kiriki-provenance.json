@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "87234c2d9912913fa89f8cd894497710a363eaee9aa25ddf877c00af55c2c1ca",
+      "definition": "P3 fallout with the primary Fukuyamachō roadcut range in place of the nearby unkeyed 40 cm label, the measured Ōiwata bed and the seven local fall beds at Futamata counted as one section, excluding two current deposits. Include the Sakamoto-A range once, conditional on preserved eastern patches. At the GSJ 1A-06 proxy retain the 25 cm source-survey representative. Resolve four independent local sections at that position in the phase register."
+    }
+  },
+  "accounts": "audits/sakurajima-bunmei/kiriki.md",
+  "previous_audit": "audits/Sakurajima-historical/futamata-provenance.json",
+  "previous_revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+  "phase_register": "inputs/sakurajima-bunmei-phases.csv",
+  "phase_sha256": "4023e8a09ce5daa53bcb4d8ea75f09e3c6e0861816338189edb26a936cbc1888",
+  "fitting_sha256": "c4cf940ce6120582ca2fcc00f24ad293c34d465bc090bb0c5728077826a9cc01",
+  "rows_fitted": 121,
+  "reported_events": {
+    "measurement": 106,
+    "lower_limit": 3,
+    "interval": 9,
+    "upper_limit": 3
+  },
+  "distinct_fitted_coordinates": 121,
+  "phase_rows": 136,
+  "section_counts": {
+    "complete": 120,
+    "partial": 5
+  },
+  "prior_phase_sha256": "f136d57e265d4bfa5b498c2b82545ea70a99dee8bfb89fcb66ea4f0eefbb13dc",
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
+    "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_08.pdf": "d4455a60078154a6f289f9f0ccea698f4dbe20ddf1ed5e62e9742f472adbb85d",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-1.pdf": "300ec67883848de5d1ef24df58b3e390dd398e617485201a32af031fd7e7d2d0",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-3.pdf": "edcd2c5b7f8d9a5d0612aad63d4db0132e9d12f2770446a791babd79b65b27dc",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-1.pdf": "ad1160b83cac8f8148206fddf8459086e1e3cc270a77c59e9fc209af6e0853f2",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-2.pdf": "abdfbf39e944372cbec2a5f29de0b2f256268c539f3c09949f677027e04e144d",
+    "sources/sakurajima-bunmei/kiriki.csv": "5137ac3723d52a4b74fbfcf68856d1fddea044ef77d7b6b5eeb289a227c3eb3f"
+  },
+  "files": {
+    "audits/Sakurajima-historical/oiwata-provenance.json": "54d964e41061be3dfb326d6891b2f9ba8c566f0c8de0a49595ecb49b0b0501e8",
+    "audits/Sakurajima-historical/futamata.csv": "5dc3f6d0c917f0e76f21e8123a72bbf8358e33b950153d2cd59139dfd44efba0",
+    "inputs/sakurajima-bunmei-futamata-reported.csv": "87234c2d9912913fa89f8cd894497710a363eaee9aa25ddf877c00af55c2c1ca",
+    "inputs/sakurajima-bunmei-futamata-fitting.csv": "c4cf940ce6120582ca2fcc00f24ad293c34d465bc090bb0c5728077826a9cc01",
+    "inputs/sakurajima-bunmei-phases.csv": "4023e8a09ce5daa53bcb4d8ea75f09e3c6e0861816338189edb26a936cbc1888",
+    "audits/Sakurajima-historical/futamata-provenance.json": "b619b21cdc1f6b10eb69758f77d6f8103a4f68b43557e8ab648b6c9e26e330dc",
+    "sources/sakurajima-bunmei/kiriki.csv": "5137ac3723d52a4b74fbfcf68856d1fddea044ef77d7b6b5eeb289a227c3eb3f",
+    "audits/sakurajima-bunmei/kiriki.md": "b72316e4ce8ef19239e87871f184686738a9601386ca498ee127d99872d9af36"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "IK-MI-SH",
+      "interpreted_upper_cm": 10,
+      "derivation": "Ikuta et al. (2016), pp. 92–93, 102–103, Figs. 1c, 2b and 4–6, doi:10.5575/geosoc.2016.0003. Upper pumice-rich interval at ~3.7–3.6 m elevation. Conditional on local retention.",
+      "qualifications": "The upper envelope applies to local fall if retained without export or substantial compaction. Immediate redeposition and sediment mixing are possible. The lower unsampled horizon contributes no thickness."
+    }
+  ],
+  "ledger": "sources/sakurajima-bunmei/kiriki.csv",
+  "ledger_sha256": "5137ac3723d52a4b74fbfcf68856d1fddea044ef77d7b6b5eeb289a227c3eb3f",
+  "vent_lonlat": [
+    130.6588888888889,
+    31.577222222222222
+  ],
+  "section_completeness": {
+    "sections": {
+      "complete": 120,
+      "partial": 5
+    },
+    "phase_rows": {
+      "complete": 127,
+      "partial": 9
+    }
+  },
+  "prior_reported_sha256": "00bcf244d8e900935f81c2ae7161fdd2397d244dfd4aa8534040b89f7e534c1b",
+  "prior_fitting_sha256": "496a73fdde6acd26f284f612b32b1b301e57c112a0841a2d2fb4bb3600a13db1"
+}

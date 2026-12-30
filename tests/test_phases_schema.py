@@ -107,6 +107,11 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
             assert endpoints(bed) == (lo, hi)
             assert all(bed[c] == totals[parent][c] for c in ("Lon", "Lat"))
             continue
+        if slug == "sakurajima-bunmei" and key in {"P3-KIRI-R13", "P3-KIRI-T15"}:
+            assert key not in totals and totals["GSJ-1A-06"]["Thickness"] == "25"
+            assert all(beds[0][coord] == totals["GSJ-1A-06"][coord] for coord in ("Lon", "Lat"))
+            assert sum(Decimal(b["Thickness"]) for b in beds) == (28 if key == "P3-KIRI-R13" else 21)
+            continue
         if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1", "AT-HS-M82"}:
             assert key not in totals and totals["AT-HS-B1"]["Thickness"] == "10"
             assert all(beds[0][coord] == totals["AT-HS-B1"][coord] for coord in ("Lon", "Lat"))
@@ -367,7 +372,7 @@ def test_hudson_glass_correlations_preserve_section_contacts():
     linked = {"H91-AY20", "H91-LJe14B-E1"}
     linked.update(r["FieldID"] for r in read(DATA / "audits/hudson-1991/glass.csv")
                   if r["EarthChem"] == "yes" and r["SESAR_year"] == "1991" and r["Fitted"] == "yes")
-    assert len(linked) == 16
+    assert len(linked) == 18
     for key in linked:
         bed, = groups[key]
         assert bed["PhaseAttribution"] == "ambiguous"
@@ -1351,7 +1356,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
-      if r["Decision"] == "conditional ceiling"} |
+      if r["Decision"] in {"conditional ceiling", "conditional minimum"}} |
      {r["accepted_id"] for r in read(DATA / "audits/mount-st-helens-1980/heard.csv")
       if r["decision"] == "conditional_minimum"} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/cutler-sites.csv")
@@ -1385,6 +1390,9 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
             expected = {"M-KAL-49": (["1", "2", "2", "1"], "6"),
                         "RO-DF07": (["3", "5", "8", "3"], "19")}
             assert ([r["Thickness"] for r in beds], reported[key]["Thickness"]) == expected[key]
+        elif slug == "calbuco-2015" and key in {f"V-CAL0{i}" for i in range(73, 80)}:
+            bed, = beds
+            assert (reported[key]["Thickness"], bed["Kind"], bed["Limit_cm"]) == ("0.05", "upper_limit", "0.1")
         elif slug == "calbuco-2015" and key in reported:
             bed, = beds
             for field in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"):
@@ -1403,10 +1411,35 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
                 assert sum(Decimal(r["Thickness"]) for r in opening) == Decimal(total)
 
 
+def test_sakurajima_interim_reports_and_kiriki_columns():
+    groups = sections("sakurajima-anei")
+    early = read(DATA / "sources/sakurajima-anei/katsume.csv")
+    assert {r["EvidenceID"] for r in early} == {"KAT-SU", "KAT-SA", "KAT-NA", "KAT-OT", "MAT-01"}
+    for r in early:
+        bed, = groups[r["EvidenceID"]]
+        assert bed["SectionCompleteness"] == r["SectionCompleteness"] == "partial"
+        assert endpoints(bed)[0] == Decimal(r["SectionFloor_cm"])
+    kiriki = sections("sakurajima-bunmei")
+    road = kiriki["P3-KIRI-R13"]
+    assert sorted(b["Thickness"] for b in road) == ["10", "18"]
+    assert len({b["Phases"] for b in road}) == 2
+    remnant, = kiriki["P3-KIRI-C11"]
+    assert (remnant["Thickness"], remnant["SectionCompleteness"]) == ("2", "partial")
+    assert all(remnant[c] == kiriki["GSJ-1A-06"][0][c] for c in ("Lon", "Lat"))
+
+
 def test_forest_limits_use_buried_host_and_a_single_section():
     groups = sections("mount-st-helens-1980")
     ledger = read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
     for site in ledger:
+        if site["Decision"] == "conditional minimum":
+            bed, = groups[site["SectionID"]]
+            assert site["SectionID"] == "MSH-OSD-WASKU" and not site["Upper_cm"]
+            assert (site["Horizon"], site["Host_cm"]) == ("Oi", "3")
+            assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", "0.6", "partial")
+            assert site["URL"] in bed["Reference"] and not bed["Thickness"]
+            assert (bed["Lon"], bed["Lat"]) == (site["Lon"], site["Lat"])
+            continue
         if site["Decision"] != "conditional ceiling":
             assert not site["SectionID"] and not site["Upper_cm"]
             continue
@@ -1646,7 +1679,9 @@ def test_calbuco_tepu_tree_and_preservation_basis():
         bed, = phases[key]
         assert bed["SequenceScope"] == "undifferentiated_distal"
     assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
-    assert survey["V-CAL073"]["Thickness"] == "0.05"
+    for n in range(73, 80):
+        r = survey[f"V-CAL0{n}"]
+        assert (r["Kind"], r["Limit_cm"], r["Thickness"], r["Qualification"]) == ("upper_limit", "0.1", "", "< 1 mm?")
     assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
     assert survey["V-CAL112bis"]["Thickness_basis"] == "original"
     assert endpoints(phases["V-CAL112"][0]) == (7, 8)
@@ -1654,7 +1689,9 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert survey["V-CAL112"]["Limit_cm"] == "7"
     for old in read(DATA / control["reported_file"]):
         current = survey[old["EvidenceID"]]
-        if old["EvidenceID"] != "V-CAL112":
+        if old["EvidenceID"] in {f"V-CAL0{i}" for i in range(73, 80)}:
+            assert old["Thickness"] == "0.05" and current["Kind"] == "upper_limit"
+        elif old["EvidenceID"] != "V-CAL112":
             assert all(old[k] == current[k] for k in old if k != "Reference")
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
     assert fit["V-CAL112"]["Reported_lower_limit_cm"] == fit["V-CAL112"]["Thickness"] == "7"
@@ -1713,7 +1750,8 @@ def test_calbuco_romero_coincident_beds_and_transects():
     checks = read(DATA / "audits/calbuco-2015/survey-qualifiers.csv")
     revised = {r["EvidenceID"] for r in checks}
     films = {"R-C6": "D|B+C+D", "R-C7": "B+C", "R-C9": "B+C"}
-    assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"} | revised | films.keys()
+    assert {k for k in old if old[k] != current[k]} == (
+        {"RO-DF07", "RO-DF08"} | revised | films.keys() | {f"V-CAL0{i}" for i in range(73, 80)})
     for key, units in films.items():
         bed, = groups[key]
         assert (bed["Phases"], bed["PhaseAttribution"]) == (units, "ambiguous")
@@ -1794,6 +1832,9 @@ def test_calbuco_workbook_qualifiers_and_units():
             sample = "<0.1"  # local deposit, excluding the 2–3 mm accumulation
         elif key in {"V-CAL028", "V-CAL029", "V-CAL030"}:
             sample = sample.split("-")[0]  # common floor of disputed thresholds
+        elif n["Preserved_note"] == "< 1 mm?":
+            assert n["S3_cm"] == "0.05" and n["Preserved_mm"] == "0.5"
+            sample = "<0.1"
         elif key == "V-CAL093":
             sample = "1.1-1.2"  # the preserved log says 11–12 mm
         expected = [Decimal(v) for v in sample.lstrip("<>").split("-")]
@@ -1805,7 +1846,7 @@ def test_calbuco_workbook_qualifiers_and_units():
         if not note:
             continue
         if note == "< 1 mm?":
-            assert n["Preserved_mm"] == "0.5" and values == [Decimal("0.05")]
+            assert values == [Decimal("0.1")]
             continue
         scale = 1 if "cm" in note else 10
         assert [Decimal(x) / scale for x in re.findall(r"\d+(?:\.\d+)?", note)] == values, key
@@ -3273,7 +3314,7 @@ def test_matsumoto_separate_trenches_and_gsj_profiles():
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["sakurajima-bunmei"]["reported_file"])}
     assert "MAT-17E" not in survey and survey["GSJ-1D-08"]["Thickness"] == "0.3"
     assert {k for k, r in survey.items() if "estimate of typical thickness" in r["Reference"]} == {
-        "GSJ-1" + key for key in ("A-03", "A-05", "A-06", "A-08", "D-33", "D-39", "D-44", "D-45")}
+        "GSJ-1" + key for key in ("A-03", "A-05", "A-08", "D-33", "D-39", "D-44", "D-45")}
 
 
 def test_itsuki_and_uenohara_excavation_logs():

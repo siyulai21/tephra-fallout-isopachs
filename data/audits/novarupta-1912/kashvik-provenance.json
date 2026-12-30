@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "4e51b7343e4b791de80d990aa0ac42286dfda8e935fce0f9faba2aa0d0dc1318",
-      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek."
+      "sha256": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
+      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek. Include conditional minima from six Kodiak engineering profiles and the upper Sharatin horizon."
     }
   },
   "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "d1aa245d0b71766656035ddc9a5b6605f1a218ce891802b9c3981e90ade39431",
-  "fitting_sha256": "b6be194711aa4f743b483ab7e7f1dee110f9d569c8ea1552a7317fbb9083aad7",
-  "rows_fitted": 110,
+  "phase_sha256": "d429a58c1c7eec25758e4782c0ab541c3f58e76c78717da03b3a3a0776bc74f1",
+  "fitting_sha256": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
+  "rows_fitted": 117,
   "reported_events": {
-    "lower_limit": 18,
+    "lower_limit": 25,
     "measurement": 81,
     "interval": 9,
     "upper_limit": 2
   },
-  "distinct_fitted_coordinates": 110,
-  "phase_rows": 255,
+  "distinct_fitted_coordinates": 117,
+  "phase_rows": 262,
   "section_counts": {
-    "partial": 52,
+    "partial": 59,
     "complete": 86
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
@@ -31,21 +31,28 @@
     "Alaska GNIS DomesticNames_AK_Text.zip": "f955feecacd4e62edb1b86f55cf490daba3c70c4433b191e5136f567483322ff",
     "PP1791, 795250655.pdf": "e2fdedb34c0ab3166e0a1d057876d28157f7a7d7ae455401eee13f5c4a41c57c",
     "DGGS MP164 ZIP": "b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4",
-    "DGGS MP165 XLS": "499b1ae2ce50ef690da6f86eb318806d4464dc66fbbe6f37532b87adfc331d24"
+    "DGGS MP165 XLS": "499b1ae2ce50ef690da6f86eb318806d4464dc66fbbe6f37532b87adfc331d24",
+    "Rieger and Wunderlich (1960), soilsurveyvegeta00rieg.pdf": "8c1da9a98f6fea2d37152301d3376123d278a804b18ee395ff2c7948cdf77a87",
+    "2024 TIGER Line tl_2024_02150_roads.zip": "1e27a0a6a251b46ad12f8035468202fd3ba428d89b2a85c2031e5a173c73ce55",
+    "2024 TIGER Line tl_2024_02150_areawater.zip": "30e887ed8d396311e0b525b4b8b57ad141d5848d3d4aae33decf3800282530af",
+    "2024 TIGER Line tl_2024_02150_linearwater.zip": "a2b8514b201cf266628628321ae66247697c5aa3edb9a893119461673489bec6",
+    "FHWA AK24.txt": "5c1abb8194acc98a41619a16a254b62946f74a79f95b6e89efee56198f0137e7"
   },
   "files": {
     "audits/novarupta-1912/griggs-provenance.json": "8c64bac368c39016d19d34e12f3dd23f707a546d613ce25c692b172d2b01912b",
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
-    "inputs/novarupta-1912-kashvik-reported.csv": "4e51b7343e4b791de80d990aa0ac42286dfda8e935fce0f9faba2aa0d0dc1318",
-    "inputs/novarupta-1912-kashvik-fitting.csv": "b6be194711aa4f743b483ab7e7f1dee110f9d569c8ea1552a7317fbb9083aad7",
-    "inputs/novarupta-1912-phases.csv": "d1aa245d0b71766656035ddc9a5b6605f1a218ce891802b9c3981e90ade39431",
+    "inputs/novarupta-1912-kashvik-reported.csv": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
+    "inputs/novarupta-1912-kashvik-fitting.csv": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
+    "inputs/novarupta-1912-phases.csv": "d429a58c1c7eec25758e4782c0ab541c3f58e76c78717da03b3a3a0776bc74f1",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
     "audits/novarupta-1912/kashvik/checks-4.png": "56a8fc4fe5574b313e5f50e47ceb2175cf46b5d97b67941978dd374e96461efa",
     "audits/novarupta-1912/kashvik/district.png": "58eb13d7bfe7f813ab4370bb653bf0fa3c51878c2bae58578f52f891049f40e5",
     "audits/novarupta-1912/kashvik/marks.jpg": "4698f65b6cd0bc9f0a0658091bb4b65c03143ea8deac255c6a95f71db283f8f3",
-    "audits/novarupta-1912/coastal-readings.csv": "c3f10d774163315f41b9a04c1c0cf80e747f50e05c55e7c74176adc32d7e38be"
+    "audits/novarupta-1912/coastal-readings.csv": "c3f10d774163315f41b9a04c1c0cf80e747f50e05c55e7c74176adc32d7e38be",
+    "audits/novarupta-1912/road-soils.csv": "873c9499910da3113daa287b08a0450e2feeeaf1bb696257eaf2983e7b0519d4",
+    "sources/novarupta-1912/relief.npz": "bcea85f39bdd3b5101d1454c9f897ad962fcef79edb79982e677fd519a112b44"
   },
   "phase_review": "audits/novarupta-1912/KASHVIK.md",
   "glacier_review": {
@@ -61,11 +68,11 @@
   },
   "section_completeness": {
     "sections": {
-      "partial": 52,
+      "partial": 59,
       "complete": 86
     },
     "phase_rows": {
-      "partial": 128,
+      "partial": 135,
       "complete": 127
     }
   },
@@ -76,5 +83,13 @@
       "upper_cm": 1.4,
       "interpretation": "The white band in Fig. 5 spans 35–70 px at 50.5 px/cm, assuming common scale with the ruler. See account for limits."
     }
-  ]
+  ],
+  "prior_soil_screen": {
+    "inputs/novarupta-1912-kashvik-reported.csv": "4e51b7343e4b791de80d990aa0ac42286dfda8e935fce0f9faba2aa0d0dc1318",
+    "inputs/novarupta-1912-kashvik-fitting.csv": "b6be194711aa4f743b483ab7e7f1dee110f9d569c8ea1552a7317fbb9083aad7",
+    "inputs/novarupta-1912-phases.csv": "d1aa245d0b71766656035ddc9a5b6605f1a218ce891802b9c3981e90ade39431"
+  },
+  "soil_screen_revision": "50c7c3ea",
+  "road_ledger": "audits/novarupta-1912/road-soils.csv",
+  "road_audit": "audits/novarupta-1912/NORTH-PACIFIC.md"
 }
