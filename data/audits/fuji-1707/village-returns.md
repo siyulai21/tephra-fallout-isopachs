@@ -1,6 +1,6 @@
 # Hōei fallout recorded by villages east of Fuji
 
-The [ledger](excavations.csv) adds 41 distinct localities to the [register](../../inputs/fuji-1707-phases.csv). Each line gives the reported amount, alternatives, locality search and source page. Several accounts share a document or an administrative procedure. Their errors can be correlated. The six earlier [p. 181 readings](excavations.md) remain partial.
+The first pass through the [ledger](excavations.csv) added 41 distinct localities to the [register](../../inputs/fuji-1707-phases.csv). Each line gives the reported amount, alternatives, locality search and source page. Several accounts share a document or an administrative procedure. Their errors can be correlated. The six earlier [p. 181 readings](excavations.md) remain partial.
 
 ## Evidence and scope
 
@@ -18,7 +18,7 @@ Use the compilation's rounded 30 cm per shaku, 3 cm per sun and 0.3 cm per bu. K
 
 Using the conventional square measure (4.9 × 4.9 × 2.7 cubic sun per shō), divide 1.3–1.4 × 0.064827 cubic shaku by one square shaku. For 30–30.303 cm per shaku this yields 2.528–2.751 cm, rounded out to 2.5–2.8 cm. Using 1.8 litres and 30 cm gives 2.6–2.8 cm. A 10% larger opening width reduces the lower estimate to about 2.1 cm, a 10% smaller width raises it to about 3.1 cm. The register keeps the nominal interval. The event floor of 2.5 cm depends on catch assumptions. The upper end places no ceiling on the eruption.
 
-## Locations and exclusions
+## Locations and exclusions in the first pass
 
 Coordinates are modern locality proxies from the [Geospatial Information Authority of Japan](https://msearch.gsi.go.jp/address-search/AddressSearch?q=小田原市小船), AddressSearch, using each ledger query. Seven decimal places retain the service output. Allow district-scale uncertainty of hundreds of metres to several kilometres. At 16, 37 and 45 the modern name drops 新田. For 43 use Gotemba 柴怒田 on the evidence of p. 84, grouping the variant spelling at 26. For 131 use 山北, not a generic Kawamura or adjacent Kawanishi. Keep the two 永塚 localities in different municipalities separate.
 
@@ -26,3 +26,19 @@ Coordinates are modern locality proxies from the [Geospatial Information Authori
 * Hold the shared petition at 108–111 as a regional statement (p. 144), the Odawara qualitative account and regional comparisons at 117–122, and the several adjacent Kawamura reports at 132–133. Do not use spoil areas, channel deposits, flood or breach heights, house burial, or the disturbed Akayama horizon (ch. 2 p. 63) as new airfall depths. Remaining compilations need individual source and overlap checks. No published contours entered the register.
 
 [Batch tests](../village-returns-2026-12-30.md) vary the Suntō coverage assumption and omit the administrative series, the most discordant reports, the near-coincident village and the box separately.
+
+## Named villages without a terminal date
+
+The [ledger](excavations.csv) now includes 42 more village depths from the council’s transcription, appendix 2 pp. 176–180. Each entry gives the printed source numbers, readings in Japanese units, conversion and exact GSI lookup. The council labels this column **降砂量** (amount of sandfall). These are locality estimates. A record carried in a town history can represent several plots or copy an earlier account. The record does not identify a particular pit or prove that the fall had ceased. Searches for 富士, 宝永, Hōei, Miyaji, 小山町史 and 開成町史 in the available paper library did not retrieve the manuscripts.
+
+| Appendix page | Included numbers | Evidence and checks |
+|---|---|---|
+| 176 | 2, 8, 11–13, 19, 21, 22, 24 | Table 4-4 on p. 121 identifies the villages independently of later clearance. At 2 and 25 the same 生土村 recurs, including a repeated 五尺六寸. Keep one record at 2. Page 106 confirms the three-shaku class for 13 and 24. |
+| 177 | 29, 31, 32, 40, 44, 50 | The Hōei 4 damage return and nearby text at 29 and 30 both specify 深沢村. Use one envelope at 29. Table on p. 123 distinguishes the village from 東田中, 西田中 and the other settlements. The modern 深沢 proxy falls about 51 m from Miyaji B074. They are distinct records at different spatial scales, with possible overlap. |
+| 178 | 53, 54, 57, 59–61, 67, 70–72, 80 | History citations and village names checked against p. 123 where listed. The old name 東山新田 corresponds to the modern 東山 locality. The three-shaku group on p. 106 includes 古沢. |
+| 179 | 90, 91, 96–98, 100, 101, 104 | At 80, 90 and 91 use the explicit 二寸 from source 27. The qualitative parallel supplies no depth. At 100 two entries give five to six sun with wheat still visible. Treat the two accounts as one. |
+| 180 | 113, 115, 120, 127, 130, 136, 138, 139 | The discrete 曾比 entry is separate from the 小竹 regional ranges. The p. 85 locality list distinguishes 川西 from the neighbouring villages. Keep reported sandfall separate from the later floods and irrigation works on pp. 112, 134–135 and 156. |
+
+At 12, 三尺から三尺二寸 spans **90–96 cm** even though only 90 appears in the converted column. At 24, 三尺五寸 gives **105 cm** at the council’s scale, while the conversion column says 165. Prefer the written units and test excluding both. Store 16 single readings and 26 envelopes of reported depths. For the whole eruption use only their lower endpoints, conditional on local primary accumulation without drift or later concentration. The high end of an interim range cannot cap final fallout. No named Hōei unit can be inferred. All 42 remain partial with unresolved timing.
+
+Retain the earlier holds except the explicitly reconciled numbers above. In particular, 17 and 18 are distinct villages in the p. 106 petition with one modern fix. The pairs at 48–49 and 102–103 also lack separable support. At 103, 一尺七寸 gives 51 cm while the table prints 54. Hold 34 (channel clearance), 41 (possible confusion with 100), 63 (eaves and channel burial), the repeated two-sun series without a distinct local documentary basis south of Gotemba, and conflicting accounts at 86. The [batch comparison](../observer-records-2026-12-30.md) also tests shared source and location effects.

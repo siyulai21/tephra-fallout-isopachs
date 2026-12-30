@@ -6,6 +6,10 @@
 
 Two Alaskan sites add numerical evidence to the 108-location survey. Nanwalek supplies an **interpreted interval** from a scaled section photograph. The lower Naknek supplies a **reported minimum**, conditional on the origin of the deposit. Neither identifies a particular eruptive episode. No new fixed offshore site meets both the identity and recovery tests.
 
+## Alaska station logs · 30 December 2026 check
+
+I screened [11 cooperative sheets](coop.csv) from the [22 returned for Alaska, June 1912](https://www.ncei.noaa.gov/access/services/search/v2/publications/cooperative-weather-observations-publication?startDate=1912-06-01&endDate=1912-06-30&State=AK&limit=100). Sunrise describes volcanic dust and darkness. Fort Liscum reports ash and [Seward](https://www.ncei.noaa.gov/nerms/api/document/7F961182605A4C72AAA482799B1FDA63/download) reports very light ashfall. Klukwan describes ash in the air. The readings supply no additional recoverable bed depth or calibrated detection threshold. Gaps in the [Valdez return](https://www.ncei.noaa.gov/nerms/api/document/20CFEF33437F4334A4F9FB1730C92639/download) leave the event poorly covered there. No new numerical site or zero enters the survey.
+
 ## Washington day by day
 
 Dates below are local in June 1912 unless otherwise indicated. Times are as reported. The observer’s sighting need not be the onset of fallout. Station identifiers and modern coordinates are retrieval aids. No new Washington point has been placed in a model or assigned a zero.

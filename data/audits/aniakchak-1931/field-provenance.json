@@ -1,36 +1,37 @@
 {
   "cases": {
     "principal": {
-      "sha256": "e306a6770a48ae1710d8b1b90e342b4f434e5aeed79b01dc212d538a3197b169",
-      "definition": "Preserved T1, T2 and T3 fallout at 61 sections, including the approximate Half Cone pit total and a conditional minimum at Cobweb. Keep A–I at 15 and F, K and BB at 38."
+      "sha256": "5382d5cdaf9dcbe98ca9e69a59f3a13f14c73366236d49c8727ef99ba2f6484d",
+      "definition": "Preserved T1, T2 and T3 fallout at 63 sections, including the approximate Half Cone pit total, a conditional minimum at Cobweb and daily minima at Chignik and Dillingham. Keep A–I at 15 and F, K and BB at 38."
     }
   },
   "accounts": "audits/aniakchak-1931/FIELD.md",
   "previous_audit": "audits/aniakchak-1931/main-crater-provenance.json",
   "phase_register": "inputs/aniakchak-1931-t1-phases.csv",
-  "phase_sha256": "64cb2baf3b47ccdd810308e7640e50001fb4e0eb7eae0abb12e726e05e33d624",
-  "fitting_sha256": "184a5719fc56d0e2c2bf00d4966b5ddf5a578db3082e0e16f1029fac91b0fda6",
-  "rows_fitted": 61,
+  "phase_sha256": "67362de5eec7aa933c87f2057ab14440deb8414cbc300c25f8faae4cc994624a",
+  "fitting_sha256": "e704477e8f525b1d16d5e4b302cb0656a9f7b0b12a68d26a674cea2fab043115",
+  "rows_fitted": 63,
   "reported_events": {
-    "lower_limit": 58,
+    "lower_limit": 60,
     "upper_limit": 1,
     "measurement": 2
   },
   "files": {
-    "inputs/aniakchak-1931-t1-field-reported.csv": "e306a6770a48ae1710d8b1b90e342b4f434e5aeed79b01dc212d538a3197b169",
-    "inputs/aniakchak-1931-t1-phases.csv": "64cb2baf3b47ccdd810308e7640e50001fb4e0eb7eae0abb12e726e05e33d624",
-    "audits/aniakchak-1931/field-pages.csv": "a1543403537357f1869de7a5bfc26a91dcbdcf75bb407b78c02ae33c5218d1a0"
+    "inputs/aniakchak-1931-t1-field-reported.csv": "5382d5cdaf9dcbe98ca9e69a59f3a13f14c73366236d49c8727ef99ba2f6484d",
+    "inputs/aniakchak-1931-t1-phases.csv": "67362de5eec7aa933c87f2057ab14440deb8414cbc300c25f8faae4cc994624a",
+    "audits/aniakchak-1931/field-pages.csv": "a1543403537357f1869de7a5bfc26a91dcbdcf75bb407b78c02ae33c5218d1a0",
+    "audits/aniakchak-1931/coop.csv": "0b33b15debf5146dfa57361adec706dab571ee4e9b16879a9c8dd33240f668f6"
   },
   "prior_inputs": {
-    "phase_sha256": "858b04b0beaf5d4b10e30b322897d292f0da60ec041b049c4402ed5053dde585",
-    "fitting_sha256": "c1f61a97d895a69bbbde3c53cd32b972119f3436e5bfc296a42849c6639174bf",
-    "rows_fitted": 59,
+    "phase_sha256": "64cb2baf3b47ccdd810308e7640e50001fb4e0eb7eae0abb12e726e05e33d624",
+    "fitting_sha256": "184a5719fc56d0e2c2bf00d4966b5ddf5a578db3082e0e16f1029fac91b0fda6",
+    "rows_fitted": 61,
     "reported_events": {
-      "lower_limit": 57,
+      "lower_limit": 58,
       "upper_limit": 1,
-      "measurement": 1
+      "measurement": 2
     },
-    "reported_sha256": "7f4f7ea79f7c099a14b85f40ec12a5cc44171eaa7b1df9bf0d6a20ca08ffcef0",
-    "revision": "ae0f2a4b660dd50675555a69a5e51dfd98dfa661"
+    "reported_sha256": "e306a6770a48ae1710d8b1b90e342b4f434e5aeed79b01dc212d538a3197b169",
+    "revision": "7dee9394bd2fa32bc10fa655fa6167721f021598"
   }
 }

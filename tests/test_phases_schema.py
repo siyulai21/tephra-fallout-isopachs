@@ -1929,7 +1929,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 210, 22)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 163, 22)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1940,6 +1940,10 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
         groups.pop("PC-B16-MEL-P")
         assert survey["PC-B16-MEL-W"]["Limit_cm"] == "4.76"
     assert fit.keys() == survey.keys() == groups.keys()
+    if slug == "fuji-1707":
+        # Historical CD06 village accounts each add one section to the field survey.
+        surveys += sum(r["EvidenceID"].startswith("CD06-")
+                       for r in read(DATA / "audits/fuji-1707/excavations.csv"))
     assert len(survey) == surveys
     assert sum(r["Kind"] == "measurement" for r in survey.values()) == totals
     for key, beds in groups.items():
@@ -1985,6 +1989,11 @@ def test_hoei_village_returns_and_interim_collections():
         else:
             assert row["PhaseAttribution"] == "unknown"
             assert survey[key]["Kind"] == "lower_limit"
+    assert not {"CD06-025", "CD06-030"} & logged.keys()
+    assert endpoints(logged["CD06-002"]) == (Decimal("105"), Decimal("168"))
+    assert endpoints(logged["CD06-012"]) == (Decimal("90"), Decimal("96"))
+    assert survey["CD06-024"]["Limit_cm"] == "105"
+    assert survey["CD06-100"]["Limit_cm"] == "15"
     assert logged["CD06-KOB"]["Upper_cm"] == "2.8"
     assert survey["CD06-KOB"]["Limit_cm"] == "2.5"
     assert survey["CD06-116"]["Thickness"] == "16.5"

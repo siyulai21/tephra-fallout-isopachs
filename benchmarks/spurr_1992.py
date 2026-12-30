@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from benchmarks.european_airfall import ROOT, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import publication_files
-from benchmarks.phase_sources import phase_bytes
+from benchmarks.phase_sources import observer_beds, phase_bytes
 from benchmarks.sakurajima_satsuma import csv_bytes
 from benchmarks import spurr_1992_geodesy as geo
 from src.empirical_isopach.core.fitting import fitting_bytes
@@ -368,7 +368,7 @@ def verify_originals():
 
 
 def sequence_files(editions):
-    """Reconcile the frozen episode surveys with a single 1992 section at CP5."""
+    """Reconcile the frozen episode surveys, dated observer logs and CP5."""
     phases, minima, held = [], [], []
     receipts = {}
     completeness = {"measurement": "complete", "interval": "range", "upper_limit": "upper_limit"}
@@ -380,6 +380,21 @@ def sequence_files(editions):
         for r in csv.DictReader(StringIO(editions[report].decode())):
             phases.append(dict(r, SectionID=r["EvidenceID"], Phases=episode, SequenceScope="single_phase",
                                PhaseAttribution="certain", ThicknessCompleteness=completeness[r["Kind"]]))
+
+    # The station logs refine two June localities without duplicating them.
+    # Keep the historical episode files frozen and include new September sites.
+    coop = AUDIT / "coop.csv"
+    receipts[coop] = coop.read_bytes()
+    positions = {r["EvidenceID"]: i for i, r in enumerate(phases)}
+    for bed in observer_beds(coop):
+        key = bed["EvidenceID"]
+        if key in positions:
+            i = positions[key]
+            if key not in {"CP92-J-FL", "CP92-J-MHS"} or phases[i]["Phases"] != bed["Phases"]:
+                raise ValueError(f"Check duplicate observer report at {key}")
+            phases[i] = bed
+        else:
+            phases.append(bed)
 
     # The two samples share one bed. MP 164 locates the bench within 2.4 m of
     # the Table 1 GPS under NAD83. No tie to an individual explosion is secure.
@@ -401,7 +416,7 @@ def sequence_files(editions):
     if len({r["SectionID"] for r in phases}) != len(phases):
         raise ValueError("Reconcile repeated sections before combining dated beds")
     fields = [k for k in phases[0] if k not in {
-        "SectionID", "Phases", "SequenceScope", "PhaseAttribution", "ThicknessCompleteness"}]
+        "SectionID", "Phases", "SequenceScope", "PhaseAttribution", "ThicknessCompleteness", "SectionCompleteness"}]
     threshold = {"measurement": "Thickness", "interval": "Lower_cm", "lower_limit": "Limit_cm"}
     for row in phases:
         # No repeated physical section. Positive subsets bound the sequence

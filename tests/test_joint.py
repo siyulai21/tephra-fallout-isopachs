@@ -78,7 +78,7 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     assert design(spurr, phases, undifferentiated_as_total=False).unresolved == ("CP92-CP5",)
     assert d.table.data.interval.sum() == 23
     assert (d.table.data.censored & ~d.table.data.interval).sum() == 8
-    assert [d.direct(i).sum() for i in range(3)] == [12, 24, 32]
+    assert [d.direct(i).sum() for i in range(3)] == [12, 24, 34]
     a = design(spurr, phases, minimum_sections=["01KW-CP5-Pit2a"])
     i = a.evidence.index(("CP92-CP5",))
     assert a.table.data.reported_minimum[i] and a.operators[i] == ((0, 1, 2),)

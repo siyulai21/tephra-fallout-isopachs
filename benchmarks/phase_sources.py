@@ -826,6 +826,14 @@ def locality_bed(site, vent, suffix, phases, cm, reference, **kwargs):
                      vent, phases, cm, reference, **kwargs)
 
 
+def observer_beds(path):
+    """Keep the accepted station rows and leave search metadata in the audit."""
+    columns = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
+    for r in rows(path):
+        if r["EvidenceID"]:
+            yield {k: r[k] for k in columns}
+
+
 def aniakchak_phases(reported):
     """Reconcile Nicholson's layers with the mapped minima, keeping all faces distinct."""
     from benchmarks.aniakchak_1931 import summed
@@ -926,6 +934,7 @@ def aniakchak_phases(reported):
         "Bacon et al. (2014) PP1810 pp. 28–29, Fig. 15A. Approximate local fall total ~200 cm. "
         "Location inferred from B1 row 28 and Browne et al. (2022) PR126 App. F rows 188–200. "
         "The ~35 cm tape is a scale.", scope="cumulative_all")
+    yield from observer_beds(folder / "coop.csv")
 
 
 def with_model_origin(slug, beds):
@@ -1578,6 +1587,7 @@ def taupo_phases(reported):
                         f"Tp between Ka and {r['Below']}. Conditional ceiling from the full formation "
                         "including soil and possible flow. Assumes retention and compatible packing.",
                         kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
+    yield from rows(TAUPO / "wairoa.csv")
 
 
 def taupo_survey(phases):
@@ -2733,8 +2743,9 @@ def verify_companions():
                 site["Pseudo"] = "No"
                 survey.append(site)
         elif slug == "aniakchak-1931-t1":
-            # Preserve the cited minimum at Cobweb and explicit total at Half Cone.
-            survey = list(section_survey(phases, bed_bounds={"PP1810B-18", "PP1810B-28"}))
+            # Preserve the reported bounds at Cobweb and Chignik and total at Half Cone.
+            survey = list(section_survey(phases, bed_bounds={
+                "PP1810B-18", "PP1810B-28", "AN31-COOP-501716"}))
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":

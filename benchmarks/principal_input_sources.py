@@ -360,15 +360,15 @@ def provenance_reader(slug):
                 "C": "Cassel (1903)",
             }[identity[0]]
         elif slug == "sunset-crater-1085":
-            label = {"N": f"USDA NRCS & NPS (2014) · unit {identity.removeprefix('NRCS-')}",
+            label = {"N": f"USDA NRCS & NPS (2014) · unit {identity.removeprefix('NRCS-').removesuffix('C')}",
                      "D": "Hooten & Ort (2007) · App. D, p. 155",
                      "T": "Alfano et al. (2019) · SM3", "A": "Amos (1986) · via table 7.1",
                      "H": "Hooten & Ort (2007) · table 7.1", "S": "Pasdeloup et al. (2026) · Fig. 2"}[identity[0]]
         elif slug == "spurr-1992":
-            if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
-                label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",
-                         "CP92-J-MHS": "Eichelberger et al. (1995), p. 11 · town",
-                         "CP92-CP5": "Wallace (2003), App. A V · Pit 2a"}[identity]
+            if source.startswith("NOAA NCEI, COOP "):
+                label = source.partition(", Remarks")[0]
+            elif identity == "CP92-CP5":
+                label = "Wallace (2003), App. A V · Pit 2a"
             else:
                 label = "USGS OFR 01-370 · " + source.split(", ")[2]
                 source += " Mapped NAD27, tabulated to 1″. See station position audit for uncertainty."

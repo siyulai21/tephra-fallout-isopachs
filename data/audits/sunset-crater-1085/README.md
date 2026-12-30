@@ -4,7 +4,7 @@
 
 ## Local section coverage
 
-**Three excavations give the preserved primary stack.** The other 104 sites give lower bounds, including [three additional Kana’a profiles](#three-kanaa-profiles-north-and-northeast-of-the-vent). In particular, Pasdeloup et al. report 84 cm including upper ash at SC006. Their overview of units I–V omits that ash. The excavation at SC034 stopped inside unit I. See the [pit reconciliation](#transect-of-measured-columns) for the five changes to coverage and the unit arithmetic. The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/data/inputs/sunset-crater-1085-phases.csv) treated all eight columns as complete. Its input digests are in `prior_inputs` in the receipt.
+**Three excavations give the preserved primary stack.** The other 105 sites give lower bounds, including [three Kana’a profiles](#three-kanaa-profiles-north-and-northeast-of-the-vent) and [the Cinderhill pit](#cinderhill-and-the-lava-flow-trail-excavation). In particular, Pasdeloup et al. report 84 cm including upper ash at SC006. Their overview of units I–V omits that ash. The excavation at SC034 stopped inside unit I. See the [pit reconciliation](#transect-of-measured-columns) for the five changes to coverage and the unit arithmetic. The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/data/inputs/sunset-crater-1085-phases.csv) treated all eight columns as complete. Its input digests are in `prior_inputs` in the receipt.
 
 [Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Reported CSV](../../inputs/sunset-crater-1085-prairie-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-prairie-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](prairie-provenance.json) · [Prior survey](soil-provenance.json)
 
@@ -24,13 +24,15 @@ The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and
 | [NRCS & NPS, Sunsetcrater pedons](pits.csv) | 2 | 2 | 2 | Unweathered cinders above an older soil, preserved minima |
 | [NRCS & NPS, Wupatki uplands](wupatki-pedons.csv) | 3 | 3 | 3 | Dark surface horizons only, conditional minima |
 | [NRCS & NPS, Kana’a pedons](pits.csv) | 3 | 3 | 3 | Cinders through the logged depth, conditional minima |
-| **Total in station register** | **134** | **107** | **235** | **104 minima and three measured sections** |
+| [NRCS & NPS, Cinderhill](pits.csv) | 1 | 1 | 1 | Black C4 alone, conditional minimum |
+| [NPS, Lava Flow Trail amphitheater](pits.csv) | 1 | 0 | 0 | Youngest tephra, depth unresolved |
+| **Total in station register** | **136** | **108** | **236** | **105 minima and three measured sections** |
 
 [Section preservation](#preservation-by-physical-section) · [Station maps](#station-maps) · [Sensitivity and holdouts](#sensitivity-and-holdouts)
 
-The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 187 component entries give 59 sections and the remaining 48 entries each give a direct minimum. The [survey replay](../../../docs/methods/reported-minimum-fitting.md) uses marked points at the stated minima. Published section fits use one-sided constraints. No site-specific variance is available.
+The [28 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 187 component entries give 59 sections and the remaining 49 entries each give a direct minimum. The [survey replay](../../../docs/methods/reported-minimum-fitting.md) uses marked points at the stated minima. Published section fits use one-sided constraints. No site-specific variance is available.
 
-Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are intervening falls. UpperAsh denotes the later preserved ash explicitly included at SC006. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 235 readings, 184 have named units and 51 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 51 unresolved.
+Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are intervening falls. UpperAsh denotes the later preserved ash explicitly included at SC006. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 236 readings, 184 have named units and 52 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 52 unresolved.
 
 ### Measured units at T stations
 
@@ -102,9 +104,25 @@ Convert with EPSG 26912 → 4269, as for NRCS-29. [Copernicus relief](terrain.js
 
 **Limits.** The photographs show portions of profiles, without independently verifying the full 60 inches. We take the final horizon descriptions at face value. If their bottoms are conventional extensions, the last internal boundaries support weaker minima of 28, 48 and 15 cm. Test these together and omit sites individually and as a group. These soil horizons have no unique link to U1–U5 or the waning ash. All three entries are undifferentiated partial sections. No horizon is added to a profile total.
 
-**Other pits.** MU25 (454430 E, 3915366 N, pp. 37–41) likewise ends at 152 cm in black cinders. Fig. 74 assigns MU25 to 1.1, the hummocky eolian state in Fig. 75, also called 1.1a on pp. 74 and 78. The specific wind-deposition evidence overrides the general series interpretation. MU28 Lithic Ustorthents (452747 E, 3913757 N, pp. 51–52) reaches fractured bedrock at 36 cm. Fines may enter pockets on the Bonito flow (pp. 112–115), which itself began during the eruption ([Pasdeloup et al. 2026](https://doi.org/10.1007/s00445-026-02042-z), p. 3). A local primary fraction and complete trapping cannot both be established. The other surveyed pedons retain the exclusions above.
+**Other pits.** MU25 (454430 E, 3915366 N, pp. 37–41) likewise ends at 152 cm in black cinders. Fig. 74 assigns MU25 to 1.1, the hummocky eolian state in Fig. 75, also called 1.1a on pp. 74 and 78. The specific wind-deposition evidence overrides the general series interpretation. MU28 Lithic Ustorthents (452747 E, 3913757 N, pp. 51–52) reaches fractured bedrock at 36 cm. Fines may enter pockets on the Bonito flow (pp. 112–115), which itself began during the eruption ([Pasdeloup et al. 2026](https://doi.org/10.1007/s00445-026-02042-z), p. 3). A local primary fraction and complete trapping cannot both be established. The separate [Cinderhill review](#cinderhill-and-the-lava-flow-trail-excavation) resolves one more profile in MU21.
 
 The [park bibliography](https://npshistory.com/publications/sucr/), Internet Archive and Crossref searches included Flagstaff, Lenox, buried soils, cinders, Kana’a and lava fields. Searches for “cenizas tefra capa perfil arqueológico espesor” and “cendres retombées Pasdeloup” were rate-limited. A USGS groundwater report was unavailable. The NRCS identifier with the encoded punctuation resolved the type description missed earlier. Reopen the profile endpoints with original pit or auger logs.
+
+### Cinderhill and the Lava Flow Trail excavation
+
+The [30 December 2026 review](prairie-provenance.json) adds one lower bound and one occurrence to the [previous 107-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7dee9394bd2fa32bc10fa655fa6167721f021598/data/audits/sunset-crater-1085). Both locations appear in the [pit ledger](pits.csv). The receipt records earlier digests under `before_cinderhill`.
+
+**NRCS-21C, northeast of the cone.** The [2014 soil survey, pp. 17–21](https://archive.org/download/SunsetCraterAZ2014/SunsetCraterAZ2014.pdf#page=29) describes two separate profiles in map unit 21. The Cinderhill backslope pit at NAD83 zone 12N 455077 E, 3914703 N converts to 35.374642° N, 111.494561° W as for MU29. It is 386 m southeast of the Kana’a shoulder pit NRCS-21 and 1.38 km from the vent. The [October 2013 Cinderhill type description](https://soilseries.sc.egov.usda.gov/OSD_Docs/C/CINDERHILL.html) repeats all four horizons at 35°22′28.8″ N, 111°29′40.6″ W, 5.3 m away. Count the type profile once.
+
+Keep **≥122 cm** from the lowest described horizon C4 alone. The text on p. 20 gives 12–60 inches (30–152 cm), black 10YR 2/1 very gravelly coarse sand, loose single grains, 38% cinders and 2% clay. The survey assigns Cinderhill to ejected cinders deposited on slopes (p. 110) and places this young cover within the last thousand years (p. 120). The authors identify the red rafted mounds on the Bonito flow and map them in MU28 (pp. 107–108, Fig. 85). The MU21 lava-field backslope log describes neither red clasts nor agglutinate in C4. Fig. 13 shows a black C4 sample below three samples with brown material. Exclude C1–C3 (0–5, 5–15 and 15–30 cm). They contain 6%, 7% and 3% clay. The authors describe moderate redistribution of fines in Cinderhill soils and specifically in MU21 (pp. 111–112, 119–120).
+
+The transfer to primary fall assumes the coarse lower material stayed in place without net thickening. Low runoff and the decline in fines support that interpretation. Roots, slope movement and wind transport could still invalidate it. No basal contact, original roof or phase boundary is established. Treat C4 as an undivided partial section. As for the adjacent Kana’a profiles, the 60-inch endpoint may reflect a reporting convention. Fig. 12 shows the scale through 40 cm. Test **≥10 cm** (40 − 30) and omission separately. Do not transfer this bound to the steeper MU20 pit, whose deepest horizon contains reddish material, or the red cinders on the MU22 lava field. Blackash soils collect wind and slope sediment downslope (p. 112).
+
+**NPS-AMP, west of the cone.** [Baril et al. (2018), NPS/SCPN/NRR–2018/1837, pp. 77, 87–88](https://npshistory.com/publications/sucr/nrr-2018-1837.pdf#page=103) identify the youngest Sunset tephra exposed during amphitheater construction in 2017. In Fig. 4.5.4-1, 1.0 m gives the height of the photographed section. The dipping beds and unclear contacts leave the amount of primary fall unresolved. The 0.5 m in Fig. 4.5.4-2 refers to an organic soil exposure. Keep one [occurrence](archive-sites.json) without a numerical bound. `N/A` here means unmeasured thickness.
+
+Use the mapped amphitheater as an approximate locality. The bounding-box centre of [way 1159013830](https://www.openstreetmap.org/way/1159013830) at 35.3632329° N, 111.5175379° W lies 55 m east of the [Lava Flow Trail trailhead](https://www.openstreetmap.org/node/876569511). The precise excavation face is unknown. Location data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Overpass search on 30 December used `[out:json];nwr(35.36,-111.53,35.376,-111.506)[amenity];out center;` and returned one amphitheater.
+
+**Search limits.** The NPS bibliography on p. 148 identifies Anderson’s 2017 fourteen-page stratigraphic report on the amphitheater, held by Flagstaff Area Monuments. Searches for Sunset Crater, Cinder Lake, Wupatki, Anderson, amphitheater, Amos, Wagner, Cinderhill and buried cinders covered the [park publications](https://npshistory.com/publications/sucr/), Internet Archive, Crossref, NASA NTRS, soil series records and a paper collection. No copy of that log or additional dated site depth emerged. The 1976 and 1980 Bateman reports describe variable cinder cover. The [NPS DataStore](https://irma.nps.gov/DataStore/Search/Quick) returned server errors for the SUCR queries “tephra”, “amphitheater” and “Anderson”. OpenAlex rate limits and SoilWeb query failures also prevented a complete index check. Reopen with the amphitheater log or original survey depths.
 
 ### Wupatki upland pits · 27 December 2026 UTC
 
@@ -161,16 +179,17 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 | T30, T45 | partial | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
 | H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
 | D-060904, D-1609 | partial | 2 | The preserved primary thicknesses are minima under chapter 6, p. 83. Neither the bedded interval nor the boundary with wind cover proves an intact roof. |
+| NRCS-21C | partial | 1 | Only C4 supports a lower bound. The upper soil horizons are mixed and the base remains unseen. |
 | NRCS-21, NRCS-24, NRCS-26 | partial | 3 | Black cinders continue to the reporting depth. No basal contact is identified. |
 | NRCS-29, NRCS-30 | partial | 2 | Cinders end at the older soil. The rooted surface records neither the original top nor the individual falls. |
 | NRCS-103, NRCS-104, NRCS-115 | partial | 3 | Only the dark surficial cap has an assignable thickness. Wind stripping and mixing cannot be quantified. |
 | AA–AJ | partial | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
 
-The 3 complete and 104 partial sections contribute 17 and 218 phase readings respectively. Completeness concerns the preserved local sequence. Even the detailed logs cannot exclude erosion before burial.
+The 3 complete and 105 partial sections contribute 17 and 219 phase readings respectively. Completeness concerns the preserved local sequence. Even the detailed logs cannot exclude erosion before burial.
 
 ## Station maps
 
-[Original 124-location register and enlargements](register.png) · [T ledger](stations.csv) · [H, A, Appendix D and NRCS ledger](pits.csv) · [SC ledger](columns.csv)
+[Original 124-location register and enlargements](register.png) · [T ledger](stations.csv) · [H, A, Appendix D, NRCS and amphitheater ledger](pits.csv) · [SC ledger](columns.csv)
 
 ![Numbered station locations, enlarged groups and sampling controls](register.png)
 
@@ -279,7 +298,7 @@ The volume changes from 0.69798 to **0.69784 km³**. Exploratory regional-flanks
 
 ## Sensitivity and holdouts
 
-The following checks describe the earlier 97-site survey before the Appendix D and soil survey additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 107-site fit.
+The following checks describe the earlier 97-site survey before the Appendix D and soil survey additions. The [current case](../../../eruptions/sunset-crater-1085/README.md) reports the 108-site fit.
 
 [Diagnostic fits](sensitivity.csv) · [Fold scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/folds.csv) · [Station predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/sites.csv)
 

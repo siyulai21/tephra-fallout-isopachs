@@ -1,8 +1,12 @@
 # Hōei fallout in historical records and excavations
 
+## Named village depths · 30 December 2026
+
+The [second village review](village-returns.md#named-villages-without-a-terminal-date) adds 42 partial sections. Of 605 phase rows at 252 sections, 341 rows belong to the 159 partial sections. The survey has 22 measurements, 25 intervals and 205 minima. The cited accounts give no new phase contacts.
+
 ## Village returns and the Kobune collector · 30 December 2026
 
-The [village audit](village-returns.md) adds 41 localities in Shizuoka and Kanagawa. The current register has 563 rows in 210 sections, 93 complete and 117 partial. The survey has 22 point estimates, 25 intervals and 163 minima. The counts below refer to previous editions.
+The [village audit](village-returns.md) adds 41 localities in Shizuoka and Kanagawa. That register had 563 rows in 210 sections, 93 complete and 117 partial. The survey has 22 point estimates, 25 intervals and 163 minima. The counts below refer to previous editions.
 
 ## Five villages and a Tokyo temple · 30 December 2026
 
