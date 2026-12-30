@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9184bf10f6a95b3461970886c326d4176bbf8fefcd93a662a5e4428f102eb6ec",
-      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres."
+      "sha256": "02ad6f0c2fa117b8bb2f3499a2895d1ba5c827d6abfee2f556f8f88ef3abf43e",
+      "definition": "Climactic Mazama fallout including Oregon soils, Rainier, Sycan, Sicamous and four distal cores from Washington to Alberta. Include four presumed Mazama layers in the Banff area. Correlation and preservation are conditional. Add the 2019 Shadow Lake composite once at the named Washington lake. Preserve both published readings as a 7–7.5 cm interval. Include the four enclosed beds of layer O near Glacier Peak, with the Baekos Creek maximum converted from metres. Add conditional enclosures at four California lakes and Hunt Point. Exclude the organic interbed at Dismal Lake and correct the Dismal and Bolan positions."
     }
   },
   "accounts": "audits/Mazama/LAKE-TRANSECT.md",
   "previous_audit": "audits/Mazama/palmer-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "527b68d8cd010f887bd614872abba4fbca806d7dd604552cb29d204f5d8913b6",
-  "fitting_sha256": "62627c397c83cba1e0f72a925b0a0626ae1db6420ab245cda86fc2b4446de85c",
-  "rows_fitted": 401,
+  "phase_sha256": "96475ad5fa5044f96bd0d6650abb092adb05a8b8a613ec3bd794285a1a606c9d",
+  "fitting_sha256": "5244c66d36ad666364acd62044ee061757a3d06b0c42fe20f2cd358da78e9fb3",
+  "rows_fitted": 406,
   "reported_events": {
-    "upper_limit": 168,
+    "upper_limit": 173,
     "interval": 36,
     "lower_limit": 133,
     "measurement": 64
   },
-  "distinct_fitted_coordinates": 401,
-  "phase_rows": 614,
+  "distinct_fitted_coordinates": 406,
+  "phase_rows": 619,
   "section_counts": {
     "partial": 147,
-    "complete": 263
+    "complete": 268
   },
-  "prior_phase_sha256": "0b4866c07978f0b874f56608a4a52ea7dbd4dac86cccd770e3800012339e2a05",
+  "prior_phase_sha256": "527b68d8cd010f887bd614872abba4fbca806d7dd604552cb29d204f5d8913b6",
   "source_sha256": {
     "audits/Mazama/oregon-soils.csv": "dd40244dc02c07af58c07de2a2426fbfc5905631dcac166b219b52ce6501246b",
     "audits/Mazama/deschutes-soils.csv": "b1d8e9ffdb41d68c16f1386676e9a7eab645b96907c48f00cfc2b3ec1e491815",
@@ -41,19 +41,36 @@
     "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121",
     "sources/mazama/lake-transect.csv": "3afef811b960737fd5017f3bbbbe24521c64a7e0d5b199533ab7b5f4fe49c915",
     "sources/mazama/glacier-peak.csv": "ff2a46eca9afc687d18c7838f829e253708ca07899fb3b7741d923ce74a6994f",
-    "https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf": "b32bd38ce34c58409021bd588c61eaffcda62537f0087d13b1c4b85ce29b5db0"
+    "https://www.skagitriverhistory.com/USGS%20Docs/1982_USGS_Beget_Glacier_Peak.pdf": "b32bd38ce34c58409021bd588c61eaffcda62537f0087d13b1c4b85ce29b5db0",
+    "sources/mazama/western-lakes.csv": "8d152680aaf249421e1ce71a22ae18ae02c7c5de95dd5b8de2b2719d14429e13",
+    "sources/mazama/dismal.csv": "4b994d094b61b204a82028af4f9e6eea04e903f42afa7c0478e3932424ebefc5",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/2dd2385a-b961-43da-9835-b610b93963b5/content": "a652fee5388f3ba601f9f14ea1c1f7984e9a7ffe90adc600781d25a923751542",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_ID_Text.zip": "d07cdee5989d217bafd1b4b8cebe51e01ddf518895971905c9d13dc6b4311098",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_16079_areawater.zip": "d5b2ea88c5f61e5aad2ed0d0092b2b51466da1422562a9eb5d8870b76e587067",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_OR_Text.zip": "fb4215c3ef7a3014dd62bd7bf2ffc1699125fe0057a11c3c93eb01be5824cc5a",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_CA_Text.zip": "692bd3c2485cbb49046828df1995d4e2a5ca10a74db70d636d6b664556a8f87e",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_WA_Text.zip": "106138d20f657e31dd28806903dd7d4524bd066edade801c3a7659703f3bb6e7",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_41033_areawater.zip": "bc3d8d73902d86f91a47111df48189cbe38fbb8f364d6903d420a6faeeae8ad6",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06015_areawater.zip": "8cb97c277be304753f63473474106aed67ddc4b5228fa9a50629b7d461528bd1",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_06093_areawater.zip": "fedb38f9346b97c875de6d366f65da461c891f2bdbeff6934b8d3874d57ae52c",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_53033_areawater.zip": "005fe7449873721427eb70d66e3b1aeae6b5b55e01b6789c588bc038ece5ec10",
+    "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/96356df4-caa8-43ab-82cd-d7056532d8e6/content": "32fa4eefeb0f0681aa2156e6f06cf7d3a5ebfaa4093c7d1baa32dba464d6ed64",
+    "https://digital.lib.washington.edu/server/api/core/bitstreams/197e78fe-3b7f-4557-bf62-ae0338fd711d/content": "5b70c509f425448b7dc64edffa3c019e1d4ca74e0a0c359b5f5d25b07f9adcaa",
+    "https://api.neotomadb.org/v2.0/data/downloads/20757": "51362663f8196fd5a2e4005328f0b672b414bce5e9fcf566adc9d445d66bdbc4"
   },
   "files": {
     "audits/Mazama/palmer-provenance.json": "b66cfa7969c0857b7ea0857e10e9f7b4b3b083ccb23dc06d776be8e943d81132",
     "sources/mazama/rainier-guide.csv": "ed342c38322ec83f58409b45dbbc84cea8cc25b8293c0a3615385d8e6f04f556",
     "audits/Mazama/rainier-guide.csv": "6474ca9e3e617acb7b8eb18e7e508133e1f37470a565cee7f7842d3cd26d3f94",
-    "inputs/mazama-rainier-guide-reported.csv": "9184bf10f6a95b3461970886c326d4176bbf8fefcd93a662a5e4428f102eb6ec",
-    "inputs/mazama-rainier-guide-fitting.csv": "62627c397c83cba1e0f72a925b0a0626ae1db6420ab245cda86fc2b4446de85c",
-    "inputs/mazama-phases.csv": "527b68d8cd010f887bd614872abba4fbca806d7dd604552cb29d204f5d8913b6",
+    "inputs/mazama-rainier-guide-reported.csv": "02ad6f0c2fa117b8bb2f3499a2895d1ba5c827d6abfee2f556f8f88ef3abf43e",
+    "inputs/mazama-rainier-guide-fitting.csv": "5244c66d36ad666364acd62044ee061757a3d06b0c42fe20f2cd358da78e9fb3",
+    "inputs/mazama-phases.csv": "96475ad5fa5044f96bd0d6650abb092adb05a8b8a613ec3bd794285a1a606c9d",
     "sources/mazama/sycan.csv": "84d5d4c35ad7b25b59b3e1fa6ffdd62f72542b74929c4d2102d6a324b5f34121",
     "sources/mazama/lake-transect.csv": "3afef811b960737fd5017f3bbbbe24521c64a7e0d5b199533ab7b5f4fe49c915",
     "sources/mazama/banff.csv": "c67174a4facea07ded1953f76d11caf5b2af66a3423b1eb32063be68214c394d",
-    "sources/mazama/glacier-peak.csv": "ff2a46eca9afc687d18c7838f829e253708ca07899fb3b7741d923ce74a6994f"
+    "sources/mazama/glacier-peak.csv": "ff2a46eca9afc687d18c7838f829e253708ca07899fb3b7741d923ce74a6994f",
+    "sources/mazama/western-lakes.csv": "8d152680aaf249421e1ce71a22ae18ae02c7c5de95dd5b8de2b2719d14429e13",
+    "sources/mazama/dismal.csv": "4b994d094b61b204a82028af4f9e6eea04e903f42afa7c0478e3932424ebefc5"
   },
   "principal_limits": [
     {
@@ -508,9 +525,9 @@
     },
     {
       "evidence_id": "HER2014-DIS",
-      "interpreted_upper_cm": 141.0,
-      "derivation": "Mazama-bearing interval 593–734 cm measures 141 cm. Chapter IV explicitly attributes excess thickness to slopewash and focusing. Below the bed are laminated gyttja and the separate Glacier Peak marker.",
-      "qualifications": "Conditional upper endpoint. At least the original local bulk thickness must be represented within the recovered interval. Catchment input can enlarge the package. Net export, erosion, compaction or missing core can invalidate the ceiling. Chapter IV explicitly attributes excess thickness to slopewash and focusing. Below the bed are laminated gyttja and the separate Glacier Peak marker."
+      "interpreted_upper_cm": 121,
+      "derivation": "Subtract the organic interval at 640–660 cm from the 593–734 cm package. The two tephra spans total 47 + 74 cm.",
+      "qualifications": "GNIS 380616 lake proxy. Conditional ceiling if both ash intervals together contain the full local fall and focusing or slopewash offsets losses. Excludes host sediment. The two episodes lack separate eruptive correlations."
     },
     {
       "evidence_id": "HER2014-HOR",
@@ -1056,6 +1073,36 @@
       "interpreted_upper_cm": 85,
       "derivation": "J. S. Powers (1994), University of Calgary, doi:10.11575/PRISM/22938, pp. 9, 41–44, 57–65, 83, 90 and 120–121. Pollen zone 3 spans 330–415 cm from first Mazama appearance through the ash-bearing interval, matching the approximate 85 cm in the discussion. This contains the 340–410 cm microprobe-correlated tephra unit.",
       "qualifications": "Lake proxy. Rapid secondary deposition from the lake walls and silt inflate the host. Conditional ceiling only if the flat basin retained the initial local fall and additions offset compaction. Slump erosion or displacement could invalidate it."
+    },
+    {
+      "evidence_id": "BRI2008-SAN",
+      "interpreted_upper_cm": 22.0,
+      "derivation": "At 3.96 m between wood at 3.75 m and needles just below at 3.97 m. (3.97 − 3.75) × 100 cm.",
+      "qualifications": "Conditional ceiling if the dated samples flank the whole retained fall and any added sediment offsets compaction or export. The lower radiocarbon age is young and its lab number recurs at 1.64 m. Use the physical bracket only."
+    },
+    {
+      "evidence_id": "BRI2008-CAM",
+      "interpreted_upper_cm": 34.5,
+      "derivation": "Mazama at 317 cm in gyttja between wood at 289.5 cm and a needle at 324 cm.",
+      "qualifications": "Conditional ceiling if the dated samples flank the whole retained fall and any added sediment offsets compaction or export. Northern basin offset from lake proxy. Do not use the shallower 288 cm needle as a second bound."
+    },
+    {
+      "evidence_id": "BRI2008-TAY",
+      "interpreted_upper_cm": 37.5,
+      "derivation": "Mazama at 367 cm in gyttja between needles at 354 cm and a twig at 391.5 cm.",
+      "qualifications": "Conditional ceiling if the dated samples flank the whole retained fall and any added sediment offsets compaction or export. GNIS 268107 lake proxy. The dated levels are independent of the anomalously old basal clay."
+    },
+    {
+      "evidence_id": "BRI2008-CED",
+      "interpreted_upper_cm": 77.0,
+      "derivation": "Mazama at 234 cm in gyttja between AA33635 at 186 cm and AA33636 at 263 cm.",
+      "qualifications": "Conditional ceiling if the dated samples flank the whole retained fall and any added sediment offsets compaction or export. GNIS 220786 lake proxy. Sample materials are unspecified. Exclude younger Little Glass Mountain ash at 43 cm."
+    },
+    {
+      "evidence_id": "L1967-HUNT",
+      "interpreted_upper_cm": 70.0,
+      "derivation": "The ash occurs within 0.7 m of limnic peat over blue clay in a 1.5 m core. Use 0.7 × 100 cm as the enclosing thickness.",
+      "qualifications": "GNIS 1510709 cape proxies the offshore ridge. Conditional on the authors’ revised Mazama correlation and retention of the full primary layer. Winnowing or compaction could invalidate this ceiling. Do not assign the earlier lake-wide width to this core."
     }
   ],
   "ledger": "audits/Mazama/rainier-guide.csv",
@@ -1067,11 +1114,13 @@
   "section_completeness": {
     "sections": {
       "partial": 147,
-      "complete": 263
+      "complete": 268
     },
     "phase_rows": {
       "partial": 351,
-      "complete": 263
+      "complete": 268
     }
-  }
+  },
+  "prior_reported_sha256": "9184bf10f6a95b3461970886c326d4176bbf8fefcd93a662a5e4428f102eb6ec",
+  "western_lakes_audit": "audits/Mazama/WESTERN-LAKES.md"
 }

@@ -1,5 +1,7 @@
 # Minoan eruption field and core audit
 
+[Teos-2018-02 and the Anatolian lake review](teos.md) ties D26-129 to its drill hole and revises its position. The [Teos ledger](teos.csv) supersedes the corresponding location and citation in the earlier inventories. The measured 10 cm is unchanged.
+
 The [core audit](field-20261229/README.md) refines five positions and the LC21 thickness. The [Bayır log and offshore review](grain-modes.md) bring the phase table to 217 entries, including unresolved and partial beds.
 
 ## Corrected POS513 deployments
@@ -122,7 +124,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517`.
 
 ## Where the original site records change the input
 

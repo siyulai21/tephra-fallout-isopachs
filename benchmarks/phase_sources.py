@@ -26,6 +26,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/lake-transect.csv",
     DATA / "sources/mazama/banff.csv",
     DATA / "sources/mazama/glacier-peak.csv",
+    DATA / "sources/mazama/western-lakes.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -453,6 +454,8 @@ def mazama_retained(reported):
     # Mullineaux (1974), measured sections A–D, and the two Rainier
     # pedons. D is the primary log for the compiled McNeeley reading.
     sites = index(retained, "EvidenceID")
+    for core in rows(DATA / "sources/mazama/dismal.csv"):
+        sites[core["EvidenceID"]].update(core)
     sites["D2008-EFFINGHAM"].update(
         Reference="Dallimore et al. (2008), doi:10.1139/E08-042, pp. 1348–1349, 1351–1352 and Table 2. "
                   "Discrete light grey ash at 1646 cm in MD02-2494, seen in slabs and X-radiographs.",
@@ -614,7 +617,8 @@ def mazama_phases(reported):
 
 
 JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8",
-                  "BT-GH93-816", "BT-ORI-A")
+                  "BT-GH93-816", "BT-ORI-A", "BT-SKN-W", "BT-SKN-GS9", "BT-SKN-GS1", "BT-SKN-GS6",
+                  "BT-SKN-GS3", "BT-SKN-GS2")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -1555,7 +1559,7 @@ def taupo_survey(phases):
 
 
 def askja_phases(reported):
-    """Separate the two anonymous surveys, the logged rim sections and the eastern pit."""
+    """Tie Fig. 10 by field marks and keep the named rim logs and eastern pits distinct."""
     from benchmarks.askja_airfall import LAYER_C, lonlat
     from benchmarks.askja_sections import opening_beds
 
@@ -1572,11 +1576,26 @@ def askja_phases(reported):
         # At 07-61, Meara (2011) Fig. 5.15 and p. 94 interpret C1 as
         # density-current material. Only D has a separate fallout depth.
 
+    # Match in plate coordinates before assigning geographic positions. The
+    # independent inset scales diverge even at repeated field marks.
+    ties = index(rows(LAYER_C.parent / "coincidences.csv"), "C_id")
+    stations = index(reported, "EvidenceID")
+    used = set()
     for site in rows(LAYER_C / "localities.csv"):
-        if site["accepted_id"]:
-            yield locality_bed(site, vent, "", "C1|C1+C2ash", site["value_cm"],
-                               site["reference"] + " Possible airborne C2 contribution per Carey et al. (2010).",
-                               attribution="ambiguous", scope="phase_subset")
+        if not site["accepted_id"]:
+            continue
+        bed = locality_bed(site, vent, "", "C1|C1+C2ash", site["value_cm"],
+                           site["reference"] + " Possible airborne C2 contribution per Carey et al. (2010).",
+                           attribution="ambiguous", scope="phase_subset")
+        tie = ties[site["id"]]
+        if tie["decision"] == "pair":
+            key = tie["D_id"]
+            if key in used or not key.startswith("ASK-D-") or tie["panel"] != site["panel"]:
+                raise ValueError(f"Check Fig. 10 registration for {key}")
+            used.add(key)
+            bed.update(SectionID=key, **{k: stations[key][k] for k in ("Site", "Lon", "Lat")})
+            bed["Reference"] += f" Fig. 10b–a overlay ties this dot to {key} ({tie['dist_px']} px)."
+        yield bed
     yield phase_row("ASK-SG25", "ASK-SG25", "SG-25, Hafnargata, Seyðisfjörður", "-13.9966", "65.2627",
                     vent, "undifferentiated", "2", "Knudsen & Larsen (2013) RH-21-2013, Figs. 14, 17 and "
                     "SG-25 description. A-1875 at 75 cm depth. IS 50V Austurvegur–Fossgata junction.",

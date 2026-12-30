@@ -1,14 +1,55 @@
 # Askja · Airfall of 28–29 March 1875
 
-**Current primary survey** · [203 section constraints and holdout scores](../../../eruptions/askja-1875/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/askja-1875/README.md)
+**Current primary survey** · [155 section constraints and holdout scores](../../../eruptions/askja-1875/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/askja-1875/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-[Case](../../../eruptions/askja-1875/README.md) · [Phase table](../../inputs/askja-1875-phases.csv) · [Expanded survey](../../inputs/askja-1875-expanded-reported.csv) · [Fitting table](../../inputs/askja-1875-expanded-fitting.csv) · [Map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/askja-1875/results/expanded-transport-trend.png)
+[Case](../../../eruptions/askja-1875/README.md) · [Phase table](../../inputs/askja-1875-phases.csv) · [Expanded survey](../../inputs/askja-1875-expanded-reported.csv) · [Fitting table](../../inputs/askja-1875-expanded-fitting.csv) · [Section map](../../../docs/index.html#askja-1875/Single)
 
-**211 readings at 208 mapped positions.** The [signed layer D survey](README.md) contributes 136 readings unchanged. We added 66 downwind C readings, three additional beds at X1 and six pits near Seyðisfjörður. The whole local bed at SG-25 is inferred from the description of a distinct 2 cm A-1875 horizon bounded separately from adjacent debris in a later pit. This is the only section treated as complete. None resolves the entire eruptive sequence phase by phase.
+**211 readings at 160 mapped positions.** The [signed layer D survey](README.md) contributes 136 readings unchanged. We added 66 downwind C readings, three additional beds at X1 and six pits near Seyðisfjörður. The whole local bed at SG-25 is inferred from the description of a distinct 2 cm A-1875 horizon bounded separately from adjacent debris in a later pit. This is the only section treated as complete. None resolves the entire eruptive sequence phase by phase.
 
-## Current section results at the rim
+## Which Fig. 10 marks represent one section?
+
+**30 December 2026 UTC.** We matched 27 C readings in the medial inset and 21 on the regional map to D stations. Each matched section contributes one minimum, the sum of its compacted C and D beds. The register keeps both original evidence IDs and each measured thickness. For example, C-022 (8 cm) and D-028 (16 cm) give **at least 24 cm** at D-028. Either allowed C interpretation (C1 or C1 plus airborne C2) is disjoint from D. The two readings do not establish that all early or late ash was preserved.
+
+[Overlay of station symbols](coincidences.png) · [Offsets and alternatives for all 68 marks](coincidences.csv) · [Original Fig. 10](../../sources/askja-1875/sparks-figure-10.png) · [D picks](../../sources/askja-1875/sparks-figure-10a.csv) · [C picks](layer-c/sparks-figure-10b.csv) · [C close-ups](layer-c/visual-check.md) · [D ledger](localities.csv)
+
+[Sparks, Wilson & Sigurdsson (1981)](https://doi.org/10.1098/rsta.1981.0023), pp. 250 and 252–253, show compacted beds on separate maps. D covers the earlier falls. The authors note dunes in D, root disturbance and local averaging of distal ash in depressions. Their approximate 10% precision concerns compacted thickness. It does not quantify redistribution or station identity. Repeated station patterns provide the ties here. The paper gives no common station codes, so even the accepted ties are inferences at map resolution.
+
+### Repeating the registration
+
+1. Use the full page, origin at top left, x right and y down. Compare Fig. 10b with 10a within each panel. Exclude the proximal C inset because current material cannot be separated. Do not use the thicknesses, contour positions or model output to match dots.
+2. The [C](layer-c/controls.csv) and [D](../../sources/askja-1875/controls.csv) medial lake outlines are both 59 pixels wide. Subtract (18, 653) from C to bring their centres together. The 5 km bars differ (68 versus 65 px). Independently scaling each map stretches the gap along the otherwise repeated northern line of stations. On the regional pair fit x and y separately by unweighted least squares on (x, y, 1) using the lake centres (276, 1280) → (257, 631) and coastline vertices B, D, F, H, J and L. Withheld coastal vertices C, E, G, I and K miss by 4.7, 2.1, 1.1, 0.9 and 2.9 px respectively.
+3. For each C mark record the nearest D, signed residual (transformed C minus D), distance and nearest alternative on **each** map. Accept a reciprocal match within one printed symbol (5 px) only if both alternative distances are at least 6 px and exceed the candidate distance by at least 3 px. Use unrounded distances for decisions.
+4. Test each candidate again with a local translation. Start with the other unambiguous ties from step 2 within 4 px with both alternatives at least 8 px away (19 medial and 21 regional anchors before withholding). Exclude C-020, 021, 051 and 071 and both members of the candidate pair. Take the five nearest remaining anchors by original C distance. Subtract their componentwise median C minus D displacement from **all** C coordinates in that panel and repeat step 3 for the same pair. This checks local drawing distortion. It cannot independently confirm the identity of a pit.
+
+The ledger records the nearest candidate even for withheld marks. C-020 and 021 compete for D-027 at the northern tip where the ordering relative to D-026 is uncertain. C-049 and 052 compete for D-056. Ten other marks exceed the symbol width and four fail the local spacing check. Leave those 18 readings at their original positions. C-051 (facies) and C-071 (label) stay outside the register.
+
+The largest accepted landmark and local residuals are 4.74 and 4.30 px on the medial map and 3.96 and 3.91 px on the regional map. Use the signed D position throughout a pair. The old WGS84 separations of 277–1,454 m medial and 96–790 m regional reflect two independent scale solutions. Do not average the coordinates. The [D registration](README.md#coordinates-and-vent) still limits absolute accuracy, with no independent inset control and about 1 km regional coast check RMS.
+
+### Tests specified before publication
+
+Compare the preceding unpaired edition with all 48 ties, a tighter subset (both offsets at most 3 px, 29 ties), and the medial and regional sets separately. Release an excluded tie by returning the C row to its prior station. Keep the published block and outer-quarter splits for the paired comparison, with both old component sites withheld together. Score unchanged common sections separately from strengthened minima. Compare volume, tail and outer crossings. None of these checks selects station identities.
+
+### How much does pairing matter?
+
+The [whole deposit](../../../eruptions/askja-1875/README.md) has 154 minima and one measured total. The five partial beds with only upper limits cannot cap the complete sequence. The 2 cm line reaches 151 km east-northeast from the vent, up from 140 km in the [unpaired edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/eruptions/askja-1875). Distances here use WGS84 to the farthest exported vertex at that level. The estimate rises even as the extrapolated tail beyond 2.38 cm shrinks.
+
+| Paired marks | Single field (km³) | Tail included (km³) |
+|---|---:|---:|
+| None | 0.4743 | 0.2332 |
+| Medial only | 0.4926 | 0.2177 |
+| Regional only | 0.5240 | 0.2107 |
+| Both offsets ≤3 px | 0.4959 | 0.2120 |
+| All 48 | 0.5471 | 0.1877 |
+
+The fit gives 464 cm at X1 (≥419), 653 at 07-61 (≥290) and 2.36 at SG-25 (2 cm). It misses the new minimum at D-028 by more than half (11.53 versus ≥24 cm). The model smooths over substantial local variation. With one complete section, these changes cannot establish how much ash came from C. D alone supports a separate map. Its 0.3779 km³ and 169 km reach at 1 cm persist across the station revisions.
+
+The published mean log shortfall against minima falls from 0.434 to 0.332 in blocks and 0.330 to 0.081 in the outer quarter. For a like-for-like check, apply the current section splits to both registers and withhold both members of each pair together. At the **unchanged** minima the same comparison gives 0.527 to 0.375 (106) and 0.232 to 0.071 (32). SG-25 alone gives absolute log errors of 0.322 to 0.117 and 0.448 to 0.019 on these fixed splits.
+
+The published joint shortfalls rise from 0.423 to 0.609 and 0.188 to 0.247 against the revised targets. The corresponding common minima change only from 0.6087 to 0.6095 and 0.2187 to 0.2187. Pairing strengthens the whole-section minima without giving D any additional thickness. All scores are development checks.
+
+## Earlier section results at the rim
 
 Of the 208 locations in the survey, 203 constrain the whole deposit. The five upper bounds on incomplete beds (SG-21, 24, 28, 34, 35) cannot cap the local total. With only D at 07-61, the [whole field](../../../eruptions/askja-1875/README.md) changes from **0.47489 to 0.47426 km³**. It predicts 492 cm there, above both the old 390 cm and revised 290 cm minima. Omitting 07-61 gives 0.47427. The 2 cm line reaches east beyond the distal pits. The 0.23318 km³ extrapolated beyond 2.38 cm accounts for 49% of the volume. Check the narrow proximal contours against the logs.
 
@@ -92,7 +133,7 @@ Only upright labels attached to field dots enter the transcript. Sloping contour
 
 [Controls](layer-c/controls.csv) · [Coefficients](layer-c/registration.json) · [Residuals](layer-c/coastal-checks.csv) · [Overlay](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/15ddfac177b02ea5a233d791fbbda6ffe7fff860/data/audits/askja-1875/layer-c/controls.png). Use the [same lake and coastal vertices as D](README.md#coordinates-and-vent) with new picks for each drawing in b. Full-page pixels have upper-left origin, x right, y down and upper-left pixel centre (0.5, 0.5). The separate fourfold view starts at y 790. In ISN93, apply the complex slope to (x − x₀) + i(y₀ − y) and add the lake centre (606255.19 E, 505368.96 N). The rotation is 2.442°. Scales are 26.316, 73.529 and 183.592 m per pixel. The regional bar alone gives 187.5 m per pixel and can move a dot 2.28 km. The six fitted coastal controls have RMS 2.38 km and maximum 3.31 km. Five withheld controls have RMS 1.68 km and maximum 2.61 km. Neither error describes the inset accuracy. The four to five pixel symbols themselves span about 0.3–0.4 km on the medial inset.
 
-Of the 66 C dots, 55 fall within 1 km of a D position. C-084 and D-120 are only 96 m apart. The anonymous panels probably revisit some of the same exposures. Their locations do not establish which ones. Preserve separate IDs, never pair by distance and test omission of the whole C map. The count of extra mapped positions cannot establish the number of independent outcrops.
+Of the 66 C dots, 55 fall within 1 km of a D position. C-084 and D-120 are only 96 m apart. Proximity in WGS84 alone did not identify the common stations. The [direct plate overlay](#which-fig-10-marks-represent-one-section) above supersedes this first independent registration for 48 C points.
 
 ## Eastern Iceland
 
@@ -127,4 +168,4 @@ SG-25 uses the unique shared vertex of [IS 50V roads](https://gis.lmi.is/geoserv
 * [Mohn’s 1877 plate](https://commons.wikimedia.org/wiki/File:Askeregnen-1875-03-mohn-1877.jpg) plots arrivals and occurrences. [Persson (1971), Fig. 1](https://resource.sgu.se/dokument/publikation/c/c656rapport/c656-rapport.pdf#page=5) adds millimetre annotations. [Nordenskiöld (1876)](https://doi.org/10.1017/S0016756800154858) and the original weather reports remain leads for matching observers. [Carey (2008), pp. 58–60](https://www.soest.hawaii.edu/earthsciences/wp-content/uploads/2025/09/Carey_RJ_2008_Dissertation.pdf#page=72) flags fresh, wind-thickened ash and prioritises three mass collections. We have no site-specific transfer to compacted thickness. Do not impose a 0.5 multiplier or 1:3 C/D partition.
 * Checked Scandinavian peat, [Polish lake records](https://pure.port.ac.uk/ws/portalfiles/portal/23293130/Kinder_et_al_2020_JQS_Postprint.pdf), [Hämälänlampi](https://doi.org/10.1002/jqs.70079), [Larsson’s review](https://doi.org/10.58051/ns01-jf70) and offshore Iceland, ODP and IODP searches. No independently located primary marine bed with a supported thickness emerged. Cryptotephra sample widths, shard counts and glass tables lack a calibrated bulk-thickness transfer. The cited Icelandic field descriptions and tables supported the pit readings. We could not retrieve the original pit image files to measure closer contacts. Priorities are those logs, the Carey station book and remaining historical observers’ records.
 
-Run `python -m benchmarks.askja_airfall --plates --verify` for both panels and the section illustrations, then `python -m benchmarks.phase_sources --verify-companions` and the [expanded fit and map commands](../../README.md). [Plate receipts](layer-c/plates.json) and the [registry](../../datasets.json) identify the figures and fitting bytes. The C transcript SHA-256 is `08f0d94a785be8b74380106689245e1d336f60142c6a7f33bb7e8c7d2482f188`, the controls `b64c4ac614ce00cda195c82aa001d0e7bdbbc0d2e2ab4927d5ba3aa1106ec725` and the phase CSV `40c6f0ea6aff5bf10ed068a76e2efd7ab818af8a58d6faebae25ce8daf6ea8ec`.
+Run `python -m benchmarks.askja_airfall --plates --verify` for both panels and the section illustrations, then `python -m benchmarks.phase_sources --verify-companions` and the [expanded fit and map commands](../../README.md). [Plate receipts](layer-c/plates.json) and the [registry](../../datasets.json) identify the figures and fitting bytes. The C transcript SHA-256 is `08f0d94a785be8b74380106689245e1d336f60142c6a7f33bb7e8c7d2482f188`, the controls `b64c4ac614ce00cda195c82aa001d0e7bdbbc0d2e2ab4927d5ba3aa1106ec725` and the phase CSV `4ed5cb76aaff15ced2956983905b720ddc603e5b45e96fb6487775cf33e49674`.

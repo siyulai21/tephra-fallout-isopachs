@@ -1,5 +1,9 @@
 # Mazama field evidence
 
+## Western lake cores
+
+[Four California cores and Hunt Point](WESTERN-LAKES.md) add conditional upper limits. The detailed Dismal Lake log excludes 20 cm of organic sediment, reducing its ceiling to 121 cm. Dismal and Bolan now use positions within the lake polygons. The [survey](../../inputs/mazama-rainier-guide-reported.csv) includes **406 positions** and the [register](../../inputs/mazama-phases.csv) has **619 readings at 415 sections**.
+
 ## Layer O on Glacier Peak
 
 **30 December 2026.** Four sections 575–584 km from Crater Lake bring the [survey](../../inputs/mazama-rainier-guide-reported.csv) to **401 positions** and the [register](../../inputs/mazama-phases.csv) to **614 readings at 410 sections**. For Mazama, these are distal observations. The same exposures can contain proximal deposits of unrelated Glacier Peak eruptions.

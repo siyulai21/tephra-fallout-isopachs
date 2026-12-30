@@ -8,3 +8,5 @@ Karstens and colleagues publish 105 numbered records in Supplementary Data 2. Th
 - [Figure 1b evidence](../../audits/Minoan/occurrence-review/bond-1976/README.md) includes the source panel, controls, numbered selections, detail plates and all 48 printed readings. [Bond & Sparks (1976)](https://doi.org/10.1144/gsjgs.132.1.0001)
 
 The Karstens and PANGAEA files are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source receipt table](../../audits/Minoan/occurrence-review/source-receipts.csv) supplies hashes and retrieval links for additional field sources and supplements.
+
+The [Teos field review](../../audits/Minoan/occurrence-review/teos.md) resolves the borehole behind Supplementary Table 3 row 129. The [control coordinates](../../audits/Minoan/occurrence-review/teos.csv) locate the 10 cm observation from two independent drilling offsets.

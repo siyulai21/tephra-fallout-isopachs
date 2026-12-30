@@ -2,6 +2,22 @@
 
 [Hokkaidō sections](hokkaido.md) · Four measured beds and five Aafa2 intervals bring the survey to 153 sites. The [nine records](hokkaido.csv) include Kenbuchi peat and a local lens at Koshunai.
 
+## Kuromatsunai, Tarukawa and northern Honshu · 30 December 2026 UTC
+
+No additional thickness entered the [153-section register](../../inputs/toya-phases.csv). CiNii and GSJ searches included 洞爺火山灰 ボーリング, OT-3 長万部 火山灰, オバルベツ 洞爺火山灰, ISK-1 樽川, 樽川 火山灰 石狩, 洞爺火山灰 海底, Toya テフラ 海底コア and Toya GH99. Marine searches yielded no new paired contacts. The most consequential open lead is the thick ash below the M3 terrace gravel.
+
+* **OT-3, Oshamambe fault, right bank of オバルベツ川.** [Azuma et al. (2003), pp. 2, 4 and Figs. 12, 15–16](https://www.gsj.jp/data/actfault-eq/h14seika/azuma/kuromatsunai.pdf#page=20) correlate samples OT-h, -i and -j to Tōya. These sample one ash body. In the [cross-section](https://www.gsj.jp/data/actfault-eq/h14seika/azuma/kuromatsunai.pdf#page=20), render page 20 with Poppler at 1,480 px long edge. At x = 745 from the left, the pink unit spans about y = 770–801 from the top. Elevations 10 and 0 m at y = 693 and 874 give a surviving **1.7 m package** (31 × 10/181). Its roof is unconformable. Page 2 records Tōya flow deposits in parts of this area. The log does not isolate primary fall from flow or redistributed ash. Erosion prevents a ceiling and unknown emplacement prevents a minimum. Recover the detailed core log and facies at OT-h to -j before using any fraction. OT-1 and OT-2 provide no second identifiable bed. The roughly 3 m at OT-3 is depth to Kt-2 and the trench's 20 cm is OT-b, also Kt-2. Keep T003 at Nakanosawa separate.
+* **ISK-1, Ishikari No. 1 observation well, Tarukawa.** [Sagayama et al. (2017), pp. 52–56 and Fig. 7](https://doi.org/10.15080/agcjchikyukagaku.71.2_43) revisit the older age assignment. Bubble-wall glass and refractive index support Tōya at depth 39.87 m (elevation −33.87 m). These numbers refer to the same sample. The regional 30 cm estimate on p. 44 and the correlation line in Fig. 7 do not yield two contacts. The original [Akamatsu & Matsushita (1984) report](https://doi.org/10.4116/jaqua.23.183), cited as 1983 on the diagram, remained inaccessible through J-STAGE. Seek the station log before treating this positive identification quantitatively. MB-5 explicitly contains redeposited ash. Keep its enclosing clay separate from the intact marker at MB-4.
+* **Route 102.** The [Hakkōda sheet, p. 61](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05030_2004_D.pdf#page=69) describes the marker in the 青撫山 succession near 40°30′00.5″ N, 140°55′47.7″ E, about 85 m from T047. The reported coordinates locate the type area. No second width or demonstrably distinct exposure emerged. [Kudo's Towada sheet, p. 58](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05031_2005_D.pdf#page=66) equates White Tuff (WT) with Tōya and gives about 10 cm across the district. Keep T047's specific 10–20 cm. The [Iwagasaki sheet, pp. 51–53, Fig. 44](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_06068_1997_D.pdf#page=57) mentions the regional marker without a measured Tōya interval in the four illustrated sections.
+
+| Checked PDF | SHA-256 |
+|---|---|
+| Azuma et al. | d12e96183d949f6c8278ecad00c3669630b5d587199e5a44b882ab43237c207a |
+| Sagayama et al. | a43a353e597d54d545be42682d07f90706ed89fec4bd44eee51c35dc5ed71542 |
+| Hakkōda | 3e12b567936289ed18548b0ca080604cb2ce47f044c856058fc96b397b11fcd1 |
+| Towada | 732186b96f9b2f7f4dae9d0ba9b18ddd9b39d45cc0e36fd0d7e1521a5d67baf7 |
+| Iwagasaki | 315b315522aa3cf459218df290d9f846ba2e7a2d5ae876df1bd278dc339d274b |
+
 ## Earlier additions
 
 [Iwami River, Akita](iwami.md) · Two M2 terrace observations bring the survey to 144 sites. The shared maximum supplies two conditional ceilings.

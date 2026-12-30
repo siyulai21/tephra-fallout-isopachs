@@ -50,8 +50,14 @@ def test_interval_score_in_mixture_and_normal_likelihood():
     )
 
 def _assert_mazama_retained(current, archived):
-    """Only the Effingham source description changed among these earlier rows."""
+    """Replay the two revised lake logs and the Effingham description."""
+    from benchmarks.phase_sources import DATA, index, rows
+
+    revised = index(rows(DATA / "sources/mazama/dismal.csv"), "EvidenceID")
     for row, old in zip(current, archived, strict=True):
+        if old["EvidenceID"] in revised:
+            assert row == dict(old, **revised[old["EvidenceID"]])
+            continue
         if old["EvidenceID"] != "D2008-EFFINGHAM":
             assert row == old
             continue

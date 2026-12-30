@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "4936fe979cd6e1fbe1b6330993a230ebacca51a71991efae7196ea3d0dcd3474",
-      "definition": "Laacher See fallout including Buchholz and independent cores at Meerfelder Maar"
+      "sha256": "7ffc83ceaa27e23fd8cf5edba22e2a67e1fce5f940d5aa73cca916074b099d9b",
+      "definition": "Laacher See fallout including Schwanengrabenrinne and individual Aegelsee and Rotsee profiles. One representative per Swiss pair in the survey."
     }
   },
-  "accounts": "audits/Laacher-See/second-review/buchholz.md",
+  "accounts": "audits/Laacher-See/second-review/lotter.md",
   "previous_audit": "audits/Laacher-See/second-review/hesse-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/laacher-see-phases.csv",
-  "phase_sha256": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c",
-  "fitting_sha256": "ae4eea1345e466d83f7b189c69ed6310cddb4587be7d9f4238680a4cee399129",
-  "rows_fitted": 171,
+  "phase_sha256": "6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc",
+  "fitting_sha256": "80c0d74a7dceeaaf6f42edc1b7e964282f2772b3dc2139a3f0cebbf7e3eff03c",
+  "rows_fitted": 172,
   "reported_events": {
-    "interval": 57,
+    "interval": 58,
     "measurement": 90,
     "upper_limit": 13,
     "lower_limit": 11
   },
-  "distinct_fitted_coordinates": 170,
-  "phase_rows": 174,
+  "distinct_fitted_coordinates": 171,
+  "phase_rows": 177,
   "section_counts": {
-    "partial": 115,
-    "complete": 56
+    "partial": 114,
+    "complete": 60
   },
-  "prior_phase_sha256": "1eb39d67da63dc1df8a0520299b96a19a5398c8e972d212015d181c24c91f456",
+  "prior_phase_sha256": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c",
   "source_sha256": {
     "audits/Laacher-See/second-review/eifel.csv": "ac80576dec42fd6cba6c94e52ff37e4f1520771f2c6e8f15585aa5c1cf39b068",
     "audits/Laacher-See/second-review/swiss.csv": "bc94b90ad2a9b40eb181cdb95ca47b2039b12ee2d23e0d97bcc00410a694e42f",
@@ -38,32 +38,57 @@
     "https://doi.pangaea.de/10.1594/PANGAEA.889031?format=textfile": "67a7fa32d9b220fca1226866b5471dde3b96ad068830a3643e658c292a004085",
     "https://doi.pangaea.de/10.1594/PANGAEA.907808?format=textfile": "03d4d1d9cbaea96e5408fff381ec3fd10508f3bb12af2a0714c75bcf3ba3d03d",
     "https://gfzpublic.gfz.de/pubman/item/item_1805889_3/component/file_1820892/1805889.pdf": "badd325976e77ffb43bd78db8134977609153ddac43d4004b457d3734fe73879",
-    "https://doi.org/10.5281/zenodo.13732535": "64e3fb31de0cd21f05f649cfe62f9fdccd1961bfbd3b57afce38d75d328e6054"
+    "https://doi.org/10.5281/zenodo.13732535": "64e3fb31de0cd21f05f649cfe62f9fdccd1961bfbd3b57afce38d75d328e6054",
+    "audits/Laacher-See/second-review/lotter.csv": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741053?format=textfile": "971c9e86ee1504c56c99eee17c027137251d5f36ccebdcd5778e1d297c0fc483",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741054?format=textfile": "104a93fd666f4448e6b218d58274bc12aaabec224468aa7d536c45612cd982a6",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741063?format=textfile": "b39ec9f790d95c66b0ea550fa825ee90cdc3ffe011720f3097a1a61f07a60e9e",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741064?format=textfile": "964ff1325abb14fb450e80c92195450bedd5f50d734dc67e1cb1f737c14c2f0d",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741103?format=textfile": "46cbc9b4382b1d2a7db9b785c4423585bbf495d08b4e11c51d1fc6a349a46a02",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741104?format=textfile": "51a07dd7e4aa3da26f738220f233930d84e4fb07fd13005802a2f3c9a32dfc5f",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741677?format=textfile": "27879666d6590acf06de4978021266f10c2a05061a9dfc30459c533e94391790",
+    "https://doi.pangaea.de/10.1594/PANGAEA.741678?format=textfile": "feeaacc56ddb3b7ede0affb4ba02ff8ad7c2a42973f8b6d535e8dba12d39dd4c",
+    "https://doi.pangaea.de/10.1594/PANGAEA.740138?format=textfile": "f53cb2ab87be6ae602c9c69437171b3c2810488edfa8abf0186fbc03715bf215",
+    "https://doi.pangaea.de/10.1594/PANGAEA.740690?format=textfile": "31e1e993f919e605074651e3d9f5457cb5c196a46a0fe02ff72d7bf5a298b448",
+    "https://doi.pangaea.de/10.1594/PANGAEA.740691?format=textfile": "1505dbcc8a9fa770cb12b27900c2a1259fd23abf173d3f82ea86db20b2f3e75d",
+    "https://doi.pangaea.de/10.1594/PANGAEA.792756?format=textfile": "38dae5b2d0392a2846460a6abfcc8361d3bf50f6340d99d61dd6f182e55da7b9",
+    "https://doi.pangaea.de/10.1594/PANGAEA.792757?format=textfile": "b2295772d22eaf9b3db9bffd94184b987eb195fa6b49f8cd36ed874bb464886e",
+    "https://doi.pangaea.de/10.1594/PANGAEA.792758?format=textfile": "491f7402de035737c62d1b15b80f0938720a7e02215735e412e4878170ac4481",
+    "https://doi.pangaea.de/10.1594/PANGAEA.792760?format=textfile": "c2b7ec255a962832196a96e241737fdd194b05910cc195d444997c2e917ce7fc",
+    "https://link.springer.com/content/pdf/10.1007/BF00677991.pdf": "4d7319a13e1642a84c6656807cb42be94a6ad725fb9ed6bd2bc26e4bbb6a00ea"
   },
   "files": {
     "audits/Laacher-See/second-review/hesse-provenance.json": "9f05b2858ba5e3d80418c95ab2cf4e13b169eb6d167a5d9ac7d4c3dcee04a5d9",
-    "audits/Laacher-See/second-review/archive-buchholz.json": "1f6270bdbf33ae013c61fe9883be00add8beeff41cad947a7c3add2fdb7f40dc",
+    "audits/Laacher-See/second-review/archive-buchholz.json": "ad47baefed6215d370c9f8e9250b99ee4527764427d8ea7adcf30d039e5128bd",
     "audits/Laacher-See/second-review/buchholz.csv": "b9822cf40003924ce214ebdf7c3836c150e60fd3c22a1798c265b107de109aa8",
-    "inputs/laacher-see-buchholz-reported.csv": "4936fe979cd6e1fbe1b6330993a230ebacca51a71991efae7196ea3d0dcd3474",
-    "inputs/laacher-see-buchholz-fitting.csv": "ae4eea1345e466d83f7b189c69ed6310cddb4587be7d9f4238680a4cee399129",
-    "inputs/laacher-see-phases.csv": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c"
+    "inputs/laacher-see-buchholz-reported.csv": "7ffc83ceaa27e23fd8cf5edba22e2a67e1fce5f940d5aa73cca916074b099d9b",
+    "inputs/laacher-see-buchholz-fitting.csv": "80c0d74a7dceeaaf6f42edc1b7e964282f2772b3dc2139a3f0cebbf7e3eff03c",
+    "inputs/laacher-see-phases.csv": "6bc443dd5397a71bca69ee6ea69d85d93bf4f097838c46fa5af3c268dfd46fbc",
+    "audits/Laacher-See/second-review/lotter.csv": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138"
   },
-  "archive_sha256": "1f6270bdbf33ae013c61fe9883be00add8beeff41cad947a7c3add2fdb7f40dc",
-  "archive_records": 494,
-  "ledger": "audits/Laacher-See/second-review/buchholz.csv",
-  "ledger_sha256": "b9822cf40003924ce214ebdf7c3836c150e60fd3c22a1798c265b107de109aa8",
+  "archive_sha256": "ad47baefed6215d370c9f8e9250b99ee4527764427d8ea7adcf30d039e5128bd",
+  "archive_records": 493,
+  "ledger": "audits/Laacher-See/second-review/lotter.csv",
+  "ledger_sha256": "490ee379f739b36f507fde2846a3918f2ec172d7314e0980bff488763853b138",
   "vent_lonlat": [
     7.266666667,
     50.41666667
   ],
   "section_completeness": {
     "sections": {
-      "partial": 115,
-      "complete": 56
+      "partial": 114,
+      "complete": 60
     },
     "phase_rows": {
-      "partial": 118,
-      "complete": 56
+      "partial": 117,
+      "complete": 60
     }
+  },
+  "prior_revision": "134863493834ab4b48cedc0709c809658c7ea073",
+  "prior_sha256": {
+    "inputs/laacher-see-phases.csv": "ad70b1c0122ff2d357f8885148b2db508dc7e9a4d404edad163832214952512c",
+    "inputs/laacher-see-buchholz-reported.csv": "4936fe979cd6e1fbe1b6330993a230ebacca51a71991efae7196ea3d0dcd3474",
+    "inputs/laacher-see-buchholz-fitting.csv": "ae4eea1345e466d83f7b189c69ed6310cddb4587be7d9f4238680a4cee399129",
+    "audits/Laacher-See/second-review/archive-buchholz.json": "1f6270bdbf33ae013c61fe9883be00add8beeff41cad947a7c3add2fdb7f40dc"
   }
 }
