@@ -1,0 +1,60 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Katla, 12 October–4 November 1918. All primary fallout including the intervening and final weaker activity. Preserved soil beds, locally restored ice deposits and dated falls. Excludes floods, drift piles and interpolated values.",
+      "sha256": "54a73f2158557497b093ea0e99fbdd2f51938f4bdc246132533f7d7057f0f32a"
+    }
+  },
+  "fitting_sha256": "be266619029a9f529f87628104045c2241c944bff765960c5c3e6488026a7df7",
+  "rows_fitted": 265,
+  "distinct_fitted_coordinates": 249,
+  "phase_units": [
+    "ALL",
+    "OCT13",
+    "OCT24"
+  ],
+  "ambiguous_phase_rows": [],
+  "reported_events": {
+    "measurement": 239,
+    "interval": 5,
+    "lower_limit": 4,
+    "upper_limit": 17
+  },
+  "vent_lonlat": [
+    -19.062169,
+    63.600383
+  ],
+  "vent_basis": "Gudmundsson et al. (2021), Figs. 4a and 6. Centre of the mapped 1918 eruption area, a proxy for the vents beneath Mýrdalsjökull.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 261,
+      "partial": 4
+    },
+    "phase_rows": {
+      "complete": 261,
+      "partial": 4
+    }
+  },
+  "source_sha256": {
+    "10.33799/jokull2021.71.001": "4dd9df4ff460aa8dd63748088f635ecd4b7357c0a6ea405b45f94b2597ebd901",
+    "10.33799/jokull2021.71.021": "1c4949a4229e7d79c2cee022adbeec6d5f58250db66893a02323055b04546c94",
+    "10.25405/ncl.34467840 (file 70062498)": "96937dd9bb362cfaeef09f708fa5e01120261c76a968f5d50196c61812fb9577",
+    "10.17863/CAM.18677": "21aadc234d6e0516223b45669e0c7a44b4495b30db325ce44664c48dee0f00e2",
+    "10.7488/era/3343": "318e2b75219ba969ce67d1b7d9e8f9b95bd019bae85523440d0da70d4f40a64d",
+    "10.1007/s00445-018-1251-z": "c4b343337a912d3ddf54caa35f1a1f9ca809f101d90654c8a878a7702c6fb660",
+    "10.33799/jokull2021.71.071": "44fcc08beb298727211092136071f9305f5d654e00db56ec57f49f1ce34fba63",
+    "10.1016/j.palaeo.2017.10.002 SI Table 2 (mmc2.csv)": "05dd925cf2313321f529d7f1f55394ed4c9f5628f825e8c345abe6a90a11b383",
+    "GeoNames IS.zip": "c50929c17a8f5696d109de05e6b420b4e2508ffd4b5a2a0138cfc0ed60752658",
+    "Copernicus GLO-90 N63 W019": "a33042a2c0ba4ebe55fe6daa3edc16d941416996deb467dd21d866b29238d9ca",
+    "Copernicus GLO-90 N63 W020": "fe6e62ab33a2a7afbd3366c890e2b5c4bc2f97461ff2759df0d05ad32a8487c8",
+    "Tephrabase K1918 station response, 2026-12-30": "737cac144030f34dc48360827525f533864968308fb71a8883478f4991a6818f",
+    "Tephrabase K1918 normalized profile digest": "9f10f2cddaba4f29867b43f0af935e6eaec151b311bf1c31458ba5aa2c901113"
+  },
+  "files": {
+    "inputs/katla-1918-reported.csv": "54a73f2158557497b093ea0e99fbdd2f51938f4bdc246132533f7d7057f0f32a",
+    "inputs/katla-1918-phases.csv": "586970187b334387b256e48e00f1ecc48ecf420e29a59e3533630b66278cc0eb",
+    "audits/katla-1918/stations.csv": "05550701ca43540dd9d46cd45003b3c15f2856943bbcacda4d054c7e14a83f16",
+    "audits/katla-1918/profiles.csv": "6e61b8a06e6e7366b41992d482b5718bb142debabbd739795524100c8d251638"
+  }
+}

@@ -1,10 +1,20 @@
-# Katla 1918 · what survives after a century
+# Katla 1918 · airfall over ice and soil
+
+[Evidence and contacts](FIELD.md) · [Station checks](stations.csv) · [Profile register](profiles.csv) · [Section readings](../../inputs/katla-1918-phases.csv) · [Source fingerprints](provenance.json) · [Comparison design](design.json)
+
+**What does one mapped thickness mean here?** It estimates the local bulk layer left by the explosive sequence of 12 October to 4 November 1918. Ice flow moved some beds more than 10 km. The eight ice records refer to their estimated deposition sites. On land most measurements describe the buried, compacted layer. Two dated falls supply lower bounds on the full eruption. Fresh depths, century-old soils and restored ice cannot be put on a uniform density or preservation basis from these sources.
+
+![Katla survey positions, six paired ice marks and black bed thicknesses read in the four thesis groups.](stations.png)
+
+The 265 sections occupy 249 locations. The 261 complete sections represent locally integrated K1918 beds by field judgment. Four partial sections cover two timed falls, a patchy bed and an isolated log. The [reported totals](../../inputs/katla-1918-reported.csv) comprise 239 measurements, five ranges, four minima and 17 conditional ceilings. Keep the October 13 and October 24–25 readings separate. Neither date supplies a spatial network for a phase map. The strongest measured coverage lies east of the vents. The long western reach depends on a city-scale loading and the north beyond the ice field lacks quantitative control.
+
+## Preservation and sampling in 2019
 
 [Sources and rights](../../sources/katla-1918/README.md) · [Site summaries](sites.csv) · [Sections](sections.csv) · [Paired readings](readings.csv) · [Variation](variation.csv) · [Sampling contrasts](sampling.csv) · [Location checks](markers.csv) · [Search record](SEARCH.md)
 
 **One exposure gives a poor guide to spatial variability in this survey.** At Snæbýlisheiði the average within-section standard deviation of preserved Katla tephra thickness is 5.57 mm. Across the 210 individual readings, the corresponding pooled standard deviation is 21.69 mm. Differences among the 21 section means account for **88%** of the observed variance. With 20 readings drawn from this finite survey, distributing them over 20 sections instead of two reduces the root mean square error of the site mean from 14.02 to 1.97 mm.
 
-This is a **preservation and sampling audit**. It supplies no fitting observations. The observations come from accessible, vegetated sections in a limited sector of the deposit, a century after the eruption. Their relation to initial thickness is uncertain. The six sites cannot establish a whole-eruption volume. The geographic and temporal coverage of the wider historical survey remains a high priority for source recovery.
+The original **preservation and sampling audit** addresses variation within the six sites. Only the six published station means enter the wider reconstruction above. The observations come from accessible, vegetated sections in a limited sector of the deposit, a century after the eruption. Their relation to initial thickness is uncertain. The six sites cannot establish a whole-eruption volume. The geographic and temporal coverage of the wider historical survey remains a high priority for source recovery.
 
 ## What each row represents
 
