@@ -11,6 +11,7 @@ from ..core.earth import EarthDomain
 from ..core.likelihood import censored_terms
 from ..core.validation import valid_training
 from .phase_flanks import Guard
+from .ring_support import RingSupport
 from .wrapped_angular.gap_thinning import Gap
 from .wrapped_angular.parsimonious import RegionalFlanks
 
@@ -20,6 +21,7 @@ if TYPE_CHECKING:
 
 LOG2 = np.log(2.)
 BEARINGS = 48
+OUTER_RINGS = 5
 
 
 @dataclass
@@ -212,7 +214,7 @@ def _saddle(logs, weight):
     return .5*weight*np.sum(trough**2), gradient
 
 
-def infer(data, earth, *, bisector=None, conditional=None):
+def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
     """A pooled unit enters once via its log sum. Bearings are scenario labels."""
     if not supported(data):
         raise ValueError("Insufficient direct phase support")
@@ -243,6 +245,8 @@ def infer(data, earth, *, bisector=None, conditional=None):
     anchor = np.array([[peak, target-1., target+.5, *u, *u, 0., 0.] for u in axes])
     sigma = np.array([2., 1.2, .9, 1.1, 1.1, 1.1, 1.1, 1., 1.])
     nodes, log_area, pressure, unsupported, pole = _penalty(data, earth, scale)
+    if ring_support and (bisector is not None or conditional is not None):
+        raise ValueError("Ring support requires a directly observed single field")
     # Positive excesses can guide the geometry of an unresolved component.
     # Score the original section endpoints against the sum, including sites
     # where the frozen subtotal already meets or exceeds the observation.
@@ -261,7 +265,7 @@ def infer(data, earth, *, bisector=None, conditional=None):
         _, inverse, count = np.unique(scored.xy, axis=0, return_counts=True, return_inverse=True)
         position_weight = 1./count[inverse.ravel()]
 
-    def objective(flat):
+    def objective(flat, rings):
         p = flat.reshape(n, -1)
         grad = (p-anchor)/sigma**2
         loss = .5*np.sum(((p-anchor)/sigma)**2)
@@ -293,32 +297,51 @@ def infer(data, earth, *, bisector=None, conditional=None):
                 risk = weights @ pressure
                 loss += 10.*risk
                 grad[j] += 10.*(weights*(pressure-risk)) @ slope
+            if rings is not None:
+                risk, contrast = rings.score(ln)
+                loss += risk
+                grad[j] += contrast @ slope[-contrast.size:]
             if unsupported.any():
                 # Average over external rings, where a misplaced axis can
                 # be invisible to a penalty weighted by integrated volume.
                 m = len(unsupported)
-                weights = softmax(ln.reshape(-1, m)[-5:], axis=1)
+                weights = softmax(ln.reshape(-1, m)[-OUTER_RINGS:], axis=1)
                 risk = weights @ unsupported
                 loss += 24.*risk.mean()
                 contrast = weights*(unsupported-risk[:, None])
                 grad[j] += 24./len(risk)*contrast.ravel() @ slope[-contrast.size:]
         return loss, grad.ravel()
 
-    fits = []
-    for gain in (1., 2., 3.):
-        initial = anchor.copy()
-        axis = pole[None, :] if gain == 3. and n == 1 else axes
-        initial[:, 3:7] = np.tile(axis, (1, 2))*gain
-        initial[:, 7:] = axis[:, ::-1] * [-.6, .6]
-        bounds = [(-14., 14.), (target-6., target+4.), (target-4., target+4.),
-                  *[(-5., 5.)]*6]*n
-        result = minimize(objective, initial.ravel(), jac=True, bounds=bounds,
-                          method="L-BFGS-B", options={"ftol": 1.e-11, "maxiter": 400})
-        if result.success and np.isfinite(result.fun):
-            fits.append(result)
-    if not fits:
-        raise ArithmeticError("Phase shape optimization failed")
-    params = min(fits, key=lambda fit: fit.fun).x.reshape(n, -1)
+    def solve(rings=None):
+        fits = []
+        for gain in (1., 2., 3.):
+            initial = anchor.copy()
+            axis = pole[None, :] if gain == 3. and n == 1 else axes
+            initial[:, 3:7] = np.tile(axis, (1, 2))*gain
+            initial[:, 7:] = axis[:, ::-1] * [-.6, .6]
+            bounds = [(-14., 14.), (target-6., target+4.), (target-4., target+4.),
+                      *[(-5., 5.)]*6]*n
+            result = minimize(objective, initial.ravel(), args=(rings,), jac=True, bounds=bounds,
+                              method="L-BFGS-B", options={"ftol": 1.e-11, "maxiter": 400})
+            if result.success and np.isfinite(result.fun):
+                fits.append(result)
+        if not fits:
+            raise ArithmeticError("Phase shape optimization failed")
+        return min(fits, key=lambda fit: fit.fun).x.reshape(n, -1)
+
+    params = solve()
+    if ring_support:
+        # Every distinct off-vent presence can support a bearing. Only
+        # measured thicknesses can identify a transverse gradient.
+        measured = ids & ~data.censored & ~data.reported_minimum
+        if isinstance(data, FieldEvidence):
+            measured &= ~np.isin(data.row_ids, list(data.subtotals))
+        outer = nodes.reshape(-1, BEARINGS, 2)[-OUTER_RINGS:]
+        rings = RingSupport.from_training(x[ids], x[measured], data.log_value[measured], outer)
+        # The added loss is nonnegative. Keep an unpenalized optimum exactly
+        # when its loss is zero, avoiding optimizer noise on dispersed surveys.
+        if rings.score(profile(nodes, params[0]))[0] > 0.:
+            params = solve(rings)
     if n == 2:
         order = (params[:, 3:5]+params[:, 5:7]) @ normal
         if not (order.min() < 0. < order.max()):

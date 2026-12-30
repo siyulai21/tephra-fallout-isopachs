@@ -25,13 +25,13 @@ class Profile:
         return self.pivot + offset + shift
 
 
-def _shape(data, earth):
+def _shape(data, earth, *, ring_support=False):
     # Preserve the exposure operator through all primary shape fits. Only
     # the signed source survey replays the historical point convention.
     obs = data if isinstance(data, footprints.FieldEvidence) else replace(data, reported_minimum=None)
     if not footprints.supported(obs):
         return None
-    shape, = footprints.infer(obs, earth)
+    shape, = footprints.infer(obs, earth, ring_support=ring_support)
     shape = phase_transport.fit(shape, data, core=True, backtrack=True)
     names = ("deposit",)
     levels = data.log_value[~data.censored]

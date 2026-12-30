@@ -105,10 +105,10 @@ class Mesh:
         field = PolarField(self.r, values.reshape(-1, self.m) / np.log(10.), self.axis)
         return project(label, owner, field, data, allow_short=label != "Survey")
 
-    def one(self, label, data, subtotals=None):
+    def one(self, label, data, subtotals=None, *, ring_support=False):
         sample = footprints.FieldEvidence.from_rows(data.canonical(), subtotals)
         earth = EarthDomain.wgs84(self.latitude)
-        model = steered_survey._shape(sample, earth)
+        model = steered_survey._shape(sample, earth, ring_support=ring_support)
         if model is None:
             return None
         thinning = steered_survey._thinning(sample, earth, model)
@@ -116,15 +116,27 @@ class Mesh:
         return self.project(label, label, data, thinning.apply(raw, model.pivot[0], earth.rho(self.xy)))
 
 
-def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
-    """Fit every owner at its own locations. Withhold an unresolved terminal band."""
+def survey_template(table, *, resolution=(289, 480), ring_support=False):
+    """Build just the section template, optionally testing radial directional support.
+
+    Returns the sections, mesh and native component. Use component.segmented()
+    before computing predictions or volumes. The joint publisher uses the default.
+    """
     sections = reduce_sections(table)
     mesh = Mesh(table.data, table.vent[1], resolution)
     limits = {row.evidence for row, flag in zip(table.readings, table.data.reported_minimum, strict=True) if flag}
     observed = [row for row, status, sources in zip(sections.data.row_ids, sections.completeness,
                                                    sections.evidence, strict=True)
                 if status == "partial" and limits.isdisjoint(sources)]
-    reference = mesh.one("Survey", sections.data, observed) if supported(sections.data) else None
+    reference = None
+    if supported(sections.data):
+        reference = mesh.one("Survey", sections.data, observed, ring_support=ring_support)
+    return sections, mesh, reference
+
+
+def prepare(table, *, resolution=(193, 240), split=None, exclude=()):
+    """Fit every owner at its own locations. Withhold an unresolved terminal band."""
+    sections, mesh, reference = survey_template(table, resolution=resolution)
     named, failed = [], []
     for label, data in packages(table, exclude=exclude).items():
         if split and label == split[0]:
