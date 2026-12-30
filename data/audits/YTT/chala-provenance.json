@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "8c3317552a7559a90fea2daab2f1d15f767f46833b34994493cb6cb80dca13e6",
-      "definition": "Primary YTT airfall at 111 sites. The two Unit 2 ash beds give approximate minima conditional on a fallout origin. Exclude enclosing flows. Use SO189/2_036 navigation for P01. Locate T062 at ICDP 5061 hole 1B, the source of the measured DCH-67.55 bed."
+      "sha256": "44a9c4028ad71ee5df2237f0540edbd46fd55f2f21187a093d906c8e8b0025c2",
+      "definition": "Primary YTT airfall at 111 sites. The two Unit 2 ash beds give approximate minima conditional on a fallout origin. Exclude enclosing flows. Use SO189/2_036 navigation for P01. Locate T062 at ICDP 5061 hole 1B, the source of the measured DCH-67.55 bed. Use contact intervals for U1446A and U1448B. Keep the additional holes at U1446 and U1447 in the section register."
     }
   },
-  "accounts": "audits/YTT/chala.md",
+  "accounts": "audits/YTT/contacts353.md",
   "previous_audit": "audits/YTT/sonne-provenance.json",
-  "previous_revision": "a6b6c0ead1c08509cd3a3303e80615601e62cd77",
+  "previous_revision": "237449cfdecf3286955b6f1d50e394a9ef0c4b69",
   "phase_register": "inputs/ytt-phases.csv",
-  "phase_sha256": "0eb23f1e738784d63f823505af1522cf4f27f873531ebc6eb38353c1dd694fba",
-  "fitting_sha256": "0d560bb115796a912355419f9b8bbbe458be2ec75762394fcef1f00ea48e12fa",
+  "phase_sha256": "9bb34b1c86627e8527ae565754c8c906be59f316fdfee263116f1bc68885967c",
+  "fitting_sha256": "45387aef6554589d5ccf73619da2b972a9e7f619f5a273d742f02992e2d122d6",
   "rows_fitted": 111,
   "reported_events": {
-    "measurement": 69,
-    "interval": 18,
+    "measurement": 67,
+    "interval": 20,
     "upper_limit": 19,
     "lower_limit": 5
   },
   "distinct_fitted_coordinates": 111,
-  "phase_rows": 118,
+  "phase_rows": 120,
   "section_counts": {
     "complete": 74,
-    "partial": 44
+    "partial": 46
   },
-  "prior_phase_sha256": "2ed49a7c925deb7781056119fa76cc6dfcfcbf48a9eaa3fd2b86f4f05cdd11fc",
+  "prior_phase_sha256": "0eb23f1e738784d63f823505af1522cf4f27f873531ebc6eb38353c1dd694fba",
   "source_sha256": {
     "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_HOLES.TXT": "04930282544a71746a9361990234956d44b29376eba7dfb056cdaba4a6843457",
     "https://data.icdp-online.org/sites/challa/internal/5061-DeepCHALLA_1_B_DRILLER_REPORTS.TXT": "a1596b56e7a7ea26b50bc438ede09774dfb511de40b9f25a481ea42fc1222cc9",
@@ -47,9 +47,10 @@
   },
   "files": {
     "audits/YTT/sonne-provenance.json": "788cbbf385b12c174c0d684f834e654253bd831b53080df71882efbc422d652a",
-    "inputs/ytt-sonne-reported.csv": "8c3317552a7559a90fea2daab2f1d15f767f46833b34994493cb6cb80dca13e6",
-    "inputs/ytt-sonne-fitting.csv": "0d560bb115796a912355419f9b8bbbe458be2ec75762394fcef1f00ea48e12fa",
-    "inputs/ytt-phases.csv": "0eb23f1e738784d63f823505af1522cf4f27f873531ebc6eb38353c1dd694fba"
+    "inputs/ytt-sonne-reported.csv": "44a9c4028ad71ee5df2237f0540edbd46fd55f2f21187a093d906c8e8b0025c2",
+    "inputs/ytt-sonne-fitting.csv": "45387aef6554589d5ccf73619da2b972a9e7f619f5a273d742f02992e2d122d6",
+    "inputs/ytt-phases.csv": "9bb34b1c86627e8527ae565754c8c906be59f316fdfee263116f1bc68885967c",
+    "audits/YTT/companion-353.csv": "9327614b17090f2c2169d77bf0ceba2dbcce9a3f76951fb009af9d9a066d12dd"
   },
   "principal_limits": [
     {

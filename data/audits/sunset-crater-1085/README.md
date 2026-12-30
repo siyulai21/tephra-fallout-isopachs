@@ -2,9 +2,7 @@
 
 ## Local section coverage
 
-**sunset-crater-1085** · Of the previously undecided sections, 5 were judged complete and 12 partial. The five scaled SC columns span U1 to U5 with intervening beds. Infer whole local primary deposits, excluding reworked cover. T30 and T45 give only the five main units and omit any intervening beds. Retain these and the AA–AJ minima as partial.
-
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+**Three excavations give the preserved primary stack.** The other 101 sites give lower bounds. In particular, Pasdeloup et al. report 84 cm including upper ash at SC006. Their overview of units I–V omits that ash. The excavation at SC034 stopped inside unit I. See the [pit reconciliation](#transect-of-measured-columns) for the five changes to coverage and the unit arithmetic. The [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/data/inputs/sunset-crater-1085-phases.csv) treated all eight columns as complete. Its input digests are in `prior_inputs` in the receipt.
 
 [Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sunset-crater-1085) · [Reported CSV](../../inputs/sunset-crater-1085-prairie-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-prairie-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](prairie-provenance.json) · [Prior survey](soil-provenance.json)
 
@@ -19,17 +17,17 @@ The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and
 | [Alfano, T](stations.csv) | 68 | 49 | 134 | Observed unit depths, summed as minima |
 | [Hooten & Ort, H](pits.csv) | 37 | 30 | 31 | Pit minima including one two-bed section |
 | [Amos, A](pits.csv) | 10 | 10 | 10 | Undivided minima preserved in Table 7.1 |
-| [Pasdeloup, SC](columns.csv) | 9 | 8 | 52 | Measured columns from base through the last primary contact drawn |
+| [Pasdeloup, SC](columns.csv) | 9 | 8 | 50 | Three primary stacks and five I–V minima |
 | [Hooten & Ort, Appendix D](pits.csv) | 2 | 2 | 2 | One primary basal unit and one bedded interval, both preserved minima |
 | [NRCS & NPS, Sunsetcrater pedons](pits.csv) | 2 | 2 | 2 | Unweathered cinders above an older soil, preserved minima |
 | [NRCS & NPS, Wupatki uplands](wupatki-pedons.csv) | 3 | 3 | 3 | Dark surface horizons only, conditional minima |
-| **Total in station register** | **131** | **104** | **234** | **96 minima and eight measured sections** |
+| **Total in station register** | **131** | **104** | **232** | **101 minima and three measured sections** |
 
 [Section preservation](#preservation-by-physical-section) · [Station maps](#station-maps) · [Sensitivity and holdouts](#sensitivity-and-holdouts)
 
-The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 189 component entries give 59 sections and the remaining 45 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
+The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 187 component entries give 59 sections and the remaining 45 entries each give a direct minimum. The [survey replay](../../../docs/methods/reported-minimum-fitting.md) uses marked points at the stated minima. Published section fits use one-sided constraints. No site-specific variance is available.
 
-Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 234 readings, 186 have named units and 48 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 48 unresolved.
+Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are intervening falls. UpperAsh denotes the later preserved ash explicitly included at SC006. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 232 readings, 184 have named units and 48 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 48 unresolved.
 
 ### Measured units at T stations
 
@@ -103,9 +101,23 @@ Searches for Sunset Crater, Wupatki, Cinder Lake, ash cores, the 1064 and 1085 d
 
 [Pasdeloup et al. (2026)](https://doi.org/10.1007/s00445-026-02042-z) · [Figure 1c](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig1_HTML.jpg) · [Figure 2](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig2_HTML.png) · [Figure 4a](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig4_HTML.png) · [Sampling workbook](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM1_ESM.xlsx) · [Second supplement](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM2_ESM.pdf)
 
-Figure 2 shows eight measured successions, including the opening and upper falls. Use the local base through the top of V, stopping below any marked reworking. The workbook identifies sampled intervening material as pyroclastic fall. Preserve the drawn beds between II and III in four sections, between III and IV in seven, and between IV and V at SC034. Fine subdivisions within IV at SC001 and SC006 remain part of IV. The photograph of SC012 also labels a thin iv–v contact. Its measured log draws no separately scalable bed there, and ESM1 gives no separate thickness. Preserve the drawn IV and V intervals with that unresolved contact included. Never add a height estimated from the perspective photograph. The roof of the measured sequence is visible at these eight sites. This supports a local measured thickness, with no claim that unrecorded final ash survived. SC007 has a map point but no matching column or Figure 4a series. Retain it without interpolation.
+**30 December 2026 UTC.** In the [full article](https://doi.org/10.1007/s00445-026-02042-z), p. 3 reports primary totals and p. 5 gives the caption to Fig. 2 on p. 4. The caption explicitly excludes upper ash and reworked cover from the overview. The text on pp. 8 and 10 gives individual thicknesses for three pits. [Fig. 5](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig5_HTML.png), p. 9, shows their substrates and distinguishes primary fall from remobilized deposits. These three panels have different vertical scales. Use the text for depths and the panels for stratigraphic identity. No new depth is scaled from a drawing.
 
-The authors direct readers to Online Supplements 1 and 2 for all study data. The workbook’s 24 sample entries at SC006, SC012 and SC039 refer to material taken at heights in the profiles. For example, 0.65 m at SC006 is consistent with a section about 70 cm deep. Adding sample heights would count the same material repeatedly. No complete table of contact depths was located in the two supplements or by searching the SC identifiers.
+| Pit | Earlier Fig. 2 sum, cm | Printed I, II, III, IV, V in cm | Adopted local total and partition |
+|---|---:|---|---|
+| SC006 | 70 | 8, 10, 12, 12, 28 | **84 cm**. The remaining 14 cm covers ii–iii, iii–iv and upper ash together. |
+| SC012 | 27 | 5, 5, 8, 5, 4 | **29 cm**. The remaining 2 cm covers ii–iii, iii–iv and iv–v together. |
+| SC039 | 10 | 1, 2.5, 3, 2.5, 1.5 | **10.5 cm**. No intervening ash. The sum rounds to the authors’ 11 cm. |
+
+At SC006 the overview sum happens to equal the sum of the five textual readings. They measure different packages. The 12 cm for IV includes its internal ashy part. Count it once. The 0.84 m primary total explicitly includes some upper ash. The detail log shows it between V and the rooted, reworked proto-soil. At SC012 no well-preserved upper ash is reported. The primary stack ends at V below the proto-soil. The authors name all three interbeds, including the thin iv–v bed missing from the earlier partition. At SC039 stop immediately below the remobilized tephra. The overlying proto-soil and lag also lie outside the measured fall.
+
+The two `phase_subset` rows are differences within their respective pits. Membership follows the field descriptions. The 14 and 2 cm estimates depend on additivity and rounding of the printed totals and units. They are neither direct measurements of an individual interbed nor independent checks on the totals. The last row in each partition groups several stratigraphic positions. Never spread this residual among the individual beds. The aggregate and the five main units exhaust the local primary total. Counting only the main units gives the weaker partial constraints ≥70 and ≥27 cm, respectively. This also tests the effect of excluding upper ash and all unallocated interbeds.
+
+**Five incomplete logs.** The caption states that SC034 alone failed to reach the base of I. This specific exception supersedes the general paleosol excavation description on p. 3. The authors describe I and II as over 20 cm thick (discussion of thinning). Keep the scaled exposed 22.5 cm as a minimum for I, and the scaled 22 cm for II. The section contributes ≥202 cm. SC001 reaches lava, SC014, SC028 and SC029 reach paleosol. Their I–V logs give ≥89, ≥24.5, ≥19 and ≥20 cm. The overview omits the upper ash by design and gives no whole-stack primary total or intact roof at these four pits. No additional positive depth is assumed. Wind redistribution could both remove and concentrate material, especially the upper part of V (pp. 6–8). These lower bounds assume no net thickening of the logged primary package. Test omission of the five logs if that assumption fails. SC007 still lacks a log.
+
+**Identity and search.** ESM1 `Sampling` rows 2–13, 14–20 and 21–25 give one UTM pair each for SC006, SC012 and SC039 on 13, 14 and 27 September 2022. Their 12, 7 and 5 samples match the pit counts on p. 3. Vertical positions are sample heights. The [crosswalk](columns.csv) preserves the original `units` and `cm` for all eight columns. Only `adopted_units` and `adopted_cm` define the current disjoint rows. A leading `>` identifies an open base, and `primary_cm_as_printed` preserves the three field totals. The [receipt](prairie-provenance.json) identifies the article, figures, supplements and inputs by SHA-256. No publisher images are redistributed.
+
+Searches for `Sunset Crater tephra Amos`, `Sunset Crater Wagner tephra`, `upper ash`, SC identifiers, Wupatki and the 1064 and 1085 eruptions covered OpenAlex, Crossref, Internet Archive, Arizona repositories, park reports and a paper collection. The publisher’s full text resolved the thicknesses missing from the sample workbook. The Hooten & Ort compilation and earlier Wupatki survey repeat previously logged material. Searches of the Arizona repositories did not recover a separate Amos or Wagner pit register. Additional `retombées` and `depósitos ceniza` queries hit rate limits. Reopen the five partial SC records with complete field notebooks, particularly a basal contact at SC034 or thicknesses above V.
 
 Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjacent horizontal contacts across the log. Starting with the base at row 1449 and 2 m at row 25, a contact at row `y` lies `200 × (1449 − y) / 1424` cm above the base. Round heights to the nearest half centimetre before taking successive differences, so they telescope back to the measured top. SC006 begins at 1449 and ends at 950, giving 70 cm. The [eight contact lists](columns.csv) preserve the heights needed to check the 52 components. The 0.5 cm increment is a reading convention. Line thickness, scale drift and the sediment contacts impose larger uncertainties. The metre tick near 759 provides a second calibration. The IV graphs in Figure 4a suggest roughly 74.5, 19 and 13 cm at SC034, SC001 and SC006 versus 70.5, 18.5 and 12 from Figure 2. Test this difference without splicing overlapping graphs into the sections.
 
@@ -115,8 +127,9 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 
 | Evidence | Decision | Sections | Reason |
 |---|---|---:|---|
-| SC006, SC012, SC039 | complete | 3 | Figure 2a–c shows the substrate beneath I and the boundary between V and the separately marked reworked cap. The logged primary intervals join continuously between those contacts. Only the interval below the cap counts. |
-| SC034, SC001, SC014, SC028, SC029 | complete | 5 | Figure 2 gives a scaled I–V log. It does not show the condition of the overlying contact in these five exposures. The log thickness is measurable even where final preservation is unresolved. |
+| SC006, SC012, SC039 | complete | 3 | The authors identify the primary totals at the three sampled pits and separate the overlying remobilized material in Fig. 5. |
+| SC034 | partial | 1 | Fig. 2 caption explicitly records the unseen base of I. |
+| SC001, SC014, SC028, SC029 | partial | 4 | The substrate is known. Fig. 2 covers I–V only, with no direct control on primary upper ash at the roof. |
 | T sites other than T30 and T45 | partial | 47 | SM3 supplies only selected unit depths. The sums cover that subset. Neither a dash nor a blank establishes non-deposition. |
 | T30, T45 | partial | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
 | H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
@@ -125,7 +138,7 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 | NRCS-103, NRCS-104, NRCS-115 | partial | 3 | Only the dark surficial cap has an assignable thickness. Wind stripping and mixing cannot be quantified. |
 | AA–AJ | partial | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
 
-Thus 8 sections are complete and 96 partial, with 52 and 182 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
+The 3 complete and 101 partial sections contribute 17 and 215 phase readings respectively. Completeness concerns the preserved local sequence. Even the detailed logs cannot exclude erosion before burial.
 
 ## Station maps
 
@@ -216,7 +229,7 @@ marked.save(source / "contacts.png")
 
 `python -m pytest -q tests/test_minimum_fitting.py -k sunset` replays the station transform, minutes, UTM controls, log arithmetic, phase identities, joins, archive split and file digests. `python -m benchmarks.minimum_fit_inputs --bed-sums sunset-crater-1085` checks the declared sums and derived fitting bytes.
 
-## Survey sensitivity · 27 December 2026
+## Earlier survey sensitivity · 27 December 2026
 
 The three additional preserved minima lower the published Steered Phase Shapes estimate from 0.4325 to **0.4142 km³**. The field gives 2.81, 4.57 and 5.00 cm at NRCS-103, 104 and 115. The 3 cm minima enter the fit as points. The diagnostic estimate shifts from 0.4323 to 0.4140 km³. Omitting the three new pits individually gives 0.4145, 0.4186 and 0.4224 km³ in survey order.
 

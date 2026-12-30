@@ -1,8 +1,8 @@
 {
   "cases": {
     "principal": {
-      "sha256": "98155f7255ad5631e25b3cfa3ceb79bd065ee003c40fd7804cd20645d360253a",
-      "definition": "Local primary TBJ fallout, including co-ignimbrite ash, with eight offshore positions checked against the cruise registers."
+      "sha256": "2d025c8686530f71941b85c6393c5c55a84985ec4467fb36075462064d51d79e",
+      "definition": "Local primary TBJ fallout including co-ignimbrite ash, eight offshore positions checked against cruise registers and two coastal site proxies from excavation reports."
     }
   },
   "accounts": "audits/Ilopango-TBJ/petapilla/README.md",
@@ -35,13 +35,38 @@
   },
   "previous_audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
   "phase_register": "inputs/ilopango-tbj-phases.csv",
-  "phase_sha256": "1030208fdb2fb35a9b139fc59eaac66685b3add5fb777c4060d98b4786aa3ccb",
-  "fitting_sha256": "3961684a76629dd0153f42a76b5e4e7eba2186e14deb42c5247cdb56d9e6d38d",
-  "rows_fitted": 168,
+  "phase_sha256": "9875d47315e0e369a02f1bd346d806d2bb44782b4735e0e8c491cc657dbd9eda",
+  "fitting_sha256": "36642d9128e767184f5ac6ebccf36fe5105e84012d669436a1a5686273feacbf",
+  "rows_fitted": 170,
   "reported_events": {
     "lower_limit": 84,
     "interval": 14,
     "upper_limit": 5,
-    "measurement": 65
+    "measurement": 67
+  },
+  "prior_inputs": {
+    "revision": "f4138b79b8a80c5b101da072d3eecc1c15eef2c3",
+    "sha256": {
+      "ilopango-tbj-petapilla-reported.csv": "98155f7255ad5631e25b3cfa3ceb79bd065ee003c40fd7804cd20645d360253a",
+      "ilopango-tbj-petapilla-fitting.csv": "3961684a76629dd0153f42a76b5e4e7eba2186e14deb42c5247cdb56d9e6d38d",
+      "ilopango-tbj-phases.csv": "1030208fdb2fb35a9b139fc59eaac66685b3add5fb777c4060d98b4786aa3ccb"
+    }
+  },
+  "excavation_review": {
+    "accessed_utc": "2026-12-30",
+    "accounts": "audits/Ilopango-TBJ/petapilla/excavations.md",
+    "source_sha256": {
+      "https://www.asociaciontikal.com/wp-content/uploads/2017/01/79.01-Shibata-et-al-en-PDF.pdf": "fd08fe724301c274b0027b6eca2d50f5dba469557f0f4a3dfc5d3a970a4d0471",
+      "https://www.mesoweb.com/Simposio/pdf/22/Ichikawa_et_al.2009.pdf": "5a7cda83cfd30f0a4cdf2daf50f7027b7d3e3e7def73dafa09a389fcb746a5f1",
+      "https://kufs.repo.nii.ac.jp/record/2000129/files/Latin21_01.pdf": "45600111ad9583c2687de60db4b38a24f4179fbefe6b19c0d03c1e5bb2f23398",
+      "https://kufs.repo.nii.ac.jp/record/2000140/files/Latin20_05.pdf": "9a300a4ee37a68077407d06ea24e3d48254acd9cc3aa30b2f573c1e15b2884ed",
+      "https://www.mesoweb.com/Simposio/pdf/23/Shibata%20_et_al.2010.pdf": "72cffb54f579dcf2391d6f569b692e8efbe3cf094a26037bc20e53118b4fb6b1",
+      "https://www.mesoweb.com/Simposio/pdf/31/Ito_et_al.2018.pdf": "802c85cf302daa307d52ac6234fd31b73db3a04ef4b3be8215f3a704c3fa106f",
+      "https://portal.amelica.org/ameli/journal/297/2971214009/2971214009.pdf": "21f2e7cb337ed129fe434465910ab670bb670964ffc452aae3967a5ac5368916",
+      "https://www.mesoweb.com/Simposio/pdf/31/Herrera.2018.pdf": "801aa1c82d3b36678dd249d3e0a4da0397f6ba9e65e09ef7befd775eae25b004",
+      "https://www.mesoweb.com/Simposio/pdf/22/Shibata_y_Ichiwaka.2009.pdf": "cd3cc3f257cc68e229a0772decd2ed0db55ef501416739576c94a4205b0d3f13",
+      "https://www.mesoweb.com/Simposio/pdf/23/Ichikawa.2010.pdf": "eced987ff69f97e0f251cfd47e640ceac3f5f99b6499ad46a28186ad524ce790",
+      "https://www.mesoweb.com/Simposio/pdf/28/Ichikawa.2015.pdf": "f99d20d9fdbce921e45dd98339c4c879b7a56a86f6501921639187b09530f96f"
+    }
   }
 }

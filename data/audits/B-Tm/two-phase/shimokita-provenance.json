@@ -1,47 +1,52 @@
 {
   "cases": {
     "principal": {
-      "sha256": "d5fb3c3eb32c653f5118fce76826942d2f24e04c51c3aa9c30e6ff057d1dd547",
-      "definition": "Preserved Millennium fallout including the Shimokita Peninsula and Daisetsuzan"
+      "sha256": "ea49ebb590903ac80388ad565fbb05a85d980f07f76a3892357739b4387cfff8",
+      "definition": "Preserved Millennium fallout including the Shimokita Peninsula and Daisetsuzan plus GH93-816 and the Orikasa pit A interval at Misawa."
     }
   },
   "accounts": "audits/B-Tm/two-phase/shimokita.md",
   "previous_audit": "audits/B-Tm/two-phase/transect-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/b-tm-phases.csv",
-  "phase_sha256": "ab252f621eb1e496ecbdc64b36be8a9dd791a9eb61bbab5a472cdeabbc91c4f5",
-  "fitting_sha256": "3d102d99c60eda8bda0952c61b086a563fd84ab469ce5fdf81dab327b7af73aa",
-  "rows_fitted": 161,
+  "phase_sha256": "803ae79be54ff2117eea985c638ab7dcfffee9d19d37099789bdfabbbeaec237",
+  "fitting_sha256": "c96cb91b70f377b7da4025c72a2968c63b47ec670b5b2f7237f0dd06bb1252b6",
+  "rows_fitted": 163,
   "reported_events": {
-    "measurement": 79,
-    "interval": 34,
+    "measurement": 80,
+    "interval": 35,
     "upper_limit": 14,
     "lower_limit": 34
   },
-  "distinct_fitted_coordinates": 161,
-  "phase_rows": 169,
+  "distinct_fitted_coordinates": 163,
+  "phase_rows": 171,
   "section_counts": {
-    "complete": 123,
+    "complete": 125,
     "partial": 38
   },
   "prior_phase_sha256": "a421c535c66cf8e840aaa01c5c7c68b8be01f12a2e478a28c205eb19ce64a3da",
   "source_sha256": {
-    "audits/B-Tm/two-phase/japan.csv": "86ecb64e1a3739d840fcc6df2d96b6024aa32f90d7315d89bec3330123a77d94",
+    "audits/B-Tm/two-phase/japan.csv": "1fbc36b8aa100f2876eca5791c9d83426db9e3780218214589b659f8767e52da",
     "https://www.jstage.jst.go.jp/article/jaqua1957/39/5/39_5_471/_pdf/-char/ja": "11f30448f6b786b7cadffa7b496127ddf5cbc3619d03a1dd69dbf9036030e5bb",
     "https://www.jstage.jst.go.jp/article/grj/86/3/86_229/_pdf/-char/en": "9e5a723f0541d79977e427240c4f8c37db28f229510817e8684128de8291dee5",
     "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/75/4/75_266/_pdf/-char/ja": "ec1563276f4a31d06e3031163b88e4ee8dc30e8974f6004a1fe1c38ec6bf8b1a",
     "https://www.jstage.jst.go.jp/article/hgs1959/1999/73/1999_85/_pdf/-char/ja": "e33550422a1d8e4db12e530642d270f90cdf8e8be6f7b24872788f90d2c0e22a",
-    "https://www.jstage.jst.go.jp/article/jaqua1957/41/1/41_1_11/_pdf/-char/ja": "c0a9616b388db13c202568478fa0bf41f5f09cd8ae92c905a97a97bc97935055"
+    "https://www.jstage.jst.go.jp/article/jaqua1957/41/1/41_1_11/_pdf/-char/ja": "c0a9616b388db13c202568478fa0bf41f5f09cd8ae92c905a97a97bc97935055",
+    "https://www.jstage.jst.go.jp/article/zisin1948/48/2/48_2_223/_pdf/-char/ja": "7816fee2bdbf5a91c15b9551e85265b218f0bbf9d8755006d575607f15d093c0",
+    "https://www.jstage.jst.go.jp/article/jaqua/53/1/53_55/_pdf/-char/ja": "139d86e169a732a927021c3f496be3ae6b87d0a6b740bc8ba86caa3f05778ecc",
+    "https://www.jstage.jst.go.jp/article/geosoc/115/6/115_6_249/_pdf/-char/ja": "86b851fded3c7517b3ef6ffe91c07d96f139bed4da7f62cd4ba2d831f698ee60",
+    "https://fukuoka-u.repo.nii.ac.jp/record/4509/files/S4802_0043.pdf": "f76b3dcb3945a8bc80a63ac753657a0c99b5ccfee7b4192e6aed46434268d59a",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=青森県三沢市織笠": "4a5652053fffbcdf85eabab791da9ffe7e3ce273cbb7fa778a4317026ac4a2a3"
   },
   "files": {
     "audits/B-Tm/two-phase/transect-provenance.json": "191b3481e6a1ba4df3a29da35a56f69d1376a21f2d2496772ea31c5a139b5c58",
     "audits/B-Tm/two-phase/shiriyazaki.png": "653d20683acd8ac9d9b216849c0b0a357817778ede6c8e0220a4f43aec6e4669",
     "audits/B-Tm/two-phase/shiriyazaki-controls.csv": "639a9a55185e7060ca61b2ff42026bd372cb6f55748d8a74f3abcfc8464cc2ed",
     "audits/B-Tm/two-phase/shimokita.csv": "5407833c19e0ad986876a3cd279e8afb9dcfd943b5204aecbbfcf60faca69b49",
-    "inputs/b-tm-shimokita-reported.csv": "d5fb3c3eb32c653f5118fce76826942d2f24e04c51c3aa9c30e6ff057d1dd547",
-    "inputs/b-tm-shimokita-fitting.csv": "3d102d99c60eda8bda0952c61b086a563fd84ab469ce5fdf81dab327b7af73aa",
-    "inputs/b-tm-phases.csv": "ab252f621eb1e496ecbdc64b36be8a9dd791a9eb61bbab5a472cdeabbc91c4f5",
-    "audits/B-Tm/two-phase/japan.csv": "86ecb64e1a3739d840fcc6df2d96b6024aa32f90d7315d89bec3330123a77d94"
+    "inputs/b-tm-shimokita-reported.csv": "ea49ebb590903ac80388ad565fbb05a85d980f07f76a3892357739b4387cfff8",
+    "inputs/b-tm-shimokita-fitting.csv": "c96cb91b70f377b7da4025c72a2968c63b47ec670b5b2f7237f0dd06bb1252b6",
+    "inputs/b-tm-phases.csv": "803ae79be54ff2117eea985c638ab7dcfffee9d19d37099789bdfabbbeaec237",
+    "audits/B-Tm/two-phase/japan.csv": "1fbc36b8aa100f2876eca5791c9d83426db9e3780218214589b659f8767e52da"
   },
   "principal_limits": [
     {
@@ -152,11 +157,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 123,
+      "complete": 125,
       "partial": 38
     },
     "phase_rows": {
-      "complete": 130,
+      "complete": 132,
       "partial": 39
     }
   }

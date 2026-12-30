@@ -40,7 +40,7 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 169, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 38, 14),
+    ("b-tm", 171, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 39, 14),
     ("mazama", 614, set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK |
      {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 50, 40, 176),
@@ -71,8 +71,8 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 108
-    assert "BT-CHU8" in fields.assumed_totals
+    assert len(fields.assumed_totals) == 110
+    assert {"BT-CHU8", "BT-GH93-816", "BT-ORI-A"} <= set(fields.assumed_totals)
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
@@ -129,7 +129,7 @@ def test_mazama_layer_o_units_and_shared_exposures():
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 161),
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 163),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                                 SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK, 401)):
         record = grouped[slug]
@@ -197,7 +197,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (179, 18, 18), 297, 101, 277),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (179, 18, 18), 300, 104, 280),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 59, 1, 59),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -311,6 +311,12 @@ def test_aira_holes_and_disjoint_fall():
     assert "73–78 cm" in oki["Reference"] and oki["SequenceScope"] == "undifferentiated_distal"
     assert "AT-KH79-3-L3" not in s and s["AT-KH79-3-C3"]["Thickness"] == "1.5"
     assert r["AT-KH79-3-L3"]["Limit_cm"] == "20" and r["AT-KH79-3-L3"]["SectionCompleteness"] == "partial"
+    hakoi = s["AT-HAKOI"]
+    assert (hakoi["Kind"], hakoi["Lower_cm"], hakoi["Upper_cm"]) == ("interval", "0.7", "1")
+    assert [s[k]["Thickness"] for k in ("AT-OD1", "AT-OD4")] == ["15", "10"]
+    assert s["AT-OD1"]["Lat"] != s["AT-OD4"]["Lat"]
+    for key in ("AT-HAKOI", "AT-OD1", "AT-OD4"):
+        assert r[key]["SectionCompleteness"] == "complete" and r[key]["PhaseAttribution"] == "unknown"
     assert s["AT-P124"]["Thickness"] == "7.5" and s["AT-CSH1"]["Thickness"] == "12"
     for name, bounds in (("P104", ("12", "17")), ("KH77-3-M2", ("3", "4")), ("KH77-3-M4", ("8", "18"))):
         bed = s["AT-" + name]

@@ -1,6 +1,8 @@
 # Campanian Ignimbrite airfall
 
-The worldwide review registers 220 observations at 218 positions. It revisits Mediterranean cores, lake and cave archives, loess and eastern excavation logs across 280 site and source decisions. [Current field audit](occurrence-review/README.md) · [Previous Black Sea field evidence](black-sea/README.md) · [Refitted case](../../../eruptions/campanian-ignimbrite/README.md)
+The [Site 964 review](occurrence-review/leg160.md) separates a second Ionian hole from the regional observation in 964A. The survey retains 226 observations and the phase register covers 227 sections.
+
+The earlier worldwide review registered 220 observations at 218 positions. It revisits Mediterranean cores, lake and cave archives, loess and eastern excavation logs across 280 site and source decisions. [Current field audit](occurrence-review/README.md) · [Previous Black Sea field evidence](black-sea/README.md) · [Refitted case](../../../eruptions/campanian-ignimbrite/README.md)
 
 This first edition documents 128 readings. Later reviews incorporated the revised marine and terrestrial records and the central Adriatic constraint. [194-reading review](second-review/README.md) · [195-reading audit](northern-flank/README.md)
 

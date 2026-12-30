@@ -2,7 +2,7 @@
 
 The [current whole-event origin](../vent-locations.md#aira) follows the inferred Ito source. The initial Ōsumi interpretation below applies to the opening fall.
 
-The [Ishikawa sections](ishikawa.md) and [Okinawa Trough piston core](../kikai-akahoya/okinawa.md) add 13 distal AT beds to the [Seto survey](seto.md). [Hosoike and Karasuma](../kikai-akahoya/hosoike.md) add four cores at two new positions. [Four Japanese logs](tokara.md) add three localities and correct the Ōnami-ike location. The 329 phase rows describe 297 sections, 106 complete and 191 partial.
+The [Ishikawa sections](ishikawa.md) and [Okinawa Trough piston core](../kikai-akahoya/okinawa.md) add 13 distal AT beds to the [Seto survey](seto.md). [Hosoike and Karasuma](../kikai-akahoya/hosoike.md) add four cores at two new positions. [Four Japanese logs](tokara.md) add three localities and correct the Ōnami-ike location. [Hakoi and Oda](hakoi.md) add three intact distal beds. The 332 phase rows describe 300 sections, 109 complete and 191 partial.
 
 The [277-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
 

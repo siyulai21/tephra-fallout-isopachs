@@ -714,8 +714,8 @@ def test_sunset_crater_sections_and_station_ledger():
     assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
     phases = root / record["phases_file"]
     names = ["U1", "U2", "U3", "U4", "U5"]
-    op = design(read_phases(phases), names + ["B23", "B34", "B45"], undifferentiated_as_total=False)
-    assert len(op.operators) == 186 and len(op.unresolved) == 48
+    op = design(read_phases(phases), names + ["B23", "B34", "B45", "UpperAsh"], undifferentiated_as_total=False)
+    assert len(op.operators) == 184 and len(op.unresolved) == 48
     parts = {k: [] for k in sites}
     statuses = {}
     for r in read(phases):
@@ -727,9 +727,9 @@ def test_sunset_crater_sections_and_station_ledger():
         status = r["SectionCompleteness"]
         assert statuses.setdefault(key, status) == status
     assert {k for k, v in statuses.items() if v == "complete"} == {
-        "SC006", "SC012", "SC039", "SC034", "SC001", "SC014", "SC028", "SC029"}
+        "SC006", "SC012", "SC039"}
     assert all(statuses[k] == "partial" for k in sites if k.startswith("A"))
-    assert sum(v == "partial" for v in statuses.values()) == 96
+    assert sum(v == "partial" for v in statuses.values()) == 101
     nrcs = Transformer.from_crs(26912, 4269, always_xy=True)
     for k, east, north, depth in [
             ("NRCS-29", 451778, 3915583, "46"), ("NRCS-30", 451533, 3913204, "30"),
@@ -793,9 +793,24 @@ def test_sunset_crater_sections_and_station_ledger():
             assert k in archive
             continue
         heights = [round((1449 - int(y)) * 400 / (1449 - 25)) / 2 for y in r["contacts_y"].split()]
-        assert parts[k] == r["units"].split()
-        assert [float(t) for t in sites[k]["Beds_cm"].split("+")] == list(np.diff(heights))
-        assert heights[0] == 0 and heights[-1] == float(sites[k]["Thickness"])
+        # Preserve the scaled drawing separately from direct measurements.
+        assert heights[0] == 0 and len(heights) == len(r["units"].split()) + 1
+        assert [float(t) for t in r["cm"].split("+")] == list(np.diff(heights))
+        assert parts[k] == r["adopted_units"].split() and statuses[k] == r["section_status"]
+        assert sites[k]["Beds_cm"] == r["adopted_cm"]
+        if k in {"SC006", "SC012", "SC039"}:
+            values = [Decimal(v) for v in r["adopted_cm"].split("+")]
+            assert parts[k][:5] == names
+            assert sum(values) == Decimal(sites[k]["Thickness"])
+            if k == "SC039":
+                assert sum(values) == Decimal("10.5") and r["primary_cm_as_printed"] == "11"
+            else:
+                residual, units = {"SC006": (14, "B23+B34+UpperAsh"), "SC012": (2, "B23+B34+B45")}[k]
+                assert parts[k][5:] == [units] and values[5:] == [residual]
+                assert sum(values[:5]) + residual == Decimal(r["primary_cm_as_printed"])
+        else:
+            assert float(sites[k]["Limit_cm"]) == heights[-1]
+            assert r["adopted_cm"] == (">" if k == "SC034" else "") + r["cm"]
         if r["E12"]:
             pos = ll.transform(int(r["E12"]), int(r["N12"]))
         else:

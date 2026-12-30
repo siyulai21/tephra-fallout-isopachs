@@ -1,6 +1,6 @@
 # Ilopango TBJ field evidence
 
-The current 168-locality all-phase input uses McNeil’s field position for Petapilla 2. It combines the early field logs, modern section workbook and distal cores. [Petapilla correction and revised ledger](petapilla/README.md) · [All-phase field decisions](field-logs/README.md) · [Eruption and published maps](../../../eruptions/ilopango-tbj/README.md)
+The current 170-locality all-phase input uses McNeil’s field position for Petapilla 2 and [two approximate coastal positions for El Espino and Isla Peliada](petapilla/excavations.md). It combines the early field logs, modern section workbook and distal cores. [Petapilla correction and revised ledger](petapilla/README.md) · [All-phase field decisions](field-logs/README.md) · [Eruption and published maps](../../../eruptions/ilopango-tbj/README.md)
 
 ## Original 56-locality Unit G workbook audit
 

@@ -1,5 +1,7 @@
 # YTT thickness audits
 
+The [Expedition 353 contact review](contacts353.md) brackets two regional readings and restores two partial hole records. The current survey has 111 observations and the register has 120 sections.
+
 The [Lake Chala hole register](chala.md) locates T062 at the drill hole that yielded the glass layer. The 0.03 cm measurement remains unchanged.
 
 The [SONNE event check](sonne.md) refines the position of SO189-2 36KL. Its 4 cm ash interval and the other 110 observations are unchanged.

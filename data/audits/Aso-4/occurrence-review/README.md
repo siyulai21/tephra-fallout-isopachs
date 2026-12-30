@@ -4,6 +4,40 @@ The [current Aso-4 origin](../../vent-locations.md#aso-4) is the area centroid o
 
 The [131-site survey](../../../inputs/aso-4-umagaeshi-reported.csv) has 93 measurements, six minima, 18 intervals and 14 ceilings. The [phase register](../../../inputs/aso-4-phases.csv) retains 122 complete and nine partial sections. Six partial logs constrain the total from below, giving [128 usable sections](../../../../eruptions/aso-4/README.md). The [Pacific review](pacific.md) adds three Kairei sites, reconciles six Mirai records and withdraws the thickness of a mixed core-catcher sample. Earlier reviews cover [Kamoenai M-2](kamoenai.md), [Umagaeshi](umagaeshi.md) and [Nojiri and LM8](nojiri.md).
 
+## Southern Yatsugatake and Nagate · 30 December 2026 UTC
+
+One addition and one withdrawal leave the survey size unchanged. Compare the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/aso-4), [current phase register](../../../inputs/aso-4-phases.csv) and [source hashes](umagaeshi-provenance.json).
+
+**YAT-SGT2 · 2 cm.** [Uchiyama (1998), pp. 28, 30–33 and 35](https://doi.org/10.15080/agcjchikyukagaku.52.1_26) describes a white glassy ash, 千ヶ沢火山灰–2 (Sgt-2), in the middle member of the Saku Loam on the southern flanks of Yatsugatake. The [bed description on p. 33](https://www.jstage.jst.go.jp/article/agcjchikyukagaku/52/1/52_KJ00004411171/_pdf/-char/en#page=8) gives 2 cm. Table 1 and the correlation on p. 35 tie the bed above Pm-3 to Lake Biwa BT22 and Aso-4. Flat glass shards include brown glass, with refractive indices 1.505–1.514 and mode 1.509. Orthopyroxene and hornblende are present. The thinner lenticular Sgt-1 belongs to K-Tz.
+
+The enclosing aeolian succession in Fig. 4 and the description give no indication of truncation. Infer a complete local section with unknown phase contributions. The paper gives one width for Sgt-2. It does not tabulate separate readings at W-1, W-2 or CE-3. Assign that width once to the named locality using W-1 as a position proxy. The nearest previous section is ASO-LEGACY-076, 18.9 km away.
+
+### Position of the Sgt-2 reading
+
+The [Fig. 2 location map](https://www.jstage.jst.go.jp/article/agcjchikyukagaku/52/1/52_KJ00004411171/_pdf/-char/en#page=3) is the only station fix used. Extract leaf 3 with `pdfimages -f 3 -l 3 -png source.pdf y`. On the unrotated first image (3307 × 4409), crop `2020x1400+640+2460`. Read pixel centres to the right and down from the upper left of the crop. Longitude ticks 138°15′ and 138°30′ give x = 352 and 1114. Latitude ticks 36°00′ and 35°45′ give y = 341 and 946.
+
+| Fig. 2 mark | Crop x, y | Longitude E | Latitude N | Interpretation |
+| --- | --- | ---: | ---: | --- |
+| W-1 | 390, 487 | 138.2625 | 35.9397 | Adopted proxy |
+| W-2 | 529, 499 | 138.3081 | 35.9347 | Alternate position, 4.15 km east |
+
+Interpolate each axis linearly, `lon = 138.25 + 0.25(x − 352)/762` and `lat = 36 − 0.25(y − 341)/605`. A second reading of the same leaf rendered with Poppler at 2350 px long edge, crop `1300x820+145+1180`, gives x controls 353, 736 and y controls 313, 637. W-1 (373,391) and W-2 (442,398) reproduce the positions within 0.1 km.
+
+[GSI 千ヶ沢](https://msearch.gsi.go.jp/address-search/AddressSearch?q=千ヶ沢) gives 138.263029 E, 35.933288 N and 138.271214 E, 35.936558 N, both closer to W-1. The first is 0.71 km away. The 13–14 px symbols span roughly half a kilometre. The map places [阿弥陀岳](https://msearch.gsi.go.jp/address-search/AddressSearch?q=阿弥陀岳) (695,452) and [八ヶ岳](https://msearch.gsi.go.jp/address-search/AddressSearch?q=八ヶ岳) (723,452) roughly 2.1 and 2.5 km south of the GSI points. Treat the unstated datum as nominal WGS84 and allow about 3 km for drawing uncertainty. Test relocation to W-2 separately from omission. Revisit this choice if a measured station log surfaces. The publisher retains the plate.
+
+### Nagate, Miyoshi, Tokushima
+
+**ASO-LEGACY-065 · occurrence only.** [Morie, Ozawa & Okumura (2001), pp. 332–335, Figs. 3–4 and §IV](https://doi.org/10.4116/jaqua.40.331) identify Aso-4 at a terrace cut at about 180 m elevation. The **approximately 18 cm** in gravelly clay comprises two cycles of three units. Units 1 and 4 include rounded detrital quartz. The [authors’ interpretation on p. 335](https://www.jstage.jst.go.jp/article/jaqua1957/40/4/40_4_331/_pdf#page=5) is underwater redeposition of co-ignimbrite ash associated with the Tosu orange pumice flow. Neither cycle isolates a primary fall. Redistribution can concentrate or remove ash, so neither a ceiling nor a minimum follows.
+
+The [occurrence archive](archive-pacific.json) preserves the former coordinates. [GSJ feature 65](gsj-crosswalk.csv) at 133.892454 E, 34.048026 N is 0.20 km away and cites the same report. This decision supersedes the earlier numerical entry. Restore 18 cm only to measure its influence.
+
+### Related searches and holds
+
+CiNii, J-STAGE and OpenAlex searches included 阿蘇4 火山灰, Aso-4 テフラ ボーリング, 長手 テフラ 再堆積, 南八ヶ岳 ガラス質 火山灰 対比 and 千ヶ沢火山灰. No separate station table emerged.
+
+* [Nakajima & Fujii (1998), pp. 372–373](https://doi.org/10.4116/jaqua.37.371) AS1–8 correspond in order to legacy 068, GSJ-AS2, legacy 069, 027, 070, 071, 072 and 073. [Kanauchi (1990), pp. 26–29](https://hdl.handle.net/10291/12858) overlaps legacy 059 at 小川島 and 069 at 鶴島. The 10 cm sampling step and 1 cm slices do not measure the ash bed.
+* [Sase et al. (2004), p. 390](https://doi.org/10.4116/jaqua.43.389) report 5 cm of soil between Kt-6 and Aso-4 at Kawabata. Seek the original bed log. [Lake Kamo, p. 349](https://doi.org/10.15080/agcjchikyukagaku.53.5_340) gives glass abundance at E17, without a defensible bed width. [WB6-T8](https://doi.org/10.4116/jaqua.61.2111) at 1211 cm is the previously reviewed patchy ash at legacy 067.
+
 ## Yamato Bank KT99-14 P-9
 
 **ASO-KT99-14-P9.** [Tsukawaki (2003), pp. 55–59, 62, Figs. 1–3](https://hdl.handle.net/2297/19889) describes a greenish grey ash bed at **310–327 cm below the sea floor**. The difference of 17 cm agrees with the explicit thickness on p. 58. Exclude the 300–310 cm graded transition above it and the 5 mm of olive brown mud below. The 1 cm shard-rich mud at 75–76 cm has no secure assignment. The two ash horizons supply one Aso-4 reading.

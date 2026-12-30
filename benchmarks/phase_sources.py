@@ -613,7 +613,8 @@ def mazama_phases(reported):
         yield reported_bed(row, vent, f"{row['Reference']} [reported {row['EvidenceID']}]")
 
 
-JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8")
+JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8",
+                  "BT-GH93-816", "BT-ORI-A")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -1066,6 +1067,7 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/seto.csv")
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
     yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
+    yield from rows(DATA / "audits/aira-osumi/hakoi.csv")
     yield from additional
 
 
@@ -2340,7 +2342,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
                 "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
-                "AT-KUSADANIHARA", "MK09-20", "AT-IYO8",
+                "AT-KUSADANIHARA", "MK09-20", "AT-IYO8", "AT-HAKOI", "AT-OD1", "AT-OD4",
                 "AT-HS-B1", "AT-HS-B3", "AT-HS-C1", "AT-KR39E"}:
             complete.add(key)
             continue
@@ -2474,6 +2476,14 @@ def ytt_survey(reported, phases):
             raise ValueError(f"Check YTT station {key}")
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
         reported[i] = dict(reported[i], Lon=position[0], Lat=position[1])
+    # Expedition 353. Keep the two readings of each contact together.
+    for key, upper in (("T023", "7.5"), ("N006", "23.5")):
+        i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
+        site, bed = reported[i], markers[key]
+        window = dict(site, Kind="interval", Lower_cm=site["Thickness"], Upper_cm=upper, Thickness="")
+        if any(window[k] != bed[k] for k in window):
+            raise ValueError(f"Recheck Expedition 353 contacts at {key}")
+        reported[i] = window
     for loc in rows(DATA / "audits/YTT/unit2.csv"):
         if not loc["reading"]:
             continue
@@ -2555,14 +2565,15 @@ def verify_companions():
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")
                 if slug == "aso-4":
-                    # A-No.10 is an analytical slice of a mixed core catcher.
-                    key = "ASO-LEGACY-036"
-                    sample = original[key]
-                    xy = (Decimal(sample["Lon"]), Decimal(sample["Lat"]))
-                    if (key in current or xy != (Decimal("142.917"), Decimal("40.555"))
-                            or Decimal(sample["Thickness"]) != 2):
-                        raise ValueError("Recheck the withdrawn MR99-K04 A-No.10 sample")
-                    opening_xy.remove(xy)
+                    # Mixed core-catcher sample and redeposited cycles at Nagate.
+                    for key, lon, lat, cm in (("ASO-LEGACY-036", "142.917", "40.555", 2),
+                                              ("ASO-LEGACY-065", "133.894478", "34.047358", 18)):
+                        sample = original[key]
+                        xy = (Decimal(sample["Lon"]), Decimal(sample["Lat"]))
+                        if (key in current or xy != (Decimal(lon), Decimal(lat))
+                                or Decimal(sample["Thickness"]) != cm):
+                            raise ValueError(f"Recheck the withdrawn thickness at {key}")
+                        opening_xy.remove(xy)
                 positions = ASO_POSITIONS if slug == "aso-4" else {
                     # Matsumoto, excavation grid in Fig. 3 replaces the site DMS.
                     "GSJ-1D-08": (("131.37379899999999", "32.003500000000003"),

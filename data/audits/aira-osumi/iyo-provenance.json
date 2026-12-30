@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "658347f9e247dc7d81ea31eef0bc41b8ab34e35df82abff2da056ea3b3d3fbc8",
-      "definition": "Ōsumi and subsequent primary fallout including distal Aira-Tn in the Seto Inland Sea region, Hyōgo, Ishikawa, the northern Okinawa Trough, Hosoike and Lake Biwa. Retain one southwest-shore record at Ōnami-ike. Include the provisional Takasu site and two distal logs."
+      "sha256": "3453ba8a45d921a920763f4cdb8814ae3ea2657ad13bd44e0a973e3229e80b3a",
+      "definition": "Ōsumi and subsequent primary fallout including distal Aira-Tn in the Seto Inland Sea region, Hyōgo, Ishikawa, the northern Okinawa Trough, Hosoike and Lake Biwa. Retain one southwest-shore record at Ōnami-ike. Include the provisional Takasu site and two distal logs. Include the peat exposure at Hakoi and the two Oda terrace logs."
     }
   },
-  "accounts": "audits/aira-osumi/seto.md",
+  "accounts": "audits/aira-osumi/hakoi.md",
   "previous_audit": "audits/aira-osumi/kozushima-provenance.json",
-  "previous_revision": "8c9edf5aa7ce589e8d106fa9f659616cd2ef5842",
+  "previous_revision": "237449cfdecf3286955b6f1d50e394a9ef0c4b69",
   "phase_register": "inputs/aira-osumi-phases.csv",
-  "phase_sha256": "13989a2bd6080924fbb1f9e7de224ac1f1ff8f4f5c2c137b9a2d7307f2f9ef7d",
-  "fitting_sha256": "948a0bbc07075658a7d4b02d6a0a8ba5d5b2a768d7ac99c5fc08d98f307baf8e",
-  "rows_fitted": 277,
+  "phase_sha256": "8de9ccab9b55b163cb51c3a59224cbd361808a3cf27ca978ebf094d3fe6c69fb",
+  "fitting_sha256": "aadc20d026860861932ad32a0f8c815ebcccc3cdd38a38df6896e405c816b724",
+  "rows_fitted": 280,
   "reported_events": {
     "lower_limit": 162,
-    "interval": 21,
-    "measurement": 85,
+    "interval": 22,
+    "measurement": 87,
     "upper_limit": 9
   },
-  "distinct_fitted_coordinates": 277,
-  "phase_rows": 329,
+  "distinct_fitted_coordinates": 280,
+  "phase_rows": 332,
   "section_counts": {
     "partial": 191,
-    "complete": 106
+    "complete": 109
   },
-  "prior_phase_sha256": "629342d045089709c8aa04d299fee7b02b95564c4527e4c947bbcfeef42fb650",
+  "prior_phase_sha256": "13989a2bd6080924fbb1f9e7de224ac1f1ff8f4f5c2c137b9a2d7307f2f9ef7d",
   "source_sha256": {
     "audits/aira-osumi/basin-at.csv": "c8881ac24be19af58f06b50210f9e8195f6c3fd7ce720eca0eefc8ab868a34ed",
     "audits/aira-osumi/kyoto-at.csv": "b79560d4e1505198e4bc2a758728a649d3754f603cca40448c49f24a9d94a9fc",
@@ -51,14 +51,15 @@
   "files": {
     "audits/aira-osumi/kozushima-provenance.json": "83ed7544fb0db242cbb2383c9e76e4fcec4e7ffb6be00aeb79e4b3a64502aff1",
     "audits/aira-osumi/iyo.csv": "0c584ced99cfda7b666512fb1b2149e4762408b2a7989899bd513bc5f7d287f7",
-    "inputs/aira-osumi-iyo-reported.csv": "658347f9e247dc7d81ea31eef0bc41b8ab34e35df82abff2da056ea3b3d3fbc8",
-    "inputs/aira-osumi-iyo-fitting.csv": "948a0bbc07075658a7d4b02d6a0a8ba5d5b2a768d7ac99c5fc08d98f307baf8e",
-    "inputs/aira-osumi-phases.csv": "13989a2bd6080924fbb1f9e7de224ac1f1ff8f4f5c2c137b9a2d7307f2f9ef7d",
+    "inputs/aira-osumi-iyo-reported.csv": "3453ba8a45d921a920763f4cdb8814ae3ea2657ad13bd44e0a973e3229e80b3a",
+    "inputs/aira-osumi-iyo-fitting.csv": "aadc20d026860861932ad32a0f8c815ebcccc3cdd38a38df6896e405c816b724",
+    "inputs/aira-osumi-phases.csv": "8de9ccab9b55b163cb51c3a59224cbd361808a3cf27ca978ebf094d3fe6c69fb",
     "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2",
     "audits/aira-osumi/ishikawa.csv": "d1aa9fe103e98cdc2c8dc26abead5df2786f3d0daaf7c07e89c4050b634a8fda",
     "audits/aira-osumi/hosoike.csv": "6391d401f245e5cd4baee765d2958745169557ab0d047d1568880a5ef1105ff9",
     "audits/aira-osumi/tokara.csv": "0ec13e6a5a5193a7757ce7243bbb0a483b59a5a139d162a477085280b04d07dc",
-    "audits/aira-osumi/tokara-sources.csv": "45ce0b7aee3576d6bc193a33a0bf4d2693bf234bcbad82bb436c6664413d747c"
+    "audits/aira-osumi/tokara-sources.csv": "45ce0b7aee3576d6bc193a33a0bf4d2693bf234bcbad82bb436c6664413d747c",
+    "audits/aira-osumi/hakoi.csv": "ea679aa2d29dd8683964e225242a27e376e1958a055116c984bb850061379725"
   },
   "principal_limits": [
     {
@@ -76,11 +77,11 @@
   "section_completeness": {
     "sections": {
       "partial": 191,
-      "complete": 106
+      "complete": 109
     },
     "phase_rows": {
       "partial": 199,
-      "complete": 130
+      "complete": 133
     }
   },
   "vent_basis": "Caldera source for Ito after Aramaki (1984), Figs. 6 and 8. Central star in Kobayashi et al. (1983), Fig. 3. The opening Ōsumi vent lay farther south. See audits/vent-locations.md."
