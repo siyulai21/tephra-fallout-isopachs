@@ -8,6 +8,34 @@
 
 The 265 sections occupy 249 locations. The 261 complete sections represent locally integrated K1918 beds by field judgment. Four partial sections cover two timed falls, a patchy bed and an isolated log. The [reported totals](../../inputs/katla-1918-reported.csv) comprise 239 measurements, five ranges, four minima and 17 conditional ceilings. Keep the October 13 and October 24–25 readings separate. Neither date supplies a spatial network for a phase map. The strongest measured coverage lies east of the vents. The long western reach depends on a city-scale loading and the north beyond the ice field lacks quantitative control.
 
+## What the map can support
+
+[Principal results and matched holdouts](../../../eruptions/katla-1918/README.md) · [All sensitivity cases](sensitivity.csv) · [Comparison protocol](FIELD.md#comparisons-fixed-before-publication)
+
+**Use 0.7773 km³ as a conditional bulk estimate.** The whole-section Single reconstruction includes 0.6918 km³ within the 0.595 cm join and 0.0855 km³ (11.0%) in the exponential tail. The [published reconstruction](https://doi.org/10.33799/jokull2021.71.021) gives 0.95 ± 0.25 km³, about half on ice. The methods share some critical ice evidence. Agreement within that interval therefore provides limited corroboration. No correction to dense rock equivalent or fresh volume is implied.
+
+**The perimeter is poorly supported.** The 0.5 cm contour encloses 244 of 265 sections (92.1%). The 1 and 2 cm contours enclose 198 and 36. All 12 levels through 1024 cm form closed loops around the mapped vent and at least one observation. Only CAN supports the two innermost levels. The 1 cm maximum extends about 65 km almost due north. Four Sléttjökull sites constrain the first 14–16 km of that direction. The rest is mostly extrapolation. The historical reports document shifting winds and wide distal fallout. The single smooth lobe cannot resolve that history.
+
+**Southward reach is too short.** The mapped layer gives 1.82 cm at Gæsavatn against 6–8 cm and 0.69 cm at Vík against at least 2 cm. It also falls below the partial beds at RS37 and Gígjökull 903I. It exceeds six of the 17 upper limits, all in the Sol series. The ice estimates disagree in opposite directions at KO (461 cm fitted against 230) and SO (33 against 120). Neither registration uncertainty alone nor the choice of one modern soil survey explains this pattern. The coarse spatial coverage, changing dispersal and differences in preservation limit interpretation.
+
+The spatial-block mean absolute log error on measured beds is **0.620** (239/239), compared with **0.386** in the outer quarter (56/56). On the same sets before segmentation the errors are 0.538 and 0.363. Block log distances for four minima, five ranges and 17 ceilings are respectively 1.143, 2.151 and 0.050. The outer-quarter constraints all score zero distance, with only one minimum, two ranges and eleven ceilings. A satisfied inequality still leaves the true thickness unresolved.
+
+### Sensitivity to the field evidence
+
+Of 90 alternatives, 13 trigger the predeclared screening criteria, including five with more than a 20% change in volume. These are stress tests of support and preservation, with no model selection. The ranges below are not confidence intervals.
+
+| Change | Volume (km³) | Interpretation |
+| --- | ---: | --- |
+| Remove all ice / remove only CAN | 0.380 / 0.505 | The proximal pile and glacier field carry much of the volume. Without ice the tail alone accounts for 0.215 km³. |
+| Remove CAN, KO, SO and KO19 / remove the four northern ice sites | 0.251 / 0.956 | Removing proximal maxima and removing the northern controls move the integral in opposite directions. |
+| All ice as minima / KO and SO alone as raw minima | 1.413 / 0.762 | Making every ice thickness one-sided permits much greater thickness. Restoring only half the KO and SO correction gives 0.659 km³. |
+| CAN at 15 / 35 m | 0.668 / 0.823 | The photograph bounds a local pile. Its precise location relative to several vents remains uncertain. |
+| Remove Reykjavík | 0.922 | The 1 cm reach grows to 83 km. A single far-west loading affects the extrapolated region. |
+| Remove all archive profiles / retain only one log per coordinate | 0.819 / 0.782 | Soil sampling strongly affects local predictions, with a smaller effect on total volume. |
+| Swap Hnausar and Núpsheiði / use the second ice registration | 0.778 / 0.785 | These cartographic alternatives matter less than the status of the ice thicknesses. |
+
+The three Atlas relief scales, section labels, bounds and download citations were checked against the source tables. The gridded predictions agree with the tabulated fitted values within 0.025% at all sections. The operational display retains the extended-perimeter warning.
+
 ## Preservation and sampling in 2019
 
 [Sources and rights](../../sources/katla-1918/README.md) · [Site summaries](sites.csv) · [Sections](sections.csv) · [Paired readings](readings.csv) · [Variation](variation.csv) · [Sampling contrasts](sampling.csv) · [Location checks](markers.csv) · [Search record](SEARCH.md)

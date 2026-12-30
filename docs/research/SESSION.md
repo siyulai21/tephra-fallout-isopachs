@@ -8,15 +8,15 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Discovery, Katla
+
+[Katla 1918](../../data/audits/katla-1918/README.md) adds 265 sections at 249 coordinates. Single gives 0.7773 km³ with 11% in the tail. The two dated falls each have one site. The northern perimeter is sparse and the map underpredicts Vík and Gæsavatn. Without the near-vent canyon estimate the volume falls to 0.505 km³. Recover the site table behind Gudmundsson et al. Fig. 1 and check the D3/D4 field keys before assigning the six disputed profiles.
+
 ## Handover on 30 December 2026 UTC · Expansion
 
 **16 new sections, 11 revisions and one withdrawn depth.** Check the [Ilopango coastal proxies and pit groups](../../data/audits/Ilopango-TBJ/petapilla/excavations.md) first. Single rises from 56.67 to 73.79 km³, falling to 57.80 without the two coastal sites. Joint reaches 86.16 with 67.03 unassigned. Locate the original Peliada trench and Pozo 25 contacts before subdividing the beds. [Sunset Crater](../../data/audits/sunset-crater-1085/README.md) has only three complete stacks, with substantial joint shortfall at minima.
 
 [Hakoi](../../data/audits/aira-osumi/hakoi.md) and [Misawa](../../data/audits/B-Tm/two-phase/shimokita.md) expose distal range errors. [Aso-4](../../data/audits/Aso-4/occurrence-review/README.md) drops the reworked Nagate thickness. Seek glass chemistry for [964B](../../data/audits/Campanian-Ignimbrite/occurrence-review/leg160.md) and check [IODP 353](../../data/audits/YTT/contacts353.md) against shipboard contact photographs.
-
-## Handover on 30 December 2026 UTC · Discovery, Mount Pond
-
-[Deception Island 1969](../../data/audits/deception-island-1969/README.md) adds 47 sections for the main lapilli and late ash together. Single gives 0.007325 km³ against 0.020 in the survey. Omitting the western shore raises volume 83%. Check the <1 cm ceiling at E01 and seek BAS field logs for the flood corridor, separated late ash and dated Port Foster cores. Distinguish the 1967 and 1970 falls.
 
 ## Session cadence
 
