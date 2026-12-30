@@ -1,5 +1,7 @@
 # Tōya ash field audit
 
+[Asanai dune borehole B-7-Y](fault-cores.md) · About 5 cm of pale pink fallout brings the survey to **154 sites**. [Source and input hashes](iwanai-provenance.json)
+
 [Hokkaidō sections](hokkaido.md) · Four measured beds and five Aafa2 intervals bring the survey to 153 sites. The [nine records](hokkaido.csv) include Kenbuchi peat and a local lens at Koshunai.
 
 ## Kuromatsunai, Tarukawa and northern Honshu · 30 December 2026 UTC

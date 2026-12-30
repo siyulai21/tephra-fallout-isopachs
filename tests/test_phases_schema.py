@@ -107,7 +107,7 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
             assert endpoints(bed) == (lo, hi)
             assert all(bed[c] == totals[parent][c] for c in ("Lon", "Lat"))
             continue
-        if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1"}:
+        if slug == "aira-osumi" and key in {"AT-HS-B3", "AT-HS-C1", "AT-HS-M82"}:
             assert key not in totals and totals["AT-HS-B1"]["Thickness"] == "10"
             assert all(beds[0][coord] == totals["AT-HS-B1"][coord] for coord in ("Lon", "Lat"))
             continue
@@ -378,9 +378,14 @@ def test_hudson_glass_correlations_preserve_section_contacts():
                 "H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1",
                 *(f"H91-T-CCL{lake}_G{i:02d}" for lake in (1, 2) for i in range(1, 7)),
                 *(f"H91-T-LS_W{i:02d}" for i in range(1, 7)), "H91-T-LS_G05", "H91-T-LS_G06"):
-        bed, = groups[key]
-        assert bed["SectionCompleteness"] == "complete"
-        assert bed["PhaseAttribution"] == ("ambiguous" if key in linked else "unknown")
+        assert all(r["SectionCompleteness"] == "complete" for r in groups[key])
+        assert all(r["PhaseAttribution"] == ("ambiguous" if key in linked else "unknown")
+                   for r in groups[key])
+    for i, depths in enumerate((("4.4", "5.7"), ("1.8", "1.7"), ("3.8", "4.1")), 1):
+        code = f"CCL1_S0{i}"
+        beds = groups[f"H91-T-{code}"]
+        assert [r["Phases"] for r in beds] == [code + "-basal", code + "-upper"]
+        assert tuple(r["Thickness"] for r in beds) == depths
     assert groups["H91-T-CCL2_S06"][0]["SectionCompleteness"] == "partial"
     assert groups["H91-T-LM_W03"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
@@ -650,7 +655,11 @@ def test_kikai_components_and_distal_markers():
     assert endpoints(fuse["KA-U06-T2"]) == (1, 1)
     assert endpoints(fuse["KA-T82-12A"]) == (15, 18)
     assert fuse["KA-T82-06"]["SectionCompleteness"] == "partial"
-    assert "KA-MIK2" not in original and len(groups.keys() - original - stations - fuse.keys()) == 125
+    pollen = read(DATA / "audits/kikai-akahoya/pollen.csv")
+    for bed in pollen:
+        assert groups[bed["SectionID"]] == [bed]
+    before = groups.keys() - {r["SectionID"] for r in pollen}
+    assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
         assert key not in original and groups[key] == [bed]
@@ -965,7 +974,9 @@ def test_laacher_hesse_pit_midpoint_and_two_transects():
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     probes = {s["id"]: s for s in archive["sites"]}
     groups = sections("laacher-see")
-    assert len(probes) == 493 and probes.keys().isdisjoint(groups)
+    assert len(probes) == 488 and probes.keys().isdisjoint(groups)
+    assert {"LST-126", "LST-164", "LST-188", "LST-418", "KIENFII", "KIENFIII"} <= groups.keys()
+    assert "LST-183" not in probes and "LST-183" not in groups
     assert "LST-213" in groups and "LST-224" in probes
     assert "ZWI-B" not in groups and probes["ZWI-B"]["reading"] == "occurrence_only"
     grid = Transformer.from_crs(4326, 31467, always_xy=True)
@@ -994,7 +1005,7 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
     reviewed = ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
     assert reviewed <= groups.keys() and retired.isdisjoint(groups)
-    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300"}
+    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300", "RL305", "KIENFIII"}
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -1701,7 +1712,13 @@ def test_calbuco_romero_coincident_beds_and_transects():
         "RO-DF09", "RO-CB26", "RO-G14", "RO-KAL20"}
     checks = read(DATA / "audits/calbuco-2015/survey-qualifiers.csv")
     revised = {r["EvidenceID"] for r in checks}
-    assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"} | revised
+    films = {"R-C6": "D|B+C+D", "R-C7": "B+C", "R-C9": "B+C"}
+    assert {k for k in old if old[k] != current[k]} == {"RO-DF07", "RO-DF08"} | revised | films.keys()
+    for key, units in films.items():
+        bed, = groups[key]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == (units, "ambiguous")
+        assert current[key] == dict(old[key], Reference=bed["Reference"])
+        assert "Possible match" in bed["Reference"]
     for r in checks:
         key = r["EvidenceID"]
         previous = old[key]
@@ -5512,7 +5529,8 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     groups = sections(slug)
     assert inventory["u08"] == "BE82-G01"
     assert set(groups) == (set(inventory.values()) - {""}) | {
-        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15"}
+        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15",
+        "BTP08B-G", "NT-844", "NT-2634", "NT-49414", "NT-49416", "NT-46292", "NT-46730"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
     # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
@@ -5551,10 +5569,16 @@ def test_glacier_peak_b_core_identity_and_bed_bounds():
     assert len(inventory) == len(keys) == 158
     assert not any(keys[k] for k in ("2", "59", "66", "122", "125", "137"))
     groups = sections(slug)
-    assert len(groups) == 30 and keys["u08"] == "BE82-B01"
+    assert len(groups) == 33 and keys["u08"] == "BE82-B01"
     assert set(groups) - set(keys.values()) == {
         "YL16-1A", "CUB17-1B", "JEN13-1C", "JEN13-2E", "JEN16-1A", "TAG13-2A",
-        "BE82-B02", "BE82-B04", "BE82-B15"}
+        "BE82-B02", "BE82-B04", "BE82-B15", "BTP08B-B", "NT-533", "NT-49451"}
+    g = sections("glacier-peak-g")
+    for table, key, depth in [(g, "BTP08B-G", "699.5"), (groups, "BTP08B-B", "697.5")]:
+        layer, = table[key]
+        assert (layer["Lon"], layer["Lat"], layer["Thickness"], layer["PhaseAttribution"]) == (
+            "-110.6046", "44.9539", "0.5", "ambiguous")
+        assert depth in layer["Reference"]
     assert all(len(beds) == 1 for beds in groups.values())
     rows = {k: v[0] for k, v in groups.items()}
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {

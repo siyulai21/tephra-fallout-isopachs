@@ -1,5 +1,7 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
+[Five pollen profiles](pollen.md) extend the K-Ah register through northeastern Honshu. See the [contact register](pollen-contacts.csv) and [source record](pollen-provenance.json).
+
 [Sugihara and the Fuse River](fuse.md) add four Hyōgo exposures and one Toyama core. The [five records](fuse.csv) constrain undivided ash. The mixed gravel at Todoroki supplies only a conditional component ceiling.
 
 [The 1978 field tables](machida.md) add 28 sections, three with separate opening pumice and later ash. The local totals exclude pyroclastic currents. The [receipt](machida-provenance.json) records that edition.

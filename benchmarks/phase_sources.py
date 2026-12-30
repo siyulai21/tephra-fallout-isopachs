@@ -620,7 +620,7 @@ def mazama_phases(reported):
 
 JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8",
                   "BT-GH93-816", "BT-ORI-A", "BT-SKN-W", "BT-SKN-GS9", "BT-SKN-GS1", "BT-SKN-GS6",
-                  "BT-SKN-GS3", "BT-SKN-GS2", "BT-SHZ")
+                  "BT-SKN-GS3", "BT-SKN-GS2", "BT-SHZ", "BT-YABITSU")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
@@ -645,7 +645,8 @@ def btm_phases(raw, sites, *, northeast_p2=True):
     directly. Keep the lower layer and YLW fen range unresolved in that case.
     """
     vent, = {(r['Vent Lon'], r['Vent Lat']) for r in raw if r['Vent Lon']}
-    japan = index(rows(BTM / "japan.csv") + rows(BTM / "shimokita.csv"), "EvidenceID")
+    japan = index(rows(BTM / "japan.csv") + rows(BTM / "shimokita.csv") + rows(BTM / "pollen.csv"),
+                  "EvidenceID")
     contacts = {r['id']: r for r in rows(BTM / 'column-contacts.csv')}
     pairs = {
         'old-002': (35, 115, 'Costa24 Table S1 P77'),
@@ -1076,6 +1077,7 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/hakoi.csv")
     yield from rows(DATA / "audits/aira-osumi/sueyoshi.csv")
     yield from additional
+    yield from rows(DATA / "audits/aira-osumi/pollen.csv")
 
 
 def ulleung_at(path, vent):
@@ -2012,6 +2014,39 @@ def hudson_phases(reported):
                     scope="phase_subset")
 
 
+def hudson_local_beds(phases):
+    """Resolve the two logged textures at Laguna sin Nombre after survey replay."""
+    land = index(rows(DATA / "sources/hudson-1991/terrestrial_measurements.csv"), "Sample_ID")
+    pending = {"CCL1_S01", "CCL1_S02", "CCL1_S03"}
+    for row in phases:
+        code = row["SectionID"].removeprefix("H91-T-")
+        if code not in pending:
+            yield row
+            continue
+        pending.remove(code)
+        source = land[code]
+        readings = [int(source[f"Thickness measurement {i} (mm)"]) for i in (1, 2)]
+        match = re.search(r"\((\d+) & (\d+) mm", source["Notes"])
+        if not match or row["Phases"] != "undifferentiated":
+            raise ValueError(f"Recheck the paired ash contacts at {code}")
+        basal = list(map(int, match.groups()))
+        upper = [x - y for x, y in zip(readings, basal)]
+        # Round cumulative contacts to the field means' whole-millimetre scale.
+        top = (sum(readings) + 1) // 2
+        contact = (sum(basal) + 1) // 2
+        if (min(basal + upper) <= 0 or top != int(source["Mean_T (mm)"])
+                or Decimal(row["Thickness"]) * 10 != top
+                or (source["E"], source["N"]) != (row["Lon"], row["Lat"])):
+            raise ValueError(f"Reconcile the two faces at {code}")
+        for unit, faces, width in (("basal", basal, contact), ("upper", upper, top - contact)):
+            reference = (row["Reference"] + f" Local {unit} bed, {faces[0]} and {faces[1]} mm. "
+                         "Rounded mean contacts. No pulse tie.")
+            yield dict(row, EvidenceID=row["SectionID"] + "-" + unit, Phases=code + "-" + unit,
+                       Thickness=str(Decimal(width) / 10), SequenceScope="phase_subset", Reference=reference)
+    if pending:
+        raise ValueError(f"Missing Laguna sin Nombre sections: {sorted(pending)}")
+
+
 def hudson_glass(phases):
     """Apply glass correlations after reconstructing the original unsplit field survey."""
     beds = index([dict(r) for r in phases], "EvidenceID")
@@ -2081,7 +2116,7 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
     for key, group in groups.items():
         if key in {"IODP-U1426D", "AT-ODP798C"}:  # use fingerprinted U1426A once at Oki Ridge
             continue
-        if key in {"AT-HS-B3", "AT-HS-C1"}:  # One graded log (B1) per Hosoike moor proxy in this survey.
+        if key in {"AT-HS-B3", "AT-HS-C1", "AT-HS-M82"}:  # One graded log (B1) per Hosoike moor proxy in this survey.
             continue
         if key == "AT-KH79-3-L3":  # prefer the through-going C3 log at cruise station 3
             continue
@@ -2367,7 +2402,8 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
                 "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1", "AT-KT99-14-P11", "AT-KT96-17-P2",
                 "AT-KUSADANIHARA", "MK09-20", "AT-IYO8", "AT-HAKOI", "AT-OD1", "AT-OD4",
-                "AT-HS-B1", "AT-HS-B3", "AT-HS-C1", "AT-KR39E"}:
+                "AT-HS-B1", "AT-HS-B3", "AT-HS-C1", "AT-KR39E",
+                "AT-HACHIHAM", "AT-YAMAKADO", "AT-HS-M82"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
@@ -2410,7 +2446,7 @@ def expanded_phase_bytes(slug, phases, survey):
             raise ValueError(f"Review section coverage for {slug} at {key}")
         (complete if whole else partial).add(key)
     if slug == "hudson-1991":
-        phases = hudson_glass(phases)
+        phases = list(hudson_local_beds(hudson_glass(phases)))
     return phase_bytes(phases, complete=complete, partial=partial)
 
 
