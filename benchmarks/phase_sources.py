@@ -2342,6 +2342,9 @@ def preserved_survey(slug, phases):
         # Neither a bulk reading nor that sum establishes intact contacts.
         # A cap-only ceiling at either Araon box core cannot bound a
         # missing sequence. section_survey drops these partial ceilings.
+        if slug == "sakurajima-satsuma":
+            # The 2004 Kiriki east wall represents the site in this survey.
+            phases = [r for r in phases if r["SectionID"] not in {"P14-KIRI-T1", "P14-KIRI-T9"}]
         retained = {"S2-T8", "S2-T19"} if slug == "sakurajima-satsuma" else set()
         return list(section_survey(phases, use_coverage=True, retained=retained, preserve_single=True))
     if slug == "fuji-1707":

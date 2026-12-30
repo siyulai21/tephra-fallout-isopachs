@@ -1,0 +1,70 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "e989f61e10f22c99d65d12ed6f4faf1c6536b645b01e429076377abf0b4f9847",
+      "definition": "Satsuma primary fall, including opening-phase minima and preserved markers. Exclude density currents, B-16 and the soil containing scattered pumice at Nakao. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register."
+    }
+  },
+  "accounts": "audits/sakurajima-satsuma/kiriki.md",
+  "previous_audit": "audits/Sakurajima-Satsuma/nakao-provenance.json",
+  "phase_register": "inputs/sakurajima-satsuma-phases.csv",
+  "phase_sha256": "d2c6b0f9b6394a881bdf08143f83761e29f8ccbb4023b39c3162ca99ccc99541",
+  "fitting_sha256": "dd046815df01d230aa45802f8cdf61a5ba0e686e3f644a7ea0dd89b0bfc3b972",
+  "rows_fitted": 76,
+  "reported_events": {
+    "measurement": 61,
+    "interval": 7,
+    "lower_limit": 6,
+    "upper_limit": 2
+  },
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-1.pdf": "300ec67883848de5d1ef24df58b3e390dd398e617485201a32af031fd7e7d2d0",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-3.pdf": "edcd2c5b7f8d9a5d0612aad63d4db0132e9d12f2770446a791babd79b65b27dc",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-1.pdf": "ad1160b83cac8f8148206fddf8459086e1e3cc270a77c59e9fc209af6e0853f2",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-2.pdf": "abdfbf39e944372cbec2a5f29de0b2f256268c539f3c09949f677027e04e144d",
+    "sources/sakurajima-satsuma/kiriki.csv": "0b8c70ac37ca9b237d8a87a83d79f38f6e2a1da21067c7cefa632053c04e6df0"
+  },
+  "previous_revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+  "prior_phase_sha256": "5f6e6635d28f3c493a0457fe641a64759d2b4b3ea20fd34dd636d4d4043e3e37",
+  "prior_reported_sha256": "7093fa28f9a9ae1d2c9e8787c04c6a8fad580859152de24e679cafeb73d88d48",
+  "prior_fitting_sha256": "e212196f843dc0fa1ee5c81540f5617bc2fa7d13ab4bfb6ee12b8945dfaafae3",
+  "distinct_fitted_coordinates": 76,
+  "phase_rows": 136,
+  "section_counts": {
+    "complete": 72,
+    "partial": 6
+  },
+  "section_completeness": {
+    "sections": {
+      "complete": 72,
+      "partial": 6
+    },
+    "phase_rows": {
+      "complete": 106,
+      "partial": 30
+    }
+  },
+  "ledger": "sources/sakurajima-satsuma/kiriki.csv",
+  "ledger_sha256": "0b8c70ac37ca9b237d8a87a83d79f38f6e2a1da21067c7cefa632053c04e6df0",
+  "additional_sections": {
+    "P14-KIRI-T1": {
+      "representative": "GSJ-1A-06",
+      "kind": "measurement",
+      "cm": "14"
+    },
+    "P14-KIRI-T9": {
+      "representative": "GSJ-1A-06",
+      "kind": "measurement",
+      "cm": "14"
+    }
+  },
+  "files": {
+    "inputs/sakurajima-satsuma-phases.csv": "d2c6b0f9b6394a881bdf08143f83761e29f8ccbb4023b39c3162ca99ccc99541",
+    "inputs/sakurajima-satsuma-expanded-reported.csv": "e989f61e10f22c99d65d12ed6f4faf1c6536b645b01e429076377abf0b4f9847",
+    "inputs/sakurajima-satsuma-expanded-fitting.csv": "dd046815df01d230aa45802f8cdf61a5ba0e686e3f644a7ea0dd89b0bfc3b972",
+    "audits/sakurajima-satsuma/kiriki.md": "8ee0926eb3b761357b2242f2bc70752e490b9a1a81b43be8690057150aa89b64",
+    "sources/sakurajima-satsuma/kiriki.csv": "0b8c70ac37ca9b237d8a87a83d79f38f6e2a1da21067c7cefa632053c04e6df0",
+    "audits/Sakurajima-Satsuma/nakao-provenance.json": "f010b73e496b48024d91d59de5935d69f0bb9293e7ca0990c6366a3e0a3d07e7"
+  }
+}

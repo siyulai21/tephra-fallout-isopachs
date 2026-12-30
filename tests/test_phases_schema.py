@@ -107,6 +107,11 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
             assert endpoints(bed) == (lo, hi)
             assert all(bed[c] == totals[parent][c] for c in ("Lon", "Lat"))
             continue
+        if slug == "sakurajima-satsuma" and key in {"P14-KIRI-T1", "P14-KIRI-T9"}:
+            assert key not in totals and totals["GSJ-1A-06"]["Thickness"] == "28"
+            assert all(beds[0][coord] == totals["GSJ-1A-06"][coord] for coord in ("Lon", "Lat"))
+            assert sum(Decimal(b["Thickness"]) for b in beds) == 14
+            continue
         if slug == "sakurajima-bunmei" and key in {"P3-KIRI-R13", "P3-KIRI-T15"}:
             assert key not in totals and totals["GSJ-1A-06"]["Thickness"] == "25"
             assert all(beds[0][coord] == totals["GSJ-1A-06"][coord] for coord in ("Lon", "Lat"))
@@ -430,7 +435,10 @@ def check_section_counts(slug, groups):
 def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
-    assert len(survey) == 76 and survey.keys() == groups.keys()
+    assert len(survey) == 76 and groups.keys() == survey.keys() | {"P14-KIRI-T1", "P14-KIRI-T9"}
+    for key, widths in {"GSJ-1A-04": [8, 10], "GSJ-1A-06": [7, 21],
+                        "P14-KIRI-T1": [4, 10], "P14-KIRI-T9": [5, 9]}.items():
+        assert [int(r["Thickness"]) for r in groups[key]] == widths
     assert "GSJ-1A-30" not in survey  # Nakao VIII is the host soil.
     assert survey["GSJ-1A-20"]["Thickness"] == "25"
     assert survey["GSJ-1B-04"]["Thickness"] == "35"
@@ -5279,18 +5287,24 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert marks[85]["Decision"] == "repeat" and not marks[85]["Kind"]
     beds = read(DATA / record["phases_file"])
     rows = {r["SectionID"]: r for r in beds}
-    assert len(beds) == len(rows) == len({(r["Lon"], r["Lat"]) for r in beds}) == 56
-    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == {"P11-129"}
+    assert len(beds) == 67 and len(rows) == 59
+    assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56
+    assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == {"P11-129", "P11-KIRI-T1"}
+    for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
+                        "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
+        assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
-        "P11-65": "8", "P11-113": "29", "P11-129": "20",
+        "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5",
     }
     assert rows["P11-129"]["Kind"] == "lower_limit"
     assert rows["P11-120"]["Phases"] == "ALL" and rows["P11-120"]["Thickness"] == "40"
     assert [rows[f"P11-{i}"]["Thickness"] for i in (109, 111, 117)] == ["120", "130", "450"]
     assert marks[50]["Source"] == "GSJ 737 T14"
+    survey = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
+    assert rows.keys() - survey.keys() == {"P11-KIRI-T1", "P11-KIRI-T9", "P11-KIRI-T10"}
     for m in ledger:
         if m["Kind"]:
-            row = rows[m["SectionID"]]
+            row = survey[m["SectionID"]]
             assert all(m[k] == row[k] for k in ("Lon", "Lat", "Kind"))
             value = row["Thickness"] or row["Limit_cm"] or f'{row["Lower_cm"]}–{row["Upper_cm"]}'
             assert m["Selected_cm"] == value

@@ -148,6 +148,10 @@ def verify_phase_sums(record):
     assert len(totals) == len(rows) == audit["rows_fitted"]
     assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
     assert totals.keys() <= sections.keys()
+    # Separate logs at a shared site proxy have their own section sums.
+    # Only the representative enters the survey at that coordinate.
+    additional = audit.get("additional_sections", {})
+    assert additional.keys() <= sections.keys() - totals.keys()
     # A mapped unit can have uncertain correlation with the eruption.
     ambiguous = set(audit.get("ambiguous_single_phase_sections", []))
     assert ambiguous <= sections.keys()
@@ -209,7 +213,14 @@ def verify_phase_sums(record):
             expected = "interval", None, None, low, high
         else:
             expected = "measurement", low, None, None, None
-        assert reading(totals[key]) == expected, key
+        if key in additional:
+            site = additional[key]
+            representative = totals[site["representative"]]
+            assert all(beds[0][k] == representative[k] for k in ("Lon", "Lat", "Vent Lon", "Vent Lat"))
+            assert site["kind"] in {"measurement", "lower_limit"}
+            assert expected == sum_beds(site["cm"], incomplete=site["kind"] == "lower_limit"), key
+        else:
+            assert reading(totals[key]) == expected, key
     print(f"{record['slug']}: verified {len(phases)} units, {len(sections)} sections and {len(totals)} totals")
 
 
