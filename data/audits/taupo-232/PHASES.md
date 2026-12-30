@@ -1,8 +1,8 @@
 # Taupō 232 CE · Airfall from the opening ash through the late ash cloud
 
-**Current primary survey** · [274 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
+**Current primary survey** · [275 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/taupo-232/README.md)
 
-The current [register](../../inputs/taupo-232-phases.csv) has **1,344 readings at 283 sections or visits** at 281 positions. Seven positions supply only component ceilings. Of 274 sites in the fit, 261 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. [Galatea School](KAINGAROA.md) contributes another intact lapilli bed from a partial section. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section. [Kepa Road and Chernet’s field sections](TONGARIRO.md) add 13 Y2–Y4 widths and six minima.
+The current [register](../../inputs/taupo-232-phases.csv) has **1,345 readings at 284 sections or visits** at 282 positions. Seven positions supply only component ceilings. Of 275 sites in the fit, 261 give minima, 12 give measurements and two give ranges. [Lake Pupuke](PACIFIC.md) adds the 1 mm Unit Y bed. The same review traces five offshore tephras to Waimihia. A fully recovered local ash bed can still lack any phase attribution. Each core contributes one observation. [Five soil profiles](RIJKSE.md) add nine bed readings. [Galatea School](KAINGAROA.md) contributes another intact lapilli bed from a partial section. Two lapilli beds have both boundaries, even though the underlying ash continues beyond the logged section. [Kepa Road and Chernet’s field sections](TONGARIRO.md) add 13 Y2–Y4 widths and six minima.
 
 ## Offshore Tp across the date line
 
@@ -25,7 +25,7 @@ Stephen Bryan Piva (2023), *Environmental and Climatic Responses to Two Large Ex
 * **Rotokauri E4 Upper**, 2016. Figs. 5.2B and 5.3A–B, pp. 175–176 and 194–195, locate the core at 37°45′40″ S, 175°11′47″ E and bracket the 6 mm layer at 76–76.6 cm. The crosswind late cloud assignment is probable. Keep the bed locally complete and the phase ambiguous. Variable interception by vegetation prevents transferring nearby peat thicknesses to the lake.
 * **Tūtira LT24**, 2003. Use the approximate lake position at 39°13′30″ S, 176°53′53″ E, p. 212. Fig. 6.2B distinguishes the minimally deformed LT24 core in 37.4 m of water from LT16 and the swamp sites. Figs. 6.3, 6.5B, 6.6 and 6.9, pp. 215–223 and 238–240, separate about 6 cm of primary fall from about 9 cm of reworked sediment and inwash using the glass and spectral break. Retain the primary thickness once. The earlier gross 11.8 cm unit is unsuitable. Traces of older Ōruanui glass record excavation. The local package includes Y2 through Y5 and traces of late umbrella ash. There is no visible Y1 here and Y6 flow material is excluded.
 
-The late cloud adds an eighteenth possible component, `umbrella`. LT24 supplies a joint constraint without a separate thickness for that component. E4 remains ambiguous in a strict phase design. Twelve undivided beds, including the three marine records, carry no pulse allocation.
+The late cloud adds an eighteenth possible component, `umbrella`. LT24 supplies a joint constraint without a separate thickness for that component. E4 remains ambiguous in a strict phase design. Thirteen undivided beds, including the three marine records, carry no pulse allocation.
 
 ## Offshore sensitivity
 

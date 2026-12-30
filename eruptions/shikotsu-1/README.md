@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **354.4 km³** · 438 sections, including 366 complete logs and 72 lower bounds. The segmented exponential beyond 0.5 cm contributes 12.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Single) · **354.1 km³** · 442 sections, including 370 complete logs and 72 lower bounds. The segmented exponential beyond 0.5 cm contributes 12.5%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -12,13 +12,13 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 234 / 234 | 0.644 | 0.641 |
+| Spatial blocks · measured | 234 / 234 | 0.653 | 0.650 |
 | Spatial blocks · minimum | 72 / 72 | 0.140 | 0.140 |
-| Spatial blocks · range | 128 / 128 | 0.395 | 0.395 |
+| Spatial blocks · range | 132 / 132 | 0.389 | 0.389 |
 | Spatial blocks · upper | 4 / 4 | 0.302 | 0.302 |
-| Outer quarter · measured | 57 / 57 | 0.799 | 1.695 |
-| Outer quarter · minimum | 6 / 6 | 0.967 | 2.429 |
-| Outer quarter · range | 44 / 44 | 0.349 | 0.514 |
+| Outer quarter · measured | 58 / 58 | 0.794 | 1.676 |
+| Outer quarter · minimum | 6 / 6 | 0.982 | 2.455 |
+| Outer quarter · range | 44 / 44 | 0.351 | 0.515 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -31,21 +31,21 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 236.1 | 19.8% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.42 | 11.9% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.42 | 11.9% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 215.7 | 20.6% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 238.8 | 19.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 20.4 | 11.8% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 20.4 | 11.8% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 218.4 | 20.6% |
 
-All 366 complete sections constrained unassigned fallout. 136 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Seven Chitose boreholes measure the Spfa-1 package within partial sections. Exclude the overlying currents. The Mizuho scarp and Route 38 give minima. Taiki and Kamisatsunai preserve local beds. Dune sand and older Shikotsu deposits supply no additional thickness.
+All 370 complete sections constrained unassigned fallout. 136 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. Four Tokachi columns constrain Spfa-1 as ranges. Seven Chitose boreholes preserve the package in partial sections. Exclude overlying currents and dune sand. The Mizuho scarp and Route 38 give minima.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 177.2–708.7 km³, based on the whole-section single field (354.4 km³). It applies once to the sum.
+The soft volume range is 177–708.2 km³, based on the whole-section single field (354.1 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 234 / 234 | 0.679 | 0.641 |
-| Outer quarter | 57 / 57 | 2.087 | 1.695 |
+| Spatial blocks | 234 / 234 | 0.693 | 0.650 |
+| Outer quarter | 58 / 58 | 2.083 | 1.676 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -56,4 +56,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/shikotsu-1-taiki-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-taiki-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1) · [Field provenance](../../data/audits/shikotsu-1/taiki-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/konsen.md)
 
-[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [443 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 366 complete, 77 partial
+[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [447 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 370 complete, 77 partial

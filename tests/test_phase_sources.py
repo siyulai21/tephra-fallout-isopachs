@@ -529,17 +529,20 @@ def test_taupo_unit_y_sections_and_boundaries():
     record = inv.index(datasets(), "slug")["taupo-232"]
     path = inv.DATA / record["phases_file"]
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 1344 and len({r["SectionID"] for r in p.values()}) == 283
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 281
+    assert len(p) == 1345 and len({r["SectionID"] for r in p.values()}) == 284
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 282
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1072, "interval": 89, "upper_limit": 45, "lower_limit": 138}
+        "measurement": 1073, "interval": 89, "upper_limit": 45, "lower_limit": 138}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 13 and not strict.assumed_totals
+    assert len(strict.unresolved) == 14 and not strict.assumed_totals
     assert design(table, names).unresolved == ("TP-E4",)
-    assert len(design(table, names).assumed_totals) == 12
+    assert len(design(table, names).assumed_totals) == 13
+    pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
+    assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
+    assert pupuke["PhaseAttribution"] == "unknown"
     assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
         31, 13, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
     for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
@@ -601,8 +604,8 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 274
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 261, "measurement": 11, "interval": 2}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 275
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 261, "measurement": 12, "interval": 2}
     for key, cm in {"TK73-KR": 4, "C87-01": 300, "C87-02": 180, "C87-04a": 100,
                     "C87-16": 200, "C87-16a": 150}.items():
         assert survey[key]["Kind"] == "lower_limit" and float(survey[key]["Limit_cm"]) == cm

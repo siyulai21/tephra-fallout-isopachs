@@ -1,36 +1,37 @@
 {
   "cases": {
     "principal": {
-      "sha256": "b25f296de3e2617e6da13e86712c4cc771a91d9f315dfc4b87175ea231a667f0",
-      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu. Include the 27 cm Spfa-1 marker in MR00-K05 PC-02, with unresolved component attribution. Include the Itō et al. (2000) Spfa-1 intervals on Teuri and at Kawajiri. Identify the Spfa1 package in seven Hoe et al. cores and retain the Mizuho scarp minimum."
+      "sha256": "9061ffb821499c24475e872f4a62e1b12358b96085ce724057b5c6f2c2378249",
+      "definition": "Preserved primary fallout including 17 additional Spfa-1 beds mapped in the Taiki report. Omit secondary dune sand, unresolved repeat logs and older Spfa-2. Retain the Tokotan range and Ōdaitō maximum. Kikusui constrains only one lens. Include the Higashi-Chitose interval and seven field correlations and corrected thickness at Genbu. Include the 27 cm Spfa-1 marker in MR00-K05 PC-02, with unresolved component attribution. Include the Itō et al. (2000) Spfa-1 intervals on Teuri and at Kawajiri. Identify the Spfa1 package in seven Hoe et al. cores and retain the Mizuho scarp minimum. Add four Spfa1 intervals from the western and southern Tokachi profiles of Ono and Hirakawa."
     }
   },
   "accounts": "audits/shikotsu-1/konsen.md",
   "previous_audit": "audits/shikotsu-1/kamisatsunai-provenance.json",
   "previous_revision": "061d0c0479e127b239055031968db0f29a6a7781",
   "phase_register": "inputs/shikotsu-1-phases.csv",
-  "phase_sha256": "5d3ae9b5b471e9ce6a61e4dc0aaee5da1b64aee068b813163e05fade25c89fc8",
-  "fitting_sha256": "e1825281a53513da0c1991cbf17a559267031d8bcaaaf4b3bdc3efaa47fc99bd",
-  "rows_fitted": 439,
+  "phase_sha256": "9deeee9138a39fb3621493c017dc559c037a1ae1983e0c9cc135b5c02cf4653f",
+  "fitting_sha256": "4c936425fbe4e38278ae9cdf18662b9b032bf29e801abbf1484cdf7038bab50f",
+  "rows_fitted": 443,
   "reported_events": {
     "measurement": 243,
     "lower_limit": 59,
-    "interval": 130,
+    "interval": 134,
     "upper_limit": 7
   },
-  "distinct_fitted_coordinates": 439,
-  "phase_rows": 451,
+  "distinct_fitted_coordinates": 443,
+  "phase_rows": 455,
   "section_counts": {
-    "complete": 366,
+    "complete": 370,
     "partial": 77
   },
-  "prior_phase_sha256": "a211bdf585b543229e61b0827d1d8d3eeb9428088cc51ded79f93b8294930f5c",
+  "prior_phase_sha256": "5d3ae9b5b471e9ce6a61e4dc0aaee5da1b64aee068b813163e05fade25c89fc8",
   "source_sha256": {
     "fall-points.zip": "8e843971ac3f63833dd8edd59c65e0af514933c5d32b4de752e77a14d8570f7d",
     "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792298&contentNo=1": "8a6ecf2ddb3942fd0cd4d8e2ef3fd8a0687e295e8cffd72ca97503e05faea538",
     "https://dl.ndl.go.jp/view/prepareDownload?itemId=info:ndljp/pid/8792267&contentNo=1": "3c6379493c766c79637334de26424d8858450ee8cb0e354fa381d885ba4de27b",
     "audits/shikotsu-1/ito-2000.csv": "4733513ddc3250079ac4a32ab78be7f86c25b6955b98207028abda780f7b1745",
-    "audits/shikotsu-1/boreholes.csv": "819f6105dbacb9a81866a33ad8c68f3441aa757c047306ed6da40f73fcfa7bc0"
+    "audits/shikotsu-1/boreholes.csv": "819f6105dbacb9a81866a33ad8c68f3441aa757c047306ed6da40f73fcfa7bc0",
+    "audits/shikotsu-1/ono.csv": "8cbc4300d55a0a2a14e1c9b0cbda54b39671ffb6f2f383045f57dee63d451f5c"
   },
   "files": {
     "audits/shikotsu-1/kamisatsunai-provenance.json": "94b13094c423c6084dfc2ef3c6281359920202c1f767e97dfaec2fa2434397b4",
@@ -44,12 +45,14 @@
     "sources/shikotsu-1/taiki/fig34.png": "b931ce5a4d51e9e61974cd5a910ce82f223eaa73f2d2a9ffe152926e0072a5df",
     "sources/shikotsu-1/taiki/fig41.png": "78cbb5de6e770ad31bf4fab46c8894ace588d9508550b49f1741799a2e8c98bd",
     "sources/shikotsu-1/taiki/fig43.png": "55d75ccab1f08b9f0a07b6fb0c3d0f45618b52f98f3af6009dd43ccc1e2a1e88",
-    "inputs/shikotsu-1-taiki-reported.csv": "b25f296de3e2617e6da13e86712c4cc771a91d9f315dfc4b87175ea231a667f0",
-    "inputs/shikotsu-1-taiki-fitting.csv": "e1825281a53513da0c1991cbf17a559267031d8bcaaaf4b3bdc3efaa47fc99bd",
-    "inputs/shikotsu-1-phases.csv": "5d3ae9b5b471e9ce6a61e4dc0aaee5da1b64aee068b813163e05fade25c89fc8",
+    "inputs/shikotsu-1-taiki-reported.csv": "9061ffb821499c24475e872f4a62e1b12358b96085ce724057b5c6f2c2378249",
+    "inputs/shikotsu-1-taiki-fitting.csv": "4c936425fbe4e38278ae9cdf18662b9b032bf29e801abbf1484cdf7038bab50f",
+    "inputs/shikotsu-1-phases.csv": "9deeee9138a39fb3621493c017dc559c037a1ae1983e0c9cc135b5c02cf4653f",
     "audits/shikotsu-1/konsen.csv": "fa27786bd1b36015ab53a5ba8bf60c99895a499d81965c03ba56128be139797b",
     "audits/shikotsu-1/ito-2000.csv": "4733513ddc3250079ac4a32ab78be7f86c25b6955b98207028abda780f7b1745",
-    "audits/shikotsu-1/boreholes.csv": "819f6105dbacb9a81866a33ad8c68f3441aa757c047306ed6da40f73fcfa7bc0"
+    "audits/shikotsu-1/boreholes.csv": "819f6105dbacb9a81866a33ad8c68f3441aa757c047306ed6da40f73fcfa7bc0",
+    "audits/shikotsu-1/ono.csv": "8cbc4300d55a0a2a14e1c9b0cbda54b39671ffb6f2f383045f57dee63d451f5c",
+    "audits/shikotsu-1/figures/ono.png": "66086dee97271648b8da4fd6424f892d56c62f5cc38df1926f3a16b31dfda196"
   },
   "ledger": "audits/shikotsu-1/taiki.csv",
   "ledger_sha256": "51c26e105acca47296b38df3d34ea523551d8bb9e92dd77fbbd4c008efeaede8",
@@ -59,18 +62,19 @@
     "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02064_1974_D.pdf": "dd91e7842f2cb021f2aa6fe07bb061de0121df6a34832fde90c487967c08e226",
     "https://www.gsj.jp/data/50KGM/JPG/GSJ_MAP_G050_02064_1974_200dpi.jpg": "ecc9d13c779252f3be7cf4281ed84fcd4cc7e2a2ffebb3ee118bff538d30fefc",
     "https://www.jstage.jst.go.jp/article/tjgu/41/2/41_147/_pdf/-char/ja": "a0e0c4ca10915c8ce138477b5ef0d6794432a408396e4def2f84b79653b45e91",
-    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/55/3/55_KJ00004412534/_pdf/-char/ja": "99c91f4a756a2c713e40da3eedae66ede02cad550fac8bc2fc8c2d2745a48620"
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/55/3/55_KJ00004412534/_pdf/-char/ja": "99c91f4a756a2c713e40da3eedae66ede02cad550fac8bc2fc8c2d2745a48620",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/13/2/13_2_35/_pdf/-char/ja": "18c5e4d8b5ecf93424548013c5c15ccc3197f9b7f5f14242153a23d6ebe622fd"
   },
   "section_completeness": {
     "sections": {
-      "complete": 366,
+      "complete": 370,
       "partial": 77
     },
     "phase_rows": {
-      "complete": 366,
+      "complete": 370,
       "partial": 85
     }
   },
-  "field_review": "audits/shikotsu-1/boreholes.md",
-  "field_revision": "0d4aa68f45f1823bc8c3e1e841b6d21776c15cbe"
+  "field_review": "audits/shikotsu-1/ono.md",
+  "field_revision": "0902c3de120f86c4fe9020507c06aec5a8f54754"
 }

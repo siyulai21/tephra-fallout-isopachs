@@ -1,5 +1,7 @@
 # Nahuel Huapi stream banks, 16 April 2014
 
+**Later survey review.** The [Pireco basin audit](PIRECO.md) reopens marks a–d with the larger-scale Fig. 2.5 and the seven-year interpretation. Use the four new locations and the three earlier dated profiles once each.
+
 ## Previous reconstruction · 26 December 2026
 
 The [survey before the forest additions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/data/replay/cordon-caulle-2011-pre-forest-reported.csv) has 101 stations. See the [current reconstruction](FOREST.md). Angular Reach with regional flanks gives a median-map bulk volume of **2.351 km³**, compared with [2.546 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/90f99598a9c0328b48850ee67721c5dcff86613b/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/report.json) on the previous survey. [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/cordon-caulle-2011/README.md) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/report.json)
