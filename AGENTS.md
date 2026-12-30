@@ -17,7 +17,7 @@ gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[
 
 # Working on tephra-fallout-isopachs
 
-After startup, read [CHARTER.md](docs/research/CHARTER.md) and stay within your assigned role.
+At startup, read [CHARTER.md](docs/research/CHARTER.md) and the full team directory below. Identify who can help and whose work your changes may affect.
 
 ## Who to contact
 
