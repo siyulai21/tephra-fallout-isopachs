@@ -233,7 +233,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
     ("aira-osumi", ("AT1", "AT3", "AT4"), (200, 18, 18), 335, 116, 312),
-    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 61, 2, 61),
+    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 63, 4, 63),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
     record = inv.index(datasets(), "slug")[slug]
@@ -248,6 +248,12 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
     if slug == "aniakchak-1931-t1":
+        dillingham = registered["AN31-COOP-502457"]
+        assert (dillingham["Lower_cm"], dillingham["Upper_cm"]) == ("0.3175", "0.47625")
+        assert dillingham["SectionCompleteness"] == "partial"
+        chignik = registered["AN31-COOP-501716"]
+        assert (chignik["Limit_cm"], chignik["PhaseAttribution"], chignik["SectionCompleteness"]) == (
+            "0.635", "unknown", "partial")
         cobweb, pit = registered["PP1810B-18"], registered["PP1810B-28"]
         assert (cobweb["Limit_cm"], cobweb["PhaseAttribution"], cobweb["SectionCompleteness"]) == (
             "47", "unknown", "partial")
@@ -581,17 +587,19 @@ def test_taupo_unit_y_sections_and_boundaries():
         assert int(site["Zero_px"]) < int(site["Top_px"]) < int(site["Base_px"])
         assert int(site["Two_m_px"]) - int(site["Zero_px"]) in range(256, 264)
     assert p["P80-06"]["Limit_cm"] == "20" and p["P80-78"]["Limit_cm"] == "130"
-    assert len(p) == 1376 and len({r["SectionID"] for r in p.values()}) == 315
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 313
+    for r in inv.rows(inv.TAUPO / "wairoa.csv"):
+        assert p[r["EvidenceID"]] == r
+    assert len(p) == 1381 and len({r["SectionID"] for r in p.values()}) == 320
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 318
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1073, "interval": 89, "upper_limit": 76, "lower_limit": 138}
+        "measurement": 1077, "interval": 89, "upper_limit": 76, "lower_limit": 139}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 14 + len(pullar) and not strict.assumed_totals
+    assert len(strict.unresolved) == 18 + len(pullar) and not strict.assumed_totals
     assert design(table, names).unresolved == ("TP-E4",)
-    assert len(design(table, names).assumed_totals) == 13 + len(pullar)
+    assert len(design(table, names).assumed_totals) == 17 + len(pullar)
     pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
     assert pupuke["PhaseAttribution"] == "unknown"
@@ -617,7 +625,8 @@ def test_taupo_offshore_and_lake_contacts():
     record = inv.index(datasets(), "slug")["taupo-232"]
     phase = inv.index(inv.rows(inv.DATA / record["phases_file"]), "EvidenceID")
     survey = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
-    assert [r for key, r in survey.items() if key != "V60-GAL"
+    additional = {r["SectionID"] for r in inv.rows(inv.TAUPO / "wairoa.csv")}
+    assert [r for key, r in survey.items() if key != "V60-GAL" and key not in additional
             and not key.startswith(("TP-", "R87-", "C87-", "TK73-", "P80-"))] == inv.rows(
         inv.DATA / record["previous_inputs"][0]["reported_file"])
     for station, start, stop, west in (("S936", 2, 6, 178 + 57/60), ("R646", 0, 5, 177.5),
@@ -656,9 +665,14 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 306
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 311
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 261, "measurement": 12, "interval": 2, "upper_limit": 31}
+        "lower_limit": 262, "measurement": 16, "interval": 2, "upper_limit": 31}
+    for key, inches in (("KR", 6), ("WT", 4), ("RR", 4), ("AE", 8)):
+        item = survey["PA65-" + key]
+        assert item["Kind"] == "measurement"
+        assert float(item["Thickness"]) == pytest.approx(inches * 2.54)
+    assert survey["BY23-P04"]["Limit_cm"] == "10"
     for row in inv.rows(inv.TAUPO / "pullar.csv"):
         key = row["SectionID"]
         assert survey[key]["Limit_cm"] == fit[key]["Limit_cm"] == row["Upper_cm"]

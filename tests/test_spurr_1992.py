@@ -357,23 +357,34 @@ def test_all_episodes_project_once_per_physical_section():
     fitting = keyed(read_csv(path), "EvidenceID")
     held = keyed(load_inventory(path)[0]["sites"])
     assert list(fitting) == list(reported)
-    assert len({p["SectionID"] for p in phases.values()}) == len(phases) == 69
+    assert len({p["SectionID"] for p in phases.values()}) == len(phases) == 71
     assert len(held) == 59 and held.keys().isdisjoint(reported)
-    assert len(held.keys() | reported.keys()) == 117 + 2 + 1
-    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 61
+    assert len(held.keys() | reported.keys()) == 117 + 4 + 1
+    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 63
     assert Counter(phases[i]["Phases"] for i in reported) == {
-        "Jun": 10, "Aug": 23, "Sep": 27, "undifferentiated": 1,
+        "Jun": 10, "Aug": 23, "Sep": 29, "undifferentiated": 1,
     }
     assert phases["CP92-A-11"]["SectionID"] != phases["CP92-S-03"]["SectionID"]
     assert phases["CP92-CP5"]["PhaseAttribution"] == "unknown"
     assert reported["CP92-CP5"]["Limit_cm"] == "5"
     assert reported["CP92-A-13"]["Limit_cm"] == "0.2"
     assert len(phases.keys() & held.keys()) == 8
+    logs = {r["EvidenceID"]: r for r in read_csv(survey.AUDIT / "coop.csv") if r["EvidenceID"]}
+    for key, value in (("CP92-J-FL", "0.3175"), ("CP92-J-MHS", "0.079375"),
+                       ("CP92-S-COOP-509861", "0.635"), ("CP92-S-COOP-508945", "0.3175")):
+        assert all(logs[key][k] == v for k, v in phases[key].items())
+        assert reported[key]["Limit_cm"] == fitting[key]["Thickness"] == value
+        assert fitting[key]["Reported_lower_limit_cm"] == value
+    assert phases["CP92-S-COOP-508945"]["Upper_cm"] == "0.635"
     for fig, month in ((8, "Jun"), (11, "Aug"), (16, "Sep")):
         for source in read_csv(survey.filenames(fig)[0]):
             key = source["EvidenceID"]
             phase = phases[key]
             assert phase["Phases"] == month and phase["SequenceScope"] == "single_phase"
+            if key in {"CP92-J-FL", "CP92-J-MHS"}:
+                assert all(phase[k] == logs[key][k] for k in source)
+                assert phase["Phases"] == "Jun"
+                continue
             assert all(phase[k] == v for k, v in source.items())
             if source["Kind"] == "upper_limit":
                 assert key in held and key not in fitting

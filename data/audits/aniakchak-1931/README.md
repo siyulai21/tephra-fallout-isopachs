@@ -1,6 +1,6 @@
 # Aniakchak 1931 · the opening T1 fall
 
-**30 December 2026** · [Field edition at 61 sections](FIELD.md) · [Half Cone sensitivity](../field-sections-2026-12-30.md) · [Catalogue maps](../../../eruptions/aniakchak-1931-t1/README.md). The earlier survey and diagnostics below preserve the preceding interpretation.
+**30 December 2026** · [Field edition at 63 sections](FIELD.md) · [Half Cone sensitivity](../field-sections-2026-12-30.md) · [Catalogue maps](../../../eruptions/aniakchak-1931-t1/README.md). The earlier survey and diagnostics below preserve the preceding interpretation.
 
 ## Local section coverage
 

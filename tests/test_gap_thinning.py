@@ -81,9 +81,15 @@ def test_spurr_one_centimetre_tip_contracts():
         earth = field.gap.earth
         theta = np.radians([270., 339.])
         xy = np.c_[np.sin(theta), np.cos(theta)] * [earth.axis_scale, 1. / earth.axis_scale]
-        xy *= np.array([21.5, 40.])[:, None]
-        assert np.all(field.current.median(xy) > 0.)
-        assert np.all(field.median(xy) < 0.)
+        # Survey revisions move the unadjusted tips. Check that both 1 cm
+        # crossings contract on the same rays, within the original neighbourhoods.
+        radii = np.array([21.5, 40.])[:, None] + np.linspace(-1.5, 1.5, 61)
+        sample = (xy[:, None, :] * radii[:, :, None]).reshape(-1, 2)
+        before = field.current.median(sample).reshape(radii.shape)
+        after = field.median(sample).reshape(radii.shape)
+        contracted = (before > 0.) & (after < 0.)
+        assert contracted.any(axis=1).all()
+        xy *= radii[np.arange(len(theta)), contracted.argmax(axis=1)][:, None]
         np.testing.assert_allclose(field.distribution(xy).quantile(.5), field.median(xy), atol=1.e-9)
         bed = field.distribution(xy, True, .75)
         base = field.distribution(xy, True)
