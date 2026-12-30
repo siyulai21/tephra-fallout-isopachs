@@ -44,6 +44,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections cape-tripiti", ("cape-tripiti",)),
     Check("minimum_fit_inputs --direct-sections kolumbo-1650", ("kolumbo-1650",)),
     Check("minimum_fit_inputs --phase-sums deception-island-1967", ("deception-island-1967",)),
+    Check("minimum_fit_inputs --phase-sums deception-island-1969", ("deception-island-1969",)),
     Check("minimum_fit_inputs --phase-sums nisyros-lower-pumice", ("nisyros-lower-pumice",)),
     Check("minimum_fit_inputs --direct-sections nisyros-upper-pumice", ("nisyros-upper-pumice",)),
     Check("minimum_fit_inputs --direct-sections milos-firiplaka", ("milos-firiplaka",)),
