@@ -1,5 +1,7 @@
 # Aira-Tn in the Seto Inland Sea region and the Sugihara valley
 
+The [revised Aira origin](../vent-locations.md#aira) represents the whole event. The Seto observations are unchanged.
+
 [Ōnami-ike, Takasu, Takao and Nakanoshima](tokara.md) revises one locality and adds three logged falls.
 
 [Seven sections](seto.csv) · [Previous edition](iyo.md) · [Phase review](PHASES.md)

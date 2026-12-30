@@ -1,5 +1,7 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+The [current whole-event origin](../vent-locations.md#aira) follows the inferred Ito source. The initial Ōsumi interpretation below applies to the opening fall.
+
 The [Ishikawa sections](ishikawa.md) and [Okinawa Trough piston core](../kikai-akahoya/okinawa.md) add 13 distal AT beds to the [Seto survey](seto.md). [Hosoike and Karasuma](../kikai-akahoya/hosoike.md) add four cores at two new positions. [Four Japanese logs](tokara.md) add three localities and correct the Ōnami-ike location. The 329 phase rows describe 297 sections, 106 complete and 191 partial.
 
 The [277-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iyo floodplain bed](iyo.md), [Kōzushima soil](kozushima.md) and [Jōetsu cores](joetsu.md). See also the [earlier phase audit](PHASES.md). This page documents the original opening-fall survey.
@@ -10,7 +12,7 @@ The [277-site survey](../../inputs/aira-osumi-iyo-reported.csv) includes the [Iy
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-The original target was the opening Ōsumi Plinian pumice fall in southern Kyushu, about 30,000 years ago. The GSJ classifies the complete Ito eruption at Aira as VEI 7. Its later Aira-Tn ash and its Tarumizu, Tsumaya and Ito pyroclastic-current deposits are separate units. Kobayashi et al. place the opening vent at or near present Sakurajima. The reconstruction uses JMA’s Minamidake summit coordinate, 31°34′38″ N, 130°39′32″ E, as a proxy for that buried vent. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1029/2019GC008874) · [Field paper](https://doi.org/10.18940/kazanc.28.2_129) · [JMA summit coordinates](https://www.data.jma.go.jp/vois/data/fukuoka/506_Sakurajima/506_index.html)
+The original target was the opening Ōsumi Plinian pumice fall in southern Kyushu, about 30,000 years ago. The GSJ classifies the complete Ito eruption at Aira as VEI 7. Its later Aira-Tn ash and its Tarumizu, Tsumaya and Ito pyroclastic-current deposits are separate units. Kobayashi et al. place the opening vent at or near present Sakurajima. The original opening-fall reconstruction used JMA’s Minamidake summit coordinate, 31°34′38″ N, 130°39′32″ E, as a proxy for that buried vent. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1029/2019GC008874) · [Field paper](https://doi.org/10.18940/kazanc.28.2_129) · [JMA summit coordinates](https://www.data.jma.go.jp/vois/data/fukuoka/506_Sakurajima/506_index.html)
 
 ## Locality reconciliation
 

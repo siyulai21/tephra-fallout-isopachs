@@ -1,7 +1,7 @@
 {
   "cases": {
     "principal": {
-      "sha256": "da84647464a2bb80e7a4f2e0b6cff77a2bf122336d711abe18a971fad7cd603e",
+      "sha256": "7a0283d6104afc0df08ca71a78a0b436c548ad01548780e0061f44732d032268",
       "definition": "Hōei fallout including the surviving Tatsumichi bed and the two complementary readings at the Hongō Pharmacy site."
     }
   },
@@ -9,8 +9,8 @@
   "previous_audit": "audits/fuji-1707/speedway/phase-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/fuji-1707-phases.csv",
-  "phase_sha256": "26138a37d8524736a3bc3c21beec6f5d3a562ccda8b1057a099b4d27f71fff32",
-  "fitting_sha256": "9ea36e7e8ec1703b674c4434d93f4cae5c8de9b36bb5688715e88b5ddf090efc",
+  "phase_sha256": "48385475099310ddfb1d95f4b95db22874351573dadac026635aa8caf4e413fc",
+  "fitting_sha256": "216b754c0dbb3705575cfa35093ef03bd98cdd40d71354a18fd03909ce9f58fe",
   "rows_fitted": 163,
   "reported_events": {
     "lower_limit": 146,
@@ -36,9 +36,9 @@
     "audits/fuji-hoei-revision/southern-trenches/graphic-depths.csv": "b9e44f424c948801ff3a49ceadaf1705fe186a1105787dded30ca3b5eb625c02",
     "audits/fuji-hoei-revision/southern-trenches/positions.csv": "6d1eb8f206b3300e752487d0b67557a09ad17e8d5e6240d596a504f01109ff94",
     "audits/fuji-1707/speedway/tsuya.csv": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
-    "inputs/fuji-1707-tsuya-reported.csv": "da84647464a2bb80e7a4f2e0b6cff77a2bf122336d711abe18a971fad7cd603e",
-    "inputs/fuji-1707-tsuya-fitting.csv": "9ea36e7e8ec1703b674c4434d93f4cae5c8de9b36bb5688715e88b5ddf090efc",
-    "inputs/fuji-1707-phases.csv": "26138a37d8524736a3bc3c21beec6f5d3a562ccda8b1057a099b4d27f71fff32",
+    "inputs/fuji-1707-tsuya-reported.csv": "7a0283d6104afc0df08ca71a78a0b436c548ad01548780e0061f44732d032268",
+    "inputs/fuji-1707-tsuya-fitting.csv": "216b754c0dbb3705575cfa35093ef03bd98cdd40d71354a18fd03909ce9f58fe",
+    "inputs/fuji-1707-phases.csv": "48385475099310ddfb1d95f4b95db22874351573dadac026635aa8caf4e413fc",
     "audits/fuji-1707/excavations.csv": "f4d60d0f09fc413419d780a8326c46899943d0428db66aa8bac84b4b23bc49fe",
     "sources/fuji-hoei-revision/tsuya-1955/juvenile.csv": "365f6b3ef42d67eca4cdc7ea3f43d76dffbd810632315a3c59cb5a1813d50fa9",
     "sources/fuji-hoei-revision/nihon-2011/panels.json": "6b1617d1d8412914fe8f879bdc883fa5ecc9edfb4fefd070cd82be6d10e327cb"
@@ -46,8 +46,8 @@
   "ledger": "audits/fuji-1707/speedway/tsuya.csv",
   "ledger_sha256": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
   "vent_lonlat": [
-    138.75,
-    35.333333333
+    138.744679958,
+    35.346128037
   ],
   "section_completeness": {
     "sections": {
@@ -58,5 +58,6 @@
       "complete": 234,
       "partial": 282
     }
-  }
+  },
+  "vent_basis": "Hōei crater 1, GSJ OFR 777 C001 ring 82. Ho-III and IV source used for the full sequence. Ho-I and II had lower vents. See audits/vent-locations.md."
 }

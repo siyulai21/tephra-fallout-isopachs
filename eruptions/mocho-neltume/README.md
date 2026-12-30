@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Single) · **5.73 km³** · 64 sections, including 1 complete log and 63 lower bounds. The segmented exponential beyond 53.8 cm contributes 28.3%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Single) · **5.76 km³** · 64 sections, including 1 complete log and 63 lower bounds. The segmented exponential beyond 53.8 cm contributes 28.0%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site.
 
@@ -12,9 +12,9 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · minimum | 63 / 63 | 0.057 | 0.272 |
-| Spatial blocks · range | 1 / 1 | 0.000 | 0.124 |
-| Outer quarter · minimum | 15 / 15 | 0.165 | 0.819 |
+| Spatial blocks · minimum | 63 / 63 | 0.056 | 0.271 |
+| Spatial blocks · range | 1 / 1 | 0.000 | 0.131 |
+| Outer quarter · minimum | 15 / 15 | 0.167 | 0.833 |
 | Outer quarter · range | 1 / 1 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -27,16 +27,16 @@ Mapped subtotal. Sparse beds (MC4A, MC4B) have local constraints only. Their vol
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Joint) | 4.818 | 25.9% |
-| [MC4C](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/MC4C) | 4.818 | 25.9% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/Joint) | 4.832 | 26.0% |
+| [MC4C](https://siyulai21.github.io/tephra-fallout-isopachs/#mocho-neltume/MC4C) | 4.832 | 26.0% |
 
-No separate excess map is supported. A subtotal can omit fallout. Only the MC4C main pumice is mappable. One complete log cannot resolve the distribution of MC4A and MC4B.
+No separate excess map is supported. A subtotal can omit fallout. The Mocho cone centre anchors the map of MC4C main pumice. The Neltume vent remains uncertain. One complete log cannot resolve the distribution of MC4A and MC4B.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 2.865–11.46 km³, based on the whole-section single field (5.73 km³). It applies once to the sum.
+The soft volume range is 2.88–11.52 km³, based on the whole-section single field (5.76 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|

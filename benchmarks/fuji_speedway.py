@@ -15,7 +15,7 @@ from benchmarks import pacific_hoei_nihon as nihon
 from benchmarks.european_airfall import ROOT, accept, json_bytes, read_csv
 from benchmarks.fuji_airfall import FOLDER, SLUG, TARGET, VENT, build as original_edition, sector_support, survey
 from benchmarks.japanese_caldera_airfall import publication_files
-from benchmarks.phase_sources import DATA, index, phase_bytes, phase_row
+from benchmarks.phase_sources import DATA, index, phase_bytes, phase_row, with_model_origin
 from benchmarks.sakurajima_satsuma import csv_bytes
 
 
@@ -407,7 +407,7 @@ def build():
         current[key] = {k: entry[k] for k in entry if k not in {
             "Decision", "Original_position", "Source_url", "Qualifier"}}
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phase_bytes(
-        list(current.values()), complete=complete, partial=partial)
+        with_model_origin(SLUG, current.values()), complete=complete, partial=partial)
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"
     for p in (groups, logs / "observations.csv", logs / "sites.csv",
               logs.parent / "miyaji-review/marks.csv", logs.parent / "station-registration/positions.csv"):

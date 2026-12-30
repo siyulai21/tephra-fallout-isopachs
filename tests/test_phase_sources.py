@@ -197,7 +197,12 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     assert len(design(table, names).assumed_totals) == unknown
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
-    for r in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
+    opening = inv.rows(inv.DATA / inv.baseline(record)["reported_file"])
+    if slug == "aira-osumi":
+        # The early survey used Minamidake. Only the event origin is superseded.
+        assert {(r["Vent Lon"], r["Vent Lat"]) for r in opening} == {("130.658888889", "31.577222222")}
+        opening = inv.with_model_origin(slug, opening)
+    for r in opening:
         if slug == "aira-osumi" and r["EvidenceID"] == "K83-02":
             site = registered["K83-02"]
             assert (r["Lon"], r["Lat"], r["Thickness"]) == ("130.8483", "31.9337", "25")
@@ -207,6 +212,23 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
         assert all(registered[r["EvidenceID"]][k] == r[k] for k in r if k != "Reference")
     survey = inv.rows(inv.DATA / record["reported_file"])
     assert len(inv.index(survey, "EvidenceID")) == len({(r["Lon"], r["Lat"]) for r in survey}) == survey_size
+
+
+def test_audited_vent_locations_match_active_tables_and_atlas():
+    """One explicit model origin per audit, independent of station count or data revision."""
+    records = inv.index(datasets(), "slug")
+    decisions = inv.index(inv.rows(inv.DATA / "audits/vent-locations.csv"), "slug")
+    for slug, decision in decisions.items():
+        record = records[slug]
+        expected = (float(decision["longitude_E"]), float(decision["latitude_N"]))
+        for key in ("phases_file", "reported_file", "file"):
+            # Some surveys supply the pair only once for the entire table.
+            found = {(float(r["Vent Lon"]), float(r["Vent Lat"]))
+                     for r in inv.rows(inv.DATA / record[key]) if r["Vent Lon"] or r["Vent Lat"]}
+            assert found == {expected}, (slug, key)
+        atlas = json.loads((inv.ROOT / "docs/events" / f"{slug}.json").read_bytes())
+        point, = [f["geometry"] for f in atlas["features"] if f["geometry"]["type"] == "Point"]
+        assert point["coordinates"] == pytest.approx(expected, abs=1e-7), slug
 
 
 def test_aniakchak_bomb_screen_and_log_positions():

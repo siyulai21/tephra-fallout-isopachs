@@ -51,7 +51,7 @@ def test_plateau_probability_and_inversion():
         inversion(np.array([-np.inf]))
 
 
-def test_selected_groups_use_exact_basis_and_noise():
+def test_selected_groups_use_exact_basis_and_noise(di_vito_replay):
     model = geometry(0, 0)
     labels = np.array([0, N_LABEL - 1, N_SHAPE - 1, 5 * 882 + 7, 1, 17 * 882 + 329, 0])
     # Enco lacks near-source directional support. Production retains precisely

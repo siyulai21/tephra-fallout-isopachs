@@ -14,7 +14,8 @@ WORKBOOK = BASE / "Supplementary_material_Rawson.xlsx"
 DIGEST = "34e1474a75447b192865977c2f04b10f70b849d88d1359f5e8e9cb2afee6f089"
 APPENDIX = BASE / "table-a6.csv"
 APPENDIX_DIGEST = "04cf275ca3dfdac4893080fd1c8d8aec281efe7a26d4ce7cb6c758359af77d95"
-VENT = (-72.027, -39.927)
+# Rawson et al. (2015), §3.2. Mocho cone centre from GLO-90, see data/audits/vent-locations.md.
+VENT = (-72.02792, -39.93029)
 CASES = {
     "mocho-neltume": ("MC4", 7, 95, 87, "Neltume main Plinian pumice fall (MC4C)."),
     "mocho-pirehueico": ("MC5", 97, 129, 31, "Pirehueico Plinian fall sequence (MC5)."),
