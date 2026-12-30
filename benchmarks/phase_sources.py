@@ -2075,6 +2075,14 @@ def hudson_phases(reported):
                     "Phase II bed inferred to cover local fallout. Exclude older JA11.",
                     scope="phase_subset")
 
+    for field in rows(DATA / "audits/hudson-1991/aysen-fields.csv"):
+        key = field["EvidenceID"]
+        upper = field["Upper_cm"] or None
+        yield phase_row(key, key, field["Site"], field["Lon"], field["Lat"], vent,
+                        field["Phases"], field["Lower_cm"], field["Reference"],
+                        kind="interval" if upper else "measurement", upper=upper,
+                        scope="phase_subset" if "+" in field["Phases"] else "single_phase")
+
 
 def hudson_local_beds(phases):
     """Resolve the two logged textures at Laguna sin Nombre after survey replay."""

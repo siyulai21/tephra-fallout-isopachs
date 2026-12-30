@@ -459,6 +459,32 @@ def test_sekiyama_wall_contacts_and_positions():
     assert len(positions) == len(set(positions.values())) == 14
 
 
+def test_kokotsuka_wall_contacts_and_preservation():
+    positions = {}
+    for slug, prefix, count, example, span in (
+        ("kikai-akahoya", "KA", 10, "C7", (19, 30)),
+        ("sakurajima-p11", "P11", 16, "C16", (13, 24)),
+        ("sakurajima-satsuma", "P14", 2, "C16", (23, 33)),
+    ):
+        groups = sections(slug)
+        survey = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+        cuts = {k for k in groups if k.startswith(prefix + "-KKT")}
+        assert len(cuts) == count and endpoints(groups[prefix + "-KKT" + example][0]) == span
+        for key in cuts:
+            bed, = groups[key]
+            xy = bed["Lon"], bed["Lat"]
+            assert positions.setdefault(key.split("-", 1)[1], xy) == xy
+            assert bed["Kind"] == "interval" and bed["ThicknessCompleteness"] == "range"
+            assert bed["SectionCompleteness"] == ("complete" if prefix == "P14" else "partial")
+            if prefix == "KA":
+                assert key not in survey
+            elif prefix == "P11":
+                assert survey[key]["Kind"] == "lower_limit" and survey[key]["Limit_cm"] == bed["Lower_cm"]
+            else:
+                assert endpoints(survey[key]) == endpoints(bed)
+    assert len(positions) == len(set(positions.values())) == 17
+
+
 def test_nishiharadan_and_nokakura_shared_cuts():
     positions = {}
     for slug, prefix, count, span in (
@@ -782,7 +808,7 @@ def test_kikai_components_and_distal_markers():
     added = {r["SectionID"] for r in logs}
     walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
     shibushi = {f"KA-SHM{i:02}" for i in range(4, 11)} | {"KA-SHMN", "KA-SHMS", "KA-SHMW", "KA-YMD38"}
-    soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK"))}
+    soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK", "KA-KKT"))}
     assert shibushi <= added and len(added - walls - shibushi - soo) == 11
     assert not added & (revised | sites | original)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
@@ -3320,7 +3346,7 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 85 and len(survey) == 67 and fits.keys() == survey.keys()
+    assert len(groups) == 84 and len(survey) == 67 and fits.keys() == survey.keys()
     for station, cm in (("98KAM2.1", "6"), ("115M-96-2", "10")):
         bed, = groups[station]
         assert (bed["Phases"], bed["PhaseAttribution"]) == ("undifferentiated", "ambiguous")
@@ -3410,16 +3436,21 @@ def test_kurile_lake_ko_sections_and_lake_register():
     assert endpoints(fits["K06"]) == (490, 498)
 
     pry, = groups["PRY"]
-    assert endpoints(pry) == endpoints(survey["PRY"]) == endpoints(fits["PRY"]) == (Decimal("10.5"), 14)
+    # The finer log excludes 0.8 cm of silt. Even the remaining ash may include wash-in.
+    for row in (pry, survey["PRY"], fits["PRY"]):
+        assert row["Kind"] == "upper_limit" and Decimal(row["Limit_cm"]) == 14 - Decimal("0.8")
+        assert (row["Lat"], row["Lon"]) == ("61.0271000", "151.7101000")
+        assert "10.1017/qua.2022.47" in row["Reference"]
+    assert pry["ThicknessCompleteness"] == "upper_limit"
     assert pry["SectionCompleteness"] == "complete" and pry["SequenceScope"] == "undifferentiated_distal"
-    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che84": "3", "ALUT": "2",
+    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che-5": "2", "ALUT": "2",
                      "GOLUBOY": "12", "JUL": "0.2", "ELGENNYA": "1.3", "SMOR": "0.1"}.items():
         bed, = groups[core]
         assert bed["Thickness"] == cm and bed["SequenceScope"] == "undifferentiated_distal"
-        assert (core in fits) == (core not in {"E4-5", "Che84"})
+        assert (core in fits) == (core != "E4-5")
     assert "CKB-2" not in groups
-    for alternate, selected in [("E4-5", "Gr-13"), ("Che84", "Che-5")]:
-        assert all(groups[alternate][0][k] == survey[selected][k] for k in ("Lat", "Lon"))
+    assert "Che84" not in groups and "Che84" not in survey
+    assert all(groups["E4-5"][0][k] == survey["Gr-13"][k] for k in ("Lat", "Lon"))
 
     wells = read(folder / "wells.csv")
     assert len(wells) == len({r["Well"] for r in wells}) == 68
@@ -5557,7 +5588,7 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
         {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama}
-        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK"))})
+        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT"))})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths

@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 30 December 2026 UTC · Aysén, Kolyma and excavation walls
+
+[40 added, three revised, one withdrawn](../../data/audits/section-revisions.md). Seek field ties between Río Cajón and K17 and replicate cores for Priyatnoye. The revised conditional ceiling supersedes the earlier interval below. Check independent measurements near Lengai D051. Sunset Crater needs ground control before moving the T sites. For B-Tm seek scaled contacts in [桂平, Iwate](https://cir.nii.ac.jp/crid/2120870839836811392), separating reworked To-a. Nara report 24903 remained inaccessible. [Atsuma](https://cir.nii.ac.jp/crid/1390862809659757952) describes patches without a usable thickness.
+
 ## Handover on 30 December 2026 UTC · Wall, soil and lake evidence
 
 [36 readings added and Priyatnoye revised](../../data/audits/wall-and-core-checks.md). Kikai Single distal error rises on 56 of 72 measured sections. Seek independent offshore logs and investigate the Sōo cluster before extending that transect. Check Priyatnoye focusing with replicate cores. The 10.5–14 cm interval far exceeds the fitted 1.42 cm. The [B-Tm station alias](../../data/audits/B-Tm/two-phase/search.md) adds no core.
-
-## Handover on 30 December 2026 UTC · Ash intervals and sample windows
-
-[23 added, eight refined, one withdrawn](../../data/audits/ash-interval-checks.md). Satsuma is sensitive to clustered excavation walls. Seek independent southeast profiles and precise Yamanokuchi stake control. At Shikotsu reopen S139 only with an independent primary log or an explicit GSJ source tie. The Hudson pit correlations share one sampled bed.
 
 ## Session cadence
 

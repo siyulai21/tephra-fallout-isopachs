@@ -154,6 +154,8 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
             assert (lo, hi) == (11.7, 34)
         if item["decision"] == "Refine":
             assert float(item["offset_px"]) <= 1.5
+    for key, upper in (("OL-D009", "3"), ("OL-D051", "1")):
+        assert (rows[key]["Lower_cm"], rows[key]["Upper_cm"]) == ("0.4", upper)
     assert rows["OL-066"]["Lon"] == "35.88070000"
     assert rows["OL-068"]["Thickness"] == "8.7"
     assert rows["OL-122"]["Limit_cm"] == "2.7"
@@ -723,8 +725,15 @@ def test_sunset_crater_sections_and_station_ledger():
     ledger = read(folder / "stations.csv")
     pits = read(folder / "pits.csv")
     logs = read(folder / "columns.csv")
-    assert "NPS-AMP" in archive and len(archive) == 28 and len(sites) == 108 and not archive.intersection(sites)
-    assert {r["SectionID"] for r in ledger + pits + logs} == sites.keys() | archive
+    samples = read(folder / "sesar.csv")
+    added = [r for r in samples if r["decision"] == "add"]
+    matches = [r for r in samples if r["decision"] == "match"]
+    assert len(added) == len({r["SectionID"] for r in added}) == 23
+    assert {r["SectionID"] for r in added} <= archive
+    assert len(matches) == len({r["SectionID"] for r in matches}) == 66
+    assert {r["SectionID"] for r in matches} <= {r["SectionID"] for r in ledger}
+    assert "NPS-AMP" in archive and len(archive) == 51 and len(sites) == 108 and not archive.intersection(sites)
+    assert {r["SectionID"] for r in ledger + pits + logs + added} == sites.keys() | archive
     assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
     phases = root / record["phases_file"]
     names = ["U1", "U2", "U3", "U4", "U5"]

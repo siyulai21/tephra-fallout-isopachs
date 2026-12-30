@@ -2,7 +2,7 @@
 
 [Station ledger](a4-ledger.csv) · [De Schutter marks and source pixels](fieldmarks/README.md) · [Earlier field and GIS search](README.md#checking-the-january-2009-reports-against-the-usgs-field-files) · [Stadlin (2015), ETH thesis 22259](https://doi.org/10.3929/ethz-a-010474108)
 
-**One additional field station and 20 revised bounds** result from comparing two maps of measured deposits. Keep all 24 earlier OL-D stations at their [Fig. 9e positions](fieldmarks/marks.csv). The measurements are repeated across figures, so each contributes once. OL-A4-W1 is a separate western station. The survey now has 172 local sections, 104 measurements, 52 intervals, 14 minima and two ceilings. All 21 affected rows are undifferentiated, with no information about the timing of individual explosions.
+**One additional field station and 20 revised bounds** result from comparing two maps of measured deposits. Keep all 24 earlier OL-D stations at their [Fig. 9e positions](fieldmarks/marks.csv). The measurements are repeated across figures, so each contributes once. OL-A4-W1 is a separate western station. At this stage the survey had 172 local sections, 104 measurements, 52 intervals, 14 minima and two ceilings. All 21 affected rows are undifferentiated, with no information about the timing of individual explosions.
 
 ## Evidence and coverage
 
@@ -35,7 +35,7 @@ The maps have different selection and overprinting. Starting in the north and sw
 
 ## What the colours resolve
 
-The figure keys use millimetres, checked against Fig. 3.2, Table A.1 and the co-located upper and lower flank controls. A.4 separates SB minimum thickness from a Sherrod layer through 100 mm and a further Sherrod layer above that. Both low keys step by 10 mm. The first SB class begins at 4 mm, while the companion key begins at the origin. Use only a ceiling if the lower endpoint cannot be located. Treat boundaries separated by a final decimal place as closed at printed millimetre resolution. The [original 9e class](fieldmarks/marks.csv) determines which set of keys can apply.
+The figure keys use millimetres, checked against Fig. 3.2, Table A.1 and the co-located upper and lower flank controls. A.4 separates SB minimum thickness from a Sherrod layer through 100 mm and a further Sherrod layer above that. Both low keys step by 10 mm. The first SB class begins at 4 mm, while the companion key begins at the origin. These map-only decisions precede the [field survey range check](README.md#lower-endpoints-at-two-field-stations), which supplies the 4 mm lower endpoints for 009 and 051 in the current ledger. Treat boundaries separated by a final decimal place as closed at printed millimetre resolution. The [original 9e class](fieldmarks/marks.csv) determines which set of keys can apply.
 
 | OL-D IDs unless specified | Fig. 9e | Fig. A.4 interpretation | Accepted cm |
 |---|---|---|---:|

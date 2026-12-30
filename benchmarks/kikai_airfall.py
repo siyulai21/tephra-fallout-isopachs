@@ -712,6 +712,8 @@ def build():
                            source_ledger_sha256=sha256(reports.read_bytes()).hexdigest(),
                            phase_rows=len(all_beds), section_counts=Counter(sections.values()),
                            previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt,
+                           kokotsuka_audit="audits/kokotsuka.md",
+                           kokotsuka_audit_sha256=sha256((audit.parent / "kokotsuka.md").read_bytes()).hexdigest(),
                            nishiharadan_audit="audits/nishiharadan.md",
                            nishiharadan_audit_sha256=sha256((audit.parent / "nishiharadan.md").read_bytes()).hexdigest(),
                            shibushi_audit="audits/shibushi-walls.md",

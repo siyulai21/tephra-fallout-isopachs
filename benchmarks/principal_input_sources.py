@@ -177,6 +177,12 @@ def provenance_reader(slug):
                       else ("ichinohe.csv", "Candidate"))
         with (AUDITS / slug / table).open(encoding="utf-8", newline="") as f:
             additional = lookup(csv.DictReader(f), key)
+        if slug == "hudson-1991":
+            with (AUDITS / slug / "aysen-fields.csv").open(encoding="utf-8", newline="") as f:
+                fields = lookup(csv.DictReader(f), key)
+            if additional.keys() & fields.keys():
+                raise ValueError("Duplicate Hudson field identifier")
+            additional.update(fields)
 
     def get(raw, number):
         identity = raw.get("EvidenceID", "")
@@ -322,9 +328,11 @@ def provenance_reader(slug):
                 label = "Lozhkin et al. (2018) · Table 1"
             elif identity == "JUL":
                 label = "Anderson et al. (2010) · Table 1"
+            elif identity == "PRY":
+                label = "Lozhkin, Anderson & Regel (2023) · Table 2 and Fig. 2D"
             elif source.startswith("Lozhkin et al. (2016)"):
                 label = "Lozhkin et al. (2016) · " + {
-                    "PRY": "Fig. 3 and Neotoma PRIYAT 2326–2328", "ALUT": "Fig. 2", "EK4": "EK4",
+                    "ALUT": "Fig. 2", "EK4": "EK4",
                     "GOLUBOY": "GOLUBOY", "ELGENNYA": "ELGENNYA", "SMOR": "SMOR",
                 }[identity]
             elif identity == "Gulb-1":

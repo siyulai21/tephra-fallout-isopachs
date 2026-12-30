@@ -13,13 +13,13 @@ Read by mark number on the [001–032](cards-1.png), [033–064](cards-2.png), [
 | 3–10 | Magenta diamond | 076 | One interval |
 | >10 | Red circle | 015, 033–038 | Seven lower limits at 10 |
 
-The circles and diamonds distinguish positive and negative vegetation recovery. Both encode measured ash thickness by colour. In particular the negative vegetation trend at 076 still accompanies a field observation. The purple ellipse, surrounding raster, summary scatter in panel d, vegetation analyses in a–c, assigned summit thickness and interpolation in Fig. 10 supply no field rows. The study's global minimum of 4 mm does not set an extra lower endpoint at individual yellow symbols.
+The circles and diamonds distinguish positive and negative vegetation recovery. Both encode measured ash thickness by colour. In particular the negative vegetation trend at 076 still accompanies a field observation. The purple ellipse, surrounding raster, summary scatter in panel d, vegetation analyses in a–c, assigned summit thickness and interpolation in Fig. 10 supply no field rows. The table records the initial legend readings. The [later check of the field sample](../README.md#lower-endpoints-at-two-field-stations) ties the published 4 mm lower endpoint to the plotted measurements, superseding the initial ceiling-only interpretation.
 
 ## Survey history and coverage
 
 On 27 December 2026 UTC we checked the [article](https://doi.org/10.1186/s13617-015-0032-z), [ETH copy](https://doi.org/10.3929/ethz-b-000107583), cited field work, [thesis register](https://doi.org/10.3929/ethz-a-010474108) and the [search for the USGS and de Moor records](../README.md#search-beyond-table-a1). The article's field validation section (p. 8) and analysis (pp. 10–12) describe 144 observations. There were 20 from Sherrod in 2009–10 (personal communication), 19 from de Moor in 2009 (means of about five or six holes) and 105 from Bosshard-Stadlin in 2010–13. A single local average counts once. No complete coordinate and depth register for the pooled survey or key joining the symbols to the three parties surfaced in the article, references or repository records. The 146 numbered rows in Stadlin Appendix A.3 cover a different selection. We use the original field table wherever a repeat is plausible. Reopen the map-derived rows if the underlying sheets become available.
 
-The target is preserved thickness of the 2007–08 fall at the post-eruption visits. The authors describe a layer measured at each locality. We infer local aggregate coverage for 17 closed or upper-bounded readings. This interpretation permits erosion, leaching and unrecorded redistribution. For seven open-ended readings only a minimum is used, with partial coverage. No class dates an explosion or establishes that every pulse reached that site. The phase table uses the undifferentiated local category even at short range. The [fit](../../../inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv) retains ranges and ceilings and uses the seven minimum thresholds as points under the [minimum rule](../../../../docs/methods/reported-minimum-fitting.md).
+The target is preserved thickness of the 2007–08 fall at the post-eruption visits. The authors describe a layer measured at each locality. The initial map review inferred local aggregate coverage for 17 closed or upper-bounded readings. This interpretation permits erosion, leaching and unrecorded redistribution. The initial seven open-ended readings supplied minima. The [second map](../LENGAI-A4.md) bounded all seven. No class dates an explosion or establishes that every pulse reached that site. The phase table uses the undifferentiated local category even at short range. The [fit](../../../inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv) now uses intervals at all 24 marks.
 
 ## Which marks survived review?
 
@@ -94,8 +94,8 @@ view = plate.crop((555, 340, 939, 652)).resize((3072, 2496), Image.Resampling.NE
 draw = ImageDraw.Draw(view)
 rgb = dict(Y=(244,235,125), O=(240,167,35), R=(219,0,25),
            B=(47,16,55), P=(202,155,190), M=(188,62,133))
-bounds = {"<3 cm": ("upper_limit","3","",""), ">10 cm": ("lower_limit","10","",""),
-          "3–10 cm": ("interval","","3","10")}
+accepted = {r["ID"]: r for r in read("../a4-ledger.csv")}
+assert receipt["field_range"]["recorded_mm"] == [4, 840]
 sheets = {f.name:Image.open(f).convert("RGB") for f in Path(".").glob("cards-*.png")}
 observations = {}
 for n,row in enumerate(marks):
@@ -121,9 +121,16 @@ for n,row in enumerate(marks):
         assert row["accepted_id"] == "OL-D" + row["mark"] and top >= 14
         legend = dict(Y="<3 cm", O="3–10 cm", M="3–10 cm", R=">10 cm")[winners]
         assert legend == row["legend"]
-        observations[row["accepted_id"]] = (lon, lat, *bounds[legend])
+        key = row["accepted_id"]
+        entry = accepted[key]
+        assert entry["D9_cm"] + " cm" == legend
+        lo, hi = entry["retained_cm"].split("–")
+        assert 0.4 <= float(lo) < float(hi) <= 84
+        if key in receipt["field_range"]["sites"]:
+            assert lo == "0.4" and legend == "<3 cm"
+        observations[key] = (lon, lat, "interval", "", lo, hi)
 assert len(observations) == 24
-for name in ["naiyobi-reported", "phases"]:
+for name in ["naiyobi-reported", "naiyobi-fitting", "phases"]:
     rows = [r for r in read(stem+name+".csv") if r["EvidenceID"].startswith("OL-D")]
     assert len(rows) == len(observations)
     keys = ["Lon", "Lat", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"]

@@ -4,6 +4,22 @@ Reviewed 14 December 2026 UTC. [Audit and numerical decisions](README.md) · [So
 
 The field search went beyond the two tables in the [Mingari archive](https://doi.org/10.5281/zenodo.7259531). It followed dataset identifiers and article references into publisher supplements, Argentine CONICET, Chilean and European institutional repositories, the UK National Geoscience Data Centre, DataCite, Crossref, OpenAlex and field-impact work. Search terms included Calbuco / erupción subpliniana de abril de 2015, espesor, caída de ceniza, isópacas, muestras, tefra, ashfall, thickness, deposit measurements, gravel, grain size and the case-specific names below. The [335-row ledger](localities.csv) covers the two complete feeds and the additional candidate lists specified in the audit. It does not claim an exhaustive inventory of all ash reports or unpublished surveys.
 
+## Alerce Glacier and the April 2015 fall, 30 December 2026 UTC
+
+**Occurrence only.** [Gelman Constantin et al. (2020)](https://doi.org/10.5194/tc-14-4581-2020), §3.1, p. 4588, specifically identify direct Calbuco ashfall on the 2014–2015 end-of-ablation surface. The **242–247 cm** interval records the sampled snow and firn layer. Melt concentrated particulate matter there to 1,970 ± 200 mg/kg. Neither the sampled width nor the total impurity concentration gives a primary ash thickness or a calibrated limit. The shallower 118–120 and 187–191 cm horizons include resuspended material. Do not infer a second 2015 pulse or count the 2017 pit as an independent ash section.
+
+There is also a site label conflict. In the [final article](https://tc.copernicus.org/articles/14/4581/2020/tc-14-4581-2020.pdf#page=5), Fig. 2 labels the long April 2016 profile **Acc1-2016**, agreeing with §3.1 and showing the dark interval near 245 cm. Section 2.1.1 and the [supplement](https://doi.org/10.5194/tc-14-4581-2020-supplement), §S1.1, call the 2.5 m hand-auger core **Acc2-2016**. Fig. 1 plots the two labels at a shared marker. The supplement describes melting and filtering eight fractions. Fig. 8 compares glass from both Calbuco and Cordón Caulle with glacier particles. Its direct Calbuco reference samples from Junín de los Andes and Cardenal Antonio Samoré Pass have no widths there. The field measurements are available on request according to p. 4597. The public Zenodo link is for albedo code.
+
+CONICET searches for `Calbuco`, `Calbuco espesor` and `Calbuco ceniza` led from the [Alerce preprint](https://hdl.handle.net/11336/121340) to the final article and supplement. The [Losano copy](https://hdl.handle.net/11336/242901) matches the [earlier hash](BAHIA_CRAFT.md). [Flueck (2016)](https://hdl.handle.net/11336/60227) discusses effects on herbivores without a new site and thickness pair. CIREN and Universidad de Concepción searches included `volcán Calbuco 2015 ceniza` and `Calbuco 2015`. [Hermosilla Díaz (2016)](https://bibliotecadigital.ciren.cl/handle/20.500.13082/26216), p. 39, §2.4.5, summarizes tens of cm in Los Lagos and several mm in La Araucanía and Los Ríos at regional scale. No survey change.
+
+| Checked PDF | SHA-256 |
+|---|---|
+| Alerce article | `7dba53e0b81a3a3f818ad0e2463d59711ac07faaf28d36afa1fef17df895f2e0` |
+| Alerce supplement | `20ae3cc813eac3cd6064a29989c787270b00d761dd6103d6f29a45c831740221` |
+| CONICET 11336/121340 preprint | `535928a88a850a72b3697d013bc1b4a2e994c65ec301caeb56a08719f46b881c` |
+| CONICET 11336/60227 | `90481eca2b20a1c6ada5c7b781a95d130cf9f59d6a313c8c37978c3b603ee52e` |
+| CIREN 20.500.13082/26216 thesis | `2bad9d2290df3546941ee0b9ac78d42a621c3a0784345a83c5ff77f770098d75` |
+
 ## Survey dates and layer identifiers, 30 December 2026 UTC
 
 **No input change.** Checked the 361 phase rows against the [280 unique survey positions](../../inputs/calbuco-2015-huechulafquen-reported.csv), including coordinate agreement and the sum of the measured components at each complete stack. Of 217 rows with unknown contributions, 208 are inferred whole local deposits or bounds. The other nine retain partial coverage. Seven are minima, CAL112 preserves 7–8 cm against an uncertain original estimate of 10 cm, and TOT90217 T5 records 2 cm at a core top with uncertain recovery. An inferred whole section need not identify the separate falls.
