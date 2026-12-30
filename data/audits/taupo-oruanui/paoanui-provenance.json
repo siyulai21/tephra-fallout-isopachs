@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "655e6562e283f873baaea9b68b9493d808db389c9e335bf614ea87477e8627fe",
-      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591. At Teviotdale limit primary ash to the enclosing bed. At Tumunui count only the basal ash. Use logged contacts in the two graded Wairarapa beds and bound the rounded contacts at Table Flat. Omit the two partial host ceilings from the total. Retain shower-bedded minima at Poutu, Te Ponanga Saddle and Pukeonake, plus three bounded beds near Ohakune. Include Auckland and offshore cores, limiting 79JPC to the host interval under retention."
+      "sha256": "55dee214df657115b94047a26659ad3cbc9dfff5d0f51f9839675d53ba7ea135",
+      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591. At Teviotdale limit primary ash to the enclosing bed. At Tumunui count only the basal ash. Use logged contacts in the two graded Wairarapa beds and bound the rounded contacts at Table Flat. Omit the two partial host ceilings from the total. Retain shower-bedded minima at Poutu, Te Ponanga Saddle and Pukeonake, plus three bounded beds near Ohakune. Include Auckland and offshore cores, limiting 79JPC to the host interval under retention. Include two local Waipara ash readings in fluvial sediments. Bound retained ash in the SO213 hosts using colour shoulders."
     }
   },
   "accounts": "audits/taupo-oruanui/paoanui.md",
   "previous_audit": "audits/taupo-oruanui/hawke-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/taupo-oruanui-phases.csv",
-  "phase_sha256": "52ccdecc3b0245bc377d3b98feca5a82d1fec87741576efba326bfeae871755d",
-  "fitting_sha256": "b81ddd32d30dded1673a9e49730d9434dfb64a44144fcb4ed5bc9eeeb5b06b23",
-  "rows_fitted": 77,
+  "phase_sha256": "489d90924c96dddb0f9d4b0037dd9c97846d767ff8b1beeab654eb2d5e9433a6",
+  "fitting_sha256": "0b180241722e0667aff0b9dd7f11417820870e4629af8e01c2548af795bfc048",
+  "rows_fitted": 81,
   "reported_events": {
-    "measurement": 42,
+    "measurement": 44,
     "lower_limit": 26,
-    "upper_limit": 5,
+    "upper_limit": 7,
     "interval": 4
   },
-  "distinct_fitted_coordinates": 77,
-  "phase_rows": 184,
+  "distinct_fitted_coordinates": 81,
+  "phase_rows": 188,
   "section_counts": {
-    "complete": 51,
+    "complete": 55,
     "partial": 28
   },
   "prior_phase_sha256": "c87828462e2fe86731636fb6b485403a0ae39b9767bcf9bc1e736d7a0fb116cb",
@@ -95,17 +95,35 @@
     "10.1002/jqs.3653 PDF 2292/71889": "971676f2dfcd4a21781548daa6768078ff4881d683b29f5209420bedddc2ec58",
     "10.1016/j.quascirev.2020.106500 mmc3.xlsx": "8821ea877c9cd7e76b8fef899d0ebb4d0d5c00adb6af518bcd95def29946fcb8",
     "10.1016/j.quascirev.2020.106500 mmc4.xlsx": "968e4a5d69f19c01190cee9a35415c34431213496dd8176e2148cd1c7924759d",
-    "Barnes et al. 2017, TAN1613 voyage report": "8dbc8aeecf06eae73afcdf1617d6459cd7f997d8c3fda119bb6942d8951720ae"
+    "Barnes et al. 2017, TAN1613 voyage report": "8dbc8aeecf06eae73afcdf1617d6459cd7f997d8c3fda119bb6942d8951720ae",
+    "https://researcharchive.lincoln.ac.nz/server/api/core/bitstreams/482c67b4-7c60-4007-90e4-3a9d3c1d375a/content": "af881491df4dc5cd8709beaf4b2b05ffc054d3136829a9f0cf646fb0c7d6c8cc",
+    "https://researchspace.auckland.ac.nz/server/api/core/bitstreams/91f9f064-5b79-4984-ae73-a3d1d247ae17/content": "3b713ebb902f5c0c8ca534e33f1f2d3b7adc34037b2193d06a3836fc3432dfc3",
+    "https://static-content.springer.com/esm/art%3A10.1038%2Fncomms11487/MediaObjects/41467_2016_BFncomms11487_MOESM826_ESM.pdf": "5d4336db83d70b6dd6be75b9dfdbef68bf259424c0623daa475e952711482110",
+    "https://doi.pangaea.de/10.1594/PANGAEA.844478?format=textfile": "e4621f53a0a5ec373c5980a195f827dda29e2475bc6970c872d6915da6bc71ce",
+    "https://doi.pangaea.de/10.1594/PANGAEA.844480?format=textfile": "95911cd18582637ea55a070c29a256449e90a0c94ae31b5791bce2495bb95679",
+    "https://hs.pangaea.de/Images/Linescan/SO/SO213/SO213-79-2/SO213-79-2_0143-0229.jpg": "82d19559fb8eb534e627511bc9eaf4a0f128a03dcf994dc1d8af3cc514a90dfe",
+    "https://doi.pangaea.de/10.1594/PANGAEA.789068?format=textfile": "f197d6b48ab306103f52f41da9117af19a952a4adf169d24bb72784bac1f22c5",
+    "https://doi.pangaea.de/10.1594/PANGAEA.789070?format=textfile": "cfd6aeb099abac676d8ee46cd9a0f6488ff684c043cc187795da50ba8a9c2662",
+    "https://doi.pangaea.de/10.1594/PANGAEA.833661?format=textfile": "71e91ca4b7db451d0a5a227be47804443448a96fbe226ec802efe8223b08bf39",
+    "https://doi.pangaea.de/10.1594/PANGAEA.833662?format=textfile": "94e5f4c4a06515cdbdc12070a539b99f3a6ea297851df9a6f6f09249a022b8f1",
+    "https://doi.pangaea.de/10.1594/PANGAEA.861427?format=textfile": "470508e90d4f021073054291d5c4b51eb30efa5468f9c962398f3d45cee03efe",
+    "https://doi.pangaea.de/10.1594/PANGAEA.861428?format=textfile": "1b07f96d6f14be7dcd1f938da7462c5ba572f50ad7b3518252941d3463faacbb",
+    "https://doi.pangaea.de/10.1594/PANGAEA.208136?format=textfile": "832aa740d5f709b8551e7b68548ce824e545abd269fbeecfb0ac0ac7f093aad0",
+    "https://doi.pangaea.de/10.1594/PANGAEA.509434?format=textfile": "f8580fd7ef734cab0bb8bc7e33cc2c4af03634a77a57a216b14caf7b85bb080f",
+    "https://researcharchive.lincoln.ac.nz/server/api/core/bitstreams/c754e884-bbd5-4329-8683-8fa62b963d51/content": "d6a9af8ea90ebd5089bc106999a71f9eb8dcfb13cdc5e0b0eb86eb1fa9b5fbc7",
+    "https://researcharchive.lincoln.ac.nz/server/api/core/bitstreams/36dc0cff-f8cc-4f79-8dbf-3239e9344089/content": "4eeb00d076a48abd2dd9374c3bd35b0c02a10e59e9d7bac9bfd59de9f571bf68",
+    "https://researcharchive.lincoln.ac.nz/server/api/core/bitstreams/5db0222f-8da4-43e0-becb-b7ea93b8bf98/content": "a3fc3d8c8c22b4b5d9de0b9fc236180f80e47eb5f50930ad5f4cdb3d2df0ca63"
   },
   "files": {
     "audits/taupo-oruanui/hawke-provenance.json": "0e4476b0d340ad3f7b5158343d2916f3257c87c129e5c765a99a86b6b19d047d",
     "audits/taupo-oruanui/paoanui.csv": "dee2f018b2e452ddc46c3e13ed7d4378275fa4d0ff1e64e880d882ca486567d4",
-    "inputs/taupo-oruanui-paoanui-reported.csv": "655e6562e283f873baaea9b68b9493d808db389c9e335bf614ea87477e8627fe",
-    "inputs/taupo-oruanui-paoanui-fitting.csv": "b81ddd32d30dded1673a9e49730d9434dfb64a44144fcb4ed5bc9eeeb5b06b23",
-    "inputs/taupo-oruanui-phases.csv": "52ccdecc3b0245bc377d3b98feca5a82d1fec87741576efba326bfeae871755d",
+    "inputs/taupo-oruanui-paoanui-reported.csv": "55dee214df657115b94047a26659ad3cbc9dfff5d0f51f9839675d53ba7ea135",
+    "inputs/taupo-oruanui-paoanui-fitting.csv": "0b180241722e0667aff0b9dd7f11417820870e4629af8e01c2548af795bfc048",
+    "inputs/taupo-oruanui-phases.csv": "489d90924c96dddb0f9d4b0037dd9c97846d767ff8b1beeab654eb2d5e9433a6",
     "audits/taupo-oruanui/tongariro.csv": "204c41ac0a3ebf139b9f96aaa8f9abeb98ed26dbc02e5d3a9aead7898a9b0aba",
     "audits/taupo-oruanui/pacific.csv": "1a7368a8101ce8313455832536d142a6876e4ecb289654af9d9eff74d0b90271",
-    "audits/taupo-oruanui/tan1613.png": "1081723c77bb0087f42cb8b4d414b00b07de0891ffc4c49b3e6d1bc17b5f26c8"
+    "audits/taupo-oruanui/tan1613.png": "1081723c77bb0087f42cb8b4d414b00b07de0891ffc4c49b3e6d1bc17b5f26c8",
+    "audits/taupo-oruanui/waipara.csv": "149a8c9272978357e136058321610e93562b6e30735b15df996ffa504f41822b"
   },
   "ambiguous_phase_rows": [
     "W01-2106-F7",
@@ -157,6 +175,16 @@
       "evidence_id": "RR0503-79JPC",
       "interpreted_upper_cm": 41,
       "derivation": "Stirpe et al. (2026), DOI 10.1594/PANGAEA.993738. At most (3.30 − 2.89) × 100 cm if the recorded interval encloses the retained bed without loss or appreciable compaction. Schiraldi et al., NOAA 20365, also place Te Rere at 289 cm."
+    },
+    {
+      "evidence_id": "SO213-76-2",
+      "interpreted_upper_cm": 11,
+      "derivation": "Ronge et al. (2016), DOI 10.1038/ncomms11487, p. 9 and supplementary Tables 2–4. Glass at 507–508 cm. Interpreted 504–515 cm host ceiling under retention, from PANGAEA.789068 colour shoulders and PANGAEA.844478 section. Compaction and mixing uncertain."
+    },
+    {
+      "evidence_id": "SO213-79-2",
+      "interpreted_upper_cm": 13,
+      "derivation": "Ronge et al. (2016), DOI 10.1038/ncomms11487, p. 9 and supplementary Tables 2–4. Glass at 150–151 cm. Interpreted 146–159 cm host ceiling under retention, from PANGAEA.789070 colour shoulders and PANGAEA.844480 scan. Fractures and mixing visible."
     }
   ],
   "ledger": "audits/taupo-oruanui/paoanui.csv",
@@ -167,11 +195,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 51,
+      "complete": 55,
       "partial": 28
     },
     "phase_rows": {
-      "complete": 84,
+      "complete": 88,
       "partial": 100
     }
   },
@@ -198,6 +226,14 @@
       "inputs/taupo-oruanui-paoanui-fitting.csv": "2151f33dcd85b53b5d6907cfc16d049d83c528bc666efac4dd701df73ecac677",
       "inputs/taupo-oruanui-phases.csv": "6e9509a68ceb90c67cea3febc80f3aecaca8faf096534f1fd3ff1b762f4d1124",
       "audits/taupo-oruanui/pacific.csv": "9cf88268426a9ae71bda66239009a48deb6e7c493ba367cce4020582c109287d"
+    }
+  },
+  "before_waipara": {
+    "revision": "9e653aa23d84b60151911f5a9100dea7180019c7",
+    "files": {
+      "inputs/taupo-oruanui-phases.csv": "52ccdecc3b0245bc377d3b98feca5a82d1fec87741576efba326bfeae871755d",
+      "inputs/taupo-oruanui-paoanui-reported.csv": "655e6562e283f873baaea9b68b9493d808db389c9e335bf614ea87477e8627fe",
+      "inputs/taupo-oruanui-paoanui-fitting.csv": "b81ddd32d30dded1673a9e49730d9434dfb64a44144fcb4ed5bc9eeeb5b06b23"
     }
   }
 }

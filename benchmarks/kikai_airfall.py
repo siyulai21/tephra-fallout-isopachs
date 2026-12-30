@@ -1,5 +1,7 @@
 """Replay the Kikai–Akahoya Unit A survey and the wider airfall register offline."""
 import argparse
+import csv
+import io
 from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal
@@ -646,6 +648,9 @@ def build():
         ("excavations", "pollen", "ae0f2a4b660dd50675555a69a5e51dfd98dfa661",
          ["KA-KIRI-E"] * 4 + ["KA-KIRI-T9"] * 3 + ["KA-KIRI-T10"] * 3 + ["KA-TACHI"] * 2
          + ["KA-HOSO", "KA-KAWA-C"] + ["KA-KAWA-A"] * 2 + ["KA-NEKO"] + ["KA-KAWAKAMI"] * 2),
+        ("osumi", "excavations", "9e653aa23d84b60151911f5a9100dea7180019c7",
+         ["KA-TATE4", "KA-TATE5", "KA-TATE6", "KA-NAGA1", "KA-NAGA1", "KA-NAGA2", "KA-NAGA2",
+          "KA-KASU", "KA-KAJI", "KA-TERA", "KA-1A-20"]),
     )
     for edition, previous, revision, expected in editions:
         ledger = audit / f"{edition}.csv"
@@ -665,6 +670,18 @@ def build():
                 raise ValueError(f"Check the {edition} K-Ah register")
             current.update(source_ledger=f"audits/{SLUG}/{sources.name}",
                            source_ledger_sha256=sha256(sources.read_bytes()).hexdigest())
+        if edition == "osumi":
+            # Tenjindan Vc is the existing 10 cm pumice. Preserve its
+            # position in earlier editions and revise coverage only here.
+            tenjin = beds.pop()
+            prior = list(csv.DictReader(io.StringIO(register.decode())))
+            original, = [r for r in prior if r["SectionID"] == "KA-1A-20"]
+            if (original["Thickness"] != "10" or tenjin["SectionCompleteness"] != "partial"
+                    or any(tenjin[k] != v for k, v in original.items()
+                           if k not in {"Reference", "SectionCompleteness"})):
+                raise ValueError("Check the Tenjindan Vc section")
+            original.update(tenjin)
+            register = phase_bytes(prior)
         register += phase_bytes(beds).split(b"\n", 1)[1]
         current.update(previous_revision=revision,
                        previous_audit=f"audits/{SLUG}/{previous}-provenance.json",

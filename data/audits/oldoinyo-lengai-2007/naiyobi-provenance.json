@@ -1,21 +1,21 @@
 {
   "cases": {
     "principal": {
-      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e and Stadlin (2015), Fig. A.4. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data. Includes the early Lesele profile and the Engare Sero-South opening relic at approximate Keller et al. (2010) positions.",
-      "sha256": "06ec80408eec0b3dd1fa580cd98113b5fc2f1cfe86fc7481408d051ebab9e1fd"
+      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e and Stadlin (2015), Fig. A.4. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data. Includes the early Lesele profile and the Engare Sero-South opening relic at approximate Keller et al. (2010) positions. Includes the December eastern trailhead accumulation at a terrain-based area proxy.",
+      "sha256": "124d777d3b92cccf78e2e18adfef2072e88c38a37ebe8a7e615535e9f4eed91f"
     }
   },
-  "fitting_sha256": "0dcbaee133c3d3b61aed062cf2cf0f4f18817be7d8984644d63c508f50b676ba",
+  "fitting_sha256": "86c8dc92a5751206205a7a88da98717cd06ac748e5f18bac04c35392c557f9f5",
   "vent_lonlat": [
     35.91412,
     -2.75973
   ],
-  "rows_fitted": 173,
-  "distinct_fitted_coordinates": 173,
+  "rows_fitted": 174,
+  "distinct_fitted_coordinates": 174,
   "reported_events": {
     "interval": 52,
     "measurement": 104,
-    "lower_limit": 15,
+    "lower_limit": 16,
     "upper_limit": 2
   },
   "archive_records": 1,
@@ -42,26 +42,30 @@
     "445_2010_371_Fig1_HTML.gif": "cbaf6eec11c486a3903023b97735badf4c395467f216731ec498c8392fc55113",
     "445_2010_371_Fig2_HTML.gif": "337cfacf77f3cbf45cfa166aeed3f7adbc06f958021042bdc3208b7a97c69790",
     "445_2010_371_Fig3_HTML.gif": "969fdcf48def8f75c365a0c7eca6ae5057cd1778dd27a33c98f7dc0553ad466c",
-    "BGVN200802-222120 HTML, 30 December 2026": "44e3194393704012056026fa87f60dcd1190af73dd42e52663f8783538c784fc"
+    "BGVN200802-222120 HTML, 30 December 2026": "44e3194393704012056026fa87f60dcd1190af73dd42e52663f8783538c784fc",
+    "Keller & Klaudius, December 2007 in Belton, 2007 News HTML": "3e8682dd83dbac2a46289256fb55f42a16efa68db54ce1e317dbb4a220b36aec",
+    "Klaudius, 7 December 2007, keller4.jpg": "3f58e59e163de8b2e3e488bf4caa15d13466c9dade5bc4248102df668564250a",
+    "Kervyn et al. (2010), 10.1007/s00445-010-0360-0, article HTML": "aca1e3d812d36918296c8642891878dcb965f7d09c64bf8881ee644ca352c770"
   },
   "files": {
-    "inputs/oldoinyo-lengai-2007-phases.csv": "31150e9c61c716af6b8a3751dec1d01fd877a3f86fcda70e24060a1c8d652ba6",
+    "inputs/oldoinyo-lengai-2007-phases.csv": "69f42d76150c85cb3073275af2a8075dbaf4086560c08b91d47ff2f1b21981d7",
     "audits/oldoinyo-lengai-2007/archive-sites.json": "8cdf5a95260755928664b94505e88ff930c93cd7d384f2cee86c89b93c4bf864",
     "audits/oldoinyo-lengai-2007/fieldmarks/figure-9.png": "06e220bc441c8cf259767cbbc4bf056d121cc5b0d836b4cf8e415392ad09ba53",
     "audits/oldoinyo-lengai-2007/fieldmarks/registration.csv": "8b34a6c8fd481ac802135307140f56046d62942416c3afdab8053ad6804cee0c",
-    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "06ec80408eec0b3dd1fa580cd98113b5fc2f1cfe86fc7481408d051ebab9e1fd",
-    "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "0dcbaee133c3d3b61aed062cf2cf0f4f18817be7d8984644d63c508f50b676ba",
+    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "124d777d3b92cccf78e2e18adfef2072e88c38a37ebe8a7e615535e9f4eed91f",
+    "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "86c8dc92a5751206205a7a88da98717cd06ac748e5f18bac04c35392c557f9f5",
     "audits/oldoinyo-lengai-2007/a4-ledger.csv": "55c672e2215de7250ccb9504e465cd52bb91482cc770a51e8d1cbfc9037aeb27",
     "audits/oldoinyo-lengai-2007/keller-sites.csv": "b3f31ec5edde62a8822d694f0f65bb3421ee756b697a7bb83a486806e06d49a2"
   },
   "bed_sums": {
-    "components": 430,
+    "components": 431,
     "incomplete_sections": [
       "OL-007",
       "OL-112",
       "OL-122",
       "OL-W",
-      "OL-Bo"
+      "OL-Bo",
+      "OL-East"
     ],
     "direct_totals": [
       "OL-S",
@@ -95,7 +99,7 @@
     ],
     "phase_events": {
       "interval": 86,
-      "measurement": 360,
+      "measurement": 361,
       "lower_limit": 10,
       "upper_limit": 2
     }
@@ -154,15 +158,51 @@
     ],
     "ledger": "audits/oldoinyo-lengai-2007/keller-sites.csv"
   },
-  "phase_sha256": "31150e9c61c716af6b8a3751dec1d01fd877a3f86fcda70e24060a1c8d652ba6",
+  "phase_sha256": "69f42d76150c85cb3073275af2a8075dbaf4086560c08b91d47ff2f1b21981d7",
   "section_completeness": {
     "sections": {
       "complete": 158,
-      "partial": 15
+      "partial": 16
     },
     "phase_rows": {
       "complete": 411,
-      "partial": 47
+      "partial": 48
     }
+  },
+  "before_eastern_trail": {
+    "revision": "9e653aa23d84b60151911f5a9100dea7180019c7",
+    "reported_sha256": "06ec80408eec0b3dd1fa580cd98113b5fc2f1cfe86fc7481408d051ebab9e1fd",
+    "fitting_sha256": "0dcbaee133c3d3b61aed062cf2cf0f4f18817be7d8984644d63c508f50b676ba",
+    "phase_sha256": "31150e9c61c716af6b8a3751dec1d01fd877a3f86fcda70e24060a1c8d652ba6"
+  },
+  "eastern_trail": {
+    "station": "OL-East",
+    "source": "https://link.springer.com/article/10.1007/s00445-010-0371-x#Sec4",
+    "locator": "South crater profile, eastern starting point",
+    "route": "https://oldoinyolengai.pbworks.com/w/page/33395798/2007%20News",
+    "image": "https://oldoinyolengai.pbworks.com/f/keller4.jpg",
+    "origin": "K6",
+    "datum": "WGS84",
+    "height_m": 1200,
+    "first_crossing_step_m": 10,
+    "relief_sha256": "9525b14d8d6d301523fb7387a24c094497a6934a2475521cb2fe02b7bcaf69ce",
+    "azimuth_deg_lon_lat": [
+      [
+        90,
+        35.949686,
+        -2.76461
+      ],
+      [
+        101.25,
+        35.950266,
+        -2.771012
+      ],
+      [
+        112.5,
+        35.951466,
+        -2.778441
+      ]
+    ],
+    "adopted_azimuth_deg": 101.25
   }
 }
