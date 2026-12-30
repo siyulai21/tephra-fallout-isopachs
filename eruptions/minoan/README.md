@@ -34,10 +34,10 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 | [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 30.75 | 52.9% |
 | [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 20.67 | 75.8% |
 | [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.67 | 67.7% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 10.01 | 84.5% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 10 | 84.5% |
 | [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.08 | 5.9% |
 
-All 100 complete sections constrained unassigned fallout. 57 supplied positive differences for the initial shape. The fit adjusted the initial footprint. Both station 15 recoveries record Plinian ash. The relocated cores 34 and 51 each preserve A and CIA. The remainder may include missed fine ash, marine redistribution or underestimated spread of either mapped phase.
+All 100 complete sections constrained unassigned fallout. 57 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The 10 cm Teos bed has a preliminary Minoan correlation and an inferred drill location. It cannot separate phases. The two station 15 recoveries constrain Plinian ash, while cores 34 and 51 preserve A and CIA. Redistribution and unresolved fallout may contribute to the excess.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -55,6 +55,6 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/field-20261229/README.md)
+[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/teos.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [191 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 100 complete, 91 partial

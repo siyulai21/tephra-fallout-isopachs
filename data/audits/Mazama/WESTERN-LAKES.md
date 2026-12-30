@@ -47,3 +47,11 @@ The four California additions are at least 20.7 km from any earlier phase locati
 ## Search and exclusions
 
 UW ResearchWorks, Oregon Scholars' Bank and Saskatchewan Harvest searches combined “Mazama” with “ash” or “tephra”. Follow-up terms included each lake name, “limnic peat”, “Hunts Point” and “Gould” with “Budinger”. Neotoma searches checked reuse of core names and controls. [Royse](https://hdl.handle.net/1773/16040) and the [later report](https://hdl.handle.net/1773/16094) describe Willapa material already reviewed under BB326-36. [Polster](https://hdl.handle.net/1773/45020) supplies ash percentages at CRLC22. [Khuat](https://hdl.handle.net/1773/36696) lacks individual locations for the replicated soil profiles. The [soil archive change check](../mount-st-helens-1980/HERRING.md#search-record) supplied no new identifiable Cascade pedon. Lake packages with an unresolved correlation or no defensible enclosure remain open leads.
+
+## What the ceilings constrain
+
+The [whole-deposit fit](../../../eruptions/mazama/README.md) gives 0.68, 0.85, 0.84 and 1.13 cm at Sanger, Campbell, Taylor and Cedar, 2.72 at Hunt Point and 7.60 at Dismal. All are far below their enclosures. The 1 cm line still extends about 1,859 km northeast of the vent. These western records say little about that lobe. Single moves from 147.21 to 147.30 km³ including 33.18 in the tail. Joint changes from 145.091 to 145.087 km³, with 107.87 unassigned.
+
+Omitting the four California records together gives 147.23 km³ for Single, omitting Hunt Point gives 147.27 and restoring either earlier Dismal or Bolan record separately gives 147.30. All four joint checks lie between 145.08 and 145.10 km³. The weak bounds offer little leverage on phase allocation.
+
+Mean absolute log error at held-out measurements changes from 1.157 to 1.158 in blocks and 0.924 to 0.897 in the outer quarter. Applying the current splits to both editions gives 1.210 to 1.160 on 60 unchanged block measurements and 0.895 to 0.897 on 29 outer measurements. Mean log excess above block ceilings falls from 0.068 to 0.066 as the count rises from 167 to 172. These comparisons include no new measured ash depths.

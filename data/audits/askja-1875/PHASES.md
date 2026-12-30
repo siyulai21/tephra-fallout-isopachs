@@ -31,6 +31,24 @@ The largest accepted landmark and local residuals are 4.74 and 4.30 px on the me
 
 Compare the preceding unpaired edition with all 48 ties, a tighter subset (both offsets at most 3 px, 29 ties), and the medial and regional sets separately. Release an excluded tie by returning the C row to its prior station. Keep the published block and outer-quarter splits for the paired comparison, with both old component sites withheld together. Score unchanged common sections separately from strengthened minima. Compare volume, tail and outer crossings. None of these checks selects station identities.
 
+### How much does pairing matter?
+
+The [whole deposit](../../../eruptions/askja-1875/README.md) has 154 minima and one measured total. The five partial beds with only upper limits cannot cap the complete sequence. The 2 cm line reaches 151 km east-northeast from the vent, up from 140 km in the [unpaired edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/134863493834ab4b48cedc0709c809658c7ea073/eruptions/askja-1875). Distances here use WGS84 to the farthest exported vertex at that level. The estimate rises even as the extrapolated tail beyond 2.38 cm shrinks.
+
+| Paired marks | Single field (km³) | Tail included (km³) |
+|---|---:|---:|
+| None | 0.4743 | 0.2332 |
+| Medial only | 0.4926 | 0.2177 |
+| Regional only | 0.5240 | 0.2107 |
+| Both offsets ≤3 px | 0.4959 | 0.2120 |
+| All 48 | 0.5471 | 0.1877 |
+
+The fit gives 464 cm at X1 (≥419), 653 at 07-61 (≥290) and 2.36 at SG-25 (2 cm). It misses the new minimum at D-028 by more than half (11.53 versus ≥24 cm). The model smooths over substantial local variation. With one complete section, these changes cannot establish how much ash came from C. D alone supports a separate map. Its 0.3779 km³ and 169 km reach at 1 cm persist across the station revisions.
+
+The published mean log shortfall against minima falls from 0.434 to 0.332 in blocks and 0.330 to 0.081 in the outer quarter. For a like-for-like check, apply the current section splits to both registers and withhold both members of each pair together. At the **unchanged** minima the same comparison gives 0.527 to 0.375 (106) and 0.232 to 0.071 (32). SG-25 alone gives absolute log errors of 0.322 to 0.117 and 0.448 to 0.019 on these fixed splits.
+
+The published joint shortfalls rise from 0.423 to 0.609 and 0.188 to 0.247 against the revised targets. The corresponding common minima change only from 0.6087 to 0.6095 and 0.2187 to 0.2187. Pairing strengthens the whole-section minima without giving D any additional thickness. All scores are development checks.
+
 ## Earlier section results at the rim
 
 Of the 208 locations in the survey, 203 constrain the whole deposit. The five upper bounds on incomplete beds (SG-21, 24, 28, 34, 35) cannot cap the local total. With only D at 07-61, the [whole field](../../../eruptions/askja-1875/README.md) changes from **0.47489 to 0.47426 km³**. It predicts 492 cm there, above both the old 390 cm and revised 290 cm minima. Omitting 07-61 gives 0.47427. The 2 cm line reaches east beyond the distal pits. The 0.23318 km³ extrapolated beyond 2.38 cm accounts for 49% of the volume. Check the narrow proximal contours against the logs.

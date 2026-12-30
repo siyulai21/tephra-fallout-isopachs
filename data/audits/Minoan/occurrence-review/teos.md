@@ -31,3 +31,11 @@ DergiPark searches included “Teos Vardar”, “Teos paleo”, “Santorini k�
 * Of 489 RESET records, nine have a Minoan (Z2) entry in the Tephras series. Besides those two lake records, GeoB 7622-2, 7624-1 and 7625-2 give sample depths of 400, 451 and 467 cm without recorded widths. MAR03-25 N3 is at 20/45 cm on two depth conventions. TR172-22 QUEST923/9 has a 0.045 m sample span and LC21/12C/0.940/V a 0.01 m span. Neither independently supersedes the [logged beds](field-20261229/README.md). WP4_GRE_VM06 is an unlocated proximal sample. No additional whole-bed measurement follows from those sample records.
 
 The [receipt](poseidon-provenance.json) identifies the source files. The published articles and full database stay at their hosts.
+
+## Location and attribution sensitivity
+
+Moving D26-129 by 889 m changes the [Single estimate](../../../../eruptions/minoan/README.md) from 32.1950 to 32.1952 km³ and Joint from 30.7543 to 30.7525 km³. The Single 2 cm line still reaches about 554 km east-southeast. The relocated 10 cm bed lies well above the local Single prediction of 3.89 cm. The new point does little to resolve that discrepancy.
+
+The preliminary correlation matters more to the joint result. Omitting the bed gives 32.196 km³ for Single and 32.923 for Joint. If the layer retained the full local fall plus other sediment, treating 10 cm as a ceiling gives 32.221 and 32.849 km³. Neither alternative identifies a phase. The current joint map includes 10.08 km³ of unassigned excess.
+
+Single mean absolute log errors on measurements stay at 0.883 in spatial blocks and 0.941 in the outer quarter to three decimals. Using current splits in both editions, 85 unchanged block measurements and 34 unchanged distal measurements give 0.880 and 0.958 respectively in both fits.

@@ -43,6 +43,24 @@ Use the [GSI aerial mosaic](https://maps.gsi.go.jp/#17/41.36111/141.24650/&base=
 
 Maximum fitted offset is 2.82 target pixels (2.5 m). The unused west end of the fourth structure at (1049,1475) misses (603,369) by 1.28 px (1.2 m). The W and E fixes are roughly 160 and 310 m east of the river mouth, consistent with §§4.1.1–2. The controls lie seaward and mainly west of the cores. Allow roughly 25 m for marker diameter (22–30 px), map datum, local scale and extrapolation. Relative identities follow core codes even where positional uncertainty overlaps. The [receipt](shimokita-provenance.json) records the source and tile hashes. Replay the phase and survey transfer with `PYTHONPATH=.:src python -m benchmarks.phase_sources --verify-companions`.
 
+### How sensitive is the map to one marsh?
+
+Single predicts about 3.39 cm across Sekinehama. It exceeds the conditional 2 cm ceiling at W and the 2–3 cm interval at GS6 and falls below the 5 cm bed at GS2. At GH93-816 it gives 3.20 cm against the apparent 3 cm. These discrepancies cannot determine the sign of recovery bias.
+
+| Retained sections | Single field (km³) | Joint (km³) |
+|---|---:|---:|
+| All except Sekinehama, reproducing the previous fit | 34.50 | 28.50 |
+| All except W and GS3 | 34.72 | 40.56 |
+| All except GS2 | 32.07 | 33.35 |
+| All except GH93-816 | 32.25 | 39.27 |
+| All | 32.30 | 40.17 |
+
+**Unassigned excess accounts for 10.90 of the 11.67 km³ increase in Joint.** P1 moves from 1.74 to 2.59 km³, P2 from 1.86 to 1.79 and unassigned volume from 24.90 to 35.79. The joint tail grows from 11.62 to 16.74 km³ while the Single tail falls from 6.57 to 5.73. The eastern 1 cm contour extends farther into the Pacific in both maps. Maximum WGS84 distance to a published vertex rises from 1,672 to 1,898 km for Single and 1,599 to 1,884 km for Joint. The marsh offers little direct control offshore.
+
+An exploratory check kept one Sekinehama section at a time with all earlier data. In the order W, GS9, GS1, GS6, GS3 and GS2 the joint estimates were 28.29, 28.73, 28.76, 35.72, 28.49 and 33.28 km³. Single ranged from 32.13 to 34.64 km³. The six sections represent real differences over a short distance. Counting them together has substantial influence on extrapolation. The spread is a sensitivity check, with no probabilistic interpretation.
+
+Published Single mean absolute log error on measurements shifts from 0.814 to 0.713 in spatial blocks and 0.646 to 0.717 in the outer quarter. With the current splits applied to both editions, the common measurements give 0.721 to 0.718 (80) and 0.736 in both (17). Joint scores only 76 of 83 eligible block measurements and 8 of 37 minima. At the 73 common scored block measurements, error rises from 0.704 to 0.710. The changed holdout groups and coverage limit comparisons of the published averages.
+
 ## Japan Basin and Misawa · 30 December 2026 UTC
 
 Two new local sections brought the [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/134863493834ab4b48cedc0709c809658c7ea073/data/inputs/b-tm-shimokita-reported.csv) to 80 measurements, 35 ranges, 34 minima and 14 ceilings. Of 163 sections, 125 were complete and 38 partial. The [171 phase rows](https://github.com/siyulai21/tephra-fallout-isopachs/blob/134863493834ab4b48cedc0709c809658c7ea073/data/inputs/b-tm-phases.csv) included the same 15 direct P1 and 28 direct P2 readings as the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/b-tm). Both additions constrain total thickness with unknown phase contributions. [Japanese readings](japan.csv) · [Source and input hashes](shimokita-provenance.json)

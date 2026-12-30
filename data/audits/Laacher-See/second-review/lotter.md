@@ -36,3 +36,21 @@ DataCite searches for “Tephar layer” (the archive spelling), “Tephra layer
 The German search followed “Laacher Bims Mächtigkeit Tuffschicht Bohrung”, “Döberitzer Heide”, “Schwanengrabenrinne”, “Kienfenn”, “Tegeler See” and the Lake Laach spelling through Crossref, DataCite and PANGAEA. [Königseggsee](https://doi.org/10.1594/PANGAEA.54300) attests a pumice tuff but the pollen table supplies no local thickness. Reopen for the original 295 cm log, independent Swiss drive coordinates or RL250 contact photographs. Compare omission of the new German measurement and both Swiss pairs, and the two RL250 endpoint readings. Preserve station dependence when interpreting holdouts.
 
 The source files remain at their hosts. The ledger records observations and interpretations. See the receipt for identifiers, SHA-256 digests and previous input identities.
+
+## Effect of counting individual drives
+
+The [whole-deposit fit](../../../../eruptions/laacher-see/README.md) gives 0.266 cm at Aegelsee, 0.367 cm at Rotsee and 1.10 cm at Schwanengrabenrinne. At Rotsee that prediction fits the RL250 interval but exceeds the 0.2 cm RL300 measurement. Separate cores at one lake provide local replication with shared spatial uncertainty.
+
+| Treatment | Single field (km³) | Joint (km³) |
+|---|---:|---:|
+| Previous edition | 26.797 | 36.695 |
+| Omit all four Swiss drives | 26.710 | 36.522 |
+| Omit AE3 and RL300 | 26.823 | 37.746 |
+| Omit Schwanengrabenrinne | 26.826 | 37.649 |
+| RL250 as 0.1 cm | 26.831 | 37.685 |
+| RL250 as 0.5 cm | 26.823 | 36.472 |
+| All drives, RL250 interval | 26.840 | 36.419 |
+
+The maximum reach of the 0.5 cm line changes from 754 to 751 km for Single and 1,059 to 980 km for Joint, northeast of the vent. Joint includes 33.84 km³ unassigned and only 2.58 in mapped ULST. The outer line depends heavily on unresolved ash. The Swiss profiles carry no independent evidence for separating those contributions.
+
+Mean absolute log error for Single on measurements rises from 0.908 to 0.925 in blocks (38 to 41 measurements) and falls from 0.950 to 0.915 in the outer quarter (four). On unchanged sites with the current splits in both editions, the comparison gives 0.958 to 0.955 (37) and 0.950 to 0.915 (four). Treat the distal comparison cautiously given its small sample.

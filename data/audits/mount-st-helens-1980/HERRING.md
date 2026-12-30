@@ -33,3 +33,19 @@ Compare Table 3.1 as geographic degrees (datum unspecified) with USGS GNIS lake 
 Cross-checking “Mazama ash”, “Dismal Lake” and “Rocky Ridge Lake” in Oregon Scholars' Bank led back to these shallow layers. UW ResearchWorks searches combining “St. Helens”, “1980” and “ash” or “tephra” included the [Lake Roosevelt study](https://hdl.handle.net/1773/3968). It records a May 18 station 3 interruption and optical transparency, with no usable sediment width. [Pollock](https://hdl.handle.net/1773/25009) concerns entrainment in density currents. Skille's station abbreviations without identifiable map positions remain unresolved. Neotoma site lookups gave no independent station fixes.
 
 The [OSDRegistry update](https://github.com/ncss-tech/OSDRegistry/compare/b13c37ebe8de7fe4a455e0fa60f6d0b08686972b...83738bb4d441ea7dcacdfcbe4f73cb32c7f406a1) changed Marlboro and Nankin profiles. It did not resolve the [three earlier NRCS leads](preserved-beds.md). The SoilWeb KSSL requests did not return usable horizon descriptions, USGS Bulletin 1640 and OFR 93-656 returned 403, and OpenAlex throttled requests. These searches leave other pedons and local dates open.
+
+## Sensitivity to the Idaho interpretation
+
+The [whole-deposit fit](../../../eruptions/mount-st-helens-1980/README.md) gives 0.51 cm at Dismal and 0.066 cm at Rocky Ridge. The maximum reach of the 0.5 cm contour moves from 544 to 547 km east-northeast, yet the map misses much of the southern Rocky Ridge deposit. That mismatch alone cannot diagnose focusing or date the layer.
+
+| Treatment | Single field (km³) | Joint (km³) |
+|---|---:|---:|
+| Omit both, prior edition | 1.1522 | 1.0018 |
+| Assume net enrichment and use both as ceilings | 1.1524 | 1.0013 |
+| Omit Dismal | 1.1646 | 1.0044 |
+| Omit Rocky Ridge | 1.1548 | 1.0059 |
+| Both measured beds | 1.1668 | 1.0082 |
+
+The Single tail grows from 0.059 to 0.068 km³. Rocky Ridge accounts for most of the sensitivity to omission. A3 alone maps separately and 0.819 km³ of Joint remains unassigned. Neither new record independently constrains A3.
+
+Mean absolute log error on measurements rises from 1.300 to 1.304 in blocks and 1.738 to 1.770 in the outer quarter. On current splits applied to both editions, the 183 common block measurements give 1.2782 to 1.2784 and the 58 common outer measurements give 1.709 in both. The published increase largely reflects which records are tested. Independent glass analyses and evidence of sediment redistribution would help resolve the disagreement.
