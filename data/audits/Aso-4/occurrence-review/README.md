@@ -38,6 +38,10 @@ CiNii, J-STAGE and OpenAlex searches included 阿蘇4 火山灰, Aso-4 テフラ
 * [Nakajima & Fujii (1998), pp. 372–373](https://doi.org/10.4116/jaqua.37.371) AS1–8 correspond in order to legacy 068, GSJ-AS2, legacy 069, 027, 070, 071, 072 and 073. [Kanauchi (1990), pp. 26–29](https://hdl.handle.net/10291/12858) overlaps legacy 059 at 小川島 and 069 at 鶴島. The 10 cm sampling step and 1 cm slices do not measure the ash bed.
 * [Sase et al. (2004), p. 390](https://doi.org/10.4116/jaqua.43.389) report 5 cm of soil between Kt-6 and Aso-4 at Kawabata. Seek the original bed log. [Lake Kamo, p. 349](https://doi.org/10.15080/agcjchikyukagaku.53.5_340) gives glass abundance at E17, without a defensible bed width. [WB6-T8](https://doi.org/10.4116/jaqua.61.2111) at 1211 cm is the previously reviewed patchy ash at legacy 067.
 
+### Section SPS checks
+
+The preceding 131-site register gives 693.97 km³. Removing Nagate alone gives 696.30. Adding Sgt-2 at W-1 gives 697.57, or 697.54 at W-2 instead, with the same primary settings. The 4 km location ambiguity has little effect at this scale. The terminal contribution rises from 378.50 to 384.80 km³. Using the current spatial blocks for both registers, mean absolute log error at 92 common measured sections rises from 0.987 to 1.028. The outer 26 measured sections change from 0.918 to 0.913. The case still depends strongly on extrapolation.
+
 ## Yamato Bank KT99-14 P-9
 
 **ASO-KT99-14-P9.** [Tsukawaki (2003), pp. 55–59, 62, Figs. 1–3](https://hdl.handle.net/2297/19889) describes a greenish grey ash bed at **310–327 cm below the sea floor**. The difference of 17 cm agrees with the explicit thickness on p. 58. Exclude the 300–310 cm graded transition above it and the 5 mm of olive brown mud below. The 1 cm shard-rich mud at 75–76 cm has no secure assignment. The two ash horizons supply one Aso-4 reading.

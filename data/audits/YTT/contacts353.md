@@ -180,3 +180,9 @@ extraction. Only the readings and interpretation are recorded here.
 | [U1448 visual log](https://publications.iodp.org/proceedings/353/EXP_REPT/CORES/CORU1448.PDF) | `fd6f6907a0ee2c68bc9c79b9967709eebf1e28e94ba2e9cfb611d8c0cf58777b` |
 | [U1446 T14](https://publications.iodp.org/proceedings/353/EXP_REPT/TABLES/353_106/353_106_T14.CSV) | `5477801d2d4e67a5ac7a79dae5131312a3ae031bc3291666686733dacf89b451` |
 | [U1447 T18](https://publications.iodp.org/proceedings/353/EXP_REPT/TABLES/353_107/353_107_T18.CSV) | `b80d8ba1b0d22981933ca03e017bdac1bc96abc09aed90e3d0be59b516d59ee9` |
+
+## Contact sensitivity
+
+The primary section SPS volume changes from 1,496.08 to 1,492.41 km³. With all other readings and settings fixed, dropping both companion holes gives 1,499.05 km³. Taking the two thinner contact choices as points gives 1,489.58 and taking both thicker ones gives 1,495.45. Omitting N006 gives 1,488.42. These alternatives test contact placement and retention separately.
+
+On the same revised spatial blocks, mean absolute log error at 64 common measured sections rises from 1.757 to 1.766. The original eight intervals also worsen slightly (1.764 to 1.773). Adding the two new ranges lowers the reported interval average to 1.480 through the change in membership. K04 and T024 enter whole-section validation as minima. Their held-out log violations are 0.437 and zero respectively.

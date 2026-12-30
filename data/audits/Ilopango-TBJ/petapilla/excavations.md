@@ -44,3 +44,21 @@ The tentative **B+D, E, G** subdivision in Pozo 25 follows the authors' local fa
 OpenAlex, the Guatemala archaeology symposium volumes at Mesoweb and Asociación Tikal, Kyoto University of Foreign Studies' archive and the available paper collection were checked with author names and terms including `Tazumal ceniza TBJ`, `excavaciones Shibata Tazumal TBJ pozo` and `タスマル イロパンゴ 火山灰`. The Spanish field descriptions were compared with the Japanese synthesis and its pit captions. A search for the Murano report and a gazetteer check for Peliada failed to supply a stronger trench position. The [OpenStreetMap comparison](https://www.openstreetmap.org/#map=14/13.261/-88.701) was a check on names only (© OpenStreetMap contributors). No map contours supply any bed depth. The cited articles are retained by URL and digest only.
 
 As a joint sensitivity, remove the two coastal proxies and five additional excavation IDs and collapse L1–L4 back to the one ≥17 cm observation. This exactly restores the previous 168-site survey and 183-section interpretation. An isolated regrouping of the five extra logs affects only a section-based analysis. The new proxies add two nominal 30 cm measurements in the same coastal sector. Their shared location uncertainty precludes treating their coordinates as independent GPS fixes.
+
+## What controls the change?
+
+Using the same primary section SPS settings throughout gives the following bulk volumes. The omission runs retain the four Pozo 19 readings. The earlier register supplies the combined reversal.
+
+| Evidence | Single km³ | Joint km³ |
+|---|---:|---:|
+| Previous register | 56.67 | 71.29 |
+| Current register | 73.79 | 86.16 |
+| Omit El Espino and Peliada | 57.80 | 92.37 |
+| Omit all five added excavation profiles | 60.52 | 77.95 |
+| Omit only the two additional Casa Blanca profiles | 64.59 | 86.51 |
+| Omit only the three additional Tazumal profiles | 61.14 | 100.66 |
+| Omit only Pozo 25 | 72.97 | 86.56 |
+
+The Single terminal extrapolation grows from 25.86 to 39.25 km³. Both groups matter. Their effects interact even though the survey has only two new positions. In Joint the tail rises from 50.77 to 68.09 km³ and unassigned fallout accounts for 67.03 of the 86.16 km³. These are overlapping descriptions of the volume. The response to omitting the coastal sites changes sign between models. Neither increase establishes more fallout from a particular named phase.
+
+Using the current four spatial blocks for both registers and scoring only the 64 common measured sections, mean absolute log error changes from 1.415 to 1.409 for Single and 1.545 to 1.472 for Joint. All pits at a shared position stay in one fold. In the outer quarter, the same 30 measured sections give 1.563 to 1.330 and 1.431 to 1.405. The two outer intervals worsen for both fields. Prediction at distant stations remains uncertain.

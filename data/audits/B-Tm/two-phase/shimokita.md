@@ -39,6 +39,12 @@ CiNii, J-STAGE and OpenAlex searches included B-Tm 青森, 三沢市 イベン�
 * [Nanayama et al. (2009), pp. 251–252 and Figs. 3, 5](https://doi.org/10.5575/geosoc.115.249) describe mixed B-Tm and Ma-b in LM-G1 at Gakkarahama (43.178886 N, 145.347856 E). The 50 mm sampling tube limits the sampled mixed layer only. Do not transfer that limit to total fallout or the Nanbuto Shig trench (43.321764 N, 145.618314 E).
 * [Kabari west](https://doi.org/10.1371/journal.pone.0298720) repeats the 1–2 cm at naka-31. No separate eastern thickness emerged. [Sawada et al. (2018)](https://fukuoka-u.repo.nii.ac.jp/record/4509/files/S4802_0043.pdf) date wood in the Unit H lahar. Exclude the schematic column and isopachs from the field observations.
 
+### Section SPS checks
+
+The previous register gives 33.55 km³ for Single and 35.20 for Joint. The full register including the two new beds gives 34.50 and 28.50. Just 3.60 of the new joint estimate is assigned to P1 and P2 together. With other evidence and settings fixed, dropping GH93-816 gives 30.68 and 28.38, while treating it as a 3 cm minimum gives 34.55 and 28.63. Dropping Misawa gives 33.63 and 27.28. Capping it at 9 cm gives 33.59 and 27.27.
+
+On 79 common measured sections using the revised spatial blocks, Single mean absolute log error rises from 0.816 to 0.823 while Joint falls from 0.775 to 0.755. The outer intervals worsen in both fields as the sample rises from 12 to 13. Transport, scour and the proportion of unassigned ash limit interpretation.
+
 ## Mt Chubetsu, central Hokkaido · 29 December 2026
 
 [BT-CHU8](japan.csv) adds a **1 cm** bed in alpine black soil. The nearest previous section, Kn-3, lies 112.6 km away. The survey then contained 79 measurements, 34 ranges, 34 minima and 14 ceilings. Of 161 sections, 123 were complete and 38 partial. The 169 phase rows included 15 direct P1 and 28 direct P2 readings.

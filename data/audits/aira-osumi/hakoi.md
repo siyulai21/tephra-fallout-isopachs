@@ -39,3 +39,15 @@ SHA-256 of the linked J-STAGE PDFs in order of citation
 - Nakagawa — `8297ca2c8103d012fdd12f835423bc29d75457bd94a5c1678d7616db4bdaa0ae`
 - Nakajima — `d6610fe6e93a02b375418412b10f0c06a97886bdcb0acd45d227225f3c1a7efa`
 - Kawai — `0ea307e69772bb9de4eb989535f18ef2aa4ccdc5c0840760b29178ecde44973b`
+
+## Influence on the reconstructed deposit
+
+With the primary section SPS settings, Single falls from 296.91 to 281.75 km³ and Joint from 299.89 to 289.07. The Single tail beyond the last supported contour falls from 116.34 to 95.32 km³. The fitted 3.04 cm at Hakoi still exceeds the logged 0.7–1.0 cm. Outer-quarter mean absolute log distance for ranges rises from 0.021 to 0.318 (three to four sections). On the three original intervals held out at the same revised split it stays at 0.0535. The measured outer-quarter error falls from 0.571 to 0.526, but the composition changes. On the 51 common measurements the two fits agree to four decimals (0.5392).
+
+| Alternative with other evidence fixed | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit Hakoi | 297.29 | 297.37 |
+| Omit both Oda sections | 307.08 | 288.60 |
+| Keep OD1 as a 15 cm ceiling | 281.79 | 288.31 |
+
+Oda constrains the shape of the Single field even though the OD1 qualifier has little effect. Omission effects interact and cannot be added.

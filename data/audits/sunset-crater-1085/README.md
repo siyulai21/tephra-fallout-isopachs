@@ -229,6 +229,14 @@ marked.save(source / "contacts.png")
 
 `python -m pytest -q tests/test_minimum_fitting.py -k sunset` replays the station transform, minutes, UTM controls, log arithmetic, phase identities, joins, archive split and file digests. `python -m benchmarks.minimum_fit_inputs --bed-sums sunset-crater-1085` checks the declared sums and derived fitting bytes.
 
+## Revised pit sensitivity · 30 December 2026
+
+With section SPS, Single changes from 0.675 to 0.665 km³ and Joint from 0.449 to 0.494. The small net Single change masks a shift in extrapolation from 0.183 to 0.368 km³. Only three complete sections constrain its scale. The two grouped residuals supply no independent thickness for UpperAsh or a given intervening fall.
+
+Holding the other inputs and settings fixed, omitting the two residuals and treating SC006 and SC012 as partial gives 0.701 and 0.527 km³ respectively. Assuming intact roofs at SC001, SC014, SC028 and SC029 gives 0.692 and 0.462. Also forcing SC034 complete at the exposed base gives 0.678 and 0.453. The latter is a historical comparison contradicted by the log.
+
+For the same three measured sections and current spatial blocks, mean absolute log error shifts from 0.737 to 0.591 for Single and 0.512 to 0.548 for Joint. For the 96 common minima the corresponding violations change from 0.174 to 0.151 and 2.014 to 1.946. The outer 21 common minima worsen for Single (0.087 to 0.131). The joint field still underpredicts many lower bounds. Do not use the change from eight measured sites to three as a measure of improvement.
+
 ## Earlier survey sensitivity · 27 December 2026
 
 The three additional preserved minima lower the published Steered Phase Shapes estimate from 0.4325 to **0.4142 km³**. The field gives 2.81, 4.57 and 5.00 cm at NRCS-103, 104 and 115. The 3 cm minima enter the fit as points. The diagnostic estimate shifts from 0.4323 to 0.4140 km³. Omitting the three new pits individually gives 0.4145, 0.4186 and 0.4224 km³ in survey order.
