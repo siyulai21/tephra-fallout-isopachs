@@ -31,10 +31,10 @@ Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.6294 | 51.1% |
-| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04799 | 39.2% |
-| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.2264 | 41.7% |
-| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.3549 | 58.7% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.6 | 49.7% |
+| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04804 | 39.2% |
+| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1947 | 35.8% |
+| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.3572 | 58.7% |
 
 No separate excess map is supported. A subtotal can omit fallout. Each dated observation constrains one explosion and supplies at most a minimum for the sequence. The June station logs refine Finger Lake and Manley Hot Springs. September ash at Willow West and Tahneta Pass extends coverage, with an uncertain depth at Tahneta. These records cannot establish a positive residual of known thickness.
 

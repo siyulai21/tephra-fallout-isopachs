@@ -134,7 +134,7 @@ def survey_template(table, *, resolution=(289, 480), ring_support=True):
     return sections, mesh, reference
 
 
-def prepare(table, *, resolution=(193, 240), split=None, exclude=(), named_directional=False):
+def prepare(table, *, resolution=(193, 240), split=None, exclude=(), named_directional=True):
     """Fit every owner at its own locations. Withhold an unresolved terminal band."""
     sections, mesh, reference = survey_template(table, resolution=resolution)
     named, failed = [], []

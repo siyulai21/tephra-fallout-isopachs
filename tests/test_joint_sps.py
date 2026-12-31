@@ -20,14 +20,14 @@ def case(slug):
     return read_phases(data_directory()/row["phases_file"])
 
 
-def test_joint_uses_the_directional_single_field_only_for_the_reference(monkeypatch):
+def test_previous_joint_fit_keeps_directional_support_on_the_reference(monkeypatch):
     calls = []
 
     def record(self, label, data, subtotals=None, *, ring_support=False):
         calls.append((label, ring_support))
 
     monkeypatch.setattr(templates.Mesh, "one", record)
-    templates.prepare(case("mount-st-helens-1980"))
+    templates.prepare(case("mount-st-helens-1980"), named_directional=False)
     assert calls[0] == ("Survey", True)
     assert len(calls) > 1
     assert all(label != "Survey" and not enabled for label, enabled in calls[1:])
@@ -45,7 +45,7 @@ def test_named_directional_uses_only_the_package_training_rows(monkeypatch):
     for _, mask in folds(table):
         train = table.select(~mask)
         calls.clear()
-        templates.prepare(train, named_directional=True)
+        templates.prepare(train)
         assert calls.pop("Survey")[0]
         packages = templates.packages(train)
         assert calls.keys() == packages.keys()
@@ -55,6 +55,26 @@ def test_named_directional_uses_only_the_package_training_rows(monkeypatch):
             np.testing.assert_array_equal(xy, packages[label].xy)
             assert not set(map(tuple, xy)).intersection(map(tuple, table.data.xy[mask]))
     assert any(has_package)
+
+
+def test_split_bed_uses_one_directional_fit_and_falls_back_with_the_same_policy(monkeypatch):
+    table = case("mazama")
+    calls = []
+
+    def split(data, latitude, bearing, xy, *, ring_support=False):
+        calls.append(("split", ring_support))
+        raise ValueError("Need positive support on both sides of the proposed split")
+
+    def record(self, label, data, subtotals=None, *, ring_support=False):
+        if label == "LPU":
+            calls.append((label, ring_support))
+
+    monkeypatch.setattr(templates, "split_unit", split)
+    monkeypatch.setattr(templates.Mesh, "one", record)
+    options = scenarios("mazama")["split"]
+    templates.prepare(table, **options)
+    templates.prepare(table, named_directional=False, **options)
+    assert calls == [("split", True), ("LPU", True), ("split", False), ("LPU", False)]
 
 
 def test_named_directional_keeps_the_reference_and_residual_fit_separate(monkeypatch):
@@ -68,7 +88,7 @@ def test_named_directional_keeps_the_reference_and_residual_fit_separate(monkeyp
     from src.empirical_isopach.joint_sps.evidence import reconstruct
     monkeypatch.setattr(templates.Mesh, "one", observe)
     _, single, base, model, _ = reconstruct(case("mount-st-helens-1980"),
-                                            resolution=(161, 240), named_directional=True)
+                                            resolution=(161, 240))
     assert base.reference.field is single.components[0].field
     assert model.prior_km3 == single.volume_km3
     assert calls[0] == ("Survey", True)

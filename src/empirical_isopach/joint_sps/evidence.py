@@ -16,7 +16,7 @@ from .templates import certain, resolve
 
 
 POLICY = "sps-section-exposure-v1+ring-support-v1"
-JOINT_POLICY = POLICY + "+known-beds-v1+shared-shape-v1"
+JOINT_POLICY = POLICY + "+known-beds-v1+shared-shape-v1+named-ring-support-v1"
 
 
 def _reserves(table, owners):
@@ -374,13 +374,14 @@ def survey(component):
 
 
 def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True,
-                named_directional=False):
+                named_directional=True):
     """Fit both section products from one training register.
 
     Return the reduction, single field, pre-update joint fit, final joint fit
     and decisions. A missing supported field stays absent in held-out folds.
-    Set named_directional to test the survey's directional penalty separately
-    on each directly observed named package. The joint operators stay fixed.
+    Each named package uses its own directional evidence by default. Set
+    named_directional=False to replay the earlier joint method, retaining
+    directional support for the single-field reference in both editions.
     """
     prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude,
                            named_directional=named_directional)
