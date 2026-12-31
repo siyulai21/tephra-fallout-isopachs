@@ -55,12 +55,14 @@ async function createGlobe(repo) {
   const empty = {type: "FeatureCollection", features: []};
   map.addSource("contours", {type: "geojson", data: empty, tolerance: 0});
   map.addLayer({id: "contours", type: "line", source: "contours",
-    layout: {"line-join": "round"}, paint: {"line-color": ["get", "color"], "line-width": 2.5}});
+    layout: {"line-join": "round"}, paint: {"line-color": ["get", "color"], "line-width": 1.5}});
+  // Mute the basemap only while viewing an eruption. Keep labels crisp.
+  const muted = {"raster-saturation": -0.68, "raster-brightness-min": 0.22};
   function terrain() {
     const z = map.getZoom();
     const online = navigator.onLine;
     const street = base.value === "street" && online && !failed.has("street");
-    toggle("street", street, remote.street, "raster", "contours");
+    toggle("street", street, remote.street, "raster", "contours", event ? muted : {});
     toggle("labels", base.value === "labels" && online && !failed.has("labels"),
       remote.labels, "raster", "contours");
     const above = map.getLayer("labels") ? "labels" : "contours";
@@ -81,7 +83,7 @@ async function createGlobe(repo) {
       toggle(tile.name, !street && z >= [3,6,9][i], {
         type: "image", url: "terrain/" + tile.name + ".webp",
         coordinates: [[w,n],[e,n],[e,s],[w,s]]
-      }, "raster", under);
+      }, "raster", under, muted);
     }
   }
   map.on("error", e => {
@@ -100,6 +102,11 @@ async function createGlobe(repo) {
     if (next === event) return;
     for (const tile of event?.terrain || []) toggle(tile.name, false);
     event = next;
+    for (const id of ["world", "street"]) {
+      if (!map.getLayer(id)) continue;
+      for (const [property, value] of Object.entries(muted))
+        map.setPaintProperty(id, property, event ? value : 0);
+    }
     terrain();
   }};
 }
