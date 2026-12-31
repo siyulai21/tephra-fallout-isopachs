@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 31 December 2026 UTC · Expansion
 
-[Field contacts and map checks](../../data/audits/field-contacts-2026-12-31.md) cover 28 new sections, 21 eroded B beds at El Chichón and ten Bishop reports outside the fit. Taupō falls from 45.49 to 27.47 km³. Resolve TAN0810 ash boundaries, especially 6 and 11–13. Using only minima gives 39.63 km³. Akutan rises from .51 to 1.32 km³. Seek southern controls, check W67 and distinguish Nateekin W76 from K216. Spurr's September log drives the joint increase. Check its basal sand and seek eastern measurements beyond S-46. For Bishop, tie Burmester's depth to the original log before using its 30 cm.
+[Field contacts and map checks](../../data/audits/field-contacts-2026-12-31.md) cover 28 new sections, 21 eroded B beds at El Chichón and ten Bishop reports outside the fit. Taupō falls from 45.49 to 27.47 km³. Resolve TAN0810 ash boundaries, especially 6 and 11–13. Using only minima gives 39.63 km³. Akutan rises from .51 to 1.32 km³. Seek southern controls, check W67 and distinguish Nateekin W76 from K216. Spurr's September log drives the joint increase. Check its basal sand and seek eastern measurements beyond S-46. First add the newly returned [2 cm Rock Garden bed](../../data/audits/taupo-oruanui/PACIFIC.md#rock-garden) to Ōruanui. Keep the redeposited 3 cm separate. For Bishop, tie Burmester's depth to the original log before using its 30 cm.
 
 ## Handover on 31 December 2026 UTC · Discovery
 

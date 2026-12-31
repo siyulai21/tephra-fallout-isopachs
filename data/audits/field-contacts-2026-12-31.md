@@ -12,6 +12,10 @@ The five revised registers add **28 sections** (six measurements, eleven ranges 
 * [Taupō land logs](taupo-232/BARKER.md#four-land-sections) · Four mapped 2–3 cm Y6* bands give two complete sites and two minima for the local succession. [TAN0810](taupo-232/BARKER.md#tangaroa-short-cores) · Use only the mapped ash bands in SM2.01–02. Allow for scour at 2, 3, 9 and 10. Intervals at 6, 11, 12 and 13 rely on preservation of both boundaries and include scale uncertainty. The correlations at 11 and 13 are indirect. The other beds in these columns, reworked sediment and related occurrences are recorded in the case audit.
 * [Bishop Tuff](bishop-tuff/README.md#newly-located-reports) · Seven Tecopa profiles, Pico 24, Whitney Mesa and Burmester have location estimates. Sediment mixing, missing widths or uncertain core ties prevent independent fall readings. In particular, resolve the 86 m pick against BUR-313.4 through BUR-317.2 before using the 30 cm report. The Saltair ceiling survives the original table check. [Chalfant](bishop-tuff/README.md#saltair-and-the-returned-field-records) has no demonstrated common datum for subtracting the quarry face from the excavation.
 
+### Papers received after the catalogue build
+
+[Zeeden et al.](bishop-tuff/README.md#ventura-and-offshore-sample-checks) confirm five chemical samples at four holes. The two Bishop widths stay unchanged. [Schwarze et al.](taupo-oruanui/PACIFIC.md#rock-garden) distinguish 2 cm of primary Ōruanui ash from a separate redeposited 3 cm. Retain the 2 cm reading for the next expansion. The second drill site supports the prior [Onepuhi interpretation](whakamaru-rangitawa/README.md).
+
 ## How the fields changed
 
 Comparison against bd8ac284 with the inputs in 8269c577 and 1ba01835. Bulk volumes in km³ use the current Steered Phase Shapes reconstruction. Scores are mean absolute log distances on four geographic blocks and the outer quarter. Lower is better. Spurr uses one-sided shortfalls at minima because it has no measured totals. Other rows use measured totals. Paired columns score only unchanged sections, holding out the same current test sites in both editions. Numbers in parentheses are paired counts. These are overlapping development checks.
@@ -31,7 +35,7 @@ The outer Taupō fold withholds all twelve additions. The published outer deteri
 
 ### Sensitivity to interpretation
 
-These exploratory exclusions and alternative bounds use the same method and all other current evidence. They show leverage, not confidence limits. Values in pairs give Single and Joint in km³.
+These exploratory exclusions and alternative bounds use the same method and all other current evidence. They measure sensitivity. Values in pairs give Single and Joint in km³.
 
 * **Taupō.** Leave out the eight TAN cores and obtain 46.65 and 39.61. Leave out only Matakaoa (9–13) and obtain 34.36 and 33.32. Dropping only the indirect correlations gives 30.31 and 28.04. Dropping only core 6 gives 31.34 and 26.54. If all four intervals preserve only minima, the estimates rise to **39.63 and 43.78**. The detailed MD06 descriptions show why reading just the coloured bands could miss part of a deposit. Seek independent contacts at the TAN sites. Excluding the four Y6* sites instead gives 26.89 and 23.40, and counting all four as partial gives 26.46 and 22.63. Single's extrapolated volume falls from 25.18 to 15.88 km³ but still contributes 58%.
 * **Akutan.** The fitted terminal rate drops from .0599 to .0219 per km at a 1.68 cm join. The tail grows from .056 to .316 km³ (24% of the new estimate). Removing W81, W65 or W59 individually gives 1.239, 1.394 or 1.428. Removing both coast estimates W67 and WHS gives 1.237. The increase survives these checks.
@@ -62,7 +66,7 @@ One main loop each. The table gives rounded fine-grid positions and angles in de
 
 * **Keep the six indentations.** All recur at the transition from the June to September arm. At similar radii J-07 has 1 cm to the north, S-09 has 1 cm east and S-10 just 0.10–0.15 cm on the intervening bearing. S-08 has 0.10–0.20 cm between J-04 (2 cm) and the eastern sector. These support different axes. The higher S-07 (4–6 cm) and G-S argue against reading a sharp local boundary literally. The 2 cm turn now also crosses 20° at 1%. The thin checks are the strongest, reaching about 103° at .067 cm.
 * **Keep the eastern turns as plume shape.** September supplies .10, .24, .45, .85, 1.74 and 3.34 cm at the six Joint caps. The previous .1 cm tip lay near (574,91). Both 2 and 4 cm now cross 90° in Joint and 4 does in September. S-37, S-38, S-42 and S-44 support continued transport east but sit north of that axis. S-38 has .6–.7 cm against .18 fitted. S-46 has .2 cm at (328,109). The .1 cm cap is a thin diagnostic beyond that control. Its exact reach is unconstrained. Seek eastern and crosswind thicknesses before treating it as a boundary.
-* **Keep the three western closures as geometric returns.** The opposing end of the long narrow September lobe closes close to the vent even at low thickness. The .5 cm western run newly exceeds 90°. The repeated broad-chord turn disappears at the shorter chords, with no detached region or alternating scallops. The western flank lacks comparable station control and needs direct observations.
+* **Keep the three western closures as geometric returns.** The opposing end of the long narrow September lobe closes near the vent even at low thickness. The .5 cm western run newly exceeds 90°. The repeated broad-chord turn disappears at the shorter chords, with no detached region or alternating scallops. The western flank lacks comparable station control and needs direct observations.
 
 ### Taupō
 
