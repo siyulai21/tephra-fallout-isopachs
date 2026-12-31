@@ -593,16 +593,16 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert p["P80-06"]["Limit_cm"] == "20" and p["P80-78"]["Limit_cm"] == "130"
     for r in inv.rows(inv.TAUPO / "wairoa.csv") + inv.rows(inv.TAUPO / "deep-pits.csv"):
         assert p[r["EvidenceID"]] == r
-    assert len(p) == 1384 and len({r["SectionID"] for r in p.values()}) == 321
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 319
+    assert len(p) == 1386 and len({r["SectionID"] for r in p.values()}) == 322
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 320
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1080, "interval": 89, "upper_limit": 76, "lower_limit": 139}
+        "measurement": 1082, "interval": 89, "upper_limit": 76, "lower_limit": 139}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 18 + len(pullar) and not strict.assumed_totals
-    assert design(table, names).unresolved == ("TP-E4",)
+    assert len(strict.unresolved) == 19 + len(pullar) and not strict.assumed_totals
+    assert design(table, names).unresolved == ("TP-E4", "TP-LT24-Y6star")
     assert len(design(table, names).assumed_totals) == 17 + len(pullar)
     pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
@@ -642,12 +642,15 @@ def test_taupo_offshore_and_lake_contacts():
         assert bed["SectionCompleteness"] == ("complete" if start else "partial")
         assert survey[key]["Thickness" if start else "Limit_cm"] == str(stop - start)
     assert phase["TP-E4"]["PhaseAttribution"] == "ambiguous"
-    assert phase["TP-LT24"]["Phases"].split("+") == (
-        "Y2+" + inv.HATEPE + "+" + inv.ROTONGAIO + "+" + inv.PLINIAN + "+umbrella").split("+")
-    for key, value in (("TP-E4", "0.6"), ("TP-LT24", "6")):
+    assert phase["TP-LT24"]["Phases"] == "+".join(("Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN))
+    late = phase["TP-LT24-Y6star"]
+    assert late["Phases"] == "umbrella" and late["PhaseAttribution"] == "ambiguous"
+    assert late["SectionID"] == "TP-LT24" and late["Thickness"] == "1"
+    assert phase["TP-LT24"]["Thickness"] == "6" and "TP-LT24-Y6star" not in survey
+    assert phase["TP-WAI"]["Phases"] == "+".join(("Y2", inv.HATEPE, inv.PLINIAN, "umbrella"))
+    for key, value in (("TP-E4", "0.6"), ("TP-LT24", "7"), ("TP-WAI", "20")):
         assert phase[key]["SectionCompleteness"] == "complete"
-        assert survey[key]["Kind"] == "measurement"
-        assert survey[key]["Thickness"] == phase[key]["Thickness"] == value
+        assert survey[key]["Kind"] == "measurement" and survey[key]["Thickness"] == value
 
 
 def test_taupo_soil_profiles_stop_in_ash():
@@ -669,10 +672,10 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 312
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 313
     assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 263, "measurement": 16, "interval": 2, "upper_limit": 31}
+        "lower_limit": 263, "measurement": 17, "interval": 2, "upper_limit": 31}
     for key, inches in (("KR", 6), ("WT", 4), ("RR", 4), ("AE", 8)):
         item = survey["PA65-" + key]
         assert item["Kind"] == "measurement"

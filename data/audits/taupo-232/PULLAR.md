@@ -2,7 +2,7 @@
 
 [31 sections and pixel readings](pullar.csv) · [3–22](pullar-1.png) · [27–92](pullar-2.png) · [Full numbered profiles, Fig. 8](https://digitallibrary.landcareresearch.co.nz/digital/api/collection/p20022coll2/id/165/download#page=48) · [Section register](../../inputs/taupo-232-phases.csv)
 
-[W. A. Pullar (1980), *Tephra and loess cover deposits on Kaingaroa Plateau including detailed lithology of Upper Taupo Pumice*, NZ Soil Bureau Scientific Report 44](https://doi.org/10.7931/DL1-SBSR-44), pp. 12, 16–17, 22, 48–65. The two sheets of extracts from Fig. 8 retain the printed numbers and labels. I rendered the scan in grey, cropped it and added separate margin marks and text. The source and excerpts are available under [CC BY-NC 3.0 NZ](https://creativecommons.org/licenses/by-nc/3.0/nz/). [Scan digest and earlier input hashes](hikurangi-provenance.json).
+[W. A. Pullar (1980), *Tephra and loess cover deposits on Kaingaroa Plateau including detailed lithology of Upper Taupo Pumice*, NZ Soil Bureau Scientific Report 44](https://doi.org/10.7931/DL1-SBSR-44), pp. 12, 16–17, 22, 48–65. The two sheets of extracts from Fig. 8 retain the printed numbers and labels. I rendered the scan in grey, cropped it and added separate margin marks and text. The source and excerpts are available under [CC BY-NC 3.0 NZ](https://creativecommons.org/licenses/by-nc/3.0/nz/). [Scan digest and earlier input hashes](barker-provenance.json).
 
 ## What a ceiling means
 

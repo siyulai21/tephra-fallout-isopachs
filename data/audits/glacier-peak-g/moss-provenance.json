@@ -2,16 +2,16 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "4829c122fae57b97e986c2fa4b2a7b1db8b3fd822f141bbe9b4ede4037f903b3"
+      "sha256": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792"
     }
   },
-  "fitting_sha256": "a6257e920013985551f150092fa6e501dc6d3935bbecbd34f1ff07139da92039",
-  "rows_fitted": 59,
-  "distinct_fitted_coordinates": 57,
+  "fitting_sha256": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
+  "rows_fitted": 60,
+  "distinct_fitted_coordinates": 58,
   "reported_events": {
     "upper_limit": 15,
     "measurement": 31,
-    "interval": 8,
+    "interval": 9,
     "lower_limit": 5
   },
   "vent_lonlat": [
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 54,
+      "complete": 55,
       "partial": 5
     },
     "phase_rows": {
-      "complete": 55,
+      "complete": 56,
       "partial": 5
     }
   },
@@ -60,7 +60,8 @@
     "NT-49414",
     "NT-49416",
     "NT-46292",
-    "NT-46730"
+    "NT-46730",
+    "MLC-T485"
   ],
   "source_sha256": {
     "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
@@ -153,16 +154,23 @@
     "Spaulding 2020 extracted text bsupp.txt": "08b82577a443cedbef2b8cf816d10ed562daef7750b0d0d5057c60ce9537e5af",
     "Krause 2015 dissertation metadata, OpenAlex W1925299442": "bdc4fcc9734e0261d4077536bf127fd6eb18ae7d6bea1718c2b17f1cc50fba7b",
     "Neotoma v2 downloads/59052": "ba2909f7378858067ea996c0672c4165e56d68ed026b2b9178a7cd7b8746d428",
-    "Neotoma v2 downloads/59054": "879c702a1dc67702a88efa1449103cfa1a25f42f0b17a0ae6d3c68fed73d5ffe"
+    "Neotoma v2 downloads/59054": "879c702a1dc67702a88efa1449103cfa1a25f42f0b17a0ae6d3c68fed73d5ffe",
+    "Egan et al. 2016 accepted manuscript": "30da3627b1202233f6d095d8386dd737eea6eb2727633d6fc8d3eb9150717ff0",
+    "Karsian 1995 thesis": "997bdeb0f44e5f0b177dba22dc3fdaa07d4e3c554d60b4b4f2477287ae214619"
   },
   "files": {
-    "inputs/glacier-peak-g-reported.csv": "4829c122fae57b97e986c2fa4b2a7b1db8b3fd822f141bbe9b4ede4037f903b3",
-    "inputs/glacier-peak-g-phases.csv": "767637f586057d670c33b32168dd907a76c55d89d7808e08d034214db4e450a5",
     "audits/glacier-peak-g/stations.csv": "cc7dec360f032ae6935b95cd2603c5691c12a414441d5bb73a8da71252369b43",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
     "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
     "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
-    "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b"
+    "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b",
+    "inputs/glacier-peak-g-moss-reported.csv": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792",
+    "inputs/glacier-peak-g-moss-fitting.csv": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
+    "inputs/glacier-peak-g-phases.csv": "6b9a8cfda2ab93fc027cb8258c3ebc26c6be18b3356ff5f2bcef4762effa412e"
   },
-  "accounts": "audits/glacier-peak-g/README.md"
+  "accounts": "audits/glacier-peak-g/README.md",
+  "previous_audit": "audits/glacier-peak-g/provenance.json",
+  "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
+  "phase_register": "inputs/glacier-peak-g-phases.csv",
+  "phase_sha256": "6b9a8cfda2ab93fc027cb8258c3ebc26c6be18b3356ff5f2bcef4762effa412e"
 }
