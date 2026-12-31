@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Paetahi.a
+
+[Paetahi.a](../../data/audits/taranaki-paetahi-a/README.md) has 19 beds at nine locations. Check the duration of the Tihi Road East break and the top of Allen Road when field descriptions become available. Preserve the lower, middle and upper readings. Single relies on 90% extrapolated volume and neither field supports spatial holdouts. Revisit Eltham correlations only with a core splice and bed-specific tie.
+
 ## Handover on 31 December 2026 UTC · Cores and walls
 
 [Seven eruptions](../../data/audits/core-and-wall-evidence-2026-12-31.md) gain 17 net sections. Keep the eleven Kikai wall sections together in spatial checks. The single volume changes sharply with their combined minima. Bishop PICO-15 is a conditional marine ceiling. The GH89-4 station names retain legacy IDs and unknown thicknesses.
-
-## Handover on 31 December 2026 UTC · Field sections
-
-[75 new sections and four revised logs](../../data/audits/field-sections-2026-12-31.md). Check the Bishop correlations south of Long Valley. The single estimate falls from 322 to 169 km³ with two offshore ceilings. Check vegetated sites around Lengai 112 and the completeness of the two logs. For Aira, verify Lake Biwa BB55 and seek evidence of local AT1 pinch-out.
 
 ## Session cadence
 
