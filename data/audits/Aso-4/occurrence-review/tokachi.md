@@ -48,3 +48,51 @@ Measured loss shifts from 1.611 to 1.624 in geographic blocks, 1.862 to 1.807 in
 | Outer distance band | 2.268 (24) | 70.8% | 3.732 (1) | 0.012 (2) | 2.821 (5) |
 
 Measured loss is mean negative log predictive density. Lower values indicate better predictive performance. The coverage column uses measurements only.
+
+## Rakko and the Tokachi loam
+
+[Ooi, Tsuji & Minaki (1996), pp. 6–8, Figs. 1–4](https://doi.org/10.34596/hisbot.4.1_5)
+report a **12 cm** orange bed 15 cm below the top of the lower brown peat.
+Bubble-wall glass and the lack of a second thick glassy bed in the formation
+support their Aso-4 assignment. Wood lies beneath it. The higher K-M pumice
+is separate. The type locality is on the right bank of the Rakko River at
+Hiroo. The 12 cm is thickness, the 15 cm is burial relative to a peat contact.
+
+Figure 1 places the exposure much closer to 6e than the coordinates in
+the text suggest. Render p. 6 with a 1,530 px long edge, crop from (100,82).
+The dot (521,249) lies about 131 px west and 105 px north of the road bridge.
+The kilometre scale is about 111 px. On the [GSI map](https://maps.gsi.go.jp/#14/42.3212/143.3074/)
+the bridge is near (443,467) from the upper left of standard tile 14/14713/6061.
+At 7.06 m/px the offset gives (276,333), about **42.321° N, 143.307° E**.
+Treat this as a reach, allowing several hundred metres for bridge alignment,
+registration, dot width and the historical base. The printed 42°19′ N,
+143°16′ E falls about 3.4 km west. The mapped estimate is only 0.46 km from
+ASO-LEGACY-044 (Biraotori), well within the ambiguity of the older locality.
+
+Retain the **10 cm** site 6e once and preserve 12 cm as an alternative.
+The [HK-20 note](jaqua-field-guide.csv) refers to a coastal exposure, but
+the guide covers multiple cuts. The [independent Tōya review](../../toya/outcrops.md)
+distinguishes the Biraotori square from the port arrow. Neither this discrepancy
+nor the two-centimetre difference establishes distinct Aso-4 walls. Do not
+combine readings into a range without demonstrating the same wall.
+
+[Yoshinaga (1995), pp. 346–351, Figs. 2–4](https://doi.org/10.4116/jaqua.34.5_345)
+identifies Hiroo Pumice I (HP-I) as Aso-4. See the [matched columns](../../toya/tokachi-loam.md)
+for locators and the deeper HP-IV. Read the glass pattern (6) between RP-IV
+and HP-IV, excluding the pumice and scoria symbols.
+
+* At Kōnan, Sakashita and Nakanokawa the HP-I line reaches isolated bodies.
+  Sakashita Fig. 3 independently labels a lens. At Monbetsu the broad-looking
+  band in Fig. 2 resolves into separate pockets in the detailed Fig. 4.
+  Neither lens thickness nor the loam between pockets bounds a continuous
+  primary sheet where erosion and concentration are both possible.
+* At Nakarakko the ash symbols against the boundary below RP-IV lack
+  an independent firm contact pair. At Rakko the tied peat horizon is
+  another candidate for the Biraotori record. At Toyoni the correlation
+  beyond the pumice is insufficient to read an independent HP-I width.
+  Preserve the occurrences and candidate ties without adding a second
+  local depth. The finer HP-II and HP-III horizons remain separate.
+
+Source SHA-256 in citation order
+`a5e260092e450d92454965ce91e5277a5920f7963e81207a8a5e63cdc1746464`
+and `6869afe2923f421b847b8ca6585a50d55c057cd5b60887fc8413245ac345c629`.

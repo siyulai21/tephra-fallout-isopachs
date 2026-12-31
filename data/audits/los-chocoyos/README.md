@@ -4,6 +4,31 @@
 
 The Guatemalan field survey resolves the opening **H Plinian fall**. Across both oceans and Lake Petén Itzá the correlated **LCY** bed can also include ash lofted from pyroclastic currents and fallout from renewed high columns. The distal glass ties the bed to the eruption without resolving how much came from each stage. Treat the mapped H volume as one component. The large unassigned volume cannot be identified with a single late phase.
 
+## Where the cores were taken
+
+The [25 split logs](split-positions.csv) give shipboard positions in the page 1
+headers. Match vessel, cruise and station before comparing thickness. Use
+signed degrees of latitude plus minutes in the same hemisphere, and negate
+west longitude including its minutes. The eight decimal places retain that
+conversion. The logs resolve whole or tenth minutes (about 1.85 or 0.19 km
+of latitude). Navigation, drift and coring offsets remain uncertain.
+
+These positions supersede 24 rounded coordinates. V28-140 agrees exactly.
+The WGS84 displacements range from 37 m to 1.55 km among the changes.
+At RC12-30 (P10), 10°25.5′ N, 91°15.5′ W explains even the largest shift
+if both half minutes rounded up before decimal rounding. V19-29 and V19-30
+stay south of the equator. The original [cruise comparison](cores.csv) and
+[figure readings](stations.csv) retain their earlier frames. The new ledger
+remeasures the offsets to linked figure marks on WGS84. At P36 the mark is
+still more than 100 km from V19-29, so its association remains a hypothesis.
+The glass-bearing core supplies the constraint independently.
+
+No thickness or phase changed. At V15-27 the final entry on p. 3 places
+flow-in below 1,065 cm. The 14–22 cm layer on p. 1 has its own dragging
+problem, which the intact margin helps resolve. Keep the deeper patches
+out of the sum. The laminated and disturbed hosts discussed below still
+provide no new division between H, co-ignimbrite ash and later fallout.
+
 ## Which deposits count
 
 * [Rose et al. (1987)](https://doi.org/10.1016/0377-0273%2887%2990054-0), pp. 61–65, Fig. 4 and Table 2, describe a well sorted fall, commonly graded from sandy ash through white pumice lapilli back to coarse ash. Take the whole H bed, including its finer margins. Its four compositional samples at Godínez are successive subsamples. Their chemistry gives no separate thicknesses. The authors consider a substantial co-ignimbrite contribution to D in the Pacific and a possibly purer H origin for Y8 in the Gulf. I test that last assignment separately.
@@ -95,7 +120,7 @@ From TR163-13 to 14 the separation is 19.7 km at 135°, compared to 26.3 km at 1
 
 ### Preservation and competing thicknesses
 
-The [phase rows](../../inputs/los-chocoyos-phases.csv) give Drexler keys, sample depths, log pages and adopted values. The [manifest](lamont-provenance.json) links each preliminary log. In P01, P10, P11 and P26 retain the explicit mapped thickness within 0.5–1 cm of the log. A gradational or burrowed surface or whole-centimetre logging can explain that difference. P06–P08 and P18 agree exactly. P07 is a diluted bed with a glass-bearing coarse fraction, so 4 cm represents the gross bed. P18's nominal 1,150 cm flow-in exceeds the 1,065 cm core. Its intact side and the logger's reconstruction of originally sharp contacts support the reported 8 cm despite drag. P15 also remains an uncertain point on the logger's best estimate. At G17 the change into glass-shard clay and sharp return to marl at 392 cm support 1 cm despite compaction. G16's upper contact is gradational. Neither Caribbean log establishes loss.
+The [phase rows](../../inputs/los-chocoyos-phases.csv) give Drexler keys, sample depths, log pages and adopted values. The [manifest](lamont-provenance.json) links each preliminary log. In P01, P10, P11 and P26 retain the explicit mapped thickness within 0.5–1 cm of the log. A gradational or burrowed surface or whole-centimetre logging can explain that difference. P06–P08 and P18 agree exactly. P07 is a diluted bed with a glass-bearing coarse fraction, so 4 cm represents the gross bed. P18's header lists 1,150 cm of flow-in below the described core (p. 3). Its intact side and the logger's reconstruction of originally sharp contacts support the reported 8 cm despite drag. P15 also remains an uncertain point on the logger's best estimate. At G17 the change into glass-shard clay and sharp return to marl at 392 cm support 1 cm despite compaction. G16's upper contact is gradational. Neither Caribbean log establishes loss.
 
 * [V18-335](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm18/335/vm18_335pc_description.pdf) and [V18-340](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm18/340/vm18_340pc_description.pdf), p. 1, are the eastward continuation of the traverse from P02 and P03. The first has a single deformed white bed near 45 cm. Its 4 cm matches P04, but the logger estimates **2 cm** before deformation. In the second, D at 157 cm coincides with a clean basal component through 165 cm. Use **≥8 cm** for P05 despite the 5.5 cm label. Assume no local thickening of that component. A mixed top and scattered burrows preclude a ceiling. Storage shrinkage adds uncertainty.
 * [V15-19](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm15/019/vm15_019pc_description.pdf), p. 1, is the only close D station to P12. The 13 cm label exceeds the recovered white bed by 10 cm. Use **≥3 cm** on the assumption that impact introduced minor lateral contamination without significant axial thickening. No host sediment survives above it. In [V15-30](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm15/030/vm15_030pc_description.pdf), p. 1, the P34 label matches only the height of a **1 × 3 cm patch** surrounded by lutite. Burrowing can concentrate or remove glass. Neither contact nor area fraction constrains original thickness. Retain occurrence only.

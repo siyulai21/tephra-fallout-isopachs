@@ -1,6 +1,6 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
-[Itai-Teragatani and Lake Biwa BB55](itai.md) add five undivided AT beds. The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **355 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **443 readings at 378 sections** including 148 inferred complete sections.
+[Hikami and Mikata NEXCO20](hikami.md) add two undivided borehole beds after the [Itai and Biwa review](itai.md). The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **357 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **445 readings at 380 sections** including 150 inferred complete sections.
 
 [Kawai and the central Japanese logs](kawai-2001.md) add 38 sites and revise Nitanno and Tatsumi. The survey has **350 sites** and the register has **438 readings at 373 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
 

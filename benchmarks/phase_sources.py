@@ -34,6 +34,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/hogarth-dufurrena.csv",
     DATA / "sources/mazama/northern-sections.csv",
     DATA / "sources/mazama/wigwam.csv",
+    DATA / "sources/mazama/smith-draw-saltese.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -1132,6 +1133,7 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/nara.csv")
     for r in rows(DATA / "audits/aira-osumi/itai.csv"):
         yield reported_bed(r, vent, r["Reference"])
+    yield from rows(DATA / "audits/aira-osumi/hikami.csv")
 
 
 def ulleung_at(path, vent):
@@ -2479,7 +2481,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
                 or key.startswith(("AT-O92-", "AT-Y86-"))
                 or key in {"AT-OJI", "AT-P2", "AT-SEKI", "AT-MT8-2"}
-                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7"}
+                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7", "AT-HIKAMI", "AT-NEXCO20"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue

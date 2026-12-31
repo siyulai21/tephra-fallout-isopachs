@@ -1,6 +1,8 @@
 # Tōya ash field audit
 
-[Chūrui-Bansei and the Mabechi River](bansei.md) · One 6 cm bed and one 8–23 cm interval bring the survey to **157 sections**.
+[Five Tokachi terrace columns](tokachi-loam.md) bring the survey to **162 sections**. The Tōya bed is enclosed at each exposure. Assignment to individual eruptive units remains open.
+
+[Chūrui-Bansei and the Mabechi River](bansei.md) · One 6 cm bed and one 8–23 cm interval brought the survey to **157 sections**.
 
 [Ishikari ash sources](ishikari.md#source-of-the-ishikari-ash) · Four Midorigaoka cores and the Abira and Tomioka exposures retain competing source assignments. No thickness or bound changes in the **155 sections**.
 
