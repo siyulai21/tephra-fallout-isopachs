@@ -1612,6 +1612,7 @@ def taupo_phases(reported):
                         kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
     yield from rows(TAUPO / "wairoa.csv")
     yield from rows(TAUPO / "deep-pits.csv")
+    yield from rows(TAUPO / "iodp.csv")
 
 
 def taupo_survey(phases):
@@ -2429,9 +2430,12 @@ def preserved_survey(slug, phases):
             # The 2004 Kiriki east wall represents the site in this survey.
             phases = [r for r in phases if r["SectionID"] not in {"P14-KIRI-T1", "P14-KIRI-T9"}]
             retained = {"S2-T8", "S2-T19"}
+            # The Maeharawada wedge preserves only part of the local stack.
+            incomplete.add("GSJ-1A-01")
+        if slug in {"sakurajima-satsuma", "sakurajima-bunmei"}:
             # An interval on a surviving bed cannot cap the entire fall.
-            incomplete = {r["SectionID"] for r in phases
-                          if r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"}
+            incomplete.update(r["SectionID"] for r in phases
+                              if r["SectionCompleteness"] == "partial" and r["Kind"] == "interval")
         return list(section_survey(phases, use_coverage=True, retained=retained,
                                    preserve_single=True, interim=incomplete))
     if slug == "fuji-1707":
@@ -2661,6 +2665,11 @@ def sonne_positions():
 CHALA_POSITION = {"T062": (("37.7", "-3.32"), ("37.70403", "-3.31676"))}
 
 
+def lamont_positions():
+    return {r["EvidenceID"]: ((r["Prior_Lon"], r["Prior_Lat"]), (r["Lon"], r["Lat"]))
+            for r in rows(DATA / "audits/YTT/lamont.csv") if r["Position"] in {"restore minutes", "relocate"}}
+
+
 def ytt_survey(reported, phases):
     """Keep the marine ranges. Either Unit 2 interbed alone bounds its local total."""
     markers = index(phases, "EvidenceID")
@@ -2671,6 +2680,23 @@ def ytt_survey(reported, phases):
             raise ValueError(f"Check YTT station {key}")
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
         reported[i] = dict(reported[i], Lon=position[0], Lat=position[1])
+    # Match to the original Lamont split. The acidic RC14-44 host gives a ceiling.
+    for core in rows(DATA / "audits/YTT/lamont.csv"):
+        key = core["EvidenceID"]
+        if core["Position"] == "relocate occurrence":
+            continue
+        i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
+        site = dict(reported[i], Lon=core["Lon"], Lat=core["Lat"])
+        if core["Split_top_cm"]:
+            width = int(core["Split_base_cm"]) - int(core["Split_top_cm"])
+            if site["Kind"] == "upper_limit":
+                site["Limit_cm"] = str(min(width, int(site["Limit_cm"])))
+            else:
+                lo, hi = sorted((width, int(site["Thickness"])))
+                site.update(Kind="interval", Thickness="", Lower_cm=str(lo), Upper_cm=str(hi))
+        if any(site[k] != markers[key][k] for k in site):
+            raise ValueError(f"Check Lamont split {key}")
+        reported[i] = site
     # Expedition 353. Keep the two readings of each contact together.
     for key, upper in (("T023", "7.5"), ("N006", "23.5")):
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
@@ -2796,7 +2822,7 @@ def verify_companions():
                         raise ValueError("Check the Midorigaoka sample against GSJ feature 139")
                     opening_xy.remove(xy)
                 if slug == "ytt":
-                    positions = sonne_positions() | CHALA_POSITION
+                    positions = sonne_positions() | CHALA_POSITION | lamont_positions()
                 for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:

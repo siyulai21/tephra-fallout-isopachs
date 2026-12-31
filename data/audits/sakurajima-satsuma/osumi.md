@@ -1,10 +1,95 @@
 # Satsuma ash in the Kagoshima excavations
 
-The register now holds **255 readings at 193 sections**, with 191 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
+The register now holds **291 readings at 230 sections**, with 228 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
 Widths are in cm. P denotes Kagoshima Prefectural Archaeological Center reports and F the Kagoshima Cultural Foundation series.
+
+## Rechecking the excavations · 31 December 2026
+
+The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e7df2b5302f7946dd6ae107fc810b2d3125948b9/data/inputs) had 191 positions. Twenty new vertical sections on excavation faces yield ranges and another seventeen yield conditional ceilings. Two earlier totals become minima. The survey now comprises 63 measurements, 112 intervals, 27 minima and 26 ceilings. The phase register retains 203 complete and 27 partial sections. It includes two Kiriki trenches that share a survey proxy.
+
+### Kajikibori and Maeharawada
+
+* **P14-KAJI, 加治木堀.** [P183, p. 7, §2 and Table 2](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) gives 30 cm of hard yellow-brown IXa and 10 cm of sandy IXb. It attributes both to P14 and refers back to the 2007 excavation for the stratigraphic scheme. [P154, p. 14](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=31) explicitly distinguishes secondary IXa (二次) and primary IXb (一次) in the same order. These assignments explain the textures. The newer summary gives no new evidence of primary emplacement for IXa. Remove the secondary 30 cm from the old 40 cm package. Keep 10 cm for the basal bed and as a minimum for the section because reworking could have removed material. The earlier key supplies process evidence only. It does not furnish a second thickness or locate the same physical vertical. Compare omitting this station if the key does not transfer between campaigns.
+* **GSJ-1A-01, 前原和田.** GSJ 737 W2 gives the 11 cm reading in trench 7T. [P181, pp. 12–14, Figs. 5–7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0181.pdf#page=23) says IX survives in patches (ブロック状). In the upper 7T drawing the IX wedge runs between parallel beds for several metres, pinches out on the left and meets a cut at right. This geometry and the generally good bedding favour a surviving strip. Keep 11 cm as the preserved bed and a conditional minimum. Omit if the wedge is displaced or concentrated. No second sample from the return face. The [Bunmei reading](../sakurajima-bunmei/kiriki.md) is in 8T.
+
+### Wall readings
+
+I checked the stratigraphic descriptions, excavation keys, captions and site registers in P123, P124 and P171 against the [GSJ selection](../Sakurajima-Satsuma/selection.csv). I found no table of measured widths for the individual verticals below. The scaled sections supply these missing widths. Replace the readings if the original field notes become available. Use the printed soil keys and plate insets together. Render a private copy of PDF leaf N with `pdftoppm -f N -l N -scale-to 2376 -singlefile -png report.pdf leaf`. Rotate clockwise 90° except for Fig. 4 of P124. Use zero-based pixels right and down from the top left. To inspect a reading use the x, top and base below with the annotation commands under Nagayoshi Tenjindan. Report plates and basemaps remain at the source. Reuse rights for separate annotated copies were unclear.
+
+For bar length B pixels representing L cm and vertical contact separation d pixels, take floor(L(d−4)/(B+2)) to ceil(L(d+4)/(B−2)). This allows two pixels per contact and two on the bar. For the softer P123 scan use three pixels per contact and three on the bar, replacing 4 by 6 and 2 by 3. P124 Figs. 4, 56, 67 have 2 m bars spanning 200, 272, 269 px respectively. P123 Fig. 2 has 2 m in 200 px. All P171 drawings use 5 m in 480 px. The ranges reflect drawing resolution. No correction for compaction, root disturbance or lateral redistribution is implicit. Ceilings use only the upper endpoint.
+
+| Evidence ID | Report · figure | x | Top–base y | cm |
+|---|---|---:|---:|---:|
+| P14-NISC3 | P124 · 4 | 1430 | 402–422 | 15–25 |
+| P14-NISC5 | P124 · 4 | 660 | 792–815 | 18–28 |
+| P14-NISC6 | P124 · 4 | 1324 | 1176–1195 | 14–24 |
+| P14-NISC7 | P124 · 4 | 355 | 1165–1189 | 19–29 |
+| P14-NISC9 | P124 · 4 | 505 | 1939–1954 | 10–20 |
+| P14-MKBE13 | P124 · 56 | 800 | 420–459 | 25–32 |
+| P14-MKBD13 | P124 · 56 | 1175 | 675–704 | 18–25 |
+| P14-MKBB10 | P124 · 56 | 680 | 1066–1102 | 23–30 |
+| P14-MKBB11 | P124 · 56 | 1760 | 1070–1103 | 21–28 |
+| P14-MKBB12 | P124 · 56 | 1300 | 1370–1406 | 23–30 |
+| P14-HRI | P124 · 67 | 417 | 456–489 | 21–28 |
+| P14-DZBC16 | P123 · 2 | 425 | 900–943 | 36–50 |
+| P14-MNUC2 | P171 · 6 | 1147 | 430–462 | 29–38 |
+| P14-MNUC3 | P171 · 6 | 1540 | 432–457 | 21–31 |
+| P14-MNUC4 | P171 · 6 | 810 | 908–931 | 19–29 |
+| P14-MNUC5 | P171 · 6 | 1495 | 908–945 | 34–43 |
+| P14-MNUC6 | P171 · 6 | 555 | 1374–1402 | 24–34 |
+| P14-MNUC7 | P171 · 6 | 1440 | 1400–1431 | 28–37 |
+| P14-MNUC10 | P171 · 7 | 2148 | 642–665 | 19–29 |
+| P14-MNUC11 | P171 · 7 | 1150 | 960–987 | 23–33 |
+| P14-NHBB5 | P171 · 223 | 1612 | 296–328 | ≤38 |
+| P14-NHBC5 | P171 · 223 | 750 | 547–591 | ≤51 |
+| P14-NHBE5 | P171 · 223 | 783 | 818–853 | ≤41 |
+| P14-NHBF5 | P171 · 223 | 1850 | 813–847 | ≤40 |
+| P14-NHBG5 | P171 · 223 | 603 | 1064–1095 | ≤37 |
+| P14-NHBD3 | P171 · 224 | 1120 | 283–311 | ≤34 |
+| P14-NHBD4 | P171 · 224 | 1600 | 279–303 | ≤30 |
+| P14-NHBD5 | P171 · 224 | 755 | 538–588 | ≤57 |
+| P14-NHBD6 | P171 · 224 | 1540 | 545–579 | ≤40 |
+| P14-NHBD7 | P171 · 224 | 869 | 839–867 | ≤34 |
+| P14-NHBD8 | P171 · 224 | 1370 | 838–868 | ≤36 |
+| P14-NHBG6 | P171 · 225 | 900 | 366–398 | ≤38 |
+| P14-NHBG7 | P171 · 225 | 1800 | 371–414 | ≤50 |
+| P14-NHBG8 | P171 · 225 | 1000 | 731–787 | ≤63 |
+| P14-NHBG9 | P171 · 225 | 1850 | 746–776 | ≤36 |
+| P14-NHBG10 | P171 · 225 | 990 | 1414–1437 | ≤29 |
+| P14-NHBG11 | P171 · 225 | 2030 | 1421–1450 | ≤35 |
+
+### Site decisions and positions
+
+**P124 (2008).** [Abstract and registers](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0124.pdf#page=10) give the reference coordinates below. Assume modern latitude and longitude, consistent with GSJ at Nishihara. Assign one point per selected cell, using 10 m spacing on the wall inset and 94,900 and 110,880 m per degree east and north. Cell centres are proxies. Allow a cell for the relative offset, around 100 m for the site anchor and up to 0.5 km if a legacy datum was used. The VII readings span the visible marker from VI or VIb to VIII or VIIIa. Exclude the grains mixed through VIIIa. Treat as the local bed where both contacts run through, with an omission alternative for root damage.
+
+* **NIS, 西原.** [pp. 12–13, Fig. 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0124.pdf#page=21) resolves the occurrence at GSJ 737 1A-14 W15. The deeper windows show VIIIa beneath VII. C4 has an inconsistent VI label, C8 lacks a secure base and the extra C7 face gives no independent position. Pits contain secondary blocks. Use 31°36′28″ N, 131°02′45″ E at C5/6 and move 10(n−5.5) m south for Cn.
+* **MKB, 牧ノ原B.** [pp. 77–79, Figs. 55–56](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0124.pdf#page=86) identify VII at Shibushi 67-38. On face 1 take E13 then D13, on face 2 take B10–12. Trace the solid basal contact above the excavation line, including the narrow VIII sliver under B11. Exclude the clipped F end. Use 31°36′00″ N, 131°02′50″ E at D11. For letter k (A=1) and number n move 10(k−4) m west and 10(n−11) m south. Distinguish this excavation from 牧野 and the Maki B survey.
+* **HRI, 原村 I.** [pp. 91–94, Fig. 67](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0124.pdf#page=100) ties the upper wall to VII. The lower faces stop above the target. Use one reading at 31°37′00″ N, 131°02′47″ E. This 2002 campaign differs from P208, although the proxy lies within 0.1 km of P14-HRJ31. Test dropping HRI for possible overlap. No independent value from 原村 II.
+
+**DZB, 堂園 B.** [P123 (2008), pp. 11–13, Figs. 2–3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0123.pdf#page=22) shows VI with basal pumice below V. Take one C16 vertical through the band to its basal contact, allowing for the very thin transition into the underlying soil. The other C16 view gives about 38 cm, consistent within reading error. Neighbouring shallow cuts do not resolve the full band. Use [register 27-137-0](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0123.pdf#page=3) B at 31°25′03″ N, 130°24′50″ E as a modern site proxy. The A excavation is separately listed at 31°25′21.2″ N, 130°24′58.9″ E. Allow the same site and datum uncertainty as P124.
+
+**MNU, 宮ノ上.** [P171 (2012), pp. 9–12, Table 2 and Figs. 3–7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0171.pdf#page=23) describes yellow-brown VI with a pumiceous base between dark V and reddish VII at Kawanabe 27-97-0. GSJ 1B-14 is in Yoshida. Trace VI once through its full surviving width. At C2 and C10 the exposure is short, at C11 the base appears just above the floor. The irregular V contact breaks the bed locally. Test retaining only C5 or omitting the entire wall if the separated patches reflect transport. C8–9 and shallow returns give no absence evidence.
+
+**NHB, 鳴野原 B.** [P171, pp. 207–211, Table 94 and Figs. 221–225](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0171.pdf#page=221) describes stable layering and a particularly thick central VI with a suspected base surge. There is no transferable tie of VIa or VIb to a pure fall bed. Use the full host once, from V to VII, including both parts wherever drawn. It gives only a ceiling on airborne material if all local fall survives. The thickness of the current deposit never enters as a fall measurement. Omit all NHB if scour, export or strong compaction is plausible. Fig. 223 crosses Figs. 224–225. Count D5 once on the longer face, skip the short end at A5, skip the shallow line 10 in Fig. 223 and use the deeper G10 section in Fig. 225. The separate A excavation in P156 stays independent.
+
+For both P171 excavations use Tokyo plane zone II inferred from the agreement with the [dating appendix, p. 245](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0171.pdf#page=259). Transform EPSG 30162 to 4326, easting first. Trial points (−55236, −174860) and (−55796, −176360) m give 130.416658 E, 31.424998 N and 130.410852 E, 31.411442 N, within about 50 m of 31°25′31″ N, 130°25′00″ E and 31°24′40″ N, 130°24′40″ E. A modern zone II interpretation shifts both about 430 m southeast. The [abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0171.pdf#page=9) lists 31°25′30″ N, 130°25′00″ E and 31°24′38″ N, 130°24′51″ E. The latter differs by roughly 300 m. Prefer the field grid for relative positions, allowing one cell of uncertainty. Digits distinguish faces.
+
+* MNU A1 is (−55258.542, −174809.457) m. Set v = 10(n−1)+(x−t)/96, with t=244 for C2, C4, C6, C11 and 1204 otherwise. Use the C strip midpoint 25 m across. From A1 add (0.99922×25−0.03948v, −0.03948×25−0.99922v) m using A13 to orient the axes.
+* NHB A1 is (−55830, −176310) m. On the transverse line 5 move east by 10(k−0.5) m and south by 40 m. On longitudinal D and G use east offsets 30 and 60 m and south offset 10(n−0.5) m.
+
+### Search record and other occurrences
+
+The [prefectural catalogue](https://www.jomon-no-mori.jp/bunkazai-center/list/) was checked in parallel with Japanese and English core queries. Local logs gave new contacts. CiNii returned empty 202 responses for 桜島薩摩テフラ 海底, 東シナ海 テフラ 桜島, 桜島 薩摩 九州 湖底, Sz-S tephra lake, Sakurajima U1429C, 桜島文明 ボーリング, 桜島安永ボラ and 桜島安永軽石. Retain the [earlier selection](../Sakurajima-Satsuma/selection.csv) and [archive decisions](../Sakurajima-Satsuma/archive-probes.json). MD98-2195-A has an 8 mm lens. U1429C NK457 is a 2 cm sample slice in 2H-2W, distinct from the 2H-1 bed. Huguangyan HGY1026 has shard counts. Suigetsu SG14-1554 has competing correlations including Shinjima. No new bulk conversion or limit follows.
+
+* P154 [pp. 13–14](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=30) and P183 record P2 grains in surface soil, possible P4, P7, Ikeda, secondary and primary Kikai Akahoya, P13 and deeper P15, P16, P17 and reworked Aira material. P183 gives conflicting P7 thicknesses of about 10 cm in prose and 20 cm in Table 2.
+* For An-ei, [P154 PDF 25](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=25) reports buried pumice at Tenjindan. [PDF 62](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=62) records probable slope remnants at 椿山 with layers missing on flats. [PDF 75](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=75) lists white grains of uncertain origin at 柿木段, VI Akahoya and patchy P14 VIIb with mixed VIIa above. [PDF 135](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=135) documents pumice removal at 野方前段 A, spotty An-ei II and heaps at B. It also identifies scattered P7, Akahoya, P13, P14 VIII, P15 and P17. The main excavation reaches only the top of VIII. No new P2 thickness or preservation correction emerges.
+* P124 records Miike, secondary IVa and primary IVb Akahoya, P11 and older pumice-bearing soils (P15 and P17). Vb is unresolved on the Nishihara wall. The Bunmei grains in fill on PDF 115 give no P3 width. P123 and P171 show younger Akahoya. MNU has unidentified Kaimondake material mixed through secondary soil. NHB also has unidentified blocks in IV.
+* P179 PDF 24 at 山口 gives V as blocks mixed into VI. The 30 cm entries refer to other soils. P193-1 PDF 24, 32, 44 and 214 has VIII at 牧野, already covered by GSJ 1B-31. Pit fill and spring water complicate any additional measurement. F56 PDF 36 and 48 shows dispersed P14 in VI, grain sizes 1–2 mm, Akahoya and deeper P17. F51 PDF 138 at 北山 records Ito, secondary Shirasu and Akahoya but explicitly fails to confirm P14. No local detection threshold. F61 pit identifiers P14 are ambiguous in isolation. P146 lacked usable text, P173 extraction was unreliable and P189 and P203 yielded no diagnostic new match. These checks cannot establish absence.
+
+Before this review the unresolved phase assignments included 169 Satsuma readings (162 undivided, three bulk and four positionally split at T8 and T19), 129 Bunmei (106 undivided, 23 bulk) and 95 An-ei (55 undivided, 40 bulk). None of the new keys ties a lithological boundary to named pulses across the eruption. Preserve those uncertainties, including the local P14 lower and upper positions. The 37 new Satsuma readings and two Bunmei readings remain undifferentiated. Station density within each excavation reflects sampling. Compare dropping individual excavations and retaining a single face per site before interpreting small-scale variation.
 
 ## Kuramagari on the Satsuma Peninsula
 
@@ -215,7 +300,7 @@ In the [Geospatial Information Authority of Japan standard tiles](https://cyberj
 
 ## Further P14 sections
 
-* **Kajikibori.** [Report 183 (2015), p. 7, Table 2](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) explicitly assigns sandy IXb (10 cm) and hard IXa (30 cm) to P14 in the same standard column, enclosed by X and VIII. Retain each local bed once, total 40 cm. [Abstract 25-7-0](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=5) marks Japanese datum, 31°29′41″ N and 130°55′35″ E. Transform EPSG:4301 to 4326 (PROJ, longitude first). The 130°35′35″ in the dating section, p. 34, would move the site out of Nogata. Use the excavation position for a site summary.
+* **Kajikibori.** [Report 183 (2015), p. 7, Table 2](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) explicitly assigns sandy IXb (10 cm) and hard IXa (30 cm) to P14 in the same standard column, enclosed by X and VIII. The former 40 cm total is superseded above. P154 identifies secondary IXa. [Abstract 25-7-0](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=5) marks Japanese datum, 31°29′41″ N and 130°55′35″ E. Transform EPSG:4301 to 4326 (PROJ, longitude first). The 130°35′35″ in the dating section, p. 34, would move the site out of Nogata. Use the excavation position for a site summary.
 * **Kawakubo C.** [Foundation report 24 (2019), p. 17, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2020/05/H46001-3-0024.pdf#page=28) gives 15–20 cm for the somewhat blocky but distinct VIII between VIIb and IXa. Retain as an interval. [Report 31, p. 20](https://www.jomon-no-mori.jp/wp-content/uploads/2020/06/H46001-3-0031.pdf#page=39) repeats I-6/7 and the tabulated values. No second observation.
 * **Kawakubo A.** [Report 37 (2021), p. 24, Fig. 5](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0037.pdf#page=35) separates VIIIa ash, 20–40 cm, from a 5 cm zone of scattered basal pumice VIIIb. [Fig. 7](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0037.pdf#page=36) confirms the order. Preserve the range on the ash and a partial section. Only the 20 cm minimum constrains the whole. [Report 38, vol. 1](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0038-1.pdf#page=35) repeats the column.
 * **Hosoyamada-dan.** [Report 25 (2019), p. 21, Fig. 6](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf#page=31) gives VIII a local range from absence to 20 cm. Use its **upper limit** only, conditional on retention in the thicker profiles. [Sample 9, pp. 126–128](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf#page=136) has discrepant glass but supportive orthopyroxene. The lower material contains other shards. Exclude the adjacent soils and [repeated summary in report 35](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0035-1.pdf#page=36). Loss, mixing or the wrong correlation could invalidate this limit.

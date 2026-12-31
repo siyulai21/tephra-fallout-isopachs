@@ -631,17 +631,21 @@ def test_taupo_unit_y_sections_and_boundaries():
         core = p[key]
         assert (core["Lon"], core["Lat"], core["Kind"], core["Limit_cm"] or core["Thickness"]) == (lon, lat, kind, depth)
         assert core["Phases"] == "undifferentiated" and core["SectionCompleteness"] == "complete"
-    assert len(p) == 1388 and len({r["SectionID"] for r in p.values()}) == 324
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 322
+    offshore = inv.index(inv.rows(inv.TAUPO / "iodp.csv"), "EvidenceID")
+    assert {k: p[k] for k in offshore} == offshore
+    assert {k: (r["Kind"], r["Thickness"] or r["Limit_cm"]) for k, r in offshore.items()} == {
+        "TP-U1519D": ("measurement", "2"), "TP-U1519E": ("upper_limit", "3"), "TP-U1520D": ("measurement", "2")}
+    assert len(p) == 1391 and len({r["SectionID"] for r in p.values()}) == 327
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 325
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1083, "interval": 89, "upper_limit": 77, "lower_limit": 139}
+        "measurement": 1085, "interval": 89, "upper_limit": 78, "lower_limit": 139}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 21 + len(pullar) and not strict.assumed_totals
+    assert len(strict.unresolved) == 24 + len(pullar) and not strict.assumed_totals
     assert design(table, names).unresolved == ("TP-E4", "TP-LT24-Y6star")
-    assert len(design(table, names).assumed_totals) == 19 + len(pullar)
+    assert len(design(table, names).assumed_totals) == 22 + len(pullar)
     pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
     assert pupuke["PhaseAttribution"] == "unknown"
@@ -710,10 +714,10 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 315
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 318
     assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 263, "measurement": 18, "interval": 2, "upper_limit": 32}
+        "lower_limit": 263, "measurement": 20, "interval": 2, "upper_limit": 33}
     for key, inches in (("KR", 6), ("WT", 4), ("RR", 4), ("AE", 8)):
         item = survey["PA65-" + key]
         assert item["Kind"] == "measurement"

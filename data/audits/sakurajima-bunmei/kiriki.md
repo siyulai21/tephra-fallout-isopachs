@@ -1,8 +1,37 @@
 # Four Bunmei columns at Kiriki
 
-Five [Nishiharadan I and Nokakura cuts](../nishiharadan.md) bring the register to 149 readings in 138 sections. The survey has 134 positions.
+## Maeharawada and Takada · 31 December 2026
 
-The [Sekiyama walls](../soo-trenches.md) add seven intervals and one minimum. The register now has 144 readings at 133 sections and the survey has 129 positions.
+The [phase register](../../inputs/sakurajima-bunmei-phases.csv) now holds **151 readings in 140 sections**, 133 complete and seven partial. The [survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) has 136 positions. These additions are recorded in the [excavation ledger](../../sources/sakurajima-bunmei/sekiyama.csv) and [source receipts](kiriki-provenance.json). Both identify P3 locally. Neither resolves individual pulses.
+
+### P3-MW8T · 前原和田
+
+[Kagoshima Prefectural Archaeological Center report 181 (2014), p. 12, Fig. 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0181.pdf#page=23) identifies II as yellow-white 1471 pumice under cultivated I. It seals ridges and roads at III. [Fig. 7, p. 14](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0181.pdf#page=25) shows an extended lens at trench 8T, crossing B34/33. Trace only II. The ground surface and bottom of III would both overstate its thickness.
+
+The key, trench plan and wall descriptions give no tabulated thickness for this stretch of 8T. Render leaf 25 using `pdftoppm -f 25 -l 25 -scale-to 4200 -singlefile -png report.pdf leaf` and rotate clockwise 90°. Measure right and down from the upper left, zero based. The 3 m bar spans x 681–1216. At x 2035, II runs from y 1499 to 1523. Allow five pixels on the combined contact difference and three on the bar. Round 300×19/538 down and 300×29/532 up to retain **10–17 cm**. A private crop centred on (2035,1511), 480×240 px, shows both contacts. The line thins and breaks against ploughsoil. Use 10 cm as a minimum assuming no lateral concentration. Compare omitting it or retaining the local range if the cultivation spared II. The short segment at B33/32 adjoins a later trench cut. Treat it as a continuation. The 7T profile starts at Vb.
+
+Use the GSJ 737 site proxy 1A-01 D2/E2 (31.72 N, 130.884444 E). N2 gives occurrence only. The [abstract for 62-9](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0181.pdf#page=5) gives 31°42′54″ N, 130°53′05″ E, around 135 m away along this elongated excavation. Allow about 200 m. Fig. 5 also distinguishes Miike IVb, Akahoya Vb, P11 VIb, [patchy Satsuma IX](../sakurajima-satsuma/osumi.md), tentative P15 and P17, secondary Shirasu and the Ito deposit. None contributes to II.
+
+### P3-TAKADA · 高田
+
+[Report 227 (2024), p. 29, Table 6 no. 43](https://www.jomon-no-mori.jp/wp-content/uploads/2025/03/H46001-2-0227.pdf#page=38) records **about 10 cm** of Bunmei pumice directly on paddies 1–36 and mentions uneven field surfaces. Use one site summary. The table describes the bed on the paddy surfaces and gives no indication of removal at this site. Infer a preserved local bed. Uneven surfaces could concentrate fallout in lows. Compare omission if the estimate represents pockets, or a 10 cm minimum if the top was lost. Do not transfer the 60 cm road-fill lens at no. 44. The [earlier 54-site reconciliation](../Sakurajima-historical/bunmei/kagoshima.md) records the remaining occurrences and mixed deposits. The JaLC metadata for [Miyakonojō report 70 (2005), 米澤英昭](https://doi.org/10.24484/sitereports.3975) supports the citation. The Nara catalogue pages /3975, /ja/3975 and /en/3975 returned HTTP 503. The original field report would test preservation and refine this position. The value comes from the comparison table.
+
+Use [Fig. 15, p. 28](https://www.jomon-no-mori.jp/wp-content/uploads/2025/03/H46001-2-0227.pdf#page=37) solely for station positions. Render leaf 37 as above with long side 2376 px. Keep the map at the source, as rights to redistribute annotated relief are unclear. In a crop starting at (1260,435), no. 43 is (545,188). The four nearby controls use the **full rotated page** and the following adopted positions.
+
+| No. | Station | x, y | Longitude, latitude |
+|---|---|---|---|
+| 11 | P3-YANA | 1614, 678 | 131.0066667, 31.6986111 |
+| 16 | GSJ-1D-34 | 1644, 496 | 131.024722, 31.757222 |
+| 19 | P3-SAKA | 1655, 562 | 131.0232, 31.7422 |
+| 49 | GSJ-1D-45 | 1781, 755 | 131.0805, 31.6768 |
+
+Set u=x−1805, v=623−y. Fit a least-squares similarity to east and north metres from 131° E, 31.7° N using 94,900 and 110,880 m per degree respectively. This gives E=8108.75+37.2886u−1.29034v and N=2234.73+1.29034u+37.2886v. At no. 43 this yields 131.085445 E, 31.720155 N, with a 448 m radial RMS at the controls. The local scale is 37.3 m/px and a 22 px symbol spans about 820 m. Residual distances at 11, 16, 19 and 49 are 435, 582, 433 and 294 m. The inferred point lies just east of the control network. Check the western group independently against the survey proxies. Nos. 3–6 at (1385,706), (1385,730), (1392,762) and (1392,784) correspond to P3-ODOR, GSJ-1A-06, P3-SEKI and P3-SKY01. The local transformation misses them by 1.75, 1.55, 1.32 and 1.67 km respectively. Including them in a second similarity fit gives 131.08167 E, 31.72050 N at Takada, about 360 m west of the adopted point. No. 33 at (1857,483) conflicts with the GSJ 久玉 latitude by several kilometres. Avoid that tie. Treat the ±1 km proxy as approximate and test shifts of up to 2 km given the western errors. To reproduce the mark check on a private copy use <code>convert leaf.png -rotate 90 -stroke red -fill none -draw "circle 1805,623 1820,623" -crop 700x520+1260+435 +repage check.png</code>. A distinct named excavation separates this estimate from the nearby 宮田 record. No contour level entered the thickness calculation.
+
+## Earlier campaigns
+
+Five [Nishiharadan I and Nokakura cuts](../nishiharadan.md) brought the register to 149 readings in 138 sections and the survey to 134 positions.
+
+The [Sekiyama walls](../soo-trenches.md) add seven intervals and one minimum. That edition had 144 readings at 133 sections and 129 survey positions.
 
 The [excavation appendix](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0091-3.pdf#page=397) reports four distinct sections of Sz-3. The 25 cm register entry now cites a printed thickness at Trench 10. Three more columns enter the [phase register](../../inputs/sakurajima-bunmei-phases.csv). The [survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) continues to represent Kiriki once at 25 cm. Its other stations, including the [Futamata core](../Sakurajima-historical/futamata.md), are unchanged. The Kiriki edition contained 125 sections, 120 complete and five partial. [Column records](../../sources/sakurajima-bunmei/kiriki.csv) · [Source hashes](kiriki-provenance.json).
 
