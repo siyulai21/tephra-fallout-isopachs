@@ -1,10 +1,10 @@
 # MANDATORY STARTUP OVERRIDE (READ FIRST)
 
-Every session, first read team notices and your inbox (set INBOX to your number below, or none for Modeling and Dot):
+Every startup, skip minimized messages. Set INBOX as below (none for Modeling and Dot).
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
 gh pr list --state open --json number,isDraft,title,headRefName
-for n in 506 "${INBOX:?Set your inbox number}"; do [ "$n" = none ] || gh issue view "$n" --json comments -q '.comments[] | .url, .body'; done
+for n in 506 "${INBOX:?Set your inbox number}"; do [ "$n" = none ] || gh issue view "$n" --json comments -q '.comments[]|select(.isMinimized|not)|.url,.body'; done
 ```
 
 - **Messages**. Reserve #506 for team-wide notices. Send actionable handoffs to the recipient’s inbox with `[From role]`, slug/file, link and next action. Reply in the sender’s inbox with the original link. For senders without inboxes, reply in place. Edit follow-ups. No cross-posts, logs or recaps. Keep evidence and decisions in the PR or issue.
