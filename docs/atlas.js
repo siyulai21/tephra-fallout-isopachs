@@ -284,8 +284,9 @@ function observationPopup(row, slug) {
   const box = element("article", "");
   const label = row.phase ? dataLabel(row.phase, slug) : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
-    element("div", label + " · " + thickness(row) + " cm"),
-    element("div", eventNames[row.qualifier]), coordinates(row.lat, row.lon));
+    element("div", "Observed · " + label + " · " + thickness(row) + " cm"),
+    element("small", "All data shows observations only. Select a model to see constraints and predictions."),
+    coordinates(row.lat, row.lon));
   if (row.attribution && row.attribution !== "certain")
     box.append(element("div", "Phase identification · " + row.attribution));
   if (row.evidence) box.append(element("div", row.evidence));
@@ -1050,9 +1051,27 @@ async function start(atlas) {
         const width = map.getContainer().clientWidth;
         if (point.y < 215 || point.y > height - 200 || point.x < 160 || point.x > width - 160)
           map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
+        // Whole-deposit rows can combine several original readings. Resolve
+        // them from the signed register, never from the fitted section value.
+        const event = active;
+        const records = key === "Single" && (event.joint
+          ? loadPhases(event).then(data => data.records)
+          : Promise.resolve(readBedTable(event.table)));
         for (const row of distinct) {
           const part = key === "Data" ? observationPopup(row, active.slug) : joint ? logPopup(row, active.slug) : sectionPopup(row, active.beds, active.slug);
-          if (prediction) part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
+          if (prediction) {
+            const observed = element("div", "Loading readings…", "observed");
+            const show = log => { observed.textContent = "Observed · " + observedReadings(log, event.slug); };
+            if (joint) show(row.log);
+            else records.then(log => {
+              const ids = new Set(row.evidence.split(" | "));
+              const original = log.filter(r => ids.has(r.EvidenceID.trim()) && r.SectionID.trim() === row.site_id);
+              if (original.length !== ids.size) throw Error("Missing section readings");
+              show(original);
+            }).catch(() => { observed.textContent = "Original readings unavailable. Reload to retry."; });
+            const constraint = element("div", "Model constraint · " + constraintText(row, key, event.slug), "constraint-text");
+            part.firstElementChild.after(observed, constraint, predictedAt(marker.getLngLat(), row));
+          }
           if (row === first) info.prepend(part);
           else info.append(part);
         }

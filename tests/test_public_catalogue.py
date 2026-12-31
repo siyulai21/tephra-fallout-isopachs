@@ -564,6 +564,19 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     if (key === "Joint" && data.update.sparse.kind === "local_only")
       assert(label.includes("incomplete") && summary.includes("missing"));
     const markers = constraintRows(data, key);
+    for (const row of markers) {
+      const observed = observedReadings(row.log, data.slug);
+      const constraint = constraintText(row, key, data.slug);
+      assert.match(observed, / cm/);
+      assert.doesNotMatch(observed + constraint, /NaN|undefined|Infinity/);
+      if (file === "bishop-tuff.json" && row.site_id === "I36" && key === "Joint") {
+        assert.match(observed, /10 cm/);
+        assert.match(constraint, /Upper bound on the sum of mapped layers · ≤10 cm/);
+        const single = JSON.parse(fs.readFileSync("sections/" + file));
+        const site = single.rows.find(r => r.site_id === "I36");
+        assert.match(constraintText(site, "Single", data.slug), /Measurement for the whole deposit · 10 cm/);
+      }
+    }
     const shown = new Map(markers.map(r => [r.site_id, r]));
     assert.equal(shown.size, markers.length);
     assert(markers.every(r => r.log.length && r.log.every(b => b.SectionID.trim() === r.site_id)));
