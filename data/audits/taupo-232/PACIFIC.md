@@ -34,7 +34,7 @@ The younger T03 mud in 29, 36 and 40 might contain Unit Y but may also carry old
 | 33, 37, 38, 40 | t18, t22, t24, t27 concern Kaharoa. |
 | 7, 19, 28, 30 | [Older or unresolved t1–4, t8, t11–12](../taupo-oruanui/PACIFIC.md#hikurangi-margin). |
 
-On 30 December 2026 the Auckland thesis and article archive returned these records for “Taupo tephra lake”, “TAN1613”, “Hikurangi tephra” and “Pizer turbidite”. The [station index and further searches](../taupo-oruanui/PACIFIC.md) cover both eruptions. [Pouderoux et al. (2012)](https://doi.org/10.5194/nhess-12-2077-2012), MD06-3003, gives a Taupo marker at 205 cm and corrected depth 97 cm. These are different depth scales for one horizon. No layer width follows. The Carter H209/H210 conflicts remain open. Piva's discussion on pp. 241–242 supports keeping LT16 distinct from LT24. [Checksums and prior revision](hikurangi-provenance.json) preserve the preceding tables.
+On 30 December 2026 the Auckland thesis and article archive returned these records for “Taupo tephra lake”, “TAN1613”, “Hikurangi tephra” and “Pizer turbidite”. The [station index and further searches](../taupo-oruanui/PACIFIC.md) cover both eruptions. [Pouderoux et al. (2012)](https://doi.org/10.5194/nhess-12-2077-2012), MD06-3003, gives a Taupo marker at 205 cm and corrected depth 97 cm. These are different depth scales for one horizon. No layer width follows. The Carter H209/H210 conflicts remain open. Piva's discussion on pp. 241–242 supports keeping LT16 distinct from LT24. [Checksums and prior revision](barker-provenance.json) preserve the preceding tables.
 
 ## Effect on the reconstruction
 

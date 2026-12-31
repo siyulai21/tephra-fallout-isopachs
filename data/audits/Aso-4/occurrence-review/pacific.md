@@ -1,6 +1,6 @@
 # North Pacific cores · 29 December 2026
 
-[Survey](../../../inputs/aso-4-umagaeshi-reported.csv) · [Station and depth ledger](pacific.csv) · [Phase evidence](../../../inputs/aso-4-phases.csv) · [Shikotsu](../../shikotsu-1/README.md)
+[Survey](../../../inputs/aso-4-u1436-reported.csv) · [Station and depth ledger](pacific.csv) · [Phase evidence](../../../inputs/aso-4-phases.csv) · [Shikotsu](../../shikotsu-1/README.md)
 
 ## Three additional Aso-4 sites
 

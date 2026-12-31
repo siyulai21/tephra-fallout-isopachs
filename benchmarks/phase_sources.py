@@ -1557,18 +1557,13 @@ def taupo_phases(reported):
                         str(base - top), ref, kind="measurement" if top else "lower_limit",
                         scope="undifferentiated_distal", attribution="unknown")
 
-    # The late cloud fall is ash, separate from the ignimbrite. No pulse
-    # thicknesses can be split out of the primary interval at LT24.
+    # The late cloud fall is ash, separate from the ignimbrite.
     yield phase_row("TP-E4", "TP-E4", "Lake Rotokauri E4 Upper",
                     f"{175 + 11/60 + 47/3600:.7f}", f"{-37 - 45/60 - 40/3600:.7f}", vent,
                     "umbrella", "0.6", "Piva (2023), Victoria University of Wellington, Figs. 5.2–5.3, "
                     "pp. 194–195. 76–76.6 cm, probable late cloud ash.", attribution="ambiguous")
-    yield phase_row("TP-LT24", "TP-LT24", "Lake Tūtira LT24",
-                    f"{176 + 53/60 + 53/3600:.7f}", f"{-39 - 13/60 - 30/3600:.7f}", vent,
-                    "+".join(("Y2", HATEPE, ROTONGAIO, PLINIAN, "umbrella")), "6",
-                    "Piva (2023), Victoria University of Wellington, Figs. 6.2, 6.5, 6.9 and pp. 238–240. "
-                    "Lake proxy, ~6 cm primary Y2–Y5 and umbrella traces, excluding reworked cap.",
-                    scope="phase_subset")
+    # Two disjoint LT24 beds and the retained package at Waihau.
+    yield from rows(TAUPO / "barker.csv")
     yield from rows(DATA / "audits/taupo-232/rijkse.csv")
     yield from rows(DATA / "audits/taupo-232/vucetich.csv")
     yield from rows(DATA / "audits/taupo-232/tongariro.csv")
@@ -1597,7 +1592,7 @@ def taupo_survey(phases):
     """Use the stronger retained minimum at two shared UTM references, without merging visits."""
     selected = {}
     pairs = ({"T23-E", "W20-2"}, {"T23-G", "W20-7"})
-    for r in section_survey(phases, retained={"TP-E4", "TP-LT24"}):
+    for r in section_survey(phases, retained={"TP-E4", "TP-LT24", "TP-WAI"}):
         pos = r["Lon"], r["Lat"]
         if pos in selected:
             prev = selected[pos]
@@ -2451,7 +2446,7 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
-        if slug == "taupo-232" and key in {"TP-LT24", "TP-E4"}:
+        if slug == "taupo-232" and key in {"TP-LT24", "TP-E4", "TP-WAI"}:
             complete.add(key)
             continue
         # Whole local ash beds, independent of pulse identity. See Mazama/PHASES.md
@@ -2561,6 +2556,8 @@ ASO_POSITIONS = {
     "ASO-LEGACY-008": (("146", "40"), ("145.999971667", "39.999870000")),
     "ASO-LEGACY-046": (("152.5", "35"), ("152.5", "35.000333333")),
     "ASO-LEGACY-042": (("143.365", "38.895"), ("143.3685", "38.892")),
+    # Expedition 350 Table T1, Hole U1436A. The lower glass tie marks the primary bed.
+    "ASO-LEGACY-054": (("140.365467", "32.39805"), ("140.365473333", "32.398056667")),
     "ASO-LEGACY-063": (("138.217353", "36.830197"), ("138.2132419", "36.8294562")),
     "BIWA-BT22": (("136.05", "35.25"), ("136.0509918", "35.2481940")),
     "ASO-LEGACY-021": (("135.883", "35.583"), ("135.8825", "35.58555556")),

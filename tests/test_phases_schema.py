@@ -2320,6 +2320,12 @@ def test_new_registers_cover_every_field_station(slug):
                 assert revised["Limit_cm"] == bed["Limit_cm"] == "25"
                 assert bed["SectionCompleteness"] == "partial"
             continue
+        if slug == "aso-4" and key == "ASO-LEGACY-054":
+            bed, = beds
+            assert endpoints(expanded_rows(slug)[key]) == endpoints(bed) == (6, 6)
+            assert "U1436A" in bed["Site"] and "56–58" in bed["Reference"]
+            assert bed["PhaseAttribution"] == "unknown"
+            continue
         if slug == "aso-4" and key == "ASO-LEGACY-002":
             bed, = beds
             assert Decimal(r["Thickness"]) == 9
@@ -5903,10 +5909,13 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     groups = sections(slug)
     assert inventory["u08"] == "BE82-G01"
     assert set(groups) == (set(inventory.values()) - {""}) | {
-        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15",
+        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15", "MLC-T485",
         "BTP08B-G", "NT-844", "NT-2634", "NT-49414", "NT-49416", "NT-46292", "NT-46730"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
+    moss, = groups["MLC-T485"]
+    assert endpoints(moss) == endpoints(total["MLC-T485"]) == (Decimal("0.7"), 1)
+    assert moss["PhaseAttribution"] == "ambiguous" and "MLC-T485" not in sections("glacier-peak-b")
     # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
     assert not inventory["70"] and "G09-070" not in total
     assert [total[inventory[k]]["Limit_cm"] for k in ("8", "55")] == ["8", "2"]
@@ -6135,3 +6144,16 @@ def test_nisyros_lower_pumice_1991_label_registration():
         east = 511000 + (1300 + x / 3 - 500.56) / .188747
         north = 4053000 - (1530 + y / 3 - 290.24) / .18898
         assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
+
+
+def test_los_chocoyos_lamont_contacts_and_hemisphere():
+    beds = sections("los-chocoyos")
+    assert Decimal(beds["RC13-140"][0]["Lat"]) == -2 - Decimal("51.9") / 60
+    for key, top, base in [("RC13-140", 378, 379), ("V15-26", 474, 478),
+                           ("V20-18", 250, 252), ("RC10-265", 515, 516),
+                           ("G16", 543, 544), ("G17", 391, 392)]:
+        bed, = beds[key]
+        assert endpoints(bed) == (base - top, base - top)
+        assert f"{top}–{base} cm" in bed["Reference"]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+    assert Decimal(beds["P02"][0]["Thickness"]) == Decimal("6.5")

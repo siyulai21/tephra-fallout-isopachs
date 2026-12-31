@@ -1,16 +1,16 @@
 {
   "cases": {
     "principal": {
-      "sha256": "da6767818aa1c405a3d57772a36e445366885a6cfefe0dfa43443fdfe68264a8",
-      "definition": "Aso-4 fallout including 2 cm at Kabuto-numa, Umagaeshi, the revised LM8 contact, Nozuka interval and conditional NJ88 and Hiroo ceilings. Add the distinct 5 cm ash bed in Kamoenai borehole M-2. Include the 17 cm Aso-4 bed at KT99-14 P-9 on Yamato Bank. Add three KR02-15 beds. Reconcile six Mirai sections and retain MR99-K04 A-No.10 as occurrence only. Include Sgt-2 at southern Yatsugatake. Retain water-redeposited Nagate ash as occurrence only. Add the printed Betsukai interval and two scaled intervals from the Kenebetsu logs."
+      "sha256": "27386af9a76187e4ec0017e0f76eeea7860acacfe7e991b652b91e23ba8f4220",
+      "definition": "Aso-4 fallout including 2 cm at Kabuto-numa, Umagaeshi, the revised LM8 contact, Nozuka interval and conditional NJ88 and Hiroo ceilings. Add the distinct 5 cm ash bed in Kamoenai borehole M-2. Include the 17 cm Aso-4 bed at KT99-14 P-9 on Yamato Bank. Add three KR02-15 beds. Reconcile six Mirai sections and retain MR99-K04 A-No.10 as occurrence only. Include Sgt-2 at southern Yatsugatake. Retain water-redeposited Nagate ash as occurrence only. Add the printed Betsukai interval and two scaled intervals from the Kenebetsu logs. Verify 6 cm at the deeper graded bed of U1436A. Retain MD012422 as a glass occurrence."
     }
   },
   "accounts": "audits/Aso-4/occurrence-review/README.md",
-  "previous_audit": "audits/Aso-4/occurrence-review/nojiri-provenance.json",
-  "previous_revision": "0da40736e8bf73a73e6bc0af6c7d543f88983109",
+  "previous_audit": "audits/Aso-4/occurrence-review/umagaeshi-provenance.json",
+  "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
   "phase_register": "inputs/aso-4-phases.csv",
-  "phase_sha256": "e327bc5175f1f40a7e1a97ad29db719ed7702072e2a62a07e7aae2a57a0644ee",
-  "fitting_sha256": "7e0499a09badd3ae873baa70614502bd839e3a3bb0b83d8545015c4d0ad20edb",
+  "phase_sha256": "bbc57a0b743c35a18ca0d9ded1c8e3511ef866c5a1450b0206425bd39782720b",
+  "fitting_sha256": "9aea14f53c3430d5b088c7619d793ba13cb3ee16a7c4cae3f4ec16bd86bb3514",
   "rows_fitted": 134,
   "reported_events": {
     "interval": 21,
@@ -24,7 +24,7 @@
     "complete": 125,
     "partial": 9
   },
-  "prior_phase_sha256": "5a9c1c6edff09c3cba7f76305d806c7becec1f30d794c81098f154a15d98e94f",
+  "prior_phase_sha256": "e327bc5175f1f40a7e1a97ad29db719ed7702072e2a62a07e7aae2a57a0644ee",
   "source_sha256": {
     "NJ88 position, Kumon et al. (2003)": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48",
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf": "db41689eb3fe659fbbda69ce6b56badb9910b4d87c710ec76960cb38b16e6ef8",
@@ -49,17 +49,25 @@
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=八ヶ岳": "f5ba2d4991a538d6aa0e777706b3ff948072a5db7271b322027dbba18786fb19",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=阿弥陀岳": "4c8504ba1aff9dfea168bb0c520684bf4b2e5ede7764dc1d0e6948bd9dc2ae6d",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=別海町役場": "adf111ed39a9b4404435388b9dd002f134ea186547cbad6c290a2ef8b61de2cf",
-    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02010_1988_D.pdf": "549b577e951e73ee96162fa01b4daab423eafce7209f316e39bdadf1259cb4ac"
+    "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02010_1988_D.pdf": "549b577e951e73ee96162fa01b4daab423eafce7209f316e39bdadf1259cb4ac",
+    "https://publications.iodp.org/proceedings/350/EXP_REPT/CORES/CORU1436.PDF": "bc990298600a30c4a0b2d1558b00ce3f9903e72049f18c3b0aac7a14d9db0e52",
+    "https://publications.iodp.org/proceedings/350/EXP_REPT/TABLES/350_103/103_T01.CSV": "145b9769b78def4efe707d6ad03acab2885392d7aa7540761429ef49a1e563fd",
+    "https://publications.iodp.org/proceedings/350/103/350_103.html": "380319ed3633776bf036ba79a79de5dfb1313e721a5007636d7548bf9990ea7d",
+    "https://publications.iodp.org/proceedings/350/EXP_REPT/CORES/IMAGES/350U1436A2.pdf": "db09ea83c60dcbee742c36b00246768d58621d51948566ab81e48a87e0a91ede",
+    "https://archimer.ifremer.fr/doc/00681/79355/81861.pdf": "822200f5f6b37397da265caf3095d6f8418fdc7a9d719999b0aa37300cbe5a8a",
+    "https://archimer.ifremer.fr/doc/00681/79355/81863.xlsx": "36c4dbb4b8db0fa1f25c718501bce991ca0998e00b1743730f0d0ed11072bf3a",
+    "https://archimer.ifremer.fr/doc/00681/79355/81864.xlsx": "d5d8d064f8c9d6b2fe5cd287b4edde6fd0ee6a93b7a366f9c059a7ff3f31f887",
+    "https://archimer.ifremer.fr/doc/00681/79355/81867.xlsx": "d0cb2f8b84046c9f6325112be2d8c44a22371e2b072826e5728af62a06bf6d3f"
   },
   "files": {
     "audits/Aso-4/occurrence-review/nojiri-provenance.json": "83c54087d925320ca086173f19dddedb112dabe54d61e8dd1643a48757725264",
     "audits/Aso-4/occurrence-review/umagaeshi.csv": "600c55cc72aba58da0acfd3b66daf229d9031ac70732bea575fe7051f2f7a418",
-    "inputs/aso-4-umagaeshi-reported.csv": "da6767818aa1c405a3d57772a36e445366885a6cfefe0dfa43443fdfe68264a8",
-    "inputs/aso-4-umagaeshi-fitting.csv": "7e0499a09badd3ae873baa70614502bd839e3a3bb0b83d8545015c4d0ad20edb",
-    "inputs/aso-4-phases.csv": "e327bc5175f1f40a7e1a97ad29db719ed7702072e2a62a07e7aae2a57a0644ee",
+    "inputs/aso-4-u1436-reported.csv": "27386af9a76187e4ec0017e0f76eeea7860acacfe7e991b652b91e23ba8f4220",
+    "inputs/aso-4-u1436-fitting.csv": "9aea14f53c3430d5b088c7619d793ba13cb3ee16a7c4cae3f4ec16bd86bb3514",
+    "inputs/aso-4-phases.csv": "bbc57a0b743c35a18ca0d9ded1c8e3511ef866c5a1450b0206425bd39782720b",
     "audits/Aso-4/occurrence-review/mizuho.csv": "9a83a6289418ee6cbaa1614cede5fa6d69b5462e9dc20e94f762ce876e85d7cd",
     "audits/Aso-4/occurrence-review/pacific.csv": "5a573c9c2956db8a97797a08ce160d4ebc9427a83d0d0da4465bf2ff4a283e13",
-    "audits/Aso-4/occurrence-review/archive-pacific.json": "5a8ac4ba10fcd0bd4bbb61a5b1220f61d63d62c05faf9860ab88f94bffd0f227",
+    "audits/Aso-4/occurrence-review/archive-pacific.json": "2d1564423a86c0d769dee2873644346a1848153def768d47aba962089676f4ea",
     "audits/Aso-4/occurrence-review/kenebetsu-1.png": "f2aac9daf65fefa0cd36a46ab0cb361e51caf79b3e9df827e7e604b3b080229b",
     "audits/Aso-4/occurrence-review/kenebetsu-2.png": "3f83384d64e81aae0e3a4f5320d1497429e5729b6609d8c0be3a1dcb583cf2e5",
     "audits/Aso-4/occurrence-review/kenebetsu-3.png": "f43caf0f614ac0cff02143b02bab0e4c8708144f6685cf6b976353ce049e2c23",
@@ -67,7 +75,10 @@
     "audits/Aso-4/occurrence-review/kenebetsu-sites.png": "5d8f3c5a2b441c721055031913291df4d7f74ed9a03c43a5908433a9dcac1148",
     "audits/Aso-4/occurrence-review/kenebetsu.csv": "c0b38764d11f2558b8e4e76fc98016ad3bc840f6df067051f3e1dab8b9d1d6a7",
     "sources/aso-4/kenebetsu-14a.png": "30c3d7c61f6a71d43a2ab4b92d1470818b30cf55cada114e6d0f6ab7cbc48dc4",
-    "sources/aso-4/kenebetsu-14b.png": "aeee9557ec7651481c5d0ee0611bf656fd88caa83a80aa5b48380c29072d4693"
+    "sources/aso-4/kenebetsu-14b.png": "aeee9557ec7651481c5d0ee0611bf656fd88caa83a80aa5b48380c29072d4693",
+    "sources/aso-4/u1436a-log.png": "c5f47a6587ebeb05fe40c9ba9fe329b3ffa70825fcb17ff07bd977c5ea3ee2e0",
+    "audits/Aso-4/occurrence-review/u1436a-numbered.png": "9b9a3d19b1f696924d205f7c15d100c482500af20d05b13f70046c92a1e8d110",
+    "audits/Aso-4/occurrence-review/u1436a-detail.png": "8c6ac6a9b9daafec7f9dd6f0cb8d2973cb14fbb5689ac732ec659d900e869504"
   },
   "ledger": "audits/Aso-4/occurrence-review/umagaeshi.csv",
   "ledger_sha256": "600c55cc72aba58da0acfd3b66daf229d9031ac70732bea575fe7051f2f7a418",
@@ -85,5 +96,10 @@
       "partial": 9
     }
   },
-  "vent_basis": "Area centroid of the GSJ LVI 3 v02 Aso caldera rim. Co-ignimbrite source proxy. See audits/vent-locations.md."
+  "vent_basis": "Area centroid of the GSJ LVI 3 v02 Aso caldera rim. Co-ignimbrite source proxy. See audits/vent-locations.md.",
+  "supplement_review": {
+    "source": "10.1111/iar.12244, Table S1, Averages U1436A rows 43, 46 and 49, U1436A all rows 131–145",
+    "checked_by": "Local paper desk",
+    "record": "https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8239769542"
+  }
 }

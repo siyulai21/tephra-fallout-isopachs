@@ -1,6 +1,6 @@
 # Los Chocoyos fallout from Atitlán caldera, Guatemala
 
-[Reconstruction](../../../eruptions/los-chocoyos/README.md) · [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#los-chocoyos/Joint) · [Reported](../../inputs/los-chocoyos-reported.csv) · [Fitting](../../inputs/los-chocoyos-fitting.csv) · [Beds](../../inputs/los-chocoyos-phases.csv) · [Fingerprints](provenance.json) · [Fixed comparisons](design.json)
+[Reconstruction](../../../eruptions/los-chocoyos/README.md) · [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#los-chocoyos/Joint) · [Reported](../../inputs/los-chocoyos-lamont-reported.csv) · [Fitting](../../inputs/los-chocoyos-lamont-fitting.csv) · [Beds](../../inputs/los-chocoyos-phases.csv) · [Fingerprints](lamont-provenance.json) · [Fixed comparisons](design.json)
 
 The Guatemalan field survey resolves the opening **H Plinian fall**. Across both oceans and Lake Petén Itzá the correlated **LCY** bed can also include ash lofted from pyroclastic currents and fallout from renewed high columns. The distal glass ties the bed to the eruption without resolving how much came from each stage. Treat the mapped H volume as one component. The large unassigned volume cannot be identified with a single late phase.
 
@@ -20,7 +20,8 @@ The Guatemalan field survey resolves the opening **H Plinian fall**. Across both
 | Meteor and Sonne C21 | 4 | 3 | Seven different gravity cores |
 | DSDP | 1 | 1 | Hole 487 and Site 619 |
 | Vema | 2 | 0 | One measured horizon and one conditional ceiling |
-| **Total** | **64** | **31** | **95 sections at 94 positions** |
+| Additional Lamont cores | 4 | 0 | Three Pacific and one Gulf |
+| **Total** | **68** | **31** | **99 sections at 98 positions** |
 
 Each section contributes once. Only PI-1 has shared coordinates. It supplies two separate holes held together in validation. A complete section means that the local fall is represented, subject to the preservation assumptions below. The word “unknown” refers only to phase attribution. None of the maps depicts different complementary thicknesses at a proven common section. The repeated observations are cross-checks. No noncoincident sites are summed.
 
@@ -39,7 +40,7 @@ The search followed Koch and McLean (1975), Hahn (1976), Newhall (1987), Bowles 
 
 [Numbered index](marks.webp) · [Enlarged groups with values](groups.webp) · [All 202 candidates and decisions](stations.csv) · [Core register comparisons](cores.csv)
 
-The graphics plot coordinates and readings independently. Original plates and enlarged source pixels stay with the licensed papers. Use the identifiers and pages below with the [file fingerprints](provenance.json) to check any mark. The index includes excluded marks. Filled points link to the section used, including instances where text supersedes the map. Ordinate increases downwards. The map coordinates identify the mark before any change to a named station position. Digits in the converted locations preserve the transform. They overstate geographic accuracy.
+The graphics plot coordinates and readings independently. Original plates and enlarged source pixels stay with the licensed papers. Use the identifiers and pages below with the [file fingerprints](lamont-provenance.json) to check any mark. The index includes excluded marks. Filled points link to the section used, including instances where text supersedes the map. Ordinate increases downwards. The map coordinates identify the mark before any change to a named station position. Digits in the converted locations preserve the transform. They overstate geographic accuracy.
 
 I reread the figures at enlarged scale against the original panels and checked the picked centres by overlay on 30 December. This was a self-check. The decisions below identify corrections and uncertain associations. There is no independent second transcription. I used only point symbols, log contacts or explicit thickness statements. No interpolated line, clast diameter or empty area supplies an observation.
 
@@ -74,12 +75,36 @@ lon = −90 + (x − 550 − 2 (y − 25) / 1460) / 42.1
 lat = (1314.5 − y) × 15 / 631.5
 ```
 
-A pixel is about 2.6 km. Allow tens of kilometres for drafting and registration. G01–14 lie in the Gulf and G16–17 in the Caribbean. P01–34 include two P20 marks. The authors explicitly map thicknesses of recovered layers, describe a graded southern lobe and distinguish dispersed traces. I infer whole local beds for the 50 numbered points. Mixing, compaction, recovery loss and focusing remain possible. Individual contacts are generally missing.
+A pixel is about 2.6 km. Allow tens of kilometres for drafting and registration. G01–14 lie in the Gulf and G16–17 in the Caribbean. P01–34 include two P20 marks. The authors explicitly map thicknesses of recovered layers, describe a graded southern lobe and distinguish dispersed traces. I infer whole local beds for the 50 numbered points, using the revised estimate for G16 below. Mixing, compaction, recovery loss and focusing remain possible. Individual contacts are generally missing.
 
 * On enlargement G09 shows two closed loops like adjacent G08. I corrected my initial 9 to **8 cm** before final publication. The nearby G13 has a descending 9. G10 and G12 show 1 as at G17. Inspection of P02 shows one dot for the spaced digits 6 and 5. I read 6.5, with a weak or missing decimal as the principal ambiguity. The other P labels include half centimetres. The two dots at (624,955) and (634,955) favour 10 and 8 over one 10.8 at P20. The western dot touches the zero. There is also a pair in the later compilation near K1215 and K1217. P28 has 15 over a point above the dash.
-* G15 (GS-7603-15, dispersed at 112 cm), P09 and P35 are occurrences only. TR carries no calibrated limit. The fourth trace P36 has an explicit core name and host interval. Use V19-29 once.
-* Table 1 and Fig. 2 identify material analysed, including different ashes, multiple cores at one key and several sample depths within a bed. They give no universal one-to-one key to Fig. 6. [cores.csv](cores.csv) lists those localities, the unnumbered samples and the Vema comparison. For RC and V prefixes compare the [PANGAEA cruise register](https://www.pangaea.de/expeditions/events/RC10?format=textfile) with the cruise prefix substituted for RC10. Distances are WGS84 geodesics to the nearest D6 mark, without asserting identity. V03-126, 127 and 128 all approach G04. Some sampled cores have no nearby thickness mark. I found no corresponding event for GS7603-15 in that register or direct cruise table for the D, K, A14, YP69 and TR aliases. G16 and G17 align with localities 7 (RC10-259) and 38 (V21-19) within 20.0 and 1.9 km. Retain the anonymous plotted positions and test the register alternatives below.
+* G15 (GS-7603-15, dispersed at 112 cm), P09 and P35 are occurrences only on the map. V20-18 near P09 provides contacts independently. TR carries no calibrated limit. The fourth trace P36 has an explicit core name and host interval. Use V19-29 once.
+* Table 1 and Fig. 2 identify material analysed, including different ashes, multiple cores at one key and several sample depths within a bed. They give no universal one-to-one key to Fig. 6. [cores.csv](cores.csv) lists those localities, the unnumbered samples and the Vema comparison. For RC and V prefixes compare the [PANGAEA cruise register](https://www.pangaea.de/expeditions/events/RC10?format=textfile) with the cruise prefix substituted for RC10. Distances are WGS84 geodesics to the nearest D6 mark, without asserting identity. V03-126, 127 and 128 all approach G04. Some sampled cores have no nearby thickness mark. I found no corresponding event for GS7603-15 in that register or direct cruise table for the D, K, A14, YP69 and TR aliases. G16 and G17 align with localities 7 (RC10-259) and 38 (V21-19) within 20.0 and 1.9 km. Use the core positions for these two points following the sample checks below.
 * V19-29 has dispersed ash in 672–674 cm (p. 342). [Innes et al.](https://doi.org/10.1038/s43247-025-02095-6), pp. 2, 5 and Fig. 1, describe a 2 cm horizon and give the position, about 103 km from the old mark. Use a **conditional upper limit** of 2 cm assuming complete retention within the zone and dilution without net compaction. V19-30 contains a visible 3 cm horizon at 610–613 cm. I infer complete recovery despite burrowing in the ooze. Both coordinates agree with the [V19 register](https://www.pangaea.de/expeditions/events/V19?format=textfile) within 0.4 km. Omission addresses potential loss or redistribution.
+
+### Lamont core checks · 31 December 2026
+
+I screened NOAA descriptions of the 44 positioned Vema and Conrad cores marked D or Y8 in [the crosswalk](cores.csv) plus V19-29 and V19-30. I checked selected pages visually against Drexler Table 1 (pp. 329–330), Fig. 2 (p. 331) and Fig. 6 (p. 340). Table 1 supplies **sample depths and correlations**. The logs supply bed boundaries. The preliminary descriptions are marked against publication. The links and [hashes](lamont-provenance.json) identify the originals. Only factual observations and our interpretations are recorded here.
+
+Use PANGAEA cruise positions in the crosswalk, retaining their precision. Original header positions are in degrees and minutes (N, W unless marked S). Datum unspecified. The log and cruise coordinates agree within about a kilometre. The D6 associations are inferred from geography and the local core inventory. Keep one reading even where the plotted thickness differs. Assume each bed records the local undivided fall. No chemical measurement partitions the eruptive phases.
+
+| Core and log page | Position in header | Key · sample cm | Logged cm | Decision |
+|---|---|---|---|---|
+| [RC13-140, 2–3](https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc13/140/rc13_140pc_description.pdf#page=3) | 2°51.9′ S, 87°45.2′ | 17 · 379 | 378–379 | **Add 1 cm** of homogeneous white D between sharp contacts. The log and register place it south despite Fig. 2 plotting key 17 north. P35 is a trace and gives no second reading. |
+| [V15-26, 1](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm15/026/vm15_026pc_description.pdf) | 12°00′, 89°34′ | 27 · 475 | 474–478 | **Add 4 cm** of slightly burrowed white D in lutite, 16 cm above the nominal start of basal flow-in (673 − 179 cm). Exclude uncertain ash at 25 cm. Nearest D6 point 221 km away. |
+| [V20-18, 1](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm20/018/vm20_018pc_description.pdf) | 9°52′, 92°32′ | 37 · 250 | 250–252 | **Add 2 cm** of D with two sharp contacts, no flow-in. P09 at 14 km has only TR. |
+| [RC10-265, 2](https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc10/265/rc10_265pc_description.pdf#page=2) | 21°42.8′, 95°49.8′ | 8 · 516 | 515–516 | **Add 1 cm** of sharply defined white Y8. Exclude graded ash higher up. Nearest D6 point G08 (8 cm) is 95 km away. K1099 has no value. Other cores share key 8. |
+| [RC10-259, 5](https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc10/259/rc10_259pc_description.pdf#page=5) | 19°06.3′, 86°27.1′ | 7 · 543 | 543–544 | **G16, 1 cm** of glass in marl. Prefer the logged boundaries to the 2 cm label. The top grades into marl and the bed could extend beyond the logged glass. |
+| [V21-19, 2](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm21/019/vm21_019pc_description.pdf#page=2) | 17°28′, 84°37′ | 38 · 392 | 391–392 | **G17, 1 cm** agrees. Sharp base, compacted glass-bearing clay with foraminifera. Both Caribbean cores report no flow-in. Mixing and compaction remain possible. |
+| [V18-333, 1](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm18/333/vm18_333pc_description.pdf) | 12°54′, 98°52.5′ | 31 · 187 | 187–194 | **P02, 6.5 cm** remains the preferred Fig. 6 reading. The dried split gives 7 cm and the shipboard interval 204–212 gives 8. The upper 5 cm of the split bed is mixed with lutite. These gross widths support the decimal without establishing pure ash thickness. |
+| [V15-21, 1](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm15/021/vm15_021pc_description.pdf) | 9°20.4′, 89°39′ | 26 · 10 | 4–10 | **P15, 6 cm** matches the logger’s best estimate. Severe disturbance dragged ash to 15 cm. This estimate is especially uncertain and supplies no one-sided bound. |
+| [V20-16, 1](https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm20/016/vm20_016pc_description.pdf) | 8°02.5′, 87°01.5′ | 35 · 375 | 370–380 | **P21, 10 cm** agrees with a slightly burrowed glass bed with sharp contacts. |
+
+Drexler reports glass analyses for keys 7, 8 (RC10-265), 17, 27, 38 and earlier XRF for 26, 31, 35, 37, with additional earlier analyses at 31. The remaining logs do not establish independent additions here. For example V28-140 (key 42) has a distinct 156–158 cm ash at the D sample, but a 2 cm label at P33 could duplicate it. V15-17 and V15-28 have extensively burrowed or composite intervals. V03-113 shows an irregular lens at 883 cm. V03-121 lacks a defined ash bed at 546 cm. Further assignments require the original plotted station key, particularly for the tightly spaced Gulf group and the two northern diamonds.
+
+**Brazos–Trinity.** [U1319A](https://publications.iodp.org/proceedings/308/103/103_3.htm) Unit III reports 2 and 2.5 cm at 22.73 m below seafloor. [U1320A](https://publications.iodp.org/proceedings/308/104/104_3.htm) records a discontinuous lens at 143.4 m. [Pirmez et al. (2012)](https://www.researchgate.net/publication/263570939), SEPM Special Publication 99, pp. 120–121, Fig. 8, match U1319A by XRF to Rudder 1 at about 98 m. The Fe discrepancy with reference Y8 remains despite plausible biostratigraphy. Analytical methods differ and deformation precluded a clean U1320 sample. Withhold these three and related piston-core correlations pending comparable glass analyses. No unique connection to K1083 or K1085 was established.
+
+Before fitting, check omission of each addition, all four together, the two Caribbean ties together, and disturbed P15. Compare the former 2 cm at G16 and 7 and 8 cm alternatives at P02. Keep undivided LCY and compare whole and joint volumes against the revised register. Retain the 20% flag in the [original design](design.json).
 
 ### Petén Itzá and K11 · later compilation
 
@@ -126,9 +151,37 @@ I checked the site reports when the consolidated hole list was inaccessible. For
 * [DSDP 487](https://www.deepseadrilling.org/66/volume/dsdp66_03.pdf), 15°51.21′ N, 99°10.52′ W. The core 3 log on p. 42 gives a discrete **11 cm** ash in section 4 coinciding with the 40–51 cm C10 sample. Take that intact unit. The 145–147 cm section 3 sample does not establish a tie to the higher 8 cm unit. I tested 8 as a replacement.
 * [DSDP 619](https://www.deepseadrilling.org/96/volume/dsdp96_16.pdf), Pigmy Basin, 27°11.61′ N, 91°24.54′ W. The lithology description identifies Y8 at 141.35–141.37 and 141.38–141.41 m. Count 2 + 3 = **5 cm minimum** in the same core, excluding intervening mud. [Ledbetter (1986)](https://doi.org/10.2973/dsdp.proc.96.139.1986), pp. 685–686, documents bioturbation and dispersion. The 16,CC sample at 2–6 cm gives a 4 cm alternative. It adds no independent thickness.
 * At 494, 1R-4 at 52–54 cm carries both C10 and C11. At 496, 6R-4 at 111–126 cm intersects deformed material. At 497 the 3R-2 sample at 127–137 cm conflicts with the bed in section 3 at 109–120 cm. Older tentative ties to 496-5-4 and 497-5-2 in [Leg 67](https://www.deepseadrilling.org/67/volume/dsdp67_16.pdf) cannot resolve this. At 499, drilling mixed material from section 1 through 42 cm of 14R-2. Neither the 30–42 cm sample nor 13R-7 at 108–117 cm secures an original thickness. Do not add the windows.
-* At 568 and 570 the 5H-7 and 2R-4 intervals lack secure paired contacts in the disturbed records. Exclude explicitly reworked C10 from 570-2R-1, 496-2R-1 and 499-2R-5. The three crowded offshore labels 10, 8 and 12 cm (K1406–1410) lack unique links to preserved primary beds. The 845B-1H-1 sample at 6–9 cm supplies occurrence only. Nearby ashes at 844 lack a secure LCY correlation. The [source manifest](provenance.json) identifies the individual chapters.
+* At 568 and 570 the 5H-7 and 2R-4 intervals lack secure paired contacts in the disturbed records. Exclude explicitly reworked C10 from 570-2R-1, 496-2R-1 and 499-2R-5. The three crowded offshore labels 10, 8 and 12 cm (K1406–1410) lack unique links to preserved primary beds. The 845B-1H-1 sample at 6–9 cm supplies occurrence only. Nearby ashes at 844 lack a secure LCY correlation. The [source manifest](lamont-provenance.json) identifies the individual chapters.
 
-## Geological assessment
+## Lamont revision · 99 sections
+
+**Single gives 703.53 km³ and Joint gives 698.02 km³.** The Single tail contributes 365.78 km³ beyond the 2.83 cm join. Joint assigns 52.49 km³ to H. Resolving contacts at offshore sites still leaves 645.52 km³ without a unique phase. The Single estimate at V15-26 is 14.97 cm against 4 cm logged. At RC10-265 it is 4.41 against 1 cm. Neither match warrants transferring the entire marine bed to H.
+
+The [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#los-chocoyos/Single) shows vent-centred proximal contours in the lake, a NW–SE regional axis and broad outer coverage extending from the Gulf to the equatorial Pacific. At full extent the 1 cm lines enclose all 99 section predictions in both maps. All 10 Single and 11 Joint levels resolve. Maximum Single reaches at 4 and 8 cm changed from about 1,406 and 675 km to 1,436 and 661 km, respectively. The largest change in fitted thickness across original IDs is a factor of 1.20 at M66-226.
+
+For matched tests, hold out the revised block or outer-quarter section IDs in both the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/data/inputs/los-chocoyos-phases.csv) and the new one. Average absolute log error over unchanged measured sections scored in both. Single block error rises from 1.080 to 1.140 (58), distal error falls from 0.855 to 0.823 (21). Joint gives 1.115 to 1.129 (55) and 0.807 to 0.777 (21). The [case scores](../../../eruptions/los-chocoyos/README.md) include all eligible observations in the new edition.
+
+| Change to the revised phase register | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit RC13-140 | 639.86 | 707.15 |
+| Omit V15-26 | 657.25 | 684.49 |
+| Omit V20-18 | 714.88 | 707.54 |
+| Omit RC10-265 | 723.40 | 720.31 |
+| Omit all four additions | 711.35 | 707.18 |
+| Treat all four as retained minima | 727.77 | 725.77 |
+| Omit P15 | 700.31 | 695.50 |
+| Use 7 cm at P02 | 709.32 | 703.10 |
+| Use 8 cm at P02 | 719.07 | 711.57 |
+| Use 2 cm at G16 | 662.00 | 691.54 |
+| Omit G16 | 762.24 | 898.68 |
+| Omit G17 | 826.77 | 965.07 |
+| Omit both Caribbean ties | 1,008.80 | 1,136.10 |
+
+Each comparison uses the same SPS section reconstruction and primary grouping. Both single Caribbean omissions exceed the 20% flag for Joint. Omitting the pair exceeds it for both models. The eastern limit depends on two narrow beds with uncertain preservation. The four new stations alone have much less effect as a group.
+
+## Historical geological assessment · 95 sections
+
+The following results, [design](design.json) and [sensitivity](sensitivity.csv) describe the [preceding register and fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/eruptions/los-chocoyos). Its phase table fingerprint starts with `2a7d8d9d`. The new Lamont checks supersede the earlier search and position assumptions. For current estimates see the [reconstruction](../../../eruptions/los-chocoyos/README.md).
 
 The [Single reconstruction](https://siyulai21.github.io/tephra-fallout-isopachs/#los-chocoyos/Single) gives **671.5 km³ of bulk fallout**. Its mapped core integrates to 318.8 km³. Beyond the quarter-perimeter join at 3.36 cm the segmented exponential adds 352.7 km³ (52.5%). Grid integration agrees with direct quadrature to 0.00001 km³. That numerical agreement says little about geological precision. For context Drexler et al. report 220 km³ for H plus offshore ash. Kutterolf et al. (2016), Table 1, include 200 km³ of currents in their 1,108.3 km³ total, leaving about 908 km³. Both use some of the same observations. Neither is an independent validation or a target for calibration.
 

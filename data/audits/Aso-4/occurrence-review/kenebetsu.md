@@ -2,7 +2,7 @@
 
 [Directional SPS sensitivity and matched holdouts](../../field-checks-2026-12-30.md)
 
-[Miyata, Yamaguchi & Yazaki (1988), *Geology of the Kenebetsu district*, pp. 14–17](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02010_1988_D.pdf#page=20), 計根別地域の地質, Geological Survey of Japan, 1:50,000 sheet Kushiro (2) 10, GSJ 02010. [Field register](kenebetsu.csv) · [Marked logs](kenebetsu-logs.png) · [Marked map](kenebetsu-sites.png) · [Hashes](umagaeshi-provenance.json)
+[Miyata, Yamaguchi & Yazaki (1988), *Geology of the Kenebetsu district*, pp. 14–17](https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02010_1988_D.pdf#page=20), 計根別地域の地質, Geological Survey of Japan, 1:50,000 sheet Kushiro (2) 10, GSJ 02010. [Field register](kenebetsu.csv) · [Marked logs](kenebetsu-logs.png) · [Marked map](kenebetsu-sites.png) · [Hashes](u1436-provenance.json)
 
 ## Which beds belong to the eruption?
 
