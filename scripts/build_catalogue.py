@@ -467,6 +467,7 @@ def check_atlas_readings(slug, readings, single, phases):
 def web_assets(sites, sources, tables):
     """Build verified per-eruption downloads directly from the registered surveys."""
     atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
+                 methods=dict(single=joint.POLICY, joint=joint.JOINT_POLICY, thinning=joint.SEGMENTED),
                  columns=COLUMNS, qualifiers=KINDS)
     terrain = json.loads((DOCS / "terrain/index.json").read_bytes())
 
