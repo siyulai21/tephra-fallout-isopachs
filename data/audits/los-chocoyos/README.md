@@ -153,6 +153,32 @@ I checked the site reports when the consolidated hole list was inaccessible. For
 * At 494, 1R-4 at 52–54 cm carries both C10 and C11. At 496, 6R-4 at 111–126 cm intersects deformed material. At 497 the 3R-2 sample at 127–137 cm conflicts with the bed in section 3 at 109–120 cm. Older tentative ties to 496-5-4 and 497-5-2 in [Leg 67](https://www.deepseadrilling.org/67/volume/dsdp67_16.pdf) cannot resolve this. At 499, drilling mixed material from section 1 through 42 cm of 14R-2. Neither the 30–42 cm sample nor 13R-7 at 108–117 cm secures an original thickness. Do not add the windows.
 * At 568 and 570 the 5H-7 and 2R-4 intervals lack secure paired contacts in the disturbed records. Exclude explicitly reworked C10 from 570-2R-1, 496-2R-1 and 499-2R-5. The three crowded offshore labels 10, 8 and 12 cm (K1406–1410) lack unique links to preserved primary beds. The 845B-1H-1 sample at 6–9 cm supplies occurrence only. Nearby ashes at 844 lack a secure LCY correlation. The [source manifest](lamont-provenance.json) identifies the individual chapters.
 
+## Lamont revision · 99 sections
+
+**Single gives 703.53 km³ and Joint gives 698.02 km³.** The Single tail contributes 365.78 km³ beyond the 2.83 cm join. Joint assigns 52.49 km³ to H. Resolving contacts at offshore sites still leaves 645.52 km³ without a unique phase. The Single estimate at V15-26 is 14.97 cm against 4 cm logged. At RC10-265 it is 4.41 against 1 cm. Neither match warrants transferring the entire marine bed to H.
+
+The [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#los-chocoyos/Single) shows vent-centred proximal contours in the lake, a NW–SE regional axis and broad outer coverage extending from the Gulf to the equatorial Pacific. At full extent the 1 cm lines enclose all 99 section predictions in both maps. All 10 Single and 11 Joint levels resolve. Maximum Single reaches at 4 and 8 cm changed from about 1,406 and 675 km to 1,436 and 661 km, respectively. The largest change in fitted thickness across original IDs is a factor of 1.20 at M66-226.
+
+For matched tests, hold out the revised block or outer-quarter section IDs in both the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/data/inputs/los-chocoyos-phases.csv) and the new one. Average absolute log error over unchanged measured sections scored in both. Single block error rises from 1.080 to 1.140 (58), distal error falls from 0.855 to 0.823 (21). Joint gives 1.115 to 1.129 (55) and 0.807 to 0.777 (21). The [case scores](../../../eruptions/los-chocoyos/README.md) include all eligible observations in the new edition.
+
+| Change to the revised phase register | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit RC13-140 | 639.86 | 707.15 |
+| Omit V15-26 | 657.25 | 684.49 |
+| Omit V20-18 | 714.88 | 707.54 |
+| Omit RC10-265 | 723.40 | 720.31 |
+| Omit all four additions | 711.35 | 707.18 |
+| Treat all four as retained minima | 727.77 | 725.77 |
+| Omit P15 | 700.31 | 695.50 |
+| Use 7 cm at P02 | 709.32 | 703.10 |
+| Use 8 cm at P02 | 719.07 | 711.57 |
+| Use 2 cm at G16 | 662.00 | 691.54 |
+| Omit G16 | 762.24 | 898.68 |
+| Omit G17 | 826.77 | 965.07 |
+| Omit both Caribbean ties | 1,008.80 | 1,136.10 |
+
+Each comparison uses the same SPS section reconstruction and primary grouping. Both single Caribbean omissions exceed the 20% flag for Joint. Omitting the pair exceeds it for both models. The eastern limit depends on two narrow beds with uncertain preservation. The four new stations alone have much less effect as a group.
+
 ## Historical geological assessment · 95 sections
 
 The following results, [design](design.json) and [sensitivity](sensitivity.csv) describe the [preceding register and fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/eruptions/los-chocoyos). Its phase table fingerprint starts with `2a7d8d9d`. The new Lamont checks supersede the earlier search and position assumptions. For current estimates see the [reconstruction](../../../eruptions/los-chocoyos/README.md).

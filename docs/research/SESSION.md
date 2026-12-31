@@ -8,9 +8,9 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 30 December 2026 UTC · Los Chocoyos
+## Handover on 31 December 2026 UTC · Marine and lake contacts
 
-[Atitlán LCY](../../data/audits/los-chocoyos/README.md) adds 95 sections at 94 positions. H is the opening Plinian fall. Offshore beds may include H, ash lofted by currents and renewed fallout. Recover both contacts of Caribbean Y8 at V21-19 and RC10-259 before narrowing the tail. Check the field tie to the 1 cm G17 mark, distinct from road cut G17-37a. Seek the original H and late lapilli logs, the V18-333 decimal and names for the two Costa Rica pentagons. DSDP 619 is well above the Single prediction.
+[Los Chocoyos](../../data/audits/los-chocoyos/README.md) adds four cores. V21-19 and RC10-259 have 1 cm beds. Look for independent Caribbean controls and verify disturbance at V15-21. [Tūtira and Waihau](../../data/audits/taupo-232/BARKER.md) need the swamp position and an identifier for the 6 mm Pupuke photo. Seek MD06-3008 and 3009 contacts before using either. [Moss Lake](../../data/audits/glacier-peak-g/README.md) favours G tentatively. Keep B separate. [U1436A](../../data/audits/Aso-4/occurrence-review/PHASES.md) retains 6 cm from the deeper graded bed. For [Tajogaite](../../data/audits/tajogaite-2021/SEARCH.md) compare the individual Table S1 rows against Fig. 4 before splitting totals.
 
 ## Handover on 30 December 2026 UTC · Aysén, Kolyma and excavation walls
 

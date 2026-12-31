@@ -28,6 +28,6 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/aso-4-umagaeshi-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-umagaeshi-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4) · [Field provenance](../../data/audits/Aso-4/occurrence-review/umagaeshi-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/aso-4-u1436-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-u1436-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aso-4) · [Field provenance](../../data/audits/Aso-4/occurrence-review/u1436-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [134 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 125 complete, 9 partial

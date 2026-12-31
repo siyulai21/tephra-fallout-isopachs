@@ -10,6 +10,8 @@ At [U1436A](PHASES.md#u1436-glass-and-thickness), keep **6 cm** at the registere
 
 The [previous survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/data/inputs/aso-4-umagaeshi-reported.csv), [fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/data/inputs/aso-4-umagaeshi-fitting.csv), [sections](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/data/inputs/aso-4-phases.csv) and [whole-section fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f/eruptions/aso-4) preserve the 134-site comparison before the hole position and source revision. The [new input hashes](u1436-provenance.json) identify the revised edition.
 
+The registered coordinate and the same 6 cm yield **599.470408 km³**, previously 599.470432. Omitting the bed gives 596.37 km³. A 5 or 7 cm reading gives 596.39 or 602.27 km³. Matched block and distal errors remain 1.044 and 0.842 on 92 and 24 unchanged measurements. Six displayed levels resolve. The vent lies inside the innermost regional line and the near view is inside that line. The broad offshore footprint still depends heavily on extrapolation, with 368.38 km³ beyond the 2.83 cm join.
+
 ## Southern Yatsugatake and Nagate · 30 December 2026 UTC
 
 One addition and one withdrawal leave the survey size unchanged. Compare the [previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f4138b79b8a80c5b101da072d3eecc1c15eef2c3/eruptions/aso-4), [current phase register](../../../inputs/aso-4-phases.csv) and [source hashes](u1436-provenance.json).

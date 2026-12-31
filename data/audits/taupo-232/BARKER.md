@@ -21,3 +21,11 @@ Fig. 1A places Waihau east of the vent, north of Tūtira. Use [Tiniroto village]
 | H–I | H labels about 5 cm of Taupō ash in MD06-3009 at about 1.85 m, against about 6 cm on p. 5 per the desk. Base, middle and top (rows 572–655) sample one bed. MD06-3008 (rows 540–571) has a reworked top within about 4.5 cm. Panel I names MD06-3009 on the image and MD06-3008 in the caption. Both identify Waimihia. Rows 659–721 in both cores are Unit S. |
 
 The [2012](https://doi.org/10.1016/j.margeo.2011.11.002) and [2014](https://doi.org/10.1016/j.quascirev.2013.11.015) Pouderoux papers are indexed at HAL as insu-00700820 and insu-00934455. Manuscript downloads returned 403 here. Recover the station fixes and the two primary contacts for each marine core before selecting between the conflicting widths. The [MATACORE 2006 cruise](https://doi.org/10.17600/6200120) lists 32 operations. Its public route does not key points to these core IDs. The [Pouderoux thesis](https://theses.fr/2011REN1S167) is a further lead. Neither a nearby cruise waypoint nor the spread of possible positions resolves a particular recovery. Keep the [separate TAN1613 revision](PACIFIC.md) distinct.
+
+## Effect of the two records
+
+Single rises from 90.03 to **92.44 km³**. Joint falls from 73.30 to **70.27 km³**. Keeping the other new evidence in each test, omitting the Waihau proxy gives 90.72 and 69.24 km³, and restoring the earlier 6 cm LT24 record gives 91.80 and 74.05 km³. Replacing the retained 1 mm Pupuke reading with 6 mm gives 99.56 and 82.62 km³. This last comparison is conditional on a shared core and horizon.
+
+On the same revised splits, mean absolute log errors on the 15 unchanged measured sections go from 3.903 to 3.884 for Single spatial blocks and from 2.010 to 1.935 for Joint. Distal errors stay at 3.004 and 3.091. Single predicts 20.34 cm at LT24 and 16.86 cm at Waihau. The Tūtira overprediction persists.
+
+Both maps retain the proximal eastern concentration. The regional contours reach northeast and extend well offshore at full scale. All six Single and eight Joint levels resolve, but 54.14 km³ of Single lies beyond its join and 63.21 km³ of Joint remains unassigned. The late layer is a stratigraphic constraint without a separate plume map.

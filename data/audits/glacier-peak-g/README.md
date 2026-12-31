@@ -34,6 +34,12 @@ Lines 447–455 and Fig. 5 favour G over other Glacier Peak falls on glass chemi
 
 [Foit et al. (1993)](https://doi.org/10.1139/e93-042) report multiple Glacier Peak beds in the abstract but cannot resolve B, M and G by conventional microprobe alone. The publisher withheld the full log. [Karsian (1995)](https://scholarworks.umt.edu/etd/6683), pp. 8, 11–12 and Fig. 2, identifies Marys Frog Pond with Marys Pond on the Dick Creek sheet. The two overlapping 1985 drives described there reach 1.46 and 2.05 m. Their illustrated composite ends near Mazama and cannot settle the 4.81–4.83 m discrepancy above. The Neotoma Frog Pond results offered no matching Montana core. For the Yellowstone margin the archived Fairy Lake search found no Montana lithology to pair with [the published marker](https://doi.org/10.1017/qua.2019.9).
 
+### Effect of Moss Lake
+
+Adding the interval changes Single from 32.31 to **31.68 km³**. Fitting either endpoint as a measurement instead gives 29.46 or 30.31 km³. These are alternative observation models, not volume limits. Single predicts 1.31 cm at the core, above the admitted range. With the new splits held fixed, mean absolute log error on common measurements falls from 1.060 to 0.988 in spatial blocks (31) and rises from 0.885 to 0.927 in the outer quarter (7).
+
+The southwest constraint leaves the long southeastern extrapolation intact. The longest 1 cm reach grows from about 1,150 to 1,161 km. The segmented tail accounts for 22.58 km³ (71%). All nine displayed levels resolve from the nested proximal contours to the 0.5 cm outer line. The floor encloses 56 of 60 predictions. A southwestern core gives little independent control over the far end of this axis.
+
 ## Proximal sections
 
 The [paired logs and historical positions](../glacier-peak-b/README.md#proximal-sections) give the field decisions for both eruptions. [Bégét (1982)](https://doi.org/10.3133/ofr82830), pp. 10–11, ends sections 1 and 2 in unit 1 beneath N. Preserve **>70 cm** at Carne Mountain (S1 u08) and **>100 cm** at Buck Creek Pass. Keep the minima one-sided in the reported and phase tables. The fitting CSV marks the endpoints for survey replay. At Chocolate Creek (pp. 51–52), use **180 cm** of conformable pumice lapilli and bombs in unit 6 alone, above ash-cloud units 4–5 and below tephras 7–14. Chocolate Glacier ends within B and gives no G observation. The [worksheet](../glacier-peak-b/locator.csv) gives distinct proxies and controls.
