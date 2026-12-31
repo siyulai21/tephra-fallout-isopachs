@@ -101,10 +101,18 @@ def test_core_contacts_components_and_table_overlap():
     assert [r["EvidenceID"] for r in cores] == ["U1598A", "U1599A"]
     earlier = prior + [{k: core.get(k, "") for k in prior[0]} for core in cores]
     vema = campanian["SH80-V10-64"]
-    assert (vema["Site"], vema["Lon"], vema["Lat"]) == ("V10-64", "24.1", "34.383")
+    assert (vema["Site"], vema["Lon"], vema["Lat"]) == ("V10-64", "24.1025", "34.38833333")
     assert (vema["Kind"], vema["Thickness"]) == ("measurement", "4")
     assert "Sparks & Huang (1980)" in vema["Reference"] and "Fig" in vema["Reference"]
-    touched = {s["EvidenceID"] for s in field} | {"SH80-V10-64"}
+    headers = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/vema.csv")
+    touched = {s["EvidenceID"] for s in field} | {r["EvidenceID"] for r in headers}
+    for r in headers:
+        fix = campanian[r["EvidenceID"]]
+        assert fix == {k: r[k] for k in fix}
+        for axis, suffix in (("Lon", "E"), ("Lat", "N")):
+            deg = float(r[f"Log_{axis.lower()}_{suffix}"])
+            minutes = float(r[f"Log_minutes_{suffix}"])
+            assert 0 <= minutes < 60 and abs(deg + minutes / 60 - float(fix[axis])) < 5.1e-9
     assert [r for k, r in campanian.items() if k not in touched] == [
         r for r in earlier if r["EvidenceID"] not in touched]
     assert campanian.keys() == {r["EvidenceID"] for r in earlier} | touched

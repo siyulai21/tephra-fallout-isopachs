@@ -1,5 +1,7 @@
 # Tōya ash field audit
 
+[Chūrui-Bansei and the Mabechi River](bansei.md) · One 6 cm bed and one 8–23 cm interval bring the survey to **157 sections**.
+
 [Ishikari ash sources](ishikari.md#source-of-the-ishikari-ash) · Four Midorigaoka cores and the Abira and Tomioka exposures retain competing source assignments. No thickness or bound changes in the **155 sections**.
 
 [Asanai dune borehole B-7-Y](fault-cores.md) · About 5 cm of pale pink fallout brings the survey to **154 sites**. [Source and input hashes](iwanai-provenance.json)

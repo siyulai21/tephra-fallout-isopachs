@@ -1,16 +1,16 @@
 {
   "cases": {
     "principal": {
-      "sha256": "7ac910f205291110caed99f0d04bd1eb941585e0f6cf7ebb454e0ca445c7816c",
-      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout. Include two tentative CA8 ties in Expedition 398, one conditional mixed-host ceiling and one logged ash bed. Include Vlasca and Săgeata, bound Rasova at 10–30 cm and refine the DED and KET positions. Include V10-64 once and use the observed grading breaks at RC9-189 and RC9-191 for the phase register. Keep Hole 964B as a second partial section at Site 964."
+      "sha256": "2fb039463919b51d3e5e1fa086e30f107ecc64fba150d224e0c1123ff2f196c1",
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout. Include two tentative CA8 ties in Expedition 398, one conditional mixed-host ceiling and one logged ash bed. Include Vlasca and Săgeata, bound Rasova at 10–30 cm and refine the DED and KET positions. Include V10-64 once and use the observed grading breaks at RC9-189 and RC9-191 for the phase register. Keep Hole 964B as a second partial section at Site 964. Use fractional minutes from seven Vema and seven Conrad split headers. Retain one Y-5 survey reading per core."
     }
   },
-  "accounts": "audits/Campanian-Ignimbrite/occurrence-review/leg160.md",
+  "accounts": "audits/Campanian-Ignimbrite/occurrence-review/lamont.md",
   "previous_audit": "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json",
   "previous_revision": "237449cfdecf3286955b6f1d50e394a9ef0c4b69",
   "phase_register": "inputs/campanian-ignimbrite-phases.csv",
-  "phase_sha256": "f9985797aa5d04ccb4b2316e3f75f4624aab6bf0c919e8ed05d62ad06402e7d8",
-  "fitting_sha256": "35c2c061c5dee56e9463938f2cfac01f9b4468e0fa6ad0f28f2a9cffded3f979",
+  "phase_sha256": "6bb75282db3e4e1a0eb638fe8663224f6d31a1eef3e34618e4d5b084762f59b1",
+  "fitting_sha256": "9ab3ba063bc212ff237f311191d896a633093aa7862d26a0caeaf434ea7dbf1a",
   "rows_fitted": 226,
   "reported_events": {
     "measurement": 147,
@@ -24,7 +24,7 @@
     "complete": 166,
     "partial": 61
   },
-  "prior_phase_sha256": "671f70409334409a42b0ee08db6a679839a7d654d8cc7c5aff1334e42bd675b2",
+  "prior_phase_sha256": "f9985797aa5d04ccb4b2316e3f75f4624aab6bf0c919e8ed05d62ad06402e7d8",
   "source_sha256": {
     "audits/Campanian-Ignimbrite/occurrence-review/marine-stations.csv": "74f344fd74d7d33e42ba508e6b4ccf39b2f2f9a276fa9c0d9528c3b5aa9e130a",
     "audits/Campanian-Ignimbrite/occurrence-review/ohrid/stations.csv": "a1277843752705f4f7b9747560632edca3ce8e408d00c47255a301df73c62d8f",
@@ -45,15 +45,21 @@
     "10.14379/iodp.proc.398.102.2024 Fig. F6 PNG": "ebe69cf254b5c347c2e9cb4badd18ebbec39c41c4ffa9d26203e19871f19054f",
     "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/editions.csv": "90bac0c9707e081a640ca2644f458f239984c5b0c513119b4e498440f4102661",
     "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv": "f7a096810b2fdcfe2aeeb094f4064ef2bc34e9c286ce6771a7a9b4365fd0ede9",
-    "Sparks & Huang (1980)": "f866d1118bdf969966f44f445c29ff3378d5bb67159fdfb81c6f3607375b35d0"
+    "Sparks & Huang (1980)": "f866d1118bdf969966f44f445c29ff3378d5bb67159fdfb81c6f3607375b35d0",
+    "audits/Campanian-Ignimbrite/occurrence-review/vema.csv": "398c004526c6aafda7eb360b7941f594aebeb022cfbadddb13c2e1148d5d4214",
+    "audits/Campanian-Ignimbrite/occurrence-review/other-ashes.csv": "62be983465a85481148bfc3c82117dc6aee82ec09b32f6c373609ab14f254a51",
+    "audits/Campanian-Ignimbrite/second-review/engwell.csv": "5f575a0b75d86e4a0287d609595aa70690232985313ab63083c480975f753f36"
   },
   "files": {
     "audits/Campanian-Ignimbrite/occurrence-review/ohrid-provenance.json": "861953a9acf8b75a081e901280bdc0b3f35a6ba079f5dacd4ddd078f5937c20b",
     "audits/Campanian-Ignimbrite/occurrence-review/aegean398.csv": "d7ef9b178419910b701b1f45fb3aaead88f0d33c8bff0dd6e5d5a9f915cb54cd",
-    "inputs/campanian-ignimbrite-aegean398-reported.csv": "7ac910f205291110caed99f0d04bd1eb941585e0f6cf7ebb454e0ca445c7816c",
-    "inputs/campanian-ignimbrite-aegean398-fitting.csv": "35c2c061c5dee56e9463938f2cfac01f9b4468e0fa6ad0f28f2a9cffded3f979",
-    "inputs/campanian-ignimbrite-phases.csv": "f9985797aa5d04ccb4b2316e3f75f4624aab6bf0c919e8ed05d62ad06402e7d8",
-    "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv": "f7a096810b2fdcfe2aeeb094f4064ef2bc34e9c286ce6771a7a9b4365fd0ede9"
+    "inputs/campanian-ignimbrite-aegean398-reported.csv": "2fb039463919b51d3e5e1fa086e30f107ecc64fba150d224e0c1123ff2f196c1",
+    "inputs/campanian-ignimbrite-aegean398-fitting.csv": "9ab3ba063bc212ff237f311191d896a633093aa7862d26a0caeaf434ea7dbf1a",
+    "inputs/campanian-ignimbrite-phases.csv": "6bb75282db3e4e1a0eb638fe8663224f6d31a1eef3e34618e4d5b084762f59b1",
+    "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv": "f7a096810b2fdcfe2aeeb094f4064ef2bc34e9c286ce6771a7a9b4365fd0ede9",
+    "audits/Campanian-Ignimbrite/occurrence-review/vema.csv": "398c004526c6aafda7eb360b7941f594aebeb022cfbadddb13c2e1148d5d4214",
+    "audits/Campanian-Ignimbrite/occurrence-review/other-ashes.csv": "62be983465a85481148bfc3c82117dc6aee82ec09b32f6c373609ab14f254a51",
+    "audits/Campanian-Ignimbrite/second-review/engwell.csv": "5f575a0b75d86e4a0287d609595aa70690232985313ab63083c480975f753f36"
   },
   "principal_limits": [
     {
@@ -140,5 +146,44 @@
       "upper_cm": 30,
       "interpretation": "At Rasova the clean lower bed spans 6.07–5.97 m. Use the 30 cm maximum along the same exposure as a conditional ceiling. See the field account for retention and lateral variability."
     }
-  ]
+  ],
+  "prior_revision": "a6edb97d342eb6e7974b97d363565d742d375b1a",
+  "prior_sha256": {
+    "inputs/campanian-ignimbrite-aegean398-reported.csv": "7ac910f205291110caed99f0d04bd1eb941585e0f6cf7ebb454e0ca445c7816c",
+    "inputs/campanian-ignimbrite-aegean398-fitting.csv": "35c2c061c5dee56e9463938f2cfac01f9b4468e0fa6ad0f28f2a9cffded3f979",
+    "inputs/campanian-ignimbrite-phases.csv": "f9985797aa5d04ccb4b2316e3f75f4624aab6bf0c919e8ed05d62ad06402e7d8"
+  },
+  "external_sha256": {
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/058/vm10_058pc_description.pdf": "0ddc7b0f1c574419956e939c819e064923c9880ef500a7ca352a8cf3e77efe95",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/048/vm10_048pc_description.pdf": "2e8ac1e9433f56857f39edd55f3db793389fbb003612f418e0296286c5ff95f9",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/049/vm10_049pc_description.pdf": "bef3b9ccf93692711a3df787772aebdfe454631dd4846694d763f8738d732bf3",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/026/vm10_026pc_description.pdf": "339dd7b0890090e6197bf2680f3c9acc0d37d25b0e631f88078b9bbc8da20e97",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/060/vm10_060pc_description.pdf": "85ed183b8028c339b2f5c3babe0ed742c7a7e0fd6c54a2129d3236f19b3cccfd",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/064/vm10_064pc_description.pdf": "acf759619f52d96b209c1d30189393c3af73d34f4eccf68bdd7b79e3c23faf7e",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/068/vm10_068pc_description.pdf": "f2dcd7e78a827c2251b8b38be244de9c6c167a23f7b1865d9b8320d942467efc",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/067/vm10_067pc_description.pdf": "dc60155159a17a77c0e4fe522166d3f534bd4c14442ed9fbdb3706d74a9bcbf0",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/069/vm10_069pc_description.pdf": "b82b2e89b15ee88d08e87c0959b993bba2529ff936cb79119a4226eafc55e221",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm14/132/vm14_132pc_description.pdf": "23b82133465fb4a19c72e4406144391f94ea62e6110e0ffccd79c4e6003d9265",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/179/rc09_179pc_description.pdf": "60652edf0debf8004b62f35c13e97230fb0e7fc3bd008b381fe497f221c2c12b",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/183/rc09_183pc_description.pdf": "1d7f7d9a7a0f2f6d60c8fa53f75abe0e8dbf34b59ae60ca3cdb104626c31cba0",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/185/rc09_185pc_description.pdf": "3553ca538cde38baacde834a3547557717117cea0a53e2277f4cdea03d946b51",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/181/rc09_181pc_description.pdf": "8b5c40204ba5993a76042d8efc9a1a9bfa10cf83df9275131ca38da145e87053",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/189/rc09_189pc_description.pdf": "01124e8d4d16895aa149fd6a32fc05d80288d29304dca77e9debe3c5705e5f78",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/190/rc09_190pc_description.pdf": "0f88b3985704e71e36a653004c08b34dd98ca26ff1b543b72ee911636b0f7cb7",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/191/rc09_191pc_description.pdf": "3dba91d7e49a4da99dc1bca943f22b1677b3ba23ed0cb2a3a68a20d00d5b9609",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/180/rc09_180pc_description.pdf": "15358d75112ed66f27b5d1965976feee0cbd5d8c00a6f8e11f7eeaf03bf58c3c",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/186/rc09_186pc_description.pdf": "1e9b0fcafef582ac6b8f88034b94223383b7500883c6168305a18eef92911dc3",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/184/rc09_184pc_description.pdf": "84a238d30ed364752c2570c655a5e046ca53f51c2552541411414739b45c5f23",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/182/rc09_182pc_description.pdf": "1d240d63b398e3c7bd4c1c53a5d6eaa2580c09ffede8f334fcbc7885e169674c",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/187/rc09_187pc_description.pdf": "6b2a735dab1c1c2910031fa07d92a38e80d51db8e920c2c6a542ace034233df3",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/188/rc09_188pc_description.pdf": "7c9171c57836e029b3738d4651c0125040a8bb1dbc8b3754fc07c32c2382a571",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/robert_d._conrad/rc09/192/rc09_192pc_description.pdf": "1e3d88cf2bb24bda2625f4f9f682cc6f17c3470c664a744f883fe359ed84d7a0",
+    "https://www.pangaea.de/expeditions/events/V10?format=textfile": "3de3f6c9992062e4a48adbf925ed649d114c1c9e9599bdb7a2d07c80cf902809",
+    "https://www.pangaea.de/expeditions/events/RC09?format=textfile": "35d8890b51eacc9382e8da371f7b1b86375c387361f6f35c9f931ec6b775ae75",
+    "https://www.pangaea.de/expeditions/events/V14?format=textfile": "35e24b95e843948d373996aa460880cc6e07bbaf050103273d1256682404fa12",
+    "https://api.opentopodata.org/v1/gebco2020?locations=37.733,25.583%7C37.74083333,25.58333333%7C36.083,26.833%7C36.08333333,26.83666667%7C35.817,28.967%7C35.82166667,28.96666667%7C34.383,24.1%7C34.38833333,24.1025%7C36.9,17.95%7C36.90833333,17.95%7C37.233,17.283%7C37.225,17.28333333%7C35.767,23.4%7C35.775,23.40833333": "6312e349956bdf4be5a4caaa4479e94cf13167ecbf9cb45e802ca9ab756fcd44",
+    "https://api.opentopodata.org/v1/etopo1?locations=37.733,25.583%7C37.74083333,25.58333333%7C36.083,26.833%7C36.08333333,26.83666667%7C35.817,28.967%7C35.82166667,28.96666667%7C34.383,24.1%7C34.38833333,24.1025%7C36.9,17.95%7C36.90833333,17.95%7C37.233,17.283%7C37.225,17.28333333%7C35.767,23.4%7C35.775,23.40833333": "01a586868da3e7b65714297716a55a93c2c6c1ecb9b901ac67aad5472e030cdc",
+    "https://api.opentopodata.org/v1/gebco2020?locations=34.267,27.183%7C34.27166667,27.18166667%7C33.417,25.017%7C33.415,25.00833333%7C34.5,23.417%7C34.49666667,23.42333333%7C34.45,20.117%7C34.45166667,20.115%7C36.983,19.683%7C36.97833333,19.68333333%7C38.65,19.233%7C38.655,19.22833333%7C38.2,18.033%7C38.19333333,18.03333333": "17d81dbc7a925c7c9ef2751382a72141c4e5ea60075c66342108d2dd4c337269",
+    "https://api.opentopodata.org/v1/etopo1?locations=34.267,27.183%7C34.27166667,27.18166667%7C33.417,25.017%7C33.415,25.00833333%7C34.5,23.417%7C34.49666667,23.42333333%7C34.45,20.117%7C34.45166667,20.115%7C36.983,19.683%7C36.97833333,19.68333333%7C38.65,19.233%7C38.655,19.22833333%7C38.2,18.033%7C38.19333333,18.03333333": "72cd1f9b43063172949bdcf5fa334e7a4086925a3bcdfcccef2340e2286956e9"
+  }
 }

@@ -1,13 +1,13 @@
 {
   "cases": {
     "principal": {
-      "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment.",
-      "sha256": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf"
+      "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment. Include the Ventura marine ash bed as a conditional ceiling.",
+      "sha256": "62b02ecc68c6b0dda5150d419f6a08b07dc071cdea5afba24c0c02114706c4ea"
     }
   },
-  "fitting_sha256": "2cb733924f2b7db365c5797d72b2a19f1f48ed0f14cea17a5c838ba58c877f14",
-  "rows_fitted": 40,
-  "distinct_fitted_coordinates": 40,
+  "fitting_sha256": "dabfa06b75a0e99e742dc6eab4b51f34d90c00e14e2fb41e59fbdd059a446e8a",
+  "rows_fitted": 41,
+  "distinct_fitted_coordinates": 41,
   "phase_units": [
     "F1",
     "F2",
@@ -24,7 +24,7 @@
     "lower_limit": 30,
     "measurement": 5,
     "interval": 1,
-    "upper_limit": 4
+    "upper_limit": 5
   },
   "vent_lonlat": [
     -118.841182,
@@ -35,11 +35,11 @@
   "section_completeness": {
     "sections": {
       "partial": 30,
-      "complete": 10
+      "complete": 11
     },
     "phase_rows": {
       "partial": 100,
-      "complete": 10
+      "complete": 11
     }
   },
   "principal_limits": [
@@ -62,6 +62,11 @@
       "evidence_id": "I43",
       "interpreted_upper_cm": 30,
       "basis": "Izett et al. (1988), DOI 10.3133/b1675, pocket Table 1, loc. 43 and Table 6, cols. 3–4, p. 11. Lower bed at 197 m, about 30 cm. Conditional ceiling assuming retention. Izett (1982), DOI 10.3133/ofr82582, Table 2, SW corner sec. 24 T1N R3W."
+    },
+    {
+      "evidence_id": "PICO-15",
+      "interpreted_upper_cm": 10,
+      "basis": "USGS PP 1339, p. 172 and Table 11.1, no. 58, about 10 cm. USGS PP 1293, Table 4 p. 20, sample 3, Pico-15 = N-ASW-58, pp. 22–25. Conditional ceiling assuming retention within well-bedded, now deformed marine fines. Bishop correlation after Sarna-Wojcicki et al. (1987), pp. 216–217."
     }
   ],
   "source_sha256": {
@@ -95,7 +100,13 @@
     "10.3133/pp1701": "ea6723c001a3beab6b05dd651a2b56c7fcebe5504ac9b15b956533119dddded0",
     "https://geoinfo.nmt.edu/publications/periodicals/isochronwest/28/iw_v28_p03.pdf": "8d5f6e80e54e3b7bb85a8aaa78e0e108d5de25e4356e05c7df9e8ebe8e391378",
     "Hayman et al. (2003), Geology 31, 343–346": "3c31d001d151725285bc96015e095d700afbfad3b0c37711b580326ef5d8a8c6",
-    "10.1130/B25946.1": "0672d211d16b255ea494655e216e11df1d0b8d0558b999bf4cdf210245a86cb9"
+    "10.1130/B25946.1": "0672d211d16b255ea494655e216e11df1d0b8d0558b999bf4cdf210245a86cb9",
+    "10.3133/pp1293": "c813db8b74b1dcb96370903414499521c66b5b9c57ecbfa52205c09bcf27a57e",
+    "Sarna-Wojcicki et al. (1987), GSA Bulletin 98, 207–223": "290c009ef34672fc6865845f7bfd865ae1dc29e75f38f2eb7d201cca1bb22a97",
+    "10.1130/2021.1217(16)": "5c78f78c6c29c8b9f71ef3e36222f8234d22a27ca90566522f1527edc756c2b6",
+    "Izett (1981), JGR 86, 10200–10222": "d7d0401ea5576b8af3796c679e8171b86591027528d896ce53c57ff28a1dafd5",
+    "https://npshistory.com/publications/geology/pp/554-D/sec2.htm": "d9019b0a4f478626475ba9486efca9a2bab9378017cad00e84eaec3d0803fed3",
+    "https://npshistory.com/publications/geology/pp/554-D/sec3.htm": "eed6743c93ca98789640bde4ae573edcd9c5f4ab644a022409551a20e708d84c"
   },
   "locator_sha256": {
     "pl36": "deaeaf8552afc7e741731d0b03e4f7024231f7c23057d01320bc9ff23142dde3",
@@ -121,10 +132,18 @@
     "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query?where=1%3D1&geometry=-118.67%2C37.65%2C-118.33%2C37.88&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "37a8639bc048dd73c110c76f7fbd1e4ec11a61548a017164d52e64ad90419adc"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf",
-    "inputs/bishop-tuff-phases.csv": "2cf5d5b82b6c1a488e5cf70c3bd63c394f21f8c9aa6d284b5e711cccd10ed2c8",
-    "audits/bishop-tuff/register.csv": "ae4e9954c9a866b32767eafc6b577fe09bae58ce19e3ae81906a57ed48b4c173",
+    "inputs/bishop-tuff-reported.csv": "62b02ecc68c6b0dda5150d419f6a08b07dc071cdea5afba24c0c02114706c4ea",
+    "inputs/bishop-tuff-phases.csv": "c93b230f5559211f51f0072798181acfa6853695e23cac01522549e612c330d2",
+    "audits/bishop-tuff/register.csv": "2853e1db1e91520f1a0cda0945a0ae56774f36cd7bd2869df4d8ce4e19d7189a",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503"
   },
-  "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest."
+  "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest.",
+  "prior_ventura_register": {
+    "inputs/bishop-tuff-reported.csv": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf",
+    "inputs/bishop-tuff-fitting.csv": "2cb733924f2b7db365c5797d72b2a19f1f48ed0f14cea17a5c838ba58c877f14",
+    "inputs/bishop-tuff-phases.csv": "2cf5d5b82b6c1a488e5cf70c3bd63c394f21f8c9aa6d284b5e711cccd10ed2c8",
+    "audits/bishop-tuff/register.csv": "ae4e9954c9a866b32767eafc6b577fe09bae58ce19e3ae81906a57ed48b4c173"
+  },
+  "ventura_revision": "a6edb97d342eb6e7974b97d363565d742d375b1a",
+  "ventura_crosswalk": "PP 1339 p. 172 and Table 11.1, no. 58, and Zeeden et al. Table 1 via https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8253094143. No file digests for these two desk readings. PP 1293 Table 4 checked directly."
 }
