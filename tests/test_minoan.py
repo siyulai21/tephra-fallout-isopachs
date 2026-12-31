@@ -84,13 +84,14 @@ def test_published_minoan_minima_are_point_events_at_the_audited_values():
     previous = pd.read_csv(home / "data" / earlier["reported_file"])
     old_minima = set(previous.EvidenceID.iloc[original - 2])
     assert len(original) == 63
-    # Restore only the former Teos row in memory to check the signed Poseidon edition.
+    # Check the signed Poseidon edition before Teos and the four Vema split logs.
     from benchmarks.phase_sources import encode, index, rows
 
     prior = next(r for r in record["previous_inputs"] if "pre-poseidon" in r["file"])
-    teos = index(rows(home / "data" / prior["reported_file"]), "EvidenceID")["D26-129"]
+    prior_rows = index(rows(home / "data" / prior["reported_file"]), "EvidenceID")
+    later = {"D26-129", "K23-056", "K23-057", "K23-058", "K23-059"}
     stations = rows(home / "data" / record["reported_file"])
-    signed = [teos if r["EvidenceID"] == teos["EvidenceID"] else r for r in stations]
+    signed = [prior_rows[r["EvidenceID"]] if r["EvidenceID"] in later else r for r in stations]
     digest = "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e"
     assert sha256(encode(signed)).hexdigest() == digest
     overlay = pd.DataFrame(signed)

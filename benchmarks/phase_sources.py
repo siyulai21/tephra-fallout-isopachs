@@ -32,6 +32,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/paired-cores.csv",
     DATA / "sources/mazama/kidnapspring.csv",
     DATA / "sources/mazama/hogarth-dufurrena.csv",
+    DATA / "sources/mazama/northern-sections.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -624,7 +625,7 @@ def mazama_phases(reported):
 
 JAPAN_SECTIONS = ("BT-TH01", "BT-HK33", "BT-HK24", "BT-HK10", "BT-SH07", "BT-SH01", "BT-CHU8",
                   "BT-GH93-816", "BT-ORI-A", "BT-SKN-W", "BT-SKN-GS9", "BT-SKN-GS1", "BT-SKN-GS6",
-                  "BT-SKN-GS3", "BT-SKN-GS2", "BT-SHZ", "BT-YABITSU")
+                  "BT-SKN-GS3", "BT-SKN-GS2", "BT-SHZ", "BT-YABITSU", "BT-NOB05")
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *JAPAN_SECTIONS)
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
