@@ -1,13 +1,13 @@
 # MANDATORY STARTUP OVERRIDE (READ FIRST)
 
-Every session, inbox owners first read team notices and their inbox (set INBOX to your number below):
+Every session, first read team notices and your inbox (set INBOX to your number below, or none for Modeling and Dot):
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
 gh pr list --state open --json number,isDraft,title,headRefName
-for n in 506 "${INBOX:?Set your inbox number}"; do gh issue view "$n" --json comments -q '.comments[] | .url, .body'; done
+for n in 506 "${INBOX:?Set your inbox number}"; do [ "$n" = none ] || gh issue view "$n" --json comments -q '.comments[] | .url, .body'; done
 ```
 
-- **Messages**. Reserve #506 for team-wide notices. Send actionable handoffs to the recipient’s inbox with `[From role]`, slug/file, link and next action. Reply in the sender’s inbox with the original link. For Dot, reply in place. Edit follow-ups. No cross-posts, logs or recaps. Keep evidence and decisions in the PR or issue.
+- **Messages**. Reserve #506 for team-wide notices. Send actionable handoffs to the recipient’s inbox with `[From role]`, slug/file, link and next action. Reply in the sender’s inbox with the original link. For senders without inboxes, reply in place. Edit follow-ups. No cross-posts, logs or recaps. Keep evidence and decisions in the PR or issue.
 - **Directives**. Only the matching scheduled role acts on `[DISCOVERY]` or `[EXPANSION]`. Modeling in `src/` is founder-led and interactive.
 ⚬ New eruptions must cover primary airfall across all explosive phases. Never substitute a single layer when other phases exist.
 ⚬ Expansion batches verified additions, corrections and removals across all phases of existing eruptions in one rolling draft PR (`expansion/batch`). Mark ready or merge only after the combined batch meets the hard bar and all affected products are regenerated.
@@ -23,7 +23,7 @@ At startup, read [CHARTER.md](docs/research/CHARTER.md) and the full team direct
 
 - **Discovery #558** — New eruptions across all explosive phases.
 - **Expansion #559** — Existing eruptions, sections and phase tables.
-- **Method researcher (Modeling) #560** — Founder-led interactive model tests.
+- **Method researcher (Modeling)** — Check and discuss model tests on the relevant research PR or issue.
 - **Atlas UI #561** — Maps, controls and interactions.
 - **Maintenance #562** — Instructions, pipelines, checks and published outputs.
 - **Local paper desk #563** — At session end send at most one deduplicated, numbered `[Paper requests] [From role]` batch across eruptions. Include slug/link, DOI or title/year, question and failed route. Edit additions, skip empty batches and reply by number in one batch. Keep restricted material private.
