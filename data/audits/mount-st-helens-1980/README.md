@@ -1,6 +1,8 @@
 # Mount St. Helens field audit, 18 May 1980
 
-[Wapato and Bayview](COOP.md#wapato-and-bayview) add two weather station estimates. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 354 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 371 readings at 361 sections.
+[Airport remarks and the Missoula gauge](HOURLY.md) add eight conditional minima. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 362 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 379 readings at 369 sections.
+
+[Wapato and Bayview](COOP.md#wapato-and-bayview) added two weather station estimates. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) then had 354 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) then had 371 readings at 361 sections.
 
 [Graves Meadow and Williams Lake](PALOUSE.md) added one May 18 watershed estimate and one preserved interval from core 7. The survey then had 352 locations and the phase register had 369 readings at 359 sections.
 

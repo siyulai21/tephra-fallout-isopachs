@@ -565,8 +565,17 @@ def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
     osumi = read(DATA / "sources/sakurajima-satsuma/osumi.csv")
-    assert [endpoints(bed) for bed in groups["P14-KAJI"]] == [(10, 10), (30, 30)]
-    assert survey["P14-KAJI"]["Thickness"] == "40"
+    primary, = groups["P14-KAJI"]
+    assert (primary["EvidenceID"], primary["Thickness"]) == ("P14-KAJI-b", "10")
+    for key, floor in (("P14-KAJI", "10"), ("GSJ-1A-01", "11")):
+        assert groups[key][0]["SectionCompleteness"] == "partial"
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", floor)
+    for key, limits in (("P14-NISC3", (15, 25)), ("P14-MNUC5", (34, 43)), ("P14-NHBG8", (0, 63))):
+        assert endpoints(groups[key][0]) == endpoints(survey[key]) == limits
+    bunmei = expanded_rows("sakurajima-bunmei")
+    assert endpoints(sections("sakurajima-bunmei")["P3-MW8T"][0]) == (10, 17)
+    assert (bunmei["P3-MW8T"]["Kind"], bunmei["P3-MW8T"]["Limit_cm"]) == ("lower_limit", "10")
+    assert endpoints(bunmei["P3-TAKADA"]) == (10, 10)
     for key, cm in (("GSJ-1A-23", 30), ("GSJ-1B-28", 15)):
         assert endpoints(survey[key]) == (0, cm)
     for site, widths in (("KIMO", [15, 20]), ("MAKIY", [10, 15]), ("MIKA", [10, 30])):
@@ -1687,6 +1696,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E", "MSH-SK83-CL", "MSH-BC87-S", "MSH-BC87-NE"} |
+     {r["EvidenceID"] for r in read(DATA / "audits/mount-st-helens-1980/hourly.csv")
+      if r["Decision"] == "include"} |
      {r["EvidenceID"] for r in read(DATA / "audits/mount-st-helens-1980/coop.csv")
       if r["Decision"] in {"include", "phase only"}} |
      {r["SectionID"] for r in read(DATA / "audits/mount-st-helens-1980/forest-pedons.csv")
@@ -2448,6 +2459,12 @@ def test_new_registers_cover_every_field_station(slug):
             continue
         beds = groups[key]
         xy = (r["Lon"], r["Lat"])
+        if slug == "ytt":
+            from benchmarks.phase_sources import lamont_positions
+            fixes = lamont_positions()
+            if key in fixes:
+                assert xy == fixes[key][0]
+                xy = fixes[key][1]
         if slug == "ytt" and key == "T062":
             assert xy == ("37.7", "-3.32")
             xy = ("37.70403", "-3.31676")
@@ -2500,6 +2517,12 @@ def test_new_registers_cover_every_field_station(slug):
             bed, = beds
             assert r["Kind"] == "measurement" and Decimal(r["Thickness"]) == 4
             assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == ("lower_limit", "4", "partial")
+            continue
+        if slug == "ytt" and key in {"T031", "T035", "T038", "X010"}:
+            bed, = beds
+            assert endpoints(bed) == endpoints(expanded_rows(slug)[key])
+            assert endpoints(bed) == {"T031": (12, 17), "T035": (3, 4), "T038": (7, 9), "X010": (0, 4)}[key]
+            assert endpoints(r)[1] == {"T031": 12, "T035": 3, "T038": 9, "X010": 15}[key]
             continue
         if slug == "ytt" and key in {"T023", "N006"}:
             bed, = beds
@@ -2746,8 +2769,33 @@ def test_ytt_hole_register_and_contact_ranges():
     assert all(prior[k] == v for k, v in baseline.items())
     contacts = {k: dict(prior[k], Kind="interval", Thickness="", Lower_cm=prior[k]["Thickness"], Upper_cm=v)
                 for k, v in (("T023", "7.5"), ("N006", "23.5"))}
-    assert current == dict(prior, **contacts, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"),
-                           T062=dict(prior["T062"], Lon="37.70403", Lat="-3.31676"))
+    expected = dict(prior, **contacts, P01=dict(prior["P01"], Lon="99.79430", Lat="-0.87510"),
+                    T062=dict(prior["T062"], Lon="37.70403", Lat="-3.31676"))
+    logs = read(DATA / "audits/YTT/lamont.csv")
+    assert len({r["EvidenceID"] for r in logs}) == 28
+    for core in logs:
+        k = core["EvidenceID"]
+        if k == "X011":
+            assert k not in current and k not in groups and core["Lat"] == "3.75666667"
+            continue
+        assert (core["Prior_Lon"], core["Prior_Lat"]) == (prior[k]["Lon"], prior[k]["Lat"])
+        for axis, column in (("lon", "Lon"), ("lat", "Lat")):
+            if column == "Lon" and k in {"T030", "P10"}:
+                assert core[column] == prior[k][column]
+                continue
+            degrees, minutes = map(Decimal, core["Log_" + axis].split())
+            value = degrees + minutes.copy_sign(degrees) / 60
+            assert abs(value - Decimal(core[column])) <= Decimal("0.000000005")
+        expected[k] = dict(prior[k], Lon=core["Lon"], Lat=core["Lat"])
+        if core["Split_top_cm"]:
+            width = int(core["Split_base_cm"]) - int(core["Split_top_cm"])
+            if k == "X010":
+                expected[k]["Limit_cm"] = str(width)
+            else:
+                lo, hi = sorted((width, int(prior[k]["Thickness"])))
+                expected[k].update(Kind="interval", Thickness="", Lower_cm=str(lo), Upper_cm=str(hi))
+    assert current["T038"]["Lat"] == "2.94333333" and current["T040"]["Lat"] == "0.86166667"
+    assert current == expected
     chala, = groups["T062"]
     assert "DCH-CHL16-1B-21H-2" in chala["Reference"] and "ICDP5061EH43001" in chala["Reference"]
     assert chala["Thickness"] == current["T062"]["Thickness"] == "0.03"
@@ -2930,6 +2978,12 @@ def test_may_1980_cooperative_observer_ash_depths():
         assert (bed["Lon"], bed["Lat"]) == (r["Lon"], r["Lat"])
         assert len(r["PDF_SHA256"]) == len(r["HOMR_SHA256"]) == 64
         assert r["DocumentURL"] in bed["Reference"]
+        if r["Kind"] == "lower_limit":
+            assert (key, r["Decision"], r["UnitBasis"], r["Inches"]) == ("MSH-COOP-245735", "include", "mass transfer", "")
+            assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+            assert bed["Kind"] == survey[key]["Kind"] == "lower_limit"
+            assert bed["Limit_cm"] == survey[key]["Limit_cm"] == r["Limit_cm"] == "0.1"
+            continue
         whole = r["Decision"] == "include"
         assert (key in survey) == whole == (bed["SectionCompleteness"] == "complete")
         values = [sum(Fraction(x) for x in part.split()) for part in r["Inches"].split("–")]
@@ -2941,6 +2995,27 @@ def test_may_1980_cooperative_observer_ash_depths():
     assert "MSH-COOP-246635" not in survey
     assert survey["MSH-COOP-246640"]["Thickness"] == "0.0254"
     assert endpoints(survey["MSH-COOP-455608"]) == (Decimal("7.62"), Decimal("12.7"))
+
+
+def test_airport_reports_keep_one_interim_depth_per_station():
+    from fractions import Fraction
+    stations = read(DATA / "audits/mount-st-helens-1980/hourly.csv")
+    groups = sections("mount-st-helens-1980")
+    survey = expanded_rows("mount-st-helens-1980")
+    used = [r for r in stations if r["Decision"] == "include"]
+    assert len(used) == len({r["Station"] for r in used}) == 7
+    assert {r["ICAO"] for r in used if r["UnitBasis"] == "inferred"} == {"KYKM", "KSKA"}
+    for r in used:
+        key = "MSH-ISD-" + r["Station"]
+        bed, = groups[key]
+        assert bed["EvidenceID"] == r["EvidenceID"] == key
+        assert len(r["JSON_SHA256"]) == len(r["HOMR_SHA256"]) == 64
+        assert bed["Kind"] == survey[key]["Kind"] == "lower_limit"
+        assert bed["Limit_cm"] == survey[key]["Limit_cm"] == r["Limit_cm"]
+        assert Fraction(r["Limit_cm"]) == Fraction(r["Inches"]) * Fraction("2.54")
+        assert (bed["Lon"], bed["Lat"]) == (r["Lon"], r["Lat"])
+        assert (bed["SectionCompleteness"], bed["ThicknessCompleteness"]) == ("partial", "minimum")
+        assert bed["PhaseAttribution"] == "unknown"
 
 
 def test_ishikari_open_profiles_and_provisional_correlations():
@@ -4764,7 +4839,9 @@ def test_oruanui_contacts_and_core_qualifiers():
     logs = sections(slug)
     waipara = read(DATA / "audits/taupo-oruanui/waipara.csv")
     poukawa = read(DATA / "audits/taupo-oruanui/poukawa.csv")
-    additions = waipara + poukawa
+    iodp = read(DATA / "audits/taupo-oruanui/iodp.csv")
+    assert endpoints(logs["IODP-U1526B"][0]) == (0, 8)
+    additions = waipara + poukawa + iodp
     assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
     assert endpoints(logs["HR80-TA"][0]) == (30, 30)
     assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"
@@ -4773,7 +4850,7 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert (logs["N94-FB"][0]["Lon"], logs["N94-FB"][0]["Lat"]) == ("172.78141", "-43.05819")
     assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
         (5, 5), (5, 5), (0, 11), (0, 13)]
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara)
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara) + len(iodp)
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
