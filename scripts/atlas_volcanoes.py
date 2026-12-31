@@ -146,6 +146,7 @@ SINGLETONS = (
     "sunset-crater-1085",
     "tajogaite-2021",
     "tambora",
+    "taranaki-paetahi-c",
     "toya",
     "veidivotn-1477",
     "whakamaru-rangitawa",
