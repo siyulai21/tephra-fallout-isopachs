@@ -31,13 +31,13 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 32.37 | 54.9% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 21.51 | 77.1% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 10.63 | 69.4% |
-| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 10.88 | 84.6% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 10.86 | 11.0% |
+| [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Joint) | 31.85 | 57.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Subtotal) | 22.64 | 77.7% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/A) | 11.61 | 68.5% |
+| [CIA](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/CIA) | 11.02 | 87.4% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan/Unassigned) | 9.211 | 8.7% |
 
-All 99 complete sections constrained unassigned fallout. 55 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 44.0% weight in log thickness. The estimate uses 70 bounded sections with unresolved beds. This weight describes geometry only. The 10 cm Teos bed has a preliminary Minoan correlation and an inferred drill location. It cannot separate phases. The two station 15 recoveries constrain Plinian ash, while cores 34 and 51 preserve A and CIA. Redistribution and unresolved fallout may contribute to the excess. At V10-50 only 49 cm of basal glass lies above the reported onset of flow-in. The assignment to A is conditional. At V10-49 the shallow 5 mm lamina gives a minimum only if it is Minoan ash dispersed by burrowing.
+All 99 complete sections constrained unassigned fallout. 53 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 41.3% weight in log thickness. The estimate uses 70 bounded sections with unresolved beds. This weight describes geometry only. The 10 cm Teos bed has a preliminary Minoan correlation and an inferred drill location. It cannot separate phases. The two station 15 recoveries constrain Plinian ash, while cores 34 and 51 preserve A and CIA. Redistribution and unresolved fallout may contribute to the excess. At V10-50 only 49 cm of basal glass lies above the reported onset of flow-in. The assignment to A is conditional. At V10-49 the shallow 5 mm lamina gives a minimum only if it is Minoan ash dispersed by burrowing. At POS513-19, -25 and -37 the core photographs bracket the upper ash above incompletely recovered Plinian fall. Their combined minima exclude intervening flow deposits.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -45,8 +45,8 @@ The soft volume range is 16.01–64.04 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 85 / 85 | 1.029 | 0.889 |
-| Outer quarter | 35 / 35 | 0.788 | 0.895 |
+| Spatial blocks | 85 / 85 | 1.010 | 0.889 |
+| Outer quarter | 35 / 35 | 0.772 | 0.895 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -55,6 +55,6 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
+[Reported CSV](../../data/inputs/minoan-poseidon-reported.csv) · [Fitting CSV](../../data/inputs/minoan-poseidon-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#minoan) · [Field provenance](../../data/audits/Minoan/occurrence-review/poseidon-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/pos513-contacts.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [191 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 99 complete, 92 partial
