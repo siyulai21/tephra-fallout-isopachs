@@ -104,6 +104,7 @@ SINGLETONS = (
     "aso-4",
     "b-tm",
     "belbashani",
+    "bishop-tuff",
     "calbuco-2015",
     "campanian-ignimbrite",
     "cerro-blanco",
