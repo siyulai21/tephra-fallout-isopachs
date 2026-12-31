@@ -778,10 +778,26 @@ for (const entry of index.events) {
   const event = read("events/" + slug);
   const decoded = decode({...index, features: event.features}, {[slug]: event.sources}).get(slug);
   decoded.bedOnly = event.bed_only || [];
+  decoded.reports = event.reports;
   const phases = entry.packages ? read("phases/" + slug) : null;
   const records = phases ? preparePhases(phases, {...decoded, menu: event.menu}).records :
     readBedTable(event.table);
   const rows = allObservations(decoded, records);
+  const reports = rows.filter(r => r.qualifier === "report");
+  assert.equal(reports.length, event.reports?.length || 0);
+  assert(reports.every(r => !["inspected_no_bed", "unsurveyed"].includes(r.status) &&
+    r.thickness_cm == null && !r.phase && r.source && reportLabel(r)));
+  if (slug === "aso-4") {
+    for (const core of ["34", "38"]) {
+      const row = reports.find(r => r.site_id === "GH89-2-" + core);
+      assert(row.site_name.startsWith("GH89-4-" + core));
+      assert.equal(row.status, "occurrence_only");
+      assert.equal(row.reported_fallout_limit_cm, null);
+      assert(!filterReadings(rows, new Set(["undifferentiated"]), false).includes(row));
+    }
+  }
+  if (slug === "shikotsu-1")
+    assert.equal(dataLabel("Spfa1_package", slug), "Shikotsu 1 pumice fall (Spfa1)");
   assert.equal(records.length, event.beds.length);
   assert.equal(filterReadings(rows, new Set(), false), rows);
   const reported = new Set(records.flatMap(r => r.Phases.split("|")
