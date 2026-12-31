@@ -718,6 +718,7 @@ assert.deepEqual(groups.flatMap(g => g.events.map(e => e.slug)).sort(), index.ev
 const groupFor = slug => groups.find(g => g.events.some(e => e.slug === slug));
 assert.equal(groupFor("atitlan-w").name, "Atitlán caldera");
 assert.equal(groupFor("atitlan-w"), groupFor("los-chocoyos"));
+assert.deepEqual(groupFor("kusatsu-shirane-2018").events.map(e => e.slug), ["kusatsu-shirane-2018"]);
 for (const [name, slugs] of [
   ["Nisyros", ["nisyros-lower-pumice", "nisyros-upper-pumice"]],
   ["Deception Island", ["deception-island-1967", "deception-island-1969", "deception-island-1970"]],
