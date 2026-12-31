@@ -1,4 +1,4 @@
-Last-Updated-UTC: 2026-12-31T08:52Z
+Last-Updated-UTC: 2026-12-31T09:02Z
 Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallout-isopachs.
 
 
@@ -8,8 +8,8 @@ Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallou
    - Execute any open `[DISCOVERY]` directive (or unclaimed untagged directive) exclusively and include `Closes #<num>` in your PR. Ignore `[EXPANSION]` directives.
 3. Otherwise, inspect `data/datasets.json` and `eruptions/README.md` to find and compile ONE new explosive airfall eruption missing from `eruptions/`, prioritizing regions, volcanic arcs, or magnitude/age classes that are currently underrepresented in the catalogue.
 4. FIELD & MULTI-PHASE STANDARDS (from `docs/NEW_ERUPTION.md`):
-   - Compile ALL primary airfall phases in `data/inputs/<slug>-phases.csv` per `templates/phases.csv`. Register `phases_file` in `data/datasets.json`.
-   - Record every occurrence once for Atlas “All data”. Cite and flag all unfitted reports in registered `archive_evidence` (`sites` for supported points, `unlocated` otherwise). Never fit reworked, transported or tentative deposits or mentions without thickness.
+   - Compile primary airfall across ALL explosive airfall phases. Record every occurrence in the dataset, fitted or not.
+   - MULTI-PHASE TABLE (REQUIRED): Always create `data/inputs/<slug>-phases.csv` matching `templates/phases.csv` (including `SectionID`, `Phases`, `SequenceScope`, `PhaseAttribution`, `ThicknessCompleteness`, and `SectionCompleteness`) and register `"phases_file"` in `data/datasets.json`.
    - DISJOINT PARTITION & BINARY SECTION COMPLETENESS: Never double-count (`A`, `B`, `C` AND `A+B+C`) at the same `SectionID`, never sum non-coincident coordinates, and never enter literal `0` thicknesses. When one study plots different phases on separate maps, stations that clearly coincide at the same physical section (within registration/symbol tolerance) should share one `SectionID` and one shared coordinate as disjoint phase rows in `*-phases.csv` and be summed once in `*-reported.csv`/`*-fitting.csv`, with overlay offsets documented in the audit. Classify `SectionCompleteness` strictly as `complete` or `partial` (no `unknown` option; when primary contact details are incomplete, make a reasoned scientific judgment from source context and presentation, and note the basis briefly in the audit README).
    - SEARCH & HYGIENE: Search in English AND source/receiving-region languages across both volcano and receiving archives (lakes, bogs, marine cruises, boreholes). Verify coordinates against primary station maps or ODP/IODP hole registers; never sample published isopach contours as observations.
 5. PUBLICATION PIPELINE:
