@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 113 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 114 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -110,6 +110,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tōya | [Hokkaido field sections](toya/hokkaido.md) · [Iwanai and Kakumazaki](toya/iwanai.md) · [Sapporo and Minami-Naganuma cores](toya/nopporo.md) · [Ōnodai terraces](toya/onodai.md) · [Field review](toya/README.md) · [Rikuchū-Ōno logs](toya/rikuchu-ono.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
+| Taranaki Maunga, Paetahi.c | [Field audit](taranaki-paetahi-c/README.md) · [Section inventory](taranaki-paetahi-c/occurrences.csv) |
 | Taupō | [Tongariro logs](taupo-232/TONGARIRO.md) · Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
 | Taupō Ōruanui | [Southern sections](taupo-oruanui/TONGARIRO.md) · [Mixed and clean ash](taupo-oruanui/paoanui.md) · [Auckland and South Hawke Bay](taupo-oruanui/hawke.md) · [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
 | Upper Scoriae 1 | [Two Santorini falls and marine ash](upper-scoriae-1/README.md) · [Rim stations](upper-scoriae-1/rim.png) · [Core decisions](upper-scoriae-1/stations.csv) |
