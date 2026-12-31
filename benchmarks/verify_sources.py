@@ -47,6 +47,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums deception-island-1969", ("deception-island-1969",)),
     Check("minimum_fit_inputs --phase-sums deception-island-1970", ("deception-island-1970",)),
     Check("minimum_fit_inputs --phase-sums kusatsu-shirane-2018", ("kusatsu-shirane-2018",)),
+    Check("minimum_fit_inputs --phase-sums taranaki-paetahi-a", ("taranaki-paetahi-a",)),
     Check("minimum_fit_inputs --phase-sums taranaki-paetahi-c", ("taranaki-paetahi-c",)),
     Check("minimum_fit_inputs --phase-sums los-chocoyos", ("los-chocoyos",)),
     Check("minimum_fit_inputs --phase-sums bishop-tuff", ("bishop-tuff",)),

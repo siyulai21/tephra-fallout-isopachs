@@ -90,6 +90,10 @@ SERIES = {
         "vesuvius-1631",
         "vesuvius-pollena-472",
     ),
+    "Taranaki Maunga": (
+        "taranaki-paetahi-a",
+        "taranaki-paetahi-c",
+    ),
     "Taupō": (
         "taupo-232",
         "taupo-oruanui",
@@ -146,7 +150,6 @@ SINGLETONS = (
     "sunset-crater-1085",
     "tajogaite-2021",
     "tambora",
-    "taranaki-paetahi-c",
     "toya",
     "veidivotn-1477",
     "whakamaru-rangitawa",
