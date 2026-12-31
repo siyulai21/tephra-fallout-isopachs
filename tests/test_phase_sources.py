@@ -640,22 +640,22 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert {k: p[k] for k in offshore} == offshore
     assert {k: (r["Kind"], r["Thickness"] or r["Limit_cm"]) for k, r in offshore.items()} == {
         "TP-U1519D": ("measurement", "2"), "TP-U1519E": ("upper_limit", "3"), "TP-U1520D": ("measurement", "2")}
-    assert len(p) == 1391 and len({r["SectionID"] for r in p.values()}) == 327
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 325
+    assert len(p) == 1403 and len({r["SectionID"] for r in p.values()}) == 339
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 337
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1085, "interval": 89, "upper_limit": 78, "lower_limit": 139}
+        "measurement": 1085, "interval": 97, "upper_limit": 78, "lower_limit": 143}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 24 + len(pullar) and not strict.assumed_totals
+    assert len(strict.unresolved) == 32 + len(pullar) and not strict.assumed_totals
     assert design(table, names).unresolved == ("TP-E4", "TP-LT24-Y6star")
-    assert len(design(table, names).assumed_totals) == 22 + len(pullar)
+    assert len(design(table, names).assumed_totals) == 30 + len(pullar)
     pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
     assert pupuke["PhaseAttribution"] == "unknown"
     assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
-        31, 14, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 0)
+        31, 14, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8, 4)
     for original in inv.rows(inv.DATA / inv.baseline(record)["reported_file"]):
         r = p[original["EvidenceID"]]
         assert r["Phases"] == "RnC" and all(r[k] == v for k, v in original.items())
@@ -719,10 +719,30 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 318
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 330
     assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 263, "measurement": 20, "interval": 2, "upper_limit": 33}
+        "lower_limit": 269, "measurement": 20, "interval": 8, "upper_limit": 33}
+    cores = inv.index(inv.rows(inv.TAUPO / "tan0810.csv"), "EvidenceID")
+    assert len(cores) == 8
+    for key, log in cores.items():
+        site = survey[key]
+        assert site["Kind"] == log["Kind"]
+        assert float(site["Lon"]) == pytest.approx(float(log["LonDegE"]) + float(log["LonMinE"]) / 60, abs=1e-7)
+        assert float(site["Lat"]) == pytest.approx(-float(log["LatDegS"]) - float(log["LatMinS"]) / 60, abs=1e-7)
+        assert float(log["Lower_cm"]) <= float(log["Width_cm"]) <= float(log["Upper_cm"])
+        if site["Kind"] == "lower_limit":
+            assert site["Limit_cm"] == log["Lower_cm"] and not site["Upper_cm"]
+        else:
+            assert (site["Lower_cm"], site["Upper_cm"]) == (log["Lower_cm"], log["Upper_cm"])
+    # The thick overlying turbidite is separate from the primary ash.
+    assert survey["TP-TAN0810-6"]["Upper_cm"] == "1.5"
+    for number in (4221, 4274, 4263, 4224):
+        bed = survey[f"TP-Y6-{number}"]
+        if number in {4221, 4274}:
+            assert (bed["Kind"], bed["Lower_cm"], bed["Upper_cm"]) == ("interval", "2", "3")
+        else:
+            assert (bed["Kind"], bed["Limit_cm"]) == ("lower_limit", "2")
     for key, inches in (("KR", 6), ("WT", 4), ("RR", 4), ("AE", 8)):
         item = survey["PA65-" + key]
         assert item["Kind"] == "measurement"

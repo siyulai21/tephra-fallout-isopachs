@@ -1617,11 +1617,15 @@ def taupo_phases(reported):
     yield from rows(TAUPO / "iodp.csv")
 
 
+# Includes two northern Y6* beds bounded by soil on both sides.
+TAUPO_RETAINED = {"TP-E4", "TP-LT24", "TP-WAI", "TP-Y6-4221", "TP-Y6-4274"}
+
+
 def taupo_survey(phases):
     """Use the stronger retained minimum at two shared UTM references, without merging visits."""
     selected = {}
     pairs = ({"T23-E", "W20-2"}, {"T23-G", "W20-7"})
-    for r in section_survey(phases, retained={"TP-E4", "TP-LT24", "TP-WAI"}):
+    for r in section_survey(phases, retained=TAUPO_RETAINED):
         pos = r["Lon"], r["Lat"]
         if pos in selected:
             prev = selected[pos]
@@ -2493,7 +2497,7 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
-        if slug == "taupo-232" and key in {"TP-LT24", "TP-E4", "TP-WAI"}:
+        if slug == "taupo-232" and key in TAUPO_RETAINED:
             complete.add(key)
             continue
         # Whole local ash beds, independent of pulse identity. See Mazama/PHASES.md
