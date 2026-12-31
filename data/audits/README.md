@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 111 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 113 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -56,6 +56,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Kīlauea, May 1924 | [Halemaʻumaʻu ash and lapilli](kilauea-1924/README.md). [Profile classes, ring labels and four historical readings](kilauea-1924/field-marks.csv). |
 | Kikai–Akahoya | [1978 station tables](kikai-akahoya/machida.md) · [Shinji, Kyushu and Matsuyama](kikai-akahoya/shinji.md) · [Okinawa Trough and Wakasa Bay](kikai-akahoya/kumano.md#central-okinawa-trough) · Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) · [Kumano marine transect and Yanagisako](kikai-akahoya/kumano.md) |
 | Kolumbo, 1650 | [Primary ash and submarine flows](kolumbo-1650/README.md) · [POS513 deployments and contact evidence](kolumbo-1650/stations.csv) |
+| Kusatsu-Shirane, 2018 | [Snow survey and crater sections](kusatsu-shirane-2018/README.md) · [Station ledger](kusatsu-shirane-2018/stations.csv) |
 | Kurile Lake KO | [Okhotsk station 43](kurile-lake-ko/README.md#lavrentyev-station-43-sea-of-okhotsk) · [Kamchatka and Siberia](kurile-lake-ko/README.md) · [Section locations](kurile-lake-ko/marks.csv) · [Lake cores](kurile-lake-ko/wells.csv) · [Okhotsk horizons](kurile-lake-ko/okhotsk.csv) |
 | Laacher See | [Buchholz and Meerfelder Maar](Laacher-See/second-review/buchholz.md) · LSTbase records traced to their primary sections and core logs, including [two Hessian sections](Laacher-See/second-review/hesse.md). [Field audit](Laacher-See/second-review/README.md) |
 | Lower Pumice 2 | [Thera, Anafi and V-1](lower-pumice-2/README.md) · [Rim stations](lower-pumice-2/rim.png) · [Field readings](lower-pumice-2/marks.csv) |
