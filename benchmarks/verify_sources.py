@@ -69,6 +69,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums akutan-1600", ("akutan-1600",)),
     Check("minimum_fit_inputs --phase-sums taupo-oruanui", ("taupo-oruanui",)),
     Check("minimum_fit_inputs --phase-sums fuji-enryaku", ("fuji-enryaku",)),
+    Check("minimum_fit_inputs --phase-sums fuji-s19", ("fuji-s19",)),
     Check("minimum_fit_inputs --phase-sums fuji-s13", ("fuji-s13",)),
     Check("minimum_fit_inputs --phase-sums fuji-s17", ("fuji-s17",)),
     Check("minimum_fit_inputs --phase-sums fuji-ginmeisui", ("fuji-ginmeisui",)),
