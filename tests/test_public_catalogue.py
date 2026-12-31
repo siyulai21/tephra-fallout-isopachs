@@ -720,7 +720,7 @@ assert.equal(groupFor("atitlan-w").name, "Atitlán caldera");
 assert.equal(groupFor("atitlan-w"), groupFor("los-chocoyos"));
 for (const [name, slugs] of [
   ["Nisyros", ["nisyros-lower-pumice", "nisyros-upper-pumice"]],
-  ["Deception Island", ["deception-island-1967", "deception-island-1969"]],
+  ["Deception Island", ["deception-island-1967", "deception-island-1969", "deception-island-1970"]],
   ["Montagne Pelée", ["pelee-p1", "pelee-p2", "pelee-p5"]]
 ]) {
   const group = groupFor(slugs[0]);
