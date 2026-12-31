@@ -1,6 +1,6 @@
 # Campanian Ignimbrite worldwide occurrence review
 
-The [ODP Leg 160 review](leg160.md) adds one partial Y-5 section at Site 964. The regional survey retains 226 observations. The section register has 264 rows for 227 sections. Its SHA-256 is `f9985797aa5d04ccb4b2316e3f75f4624aab6bf0c919e8ed05d62ad06402e7d8`.
+The [ODP Leg 160 review](leg160.md) adds one partial Y-5 section at Site 964. The regional survey retains 226 observations. The section register has 264 rows for 227 sections. The [Lamont log review](lamont.md) refines 14 positions and checks recovery at 17 cores. The current phase SHA-256 is `6bb75282db3e4e1a0eb638fe8663224f6d31a1eef3e34618e4d5b084762f59b1`.
 
 The [field and station audit](field-20261229/README.md) adds Vlasca and Săgeata, narrows the Rasova limit to 10–30 cm and updates two Tyrrhenian stations. The [Vema and Conrad core logs](grain-modes.md) add one Y-5 bed and refine the partition at two more cores. That edition covered 226 sections with 263 phase rows. Its phase SHA-256 was `671f70409334409a42b0ee08db6a679839a7d654d8cc7c5aff1334e42bd675b2`.
 

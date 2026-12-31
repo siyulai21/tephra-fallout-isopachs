@@ -862,8 +862,20 @@ def test_kikai_components_and_distal_markers():
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
     assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in walls)
+    # The site summary is superseded by individually located wall pairs.
+    assert "KA-MINB" in added and "KA-MINB" not in groups
+    added.remove("KA-MINB")
     for key in added:
         assert groups[key] == [r for r in logs if r["SectionID"] == key]
+    pairs = read(DATA / "audits/kikai-akahoya/minamimizugasako.csv")
+    minb = {r["SectionID"] for r in pairs}
+    assert len(minb) == len({(r["Lon"], r["Lat"]) for r in pairs}) == 11
+    for key in minb:
+        assert groups[key] == [r for r in pairs if r["SectionID"] == key]
+        assert [r["Phases"] for r in groups[key]] == ["A0+A1+A2+A3+A4a+A4b", "D"]
+        assert all(r["Kind"] == "interval" and r["SectionCompleteness"] == "partial" for r in groups[key])
+    assert list(map(endpoints, groups["KA-MINB-I5"])) == [(5, 15), (21, 31)]
+    assert list(map(endpoints, groups["KA-MINB-I2W"])) == [(9, 19), (30, 40)]
     for key in ("KA-FUTAB", "KA-MAKIB"):
         assert [r["SectionCompleteness"] for r in groups[key]] == ["complete", "complete"]
         assert sum(int(r["Thickness"]) for r in groups[key]) == 40
@@ -902,7 +914,7 @@ def test_kikai_components_and_distal_markers():
         assert all(r["SectionCompleteness"] == ("complete" if complete else "partial") for r in beds)
     assert list(map(endpoints, groups["KA-NTCD4"])) == [(10, 20), (29, 39)]
     assert list(map(endpoints, groups["KA-KBM-J8"])) == [(11, 21), (6, 24)]
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls - tenjindan
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls - tenjindan - minb
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -982,7 +994,7 @@ def test_kikai_components_and_distal_markers():
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
     assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
-    for key in groups.keys() - original - stations - sites - revised - added - walls - tenjindan:
+    for key in groups.keys() - original - stations - sites - revised - added - walls - tenjindan - minb:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -1218,6 +1230,11 @@ def test_phase_backfill_keeps_all_survey_positions(slug):
         elif key == "NU01":
             assert r["Kind"] == "lower_limit"
             assert sum(endpoints(b)[0] for b in beds) == Decimal(r["Limit_cm"]) == 419
+        elif len(beds) > 1 and r["Kind"] == "lower_limit":
+            assert any(b["Kind"] == "lower_limit" for b in beds)
+            assert all(b["SectionCompleteness"] == "partial" for b in beds)
+            assert all(b["Kind"] in {"measurement", "lower_limit"} for b in beds)
+            assert sum(Decimal(b["Thickness"] or b["Limit_cm"]) for b in beds) == Decimal(r["Limit_cm"])
         elif len(beds) > 1:
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
         elif r["Kind"] == "lower_limit" and beds[0]["Kind"] == "measurement":
@@ -1291,12 +1308,25 @@ def test_laacher_pit_and_distinct_core_qualifiers():
 def test_minoan_logged_facies_and_component_qualifiers():
     groups = sections("minoan")
     audit = DATA / "audits/Minoan/occurrence-review"
+    picks = read(audit / "pos513-contacts.csv")
+    split = {r["SectionID"] for r in picks}
+    assert split == {"K23-010", "K23-013", "K23-022"}
     for r in read(audit / "karstens-crosswalk.csv"):
         key = r["evidence_id"]
         if int(r["map_id"]) > 37 or r["disposition"] != "principal" or key == "K23-008":
             continue
         a, cia = r["original_plinian_cm"], r["original_coignimbrite_cm"]
-        if r["original_total_cm"].startswith(">"):
+        if key in split:
+            basal, upper = groups[key]
+            assert [(t["Phases"], t["Kind"], t["ThicknessCompleteness"]) for t in groups[key]] == [
+                ("A", "lower_limit", "minimum"), ("CIA", "measurement", "complete")]
+            assert (basal["Limit_cm"], upper["Thickness"]) == (a, cia)
+            assert all(t["SectionCompleteness"] == "partial" for t in groups[key])
+            assert groups[key] == [{k: row[k] for k in basal} for row in picks if row["SectionID"] == key]
+            # Published gross minima include flow and may be looser than the recovered sum.
+            assert int(a) + int(cia) == Decimal(r["former_cm"])
+            assert int(a) + int(cia) + int(r["original_flow_cm"] or 0) >= int(r["original_total_cm"].lstrip("> "))
+        elif r["original_total_cm"].startswith(">"):
             bed, = groups[key]
             assert bed["Phases"] == ("A+CIA" if cia else "A")
             assert int(bed["Limit_cm"]) == int(a) + int(cia or 0)
@@ -2505,7 +2535,16 @@ def test_joetsu_and_shimokita_horizons():
         bed, = aso[key]
         assert (bed["Kind"], bed["Limit_cm"]) == ("upper_limit", limit)
     assert aso["ASO-LEGACY-029"][0]["Thickness"] == "5.5"
+    shari = read(DATA / "audits/Aso-4/occurrence-review/shari.csv")
+    for key, lower, upper in (("HOK-S88-N", "10", "3"), ("HOK-S88-T", "9", "4")):
+        assert aso[key] == [r for r in shari if r["SectionID"] == key]
+        assert [(r["Phases"], r["Thickness"]) for r in aso[key]] == [("Aso-4l", lower), ("Aso-4u", upper)]
+        assert expanded_rows("aso-4")[key]["Thickness"] == "13"
     toya = sections("toya")
+    for row in read(DATA / "audits/toya/bansei.csv"):
+        assert toya[row["SectionID"]] == [row]
+    assert toya["H19-1"][0]["Thickness"] == "6"
+    assert endpoints(toya["SJ93-01"][0]) == (8, 23)
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
     assert toya.keys() == survey.keys()
@@ -3357,6 +3396,19 @@ def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
                     assert companion["SectionCompleteness"] == "partial"
                     assert companion["Lon"] != next(r["Lon"] for r in current if r[field] == "ODP-964A")
                     assert "ODP-964B" not in expanded_rows(slug)
+                # Verify each revised navigation fix on every disjoint bed,
+                # then undo only that correction for the historical comparison.
+                headers = read((DATA / case["audit"]).with_name("vema.csv"))
+                fixes = {r["EvidenceID"]: r for r in headers}
+                assert len(fixes) == len(headers) == 14
+                affected = [row for row in current if row[field] in fixes]
+                assert {r[field] for r in affected} == fixes.keys()
+                for row in affected:
+                    fix = fixes[row[field]]
+                    assert (row["Lon"], row["Lat"]) == (fix["Lon"], fix["Lat"])
+                    assert row["Reference"].endswith(fix["Citation_suffix"])
+                    row.update(Lon=fix["Prior_Lon"], Lat=fix["Prior_Lat"],
+                               Reference=row["Reference"].removesuffix(fix["Citation_suffix"]))
                 vema = current[-1]
                 assert (vema[field], vema["Lon"], vema["Lat"], vema["Thickness"]) == (
                     "SH80-V10-64", "24.1", "34.383", "4")
@@ -3446,7 +3498,10 @@ def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
                 for c in ("latitude", "longitude"):
                     deg = Decimal(r[c + "_d"]) + Decimal(r[c + "_min"]) / 60
                     assert abs(Decimal(r[c]) - deg) <= Decimal("5e-9")
-    assert positions["V10-49"] == (Decimal("26.833"), Decimal("36.083"))
+    assert positions["V10-49"] == (Decimal("26.83666667"), Decimal("36.08333333"))
+    for slug, key in (("minoan", "K23-056"), ("campanian-ignimbrite", "ENG-V10-49")):
+        core, = sections(slug)[key]
+        assert (core["Lon"], core["Lat"]) == ("26.83666667", "36.08333333")
     assert positions["V10-58"] == (Decimal("26.3"), Decimal("35.67166667"))
 
 

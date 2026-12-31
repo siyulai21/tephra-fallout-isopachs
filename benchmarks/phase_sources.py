@@ -2268,7 +2268,12 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
             whole = set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"})
         if whole or key in retained:
             high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
-            row.update(Limit_cm="", Reference="Retained package from " + " / ".join(package_sources(group)))
+            # Sumita reports both subunits in one shared citation.
+            if set(members) == {"Aso-4l", "Aso-4u"}:
+                reference, = {r["Reference"] for r in group}
+            else:
+                reference = "Retained package from " + " / ".join(package_sources(group))
+            row.update(Limit_cm="", Reference=reference)
             if key == "SER-HOSB":
                 # Prefer the authors' direct package range over rounded component sums.
                 low, high = 12, 14
