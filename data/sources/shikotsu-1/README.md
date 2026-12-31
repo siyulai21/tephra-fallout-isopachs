@@ -1,5 +1,7 @@
 # Sources for Shikotsu-1 fallout
 
+[Imai’s Erimo volcanic sand columns](../../audits/shikotsu-1/imai.md) · [Field register](../../audits/shikotsu-1/imai.csv) · [Input receipt](../../audits/shikotsu-1/taiki-provenance.json)
+
 [Katsui’s Spfa 1 field stations](../../audits/shikotsu-1/katsui.md) · [Field register](../../audits/shikotsu-1/katsui.csv) · [Input receipt](../../audits/shikotsu-1/taiki-provenance.json)
 
 Takarada et al. published the 228-feature Spfa-1 thickness layer with the 2022 *Distribution Map of Shikotsu Ignimbrite and Associated Deposits*. The local ZIP preserves the original SHP, SHX, DBF, PRJ and encoding members. The manifest identifies the complete upstream distribution and the bytes of each selected member. The GIS legend identifies JGD2000, centimetres and the suffix used for estimated thickness. [GSJ releases](https://www.gsj.jp/Map/JP/lvi.html) · [Release and member hashes](upstream.json) · [Original point layer](fall-points.zip) · [GIS legend](https://www.gsj.jp/data/LVI/02/GSJ_MAP_LVI_02_2022_V01.zip)

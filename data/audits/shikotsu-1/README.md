@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. The [survey](../../inputs/shikotsu-1-taiki-reported.csv) has **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) has **484 readings at 476 sections** including 395 inferred complete sections.
+
 [Katsui’s field stations](katsui.md) add 15 positions. The survey has **460 sites** and the register has **472 readings at 464 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
 
 [Biratori and Kamishihoro](tokachi-1972.md) · A 63–75 cm Spfa-1 interval at TR72-2A brings the survey to **445 sites**. The register has **457 readings at 449 sections**, including a provisional package attribution at S222.

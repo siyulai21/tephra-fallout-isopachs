@@ -1,16 +1,16 @@
 {
   "cases": {
     "principal": {
-      "sha256": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates."
+      "sha256": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates. C32 is a possible match to the undivided B–D measurement at CB20, Paso Cardenal Samoré."
     }
   },
   "accounts": "audits/calbuco-2015/VALLE_ULMOS.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
-  "fitting_sha256": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98",
+  "phase_sha256": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
+  "fitting_sha256": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7",
   "rows_fitted": 280,
   "distinct_fitted_coordinates": 280,
   "reported_events": {
@@ -51,7 +51,9 @@
     "Namur et al. (2020), doi:10.1093/petrology/egaa084, ORBi PDF": "aefba2091299da0a84b68520870f723d62b09d7eb185057212a6d17b68131e47",
     "Castruccio et al. (2016), doi:10.1007/s00445-016-1058-8, IG-EPN PDF": "fd8f77bc78c69dc318d6fd4333a272a446e8bab7f445460744b2b1e2b0c6e49c",
     "Romero et al. (2023), doi:10.5027/andgeoV50n3-3650, Andean Geology PDF": "c005064fef5b1f470d1b70ba658b06938f02981aaf1605fa9b3bc5a4bed5b9b8",
-    "Smithsonian BGVN201506-358020, HTML, 31 December 2026": "a23463afa88948eca6e67b8876c5ccc8e6e517ee1fbc64f78fb2f4813ec055ae"
+    "Smithsonian BGVN201506-358020, HTML, 31 December 2026": "a23463afa88948eca6e67b8876c5ccc8e6e517ee1fbc64f78fb2f4813ec055ae",
+    "Romero et al. (2016), Manchester accepted manuscript, Fig. 3A check, 31 Dec 2026": "7fe17509bd2441e1bb4b3fcc5839a4c032e652b14b13335367035962b5987de2",
+    "Reckziegel et al. (2016), 10.1016/j.jvolgeores.2016.04.033, CONICET accepted manuscript": "e2a7991bfdd239db0e08958de1fa6d855c8f34db8bbee267c069ab2f2f14f568"
   },
   "source_sha256": {
     "audits/calbuco-2015/ensenada-provenance.json": "6397d9de5225d90f001f988553a33c5850c4bd37124f19283165658f1f7b5ae3",
@@ -69,9 +71,9 @@
     "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98",
-    "inputs/calbuco-2015-phases.csv": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7",
+    "inputs/calbuco-2015-phases.csv": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
     "audits/calbuco-2015/archive-huechulafquen.json": "e51eb77142e093bcc802e1145e089f3fe59831fbf706758f0adf7ce5f8131af3",
     "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
   },
@@ -112,5 +114,11 @@
       "evidence_id": "V-CAL079",
       "interpreted_upper_cm": 0.1
     }
-  ]
+  ],
+  "samore_control": {
+    "revision": "a27fabade74b5f4deccc6ffa17bcdc64aa78ce2f",
+    "phase_sha256": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
+    "survey_sha256": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
+    "fitting_sha256": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98"
+  }
 }

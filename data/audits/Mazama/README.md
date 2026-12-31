@@ -1,6 +1,8 @@
 # Mazama field evidence
 
-[Six distinct Camp Creek walls](CAMP-CREEK.md) replace three section centroids in Oregon. Each preserves a 2 cm basal component and constrains the full local fall from below. The [survey](../../inputs/mazama-rainier-guide-reported.csv) has 463 positions. The [phase register](../../inputs/mazama-phases.csv) has 676 readings at 472 sections.
+[Wigwam River, British Columbia, and three Oregon profiles](LAKE-TRANSECT.md#wigwam-river-exposure-and-three-oregon-mantles) add one provisional field range and three conditional upper limits. The [survey](../../inputs/mazama-rainier-guide-reported.csv) has 467 sites. The [phase register](../../inputs/mazama-phases.csv) has 680 readings at 476 sections, including 326 complete by observation or inference.
+
+[Six distinct Camp Creek walls](CAMP-CREEK.md) replace three section centroids in Oregon. Each preserves a 2 cm basal component and constrains the full local fall from below. The survey then had 463 positions and the phase register had 676 readings at 472 sections.
 
 [Upper Elk Valley, Doheney Lake and three Alberta sections](CORE-LOGS.md#elk-valley-doheney-lake-and-three-alberta-sections) add one 6 cm peat-bed measurement and four conditional upper limits. The [survey](../../inputs/mazama-rainier-guide-reported.csv) then covered 460 positions and the [phase register](../../inputs/mazama-phases.csv) contained 673 readings at 469 sections. None of the five new sections resolves individual phases.
 

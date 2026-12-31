@@ -1,5 +1,7 @@
 # Sources for the Ōsumi pumice fall and later airborne ash
 
+[Itai-Teragatani and Lake Biwa BB55](../../audits/aira-osumi/itai.md) · [Field register](../../audits/aira-osumi/itai.csv) · [Input receipt](../../audits/aira-osumi/iyo-provenance.json)
+
 [Kawai, Yoshikawa and local AT logs](../../audits/aira-osumi/kawai-2001.md) · [Field register](../../audits/aira-osumi/kawai-2001.csv) · [Input receipt](../../audits/aira-osumi/iyo-provenance.json) · [Undivided AT beds](../../audits/aira-osumi/nara.csv)
 
 [Four additional AT readings](../../audits/aira-osumi/yamato-at.csv) come from [Tsukawaki et al. (2012)](https://doi.org/10.24517/00029502), [Domitsu et al. (2002)](https://doi.org/10.5575/geosoc.108.545) and [Ishimura et al. (2010)](https://doi.org/10.5026/jgeography.119.775). See the [audit of contacts, positions and PDF hashes](../../audits/aira-osumi/PHASES.md#yamato-bank-oki-trough-and-two-land-sections) and the [input receipt](../../audits/aira-osumi/yamato-provenance.json).

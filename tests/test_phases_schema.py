@@ -233,6 +233,11 @@ def test_campanian_medial_layers():
             station["profile"], key, station["printed_cm"])
         beds = groups[key]
         assert {b["SectionCompleteness"] for b in beds} == {"partial"}
+        if n == 16:
+            # Voscone. The intact type log supersedes the open E in this profile.
+            assert key == "S2-Italia36" and row["E_cm"] == ">16"
+            assert [(b["Phases"], b["Thickness"]) for b in beds] == [("B", "84"), ("C+D+E", "46")]
+            continue
         if row["decision"] == "group":
             whole, = beds
             assert whole["Phases"] == "+".join(row["fig3"])
@@ -246,6 +251,34 @@ def test_campanian_medial_layers():
             minimum = label.startswith(">") or b["Phases"] == row["eroded"]
             assert b["Kind"] == ("lower_limit" if minimum else "measurement")
             assert (b["Limit_cm"] or b["Thickness"]) == label.lstrip(">")
+
+
+def test_campanian_italian_sections_match_both_station_panels():
+    import numpy as np
+
+    stations = read(DATA / "audits/Campanian-Ignimbrite/occurrence-review/rosi.csv")
+    s2 = {r["Location"]: r for r in read(DATA / "sources/campanian-ignimbrite/Marti-S2.csv")}
+    assert [int(r["R99"]) for r in stations] == list(range(1, 16))
+    controls = [s2[r["Marti_S2"]] for r in stations if r["Marti_S2"]]
+    xy = np.array([[*map(float, r["Location_xy"].split()), 1] for r in stations])
+    fix = np.array([[float(r["lon(E)"]), float(r["lat(N)"])] for r in controls])
+    matrix = np.linalg.lstsq(xy[:len(controls)], fix, rcond=None)[0]
+    groups = sections("campanian-ignimbrite")
+    for r, pos in zip(stations, xy @ matrix, strict=True):
+        assert (r["Map_lon"], r["Map_lat"]) == tuple(f"{x:.4f}" for x in pos)
+        lower, upper = [np.fromstring(r[k], sep=" ") for k in ("LFU_xy", "UFU_xy")]
+        assert np.linalg.norm(upper - lower - [33, 3700]) < 6
+        values = [r[k] for k in ("LFU_cm", "UFU_cm") if r[k]]
+        assert str(sum(map(int, values))) == r["Plinian_cm"]
+        if r["Marti_S2"]:
+            assert s2[r["Marti_S2"]]["Thickness(cm)"] == r["Plinian_cm"]
+        if r["Decision"] in {"hold", "retire"}:
+            continue
+        beds = groups[r["SectionID"]]
+        assert [b["Thickness"] for b in beds] == values
+        assert all(b["SectionCompleteness"] == "partial" and b["Kind"] == "measurement" for b in beds)
+        if r["Decision"] == "add":
+            assert (beds[0]["Lon"], beds[0]["Lat"]) == (r["Map_lon"], r["Map_lat"])
 
 
 # Martí Table 1 resolves two source populations with a different sum
@@ -2050,7 +2083,7 @@ def test_calbuco_romero_coincident_beds_and_transects():
         "RO-DF09", "RO-CB26", "RO-G14", "RO-KAL20"}
     checks = read(DATA / "audits/calbuco-2015/survey-qualifiers.csv")
     revised = {r["EvidenceID"] for r in checks}
-    films = {"R-C6": "D|B+C+D", "R-C7": "B+C", "R-C9": "B+C"}
+    films = {"R-C6": "D|B+C+D", "R-C7": "B+C", "R-C9": "B+C", "R-C32": "B+C+D"}
     assert {k for k in old if old[k] != current[k]} == (
         {"RO-DF07", "RO-DF08"} | revised | films.keys() | {f"V-CAL0{i}" for i in range(73, 80)})
     for key, units in films.items():
@@ -3384,6 +3417,15 @@ def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
                 editions = {e["file"]: e for e in case["previous_inputs"]}
                 ohrid = read(DATA / editions["replay/campanian-ignimbrite-pre-aegean398-fitting.csv"][table])
                 marine = read(DATA / editions["replay/campanian-ignimbrite-pre-ohrid-fitting.csv"][table])
+                # The Italian station replay is checked separately. Compare every other
+                # row in sequence, including the seafloor navigation amendments.
+                rosi = read(DATA / "audits/Campanian-Ignimbrite/occurrence-review/rosi.csv")
+                italy = {r["SectionID"] for r in rosi if r["Decision"] in {"add", "revise", "replace"}}
+                italy |= {"S2-" + r["Marti_S2"] for r in rosi if r["Decision"] == "retire"}
+                assert len(italy) == 13
+                current = [r for r in current if r[field] not in italy]
+                previous_ohrid = ohrid
+                ohrid = [r for r in ohrid if r[field] not in italy]
                 stations = read(DATA / "audits/Campanian-Ignimbrite/occurrence-review/field-20261229/stations.csv")
                 revised = {r["EvidenceID"] for r in stations if r["prior_kind"]}
                 extra = [r["EvidenceID"] for r in stations if not r["prior_kind"]]
@@ -3448,7 +3490,7 @@ def test_mediterranean_core_logs_preserve_locations_and_interval_totals():
                     point, = (r for r in current if r[field] == station["EvidenceID"])
                     assert (point["Lon"], point["Lat"], point["Kind"]) == (
                         station["lon"], station["lat"], station["kind"])
-                current = ohrid
+                current = previous_ohrid
                 cores = {"OH-Co1200", "OH-Co1201"}
                 assert [r for r in current if r[field] not in cores] == [
                     r for r in marine if r[field] != "OH-NE"]
@@ -6318,3 +6360,49 @@ def test_los_chocoyos_lamont_contacts_and_hemisphere():
         assert f"{top}–{base} cm" in bed["Reference"]
         assert bed["SequenceScope"] == "undifferentiated_distal"
     assert Decimal(beds["P02"][0]["Thickness"]) == Decimal("6.5")
+
+
+def test_erimo_and_itai_sections_follow_the_logged_contacts():
+    erimo = read(DATA / "audits/shikotsu-1/imai.csv")
+    sp = sections("shikotsu-1")
+    assert Counter(r["Decision"] for r in erimo) == {"add": 12, "hold": 7, "occurrence": 20}
+    new = {"IM60-" + r["Figure2"]: r for r in erimo if r["Decision"] == "add"}
+    assert new.keys() == {k for k in sp if k.startswith("IM60-")}
+    survey = expanded_rows("shikotsu-1")
+    for key, log in new.items():
+        bed, = sp[key]
+        assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "certain")
+        for row in (bed, survey[key]):
+            assert (row["Lon"], row["Lat"]) == (log["Lon"], log["Lat"])
+            if key == "IM60-B":
+                assert row["Kind"] == "lower_limit" and row["Limit_cm"] == log["Lower_cm"] == "164"
+                assert bed["SectionCompleteness"] == "partial" and not log["Upper_cm"]
+            else:
+                assert bed["SectionCompleteness"] == "complete"
+                assert endpoints(row) == (Decimal(log["Lower_cm"]), Decimal(log["Upper_cm"]))
+    at = sections("aira-osumi")
+    logs = read(DATA / "audits/aira-osumi/itai.csv")
+    assert len(logs) == 5 and len({(r["Lon"], r["Lat"]) for r in logs}) == 5
+    for log in logs:
+        key = log["EvidenceID"]
+        bed, = at[key]
+        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
+        if key == "AT-BB55":
+            assert bed["Thickness"] == log["Thickness"] == "44"
+        else:
+            assert endpoints(bed) == {"AT-IT-F14": (5, 10), "AT-IT-J16": (12, 17),
+                                      "AT-IT-O16": (9, 13), "AT-IT-P11": (7, 12)}[key]
+
+
+def test_general_carrera_road_intervals_bound_the_second_fall():
+    groups = sections("hudson-1991")
+    survey = expanded_rows("hudson-1991")
+    fields = {r["EvidenceID"]: r for r in read(DATA / "audits/hudson-1991/aysen-fields.csv")}
+    for number in (2, 3, 7, 8, 13, 16, 18, 20, 22):
+        key = f"H91-BR{number:02}"
+        source = fields[key]
+        bed, = groups[key]
+        assert bed["Phases"] == "II-A+II-B+II-C+II-late" and bed["SectionCompleteness"] == "partial"
+        assert endpoints(bed) == (Decimal(source["Lower_cm"]), Decimal(source["Upper_cm"]))
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", source["Lower_cm"])
+    assert "H91-BR12" not in groups

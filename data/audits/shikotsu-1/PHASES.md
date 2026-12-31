@@ -1,5 +1,7 @@
 # Shikotsu · separating fall beds from flow deposits
 
+[Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. The [survey](../../inputs/shikotsu-1-taiki-reported.csv) has **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) has **484 readings at 476 sections** including 395 inferred complete sections.
+
 [Biratori and Kamishihoro](tokachi-1972.md) · A 63–75 cm Spfa-1 interval at TR72-2A brings the survey to **445 sites**. The register has **457 readings at 449 sections**, including a provisional package attribution at S222.
 
 [Western and southern Tokachi](ono.md) · Four more sections record the named Spfa1 package. Local coverage is inferred from the material above and below it.

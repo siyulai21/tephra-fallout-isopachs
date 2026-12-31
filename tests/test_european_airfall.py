@@ -106,6 +106,21 @@ def test_core_contacts_components_and_table_overlap():
     assert "Sparks & Huang (1980)" in vema["Reference"] and "Fig" in vema["Reference"]
     headers = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/vema.csv")
     touched = {s["EvidenceID"] for s in field} | {r["EvidenceID"] for r in headers}
+    # The ten anonymous Italia58–67 totals trace to the Rosi sections.
+    logs = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/occurrence-review/rosi.csv")
+    originals = {"S2-" + r["Marti_S2"] for r in logs if r["Marti_S2"]}
+    assert originals == {f"S2-Italia{i}" for i in range(58, 68)}
+    retired = {"S2-" + r["Marti_S2"] for r in logs if r["Decision"] == "retire"}
+    assert retired == {"S2-Italia60", "S2-Italia61", "S2-Italia63"}
+    assert retired.isdisjoint(campanian) and "S2-Italia64" not in campanian
+    touched |= retired
+    for row in logs:
+        if row["Decision"] in {"revise", "replace", "add"}:
+            key = row["SectionID"]
+            touched.add(key)
+            r = campanian[key]
+            assert (r["Lon"], r["Lat"]) == (row["Source_lon"], row["Source_lat"])
+            assert r["Thickness"] == r["Reported_lower_limit_cm"] == row["Plinian_cm"]
     for r in headers:
         fix = campanian[r["EvidenceID"]]
         assert fix == {k: r[k] for k in fix}
@@ -115,7 +130,7 @@ def test_core_contacts_components_and_table_overlap():
             assert 0 <= minutes < 60 and abs(deg + minutes / 60 - float(fix[axis])) < 5.1e-9
     assert [r for k, r in campanian.items() if k not in touched] == [
         r for r in earlier if r["EvidenceID"] not in touched]
-    assert campanian.keys() == {r["EvidenceID"] for r in earlier} | touched
+    assert campanian.keys() == ({r["EvidenceID"] for r in earlier} | touched) - retired
     assert "OH-NE" not in campanian
     assert [campanian[k]["Thickness"] for k in ("OH-Co1200", "OH-Co1201")] == ["35", "16"]
     core = campanian["PRAD-1653"]
