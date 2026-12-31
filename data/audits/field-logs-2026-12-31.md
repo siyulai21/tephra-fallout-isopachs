@@ -1,18 +1,18 @@
 # Eleven field and archive checks · 31 December 2026 UTC
 
-[Previous fits](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbc10275573069bf345b093233acec2e75f64f49) · [Registered inputs and comparison plan](https://github.com/siyulai21/tephra-fallout-isopachs/commit/bbe014930f392c389f0144034b7f49259f27ceaa) · [Whole deposits](../../comparisons/principal-volumes.csv) · [Joint volumes](../../comparisons/joint-volumes.csv) · [Joint errors](../../comparisons/joint-scores.csv)
+[Previous fits](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbc10275573069bf345b093233acec2e75f64f49) · [Initial inputs and comparison plan](https://github.com/siyulai21/tephra-fallout-isopachs/commit/bbe014930f392c389f0144034b7f49259f27ceaa) · [Whole deposits](../../comparisons/principal-volumes.csv) · [Joint volumes](../../comparisons/joint-volumes.csv) · [Joint errors](../../comparisons/joint-scores.csv)
 
 **Satsuma is sensitive to the spacing of logs inside one excavation.** Treat the revised 11.28 km³ as a model estimate conditional on resolving those sections. A shared position gives 7.63 km³. Neither the change nor the difference between scenarios measures additional erupted material.
 
 ## Evidence
 
-The six registers gained **15 rows at 11 new sections** (ten intervals, three ceilings, one minimum and one measurement). Of 36 revised rows, 32 restore positions, two refine site descriptions and two clarify the source of a split. The [master survey](../all-observations.csv) gains ten rows. The upstream Fuji exposure shares a position and stays separate in the section and phase products. No vent changed.
+Five registers gained **15 rows at 11 new sections** (ten intervals, three ceilings, one minimum and one measurement). Of 35 revised rows, 32 restore positions, one refines the Shōro locality and two clarify the source of a split. The [master survey](../all-observations.csv) gains ten rows. Bunmei retains its prior inputs. The upstream Fuji exposure shares a position and stays separate in the section and phase products. No vent changed.
 
 * [Satsuma](sakurajima-satsuma/osumi.md) · Four I-8 profiles exclude the 5e surge. North and E1 preserve 144–159 and 142–158 cm. E2 and E3 lack the upper pair and supply ≥115 and ≥125 cm. F/G-10 west gives ≤179 cm. The local bed names do not resolve P14A or D.
 * [Aso-4](Aso-4/occurrence-review/machida.md) · Matched 20 land samples and 12 core intervals to the station table. HK96-18 adds 4–9 cm. S2-56 and S2-57 move from the archive into conditional ceilings of 16 and 8 cm. A trace alone has no numerical value.
 * [Shikotsu](shikotsu-1/outcrops.md#karumai-and-shoro) · Karumai supplies ≥80 cm of Spfa1 with an open top. The Shōro quarry resolves the printed latitude conflict at S059. Keep its 40–80 cm interval.
 * [Glacier Peak G](glacier-peak-g/README.md) · Manyberries adds the 1 cm mean once. The older 6 inch section agrees with the local reworked maximum. At Marias Pass the two G beds use Carrara, excluding a folded repeat. [Glacier Peak B](glacier-peak-b/README.md) and G have no new station labels on Porter's plate.
-* [Fuji Enryaku](fuji-enryaku/README.md#the-upstream-kita-fuji-exposure) · Upstream 03101206 gives 12–17 cm. The downstream text gives 15 cm. Exclude secondary sand. [Bunmei](sakurajima-bunmei/kiriki.md) · Takada's 10 cm belongs to the SW32–36 paddies in Area C.
+* [Fuji Enryaku](fuji-enryaku/README.md#the-upstream-kita-fuji-exposure) · Upstream 03101206 gives 12–17 cm. The downstream text gives 15 cm. Exclude secondary sand. [Bunmei](sakurajima-bunmei/kiriki.md) · The 2024 summary supports one approximate 10 cm Takada value. Leave the narrower paddy attribution open pending the 2005 scan.
 * [Mount St. Helens](mount-st-helens-1980/COOP.md#additional-reports-beyond-the-main-transect) · The 211 NOAA forms yielded 80 descriptive ledger updates, including possible repeats and later events. [Oldoinyo Lengai](oldoinyo-lengai-2007/README.md#ten-sample-locations-without-a-measured-depth) · Ten newly archived sample locations include one uncertain crater deposit.
 * [Calbuco](calbuco-2015/SEARCH_AND_GAPS.md) · Retain the Villa La Angostura collection as a town report. The mesh size gives no depth. [Hudson](hudson-1991/SEARCH.md) · The Santa Cruz regional thickness lacks a station tie.
 

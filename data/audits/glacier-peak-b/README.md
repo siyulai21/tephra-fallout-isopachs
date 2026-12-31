@@ -56,7 +56,7 @@ The three Jenny positions are the south shelf, east shelf and central basin. Use
 
 ## Search limits
 
-On 31 December 2026 UTC the [paper desk](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8263988565) resolved [Porter (1976), Plate 1](https://doi.org/10.3133/ofr76186). The lower left panel shows maximum B thickness contours. No measured station is labelled. Table 1’s 150 cm at 20 km east is typical for that distance. Neither supplies a local B observation. The [1978 article](https://doi.org/10.1016/0033-5894%2878%2990011-X) returned a publisher preview.
+On 31 December 2026 UTC we examined the original [Porter (1976), Plate 1](https://doi.org/10.3133/ofr76186). The lower left B panel labels 30, 50, 100, 150 and 200 cm on continuous lines. The upper left panel gives particle size. The accompanying text describes the thickness lines as maxima. Table 1 gives 150 cm as typical 20 km east of the volcano. There is no labelled exposure for that value. Keep it out of the register. The [1978 article](https://doi.org/10.1016/0033-5894%2878%2990011-X) returned a publisher preview.
 
 The [14-specimen crosswalk and Entiat review](../glacier-peak-g/README.md#sample-reconciliation) keep Chiwawa (B) distinct from Manyberries (G). [Westgate & Evans (1978)](https://doi.org/10.1139/e78-161), pp. 1563–1567 and Table 7, identify UA147 at the same Trinity cut as UA148. UA645, about 5 km north of Soap Lake, corresponds to no. 95. Keep its pellet occurrence separate from UA12 (111). UA648 at Cub Creek repeats the W-2780 horizon. No new B width follows.
 
