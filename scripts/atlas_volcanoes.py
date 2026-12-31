@@ -56,6 +56,7 @@ SERIES = {
         "fuji-ginmeisui",
         "fuji-nishifutatsuzuka",
         "fuji-omuro",
+        "fuji-s13",
         "fuji-s17",
         "fuji-su-1",
     ),
