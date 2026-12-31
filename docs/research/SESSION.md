@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Fuji Enryaku
+
+[Enryaku SU-5](../../data/audits/fuji-enryaku/README.md) includes 21 sections. Recheck the 3 m bed at 172, the 15 versus 5 cm discrepancy at 169 and the two 2011 southern dots. Seek the YA-1 and MF20-01 crosswalk and excavated contacts. The buried outlet and 68.5% extrapolated tail limit volume confidence.
+
 ## Handover on 31 December 2026 UTC · Pacific Rim sections
 
 [Seven revised fits](../../data/audits/pacific-rim-2026-12-31.md) add 18 sections, restore 24 core positions and assign S076 to Spfa1. Seek the original Tokachi field notebooks for K and NR. Check S197, S191 and I00-J5 after the Shikotsu distal errors rose. Glacier Peak G still has 72% of its volume beyond the join. Verify Porter’s station symbols, lake focusing at Smith Draw and Kinki bed continuity. Keep Rakko separate in the Aso-4 audit until the exposure can be distinguished from 6e.
-
-## Handover on 31 December 2026 UTC · Marine cores and field records
-
-[Six surveys](../../data/audits/core-and-field-records-2026-12-31.md) add 51 sections. Recheck the U1526B host and U1519D/E recovery. Both maps exceed the Ōruanui ceiling, and Single gains 48 km³ in the tail. Verify Malmstrom drift, Fairchild units and original Takada contacts. Resolve RC12-341 and RC14-52 longitude conflicts with ship navigation. Retain the reworked Kajikibori ash in the audit only.
 
 ## Session cadence
 

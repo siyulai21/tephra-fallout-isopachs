@@ -52,6 +52,7 @@ SERIES = {
     "Mount Fuji": (
         "fuji-1707",
         "fuji-aramaki",
+        "fuji-enryaku",
         "fuji-futatsuzuka",
         "fuji-ginmeisui",
         "fuji-nishifutatsuzuka",

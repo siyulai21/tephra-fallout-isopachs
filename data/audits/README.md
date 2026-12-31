@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 116 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 117 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -36,6 +36,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | [Tsuya stations and southern Hōei sections](fuji-1707/speedway/tsuya.md) · Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, Aramaki | [Summit and flank sections](fuji-aramaki/README.md) · [GSJ station ledger](fuji-aramaki/localities.csv) |
+| Fuji, Enryaku | [SU-5 fall and the buried flank source](fuji-enryaku/README.md) · [Survey register](fuji-enryaku/stations.csv) · [Station maps](fuji-enryaku/maps.csv) |
 | Fuji, Futatsuzuka | [Scoria and ash on the eastern flank](fuji-futatsuzuka/README.md) · [GSJ station ledger](fuji-futatsuzuka/localities.csv) |
 | Fuji, Nishifutatsuzuka | [Nft scoria, historical sections and the buried cone](fuji-nishifutatsuzuka/README.md) · [GSJ station ledger](fuji-nishifutatsuzuka/localities.csv) |
 | Fuji, Ginmeisui S-17′ | [Fall and summit agglutinate](fuji-ginmeisui/README.md) · [GSJ register](fuji-ginmeisui/stations.csv) · [Sensitivity](fuji-ginmeisui/sensitivity.csv) |
