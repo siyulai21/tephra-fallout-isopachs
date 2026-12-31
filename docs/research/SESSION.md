@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Taranaki Maunga
+
+[Paetahi.c](../../data/audits/taranaki-paetahi-c/README.md) has nine whole beds. Eight single omissions are scorable. Without PC14 there is no terminal slope. Check distal logs near Hāwera and ties to peat cores. The [inventory](../../data/audits/taranaki-paetahi-c/occurrences.csv) preserves 127 other Poto and Paetahi readings. Resolve Ronald Road’s two underscore values before reusing those beds.
+
 ## Handover on 31 December 2026 UTC · Pacific sites and wall sections
 
 [34 new sections and four corrections](../../data/audits/pacific-sections.md). Check Bishop ash at intermediate distances south of Long Valley and the Zeeden sample depths. The 272 km³ single field drops to 149 km³ with two offshore ceilings. Verify preservation at Taupō core MD06-3008. Its conditional ceiling has more influence than the ship position.
-
-## Handover on 31 December 2026 UTC · Kusatsu-Shirane 2018
-
-[93 sections from three vents](../../data/audits/kusatsu-shirane-2018/README.md). The 0.5 cm line reaches SSW and misses the NE lobe. Omitting the six gondola roofs raises volume from 110,322 to 315,000 m³. Check the car locations and retention, B’s 10 vs 20 cm, the D and E staff readings and the four overlapping south crater loads. Only C has a quantified bed split.
 
 ## Session cadence
 
