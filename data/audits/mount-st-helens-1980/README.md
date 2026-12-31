@@ -1,6 +1,8 @@
 # Mount St. Helens field audit, 18 May 1980
 
-[Forest stands and gull colonies in Washington](ECOLOGY.md) add four estimates and one conditional minimum. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 350 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 367 readings at 357 sections.
+[Graves Meadow and Williams Lake](PALOUSE.md) add one May 18 watershed estimate and one preserved interval from core 7. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 352 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 369 readings at 359 sections.
+
+[Forest stands and gull colonies in Washington](ECOLOGY.md) add four estimates and one conditional minimum. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) then had 350 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) had 367 readings at 357 sections.
 
 ## Earlier forest ceiling
 
