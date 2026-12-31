@@ -2,12 +2,12 @@
   "cases": {
     "principal": {
       "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment.",
-      "sha256": "a161eba89327f3b990827ffea175c3706f5f2ca2a9803362baba173c0a85578d"
+      "sha256": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf"
     }
   },
-  "fitting_sha256": "cbb158b196700510baa7713eb66acde069ebc36e292b59021af2da2b234124db",
-  "rows_fitted": 38,
-  "distinct_fitted_coordinates": 38,
+  "fitting_sha256": "2cb733924f2b7db365c5797d72b2a19f1f48ed0f14cea17a5c838ba58c877f14",
+  "rows_fitted": 40,
+  "distinct_fitted_coordinates": 40,
   "phase_units": [
     "F1",
     "F2",
@@ -21,7 +21,7 @@
   ],
   "ambiguous_phase_rows": [],
   "reported_events": {
-    "lower_limit": 28,
+    "lower_limit": 30,
     "measurement": 5,
     "interval": 1,
     "upper_limit": 4
@@ -34,11 +34,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "partial": 28,
+      "partial": 30,
       "complete": 10
     },
     "phase_rows": {
-      "partial": 98,
+      "partial": 100,
       "complete": 10
     }
   },
@@ -90,7 +90,12 @@
     "https://www.osti.gov/servlets/purl/137702": "2f54673f05e98bf329f4447fe9bb0baedd42550b5525256c2286618324e30473",
     "https://www.osti.gov/servlets/purl/899337": "ffaea200e433aff6f556b55c50d6b49f8257921a9bfae7909673c7dd1114ddfe",
     "https://www-odp.tamu.edu/publications/167_SR/VOLUME/CHAPTERS/SR167_28.PDF": "a529703ce7bd05c1b7ab84dc21568506eb5acd5e79f0df0fd354503f07421779",
-    "https://www-odp.tamu.edu/publications/167_SR/VOLUME/CHAPTERS/SR167_09.PDF": "26a3de5c0a72b3476b22644fbd7680abbc308a4a6ff408ef0cabe72eb30bfce2"
+    "https://www-odp.tamu.edu/publications/167_SR/VOLUME/CHAPTERS/SR167_09.PDF": "26a3de5c0a72b3476b22644fbd7680abbc308a4a6ff408ef0cabe72eb30bfce2",
+    "10.1029/2000JB900091": "f4a7541e8534b97500b9eac8385167a2c0df5216ef8d7fef2dbc1c49da7948af",
+    "10.3133/pp1701": "ea6723c001a3beab6b05dd651a2b56c7fcebe5504ac9b15b956533119dddded0",
+    "https://geoinfo.nmt.edu/publications/periodicals/isochronwest/28/iw_v28_p03.pdf": "8d5f6e80e54e3b7bb85a8aaa78e0e108d5de25e4356e05c7df9e8ebe8e391378",
+    "Hayman et al. (2003), Geology 31, 343–346": "3c31d001d151725285bc96015e095d700afbfad3b0c37711b580326ef5d8a8c6",
+    "10.1130/B25946.1": "0672d211d16b255ea494655e216e11df1d0b8d0558b999bf4cdf210245a86cb9"
   },
   "locator_sha256": {
     "pl36": "deaeaf8552afc7e741731d0b03e4f7024231f7c23057d01320bc9ff23142dde3",
@@ -109,12 +114,17 @@
     "https://iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=167&site=1013": "b6221a11516e99c14fc09946dc683a1b368d169512033d87442bffe582c954b3",
     "https://iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=63&site=470": "1ca718bfa1cce9a420505fe8934ea0b5ebf427d1d38362b4a07a894bd1727ce3",
     "parcel102": "8db1ccbf2b946d21b0fd487fa461d3a598f80d1f64bb50ad3ca207001629bcee",
-    "parcel112": "4e91dc27cc432edbd6e4c3674517f9dfce5aec0ccd8f809910d87d3b9abef646"
+    "parcel112": "4e91dc27cc432edbd6e4c3674517f9dfce5aec0ccd8f809910d87d3b9abef646",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2/query?where=1%3D1&geometry=-118.545%2C37.73%2C-118.49%2C37.778&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "a91d92d651e0664e5bae18f6abe5e268c83ab33eddbe16a53e0f14ca8eda5fb3",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=1%3D1&geometry=-119.746%2C37.008%2C-119.73%2C37.017&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "ae004492582506e9a578232608025460ca72fc8fe2887930957b6aea9e70b56d",
+    "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query?where=1%3D1&geometry=-119.799%2C36.967%2C-119.65%2C37.080&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "d5c6694d8abb7a5f170a02f4166bf9603c858ebaedccc6bfe2b0b68913ee0d6b",
+    "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query?where=1%3D1&geometry=-118.67%2C37.65%2C-118.33%2C37.88&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "37a8639bc048dd73c110c76f7fbd1e4ec11a61548a017164d52e64ad90419adc"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "a161eba89327f3b990827ffea175c3706f5f2ca2a9803362baba173c0a85578d",
-    "inputs/bishop-tuff-phases.csv": "3497947e36019485201bba9399d2ee314647e53de699975c8562932e7374a0a5",
-    "audits/bishop-tuff/register.csv": "7ef47dea98a2e19e8df2f1c59a4f3e00eec9660a51aa6e4eb411bc2720767aa4"
+    "inputs/bishop-tuff-reported.csv": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf",
+    "inputs/bishop-tuff-phases.csv": "2cf5d5b82b6c1a488e5cf70c3bd63c394f21f8c9aa6d284b5e711cccd10ed2c8",
+    "audits/bishop-tuff/register.csv": "ae4e9954c9a866b32767eafc6b577fe09bae58ce19e3ae81906a57ed48b4c173",
+    "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503"
   },
   "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest."
 }

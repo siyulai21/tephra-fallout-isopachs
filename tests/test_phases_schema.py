@@ -545,6 +545,10 @@ def test_satsuma_fall_only_and_profile_bounds():
         assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
     assert endpoints(survey["P14-ANRB"]) == (15, 20)
     assert endpoints(survey["P14-HRJ13"]) == (38, 48)
+    for key, span in (("P14-KMGB3", (8, 17)), ("P14-KMGE2", (36, 46))):
+        bed, = groups[key]
+        assert (bed["PhaseAttribution"], bed["SectionCompleteness"]) == ("unknown", "complete")
+        assert endpoints(bed) == endpoints(survey[key]) == span
     assert endpoints(survey["P14-NTCD12"]) == (28, 38)
     assert endpoints(survey["P14-NHAT1"]) == (39, 49)
     for key, cm in (("P14-NTD9", "13"), ("P14-NHAD8", "27")):
@@ -728,6 +732,25 @@ def beds_with_current_origin(slug, source):
     return with_model_origin(slug, read(DATA / source))
 
 
+def test_kawai_section_crosswalk_and_undivided_markers():
+    slug = "aira-osumi"
+    beds = sections(slug)
+    ledger = read(DATA / "audits/aira-osumi/kawai-2001-sites.csv")
+    added = {r["SectionID"] for r in ledger if r["decision"] in {"add", "replace"}}
+    parts = beds_with_current_origin(slug, "audits/aira-osumi/kawai-2001.csv")
+    assert added == {r["SectionID"] for r in parts}
+    for key in added:
+        assert beds[key] == [r for r in parts if r["SectionID"] == key]
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert [r["Phases"] for r in beds["AT-GSJ-TAT"]] == ["AT3", "AT4"]
+    assert survey["AT-GSJ-TAT"]["Limit_cm"] == "30"
+    assert [r["Thickness"] for r in beds["AT-J96-KS-13"]] == ["10", "60", "20"]
+    assert survey["AT-J96-KS-13"]["Thickness"] == "90"
+    for bed in beds_with_current_origin(slug, "audits/aira-osumi/nara.csv"):
+        assert beds[bed["SectionID"]] == [bed]
+        assert bed["Phases"] == "undifferentiated"
+
+
 def test_ishikawa_and_okinawa_core_contacts():
     at = sections("aira-osumi")
     ka = sections("kikai-akahoya")
@@ -861,6 +884,11 @@ def test_kikai_components_and_distal_markers():
     profiles = read(DATA / "audits/kikai-akahoya/tenjindan.csv")
     tenjindan = {r["SectionID"] for r in profiles}
     assert len(profiles) == 49 and len(tenjindan) == 25
+    wall = read(DATA / "audits/kikai-akahoya/tenjindan-2.csv")
+    profiles.extend(wall)
+    tenjindan.update(r["SectionID"] for r in wall)
+    assert list(map(endpoints, groups["KA-NT2-20"])) == [(8, 18), (25, 35)]
+    assert list(map(endpoints, groups["KA-NT2-26"])) == [(4, 14), (34, 44)]
     for key in tenjindan:
         beds = groups[key]
         assert beds == [r for r in profiles if r["SectionID"] == key]
@@ -1006,6 +1034,15 @@ def test_hokkaido_section_ledgers():
         assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "certain")
         assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("complete", "partial")
     assert groups["I20-MZ"][0]["Limit_cm"] == "100"
+    picks = read(DATA / "audits/shikotsu-1/katsui-stations.csv")
+    readings = read(DATA / "audits/shikotsu-1/katsui.csv")
+    assert {p["Candidate"] for p in picks if p["decision"] == "add"} == {
+        r["SectionID"] for r in readings}
+    for r in readings:
+        assert groups[r["SectionID"]] == [r]
+    east, = groups["K59-12"]
+    assert (east["Thickness"], east["SectionCompleteness"]) == ("420", "partial")
+    assert groups["K59-21"][0]["Limit_cm"] == "80"
 
 
 def test_marine_markers_share_a_core_but_keep_their_own_intervals():

@@ -253,6 +253,20 @@ On 23 December 2026 I checked source and receiving records for **Sunset Crater V
 * [Berlin, Salas & Geib (1990)](https://npshistory.com/publications/sucr/jfa-v17-1990.pdf) report altered agricultural ridges, mounds and lee accumulations. The less-than-10 cm undisturbed cover is a description of open areas without an individual section. [Ort et al. (2008)](https://musnaz.org/wp-content/uploads/2019/02/Ort-et-al.-JVGR-2008-Sunset-Little-Springs.pdf), p. 367, describe wind redistribution at Grand Falls. Do not assign the 5 cm depth to primary fall or use the much older Merriam parent material. The [tree-ring pilot study](https://www.academia.edu/11904663/A_D_1064_A_Pilot_study_of_Archaeological_Tree_Ring_Samples_to_Search_for_Visible_Evidence_of_the_Eruption_of_Sunset_Crater_Volcano) uses mapped depth classes. These are not new field stations.
 * I traced lake cores, dry-lake deposits, bog and pollen studies, wells and borehole records around Mormon Lake, Cinder Lake, the Little Colorado, the Grand Canyon and [Barringer Meteor Crater, chapter 14](https://www.lpi.usra.edu/publications/books/barringer_crater_guidebook/chapter_14.pdf). The latter identifies competing sources for two thin deposits. Burial about 0.3 m below the surface is not a bed thickness. I found no attributable section with a recoverable depth and station there. No marine cruise or ODP/IODP hole entered this inland survey. Farther searches would benefit most from original distal pit logs or ash chemistry with a measured section.
 
+### Cinders at 41 U.S. 89 archaeological sites
+
+Elson & Swartz (2006), *Sunset Crater Archaeology*, Anthropological Papers 30, [part 1](https://www.academia.edu/11685816/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Introduction_and_Site_Descriptions_Part_1) and [part 2](https://www.academia.edu/11685897/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Introduction_and_Site_Descriptions_Part_2), report Sunset Crater cinders at **all 41** sites north of Flagstaff. The abstracts derive the 5–50 cm range from the project isopach map. The following occurrence register uses the Museum of Northern Arizona site numbers in part 1, Table 1.1. Keep the sites distinct from the measured pits above. No separate thickness or new fitting weight follows from that range.
+
+| Elevation zone | NA numbers in survey order |
+| --- | --- |
+| 1 | 25767, 25766 |
+| 2 | 25775, 25764, 25762, 420, 181, 25777, 25756, 25755, 25769, 25770, 25949 |
+| 3 | 18630, 18625, 25754, 25776, 18621, 25771, 25772, 21131, 18680 |
+| 4 | 860, 21087, 25996, 25753, 25752, 25751, 21104, 21089, 21090 |
+| 5 | 21103, 25773, 18417, 25774, 20700, 25779, 25780, 21092, 19007, 21091 |
+
+Part 1, Tables 2.4–2.6, describe soil horizons at Homestead (NA 181, trench 1), Deadman’s Edge (420, trench 2) and Full House (21091, trench 3). The logs do not isolate the Sunset fall. Full House lies over an older Tappan cinder deposit. At Lenox Park (20700, trench 5), Sunset cinders locally separate A and C horizons near the northern end, **about 30 cm below the surface** (Tables 2.7–2.8, Fig. 2.15 and accompanying text). This measures burial. Older cinders underlie the buried soil, and runoff supplied sediment at the southern end. Neither the soil intervals nor the total depth to older cinders bounds the Sunset layer.
+
 ## Rechecking the readings
 
 This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](prairie-provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.

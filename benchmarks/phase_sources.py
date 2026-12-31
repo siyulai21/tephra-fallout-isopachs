@@ -1103,7 +1103,11 @@ def _aira_readings(reported):
                         scope="undifferentiated_distal", attribution="unknown")
 
 
+    # Kawai (2001), Table 1 rows 3 and 25 resolve additional beds at the
+    # guide's KS-13 and the GSJ Tatsumi exposure. Use one log at each.
     for r in rows(DATA / "audits/aira-osumi/outcrops.csv"):
+        if r["EvidenceID"] == "AT-J96-KS-13":
+            continue
         yield dict(reported_bed(r, vent, r["Reference"], r["Phases"], attribution=r["PhaseAttribution"]),
                    SectionCompleteness=r["SectionCompleteness"])
 
@@ -1118,10 +1122,13 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
     yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
     yield from rows(DATA / "audits/aira-osumi/hakoi.csv")
-    yield from rows(DATA / "audits/aira-osumi/sueyoshi.csv")
+    yield from (r for r in rows(DATA / "audits/aira-osumi/sueyoshi.csv")
+                if r["SectionID"] != "AT-GSJ-TAT")
     yield from additional
     yield from rows(DATA / "audits/aira-osumi/pollen.csv")
     yield from rows(DATA / "audits/aira-osumi/hagigamine.csv")
+    yield from rows(DATA / "audits/aira-osumi/kawai-2001.csv")
+    yield from rows(DATA / "audits/aira-osumi/nara.csv")
 
 
 def ulleung_at(path, vent):
@@ -2382,6 +2389,9 @@ def preserved_survey(slug, phases):
         # These constraints apply to the local marker itself. Resolving possible
         # sources of its shards does not turn a core interval into a lower limit.
         return list(section_survey(phases, use_coverage=True, preserve_single=True,
+                                   # At Tomakomai the measured Spfa1 package
+                                   # may omit other fallout in the current area.
+                                   interim={"K59-12"},
                                    bed_bounds={"S189", "S190", "S191", "S192", "S201"}))
     if slug == "tajogaite-2021":
         # Biass et al. (2024), Fig. 3a and supplement pp. 10 and 14.
@@ -2455,6 +2465,8 @@ def expanded_phase_bytes(slug, phases, survey):
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
                 key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
+                or key.startswith(("AT-O92-", "AT-Y86-"))
+                or key in {"AT-OJI", "AT-P2", "AT-SEKI", "AT-MT8-2"}
                 or key in {"AT-AYA33", "AT-KASH94", "AT-NK7"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)

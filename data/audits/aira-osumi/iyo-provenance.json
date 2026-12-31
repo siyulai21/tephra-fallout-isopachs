@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "5839945448205ee83da447784d7e43b136a4682d040cfc4792bd81d19a481a41",
-      "definition": "Opening Ōsumi fall and later Aira-Tn, including Hachihama, Yamakado and Iwaya. The survey keeps one log for the shared Hosoike position."
+      "sha256": "99a627a82bc14bd1d73c6040b2c673ff04561cffbc3dbfca3101ad460eb52da9",
+      "definition": "Opening Ōsumi fall and later Aira-Tn, including Hachihama, Yamakado and Iwaya. The survey keeps one log for the shared Hosoike position. Resolve 23 sections from Kawai (2001), including the existing Nitanno and Tatsumi exposures, and add 17 undivided AT markers. Use one airborne total or minimum per section. Treat disturbances, probable reworking and mixed hosts as conditional ceilings where documented."
     }
   },
   "accounts": "audits/aira-osumi/hagigamine.md",
   "previous_audit": "audits/aira-osumi/kozushima-provenance.json",
   "previous_revision": "237449cfdecf3286955b6f1d50e394a9ef0c4b69",
   "phase_register": "inputs/aira-osumi-phases.csv",
-  "phase_sha256": "d4800d34e070ec6d11377449370043fa2f876b895e24ca33e91596c46671987c",
-  "fitting_sha256": "5babafe3b54edd30f96939f64e1388c5a09cd2597d61ed0c66dbd7b647afaea4",
-  "rows_fitted": 312,
+  "phase_sha256": "1bbfff78cbc222e47678c78dbcdba4c917046f2bd4bcee4e31c3e9c6f270904e",
+  "fitting_sha256": "8c318577ce367b89b50857526cf827c69e1772870deaf2251c4bb4bd66198eef",
+  "rows_fitted": 350,
   "reported_events": {
-    "lower_limit": 181,
-    "interval": 27,
-    "measurement": 93,
-    "upper_limit": 11
+    "lower_limit": 192,
+    "interval": 29,
+    "measurement": 113,
+    "upper_limit": 16
   },
-  "distinct_fitted_coordinates": 312,
-  "phase_rows": 367,
+  "distinct_fitted_coordinates": 350,
+  "phase_rows": 438,
   "section_counts": {
-    "partial": 214,
-    "complete": 121
+    "partial": 230,
+    "complete": 143
   },
   "prior_phase_sha256": "13989a2bd6080924fbb1f9e7de224ac1f1ff8f4f5c2c137b9a2d7307f2f9ef7d",
   "source_sha256": {
@@ -72,14 +72,45 @@
     "audits/aira-osumi/pollen-contacts.csv": "4f5e11090abeaa09caeb78d59da6df4e82b57e522104d4a3a1898f407040888d",
     "audits/aira-osumi/pollen.csv": "f5d79427232a2cc6c3554797f53ff56e6a62e1ba5b3b58e84e7f17ee022560bb",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2024/05/H46001-3-0056.pdf": "0c98d182660042af062d9125dfc49753e3d839f5c74c39c220567a9ef136db9c",
-    "audits/aira-osumi/hagigamine.csv": "f660a1a78f4bb1d688bd5b2415c584fd129a2ad964baf6820bf3c2d73559083b"
+    "audits/aira-osumi/hagigamine.csv": "f660a1a78f4bb1d688bd5b2415c584fd129a2ad964baf6820bf3c2d73559083b",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/55/1/55_KJ00004411918/_pdf": "0ea307e69772bb9de4eb989535f18ef2aa4ccdc5c0840760b29178ecde44973b",
+    "https://www.jstage.jst.go.jp/article/geosoc1893/105/9/105_9_597/_pdf": "1b9ca634e3044d599590928a44af4baf4724a2a820ea90ead6bb5dcf6fb69a06",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/31/4/31_4_203/_pdf": "e2ec4900a490236b8e3a964d2d2545ed3762ba5945dc3bf3dce3beddbf6fbeaf",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/40/1/40_KJ00005303703/_pdf": "2cda69799d16a4d6b1373b77deb4368511e87b7b13c7141ffa6a19571c7e8d6d",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/17/3/17_3_165/_pdf": "d263bb0537b421c398cbfdc8af74b7ce27cca33a693feb63ed97f8537ce87b72",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/35/4/35_4_325/_pdf": "65a1cbdaf198d956d0570bd9af1cf7e08f9a6ef1534038909b8fc9b37121c22f",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/36/4/36_4_277/_pdf": "0c75d8c8400a5286379b93fdd07587839a2462d8d26d6526d1181f1c61258bca",
+    "https://www.jstage.jst.go.jp/article/jaqua1957/36/4/36_4_263/_pdf": "60dd1d860c418287037fdd1e1b154ef1edd708fae318c71a5ddc158a7774099b",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/50/6/50_KJ00004411145/_pdf": "1b51a869346c8489ff97df9f1a29869cee5836ec4f0f891b25d8552dea0f3eef",
+    "https://www.jstage.jst.go.jp/article/agcjchikyukagaku/63/4/63_KJ00005703523/_pdf": "a53652a41cf275d943a18a984268f90b750329798333a864601ec01d40e71711",
+    "https://www.jstage.jst.go.jp/article/geosocabst/1979/0/1979_83/_pdf": "f6be45d2a7e6b93f207aa1f3edd5c7b767f0bdc0bb581f065ac07791fa9c0f9b",
+    "https://www.jstage.jst.go.jp/article/hisbot/1/2/1_49/_pdf": "43bb4fab0df04ce4c3d0891a12547975f0015907ed5260846976eb3c09f782a7",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E7%8E%8B%E5%AD%90%E4%BA%94%E4%B8%81%E7%9B%AE": "3c0d0a5e91912c4d9f9f280843739def8d067b77d1e2e809581ee30513c313f5",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%80%E5%B1%B1%E5%B8%82%E9%96%A2%E7%94%BA%E4%B8%AD%E7%94%BA": "f1766f18f4fcb0c47658ecd8207b5d25855dbd31afcd55341dc7c286caf24595",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%92%8C%E6%AD%8C%E5%B1%B1%E5%B8%82%E7%9B%B4%E5%B7%9D": "5981aefa73526bbbc929225754727c58a43e9526da99d7fd45cb77351f0117f9",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B0%8F%E6%9E%97%E5%B8%82%E5%8D%97%E8%A5%BF%E6%96%B9": "a9ebb44a5358bc8407862425dd180efb683a4e002250308d60bcbc0e2aa9e68c",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AE%89%E8%8A%B8%E5%B8%82%E5%9C%9F%E5%B1%85": "9a5d86c9d5e005470b23fe35c27eb6f6ad6945c8db926ed66f52708424fd3025",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%BB%BD%E4%BA%95%E6%B2%A2%E7%94%BA%E7%99%BA%E5%9C%B0": "b02c7377a0c40f8d48ec82f03a26c0d4ad11a01544e95403e01a7a6d87c61a48",
+    "https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=135.100503&lat=35.740337&outtype=JSON": "08e01966bbbf104e7a428e8f1aa6487fbd55a4b4b4d8acc83936735e435d6b6d",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%B7%80%E5%B7%9D%E5%8C%BA%E4%B8%AD%E5%B3%B6": "e187416ac7eb2a069cb1314d9c8251b912a594163bf9ea26bc69b56008bc0fff",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%AB%98%E6%A7%BB%E5%B8%82%E5%A4%A7%E8%94%B5%E5%8F%B8": "3b3e0138bbaaced873ccb2affbf580871cf5734d8abf84a53fd027123d991f18",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E7%9F%B3%E5%88%87%E7%94%BA": "b6bd73eac78953a732b84b20142d4ca3861b5db1d21c380b49fad920cb8d61b0",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E5%A4%A7%E5%8E%9F%E6%9D%A5%E8%BF%8E%E9%99%A2%E7%94%BA": "e6419c2c658a68f1798dfb12d83c0f337fea4b6afd5f297ad044b225fbdeaa20",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%B7%B1%E6%B3%A5%E6%B1%A0": "2e67276b7f2f6448188b648913dbd310be613df125c8041c4f8231d831dca771",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E5%AE%AE%E3%83%8E%E5%89%8D%E7%94%BA": "b5cf1d6119d764b2c9e55c8361557262d07d37b946729337e9c7eb9956d4161a",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E6%B4%A5%E5%B8%82%E7%9C%9F%E9%87%8E": "b437ff9bc807fa3c8223f605bb538b82deb1c6dd285828e95781bfc0d5ef3cfe",
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E8%BF%91%E6%B1%9F%E5%B8%82%E7%94%B2%E6%B4%A5%E7%95%91%E7%94%BA": "b8462a9018276ca46d4d7f1bb27566a35499d6bce0ee6aee7b7746c58d441ce8",
+    "audits/aira-osumi/kawai-2001.csv": "81e93409bdc0d4339a5673e58adfd1112c292979f12388038509cffc066f34f6",
+    "audits/aira-osumi/nara.csv": "93328f89739e16913229d9a9cad4b320cf62cca3da8991749809db7be5310ab1",
+    "audits/aira-osumi/kawai-2001-sites.csv": "a9f6f8e8e53a7efaa7a6edc57985ffb53654434f9f8ca2e047f904ec00ac5ba2",
+    "audits/aira-osumi/nara-logs.csv": "5ae52bdfc77590ce9224507fb306c616e9ba2bdb7e259c1f5373a565935e8000"
   },
   "files": {
     "audits/aira-osumi/kozushima-provenance.json": "83ed7544fb0db242cbb2383c9e76e4fcec4e7ffb6be00aeb79e4b3a64502aff1",
     "audits/aira-osumi/iyo.csv": "0c584ced99cfda7b666512fb1b2149e4762408b2a7989899bd513bc5f7d287f7",
-    "inputs/aira-osumi-iyo-reported.csv": "5839945448205ee83da447784d7e43b136a4682d040cfc4792bd81d19a481a41",
-    "inputs/aira-osumi-iyo-fitting.csv": "5babafe3b54edd30f96939f64e1388c5a09cd2597d61ed0c66dbd7b647afaea4",
-    "inputs/aira-osumi-phases.csv": "d4800d34e070ec6d11377449370043fa2f876b895e24ca33e91596c46671987c",
+    "inputs/aira-osumi-iyo-reported.csv": "99a627a82bc14bd1d73c6040b2c673ff04561cffbc3dbfca3101ad460eb52da9",
+    "inputs/aira-osumi-iyo-fitting.csv": "8c318577ce367b89b50857526cf827c69e1772870deaf2251c4bb4bd66198eef",
+    "inputs/aira-osumi-phases.csv": "1bbfff78cbc222e47678c78dbcdba4c917046f2bd4bcee4e31c3e9c6f270904e",
     "audits/aira-osumi/seto.csv": "41b1762453824e384e39f88ace78b600c0c5de85856b2651e4f5dc83b373a9f2",
     "audits/aira-osumi/ishikawa.csv": "d1aa9fe103e98cdc2c8dc26abead5df2786f3d0daaf7c07e89c4050b634a8fda",
     "audits/aira-osumi/hosoike.csv": "6391d401f245e5cd4baee765d2958745169557ab0d047d1568880a5ef1105ff9",
@@ -97,7 +128,13 @@
     "audits/aira-osumi/pollen-sources.csv": "f94fc4dc054ebbe537158d066a4e65c55e694c0eac52f7941e260c94adc377e3",
     "audits/aira-osumi/pollen-contacts.csv": "4f5e11090abeaa09caeb78d59da6df4e82b57e522104d4a3a1898f407040888d",
     "audits/aira-osumi/pollen.csv": "f5d79427232a2cc6c3554797f53ff56e6a62e1ba5b3b58e84e7f17ee022560bb",
-    "audits/aira-osumi/hagigamine.csv": "f660a1a78f4bb1d688bd5b2415c584fd129a2ad964baf6820bf3c2d73559083b"
+    "audits/aira-osumi/hagigamine.csv": "f660a1a78f4bb1d688bd5b2415c584fd129a2ad964baf6820bf3c2d73559083b",
+    "audits/aira-osumi/kawai-2001.csv": "81e93409bdc0d4339a5673e58adfd1112c292979f12388038509cffc066f34f6",
+    "audits/aira-osumi/nara.csv": "93328f89739e16913229d9a9cad4b320cf62cca3da8991749809db7be5310ab1",
+    "audits/aira-osumi/kawai-2001-sites.csv": "a9f6f8e8e53a7efaa7a6edc57985ffb53654434f9f8ca2e047f904ec00ac5ba2",
+    "audits/aira-osumi/nara-logs.csv": "5ae52bdfc77590ce9224507fb306c616e9ba2bdb7e259c1f5373a565935e8000",
+    "sources/aira-osumi/README.md": "bccfb21933981507733a6174a484b44f520e8553d70b5ed8fd042beccf1bbf30",
+    "audits/aira-osumi/kawai-2001.md": "e63dd26dc1dec4fc425e53f2d55db00e432b261263869ec8f9c41376fd63df13"
   },
   "principal_limits": [
     {
@@ -114,6 +151,31 @@
       "evidence_id": "AT-GSJ-MIB",
       "interpreted_upper_cm": 15.0,
       "derivation": "Imoto et al. (1989), GSJ 11-027, p. 49. Lens in clay near 3 m depth. Local maximum 15 cm conditional on retention. Fig. 23."
+    },
+    {
+      "evidence_id": "AT-O92-01",
+      "interpreted_upper_cm": 13.0,
+      "derivation": "Ooi (1992), doi:10.4116/jaqua.31.203, Table 1 site 1, pp. 205–206, Fig. 3 p. 207. Scaled AT band. Assumed Tokyo datum. Freeze-thaw disturbed peat. Conditional ceiling assuming retention."
+    },
+    {
+      "evidence_id": "AT-O92-04",
+      "interpreted_upper_cm": 30.0,
+      "derivation": "Yoshikawa et al. (1986), doi:10.15080/agcjchikyukagaku.40.1_18, p. 28, N4L, Fig. 10. Four ash units interleaved with peaty material. Ooi (1992), doi:10.4116/jaqua.31.203, Table 1 site 4, Fig. 6. Freeze-thaw disturbed. Conditional ceiling assuming retention. Assumed Tokyo datum."
+    },
+    {
+      "evidence_id": "AT-MT8-2",
+      "interpreted_upper_cm": 10.0,
+      "derivation": "Saito et al. (1997), doi:10.4116/jaqua.36.277, pp. 277–279, Loc. 1, MT8-2 at 4.75–4.85 m. Mixed AT bed. Conditional ceiling assuming retention. GSI district proxy."
+    },
+    {
+      "evidence_id": "AT-Y86-O4",
+      "interpreted_upper_cm": 30.0,
+      "derivation": "Yoshikawa et al. (1986), doi:10.15080/agcjchikyukagaku.40.1_18, Table 1, pp. 31–34, Fig. 10. O4 Heian-Jingu ash, p. 21. About 30 cm of vitric ash in Tenma deposits. Thick facies, conditional ceiling assuming retention. GSI locality."
+    },
+    {
+      "evidence_id": "AT-Y86-O12",
+      "interpreted_upper_cm": 50.0,
+      "derivation": "Yoshikawa et al. (1986), doi:10.15080/agcjchikyukagaku.40.1_18, Table 1, pp. 31–34, Fig. 10. O12 Heian-Jingu ash, p. 21. About 50 cm in the Tomita terrace above plant fossils. Thick facies, conditional ceiling assuming retention. GSI locality."
     }
   ],
   "ledger": "audits/aira-osumi/iyo.csv",
@@ -124,12 +186,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "partial": 214,
-      "complete": 121
+      "partial": 230,
+      "complete": 143
     },
     "phase_rows": {
-      "partial": 222,
-      "complete": 145
+      "partial": 249,
+      "complete": 189
     }
   },
   "vent_basis": "Caldera source for Ito after Aramaki (1984), Figs. 6 and 8. Central star in Kobayashi et al. (1983), Fig. 3. The opening Ōsumi vent lay farther south. See audits/vent-locations.md.",
@@ -146,5 +208,12 @@
     "inputs/aira-osumi-iyo-reported.csv": "45e57c1bb41acf63ac7420dd3ab7e0bc4ceed8c7759fb347add5ddae604fbb58",
     "inputs/aira-osumi-iyo-fitting.csv": "a4dd65cd093c98f699956af3351c9af2080f192af3b830d560d4a256fd01f603"
   },
-  "pollen_review": "audits/aira-osumi/pollen.md"
+  "pollen_review": "audits/aira-osumi/pollen.md",
+  "pre_kawai_2001": {
+    "revision": "d01052cd2e4f41cda08163c5ab88f054b8598f92",
+    "reported_sha256": "5839945448205ee83da447784d7e43b136a4682d040cfc4792bd81d19a481a41",
+    "phase_sha256": "d4800d34e070ec6d11377449370043fa2f876b895e24ca33e91596c46671987c",
+    "fitting_sha256": "5babafe3b54edd30f96939f64e1388c5a09cd2597d61ed0c66dbd7b647afaea4"
+  },
+  "kawai_2001_review": "audits/aira-osumi/kawai-2001.md"
 }

@@ -1,6 +1,6 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[Nagayoshi Tenjindan and Kubotamaki](tenjindan.md) add 49 readings at 25 wall sections. The register now has 639 readings at 465 sections, 156 complete and 309 partial. The opening survey retains its 189 sites. [Current receipt](osumi-provenance.json)
+[Nagayoshi Tenjindan and Kubotamaki](tenjindan.md) add 49 readings at 25 wall sections. [Locality 2](tenjindan-2.md) adds six more paired sections. The register now has 651 readings at 471 sections, 162 complete and 309 partial. The opening survey retains its 189 sites. [Current receipt](osumi-provenance.json)
 
 [Seventeen scaled intervals at Ishibachidani A, Funasako and Takayoshi B](ishibachidani.md) brought the [phase register](../../inputs/kikai-akahoya-phases.csv) to 590 readings at 440 sections, 148 complete and 292 partial. Seven preserve opening pumice. The 189-site survey stays fixed. [Marine recheck](ishibachidani.md#expedition-346)
 
