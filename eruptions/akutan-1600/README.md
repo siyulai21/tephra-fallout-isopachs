@@ -4,16 +4,18 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Single) · **0.514 km³** · 15 sections, including 11 complete logs and 4 lower bounds. The segmented exponential beyond 1.68 cm contributes 10.9%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600/Single) · **1.322 km³** · 28 sections, including 17 complete logs and 11 lower bounds. The segmented exponential beyond 1.68 cm contributes 23.9%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 8 / 8 | 1.069 | 1.108 |
-| Spatial blocks · minimum | 4 / 4 | 1.094 | 1.094 |
-| Spatial blocks · range | 3 / 3 | 0.617 | 0.672 |
-| Outer quarter · measured | 4 / 4 | 0.857 | 0.925 |
+| Spatial blocks · measured | 13 / 13 | 0.836 | 1.040 |
+| Spatial blocks · minimum | 11 / 11 | 0.399 | 0.543 |
+| Spatial blocks · range | 4 / 4 | 0.590 | 0.953 |
+| Outer quarter · measured | 5 / 5 | 0.339 | 1.213 |
+| Outer quarter · minimum | 1 / 1 | 2.263 | 3.113 |
+| Outer quarter · range | 1 / 1 | 1.502 | 2.980 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -24,4 +26,4 @@ Errors average absolute log distance to the measurement or admissible range. The
 
 [Reported CSV](../../data/inputs/akutan-1600-reported.csv) · [Fitting CSV](../../data/inputs/akutan-1600-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#akutan-1600) · [Field provenance](../../data/audits/akutan-1600/provenance.json) · [Field audit and sensitivity](../../data/audits/akutan-1600/README.md)
 
-[Phase observations](../../data/inputs/akutan-1600-phases.csv) · [15 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 11 complete, 4 partial
+[Phase observations](../../data/inputs/akutan-1600-phases.csv) · [28 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 17 complete, 11 partial

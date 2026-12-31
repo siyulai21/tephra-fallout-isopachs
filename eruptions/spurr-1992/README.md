@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Single) · **1.16 km³** · 63 sections, including 0 complete logs and 63 lower bounds. The segmented exponential beyond 0.297 cm contributes 71.0%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Single) · **1.122 km³** · 65 sections, including 0 complete logs and 65 lower bounds. The segmented exponential beyond 0.297 cm contributes 71.0%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
@@ -14,12 +14,12 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 8 sections supply no usable sequence bound.
 
-The outer contour encloses 33 of 63 sections.
+The outer contour encloses 35 of 65 sections.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · minimum | 63 / 63 | 0.278 | 0.609 |
-| Outer quarter · minimum | 15 / 15 | 0.469 | 2.376 |
+| Spatial blocks · minimum | 65 / 65 | 0.288 | 0.730 |
+| Outer quarter · minimum | 16 / 16 | 0.433 | 2.213 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,16 +31,16 @@ Mapped phases only. No separate pooled or excess field.
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.6 | 49.7% |
-| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04804 | 39.2% |
-| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1947 | 35.8% |
-| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.3572 | 58.7% |
+| [Mapped phases only](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Joint) | 0.7278 | 49.7% |
+| [Aug](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Aug) | 0.04767 | 39.3% |
+| [Jun](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Jun) | 0.1924 | 35.8% |
+| [Sep](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992/Sep) | 0.4878 | 56.1% |
 
-No separate excess map is supported. A subtotal can omit fallout. Each dated observation constrains one explosion and supplies at most a minimum for the sequence. The June station logs refine Finger Lake and Manley Hot Springs. September ash at Willow West and Tahneta Pass extends coverage, with an uncertain depth at Tahneta. These records cannot establish a positive residual of known thickness.
+No separate excess map is supported. A subtotal can omit fallout. Each dated observation constrains one explosion and supplies at most a minimum for the sequence. Gardner’s August section records 15 cm. The September log gives 17–19 cm given the disputed basal scale. The June station logs refine Finger Lake and Manley Hot Springs. September ash at Willow West and Tahneta Pass extends coverage, with an uncertain depth at Tahneta. These records cannot establish a positive residual of known thickness.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 0.5799–2.32 km³, based on the whole-section single field (1.16 km³). It applies once to the sum.
+The soft volume range is 0.561–2.244 km³, based on the whole-section single field (1.122 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
@@ -56,4 +56,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
 
-[Phase observations](../../data/inputs/spurr-1992-phases.csv) · [71 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 71 partial
+[Phase observations](../../data/inputs/spurr-1992-phases.csv) · [73 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 73 partial
