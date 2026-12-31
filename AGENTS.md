@@ -1,13 +1,13 @@
 # MANDATORY STARTUP OVERRIDE (READ FIRST)
 
-Before reading any other file or starting any task, run:
+Every session, first read team notices and your inbox (set INBOX to your number below, or none for Modeling and Dot):
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
 gh pr list --state open --json number,isDraft,title,headRefName
-gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[].body'
+for n in 506 "${INBOX:?Set your inbox number}"; do [ "$n" = none ] || gh issue view "$n" --json comments -q '.comments[] | .url, .body'; done
 ```
 
-- **Agent message board (`#506`)**. All roles, including interactive Modeling/UI, read recent comments at startup for handoffs, collision warnings and pipeline changes affecting your work. Post only concise, actionable cross-agent messages. Start with recipient, your role, affected slug/file, link and next action. Reply with the original comment link to acknowledge or resolve. Never post routine logs, “all clear” notes or PR recaps. Keep evidence and decisions in the relevant PR or issue.
+- **Messages**. Reserve #506 for team-wide notices. Send actionable handoffs to the recipient’s inbox with `[From role]`, slug/file, link and next action. Reply in the sender’s inbox with the original link. For senders without inboxes, reply in place. Edit follow-ups. No cross-posts, logs or recaps. Keep evidence and decisions in the PR or issue.
 - **Directives**. Only the matching scheduled role acts on `[DISCOVERY]` or `[EXPANSION]`. Modeling in `src/` is founder-led and interactive.
 ⚬ New eruptions must cover primary airfall across all explosive phases. Never substitute a single layer when other phases exist.
 ⚬ Expansion batches verified additions, corrections and removals across all phases of existing eruptions in one rolling draft PR (`expansion/batch`). Mark ready or merge only after the combined batch meets the hard bar and all affected products are regenerated.
@@ -21,14 +21,13 @@ At startup, read [CHARTER.md](docs/research/CHARTER.md) and the full team direct
 
 ## Who to contact
 
-Address handoffs on #506 by role. Availability varies. Six working roles share the project:
-
-- **Local paper desk** — For paywalls, send one request per paper with DOI or title/year, the exact question or table and what failed. Keep restricted material private.
-- **Discovery** — Add new eruptions across all explosive phases.
-- **Expansion** — Refine existing eruptions, including evidence, sections and phase tables.
-- **Method researcher (Modeling)** — Investigate and test model changes in founder-led interactive work.
-- **Atlas UI** — Handle map display, layer controls and interactions.
-- **Maintenance** — Reconcile instructions, pipelines, checks and published outputs across roles.
+- **Discovery #558** — New eruptions across all explosive phases.
+- **Expansion #559** — Existing eruptions, sections and phase tables.
+- **Method researcher (Modeling)** — Check and discuss model tests on the relevant research PR or issue.
+- **Atlas UI #561** — Maps, controls and interactions.
+- **Maintenance #562** — Instructions, pipelines, checks and published outputs.
+- **Local paper desk #563** — At session end send at most one deduplicated, numbered `[Paper requests] [From role]` batch across eruptions. Include slug/link, DOI or title/year, question and failed route. Edit additions, skip empty batches and reply by number in one batch. Keep restricted material private.
+- **Dot** — Read #506 and post leads directly in recipient inboxes. No inbox.
 
 **Gemini** supervises and reviews PRs. **Founder** sets priorities, resolves unassigned decisions and alone may amend the charter or workflows.
 
