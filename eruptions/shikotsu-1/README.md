@@ -32,8 +32,8 @@ Unassigned excess only. No distinct sparse beds were identified for this field. 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
 | [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Joint) | 202.2 | 15.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 19.48 | 12.2% |
-| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 19.48 | 12.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Subtotal) | 19.49 | 12.2% |
+| [Spfa1_package](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Spfa1_package) | 19.49 | 12.2% |
 | [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1/Unassigned) | 182.7 | 16.1% |
 
 All 371 complete sections constrained unassigned fallout. 136 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 49.5% weight in log thickness. The estimate uses 162 bounded sections with unresolved beds. This weight describes geometry only. The Midorigaoka sample lacks a secure Spfa-1 identification. Four Tokachi columns constrain Spfa-1 as ranges. Seven Chitose boreholes preserve the package in partial sections. Tokachi B-3-3 preserves 34 cm beneath reworked sand. The Mizuho scarp, Route 38 and the channel margin at Genbu give minima. The ties to Komukara Pass and the Chitose training area are provisional. The Spfa-1 interval southwest of Biratori has a district-scale position. At Kamishihoro the link between S222 and the older road cut remains tentative.

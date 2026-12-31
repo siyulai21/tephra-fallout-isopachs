@@ -37,7 +37,7 @@ The soft volume range is 0.1464–0.5856 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 22 / 22 | 0.454 | 0.513 |
+| Spatial blocks | 22 / 22 | 0.455 | 0.513 |
 | Outer quarter | 8 / 8 | 0.606 | 0.749 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)

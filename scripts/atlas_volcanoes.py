@@ -121,6 +121,7 @@ SINGLETONS = (
     "kilauea-1924",
     "kolumbo-1650",
     "kurile-lake-ko",
+    "kusatsu-shirane-2018",
     "laacher-see",
     "maca-mac1",
     "mazama",

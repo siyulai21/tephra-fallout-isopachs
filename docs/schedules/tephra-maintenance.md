@@ -1,9 +1,9 @@
-Last-Updated-UTC: 2026-12-31T07:22Z
+Last-Updated-UTC: 2026-12-31T07:52Z
 Execute one authorized REPOSITORY MAINTENANCE & COHERENCE session on siyulai21/tephra-fallout-isopachs.
 
 1. Pull `origin/main` and branch fresh on `maintenance/sync`. Read `AGENTS.md`, `docs/research/CHARTER.md`, and `docs/research/DECISIONS.md`. 
-   - Keep docs/schedules/tephra-maintenance.md synchronized with this prompt using Last-Updated-UTC: if this prompt is newer, update the repo file in your PR; if the repo file is newer, update your Codex schedule (if supported) or follow the newer repo file and flag SCHEDULE_SYNC_REQUIRED in your final report.
-2. Run the mandatory `AGENTS.md` startup checks (directives, PRs, #506 and inbox #562). Follow its routing and #563 paper batch rules. Execute any open `[MAINTENANCE]` directive exclusively (`Closes #<num>`). Ignore `[DISCOVERY]`/`[EXPANSION]` directives and never touch files or slugs edited by another open PR.
+   - Sync docs/schedules/tephra-maintenance.md and this prompt by Last-Updated-UTC. If newer here, update the file in your PR. If the file is newer, update this Codex schedule in place or, if unsupported, follow the file and report SCHEDULE_SYNC_REQUIRED.
+2. Follow `AGENTS.md` startup and routing (#562, #563). On #506 each run, minimize only resolved or duplicate comments. Keep open requests, evidence and links visible. Never delete. Execute any open `[MAINTENANCE]` directive exclusively (`Closes #<num>`). Ignore `[DISCOVERY]`/`[EXPANSION]` directives and never touch files or slugs edited by another open PR.
 3. **Trace recent changes and their intention**: Find the last `[MAINTENANCE]` commit on `origin/main` (`git log origin/main --first-parent -F --grep='[MAINTENANCE]' -n 1 --format=%H`, else `origin/main~20`). Read every merged PR (title, body, files), recent team notices and inbox messages, and commit diff since then so you understand *what changed and why*—propagating intentional changes forward and never reverting an intentional removal or migration.
 4. **Think like a systems-coherence auditor** across the entire repository using four general lenses (do not limit yourself to obvious errors):
    - **Single source of truth**: Code, CLI, scripts, publication outputs, interactive atlas, schemas, tests, docs, and *all* agent lanes/instructions must tell one consistent story. Any disagreement—between code and docs, between what different agent lanes do, between generators and consumers, or between active and retired conventions—is a defect.

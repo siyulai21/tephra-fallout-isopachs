@@ -284,8 +284,9 @@ function observationPopup(row, slug) {
   const box = element("article", "");
   const label = row.phase ? dataLabel(row.phase, slug) : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
-    element("div", label + " · " + thickness(row) + " cm"),
-    element("div", eventNames[row.qualifier]), coordinates(row.lat, row.lon));
+    element("div", "Observed · " + label + " · " + thickness(row) + " cm"),
+    element("small", "All data shows observations only. Select a model to see constraints and predictions."),
+    coordinates(row.lat, row.lon));
   if (row.attribution && row.attribution !== "certain")
     box.append(element("div", "Phase identification · " + row.attribution));
   if (row.evidence) box.append(element("div", row.evidence));
@@ -461,8 +462,39 @@ function volcanoGroups(events) {
   return [...groups.values()];
 }
 
+function verifyModel(data, methods, kind) {
+  if (!methods?.[kind] || data.observation_model !== methods[kind] ||
+      data.method !== methods.thinning) throw Error("Different Atlas model edition");
+}
+
+// start() attaches decoded layers to the index. Compare pristine copies,
+// otherwise merely opening an eruption would trigger a reload.
+function watchPublication(atlas) {
+  const initial = JSON.stringify(atlas);
+  let checking = false;
+  async function check() {
+    if (document.hidden || checking) return;
+    checking = true;
+    try {
+      const latest = await loadLayer("atlas-index.json", null);
+      if (latest.edition && Array.isArray(latest.events) && latest.events.length &&
+          JSON.stringify(latest) !== initial) location.reload();
+    } catch (error) {
+      // Keep the verified map usable offline and retry on the next check.
+      console.warn("Could not check for an Atlas update", error);
+    } finally {
+      checking = false;
+    }
+  }
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("pageshow", e => { if (e.persisted) check(); });
+  window.addEventListener("online", check);
+  setInterval(check, 300000);
+}
+
 async function start(atlas) {
   if (atlas.edition !== 2 || atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
+  watchPublication(atlas);
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
@@ -1050,9 +1082,27 @@ async function start(atlas) {
         const width = map.getContainer().clientWidth;
         if (point.y < 215 || point.y > height - 200 || point.x < 160 || point.x > width - 160)
           map.easeTo({center: marker.getLngLat(), offset: [0, Math.min(50, height / 8)], duration: 250});
+        // Whole-deposit rows can combine several original readings. Resolve
+        // them from the signed register, never from the fitted section value.
+        const event = active;
+        const records = key === "Single" && (event.joint
+          ? loadPhases(event).then(data => data.records)
+          : Promise.resolve(readBedTable(event.table)));
         for (const row of distinct) {
           const part = key === "Data" ? observationPopup(row, active.slug) : joint ? logPopup(row, active.slug) : sectionPopup(row, active.beds, active.slug);
-          if (prediction) part.firstElementChild.after(predictedAt(marker.getLngLat(), row));
+          if (prediction) {
+            const observed = element("div", "Loading readings…", "observed");
+            const show = log => { observed.textContent = "Observed · " + observedReadings(log, event.slug); };
+            if (joint) show(row.log);
+            else records.then(log => {
+              const ids = new Set(row.evidence.split(" | "));
+              const original = log.filter(r => ids.has(r.EvidenceID.trim()) && r.SectionID.trim() === row.site_id);
+              if (original.length !== ids.size) throw Error("Missing section readings");
+              show(original);
+            }).catch(() => { observed.textContent = "Original readings unavailable. Reload to retry."; });
+            const constraint = element("div", "Model constraint · " + constraintText(row, key, event.slug), "constraint-text");
+            part.firstElementChild.after(observed, constraint, predictedAt(marker.getLngLat(), row));
+          }
           if (row === first) info.prepend(part);
           else info.append(part);
         }
@@ -1111,6 +1161,7 @@ async function start(atlas) {
   async function loadPhases(event) {
     if (!saved.has(event.slug)) {
       const data = await loadLayer("phases/" + event.slug + ".json", event.joint.digest);
+      verifyModel(data, atlas.methods, "joint");
       saved.set(event.slug, preparePhases(data, event));
     }
     return saved.get(event.slug);
@@ -1155,6 +1206,7 @@ async function start(atlas) {
         } else if (single) {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
+            verifyModel(data, atlas.methods, "single");
             if (data.slug !== slug || data.sha256 !== next.section_sha256 ||
                 data.rows.length !== next.section_count) throw Error("Different section edition");
             singles.set(slug, data);
@@ -1233,7 +1285,7 @@ async function start(atlas) {
 }
 
 async function loadLayer(path, digest, binary = false) {
-  const response = await fetch(path + (digest ? "?v=" + digest : ""), {cache: "no-cache"});
+  const response = await fetch(path + (digest ? "?v=" + digest : ""), {cache: digest ? "no-cache" : "no-store"});
   if (!response.ok) throw Error("Catalogue request failed for " + path);
   if (!digest || !globalThis.crypto?.subtle) return binary ? response.arrayBuffer() : response.json();
   const raw = await response.arrayBuffer();

@@ -160,3 +160,50 @@ def test_biased_proximal_survey_does_not_set_the_regional_axis():
         assert abs(np.angle(np.exp(1j*(peak-angle)))) < .15
     with pytest.raises(ValueError, match="directly observed"):
         footprints.infer(training, earth, ring_support=True, conditional=object())
+
+
+def test_pooled_directional_score_is_one_penalty_on_the_observed_sum():
+    points, marks = _survey()
+    ring = RingSupport.from_training(points, points, marks, _rings(), _initial())
+    angle = np.arange(48)*np.pi/24
+    z = (40.*np.cos(angle - np.linspace(0., 2., 5)[:, None])).ravel()
+    fractions = .5 + .4*np.cos(np.tile(angle, 5))
+    logs = np.vstack([z + np.log(fractions), z + np.log1p(-fractions)])
+    # Inner rings do not enter the directional loss.
+    logs = np.pad(logs, ((0, 0), (48, 0)), constant_values=5.)
+    value, grad = footprints._pooled_ring_score(ring, logs)
+    target, dz = ring.score(z)
+    assert target > 0. and value == pytest.approx(target)
+    np.testing.assert_allclose(grad.sum(axis=0), dz, atol=1.e-12)
+    v = np.random.default_rng(534).normal(size=logs.shape)
+    plus = footprints._pooled_ring_score(ring, logs+1.e-5*v)[0]
+    minus = footprints._pooled_ring_score(ring, logs-1.e-5*v)[0]
+    assert (plus - minus)/2.e-5 == pytest.approx(np.sum(grad*v[:, -len(z):]), abs=1.e-8)
+    other, reverse = footprints._pooled_ring_score(ring, logs[::-1])
+    assert other == pytest.approx(value)
+    np.testing.assert_allclose(reverse, grad[::-1], atol=1.e-12)
+
+
+def test_split_package_checks_a_single_observed_directional_profile(monkeypatch):
+    r = np.geomspace(1., 90., 12)
+    xy = _xy(np.tile(r, 2), np.repeat([-.8, .8], len(r)))
+    rows = Observations(xy, np.tile(4.-np.log(r), 2), np.zeros(len(xy), bool),
+                        np.full(len(xy), .2), np.arange(len(xy)))
+    data = footprints.FieldEvidence.from_rows(rows)
+    earth = EarthDomain.wgs84(0.)
+    unsteered = footprints.infer(data, earth, bisector=0.)
+    calls = []
+    original = RingSupport.from_training
+
+    def inspect(positive, measured, logs, rings, initial):
+        calls.append((positive, rings, initial))
+        return original(positive, measured, logs, rings, initial)
+
+    monkeypatch.setattr(RingSupport, "from_training", staticmethod(inspect))
+    pair = footprints.infer(data, earth, bisector=0., ring_support=True)
+    assert len(pair) == 2 and len(calls) == 1
+    positive, rings, initial = calls[0]
+    np.testing.assert_allclose(positive, footprints._chart(xy, earth))
+    outer = rings.reshape(-1, 2)
+    expected = [footprints.profile(outer, s.params, pooled=True) for s in unsteered]
+    np.testing.assert_allclose(initial[-len(outer):], np.logaddexp(*expected))

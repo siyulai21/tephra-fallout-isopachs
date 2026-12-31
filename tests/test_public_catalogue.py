@@ -428,6 +428,8 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
     assert index["qualifiers"] == list(export.KINDS)
     assert index["columns"] == list(export.COLUMNS)
     assert index["contour_policy"] == "segmented-sps-v1"
+    assert index["methods"] == dict(single=export.joint.POLICY, joint=export.joint.JOINT_POLICY,
+                                    thinning=export.joint.SEGMENTED)
     assert set(assets) == set((docs / "events").glob("*.json"))
     assert len(index["events"]) == len(assets)
     for event in index["events"]:
@@ -564,6 +566,19 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
     if (key === "Joint" && data.update.sparse.kind === "local_only")
       assert(label.includes("incomplete") && summary.includes("missing"));
     const markers = constraintRows(data, key);
+    for (const row of markers) {
+      const observed = observedReadings(row.log, data.slug);
+      const constraint = constraintText(row, key, data.slug);
+      assert.match(observed, / cm/);
+      assert.doesNotMatch(observed + constraint, /NaN|undefined|Infinity/);
+      if (file === "bishop-tuff.json" && row.site_id === "I36" && key === "Joint") {
+        assert.match(observed, /10 cm/);
+        assert.match(constraint, /Upper bound on the sum of mapped layers · ≤10 cm/);
+        const single = JSON.parse(fs.readFileSync("sections/" + file));
+        const site = single.rows.find(r => r.site_id === "I36");
+        assert.match(constraintText(site, "Single", data.slug), /Measurement for the whole deposit · 10 cm/);
+      }
+    }
     const shown = new Map(markers.map(r => [r.site_id, r]));
     assert.equal(shown.size, markers.length);
     assert(markers.every(r => r.log.length && r.log.every(b => b.SectionID.trim() === r.site_id)));
@@ -710,6 +725,12 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
+for (const [kind, folder] of [["single", "sections"], ["joint", "phases"]]) {
+  const model = read(folder + "/mazama");
+  verifyModel(model, index.methods, kind);
+  assert.throws(() => verifyModel({...model, observation_model: "old"}, index.methods, kind));
+  assert.throws(() => verifyModel({...model, method: "old"}, index.methods, kind));
+}
 const volume = e => Math.max(e.km3, e.joint_km3 ?? -Infinity);
 const original = JSON.stringify(index.events);
 const groups = volcanoGroups(index.events);
@@ -718,6 +739,7 @@ assert.deepEqual(groups.flatMap(g => g.events.map(e => e.slug)).sort(), index.ev
 const groupFor = slug => groups.find(g => g.events.some(e => e.slug === slug));
 assert.equal(groupFor("atitlan-w").name, "Atitlán caldera");
 assert.equal(groupFor("atitlan-w"), groupFor("los-chocoyos"));
+assert.deepEqual(groupFor("kusatsu-shirane-2018").events.map(e => e.slug), ["kusatsu-shirane-2018"]);
 for (const [name, slugs] of [
   ["Nisyros", ["nisyros-lower-pumice", "nisyros-upper-pumice"]],
   ["Deception Island", ["deception-island-1967", "deception-island-1969", "deception-island-1970"]],
