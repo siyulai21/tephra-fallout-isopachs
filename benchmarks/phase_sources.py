@@ -31,6 +31,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/marker-cores.csv",
     DATA / "sources/mazama/paired-cores.csv",
     DATA / "sources/mazama/kidnapspring.csv",
+    DATA / "sources/mazama/hogarth-dufurrena.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -1362,6 +1363,7 @@ def pinatubo_phases(reported):
         bed["PhaseAttribution"] = "ambiguous"
         bed["Reference"] += ". Marine correlation: " + note
     readings.update(index(rows(PIN / "airport-windows.csv"), "EvidenceID"))
+    readings.update(index(rows(PIN / "farm-sections.csv"), "EvidenceID"))
     return list(readings.values())
 
 

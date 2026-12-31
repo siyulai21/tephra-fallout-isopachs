@@ -1,6 +1,6 @@
 # Pinatubo climactic fallout audit
 
-**June–July sequence, 30 December 2026.** The [A–D register and airfield review](PHASES.md) preserve 470 readings at 292 positions after [matching field markers](OVERLAYS.md). The primary survey uses 271 sites. The 235-site climactic survey below is historical.
+**June–July sequence, 31 December 2026.** The [A–D register and farm review](PHASES.md) preserve 474 readings at 295 positions after [matching field markers](OVERLAYS.md). The primary survey uses 273 sites. The 235-site climactic survey below is historical.
 
 **Marella follow-up, 18 December 2026.** [Rosi et al. section 3](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/pinatubo/marella/EVIDENCE.md) gives 28 cm of preserved C in seven samples. Its overlap with the earlier surveys is uncertain. The [geographic test](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9098b1f11e5002f12ca412d27b7cadce8c0d9801/comparisons/phase-fields/pinatubo/marella/README.md) keeps it outside training. A change in the local scatter assumption shifts the mapped median substantially even when both models can predict this bed. The published evidence and fits remain unchanged.
 

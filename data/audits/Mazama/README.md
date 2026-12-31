@@ -1,6 +1,8 @@
 # Mazama field evidence
 
-[Kidnapspring, Oregon](BLUES.md#kidnapspring-on-a-depositional-backslope) adds a conditional 30.48 cm ceiling from a mixed mantle above buried soil. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now contains 453 positions and the [phase register](../../inputs/mazama-phases.csv) has 666 readings at 462 sections.
+[Upper Hogarth Lake, Alberta, and Dufurrena Ponds, Nevada](CORE-LOGS.md#upper-hogarth-lake-and-dufurrena-ponds) add conditional ceilings of 3.1 and 46 cm. Neither core resolves individual pulses. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now covers 455 positions and the [phase register](../../inputs/mazama-phases.csv) contains 668 readings at 464 sections.
+
+[Kidnapspring, Oregon](BLUES.md#kidnapspring-on-a-depositional-backslope) adds a conditional 30.48 cm ceiling from a mixed mantle above buried soil. The [survey](../../inputs/mazama-rainier-guide-reported.csv) then contained 453 positions and the [phase register](../../inputs/mazama-phases.csv) had 666 readings at 462 sections.
 
 ## Burnt Knob and Beauty lake cores
 
