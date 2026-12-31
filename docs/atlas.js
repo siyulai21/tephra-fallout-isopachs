@@ -462,8 +462,39 @@ function volcanoGroups(events) {
   return [...groups.values()];
 }
 
+function verifyModel(data, methods, kind) {
+  if (!methods?.[kind] || data.observation_model !== methods[kind] ||
+      data.method !== methods.thinning) throw Error("Different Atlas model edition");
+}
+
+// start() attaches decoded layers to the index. Compare pristine copies,
+// otherwise merely opening an eruption would trigger a reload.
+function watchPublication(atlas) {
+  const initial = JSON.stringify(atlas);
+  let checking = false;
+  async function check() {
+    if (document.hidden || checking) return;
+    checking = true;
+    try {
+      const latest = await loadLayer("atlas-index.json", null);
+      if (latest.edition && Array.isArray(latest.events) && latest.events.length &&
+          JSON.stringify(latest) !== initial) location.reload();
+    } catch (error) {
+      // Keep the verified map usable offline and retry on the next check.
+      console.warn("Could not check for an Atlas update", error);
+    } finally {
+      checking = false;
+    }
+  }
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("pageshow", e => { if (e.persisted) check(); });
+  window.addEventListener("online", check);
+  setInterval(check, 300000);
+}
+
 async function start(atlas) {
   if (atlas.edition !== 2 || atlas.contour_policy !== "segmented-sps-v1") throw Error("Unknown atlas edition");
+  watchPublication(atlas);
   const all = atlas.events;
   const cases = new Map(all.map(e => [e.slug, e]));
   const columns = [...atlas.columns, "fit_event", "source"];
@@ -1130,6 +1161,7 @@ async function start(atlas) {
   async function loadPhases(event) {
     if (!saved.has(event.slug)) {
       const data = await loadLayer("phases/" + event.slug + ".json", event.joint.digest);
+      verifyModel(data, atlas.methods, "joint");
       saved.set(event.slug, preparePhases(data, event));
     }
     return saved.get(event.slug);
@@ -1174,6 +1206,7 @@ async function start(atlas) {
         } else if (single) {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
+            verifyModel(data, atlas.methods, "single");
             if (data.slug !== slug || data.sha256 !== next.section_sha256 ||
                 data.rows.length !== next.section_count) throw Error("Different section edition");
             singles.set(slug, data);
@@ -1252,7 +1285,7 @@ async function start(atlas) {
 }
 
 async function loadLayer(path, digest, binary = false) {
-  const response = await fetch(path + (digest ? "?v=" + digest : ""), {cache: "no-cache"});
+  const response = await fetch(path + (digest ? "?v=" + digest : ""), {cache: digest ? "no-cache" : "no-store"});
   if (!response.ok) throw Error("Catalogue request failed for " + path);
   if (!digest || !globalThis.crypto?.subtle) return binary ? response.arrayBuffer() : response.json();
   const raw = await response.arrayBuffer();
