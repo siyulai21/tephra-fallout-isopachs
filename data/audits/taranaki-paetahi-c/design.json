@@ -1,0 +1,56 @@
+{
+  "phase_sha256": "eea49a74281a0d9e24d33d93b24d6c45669ec494247c1b6b39e5db1f25ec8427",
+  "expectation": "ESE maximum near PC05, weaker SE flank at PC09 and distal PC10 and PC14. Weak control on the vent, unsurveyed sectors and thin tail. Compare the published 10, 5 and 4 cm areas and 0.06 km³ without calibration.",
+  "criteria": "Retain principal evidence. Flag >20% change from Single volume or maximum 1, 2 or 4 cm reach, or a factor of two at any original site. Record failed fits. No tuning.",
+  "alternatives": "Use map triangle or 1 km cardinal shifts of the origin. Shift all integer readings by ±0.5 cm as rounding stress tests. Recast named observations or both distant beds (PC10, PC14) as minima, or omit both. Omit every site in turn.",
+  "cases": [
+    "base",
+    "triangle",
+    "east",
+    "north",
+    "west",
+    "south",
+    "round-down",
+    "round-up",
+    "distal-min",
+    "PC05-min",
+    "PC09-min",
+    "PC10-min",
+    "PC14-min",
+    "omit-distal",
+    "omit-PC01",
+    "omit-PC02",
+    "omit-PC03",
+    "omit-PC04",
+    "omit-PC05",
+    "omit-PC06",
+    "omit-PC09",
+    "omit-PC10",
+    "omit-PC14"
+  ],
+  "held_out_evidence": {
+    "block-1": [
+      "PC10",
+      "PC14"
+    ],
+    "block-2": [
+      "PC09",
+      "PC04"
+    ],
+    "block-3": [
+      "PC01",
+      "PC06"
+    ],
+    "block-4": [
+      "PC05",
+      "PC02",
+      "PC03"
+    ],
+    "distal": [
+      "PC10",
+      "PC04",
+      "PC14"
+    ]
+  },
+  "additional_test": "One section out at a time. Report held-out predictions, mean absolute natural log error and coverage separately from the standard block and outer tests."
+}

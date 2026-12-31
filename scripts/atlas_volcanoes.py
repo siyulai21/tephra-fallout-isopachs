@@ -52,10 +52,12 @@ SERIES = {
     "Mount Fuji": (
         "fuji-1707",
         "fuji-aramaki",
+        "fuji-enryaku",
         "fuji-futatsuzuka",
         "fuji-ginmeisui",
         "fuji-nishifutatsuzuka",
         "fuji-omuro",
+        "fuji-s13",
         "fuji-s17",
         "fuji-su-1",
     ),
@@ -89,6 +91,10 @@ SERIES = {
     "Somma–Vesuvius": (
         "vesuvius-1631",
         "vesuvius-pollena-472",
+    ),
+    "Taranaki Maunga": (
+        "taranaki-paetahi-a",
+        "taranaki-paetahi-c",
     ),
     "Taupō": (
         "taupo-232",

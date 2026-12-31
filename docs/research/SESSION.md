@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 31 December 2026 UTC · Kusatsu-Shirane 2018
+## Handover on 31 December 2026 UTC · Fuji Enryaku
 
-[93 sections from three vents](../../data/audits/kusatsu-shirane-2018/README.md). The 0.5 cm line reaches SSW and misses the NE lobe. Omitting the six gondola roofs raises volume from 110,322 to 315,000 m³. Check the car locations and retention, B’s 10 vs 20 cm, the D and E staff readings and the four overlapping south crater loads. Only C has a quantified bed split.
+[Enryaku SU-5](../../data/audits/fuji-enryaku/README.md) includes 21 sections. Recheck the 3 m bed at 172, the 15 versus 5 cm discrepancy at 169 and the two 2011 southern dots. Seek the YA-1 and MF20-01 crosswalk and excavated contacts. The buried outlet and 68.5% extrapolated tail limit volume confidence.
 
-## Handover on 31 December 2026 UTC · Excavations and drill cores
+## Handover on 31 December 2026 UTC · Pacific Rim sections
 
-[37 new sections and three corrections](../../data/audits/walls-and-drill-cores.md). Prioritize independent Satsuma sections to the south. Check the V10-49 lamina against the 1965 station table, the V10-50 flow-in boundary and the Aso-4 contacts at Sakasayachi. Verify recovery of the lower Saltair bed before using any exact thickness. Chalfant and Payson still lack separate, uniquely located fall totals.
+[Seven revised fits](../../data/audits/pacific-rim-2026-12-31.md) add 18 sections, restore 24 core positions and assign S076 to Spfa1. Seek the original Tokachi field notebooks for K and NR. Check S197, S191 and I00-J5 after the Shikotsu distal errors rose. Glacier Peak G still has 72% of its volume beyond the join. Verify Porter’s station symbols, lake focusing at Smith Draw and Kinki bed continuity. Keep Rakko separate in the Aso-4 audit until the exposure can be distinguished from 6e.
 
 ## Session cadence
 

@@ -1,5 +1,9 @@
 # Shikotsu · separating fall beds from flow deposits
 
+[Kami-Bisei and Nakanokawa](tokachi-loam.md) bring the survey to **474 sites**. The phase register has **486 readings at 478 sections** with 397 inferred complete and 81 partial. The Iwamizawa papers resolve S076 to Spfa1 and flag deformation.
+
+[Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. At that stage the [survey](../../inputs/shikotsu-1-taiki-reported.csv) had **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) had **484 readings at 476 sections** including 395 inferred complete sections.
+
 [Biratori and Kamishihoro](tokachi-1972.md) · A 63–75 cm Spfa-1 interval at TR72-2A brings the survey to **445 sites**. The register has **457 readings at 449 sections**, including a provisional package attribution at S222.
 
 [Western and southern Tokachi](ono.md) · Four more sections record the named Spfa1 package. Local coverage is inferred from the material above and below it.

@@ -33,6 +33,8 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/kidnapspring.csv",
     DATA / "sources/mazama/hogarth-dufurrena.csv",
     DATA / "sources/mazama/northern-sections.csv",
+    DATA / "sources/mazama/wigwam.csv",
+    DATA / "sources/mazama/smith-draw-saltese.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -488,6 +490,15 @@ def mazama_retained(reported):
             retained.append(site)
             sites[key] = site
         site.update(field, ReportedLower_cm=field["Lower_cm"], ReportedUpper_cm=field["Upper_cm"])
+    # A logged basal bed can be intact even when it gives only a floor
+    # for the section. Revisit the three original logs in place.
+    for field in rows(DATA / "sources/mazama/camp-creek.csv"):
+        key = field["EvidenceID"]
+        if key in sites:
+            sites[key].update(field)
+        else:
+            sites[key] = field
+            retained.append(field)
     return retained
 
 
@@ -597,8 +608,12 @@ def mazama_phases(reported):
             # The local lower and upper divisions both belong to Young's UPU.
             # The phase tie is conditional on the fit's retained primary interval.
             yield reported_bed(row, vent, ref + " pp. 4–5, 38, 118–123, local divisions of Young UPU", "UPU")
-        elif key.startswith("W1993-CC-") or key in partial:
-            yield reported_bed(row, vent, ref, partial.get(key, "basal_ash"), attribution="unknown")
+        elif key.startswith("W1993-CC-"):
+            yield phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent,
+                            "basal_ash", row["Limit_cm"], ref,
+                            scope="phase_subset", attribution="unknown")
+        elif key in partial:
+            yield reported_bed(row, vent, ref, partial[key], attribution="unknown")
         else:
             yield reported_bed(row, vent, ref)
 
@@ -1090,7 +1105,11 @@ def _aira_readings(reported):
                         scope="undifferentiated_distal", attribution="unknown")
 
 
+    # Kawai (2001), Table 1 rows 3 and 25 resolve additional beds at the
+    # guide's KS-13 and the GSJ Tatsumi exposure. Use one log at each.
     for r in rows(DATA / "audits/aira-osumi/outcrops.csv"):
+        if r["EvidenceID"] == "AT-J96-KS-13":
+            continue
         yield dict(reported_bed(r, vent, r["Reference"], r["Phases"], attribution=r["PhaseAttribution"]),
                    SectionCompleteness=r["SectionCompleteness"])
 
@@ -1105,10 +1124,16 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/ishikawa.csv")
     yield from rows(DATA / "audits/aira-osumi/hosoike.csv")
     yield from rows(DATA / "audits/aira-osumi/hakoi.csv")
-    yield from rows(DATA / "audits/aira-osumi/sueyoshi.csv")
+    yield from (r for r in rows(DATA / "audits/aira-osumi/sueyoshi.csv")
+                if r["SectionID"] != "AT-GSJ-TAT")
     yield from additional
     yield from rows(DATA / "audits/aira-osumi/pollen.csv")
     yield from rows(DATA / "audits/aira-osumi/hagigamine.csv")
+    yield from rows(DATA / "audits/aira-osumi/kawai-2001.csv")
+    yield from rows(DATA / "audits/aira-osumi/nara.csv")
+    for r in rows(DATA / "audits/aira-osumi/itai.csv"):
+        yield reported_bed(r, vent, r["Reference"])
+    yield from rows(DATA / "audits/aira-osumi/hikami.csv")
 
 
 def ulleung_at(path, vent):
@@ -1589,6 +1614,7 @@ def taupo_phases(reported):
                         kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
     yield from rows(TAUPO / "wairoa.csv")
     yield from rows(TAUPO / "deep-pits.csv")
+    yield from rows(TAUPO / "iodp.csv")
 
 
 def taupo_survey(phases):
@@ -2248,7 +2274,12 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
             whole = set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"})
         if whole or key in retained:
             high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
-            row.update(Limit_cm="", Reference="Retained package from " + " / ".join(package_sources(group)))
+            # Sumita reports both subunits in one shared citation.
+            if set(members) == {"Aso-4l", "Aso-4u"}:
+                reference, = {r["Reference"] for r in group}
+            else:
+                reference = "Retained package from " + " / ".join(package_sources(group))
+            row.update(Limit_cm="", Reference=reference)
             if key == "SER-HOSB":
                 # Prefer the authors' direct package range over rounded component sums.
                 low, high = 12, 14
@@ -2369,6 +2400,9 @@ def preserved_survey(slug, phases):
         # These constraints apply to the local marker itself. Resolving possible
         # sources of its shards does not turn a core interval into a lower limit.
         return list(section_survey(phases, use_coverage=True, preserve_single=True,
+                                   # At Tomakomai the measured Spfa1 package
+                                   # may omit other fallout in the current area.
+                                   interim={"K59-12"},
                                    bed_bounds={"S189", "S190", "S191", "S192", "S201"}))
     if slug == "tajogaite-2021":
         # Biass et al. (2024), Fig. 3a and supplement pp. 10 and 14.
@@ -2398,9 +2432,12 @@ def preserved_survey(slug, phases):
             # The 2004 Kiriki east wall represents the site in this survey.
             phases = [r for r in phases if r["SectionID"] not in {"P14-KIRI-T1", "P14-KIRI-T9"}]
             retained = {"S2-T8", "S2-T19"}
+            # The Maeharawada wedge preserves only part of the local stack.
+            incomplete.add("GSJ-1A-01")
+        if slug in {"sakurajima-satsuma", "sakurajima-bunmei"}:
             # An interval on a surviving bed cannot cap the entire fall.
-            incomplete = {r["SectionID"] for r in phases
-                          if r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"}
+            incomplete.update(r["SectionID"] for r in phases
+                              if r["SectionCompleteness"] == "partial" and r["Kind"] == "interval")
         return list(section_survey(phases, use_coverage=True, retained=retained,
                                    preserve_single=True, interim=incomplete))
     if slug == "fuji-1707":
@@ -2442,7 +2479,9 @@ def expanded_phase_bytes(slug, phases, survey):
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
                 key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
-                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7"}
+                or key.startswith(("AT-O92-", "AT-Y86-"))
+                or key in {"AT-OJI", "AT-P2", "AT-SEKI", "AT-MT8-2"}
+                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7", "AT-HIKAMI", "AT-NEXCO20"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue
@@ -2531,7 +2570,7 @@ def expanded_phase_bytes(slug, phases, survey):
         elif slug == "b-tm":
             whole = key not in {"miy-X", "miy-W", "MORI-4", "Lv53-27"}
         elif slug == "aira-osumi":
-            whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
+            whole = key.startswith("AT-IT-") or key in {"AT-BB55", "SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
                             "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5", "AT-ODP798C"}
         elif slug == "hudson-1991":
             # Lawson et al. row 22 records a 40° woodland edge.
@@ -2628,6 +2667,11 @@ def sonne_positions():
 CHALA_POSITION = {"T062": (("37.7", "-3.32"), ("37.70403", "-3.31676"))}
 
 
+def lamont_positions():
+    return {r["EvidenceID"]: ((r["Prior_Lon"], r["Prior_Lat"]), (r["Lon"], r["Lat"]))
+            for r in rows(DATA / "audits/YTT/lamont.csv") if r["Position"] in {"restore minutes", "relocate"}}
+
+
 def ytt_survey(reported, phases):
     """Keep the marine ranges. Either Unit 2 interbed alone bounds its local total."""
     markers = index(phases, "EvidenceID")
@@ -2638,6 +2682,23 @@ def ytt_survey(reported, phases):
             raise ValueError(f"Check YTT station {key}")
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
         reported[i] = dict(reported[i], Lon=position[0], Lat=position[1])
+    # Match to the original Lamont split. The acidic RC14-44 host gives a ceiling.
+    for core in rows(DATA / "audits/YTT/lamont.csv"):
+        key = core["EvidenceID"]
+        if core["Position"] == "relocate occurrence":
+            continue
+        i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
+        site = dict(reported[i], Lon=core["Lon"], Lat=core["Lat"])
+        if core["Split_top_cm"]:
+            width = int(core["Split_base_cm"]) - int(core["Split_top_cm"])
+            if site["Kind"] == "upper_limit":
+                site["Limit_cm"] = str(min(width, int(site["Limit_cm"])))
+            else:
+                lo, hi = sorted((width, int(site["Thickness"])))
+                site.update(Kind="interval", Thickness="", Lower_cm=str(lo), Upper_cm=str(hi))
+        if any(site[k] != markers[key][k] for k in site):
+            raise ValueError(f"Check Lamont split {key}")
+        reported[i] = site
     # Expedition 353. Keep the two readings of each contact together.
     for key, upper in (("T023", "7.5"), ("N006", "23.5")):
         i, = (i for i, row in enumerate(reported) if row["EvidenceID"] == key)
@@ -2763,7 +2824,7 @@ def verify_companions():
                         raise ValueError("Check the Midorigaoka sample against GSJ feature 139")
                     opening_xy.remove(xy)
                 if slug == "ytt":
-                    positions = sonne_positions() | CHALA_POSITION
+                    positions = sonne_positions() | CHALA_POSITION | lamont_positions()
                 for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:

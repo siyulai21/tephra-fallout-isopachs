@@ -1,13 +1,13 @@
 {
   "cases": {
     "principal": {
-      "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment.",
-      "sha256": "4b38153e263750e93b8d00e9a2004dbef68519685ccda4c2a7316597f7e7b09d"
+      "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment. Include the Ventura marine ash bed as a conditional ceiling.",
+      "sha256": "62b02ecc68c6b0dda5150d419f6a08b07dc071cdea5afba24c0c02114706c4ea"
     }
   },
-  "fitting_sha256": "504f9cc69e31d9208975ad051ba84e58e65fa1f33c0f74352eb256162e6fb27e",
-  "rows_fitted": 36,
-  "distinct_fitted_coordinates": 36,
+  "fitting_sha256": "dabfa06b75a0e99e742dc6eab4b51f34d90c00e14e2fb41e59fbdd059a446e8a",
+  "rows_fitted": 41,
+  "distinct_fitted_coordinates": 41,
   "phase_units": [
     "F1",
     "F2",
@@ -21,10 +21,10 @@
   ],
   "ambiguous_phase_rows": [],
   "reported_events": {
-    "lower_limit": 28,
-    "measurement": 3,
+    "lower_limit": 30,
+    "measurement": 5,
     "interval": 1,
-    "upper_limit": 4
+    "upper_limit": 5
   },
   "vent_lonlat": [
     -118.841182,
@@ -34,12 +34,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "partial": 28,
-      "complete": 8
+      "partial": 30,
+      "complete": 11
     },
     "phase_rows": {
-      "partial": 98,
-      "complete": 8
+      "partial": 100,
+      "complete": 11
     }
   },
   "principal_limits": [
@@ -62,6 +62,11 @@
       "evidence_id": "I43",
       "interpreted_upper_cm": 30,
       "basis": "Izett et al. (1988), DOI 10.3133/b1675, pocket Table 1, loc. 43 and Table 6, cols. 3–4, p. 11. Lower bed at 197 m, about 30 cm. Conditional ceiling assuming retention. Izett (1982), DOI 10.3133/ofr82582, Table 2, SW corner sec. 24 T1N R3W."
+    },
+    {
+      "evidence_id": "PICO-15",
+      "interpreted_upper_cm": 10,
+      "basis": "USGS PP 1339, p. 172 and Table 11.1, no. 58, about 10 cm. USGS PP 1293, Table 4 p. 20, sample 3, Pico-15 = N-ASW-58, pp. 22–25. Conditional ceiling assuming retention within well-bedded, now deformed marine fines. Bishop correlation after Sarna-Wojcicki et al. (1987), pp. 216–217."
     }
   ],
   "source_sha256": {
@@ -73,7 +78,35 @@
     "10.1073/pnas.1709581114": "e520bcf729ef86860f7b310e3e778c21c4649d7362684357424879f48f1429cb",
     "Wilson & Hildreth 2003, Assembling an ignimbrite": "76048d6bff7c981e6f7a7e98a7c323e20200ea7c6a8f882e127c47978fc89b53",
     "https://www.osti.gov/servlets/purl/60057": "96a8f53b20f569b9b8015b77da8c4d04a3005d333497dbf0ea40a93396641119",
-    "https://www.osti.gov/servlets/purl/139482": "9de4dbb6c6bc2cc7c1d8b14e22b986b833eb784a58bc9fa527b1ad6885f1ed0c"
+    "https://www.osti.gov/servlets/purl/139482": "9de4dbb6c6bc2cc7c1d8b14e22b986b833eb784a58bc9fa527b1ad6885f1ed0c",
+    "https://www-odp.tamu.edu/publications/167_IR/CHAP_06.PDF": "793b5a2992086b4ef36e6dd4f4614f42eaf521d34d0ccf64859ae4b7fc4f9607",
+    "https://www-odp.tamu.edu/publications/167_IR/CHAP_07.PDF": "2fcdbd20645cc2330cea6325734b9f4f18c091c8b2e4d034ebe8ca1aa5a5cb89",
+    "https://iodp.tamu.edu/publications/167_IR/VCD1012.PDF": "f123de6bfb0c839b192ee20582d8c848931ed596de608aa78a59bbc3b635e77a",
+    "https://iodp.tamu.edu/publications/167_IR/VCD1013.PDF": "8dcd893a739aaf66276ede171e753de09ba293094853479f77e45eeb454bfc7c",
+    "https://www-odp.tamu.edu/publications/167_IR/SS1012.PDF": "c05edfaa1b85a2b54e5a978e8def2543ca5a1db1e1ddfeeca3f62b9569477187",
+    "https://www-odp.tamu.edu/publications/167_IR/SS1013.PDF": "86dbc13eb7d9d9fb0d6fedc3449f9333db74ea1711a3da028fc55d0c5855114c",
+    "https://www.deepseadrilling.org/63/volume/dsdp63_05.pdf": "8dc40873e5760aba39777ddee8d0f053ba810ac3e86f212f686967f35a8cc40d",
+    "https://doi.pangaea.de/10.1594/PANGAEA.720957?format=textfile": "dba1598bf43dd69d9a34ec2731cbd3aef485ff4530d2b1f3f2d5b1df5b852d1f",
+    "https://digitalrepository.unm.edu/cgi/viewcontent.cgi?article=1249&context=eps_etds": "193009c0fa6e5c22599080205aff5d16deff12b5532ab5d34717c0806e3ef792",
+    "https://digitalrepository.unm.edu/cgi/viewcontent.cgi?article=1354&context=eps_etds": "f667c61de517fc741f4e59673d16362cf6211a82bae7df18faeb7153176fd019",
+    "https://api.crossref.org/works/10.1002/2014GL059899": "89189d22c13e47ad9e236735580c39e23d98dd43ddb5ccf833be8ad8cef709ce",
+    "https://www.osti.gov/servlets/purl/60181": "f0a4780cea05f6fbab6ad9a10a33da8c1eb105e157c6f0992dd4cb77e13a0036",
+    "https://www.osti.gov/servlets/purl/137544": "3a5714e83a6565fd7ea59310783c902eca2eddd830ac9c50e0736d864a7d97eb",
+    "https://www.osti.gov/servlets/purl/137702": "2f54673f05e98bf329f4447fe9bb0baedd42550b5525256c2286618324e30473",
+    "https://www.osti.gov/servlets/purl/899337": "ffaea200e433aff6f556b55c50d6b49f8257921a9bfae7909673c7dd1114ddfe",
+    "https://www-odp.tamu.edu/publications/167_SR/VOLUME/CHAPTERS/SR167_28.PDF": "a529703ce7bd05c1b7ab84dc21568506eb5acd5e79f0df0fd354503f07421779",
+    "https://www-odp.tamu.edu/publications/167_SR/VOLUME/CHAPTERS/SR167_09.PDF": "26a3de5c0a72b3476b22644fbd7680abbc308a4a6ff408ef0cabe72eb30bfce2",
+    "10.1029/2000JB900091": "f4a7541e8534b97500b9eac8385167a2c0df5216ef8d7fef2dbc1c49da7948af",
+    "10.3133/pp1701": "ea6723c001a3beab6b05dd651a2b56c7fcebe5504ac9b15b956533119dddded0",
+    "https://geoinfo.nmt.edu/publications/periodicals/isochronwest/28/iw_v28_p03.pdf": "8d5f6e80e54e3b7bb85a8aaa78e0e108d5de25e4356e05c7df9e8ebe8e391378",
+    "Hayman et al. (2003), Geology 31, 343–346": "3c31d001d151725285bc96015e095d700afbfad3b0c37711b580326ef5d8a8c6",
+    "10.1130/B25946.1": "0672d211d16b255ea494655e216e11df1d0b8d0558b999bf4cdf210245a86cb9",
+    "10.3133/pp1293": "c813db8b74b1dcb96370903414499521c66b5b9c57ecbfa52205c09bcf27a57e",
+    "Sarna-Wojcicki et al. (1987), GSA Bulletin 98, 207–223": "290c009ef34672fc6865845f7bfd865ae1dc29e75f38f2eb7d201cca1bb22a97",
+    "10.1130/2021.1217(16)": "5c78f78c6c29c8b9f71ef3e36222f8234d22a27ca90566522f1527edc756c2b6",
+    "Izett (1981), JGR 86, 10200–10222": "d7d0401ea5576b8af3796c679e8171b86591027528d896ce53c57ff28a1dafd5",
+    "https://npshistory.com/publications/geology/pp/554-D/sec2.htm": "d9019b0a4f478626475ba9486efca9a2bab9378017cad00e84eaec3d0803fed3",
+    "https://npshistory.com/publications/geology/pp/554-D/sec3.htm": "eed6743c93ca98789640bde4ae573edcd9c5f4ab644a022409551a20e708d84c"
   },
   "locator_sha256": {
     "pl36": "deaeaf8552afc7e741731d0b03e4f7024231f7c23057d01320bc9ff23142dde3",
@@ -85,12 +118,32 @@
     "pl26": "eb4adbad12c5654d8c311e4b227bbd60b7aed3c15a33d714656d09e7502902ee",
     "pl34": "a6fb10897ec376253dc9376bc20fda8cb5f6c06484b522db442d1f8524d250ca",
     "sec43": "cb5f69dc6a802869284484a4918b540040a88352f31cb7cf27b857f8d7e6db5c",
-    "pl43": "f4fdac4c516260bfba6a925662421272fd85b6276d55252fdeeb875f4ff7ee22"
+    "pl43": "f4fdac4c516260bfba6a925662421272fd85b6276d55252fdeeb875f4ff7ee22",
+    "https://www-odp.tamu.edu/publications/167_IR/TABLES/CH_06/06_TBL02.TXT": "1402238e7cac8b0f6931fc220e8fa3232bd1b10fdc046710eaec2690da8ae00b",
+    "https://www-odp.tamu.edu/publications/167_IR/TABLES/CH_07/07_TBL02.TXT": "784889c51568f98cddaeb5d3fa7f68e540b46d0f18d108ed8fff6b1d529abf7a",
+    "https://iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=167&site=1012": "933dfcdf9b91baddfc4af4e371feeef35b047323b84d27cbfb38b04a1fbabbf7",
+    "https://iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=167&site=1013": "b6221a11516e99c14fc09946dc683a1b368d169512033d87442bffe582c954b3",
+    "https://iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=63&site=470": "1ca718bfa1cce9a420505fe8934ea0b5ebf427d1d38362b4a07a894bd1727ce3",
+    "parcel102": "8db1ccbf2b946d21b0fd487fa461d3a598f80d1f64bb50ad3ca207001629bcee",
+    "parcel112": "4e91dc27cc432edbd6e4c3674517f9dfce5aec0ccd8f809910d87d3b9abef646",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2/query?where=1%3D1&geometry=-118.545%2C37.73%2C-118.49%2C37.778&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "a91d92d651e0664e5bae18f6abe5e268c83ab33eddbe16a53e0f14ca8eda5fb3",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=1%3D1&geometry=-119.746%2C37.008%2C-119.73%2C37.017&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "ae004492582506e9a578232608025460ca72fc8fe2887930957b6aea9e70b56d",
+    "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query?where=1%3D1&geometry=-119.799%2C36.967%2C-119.65%2C37.080&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "d5c6694d8abb7a5f170a02f4166bf9603c858ebaedccc6bfe2b0b68913ee0d6b",
+    "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query?where=1%3D1&geometry=-118.67%2C37.65%2C-118.33%2C37.88&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&outSR=4326&f=geojson": "37a8639bc048dd73c110c76f7fbd1e4ec11a61548a017164d52e64ad90419adc"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "4b38153e263750e93b8d00e9a2004dbef68519685ccda4c2a7316597f7e7b09d",
-    "inputs/bishop-tuff-phases.csv": "02d2f489984213d0120ecd2f04a4a418609c335e7e6a7be7b74af72ced270e5e",
-    "audits/bishop-tuff/register.csv": "6ef3eed9e3ed9d345f9d34b70f51d9c0e38dba5638e8127ec2cd672baa15adea"
+    "inputs/bishop-tuff-reported.csv": "62b02ecc68c6b0dda5150d419f6a08b07dc071cdea5afba24c0c02114706c4ea",
+    "inputs/bishop-tuff-phases.csv": "c93b230f5559211f51f0072798181acfa6853695e23cac01522549e612c330d2",
+    "audits/bishop-tuff/register.csv": "2853e1db1e91520f1a0cda0945a0ae56774f36cd7bd2869df4d8ce4e19d7189a",
+    "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503"
   },
-  "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest."
+  "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest.",
+  "prior_ventura_register": {
+    "inputs/bishop-tuff-reported.csv": "7fed80e81074e4d4e9aedbb500e954655b32dfd986455b1f9505d22b0075a7cf",
+    "inputs/bishop-tuff-fitting.csv": "2cb733924f2b7db365c5797d72b2a19f1f48ed0f14cea17a5c838ba58c877f14",
+    "inputs/bishop-tuff-phases.csv": "2cf5d5b82b6c1a488e5cf70c3bd63c394f21f8c9aa6d284b5e711cccd10ed2c8",
+    "audits/bishop-tuff/register.csv": "ae4e9954c9a866b32767eafc6b577fe09bae58ce19e3ae81906a57ed48b4c173"
+  },
+  "ventura_revision": "a6edb97d342eb6e7974b97d363565d742d375b1a",
+  "ventura_crosswalk": "PP 1339 p. 172 and Table 11.1, no. 58, and Zeeden et al. Table 1 via https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8253094143. No file digests for these two desk readings. PP 1293 Table 4 checked directly."
 }

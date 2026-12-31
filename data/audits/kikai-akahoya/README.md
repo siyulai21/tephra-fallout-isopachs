@@ -1,6 +1,12 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[Seventeen scaled intervals at Ishibachidani A, Funasako and Takayoshi B](ishibachidani.md) bring the [phase register](../../inputs/kikai-akahoya-phases.csv) to 590 readings at 440 sections, 148 complete and 292 partial. Seven preserve opening pumice. The 189-site survey stays fixed. [Current receipt](osumi-provenance.json) · [Marine recheck](ishibachidani.md#expedition-346)
+[Central Kinki](kinki.md) adds five undivided K-Ah readings to the [phase register](../../inputs/kikai-akahoya-phases.csv). It now has **677 readings at 486 sections**, 166 complete and 320 partial. The Unit A survey stays at 189 sites. [Checksums](osumi-provenance.json)
+
+[Minamimizugasako B](minamimizugasako.md) replaces a site summary with 11 wall sections. That edition had 672 readings at 481 sections, 162 complete and 319 partial. The 189-site opening survey stays fixed.
+
+[Nagayoshi Tenjindan and Kubotamaki](tenjindan.md) add 49 readings at 25 wall sections. [Locality 2](tenjindan-2.md) adds six more paired sections. The register then had 651 readings at 471 sections, 162 complete and 309 partial. The opening survey retains its 189 sites. [Current receipt](osumi-provenance.json)
+
+[Seventeen scaled intervals at Ishibachidani A, Funasako and Takayoshi B](ishibachidani.md) brought the [phase register](../../inputs/kikai-akahoya-phases.csv) to 590 readings at 440 sections, 148 complete and 292 partial. Seven preserve opening pumice. The 189-site survey stays fixed. [Marine recheck](ishibachidani.md#expedition-346)
 
 [Komaki, Anraku-Komaki B and west Mikaeri](futagozuka.md#shibushi-and-kanoya) add eight observations at seven sections. The [phase table](../../inputs/kikai-akahoya-phases.csv) then had 573 readings at 423 sections, 148 complete and 275 partial. The 189-station opening survey stays fixed. [Receipt](osumi-provenance.json) · [Earlier excavation logs](futagozuka.md)
 

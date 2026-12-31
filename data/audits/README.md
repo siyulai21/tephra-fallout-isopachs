@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 113 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 117 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -36,9 +36,11 @@ An audit traces a published measurement or bound to a site, records its units an
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | [Tsuya stations and southern Hōei sections](fuji-1707/speedway/tsuya.md) · Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, Aramaki | [Summit and flank sections](fuji-aramaki/README.md) · [GSJ station ledger](fuji-aramaki/localities.csv) |
+| Fuji, Enryaku | [SU-5 fall and the buried flank source](fuji-enryaku/README.md) · [Survey register](fuji-enryaku/stations.csv) · [Station maps](fuji-enryaku/maps.csv) |
 | Fuji, Futatsuzuka | [Scoria and ash on the eastern flank](fuji-futatsuzuka/README.md) · [GSJ station ledger](fuji-futatsuzuka/localities.csv) |
 | Fuji, Nishifutatsuzuka | [Nft scoria, historical sections and the buried cone](fuji-nishifutatsuzuka/README.md) · [GSJ station ledger](fuji-nishifutatsuzuka/localities.csv) |
 | Fuji, Ginmeisui S-17′ | [Fall and summit agglutinate](fuji-ginmeisui/README.md) · [GSJ register](fuji-ginmeisui/stations.csv) · [Sensitivity](fuji-ginmeisui/sensitivity.csv) |
+| Fuji, S-13 | [Zunasawa pumice and scoria](fuji-s13/README.md) · [GSJ stations](fuji-s13/stations.csv) · [Earlier survey](fuji-s13/legacy.csv) |
 | Fuji, S-17 | [Summit and flank fallout](fuji-s17/README.md) · [GSJ register](fuji-s17/stations.csv) |
 | Fuji, SU-1 | [Eastern scoria fall and cone exclusions](fuji-su-1/README.md) · [GSJ station ledger](fuji-su-1/localities.csv) |
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
@@ -110,6 +112,8 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tōya | [Hokkaido field sections](toya/hokkaido.md) · [Iwanai and Kakumazaki](toya/iwanai.md) · [Sapporo and Minami-Naganuma cores](toya/nopporo.md) · [Ōnodai terraces](toya/onodai.md) · [Field review](toya/README.md) · [Rikuchū-Ōno logs](toya/rikuchu-ono.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
+| Taranaki Maunga, Paetahi.a | [Three fall beds and their contacts](taranaki-paetahi-a/README.md) · [Shared field inventory](taranaki-paetahi-c/occurrences.csv) |
+| Taranaki Maunga, Paetahi.c | [Field audit](taranaki-paetahi-c/README.md) · [Section inventory](taranaki-paetahi-c/occurrences.csv) |
 | Taupō | [Tongariro logs](taupo-232/TONGARIRO.md) · Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
 | Taupō Ōruanui | [Southern sections](taupo-oruanui/TONGARIRO.md) · [Mixed and clean ash](taupo-oruanui/paoanui.md) · [Auckland and South Hawke Bay](taupo-oruanui/hawke.md) · [New Zealand and southwest Pacific](taupo-oruanui/README.md) · [Sections](taupo-oruanui/sections.csv) · [Core inventory](taupo-oruanui/cores.csv) |
 | Upper Scoriae 1 | [Two Santorini falls and marine ash](upper-scoriae-1/README.md) · [Rim stations](upper-scoriae-1/rim.png) · [Core decisions](upper-scoriae-1/stations.csv) |

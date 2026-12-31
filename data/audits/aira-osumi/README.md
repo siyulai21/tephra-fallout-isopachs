@@ -1,5 +1,9 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+[Hikami and Mikata NEXCO20](hikami.md) add two undivided borehole beds after the [Itai and Biwa review](itai.md). The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **357 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **445 readings at 380 sections** including 150 inferred complete sections.
+
+[Kawai and the central Japanese logs](kawai-2001.md) add 38 sites and revise Nitanno and Tatsumi. The survey has **350 sites** and the register has **438 readings at 373 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
+
 [Hagigamine](hagigamine.md) exposes at least 30 cm of Ōsumi fall at the excavation floor. [Model comparison](../field-sections-2026-12-30.md).
 
 The [Japanese pollen profiles](pollen.md) document three Aira-Tn beds, two at new positions and one in the 1982 Hosoike core.

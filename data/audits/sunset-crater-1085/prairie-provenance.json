@@ -1,19 +1,19 @@
 {
   "cases": {
     "principal": {
-      "sha256": "8ade7ac35e92305f8283a4590d6760693670c83e98a0d9c3de99b855f70bf875",
-      "definition": "Preserved fallout at 108 stations. The three Pasdeloup pits with reported primary totals support complete local deposits. The five other I–V logs supply conditional minima. Three additional Kana’a profiles give conditional minima where the log ends in black cinders. The separate Cinderhill MU21 profile contributes a conditional minimum from C4 alone."
+      "sha256": "35d09a714c656418d2e596207716929a25f8dfb0f8cd15fa7d5c4bbd2da10196",
+      "definition": "Preserved fallout at 109 stations. The three Pasdeloup pits with reported primary totals support complete local deposits. The five other I–V logs supply conditional minima. Three additional Kana’a profiles give conditional minima where the log ends in black cinders. The separate Cinderhill MU21 profile contributes a conditional minimum from C4 alone. The east flank Cinderhill MU20 site adds a separate 114 cm conditional minimum from C4 on the cone backslope."
     }
   },
-  "fitting_sha256": "6ec56a779d0cb41eba2cae45d425d3f66d43964ad907276c616ee50d0e16687d",
+  "fitting_sha256": "cf2328499096b54b17affa3402c8e99829d0902e30df9112ed76505a5f494373",
   "vent_lonlat": [
     -111.502778,
     35.364167
   ],
-  "rows_fitted": 108,
-  "distinct_fitted_coordinates": 108,
+  "rows_fitted": 109,
+  "distinct_fitted_coordinates": 109,
   "reported_events": {
-    "lower_limit": 105,
+    "lower_limit": 106,
     "measurement": 3
   },
   "archive_records": 51,
@@ -125,12 +125,13 @@
       "NRCS-21",
       "NRCS-24",
       "NRCS-26",
-      "NRCS-21C"
+      "NRCS-21C",
+      "NRCS-20C"
     ],
     "components": 187,
     "phase_events": {
       "measurement": 185,
-      "lower_limit": 50,
+      "lower_limit": 51,
       "interval": 1
     }
   },
@@ -164,36 +165,37 @@
     "CINDERHILL.html": "d6c37e5608d0f195e2de8c87d0186ebab8512706236b77be6637f01f5aef03ea",
     "nrr-2018-1837.pdf": "42d3e854f3077c6211a326945e50db928d88781064b9087d8d850c9d69453e73",
     "Overpass amenity centres 35.36,-111.53,35.376,-111.506 at 2026-12-30T15:09:13Z": "27c40335216e8b159dd4a9e3622d4c2959002638138633fc223e53dbb320543b",
-    "DataCite search for Sunset Crater, 170 records, 30 December 2026": "41a6f0b7728a1bf69372d2b2e2ccbe12d499d55508fd47105e859788646a06a8"
+    "DataCite search for Sunset Crater, 170 records, 30 December 2026": "41a6f0b7728a1bf69372d2b2e2ccbe12d499d55508fd47105e859788646a06a8",
+    "BLACKASH.html": "4e1bf7b86e38cf26924a6f65db31835c9c83fec902d5feb1cecbc43d275ec3dd"
   },
   "files": {
-    "inputs/sunset-crater-1085-phases.csv": "b3c826097b9bbec4ff58e3c695d40274b720503a15e0e8ecf11870c864dd6e0a",
+    "inputs/sunset-crater-1085-phases.csv": "7a0a4302ecf1b0c245ea1bccc1d0e4ef83b5bcfec0c8f8a07d13973b57207d42",
     "audits/sunset-crater-1085/archive-sites.json": "f76d035b204516e0b1ba1102b93a1144f05372676bca5eb8ac96df81b938f1a9",
     "audits/sunset-crater-1085/columns.csv": "0a09a473227919a506dbec3b581b0cca1ea101145dd5968c505246bf908ed502",
     "audits/sunset-crater-1085/stations.csv": "8e7bfa20ed779d784699c1305fcc53cfef4280ad2607fb66e0431fe0dbe346f3",
     "audits/sunset-crater-1085/sampled-units.csv": "0b384312f7a3d3d55a737a0bdcafa40379c719cdcc7088180d4994a2af1ff14e",
-    "audits/sunset-crater-1085/pits.csv": "0b53169b427b36493c940be3a17ec3bff4537e56bf1a6a42341f91b350d3dd68",
+    "audits/sunset-crater-1085/pits.csv": "94d16153a240d6fcbd3419ff85350f3dd0054e39c7493c7b45f6c37042d47ea3",
     "audits/sunset-crater-1085/register.png": "5efb5e4f8117a3b89817a041644f08edbfc4f4cb9b8247f8e00aaf4675905141",
     "audits/sunset-crater-1085/sensitivity.csv": "aea0cf19ff9302721499311b9d5e141be4d4b16e836c2787e07e2efc94b2a0c3",
-    "inputs/sunset-crater-1085-prairie-reported.csv": "8ade7ac35e92305f8283a4590d6760693670c83e98a0d9c3de99b855f70bf875",
-    "inputs/sunset-crater-1085-prairie-fitting.csv": "6ec56a779d0cb41eba2cae45d425d3f66d43964ad907276c616ee50d0e16687d",
+    "inputs/sunset-crater-1085-prairie-reported.csv": "35d09a714c656418d2e596207716929a25f8dfb0f8cd15fa7d5c4bbd2da10196",
+    "inputs/sunset-crater-1085-prairie-fitting.csv": "cf2328499096b54b17affa3402c8e99829d0902e30df9112ed76505a5f494373",
     "audits/sunset-crater-1085/wupatki-pedons.csv": "299a7f0587db54bf59e104e6b6286a7550c2c56d27113ed1742ebdd67e5aa4e6",
     "audits/sunset-crater-1085/sesar.csv": "33cb56606048ec35b61440a3c2872174eb4b48c8b156d8b0eb930dd7304fa676"
   },
   "section_completeness": {
     "sections": {
-      "partial": 105,
+      "partial": 106,
       "complete": 3
     },
     "phase_rows": {
-      "partial": 219,
+      "partial": 220,
       "complete": 17
     }
   },
   "previous_audit": "audits/sunset-crater-1085/soil-provenance.json",
   "accounts": "audits/sunset-crater-1085/README.md",
   "phase_register": "inputs/sunset-crater-1085-phases.csv",
-  "phase_sha256": "b3c826097b9bbec4ff58e3c695d40274b720503a15e0e8ecf11870c864dd6e0a",
+  "phase_sha256": "7a0a4302ecf1b0c245ea1bccc1d0e4ef83b5bcfec0c8f8a07d13973b57207d42",
   "prior_inputs": {
     "revision": "f4138b79b8a80c5b101da072d3eecc1c15eef2c3",
     "phase_sha256": "e651ec60b2e0e39c66c2b1640d0d17a5d6010651a3811c8364d27c6b40d29bca",
@@ -241,5 +243,13 @@
     ],
     "archived_new": 23,
     "new_occurrence_classifications": 15
+  },
+  "before_east_flank": {
+    "revision": "a27fabade74b5f4deccc6ffa17bcdc64aa78ce2f",
+    "inputs/sunset-crater-1085-prairie-reported.csv": "8ade7ac35e92305f8283a4590d6760693670c83e98a0d9c3de99b855f70bf875",
+    "inputs/sunset-crater-1085-prairie-fitting.csv": "6ec56a779d0cb41eba2cae45d425d3f66d43964ad907276c616ee50d0e16687d",
+    "inputs/sunset-crater-1085-phases.csv": "b3c826097b9bbec4ff58e3c695d40274b720503a15e0e8ecf11870c864dd6e0a",
+    "audits/sunset-crater-1085/pits.csv": "0b53169b427b36493c940be3a17ec3bff4537e56bf1a6a42341f91b350d3dd68",
+    "audits/sunset-crater-1085/prairie-provenance.json": "af85a8481e0405c42b6a8bac211d40b8384e8dfb0b3dd78ee040d64c7d1083f0"
   }
 }

@@ -44,7 +44,13 @@ python -m scripts.publish_catalogue
 python -m scripts.build_catalogue
 python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue --verify
+# Inspect the maps and record decisions in the local sheet before this check
+python -m scripts.publish_phases --check-review mazama
 ```
+
+**Before recommending a fit**, [resolve every flag](../docs/ADDING_METHOD.md#resolve-each-flagged-contour). The normal fit prints a local `results/visual-review/` file per eruption. It lists each layer and every flagged thickness once across the displayed levels and 0.1, 0.25 and 0.5 cm. Each loop and chord scale shows run counts, the strongest turn in each flagged direction, its position and nearest conditioning row. Deep turns are included in the inward count. Locate additional runs on the map. Residual and pooled markers need their original section context.
+
+Edit only `decision` and `evidence` on every entry. Use `supported` with a geological rationale or `withhold` with the conflict and next test. Run `--check-review` with all affected slugs. It checks completeness without refitting and exits nonzero for missing, stale, edited findings or pending or withheld decisions. It cannot judge the evidence. The two catalogue verifiers check products separately. Keep working sheets local and preserve the decisions in the PR or audit, including unresolved warnings.
 
 The [phase publisher](publish_phases.py) fits once per slug and writes `docs/sections/`, supported `docs/phases/` maps and the matching `docs/fits/` curves and prediction grids from the same models. Full fits and each holdout use [directional support](../docs/methods/ring-support.md#named-phases-in-the-published-joint-fit) for the single field and separately for every mappable named package. After a register edit the publisher reselects packages and rebuilds each direction from the available training sites. No extra flag is needed. The [overlay builder](build_atlas_fits.py) is only for repairing missing or outdated overlays. Both verifiers are read-only. Volume sorting uses the larger estimate. The default is By phase when available, except that an incomplete sum opens on the larger estimate.
 

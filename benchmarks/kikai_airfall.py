@@ -697,6 +697,10 @@ def build():
             for batch, base in (
                 ("futagozuka", "7e7b98421775f74dd63e91fbeb88507dace29068"),
                 ("ishibachidani", "e0941f2abbf95105c4f95d908037e23129ef38b3"),
+                ("tenjindan", "48f8d6aa80ebafc7919c167ef7175189e186bf11"),
+                ("tenjindan-2", "e524b28238e0255c0eecb525ae412ec115d61d55"),
+                ("minamimizugasako", "a6edb97d342eb6e7974b97d363565d742d375b1a"),
+                ("kinki", "0a5f2b64796418e24049d911125cc893a81a5e09"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":
@@ -706,6 +710,13 @@ def build():
                 extra = audit / f"{batch}.csv"
                 reports = audit / f"{batch}-sources.csv"
                 additions = read_csv(extra)
+                if batch == "minamimizugasako":
+                    # Eleven wall logs supersede one site-wide ash interval.
+                    prior = list(csv.DictReader(io.StringIO(register.decode())))
+                    summary, = (r for r in prior if r["SectionID"] == "KA-MINB")
+                    if (summary["Lower_cm"], summary["Upper_cm"]) != ("20", "40"):
+                        raise ValueError("Check the Shibushi site summary")
+                    register = phase_bytes([r for r in prior if r != summary])
                 register += phase_bytes(additions).split(b"\n", 1)[1]
                 all_beds = list(csv.DictReader(io.StringIO(register.decode())))
                 sections = {r["SectionID"]: r["SectionCompleteness"] for r in all_beds}

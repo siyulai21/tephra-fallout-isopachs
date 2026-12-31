@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **475.6 km³** · 224 sections, including 166 complete logs and 58 lower bounds. The segmented exponential beyond 1.41 cm contributes 30.7%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Single) · **473.9 km³** · 224 sections, including 157 complete logs and 67 lower bounds. The segmented exponential beyond 1.41 cm contributes 30.7%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
@@ -12,14 +12,14 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 146 / 146 | 1.426 | 1.467 |
-| Spatial blocks · minimum | 58 / 58 | 0.296 | 0.299 |
-| Spatial blocks · range | 11 / 11 | 0.815 | 0.856 |
-| Spatial blocks · upper | 9 / 9 | 0.025 | 0.025 |
-| Outer quarter · measured | 52 / 52 | 0.840 | 0.843 |
+| Spatial blocks · measured | 137 / 137 | 1.602 | 1.643 |
+| Spatial blocks · minimum | 67 / 67 | 0.367 | 0.371 |
+| Spatial blocks · range | 11 / 11 | 0.999 | 1.071 |
+| Spatial blocks · upper | 9 / 9 | 0.030 | 0.030 |
+| Outer quarter · measured | 52 / 52 | 0.869 | 0.866 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 2 / 2 | 0.000 | 0.000 |
-| Outer quarter · upper | 2 / 2 | 0.367 | 0.367 |
+| Outer quarter · range | 2 / 2 | 0.017 | 0.017 |
+| Outer quarter · upper | 2 / 2 | 0.336 | 0.336 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,28 +31,28 @@ Unassigned excess with sparse beds (Coignimbrite, E). The same field can carry t
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 373.4 | 42.5% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 14.96 | 84.0% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 4.304 | 76.2% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 4.893 | 82.8% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.16 | 92.6% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 4.607 | 90.5% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 358.4 | 40.8% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Joint) | 374.4 | 37.9% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Subtotal) | 13.59 | 78.2% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/A) | 5.149 | 82.4% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/B) | 2.151 | 31.1% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/C) | 1.212 | 92.6% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/D) | 5.08 | 90.5% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite/Unassigned) | 360.8 | 36.4% |
 
-All 166 complete sections constrained unassigned fallout. 149 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 83.1% weight in log thickness. The estimate uses 157 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The separate Site 964 holes, Lake Ohrid terraces and provisional Aegean ties cannot separate Plinian from co-ignimbrite ash. Mixing obscures the contacts in Hole B. Sparse B, C and D control leaves much of the joint volume unassigned.
+All 157 complete sections constrained unassigned fallout. 142 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 86.9% weight in log thickness. The estimate uses 148 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The separate Site 964 holes, Lake Ohrid terraces and provisional Aegean ties cannot separate Plinian from co-ignimbrite ash. Mixing obscures the contacts in Hole B. Sparse B, C and D control leaves much of the joint volume unassigned. The revised Vema and Conrad positions come from split-core headers. Each paired bed shares a single position. The shallow ash at V10-49 lies above the Campanian marker and belongs to a separate, tentative Minoan correlation. At Voscone the intact lower 84 cm belongs to B. The 46 cm above it cannot be divided confidently among C, D and E. Together they set a 130 cm minimum. The two northern basal beds may include A. Positions of the three new Sorrento peninsula sections are approximate.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-Only one bracket constrains the extrapolation for B, A, C, D.
+Only one bracket constrains the extrapolation for A, C, D.
 
-The soft volume range is 237.8–951.2 km³, based on the whole-section single field (475.6 km³). It applies once to the sum.
+The soft volume range is 236.9–947.7 km³, based on the whole-section single field (473.9 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 124 / 146 | 1.885 | 1.618 |
-| Outer quarter | 52 / 52 | 0.719 | 0.843 |
+| Spatial blocks | 137 / 137 | 1.790 | 1.643 |
+| Outer quarter | 52 / 52 | 0.693 | 0.866 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -61,6 +61,6 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 ## Principal thickness dataset
 
-[Reported CSV](../../data/inputs/campanian-ignimbrite-aegean398-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-aegean398-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/aegean398-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/leg160.md)
+[Reported CSV](../../data/inputs/campanian-ignimbrite-aegean398-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-aegean398-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#campanian-ignimbrite) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/aegean398-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/rosi.md)
 
-[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [227 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 166 complete, 61 partial
+[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [227 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 157 complete, 70 partial

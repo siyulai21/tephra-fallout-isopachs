@@ -122,3 +122,65 @@ def test_median_matches_one_profile_at_all_distances():
     np.testing.assert_allclose(f.median(xy), expected)
     assert np.isfinite(expected).all()
     assert expected[-1] < expected[0]
+
+
+def test_sharp_shelf_between_contours_and_gradual_shoulder():
+    r = np.linspace(0., 4., 401)
+    angle = np.arange(180)*np.pi/90.
+    band = np.exp(-.5*((r[:, None]-.875)/.07)**2)
+
+    def notch(width):
+        return 3.-r[:, None]-.1*band*np.exp((np.cos(angle)-1.)/width**2)
+
+    field = notch(.1)
+    # Both adjacent probes are smooth. No thickness, distance or bearing
+    # selects the additional check.
+    assert phase_transport._worst_indent(field, r) < 1.
+    assert phase_transport._worst_indent(field, r, fine=True) > 60.
+    assert phase_transport._worst_indent(np.roll(field-2., 19, axis=1), r*4, fine=True) > 60.
+    assert phase_transport._worst_indent(notch(.15), r, fine=True) < 45.
+
+
+def test_shelf_projection_is_local_periodic_and_scale_independent():
+    r = np.geomspace(.01, 100., 289)
+    theta = np.arange(240)*np.pi/120.
+    background = -np.log(r[:, None]) + np.zeros_like(theta)
+    lobe = np.exp(-.5*(np.log(r[:, None])/.25)**2 + (np.cos(theta)-1.)/.18**2)
+    project = survey._shelf_correction
+    np.testing.assert_array_equal(project(background, background, r), 0.)
+    field = background + .5*lobe
+    delta = project(field, background, r)
+    assert np.max(np.diff((field+delta)[:, 0])) < np.max(np.diff(field[:, 0]))
+    assert delta.min() < 0. < delta.max()
+    np.testing.assert_array_equal(delta[:, len(theta)//2], 0.)
+    np.testing.assert_allclose(delta[:, 1], delta[:, -1], atol=1.e-12)
+    rotated = project(np.roll(field, 17, axis=1)+2., background+2., 10.*r)
+    np.testing.assert_allclose(rotated, np.roll(delta, 17, axis=1), atol=1.e-12)
+
+
+def test_calibrated_field_reduces_a_severe_turn_and_leaves_a_broad_shoulder_alone():
+    earth = survey.EarthDomain.wgs84(0.)
+    steer = phase_transport.corridor(observations(), earth)
+    params = np.r_[4., 0., 2., np.zeros(6)]
+    shape = survey.footprints.Shape(earth, params, -2., False, transport=steer)
+    profile = survey.Profile((shape,), np.zeros(1), np.zeros((1, 3)))
+    thinning = survey.Thinning(np.ones(1), np.ones(1), np.zeros(1), 1.)
+    r = np.r_[0., np.geomspace(.025, 5., 289)]
+    a = np.arange(240)*np.pi/120.
+    points = r[1:, None, None]*np.c_[np.sin(a), np.cos(a)]
+    xy = np.vstack([np.zeros(2), points.reshape(-1, 2)*[earth.axis_scale, 1./earth.axis_scale]])
+
+    def adjust(width):
+        # Inject a sector where steering almost cancels the radial decay.
+        band = np.exp(-.5*((r[1:, None]-1.3)/.35)**2 + (np.cos(a)-1.)/width**2)
+        z = np.r_[4., (4.-r[1:, None]-.56*band).ravel()]
+        return z, survey.limit_shelves(profile, thinning, xy, r, z)
+
+    def bend(z):
+        return phase_transport._worst_indent(np.r_[np.repeat(z[0], len(a)), z[1:]].reshape(len(r), -1),
+                                             r, fine=True)
+
+    previous, revised = adjust(.45)
+    assert bend(previous) > 45. > bend(revised)
+    assert revised[0] == revised.max() == previous[0]
+    np.testing.assert_array_equal(*adjust(.9))
