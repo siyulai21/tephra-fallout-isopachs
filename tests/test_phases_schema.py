@@ -858,7 +858,23 @@ def test_kikai_components_and_distal_markers():
             assert bed["PhaseAttribution"] == "certain"
         else:
             assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "unknown"
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls
+    profiles = read(DATA / "audits/kikai-akahoya/tenjindan.csv")
+    tenjindan = {r["SectionID"] for r in profiles}
+    assert len(profiles) == 49 and len(tenjindan) == 25
+    for key in tenjindan:
+        beds = groups[key]
+        assert beds == [r for r in profiles if r["SectionID"] == key]
+        assert beds[0]["Phases"] == "A0+A1+A2+A3+A4a+A4b"
+        if key == "KA-NTCD6":
+            assert len(beds) == 1 and beds[0]["Limit_cm"] == "10"
+        else:
+            assert len(beds) == 2 and beds[1]["Phases"] == "D"
+            assert all(r["Kind"] == "interval" for r in beds)
+        complete = key.startswith("KA-NT") and key != "KA-NTCD6"
+        assert all(r["SectionCompleteness"] == ("complete" if complete else "partial") for r in beds)
+    assert list(map(endpoints, groups["KA-NTCD4"])) == [(10, 20), (29, 39)]
+    assert list(map(endpoints, groups["KA-KBM-J8"])) == [(11, 21), (6, 24)]
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls - tenjindan
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -938,7 +954,7 @@ def test_kikai_components_and_distal_markers():
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
     assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
-    for key in groups.keys() - original - stations - sites - revised - added - walls:
+    for key in groups.keys() - original - stations - sites - revised - added - walls - tenjindan:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -1566,7 +1582,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
-                              "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE",
+                              "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE", "MSH-AND84-W7", "MSH-MFB83-GM",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
@@ -4620,6 +4636,7 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"
     for row in additions:
         assert logs[row["SectionID"]] == [row]
+    assert (logs["N94-FB"][0]["Lon"], logs["N94-FB"][0]["Lat"]) == ("172.78141", "-43.05819")
     assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
         (5, 5), (5, 5), (0, 11), (0, 13)]
     assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara)

@@ -697,6 +697,7 @@ def build():
             for batch, base in (
                 ("futagozuka", "7e7b98421775f74dd63e91fbeb88507dace29068"),
                 ("ishibachidani", "e0941f2abbf95105c4f95d908037e23129ef38b3"),
+                ("tenjindan", "48f8d6aa80ebafc7919c167ef7175189e186bf11"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":

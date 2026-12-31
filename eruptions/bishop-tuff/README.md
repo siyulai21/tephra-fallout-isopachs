@@ -4,23 +4,20 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#bishop-tuff/Single) · **130.2 km³** · 36 sections, including 8 complete logs and 28 lower bounds. The segmented exponential beyond 13.5 cm contributes 24.8%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#bishop-tuff/Single) · **272 km³** · 38 sections, including 10 complete logs and 28 lower bounds. The segmented exponential beyond 13.5 cm contributes 34.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 **Few bounded sections.** Fewer than eight measurements or intervals constrain the sequence. Volume is sensitive to assumptions about missing thickness.
 
-The outer contour encloses 34 of 36 sections.
-
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 3 / 3 | 3.065 | 4.760 |
-| Spatial blocks · minimum | 28 / 28 | 0.187 | 0.187 |
-| Spatial blocks · range | 1 / 1 | 0.887 | 1.995 |
+| Spatial blocks · measured | 5 / 5 | 1.107 | 2.929 |
+| Spatial blocks · minimum | 28 / 28 | 0.190 | 0.190 |
+| Spatial blocks · range | 1 / 1 | 0.189 | 0.504 |
 | Spatial blocks · upper | 4 / 4 | 0.000 | 0.000 |
-| Outer quarter · measured | 3 / 3 | 3.034 | 4.379 |
-| Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
-| Outer quarter · range | 1 / 1 | 0.852 | 1.617 |
+| Outer quarter · measured | 5 / 5 | 4.190 | 6.399 |
+| Outer quarter · range | 1 / 1 | 0.868 | 1.649 |
 | Outer quarter · upper | 4 / 4 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -44,7 +41,7 @@ Mapped phases only. No separate pooled or excess field.
 | [F8](https://siyulai21.github.io/tephra-fallout-isopachs/#bishop-tuff/F8) | 9.492 | 91.4% |
 | [F9](https://siyulai21.github.io/tephra-fallout-isopachs/#bishop-tuff/F9) | 26.72 | 91.6% |
 
-No separate excess map is supported. A subtotal can omit fallout. F1–F5 record early Plinian fallout. Currents interrupted F6–F8 and cut into F9. Each exposed F9 bed sets a minimum. The ash in Utah may include material lofted from currents. No individual F unit can be traced there from these thicknesses. Treat long extensions of the separate phase maps and the partition of distal ash as extrapolations. At Saltair only the lower bed supplies a conditional 30 cm ceiling. The upper bed may contain material washed in from the same fall.
+No separate excess map is supported. A subtotal can omit fallout. F1–F5 record early Plinian fallout. Currents interrupted F6–F8 and cut into F9. Each exposed F9 bed sets a minimum. The ash in Utah may include material lofted from currents. No individual F unit can be traced there from these thicknesses. Treat long extensions of the separate phase maps and the partition of distal ash as extrapolations. At Saltair only the lower bed supplies a conditional 30 cm ceiling. The upper bed may contain material washed in from the same fall. Off California, the 20 cm and 7 cm beds at sites 1012 and 1013 constrain undivided ash, conditional on the site correlations and limited redistribution. Repeated holes are alternate views of each bed.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
@@ -52,12 +49,12 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for F6, F8.
 
-The soft volume range is 65.09–260.4 km³, based on the whole-section single field (130.2 km³). It applies once to the sum.
+The soft volume range is 136–544 km³, based on the whole-section single field (272 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 3 / 3 | 1.709 | 4.760 |
-| Outer quarter | 3 / 3 | 1.830 | 4.379 |
+| Spatial blocks | 5 / 5 | 4.211 | 2.929 |
+| Outer quarter | 5 / 5 | 3.916 | 6.399 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -68,4 +65,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/bishop-tuff-reported.csv) · [Fitting CSV](../../data/inputs/bishop-tuff-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#bishop-tuff) · [Field provenance](../../data/audits/bishop-tuff/provenance.json) · [Field audit and sensitivity](../../data/audits/bishop-tuff/README.md)
 
-[Phase observations](../../data/inputs/bishop-tuff-phases.csv) · [36 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 28 partial
+[Phase observations](../../data/inputs/bishop-tuff-phases.csv) · [38 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 10 complete, 28 partial

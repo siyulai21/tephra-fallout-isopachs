@@ -488,6 +488,15 @@ def mazama_retained(reported):
             retained.append(site)
             sites[key] = site
         site.update(field, ReportedLower_cm=field["Lower_cm"], ReportedUpper_cm=field["Upper_cm"])
+    # A logged basal bed can be intact even when it gives only a floor
+    # for the section. Revisit the three original logs in place.
+    for field in rows(DATA / "sources/mazama/camp-creek.csv"):
+        key = field["EvidenceID"]
+        if key in sites:
+            sites[key].update(field)
+        else:
+            sites[key] = field
+            retained.append(field)
     return retained
 
 
@@ -597,8 +606,12 @@ def mazama_phases(reported):
             # The local lower and upper divisions both belong to Young's UPU.
             # The phase tie is conditional on the fit's retained primary interval.
             yield reported_bed(row, vent, ref + " pp. 4–5, 38, 118–123, local divisions of Young UPU", "UPU")
-        elif key.startswith("W1993-CC-") or key in partial:
-            yield reported_bed(row, vent, ref, partial.get(key, "basal_ash"), attribution="unknown")
+        elif key.startswith("W1993-CC-"):
+            yield phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent,
+                            "basal_ash", row["Limit_cm"], ref,
+                            scope="phase_subset", attribution="unknown")
+        elif key in partial:
+            yield reported_bed(row, vent, ref, partial[key], attribution="unknown")
         else:
             yield reported_bed(row, vent, ref)
 
