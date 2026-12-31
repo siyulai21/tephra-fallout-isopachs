@@ -1,21 +1,21 @@
 {
   "cases": {
     "principal": {
-      "sha256": "8db2e9c2258e957f8803ac5ba4db503b10d399e1ad2d05e2e74eed768f8b8f61",
-      "definition": "Satsuma primary fall, including opening-phase minima and preserved markers. Exclude density currents, B-16 and the soil containing scattered pumice at Nakao. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Count only primary IXb at Kajikibori as a minimum, and include Kawakubo A, C and Hosoyamada-dan. Add nine excavation profiles including the separate Mikaeri east excavation. Use conditional ceilings for GSJ 1A-23 and 1B-28. Include the scaled IX Satsuma ash intervals from Sekiyama. Add the Miyawaki IX mean and bounded wall intervals at Shimohara and Yamanokuchi. Add Nishiharadan I and Nokakura wall intervals. Add Kōkotsuka wall intervals. Add the Anraku-Komaki B mean range, Yamanoue B, Minamimizugasako B and Nokubi walls and Arazono host ceilings. Include the Haramura walls, Funasako floor and Takayoshi B host ceiling. Add the Nagayoshi Tenjindan and 鳴野原 A wall profiles. Use a single VIII interval per Kuramagari grid cell. Treat GSJ 1A-01 as a surviving minimum. Include the Nishihara, Makinohara B, Haramura I, Dōzono B and Miyanoue intervals. Use the 鳴野原 B host as conditional ceilings only."
+      "sha256": "3a0ddb16caed58c7659992eaf6eecfeb1536f4d5b26285804a2083e6b78b9c8e",
+      "definition": "Satsuma primary fall, including opening-phase minima and preserved markers. Exclude density currents, B-16 and the soil containing scattered pumice at Nakao. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Count only primary IXb at Kajikibori as a minimum, and include Kawakubo A, C and Hosoyamada-dan. Add nine excavation profiles including the separate Mikaeri east excavation. Use conditional ceilings for GSJ 1A-23 and 1B-28. Include the scaled IX Satsuma ash intervals from Sekiyama. Add the Miyawaki IX mean and bounded wall intervals at Shimohara and Yamanokuchi. Add Nishiharadan I and Nokakura wall intervals. Add Kōkotsuka wall intervals. Add the Anraku-Komaki B mean range, Yamanoue B, Minamimizugasako B and Nokubi walls and Arazono host ceilings. Include the Haramura walls, Funasako floor and Takayoshi B host ceiling. Add the Nagayoshi Tenjindan and 鳴野原 A wall profiles. Use a single VIII interval per Kuramagari grid cell. Treat GSJ 1A-01 as a surviving minimum. Include the Nishihara, Makinohara B, Haramura I, Dōzono B and Miyanoue intervals. Use the 鳴野原 B host as conditional ceilings only. At Sakuragaoka omit the base surge from four I-8 columns. Retain the F/G-10 host as a conditional ceiling."
     }
   },
   "accounts": "audits/sakurajima-satsuma/osumi.md",
   "previous_audit": "audits/sakurajima-satsuma/kiriki-provenance.json",
   "phase_register": "inputs/sakurajima-satsuma-phases.csv",
-  "phase_sha256": "9f20203b580dff803fbf035f675e5c4ed2e64f088835a9d9899fe6666358f013",
-  "fitting_sha256": "0aa53b10eedabf0d161c5bda38c6929fa81cda914e994eeda4f6e5b85c99434d",
-  "rows_fitted": 228,
+  "phase_sha256": "2474ff9560a3c1762ec00cfac59d907bfeb5312b9f91aef89129558843030957",
+  "fitting_sha256": "cb110ec3ebbb2b33158e929f2c21d34c4f6d6ffb390217a5596e802295be8d7f",
+  "rows_fitted": 233,
   "reported_events": {
     "measurement": 63,
-    "interval": 112,
-    "upper_limit": 26,
-    "lower_limit": 27
+    "interval": 114,
+    "upper_limit": 27,
+    "lower_limit": 29
   },
   "source_sha256": {
     "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109",
@@ -33,7 +33,7 @@
     "https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0038-1.pdf": "6f0273b9e4dc3d41d5386c1746d2524df3497e2f278d4e980808a62ed49e043e",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf": "ef123ff5a19bbc253ccb5a655671d1214970c418cbc9305905595b520e299569",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-3-0035-1.pdf": "a315070046ada70154ec02fbed4b04b62365fc37655c70c05898b829a3836fee",
-    "sources/sakurajima-satsuma/osumi.csv": "cda423edcacd5bd3bf78d8835e211ccc4580f37cafb3b001c52197ef9c2c2d54",
+    "sources/sakurajima-satsuma/osumi.csv": "0ff6cd1509b59d96a4fc504740d28507cb82f638595a6134d65a00f6c0c9c381",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0112.pdf": "542e5413daf19106d421b0c71579bd9037ae2117b3c019f2404b031df998022e",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0097.pdf": "7e4f82c96a99c3d29a86dd47e20a0d7f0cf11864ce20da9d91c8c8822d71082c",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0045.pdf": "ee1299af7f825ef2079ad7dd06ab21eda49f03127db3bac5a083e1494f8fd2dd",
@@ -75,30 +75,34 @@
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0146.pdf": "d9b8c39a37161d20680559dba6a9da2967fba9c7934fb2d29abe67acf2611c9f",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0173.pdf": "6d3381cd5a10093450ce7f0c3635290e662322ca349e82bbf8d6e865223770cd",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0189.pdf": "087fb26d3bd4db135f7915c7c1124cd4d78e6bf695ade7333dc11cda2b02a444",
-    "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-2-0203.pdf": "a03671423a3641c4c86e9f2304f6872c6b50030c0a458d9f625cbade9ef8528f"
+    "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-2-0203.pdf": "a03671423a3641c4c86e9f2304f6872c6b50030c0a458d9f625cbade9ef8528f",
+    "https://ir.kagoshima-u.ac.jp/record/14790/files/AN10156921_16.pdf": "e3376333b9fcde56f5bfe4d7712fee887b000b1925763927f4274a0afc6a728e",
+    "https://ir.kagoshima-u.ac.jp/record/14912/files/07_BB10000063.pdf": "08486a1a10c7735929507a4a2d923dacf0630728f144210b1d08c3180bee31e5",
+    "https://ir.kagoshima-u.ac.jp/record/14856/files/AN10156921_24.pdf": "a784a30d4407dfa86b778502ef4de87e9203206105805ac0bd3c085a71426b0f",
+    "https://ir.kagoshima-u.ac.jp/record/15611/files/BB13493717.pdf": "28dd22993a782c3320537c0d11e5190be0305f9428bc3b0cbc906a64af1ff594"
   },
-  "previous_revision": "e7df2b5302f7946dd6ae107fc810b2d3125948b9",
-  "prior_phase_sha256": "3e39527431af8de96e653157c9a97045db61d8b959436593782921e544119dfc",
-  "prior_reported_sha256": "113850d8f3472273dac50b6da43b377c0df7ca3eeb32c89b16747cc491b18c92",
-  "prior_fitting_sha256": "cfa3116fa6ddae57298f8bdb698f101fb970138b3cfcddc63ed123f5897d5ac7",
-  "distinct_fitted_coordinates": 228,
-  "phase_rows": 291,
+  "previous_revision": "dbc10275573069bf345b093233acec2e75f64f49",
+  "prior_phase_sha256": "9f20203b580dff803fbf035f675e5c4ed2e64f088835a9d9899fe6666358f013",
+  "prior_reported_sha256": "8db2e9c2258e957f8803ac5ba4db503b10d399e1ad2d05e2e74eed768f8b8f61",
+  "prior_fitting_sha256": "0aa53b10eedabf0d161c5bda38c6929fa81cda914e994eeda4f6e5b85c99434d",
+  "distinct_fitted_coordinates": 233,
+  "phase_rows": 300,
   "section_counts": {
-    "complete": 203,
-    "partial": 27
+    "complete": 206,
+    "partial": 29
   },
   "section_completeness": {
     "sections": {
-      "complete": 203,
-      "partial": 27
+      "complete": 206,
+      "partial": 29
     },
     "phase_rows": {
-      "complete": 240,
-      "partial": 51
+      "complete": 245,
+      "partial": 55
     }
   },
   "ledger": "sources/sakurajima-satsuma/osumi.csv",
-  "ledger_sha256": "cda423edcacd5bd3bf78d8835e211ccc4580f37cafb3b001c52197ef9c2c2d54",
+  "ledger_sha256": "0ff6cd1509b59d96a4fc504740d28507cb82f638595a6134d65a00f6c0c9c381",
   "additional_sections": {
     "P14-KIRI-T1": {
       "representative": "GSJ-1A-06",
@@ -112,16 +116,16 @@
     }
   },
   "files": {
-    "inputs/sakurajima-satsuma-phases.csv": "9f20203b580dff803fbf035f675e5c4ed2e64f088835a9d9899fe6666358f013",
-    "inputs/sakurajima-satsuma-expanded-reported.csv": "8db2e9c2258e957f8803ac5ba4db503b10d399e1ad2d05e2e74eed768f8b8f61",
-    "inputs/sakurajima-satsuma-expanded-fitting.csv": "0aa53b10eedabf0d161c5bda38c6929fa81cda914e994eeda4f6e5b85c99434d",
+    "inputs/sakurajima-satsuma-phases.csv": "2474ff9560a3c1762ec00cfac59d907bfeb5312b9f91aef89129558843030957",
+    "inputs/sakurajima-satsuma-expanded-reported.csv": "3a0ddb16caed58c7659992eaf6eecfeb1536f4d5b26285804a2083e6b78b9c8e",
+    "inputs/sakurajima-satsuma-expanded-fitting.csv": "cb110ec3ebbb2b33158e929f2c21d34c4f6d6ffb390217a5596e802295be8d7f",
     "audits/sakurajima-satsuma/kiriki.md": "8ee0926eb3b761357b2242f2bc70752e490b9a1a81b43be8690057150aa89b64",
     "sources/sakurajima-satsuma/kiriki.csv": "0b8c70ac37ca9b237d8a87a83d79f38f6e2a1da21067c7cefa632053c04e6df0",
     "audits/Sakurajima-Satsuma/nakao-provenance.json": "f010b73e496b48024d91d59de5935d69f0bb9293e7ca0990c6366a3e0a3d07e7",
-    "sources/sakurajima-satsuma/osumi.csv": "cda423edcacd5bd3bf78d8835e211ccc4580f37cafb3b001c52197ef9c2c2d54",
+    "sources/sakurajima-satsuma/osumi.csv": "0ff6cd1509b59d96a4fc504740d28507cb82f638595a6134d65a00f6c0c9c381",
     "audits/sakurajima-satsuma/kiriki-provenance.json": "8ef1083765bb94e6931220f7ade5a9f0fd7452041189a6163dd0f46f51e2796f",
-    "audits/sakurajima-satsuma/osumi.md": "cf2f1572efef67f4873a0a8541b387db28be01c6d8ad8fedcdf4bac5387a79f4",
-    "audits/sakurajima-satsuma/excavation-reports.csv": "ef66ec4e2f86f4d6a3ac3a5a0147a4ba1d63fa58cd852abf71d77b5fb8666f77",
+    "audits/sakurajima-satsuma/osumi.md": "155150cc74f942b167ee2637590431a9541576220f7be6b972dbdee5f11ac7a6",
+    "audits/sakurajima-satsuma/excavation-reports.csv": "0d91da14060a029946543b0f57538a4649d997e4b46b68cd8fa6d95aee260ea7",
     "audits/soo-trenches.md": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2",
     "audits/shibushi-walls.md": "3be6631c97e45c7f19a85905aab17c9fdd013c4a72933c4114899f4981e6bb74",
     "audits/nishiharadan.md": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee",

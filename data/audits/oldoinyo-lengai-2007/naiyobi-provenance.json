@@ -17,7 +17,7 @@
     "measurement": 105,
     "lower_limit": 14
   },
-  "archive_records": 1,
+  "archive_records": 11,
   "source_sha256": {
     "Stadlin_2015_ETH_22259.pdf": "67947b7f9d2aef0da9f7c2a156ee3dda1d59a941cf2fc9fc4d5e333cf6a63cbd",
     "de_Moor_2013_UNM.pdf": "3709fa75090f633b336b2fab4a88c6e49400f391a55a1df2356554bee6176efd",
@@ -45,7 +45,9 @@
     "Keller & Klaudius, December 2007 in Belton, 2007 News HTML": "3e8682dd83dbac2a46289256fb55f42a16efa68db54ce1e317dbb4a220b36aec",
     "Klaudius, 7 December 2007, keller4.jpg": "3f58e59e163de8b2e3e488bf4caa15d13466c9dade5bc4248102df668564250a",
     "Kervyn et al. (2010), 10.1007/s00445-010-0360-0, article HTML": "aca1e3d812d36918296c8642891878dcb965f7d09c64bf8881ee644ca352c770",
-    "BGVN200711-222120, HTML, 31 December 2026": "31c0d654e77d1bf72b33ee609c8225dde02953df86906f0e6d9c27c7530554b6"
+    "BGVN200711-222120, HTML, 31 December 2026": "31c0d654e77d1bf72b33ee609c8225dde02953df86906f0e6d9c27c7530554b6",
+    "Stadlin (2015), ETH thesis with cover, PDF checked against complete layout text": "d52c231b6a000fabe8379b0258cf4c3367d73edbaee7f1efa2114481c5a862ee",
+    "Stadlin (2015), Fig. 3.2, PDF page 72, JPEG object 1191": "1f36b26be381d3f9af79e317ed9989d5dbc16b475eb090d16ac0f571eec2e698"
   },
   "files": {
     "inputs/oldoinyo-lengai-2007-phases.csv": "3669557e01b5c38d70a59bb68dea5609c91a06563066d24e3b49587dd7c8fc55",
@@ -55,7 +57,8 @@
     "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "29e96a26a1770029f37415156c004ab152de45eea1366b45ae8c36dde274ec5d",
     "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "1bf6491ea0a41ae476541ebde3820bb08c8d1c950dfc33e2eb855bc1839b9f4b",
     "audits/oldoinyo-lengai-2007/a4-ledger.csv": "9eac5c724d1863c45b953151d6e2de362f04c1d5c09628702ac5b4a6644bef85",
-    "audits/oldoinyo-lengai-2007/keller-sites.csv": "b3f31ec5edde62a8822d694f0f65bb3421ee756b697a7bb83a486806e06d49a2"
+    "audits/oldoinyo-lengai-2007/keller-sites.csv": "b3f31ec5edde62a8822d694f0f65bb3421ee756b697a7bb83a486806e06d49a2",
+    "audits/oldoinyo-lengai-2007/archive-naiyobi.json": "e9b7cfd7e4cc4599392cadee5f7315d1485c6337a3b637ac25d1e469044886a4"
   },
   "bed_sums": {
     "components": 431,
@@ -155,15 +158,15 @@
     ],
     "ledger": "audits/oldoinyo-lengai-2007/keller-sites.csv"
   },
-  "phase_sha256": "3cbc14e053c07b464ec2b5c6b447d426dc2022d875e9b9ad3a849458c29f446d",
+  "phase_sha256": "3669557e01b5c38d70a59bb68dea5609c91a06563066d24e3b49587dd7c8fc55",
   "section_completeness": {
     "sections": {
-      "complete": 158,
-      "partial": 16
+      "complete": 160,
+      "partial": 14
     },
     "phase_rows": {
-      "complete": 411,
-      "partial": 48
+      "complete": 416,
+      "partial": 43
     }
   },
   "before_eastern_trail": {
@@ -226,5 +229,59 @@
     "reported_sha256": "f42b1335260b85696b5fe9a7c9ef3e604d6fe0c26ffed25a1e205958538f6c42",
     "fitting_sha256": "592e2e534402af70bf58a441e96c00af427cd952334121d4d78ddabbff155e45",
     "phase_sha256": "3cbc14e053c07b464ec2b5c6b447d426dc2022d875e9b9ad3a849458c29f446d"
+  },
+  "sample_positions": {
+    "source": "Stadlin (2015), Table 2.1 and Fig. 3.2, Keller et al. (2010), Fig. 1",
+    "figure_3_2_dimensions_px": [
+      598,
+      433
+    ],
+    "x_tick_px_minutes_east_35": [
+      [
+        219.5,
+        52
+      ],
+      [
+        480.5,
+        56
+      ]
+    ],
+    "y_tick_px_minutes_south_2": [
+      [
+        55.5,
+        44
+      ],
+      [
+        333.5,
+        48
+      ]
+    ],
+    "figure_3_2_id_x_y_px": [
+      [
+        "OL-BD4465",
+        310,
+        125.5
+      ],
+      [
+        "OL-BD4468",
+        295,
+        67.5
+      ],
+      [
+        "OL-BD4496",
+        311.5,
+        83.5
+      ],
+      [
+        "OL-LA07-14",
+        383.5,
+        154.5
+      ],
+      [
+        "OL-836-837",
+        401,
+        167.5
+      ]
+    ]
   }
 }

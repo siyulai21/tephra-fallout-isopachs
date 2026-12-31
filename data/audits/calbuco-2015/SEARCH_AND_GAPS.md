@@ -4,6 +4,15 @@ Reviewed 14 December 2026 UTC. [Audit and numerical decisions](README.md) · [So
 
 The field search went beyond the two tables in the [Mingari archive](https://doi.org/10.5281/zenodo.7259531). It followed dataset identifiers and article references into publisher supplements, Argentine CONICET, Chilean and European institutional repositories, the UK National Geoscience Data Centre, DataCite, Crossref, OpenAlex and field-impact work. Search terms included Calbuco / erupción subpliniana de abril de 2015, espesor, caída de ceniza, isópacas, muestras, tefra, ashfall, thickness, deposit measurements, gravel, grain size and the case-specific names below. The [335-row ledger](localities.csv) covers the two complete feeds and the additional candidate lists specified in the audit. It does not claim an exhaustive inventory of all ash reports or unpublished surveys.
 
+## Villa La Angostura collections and Argentine cores, 31 December 2026 UTC
+
+[Tesone et al. (2018), §2.1](https://hdl.handle.net/11336/133302) record Calbuco ash collected in the urban area of Villa La Angostura, Neuquén, in April 2015. Retain a **town-scale occurrence**. The 0.5 mm is a sieve opening. The September 2011 samples concern Cordón Caulle. No street, day, collection area or thickness identifies an additional site or a link to the [c1 measurement and outskirts reports](README.md). The accepted manuscript has SHA-256 `38679515301dda64d2afe45fdba8e17c606aa7194c468b6a970bf7c320b9ec04`.
+
+* [Forte et al. (2018), PDF pp. 2–4](https://hdl.handle.net/11336/187987) name Junín and San Martín de los Andes as affected towns and discuss subsequent wind transport over 1,000 km NNE. No local increment or later primary pulse follows from that distance.
+* [Alfonzo et al. (2024), pp. 431–432](https://hdl.handle.net/11336/293575) investigated RI (Rivadavia), ZE (La Zeta), Bry (Brychan) and TH (Theobald). The 75, 66, 83 and 82 cm describe cores. The modern marker is Chaitén 2008. [Enriquez et al. (2024)](https://doi.org/10.1016/j.nbsj.2024.100205) measured wetlands affected by Cordón Caulle 2011. Neither study establishes a Calbuco detection or absence.
+
+CONICET, Universidad de Concepción and CIREN searches included `Calbuco 2015`, `ceniza Calbuco` and `Calbuco ash`. Crossref and DataCite checks included Reloncaví, Llanquihue, Puyehue and Nahuel Huapi sediment cores. OpenAlex search was throttled. [Romero et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2021.107281) was already recovered in the [P6 pre-proof audit](VALLE_ULMOS.md#parque-valle-los-ulmos-p6). Table 2 supplies 59 cm across A–D, counted once. The alternative repositories checked here did not yield another section. All three [CONICET files](https://hdl.handle.net/11336/208330) returned 401. Neither [Perugia](https://hdl.handle.net/11391/1615631) nor [Naples](https://hdl.handle.net/11588/924664) listed an attached file. The [Auckland entry](https://hdl.handle.net/2292/57402) yielded no full text.
+
 ## Ash samples and surveyed sites, 31 December 2026 UTC
 
 Four locations enter the [occurrence register](archive-huechulafquen.json). The [source hashes](huechulafquen-provenance.json) identify the documents. The table pairs each record with its nearest [quantitative site](../../inputs/calbuco-2015-huechulafquen-reported.csv) by WGS84 distance. No depth transfers between sites.
@@ -123,9 +132,9 @@ from the following checks.
 * [Romero et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2021.107281)
   include 2015 in a historical survey within 16 km. [CONICET](https://hdl.handle.net/11336/208330)
   restricted the files, [Auckland](https://hdl.handle.net/2292/57402)
-  supplied metadata and the library search yielded no full copy. Seek
-  original section coordinates and compare against CALRO and the KAL
-  records before using a 2015 thickness from that survey.
+  supplied metadata. The [journal pre-proof](VALLE_ULMOS.md#parque-valle-los-ulmos-p6)
+  resolves P6. Other section positions still need a crosswalk to CALRO
+  and KAL before adding any further thicknesses.
 
 ## Timing and mixed samples
 

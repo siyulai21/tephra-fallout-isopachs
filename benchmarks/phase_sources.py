@@ -2589,9 +2589,31 @@ def expanded_phase_bytes(slug, phases, survey):
     return phase_bytes(phases, complete=complete, partial=partial)
 
 
+def machida_positions():
+    """Reconcile the historic rounding and the restored Table S2 coordinates."""
+    folder = DATA / "audits/Aso-4/occurrence-review"
+    sites = index(rows(folder / "localities.csv"), "id")
+    table = index(rows(folder / "takarada-crosswalk.csv"), "s2_number")
+    changes = {}
+    for key, entry in index(rows(folder / "machida-stations.csv"), "SectionID").items():
+        station = table[entry["S2"]]
+        if station["linked_id"] != key or station["site"].split()[0] != entry["Station"]:
+            raise ValueError(f"Check the Table S2 station at {key}")
+        before = tuple(sites[key][k] for k in ("longitude", "latitude"))
+        coords = [Decimal(station["original_" + k]) for k in ("longitude", "latitude")]
+        after = tuple(f"{value:.6f}" for value in coords)
+        if (after != (entry["Lon"], entry["Lat"])
+                or any(abs(Decimal(old) - value) > Decimal("0.0005")
+                       for old, value in zip(before, coords))):
+            raise ValueError(f"Check Table S2 coordinates at {key}")
+        changes[key] = before, after
+    return changes
+
+
 # Aso-4 occurrence-review/PHASES.md and nojiri.md. These station ties change
 # between the historical 116-site edition and the expanded survey (lon, lat).
 ASO_POSITIONS = {
+    **machida_positions(),
     # Mirai cruise positions (JAMSTECR 41, 44 and 45).
     "ASO-LEGACY-002": (("146.416", "33.083"), ("146.415", "33.083333333")),
     "ASO-LEGACY-003": (("149.85", "40.083"), ("149.85", "40.083333333")),

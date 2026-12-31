@@ -1,10 +1,35 @@
 # Satsuma ash in the Kagoshima excavations
 
-The register now holds **291 readings at 230 sections**, with 228 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
+The register now holds **300 readings at 235 sections**, with 233 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
 Widths are in cm. P denotes Kagoshima Prefectural Archaeological Center reports and F the Kagoshima Cultural Foundation series.
+
+## A base surge inside the Sakuragaoka marker · 31 December 2026
+
+**GSJ 1B-25.** The [earlier exclusion](../Sakurajima-Satsuma/selection.csv) left out W57 because the 170 cm could include a density current. The [GSJ 737](https://www.gsj.jp/publications/pub/openfile/openfile0737.html) Word notes identify the source as pp. 17–20 of [Kagoshima University Annual Report 16](https://ir.kagoshima-u.ac.jp/records/14790). The fieldwork was in 1994. [Table 2, p. 20](https://ir.kagoshima-u.ac.jp/record/14790/files/AN10156921_16.pdf#page=25) distinguishes ten layers in Sz-S, local unit 5. The authors describe 5e as a **base surge** with lithics. Exclude it. Include the pumice falls (5a, c, g, i, j) and fine explosion fallout (5b, d, f, h). The 1 mm to 5 cm values describe clasts. Unit 3 is K-Ah and 6d includes P17. There is no defensible correlation of local letters with the regional P14 letters.
+
+The text, photographs and table give no individual thicknesses for the east and north wall sections. Read the upper and lower fall packages separately at one continuous vertical per selected strip. The boundaries at the surge are particularly important. The interior lines below record which beds belong to each package. Avoid counting line width error twice at a boundary shared by adjacent falls. One 170 cm observation would obscure the transport distinction. At E1 the whole marker is approximately 175 cm, of which around 25 cm is surge.
+
+[Fig. 12, p. 18](https://ir.kagoshima-u.ac.jp/record/14790/files/AN10156921_16.pdf#page=23) · [Fig. 13, p. 19](https://ir.kagoshima-u.ac.jp/record/14790/files/AN10156921_16.pdf#page=24)
+
+| ID suffix | Figure and strip | x | Upper contacts (5a–d or 5c–d) | Lower contacts (5f–j) | Primary cm |
+|---|---|---:|---|---|---|
+| I8N | 13 lower | 750 | 1084, 1117, 1129, 1187, 1223 | 1260, 1270, 1281, 1292, 1359, 1375 | 79–87 + 65–72 = 144–159 |
+| I8E1 | 12 upper | 301 | 445, 473, 500, 553, 586 | 628, 639, 647, 665, 722, 739 | 80–88 + 62–70 = 142–158 |
+| I8E2 | 12 middle | 785 | 1124, 1169, 1219 | 1245, 1255, 1263, 1274, 1346, 1356 | 53–60 + 62–70, at least 115 |
+| I8E3 | 12 lower | 379 | 1821, 1885, 1930 | 1961, 1972, 1979, 1991, 2066, 2075 | 61–69 + 64–72, at least 125 |
+
+I8N and E1 have all ten bands from soil 4 to soil 6. Infer local completeness conditional on no scour. The other two retain only 5c and 5d above the surge. Read the undivided label 5 in the middle strip above 5d as the continuation of 5c. Units 5a–b may pinch out or have been removed under the irregular overlying soil. Keep both columns partial. Skip the upper north strip to avoid the corner shared with E1, the backfilled cuts and the mapped root disturbances. Compare retaining only N, omitting the excavation and treating both complete stacks as minima.
+
+Use PyMuPDF on a private copy, zero rotation, `p.get_pixmap(matrix=fitz.Matrix(w/p.rect.width,w/p.rect.width),colorspace=fitz.csGRAY)` with w=1700, pixels from upper left rightward and down. At each x check the horizontal strokes in a nine-pixel window. The one-metre bars span x=1226–1394 and 1200–1368, consistent with 167–169 px between the elevation ticks. For outside separation d of each fall package take floor(100(d−4)/170) and ceil(100(d+4)/166), allowing 2 px per edge and on the bar. To annotate an original privately draw ticks at each listed y from x−24 to x−6, then crop x±95 and the outer y values ±65 px. Redistribution rights for the excavation plates were unclear. Only the picks, references and site observations are supplied.
+
+**Locations.** The [p. 17 plan](https://ir.kagoshima-u.ac.jp/record/14790/files/AN10156921_16.pdf#page=22) and wall lengths indicate roughly 15 × 20 m. Use GSJ D57/E57 (31.5484° N, 130.526° E) as the centre. Looking at the east wall, north is left. Assign approximate east and north offsets in metres of (7.5, 9), (7.5, −1) and (7.5, −6) along successive strips. The north wall reading roughly 11 m from the west end gives (3.5, 10). Divide by 94,900 and 110,880 m per degree respectively. Allow several metres within the plot and around 200 m for the site anchor. The GSJ whole marker is superseded here and has no separate record in archive-probes.
+
+**F/G-10.** [Report 7](https://ir.kagoshima-u.ac.jp/records/14912), abstract, Fig. 2 and pp. 6–8 identify a separate excavation, 2008-1. Retain its printed 31.548192° N, 130.52642° E. This differs by 46 m from the GSJ I-8 proxy, whereas the old Tokyo grid places 2008-1 roughly 150 m northeast of 94-1. Allow 200 m, test omission together. [Annual Report 24](https://ir.kagoshima-u.ac.jp/records/14856), leaves 12–13, describes the same campaign. Both describe 1.5 m of unit 6 in deep parts. This is a host including possible current material. At [Fig. 4, west wall](https://ir.kagoshima-u.ac.jp/record/14912/files/07_BB10000063.pdf#page=15) use w=1050, x=338, y=958–1063 under 5 and above 7a. The 2 m bar spans 124 px, giving about 169 cm. Allowing the same edge and bar errors gives a conditional **179 cm ceiling** (ceil of 200 × 109/122). Use the larger local envelope given the approximate written depth. Require retention throughout 6. Omit if the disturbance in 4–5 removed part of 6. The disturbed south wall, exposed top in area B, admixtures in fills and older 7–8 trench supply no additional unambiguous primary measurement.
+
+**Search.** CiNii queries included `鹿児島大学埋蔵文化財調査室年報 16`, `鹿児島大学構内遺跡 桜ヶ丘`, `鹿児島市 墓下遺跡`, `東迫遺跡 鹿児島`, `加栗山遺跡 火山灰` and `薩摩火山灰 掃除山`. The [D/E 5–7 report](https://ir.kagoshima-u.ac.jp/records/15611) verifies the campus grid (leaf 6, Fig. 2), but text extraction failed. Check the scanned trench logs for further deposits. Record 15621 failed with HTTP 502. Annual Report 16 leaves 11–12 also identify Sz-S in utility cuts around H/I/K 8–9. Leave those partial or unpartitioned profiles out pending facies control. The GSJ notes at 1B-19 and 1B-20 identify a traced wall and column, with no fall-only partition. The near-source [墓下](https://doi.org/10.24484/sitereports.79202) and [東迫](https://doi.org/10.24484/sitereports.43424) records remain leads. Nara and Kagoshima prefectural report requests returned HTTP 503, including P105 for 1B-15, a schematic 9 cm. Retain the earlier decisions for those sites, faulted 1B-07 and the other unresolved proximal totals.
 
 ## Rechecking the excavations · 31 December 2026
 

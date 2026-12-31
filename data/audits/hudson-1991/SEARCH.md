@@ -2,6 +2,13 @@
 
 Checked on 12 December 2026 for local bulk airfall during 12–15 August 1991. The [ledger](localities.csv) accounts for the individual records from the recovered field lists. [Sources and image checks](../../sources/hudson-1991/README.md) · [Audit](README.md)
 
+## Santa Cruz coast and eastern lake cores, 31 December 2026 UTC
+
+* [Forte et al. (2018), PDF pp. 2–3 and Fig. 2A](https://hdl.handle.net/11336/187987) distinguish both August falls. The >50 mm describes a 50–100 km sector discussed in connection with wind transport. It has no station tie. The Santa Cruz coastal image on 24 January 2010 records remobilization. In the [contemporary report](https://doi.org/10.5479/si.GVP.BGVN199108-358057), the 2 mm at Comodoro Rivadavia and the report from Río Gallegos also concern redistributed ash. Visibility at Puerto Deseado and Puerto San Julián supplies no local thickness. Keep the separate coastal and proximal accounts [as previously classified](../../sources/hudson-1991/related-reports.csv).
+* [Zanchetta et al. (2021), pp. 267–268, Figs. 1 and 4](https://doi.org/10.5027/andgeoV48n2-3290) identify **H2** north of Caleta Olivia by glass, Sr isotopes and stratigraphy above a dated marine unit. H3 appears for comparison. The 0.027 mm is median grain diameter. [Alfonzo et al. (2024), pp. 431–432](https://hdl.handle.net/11336/293575) describe Rivadavia, La Zeta, Brychan and Theobald. None of the four sequences has an identified 1991 Hudson bed in that account. Do not infer an inspected absence.
+
+CONICET, CIREN and Universidad de Concepción searches included `Hudson 1991`, `Hudson ceniza`, `tefra Hudson Santa Cruz` and `Golfo San Jorge ceniza holoceno`. Crossref searches paired Hudson 1991 with Puerto Deseado, Falkland, Strait of Magellan and marine cores. The latter DataCite query timed out and OpenAlex search was throttled. The Atlantic sector still lacks a station tie for the regional endpoint. CONICET PDF SHA-256 values are `1b449cc16bd4a27f7ac8426e5232c0846711ace57370b9d2e0cfc26d8db3c01a` (Forte), `497f807e4180185a804300ea0ed15b0fe905ae3d6bde023691e813ef4ec43903` (Zanchetta) and `2fe1489baf180be12a3aecd157d4943fe275b07ee1bf767b140600c58d804731` (Alfonzo).
+
 ## Recovering the primary surveys
 
 | Search or register | Scope checked | Outcome |

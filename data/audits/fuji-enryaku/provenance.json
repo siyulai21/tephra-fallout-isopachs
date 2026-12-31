@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 18,
+      "complete": 19,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 18,
+      "complete": 19,
       "partial": 3
     }
   },
@@ -88,9 +88,23 @@
   },
   "files": {
     "inputs/fuji-enryaku-reported.csv": "638aa59c805c0df3c5be169ace71420df1c7fea9adc7ba316622de087e791c35",
-    "inputs/fuji-enryaku-phases.csv": "6429c943e03f7fc99693f0d1c473ff85062b5e6dc1d057c0e09aebe44b2307c5",
+    "inputs/fuji-enryaku-phases.csv": "477f26e3d5f7adc19acdbbbe85e3cdde8de00724c48d9c928aefaf22209882da",
     "inputs/fuji-enryaku-fitting.csv": "15874c5d5a50518579726b73e41fe4064b5bed0295cce92ebfb63ade5068c4a9",
     "audits/fuji-enryaku/stations.csv": "0c1d9a37506dee45d3516675933594bb39c217f3f8a6235737789205ff81ae76",
-    "audits/fuji-enryaku/maps.csv": "2c5a546987dbab664763bc432eec2d1e11a28d9142362335e789072f9e1862b2"
+    "audits/fuji-enryaku/maps.csv": "2c5a546987dbab664763bc432eec2d1e11a28d9142362335e789072f9e1862b2",
+    "audits/fuji-enryaku/README.md": "7b110b5198c34cc8ac1e9649eb2e0f70edf695d9dddca2b2faa45e8ffe47577f",
+    "audits/fuji-enryaku/kita-fuji.webp": "0cee58b5c94ccd7d5ae8db84d6e7ff2279887ff9e056b8096de1f81f0aa72637"
+  },
+  "previous_revision": "dbc10275573069bf345b093233acec2e75f64f49",
+  "prior_phase_sha256": "6429c943e03f7fc99693f0d1c473ff85062b5e6dc1d057c0e09aebe44b2307c5",
+  "phase_sha256": "477f26e3d5f7adc19acdbbbe85e3cdde8de00724c48d9c928aefaf22209882da",
+  "phase_rows": 22,
+  "additional_sections": {
+    "FJ07-03101206": {
+      "representative": "FJ702-169",
+      "kind": "interval",
+      "lower_cm": 12,
+      "upper_cm": 17
+    }
   }
 }
