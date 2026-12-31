@@ -217,8 +217,13 @@ def verify_phase_sums(record):
             site = additional[key]
             representative = totals[site["representative"]]
             assert all(beds[0][k] == representative[k] for k in ("Lon", "Lat", "Vent Lon", "Vent Lat"))
-            assert site["kind"] in {"measurement", "lower_limit"}
-            assert expected == sum_beds(site["cm"], incomplete=site["kind"] == "lower_limit"), key
+            if site["kind"] == "interval":
+                left, right = Decimal(str(site["lower_cm"])), Decimal(str(site["upper_cm"]))
+                assert 0 < left < right
+                assert expected == ("interval", None, None, left, right), key
+            else:
+                assert site["kind"] in {"measurement", "lower_limit"}
+                assert expected == sum_beds(site["cm"], incomplete=site["kind"] == "lower_limit"), key
         else:
             assert reading(totals[key]) == expected, key
     print(f"{record['slug']}: verified {len(phases)} units, {len(sections)} sections and {len(totals)} totals")

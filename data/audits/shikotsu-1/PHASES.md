@@ -1,5 +1,7 @@
 # Shikotsu · separating fall beds from flow deposits
 
+[Karumai and Shōro](outcrops.md#karumai-and-shoro) · The Karumai open top adds an 80 cm Spfa1 minimum. The 475-site survey has 487 phase rows at 479 sections, 397 complete and 82 partial.
+
 [Kami-Bisei and Nakanokawa](tokachi-loam.md) bring the survey to **474 sites**. The phase register has **486 readings at 478 sections** with 397 inferred complete and 81 partial. The Iwamizawa papers resolve S076 to Spfa1 and flag deformation.
 
 [Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. At that stage the [survey](../../inputs/shikotsu-1-taiki-reported.csv) had **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) had **484 readings at 476 sections** including 395 inferred complete sections.

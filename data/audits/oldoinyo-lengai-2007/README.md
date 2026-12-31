@@ -18,6 +18,55 @@ Post-eruption sections integrate the local ash and lapilli fall, including any l
 
 The [phase table](../../inputs/oldoinyo-lengai-2007-phases.csv) has 459 records. OL-Bo-B01 gives an early range at Lesele and OL-East-B01 an approximate accumulation on the eastern approach. The 429 beds and two direct constraints in the [earlier register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/200b75524666b9193bc31258cbb6a37900d64d4e/data/inputs/oldoinyo-lengai-2007-phases.csv) retain their bounds and phase judgments. The 25 map stations and the [Naiyobi field measurement](NAIYOBI.md) each contribute one undifferentiated local reading. Each bed ID appends its ordinal from the surface down to the section ID. The table contains **no repeated section totals**. OL-S records the complete deposit. OL-E covers only the 4 September opening ash at the approximate Engare Sero-South sample site. The 19 intact, single-bed survey logs represent local aggregates with ambiguous phase attribution. Of the remaining 410 beds, the west cap has a published date and 409 lack a pulse assignment. Do not correlate them by ordinal. Component completeness refers to the individual bed. The section flags below still govern its sum, including limits from vegetation, soil and sampling before the end of activity.
 
+## Ten sample locations without a measured depth
+
+**31 December 2026 UTC.** The [archive](archive-naiyobi.json) keeps the grass-obscured OL-146 and adds ten sampling locations. Nine record ash or lapilli. The shared North Crater collection has uncertain emplacement. None gives a detection threshold or a thickness. The 174 section constraints and 435 unresolved phase assignments stand. The [receipt](naiyobi-provenance.json) now reflects the current phase digest and coverage after the vegetation review, with 416 rows in 160 complete logs and 43 rows in 14 partial logs.
+
+[Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), Table 2.1 (p. 26), has two separate lists. Coordinates on the left apply to the LA07 and STOP3 samples only. On the right, OL-GATE has its own coordinates inside the comment. We checked both lists visually and compared the sample labels with Fig. 3.2 (p. 51), Table 3.1 (pp. 58–60), Table A.1 (pp. 150–155) and Table C.1 (p. 166). The [previously matched sections](#matching-may-2011-samples-to-the-measured-beds) retain their depths. The June 2007 lavas predate this fall.
+
+| Sample and location | Evidence and limits |
+|---|---|
+| OL-GATE, OL-K2, OL-K3 | §§2.1 and 3.4.2 give three direct 24 h catches on 7 September 2007. [Keller's three stars](keller-sites.csv) lie 232, 459 and 1,678 m from the printed gate position (02°36.962′ S, 35°52.752′ E). Replace the nearest, K1, with that fix as a tentative match. Keep K2 and K3 anonymous. OL-SCHOOL and OL-CLINIC cannot be ordered. The Fig. 4.2 group star adds no site. The closest of the three to OL-E is K3, about 990 m away. The December relic concerns a different day of fallout. |
+| OL-BD4465, OL-BD4468, OL-BD4496 | Three distinct black sample marks in Fig. 3.2. BD4465 was caught on 24 September 2007 (§4, pp. 88–90, [Dawson report](https://doi.org/10.5479/si.GVP.BGVN200711-222120)). BD4468, collected that day, predates that catch. In Table 2.1 BD4496 samples the highest ash horizon on 11 October 2008. Page 55 instead gives December 2008. Both postdate Keller’s field visit. Neither date fixes the last pulse. The nearest fitted points are OL-005, OL-126 and OL-001 at about 184, 285 and 416 m, respectively. All three samples lie over 1.3 km from K5 and 3.5 km from K6. |
+| OL-STOP3, OL-LA07-13 | Table 2.1 gives 02°44.829′ S, 35°53.376′ E at 1,457 m and 02°45.695′ S, 35°54.896′ E at 2,857 m. Convert degrees plus minutes/60 and negate south. STOP3 lies 17 m from OL-004. Possible overlap, no shared identifier. LA07_13 lies 433 m from OL-S in steep terrain where §2.1 reports redistribution. |
+| OL-LA07-14 | Fig. 3.2 separates the sample from LA07_15. It lies about 149 m from OL-W, near log 109. No shared contacts. Table C.1 gives 266.86 g of collected material without footprint or local packing. |
+| OL-836-837 | One Fig. 3.2 mark for two samples from the active cone on 7 December 2007. Preserve the position once with uncertain primary origin. No separation of constructional material and local fall. |
+
+### Checking the five sample marks
+
+The [ETH thesis](https://www.research-collection.ethz.ch/bitstreams/e63f8009-3600-4c4b-a780-7b944b1396bc/download#page=72) layout digest matches the previous check. Fig. 3.2 supplies **only positions** missing from the table. Use the black mark at each leader end. No thickness comes from nearby coloured points or the satellite mask. The [receipt](naiyobi-provenance.json) records the PDF copy, native image hash and all five picks. Keep the images private under the thesis rights.
+
+The top-left pixel centre is (0.5, 0.5), x right and y down. Interpolate east minutes as 52 + 4(x − 219.5)/261 and south minutes as 44 + 4(y − 55.5)/278. Assume WGS84. For example BD4468 at (295, 67.5) gives 35.88595147° E and 2.73621103° S. All five points fall between the fitted ticks. Intermediate 54′ and 46′ ticks at 350.5 and 194.5 miss the prediction by 0.5 and 0 px. Pixel widths correspond to about 28 m east and 27 m north. The 3–5 px marks and leader ambiguity warrant order 100 m uncertainty. The extra digits allow replay.
+
+As a separate check against Table 2.1, LA07_1, 2, 3, 12, 13, 15 and 18 at (309.5,98), (309.5,109.5), (312.5,119), (261,171.5), (406.5,171.5), (370,151.5) and (290.5,86) miss by 27, 22, 6, 26, 73, 12 and 11 m. Distances throughout this check use 111.2 and 110.6 km per degree of longitude and latitude. The largest difference is near the crowded summit. Rereading enlarged pixels confirmed the same five leaders. No independent second reader.
+
+To inspect privately from this directory, set THESIS to an authorized local copy and CHECK to an existing private folder outside Git. [Keller checks](#private-visual-replay) cover the remaining symbols.
+
+~~~python
+import fitz, hashlib, io, json, os
+from pathlib import Path
+from PIL import Image, ImageDraw
+out = Path(os.environ['CHECK'])
+p = json.loads(Path('naiyobi-provenance.json').read_text())
+with fitz.open(os.environ['THESIS']) as pdf:
+    image = pdf.extract_image(pdf[71].get_images()[0][0])['image']
+assert hashlib.sha256(image).hexdigest() == p['source_sha256'][
+    'Stadlin (2015), Fig. 3.2, PDF page 72, JPEG object 1191']
+im = Image.open(io.BytesIO(image)).convert('RGB')
+plate = im.resize((2392, 1732), Image.Resampling.NEAREST)
+ink = ImageDraw.Draw(plate)
+for n, (key, x, y) in enumerate(p['sample_positions']['figure_3_2_id_x_y_px'], 1):
+    a, b = round(x), round(y)
+    crop = im.crop((a-28, b-28, a+28, b+28))
+    crop.save(out / f'{n}-{key}.png')
+    crop.resize((560, 560), Image.Resampling.NEAREST).save(out / f'{n}-{key}-check.png')
+    ink.ellipse((4*x-12, 4*y-12, 4*x+12, 4*y+12), outline='blue', width=2)
+    ink.text((4*x+14, 4*y-7), str(n), fill='blue', stroke_width=2, stroke_fill='white')
+plate.save(out / 'samples.png')
+~~~
+
+Crossref, DataCite and OpenAIRE searches included “Lake Natron Tanzania Engaresero 2007 ash Ol Doinyo Lengai impacts livestock”, “mlipuko Oldonyo Lengai 2008 Tanzania majivu Ngorongoro ukame” and the title of [Mattsson & Reusser (2010)](https://doi.org/10.1016/j.jafrearsci.2010.06.005). OpenAlex search was throttled. Its DOI record and OpenAIRE supplied no public article file. ETH search returned 403. A canister key, individual collection areas and loads or the unsized samples’ original field logs would permit review.
+
 ## Vegetated logs
 
 On 31 December 2026 UTC we compared [Stadlin (2015)](https://doi.org/10.3929/ethz-a-010474108), Table A.1, with the field protocol (§§2.1, 3.3.1), sample register (Table 2.1) and discussion of minimum readings (§3.4.1, pp. 49–50). The [archived layout digest](naiyobi-provenance.json) matches the text inspected. The party recorded local totals and constituent beds after the eruption. The author describes vegetation obscuring the lowest bed at **some** sites. Nine logs have an open basal reading, including three on the same page as no. 7. At 146 dense grass prevented any measurement.
