@@ -1,31 +1,31 @@
 {
   "cases": {
     "principal": {
-      "sha256": "bbf6c5cf3f3a251fc64d5030fd6e685c1789b865767fcf461045a5618e9418e4",
+      "sha256": "0e1c15b38402bbdae356d6c2b999781c356d2cdf30648d16ec28efbb3803e1f9",
       "definition": "Preserved KO airfall across Units I–III, including undifferentiated beds on Shumshu, Paramushir and Onekotan, northeast Siberian lake, peat and soil sections and four Sea of Okhotsk minima. Exclude GA, Zv-Su, currents and reworking."
     }
   },
   "accounts": "audits/kurile-lake-ko/README.md",
   "previous_audit": "audits/kurile-lake-ko/baikovo-provenance.json",
   "phase_register": "inputs/kurile-lake-ko-phases.csv",
-  "phase_sha256": "93f4150eb5f76d00660f88b9ca9886283db9c8f45178f2bafe4ff8f34c7cb670",
-  "fitting_sha256": "17950824f60e8c49f3be44e2b4d9d1b6bc80619c5f7d28ec74fea8ea80b7ff75",
+  "phase_sha256": "7324c9ca1cb9d6a36683ead55765f2686628eca697d66bdfd65bd50539e90699",
+  "fitting_sha256": "8c6336ff29c372decaf8849db3224f5f9b719041897fe885a0cfb3cd934ca92f",
   "rows_fitted": 67,
   "reported_events": {
     "measurement": 49,
     "lower_limit": 6,
-    "interval": 7,
-    "upper_limit": 5
+    "interval": 6,
+    "upper_limit": 6
   },
   "files": {
-    "inputs/kurile-lake-ko-phases.csv": "93f4150eb5f76d00660f88b9ca9886283db9c8f45178f2bafe4ff8f34c7cb670",
+    "inputs/kurile-lake-ko-phases.csv": "7324c9ca1cb9d6a36683ead55765f2686628eca697d66bdfd65bd50539e90699",
     "audits/kurile-lake-ko/marks.csv": "e798f1b9bc36084f4260c8b3df11bd3a28f6033b5c67960e1ba038e82b614312",
     "audits/kurile-lake-ko/wells.csv": "677effd10e5ae0fd0cc26df0f1b78d3dd3f0e7aac095e408cf8288b3d5951305",
     "audits/kurile-lake-ko/okhotsk.csv": "15a4f5bdac43ef1af14674e06f12a40f3a4e88388e5ca0eb099fb0f0d799614c",
     "audits/kurile-lake-ko/paramushir.csv": "3afd1ae3af5a618ff4f248b7bb6cf54cc549e3f998a23fe62bfb0d8b63647c82",
     "audits/kurile-lake-ko/shumshu.csv": "3efb76d1c0dbb0a0821130d47d63081851520e980c8d3ccdad1fa29ab7f1136e",
     "audits/kurile-lake-ko/magadan.csv": "27c199e49da9858ea5446851b575f22ee6521eca1027ec3f4ab86296d26acecf",
-    "inputs/kurile-lake-ko-lavrentyev-reported.csv": "bbf6c5cf3f3a251fc64d5030fd6e685c1789b865767fcf461045a5618e9418e4"
+    "inputs/kurile-lake-ko-lavrentyev-reported.csv": "0e1c15b38402bbdae356d6c2b999781c356d2cdf30648d16ec28efbb3803e1f9"
   },
   "source_sha256": {
     "10.1016/j.jvolgeores.2004.05.013": "9e0c3d87dc559698de925182866b49ea75902627f7eeaccf85417722e383a278",
@@ -97,7 +97,17 @@
     "https://api.neotomadb.org/v2.0/data/downloads/8523": "c90179f48e300083007c1a0514fe8a39b95cebad7334626215d023748e210ad2",
     "https://api.neotomadb.org/v2.0/data/downloads/31": "30510377ee95cad1999bb4683fa300d76adc9e860cb4c03a01380d4dd07882d1",
     "https://api.neotomadb.org/v2.0/data/downloads/1628": "41e58efcfe43e669d8496aa992dfb075a2d57ebfefa0d903b3be3d80816f121b",
-    "https://api.neotomadb.org/v2.0/data/downloads/8326": "09d25c3626e53f204021cea93d40e76c0f43ea1dd207093f2d5303eaf8178a9a"
+    "https://api.neotomadb.org/v2.0/data/downloads/8326": "09d25c3626e53f204021cea93d40e76c0f43ea1dd207093f2d5303eaf8178a9a",
+    "10.1017/qua.2022.47": "e86ed59cbd93312a66f243f011c7ff656efb6f700f490ea3e2ca0fd662c3b660",
+    "10.1017/qua.2022.47 Fig. 2 JPEG xref 246": "6aa942af4b34923b6dcccf927c2a3455c15745ecb4bfcfb78efea8085cb417b8",
+    "Esri World Imagery 16/18651/60385": "0ce1a285f60d4665118982bb63ed881c25637dcd79e11fe0ceaf6f9c5ac50b68",
+    "Esri World Imagery 16/18651/60386": "99fe87e224f4ca64aedeaeb97a10a78a1ebdb4bd0a6b7fa489e6436e06a61b12",
+    "Esri World Imagery 16/18651/60387": "deb9ffa43359cc633876884eaea8440bc82bad89f19c7e52c8f8a619d4ee3f98",
+    "Esri World Imagery 16/18651/60388": "652d58ca1974128493ee8542e9b215b39c3e583bcbc551b993b7dcaaf8927946",
+    "Esri World Imagery 16/18652/60385": "e84d84ab749972118ffb0129b42a9d00e35203fab7a42857a99c56a67138b971",
+    "Esri World Imagery 16/18652/60386": "e75fd349ef6cb4f33f8889ddfa397018266f4e3579f40001a7a7d2270c6349d8",
+    "Esri World Imagery 16/18652/60387": "cbabced2398b72ec75299163ba777f20053b9c719578cff71314ed5fe783efab",
+    "Esri World Imagery 16/18652/60388": "f09c42545ba44615e687aa04daca13d86ee85576bc34f266961232abfd011320"
   },
   "bed_sums": {
     "incomplete_sections": [
@@ -164,10 +174,10 @@
     ],
     "components": 17,
     "phase_events": {
-      "measurement": 73,
-      "interval": 7,
+      "measurement": 72,
+      "interval": 6,
       "lower_limit": 6,
-      "upper_limit": 5
+      "upper_limit": 6
     },
     "phase_only_sections": [
       {
@@ -424,21 +434,6 @@
         "Upper_cm": "",
         "Reference": "Kokorowski et al. (2008), OSTI 965078, Methods. Central basin in 2005, 185–187 cm. Grand lake locator.",
         "Beds_cm": "2"
-      },
-      {
-        "EvidenceID": "Che84",
-        "Site": "Chernoye 1984",
-        "Lon": "151.7374000",
-        "Lat": "61.0206667",
-        "Thickness": "3",
-        "Vent Lon": "157.12",
-        "Vent Lat": "51.45",
-        "Kind": "measurement",
-        "Limit_cm": "",
-        "Lower_cm": "",
-        "Upper_cm": "",
-        "Reference": "Lozhkin et al. (2016), 10.1134/S1819714016040047, lines 129–135. 205–208 cm of 285 cm core. Chernoye lake locator.",
-        "Beds_cm": "3"
       }
     ]
   },
@@ -454,13 +449,66 @@
       "partial": 6
     },
     "sections": {
-      "complete": 77,
+      "complete": 76,
       "partial": 8
     },
     "phase_rows": {
-      "complete": 83,
+      "complete": 82,
       "partial": 8
     }
   },
-  "distinct_fitted_coordinates": 67
+  "distinct_fitted_coordinates": 67,
+  "principal_limits": [
+    {
+      "evidence_id": "PRY",
+      "interpreted_upper_cm": 13.2,
+      "source": "Lozhkin, Anderson & Regel (2023), 10.1017/qua.2022.47, Table 2, pp. 55–61, Fig. 2D",
+      "logged_tephra_depths_cm": [
+        [
+          277,
+          277.2
+        ],
+        [
+          278,
+          284
+        ],
+        [
+          287.5,
+          291
+        ]
+      ],
+      "silt_depths_cm": [
+        277.2,
+        278
+      ],
+      "silt_with_inclusions_depths_cm": [
+        284,
+        287.5
+      ],
+      "preserved_geometric_range_cm": [
+        9.7,
+        13.2
+      ],
+      "interpretation": "Horizontal external contacts and stable Holocene pollen succession support a conditional ceiling assuming local retention and comparable packing. Imported ash can inflate even the logged tephra. No primary minimum.",
+      "position": "Western basin in Fig. 2D. Approximate location, unsurveyed.",
+      "longitude": 151.7101,
+      "latitude": 61.0271
+    }
+  ],
+  "occurrence_only": [
+    {
+      "evidence_id": "Che84-B01",
+      "section_id": "Che84",
+      "site": "Chernoye 1984",
+      "longitude": 151.7374,
+      "latitude": 61.0206667,
+      "position": "Lake locator, central core",
+      "ash_bearing_depths_cm": [
+        205,
+        208
+      ],
+      "source": "Lozhkin et al. (2016), 10.1134/S1819714016040047, lines 129–135. Lozhkin, Anderson & Regel (2023), 10.1017/qua.2022.47, p. 55.",
+      "interpretation": "Irregular inclusions in mixed sediment. Tentative Elikchan identification by colour and texture. No secure primary thickness or retention."
+    }
+  ]
 }

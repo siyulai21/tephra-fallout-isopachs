@@ -6,7 +6,7 @@
     }
   },
   "fitting_sha256": "75233c1283bbec9248411ab2e8c8cb049dff38469c478210bff7dfe837c1a66f",
-  "rows_reviewed": 511,
+  "rows_reviewed": 546,
   "rows_fitted": 189,
   "vent_lonlat": [
     130.305,
@@ -26,9 +26,9 @@
     "hokuriku.csv": "0175fa639e18d0e4aa25ce934fcfe1c0a2a838ccde38fdfbaf9b797b35aca821",
     "miyawaki.csv": "b893f785c4cabf443a7fa4b3bb9e16b8d55c8dea2dd341f26af8051e8e8ad61c"
   },
-  "phases_sha256": "28d0b6a2b0944bd184414321ddf90acb594da17481d2e8f14b9e7aeaa160f558",
+  "phases_sha256": "ca9ec72d839aba7ae406b98f6f9c2443bed117a7999853c787c52a6ab6891a03",
   "previous_audit": "audits/kikai-akahoya/excavations-provenance.json",
-  "accounts": "audits/kikai-akahoya/futagozuka.md",
+  "accounts": "audits/kikai-akahoya/ishibachidani.md",
   "principal_limits": [
     {
       "evidence_id": "KA-YANA",
@@ -37,8 +37,8 @@
       "qualifications": "The light-brown pumice unit contains initial fallout. The ceiling assumes local retention within VIIb without substantial compaction. Exclude the overlying 30 cm ash."
     }
   ],
-  "previous_revision": "7e7b98421775f74dd63e91fbeb88507dace29068",
-  "prior_phase_sha256": "13516f43a9339e4a5d2192d9dbd5de569cbec65d92207e14427adf6d5378f09b",
+  "previous_revision": "e0941f2abbf95105c4f95d908037e23129ef38b3",
+  "prior_phase_sha256": "ea1646d70da8eb8b97d67d17c76b84c4a7af0087354f2a0e08955c1a12438eb9",
   "distal_sources": {
     "10.4116/jaqua.42.13": "4fe8790650c38a16fb3d4f7e80397b13219ebb21e70493ccd66be3af9b2d7e48",
     "10.5026/jgeography.104.6_865": "f2e87437e35c5b921bd52fa5991e77b6a59ebd5ebcf857e404997152dea25d2f",
@@ -48,21 +48,26 @@
     "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_H23_02.pdf": "26d81d7ff6d41b028892f1697224dddc7e3444f2fbcb23eb7dee759264f9aaa4",
     "10.4116/jaqua.17.143": "247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d"
   },
-  "ledger": "audits/kikai-akahoya/futagozuka.csv",
-  "ledger_sha256": "1071fa8559b03cbbbd8239611bd7097350decaa07d086998a54d84d5d2b794df",
-  "source_ledger": "audits/kikai-akahoya/futagozuka-sources.csv",
-  "source_ledger_sha256": "50fb3b49f45a75178964ccf528211f2343c02e2fe83d6a9bdb67db6bf959d2cd",
-  "phase_rows": 555,
+  "ledger": "audits/kikai-akahoya/ishibachidani.csv",
+  "ledger_sha256": "ea375d5102e4b68a91f222edc154f8e21dfff347c249c86a6d25f4b7b5c16741",
+  "source_ledger": "audits/kikai-akahoya/ishibachidani-sources.csv",
+  "source_ledger_sha256": "157b5a80bfcfd3d3af5a951f43e5cd19467aad7f2d826c5ffa1b0ae1e982d032",
+  "phase_rows": 590,
   "section_counts": {
-    "partial": 260,
-    "complete": 146
+    "partial": 292,
+    "complete": 148
   },
-  "previous_ledger": "audits/kikai-akahoya/osumi.csv",
-  "previous_receipt_sha256": "933c6dd6dfa0eb94c56769d140740a0a197c12e0e64043b2e926ebb05cd8a3e1",
+  "previous_ledger": "audits/kikai-akahoya/futagozuka.csv",
+  "previous_receipt_sha256": "4e9426e773cf3ec063bb559aa4128ea7e5550ae401474c7d9969d20fc8166084",
+  "kokotsuka_audit": "audits/kokotsuka.md",
+  "kokotsuka_audit_sha256": "5aeda04c69f8ac42a5c45a6fe513ccc0706f6983d22b94c5f6a5fdddeeeeba38",
   "nishiharadan_audit": "audits/nishiharadan.md",
   "nishiharadan_audit_sha256": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee",
   "shibushi_audit": "audits/shibushi-walls.md",
   "shibushi_audit_sha256": "3be6631c97e45c7f19a85905aab17c9fdd013c4a72933c4114899f4981e6bb74",
   "wall_audit": "audits/soo-trenches.md",
-  "wall_audit_sha256": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2"
+  "wall_audit_sha256": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2",
+  "previous_ledger_sha256": "a79ef7a4b599b9bf96ea6b1e0aee5d6bcb30b03766636844e55916deadc44fe9",
+  "previous_source_ledger": "audits/kikai-akahoya/futagozuka-sources.csv",
+  "previous_source_ledger_sha256": "479f72c045b7342c3611b573d402259a2bd240625ffc0e6f3e7f34a49ec282de"
 }

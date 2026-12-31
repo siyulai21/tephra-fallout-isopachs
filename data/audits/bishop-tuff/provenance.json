@@ -1,0 +1,96 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Bishop Tuff primary fallout including F1 to F9 and undivided ash. Excludes identified current deposits and later redistributed sediment.",
+      "sha256": "4b38153e263750e93b8d00e9a2004dbef68519685ccda4c2a7316597f7e7b09d"
+    }
+  },
+  "fitting_sha256": "504f9cc69e31d9208975ad051ba84e58e65fa1f33c0f74352eb256162e6fb27e",
+  "rows_fitted": 36,
+  "distinct_fitted_coordinates": 36,
+  "phase_units": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+  ],
+  "ambiguous_phase_rows": [],
+  "reported_events": {
+    "lower_limit": 28,
+    "measurement": 3,
+    "interval": 1,
+    "upper_limit": 4
+  },
+  "vent_lonlat": [
+    -118.841182,
+    37.624048
+  ],
+  "vent_basis": "Centre of inferred initial vent area, Wilson & Hildreth (1997) Fig. 1. Single reference for migrating outlets.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 28,
+      "complete": 8
+    },
+    "phase_rows": {
+      "partial": 98,
+      "complete": 8
+    }
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "I42",
+      "interpreted_upper_cm": 15,
+      "basis": "Izett (1982), DOI 10.3133/ofr82582, Table 2, loc. 42. Ash on basalt. Ceiling assumes local retention. UT26 24S10W 23 NWNW (polygon)."
+    },
+    {
+      "evidence_id": "I26",
+      "interpreted_upper_cm": 50,
+      "basis": "Izett (1982), DOI 10.3133/ofr82582, Table 2, loc. 26. Impure ash in loess-like silt. Ceiling assumes local retention. ID08 04S37E 11 NWSE (polygon)."
+    },
+    {
+      "evidence_id": "I34",
+      "interpreted_upper_cm": 35,
+      "basis": "Kortemeier (1982), DOI 10.58799/NMG-v4n2.22, pp. 22–24, Fig. 2, and Izett (1982), DOI 10.3133/ofr82582, Table 2, loc. 34. Low-energy overbank ash. Ceiling assumes local retention. NM23 18S02W 15 NWNW (polygon)."
+    },
+    {
+      "evidence_id": "I43",
+      "interpreted_upper_cm": 30,
+      "basis": "Izett et al. (1988), DOI 10.3133/b1675, pocket Table 1, loc. 43 and Table 6, cols. 3–4, p. 11. Lower bed at 197 m, about 30 cm. Conditional ceiling assuming retention. Izett (1982), DOI 10.3133/ofr82582, Table 2, SW corner sec. 24 T1N R3W."
+    }
+  ],
+  "source_sha256": {
+    "10.1086/515937": "e0403b3ca8b6bb1ea6bd444e34020a47209b2770f267f7bac0a53719d91d0a83",
+    "10.1093/petrology/egm007": "38ee7663a4587dea5ddb7ca61c17cc7b1ab782e1999670611199f8b7a5f73f66",
+    "10.3133/ofr82582": "e757aab6d20049d8bf50487a06442d6e83673d828787b10c3fdc4729730185e5",
+    "10.3133/b1675": "cfd007ba8fee0e273c206d0ee6f3215fe1d1e44cdffe8fd95a8d0acbe13d6711",
+    "10.58799/NMG-v4n2.22": "b144b1f4046d1942844c57530ad87e6787e7a9be8c78bc99d9493eac7be618e8",
+    "10.1073/pnas.1709581114": "e520bcf729ef86860f7b310e3e778c21c4649d7362684357424879f48f1429cb",
+    "Wilson & Hildreth 2003, Assembling an ignimbrite": "76048d6bff7c981e6f7a7e98a7c323e20200ea7c6a8f882e127c47978fc89b53",
+    "https://www.osti.gov/servlets/purl/60057": "96a8f53b20f569b9b8015b77da8c4d04a3005d333497dbf0ea40a93396641119",
+    "https://www.osti.gov/servlets/purl/139482": "9de4dbb6c6bc2cc7c1d8b14e22b986b833eb784a58bc9fa527b1ad6885f1ed0c"
+  },
+  "locator_sha256": {
+    "pl36": "deaeaf8552afc7e741731d0b03e4f7024231f7c23057d01320bc9ff23142dde3",
+    "pl38": "0faaa9f394b31f2704b8c8a3822fa6780436e1afe76313735e6771e75c06e4eb",
+    "sq25": "5ce1e1014196e05a6a48be3f5dbb33cd10f854b3b83e9c25f5708d6bfbdee5fc",
+    "pl45": "2f33195568c8a859f1631cf0077e2478def6b1a10575a12c7127e16304b544c1",
+    "sec40": "1d9c289c5ef58fabf2daef2273e5b72dd7a1c4eae750398bd39d8e1417f2a59a",
+    "pl42": "a09bedd51b17e871e49ad1764e08a10bc31be268a7ded1c8c20693618cfcd93c",
+    "pl26": "eb4adbad12c5654d8c311e4b227bbd60b7aed3c15a33d714656d09e7502902ee",
+    "pl34": "a6fb10897ec376253dc9376bc20fda8cb5f6c06484b522db442d1f8524d250ca",
+    "sec43": "cb5f69dc6a802869284484a4918b540040a88352f31cb7cf27b857f8d7e6db5c",
+    "pl43": "f4fdac4c516260bfba6a925662421272fd85b6276d55252fdeeb875f4ff7ee22"
+  },
+  "files": {
+    "inputs/bishop-tuff-reported.csv": "4b38153e263750e93b8d00e9a2004dbef68519685ccda4c2a7316597f7e7b09d",
+    "inputs/bishop-tuff-phases.csv": "02d2f489984213d0120ecd2f04a4a418609c335e7e6a7be7b74af72ced270e5e",
+    "audits/bishop-tuff/register.csv": "6ef3eed9e3ed9d345f9d34b70f51d9c0e38dba5638e8127ec2cd672baa15adea"
+  },
+  "saltair_crosswalk": "10.3133/b1675, plate 2, Table 1 locality 43. Reading via the paper desk on issue 506, request 8246304854. Original sample and location checked on scan leaf 39 of 10.3133/ofr82582. No local plate digest."
+}

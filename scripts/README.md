@@ -22,7 +22,7 @@ See [archive replay](../docs/methods/model-retirement.md#reproduce-or-retrieve-a
 
 ## Public observations and web atlas
 
-After updating the registered inputs, [DOI matches](../data/README.md#combined-observation-table), phase interpretations, section and phase products and volume table, run `python -m scripts.build_catalogue`. Use `--verify` to check the combined table and atlas exports on the same stack. No posterior download is required.
+After updating inputs, [DOI matches](../data/README.md#combined-observation-table), interpretations, layers or volumes, run `python -m scripts.build_catalogue`, then repeat with `--verify`. Rebuild after rebasing input commits because Git dates feed the Atlas index. No posterior download is required.
 
 The [hosted atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) reads [atlas-index.json](../docs/atlas-index.json), then loads the selected eruption’s observations and citations from `events/`, fit overlays and prediction grids from `fits/`, and the requested field from `sections/` or `phases/`. The [builder](build_catalogue.py) checks packet hashes and records SHA-256 digests in the index.
 
@@ -32,6 +32,8 @@ The [volume table](../comparisons/principal-volumes.csv) binds each row to its r
 
 ## Phase layers and relief
 
+Before publishing a new eruption, check its source volcano against the catalogue, including alternate deposit names. Register its slug in [atlas_volcanoes.py](atlas_volcanoes.py). Append it to the existing series, move a previous singleton and the new eruption into one named series, or add a singleton for a distinct volcano. Preserve the original vent coordinates. Verify the marker opens every member with the phase filter off. For a grouping-only correction run the Atlas builder and both verification commands without refitting.
+
 Commit the registered inputs before rebuilding each affected slug so the atlas can date the survey from Git. Keep its [interpretation](../eruptions/phase-interpretations.json) and joint map while any distinct package remains mappable. Remove a superseded joint map and its note together only when no distinct package remains mappable. Recompute [sparse contributions](../docs/methods/known-beds.md) before summing. A conditional pool and an excess field are mutually exclusive. Rebuild relief for new or moved vents.
 
 ```sh
@@ -39,8 +41,8 @@ python -m scripts.publish_phases mazama
 # Only for new or moved vents
 python -m scripts.build_relief mazama
 python -m scripts.publish_catalogue
-python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue
+python -m scripts.publish_catalogue --verify
 python -m scripts.build_catalogue --verify
 ```
 

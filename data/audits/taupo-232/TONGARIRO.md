@@ -1,6 +1,6 @@
 # Six Unit Y profiles around Lake Taupō
 
-The [bed register](tongariro.csv) adds **13 readings at six partial sections**. Five widths describe the local bed as logged and eight are minima. The [section survey](../../inputs/taupo-232-expanded-reported.csv) uses one minimum per section. None of these sources follows the entire airborne sequence from Y1 through the late ash cloud.
+The [bed register](tongariro.csv) adds **13 readings at six partial sections**. Five widths describe the local bed as logged and eight are minima. The [section survey](../../inputs/taupo-232-barker-reported.csv) uses one minimum per section. None of these sources follows the entire airborne sequence from Y1 through the late ash cloud.
 
 ## From the field descriptions to the register
 
@@ -44,7 +44,7 @@ Nearest geodesic distances in km use all 198 [Smith sites](localities.csv), 63 [
 * Topping & Kohn pp. 380–381, 392–394 and [Topping (1973)](https://doi.org/10.1080/00288306.1973.10431368) pp. 419–423 describe widespread Taupo Pumice. Mangatawai’s pockets (20 cm), Access 10 (60), Poutu (40), Te Ponanga Saddle (95), Wairoa (50, variable) and Okupata (60) lack isolated airfall widths. Topping’s additional thesis logs include 900 mm at Ōtamangakau Canal, 580 mm with blocks and charred wood at Pukeonake (p. 292), 90 mm on upper Bruce Road and 280 mm at an eroded surface in Oturere Valley (p. 297). The gross widths could contain flow or redistributed pumice. Neither the surviving primary fraction nor retention of the entire fall is established. A mixed host at a truncated or poorly resolved exposure gives no event ceiling. For the older beds at these sites see the [Ōruanui audit](../taupo-oruanui/TONGARIRO.md).
 * The 5–20 mm near Kuratau on p. 381 describes multiple sections without matched localities. The southern non-detection of Putty Ash provides no search threshold. The [offshore checks](PHASES.md#offshore-tp-across-the-date-line) still lack original paired logs resolving H209 and H210. Leave these and the unmeasured late cloud unconstrained here.
 
-The 30 December 2026 search paired Kepa Road, Kuratau, Taupo Pumice and Tongariro terminology with New Zealand thesis records, Crossref, OpenAlex and DataCite. [Source hashes](hikurangi-provenance.json) identify the [Topping](https://ndownloader.figshare.com/files/34208948), [Kohn](https://ndownloader.figshare.com/files/31352716) and [Chernet](https://ndownloader.figshare.com/files/31449034) scans. The [phase replay](../../../benchmarks/phase_sources.py) reads the thirteen rows once and adds disjoint positive widths within each section. The earlier edition’s table digests are under **before_tongariro** in the receipt.
+The 30 December 2026 search paired Kepa Road, Kuratau, Taupo Pumice and Tongariro terminology with New Zealand thesis records, Crossref, OpenAlex and DataCite. [Source hashes](barker-provenance.json) identify the [Topping](https://ndownloader.figshare.com/files/34208948), [Kohn](https://ndownloader.figshare.com/files/31352716) and [Chernet](https://ndownloader.figshare.com/files/31449034) scans. The [phase replay](../../../benchmarks/phase_sources.py) reads the thirteen rows once and adds disjoint positive widths within each section. The earlier edition’s table digests are under **before_tongariro** in the receipt.
 
 ## How much do the six minima constrain the field?
 

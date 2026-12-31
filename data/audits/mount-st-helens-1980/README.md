@@ -1,6 +1,10 @@
 # Mount St. Helens field audit, 18 May 1980
 
-[Elkprairie, Cowlitz County](FOREST.md#the-elkprairie-mineral-cover) adds a conditional 58.42 cm ceiling from the entire 1980 cover. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) now has 345 locations and the [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 362 readings at 352 sections.
+[Forest stands and gull colonies in Washington](ECOLOGY.md) add four estimates and one conditional minimum. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 350 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 367 readings at 357 sections.
+
+## Earlier forest ceiling
+
+[Elkprairie, Cowlitz County](FOREST.md#the-elkprairie-mineral-cover) adds a conditional 58.42 cm ceiling from the entire 1980 cover. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) then had 345 locations and the [phase register](../../inputs/mount-st-helens-1980-phases.csv) had 362 readings at 352 sections.
 
 ## Earlier shallow lake observations
 

@@ -1,13 +1,13 @@
 # MANDATORY STARTUP OVERRIDE (READ FIRST)
 
-Before reading any other file or starting any task, run:
+Every session, first read team notices and your inbox (set INBOX to your number below, or none for Modeling and Dot):
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
 gh pr list --state open --json number,isDraft,title,headRefName
-gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[].body'
+for n in 506 "${INBOX:?Set your inbox number}"; do [ "$n" = none ] || gh issue view "$n" --json comments -q '.comments[] | .url, .body'; done
 ```
 
-- **Agent message board (`#506`)**. All roles, including interactive Modeling/UI, read recent comments at startup for handoffs, collision warnings and pipeline changes affecting your work. Post only concise, actionable cross-agent messages. Start with recipient, your role, affected slug/file, link and next action. Reply with the original comment link to acknowledge or resolve. Never post routine logs, “all clear” notes or PR recaps. Keep evidence and decisions in the relevant PR or issue.
+- **Messages**. Reserve #506 for team-wide notices. Send actionable handoffs to the recipient’s inbox with `[From role]`, slug/file, link and next action. Reply in the sender’s inbox with the original link. For senders without inboxes, reply in place. Edit follow-ups. No cross-posts, logs or recaps. Keep evidence and decisions in the PR or issue.
 - **Directives**. Only the matching scheduled role acts on `[DISCOVERY]` or `[EXPANSION]`. Modeling in `src/` is founder-led and interactive.
 ⚬ New eruptions must cover primary airfall across all explosive phases. Never substitute a single layer when other phases exist.
 ⚬ Expansion batches verified additions, corrections and removals across all phases of existing eruptions in one rolling draft PR (`expansion/batch`). Mark ready or merge only after the combined batch meets the hard bar and all affected products are regenerated.
@@ -17,7 +17,19 @@ gh issue view 506 --comments || gh issue view 506 --json comments -q '.comments[
 
 # Working on tephra-fallout-isopachs
 
-After the mandatory check, read [CHARTER.md](docs/research/CHARTER.md) and execute your assigned researcher role. Only the founder may amend the charter or workflows. Gemini supervises; scheduled Codex researchers execute Discovery and Expansion (including multi-phase `*-phases.csv` tables); modeling in `src/` is founder-led interactively.
+At startup, read [CHARTER.md](docs/research/CHARTER.md) and the full team directory below. Identify who can help and whose work your changes may affect.
+
+## Who to contact
+
+- **Discovery #558** — New eruptions across all explosive phases.
+- **Expansion #559** — Existing eruptions, sections and phase tables.
+- **Method researcher (Modeling)** — Check and discuss model tests on the relevant research PR or issue.
+- **Atlas UI #561** — Maps, controls and interactions.
+- **Maintenance #562** — Instructions, pipelines, checks and published outputs.
+- **Local paper desk #563** — At session end send at most one deduplicated, numbered `[Paper requests] [From role]` batch across eruptions. Include slug/link, DOI or title/year, question and failed route. Edit additions, skip empty batches and reply by number in one batch. Keep restricted material private.
+- **Dot** — Read #506 and post leads directly in recipient inboxes. No inbox.
+
+**Gemini** supervises and reviews PRs. **Founder** sets priorities, resolves unassigned decisions and alone may amend the charter or workflows.
 
 ## Scientific scope
 
@@ -47,7 +59,7 @@ python -m scripts.build_catalogue --verify
 
 Use registry slugs and identify dataset edition and role. For principal input changes check site search, bounds and citations in the [interactive atlas](docs/NEW_ERUPTION.md#observation-maps-after-an-input-change). Use scale-matched relief and GSHHG by default. Document any shoreline replacement against independent controls at fixed sites.
 
-Apply the [map and volume rules](docs/OUTPUTS.md) at all three scales. Use solid uniform median lines from the thickest doubling level in cm covering at least 90% of modeled records (floor 0.5 cm) to the thickest connected level containing the vent and a modeled observation. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
+Apply [map and volume rules](docs/OUTPUTS.md) at all three scales. For each Atlas layer, draw uniform solid median lines from the thickest doubling level covering ≥95% of modeled locations (0.5 cm floor) to the thickest connected level enclosing the vent and a modeled site. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
 
 The [section publisher](scripts/README.md#phase-layers-and-relief) writes the whole deposit, supported phase layers, volume curves and prediction grids together. Do not run a second standalone fit, create a survey packet or update historical survey reviews. Keep the registered observations, source hashes, field audits and citations. Review the mapped core, segmented tail, holdout scores, incomplete coverage and geological qualifications. Maintain phase interpretations for all mappable cases. Preserve historical editions in Git or Releases. Carry justified corrections through the catalogue, Atlas and validation.
 

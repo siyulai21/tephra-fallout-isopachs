@@ -1,11 +1,11 @@
 {
   "cases": {
     "principal": {
-      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e and Stadlin (2015), Fig. A.4. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data. Includes the early Lesele profile and the Engare Sero-South opening relic at approximate Keller et al. (2010) positions. Includes the December eastern trailhead accumulation at a terrain-based area proxy.",
-      "sha256": "124d777d3b92cccf78e2e18adfef2072e88c38a37ebe8a7e615535e9f4eed91f"
+      "definition": "Oldoinyo Lengai, Tanzania, 2007–08. Preserved primary fallout from opening through late explosions, including early or incomplete minima and post-eruption field classes from De Schutter et al. (2015), Fig. 9e and Stadlin (2015), Fig. A.4. Includes the 22 January 2009 near-Naiyobi interval at an approximate site southwest of the summit. No flows, vegetation thresholds or contour data. Includes the early Lesele profile and the Engare Sero-South opening relic at approximate Keller et al. (2010) positions. Includes the December eastern trailhead accumulation at a terrain-based area proxy. The reported 4 mm minimum across the Fig. 9 survey supplies a lower endpoint at OL-D009 and OL-D051.",
+      "sha256": "f42b1335260b85696b5fe9a7c9ef3e604d6fe0c26ffed25a1e205958538f6c42"
     }
   },
-  "fitting_sha256": "86c8dc92a5751206205a7a88da98717cd06ac748e5f18bac04c35392c557f9f5",
+  "fitting_sha256": "592e2e534402af70bf58a441e96c00af427cd952334121d4d78ddabbff155e45",
   "vent_lonlat": [
     35.91412,
     -2.75973
@@ -13,10 +13,9 @@
   "rows_fitted": 174,
   "distinct_fitted_coordinates": 174,
   "reported_events": {
-    "interval": 52,
+    "interval": 54,
     "measurement": 104,
-    "lower_limit": 16,
-    "upper_limit": 2
+    "lower_limit": 16
   },
   "archive_records": 1,
   "source_sha256": {
@@ -48,13 +47,13 @@
     "Kervyn et al. (2010), 10.1007/s00445-010-0360-0, article HTML": "aca1e3d812d36918296c8642891878dcb965f7d09c64bf8881ee644ca352c770"
   },
   "files": {
-    "inputs/oldoinyo-lengai-2007-phases.csv": "69f42d76150c85cb3073275af2a8075dbaf4086560c08b91d47ff2f1b21981d7",
+    "inputs/oldoinyo-lengai-2007-phases.csv": "3cbc14e053c07b464ec2b5c6b447d426dc2022d875e9b9ad3a849458c29f446d",
     "audits/oldoinyo-lengai-2007/archive-sites.json": "8cdf5a95260755928664b94505e88ff930c93cd7d384f2cee86c89b93c4bf864",
     "audits/oldoinyo-lengai-2007/fieldmarks/figure-9.png": "06e220bc441c8cf259767cbbc4bf056d121cc5b0d836b4cf8e415392ad09ba53",
     "audits/oldoinyo-lengai-2007/fieldmarks/registration.csv": "8b34a6c8fd481ac802135307140f56046d62942416c3afdab8053ad6804cee0c",
-    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "124d777d3b92cccf78e2e18adfef2072e88c38a37ebe8a7e615535e9f4eed91f",
-    "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "86c8dc92a5751206205a7a88da98717cd06ac748e5f18bac04c35392c557f9f5",
-    "audits/oldoinyo-lengai-2007/a4-ledger.csv": "55c672e2215de7250ccb9504e465cd52bb91482cc770a51e8d1cbfc9037aeb27",
+    "inputs/oldoinyo-lengai-2007-naiyobi-reported.csv": "f42b1335260b85696b5fe9a7c9ef3e604d6fe0c26ffed25a1e205958538f6c42",
+    "inputs/oldoinyo-lengai-2007-naiyobi-fitting.csv": "592e2e534402af70bf58a441e96c00af427cd952334121d4d78ddabbff155e45",
+    "audits/oldoinyo-lengai-2007/a4-ledger.csv": "9eac5c724d1863c45b953151d6e2de362f04c1d5c09628702ac5b4a6644bef85",
     "audits/oldoinyo-lengai-2007/keller-sites.csv": "b3f31ec5edde62a8822d694f0f65bb3421ee756b697a7bb83a486806e06d49a2"
   },
   "bed_sums": {
@@ -98,10 +97,9 @@
       "OL-A4-W1"
     ],
     "phase_events": {
-      "interval": 86,
+      "interval": 88,
       "measurement": 361,
-      "lower_limit": 10,
-      "upper_limit": 2
+      "lower_limit": 10
     }
   },
   "figure_9e": {
@@ -158,7 +156,7 @@
     ],
     "ledger": "audits/oldoinyo-lengai-2007/keller-sites.csv"
   },
-  "phase_sha256": "69f42d76150c85cb3073275af2a8075dbaf4086560c08b91d47ff2f1b21981d7",
+  "phase_sha256": "3cbc14e053c07b464ec2b5c6b447d426dc2022d875e9b9ad3a849458c29f446d",
   "section_completeness": {
     "sections": {
       "complete": 158,
@@ -204,5 +202,24 @@
       ]
     ],
     "adopted_azimuth_deg": 101.25
+  },
+  "before_field_range_sha256": {
+    "oldoinyo-lengai-2007-naiyobi-reported.csv": "124d777d3b92cccf78e2e18adfef2072e88c38a37ebe8a7e615535e9f4eed91f",
+    "oldoinyo-lengai-2007-phases.csv": "69f42d76150c85cb3073275af2a8075dbaf4086560c08b91d47ff2f1b21981d7",
+    "oldoinyo-lengai-2007-naiyobi-fitting.csv": "86c8dc92a5751206205a7a88da98717cd06ac748e5f18bac04c35392c557f9f5",
+    "a4-ledger.csv": "55c672e2215de7250ccb9504e465cd52bb91482cc770a51e8d1cbfc9037aeb27"
+  },
+  "field_range": {
+    "reference": "De Schutter et al. (2015), p. 8, Validation dataset, and Fig. 9e p. 14",
+    "recorded_mm": [
+      4,
+      840
+    ],
+    "sites": [
+      "OL-D009",
+      "OL-D051"
+    ],
+    "source": "https://doi.org/10.3929/ethz-b-000107583",
+    "figure_sha256": "06e220bc441c8cf259767cbbc4bf056d121cc5b0d836b4cf8e415392ad09ba53"
   }
 }

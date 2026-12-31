@@ -1,6 +1,6 @@
 # Taupō Pumice in the Wairoa Valley and at Puruki
 
-[Five sections](wairoa.csv) · [Source hashes and previous inputs](hikurangi-provenance.json) · [Unit Y register](../../inputs/taupo-232-phases.csv)
+[Five sections](wairoa.csv) · [Source hashes and previous inputs](barker-provenance.json) · [Unit Y register](../../inputs/taupo-232-phases.csv)
 
 ## Four Wairoa pits
 

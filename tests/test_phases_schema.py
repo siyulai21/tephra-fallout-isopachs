@@ -459,6 +459,32 @@ def test_sekiyama_wall_contacts_and_positions():
     assert len(positions) == len(set(positions.values())) == 14
 
 
+def test_kokotsuka_wall_contacts_and_preservation():
+    positions = {}
+    for slug, prefix, count, example, span in (
+        ("kikai-akahoya", "KA", 10, "C7", (19, 30)),
+        ("sakurajima-p11", "P11", 16, "C16", (13, 24)),
+        ("sakurajima-satsuma", "P14", 2, "C16", (23, 33)),
+    ):
+        groups = sections(slug)
+        survey = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+        cuts = {k for k in groups if k.startswith(prefix + "-KKT")}
+        assert len(cuts) == count and endpoints(groups[prefix + "-KKT" + example][0]) == span
+        for key in cuts:
+            bed, = groups[key]
+            xy = bed["Lon"], bed["Lat"]
+            assert positions.setdefault(key.split("-", 1)[1], xy) == xy
+            assert bed["Kind"] == "interval" and bed["ThicknessCompleteness"] == "range"
+            assert bed["SectionCompleteness"] == ("complete" if prefix == "P14" else "partial")
+            if prefix == "KA":
+                assert key not in survey
+            elif prefix == "P11":
+                assert survey[key]["Kind"] == "lower_limit" and survey[key]["Limit_cm"] == bed["Lower_cm"]
+            else:
+                assert endpoints(survey[key]) == endpoints(bed)
+    assert len(positions) == len(set(positions.values())) == 17
+
+
 def test_nishiharadan_and_nokakura_shared_cuts():
     positions = {}
     for slug, prefix, count, span in (
@@ -517,6 +543,25 @@ def test_satsuma_fall_only_and_profile_bounds():
     for site, cm in (("FUTAB", 15), ("SHIMJ", 20), ("TONO", 30)):
         row = survey["P14-" + site]
         assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
+    assert endpoints(survey["P14-ANRB"]) == (15, 20)
+    assert endpoints(survey["P14-HRJ13"]) == (38, 48)
+    assert endpoints(survey["P14-NTCD12"]) == (28, 38)
+    assert endpoints(survey["P14-NHAT1"]) == (39, 49)
+    for key, cm in (("P14-NTD9", "13"), ("P14-NHAD8", "27")):
+        bed, = groups[key]
+        assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", cm)
+    assert endpoints(survey["P14-TYBG35"]) == (0, 36)
+    for suffix, cm in (("HRD6", "13"), ("HRJ31", "5"), ("FUN2", "14")):
+        key = "P14-" + suffix
+        assert groups[key][0]["SectionCompleteness"] == "partial"
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", cm)
+    assert endpoints(survey["P14-MINB"]) == (24, 34)
+    assert endpoints(groups["P14-NKB19"][0]) == (19, 29)
+    assert groups["P14-NKB19"][0]["SectionCompleteness"] == "partial"
+    assert (survey["P14-NKB19"]["Kind"], survey["P14-NKB19"]["Limit_cm"]) == ("lower_limit", "19")
+    for key, cap in (("AZE5", 30), ("AZE7", 31), ("AZG16", 28)):
+        assert endpoints(survey["P14-" + key]) == (0, cap)
     assert groups["P14-MIKA"][0]["Lon"] != groups["GSJ-1A-23"][0]["Lon"]
     assert survey["P14-KAWA-A"]["Limit_cm"] == "20"
     assert endpoints(groups["P14-KAWA-A"][0]) == (20, 40)
@@ -782,8 +827,14 @@ def test_kikai_components_and_distal_markers():
     added = {r["SectionID"] for r in logs}
     walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
     shibushi = {f"KA-SHM{i:02}" for i in range(4, 11)} | {"KA-SHMN", "KA-SHMS", "KA-SHMW", "KA-YMD38"}
-    soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK"))}
-    assert shibushi <= added and len(added - walls - shibushi - soo) == 11
+    soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK", "KA-KKT"))}
+    komaki = {"KA-KOMN14", "KA-KOMN15", "KA-KOMS78", "KA-KOMS9", "KA-KOMS16"}
+    later = komaki | {"KA-MIKAW", "KA-ANRB"}
+    assert (shibushi | later) <= added and len(added - walls - shibushi - soo - later) == 11
+    assert len({(groups[k][0]["Lon"], groups[k][0]["Lat"]) for k in komaki}) == 1
+    assert [r["Thickness"] for r in groups["KA-MIKAW"]] == ["10", "10"]
+    assert groups["KA-MIKAW"][1]["Phases"] == "D"
+    assert groups["KA-ANRB"][0]["Thickness"] == "15"
     assert not added & (revised | sites | original)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
     assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
@@ -795,7 +846,19 @@ def test_kikai_components_and_distal_markers():
         assert sum(int(r["Thickness"]) for r in groups[key]) == 40
     assert endpoints(groups["KA-KISC"][0]) == (0, 20)
     assert groups["KA-KISC"][0]["SectionCompleteness"] == "partial"
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added
+    cuts = read(DATA / "audits/kikai-akahoya/ishibachidani.csv")
+    walls = {r["SectionID"] for r in cuts}
+    assert len(cuts) == len(walls) == 17
+    for bed in cuts:
+        key = bed["SectionID"]
+        assert groups[key] == [bed]
+        assert bed["Kind"] == "interval" and bed["SectionCompleteness"] == "partial"
+        if key.startswith("KA-TYB"):
+            assert bed["Phases"] == "A0+A1+A2+A3+A4a+A4b"
+            assert bed["PhaseAttribution"] == "certain"
+        else:
+            assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "unknown"
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -869,11 +932,13 @@ def test_kikai_components_and_distal_markers():
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
     for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
         assert groups[key][0]["SectionCompleteness"] == "partial"
-    for key in added - {"KA-FUTAB", "KA-MAKIB", "KA-TONO"}:
+    complete = {"KA-FUTAB", "KA-MAKIB", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
+    assert {k for k in added if groups[k][0]["SectionCompleteness"] == "complete"} == complete
+    for key in added - complete:
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
     assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
-    for key in groups.keys() - original - stations - sites - revised - added:
+    for key in groups.keys() - original - stations - sites - revised - added - walls:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -1117,7 +1182,7 @@ def test_laacher_hesse_pit_midpoint_and_two_transects():
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     probes = {s["id"]: s for s in archive["sites"]}
     groups = sections("laacher-see")
-    assert len(probes) == 488 and probes.keys().isdisjoint(groups)
+    assert len(probes) == 487 and probes.keys().isdisjoint(groups)
     assert {"LST-126", "LST-164", "LST-188", "LST-418", "KIENFII", "KIENFIII"} <= groups.keys()
     assert "LST-183" not in probes and "LST-183" not in groups
     assert "LST-213" in groups and "LST-224" in probes
@@ -1148,7 +1213,10 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
     reviewed = ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
     assert reviewed <= groups.keys() and retired.isdisjoint(groups)
-    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300", "RL305", "KIENFIII"}
+    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300", "RL305", "KIENFIII", "BK4E"}
+    for col in ("Lon", "Lat", "Thickness"):
+        assert groups["BK4E"][0][col] == groups["LST-229"][0][col]
+    assert endpoints(groups["LST-460"][0]) == (2, 2)
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):
@@ -1182,11 +1250,17 @@ def test_minoan_logged_facies_and_component_qualifiers():
         else:
             assert [(b["Phases"], b["Thickness"]) for b in groups[key]] == [
                 (phase, cm) for phase, cm in [("A", a), ("CIA", cia)] if cm]
-    for key, cm in (("K23-041", "4"), ("K23-057", "80")):
+    tr172, = groups["K23-041"]
+    assert (tr172["Phases"], tr172["Thickness"], tr172["SectionCompleteness"]) == ("A", "4", "partial")
+    assert tr172["Kind"] == "measurement" and tr172["ThicknessCompleteness"] == "complete"
+    assert "Fig. 2a" in tr172["Reference"]
+    for key, phase, cm in (("K23-056", "undifferentiated", "0.5"), ("K23-057", "A", "49")):
         bed, = groups[key]
-        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("A", cm, "partial")
-        assert bed["Kind"] == "measurement" and bed["ThicknessCompleteness"] == "complete"
-        assert "Fig. 2a" in bed["Reference"]
+        assert (bed["Phases"], bed["Kind"], bed["Limit_cm"]) == (phase, "lower_limit", cm)
+        assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+    moved, = groups["K23-058"]
+    assert (moved["Lon"], moved["Lat"], moved["Thickness"]) == ("27.82166667", "35.005", "3")
+    assert groups["K23-059"][0]["Limit_cm"] == "59"
     inventory = json.loads((DATA / TABLES["minoan"]["archive_evidence"]).read_text())
     assert "K23-049" not in groups
     assert next(r for r in inventory["sites"] if r["id"] == "K23-049")["reading"] == "occurrence_only"
@@ -1491,6 +1565,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+                              "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
@@ -2294,6 +2369,12 @@ def test_new_registers_cover_every_field_station(slug):
                 assert revised["Limit_cm"] == bed["Limit_cm"] == "25"
                 assert bed["SectionCompleteness"] == "partial"
             continue
+        if slug == "aso-4" and key == "ASO-LEGACY-054":
+            bed, = beds
+            assert endpoints(expanded_rows(slug)[key]) == endpoints(bed) == (6, 6)
+            assert "U1436A" in bed["Site"] and "56–58" in bed["Reference"]
+            assert bed["PhaseAttribution"] == "unknown"
+            continue
         if slug == "aso-4" and key == "ASO-LEGACY-002":
             bed, = beds
             assert Decimal(r["Thickness"]) == 9
@@ -2498,7 +2579,10 @@ def test_tajogaite_road_and_conflicting_roof_log():
     assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 265
     assert tuple(map(sum, zip(*map(endpoints, groups["DSLP-6"])))) == (61, 62)
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["reported_file"])}
-    assert len(survey) == 285 and {"DSLP-6", "LP68"}.isdisjoint(survey)
+    assert len(survey) == 286 and {"DSLP-6", "LP68"}.isdisjoint(survey)
+    assert [(r["Phases"], r["Thickness"]) for r in groups["DSLP-7"]] == [("below_D", "6.5"), ("above_D", "18")]
+    assert all(r["SectionCompleteness"] == "partial" for r in groups["DSLP-7"])
+    assert (survey["DSLP-7"]["Kind"], survey["DSLP-7"]["Limit_cm"]) == ("lower_limit", "24.5")
     assert survey["DSLP-18"]["Limit_cm"] == "60"
     assert survey["LM"]["Thickness"] == "100"
     assert endpoints(survey["LP5"]) == (Decimal("73.10"), Decimal("73.97"))
@@ -3320,7 +3404,7 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 85 and len(survey) == 67 and fits.keys() == survey.keys()
+    assert len(groups) == 84 and len(survey) == 67 and fits.keys() == survey.keys()
     for station, cm in (("98KAM2.1", "6"), ("115M-96-2", "10")):
         bed, = groups[station]
         assert (bed["Phases"], bed["PhaseAttribution"]) == ("undifferentiated", "ambiguous")
@@ -3410,16 +3494,21 @@ def test_kurile_lake_ko_sections_and_lake_register():
     assert endpoints(fits["K06"]) == (490, 498)
 
     pry, = groups["PRY"]
-    assert endpoints(pry) == endpoints(survey["PRY"]) == endpoints(fits["PRY"]) == (Decimal("10.5"), 14)
+    # The finer log excludes 0.8 cm of silt. Even the remaining ash may include wash-in.
+    for row in (pry, survey["PRY"], fits["PRY"]):
+        assert row["Kind"] == "upper_limit" and Decimal(row["Limit_cm"]) == 14 - Decimal("0.8")
+        assert (row["Lat"], row["Lon"]) == ("61.0271000", "151.7101000")
+        assert "10.1017/qua.2022.47" in row["Reference"]
+    assert pry["ThicknessCompleteness"] == "upper_limit"
     assert pry["SectionCompleteness"] == "complete" and pry["SequenceScope"] == "undifferentiated_distal"
-    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che84": "3", "ALUT": "2",
+    for core, cm in {"EK4": "1.5", "E4-5": "2", "Che-5": "2", "ALUT": "2",
                      "GOLUBOY": "12", "JUL": "0.2", "ELGENNYA": "1.3", "SMOR": "0.1"}.items():
         bed, = groups[core]
         assert bed["Thickness"] == cm and bed["SequenceScope"] == "undifferentiated_distal"
-        assert (core in fits) == (core not in {"E4-5", "Che84"})
+        assert (core in fits) == (core != "E4-5")
     assert "CKB-2" not in groups
-    for alternate, selected in [("E4-5", "Gr-13"), ("Che84", "Che-5")]:
-        assert all(groups[alternate][0][k] == survey[selected][k] for k in ("Lat", "Lon"))
+    assert "Che84" not in groups and "Che84" not in survey
+    assert all(groups["E4-5"][0][k] == survey["Gr-13"][k] for k in ("Lat", "Lon"))
 
     wells = read(folder / "wells.csv")
     assert len(wells) == len({r["Well"] for r in wells}) == 68
@@ -5557,7 +5646,7 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
         {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama}
-        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK"))})
+        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT"))})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
@@ -5872,10 +5961,13 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     groups = sections(slug)
     assert inventory["u08"] == "BE82-G01"
     assert set(groups) == (set(inventory.values()) - {""}) | {
-        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15",
+        "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15", "MLC-T485",
         "BTP08B-G", "NT-844", "NT-2634", "NT-49414", "NT-49416", "NT-46292", "NT-46730"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
+    moss, = groups["MLC-T485"]
+    assert endpoints(moss) == endpoints(total["MLC-T485"]) == (Decimal("0.7"), 1)
+    assert moss["PhaseAttribution"] == "ambiguous" and "MLC-T485" not in sections("glacier-peak-b")
     # S1 no. 70 only reports burial depth. The two lake limits come from separate logs.
     assert not inventory["70"] and "G09-070" not in total
     assert [total[inventory[k]]["Limit_cm"] for k in ("8", "55")] == ["8", "2"]
@@ -6104,3 +6196,16 @@ def test_nisyros_lower_pumice_1991_label_registration():
         east = 511000 + (1300 + x / 3 - 500.56) / .188747
         north = 4053000 - (1530 + y / 3 - 290.24) / .18898
         assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
+
+
+def test_los_chocoyos_lamont_contacts_and_hemisphere():
+    beds = sections("los-chocoyos")
+    assert Decimal(beds["RC13-140"][0]["Lat"]) == -2 - Decimal("51.9") / 60
+    for key, top, base in [("RC13-140", 378, 379), ("V15-26", 474, 478),
+                           ("V20-18", 250, 252), ("RC10-265", 515, 516),
+                           ("G16", 543, 544), ("G17", 391, 392)]:
+        bed, = beds[key]
+        assert endpoints(bed) == (base - top, base - top)
+        assert f"{top}–{base} cm" in bed["Reference"]
+        assert bed["SequenceScope"] == "undifferentiated_distal"
+    assert Decimal(beds["P02"][0]["Thickness"]) == Decimal("6.5")

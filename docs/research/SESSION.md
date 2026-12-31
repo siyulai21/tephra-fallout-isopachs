@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
-## Handover on 30 December 2026 UTC · Wall, soil and lake evidence
+## Handover on 31 December 2026 UTC · Excavations and drill cores
 
-[36 readings added and Priyatnoye revised](../../data/audits/wall-and-core-checks.md). Kikai Single distal error rises on 56 of 72 measured sections. Seek independent offshore logs and investigate the Sōo cluster before extending that transect. Check Priyatnoye focusing with replicate cores. The 10.5–14 cm interval far exceeds the fitted 1.42 cm. The [B-Tm station alias](../../data/audits/B-Tm/two-phase/search.md) adds no core.
+[37 new sections and three corrections](../../data/audits/walls-and-drill-cores.md). Prioritize independent Satsuma sections to the south. Check the V10-49 lamina against the 1965 station table, the V10-50 flow-in boundary and the Aso-4 contacts at Sakasayachi. Verify recovery of the lower Saltair bed before using any exact thickness. Chalfant and Payson still lack separate, uniquely located fall totals.
 
-## Handover on 30 December 2026 UTC · Ash intervals and sample windows
+## Handover on 31 December 2026 UTC · Deception Island 1970
 
-[23 added, eight refined, one withdrawn](../../data/audits/ash-interval-checks.md). Satsuma is sensitive to clustered excavation walls. Seek independent southeast profiles and precise Yamanokuchi stake control. At Shikotsu reopen S139 only with an independent primary log or an explicit GSJ source tie. The Hudson pit correlations share one sampled bed.
+[37 cumulative sections](../../data/audits/deception-island-1970/README.md). Verify Frei’s 1–2 cm against Bellingshausen’s 1 mm. Omitting Frei cuts volume from 0.0445 to 0.0234 km³. Seek primary bed widths on Livingston and dated Bransfield logs. G04 needs a clearer BAS Fig. 29.
 
 ## Session cadence
 

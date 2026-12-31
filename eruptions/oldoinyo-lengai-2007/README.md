@@ -4,18 +4,17 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007/Single) · **0.02351 km³** · 174 sections, including 158 complete logs and 16 lower bounds. The segmented exponential beyond 2 cm contributes 58.6%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#oldoinyo-lengai-2007/Single) · **0.01762 km³** · 174 sections, including 158 complete logs and 16 lower bounds. The segmented exponential beyond 2.38 cm contributes 54.6%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 104 / 104 | 0.417 | 0.482 |
-| Spatial blocks · minimum | 16 / 16 | 0.462 | 0.734 |
-| Spatial blocks · range | 52 / 52 | 0.414 | 0.447 |
-| Spatial blocks · upper | 2 / 2 | 0.693 | 0.693 |
+| Spatial blocks · measured | 104 / 104 | 0.417 | 0.480 |
+| Spatial blocks · minimum | 16 / 16 | 0.442 | 0.731 |
+| Spatial blocks · range | 54 / 54 | 0.424 | 0.456 |
 | Outer quarter · measured | 15 / 15 | 0.306 | 0.311 |
-| Outer quarter · minimum | 8 / 8 | 0.217 | 0.687 |
+| Outer quarter · minimum | 8 / 8 | 0.216 | 0.686 |
 | Outer quarter · range | 21 / 21 | 0.400 | 0.463 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.

@@ -408,11 +408,11 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including Yatsugatake, Yamato Bank, the Kairei and Mirai cores and the Nojiri host limit · 134 sites",
+        "target": "Aso-4 fallout including Yatsugatake, Yamato Bank, the Kairei and Mirai cores, the Nojiri host limit and the Tokuji remnant · 135 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
-      "file": "inputs/aso-4-umagaeshi-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/umagaeshi-provenance.json",
+      "file": "inputs/aso-4-u1436-fitting.csv",
+      "audit": "audits/Aso-4/occurrence-review/u1436-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
         {
@@ -593,7 +593,7 @@
           "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea"
         }
       ],
-      "reported_file": "inputs/aso-4-umagaeshi-reported.csv",
+      "reported_file": "inputs/aso-4-u1436-reported.csv",
       "archive_evidence": "audits/Aso-4/occurrence-review/archive-pacific.json",
       "phases_file": "inputs/aso-4-phases.csv"
     },
@@ -1066,7 +1066,7 @@
       "presentation": {
         "title": "Mount Pinatubo, 1991",
         "age": "June–July 1991 CE",
-        "target": "Preserved A–D fallout · 271 sites including three airfield minima",
+        "target": "Preserved A–D fallout · 273 survey sites including two farm pits and three airfield minima",
         "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
       },
       "file": "inputs/pinatubo-1991-layer-c-expanded-fitting.csv",
@@ -2694,7 +2694,7 @@
       "presentation": {
         "title": "Mount St. Helens eruption",
         "age": "18 May 1980",
-        "target": "May 18 fallout including cooperative weather stations, preserved Cascade and lake beds and conditional forest-soil ceilings",
+        "target": "May 18 fallout including weather stations, forest plots, gull colonies, Cascade and lake beds and conditional soil ceilings",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
       "file": "inputs/mount-st-helens-1980-freezer-fitting.csv",
@@ -2873,13 +2873,13 @@
       "presentation": {
         "title": "Taupō eruption",
         "age": "232 CE",
-        "target": "Preserved fallout including late ash, Galatea School, Tongariro, Lake Pupuke, Wairoa, Puruki and Kaingaroa ceilings",
+        "target": "Preserved fallout including probable late ash at Lake Tūtira, the Waihau peat section, Lake Pupuke, Wairoa, Puruki and Kaingaroa ceilings",
         "age_source": "https://doi.org/10.1177/0959683611425551"
       },
-      "file": "inputs/taupo-232-expanded-fitting.csv",
-      "reported_file": "inputs/taupo-232-expanded-reported.csv",
+      "file": "inputs/taupo-232-barker-fitting.csv",
+      "reported_file": "inputs/taupo-232-barker-reported.csv",
       "phases_file": "inputs/taupo-232-phases.csv",
-      "audit": "audits/taupo-232/hikurangi-provenance.json",
+      "audit": "audits/taupo-232/barker-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/taupo-232/archive-sites.json",
       "previous_inputs": [
@@ -3387,7 +3387,7 @@
       "presentation": {
         "title": "Tajogaite eruption, La Palma",
         "age": "19 September–13 December 2021",
-        "target": "Ash and lapilli at 285 sites · three additional sections",
+        "target": "Ash and lapilli at 286 sites · four additional sections",
         "age_source": "https://doi.org/10.5479/si.GVP.BGVN202202-383010"
       },
       "file": "inputs/tajogaite-2021-expanded-fitting.csv",
@@ -5487,13 +5487,13 @@
       "presentation": {
         "title": "Glacier Peak, G eruption (USA)",
         "age": "13,710–13,410 cal yr BP",
-        "target": "Primary airfall of the Glacier Peak G eruption, including both beds at Marias Pass",
+        "target": "Glacier Peak G fallout, both beds at Marias Pass and a tentative interval at Moss Lake",
         "age_source": "https://doi.org/10.1016/j.yqres.2008.11.003"
       },
-      "file": "inputs/glacier-peak-g-fitting.csv",
-      "reported_file": "inputs/glacier-peak-g-reported.csv",
+      "file": "inputs/glacier-peak-g-moss-fitting.csv",
+      "reported_file": "inputs/glacier-peak-g-moss-reported.csv",
       "phases_file": "inputs/glacier-peak-g-phases.csv",
-      "audit": "audits/glacier-peak-g/provenance.json",
+      "audit": "audits/glacier-peak-g/moss-provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false
     },
@@ -5622,6 +5622,54 @@
       "reported_file": "inputs/katla-1918-reported.csv",
       "phases_file": "inputs/katla-1918-phases.csv",
       "audit": "audits/katla-1918/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false
+    },
+    {
+      "name": "Atitlán, Los Chocoyos",
+      "slug": "los-chocoyos",
+      "presentation": {
+        "title": "Los Chocoyos (Atitlán caldera, Guatemala)",
+        "age": "79.5 ± 3.4 ka",
+        "target": "H Plinian fall and undivided fallout including possible co-ignimbrite and late ash",
+        "age_source": "https://doi.org/10.1038/s43247-025-02095-6"
+      },
+      "file": "inputs/los-chocoyos-lamont-fitting.csv",
+      "reported_file": "inputs/los-chocoyos-lamont-reported.csv",
+      "phases_file": "inputs/los-chocoyos-phases.csv",
+      "audit": "audits/los-chocoyos/lamont-provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false
+    },
+    {
+      "name": "Long Valley, Bishop Tuff",
+      "slug": "bishop-tuff",
+      "presentation": {
+        "title": "Bishop Tuff (Long Valley caldera, California, USA)",
+        "age": "764.8 ± 0.6 ka",
+        "target": "F1–F9 fallout and undivided Bishop ash, including possible co-ignimbrite fallout",
+        "age_source": "https://doi.org/10.1073/pnas.1709581114"
+      },
+      "file": "inputs/bishop-tuff-fitting.csv",
+      "reported_file": "inputs/bishop-tuff-reported.csv",
+      "phases_file": "inputs/bishop-tuff-phases.csv",
+      "audit": "audits/bishop-tuff/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false
+    },
+    {
+      "name": "Deception Island 1970",
+      "slug": "deception-island-1970",
+      "presentation": {
+        "title": "Deception Island, August 1970 (South Shetland Islands, Antarctica)",
+        "age": "12–13 August 1970",
+        "target": "Combined ash and lapilli fall from Goddard Hill and Telefon Bay vents",
+        "age_source": "https://nora.nerc.ac.uk/id/eprint/509208/"
+      },
+      "file": "inputs/deception-island-1970-fitting.csv",
+      "reported_file": "inputs/deception-island-1970-reported.csv",
+      "phases_file": "inputs/deception-island-1970-phases.csv",
+      "audit": "audits/deception-island-1970/provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false
     }

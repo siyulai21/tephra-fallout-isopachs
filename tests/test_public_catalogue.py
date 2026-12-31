@@ -398,6 +398,24 @@ def test_atlas_relief_files_and_mercator_registration():
         assert spans == sorted(spans, reverse=True)
 
 
+def test_atlas_rejects_unassigned_or_overlapping_volcanoes(monkeypatch):
+    from scripts import atlas_volcanoes as registry
+
+    positions = {"a": [12, 34], "b": [12, 34]}
+    monkeypatch.setattr(registry, "SERIES", {})
+    monkeypatch.setattr(registry, "SINGLETONS", ("a",))
+    with pytest.raises(ValueError, match="Update scripts/atlas_volcanoes"):
+        registry.volcano_assignments(positions)
+    monkeypatch.setattr(registry, "SINGLETONS", ("a", "b"))
+    with pytest.raises(ValueError, match="Overlapping"):
+        registry.volcano_assignments(positions)
+    monkeypatch.setattr(registry, "SERIES", {"Caldera": ("a", "b")})
+    with pytest.raises(ValueError, match="Duplicate"):
+        registry.volcano_assignments(positions)
+    monkeypatch.setattr(registry, "SINGLETONS", ())
+    assert registry.volcano_assignments(positions) == {"a": "Caldera", "b": "Caldera"}
+
+
 def test_lazy_atlas_matches_verified_exports(catalogue):
     docs = export.DOCS
     _, sites, _, sources, tables = catalogue
@@ -698,6 +716,17 @@ const groups = volcanoGroups(index.events);
 assert.equal(JSON.stringify(index.events), original);
 assert.deepEqual(groups.flatMap(g => g.events.map(e => e.slug)).sort(), index.events.map(e => e.slug).sort());
 const groupFor = slug => groups.find(g => g.events.some(e => e.slug === slug));
+assert.equal(groupFor("atitlan-w").name, "Atitlán caldera");
+assert.equal(groupFor("atitlan-w"), groupFor("los-chocoyos"));
+for (const [name, slugs] of [
+  ["Nisyros", ["nisyros-lower-pumice", "nisyros-upper-pumice"]],
+  ["Deception Island", ["deception-island-1967", "deception-island-1969", "deception-island-1970"]],
+  ["Montagne Pelée", ["pelee-p1", "pelee-p2", "pelee-p5"]]
+]) {
+  const group = groupFor(slugs[0]);
+  assert.equal(group.name, name);
+  for (const slug of slugs) assert.equal(groupFor(slug), group);
+}
 assert.equal(groupFor("glacier-peak-b").name, "Glacier Peak");
 assert.equal(groupFor("glacier-peak-b"), groupFor("glacier-peak-g"));
 for (const [a,b] of [["fuji-1707","fuji-omuro"], ["sakurajima-anei","sakurajima-p7"],

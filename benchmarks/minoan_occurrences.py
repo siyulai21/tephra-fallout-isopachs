@@ -118,8 +118,18 @@ def verify(publisher_workbook=None):
     assert stations.keys() == {"K23-060", "K23-061", "K23-062", "K23-063", "K23-087"}
     teos, = rows(AUDIT / "teos.csv")
     assert teos["Core"] == "Teos-2018-02" and teos["EvidenceID"] == "D26-129"
+    split_log = AUDIT / "vema.csv"
+    assert digest(split_log) == marine["source_sha256"][str(split_log.relative_to(ROOT / "data"))]
+    vema = {r["EvidenceID"]: r for r in rows(split_log)}
+    assert vema.keys() == shifts.keys()
     for row, before in zip(rows(survey), latest.values(), strict=True):
         key = before["EvidenceID"]
+        if key in vema:
+            split = vema[key]
+            for field in ("Lon", "Lat", "Kind", "Thickness", "Limit_cm"):
+                assert before[field] == split["Prior_" + field]
+            assert row == {field: split[field] for field in before}
+            continue
         if key in stations:
             station = stations[key]
             assert (before["Lon"], before["Lat"]) == (station["prior_lon"], station["prior_lat"])

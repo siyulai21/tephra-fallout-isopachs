@@ -1,5 +1,17 @@
 # B-Tm in the Japan Basin and northern Japan
 
+## Noboribetsu trench · 31 December 2026
+
+**BT-NOB05 adds 1 cm of undivided B-Tm.** [Goto et al. (2013)](https://doi.org/10.18940/kazan.58.3_461), [§§4–5, pp. 462–466, Figs. 2, 4 and 5](https://www.jstage.jst.go.jp/article/kazan/58/3/58_KJ00008912766/_pdf/-char/ja#page=6), dug one 6.3 m trench on 24–25 November 2005. A fine white bed with fresh glass lies between 5 cm of soil over Nb-d and 4 cm of soil beneath Nb-c. Its refractive-index modes at 1.510 and 1.520 support the identification. The 58% and 42% analytical frequencies cannot partition thickness. Treat the bed as locally complete between soils, with unknown pulse contributions. Ot-20 immediately under Nb-c dates bulk soil above B-Tm to 1080 ± 40 conventional radiocarbon years BP, 930–1060 cal BP as published. The date provides stratigraphic context only.
+
+**Two sections.** [JMA, Kuttara pp. 29–32](https://www.jma.go.jp/jma/kishou/shingikai/ccpve/CORE/kentou_matome_H28.pdf#page=31), §4 explicitly places the October 2015 borehole about 100 m northeast of the trench. Keep its own 1 cm layer at 4.95 m under jma-V105. From the registered 42°30′17.1″ N, 141°08′59.7″ E go 100 m at 225° on WGS84 to obtain **42.504113 N, 141.149056 E**. Allow about 100 m for direction, rounded offset and the trench footprint. This lies 285 m at 36° from the [GSI 大湯沼 point](https://msearch.gsi.go.jp/address-search/AddressSearch?q=大湯沼), consistent with the reported 200 m northeast of a 115 × 210 m lake. Test omission of the trench and of both nearby sections together.
+
+The [172 sites](../../../inputs/b-tm-shimokita-reported.csv) include 86 measurements, 36 intervals, 34 minima and 16 ceilings. The [180 readings](../../../inputs/b-tm-phases.csv) represent 134 complete and 38 partial sections. [Field row](japan.csv) · [Hashes](shimokita-provenance.json) · [Prior reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e6842e21631ebd78e144950b6192d41cc0216a5b/eruptions/b-tm)
+
+**Checks.** CiNii and J-STAGE searches included 登別 大湯沼 トレンチ, クッタラ B-Tm, 倶多楽 日和山東, 白頭山 層序 and 津軽 B-Tm. The [71 shallow trenches](https://doi.org/10.18940/kazan.60.2_241) target Nb-a over Us-b and give no B-Tm reading. [Nara et al. (2021), p. 119](https://doi.org/10.2343/geochemj.2.0619) confirm the existing OG12-2 71–72 cm bed above To-a at 77–79 cm. Their [later glass comparison](https://doi.org/10.14862/geochemproc.72.0_106) gives no new thickness at Ogawara or Shiriyazaki. [Komagatake Loc. 9, p. 194](https://doi.org/10.4116/jaqua.43.189) has B-Tm but the 7 cm refers to Ko-g.
+
+At [十三盛, Ono et al. (2012), pp. 323–326](https://doi.org/10.4116/jaqua.51.317), J1′ is white ash with 98% glass at the base of a soil. Units A–C in Fig. 7 describe the older lahar. Retain one occurrence pending trench contacts. [Maruyama (2011), Table 4 and Fig. 2](https://hirosaki.repo.nii.ac.jp/records/4580) groups 148 archaeological sites with To-a or B-Tm and explicitly omits thickness from the classification. The regional 5–10 cm annotation cannot supply individual readings. The paper desk reported on the [GH93-816 request](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506#issuecomment-8238603781) that the [Nakajima & Kanai (2000)](https://doi.org/10.1016/S0037-0738%2800%2900059-2) preview puts T5 above B-Tm but leaves contact disturbance unresolved. Keep the apparent 3 cm at GH93-816.
+
 ## Peat separating B-Tm from Towada-a · 30 December 2026 UTC
 
 At [Yabitsuyachi](pollen.md), the [Neotoma 15709 download](https://api.neotomadb.org/v2.0/data/downloads/15709) records peat at **52–54 cm** between B-Tm at 50–52 cm and To-A at 54–60 cm. Chronology 8342, control 34146, gives midpoint 53 cm, thickness 2 cm and GaK-9206, 1,450 ± 190 conventional radiocarbon years BP. This separate peat sample supports the bed boundary. Its age does not independently date the ash. Retain one 2 cm undivided fall.
@@ -12,7 +24,7 @@ The [Japanese Pollen Database](https://api.neotomadb.org/v2.0/data/datasets?data
 
 [New field entry BT-SHZ](japan.csv) · [Survey](../../../inputs/b-tm-shimokita-reported.csv) · [Phase register](../../../inputs/b-tm-phases.csv) · [Receipt](shimokita-provenance.json) · [Previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/bc668d4cfdefa149d81eab314831263e3f8a2b1a/data/audits/B-Tm/two-phase) · [Results](../../../../eruptions/b-tm/README.md)
 
-The current survey has **170 sections**, with 84 measurements, 36 ranges, 34 minima and 16 ceilings. There are 132 complete sections and 38 partial. The 178 phase rows still include 15 direct P1 and 28 direct P2 readings. The new ash bed gives one undivided local width. The checks at GH93-816 leave its apparent width unchanged. Results in the earlier field notes below refer to those editions.
+The Shizukari survey had **170 sections**, with 84 measurements, 36 ranges, 34 minima and 16 ceilings. There are 132 complete sections and 38 partial. The 178 phase rows still include 15 direct P1 and 28 direct P2 readings. The new ash bed gives one undivided local width. The checks at GH93-816 leave its apparent width unchanged. Results in the earlier field notes below refer to those editions.
 
 ### White ash in peat
 

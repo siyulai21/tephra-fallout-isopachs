@@ -1,6 +1,8 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[The Futagozuka review](futagozuka.md) adds 15 readings at eleven sections to the [Ōsumi excavations](osumi.md). The current [phase table](../../inputs/kikai-akahoya-phases.csv) includes [five more Sōo profiles](../soo-trenches.md) for 535 readings at 386 sections.
+[Seventeen scaled intervals at Ishibachidani A, Funasako and Takayoshi B](ishibachidani.md) bring the [phase register](../../inputs/kikai-akahoya-phases.csv) to 590 readings at 440 sections, 148 complete and 292 partial. Seven preserve opening pumice. The 189-site survey stays fixed. [Current receipt](osumi-provenance.json) · [Marine recheck](ishibachidani.md#expedition-346)
+
+[Komaki, Anraku-Komaki B and west Mikaeri](futagozuka.md#shibushi-and-kanoya) add eight observations at seven sections. The [phase table](../../inputs/kikai-akahoya-phases.csv) then had 573 readings at 423 sections, 148 complete and 275 partial. The 189-station opening survey stays fixed. [Receipt](osumi-provenance.json) · [Earlier excavation logs](futagozuka.md)
 
 [Nine new sections in the Kagoshima excavations](excavations.md) add 19 readings to the [phase register](../../inputs/kikai-akahoya-phases.csv). [Model comparison](../field-sections-2026-12-30.md).
 
@@ -16,7 +18,7 @@
 
 The [Okinawa Trough piston cores](okinawa.md) add two complete distal K-Ah beds, 20 and 80 cm, to the whole-eruption register. They leave the opening Unit A survey unchanged. See the [omission and ceiling tests](okinawa.md#sensitivity-of-the-whole-eruption-fit) before using the volume.
 
-[Hosoike](hosoike.md) adds two more distal interbeds at a shared moor location. The current register has 131 complete local sections and 216 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+[Hosoike](hosoike.md) adds two more distal interbeds at a shared moor location. The Shinji edition had 131 complete local sections and 216 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
 **189 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima, 10 intervals and [one conditional ceiling at Yanagisako](kumano.md#two-beds-at-one-excavation). It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 

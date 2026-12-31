@@ -1,10 +1,100 @@
 # Hudson, 8–15 August 1991
 
-**Current survey, 30 December 2026 UTC.** The [register](../../inputs/hudson-1991-phases.csv) has 164 rows at 144 sections, 103 complete and 41 partial. The [reported survey](../../inputs/hudson-1991-fissure-reported.csv) and [fitting survey](../../inputs/hudson-1991-fissure-fitting.csv) include 139 sites with 101 measurements, four intervals, 32 minima and two conditional ceilings. Keep five interim accounts separate from that survey. In the section analysis four still supply minima, and the fifth has no whole-deposit bound. [77 remaining archive sites](archive-epma.json) · [Source and edition hashes](fissure-provenance.json) · [Reconstruction](../../../eruptions/hudson-1991/README.md) · [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
+**Current survey, 30 December 2026 UTC.** The [register](../../inputs/hudson-1991-phases.csv) has 176 rows at 156 sections, 103 complete and 53 partial. The [reported survey](../../inputs/hudson-1991-fissure-reported.csv) and [fitting survey](../../inputs/hudson-1991-fissure-fitting.csv) include 151 sites with 101 measurements, four intervals, 44 minima and two conditional ceilings. Keep five interim accounts separate from that survey. In the section analysis four still supply minima, and the fifth has no whole-deposit bound. [77 remaining archive sites](archive-epma.json) · [Source and edition hashes](fissure-provenance.json) · [Reconstruction](../../../eruptions/hudson-1991/README.md) · [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#hudson-1991)
+
+## Aysén forest and farm surveys
+
+**30 December 2026 UTC.** [Twelve additional localities](aysen-fields.csv) bring the phase assignments to 62 certain, 45 ambiguous and 69 unknown. Each new section documents one fall. Use a single thickness or interval for that fall, and only its lower endpoint as a conditional minimum for both falls combined. No author excludes all other local deposition. `certain` describes which fall the investigator identified. It says nothing about the accuracy of the position or the preservation of the bed. No correction for compaction, drift or slope was applied. Compare with the [preceding register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e87287a3bf1849606043726292f3d9f1a0daee2c/data/inputs/hudson-1991-phases.csv).
+
+### Estero el Alto
+
+[Flores Haltenhoff (2017)](https://hdl.handle.net/11594/2614), pp. 6–7, 11, 19–20 and Fig. 3.1, reports **32–59 cm, median 39 cm** of the coarse 1991 horizon over finer paleosol. The author identifies the second fall at this site. The 5–10 mm number is pumice grain size. The five 29.5 ± 2.5 cm cores per horizon were hydraulic specimens taken outside the basin. Neither gives another bed thickness.
+
+* H91-EA17 represents one 5,900 m² headwater basin on a tributary of Río Ibáñez. Convert 46°15′26″ S, 72°23′43″ W as WGS84. The published 58 km SE compares with 59.52 km from the catalogue vent. The 1,020 m elevation compares with 1,025 m at pixel (77, 5) of the [Terrarium elevation tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1224/2643.png), origin at top left, `256R + G − 32768`. Nearest prior survey site K33 is 15.59 km away and nearest unused archive position K37 is 11.17 km away. Distances here use a 6,371 km sphere.
+* Section 2.2 says **19 augered pits** to bedrock. Section 3.1 and the plot have **20 sites**, with no key connecting the slope observations to the plan numbers. Plotting the recent horizon gives approximately 27–110 cm across all slopes. The discrepancy with the printed range matters. Steep sites may have received material from upslope even under the mature beech canopy. The author discusses changes above 23–27° and possible early movement.
+* To check the printed summary privately, open [PDF page 17](https://repositorio.udec.cl/server/api/core/bitstreams/11e1f419-489e-418c-b4d9-0ce637011f39/content#page=17) in PyMuPDF. Use the centres of the 20 open and 17 filled circular paths in Fig. 3.1b, excluding the two legend symbols. In upper-left page points, slope in degrees is `50(x−365.0826)/(524.3001−365.0826)` and depth in cm is `200(497.8123−y)/(497.8123−383.7064)`. Round both to integers. The gentle cluster at 3–16° gives recent depths 32, 34, 36, 37, 38, 39, 41, 43, 43, 44, 59 and paleosol depths 118, 121, 121, 123, 125, 130, 139, 161. Both published ranges and medians (39 and 124) match exactly. The slope selection is inferred. Widening it to 22° admits 28 cm. Retain one printed interval conditional on local preservation. A weaker 28 cm minimum or omission tests this assumption.
+
+### The two farm surveys
+
+[Besoain, Ruiz & Hepp (1995), Agricultura Técnica 55, 204–219](https://oes.chileanjar.cl/files/V55I3%20-%204A02_es.pdf) separate the northern ash of **8 August** (16 hours) from the second eruption beginning on 11 August, peaking on 12 August and declining from 15 August (pp. 204–205). The English summary's 08.09.91 conflicts with this chronology. All five northern samples and 12 of 26 southern samples were selected for study. Table 2, p. 210, reports bulk SiO₂ values of 51.4, 52.6, 52.8, 51.9 and 53.2 wt% for 1a–5a versus 58.4–62.7 for the seven southern analyses. This supports the authors' division into two groups. Neither the chemistry nor thicknesses identify internal Phase II units.
+
+**Northern sites, Phase I.** Tables 2–5 fix the first five names. Pages 208 and 211 explicitly assume 1 mm corresponds to 10 t/ha. Dividing the authors' own approximate loads in t/ha by 100 recovers their thickness estimates in cm. Site-specific values take precedence over the 3–4 mm average given for the intermediate area. The loads are dependent on thickness and supply no extra observations.
+
+| Sample | Locality | t/ha, p. 211 | Decision |
+|---|---|---:|---|
+| 1a | Baguales | 60–70 | BR1A, 0.6–0.7 cm. See the map conflict below. |
+| 2a | Torreones | 40–60 | BR2A, 0.4–0.6 cm. Table 8 agrees. Possible admixture of soil, p. 207. |
+| 3a | Viviana | 30 | BR3A, 0.3 cm. |
+| 4a | Chacabuco | 80 | Already PC. Pages 204, 208 and 217 give 7, 7–8 and 10 mm. No distinct farm position. Retain the earlier 5–7 mm account. |
+| 5a | Coihaique | 5 | BR5A, 0.05–0.1 cm. Called trace on p. 208, quantified again in Table 8 and rounded to 1 mm on p. 217. Organic soil admixture on p. 211 makes this a weak estimate. |
+
+**Southern sites, Phase II.** Page 212 explicitly dates Fig. 5 to ten days after 12 August, about **22 August 1991**. The left axis measures thickness. The right axis estimates load. The printed density unit in the caption is inconsistent with p. 211 and the tabulated loads. Use the cm scale directly. Fig. 5 station numbers run in traverse order and **differ from Table 3 sample numbers**. Join by name. The table below covers every bar. The numeric suffix after BR is the traverse station.
+
+| Fig. 5 | Site | Table 3 | Decision and cross-check |
+|---|---|---|---|
+| 1 | Cruce Castillo | 4 | BR01, 2–3 cm. Distinct junction 7.15 km from the villa at station 23. |
+| 2–3 | km 110, 115 | — | Both about 3 cm. No secure 1991 road datum. |
+| 4 | Puerto Ibáñez | 6 | About 4 cm, also p. 212 and 400 t/ha in Table 8. Fig. 6a gives 4–5 cm. Retain N04, 4.5 cm. |
+| 5 | Chile Chico | 2, 7, 26 | About 10 cm. Table 8 gives 1,000 t/ha twice. The farm numbers vary among tables. No defensible separation of the bar from the existing town observations. |
+| 6 | Bahía Jara | 9 | BR06, 10 cm on p. 217 and 1,000 t/ha in Table 8. |
+| 7–8 | km 15, 40 | — | About 7.5 and 5 cm. Uncertain road origin. Compare B07 and B08. |
+| 9 | Fachinal | 17 | BR09, about 5 cm, also 500 t/ha in Table 8. |
+| 10–11 | Mallín Grande, Puerto Guadal | 24, — | About 2 and 1 cm versus 0.9 and 2 cm at N03 and N08. No separate positions. |
+| 12–13 | km 225, 220 | — | No readable bar at 12. No zero or threshold inferred. About 1.5 cm at 13, road datum unresolved. |
+| 14 | Murta | 18 | About 2 cm versus 2.5 at N06. Possible soil mixing. |
+| 15 | Traihuanca | — | BR15, 2–3 cm. |
+| 16 | km 169 | — | About 5 cm. Road datum unresolved. |
+| 17 | Río Cofré | 12 | BR17, 10.5–15 cm. Enclose the 10.5–11.5 cm graphic reading and the 15 cm Bajada Cofré account on p. 212. Treat as one locality, with uncertain equivalence and snow interlayers (Fig. 6b). |
+| 18 | km 155 | — | About 30 cm. Road datum unresolved. |
+| 19 | Río Cajón | — | BR19, 62–63.5 cm. Early field reading, possibly the area revisited at K17. |
+| 20 | km 132 | — | About 27 cm. Road datum unresolved. |
+| 21 | Río Manso | 8 | BR21, about 17 cm. Table 8 gives 1,700 t/ha at “Puerto Manso”. Tables 3 and 7 support the river and bridge identification. |
+| 22 | km 105 | — | About 5 cm. Road datum unresolved. |
+| 23 | Villa Castillo | 21 | About 3 cm and 300 t/ha in Table 8. Page 217 gives 5 cm, agreeing with N05. |
+
+For a private graphical check use PyMuPDF `doc.extract_image(101)["image"]` on the hashed scan, page 9, native 1488 × 2075 pixels. Place the cursor or a small crosshair at each paired x and y below, in order from station 1 to 23, origin at top left. Compare the top horizontal stroke of each bar with the ticks, excluding text and vertical edges.
+
+```text
+x  158 179 200 222 243 264 285   307 328 349 370 392 413 434    455    477 498    519 540 562    583    604    625
+y  1619.5 1617 1617 1613 1586 1586 1597.5 1608 1608 1622 1626 — 1624 1621.5 1618.5 1608 1581.5 1495 1347 1508.5 1554.5 1607.5 1616
+```
+
+Scale in cm as `65(b−y)/(b−t)` with baseline b = 1630.5 ± 0.5 px, tick t = 1337.5 ± 1 px and y ± 1 px. For graphical readings alone take the extrema and round outwards to half cm. BR19 gives 62.45–63.33 before rounding. These ranges cover interpretation of the strokes. They cannot quantify field variation, erosion, compaction or mixing.
+
+### Where the measurements can be placed
+
+The [ledger](aysen-fields.csv) gives longitude first. Farm positions are **locality estimates** with errors potentially several km or more. No farm GPS coordinates were recovered. The [1982 census](https://bibliotecadigital.ciren.cl/handle/20.500.13082/17635), PDF pp. 57, 63, 69 and 83, records Alto Baguales, Villa Los Torreones, Bahía Jara, Fachinal and Viviana. Choose road access or a bridge in the named sector where possible. Retain town points for Coihaique and Fachinal. No thickness, contour or fitted surface was used to choose a location.
+
+| ID | Position evidence | Nearest preceding survey position and distance in km |
+|---|---|---|
+| BR1A | X-580 start, Villa Baguales on Ruta 240, road 123801 | PA 46.96 |
+| BR2A | X-572 west end at Ruta 240, road 123792. The other end is also in Los Torreones. | PA 21.49 |
+| BR3A | X-570 start at Ruta 240, Viviana Sur access, road 123699 | PA 17.32 |
+| BR5A | GeoNames 3894426, Coyhaique | PA 52.40 |
+| BR01 | X-65 start at Ruta 7, road 123579, turnoff toward Puerto Ibáñez | N05 7.15 |
+| BR06 | X-763 end at Bahía Jara, road 123741, land access instead of the bay centre | C-CCL3_01 2.75 |
+| BR09 | GeoNames 3889640, Fachinal, also served by X-765, road 123761 | B08 4.99 |
+| BR15 | Ruta 7 Puente Traihuanca, bridge 71P40005 | N06 15.42 |
+| BR17 | Ruta 7 Las Ovejas, 71P40004, watercourse DESLAGCOFRE. Approximate Bajada sector. | K27 4.97 |
+| BR19 | X-726 start at Ruta 7 toward Pasarela Río Cajón (road 123750, bridge 71P40059). Puente El Cajón 71P10024 crosses Río El Blanco. | K17 0.78 |
+| BR21 | Ruta 7 Puente Manso, 71P40002 | K33 11.42 |
+
+**Map disagreement.** Check Fig. 1 on PDF page 2 (image object 5, 2563 × 3304). Interpolate between 45° and 46° S at y = 1074, 1589 and between 73° and 72° W at x = 1303, 1692 in the north and 1306, 1690 in the south. Using the same origin, Hudson at (1324,1550), Chacabuco at (1376,1308), Coihaique at (1674,1350) and Villa Castillo at (1646,1632) miss the catalogue or named points by about 3.0, 1.4, 4.7 and 4.8 km respectively. The 1a circle at (1407,1283) instead falls near Puerto Aysén, about **50 km** from the named Baguales. The 2a and 3a circles at (1510,1270) and (1550,1286) also reverse the order of the two road accesses. GeoNames places Río Baguales (3898996) within 1 km of the X-580 access. The repeated sample names in the caption and tables take priority over the schematic. A competing interpretation puts BR1A near (−72.735, −45.406), only 3.4 km from PA. Do not use both positions or infer a gradient from their difference.
+
+**Dependence.** BR19 records fresh ash in August 1991. K17 is a later, subdivided 54 cm exposure in 2005 near [RI4](#juncal-alto-and-río-ibáñez). The surveys and dates are distinct but may sample the same road reach. Evaluate omission of BR19 and avoid treating the 8–10 cm difference as a compaction estimate. Archive-only K22, K25 and K38 lie about 1.61, 0.26 and 0.88 km from BR15, BR17 and BR21. These later samples have no direct station identifiers linking them to the early survey. Do not transfer depths between them.
+
+**Coordinate replay.** On 30 December 2026 the Chilean Ministerio de Obras Públicas, Dirección de Vialidad, [roads](https://rest-sit.mop.gob.cl/arcgis/rest/services/VIALIDAD/Red_Vial_Chile/MapServer/3) and [bridges](https://rest-sit.mop.gob.cl/arcgis/rest/services/VIALIDAD/Puentes/MapServer/0) layers returned 201 and 184 features. Append `/query?f=json&outFields=%2A&geometry=-72.85%2C-46.75%2C-71.62%2C-45.20&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&geometryPrecision=5&where=1%3D1&returnGeometry=true&spatialRel=esriSpatialRelIntersects` for roads. Replace the envelope with `-72.84%2C-46.75%2C-71.62%2C-45.2` for bridges. Read the indicated endpoint by OBJECTID or bridge point by CODIGO_PUENTE, rounding to 0.001°. [GeoNames Chile](https://download.geonames.org/export/dump/CL.zip) coordinates retain source precision. [Response hashes](fissure-provenance.json) identify the versions used. These live services can change.
+
+For a modern land check, sample the [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221) Map band using `gdallocationinfo -wgs84 -valonly` at the ledger points, tile S48W075 except BR06 in S48W072. Classes in ledger order are 10, 50, 10, 10, 50, 30, 50, 60, 10, 10, 10, 10. None is open water, although the Manso bridge is close to water. This only tests the proxy positions. It cannot establish conditions at the sampling dates. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. WorldCover and GeoNames are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Source search and unresolved leads
+
+* Universidad de Concepción searches for `Hudson 1991`, `Hudson lapilli`, `Flores Haltenhoff`, `Estero el Alto`, `ladera tefra` and `respuesta hidrológica deposición` recovered the 2017 thesis. Its reference led to the [agricultural journal record](https://www.chileanjar.cl/abstractms.php?cmd=ABSTRACT&lang=ENG&id=733) and the complete scan. Neither the 2016 civil engineering thesis cited by Flores nor an individual depth-to-pit key was recovered. Further leads include Hepp, Kelm & Reid (2015) on Aysén geochemistry and Vogel, Hildebrand-Vogel & Godoy (1994) on forest response. The secondary 30–40 km sector discussed by Besoain et al., p. 216, cannot locate individual forest observations.
+* CIREN searches included `Hudson 1991 erupción`, `Bajada Cofré`, `Puente Cajón Aysén` and `Baguales Viviana Torreones`. [Stolpe, p. 71](https://bibliotecadigital.ciren.cl/handle/20.500.13082/33123) describes up to 50 cm of 1991 ash in the Río Cajón–Cerro Castillo sector. The sector is too broad to identify a second site or to impose a ceiling at BR19. CONICET searches included `Hudson espesor`, `Hudson 1991` and `ceniza Hudson`. The [San Julián sample](https://hdl.handle.net/11336/37629), §2.1, collected within hours 550 km SE, supports arrival but lacks a bed measurement. The [farm impact study](https://hdl.handle.net/11336/66182) uses Scasso et al. isopachs to estimate thickness. Neither provides a new field depth.
 
 ## Two grass pits at Laguna Serena
 
-**30 December 2026 UTC.** The [field log](../../sources/hudson-1991/terrestrial_measurements.csv) explicitly correlates the upper ash at LS_G02 and LS_G03 with sampled LS_G01. Infer a Phase II contribution at both, with I unresolved. The [22 correlations](horizon-links.csv) now rely on five sampled sections. The register has 50 certain, 45 ambiguous and 69 unknown assignments. No position, width, limit or section coverage changed.
+**30 December 2026 UTC.** The [field log](../../sources/hudson-1991/terrestrial_measurements.csv) explicitly correlates the upper ash at LS_G02 and LS_G03 with sampled LS_G01. Infer a Phase II contribution at both, with I unresolved. The [22 correlations](horizon-links.csv) now rely on five sampled sections. Before the Aysén additions the register had 50 certain, 45 ambiguous and 69 unknown assignments. No position, width, limit or section coverage changed.
 
 [Lawson, Cutler & Hiles (2024)](https://doi.org/10.17630/c8d9774d-e669-433e-9da7-53038c5c81d1) logged all three pits on 11 January 2020. Rows count the header. Row 26 describes a distinct coarse grey 1991 bed over 8–12 mm of finer grey ash tentatively assigned to 1971. Both were sampled. Row 27 explicitly compares the stratigraphy to LS_G01. Row 28 refers to both preceding pits. The change described in each comparison concerns the **older layer**, from 5–10 mm lenses across about half the area at LS_G02 to flecks on one face at LS_G03. No log says that older ash entered the measured upper bed. Keep the four faces in mm once per pit, with the source's integer rounding.
 

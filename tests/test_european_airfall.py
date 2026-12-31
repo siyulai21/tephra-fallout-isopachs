@@ -63,6 +63,17 @@ def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
                        Reference="Riede (2024), LSTbase row 327, Beug (1957). Profile II primary 5 cm only. "
                                  "Rotes Moor proxy from Profile I, https://doi.org/10.1594/PANGAEA.717623, "
                                  "allow 2 km. Exclude the mixed Profile I bed and secondary 7 cm.")
+        for core in read_csv(ROOT / "data/audits/Laacher-See/second-review/greifswald.csv"):
+            item = core["EvidenceID"]
+            if core["Survey"] == "no":
+                assert item == "BK4E" and item not in survey
+                continue
+            if core["Prior_lon"]:
+                assert (survey[item]["Lon"], survey[item]["Lat"]) == (core["Prior_lon"], core["Prior_lat"])
+                assert survey[item]["Thickness"] == core["Prior_cm"]
+            else:
+                assert item == "LST-460" and item not in survey
+            survey[item] = {k: core.get(k, "") for k in prior[0]}
         assert read_csv(ROOT / "data" / current[key]) == list(survey.values())
 
 

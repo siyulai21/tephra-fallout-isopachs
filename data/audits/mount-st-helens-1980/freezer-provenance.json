@@ -1,33 +1,32 @@
 {
   "cases": {
     "principal": {
-      "sha256": "834ccf66ecd29a0de4105b696aad5e34a9d47b6f4890ba638b28ed605f054c0f",
-      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only. Add conditional minima from Gasser Point west and Hidden Lake shallow, and place the earlier Hidden Lake deep observation on the western side of that profile. Use the full 1980 Elkprairie cover over a buried soil as a conditional upper limit on May 18 primary fallout."
+      "sha256": "e597211cd51eb420d8f13d776df7a8576bed4c4453a0afaf8c8ad89027dc369c",
+      "definition": "May 18 airborne blast, sustained plume and co-ignimbrite fallout. Retain conditional middle pumice minima at three Forest Service sections, excluding basal sand and surface ash. Include tentative lake markers from Killarney and Bells in Idaho. Include conditional minima on preserved 1980 ash at ten Goat Rocks pits. Early Mount Adams reading 50Ea is a partial observation carried separately in the phase table. Keep the two Hanford-area May 18 station estimates as undivided intervals. Hidden Lake deep provides one conditional preserved minimum in Idaho. Include the single upper St. Helens markers at Dismal and Rocky Ridge Lakes conditionally as May 18 beds. Interpret buried organic horizons with mixed 1980 ash as conditional ceilings on May 18 fallout in Washington and Idaho. Use the Wasku field estimate of 6 mm of 1980 ash in litter as a conditional May 18 minimum. Use 38 May COOP ash depth estimates as conditional local totals. Keep four interim readings in the phase register only. Add conditional minima from Gasser Point west and Hidden Lake shallow, and place the earlier Hidden Lake deep observation on the western side of that profile. Use the full 1980 Elkprairie cover over a buried soil as a conditional upper limit on May 18 primary fallout. Include Washington forest sites DP (conditional 1987 minimum) and DR and three May 18 colony estimates including two approximate reservoir positions."
     }
   },
   "accounts": "audits/mount-st-helens-1980/HEARD.md",
   "previous_audit": "audits/mount-st-helens-1980/paradise-provenance.json",
   "previous_revision": "094109b776db23369dcef6a4d796c50bb41f095d",
   "phase_register": "inputs/mount-st-helens-1980-phases.csv",
-  "phase_sha256": "c0179dbb60b67e220daf889e9527f314abe780909fa4be6b61e5d3f371f2aae2",
-  "fitting_sha256": "21067f52abe82d39cbd6328d1c5dab5d412912e98d70db71b1399ec0af89d5ec",
-  "rows_fitted": 345,
+  "phase_sha256": "a28b5265ffe866b03c83139305b378b4924f7ffd13f1f59d6166db23e438d1d9",
+  "fitting_sha256": "9dceedbcf7ccc83085f6e47fcc622841ace23c155fa47cdda8fb0653dcca7431",
+  "rows_fitted": 350,
   "reported_events": {
-    "measurement": 218,
-    "lower_limit": 98,
+    "measurement": 222,
+    "lower_limit": 99,
     "interval": 15,
     "upper_limit": 14
   },
-  "distinct_fitted_coordinates": 345,
-  "phase_rows": 362,
+  "distinct_fitted_coordinates": 350,
+  "phase_rows": 367,
   "section_counts": {
-    "complete": 246,
-    "partial": 106
+    "complete": 250,
+    "partial": 107
   },
   "prior_phase_sha256": "b66d440d76d02a3a0cb1e7531045d28a5f60205f3419e229eab2806eaed0ddab",
   "source_sha256": {
     "https://objects.lib.uidaho.edu/iwdl/iwdl-cda_bender_1991.pdf": "bc1219f68f0919550533e03185382b95512e12b9ad2f3841a9212919e0d4864c",
-    "https://doi.org/10.3133/ofr801078": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b",
     "https://research-information.bris.ac.uk/ws/files/44261542/Eychenne_et_al_JGR.pdf": "a9ef780588c84d0ad4c0b7a2ec3c9bbe0a4a39f2ffd49087a251081e6621666b",
     "https://glaciers.pdx.edu/Thesis/Heard/Heard_MSThesis_May2012.pdf": "2c7d79793ab701168c0b85ad5d280794c606fdd4ff4bf2481c771dc610994d11",
     "https://www.pure.ed.ac.uk/ws/files/75512092/75511960._Dugmore.pdf": "ac8d048e7f8a208d806d50dde4c9ac34fb18065c0f3af4ac87145cbeb1113788",
@@ -53,14 +52,28 @@
     "https://epqs.nationalmap.gov/v1/json?x=-121.2505638&y=46.3377802&wkid=4326&units=Meters&includeDate=true": "8454a2fd8c0c78ddb367653cffb4f36b43018cea6db8c3f8341ddf1aed80293e",
     "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_W123_00_DEM/Copernicus_DSM_COG_10_N46_00_W123_00_DEM.tif": "3f4a235346ab1c1e3abf5c31f35cd9216af7269a965af55299ab66e2abd14c9a",
     "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_W122_00_DEM/Copernicus_DSM_COG_10_N46_00_W122_00_DEM.tif": "8f3c1e2957879151d5e9a2018725d19a48d4bc2d3a9a4b92d8fc87245d9c2458",
-    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b"
+    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b",
+    "https://utoronto.scholaris.ca/bitstreams/6b391c09-5241-4f84-90ec-be4e5e90af77/download": "84f69e7fff54c5c06123f523ebcd1d3a6014ee103f091135f15ed225e7cec5d4",
+    "https://utoronto.scholaris.ca/bitstreams/c4f32b0a-c9fc-4bc8-bee7-f4ff63f7c944/download": "dd456ad6b639c3c89aa93b265a69ab2c6da2734a8a2f468fb22996d12e2506aa",
+    "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=20897&context=auk": "ab543797fead6ee3e89b32ae9442176d732e789b82f7365cdb44ba20e188a92e",
+    "https://digitalcommons.usf.edu/context/condor/article/11994/viewcontent/COMPLIANT_condor__vol86__iss4__16.pdf": "f62f0ba8882f43501a7ab8d2031fa170c4003eac920aed97e3be2bca1ea1c6c3",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_WA_Text.zip": "106138d20f657e31dd28806903dd7d4524bd066edade801c3a7659703f3bb6e7",
+    "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_53025_areawater.zip": "131e7f2bbeb2f7cc9d41154668caf98f1ef8e2651e18e780890e9aaede661e72",
+    "https://epqs.nationalmap.gov/v1/json?x=-121.941027&y=46.306367&wkid=4326&units=Meters&includeDate=true": "7beaa1b3819903c1254b32f43df828e3a37fbc8a5b747eae1767625ccabff5d2",
+    "https://epqs.nationalmap.gov/v1/json?x=-121.948005&y=46.297089&wkid=4326&units=Meters&includeDate=true": "65485aa2de153c5d48a75ab1f75ccb80182e09e2c497f065196ed12bfc261fa6",
+    "https://epqs.nationalmap.gov/v1/json?x=-121.937612&y=46.304907&wkid=4326&units=Meters": "445df4f3fbb303bc05dda87aca15bd01a037757d5c37a189925f1d6a76ac60da",
+    "https://epqs.nationalmap.gov/v1/json?x=-121.952068&y=46.297581&wkid=4326&units=Meters&includeDate=true": "084fb88f2042a71ec21343267ad59397e75a637985a20785f30c7a4fc6fa6062",
+    "https://digitalcommons.uri.edu/cgi/viewcontent.cgi?article=4156&context=oa_diss": "51c72287ec49d2e241e8bc75076b9580f85604b4f2b063712a62193d72bf0197",
+    "https://egqsj.copernicus.org/articles/33/1/1983/egqsj-33-1-1983.pdf": "41eae908c0e358e09d2f5a7cd490903bd6ad9328809ffe4c9f4f10c408caca6c",
+    "sources/mount-st-helens-1980/USGS-OFR-80-1078.pdf": "55c9ba80d69b019ee95ee032606547b80d137340823502a31a53d021a432a602",
+    "https://utoronto.scholaris.ca/bitstreams/4d61e78d-84cc-4ec7-95ac-489d6d164108/download": "34c5ef0b3c9009a61fff459018811f787f57007a293ebeb4e3dba51a504a224d"
   },
   "files": {
     "audits/mount-st-helens-1980/paradise-provenance.json": "f9147aa42d75b039cec3b04cb407cc50eac8a3ecfc031627117247b7ef1e0b1b",
     "audits/mount-st-helens-1980/freezer.csv": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
-    "inputs/mount-st-helens-1980-freezer-reported.csv": "834ccf66ecd29a0de4105b696aad5e34a9d47b6f4890ba638b28ed605f054c0f",
-    "inputs/mount-st-helens-1980-freezer-fitting.csv": "21067f52abe82d39cbd6328d1c5dab5d412912e98d70db71b1399ec0af89d5ec",
-    "inputs/mount-st-helens-1980-phases.csv": "c0179dbb60b67e220daf889e9527f314abe780909fa4be6b61e5d3f371f2aae2",
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "e597211cd51eb420d8f13d776df7a8576bed4c4453a0afaf8c8ad89027dc369c",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "9dceedbcf7ccc83085f6e47fcc622841ace23c155fa47cdda8fb0653dcca7431",
+    "inputs/mount-st-helens-1980-phases.csv": "a28b5265ffe866b03c83139305b378b4924f7ffd13f1f59d6166db23e438d1d9",
     "audits/mount-st-helens-1980/reinspection/loading/station-links.csv": "fb2d325839ba5a2aed3e1c8073799bfba41769d654521c2a62767f416be2d782",
     "audits/mount-st-helens-1980/heard.csv": "d7bebabb3d877b5ac54860eec97d7ec726e50818079b7f3ad4d228e70b649f14",
     "audits/mount-st-helens-1980/hanford.csv": "3e844f9f1c81e9435fc18b14a622466c45db0e9ddfe8ddf5026213b5664ca29f",
@@ -68,7 +81,8 @@
     "audits/mount-st-helens-1980/herring.csv": "7bdfc8a4fa16138bff870f81d695623fd1a7c8219ec4b62eca54e4eb3a5857a2",
     "audits/mount-st-helens-1980/forest-pedons.csv": "cfa16b1d2591bd96e400049a37843ee71743a537651d309cccbd2bd318eb22c7",
     "audits/mount-st-helens-1980/coop.csv": "76dbab998505ac2728f82e510c175c1b62b76c5ad3650009493c1a8a9eeea158",
-    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b"
+    "audits/mount-st-helens-1980/elkprairie.csv": "9adf3fa610d1d230056f21a1acfe73db3f35fde1576521c0ee69f5fcce0bc12b",
+    "audits/mount-st-helens-1980/ECOLOGY.md": "036ef32ec675057a140fc282bac07d202ed313f5b7b6191971594d8358d65ecf"
   },
   "ledger": "audits/mount-st-helens-1980/freezer.csv",
   "ledger_sha256": "6365c956999ebfae17baec518f9fed93e1341ceabe20f752452e5551a7820326",
@@ -78,12 +92,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 246,
-      "partial": 106
+      "complete": 250,
+      "partial": 107
     },
     "phase_rows": {
-      "complete": 255,
-      "partial": 107
+      "complete": 259,
+      "partial": 108
     }
   },
   "prior_qualification_sha256": "f8b43a2c53c0820ceb4fe25044a8498f6514c45035d82e4a2a20d7dfe7f59710",
@@ -183,5 +197,12 @@
   },
   "shallow_profiles_revision": "7da2b4bba45e43fbc5fd084c530cdc9acb0d25d5",
   "shallow_profiles_audit": "audits/mount-st-helens-1980/preserved-beds.md",
-  "elkprairie_audit": "audits/mount-st-helens-1980/FOREST.md"
+  "elkprairie_audit": "audits/mount-st-helens-1980/FOREST.md",
+  "prior_ecology_screen": {
+    "inputs/mount-st-helens-1980-freezer-reported.csv": "834ccf66ecd29a0de4105b696aad5e34a9d47b6f4890ba638b28ed605f054c0f",
+    "inputs/mount-st-helens-1980-freezer-fitting.csv": "21067f52abe82d39cbd6328d1c5dab5d412912e98d70db71b1399ec0af89d5ec",
+    "inputs/mount-st-helens-1980-phases.csv": "c0179dbb60b67e220daf889e9527f314abe780909fa4be6b61e5d3f371f2aae2"
+  },
+  "ecology_revision": "e0941f2a",
+  "ecology_audit": "audits/mount-st-helens-1980/ECOLOGY.md"
 }

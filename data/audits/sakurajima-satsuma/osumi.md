@@ -1,10 +1,133 @@
 # Satsuma ash in the Kagoshima excavations
 
-After the six [Sekiyama trenches](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md) add eleven wall intervals and one site mean. Eight [Nishiharadan I and Nokakura intervals](../nishiharadan.md) bring the register to 182 readings at 120 sections and the survey to 118 positions.
+The register now holds **241 readings at 179 sections**, with 177 positions in the survey. The latest 27 readings come from two excavations on opposite sides of Kagoshima Bay. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
-The preceding register had **156 readings at 94 sections**. Two further Kiriki profiles share the published site proxy, leaving 92 locations in the survey. The latest review adds 12 readings at nine locations and changes two measurements to conditional ceilings. All widths below are cm. P denotes Kagoshima Prefectural Archaeological Center reports, F the Kagoshima Cultural Foundation series.
+Widths are in cm. P denotes Kagoshima Prefectural Archaeological Center reports and F the Kagoshima Cultural Foundation series.
+
+## Nagayoshi Tenjindan and 鳴野原 A · 31 December 2026
+
+The suffixes below follow `P14-`. Each reading samples a labelled wall segment once. Thickness is vertical. The survey grid fixes the position only approximately. Neighbouring readings on one wall share stratigraphic and positional uncertainty. Test the two sites separately and with a single exposure apiece. Both keys describe the Satsuma marker without subdividing its pulses. Keep the unit undifferentiated. The lithological key cannot identify a pulse from colour alone.
+
+**NT, Nagayoshi Tenjindan 永吉天神段遺跡４, locality 3, Ōsaki.** [F22, pp. 17–18](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=25) identifies VII, grey yellow-brown Sakurajima Satsuma ash, above VIII. The generally stable layer has local cuts. Trace VII itself, excluding VIII, the basal soil, roots and test pits. In walls 1 and 2 along C/D, skip the pinch near pit 25 in grid 8 and the repeated view of 12. In wall 3 use a single intact E reading clear of the depression. In wall 4 omit the second view of grid 10. The short C10 and B6 faces are separate from the long profiles.
+
+Where VI and VIII bound VII, take the full surviving band. Treat CD9, CD10 and D9 as minima where I rests directly on VII. G9 and F9 have an irregular roof against V with VI locally absent, and FG9 adjoins mixed IVb and V. Missing cover alone cannot prove ash loss. At these three cuts a disturbed roof could have lowered the local top, so retain only the conservative endpoint. TC10 begins at the exposed trench surface. Its unobserved cover also leaves the top uncertain. All seven lower limits assume no local thickening by redeposition.
+
+**NHA, 鳴野原遺跡 A, Kawanabe, Minamikyushu.** [P156, pp. 10–11](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=19) identifies VI as Satsuma ash with pumice in its lower part. Measure the full band. T1 and D5–6 reach VII. In D7 the bottom of VI approaches the excavation line. In D8–10 the cut stops in VI or leaves its base unresolved. Retain only the exposed minima. Skip D4 near the crossing of the two faces, the mixed V/VI patches, the unlabelled final stretch and walls 2–3 that fail to resolve VI. The latter supply no absence constraint.
+
+**Reading and uncertainty.** Follow the figure links to the printed sections. Scaled plans give the wall and axes, with no numeric thickness table for these verticals. Render each PDF leaf at a long side of 2376 px with `pdftoppm -scale-to 2376 -singlefile -png` and rotate 90° clockwise. Pixels run right and down from the upper left, zero based. The F22 4 m bar and P156 5 m bar span about 400 and 500 px respectively at 1∶80. For line-centre separation d, use floor((d−4)/1.01) and ceil((d+4)/0.99) cm, allowing two pixels per boundary and 1% scale variation. At a cut keep just the first endpoint. This drawing allowance does not capture preservation error. To annotate a private copy of a page and inspect the vertical use the row values for X, TOP, BASE and ID.
+
+```sh
+convert leaf.png -rotate 90 -stroke red -strokewidth 2 -draw "line $X,$TOP $X,$BASE" -fill black -undercolor white -stroke none -pointsize 18 -annotate "+$X+$((TOP-8))" "$ID" "$ID.png"
+convert "$ID.png" -crop "240x170+$((X-120))+$((TOP-75))" +repage "$ID-detail.png"
+```
+
+| Suffix | Figure / wall | x | Top–base y | cm | u, v |
+|---|---:|---:|---:|---:|---:|
+| NTCD4 | [7 / 1](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=30) | 1280 | 498–517 | 14–24 | 3.745, 3 |
+| NTCD5 | [7 / 1](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=30) | 612 | 955–972 | 12–22 | 4.841, 3 |
+| NTCD6 | [7 / 1](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=30) | 1710 | 853–864 | 6–16 | 5.939, 3 |
+| NTCD7 | [7 / 1](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=30) | 498 | 1281–1301 | 15–25 | 6.483, 3 |
+| NTCD9 | [8 / 2](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=31) | 610 | 373–387 | ≥9 | 8.309, 3 |
+| NTCD10 | [8 / 2](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=31) | 1779 | 414–428 | ≥9 | 9.478, 3 |
+| NTCD11 | [8 / 2](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=31) | 963 | 807–828 | 16–26 | 10.423, 3 |
+| NTCD12 | [8 / 2](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=31) | 1985 | 817–850 | 28–38 | 11.445, 3 |
+| NTG9 | [9 / 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=32) | 825 | 325–349 | ≥19 | 9, 6.365 |
+| NTF9 | [9 / 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=32) | 1658 | 312–339 | ≥22 | 9, 5.532 |
+| NTE9 | [9 / 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=32) | 1295 | 776–789 | 8–18 | 9, 4.137 |
+| NTD9 | [9 / 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=32) | 1780 | 769–787 | ≥13 | 9, 3.652 |
+| NTB9 | [9 / 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=32) | 1675 | 1224–1257 | 28–38 | 9, 0.995 |
+| NTFG9 | [10 / 4](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=33) | 907 | 362–373 | ≥6 | 8.444, 6 |
+| NTFG10 | [10 / 4](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=33) | 1945 | 387–421 | 29–39 | 9.482, 6 |
+| NTTC10 | [10 / 5](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=33) | 636 | 1310–1329 | ≥14 | 9.4, 2.5 |
+| NTD5 | [11 / 6](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=34) | 1320 | 417–432 | 10–20 | 5, 3.21 |
+| NTC5 | [11 / 6](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=34) | 1855 | 420–448 | 23–33 | 5, 2.675 |
+| NTB5 | [11 / 6](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=34) | 791 | 887–915 | 23–33 | 5, 1.999 |
+| NTNB6 | [11 / 7](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=34) | 1830 | 881–902 | 16–26 | 5.35, 1.4 |
+| NHT1 | [4 / 1](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=21) | 570 | 290–334 | 39–49 | 4, 6.5 |
+| NHD5 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 1610 | 335–361 | 21–31 | 4.275, 7 |
+| NHD6 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 1030 | 625–660 | 30–40 | 5.37, 7 |
+| NHD7 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 1815 | 610–642 | ≥27 | 6.145, 7 |
+| NHD8 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 1020 | 875–907 | ≥27 | 7.032, 7 |
+| NHD9 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 430 | 1081–1119 | ≥33 | 8.095, 7 |
+| NHD10 | [5 / 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=22) | 1440 | 1095–1133 | ≥33 | 9.105, 7 |
+
+**Locations.** Assume the modern Japanese plane grid II (EPSG 6670, easting and northing in m, transformed to WGS84). Extra decimals separate the plotted cuts.
+
+* NT uses [F22, note 15](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=6), [Fig. 6](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0022.pdf#page=29) and the wall insets. Count u along the numbered cells and v down the lettered cells from the upper left of A1 in units of 10 m. Interpolate on the walls at 1000 px per unit, using nominal centres on short faces 5 and 7. On the rotated plan one unit is 28.57 px. The origin is (281,673). Control pixels (303,654), (908,624), (1494,654), (295,1065), (878,1066) and (1494,1061) match (−1960,−172470), (−1750,−172500), (−1550,−172550), (−1990,−172610), (−1790,−172650) and (−1580,−172690). A similarity fit reversing image y gives E = −1968.475 + 28.57(0.3430343u − 0.06774565v) and N = −172474.626 + 28.57(−0.06774565u − 0.3430343v). Allow about 2 m for registration and reading, about 5 m for short trench proxies.
+* NHA uses [Fig. 3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=20). The text rotates the grid 270° clockwise. Use J/K at 0/1 as origin. Numeric units u run north and v runs east toward A. E = −55320 + 10v and N = −175070 + 10u. T1 uses the middle of D at 4/5. Wall 4 runs on C/D. Anchor successive lines at 4/5, 5/6, 7/8, 9/10 (x about 1335, 660, 988, 1335). The small key is schematic. Allow one cell for placement. The [abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0156.pdf#page=5) gives 31°24′38″ N, 130°24′51″ E, about 1.1 km away. Prefer the explicit surveyed origin, and test this discrepancy by translating the cluster to the abstract position.
+
+The nearest previous positions are about 0.9 km away at Arazono and 5.5 km away on the Satsuma Peninsula respectively. No coincident sections were combined. Other checks found a risk of repeating the GSJ Kasugabori locality (F32), admixture at Komaki (F39), dispersed ash in P212 and erosion in P234. These yield no further independent reading here.
+
+## Haramura and two southern exposures · 31 December 2026
+
+**Haramura 原村, Soo.** [P208 pp. 13–15](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0208.pdf#page=24) identifies the yellow-white sandy IX as Satsuma P14. Use the cover year 2021, though the abstract gives March 2020. Scattered pumice higher up, including uncertain P12/P13 in VIII and P11 symbols in VII, supplies no additional P14. The text and abstract give no cell-specific widths. Read the IX band in [Figs. 5–9, pp. 16–20](https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0208.pdf#page=27), prefix `P14-HR`. Use one interior vertical per identifiable 10 m cell with clear contacts or demonstrable penetration into IX below the roof. Exclude overturned ground, wedges beside root traces and the unexposed succession below the excavation line. No zeroes follow from cuts that stop in VIII. Where both contacts survive, take the full local interval above X, including D3 below VIIc away from the disturbance. D6 and J31 end **in** IX at the chain-dashed excavation floor. Their widths give minima only. J31 is an especially small unshaded exposure identified by the IX label. No pulse is resolved by the local key.
+
+Render each page with `pdftoppm -scale-to 2376 -singlefile -png` and rotate 90° clockwise. Zero-based pixels run right and down from the new upper left (2376 × 1681). Read the centres of the lines or the cut floor, allowing ±2 px each. The 2 m bars cover about 200 px and adjacent metre ticks about 100. For separation d use floor((d−4)/1.01) through ceil((d+4)/0.99), or just the lower endpoint where cut. This allowance covers reading and scale, with no correction for soil formation, compaction or erosion.
+
+| Cell | Fig. | North edge used as reference, px | x | y top–base or floor | cm |
+|---|---:|---|---:|---:|---:|
+| D3 | 5 | D3 at 846 | 1220 | 428–455 | 22–32 |
+| D5 | 5 | D5 at 1010 | 1380 | 886–909 | 18–28 |
+| D6 | 5 | D7 at 1194 | 310 | 1459–1477 | ≥13 |
+| D7 | 5 | D7 at 1194 | 1490 | 1377–1398 | 16–26 |
+| J11 | 6 | J11 at 531 | 1390 | 369–404 | 30–40 |
+| J12 | 6 | J11 at 531 | 1760 | 353–383 | 25–35 |
+| J13 | 6 | J13 at 706 | 1000 | 782–825 | 38–48 |
+| J14 | 6 | J13 at 706 | 1800 | 778–804 | 21–31 |
+| J15 | 6 | J15 at 876 | 1270 | 1316–1332 | 11–21 |
+| J18 | 7 | J19 at 1242 | 647 | 891–913 | 17–27 |
+| J19 | 7 | J20 at 463 | 348 | 1338–1353 | 10–20 |
+| J20 | 7 | J20 at 463 | 685 | 1320–1336 | 11–21 |
+| J24 | 8 | J24 at 1336 | 1820 | 804–820 | 11–21 |
+| J31 | 9 | J31 at 616 | 1234 | 1267–1277 | ≥5 |
+
+Front matter note 7 and Fig. 4 specify Japan plane rectangular zone II. Anchor the original NW corner of A1 at easting 4310, northing −153030 m per p. 13. The later lowercase a strip extends west. The thick walls run along the west sides of D and J, at approximately 4340 and 4400 m east. For reference cell n at pixel t use northing −153030 − 10(n−1) − (x−t)/100. Transform EPSG 6670 to 4326. The J traverse midpoint is within 25 m of site 217-392 (31°37′06″ N, 131°02′47″ E, PDF 7). Allow a cell of registration error, including possible line offsets and the datum realization. The extra digits distinguish nearby picks. Test a single representative and omission of this cluster, since picks metres apart share preservation and location errors.
+
+**Funasako 船迫.** [P180 pp. 17, 19, Fig. 9](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0180.pdf#page=33) calls VII Satsuma ash. Cut ② shows VI over VII and a dashed lower excavation edge. At x=1250, y=694–710 gives **≥14 cm**. The other cuts reach its roof, a short remnant or only younger soil. Avoid repeats at the abstract site 15-291 (31°29′46″ N, 131°05′08″ E).
+
+**Takayoshi B 高吉Ｂ.** [P180 pp. 39–40, 44, Fig. 32](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0180.pdf#page=57) uses the local VII as a Satsuma marker but specifies soil containing the ash (薩摩火山灰を含む). G35 retains the sequence from I through VIII. Read VII between VI and VIII at x=471, y=631–655. The full host gives **≤36 cm** only if all local ash survived and the retained bulk thickness fits within that soil. Omit the ceiling if erosion, mixing out of the host or compaction matters. Prefer G35 over the stripped F profile with VI exposed at top. Use one proxy at 68-188 (31°30′03″ N, 131°05′09″ E). The P180 5 m bars span ~400 px, so use 0.79–0.81 px/cm with the same contact allowance. Both abstract fixes may miss the actual wall by hundreds of metres. See [Kikai](../kikai-akahoya/ishibachidani.md) for the younger deposits at these sites.
+
+**Other searches.** Checked the Kagoshima report catalogue with 薩摩火山灰, サツマ火山灰, P14 and site names. [P227 Table 2](https://www.jomon-no-mori.jp/wp-content/uploads/2025/03/H46001-2-0227.pdf#page=20) leaves XIII blank. The 15 cm above belongs to XII. At [P224, Table 7](https://www.jomon-no-mori.jp/wp-content/uploads/2024/05/H46001-2-0224.pdf#page=40) gives a mean for a soil containing ash. Defer a site ceiling pending a secure retained profile. F56 has dispersed material. Kawakubo A and Hosoyamada-dan already have records. Seek further independent walls away from the road corridor.
+
+## Five further excavations · 31 December 2026
+
+The [previous register](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f5b9a51b9322ea2489661ebbdad416ab38b04abd/data/inputs) gains 14 readings, bringing it to 198 readings in 136 sections, with 134 survey positions. These Kagoshima Cultural Foundation reports identify P14 locally. None separates regional pulses. Use one vertical per selected grid cell with traceable contacts. Profiles along one wall are spatially correlated. The nearby Kikai beds are a different eruption.
+
+* **ANRB** at Anraku-Komaki B, Shibushi. [F33 vol. 1 p. 16, Table 3 and Fig. 3](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0033-1.pdf#page=27) gives 15–20 cm in the mean thickness column for X, hard brown 薩摩火山灰（P14）. IX and XIa are soils. Use the one site summary at 31°28′30″ N, 131°04′02″ E (abstract, PDF 7, 221-235). Do not add widths from the component walls. The secondary VIIa concerns Akahoya.
+* **YB** at Yamanoue B. [F41 pp. 11–14, Figs. 4–5](https://www.jomon-no-mori.jp/wp-content/uploads/2022/06/H46001-3-0041.pdf#page=22) identifies yellow volcanic ash VIII as Satsuma. In cuts ①, ② and ⑤ the adjacent VII and IX can be followed at the selected verticals. Omit the scattered ash in VII and the mixed or root-disturbed sections, especially the VII+VIII lenses and disturbed southern end. The clean contacts support complete local beds if migration was minor. At 白水Ａ (pp. 12 and 15), only the lower part of black soil VI bears ash. Even in trenches 5T and 6T the drawing bounds the soil, with no separate ash contacts or evidence of full retention.
+* **AZ** at Arazono. [F43 p. 27, Table 6](https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0043.pdf#page=40) calls VIII pale yellow-brown ash containing the Satsuma layer. The local key, p. 20 and Figs. 10 and 13 control over the introductory XIII label on p. 2. The cuts through VII, VIII and IX constrain the full host. Because the wording allows additional material, use only its upper endpoint as a conditional ceiling on P14, assuming full retention. Omit sections ending inside VIII and the earlier confirmation trench. Loss of P14 would defeat the ceiling.
+* **MINB** at Minamimizugasako B. [F62 p. 18, Table 3 and p. 21, Fig. 8⑤](https://www.jomon-no-mori.jp/wp-content/uploads/2026/04/H46001-3-0062.pdf#page=29) identify compact IX. In the west wall of I2, VIIIb and X bracket the ash between root marks. Fig. 6 stops inside IX. The 20–40 cm of VIb belongs to Akahoya.
+* **NK** at Nokubi. [F63 pp. 12–17, Figs. 3–7](https://www.jomon-no-mori.jp/wp-content/uploads/2026/04/H46001-3-0063.pdf#page=24) identifies X as grey-yellow-brown Satsuma ash. Brown IX and XI bracket X in B20 and three cells on the eastern return. In B19, graded ground I overlies X directly. Keep its surviving 19–29 cm partial, using only ≥19 cm for the total if the remainder is in place. Skip the fill of pit 3, other cuts with an open base and disturbed higher Akahoya deposits. Fig. 7② continues across two panels. D25 is counted once.
+
+### Reading the walls
+
+Read the original sections at 1:80. Render PDF leaves 24–25 (F41), 44 and 47 (F43), 32 (F62) and 28–29 (F63) with `pdftoppm -scale-to 2376 -singlefile -png` selecting each leaf, then rotate 90° clockwise. Pixels count right and down from the upper left, starting at zero. Measure between stroke centres outside lettering. A 2 m bar spans about 200 px and a 5 m bar about 500 px. The elevation and grid spacings agree. Allow ±2 px per contact and 99–101 px per metre. For separation `d` use `floor((d−4)/1.01)` to `ceil((d+4)/0.99)` cm. These envelopes allow for reading and scale uncertainty. Erosion, local redistribution, compaction and correlation uncertainty remain separate. The source drawings stay with the archive.
+
+| P14 suffix | Report · page, figure | Cell · i, j | x | y top–base | Width (cm) | Whole section (cm) |
+|---|---|---|---:|---|---|---|
+| YB12 | F41 · 13, 4 | E12 · 12.34, 5 | 952 | 356–373 | 12–22 | interval |
+| YB10 | F41 · 13, 4 | E10 · 10.49, 5 | 1512 | 596–610 | 9–19 | interval |
+| YBH9 | F41 · 14, 5 | H9 · 10, 8.64 | 585 | 312–334 | 17–27 | interval |
+| YBG9 | F41 · 14, 5 | G9 · 10, 7.8 | 1425 | 315–346 | 26–36 | interval |
+| AZG16 | F43 · 31, 10 | G16 · 17, 7.23 | 1460 | 826–849 | 18–28 | ≤28 |
+| AZE5 | F43 · 34, 13 | E5 · 5.4, 5 | 675 | 365–390 | 20–30 | ≤30 |
+| AZE7 | F43 · 34, 13 | E7 · 7.79, 5 | 1300 | 717–743 | 21–31 | ≤31 |
+| MINB | F62 · 21, 8 | I2 · 2.85, 9.55 | 642 | 1293–1322 | 24–34 | interval |
+| NKB19 | F63 · 16, 6 | B19 · 19.85, 2.98 | 710 | 1357–1381 | 19–29 | ≥19 |
+| NKB20 | F63 · 16, 6 | B20 · 20.55, 2.75 | 1410 | 1385–1423 | 33–43 | interval |
+| NKC25 | F63 · 17, 7 | C25 · 25.3, 3.18 | 867 | 793–834 | 36–46 | interval |
+| NKD25 | F63 · 17, 7 | D25 · 25.3, 4.3 | 1990 | 840–868 | 23–33 | interval |
+| NKE25 | F63 · 17, 7 | E25 · 25.3, 5.38 | 1300 | 1201–1250 | 44–54 | interval |
+
+### Location and overlap
+
+Use the 10 m grids, with `i` increasing east from the west edge of column 1 at 1 and `j` starting at 1 at the outside edge of A. Letters run south except at Yamanoue B where they run north. Fractions locate the vertical along the drawn wall using labelled intersections and the inset for the cross-wall position. Digits retain relative spacing only.
+
+* F62 Fig. 1 (p. 6) gives stakes 224 and 225 in public coordinates. Taking JGD2011 Japan zone II, start at 224 (7,9), E 11599.980, N −168153.970 m. Per cell to the east use half the vector from 225 to 224, (8.691, −4.946), and per cell south (−4.946, −8.691). Transform to WGS84. Allow a cell for the inset. The resulting cut lies about 35 m from the rounded site listing 221-518.
+* For the three grids without such controls, approximate the site centres with the report abstracts. F41 PDF 7, 203-140, gives 31°23′22″ N, 130°47′30″ E in numeric order. The prime symbols are reversed in print. Swapping the fields would place this Kanoya excavation far west of the mapped road. Use (8.5,5) in Fig. 7. F43 PDF 7, 468-95, gives 31°26′37″ N, 130°59′27″ E, assigned to (13.5,7.5) in Fig. 7. F63 PDF 6, 221-114, gives 31°29′15″ N, 131°06′41″ E, assigned to (15,4) in Fig. 3. Assume grid east bearings of approximately 90°, 47° and 107° respectively from the magnetic arrows with about 7° westerly declination. Rotate the grid offsets using 95,100 m per longitude degree and 110,900 per latitude degree. A 10° rotation changes a 100 m offset by 17 m. Uncertainty in the centre dominates. Allow roughly 150 m per site, larger for an off-centre reference.
+* The closest older position to any of these projects is Yasura, about 0.77 km from ANRB. F41, F43, F62 and F63 have different site numbers and centres at least 0.9 km from the preceding register. F26 and the later Komaki reports do not resolve displacement of Satsuma ash there. Compare [the separate Akahoya review](../kikai-akahoya/futagozuka.md). Test removing all five projects together, omitting the three host ceilings and treating the intact intervals as partial. No contour heights, soil thicknesses or separate pulses are inferred from the site plans.
 
 ## Two original logs behind GSJ 737
 

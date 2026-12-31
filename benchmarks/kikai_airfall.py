@@ -694,30 +694,40 @@ def build():
         if edition == "osumi":
             # The Kagoshima ledger includes the Sōo and Shibushi wall sections.
             # Preserve the earlier receipt digest before extending its ledger.
-            previous_receipt = sha256(json_bytes(current)).hexdigest()
-            extra = audit / "futagozuka.csv"
-            reports = audit / "futagozuka-sources.csv"
-            additions = read_csv(extra)
-            register += phase_bytes(additions).split(b"\n", 1)[1]
-            all_beds = list(csv.DictReader(io.StringIO(register.decode())))
-            sections = {r["SectionID"]: r["SectionCompleteness"] for r in all_beds}
-            current.update(previous_revision="7e7b98421775f74dd63e91fbeb88507dace29068",
-                           accounts=f"audits/{SLUG}/futagozuka.md",
-                           rows_reviewed=current["rows_reviewed"] + len(additions),
-                           prior_phase_sha256=current["phases_sha256"],
-                           phases_sha256=sha256(register).hexdigest(),
-                           ledger=f"audits/{SLUG}/{extra.name}",
-                           ledger_sha256=sha256(extra.read_bytes()).hexdigest(),
-                           source_ledger=f"audits/{SLUG}/{reports.name}",
-                           source_ledger_sha256=sha256(reports.read_bytes()).hexdigest(),
-                           phase_rows=len(all_beds), section_counts=Counter(sections.values()),
-                           previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt,
-                           nishiharadan_audit="audits/nishiharadan.md",
-                           nishiharadan_audit_sha256=sha256((audit.parent / "nishiharadan.md").read_bytes()).hexdigest(),
-                           shibushi_audit="audits/shibushi-walls.md",
-                           shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
-                           wall_audit="audits/soo-trenches.md",
-                           wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
+            for batch, base in (
+                ("futagozuka", "7e7b98421775f74dd63e91fbeb88507dace29068"),
+                ("ishibachidani", "e0941f2abbf95105c4f95d908037e23129ef38b3"),
+            ):
+                previous_receipt = sha256(json_bytes(current)).hexdigest()
+                if batch != "futagozuka":
+                    current.update(previous_ledger_sha256=current["ledger_sha256"],
+                                   previous_source_ledger=current["source_ledger"],
+                                   previous_source_ledger_sha256=current["source_ledger_sha256"])
+                extra = audit / f"{batch}.csv"
+                reports = audit / f"{batch}-sources.csv"
+                additions = read_csv(extra)
+                register += phase_bytes(additions).split(b"\n", 1)[1]
+                all_beds = list(csv.DictReader(io.StringIO(register.decode())))
+                sections = {r["SectionID"]: r["SectionCompleteness"] for r in all_beds}
+                current.update(previous_revision=base,
+                               accounts=f"audits/{SLUG}/{batch}.md",
+                               rows_reviewed=current["rows_reviewed"] + len(additions),
+                               prior_phase_sha256=current["phases_sha256"],
+                               phases_sha256=sha256(register).hexdigest(),
+                               ledger=f"audits/{SLUG}/{extra.name}",
+                               ledger_sha256=sha256(extra.read_bytes()).hexdigest(),
+                               source_ledger=f"audits/{SLUG}/{reports.name}",
+                               source_ledger_sha256=sha256(reports.read_bytes()).hexdigest(),
+                               phase_rows=len(all_beds), section_counts=Counter(sections.values()),
+                               previous_ledger=current["ledger"], previous_receipt_sha256=previous_receipt,
+                               kokotsuka_audit="audits/kokotsuka.md",
+                               kokotsuka_audit_sha256=sha256((audit.parent / "kokotsuka.md").read_bytes()).hexdigest(),
+                               nishiharadan_audit="audits/nishiharadan.md",
+                               nishiharadan_audit_sha256=sha256((audit.parent / "nishiharadan.md").read_bytes()).hexdigest(),
+                               shibushi_audit="audits/shibushi-walls.md",
+                               shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
+                               wall_audit="audits/soo-trenches.md",
+                               wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files

@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 105 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 111 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -18,6 +18,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
 | Atitlán W | [Guatemala and offshore ash](atitlan-w/README.md) · [Station inventory](atitlan-w/stations.csv) |
 | Belbaşhanı | [Plinian and intermittent falls](belbashani/README.md) · [Section and station crosswalk](belbashani/stations.csv) |
+| Bishop Tuff | [Long Valley F1–F9 and distal ash](bishop-tuff/README.md) · [Measured sections and scale readings](bishop-tuff/register.csv) |
 | Calbuco 2015 | [Three Andean lakes](calbuco-2015/HUECHULAFQUEN.md) · [Ensenada shore pit](calbuco-2015/ENSENADA.md) · Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [269-site survey](calbuco-2015/ROMERO.md) · [211-site edition](calbuco-2015/TEPU.md) · [205-site control](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | [Shimokita dune logs](B-Tm/two-phase/shimokita.md) · [Shariki to Biruwa](B-Tm/two-phase/japan.md) · The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
@@ -30,6 +31,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths across Layers 3 and 5. [Layer 3 pumice](cotopaxi-layer-3/README.md) has 18 whole-bed readings. [Layer 5 scoria](cotopaxi-layer-5/README.md) has 27 including two extra transect outcrops. |
 | Deception Island, 1967 | [Telefon Bay fallout](deception-island-1967/README.md) · [Survey](deception-island-1967/stations.csv) · [Yellow bed transect](deception-island-1967/logs.csv) |
 | Deception Island, 1969 | [Mount Pond fallout](deception-island-1969/README.md) · [Station ledger](deception-island-1969/stations.csv) |
+| Deception Island, 1970 | [Goddard Hill and Telefon Bay fallout](deception-island-1970/README.md) · [Station ledger](deception-island-1970/stations.csv) |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | [Tsuya stations and southern Hōei sections](fuji-1707/speedway/tsuya.md) · Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
