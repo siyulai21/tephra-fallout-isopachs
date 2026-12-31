@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Biratori and Kamishihoro](tokachi-1972.md) · A 63–75 cm Spfa-1 interval at TR72-2A brings the survey to **445 sites**. The register has **457 readings at 449 sections**, including a provisional package attribution at S222.
+
 [Midorigaoka borehole M-2](ishikari.md#the-midorigaoka-sample) · Withhold the 14 cm at S139. The [archive](archive-midorigaoka.json) retains the disputed identification. The survey has **444 sites** and the register has **456 readings at 448 sections**, including the earlier Genbu 54 addition.
 
 [Monbetsu borehole B-3-3](fault-cores.md) · 34 cm of sorted Spfa-1 at 2.77–3.11 m. The survey has **444 sites** and the register has **456 readings at 448 sections**. [Source and input hashes](taiki-provenance.json)

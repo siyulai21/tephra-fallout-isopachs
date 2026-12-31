@@ -544,6 +544,12 @@ def test_satsuma_fall_only_and_profile_bounds():
         row = survey["P14-" + site]
         assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
     assert endpoints(survey["P14-ANRB"]) == (15, 20)
+    assert endpoints(survey["P14-HRJ13"]) == (38, 48)
+    assert endpoints(survey["P14-TYBG35"]) == (0, 36)
+    for suffix, cm in (("HRD6", "13"), ("HRJ31", "5"), ("FUN2", "14")):
+        key = "P14-" + suffix
+        assert groups[key][0]["SectionCompleteness"] == "partial"
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", cm)
     assert endpoints(survey["P14-MINB"]) == (24, 34)
     assert endpoints(groups["P14-NKB19"][0]) == (19, 29)
     assert groups["P14-NKB19"][0]["SectionCompleteness"] == "partial"
@@ -834,7 +840,19 @@ def test_kikai_components_and_distal_markers():
         assert sum(int(r["Thickness"]) for r in groups[key]) == 40
     assert endpoints(groups["KA-KISC"][0]) == (0, 20)
     assert groups["KA-KISC"][0]["SectionCompleteness"] == "partial"
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added
+    cuts = read(DATA / "audits/kikai-akahoya/ishibachidani.csv")
+    walls = {r["SectionID"] for r in cuts}
+    assert len(cuts) == len(walls) == 17
+    for bed in cuts:
+        key = bed["SectionID"]
+        assert groups[key] == [bed]
+        assert bed["Kind"] == "interval" and bed["SectionCompleteness"] == "partial"
+        if key.startswith("KA-TYB"):
+            assert bed["Phases"] == "A0+A1+A2+A3+A4a+A4b"
+            assert bed["PhaseAttribution"] == "certain"
+        else:
+            assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "unknown"
+    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -914,7 +932,7 @@ def test_kikai_components_and_distal_markers():
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
     assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
-    for key in groups.keys() - original - stations - sites - revised - added:
+    for key in groups.keys() - original - stations - sites - revised - added - walls:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -1535,6 +1553,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+                              "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
                               "MSH-ST13A1", "MSH-ST14A2", "MSH-PF80", "MSH-B91-KF", "MSH-B91-BF",
@@ -2548,7 +2567,10 @@ def test_tajogaite_road_and_conflicting_roof_log():
     assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 265
     assert tuple(map(sum, zip(*map(endpoints, groups["DSLP-6"])))) == (61, 62)
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["reported_file"])}
-    assert len(survey) == 285 and {"DSLP-6", "LP68"}.isdisjoint(survey)
+    assert len(survey) == 286 and {"DSLP-6", "LP68"}.isdisjoint(survey)
+    assert [(r["Phases"], r["Thickness"]) for r in groups["DSLP-7"]] == [("below_D", "6.5"), ("above_D", "18")]
+    assert all(r["SectionCompleteness"] == "partial" for r in groups["DSLP-7"])
+    assert (survey["DSLP-7"]["Kind"], survey["DSLP-7"]["Limit_cm"]) == ("lower_limit", "24.5")
     assert survey["DSLP-18"]["Limit_cm"] == "60"
     assert survey["LM"]["Thickness"] == "100"
     assert endpoints(survey["LP5"]) == (Decimal("73.10"), Decimal("73.97"))

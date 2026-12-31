@@ -1,6 +1,8 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[Komaki, Anraku-Komaki B and west Mikaeri](futagozuka.md#shibushi-and-kanoya) add eight observations at seven sections. The [phase table](../../inputs/kikai-akahoya-phases.csv) now has 573 readings at 423 sections, 148 complete and 275 partial. The 189-station opening survey stays fixed. [Receipt](osumi-provenance.json) · [Earlier excavation logs](futagozuka.md)
+[Seventeen scaled intervals at Ishibachidani A, Funasako and Takayoshi B](ishibachidani.md) bring the [phase register](../../inputs/kikai-akahoya-phases.csv) to 590 readings at 440 sections, 148 complete and 292 partial. Seven preserve opening pumice. The 189-site survey stays fixed. [Current receipt](osumi-provenance.json) · [Marine recheck](ishibachidani.md#expedition-346)
+
+[Komaki, Anraku-Komaki B and west Mikaeri](futagozuka.md#shibushi-and-kanoya) add eight observations at seven sections. The [phase table](../../inputs/kikai-akahoya-phases.csv) then had 573 readings at 423 sections, 148 complete and 275 partial. The 189-station opening survey stays fixed. [Receipt](osumi-provenance.json) · [Earlier excavation logs](futagozuka.md)
 
 [Nine new sections in the Kagoshima excavations](excavations.md) add 19 readings to the [phase register](../../inputs/kikai-akahoya-phases.csv). [Model comparison](../field-sections-2026-12-30.md).
 

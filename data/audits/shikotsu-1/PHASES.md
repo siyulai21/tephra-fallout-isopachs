@@ -1,5 +1,7 @@
 # Shikotsu · separating fall beds from flow deposits
 
+[Biratori and Kamishihoro](tokachi-1972.md) · A 63–75 cm Spfa-1 interval at TR72-2A brings the survey to **445 sites**. The register has **457 readings at 449 sections**, including a provisional package attribution at S222.
+
 [Western and southern Tokachi](ono.md) · Four more sections record the named Spfa1 package. Local coverage is inferred from the material above and below it.
 
 [Chitose boreholes and Mizuho](boreholes.md) · S021–S027 and I20-MZ resolve the Spfa1 fall package within partial sections.
@@ -8,7 +10,7 @@
 
 [Obihiro](obihiro.md) adds 21 bounded Spfa1 beds and one open minimum to the [Taishō edition](taisho.md). The [phase register](../../inputs/shikotsu-1-phases.csv) now holds 366 readings at 358 sections, including three sections outside the quantitative survey. The Obihiro logs constrain the local pumice package. They do not resolve the individual pulses or verify that every eruptive phase reached these sites.
 
-**Current primary survey** · [443 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1)
+**Current primary survey** · [Sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#shikotsu-1)
 
 [The 1996 guide](outcrops.md) identifies the pumice below Spfl at S071 and S072, two measured 15 cm beds in partial sections. [Reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-reported.csv) · [Fitting data](https://github.com/siyulai21/tephra-fallout-isopachs/blob/087d0e69beea28c2211b87bc95275f6eda10cbf6/data/inputs/shikotsu-1-outcrops-fitting.csv)
 

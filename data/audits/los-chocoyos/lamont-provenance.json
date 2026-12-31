@@ -2,20 +2,21 @@
   "cases": {
     "principal": {
       "definition": "Los Chocoyos, Atitlán III. H Plinian fall and undivided LCY fallout, including possible co-ignimbrite and late ash. Excludes pyroclastic density current deposits.",
-      "sha256": "899974a2008996a95e05d6d5fd463f66709bcf4f41b9977fbdca0669b1e83d67"
+      "sha256": "79f3ea0a597f1c64914566707ce38c8ab77e320ecc1f2783b87df245bc27b90b"
     }
   },
-  "fitting_sha256": "0d9d70ccdc8a977b893343df09eaf0004a818d9d7e0634b9fa5bc49153ec9f7e",
-  "rows_fitted": 99,
-  "distinct_fitted_coordinates": 98,
+  "fitting_sha256": "4511a8be2ff90be095692fa220a18626dd94ac2226b701f628e4f4798151499d",
+  "rows_fitted": 100,
+  "distinct_fitted_coordinates": 99,
   "phase_units": [
     "H"
   ],
   "ambiguous_phase_rows": [],
   "reported_events": {
-    "lower_limit": 31,
-    "measurement": 67,
-    "upper_limit": 1
+    "lower_limit": 33,
+    "measurement": 63,
+    "upper_limit": 1,
+    "interval": 3
   },
   "vent_lonlat": [
     -91.18249,
@@ -25,12 +26,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "partial": 31,
-      "complete": 68
+      "partial": 33,
+      "complete": 67
     },
     "phase_rows": {
-      "partial": 31,
-      "complete": 68
+      "partial": 33,
+      "complete": 67
     }
   },
   "principal_limits": [
@@ -121,16 +122,30 @@
     "https://publications.iodp.org/proceedings/308/103/103_3.htm": "eee612b821615654772871971786eb8585a402fae68ea55881f504a9f8d2a448",
     "https://publications.iodp.org/proceedings/308/104/104_3.htm": "e85dc5a3c69712ac4028d12c997ff5961699a5236c54405eae96c6523360be61",
     "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm18/333/vm18_333pc_description.pdf": "6f0a953abb2c17755a493f5149f12fbfa6e573cbb5a0872b285b5f2239477d4e",
-    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm21/019/vm21_019pc_description.pdf": "5f98a87bcf5a014de3cba6047ddb01fc20d95a63a7417df21f0b7348ec15f13e"
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm21/019/vm21_019pc_description.pdf": "5f98a87bcf5a014de3cba6047ddb01fc20d95a63a7417df21f0b7348ec15f13e",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/trident/tr-126/tr-126.pdf": "37243a69a20ce724f915cd124cbde3556e6f858552215d168f554580276012d7",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/trident/tr-163/tr-163.pdf": "85cf8a7b244617522041cdc0ea8ba48160996554d58df7502ba36cc023505e09",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm15/029/vm15_029pc_description.pdf": "5f6caaecbaf9070a61514e2d2909a272bbf25ab5b119eef822ab62ea13a15e47",
+    "https://publications.iodp.org/preliminary_report/308/308PR.PDF": "50e051acfb837a1c117e633ad4434004b3c41c6bf0fed1691d7b5655611a7670",
+    "https://publications.iodp.org/proceedings/308/103/103_4.htm": "60f7fbda2281bcec8f5315cdbce53316bbfd5264dcc90625b955227f75df0292",
+    "https://publications.iodp.org/proceedings/308/103/103_2.htm": "3e30a3cf14bb0498245b8a332d2f6c76dcd48ff1e575445c354c2c5348d182d3",
+    "https://publications.iodp.org/proceedings/308/103/103_f13.htm": "726c734a60bcb6f8c692fb25857b9452f25c6d08b3c999016cfb39cb037189d3",
+    "https://publications.iodp.org/proceedings/308/103/103_f14.htm": "b2a3ed53e891056232e0f732b2c75fc31a1a807b78ac1cf8ecfdb0362a3dfe0e",
+    "https://publications.iodp.org/proceedings/308/103/103_t2.htm": "489ada92264e665d71343e218d981f189677c54767ce595fa5c22ac4ce9ecaff",
+    "https://publications.iodp.org/proceedings/308/103/103_t7.htm": "3d9cd451406a4428ad90e1dbde06319dca6d1225e6c612095dabbf7d260f478d",
+    "https://publications.iodp.org/proceedings/308/103/images/03_f13.jpg": "e4f3b2b3fd7a3a12da2fa9c9c7465d8d07cb7b1a3166c54d42942a09ce545630"
   },
   "files": {
-    "inputs/los-chocoyos-lamont-reported.csv": "899974a2008996a95e05d6d5fd463f66709bcf4f41b9977fbdca0669b1e83d67",
-    "inputs/los-chocoyos-phases.csv": "e2cd59d78e3edefe72eb142660838e049bf9d15dabaf7575fe3d508287e0937a",
-    "audits/los-chocoyos/stations.csv": "b266e9ad5a86efcdfeee236ea5e7e3ea251bcae441a02335b62fa3f6343d06ba",
-    "audits/los-chocoyos/cores.csv": "e91528229793ce36e38c897a74eb6a51727fbbf7b4a24b7c1db0209266ff2122"
+    "inputs/los-chocoyos-lamont-reported.csv": "79f3ea0a597f1c64914566707ce38c8ab77e320ecc1f2783b87df245bc27b90b",
+    "inputs/los-chocoyos-phases.csv": "292733333909edcd6affeda01b0978eaf85428e5278ceef5a8ac09d77e286112",
+    "audits/los-chocoyos/stations.csv": "4d093b9cc5b995f2c80fdc4c4de3cc7b8804e10b479c1f35cbc6b2aaffe6c808",
+    "audits/los-chocoyos/cores.csv": "1e0af741458b0d62f2f799b3a756caca3c8ce9cb99e119072dd61d4ef0961723"
   },
   "previous_audit": "audits/los-chocoyos/provenance.json",
   "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
   "phase_register": "inputs/los-chocoyos-phases.csv",
-  "phase_sha256": "e2cd59d78e3edefe72eb142660838e049bf9d15dabaf7575fe3d508287e0937a"
+  "phase_sha256": "292733333909edcd6affeda01b0978eaf85428e5278ceef5a8ac09d77e286112",
+  "source_text_only": {
+    "10.1130/0091-7613(1979)7<240:DOLEED>2.0.CO;2": "Ledbetter and Sparks, 1979, Geology 7, pp. 243–244, Fig. 4 and Results. Text inspected without a local binary."
+  }
 }

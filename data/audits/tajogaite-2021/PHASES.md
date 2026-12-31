@@ -1,6 +1,6 @@
 # Tajogaite · from the first falls to the December shutdown
 
-**Current primary survey** · [285 sites and holdout scores](../../../eruptions/tajogaite-2021/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/tajogaite-2021/README.md)
+**Current primary survey** · [286 sites and holdout scores](../../../eruptions/tajogaite-2021/README.md) · [Archived case](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/tajogaite-2021/README.md)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -16,9 +16,9 @@ The 95% intervals cover 69 of 72 measured distal beds. The 1 cm contour misses e
 
 The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 6 displayed levels. The pointwise quartile maps integrate to 0.02918 and 0.2071 km³. Segmented exponential, power law and Weibull extrapolations give 0.02097, 2.13 and 0.01754 km³ respectively.
 
-[Signed survey](README.md) · [340 readings at 287 sections](../../inputs/tajogaite-2021-phases.csv) · [285-site expansion](../../inputs/tajogaite-2021-expanded-reported.csv) · [Fitting data](../../inputs/tajogaite-2021-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/tajogaite-2021/results/expanded-transport-trend.png)
+[Signed survey](README.md) · [342 readings at 288 sections](../../inputs/tajogaite-2021-phases.csv) · [286-site expansion](../../inputs/tajogaite-2021-expanded-reported.csv) · [Fitting data](../../inputs/tajogaite-2021-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/tajogaite-2021/results/expanded-transport-trend.png)
 
-The expanded map uses three additional ground or outcrop constraints. Two more logs inform the stratigraphy only. The earlier [search and exclusions](SEARCH.md), [position audit](POSITION.md) and [building study](CORAZONCILLO.md) remain the record of rejected readings, alternatives and previous treatment of these sites.
+The expanded survey uses four additional ground or outcrop constraints. The 285-site comparisons below predate DSLP-7. Two more logs inform the stratigraphy only. The earlier [search and exclusions](SEARCH.md), [position audit](POSITION.md) and [building study](CORAZONCILLO.md) remain the record of rejected readings, alternatives and previous treatment of these sites.
 
 ## What the field teams measured
 
@@ -32,6 +32,7 @@ The expanded map uses three additional ground or outcrop constraints. Two more l
 |---|---|---|
 | LM | 100 | [Dayton et al. (2023), supplement pp. 2, 9](https://doi.org/10.1126/sciadv.ade7641) and [2024, Fig. 1d and §2](https://doi.org/10.1029/2024GC011491) describe one full section on road LP-212 on 17 January 2022. Use the [Las Manchas location](las-manchas/README.md) once. R13, 48 m away, retains its own 70 cm early minimum. Road clearing and redistribution remain possible. |
 | LP5 | 73.10–73.97 | [Biass et al. (2024), Figs. 1c and 3a](https://doi.org/10.1007/s00445-023-01700-w). The coloured outcrop trace gives a **reading interval** at the graphic resolution in the [pixel ledger](biass-sections.json). The [GSD workbook](https://doi.org/10.3389/feart.2023.1166073.s001), rows 112–116, locates the site. It is outside the final lava footprint. Substrate and full coverage remain uncertain. Exclude the black interpolation and cleaning scenarios. |
+| DSLP-7 | ≥24.5 | [Biass et al. (2024), Online Resource 1 pp. 12–13](https://doi.org/10.1007/s00445-023-01700-w). Two measured intervals on opposite sides of the incomplete local D horizon beneath lava. [Field check and assumptions](CORAZONCILLO.md#buried-section-at-dslp-7). |
 | DSLP-18 | ≥60 | Biass et al., Fig. 10 and accompanying text, exposed road at the entrance. Use the May 2023 observation of about 60 cm of LU and MU beneath 1.3 m of lava. Parallel contacts, 1–2 cm welded at top, no obvious mechanical reworking. Later fall above the lava cannot be counted in this bed. Online Resource 1 p. 33 locates the property only. Do not substitute the ~55 cm surface interpolation. |
 | LP68 | 68.77–69.78 | Same trace method and GSD rows 131–136. Located within the lava footprint. The nearby DSLP-8 sheet, p. 14, describes two roofs at 50–60 cm. Identity, substrate and retention are unresolved. Keep only in the register. |
 | DSLP-6 | eight packages | Online Resource 1 p. 10, roof of structure II. B includes its top and G contains 1 and 3.5 cm. The written components sum to 61–62 cm against a reported 58 cm on a damaged structure. Preserve the local letters without a temporal assignment, omit the conflicting total and exclude this roof from the map. LP75 only 3.9 m away could repeat it. |
