@@ -11,6 +11,7 @@ const shapes = {
   bed_only: ["Bed limits only", "M8 1L15 8L8 15L1 8Z M8 5L5 8L8 11L11 8Z"],
   packages: ["Individual layers only", "M1 5H15V7H1Z M1 9H15V11H1Z"],
   inferred: ["Estimated unassigned ash", "M2 2H14V14H2Z"],
+  report: ["Archive report", "M8 1a7 7 0 1 0 0 14a7 7 0 1 0 0-14M8 5a3 3 0 1 1 0 6a3 3 0 1 1 0-6"],
   mixed: ["Several readings", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
 
@@ -241,6 +242,7 @@ function allObservations(event, records) {
   const evidence = new Set(records.map(r => r.EvidenceID));
   if (event.bedOnly.some(site => site.limits.some(([, id]) => !evidence.has(id))))
     throw Error("Missing partial-section observations");
+  for (const report of event.reports || []) rows.push({...report, qualifier: "report"});
   return rows;
 }
 
@@ -292,8 +294,28 @@ function showUnmapped(slug, phase) {
   }
 }
 
+function reportLabel(row) {
+  return ({
+    occurrence_only: "Tephra reported · thickness unknown",
+    unclear_thickness: "Thickness uncertain",
+    unresolved_horizon: "Tephra horizon uncertain",
+    attribution_uncertain: "Eruption attribution uncertain",
+    cryptotephra_only: "Cryptotephra only",
+    dispersed_no_continuous_bed: "Dispersed tephra · no continuous bed"
+  })[row.status] || "Archive report";
+}
+
 function observationPopup(row, slug) {
   const box = element("article", "");
+  if (row.qualifier === "report") {
+    box.append(element("b", row.site_name), element("div", reportLabel(row)),
+      element("small", "Archive report · " + row.site_id), coordinates(row.lat, row.lon));
+    if (row.reported_fallout_limit_cm != null)
+      box.append(element("div", "Reported fallout limit · " + cm(row.reported_fallout_limit_cm) + " cm"));
+    for (const text of [row.confidence, row.notes, row.source])
+      if (text) box.append(element("small", text));
+    return box;
+  }
   const label = row.phase ? dataLabel(row.phase, slug) : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", "Observed · " + label + " · " + thickness(row) + " cm"),
@@ -677,10 +699,10 @@ async function start(atlas) {
     byId("site-status").textContent = matches.length ? matches.length + (matches.length === 1 ? " match" : " matches") :
       "No matching sites in this layer.";
     for (const {site, marker, open} of matches) {
-      const button = element("button", site.site_id + " · " + site.site_name);
+      const button = element("button", site.qualifier === "report" ? site.site_name + " · Archive report" : site.site_id + " · " + site.site_name);
       button.type = "button";
       button.onclick = () => {
-        query.value = site.site_id;
+        query.value = site.qualifier === "report" ? site.site_name : site.site_id;
         results.hidden = true;
         byId("site-status").textContent = "";
         show.checked = true;
@@ -798,6 +820,7 @@ async function start(atlas) {
     frames.find(b => b.dataset.frame === "full").hidden = dataOnly;
     byId("data-filters").hidden = !dataOnly;
     byId("unmapped").hidden = true;
+    byId("shapes").children[Object.keys(shapes).indexOf("report")].hidden = true;
     if (dataOnly) return showObservations(phase, filters, definite);
     const single = key === "Single";
     const joint = !single;
@@ -1043,17 +1066,28 @@ async function start(atlas) {
         (matching.length > certain.length && !onlyCertain ? " Possible assignments are included." : "");
     }
     selected = {rows, lines: []};
+    const reportBand = {color: "#fafafa"};
+    const reports = rows.filter(r => r.qualifier === "report").length;
+    byId("shapes").children[Object.keys(shapes).indexOf("report")].hidden = !reports;
+    if (reports) byId("unit").textContent += " Rings mark archive reports, including uncertain identifications. These may describe sites already measured.";
     const edges = [null, 1, 10, 100, 1000, null];
     const bands = thicknessBands(edges.slice(1).map((upper_cm, i) => ({lower_cm: edges[i], upper_cm})));
     for (const row of rows) {
+      if (row.qualifier === "report") {
+        row.band = reportBand;
+        continue;
+      }
       const value = Number(row.thickness_cm || row.lower_cm);
       row.band = bands.find(b => b.upper_cm === null || value < b.upper_cm);
     }
     showBands(bands);
-    byId("count").textContent = rows.length.toLocaleString("en-US") + (rows.length === 1 ? " reading" : " readings");
-    byId("download").textContent = chosen.size ? "Filtered readings CSV ↓" : "All readings CSV ↓";
+    byId("count").textContent = (rows.length - reports).toLocaleString("en-US") +
+      (rows.length - reports === 1 ? " reading" : " readings") +
+      (reports ? " · " + reports + (reports === 1 ? " report" : " reports") : "");
+    byId("download").textContent = chosen.size ? "Filtered readings CSV ↓" : reports ? "Readings and reports CSV ↓" : "All readings CSV ↓";
     download(byId("download"), ["site_id", "site_name", "evidence", "phase", "attribution", "lat", "lon",
-      "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source"], rows, active.slug + (chosen.size ? "-filtered" : "") + "-readings.csv");
+      "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source",
+      ...(reports ? ["status", "confidence", "notes", "reported_fallout_limit_cm"] : [])], rows, active.slug + (chosen.size ? "-filtered" : "") + "-readings.csv");
     byId("case").href = repo + "/tree/main/eruptions/" + active.slug;
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     byId("phases").href = repo + "/blob/main/data/" + active.phases_file;
@@ -1077,10 +1111,10 @@ async function start(atlas) {
         glyph.classList.add("constraint");
       if (sameBand) glyph.style.color = site.band.color;
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
-      const reading = site.qualifier === "bed_only" ? "Bed limits only" :
+      const reading = site.qualifier === "report" ? reportLabel(site) : site.qualifier === "bed_only" ? "Bed limits only" :
         site.qualifier === "packages" ? "Individual layers only" :
         (site.shared ? "Section · " : "") + thickness(site) + " cm";
-      const tag = element("span", site.site_id + " · " + reading +
+      const tag = element("span", (site.qualifier === "report" ? site.site_name : site.site_id) + " · " + reading +
         (rows.length > 1 ? " +" + (rows.length - 1) : ""), "site-tag");
       tag.hidden = true;
       glyph.append(tag);
@@ -1145,7 +1179,7 @@ async function start(atlas) {
     const survey = decode({...atlas, features: data.features}, {[slug]: data.sources}).get(slug);
     if (!survey || survey.rows.length !== sites)
       throw Error("Different survey edition");
-    Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds, bedOnly: data.bed_only || []});
+    Object.assign(event, survey, {terrain: data.terrain, menu: data.menu, table: data.table, beds: data.beds, reports: data.reports, bedOnly: data.bed_only || []});
   }
 
   const master = byId("master");

@@ -10,7 +10,6 @@ const bedNames = {
   "pelee-p1": {BU1: "Basal phreatic ash", P1A: "Plinian pumice", P1C: "Plinian pumice"},
   "cape-tripiti": {CTP: "Cape Tripiti"},
   "kelud-2014": {TFa: "Lower fine layer K110", TFb: "Lower fine layer K111"},
-  "shikotsu-1": {Spfa1_package: "Shikotsu 1 pumice fall"},
   "soufriere-st-vincent-2021": {U4_7: "Units 4 to 7", Apr09_10_24h: "9–10 April, 24 hours"},
   "corbetti-wkyp": {WKYP: "Wendo Koshe Younger Pumice"},
   "raluan-scoria": {RS: "Raluan Scoria"},
@@ -21,6 +20,7 @@ const bedNames = {
 };
 
 function bedLabel(name, slug) {
+  if (slug === "shikotsu-1" && name === "Spfa1_package") return "Shikotsu 1 pumice fall (Spfa1)";
   if (name === "ALL") return "Whole sequence";
   if (name === "undifferentiated") return "Undifferentiated";
   if (name === "Unassigned") return "Unassigned ash";

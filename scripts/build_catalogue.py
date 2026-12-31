@@ -464,6 +464,27 @@ def check_atlas_readings(slug, readings, single, phases):
             raise ValueError(f"Unrecognised or stale Atlas constraint for {slug} {source['EvidenceID']}")
 
 
+def archive_reports(record):
+    """Keep source reports distinct from measurements and model inputs."""
+    if not record.get("archive_evidence"):
+        return []
+    archive = json.loads((DATA / record["archive_evidence"]).read_bytes())
+    if archive["schema"] != "tephra-archive-evidence-v1":
+        raise ValueError(f"Unknown archive format for {record['slug']}")
+    reports = []
+    for site in archive["sites"]:
+        if site["reading"] in ("unsurveyed", "inspected_no_bed"):
+            continue
+        if site.get("latitude") is None or site.get("longitude") is None:
+            continue
+        reports.append(dict(site_id=site["id"], site_name=site["name"],
+                            lat=site["latitude"], lon=site["longitude"],
+                            status=site["reading"], source=site["reference"],
+                            confidence=site["confidence"], notes=site["inspection"],
+                            reported_fallout_limit_cm=site.get("reported_fallout_limit_cm")))
+    return reports
+
+
 def web_assets(sites, sources, tables):
     """Build verified per-eruption downloads directly from the registered surveys."""
     atlas = dict(type="FeatureCollection", contour_policy="segmented-sps-v1",
@@ -493,6 +514,8 @@ def web_assets(sites, sources, tables):
         detail = dict(features=[public_vent, features[1]], sources=sources[slug], table=tables.get(slug), terrain=terrain[slug])
         with (DATA / p["phases_file"]).open(encoding="utf-8-sig", newline="") as stream:
             readings = list(csv.DictReader(stream))
+        if reports := archive_reports(records[slug]):
+            detail["reports"] = reports
         detail["beds"] = [[r["Phases"], r["Reference"]] for r in readings]
         # Keep partial upper limits visible without changing the fitted rows.
         single = json.loads((DOCS / "sections" / f"{slug}.json").read_bytes())
