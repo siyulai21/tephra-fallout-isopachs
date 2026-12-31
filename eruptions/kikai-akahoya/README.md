@@ -31,14 +31,14 @@ Unassigned excess with sparse beds (A0, A2). The same field can carry those beds
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 160.3 | 26.6% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 21.7 | 68.5% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 161.5 | 25.8% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 21.74 | 68.5% |
 | [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4273 | 12.5% |
 | [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.0412 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.356 | 5.6% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.357 | 5.6% |
 | [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.144 | 12.2% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 15.73 | 90.2% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 138.6 | 20.1% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 15.77 | 90.2% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 139.7 | 19.2% |
 
 All 156 complete sections constrained unassigned fallout. 140 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 64.2% weight in log thickness. The estimate uses 151 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Tachizuka separates 30 cm of opening pumice and 35 cm of ash. The total excludes sand expelled between falls. At Kawakubo the surviving beds constrain a minimum. Three Kiriki profiles share a map position but retain separate totals. Their local beds do not identify individual Unit A pulses. At Nagayoshi the opening pumice and ash total 25–35 cm in one trench and 48 cm in the other. Both totals exclude injected sand. Reworking above the Tenjindan bed leaves only a minimum there. Basal pumice and ash at Futagozuka B and Maki B total 40 cm apiece. At Tachionobori the two beds give 30–45 cm. The local A and D correlations depend on superposition. Five Sōo and eleven Shibushi ash sections constrain minima if they retained primary ash without enrichment. They cannot resolve the opening pumice or the individual ash pulses. At Nishiharadan I and Nokakura only the surviving Vb lens enters the section minimum. The younger Miike ash is separate. At Kōkotsuka the patchy Vb ash supplies minima. The overlying soil and separate Miike pumice are excluded. At Mikaeri west the 10 cm opening pumice and 10 cm ash exclude humified material. Anraku-Komaki B retains 15 cm of opening pumice below secondary ash. Five Komaki profiles share one site location. They show variable local preservation. Seven Takayoshi B profiles isolate opening pumice below secondary ash. Funasako and Ishibachidani A give local minima where preserved ash may span several pulses. At Nagayoshi Tenjindan locality 3 eight covered sections pair opening pumice with ash. A ninth gives a pumice minimum. At Kubotamaki the ash strips above and below injected sand count once. Excluding redeposited VIIa leaves all sixteen sections partial.
 
@@ -48,7 +48,7 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 Only one bracket constrains the extrapolation for D, A3.
 
-The soft volume range is 68.58–274.3 km³, based on the whole-section single field (137.2 km³). It applies once to the sum.
+The soft volume range is 68.6–274.4 km³, based on the whole-section single field (137.2 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|

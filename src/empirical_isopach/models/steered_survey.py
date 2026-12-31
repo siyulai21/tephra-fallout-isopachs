@@ -2,7 +2,8 @@
 from dataclasses import dataclass, replace
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.ndimage import gaussian_filter
+from scipy.optimize import isotonic_regression, minimize
 from scipy.special import logsumexp
 
 from ..core.distributions import Marginals
@@ -19,7 +20,9 @@ class Profile:
     coefficients: np.ndarray
 
     def logs(self, xy):
-        raw = self.shapes[0].log_cm(xy)[:, None]
+        return self.calibrate(self.shapes[0].log_cm(xy)[:, None])
+
+    def calibrate(self, raw):
         offset, core, tail = self.coefficients.T
         shift, _ = phase_budget._transform(raw-self.pivot, np.exp(core), np.exp(tail))
         return self.pivot + offset + shift
@@ -77,6 +80,47 @@ class Thinning:
             s = slice(start, start+8192)
             result[s] += (_basis(r[s], self.knots)-self.centre) @ self.weight
         return result
+
+
+def _shelf_correction(field, background, radii):
+    """Limit cancellation of radial decline on the positive log-spaced rings."""
+    # A nonincreasing residual preserves half the background log drop.
+    # Squared radius gives relative annular area on a log-radius grid.
+    residual = field - .5*background
+    weights = radii**2
+    fit = np.column_stack([isotonic_regression(ray, weights=weights, increasing=False).x
+                           for ray in residual.T])
+    # Regularize the displacement alone over one steering slope interval
+    # (5 degrees) and the corresponding local distance in log radius.
+    sigma = np.pi/36
+    widths = sigma/np.log(radii[1]/radii[0]), sigma*field.shape[1]/(2*np.pi)
+    return gaussian_filter(fit-residual, widths, mode=("constant", "wrap"))
+
+
+def limit_shelves(profile, thinning, xy, radii, z):
+    """Recheck the calibrated native field for sharp turns between steering probes."""
+    shape, = profile.shapes
+    if shape.transport is None:
+        return z
+    field = z[1:].reshape(len(radii)-1, -1)
+
+    def bend(values):
+        logs = np.vstack([np.full(field.shape[1], z[0]), values])
+        return phase_transport._worst_indent(logs, radii, fine=True)
+
+    original = bend(field)
+    if original < 45.:
+        return z
+    # Hold calibration, flank support and attenuation fixed. Remove the
+    # directional gain and any local core adjustment from the reference.
+    background = replace(shape, transport=None, core=None).log_cm(xy)
+    background -= shape.transport.attenuation(footprints._chart(xy, shape.earth))
+    raw = profile.calibrate(background[:, None])[:, 0]
+    reference = thinning.apply(raw, profile.pivot[0], shape.earth.rho(xy))
+    trial = field + _shelf_correction(field, reference[1:].reshape(field.shape), radii[1:])
+    if trial.max() > z[0]+1.e-8 or bend(trial) >= original:
+        return z
+    return np.r_[z[0], trial.ravel()]
 
 
 def _thinning(data, earth, profile):
