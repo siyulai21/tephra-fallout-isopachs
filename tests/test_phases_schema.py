@@ -545,6 +545,12 @@ def test_satsuma_fall_only_and_profile_bounds():
         assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
     assert endpoints(survey["P14-ANRB"]) == (15, 20)
     assert endpoints(survey["P14-HRJ13"]) == (38, 48)
+    assert endpoints(survey["P14-NTCD12"]) == (28, 38)
+    assert endpoints(survey["P14-NHAT1"]) == (39, 49)
+    for key, cm in (("P14-NTD9", "13"), ("P14-NHAD8", "27")):
+        bed, = groups[key]
+        assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+        assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", cm)
     assert endpoints(survey["P14-TYBG35"]) == (0, 36)
     for suffix, cm in (("HRD6", "13"), ("HRJ31", "5"), ("FUN2", "14")):
         key = "P14-" + suffix
@@ -1244,11 +1250,17 @@ def test_minoan_logged_facies_and_component_qualifiers():
         else:
             assert [(b["Phases"], b["Thickness"]) for b in groups[key]] == [
                 (phase, cm) for phase, cm in [("A", a), ("CIA", cia)] if cm]
-    for key, cm in (("K23-041", "4"), ("K23-057", "80")):
+    tr172, = groups["K23-041"]
+    assert (tr172["Phases"], tr172["Thickness"], tr172["SectionCompleteness"]) == ("A", "4", "partial")
+    assert tr172["Kind"] == "measurement" and tr172["ThicknessCompleteness"] == "complete"
+    assert "Fig. 2a" in tr172["Reference"]
+    for key, phase, cm in (("K23-056", "undifferentiated", "0.5"), ("K23-057", "A", "49")):
         bed, = groups[key]
-        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("A", cm, "partial")
-        assert bed["Kind"] == "measurement" and bed["ThicknessCompleteness"] == "complete"
-        assert "Fig. 2a" in bed["Reference"]
+        assert (bed["Phases"], bed["Kind"], bed["Limit_cm"]) == (phase, "lower_limit", cm)
+        assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+    moved, = groups["K23-058"]
+    assert (moved["Lon"], moved["Lat"], moved["Thickness"]) == ("27.82166667", "35.005", "3")
+    assert groups["K23-059"][0]["Limit_cm"] == "59"
     inventory = json.loads((DATA / TABLES["minoan"]["archive_evidence"]).read_text())
     assert "K23-049" not in groups
     assert next(r for r in inventory["sites"] if r["id"] == "K23-049")["reading"] == "occurrence_only"

@@ -1,6 +1,6 @@
 # Aso-4 ash in the Jōetsu cores
 
-[Kenebetsu](kenebetsu.md) and [Kairei and Mirai](pacific.md) · 134 rows, 125 locally complete. Distal chemistry supports Aso-4 without isolating an eruptive phase.
+[Kenebetsu](kenebetsu.md) and [Kairei and Mirai](pacific.md) · [Tokuji](README.md#basal-pumice-at-tokuji-yamaguchi--31-december-2026) adds one eroded basal fall of unknown phase. The register now has 135 rows, 125 locally complete. Distal chemistry supports Aso-4 without isolating an eruptive phase.
 
 [Southern Tokachi terrace logs](tokachi.md) add three Aso-4 beds to the survey below.
 

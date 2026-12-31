@@ -1,6 +1,8 @@
 # Mazama field evidence
 
-[Upper Hogarth Lake, Alberta, and Dufurrena Ponds, Nevada](CORE-LOGS.md#upper-hogarth-lake-and-dufurrena-ponds) add conditional ceilings of 3.1 and 46 cm. Neither core resolves individual pulses. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now covers 455 positions and the [phase register](../../inputs/mazama-phases.csv) contains 668 readings at 464 sections.
+[Upper Elk Valley, Doheney Lake and three Alberta sections](CORE-LOGS.md#elk-valley-doheney-lake-and-three-alberta-sections) add one 6 cm peat-bed measurement and four conditional upper limits. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now covers 460 positions and the [phase register](../../inputs/mazama-phases.csv) contains 673 readings at 469 sections. None of the five new sections resolves individual phases.
+
+[Upper Hogarth Lake, Alberta, and Dufurrena Ponds, Nevada](CORE-LOGS.md#upper-hogarth-lake-and-dufurrena-ponds) add conditional ceilings of 3.1 and 46 cm. Neither core resolves individual pulses. The [survey](../../inputs/mazama-rainier-guide-reported.csv) then covered 455 positions and the [phase register](../../inputs/mazama-phases.csv) contained 668 readings at 464 sections.
 
 [Kidnapspring, Oregon](BLUES.md#kidnapspring-on-a-depositional-backslope) adds a conditional 30.48 cm ceiling from a mixed mantle above buried soil. The [survey](../../inputs/mazama-rainier-guide-reported.csv) then contained 453 positions and the [phase register](../../inputs/mazama-phases.csv) had 666 readings at 462 sections.
 

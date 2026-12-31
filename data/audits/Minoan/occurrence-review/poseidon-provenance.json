@@ -1,19 +1,19 @@
 {
   "cases": {
     "principal": {
-      "sha256": "e2f76f933cdfb8af1e0bf6f9610ce7607e84116cd4eb994e3c24b50262db74cb",
-      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum. Locate the 10 cm Teos-2018-02 horizon from two published offsets."
+      "sha256": "9add6d2e823826014fbf74868fc2b4924032e0549fb50bc1d4dace034d55e803",
+      "definition": "Aegean fallout with two POS513 deployments relocated using the ship register. Retain both component thicknesses at each. Resolve LC21 at 22.4 cm and refine five core positions. Separate the two Bayır beds and retain their summed 62 cm at D26-175. V10-58 remains a minimum. Locate the 10 cm Teos-2018-02 horizon from two published offsets. Apply the Lamont V10 split logs to revise two thickness constraints and one position."
     }
   },
-  "accounts": "audits/Minoan/occurrence-review/teos.md",
+  "accounts": "audits/Minoan/occurrence-review/README.md",
   "previous_audit": "audits/Minoan/occurrence-review/aegean-provenance.json",
   "phase_register": "inputs/minoan-phases.csv",
-  "phase_sha256": "9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517",
-  "fitting_sha256": "2fd9c43e316b617f71fadc0eca43c2f2e3275819f4a48b9c250b66e02cf59533",
+  "phase_sha256": "e2a99454da9a3e2b2eed9b69293a87a9570141befcaa143a98638fd600b44733",
+  "fitting_sha256": "a1309091d2e39bdd8902476d7cca6bdc6c8de4e336e5867d542f2694498d30c9",
   "rows_fitted": 168,
   "reported_events": {
-    "lower_limit": 66,
-    "measurement": 86,
+    "lower_limit": 67,
+    "measurement": 85,
     "interval": 12,
     "upper_limit": 4
   },
@@ -30,44 +30,63 @@
     "audits/Minoan/occurrence-review/field-20261229/editions.csv": "fb5467a188b3a375d3967f4b594e5ab4a529d9d327376e0a757fac07e884c229",
     "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1",
     "audits/Minoan/occurrence-review/grain-modes.md": "e33e7fcc06148933e73a3b745adb10f52d158a728989c77b73b559d2163a9842",
-    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c"
+    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c",
+    "audits/Minoan/occurrence-review/vema.csv": "a9f58c405abb4bf6786fc837b193576859fa25da7621961f8f1c34cbcd1735f7"
   },
   "files": {
-    "inputs/minoan-phases.csv": "9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517",
-    "inputs/minoan-poseidon-reported.csv": "e2f76f933cdfb8af1e0bf6f9610ce7607e84116cd4eb994e3c24b50262db74cb",
-    "inputs/minoan-poseidon-fitting.csv": "2fd9c43e316b617f71fadc0eca43c2f2e3275819f4a48b9c250b66e02cf59533",
+    "inputs/minoan-phases.csv": "e2a99454da9a3e2b2eed9b69293a87a9570141befcaa143a98638fd600b44733",
+    "inputs/minoan-poseidon-reported.csv": "9add6d2e823826014fbf74868fc2b4924032e0549fb50bc1d4dace034d55e803",
+    "inputs/minoan-poseidon-fitting.csv": "a1309091d2e39bdd8902476d7cca6bdc6c8de4e336e5867d542f2694498d30c9",
     "audits/Minoan/occurrence-review/field-20261229/stations.csv": "205d417da937f1a72ae3f5b6288d9712bf0cfb6310d20e5ff74e68e3e863a2c1",
-    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c"
+    "audits/Minoan/occurrence-review/teos.csv": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c",
+    "audits/Minoan/occurrence-review/vema.csv": "a9f58c405abb4bf6786fc837b193576859fa25da7621961f8f1c34cbcd1735f7"
   },
   "phase_rows": 217,
   "section_counts": {
-    "partial": 91,
-    "complete": 100
+    "partial": 92,
+    "complete": 99
   },
   "section_completeness": {
     "sections": {
-      "partial": 91,
-      "complete": 100
+      "partial": 92,
+      "complete": 99
     },
     "phase_rows": {
-      "partial": 94,
-      "complete": 123
+      "partial": 95,
+      "complete": 122
     }
   },
   "distinct_fitted_coordinates": 168,
-  "prior_revision": "134863493834ab4b48cedc0709c809658c7ea073",
+  "prior_revision": "e6842e21631ebd78e144950b6192d41cc0216a5b",
   "prior_sha256": {
-    "inputs/minoan-phases.csv": "7d63b55f6d7cae5b6e798fcb1d5b3024ecced12e4391a89f99397c32d6f9df1c",
-    "inputs/minoan-poseidon-reported.csv": "c4592e39e751dfb60db1f0506966d7493933ddc9213ae8bc44a0ff01f5bbde2e",
-    "inputs/minoan-poseidon-fitting.csv": "65982b88aa8b845ac52506b79db586f8e6988add74fe255a67146190e68ddf24"
+    "inputs/minoan-poseidon-reported.csv": "e2f76f933cdfb8af1e0bf6f9610ce7607e84116cd4eb994e3c24b50262db74cb",
+    "inputs/minoan-poseidon-fitting.csv": "2fd9c43e316b617f71fadc0eca43c2f2e3275819f4a48b9c250b66e02cf59533",
+    "inputs/minoan-phases.csv": "9d21ee7cc245b47505032097210ba23e5eaa427281dae532b1ee315baf430517"
   },
-  "ledger": "audits/Minoan/occurrence-review/teos.csv",
-  "ledger_sha256": "50eb82f94bb4e0fe511dd8eda9ea49a5f6ee3554eb7886dbefb6125c3715a17c",
+  "ledger": "audits/Minoan/occurrence-review/vema.csv",
+  "ledger_sha256": "a9f58c405abb4bf6786fc837b193576859fa25da7621961f8f1c34cbcd1735f7",
   "external_sha256": {
     "https://dergipark.org.tr/tr/download/article-file/1179458": "3d6ac9d1203b5b8d6d6803ed368b678e71db4b5d09dc93878cf8165c4a579ccd",
     "https://dergipark.org.tr/tr/download/article-file/691784": "b1307ddb1df3bef4bfd2d908ebee11f5ee7b9d9a636e8f852c982f383dfb9645",
     "https://dergipark.org.tr/en/download/article-file/690685": "efa6c72f54b705ae8fca1fb14ea4c947593205a40642228d41f28e664ba5ccbf",
     "https://intchron.org/archive/RESET/RESET/index.json": "57cec1bf6795772bca97d26aec0665392ebc34f47c4e43763e7e9ce6b61acb8f",
-    "https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02028-x/MediaObjects/445_2026_2028_MOESM2_ESM.xlsx": "afd2a8da7fccc63553826718eef2507ecdcd194569c61d46324fd55ab6d23696"
+    "https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02028-x/MediaObjects/445_2026_2028_MOESM2_ESM.xlsx": "afd2a8da7fccc63553826718eef2507ecdcd194569c61d46324fd55ab6d23696",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/038/vm10_038pc_description.pdf": "953f502972cea05145c43888e0cee8a0df8fbfea643ea1736bfdc2d473d731d5",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/048/vm10_048pc_description.pdf": "2e8ac1e9433f56857f39edd55f3db793389fbb003612f418e0296286c5ff95f9",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/049/vm10_049pc_description.pdf": "bef3b9ccf93692711a3df787772aebdfe454631dd4846694d763f8738d732bf3",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/050/vm10_050pc_description.pdf": "7f0d54ff80d4c061d68d79af0cfdb39804b45fbfe26b15ca822f59f44b4d43c1",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/051/vm10_051pc_description.pdf": "42b2a4caa20e73daff78ca6c909b073d9ca5d27410e9d2a7e49dcc4759b45ba4",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/052/vm10_052pc_description.pdf": "2319a07e8bae64e956e94ab2fb2f5138bc76762bb76fc373e2051689853bdba3",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/053/vm10_053pc_description.pdf": "045d7b6c13fd201cf05fec1840f1efb4e02b87a0d972d0606d5fbb0a43e0e2a1",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/054/vm10_054pc_description.pdf": "15784f5d7cbbc524c3761f1797af34b40914bea41ac5780331fb76a592666fa6",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/055/vm10_055pc_description.pdf": "b0f7b32ab044602ad5e82511545ca950d3b513b672afdd7475df3e3fae2222f1",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/056/vm10_056pc_description.pdf": "d2c3a59d583e1131539d6b2933d6bc5e1eaea5e0a3e75111d2823652d332a9a4",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/057/vm10_057pc_description.pdf": "2f9c5d18bd0cd90c081c3371aaae55137a58956b8ef71eff113598d318003741",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/058/vm10_058pc_description.pdf": "0ddc7b0f1c574419956e939c819e064923c9880ef500a7ca352a8cf3e77efe95",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/059/vm10_059pc_description.pdf": "3eea2f76938b4bc13818492303e0023b7360ddbf4633dab1287514f5bad3b914",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/060/vm10_060pc_description.pdf": "85ed183b8028c339b2f5c3babe0ed742c7a7e0fd6c54a2129d3236f19b3cccfd",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/064/vm10_064pc_description.pdf": "acf759619f52d96b209c1d30189393c3af73d34f4eccf68bdd7b79e3c23faf7e",
+    "https://www.ngdc.noaa.gov/mgg/curator/data/vema/vm10/065/vm10_065pc_description.pdf": "ae3517c70b2d0370bb67f1c5040c3e3efce3b3b7012c101b43048f02b7ec617e",
+    "https://www.pangaea.de/expeditions/events/V10?format=textfile": "3de3f6c9992062e4a48adbf925ed649d114c1c9e9599bdb7a2d07c80cf902809"
   }
 }
