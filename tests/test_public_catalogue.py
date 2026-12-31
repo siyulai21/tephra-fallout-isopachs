@@ -428,6 +428,8 @@ def test_lazy_atlas_matches_verified_exports(catalogue):
     assert index["qualifiers"] == list(export.KINDS)
     assert index["columns"] == list(export.COLUMNS)
     assert index["contour_policy"] == "segmented-sps-v1"
+    assert index["methods"] == dict(single=export.joint.POLICY, joint=export.joint.JOINT_POLICY,
+                                    thinning=export.joint.SEGMENTED)
     assert set(assets) == set((docs / "events").glob("*.json"))
     assert len(index["events"]) == len(assets)
     for event in index["events"]:
@@ -723,6 +725,12 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const read = name => JSON.parse(fs.readFileSync(name + ".json"));
 const index = read("atlas-index");
+for (const [kind, folder] of [["single", "sections"], ["joint", "phases"]]) {
+  const model = read(folder + "/mazama");
+  verifyModel(model, index.methods, kind);
+  assert.throws(() => verifyModel({...model, observation_model: "old"}, index.methods, kind));
+  assert.throws(() => verifyModel({...model, method: "old"}, index.methods, kind));
+}
 const volume = e => Math.max(e.km3, e.joint_km3 ?? -Infinity);
 const original = JSON.stringify(index.events);
 const groups = volcanoGroups(index.events);
