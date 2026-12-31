@@ -6,6 +6,44 @@ After the six [Sekiyama trenches](../soo-trenches.md), [Shibushi and Ōsaki](../
 
 The preceding register had **156 readings at 94 sections**. Two further Kiriki profiles share the published site proxy, leaving 92 locations in the survey. The latest review adds 12 readings at nine locations and changes two measurements to conditional ceilings. All widths below are cm. P denotes Kagoshima Prefectural Archaeological Center reports, F the Kagoshima Cultural Foundation series.
 
+## Five further excavations · 31 December 2026
+
+The [previous register](https://github.com/siyulai21/tephra-fallout-isopachs/tree/f5b9a51b9322ea2489661ebbdad416ab38b04abd/data/inputs) gains 14 readings, bringing it to 198 readings in 136 sections, with 134 survey positions. These Kagoshima Cultural Foundation reports identify P14 locally. None separates regional pulses. Use one vertical per selected grid cell with traceable contacts. Profiles along one wall are spatially correlated. The nearby Kikai beds are a different eruption.
+
+* **ANRB** at Anraku-Komaki B, Shibushi. [F33 vol. 1 p. 16, Table 3 and Fig. 3](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0033-1.pdf#page=27) gives 15–20 cm in the mean thickness column for X, hard brown 薩摩火山灰（P14）. IX and XIa are soils. Use the one site summary at 31°28′30″ N, 131°04′02″ E (abstract, PDF 7, 221-235). Do not add widths from the component walls. The secondary VIIa concerns Akahoya.
+* **YB** at Yamanoue B. [F41 pp. 11–14, Figs. 4–5](https://www.jomon-no-mori.jp/wp-content/uploads/2022/06/H46001-3-0041.pdf#page=22) identifies yellow volcanic ash VIII as Satsuma. In cuts ①, ② and ⑤ the adjacent VII and IX can be followed at the selected verticals. Omit the scattered ash in VII and the mixed or root-disturbed sections, especially the VII+VIII lenses and disturbed southern end. The clean contacts support complete local beds if migration was minor. At 白水Ａ (pp. 12 and 15), only the lower part of black soil VI bears ash. Even in trenches 5T and 6T the drawing bounds the soil, with no separate ash contacts or evidence of full retention.
+* **AZ** at Arazono. [F43 p. 27, Table 6](https://www.jomon-no-mori.jp/wp-content/uploads/2022/04/H46001-3-0043.pdf#page=40) calls VIII pale yellow-brown ash containing the Satsuma layer. The local key, p. 20 and Figs. 10 and 13 control over the introductory XIII label on p. 2. The cuts through VII, VIII and IX constrain the full host. Because the wording allows additional material, use only its upper endpoint as a conditional ceiling on P14, assuming full retention. Omit sections ending inside VIII and the earlier confirmation trench. Loss of P14 would defeat the ceiling.
+* **MINB** at Minamimizugasako B. [F62 p. 18, Table 3 and p. 21, Fig. 8⑤](https://www.jomon-no-mori.jp/wp-content/uploads/2026/04/H46001-3-0062.pdf#page=29) identify compact IX. In the west wall of I2, VIIIb and X bracket the ash between root marks. Fig. 6 stops inside IX. The 20–40 cm of VIb belongs to Akahoya.
+* **NK** at Nokubi. [F63 pp. 12–17, Figs. 3–7](https://www.jomon-no-mori.jp/wp-content/uploads/2026/04/H46001-3-0063.pdf#page=24) identifies X as grey-yellow-brown Satsuma ash. Brown IX and XI bracket X in B20 and three cells on the eastern return. In B19, graded ground I overlies X directly. Keep its surviving 19–29 cm partial, using only ≥19 cm for the total if the remainder is in place. Skip the fill of pit 3, other cuts with an open base and disturbed higher Akahoya deposits. Fig. 7② continues across two panels. D25 is counted once.
+
+### Reading the walls
+
+Read the original sections at 1:80. Render PDF leaves 24–25 (F41), 44 and 47 (F43), 32 (F62) and 28–29 (F63) with `pdftoppm -scale-to 2376 -singlefile -png` selecting each leaf, then rotate 90° clockwise. Pixels count right and down from the upper left, starting at zero. Measure between stroke centres outside lettering. A 2 m bar spans about 200 px and a 5 m bar about 500 px. The elevation and grid spacings agree. Allow ±2 px per contact and 99–101 px per metre. For separation `d` use `floor((d−4)/1.01)` to `ceil((d+4)/0.99)` cm. These envelopes allow for reading and scale uncertainty. Erosion, local redistribution, compaction and correlation uncertainty remain separate. The source drawings stay with the archive.
+
+| P14 suffix | Report · page, figure | Cell · i, j | x | y top–base | Width (cm) | Whole section (cm) |
+|---|---|---|---:|---|---|---|
+| YB12 | F41 · 13, 4 | E12 · 12.34, 5 | 952 | 356–373 | 12–22 | interval |
+| YB10 | F41 · 13, 4 | E10 · 10.49, 5 | 1512 | 596–610 | 9–19 | interval |
+| YBH9 | F41 · 14, 5 | H9 · 10, 8.64 | 585 | 312–334 | 17–27 | interval |
+| YBG9 | F41 · 14, 5 | G9 · 10, 7.8 | 1425 | 315–346 | 26–36 | interval |
+| AZG16 | F43 · 31, 10 | G16 · 17, 7.23 | 1460 | 826–849 | 18–28 | ≤28 |
+| AZE5 | F43 · 34, 13 | E5 · 5.4, 5 | 675 | 365–390 | 20–30 | ≤30 |
+| AZE7 | F43 · 34, 13 | E7 · 7.79, 5 | 1300 | 717–743 | 21–31 | ≤31 |
+| MINB | F62 · 21, 8 | I2 · 2.85, 9.55 | 642 | 1293–1322 | 24–34 | interval |
+| NKB19 | F63 · 16, 6 | B19 · 19.85, 2.98 | 710 | 1357–1381 | 19–29 | ≥19 |
+| NKB20 | F63 · 16, 6 | B20 · 20.55, 2.75 | 1410 | 1385–1423 | 33–43 | interval |
+| NKC25 | F63 · 17, 7 | C25 · 25.3, 3.18 | 867 | 793–834 | 36–46 | interval |
+| NKD25 | F63 · 17, 7 | D25 · 25.3, 4.3 | 1990 | 840–868 | 23–33 | interval |
+| NKE25 | F63 · 17, 7 | E25 · 25.3, 5.38 | 1300 | 1201–1250 | 44–54 | interval |
+
+### Location and overlap
+
+Use the 10 m grids, with `i` increasing east from the west edge of column 1 at 1 and `j` starting at 1 at the outside edge of A. Letters run south except at Yamanoue B where they run north. Fractions locate the vertical along the drawn wall using labelled intersections and the inset for the cross-wall position. Digits retain relative spacing only.
+
+* F62 Fig. 1 (p. 6) gives stakes 224 and 225 in public coordinates. Taking JGD2011 Japan zone II, start at 224 (7,9), E 11599.980, N −168153.970 m. Per cell to the east use half the vector from 225 to 224, (8.691, −4.946), and per cell south (−4.946, −8.691). Transform to WGS84. Allow a cell for the inset. The resulting cut lies about 35 m from the rounded site listing 221-518.
+* For the three grids without such controls, approximate the site centres with the report abstracts. F41 PDF 7, 203-140, gives 31°23′22″ N, 130°47′30″ E in numeric order. The prime symbols are reversed in print. Swapping the fields would place this Kanoya excavation far west of the mapped road. Use (8.5,5) in Fig. 7. F43 PDF 7, 468-95, gives 31°26′37″ N, 130°59′27″ E, assigned to (13.5,7.5) in Fig. 7. F63 PDF 6, 221-114, gives 31°29′15″ N, 131°06′41″ E, assigned to (15,4) in Fig. 3. Assume grid east bearings of approximately 90°, 47° and 107° respectively from the magnetic arrows with about 7° westerly declination. Rotate the grid offsets using 95,100 m per longitude degree and 110,900 per latitude degree. A 10° rotation changes a 100 m offset by 17 m. Uncertainty in the centre dominates. Allow roughly 150 m per site, larger for an off-centre reference.
+* The closest older position to any of these projects is Yasura, about 0.77 km from ANRB. F41, F43, F62 and F63 have different site numbers and centres at least 0.9 km from the preceding register. F26 and the later Komaki reports do not resolve displacement of Satsuma ash there. Compare [the separate Akahoya review](../kikai-akahoya/futagozuka.md). Test removing all five projects together, omitting the three host ceilings and treating the intact intervals as partial. No contour heights, soil thicknesses or separate pulses are inferred from the site plans.
+
 ## Two original logs behind GSJ 737
 
 * **Mikaeri west, GSJ-1A-23.** W24 gives 30. [F23 pp. 13–16, Figs. 3, 5 and Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0023.pdf#page=20) splits the logged VIII into an upper humified transition from VIIb (サツマ火山灰腐植土) and lower ash. The layout gives a combined mean. It separates the 10 of underlying brown hard soil. Retain ≤30 for the primary ash in that representative section if preserved. There is no quantitative split within the 30. Keep the original GSJ position. Stripping of the top would invalidate an upper bound on initial fallout.

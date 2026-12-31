@@ -1,6 +1,6 @@
-# Kikai–Akahoya in eleven Kagoshima excavation profiles
+# Kikai–Akahoya in the Kagoshima excavations
 
-The five [Sōo walls](../soo-trenches.md) and eleven [Shibushi sections](../shibushi-walls.md) record local ash intervals. Nine [Nishiharadan I and Nokakura intervals](../nishiharadan.md) and ten [Kōkotsuka intervals](../kokotsuka.md) bring the register to 565 readings at 416 sections, 146 complete and 270 partial. The opening survey stays fixed.
+The five [Sōo walls](../soo-trenches.md) and eleven [Shibushi sections](../shibushi-walls.md) record local ash intervals. Nine [Nishiharadan I and Nokakura intervals](../nishiharadan.md) and ten [Kōkotsuka intervals](../kokotsuka.md) brought the register to 565 readings at 416 sections, 146 complete and 270 partial. The opening survey stays fixed.
 
 [Wall readings](futagozuka.csv) · [Reports and SHA-256](futagozuka-sources.csv) · [Receipt](osumi-provenance.json) · [Prior review](osumi.md) · [Previous register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7e7b98421775f74dd63e91fbeb88507dace29068/data/inputs/kikai-akahoya-phases.csv)
 
@@ -50,3 +50,25 @@ The other ten new positions are over 1 km from earlier Kikai records. For sensit
 ## Search limits
 
 Checked 30 December 2026. Searches included アカホヤ, 一次降下, 幸屋, 鬼界, 噴砂 and 大隅降下軽石. P219 Table 2 and F36 p. 5 describe redeposition. F11 p. 19 repeats KA-TERA. P221 repeats the Kubotamaki gross interval interrupted by sand. P208 p. 14 reports 10–20 mm clasts at Haramura. Seek wall-specific widths there and in F22 before adding thicknesses. P235 places the approximately 20 cm Ōsumi observation in a nearby prefectural forest without an identified station. Its extension beneath Shimojō is conjectural. JMA core volumes 2–9 repeated established markers. CiNii searches including 姶良Tn火山灰 ボーリング and Aso-4 火山灰 東北 led to J-STAGE access failures for the Oji and northern terrace papers. Revisit those logs when available. Only factual readings and citations are retained. No general permission for republication of these illustrations was identified.
+
+## Shibushi and Kanoya
+
+Eight [readings](futagozuka.csv) from three [Foundation reports](futagozuka-sources.csv) bring the phase table to 573 readings in 423 sections. The 189-station opening survey is a separate historical series. The following seven profiles add two complete and five partial local records. Only the two complete records put finite ceilings on total fall.
+
+**Mikaeri west, KA-MIKAW.** [F23 p. 13](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0023.pdf#page=20) distinguishes its 2,705 m² excavation on the westward slope from the earlier prefectural excavation across the ridge. The two use the same grid and related keys. [Table 3, p. 16](https://www.jomon-no-mori.jp/wp-content/uploads/2019/05/H46001-3-0023.pdf#page=23) gives mean thicknesses in cm. Count 10 of VIc Akahoya pumice and 10 of VIb sandy ash above it. Infer opening fall and D by superposition, as at KA-MIKA. Omit humified VIa (15). Cultivation removed much of the succession to the east within this excavation. Keep the two readings together as a partial 20. The means may sample different areas. Use the [GSJ 737 1A-23 proxy](../sakurajima-satsuma/osumi.md) for site 221-513, about 25 m from the eastern proxy. The abstract's 130°05′06″ E lies a degree west. Haruta 2023032408 is about 140 m away. The 15 of VIb reported for the eastern cut does not replace this 10.
+
+**Anraku-Komaki B, KA-ANRB.** [F33 vol. 1 p. 16, Table 3 and Fig. 3](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0033-1.pdf#page=27) places light yellow-brown Kikai pumice VIIb directly on VIII. Read mean 15 cm and infer the opening group from material and basal position. The label 二次堆積 applies to the 30 cm VIIa row above the table rule. Exclude it entirely. Allow loss at the top. X, 15–20 cm, belongs to P14. The [abstract, PDF 7](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0033-1.pdf#page=7) places 221-235 at 31°28′30″ N, 131°04′02″ E in Shibushi, about 770 m from KA-YASU.
+
+**Komaki, Kanoya.** [F52 vol. 1, p. 22, Table 3](https://www.jomon-no-mori.jp/wp-content/uploads/2023/04/H46001-3-0052-1.pdf#page=35) separates the Akahoya ash Vb (V farther east) from mixed Va and VI below. Use the authors' wall readings on [p. 29, §3](https://www.jomon-no-mori.jp/wp-content/uploads/2023/04/H46001-3-0052-1.pdf#page=42). Fig. 11 exaggerates vertical relief. No image scaling or separate opening bed is needed. The locality differs from Anraku-Komaki B. [Abstract, PDF 7](https://www.jomon-no-mori.jp/wp-content/uploads/2023/04/H46001-3-0052-1.pdf#page=7) gives 203-350 at 31°26′45″ N, 130°56′43″ E, about 470 m from Kawakubo A (203-349). Share this single proxy across the five named wall segments within the 400 m excavation. Allow several hundred metres for extent and datum at both abstract positions. Do not add the walls together.
+
+| KA-KOM suffix | Akahoya in cm | Local interpretation |
+|---|---|---|
+| N14 | 16–20 | North, 13/14 boundary to 3.6 m west of 15/16. Thin V below IVb beside a stripped area. Keep partial. |
+| N15 | About 40 | North, 15/16 under IVa and IVb. Infer intact local V here. Omit the stretch with exposed ash starting inside 16. |
+| S78 | About 40 | South, grids 7–8. Includes pumice-bearing ejecta once. Western erosion and uncertain roof warrant partial coverage. |
+| S9 | 10–20 | South, grids 9–10. One thinning interval from 20 to 10 toward the broken section. Keep partial. |
+| S16 | About 40 | South, east from 15/16. The authors describe stable accumulation beneath IVb. Infer local completeness. |
+
+Use one reading for each described stretch. Do not repeat the stable eastern thickness in each cell. South 11–12 retains patches only, 13–15 was disturbed, and missing V on the north side at 11–13 supplies no detection bound. Both complete calls are inferences about the local marker with the soil succession preserved. Neither resolves pulses. Test N15 alone for Komaki, change both complete sections to partial, and omit west Mikaeri separately to assess shared survey practice and position uncertainty.
+
+**Search extent.** Checked the [prefectural catalogue](https://www.jomon-no-mori.jp/bunkazai-center/list/) for アカホヤ, 幸屋, 鬼界, 一次降下 and site aliases. F22 PDF 26 gives 3–5 mm clasts. F56 PDF 36 has isolated primary blocks in redeposited IV. F63 PDF 25 includes flow material locally at the base of VII. P234 PDF 50 identifies glass without a secure bed. None supplies an isolated numerical airfall reading here. Scaled walls in F49 PDF 19–21, F50 PDF 21 onward and P180 PDF 58 onward merit separate registration. The Expedition 346 lithostratigraphic pages returned HTTP 403 in this check, leaving the earlier [marine decisions](okinawa.md) unchanged. No authoritative pulse assignment follows from an undivided ash lens in the earlier Sōo profiles. Figure files and report text remain outside the repository.

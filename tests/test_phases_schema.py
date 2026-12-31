@@ -543,6 +543,13 @@ def test_satsuma_fall_only_and_profile_bounds():
     for site, cm in (("FUTAB", 15), ("SHIMJ", 20), ("TONO", 30)):
         row = survey["P14-" + site]
         assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", str(cm))
+    assert endpoints(survey["P14-ANRB"]) == (15, 20)
+    assert endpoints(survey["P14-MINB"]) == (24, 34)
+    assert endpoints(groups["P14-NKB19"][0]) == (19, 29)
+    assert groups["P14-NKB19"][0]["SectionCompleteness"] == "partial"
+    assert (survey["P14-NKB19"]["Kind"], survey["P14-NKB19"]["Limit_cm"]) == ("lower_limit", "19")
+    for key, cap in (("AZE5", 30), ("AZE7", 31), ("AZG16", 28)):
+        assert endpoints(survey["P14-" + key]) == (0, cap)
     assert groups["P14-MIKA"][0]["Lon"] != groups["GSJ-1A-23"][0]["Lon"]
     assert survey["P14-KAWA-A"]["Limit_cm"] == "20"
     assert endpoints(groups["P14-KAWA-A"][0]) == (20, 40)
@@ -809,7 +816,13 @@ def test_kikai_components_and_distal_markers():
     walls = {k for k in added if k.startswith(("KA-SKY", "KA-SN"))}
     shibushi = {f"KA-SHM{i:02}" for i in range(4, 11)} | {"KA-SHMN", "KA-SHMS", "KA-SHMW", "KA-YMD38"}
     soo = {k for k in added if k.startswith(("KA-NHD", "KA-NOK", "KA-KKT"))}
-    assert shibushi <= added and len(added - walls - shibushi - soo) == 11
+    komaki = {"KA-KOMN14", "KA-KOMN15", "KA-KOMS78", "KA-KOMS9", "KA-KOMS16"}
+    later = komaki | {"KA-MIKAW", "KA-ANRB"}
+    assert (shibushi | later) <= added and len(added - walls - shibushi - soo - later) == 11
+    assert len({(groups[k][0]["Lon"], groups[k][0]["Lat"]) for k in komaki}) == 1
+    assert [r["Thickness"] for r in groups["KA-MIKAW"]] == ["10", "10"]
+    assert groups["KA-MIKAW"][1]["Phases"] == "D"
+    assert groups["KA-ANRB"][0]["Thickness"] == "15"
     assert not added & (revised | sites | original)
     assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in shibushi)
     assert walls == {"KA-SKY05", "KA-SKY14", "KA-SNG4", "KA-SNG10", "KA-SNE14"}
@@ -895,7 +908,9 @@ def test_kikai_components_and_distal_markers():
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
     for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
         assert groups[key][0]["SectionCompleteness"] == "partial"
-    for key in added - {"KA-FUTAB", "KA-MAKIB", "KA-TONO"}:
+    complete = {"KA-FUTAB", "KA-MAKIB", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
+    assert {k for k in added if groups[k][0]["SectionCompleteness"] == "complete"} == complete
+    for key in added - complete:
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [endpoints(r) for r in groups["KA-TONO"]] == [(10, 15), (20, 30)]
     assert {r["SectionCompleteness"] for r in groups["KA-TONO"]} == {"complete"}
@@ -1143,7 +1158,7 @@ def test_laacher_hesse_pit_midpoint_and_two_transects():
     archive = json.loads((DATA / case["archive_evidence"]).read_text())
     probes = {s["id"]: s for s in archive["sites"]}
     groups = sections("laacher-see")
-    assert len(probes) == 488 and probes.keys().isdisjoint(groups)
+    assert len(probes) == 487 and probes.keys().isdisjoint(groups)
     assert {"LST-126", "LST-164", "LST-188", "LST-418", "KIENFII", "KIENFIII"} <= groups.keys()
     assert "LST-183" not in probes and "LST-183" not in groups
     assert "LST-213" in groups and "LST-224" in probes
@@ -1174,7 +1189,10 @@ def test_laacher_pit_and_distinct_core_qualifiers():
     updates = {"LST-240", "LST-361", "LST-510", "MFM84", "MFM09"}
     reviewed = ({r["id"] for r in ledger if r["kind"]} - retired) | added | cores | updates
     assert reviewed <= groups.keys() and retired.isdisjoint(groups)
-    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300", "RL305", "KIENFIII"}
+    assert groups.keys() == expanded_rows("laacher-see").keys() | {"AE3", "RL300", "RL305", "KIENFIII", "BK4E"}
+    for col in ("Lon", "Lat", "Thickness"):
+        assert groups["BK4E"][0][col] == groups["LST-229"][0][col]
+    assert endpoints(groups["LST-460"][0]) == (2, 2)
     assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
     for row in ledger:
         if row["kind"] and row["id"] not in retired and (label := row["phase"]):

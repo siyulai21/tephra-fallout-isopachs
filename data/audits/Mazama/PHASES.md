@@ -1,10 +1,12 @@
 # Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
+[Upper Hogarth Lake, Alberta, and Dufurrena Ponds, Nevada](CORE-LOGS.md#upper-hogarth-lake-and-dufurrena-ponds) add conditional ceilings of 3.1 and 46 cm. Neither core resolves individual pulses. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now covers 455 positions and the [phase register](../../inputs/mazama-phases.csv) contains 668 readings at 464 sections.
+
 [Layer O on Glacier Peak](README.md#layer-o-on-glacier-peak) adds four local totals with no resolved pulse. The two measurements, one interval and one ceiling bring the register to 614 rows at 410 sections.
 
 [Banff area, Alberta](BANFF.md) · Four buried beds brought the survey to 396 sites and the register to 609 readings at 405 sections. Only the Cascade profile has a local magnetite check on the lower layer.
 
-**Current primary survey** · [401 sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
+**Current primary survey** · [Sites and holdout scores](../../../eruptions/mazama/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama)
 
 The [four distal records](LAKE-TRANSECT.md) extend the [preceding survey](SYCAN.md) to 605 readings at 401 sections. The two lake ceilings assume retention of the initial fall. In particular the 85 cm enclosure at Beauvais Lake revises the 26 December decision below. The pulse at each of the four sites remains unresolved.
 
