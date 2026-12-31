@@ -18,6 +18,7 @@ SERIES = {
     "Deception Island": (
         "deception-island-1967",
         "deception-island-1969",
+        "deception-island-1970",
     ),
     "Glacier Peak": (
         "glacier-peak-b",
