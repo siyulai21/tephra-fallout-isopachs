@@ -171,15 +171,18 @@ def _objective(data, prior, matrix, slopes, background, normalization):
     return evaluate
 
 
-def _worst_indent(logs, radii, *, near_peak=False):
+def _worst_indent(logs, radii, *, near_peak=False, fine=False):
     """Approximate inward turns over 2% of the outer loop on a training mesh."""
     # Interleave contours at roughly half a doubling. Measure relative
     # to the core so recalibration cannot choose which bends to hide.
-    levels = logs[0, 0] - np.arange(.35, min(14., max(3., logs[0, 0]+3.)), .35)
-    if near_peak:
+    spacing = .35 / 16 if fine else .35
+    levels = logs[0, 0] - np.arange(spacing, min(14., max(3., logs[0, 0]+3.)), spacing)
+    if near_peak and not fine:
         levels = np.r_[logs[0, 0] - .35*np.arange(1, 4)/4, levels]
     envelope = np.maximum.accumulate(logs[::-1], axis=0)[::-1]
-    idx = (envelope[:, :, None] >= levels).sum(axis=0)
+    # Each radial envelope is decreasing. Invert all levels without a
+    # radius x bearing x level comparison cube. Take the outer crossing.
+    idx = np.array([np.searchsorted(-ray, -levels, side="right") for ray in envelope.T])
     usable = np.all((idx > 0) & (idx < len(radii)), axis=0)
     if not usable.any():
         return 0.
@@ -192,10 +195,12 @@ def _worst_indent(logs, radii, *, near_peak=False):
     rings = radius*np.exp(2j*np.pi*ray/len(ray))
     rings = np.vstack([rings, rings[:1]])
     arc = np.vstack([np.zeros(rings.shape[1]), np.abs(np.diff(rings, axis=0)).cumsum(axis=0)])
-    x = np.arange(250)/250.
+    samples = 500 if fine else 250
+    step = samples // 50
+    x = np.arange(samples)/samples
     p = np.vstack([np.interp(x*length[-1], length, ring) for length, ring in zip(arc.T, rings.T)])
-    incoming = p - np.roll(p, 5, axis=1)
-    turn = np.angle(np.roll(incoming, -5, axis=1)*incoming.conj(), deg=True)
+    incoming = p - np.roll(p, step, axis=1)
+    turn = np.angle(np.roll(incoming, -step, axis=1)*incoming.conj(), deg=True)
     return max(0., -turn.min())
 
 

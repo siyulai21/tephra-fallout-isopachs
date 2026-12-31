@@ -113,7 +113,11 @@ class Mesh:
             return None
         thinning = steered_survey._thinning(sample, earth, model)
         raw = model.logs(self.xy)[:, 0]
-        return self.project(label, label, data, thinning.apply(raw, model.pivot[0], earth.rho(self.xy)))
+        z = thinning.apply(raw, model.pivot[0], earth.rho(self.xy))
+        # A residual mixture may have a real saddle between lobes.
+        if label != EXCESS:
+            z = steered_survey.limit_shelves(model, thinning, self.xy, self.r, z)
+        return self.project(label, label, data, z)
 
 
 def survey_template(table, *, resolution=(289, 480), ring_support=True):
