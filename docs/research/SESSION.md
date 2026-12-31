@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Excavation walls and distal cores
+
+[30 additions and six corrections](../../data/audits/walls-and-cores.md). Check independent cuts beyond Nokubi. Five verticals at that one excavation strongly influence Satsuma's tail. For Kikai seek separate contacts in F49, F50 and P180 and check the distal Joint miss at KA-KR01-09-PC5. Seek drive IDs and collar positions for Görner See and Pechteich. At Upper Hogarth and Dufurrena look for shard confirmation and intact contacts before narrowing either limit. Pinatubo farm interviews constrain C only.
+
 ## Handover on 31 December 2026 UTC · Marine and lake contacts
 
 [Los Chocoyos](../../data/audits/los-chocoyos/README.md) adds four cores. V21-19 and RC10-259 have 1 cm beds. Look for independent Caribbean controls and verify disturbance at V15-21. [Tūtira and Waihau](../../data/audits/taupo-232/BARKER.md) need the swamp position and an identifier for the 6 mm Pupuke photo. Seek MD06-3008 and 3009 contacts before using either. [Moss Lake](../../data/audits/glacier-peak-g/README.md) favours G tentatively. Keep B separate. [U1436A](../../data/audits/Aso-4/occurrence-review/PHASES.md) retains 6 cm from the deeper graded bed. For [Tajogaite](../../data/audits/tajogaite-2021/SEARCH.md) compare the individual Table S1 rows against Fig. 4 before splitting totals.
-
-## Handover on 30 December 2026 UTC · Aysén, Kolyma and excavation walls
-
-[40 added, three revised, one withdrawn](../../data/audits/section-revisions.md). Seek field ties between Río Cajón and K17 and replicate cores for Priyatnoye. The revised conditional ceiling supersedes the earlier interval. Check independent measurements near Lengai D051. Sunset Crater needs ground control before moving the T sites. For B-Tm seek scaled contacts in [桂平, Iwate](https://cir.nii.ac.jp/crid/2120870839836811392), separating reworked To-a. Nara report 24903 remained inaccessible. [Atsuma](https://cir.nii.ac.jp/crid/1390862809659757952) describes patches without a usable thickness.
 
 ## Session cadence
 

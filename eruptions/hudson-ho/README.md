@@ -10,8 +10,8 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 7 / 9 | 0.364 | 0.364 |
-| Spatial blocks · minimum | 1 / 1 | 0.465 | 0.465 |
+| Spatial blocks · measured | 7 / 9 | 0.363 | 0.363 |
+| Spatial blocks · minimum | 1 / 1 | 0.466 | 0.466 |
 | Spatial blocks · range | 0 / 1 | — | — |
 | Outer quarter · measured | 0 / 2 | — | — |
 | Outer quarter · range | 0 / 1 | — | — |
