@@ -127,9 +127,9 @@ def _constraints(table, sections, model):
     return data.canonical()
 
 
-def _support(data, background):
-    """Only bounded, complete positive differences can establish a corridor."""
-    keep = ((~data.censored | data.interval) & ~data.reported_minimum
+def _support(data, background, *, include_minima=False):
+    """Subtract the conditional background in linear space, preserving each qualifier."""
+    keep = ((~data.censored | data.interval) & (include_minima | ~data.reported_minimum)
             & (data.log_value > background))
     support = data.subset(keep)
     # These are initialization and spatial weights only. Never log a

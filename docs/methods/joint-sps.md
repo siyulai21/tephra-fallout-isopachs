@@ -105,3 +105,34 @@ Refit geometry, support, segmented tails, the single-field reference and excess 
 ## Reproduction
 
 Use the [section workflow](section-evidence.md#reproduce) for the published estimates. The [earlier calibration study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/31e2fdd06990ab8cfdcd5aaa7cc7c8a7d1844037/docs/methods/joint-sps.md#using-the-phase-register) preserves the old register counts, contour flags, prediction tables, adverse results and replay instructions.
+
+## Minimum sections as residual seeds (development only)
+
+Publication uses `minimum_seeds="off"`. It still uses minimum sections as constraints during calibration. To reproduce the trial, call [`evidence.reconstruct`](../../src/empirical_isopach/joint_sps/evidence.py) with the same register and `primary(slug)` options, adding one of the following arguments.
+
+- `minimum_seeds="direct"` allows a section with open attribution and positive lower residual to initialize unassigned fallout. Subtract the training-only named sum from the lower endpoint in linear cm. Preserve the remainder as a minimum conditional on those named fields. A measured partial stack and an explicit minimum retain their different SPS exposure and survival treatments. A resolved named subset, including alternatives covered entirely by mapped units, cannot generate another component this way. Upper limits and nonpositive differences supply no positive seed. Retain the original joint events and sparse reservations. Only bounded sections estimate the survey weight. A minimum cannot establish a finite thin-side bracket.
+- `minimum_seeds="anchored"` also requires four distinct, bounded positive positions. Both trials retain the usual combined spatial support requirement of at least eight distinct locations, radial variation and two-dimensional spread.
+- [`minimum_seeds="conditional"`](../../src/empirical_isopach/joint_sps/minimum.py) leaves existing excess, pools and named maps fixed. After sparse-bed accounting, test an addition only where both excess and pool are absent. Recompute positive residuals using the final named fields, require anchored support with a positive minimum and require a quarter, limited or extended perimeter band after shape sharing. Fit one nonnegative amount against the original training events including complementary ceilings. Keep only improvements over effectively zero addition. Cap its segmented volume at the positive difference between the same-fold whole-section estimate and the mapped sum. This is a conditional budget assumption. It cannot establish a geological upper limit or identify the source of missing ash.
+
+### Paired development check at `dbc1027`
+
+All 58 published joint fits were reproduced from their registered data. Each of four spatial blocks and a separate outer-quarter test refitted the complete procedure on the training register (161 × 240 grid). Score mean absolute natural-log distance to the allowed interval on matched observations. The direct and anchored comparisons were specified first. The conditional trial followed inspection of their failures. These estimates still require independent testing.
+
+| Reconstruction | Block sections (7,267) | Distal sections (1,912) | Block packages (5,735) | Distal packages (720) |
+|---|---:|---:|---:|---:|
+| Published | 0.58695 | 1.01149 | 0.74148 | 0.74168 |
+| Direct | 0.54053 | 0.97292 | 0.74009 | 0.74013 |
+| Anchored | 0.57553 | 1.00206 | 0.73998 | 0.74017 |
+| Conditional | 0.58372 | 1.01149 | 0.74148 | 0.74168 |
+
+Direct seeding offered 800 extra minima across 43 registers. It changed 37 joint maps, including seven new residual fields. It worsened mean block section error in 13 eruptions. A new 32 cm indentation at Kikai and a 4 cm sharp turn at Hudson persisted at 577 × 960. At Sunset Crater one bounded site and 48 minima drove the volume from 0.49 to 1.87 km³. Requiring four anchors still allowed a southwest extension at Upper Scoriae 1 dominated by unsampled sectors. Restricting updates to existing fields also failed to improve every aggregate score.
+
+Conditional additions changed 56 paired block predictions. Nineteen improved, two worsened and 35 stayed within bounds. Mean block error fell for Bishop Tuff, Cape Thera and Makushin Driftwood. No paired eruption mean increased. The eruption bootstrap interval for the block change includes zero. Eligibility varies by fold.
+
+Full-register conditional additions passed the contour screen without new flagged levels on the added fields or their sums. Check the limits of those maps.
+
+- Cape Thera reaches the 1.346 km³ budget. Tentatively assigned core LC21 still has 0.36 cm predicted against 42 cm reported.
+- Makushin Driftwood adds 0.067 km³, reaching 0.369 km³. Held-out errors rose at D0250 and D0822.
+- Nisyros Upper Pumice reaches 12.816 km³. About 71% of the extra volume lies beyond the join. This addition qualified only in the full fit.
+
+Keep these as research scenarios. The current atlas, volume estimates, input registers and publisher defaults are unchanged.
