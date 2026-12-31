@@ -53,3 +53,11 @@ python -m benchmarks.tajogaite_corazoncillo --verify
 python -m benchmarks.tajogaite_corazoncillo --cache "$cache" --download --verify
 python -m benchmarks.tajogaite_corazoncillo --cache "$cache" --folder "$packet" --verify
 ~~~
+
+## Buried section at DSLP-7
+
+The 31 December 2026 recheck of [Biass et al. (2024), Online Resource 1](https://doi.org/10.1007/s00445-023-01700-w) covered all 21 property sheets from DSLP-2 through DSLP-21/2 (PDF pp. 2–44). The PDF matched the [archived hash](biass-sections.json) for impactsM1.pdf. Page 12 places DSLP-7 at 28.609616° N, 17.896451° W on 17 May 2022. The uncleaned section under pāhoehoe has 6.5 cm below local D and 18 cm above it. D is incomplete and the upper assignment to G is tentative. Both intervals belong to the same section. Preserve each measured depth and use **≥24.5 cm** for the sequence. Omit D and any later fallout. No correlation with DSLP-6 roof letters or regional LU, MU or UU is required.
+
+The coordinate locates a property. The footprint and photographs on pp. 12–13 show buildings and lava without identifying the precise exposure or a soil contact. The stratification and explicit absence of cleaning support retained primary fall. The floor assumes no local concentration by runoff, building geometry or displacement. Compaction, loss and burial can reduce the preserved thickness. Compare omission of this property if the surface assumption fails. The closest earlier survey position is S331, about 272 m away (10 cm). The older P1 locality about 334 m away yielded lava specimens. Neither can establish a common section. DSLP-18 is about 1.38 km east and has its own road exposure. T277 on p. 12 refers to a damage assessment and supplies no second thickness.
+
+The p. 10 DSLP-6 roof and p. 14 DSLP-8 roof range retain the decisions above. At DSLP-12 the 130 cm on p. 21 is clearance between roof and lava. The other sheets supply no additional quantified airfall column. The main article Fig. 3a explicitly distinguishes the observed LP5, LP68 and LP75 curves from interpolation and clean-up scenarios. Their end points represent the authors’ reconstruction to 13 December, with no evidence of separate daily measurements.

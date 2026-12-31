@@ -76,6 +76,33 @@ Compare all 258 preceding locations, the [335 earlier decisions](primary/localit
 * KAL20 and DF10 are just 347 m apart. Their separate colours, dates, repeated offsets and incompatible A–C measurements support two stations. R-C4 at 58 cm is 1.05 km from KAL20. The separately surveyed Segura KAL-17 at 52 cm is 1.08 km away. The KAL codes in the two publications are not interchangeable. DF13 lies 536 m from TEPU-T5. G14 is 503 m from V-Cal3 (12 cm).
 * CB15 is 6.74 and 7.89 km from CAL086 and CAL085. Both are tentative 1 mm **preserved** estimates from 5 July in a different survey. A common locality is possible. Retain the April field report once. The nearest Reckziegel control, R-C29, is 25.39 km away and reports 1.3 cm. At CB26 the nearest previous location is R-C11, 76.22 km away.
 
+### Two 6 May sections near Ensenada
+
+**31 December 2026 UTC.** Both four-bed profiles can be read securely across the panels of [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027), Fig. 5B–F, pp. 22–23. The geographic link to the two archive stations remains uncertain. Keep these profiles here for comparison. Retain R-C1 and R-C3 once each as undifferentiated local totals in the [phase register](../../inputs/calbuco-2015-phases.csv).
+
+The [original figure hashes](romero-provenance.json) matched for both Figs. 1 and 5. In the 1611 × 2841 Fig. 5 JPEG, look for the green dot under the Ensenada house and the one to its right, below orange DF05. Read only the unboxed numbers. The [ledger](romero-units.csv) indexes the west and east marks as G18 and G23. The vector between the two centres varies by at most four pixels horizontally and two vertically from panel B. Each set of four beds accounts for its entire measured local total. No remainder or extra observation is needed.
+
+| Fig. 5 panel | G18 pixel (x, y) | cm | G23 pixel (x, y) | cm | G23 minus G18 (px) |
+|---|---|---:|---|---:|---|
+| B · total | 1174, 563 | 18 | 1222, 554 | 23 | 48, −9 |
+| C · A | 486, 1314 | 2.7 | 536, 1306 | 2.5 | 50, −8 |
+| D · B | 1077, 1630 | 5.3 | 1126, 1623 | 6.7 | 49, −7 |
+| E · C | 258, 2249 | 8 | 307, 2242 | 8.8 | 49, −7 |
+| F · D | 1211, 2263 | 2 | 1263, 2256 | 5 | 52, −7 |
+
+Under the [two pulse interpretations](TEPU.md#bed-measurements-and-the-disputed-pulse-boundary), G18 gives 2.7 / 15.3 cm or 8 / 10 cm and G23 gives 2.5 / 20.5 cm or 9.2 / 13.8 cm for P1 / P2. The first split assigns B to P2. Neither log isolates a 30 April increment.
+
+**Testing station identity without thickness.** Use the [transforms below](#registering-the-plates) on the Fig. 1B crop coordinates for KAL17, 18, 19 and 21, then repeat using the inverse panel B transform on G18, G13, G23 and G16. Compare all 24 assignments to C1, C2, C3 and C5 in the [Reckziegel feed](../../sources/calbuco-2015/README.md), rows 2, 3, 4 and 6. Minimize the square root of the sum of four squared WGS84 geodesic distances, with no adjustment to either map. The listed order minimizes this distance for both plates at 2,020 and 1,827 m, respectively. Exchanging C2 and C5 gives the runners-up at 2,093 and 1,926 m. Allowing G14 to replace any one of the four green marks gives 120 possible assignments on 5B including the original 24. The same order wins. The lowest distance that moves G18 or G23 is then 2,228 m. This exercise assumes four shared sites. It cannot establish that assumption.
+
+| Mark | Fig. 1B estimate (°W, °S) | Candidate feed position (°W, °S) | Shift to feed from 1B | Shift to feed from 5B |
+|---|---|---|---|---|
+| G18 / KAL17 | 72.55703, 41.22757 | C1 · 72.5447, 41.2195 | 1,369 m at 49° | 663 m at 44° |
+| G23 / KAL19 | 72.53065, 41.22217 | C3 · 72.5161, 41.2284 | 1,402 m at 120° | 1,597 m at 124° |
+
+The two shifts point to opposite sides of east. A common translation cannot explain them. G23 is closer to C1 than C3 on both registrations. [Reckziegel Table 1](../../sources/calbuco-2015/Reckziegel-T1.csv) places the 6 May grain samples T1 and T2 near C2 and C5. Neither identifies C1 or C3. The [KAL18 table conflict](../../sources/calbuco-2015/Romero-sections.csv) and the two shoreline positions remain unresolved. Seek a station key or dated coordinates before transferring the profiles. Adding the two plotted totals as independent observations risks counting the same sections twice.
+
+**Other sections checked.** OpenAlex searches for Calbuco 2015, lake tephra, ceniza and espesor, CONICET searches for Calbuco with sedimentos or espesor and a DataCite title search led back to the [Chilean lake cores](ENSENADA.md) and [Neuquén records](HUECHULAFQUEN.md). [Massaferro et al. (2018)](https://doi.org/10.1007/s10750-016-3081-3), p. 81, cored Toncek and Verde in January 2012. Their 5 and 8 cm refer to depths of a 1960 horizon. [Sánchez et al. (2024)](https://doi.org/10.5027/andgeoV51n2-3651), Table A2, p. 376, place the 17-level Los Ulmos excavation VC19-08 at 702628 E, 5425955 N (WGS84 18S), 14 m from the [alternative projected P6 position](VALLE_ULMOS.md#parque-valle-los-ulmos-p6). No explicit P6 identifier or separate 2015 thickness supports a relocation or additional measurement.
+
 ## Registering the plates
 
 Use native JPEGs with upper-left pixel centre (0, 0), x to the right and y down. [File fingerprints](romero-provenance.json) cover the CONICET 11336/60946 edition, Fig. 1 on p. 16 (object 3, 1800 × 1158), Fig. 5 (object 24, 1611 × 2841) and the [accepted manuscript](https://pure.manchester.ac.uk/ws/files/40545537/Romero_et_al_2016_JVGR.pdf) Fig. 5 (PDF p. 46, object 315, 1728 × 3056). The alternate rendering checks transcription of the same artwork. Its cover page changes on retrieval.
