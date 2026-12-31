@@ -22,6 +22,18 @@ function symbol(kind) {
   return icon;
 }
 
+// The same scale drives map lines, observations, legend and summed chart.
+function thicknessBands(bands) {
+  return bands.map((band, i) => {
+    const t = i / Math.max(1, bands.length - 1);
+    const hue = Math.round(228 + 125 * t);
+    const light = Math.round(51 - 18 * t * t);
+    return {...band, color: "hsl(" + hue + ", 88%, " + light + "%)"};
+  });
+}
+
+const fitColor = "#4923bc", tailColor = "#c10d62";
+
 function bandLabel({lower_cm: lower, upper_cm: upper}) {
   if (lower === null) return upper === null ? "All thicknesses" : "<" + upper;
   return upper === null ? "≥" + lower : lower + "–<" + upper;
@@ -330,7 +342,6 @@ function drawCurve(profile, meta, volumes) {
   const x = r => outer === inner ? 173 : 51 + 244 * (r - inner) / (outer - inner);
   const y = t => top === bottom ? 84 : 20 + 128 * (top - Math.log(t)) / (top - bottom);
   const fmt = n => Number(n.toPrecision(4));
-  const teal = "#006864", rust = "#b64416";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 320 303");
   function add(tag, attrs, text) {
@@ -352,12 +363,12 @@ function drawCurve(profile, meta, volumes) {
   }
   if (meta) {
     add("line", {x1: x(inner), y1: y(initial), x2: x(start), y2: y(anchor),
-      stroke: teal, "stroke-width": 2, "stroke-dasharray": "4 2"});
+      stroke: fitColor, "stroke-width": 2, "stroke-dasharray": "4 2"});
     add("polyline", {points: [lines[0], ...lines.slice(count)].map(([r,t]) => x(r) + "," + y(t)).join(" "),
-      fill: "none", stroke: rust, "stroke-width": 2});
+      fill: "none", stroke: tailColor, "stroke-width": 2});
   }
   lines.forEach(([r,t], i) => {
-    const point = add("circle", {cx: x(r), cy: y(t), r: i ? 3 : 4, fill: meta ? (i < count ? teal : rust) : lines[i][2],
+    const point = add("circle", {cx: x(r), cy: y(t), r: i ? 3 : 4, fill: meta ? (i < count ? fitColor : tailColor) : lines[i][2],
       stroke: "white", "stroke-width": 0.75});
     const title = document.createElementNS(svg.namespaceURI, "title");
     title.textContent = fmt(t) + " cm · √A " + fmt(r) + " km";
@@ -365,12 +376,12 @@ function drawCurve(profile, meta, volumes) {
   });
   const sorted = [...lines].sort((a,b) => a[0]-b[0]);
   if (!meta) add("polyline", {points: sorted.map(([r,t]) => x(r)+","+y(t)).join(" "),
-    fill: "none", stroke: teal, "stroke-width": 1.5});
+    fill: "none", stroke: fitColor, "stroke-width": 1.5});
   const blue = "#354eb1";
   const readout = element("output", "", "small");
   const hint = element("p", "Move the pointer, drag or use the arrow keys to read both curves. Cumulative volume estimates how much tephra lies inside that area, starting with the thickest deposits.", "small");
   const marker = color => add("circle", {r: 4, fill: color, stroke: "white", "stroke-width": 1.5});
-  const dot = marker(teal);
+  const dot = marker(fitColor);
   let volumeAt, vdot, vy, position = start, status = "Loading volume…";
   function inspect(r) {
     position = r;
@@ -793,6 +804,7 @@ async function start(atlas) {
     byId("single-info").hidden = !single;
     const layer = single ? phase : phase.layers[key];
     selected = joint ? {...layer, rows: constraintRows(phase, key)} : {...layer};
+    selected.observation_bands = thicknessBands(layer.observation_bands);
     byId("shapes").children[Object.keys(shapes).indexOf("packages")].hidden =
       !selected.rows.some(row => row.qualifier === "packages");
     const bedOnly = selected.rows.filter(row => row.qualifier === "bed_only");
@@ -951,7 +963,7 @@ async function start(atlas) {
       drawCurve(fit, meta, volumes);
       overlay.onchange = () => {
         selected.displayLines = overlay.checked ? fit.lines.map(([,cm,paths], i) => ({
-          cm, paths: paths.map(decodePath), stroke: i < fit.count ? "#006864" : "#b64416"
+          cm, paths: paths.map(decodePath), stroke: i < fit.count ? fitColor : tailColor
         })).filter(line => line.paths.length) : selected.lines;
         drawContours(selected.displayLines);
         byId("map-label").textContent = overlay.checked ? "Volume contours · " + label : label;
@@ -1032,8 +1044,7 @@ async function start(atlas) {
     }
     selected = {rows, lines: []};
     const edges = [null, 1, 10, 100, 1000, null];
-    const bands = ["#637b92", "#008784", "#e39a27", "#c54726", "#642454"].map((color,i) =>
-      ({lower_cm: edges[i], upper_cm: edges[i + 1], color}));
+    const bands = thicknessBands(edges.slice(1).map((upper_cm, i) => ({lower_cm: edges[i], upper_cm})));
     for (const row of rows) {
       const value = Number(row.thickness_cm || row.lower_cm);
       row.band = bands.find(b => b.upper_cm === null || value < b.upper_cm);
