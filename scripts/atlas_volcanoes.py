@@ -53,6 +53,7 @@ SERIES = {
         "fuji-1707",
         "fuji-aramaki",
         "fuji-enryaku",
+        "fuji-s19",
         "fuji-futatsuzuka",
         "fuji-ginmeisui",
         "fuji-nishifutatsuzuka",
