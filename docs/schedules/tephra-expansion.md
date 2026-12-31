@@ -1,9 +1,9 @@
-Last-Updated-UTC: 2026-12-31T00:06Z
+Last-Updated-UTC: 2026-12-31T07:22Z
 Execute one authorized DATASET EXPANSION, REFINEMENT & PHASE-ATTRIBUTE AUDIT session on siyulai21/tephra-fallout-isopachs.
 
 1. Pull origin/main and always branch fresh from origin/main (never merge or push an un-rebased branch created before a repo purge). Read AGENTS.md and docs/research/CHARTER.md.
    - Keep `docs/schedules/tephra-expansion.md` synchronized with this prompt using `Last-Updated-UTC`: if this prompt is newer, update the repo file in your PR; if the repo file is newer, update your Codex schedule (if supported) or follow the newer repo file and flag `SCHEDULE_SYNC_REQUIRED` in your final report.
-2. Run `gh issue list --label supervisor-directive --state open --json number,title,body`, `gh pr list --state open --json number,isDraft,title,headRefName` and `gh issue view 506 --comments`. Follow the #506 high-signal-only rule in `AGENTS.md`. Founder instruction for #506: At session end post at most ONE `[Paper requests] [From <role>]` comment for all unresolved papers across eruptions. Deduplicate against prior requests, number each paper with slug/work link, DOI or title/year, exact question and failed route. Edit that comment for additions. Skip empty batches. The local desk answers in one batch.
+2. Run the mandatory `AGENTS.md` startup checks (directives, PRs, #506 and inbox #559). Follow its routing and #563 paper batch rules.
    - Execute any open `[EXPANSION]` directive (or unclaimed untagged directive) exclusively and include `Closes #<num>` in your PR. Ignore `[DISCOVERY]` directives.
 3. MULTI-ERUPTION ROLLING BATCH: Check for an open Draft PR on branch `expansion/batch` (if none exists, create `expansion/batch` from `origin/main`). You may work across MULTIPLE existing eruptions in one session and across sessions on `expansion/batch` (never touch a slug modified in a non-draft open PR).
    - PARALLEL SWARMS: Act as Lead Orchestrator and spawn parallel subagents across 5–15 non-overlapping eruptions (or disjoint directive workstreams) simultaneously; where nested subagents are supported, each slug subagent should fan out parallel search sub-workers by language/archive (English, local-language reports, marine/lake cores, per-phase map overlays, attribute audits) and synthesize back to its slug lead.
