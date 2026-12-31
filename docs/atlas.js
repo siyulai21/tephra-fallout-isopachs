@@ -447,6 +447,7 @@ function drawCurve(profile, meta, volumes) {
 // Group by source volcano, never by screen distance. Santorini's eruption
 // identifiers use deposit names, while most series share a catalogue prefix.
 const volcanoSeries = new Map(Object.entries({
+  atitlan: "Atitlán caldera", "los-chocoyos": "Atitlán caldera",
   akutan: "Akutan", cotopaxi: "Cotopaxi", fuji: "Mount Fuji",
   "glacier-peak": "Glacier Peak", hudson: "Hudson",
   makushin: "Makushin", mocho: "Mocho–Choshuenco", "monte-burney": "Monte Burney",
