@@ -1,5 +1,7 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+[Itai-Teragatani and Lake Biwa BB55](itai.md) add five undivided AT beds. The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **355 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **443 readings at 378 sections** including 148 inferred complete sections.
+
 ## Kyoto excavations and the western Ulleung Basin
 
 The [reported survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/aira-osumi-basin-reported.csv) now has **240 stations** with 57 measurements, 18 intervals, 160 minima and five ceilings. The [phase register](../../inputs/aira-osumi-phases.csv) has 290 readings from 258 sections, 73 complete and 185 partial. On 27 December 2026 UTC we added [nine Okazaki excavations](kyoto-at.csv) and [one marine core](basin-at.csv). [Fitting input](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6fbcc53afae1814123b9690014b47303861fa506/data/inputs/aira-osumi-basin-fitting.csv) · [Checksums](basin-provenance.json) · [Previous receipt](outcrops-provenance.json) · [Reconstruction](../../../eruptions/aira-osumi/README.md)

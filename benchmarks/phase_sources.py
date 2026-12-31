@@ -33,6 +33,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/kidnapspring.csv",
     DATA / "sources/mazama/hogarth-dufurrena.csv",
     DATA / "sources/mazama/northern-sections.csv",
+    DATA / "sources/mazama/wigwam.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -1129,6 +1130,8 @@ def _aira_readings(reported):
     yield from rows(DATA / "audits/aira-osumi/hagigamine.csv")
     yield from rows(DATA / "audits/aira-osumi/kawai-2001.csv")
     yield from rows(DATA / "audits/aira-osumi/nara.csv")
+    for r in rows(DATA / "audits/aira-osumi/itai.csv"):
+        yield reported_bed(r, vent, r["Reference"])
 
 
 def ulleung_at(path, vent):
@@ -2561,7 +2564,7 @@ def expanded_phase_bytes(slug, phases, survey):
         elif slug == "b-tm":
             whole = key not in {"miy-X", "miy-W", "MORI-4", "Lv53-27"}
         elif slug == "aira-osumi":
-            whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
+            whole = key.startswith("AT-IT-") or key in {"AT-BB55", "SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
                             "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5", "AT-ODP798C"}
         elif slug == "hudson-1991":
             # Lawson et al. row 22 records a 40° woodland edge.

@@ -1,5 +1,7 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+[Itai-Teragatani and Lake Biwa BB55](itai.md) add five undivided AT beds. The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **355 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **443 readings at 378 sections** including 148 inferred complete sections.
+
 [Kawai and the central Japanese logs](kawai-2001.md) add 38 sites and revise Nitanno and Tatsumi. The survey has **350 sites** and the register has **438 readings at 373 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
 
 [Hagigamine](hagigamine.md) exposes at least 30 cm of Ōsumi fall at the excavation floor. [Model comparison](../field-sections-2026-12-30.md).

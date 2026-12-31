@@ -49,9 +49,10 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 676, CAMP_CREEK.keys() | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
+    ("mazama", 680, {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
+     CAMP_CREEK.keys() | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 40, 202),
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 205),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -156,7 +157,8 @@ def test_expanded_field_editions():
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 172),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                                 SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS |
-                                {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B"}, 463)):
+                                {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B", "M1991-WIG-EX4",
+                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 467)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -252,7 +254,7 @@ def test_serialization_requires_a_binary_section_decision():
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
     # Kawai adds 10/22/23 direct beds after the KS-13 match. Tatsumi
     # leaves the undivided pool and 12 complete markers enter it.
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (210, 40, 41), 373, 127, 350),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (210, 40, 41), 378, 132, 355),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 63, 4, 63),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -922,13 +924,13 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 176 and len({r["SectionID"] for r in p.values()}) == 156
+    assert len(p) == 185 and len({r["SectionID"] for r in p.values()}) == 165
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
     assert tuple(strict.direct(i).sum() for i in range(5)) == (7, 7, 6, 4, 4)
-    assert strict.operators.count(((1, 2, 3, 4),)) == 31
+    assert strict.operators.count(((1, 2, 3, 4),)) == 40
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
     interim = {f"H91-I0{i}" for i in range(1, 6)}
@@ -950,15 +952,15 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 151
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 160
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 44, "interval": 4, "measurement": 101, "upper_limit": 2}
+        "lower_limit": 53, "interval": 4, "measurement": 101, "upper_limit": 2}
     for core, limit in (("LM01a", "11"), ("LM02", "9")):
         key = "H91-C-" + core
         for row in (p[key], survey[key], fit[key]):
             assert (row["Kind"], row["Limit_cm"], row["Thickness"]) == ("upper_limit", limit, "")
     fields = inv.rows(inv.DATA / "audits/hudson-1991/aysen-fields.csv")
-    assert Counter(r["Phases"] for r in fields) == {"I": 4, "+".join(phases[1:]): 8}
+    assert Counter(r["Phases"] for r in fields) == {"I": 4, "+".join(phases[1:]): 17}
     for field in fields:
         key = field["EvidenceID"]
         assert p[key]["SectionCompleteness"] == "partial" and p[key]["PhaseAttribution"] == "certain"
@@ -1051,7 +1053,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 316 + len(PAIRED | THESIS_CORES | NORTHERN_SECTIONS) and len(fields.unresolved) == 23
+    assert len(fields.assumed_totals) == 320 + len(PAIRED | THESIS_CORES | NORTHERN_SECTIONS) and len(fields.unresolved) == 23
     assert CAMP_CREEK.keys() <= set(fields.unresolved)
     assert "C2014-SEC5" not in fields.unresolved
     assert set(fields.assumed_totals) == {
