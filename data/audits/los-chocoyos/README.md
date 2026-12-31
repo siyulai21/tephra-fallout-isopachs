@@ -22,9 +22,41 @@ The Guatemalan field survey resolves the opening **H Plinian fall**. Across both
 | Vema | 2 | 0 | One measured horizon and one conditional ceiling |
 | Additional Lamont cores | 4 | 0 | Three Pacific and one Gulf |
 | V28-140 and U1319A | 2 | 0 | Pacific and tentative Gulf additions |
-| **Total** | **67** | **33** | **100 sections at 99 positions** |
+| ODP | 2 | 0 | 844B and 1241A |
+| **Total** | **69** | **33** | **102 sections at 101 positions** |
 
 Each section contributes once. Only PI-1 has shared coordinates. It supplies two separate holes held together in validation. A complete section means that the local fall is represented, subject to the preservation assumptions below. The word “unknown” refers only to phase attribution. None of the maps depicts different complementary thicknesses at a proven common section. The repeated observations are cross-checks. No noncoincident sites are summed.
+
+## Pacific drill cores · 31 December 2026
+
+Add **ODP-844B** and **ODP-1241A** to the 100 sections at `e6842e21`. The 102 sections now give 64 measurements, 33 minima, four ranges and one upper limit. Both additions record undivided distal fallout. The phase register SHA-256 is `3695a56b731014f8398845579c0629a1817eabb718e4a256499a3dc48e1cc093`. [Receipts](lamont-provenance.json) preserve the prior and current input hashes and the shipboard sources.
+
+For the eruption ties I used the [paper desk’s report on #506](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506) of [Schindlbeck et al. (2016), Part 1, §4.4 and Table 2](https://doi.org/10.1002/2016GC006503). They assign E to LCY. The sample windows and estimated ages below come from that report. Neither window length nor assigned age measures a deposit. I checked the drilling chapters, hole registers, descriptions and photographs independently. The photographs check recovery and disturbance. All thicknesses come from written intervals.
+
+### Guatemala Basin
+
+[Leg 138, pp. 119–120, 122, 124 and Table 11 on p. 156](https://www-odp.tamu.edu/publications/138_IR/VOLUME/CHAPTERS/ir138_09.pdf), [core descriptions](https://www-odp.tamu.edu/publications/138_IR/VOLUME/CHAPTERS/cor_0844.pdf) and [844B photograph](https://www-odp.tamu.edu/publications/138_IR/VOLUME/CORES/IMAGES/844B1H.PDF). Prefer the **6 cm** pale vitric bed at 138-844B-1H-1, 120–126 cm, in a 4.53 m recovery. The E samples at 115–120 and 121–128 cm touch and overlap this single bed. Their 84.3 and 85.0 ka estimates are consistent with the older LCY chronology. The split shows a cracked pale band in darker host sediment well below the disturbed core top. Burrowing is abundant from 93 cm in section 1 through much of section 3. Infer a whole local bed assuming little net displacement. Its boundaries are less certain than the centimetre picks suggest.
+
+The [Leg 138 register](https://www.pangaea.de/expeditions/events/Leg138?format=textfile) repeats 7.92131° N, 90.48076° W at A, B and C. These agree within 2 m with 7°55.279′ N, 90°28.846′ W on p. 119. They cannot resolve the logged 20 m move from A to B and 20 m southward move to C. Use B’s registered coordinates and shipboard May dates. The register’s August start at B falls after its May finish.
+
+* A missed the mudline. Its 19–24 cm ash has a nominal E age of 16.9 ka, but the shipboard offset of +1.40 m places it at 1.59–1.64 m composite depth against 1.20–1.26 in B. The offset undermines a simple age comparison based on raw depth. The other A sample, 1H-3 at 0–30 cm (231.9 ka), spans heavily bioturbated ooze with disseminated glass.
+* C at 99–101 cm is 1.49–1.51 m composite (+0.50 m) with no reported E analysis. Neither these differences nor a shared colour establish additional LCY measurements. D starts at 24 m. Use one section at this station.
+
+### Cocos Ridge
+
+[Leg 202 summary, p. 143 Table T2](https://www-odp.tamu.edu/publications/202_IR/VOLUME/CHAPTERS/IR202_01.PDF#page=143) places A, B and C at 5°50.570′ N and respectively 86°26.670′, 26.681′ and 26.692′ W. The [Leg 202 register](https://www.pangaea.de/expeditions/events/Leg202?format=textfile) gives 5.84283° N and 86.44450°, 86.44468° and 86.44486° W. Successive westward shifts of 19.9 m agree with the 20 m offsets in [Operations](https://www-odp.tamu.edu/publications/202_IR/VOLUME/CHAPTERS/IR202_12.PDF). Use A’s position. The site introduction uses 26.676′ W and the initial lead gave B’s longitude.
+
+Both E samples overlap one bed at 202-1241A-1H-2. [Table T8 row I](https://www-odp.tamu.edu/publications/202_IR/chap_12/c12_t8.htm) gives 9–15 cm (1.89–1.95 m composite). The [core sheet, p. 1](https://www.iodp.tamu.edu/publications/202_IR/VOLUME/CORES/COR_1241.PDF) gives 9–14 cm. Take **5–6 cm** for the clear-glass dominated bed. The [split](https://www-odp.tamu.edu/publications/202_IR/VOLUME/CORES/IMAGES/1241A1H.PDF) shows a mottled band with host above and below. Table T1 records 3.93 m recovered in 3.9 m cored. Exclude the separate ash spot 9 cm below. Assume complete retention despite mixing. The chapter’s Biostratigraphy section flags possible loss of ≥0.26 Myr based on absent *E. huxleyi* at the very top, but allows local exclusion. Pink *G. ruber* in the parallel succession places the 0.12 Ma datum at 2.35–3.86 m composite, below the correlated bed. This supports the younger interpretation without dating the ash directly.
+
+The same table row ties [B](https://www-odp.tamu.edu/publications/202_IR/VOLUME/CORES/IMAGES/1241B1H.PDF) and [C](https://www-odp.tamu.edu/publications/202_IR/VOLUME/CORES/IMAGES/1241C1H.PDF) at 1H-2, 22–34 and 24–30 cm. The sheets on pp. 44 and 76 give ~20–40 and 26–29 cm, both with bioturbated tops. Hold these as station replicates. Their variable mixed widths do not set endpoints for A.
+
+### Offshore Costa Rica and duplicates
+
+* [Leg 170](https://www.pangaea.de/expeditions/events/Leg170?format=textfile) puts 1039A at 9.63990° N, 86.20010° W. Its 1H-5 at 121–130 cm occurs under both E and Poás C2. [Site 1039, pp. 53–54](https://www-odp.tamu.edu/publications/170_IR/VOLUME/CHAP_03.PDF) identifies a distinctive black graded 4 cm ash at 7.26–7.30 m in A and 5.63–5.67 m in B. The [A sheet](https://www-odp.tamu.edu/publications/170_IR/VOLUME/VCD1039.PDF) records inclined ash. Withhold the 4 cm until the tie to E is resolved. The 9 cm sample span cannot resolve K1402.
+* [Leg 205](https://www.pangaea.de/expeditions/events/Leg205?format=textfile) locates [1254A](https://www.iodp.tamu.edu/publications/205_IR/chap_05/c5_.htm) at 9.66165° N, 86.17906° W. At 16R-4, 0–1 cm no separate bed contacts were established. The two coherent ash beds cited in the report are in 5R and 8R. At [1255A](https://www.iodp.tamu.edu/publications/205_IR/chap_06/c6_.htm), 9.65453° N, 86.18581° W, the report found no primary ash layers. Retain only the 3R-3, 54–57 cm sample tie. The desk found no positive E rows at 1040, 1253, U1381 or U1414.
+* The D6 inventory predates both accepted drillings. WGS84 distances from 844B to P14 and from 1241A to V28-140 are 28.4 and 46.3 km respectively. These are distinct deployments. K1400 lies 27.0 km from 844B and K1398 lies 45.0 km from 1241A. Keep those two possible repeats out. [Part 2, Fig. 2](https://doi.org/10.1002/2016GC006504) provides chronology without a K11 symbol key. K1402 and K1404 remain map readings, 31.8 and 51.4 km from 1039A.
+
+The searches “Worzel layer D Pacific 844B core”, “1241 Los Chocoyos ODP basal ash”, “1039 Los Chocoyos C2 Poas” and “Atitlán erupción Los Chocoyos cenizas espesor perforaciones Costa Rica” hit OpenAlex and Crossref rate limits. OpenAlex’s DOI record gave GEOMAR 34576, but both repository paths returned 503 and Wiley blocked the article and supplement. Reopen for geochemical separation of the 1039 samples, direct replicate identifications or the K11 key. Compare omission of either or both additions, and weakening both to minima of 6 and 5 cm under retained basal deposition with possible upper loss. Keep the original 20% flag.
 
 ## Trident, Lamont and Brazos–Trinity recheck · 31 December 2026
 

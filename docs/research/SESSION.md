@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Excavations and drill cores
+
+[37 new sections and three corrections](../../data/audits/walls-and-drill-cores.md). Prioritize independent Satsuma sections to the south. Check the V10-49 lamina against the 1965 station table, the V10-50 flow-in boundary and the Aso-4 contacts at Sakasayachi. Verify recovery of the lower Saltair bed before using any exact thickness. Chalfant and Payson still lack separate, uniquely located fall totals.
+
 ## Handover on 31 December 2026 UTC · Deception Island 1970
 
 [37 cumulative sections](../../data/audits/deception-island-1970/README.md). Verify Frei’s 1–2 cm against Bellingshausen’s 1 mm. Omitting Frei cuts volume from 0.0445 to 0.0234 km³. Seek primary bed widths on Livingston and dated Bransfield logs. G04 needs a clearer BAS Fig. 29.
-
-## Handover on 31 December 2026 UTC · Bishop Tuff
-
-[35 logs and nine fall units](../../data/audits/bishop-tuff/README.md). Check which Payson cut preserves the graded metre and verify the Chalfant quarry tie, Shoshone widths and Saltair drives. The single-field volume drops from 131 to 83 km³ without Payson. Seek primary logs between the eastern Sierra and Utah. The distal ash does not partition F1–F9.
 
 ## Session cadence
 
