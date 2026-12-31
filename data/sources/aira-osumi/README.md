@@ -1,5 +1,7 @@
 # Sources for the Ōsumi pumice fall and later airborne ash
 
+[Hikami and Mikata boreholes](../../audits/aira-osumi/hikami.md) · [Field readings](../../audits/aira-osumi/hikami.csv)
+
 [Itai-Teragatani and Lake Biwa BB55](../../audits/aira-osumi/itai.md) · [Field register](../../audits/aira-osumi/itai.csv) · [Input receipt](../../audits/aira-osumi/iyo-provenance.json)
 
 [Kawai, Yoshikawa and local AT logs](../../audits/aira-osumi/kawai-2001.md) · [Field register](../../audits/aira-osumi/kawai-2001.csv) · [Input receipt](../../audits/aira-osumi/iyo-provenance.json) · [Undivided AT beds](../../audits/aira-osumi/nara.csv)

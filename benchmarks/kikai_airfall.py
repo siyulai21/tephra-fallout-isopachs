@@ -700,6 +700,7 @@ def build():
                 ("tenjindan", "48f8d6aa80ebafc7919c167ef7175189e186bf11"),
                 ("tenjindan-2", "e524b28238e0255c0eecb525ae412ec115d61d55"),
                 ("minamimizugasako", "a6edb97d342eb6e7974b97d363565d742d375b1a"),
+                ("kinki", "0a5f2b64796418e24049d911125cc893a81a5e09"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":

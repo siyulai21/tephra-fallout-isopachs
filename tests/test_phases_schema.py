@@ -956,7 +956,14 @@ def test_kikai_components_and_distal_markers():
         assert all(r["SectionCompleteness"] == ("complete" if complete else "partial") for r in beds)
     assert list(map(endpoints, groups["KA-NTCD4"])) == [(10, 20), (29, 39)]
     assert list(map(endpoints, groups["KA-KBM-J8"])) == [(11, 21), (6, 24)]
-    before = groups.keys() - sites - {r["SectionID"] for r in pollen} - (revised - {"KA-1A-20"}) - added - walls - tenjindan - minb
+    kinki = read(DATA / "audits/kikai-akahoya/kinki.csv")
+    assert len(kinki) == 5
+    for bed in kinki:
+        assert groups[bed["SectionID"]] == [bed]
+    assert groups["KA-Y86-K2b"][0]["Thickness"] == "3"
+    assert groups["KA-Y86-K2ce"][0]["Thickness"] == "1.5"
+    before = (groups.keys() - sites - {r["SectionID"] for r in pollen + kinki}
+              - (revised - {"KA-1A-20"}) - added - walls - tenjindan - minb)
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -1044,7 +1051,7 @@ def test_kikai_components_and_distal_markers():
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
                     "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2",
-                    "KA-T82-06"})
+                    "KA-T82-06", "KA-Y86-N3"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -6190,9 +6197,12 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert inventory["u08"] == "BE82-G01"
     assert set(groups) == (set(inventory.values()) - {""}) | {
         "HER14-DIS", "M14-TU1", "SF15-PTT", "BE82-G02", "BE82-G15", "MLC-T485",
-        "BTP08B-G", "NT-844", "NT-2634", "NT-49414", "NT-49416", "NT-46292", "NT-46730"}
+        "BTP08B-G", "NT-844", "NT-2634", "NT-49414", "NT-49416", "NT-46292", "NT-46730",
+        "L22-SD-G"}
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
+    assert total[inventory["54"]]["Thickness"] == "1"
+    assert total["L22-SD-G"]["Limit_cm"] == "10"
     moss, = groups["MLC-T485"]
     assert endpoints(moss) == endpoints(total["MLC-T485"]) == (Decimal("0.7"), 1)
     assert moss["PhaseAttribution"] == "ambiguous" and "MLC-T485" not in sections("glacier-peak-b")
@@ -6424,6 +6434,23 @@ def test_nisyros_lower_pumice_1991_label_registration():
         east = 511000 + (1300 + x / 3 - 500.56) / .188747
         north = 4053000 - (1530 + y / 3 - 290.24) / .18898
         assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
+
+
+def test_lamont_split_log_positions():
+    logs = read(DATA / "audits/los-chocoyos/split-positions.csv")
+    beds = sections("los-chocoyos")
+    survey = expanded_rows("los-chocoyos")
+    assert len({r["Core"] for r in logs}) == len(logs) == 25
+    for log in logs:
+        key = log["SectionID"]
+        deg = Decimal(log["Lat_deg_signed"])
+        lat = abs(deg) + Decimal(log["Lat_min"]) / 60
+        lon = -Decimal(log["West_deg"]) - Decimal(log["West_min"]) / 60
+        bed, = beds[key]
+        for row in (bed, survey[key], log):
+            assert abs(Decimal(row["Lat"]) - lat.copy_sign(deg)) <= Decimal("5e-9")
+            assert abs(Decimal(row["Lon"]) - lon) <= Decimal("5e-9")
+        assert log["Core"] in bed["Site"]
 
 
 def test_los_chocoyos_lamont_contacts_and_hemisphere():

@@ -2,15 +2,15 @@
   "cases": {
     "principal": {
       "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792"
+      "sha256": "521e770c9809cad6523ab0c5191acb3baae0b8155f0c1d2be4136a444b7bba4f"
     }
   },
-  "fitting_sha256": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
-  "rows_fitted": 60,
-  "distinct_fitted_coordinates": 58,
+  "fitting_sha256": "6ff8d0d9c2f553a8fa878dd88e381198fe39c2621fbef271ffaa7626ade3fc58",
+  "rows_fitted": 62,
+  "distinct_fitted_coordinates": 60,
   "reported_events": {
-    "upper_limit": 15,
-    "measurement": 31,
+    "upper_limit": 16,
+    "measurement": 32,
     "interval": 9,
     "lower_limit": 5
   },
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 55,
+      "complete": 57,
       "partial": 5
     },
     "phase_rows": {
-      "complete": 56,
+      "complete": 58,
       "partial": 5
     }
   },
@@ -156,21 +156,42 @@
     "Neotoma v2 downloads/59052": "ba2909f7378858067ea996c0672c4165e56d68ed026b2b9178a7cd7b8746d428",
     "Neotoma v2 downloads/59054": "879c702a1dc67702a88efa1449103cfa1a25f42f0b17a0ae6d3c68fed73d5ffe",
     "Egan et al. 2016 accepted manuscript": "30da3627b1202233f6d095d8386dd737eea6eb2727633d6fc8d3eb9150717ff0",
-    "Karsian 1995 thesis": "997bdeb0f44e5f0b177dba22dc3fdaa07d4e3c554d60b4b4f2477287ae214619"
+    "Karsian 1995 thesis": "997bdeb0f44e5f0b177dba22dc3fdaa07d4e3c554d60b4b4f2477287ae214619",
+    "Lillquist 2022 CWU Glacial Lake Foster": "10679913164020ea24cf99d3fa807f78090d590b6a0f7eb1544b0a622618528b",
+    "MacLeod et al. 2006 ResearchGate 239937758 full text HTML": "b64564bce0f5943e0e1f7fb0017095a6485bda41adf7f79bbe2cc52effca0b30",
+    "USGS GNIS Washington text zip": "106138d20f657e31dd28806903dd7d4524bd066edade801c3a7659703f3bb6e7",
+    "USGS GNIS Montana text zip": "867f7ad0f89e35e76f6bb952b1ff69742a767a61817ab7909199950b6d3a9e56",
+    "TIGER 2024 30035 AREAWATER": "2b51c095424d83ef8d122b38c2dc39abcbf941bef6da2d7124e3f03f433d823b",
+    "BLM PLSS layer 2 Smith Draw": "3c2645505b44afbb5c4571b6463c44e68ac55bad0ad57b1f3d88e5f8cb302c10",
+    "USGS NHD layer 6 Smith Draw": "61dd86a268e04d3e5d960374a6582ccbb20a7668ecb9f7e962ea124982d2fd4f",
+    "MacGregor and Myrbo 2019 Keck vol. 32": "8c2799b366b94547c0cdd0c8b493606cffabcb2286dd9ab5372e7fe6364e0129",
+    "Revisiting the Ancients vol. I": "25971f04f7b826d8a6568cfde5ec58ee432b43a167299da8cc88465c2944fc56",
+    "Smith, Hill and Reiten, MBMG Quaternary and Late Tertiary of Montana": "32ce0e60eac9c4b41cf6c4d37e5d7395af4501941a306899d71e7cf817768bd6",
+    "Waitt 2016 Wenatchee": "119f772fec4d5d030ab5ee2914dfde3be433498c69e36931197615ff59297478",
+    "EWU Ice Age Floods in the Cheney Area 2004": "4dfd8e7f12e76d21d7bff8f81ddf54397945ede98f8bf562ca527e0a24e9349d",
+    "USGS OFR 76-186 Crossref metadata": "373ec40491c3587eb0c8630e3db72e3021a813a703a664309dcbd69725612cd8",
+    "Nimlos 1981 Montana Bulletin 45": "607554095216b3c95984adde2fac5fa60220ddb5a5f30b3cce922fe9302e063e"
   },
   "files": {
-    "audits/glacier-peak-g/stations.csv": "cc7dec360f032ae6935b95cd2603c5691c12a414441d5bb73a8da71252369b43",
+    "audits/glacier-peak-g/stations.csv": "b2548da98ba4115d6d3ea655610d472d166247e298bee01e90d5eabf893e98b8",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
     "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
     "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
     "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b",
-    "inputs/glacier-peak-g-moss-reported.csv": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792",
-    "inputs/glacier-peak-g-moss-fitting.csv": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
-    "inputs/glacier-peak-g-phases.csv": "6b9a8cfda2ab93fc027cb8258c3ebc26c6be18b3356ff5f2bcef4762effa412e"
+    "inputs/glacier-peak-g-moss-reported.csv": "521e770c9809cad6523ab0c5191acb3baae0b8155f0c1d2be4136a444b7bba4f",
+    "inputs/glacier-peak-g-moss-fitting.csv": "6ff8d0d9c2f553a8fa878dd88e381198fe39c2621fbef271ffaa7626ade3fc58",
+    "inputs/glacier-peak-g-phases.csv": "2188c029c25265461212388782999d67c19222aa8406ff3d40caaba6b0a08d90"
   },
   "accounts": "audits/glacier-peak-g/README.md",
   "previous_audit": "audits/glacier-peak-g/provenance.json",
   "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
   "phase_register": "inputs/glacier-peak-g-phases.csv",
-  "phase_sha256": "6b9a8cfda2ab93fc027cb8258c3ebc26c6be18b3356ff5f2bcef4762effa412e"
+  "phase_sha256": "2188c029c25265461212388782999d67c19222aa8406ff3d40caaba6b0a08d90",
+  "prior_smith_draw": {
+    "inputs/glacier-peak-g-moss-reported.csv": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792",
+    "inputs/glacier-peak-g-moss-fitting.csv": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
+    "inputs/glacier-peak-g-phases.csv": "6b9a8cfda2ab93fc027cb8258c3ebc26c6be18b3356ff5f2bcef4762effa412e",
+    "audits/glacier-peak-g/moss-provenance.json": "a87cf3ae5a1cd8ab0787f207c125d8547b470b5309cf2229fccd661f70acd35d",
+    "revision": "0a5f2b64796418e24049d911125cc893a81a5e09"
+  }
 }

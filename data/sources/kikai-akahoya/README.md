@@ -1,5 +1,7 @@
 # Kikai–Akahoya sources for Unit A and later ash
 
+[Central Kinki ash beds](../../audits/kikai-akahoya/kinki.md) · [Field readings](../../audits/kikai-akahoya/kinki.csv)
+
 [Field decisions](../../audits/kikai-akahoya/README.md) · [Field and input hashes](../../audits/kikai-akahoya/kagoshima-provenance.json) · [Offline replay](../../../benchmarks/kikai_airfall.py)
 
 ## Reproduction inputs

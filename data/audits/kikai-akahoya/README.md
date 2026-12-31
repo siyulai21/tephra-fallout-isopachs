@@ -1,6 +1,8 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
-[Minamimizugasako B](minamimizugasako.md) replaces a site summary with 11 wall sections. The register now has 672 readings at 481 sections, 162 complete and 319 partial. The 189-site opening survey stays fixed.
+[Central Kinki](kinki.md) adds five undivided K-Ah readings to the [phase register](../../inputs/kikai-akahoya-phases.csv). It now has **677 readings at 486 sections**, 166 complete and 320 partial. The Unit A survey stays at 189 sites. [Checksums](osumi-provenance.json)
+
+[Minamimizugasako B](minamimizugasako.md) replaces a site summary with 11 wall sections. That edition had 672 readings at 481 sections, 162 complete and 319 partial. The 189-site opening survey stays fixed.
 
 [Nagayoshi Tenjindan and Kubotamaki](tenjindan.md) add 49 readings at 25 wall sections. [Locality 2](tenjindan-2.md) adds six more paired sections. The register then had 651 readings at 471 sections, 162 complete and 309 partial. The opening survey retains its 189 sites. [Current receipt](osumi-provenance.json)
 

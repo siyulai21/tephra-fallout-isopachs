@@ -1,6 +1,8 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
-[Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. The [survey](../../inputs/shikotsu-1-taiki-reported.csv) has **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) has **484 readings at 476 sections** including 395 inferred complete sections.
+[Kami-Bisei and Nakanokawa](tokachi-loam.md) bring the survey to **474 sites**. The phase register has **486 readings at 478 sections** with 397 inferred complete and 81 partial. The Iwamizawa papers resolve S076 to Spfa1 and flag deformation.
+
+[Imai’s Erimo sand columns](imai.md) add 11 enclosed intervals and an open section at Mukawa. At that stage the [survey](../../inputs/shikotsu-1-taiki-reported.csv) had **472 sites**. The [phase register](../../inputs/shikotsu-1-phases.csv) had **484 readings at 476 sections** including 395 inferred complete sections.
 
 [Katsui’s field stations](katsui.md) add 15 positions. The survey has **460 sites** and the register has **472 readings at 464 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
 
