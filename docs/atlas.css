@@ -236,3 +236,5 @@ summary { cursor: pointer; font-weight: 640; }
 .volcano-list button { display: block; width: 100%; border-top: 1px solid var(--line); }
 .volcano-list button:hover, .volcano-list button:focus-visible { background: #e7f1ed; }
 .volcano-list small { display: block; color: #455d61; }
+.maplibregl-popup-content:has(.observed) { max-height: min(270px, 27dvh); }
+.observed, .constraint-text { margin: 4px 0; font-variant-numeric: tabular-nums; }

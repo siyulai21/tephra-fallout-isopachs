@@ -144,28 +144,43 @@ function readingRole(role) {
   })[role] || role;
 }
 
+function observedReadings(records, slug) {
+  return records.map(r => dataLabel(r.Phases, slug) + " · " + sourceValue(r) + " cm").join(" / ");
+}
+
+function constraintText(row, key, slug) {
+  if (row.qualifier === "packages") return "Individual layers constrain the fit separately. No total was used.";
+  if (row.qualifier === "bed_only") return "Upper limits on individual layers only. The total is unknown.";
+  const value = thickness(row) + " cm";
+  if (row.inferred) return "Initial estimate of unassigned ash · " + value +
+    " from the section thickness minus the initial phase estimates.";
+  const route = row.log?.[0].section_use;
+  if (row.origin === "Section ceiling") {
+    const target = route === "subtotal ceiling" ? "the sum of mapped layers" : "the whole section";
+    return "Upper bound on " + target + " · " + value;
+  }
+  const kind = {measurement: "Measurement", lower_limit: "Lower bound",
+    upper_limit: "Upper bound", interval: "Range"}[row.qualifier];
+  if (key === "Single") return kind + " for the whole deposit · " + value;
+  if (route === "named sum and overall ceiling" && (key === "Joint" || key === "Subtotal"))
+    return kind + " for the mapped phases · " + value +
+      (key === "Joint" ? ". Including unassigned ash, the total is bounded above by " +
+        cleanCm(row.upper_cm) + " cm." : "");
+  if (row.shared || (key === "Subtotal" && row.fit))
+    return kind + " for the whole section · " + value + ". The layers are constrained together.";
+  if (row.origin === "Sparse bed constraint") return kind + " for the grouped layers · " + value;
+  if (row.origin?.startsWith("Pooled ")) return kind + " for " + dataLabel(row.origin.slice(7), slug) +
+    " together · " + value;
+  if (row.origin?.startsWith("Reported ") && row.origin !== "Reported section")
+    return kind + " for " + dataLabel(row.origin.slice(9), slug) + " · " + value;
+  return kind + " · " + value;
+}
+
 function logPopup(site, slug) {
   const box = element("div", "");
   box.append(element("b", site.site_name + " · " + site.site_id));
   const fmt = v => Number(v).toLocaleString(undefined, {maximumSignificantDigits: 5});
-  if (site.qualifier === "packages") {
-    box.append(element("div", "The readings below describe individual layers."), coordinates(site.lat, site.lon));
-  } else if (site.qualifier === "bed_only") {
-    box.append(element("div", "Only individual beds have upper limits. The total is unknown."),
-      coordinates(site.lat, site.lon));
-    if (site.budget?.carrier === "Pooled known")
-      box.append(element("div", "These limits help estimate the thickness of the grouped layers."));
-  } else {
-    const text = thickness(site);
-    const origin = site.origin.replace("Section ceiling", "Upper limit for the section")
-      .replace("Sparse bed constraint", "Thickness of the grouped layers")
-      .replace(/^(Reported|Pooled) (.+)$/, (_, kind, name) =>
-        (kind === "Reported" ? "Reported " : "Combined measurement for ") + dataLabel(name, slug));
-    box.append(element("div", origin + " · " + text + " cm"));
-    if (site.inferred) box.append(element("div", "Observed whole section · " + site.observed + " cm"));
-    box.append(element("div", site.inferred ? "Derived from the reported section and initial phase fit" : eventNames[site.qualifier]),
-               coordinates(site.log[0].Lat, site.log[0].Lon));
-  }
+  box.append(coordinates(site.lat, site.lon));
   const role = modelRole();
   if (site.fit) {
     const [named, excess] = site.fit;
@@ -413,8 +428,7 @@ function describePhase(data, key) {
 function sectionPopup(row, beds, slug) {
   const box = element("article", "");
   box.append(element("b", row.site_id + " · " + row.site_name));
-  box.append(element("div", eventNames[row.qualifier] + " · " + thickness(row) + " cm"),
-    element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
+  box.append(element("div", row.completeness + " section"), coordinates(row.lat, row.lon));
   const evidence = row.evidence.split(" | ");
   for (const [i, n] of row.source_rows.split(" | ").entries()) {
     const id = evidence[i];
