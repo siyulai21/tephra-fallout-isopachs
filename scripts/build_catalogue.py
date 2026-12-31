@@ -19,6 +19,7 @@ from urllib.parse import unquote
 
 from benchmarks.principal_input_sources import phase_provenance, provenance_reader
 from scripts import phase_catalogue as joint
+from scripts.atlas_volcanoes import volcano_assignments
 from scripts.phase_catalogue import atlas_opening
 
 import contourpy
@@ -476,6 +477,8 @@ def web_assets(sites, sources, tables):
     for feature in sites:
         groups.setdefault(feature["properties"]["slug"], []).append(feature)
     records = {r["slug"]: r for r in json.loads((DATA / "datasets.json").read_bytes())["datasets"]}
+    volcanoes = volcano_assignments({slug: features[0]["geometry"]["coordinates"]
+                                    for slug, features in groups.items()})
     added, edited = catalogue_dates()
     index = []
     for slug, features in groups.items():
@@ -540,6 +543,8 @@ def web_assets(sites, sources, tables):
                           km3=single_km3, opening=opening, opening_km3=opening_km3,
                           joint_km3=joint_km3, joint_kind=joint_kind,
                           grid=fits["prediction_digest"], digest=sha256(raw).hexdigest()))
+        if volcanoes[slug]:
+            index[-1]["volcano"] = volcanoes[slug]
     yield DOCS / "atlas-index.json", encode(dict(edition=2, events=index, world=terrain["world"], **atlas))
 
 
