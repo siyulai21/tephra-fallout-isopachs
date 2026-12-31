@@ -214,6 +214,14 @@ def _saddle(logs, weight):
     return .5*weight*np.sum(trough**2), gradient
 
 
+def _pooled_ring_score(rings, logs):
+    """Differentiate one observed package constraint through its latent lobes."""
+    total = np.logaddexp(*logs)
+    loss, contrast = rings.score(total)
+    shares = np.exp(logs[:, -contrast.size:] - total[-contrast.size:])
+    return loss, shares * contrast
+
+
 def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
     """A pooled unit enters once via its log sum. Bearings are scenario labels."""
     if not supported(data):
@@ -245,8 +253,8 @@ def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
     anchor = np.array([[peak, target-1., target+.5, *u, *u, 0., 0.] for u in axes])
     sigma = np.array([2., 1.2, .9, 1.1, 1.1, 1.1, 1.1, 1., 1.])
     nodes, log_area, pressure, unsupported, pole = _penalty(data, earth, scale)
-    if ring_support and (bisector is not None or conditional is not None):
-        raise ValueError("Ring support requires a directly observed single field")
+    if ring_support and conditional is not None:
+        raise ValueError("Ring support requires a directly observed field or package")
     # Positive excesses can guide the geometry of an unresolved component.
     # Score the original section endpoints against the sum, including sites
     # where the frozen subtotal already meets or exceeds the observation.
@@ -280,6 +288,11 @@ def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
         samples = [profile(nodes, q, derivative=True, pooled=n == 2) for q in p]
         loss += (row * position_weight).sum()
         score *= position_weight
+        if rings is not None and n == 2:
+            risk, contrasts = _pooled_ring_score(rings, np.array([v for v, _ in samples]))
+            loss += risk
+            for j, (_, slope) in enumerate(samples):
+                grad[j] += contrasts[j] @ slope[-contrasts.shape[1]:]
         for j, q in enumerate(p):
             grad[j] += (score*np.exp(z[j]-total)) @ jac[j]
             turns = q[3:5]-q[5:7]
@@ -297,7 +310,7 @@ def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
                 risk = weights @ pressure
                 loss += 10.*risk
                 grad[j] += 10.*(weights*(pressure-risk)) @ slope
-            if rings is not None:
+            if rings is not None and n == 1:
                 risk, contrast = rings.score(ln)
                 loss += risk
                 grad[j] += contrast @ slope[-contrast.size:]
@@ -337,7 +350,11 @@ def infer(data, earth, *, bisector=None, conditional=None, ring_support=False):
         if isinstance(data, FieldEvidence):
             measured &= ~np.isin(data.row_ids, list(data.subtotals))
         outer = nodes.reshape(-1, BEARINGS, 2)[-OUTER_RINGS:]
-        initial = profile(nodes, params[0])
+        # Only the sum has observed bearings for a package with latent lobes.
+        if n == 2:
+            initial = np.logaddexp(*(profile(nodes, q, pooled=True) for q in params))
+        else:
+            initial = profile(nodes, params[0])
         rings = RingSupport.from_training(x[ids], x[measured], data.log_value[measured], outer, initial)
         # The added loss is nonnegative. Keep an unpenalized optimum exactly
         # when its loss is zero, avoiding optimizer noise on dispersed surveys.

@@ -31,12 +31,12 @@ Unassigned excess with sparse beds (B). The same field can carry those beds and 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3227 | 24.5% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.0511 | 34.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.01392 | 28.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.01966 | 34.5% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01752 | 38.7% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2716 | 22.7% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Joint) | 0.3232 | 24.5% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Subtotal) | 0.051 | 34.2% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/A) | 0.0139 | 28.6% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/C) | 0.01964 | 34.5% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/D) | 0.01746 | 38.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#calbuco-2015/Unassigned) | 0.2722 | 22.7% |
 
 All 271 complete sections constrained unassigned fallout. 249 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 78.1% weight in log thickness. The estimate uses 255 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. EN02 measures A through D together. P6 separates four beds totaling 59 cm. The timing of B remains disputed at P6 and DF05. DF09-1 may include D. R-C6 may record D alone or with B and C. R-C7 and R-C9 tentatively combine B and C. Two mixed Villarrica beds give conditional ceilings. Seven July field notes question the thickness below 1 mm. They limit the distal deposit without resolving its phases.
 
@@ -48,8 +48,8 @@ The soft volume range is 0.1782–0.7127 km³, based on the whole-section single
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 201 / 201 | 0.610 | 0.692 |
-| Outer quarter | 31 / 31 | 1.122 | 0.939 |
+| Spatial blocks | 201 / 201 | 0.642 | 0.692 |
+| Outer quarter | 31 / 31 | 1.119 | 0.939 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

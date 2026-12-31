@@ -27,25 +27,25 @@ Unassigned excess with sparse beds (O, P, Q). The same field can carry those bed
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 2.385 | 81.1% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.997 | 88.3% |
-| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.05116 | 32.7% |
-| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.04402 | 45.7% |
-| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.4727 | 97.0% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.1033 | 95.2% |
-| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.205 | 89.1% |
-| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1573 | 95.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Joint) | 2.384 | 81.2% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Subtotal) | 1.996 | 88.4% |
+| [A](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/A) | 0.05118 | 32.7% |
+| [B](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/B) | 0.03967 | 44.0% |
+| [C](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/C) | 0.474 | 97.0% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/D) | 0.1034 | 95.2% |
+| [E](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/E) | 0.2056 | 89.1% |
+| [F](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/F) | 0.1574 | 95.9% |
 | [G](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/G) | 0.01115 | 49.2% |
-| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.4634 | 98.1% |
-| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1482 | 90.5% |
-| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.05577 | 60.2% |
-| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.04062 | 77.0% |
-| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.07808 | 62.8% |
-| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.09247 | 89.9% |
-| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.07411 | 60.9% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.3874 | 44.2% |
+| [H](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/H) | 0.464 | 98.1% |
+| [I](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/I) | 0.1483 | 90.5% |
+| [J](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/J) | 0.05579 | 60.2% |
+| [K](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/K) | 0.04065 | 77.0% |
+| [L](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/L) | 0.07812 | 62.8% |
+| [M](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/M) | 0.09257 | 89.9% |
+| [N](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/N) | 0.07415 | 60.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#fuji-1707/Unassigned) | 0.388 | 44.3% |
 
-All 93 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 37.2% weight in log thickness. The estimate uses 92 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The shared origin is Hōei crater 1. The early pumice came from lower craters 2 and 3. Ten GSJ logs preserve pumice beneath scoria. These and Tsuya’s contacts constrain local totals because the transition across B is uncertain. Village averages constrain local totals east of the vent but can smooth strong local gradients. Accounts with incomplete timing, including the first-day collection at Kobune, give minima only. At villages with competing values the least reported depth gives the conditional minimum. The accounts identify no individual unit. C and H depend on extrapolation offshore.
+All 93 complete sections constrained unassigned fallout. 65 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 37.1% weight in log thickness. The estimate uses 92 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The shared origin is Hōei crater 1. The early pumice came from lower craters 2 and 3. Ten GSJ logs preserve pumice beneath scoria. These and Tsuya’s contacts constrain local totals because the transition across B is uncertain. Village averages constrain local totals east of the vent but can smooth strong local gradients. Accounts with incomplete timing, including the first-day collection at Kobune, give minima only. At villages with competing values the least reported depth gives the conditional minimum. The accounts identify no individual unit. C and H depend on extrapolation offshore.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 

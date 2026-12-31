@@ -31,13 +31,13 @@ Unassigned excess with sparse beds (A0, A2). The same field can carry those beds
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 168.2 | 27.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 24.35 | 68.6% |
-| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4267 | 12.5% |
-| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04117 | 83.8% |
-| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.698 | 5.5% |
-| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.14 | 12.2% |
-| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 18.04 | 88.8% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Joint) | 167.8 | 27.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Subtotal) | 24 | 69.6% |
+| [A1](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A1) | 0.4266 | 12.5% |
+| [A3](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A3) | 0.04116 | 83.8% |
+| [A4a](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4a) | 1.347 | 5.6% |
+| [A4b](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/A4b) | 4.14 | 12.3% |
+| [D](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/D) | 18.05 | 88.8% |
 | [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#kikai-akahoya/Unassigned) | 143.8 | 20.7% |
 
 All 148 complete sections constrained unassigned fallout. 133 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 69.9% weight in log thickness. The estimate uses 143 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Tachizuka separates 30 cm of opening pumice and 35 cm of ash. The total excludes sand expelled between falls. At Kawakubo the surviving beds constrain a minimum. Three Kiriki profiles share a map position but retain separate totals. Their local beds do not identify individual Unit A pulses. At Nagayoshi the opening pumice and ash total 25–35 cm in one trench and 48 cm in the other. Both totals exclude injected sand. Reworking above the Tenjindan bed leaves only a minimum there. Basal pumice and ash at Futagozuka B and Maki B total 40 cm apiece. At Tachionobori the two beds give 30–45 cm. The local A and D correlations depend on superposition. Five Sōo and eleven Shibushi ash sections constrain minima if they retained primary ash without enrichment. They cannot resolve the opening pumice or the individual ash pulses. At Nishiharadan I and Nokakura only the surviving Vb lens enters the section minimum. The younger Miike ash is separate. At Kōkotsuka the patchy Vb ash supplies minima. The overlying soil and separate Miike pumice are excluded. At Mikaeri west the 10 cm opening pumice and 10 cm ash exclude humified material. Anraku-Komaki B retains 15 cm of opening pumice below secondary ash. Five Komaki profiles share one site location. They show variable local preservation. Seven Takayoshi B profiles isolate opening pumice below secondary ash. Funasako and Ishibachidani A give local minima where preserved ash may span several pulses.
@@ -53,7 +53,7 @@ The soft volume range is 67.87–271.5 km³, based on the whole-section single f
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
 | Spatial blocks | 122 / 122 | 1.193 | 1.388 |
-| Outer quarter | 74 / 74 | 1.185 | 1.535 |
+| Outer quarter | 74 / 74 | 1.187 | 1.535 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

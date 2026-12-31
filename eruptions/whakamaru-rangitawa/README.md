@@ -27,10 +27,10 @@ Unassigned excess only. No distinct sparse beds were identified for this field.
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
 | [Joint sum with unassigned excess](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Joint) | 970.6 | 45.5% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 480.7 | 38.4% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Subtotal) | 480.5 | 38.4% |
 | [Basal](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Basal) | 66.59 | 21.3% |
-| [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 414.1 | 41.2% |
-| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 489.9 | 52.5% |
+| [Later](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Later) | 414 | 41.2% |
+| [Unassigned excess only](https://siyulai21.github.io/tephra-fallout-isopachs/#whakamaru-rangitawa/Unassigned) | 490 | 52.5% |
 
 All 30 complete sections constrained unassigned fallout. 20 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 46.9% weight in log thickness. The estimate uses 24 bounded sections with unresolved beds. This weight describes geometry only. Ten logs separate the crystal-rich base from later fallout. The latter combines several pulses. The 2 cm bed at PS75/100-4 constrains undivided ash south of the main axis. Only eight of 28 measured sections could be scored in spatial blocks. The large offshore remainder has weak support.
 
@@ -40,8 +40,8 @@ The soft volume range is 511.4–2046 km³, based on the whole-section single fi
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 28 | 1.174 | 3.345 |
-| Outer quarter | 9 / 9 | 2.140 | 2.230 |
+| Spatial blocks | 8 / 28 | 1.175 | 3.345 |
+| Outer quarter | 9 / 9 | 2.141 | 2.230 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 

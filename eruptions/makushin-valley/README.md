@@ -26,12 +26,12 @@ Unassigned excess with sparse beds (Ash, Lower). The same field can carry those 
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Joint) | 2.319 | 16.7% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Subtotal) | 0.2218 | 25.7% |
-| [Upper](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Upper) | 0.2218 | 25.7% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Unassigned) | 2.097 | 15.8% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Joint) | 2.314 | 16.6% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Subtotal) | 0.2127 | 24.9% |
+| [Upper](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Upper) | 0.2127 | 24.9% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#makushin-valley/Unassigned) | 2.102 | 15.8% |
 
-All 12 complete sections constrained unassigned fallout. 11 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 84.3% weight in log thickness. The estimate uses 12 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Upper covers the late coarse scoria and bomb fall. Sparse certain readings leave the lower package and terminal ash unresolved. The unassigned field can mix either with other fines. Joint block refits score only 7 of 9 measured sections and no measured package. The joint sum is weakly constrained offshore and lies below half the single-field volume.
+All 12 complete sections constrained unassigned fallout. 11 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 84.4% weight in log thickness. The estimate uses 12 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. Upper covers the late coarse scoria and bomb fall. Sparse certain readings leave the lower package and terminal ash unresolved. The unassigned field can mix either with other fines. Joint block refits score only 7 of 9 measured sections and no measured package. The joint sum is weakly constrained offshore and lies below half the single-field volume.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -41,8 +41,8 @@ The soft volume range is 1.078–4.313 km³, based on the whole-section single f
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 8 / 10 | 1.040 | 1.087 |
-| Outer quarter | 4 / 4 | 1.502 | 1.790 |
+| Spatial blocks | 8 / 10 | 1.039 | 1.087 |
+| Outer quarter | 4 / 4 | 1.498 | 1.790 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
