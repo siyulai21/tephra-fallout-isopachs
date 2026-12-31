@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 31 December 2026 UTC · Marine cores and field records
+
+[Six surveys](../../data/audits/core-and-field-records-2026-12-31.md) add 51 sections. Recheck the U1526B host and U1519D/E recovery. Both maps exceed the Ōruanui ceiling, and Single gains 48 km³ in the tail. Verify Malmstrom drift, Fairchild units and original Takada contacts. Resolve RC12-341 and RC14-52 longitude conflicts with ship navigation. Retain the reworked Kajikibori ash in the audit only.
+
 ## Handover on 31 December 2026 UTC · Fuji S-13
 
 [Fuji S-13](../../data/audits/fuji-s13/README.md) includes 95 sites and four split profiles. Recover the original Miyaji field list, especially mark 15 and the northern lake shore. The earlier map supplies much of the inner volume. Use 213 for Hakone and 228 for OYM201. Paetahi.e at Taranaki remains unpublished. Eight positions gave no supported whole field. Look for additional independent sections before retrying.
-
-## Handover on 31 December 2026 UTC · Italian and Pacific sections
-
-[Seven surveys](../../data/audits/italian-and-pacific-sections-2026-12-31.md) include three new Italian stations. Look for field coordinates for Casola, Pacognano and Massaquano, distinct cuts at Penta and a dated 1991 Aysén road log. Check Cinderhill MU20 for downslope accumulation and the Biwa deep core for focusing. Keep the Itai cap separate from the basal bed. The Imai register retains unmeasured localities.
 
 ## Session cadence
 
