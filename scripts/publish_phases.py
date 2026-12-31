@@ -8,6 +8,7 @@ import json
 import numpy as np
 import pandas as pd
 
+from scripts import visual_review
 from scripts.build_catalogue import ROOT, DATA, contours
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import read_phases
@@ -15,7 +16,7 @@ from src.empirical_isopach.core.projection import make_laea_transform
 from src.empirical_isopach.joint_sps import evidence, review, templates, validation
 from src.empirical_isopach.joint_sps.evidence import JOINT_POLICY, POLICY
 from src.empirical_isopach.joint_sps.surveys import folds, primary
-from src.empirical_isopach.models.review import support
+from src.empirical_isopach.models.review import geometry_summary, support
 from src.empirical_isopach.publication.segmented import SegmentedMap
 from src.empirical_isopach.thickness_area.terminal import SEGMENTED
 from src.empirical_isopach.visualization.contour_limits import inner_contour, near_levels
@@ -69,16 +70,20 @@ def atlas_outer_contour(grid, data):
                 mapped_log10_cm=mapped.tolist())
 
 
-def field_layer(grid, data, inverse):
+def field_layer(grid, data, inverse, *, layer, reviews):
     outer = atlas_outer_contour(grid, data)
     inner = inner_contour(grid, data, outer)
     levels = near_levels(grid, outer["level_cm"], inner["level_cm"])
     colors = colours(len(levels) + int(np.log2(2*outer["level_cm"])))
     bands = observation_bands(levels, colors[len(colors)-len(levels):])
     lines = [dict(cm=float(cm), paths=paths) for cm, paths in contours(grid, levels, inverse, fine_lines=isinstance(grid, SegmentedMap))]
+    thin = [.1, .25, .5]
+    report = support(grid, data, {}, sorted(set(levels).union(thin)))
+    if reviews is not None:
+        reviews[layer] = visual_review.collect(report, levels)
     checks = {}
-    for name, tested in (("geometry", levels), ("thin_geometry", [.1, .25, .5])):
-        g = support(grid, data, {}, list(tested))["geometry"]
+    for name, tested in (("geometry", levels), ("thin_geometry", thin)):
+        g = geometry_summary([r for r in report["contours"] if r["level_cm"] in tested])
         flags = g["by_scale"]["2pct"]
         checks[name] = dict(levels=g["levels"], resolved=g["resolved_levels"], loops=g["loops"],
                             inward=flags["inward_45"]["bends"], outward=flags["outward_90"]["bends"])
@@ -121,7 +126,7 @@ def records(path, table, sections, model):
                 readings=[list(r.values()) for r in rows], residual=residual)
 
 
-def build(record, table, sections, model, frame, decision):
+def build(record, table, sections, model, frame, decision, *, reviews=None):
     """Each component contributes once. Pooled lobes and group totals are derived views."""
     slug = record["slug"]
     inverse = make_laea_transform(*table.vent)[1]
@@ -156,7 +161,7 @@ def build(record, table, sections, model, frame, decision):
         else:
             names = [n for n in components if components[n]["owner"] == key]
             data = templates.packages(table)[key]
-        layer = field_layer(grid, data, inverse)
+        layer = field_layer(grid, data, inverse, layer=key, reviews=reviews)
         layer.update(members=names, km3=sum(components[n]["km3"] for n in names),
                      tail_km3=sum(components[n]["tail_km3"] for n in names))
         layers[key] = layer
@@ -182,13 +187,13 @@ def write(result, directory):
     print(path.stem, len(data), flush=True)
 
 
-def single_layer(record, table, sections, single, checks, decision):
+def single_layer(record, table, sections, single, checks, decision, *, reviews=None):
     """One marker per usable section. The row IDs point to every constituent bed."""
     c, = single.components
     offset, = single.offsets
     d = sections.data
     inverse = make_laea_transform(*table.vent)[1]
-    result = field_layer(SegmentedMap.from_component(c, offset), d, inverse)
+    result = field_layer(SegmentedMap.from_component(c, offset), d, inverse, layer="Single", reviews=reviews)
     volume = single.volume_km3
     integral = review.quadrature(c, offset)
     if not np.isclose(integral, volume, rtol=1.e-4, atol=0):
@@ -231,20 +236,29 @@ def publish(record):
     checks, paired = scores(t, options)
     if not model and (LAYERS / (slug + ".json")).exists():
         raise ValueError(f"Existing phase map lost support for {slug}. Review the register before replacing it.")
-    write(single_layer(record, t, sections, single, checks, decisions["single"]), SINGLES)
+    reviews = {}
+    write(single_layer(record, t, sections, single, checks, decisions["single"], reviews=reviews), SINGLES)
     if model:
-        write(build(record, t, sections, model, paired, decisions["joint"]), LAYERS)
+        write(build(record, t, sections, model, paired, decisions["joint"], reviews=reviews), LAYERS)
     from scripts.build_atlas_fits import write_overlays
     write_overlays(slug, t, single, model)
+    visual_review.write(record, reviews)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug", nargs="*", help="Registered slugs. Omit to fit all eligible eruptions.")
+    parser.add_argument("--check-review", action="store_true",
+                        help="Check local visual decisions for the specified slugs without fitting.")
     args = parser.parse_args()
+    if args.check_review and not args.slug:
+        parser.error("--check-review needs at least one slug")
     registry = {r["slug"]: r for r in datasets()}
     for slug in args.slug or sorted(registry):
-        publish(registry[slug])
+        if args.check_review:
+            visual_review.check(registry[slug])
+        else:
+            publish(registry[slug])
 
 
 if __name__ == "__main__":
