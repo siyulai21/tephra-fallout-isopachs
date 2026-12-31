@@ -6436,6 +6436,27 @@ def test_nisyros_lower_pumice_1991_label_registration():
         assert tuple(f"{v:.6f}" for v in degrees.transform(east, north)) == (row["Lon"], row["Lat"])
 
 
+def test_tokachi_field_log_intervals():
+    for slug, n in [("shikotsu-1", 2), ("toya", 5)]:
+        ledger = read(DATA / "audits" / slug / "tokachi-loam.csv")
+        beds = sections(slug)
+        assert sum(r["Decision"] == "accept" for r in ledger) == n
+        for log in ledger:
+            key = log["Column"]
+            if log["Decision"] != "accept":
+                assert key not in beds
+                continue
+            bed, = beds[key]
+            assert bed["Kind"] == "interval" and bed["SectionCompleteness"] == "complete"
+            assert endpoints(bed) == (Decimal(log["Lower_cm"]), Decimal(log["Upper_cm"]))
+    sp = sections("shikotsu-1")
+    assert sp["S076"][0]["PhaseAttribution"] == "certain"
+    assert sp["S076"][0]["Phases"] == "Spfa1_package"
+    assert sp["S076"][0]["Thickness"] == "60"
+    assert endpoints(sp["Y95-NK"][0]) == (47, 58)
+    assert endpoints(sections("toya")["Y95-NK"][0]) == (9, 20)
+
+
 def test_lamont_split_log_positions():
     logs = read(DATA / "audits/los-chocoyos/split-positions.csv")
     beds = sections("los-chocoyos")
