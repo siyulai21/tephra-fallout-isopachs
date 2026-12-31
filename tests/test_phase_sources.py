@@ -867,8 +867,14 @@ def test_chichon_logged_falls_and_marsh_core():
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 131 and len({r["SectionID"] for r in p.values()}) == 123
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
+    eroded = {"ECB-025", "ECB-038"} | {f"ECB-{i:03d}" for i in range(40, 59)}
+    assert eroded <= p.keys()
     for row in original:
         bed = p[row["EvidenceID"]]
+        if row["EvidenceID"] in eroded:
+            assert (bed["ThicknessCompleteness"], bed["SectionCompleteness"]) == ("minimum", "partial")
+            assert bed["Reference"].startswith(row["Reference"]) and "p. 130" in bed["Reference"]
+            row = dict(row, Thickness="", Kind="lower_limit", Limit_cm=row["Thickness"], Reference=bed["Reference"])
         assert bed["Phases"] == "B" and all(bed[k] == v for k, v in row.items())
     table = read_phases(path)
     strict = design(table, ("A1", "A2", "B", "C"), undifferentiated_as_total=False)

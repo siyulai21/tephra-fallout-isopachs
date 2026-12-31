@@ -2,16 +2,16 @@
   "cases": {
     "principal": {
       "definition": "Akutan younger caldera eruption. All local primary fallout from basal ash through scoria, lithic lapilli and final ash, excluding remobilized and flow deposits.",
-      "sha256": "db0d5aeb13e08869c4bca3f09b7d6a740fcd6e205036ebe331ed9e32aac2a1bf"
+      "sha256": "a15e23df88fb3e1124ad7acf206cfc689f2cb1dacf18cd6c293c25f4a9141820"
     }
   },
-  "fitting_sha256": "21207d8755fa2d24dc8b976ee9567e0a1b4ef4a882a2109e0f71ce822175ae06",
-  "rows_fitted": 15,
-  "distinct_fitted_coordinates": 15,
+  "fitting_sha256": "f6dacaab6a509d144890a24ed9388fb99db381bf79a3544b76d79b0705e080cc",
+  "rows_fitted": 28,
+  "distinct_fitted_coordinates": 28,
   "reported_events": {
-    "measurement": 8,
-    "interval": 3,
-    "lower_limit": 4
+    "measurement": 13,
+    "interval": 4,
+    "lower_limit": 11
   },
   "vent_lonlat": [
     -165.98555,
@@ -21,12 +21,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 11,
-      "partial": 4
+      "complete": 17,
+      "partial": 11
     },
     "phase_rows": {
-      "complete": 21,
-      "partial": 6
+      "complete": 27,
+      "partial": 13
     }
   },
   "phase_units": [
@@ -66,11 +66,14 @@
     "AVO younger CFE": "34023c9f7126279f7689da05949a63ff0ac59b1225092210bfb317f13024dfd2",
     "10.3133/ofr98360 report": "fbf6dd671cd45bb5b166a6224882b4798f10b781cc8893d65aed44bea7279f9e",
     "AVO 924 report": "7cbca1cb86e9ef4a7acc58976e86515411de141d59f9e71830a12614a1b1a025",
-    "10.1130/B35667.1 Table S1": "82589a24f87250457b62f86787b161a8d1ffbd097bfb604b01a17f2ac0f8a791"
+    "10.1130/B35667.1 Table S1": "82589a24f87250457b62f86787b161a8d1ffbd097bfb604b01a17f2ac0f8a791",
+    "10.1007/s004450050268 PDF": "7dc955d334e8c786c5fec3cd67e595868c8f63ac844735ce6467036561023cbd"
   },
   "files": {
-    "inputs/akutan-1600-reported.csv": "db0d5aeb13e08869c4bca3f09b7d6a740fcd6e205036ebe331ed9e32aac2a1bf",
-    "inputs/akutan-1600-phases.csv": "59659ba173c3cf4cb17cb6074ece8c180227b20450eae1638db734e2db54605d",
-    "audits/akutan-1600/layers.csv": "6f13cd1a6ce37c27da9c2c1a1476e1db8014eaced774626a9e09730bfb8b2d84"
+    "inputs/akutan-1600-reported.csv": "a15e23df88fb3e1124ad7acf206cfc689f2cb1dacf18cd6c293c25f4a9141820",
+    "inputs/akutan-1600-phases.csv": "d6328b49e2d83a9fbf8da198266c7605f25fb78a24668d325eaae1c8c55c016c",
+    "audits/akutan-1600/layers.csv": "6f13cd1a6ce37c27da9c2c1a1476e1db8014eaced774626a9e09730bfb8b2d84",
+    "inputs/akutan-1600-fitting.csv": "f6dacaab6a509d144890a24ed9388fb99db381bf79a3544b76d79b0705e080cc",
+    "audits/akutan-1600/waythomas.csv": "71d0cd12428235eb395f5873abe76f98b69ba3b63ab94a50a6a9719dace119ee"
   }
 }

@@ -357,14 +357,21 @@ def test_all_episodes_project_once_per_physical_section():
     fitting = keyed(read_csv(path), "EvidenceID")
     held = keyed(load_inventory(path)[0]["sites"])
     assert list(fitting) == list(reported)
-    assert len({p["SectionID"] for p in phases.values()}) == len(phases) == 71
+    assert len({p["SectionID"] for p in phases.values()}) == len(phases) == 73
     assert len(held) == 59 and held.keys().isdisjoint(reported)
-    assert len(held.keys() | reported.keys()) == 117 + 4 + 1
-    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 63
+    assert len(held.keys() | reported.keys()) == 117 + 4 + 1 + 2
+    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 65
     assert Counter(phases[i]["Phases"] for i in reported) == {
-        "Jun": 10, "Aug": 23, "Sep": 29, "undifferentiated": 1,
+        "Jun": 10, "Aug": 24, "Sep": 30, "undifferentiated": 1,
     }
     assert phases["CP92-A-11"]["SectionID"] != phases["CP92-S-03"]["SectionID"]
+    assert "CP92-G-J" not in phases and "CP92-J-02" in phases
+    assert phases["CP92-G-A"]["Thickness"] == "15"
+    sep = phases["CP92-G-S"]
+    assert (sep["Kind"], sep["Lower_cm"], sep["Upper_cm"]) == ("interval", "17", "19")
+    for key, floor in (("CP92-G-A", "15"), ("CP92-G-S", "17")):
+        assert phases[key]["SectionCompleteness"] == "partial"
+        assert reported[key]["Limit_cm"] == fitting[key]["Reported_lower_limit_cm"] == floor
     assert phases["CP92-CP5"]["PhaseAttribution"] == "unknown"
     assert reported["CP92-CP5"]["Limit_cm"] == "5"
     assert reported["CP92-A-13"]["Limit_cm"] == "0.2"

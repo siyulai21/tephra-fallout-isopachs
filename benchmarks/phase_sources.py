@@ -1739,6 +1739,11 @@ def chichon_phases(reported):
         return f"{lon:.9f}", f"{lat:.9f}"
 
     for r in reported:
+        # Carey & Sigurdsson (1986), p. 130. Later currents eroded proximal B.
+        _, _, distance_m = geod.inv(*map(float, vent), float(r["Lon"]), float(r["Lat"]))
+        if distance_m < 8000:
+            r = dict(r, Thickness="", Kind="lower_limit", Limit_cm=r["Thickness"],
+                     Reference=r["Reference"] + " Proximal erosion minimum, p. 130 (within 8 km).")
         yield reported_bed(r, vent, r["Reference"], "B")
     for log in rows(DATA / "audits/el-chichon-1982/sections/logs.csv"):
         panel, number, km = log["Figure"], log["Log"], log["km"]

@@ -1,5 +1,7 @@
 # El Chichón, B airfall of 3–4 April 1982
 
+This page documents the historical B-only replay. The [current all-phase audit](PHASES.md#proximal-b-erosion-and-full-paper-check-on-31-december-2026) qualifies 21 of these readings as minimum B thicknesses after checking the authors’ erosion warning on p. 130. The original signed inputs and diagnostics below remain available for comparison.
+
 ## Local section coverage
 
 **el-chichon-1982** · Of the previously undecided sections, 4 were judged complete and 3 partial. Treat the locality reports of accumulated ash following the explosions as local totals or limits. The EG observations of B and the April 3 reading before the evening explosion select only part of the sequence.

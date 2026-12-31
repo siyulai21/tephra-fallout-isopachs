@@ -375,6 +375,8 @@ def provenance_reader(slug):
         elif slug == "spurr-1992":
             if source.startswith("NOAA NCEI, COOP "):
                 label = source.partition(", Remarks")[0]
+            elif identity.startswith("CP92-G-"):
+                label = "Gardner et al. (1998) · Fig. 5" + {"A": "b", "S": "c"}[identity[-1]]
             elif identity == "CP92-CP5":
                 label = "Wallace (2003), App. A V · Pit 2a"
             else:
