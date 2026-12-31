@@ -1,5 +1,7 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+[Kawai and the central Japanese logs](kawai-2001.md) add 38 sites and revise Nitanno and Tatsumi. The survey has **350 sites** and the register has **438 readings at 373 sections**. [Volumes and holdouts](../field-sections-2026-12-31.md)
+
 [Hagigamine](hagigamine.md) exposes at least 30 cm of Ōsumi fall at the excavation floor. [Model comparison](../field-sections-2026-12-30.md).
 
 The [Japanese pollen profiles](pollen.md) document three Aira-Tn beds, two at new positions and one in the 1982 Hosoike core.
