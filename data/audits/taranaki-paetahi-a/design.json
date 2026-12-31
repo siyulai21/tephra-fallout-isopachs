@@ -1,0 +1,72 @@
+{
+  "phase_sha256": "d50574711d7c1e729b19e24ed86f323ca08d2a2beef593a52e39854aa4999c15",
+  "expectation": "ESE lower maximum near Climie. More southerly middle and upper contribution toward Tihi Road. Large uncertainty in the proximal peak and tail, with little thickness decay across summed logs. Compare lower 10, 5 and 3 cm areas and the published estimates without calibration.",
+  "criteria": "Keep all field decisions. Flag a change above 20% in Single volume or maximum 1, 2 or 4 cm reach, or a factor of two at any original site. Report support losses. No tuning.",
+  "alternatives": "Move the source to the map triangle or 1 km in each cardinal direction. Shift each integer reading by ±0.5 cm. Leave totals open wherever fewer than three beds occur. Open PA14 alone or recode its beds as minima. Close PA15 or weaken its lower bed to a minimum. Drop both distal sites. Remove PA14 upper locally and keep that total open. Test alternate event definitions ending after middle or lower at every site, retaining the original section flags except that lower alone is measured at all nine. Omit each section in turn.",
+  "cases": [
+    "base",
+    "triangle",
+    "east",
+    "north",
+    "west",
+    "south",
+    "round-down",
+    "round-up",
+    "all-three-only-closed",
+    "PA14-open",
+    "PA14-min",
+    "PA15-closed",
+    "PA15-min",
+    "omit-distal",
+    "omit-PA14-U",
+    "before-break",
+    "lower-only",
+    "omit-PA01",
+    "omit-PA02",
+    "omit-PA03",
+    "omit-PA04",
+    "omit-PA05",
+    "omit-PA06",
+    "omit-PA09",
+    "omit-PA14",
+    "omit-PA15"
+  ],
+  "held_out_evidence": {
+    "block-1": [
+      "PA09-L",
+      "PA09-M",
+      "PA04-M",
+      "PA04-L"
+    ],
+    "block-2": [
+      "PA14-L",
+      "PA14-U",
+      "PA14-M",
+      "PA15-L"
+    ],
+    "block-3": [
+      "PA01-M",
+      "PA01-L",
+      "PA01-U",
+      "PA06-M",
+      "PA06-L"
+    ],
+    "block-4": [
+      "PA05-M",
+      "PA05-U",
+      "PA05-L",
+      "PA02-L",
+      "PA03-U",
+      "PA03-L"
+    ],
+    "distal": [
+      "PA04-M",
+      "PA04-L",
+      "PA14-L",
+      "PA14-U",
+      "PA14-M",
+      "PA15-L"
+    ]
+  },
+  "additional_test": "Leave one section out. Report Single held-out predictions, mean absolute natural log error and coverage separately from block and outer tests. Evaluate one-sided violations separately."
+}
