@@ -1,10 +1,39 @@
 # Satsuma ash in the Kagoshima excavations
 
-The register now holds **241 readings at 179 sections**, with 177 positions in the survey. The latest 27 readings come from two excavations on opposite sides of Kagoshima Bay. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
+The register now holds **255 readings at 193 sections**, with 191 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 
 Widths are in cm. P denotes Kagoshima Prefectural Archaeological Center reports and F the Kagoshima Cultural Foundation series.
+
+## Kuramagari on the Satsuma Peninsula
+
+[Kagoshima Prefectural Archaeological Center, report 192 (2018), p. 12, Fig. 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=25) identifies VIII at 鞍曲遺跡, Chiran, as yellow-brown Satsuma ash with abundant pumice. The stated 7–30 mm refers to the grains. The section describes stable bedding with numerous root scars. Follow VIII between dark humic VII and clayey IX. Both contacts persist at the selected verticals, including beneath damage higher in the profile. Accept the local preserved bed as complete. Its internal cracks and variable relief counsel against interpreting small lateral differences. The log gives no internal P14 correlation. Retain one undivided interval per cell and compare omission of the entire excavation with keeping E6 alone.
+
+Read the linked wall figures on pp. 13–15 using the same 2376 px rendering and clockwise rotation as below. Measure x rightward and y downward from the top left. The 5 m bars span 490 px (e.g. x 1550 to 2040 in Fig. 5). For a line-centre difference d, allow two pixels per contact and five pixels either way on the scale. Round 500(d−4)/495 down and 500(d+4)/485 up to cm. The bounds describe drawing precision. They cannot account for erosion, compaction or systematic site bias. The IDs below follow `P14-KMG`.
+
+| Cell | Figure · wall | x | VIII top–base y | VIII cm | Other ash V top–base y |
+|---|---|---:|---|---|---|
+| D3 | [5 · north](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=26) | 393 | 393–416 | 19–28 | 318–339 |
+| C3 | [5 · north](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=26) | 1210 | 396–423 | 23–32 | 318–346 |
+| B3 | [5 · north](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=26) | 1720 | 393–405 | 8–17 | 295–332 |
+| B4 | [5 · east](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=26) | 1840 | 832–861 | 25–35 | 741–780 |
+| B5 | [5 · east](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=26) | 935 | 1287–1316 | 25–35 | 1205–1226 |
+| E9 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 344 | 404–432 | 24–33 | 337–363 |
+| E8 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 935 | 417–444 | 23–32 | 349–373 |
+| E7 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 420 | 852–883 | 27–37 | 771–784 |
+| E6 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 1110 | 876–905 | 25–35 | 777–797 |
+| E5 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 1902 | 882–918 | 32–42 | root cut |
+| E4 | [6 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=27) | 1270 | 1339–1359 | 16–25 | 1216–1283 |
+| E3 | [7 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=28) | 512 | 502–532 | 26–36 | 438–452 |
+| E2 | [7 · west](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=28) | 1270 | 513–553 | 36–46 | 435–470 |
+| D5 | [7 · north](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=28) | 1670 | 1213–1252 | 35–45 | top unresolved |
+
+Treat crossing faces as checks in the same cells. The east wall in B3 gives VIII at x 800, y 859–880. The two north returns in E3 and E5 give x 630, y 886–915 and x 607, y 1230–1251. The exposures differ by metres. Do not add these widths or count either view twice. Avoid the root scars and short end fragments in B2 and B6. At E2 the suspected levelling lies above VIII. The other ash in the table is a distinct younger marker. The log attributes V to Akahoya without resolving opening fallout, later ash or potential current material. At E5 a root cuts V and at D5 the drawing begins too low for a reliable width. The V picks document occurrence and contact geometry only. XIII is secondary Ito material.
+
+**Positions.** [Fig. 3 and p. 11](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=23) give a 10 m grid. Letters advance west and numbers advance south. Stakes 109 and 113 give its southward direction in east,north metres as (12.511, −79.010) divided by the vector length. Rotate this unit vector clockwise a quarter turn to advance one letter. [Page 17](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=30) identifies a local G1 origin but no explicit grid tie to either stake. Centre the sampled footprint near D between 5 and 6 at the [site 429 abstract fix](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0192.pdf#page=7). Read the detached last digits as fractional seconds, 31°22′48.817″ N and 130°25′08.781″ E. In Japan zone II (EPSG 6670) this gives E −55251.435, N −179453.108. Offset by ten times the letter difference from D and ten times (number − 5.5) metres on the corresponding axes. These are cell proxies. Dropping the fractions would shift the group about 33 m. Allow order 100 m for the uncertain origin. The nearest previously accepted site, Makino (GSJ-1B-31), is a separate excavation about 1 km to the south.
+
+**Archive reconciliation.** Checked the [Kagoshima series](https://www.jomon-no-mori.jp/bunkazai-center/list/) for 薩摩火山灰, P14, 桜島, サツマ, 幸屋 and site names. F27, pp. 20–25, records VII at Nagayoshi Tenjindan locality 2, but the principal wall figures stop higher. See the [separate log of IVa ash and IVb Kōya pumice](../kikai-akahoya/tenjindan-2.md) along the I/J boundary. F31 Table 3 repeats the I-6/7 column. The illustrated Kawakubo B and D cuts do not give a secure new pair of VIII contacts. In F32 Fig. 8, X sits at the excavation floor. Keep the Kasugabori register entry. The overlying Kōya pumice is dispersed in injected sand. At Kubotamaki, P221 and P224 describe the same excavation. Keep mentions of pumice in soil separate from a continuous P14 fall. F28, F30, F34, F45, F47, P206 and P207 revisit Miyawaki, Makiyama, Yasura, Kimori, Tachionobori, Mikaeri and Maki B already reviewed here. Neither mixed blocks in burial fills nor repeated reports are new fall thicknesses. P198 could not be retrieved on this pass. Accessed 31 December 2026.
 
 ## Nagayoshi Tenjindan and 鳴野原 A · 31 December 2026
 
