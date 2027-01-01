@@ -4,14 +4,18 @@
 
 ## All-phase reconstruction
 
-The [1992 catalogue entry](../../../eruptions/spurr-1992/README.md) combines the three explosions at Crater Peak. It estimates the sum of their primary airfall at a location. **No site has a verified three-date total.** The [phase table](../../inputs/spurr-1992-phases.csv) retains the date-specific evidence. The [reported table](../../inputs/spurr-1992-sequence-reported.csv) gives 63 lower bounds at 63 locations. The [fitting table](../../inputs/spurr-1992-sequence-fitting.csv) uses each threshold once as a point. The resulting surface can fall below a site minimum. Its integral is neither a guaranteed lower bound nor a complete inventory of the erupted material.
+The [1992 catalogue entry](../../../eruptions/spurr-1992/README.md) combines the three explosions at Crater Peak. It estimates the sum of their primary airfall at a location. **No site has a verified three-date total.** The [phase table](../../inputs/spurr-1992-phases.csv) retains the date-specific evidence. The [reported table](../../inputs/spurr-1992-sequence-reported.csv) gives 65 lower bounds at 65 locations. The [fitting table](../../inputs/spurr-1992-sequence-fitting.csv) uses each threshold once as a point. The resulting surface can fall below a site minimum. Its integral is neither a guaranteed lower bound nor a complete inventory of the erupted material.
 
 | Airfall, Alaska local dates | What a section can record | Positive records | Ceilings for this date only |
 |---|---|---:|---:|
 | 27 June | Northward fall, including two station logs | 10 | 2 |
-| 18 August | East to southeast, A′ where present, A and B | 23 | 1 |
-| 16–17 September | Northeast to east, A′ where present, A and B | 29 | 5 |
+| 18 August | East to southeast, A′ where present, A and B | 24 | 1 |
+| 16–17 September | Northeast to east, A′ where present, A and B | 30 | 5 |
 | Undivided 1992 pit | Preserved lapilli at CP5, uncertain episode membership | 1 | 0 |
+
+### Measured glacier sections
+
+[Gardner et al. (1998), pp. 540–543](https://doi.org/10.1007/s004450050208) identify three measured primary sections on Fig. 4 and print their contacts on Fig. 5. [The section review](archives/README.md#measured-sections-on-31-december-2026) retains August A (15 cm) and September S (17–19 cm) at their mapped positions. June J agrees with CP92-J-02 and contributes no additional observation. These are date-specific logs. Other fallout at the same point remains unresolved. The September limits cover a conflict over basal sand. Both locations depend on the published scale and crater, with uncertainty of order kilometres.
 
 ### Cooperative observers at four stations
 
@@ -34,13 +38,13 @@ I rechecked the four numerical B-91 sheets at enlarged scale. Use the Historical
 - [Wallace (2003)](https://avo.alaska.edu/explore/reference/3405), Table 1, §2.2.4, Fig. 9 and Appendix A V, locates 5 cm of in-place 1992 fall at Pit 2 unit a. AT-210 and AT-251 sample it once. Exclude the 1953 layer below the organic break. Use the [MP 164 position](archives/mp164-wallace.csv) at 01KW-CP5, 2.4 m from the inferred NAD83 GPS fix. The stated range, elevation, vegetation and preservation remain uncertain. The [annual bed](archives/README.md#an-annual-bed-at-pit-cp5) qualifies for the sequence only. Its assignment remains unknown and its thickness is a minimum. It is proximal, so the distal category does not apply.
 - The [archive](archive-sites.json) contains 51 excluded or unquantified stations plus eight dates with ceilings only. Six inequalities are explicit. The two late June spans are conditional ceilings after snow percolation. None caps cumulative fallout. Preserve the [paired-mass exclusions at A22, S6 and S49](REVIEW.md#rules-applied-before-modeling), the disturbed A8 and the suspect porch A27. Neither absence nor an unmeasured trace has a calibrated detection limit.
 
-### Source cross-check on 22 December 2026
+### Earlier source cross-check on 22 December 2026
 
 A separate extraction of [USGS OFR 01-370](https://doi.org/10.3133/ofr01370), Tables 1–6 pp. 24–31, agreed on all 156 thickness cells, including blanks and continuation rows, and all 117 tabulated coordinate pairs. Retain the [mapped Crater Peak vent](vent.json), NOAA Alaska datum shift and June 2/3 coordinate reassignment supported by the registered station symbols, measured-area ranges and published distance plot. The [AVO crater sample](https://avo.alaska.edu/geochem/station/204) is an independent location check. The summit is a different feature. All source positions are less precise than the transformed decimals.
 
 The [survey search](SEARCH.md) and [archive review](archives/README.md) carry the initial locality lists. Follow-up searches covered AVO, DGGS, USGS, GVP and receiving areas using “Crater Peak 1992 ashfall thickness”, “Spurr 1992 Willow Palmer”, “01KW-CP5 AT-210”, “Spurr 1992 Cook Inlet Prince William Sound tephra”, “Wrangell Spurr ice core 1992” and “Spurr 1992 cendres Yukon Carmacks”. Anchorage and Matanuska–Susitna accounts overlap the surveys or lack a distinct surface. The August 16 cm and September 17 cm photographs still lack a unique station tie. A sample register or field notebook linking those sections would justify reopening them. No additional independently located primary bed emerged from lake, Gulf of Alaska or Canadian records. The [Wrangell ice core](https://doi.org/10.1029/2006JD008121) gives mass and a water-equivalent snow interval. The Carmacks report establishes occurrence. Neither supplies a local ash thickness.
 
-The [replay](../../../benchmarks/spurr_1992.py) rebuilds the three frozen surveys, applies the four station decisions, joins the pit and projects the dated constraints. The [receipt](provenance.json) binds the episode files and archive, companion table, source ledgers and sequence hashes. Use `python -m benchmarks.verify_sources --case spurr-1992` to check the field records. Use `python -m scripts.build_catalogue --verify` to check the [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992).
+The [replay](../../../benchmarks/spurr_1992.py) rebuilds the three frozen surveys, applies the four station decisions, joins the pit and two [measured profiles](archives/gardner-sections.csv) and projects the dated constraints. The [receipt](provenance.json) binds the episode files and archive, companion table, source ledgers and sequence hashes. Use `python -m benchmarks.verify_sources --case spurr-1992` to check the field records. Use `python -m scripts.build_catalogue --verify` to check the [interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#spurr-1992).
 
 ## Earlier 61-site volume and held-out minima
 

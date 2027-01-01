@@ -413,6 +413,36 @@ def sequence_files(editions):
         "Reference": "Wallace (2003), Table 1 and Appendix A V, AT-210 and AT-251, 5 cm preserved. "
                      "MP 164 station 01KW-CP5, NAD83. https://avo.alaska.edu/explore/reference/3405",
     })
+    # Gardner et al. (1998), Figs. 4–5. Retain June just once, at the
+    # USGS station. Allow for the discrepancy in the basal September scale.
+    archive_dir = AUDIT / "archives"
+    for name in ("placements", "gardner-pixels", "gardner-sections"):
+        ledger = archive_dir / f"{name}.csv"
+        receipts[ledger] = ledger.read_bytes()
+    marks = {r["mark"]: r for r in read_csv(archive_dir / "placements.csv") if r["case"] == "vent-bar"}
+    for log in read_csv(archive_dir / "gardner-sections.csv"):
+        mark, kind = log["mark"], log["decision"]
+        xy = marks[mark]
+        if kind == "duplicate":
+            if xy["nearest"] not in positions:
+                raise ValueError(f"Missing matched station for Gardner section {mark}")
+            continue
+        key = "CP92-G-" + mark
+        top = Decimal(log["top_cm"])
+        full = normalized(top - Decimal(log["base_cm"]))
+        lower = normalized(top - Decimal(log["main_base_cm"]))
+        if (kind == "measurement") != (full == lower):
+            raise ValueError(f"Recheck Gardner section {mark} scale")
+        phases.append({
+            "EvidenceID": key, "SectionID": key, "Site": log["site"],
+            "Lon": xy["lon"], "Lat": xy["lat"], "Thickness": full if kind == "measurement" else "",
+            "Vent Lon": phases[0]["Vent Lon"], "Vent Lat": phases[0]["Vent Lat"],
+            "Kind": kind, "Limit_cm": "", "Lower_cm": lower if kind == "interval" else "",
+            "Upper_cm": full if kind == "interval" else "", "Phases": log["episode"],
+            "SequenceScope": "single_phase", "PhaseAttribution": "certain",
+            "ThicknessCompleteness": {"measurement": "complete", "interval": "range"}[kind],
+            "Reference": log["reference"],
+        })
     if len({r["SectionID"] for r in phases}) != len(phases):
         raise ValueError("Reconcile repeated sections before combining dated beds")
     fields = [k for k in phases[0] if k not in {

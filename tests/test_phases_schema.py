@@ -4663,6 +4663,18 @@ def test_akutan_logged_sections_and_sampling_windows():
     verify_phase_sums(record)
     beds = sections(slug)
     totals = {r["EvidenceID"]: r for r in read(DATA / record["reported_file"])}
+    marks = read(DATA / "audits" / slug / "waythomas.csv")
+    mapped = {r["SectionID"] for r in marks}
+    assert len(mapped) == 13 and len(beds) == len(totals) == 28
+    for mark in marks:
+        key = mark["SectionID"]
+        single, = beds.pop(key)
+        total = totals.pop(key)
+        for axis in ("Lon", "Lat"):
+            assert single[axis] == total[axis] == mark[axis]
+        assert "Waythomas" in single["Reference"]
+        if key in {"W85", "W81"}:
+            assert single["Kind"] == "lower_limit" and total["Limit_cm"] == mark["Label_cm"]
     assert len(beds) == len(totals) == 15
     assert sum(map(len, beds.values())) == 27
     assert {k for k, v in beds.items() if v[0]["SectionCompleteness"] == "partial"} == {
@@ -5150,11 +5162,16 @@ def test_akutan_nateekin_sections_contacts_and_sample_windows():
     logs = read(DATA / "audits" / slug / "layers.csv")
     stations = {r["StationID"].upper(): r for r in
                 read(DATA / "sources" / "unalaska-holocene" / "stations.csv")}
+    waythomas, = read(DATA / "audits" / slug / "waythomas.csv")
+    shared, = groups.pop("W76")
+    assert shared["SectionID"] == waythomas["SectionID"] and waythomas["Published_section"] == "61/76"
+    assert shared["SectionCompleteness"] == "complete" and endpoints(shared) == (10, 20)
     assert len(groups) == 36 and sum(map(len, groups.values())) == 51
     assert {r["SectionID"] for r in logs if r["SectionID"]} == set(groups)
     assert sum(g[0]["SectionCompleteness"] == "partial" for g in groups.values()) == 10
     totals = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
-    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == len(groups)
+    assert len({(r["Lon"], r["Lat"]) for r in totals.values()}) == len(groups) + 1
+    assert endpoints(totals.pop("W76")) == (10, 20)
     assert "N1735" not in totals  # 1732 marks all values below as placeholders.
     assert endpoints(totals["N400"]) == (2, 4)
     assert totals["S128"]["Limit_cm"] == groups["S128"][0]["Thickness"] == "2"

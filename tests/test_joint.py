@@ -76,9 +76,17 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     pit = d.evidence.index(("CP92-CP5",))
     assert d.table.data.reported_minimum[pit] and d.operators[pit] == ((0, 1, 2),)
     assert design(spurr, phases, undifferentiated_as_total=False).unresolved == ("CP92-CP5",)
-    assert d.table.data.interval.sum() == 23
+    assert d.table.data.interval.sum() == 24
     assert (d.table.data.censored & ~d.table.data.interval).sum() == 8
-    assert [d.direct(i).sum() for i in range(3)] == [12, 24, 34]
+    assert [d.direct(i).sum() for i in range(3)] == [12, 25, 35]
+    august = d.evidence.index(("CP92-G-A",))
+    september = d.evidence.index(("CP92-G-S",))
+    data = d.table.data
+    assert d.operators[august] == ((1,),) and not data.censored[august]
+    assert np.exp(data.log_value[august]) == pytest.approx(15)
+    assert d.operators[september] == ((2,),) and data.interval[september]
+    limits = data.log_value[september], data.interval_log_upper[september]
+    np.testing.assert_allclose(np.exp(limits), [17, 19])
     a = design(spurr, phases, minimum_sections=["01KW-CP5-Pit2a"])
     i = a.evidence.index(("CP92-CP5",))
     assert a.table.data.reported_minimum[i] and a.operators[i] == ((0, 1, 2),)

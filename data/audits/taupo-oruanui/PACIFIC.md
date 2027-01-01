@@ -1,6 +1,36 @@
-# Five Kawakawa records in the southwest Pacific
+# Kawakawa records in the southwest Pacific
 
-The [additional sections](pacific.csv) constrain **local retained fallout**. None distinguishes Wilson's numbered Ōruanui pulses. The three ocean sites use compacted thickness without a restoration factor. The two Auckland lakes have separate sampling campaigns and preservation problems.
+The [five earlier sections](pacific.csv) constrain **local retained fallout**. None distinguishes Wilson's numbered Ōruanui pulses. The three ocean sites use compacted thickness without a restoration factor. The two Auckland lakes have separate sampling campaigns and preservation problems.
+
+## Rock Garden
+
+[Schwarze et al. (2022)](https://doi.org/10.1016/j.jvolgeores.2022.107476), Tables 1–4, Figs. 2, 5 and 9, §§5.1, 6.2 and 6.6 support **one 2 cm primary Kawakawa bed** at GeoB20824-4. The [field reading](rock-garden.csv) arrived after the 31 December catalogue build. It is ready for the next register update. No other horizon below contributes to this section total.
+
+* **Position.** The [SO247 expedition log](https://www.pangaea.de/expeditions/events/SO247) gives −40.03407°, 178.16185° at 670 m on 10 April 2016. SO247_43-1 and SO247_43-4 have the same time, instrument, core number and fix. Table 1 prints 40°02.04′ S, 178°09.71′ E, within 8 m. Use the expedition fix once. GeoB20824-1 through -3 refer to other deployments. The nearest registered Ōruanui core is F681, about 65 km away.
+* **Deposit.** 1P-1S3W, 45–47 cm (0.95–0.97 m below seafloor) has both boundaries in clay and silt. Table 3 gives 2 cm and identifies primary deposition. The authors distinguish two sets of glass compositions and correlate this heterogeneous lower bed with onshore Kawakawa phases. Its 33 shard analyses and the 26.62 ± 0.38 cal ka BP age immediately beneath support that tie. Neither identifies an individual Wilson fall unit. Keep the preserved section as an undivided measurement. Slope erosion, slumping and differential settling could thin the seabed record. No specific truncation is described at this contact.
+* **Reworked material.** The distinct upper bleb at 12–15 cm (0.62–0.65 m) is 3 cm of redeposited Kawakawa ash in a volcanic-rich turbidite. I interpret the 12 cm in §6.2 as the larger turbidite host. Section 6.6 confirms the 3 cm figure. The interval between the two logged contacts is 30 cm. The authors report 32 cm of intervening sediment. The older 34.27 ± 0.35 cal ka BP age beneath the bleb is inverted and they suspect older entrained carbon. Never sum these beds.
+* **Prospective check.** At 239 km on the atlas projection the prior Single and Joint grids (bd8ac284) predict 16.64 and 26.90 cm. Adding the measurement to those inputs in a local sensitivity test gives 260.25 and 200.06 km³ against 287.41 and 198.14. Allowing for possible loss by using only ≥2 cm gives 284.92 and 198.21. These are exploratory comparisons. The published fits still have 84 totals.
+
+### Other occurrences in the two cores
+
+This compact inventory uses Table 3 section intervals in cm and §§5.2–5.7. P means a primary-looking bed, R means redeposited, and P/R denotes mixed preservation. These are source classifications, with age and depth conflicts retained. Only the first two horizons at GeoB20824-4 are attributed to Kawakawa.
+
+| Core | Section | Interval and interpretation |
+|---|---|---|
+| GeoB20824-4 | 1P-1S3W | 12–15 R and 45–47 P as above |
+|  | 2P-1S1W and 2P-2S2W | 10–12 P Kaukatea, 43–50 P/R Kidnappers-B and Potaka |
+|  | 4P-1S1W and 4P-2S2W | 37–39 R and 9–12 P of similar unnamed glass. The second is printed as 2 cm |
+|  | 5P-2S2W | 100–102 R, AT-267 comparison |
+|  | 6P-1S3W, 6P-2S2W and 6P-3S2W | Rewa-type horizons at 49–52 P, 31–34 R and 81–85 R, then 12–15 P |
+| GeoB20846-1 | 1P-3S2W | 79–82 P, possible reworking from zircon scatter, AT-393 comparison |
+|  | 2P-1W | 68–81 R, 92–99 R and 115–120 P. [Onepuhi more likely than Rangitawa](../whakamaru-rangitawa/README.md). The final 5 cm interval conflicts with the printed 13 cm |
+|  | 2P-2S2W and 3P-1S1W | 72–102 R and 16–32 P, AT-394 and AT-283 comparison |
+|  | 5P-2S2W and 5P-3S2W | 109–114 P Kaukatea (printed 13 cm) and 33–35 P unnamed with erosive base |
+|  | 8P-2S2W and 9P-CCW | 0–80 R Kidnappers-B, then 28–32 P unnamed |
+|  | 10R-1W | 20–21 R, 25–26 R, 37–40 P of matching unnamed glass |
+|  | 10R-CCW and 11P-CCW | 0–1 P and 0–7 R, unsampled catcher material |
+
+SO247_72-1 at −40.02492°, 178.17825° matches the second core's printed minutes but the event depth is 550 m against 618 m in Table 1. Keep the discrepancy. Section 6.6 also summarizes offshore KOT at ODP 1122–1125, Campbell Island and Antarctic ice. The pooled 5–20 cm range does not allocate values among those holes. The 1 cm island report and shard depth in ice need their original records to locate the site and evaluate preservation.
 
 ## Bay of Plenty
 

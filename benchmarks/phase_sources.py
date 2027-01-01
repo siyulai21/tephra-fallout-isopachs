@@ -1617,11 +1617,15 @@ def taupo_phases(reported):
     yield from rows(TAUPO / "iodp.csv")
 
 
+# Includes two northern Y6* beds bounded by soil on both sides.
+TAUPO_RETAINED = {"TP-E4", "TP-LT24", "TP-WAI", "TP-Y6-4221", "TP-Y6-4274"}
+
+
 def taupo_survey(phases):
     """Use the stronger retained minimum at two shared UTM references, without merging visits."""
     selected = {}
     pairs = ({"T23-E", "W20-2"}, {"T23-G", "W20-7"})
-    for r in section_survey(phases, retained={"TP-E4", "TP-LT24", "TP-WAI"}):
+    for r in section_survey(phases, retained=TAUPO_RETAINED):
         pos = r["Lon"], r["Lat"]
         if pos in selected:
             prev = selected[pos]
@@ -1739,6 +1743,11 @@ def chichon_phases(reported):
         return f"{lon:.9f}", f"{lat:.9f}"
 
     for r in reported:
+        # Carey & Sigurdsson (1986), p. 130. Later currents eroded proximal B.
+        _, _, distance_m = geod.inv(*map(float, vent), float(r["Lon"]), float(r["Lat"]))
+        if distance_m < 8000:
+            r = dict(r, Thickness="", Kind="lower_limit", Limit_cm=r["Thickness"],
+                     Reference=r["Reference"] + " Proximal erosion minimum, p. 130 (within 8 km).")
         yield reported_bed(r, vent, r["Reference"], "B")
     for log in rows(DATA / "audits/el-chichon-1982/sections/logs.csv"):
         panel, number, km = log["Figure"], log["Log"], log["km"]
@@ -2488,7 +2497,7 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
-        if slug == "taupo-232" and key in {"TP-LT24", "TP-E4", "TP-WAI"}:
+        if slug == "taupo-232" and key in TAUPO_RETAINED:
             complete.add(key)
             continue
         # Whole local ash beds, independent of pulse identity. See Mazama/PHASES.md

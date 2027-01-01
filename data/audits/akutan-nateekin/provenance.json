@@ -2,17 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Akutan Nateekin. Local primary fall from basal sand through graded scoria and upper ash, including provisional Reef Bight correlations.",
-      "sha256": "ec3fe566cb878d8b9e2049f69716a16d55751d1236d75c503fab4c3894ad5958"
+      "sha256": "416396109fec71a710a8df3de677f60320acb0ac3bb058a321d9b0ead2c3fdc1"
     }
   },
-  "fitting_sha256": "d871b41f1dfeba8d49c5548916d4cfca99c6d489882dbfd893221da675d07701",
-  "rows_fitted": 36,
-  "distinct_fitted_coordinates": 36,
+  "fitting_sha256": "d0df21707574ce13e291db0bdd97d619ec6136593f82687fa5cdee5334bc59db",
+  "rows_fitted": 37,
+  "distinct_fitted_coordinates": 37,
   "reported_events": {
     "lower_limit": 10,
     "measurement": 17,
     "upper_limit": 2,
-    "interval": 7
+    "interval": 8
   },
   "vent_lonlat": [
     -165.98555,
@@ -23,11 +23,11 @@
   "section_completeness": {
     "sections": {
       "partial": 10,
-      "complete": 26
+      "complete": 27
     },
     "phase_rows": {
       "partial": 16,
-      "complete": 35
+      "complete": 36
     }
   },
   "phase_units": [
@@ -73,7 +73,8 @@
     "K213-Scoria",
     "K219-Scoria",
     "N400-U",
-    "S128-Basal"
+    "S128-Basal",
+    "W76-Scoria"
   ],
   "source_sha256": {
     "10.14509/32059 data ZIP": "bdb160d2c1da75c32e385664ba8150cd0c17fc8ebc980081b822a125453adf5f",
@@ -87,12 +88,14 @@
     "AVO Reef Bight": "0b5c0451c6127862b7204672b72ff02526c4c89f8325eb4012a4ce6ada4bae8b",
     "10.3133/ofr98360 report": "fbf6dd671cd45bb5b166a6224882b4798f10b781cc8893d65aed44bea7279f9e",
     "AVO 924 report": "7cbca1cb86e9ef4a7acc58976e86515411de141d59f9e71830a12614a1b1a025",
-    "DGGS MP 164": "b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4"
+    "DGGS MP 164": "b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4",
+    "10.1007/s004450050268 PDF": "7dc955d334e8c786c5fec3cd67e595868c8f63ac844735ce6467036561023cbd"
   },
   "files": {
-    "inputs/akutan-nateekin-reported.csv": "ec3fe566cb878d8b9e2049f69716a16d55751d1236d75c503fab4c3894ad5958",
-    "inputs/akutan-nateekin-phases.csv": "ab202120954c19a34573348ef79b4596642dbabe84c5d22f87a727db82c16677",
+    "inputs/akutan-nateekin-reported.csv": "416396109fec71a710a8df3de677f60320acb0ac3bb058a321d9b0ead2c3fdc1",
+    "inputs/akutan-nateekin-phases.csv": "eb0f06ff1f3c97c448f4ff418d79ecbf630ef06a074ccb4789fccb5780875eb0",
     "audits/akutan-nateekin/layers.csv": "486f6382ff02cef9a2774f1969e5304bd1938cdb45b6f27573a97bfcde62d360",
-    "inputs/akutan-nateekin-fitting.csv": "d871b41f1dfeba8d49c5548916d4cfca99c6d489882dbfd893221da675d07701"
+    "inputs/akutan-nateekin-fitting.csv": "d0df21707574ce13e291db0bdd97d619ec6136593f82687fa5cdee5334bc59db",
+    "audits/akutan-nateekin/waythomas.csv": "2e0926ffa690d48da21b980ac7d2c82ff8cf52dec70387e97c37921bf0fa56e8"
   }
 }

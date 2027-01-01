@@ -392,6 +392,19 @@ akutan-1600,A2320,53.9947980,-166.1516580,22,lower_limit,10.14509/32059,,,24MKJF
 akutan-1600,A2324,54.0639770,-166.0367640,,interval,10.14509/32059,65,66,24MKJFL593,14
 akutan-1600,FB,54.0955500,-166.0104900,150,lower_limit,10.14509/31091,,,12AKKLW004,15
 akutan-1600,LV,54.1662200,-165.9487500,20,lower_limit,10.1093/petrology/egq062,,,05AKTAP-09a,16
+akutan-1600,W67,54.1808527,-165.8772840,175,measurement,10.1007/s004450050268,,,Hot Springs Bay coast,17
+akutan-1600,W85,54.1648704,-165.9354119,100,lower_limit,10.1007/s004450050268,,,Long Valley 85,18
+akutan-1600,W78,54.1566267,-165.9328833,50,lower_limit,10.1007/s004450050268,,,Long Valley 78,19
+akutan-1600,W49,54.1371212,-165.9107114,200,lower_limit,10.1007/s004450050268,,,Upper Broad Bight 49,20
+akutan-1600,WH20,54.1397914,-165.8542359,20,measurement,10.1007/s004450050268,,,"West of Akutan Harbor, north",21
+akutan-1600,WH15,54.1296716,-165.8477314,15,measurement,10.1007/s004450050268,,,"West of Akutan Harbor, south",22
+akutan-1600,WH30,54.1332216,-165.7811027,30,measurement,10.1007/s004450050268,,,"Akutan Harbor, north shore",23
+akutan-1600,WHS,54.1261088,-165.8013761,20,lower_limit,10.1007/s004450050268,,,"Akutan Harbor, south shore",24
+akutan-1600,WE10,54.1003056,-165.7209389,10,lower_limit,10.1007/s004450050268,,,Eastern Akutan,25
+akutan-1600,W81,54.0995370,-166.0073585,200,lower_limit,10.1007/s004450050268,,,Flat Bight 81,26
+akutan-1600,W87,54.0748941,-165.9244507,150,lower_limit,10.1007/s004450050268,,,Broad Bight 87,27
+akutan-1600,W59,54.0717332,-165.9056006,100,measurement,10.1007/s004450050268,,,Broad Bight 59,28
+akutan-1600,W65,54.1450427,-165.8880709,,interval,10.1007/s004450050268,200,260,Hot Springs Valley 65,29
 akutan-nateekin,N19,53.8408667,-166.5571167,21,lower_limit,10.14509/32059,,,11MKJFL004,2
 akutan-nateekin,N53,53.8499183,-166.5556000,16,lower_limit,10.14509/32059,,,11MKJFL005,3
 akutan-nateekin,N64,53.9031833,-166.5758000,8,measurement,10.14509/32059,,,11MKJFL006,4
@@ -428,6 +441,7 @@ akutan-nateekin,K216,54.1314400,-166.0969400,55,lower_limit,10.14509/32059,,,14A
 akutan-nateekin,K219,54.1660200,-165.8106700,12,measurement,10.14509/32059,,,14AKKLW016,35
 akutan-nateekin,N400,53.9881000,-166.6879800,,interval,10.14509/32059,2,4,11MKJFL032,36
 akutan-nateekin,S128,53.9045660,-166.7841270,2,lower_limit,10.14509/32059,,,12MKJFL032,37
+akutan-nateekin,W76,54.1272166,-166.1017544,,interval,10.1007/s004450050268,10,20,Reef Bight 76 (61 and 76),38
 al-madinah-1256,M001,24.375265,39.747666,3,measurement,10.1007/s00445-014-0890-y,,,Harrat Rahat M001,2
 al-madinah-1256,M002,24.375063,39.774714,1,lower_limit,10.1007/s00445-014-0890-y,,,Harrat Rahat M002,3
 al-madinah-1256,M003,24.372030,39.787979,2,lower_limit,10.1007/s00445-014-0890-y,,,Harrat Rahat M003,4
@@ -9013,6 +9027,8 @@ spurr-1992,CP92-S-51,61.37858758,-151.97882130,0.1,lower_limit,10.3133/ofr01370,
 spurr-1992,CP92-S-COOP-509861,61.75,-150.05,0.635,lower_limit,,,,Willow West (COOP 509861),62
 spurr-1992,CP92-S-COOP-508945,61.81667,-147.55,0.3175,lower_limit,,,,Tahneta Pass (COOP 508945),63
 spurr-1992,CP92-CP5,61.24286,-152.1146,5,lower_limit,,,,"K’idazq’eni bench, Pit 2 unit a",64
+spurr-1992,CP92-G-A,61.2595466,-152.1810389,15,lower_limit,10.1007/s004450050208,,,"August section A, Kidazgeni Glacier",65
+spurr-1992,CP92-G-S,61.3114297,-152.1427582,17,lower_limit,10.1007/s004450050208,,,"September section S, northeast flank",66
 sunset-crater-1085,T01,35.270000,-111.380000,58,lower_limit,10.1130/2018329,,,Alfano T1,2
 sunset-crater-1085,T02,35.300000,-111.350000,19,lower_limit,10.1130/2018329,,,Alfano T2,3
 sunset-crater-1085,T03,35.330000,-111.310000,7,lower_limit,10.1130/2018329,,,Alfano T3,4
@@ -9766,59 +9782,71 @@ taupo-232,TP-LT24,-39.2250000,176.8980556,7,measurement,10.1007/s00445-025-01913
 taupo-232,TP-WAI,-38.7730000,177.5670000,20,measurement,10.1007/s00445-025-01913-1,,,"Waihau swamp, Tiniroto",264
 taupo-232,TP-MD06-3008,-38.5353333,179.5340000,4.5,upper_limit,10.1007/s00445-025-01913-1,,,"MD06-3008, Hikurangi Trough",265
 taupo-232,TP-MD06-3009,-38.1170000,179.3615000,5,measurement,10.1007/s00445-025-01913-1,,,"MD06-3009, Ruatoria debris avalanche",266
-taupo-232,R87-04,-38.2840554,176.3832916,15,lower_limit,10.7931/dl1-dor-ro13,,,Waimangu Road,267
-taupo-232,R87-06,-38.6112198,176.0996375,38,lower_limit,10.7931/dl1-dor-ro13,,,Wairakei Research Station,268
-taupo-232,R87-07,-38.5930008,176.1183780,46,lower_limit,10.7931/dl1-dor-ro13,,,Palmer Mill Road,269
-taupo-232,R87-08,-38.6348078,176.1554926,72,lower_limit,10.7931/dl1-dor-ro13,,,View Road,270
-taupo-232,R87-11,-38.5830346,175.9566827,28,lower_limit,10.7931/dl1-dor-ro13,,,Pohipi Road quarry,271
-taupo-232,V60-GAL,-38.410808,176.741362,30.48,lower_limit,10.7931/wv1t-c193,,,Near Galatea School,272
-taupo-232,TK73-KR,-38.9876606,175.9033343,4,lower_limit,10.1080/00288306.1973.10431367,,,Kepa Road east of Tūrangi,273
-taupo-232,C87-01,-38.8073459,176.0823283,300,lower_limit,10.26686/wgtn.16999459,,,"Waitahanui Road Deviation, 300 m cut",274
-taupo-232,C87-02,-38.8652896,176.0216944,180,lower_limit,10.26686/wgtn.16999459,,,Te Hue Hue Road,275
-taupo-232,C87-04a,-38.6468252,176.0621215,100,lower_limit,10.26686/wgtn.16999459,,,Chernet station 4a,276
-taupo-232,C87-16,-38.8683163,176.0786107,200,lower_limit,10.26686/wgtn.16999459,,,Chernet station 16,277
-taupo-232,C87-16a,-38.8699532,176.0807312,150,lower_limit,10.26686/wgtn.16999459,,,Chernet station 16a,278
-taupo-232,TP-PUP606,-36.7808900,174.7654353,0.1,measurement,,,,"Lake Pupuke, Pup 6_06",279
-taupo-232,P80-03,-38.3140688,176.5404809,65,upper_limit,10.7931/DL1-SBSR-44,,,"Gavins Rd, Rerewhakaaitu (3)",280
-taupo-232,P80-04,-38.2872770,176.5881735,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (4)",281
-taupo-232,P80-05,-38.2845908,176.6111249,60,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (5)",282
-taupo-232,P80-06,-38.2736438,176.6360360,20,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (6)",283
-taupo-232,P80-07,-38.2652038,176.6568003,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (7)",284
-taupo-232,P80-08,-38.2594077,176.6598425,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Mangaone (8)",285
-taupo-232,P80-09,-38.2543624,176.6702086,40,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Mangaone (9)",286
-taupo-232,P80-15,-38.3507957,176.4845206,95,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary Rd near Trig 8648 (15),287
-taupo-232,P80-18,-38.3453292,176.5451116,70,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary and Republican Rds (18),288
-taupo-232,P80-19,-38.3378324,176.5544164,25,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary Rd (19),289
-taupo-232,P80-20,-38.3267811,176.5919007,60,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary and Kereopa Rds (20),290
-taupo-232,P80-21,-38.3304442,176.7216253,70,upper_limit,10.7931/DL1-SBSR-44,,,Parapara and Forks Rds (21),291
-taupo-232,P80-22,-38.3312023,176.7279124,35,upper_limit,10.7931/DL1-SBSR-44,,,Parapara Rd east of Forks Rd (22),292
-taupo-232,P80-27,-38.4068732,176.5711210,100,upper_limit,10.7931/DL1-SBSR-44,,,"Totara Rd school, Kaingaroa Forest HQ (27)",293
-taupo-232,P80-28,-38.4255148,176.6038563,85,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd near The Drive (28),294
-taupo-232,P80-29,-38.4227340,176.6362727,80,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (29),295
-taupo-232,P80-30,-38.4216745,176.6603380,65,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (30),296
-taupo-232,P80-31,-38.4221936,176.6907105,65,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (31),297
-taupo-232,P80-35,-38.4688421,176.5500345,120,upper_limit,10.7931/DL1-SBSR-44,,,Pukapuka Rd near Wairapukao Rd (35),298
-taupo-232,P80-37,-38.4600561,176.6934277,75,upper_limit,10.7931/DL1-SBSR-44,,,Kiorenui Rd near Murupara (37),299
-taupo-232,P80-77,-38.3835510,176.5990324,80,upper_limit,10.7931/DL1-SBSR-44,,,McRae and Main Gully Rds (77),300
-taupo-232,P80-78,-38.4449389,176.5517830,130,upper_limit,10.7931/DL1-SBSR-44,,,Rotorua–Murupara Hwy (78),301
-taupo-232,P80-84,-38.2763679,176.6935504,55,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (84),302
-taupo-232,P80-85,-38.2779938,176.6956669,65,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (85),303
-taupo-232,P80-86,-38.2820263,176.7040933,65,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (86),304
-taupo-232,P80-87,-38.2892874,176.7188450,50,upper_limit,10.7931/DL1-SBSR-44,,,"Bonisch and Pahekeheke Rds, Pohairoa (87)",305
-taupo-232,P80-88,-38.2990613,176.7294611,50,upper_limit,10.7931/DL1-SBSR-44,,,"Bonisch Rd and compartment 1322, Pohairoa (88)",306
-taupo-232,P80-89,-38.3137975,176.7380736,40,upper_limit,10.7931/DL1-SBSR-44,,,"Kaka Rd near Mangaharakeke Rd, Pohairoa (89)",307
-taupo-232,P80-90,-38.3467951,176.7334053,60,upper_limit,10.7931/DL1-SBSR-44,,,"Gibbs Rd, south of Rawhiti Rd (90)",308
-taupo-232,P80-91,-38.3972723,176.7112354,65,upper_limit,10.7931/DL1-SBSR-44,,,Railway Rd south of Troutbeck Rd (91),309
-taupo-232,P80-92,-38.4955648,176.6845803,85,upper_limit,10.7931/DL1-SBSR-44,,,Kiorenui Rd south of Mary's Rd (92),310
-taupo-232,PA65-KR,-39.0187913,177.3626088,15.24,measurement,10.7931/DL1-SBREP-65-2,,,"Kiwi Road, Turiroa",311
-taupo-232,PA65-WT,-39.0391834,177.4254493,10.16,measurement,10.7931/DL1-SBREP-65-2,,,Wairoa town,312
-taupo-232,PA65-RR,-39.0283138,177.3850318,10.16,measurement,10.7931/DL1-SBREP-65-2,,,"Ruataniwha Road, Wairoa",313
-taupo-232,PA65-AE,-39.0115240,177.4046425,20.32,measurement,10.7931/DL1-SBREP-65-2,,,Wairoa Aerodrome,314
-taupo-232,BY23-P04,-38.4333333,176.2166667,10,lower_limit,10.5194/soil-9-55-2023,,,"Puruki Forest, Rua transect 4 m",315
-taupo-232,DP-P0501,-38.5,176.5166667,56,lower_limit,10.6084/m9.figshare.24635583.v2,,,"Kaingaroa deep pit P0501, forest",316
-taupo-232,TP-U1519D,-38.7275267,178.6147183,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519D",317
-taupo-232,TP-U1519E,-38.7276200,178.6149150,3,upper_limit,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519E",318
-taupo-232,TP-U1520D,-38.9691250,179.1316517,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Hikurangi Trough, IODP U1520D",319
+taupo-232,TP-Y6-4221,-37.9510000,175.2550000,,interval,10.1007/s00445-025-01913-1,2,3,Y6* land site NW 4221,267
+taupo-232,TP-Y6-4274,-38.0530000,176.7450000,,interval,10.1007/s00445-025-01913-1,2,3,Y6* land site NE 4274,268
+taupo-232,TP-Y6-4224,-39.1610000,177.3200000,2,lower_limit,10.1007/s00445-025-01913-1,,,Y6* land site E 4224,269
+taupo-232,TP-Y6-4263,-39.7470000,175.6430000,2,lower_limit,10.1007/s00445-025-01913-1,,,Y6* land site S 4263,270
+taupo-232,TP-TAN0810-2,-37.8495500,178.9866833,0.75,lower_limit,10.1016/j.quascirev.2013.11.015,,,"TAN0810-2, Ruatoria upper slope",271
+taupo-232,TP-TAN0810-3,-37.8781833,178.9548167,1,lower_limit,10.1016/j.quascirev.2013.11.015,,,"TAN0810-3, Ruatoria upper slope",272
+taupo-232,TP-TAN0810-6,-37.8017500,179.6204667,,interval,10.1016/j.quascirev.2013.11.015,1,1.5,"TAN0810-6, Hikurangi Trough",273
+taupo-232,TP-TAN0810-9,-37.4097933,178.7184667,1,lower_limit,10.1016/j.quascirev.2013.11.015,,,"TAN0810-9, Matakaoa channel",274
+taupo-232,TP-TAN0810-10,-37.4128333,178.6966500,1.25,lower_limit,10.1016/j.quascirev.2013.11.015,,,"TAN0810-10, Matakaoa left levee",275
+taupo-232,TP-TAN0810-11,-37.4351567,178.7648233,,interval,10.1016/j.quascirev.2013.11.015,2.75,3.25,"TAN0810-11, Matakaoa right levee",276
+taupo-232,TP-TAN0810-12,-37.3897000,178.7141833,,interval,10.1016/j.quascirev.2013.11.015,0.75,1.25,"TAN0810-12, Matakaoa channel",277
+taupo-232,TP-TAN0810-13,-37.3925000,178.7342333,,interval,10.1016/j.quascirev.2013.11.015,0.75,1.25,"TAN0810-13, Matakaoa right levee",278
+taupo-232,R87-04,-38.2840554,176.3832916,15,lower_limit,10.7931/dl1-dor-ro13,,,Waimangu Road,279
+taupo-232,R87-06,-38.6112198,176.0996375,38,lower_limit,10.7931/dl1-dor-ro13,,,Wairakei Research Station,280
+taupo-232,R87-07,-38.5930008,176.1183780,46,lower_limit,10.7931/dl1-dor-ro13,,,Palmer Mill Road,281
+taupo-232,R87-08,-38.6348078,176.1554926,72,lower_limit,10.7931/dl1-dor-ro13,,,View Road,282
+taupo-232,R87-11,-38.5830346,175.9566827,28,lower_limit,10.7931/dl1-dor-ro13,,,Pohipi Road quarry,283
+taupo-232,V60-GAL,-38.410808,176.741362,30.48,lower_limit,10.7931/wv1t-c193,,,Near Galatea School,284
+taupo-232,TK73-KR,-38.9876606,175.9033343,4,lower_limit,10.1080/00288306.1973.10431367,,,Kepa Road east of Tūrangi,285
+taupo-232,C87-01,-38.8073459,176.0823283,300,lower_limit,10.26686/wgtn.16999459,,,"Waitahanui Road Deviation, 300 m cut",286
+taupo-232,C87-02,-38.8652896,176.0216944,180,lower_limit,10.26686/wgtn.16999459,,,Te Hue Hue Road,287
+taupo-232,C87-04a,-38.6468252,176.0621215,100,lower_limit,10.26686/wgtn.16999459,,,Chernet station 4a,288
+taupo-232,C87-16,-38.8683163,176.0786107,200,lower_limit,10.26686/wgtn.16999459,,,Chernet station 16,289
+taupo-232,C87-16a,-38.8699532,176.0807312,150,lower_limit,10.26686/wgtn.16999459,,,Chernet station 16a,290
+taupo-232,TP-PUP606,-36.7808900,174.7654353,0.1,measurement,,,,"Lake Pupuke, Pup 6_06",291
+taupo-232,P80-03,-38.3140688,176.5404809,65,upper_limit,10.7931/DL1-SBSR-44,,,"Gavins Rd, Rerewhakaaitu (3)",292
+taupo-232,P80-04,-38.2872770,176.5881735,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (4)",293
+taupo-232,P80-05,-38.2845908,176.6111249,60,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (5)",294
+taupo-232,P80-06,-38.2736438,176.6360360,20,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (6)",295
+taupo-232,P80-07,-38.2652038,176.6568003,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Rerewhakaaitu (7)",296
+taupo-232,P80-08,-38.2594077,176.6598425,55,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Mangaone (8)",297
+taupo-232,P80-09,-38.2543624,176.6702086,40,upper_limit,10.7931/DL1-SBSR-44,,,"Ngamotu Rd, Mangaone (9)",298
+taupo-232,P80-15,-38.3507957,176.4845206,95,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary Rd near Trig 8648 (15),299
+taupo-232,P80-18,-38.3453292,176.5451116,70,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary and Republican Rds (18),300
+taupo-232,P80-19,-38.3378324,176.5544164,25,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary Rd (19),301
+taupo-232,P80-20,-38.3267811,176.5919007,60,upper_limit,10.7931/DL1-SBSR-44,,,Northern Boundary and Kereopa Rds (20),302
+taupo-232,P80-21,-38.3304442,176.7216253,70,upper_limit,10.7931/DL1-SBSR-44,,,Parapara and Forks Rds (21),303
+taupo-232,P80-22,-38.3312023,176.7279124,35,upper_limit,10.7931/DL1-SBSR-44,,,Parapara Rd east of Forks Rd (22),304
+taupo-232,P80-27,-38.4068732,176.5711210,100,upper_limit,10.7931/DL1-SBSR-44,,,"Totara Rd school, Kaingaroa Forest HQ (27)",305
+taupo-232,P80-28,-38.4255148,176.6038563,85,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd near The Drive (28),306
+taupo-232,P80-29,-38.4227340,176.6362727,80,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (29),307
+taupo-232,P80-30,-38.4216745,176.6603380,65,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (30),308
+taupo-232,P80-31,-38.4221936,176.6907105,65,upper_limit,10.7931/DL1-SBSR-44,,,Middle Forestry Rd (31),309
+taupo-232,P80-35,-38.4688421,176.5500345,120,upper_limit,10.7931/DL1-SBSR-44,,,Pukapuka Rd near Wairapukao Rd (35),310
+taupo-232,P80-37,-38.4600561,176.6934277,75,upper_limit,10.7931/DL1-SBSR-44,,,Kiorenui Rd near Murupara (37),311
+taupo-232,P80-77,-38.3835510,176.5990324,80,upper_limit,10.7931/DL1-SBSR-44,,,McRae and Main Gully Rds (77),312
+taupo-232,P80-78,-38.4449389,176.5517830,130,upper_limit,10.7931/DL1-SBSR-44,,,Rotorua–Murupara Hwy (78),313
+taupo-232,P80-84,-38.2763679,176.6935504,55,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (84),314
+taupo-232,P80-85,-38.2779938,176.6956669,65,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (85),315
+taupo-232,P80-86,-38.2820263,176.7040933,65,upper_limit,10.7931/DL1-SBSR-44,,,Bonisch Rd (86),316
+taupo-232,P80-87,-38.2892874,176.7188450,50,upper_limit,10.7931/DL1-SBSR-44,,,"Bonisch and Pahekeheke Rds, Pohairoa (87)",317
+taupo-232,P80-88,-38.2990613,176.7294611,50,upper_limit,10.7931/DL1-SBSR-44,,,"Bonisch Rd and compartment 1322, Pohairoa (88)",318
+taupo-232,P80-89,-38.3137975,176.7380736,40,upper_limit,10.7931/DL1-SBSR-44,,,"Kaka Rd near Mangaharakeke Rd, Pohairoa (89)",319
+taupo-232,P80-90,-38.3467951,176.7334053,60,upper_limit,10.7931/DL1-SBSR-44,,,"Gibbs Rd, south of Rawhiti Rd (90)",320
+taupo-232,P80-91,-38.3972723,176.7112354,65,upper_limit,10.7931/DL1-SBSR-44,,,Railway Rd south of Troutbeck Rd (91),321
+taupo-232,P80-92,-38.4955648,176.6845803,85,upper_limit,10.7931/DL1-SBSR-44,,,Kiorenui Rd south of Mary's Rd (92),322
+taupo-232,PA65-KR,-39.0187913,177.3626088,15.24,measurement,10.7931/DL1-SBREP-65-2,,,"Kiwi Road, Turiroa",323
+taupo-232,PA65-WT,-39.0391834,177.4254493,10.16,measurement,10.7931/DL1-SBREP-65-2,,,Wairoa town,324
+taupo-232,PA65-RR,-39.0283138,177.3850318,10.16,measurement,10.7931/DL1-SBREP-65-2,,,"Ruataniwha Road, Wairoa",325
+taupo-232,PA65-AE,-39.0115240,177.4046425,20.32,measurement,10.7931/DL1-SBREP-65-2,,,Wairoa Aerodrome,326
+taupo-232,BY23-P04,-38.4333333,176.2166667,10,lower_limit,10.5194/soil-9-55-2023,,,"Puruki Forest, Rua transect 4 m",327
+taupo-232,DP-P0501,-38.5,176.5166667,56,lower_limit,10.6084/m9.figshare.24635583.v2,,,"Kaingaroa deep pit P0501, forest",328
+taupo-232,TP-U1519D,-38.7275267,178.6147183,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519D",329
+taupo-232,TP-U1519E,-38.7276200,178.6149150,3,upper_limit,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519E",330
+taupo-232,TP-U1520D,-38.9691250,179.1316517,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Hikurangi Trough, IODP U1520D",331
 taupo-oruanui,W01-1200,-40.655875000,175.758252000,24.9,measurement,10.1016/S0377-0273(01)00239-6,,,Wilson 1200 T25/432575,2
 taupo-oruanui,W01-1893,-40.003569000,175.640325000,31.8,lower_limit,10.1016/S0377-0273(01)00239-6,,,Wilson 1893 T22/354302,3
 taupo-oruanui,W01-2655,-38.914777000,174.768129000,18.9,measurement,10.1016/S0377-0273(01)00239-6,,,Wilson 2655 R18/634529,4

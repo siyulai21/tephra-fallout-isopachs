@@ -2,10 +2,10 @@
   "cases": {
     "principal": {
       "definition": "Preserved A, B and C fallout · 116 minima, one range and one distal bed",
-      "sha256": "0e129ba0d617621c28599311f6cb6fa2578f9d38bcaf5357b3e7cab2f274c1ff"
+      "sha256": "6027ee3fe70812e52a3952e2ec668fdf4df451fb4c4d7caf0967d0c2d6e7a48e"
     }
   },
-  "fitting_sha256": "3d95c0a816bcaa16714bd1a19189449a9cecc206be137dac9291a09ba2494c4e",
+  "fitting_sha256": "1ae5235fc255fbadde02e6db39da561fd1b7035a109411d5e9e2c91d544054c8",
   "rows_fitted": 118,
   "reported_events": {
     "lower_limit": 116,
@@ -14,6 +14,20 @@
   },
   "accounts": "audits/el-chichon-1982/PHASES.md",
   "phase_register": "inputs/el-chichon-1982-phases.csv",
-  "phase_sha256": "af03cad597a9acc56a8d62c09187b596e43c50e978f6bb2294c47704063ff0e4",
-  "previous_audit": "audits/el-chichon-1982/provenance.json"
+  "phase_sha256": "7f6f3756b906852b101cd2c390024178a1af3a75d97505b982ab21c9c2e54128",
+  "previous_audit": "audits/el-chichon-1982/provenance.json",
+  "phase_events": {
+    "measurement": 92,
+    "lower_limit": 33,
+    "interval": 5,
+    "upper_limit": 1
+  },
+  "erosion_source": {
+    "doi": "10.1007/BF01046547",
+    "page": 130,
+    "pdf_sha256": "d0a9159cd700f54b4f5b3d14d4c2554463f8b1d75667d3396dd10647be646534",
+    "survey": "Carey B, IAVCEI thickness.txt",
+    "within_m": 8000,
+    "minimum_rows": 21
+  }
 }

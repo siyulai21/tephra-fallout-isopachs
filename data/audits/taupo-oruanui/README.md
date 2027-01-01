@@ -1,6 +1,6 @@
 # Ōruanui fallout across Aotearoa and the southwest Pacific
 
-[Tūranganui Knoll and Leg 181 recheck](IODP.md) · [Poukawa Basin](poukawa.md) · [Two new logs](poukawa.csv) · [Fault Bank field reference](waipara.md#position-check) · [Waipara field sections and southwest Pacific core review](waipara.md) · [Waipara and Bounty records](waipara.csv) · [Receipt](paoanui-provenance.json) · [Current results](../../../eruptions/taupo-oruanui/README.md)
+[Rock Garden](PACIFIC.md#rock-garden) · [Tūranganui Knoll and Leg 181 recheck](IODP.md) · [Poukawa Basin](poukawa.md) · [Two new logs](poukawa.csv) · [Fault Bank field reference](waipara.md#position-check) · [Waipara field sections and southwest Pacific core review](waipara.md) · [Waipara and Bounty records](waipara.csv) · [Receipt](paoanui-provenance.json) · [Current results](../../../eruptions/taupo-oruanui/README.md)
 
 The [reconstruction](../../../eruptions/taupo-oruanui/README.md) uses **84 section totals** plus [two partial host ceilings in the phase register](loess.md) from the Ōruanui supereruption of Taupō. It covers Wilson’s fall units 1–10 and the undivided distal Kawakawa Tephra (KOT). This is a separate event from the [232 CE eruption](../../../eruptions/taupo-232/README.md). New Zealand previously had only that younger catalogue entry.
 
