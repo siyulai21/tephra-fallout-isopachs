@@ -469,6 +469,17 @@ def check_section_counts(slug, groups):
     assert Counter(r["SectionCompleteness"] for b in groups.values() for r in b) == counts["phase_rows"]
 
 
+def test_tecopa_reheis_sections_keep_separate_range_evidence():
+    beds = sections("bishop-tuff")
+    survey = expanded_rows("bishop-tuff")
+    for key, bounds in (("RT-B7", (80, 125)), ("RT-B15", (20, 30))):
+        bed, = beds[key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["Phases"] == "undifferentiated"
+        assert endpoints(bed) == endpoints(survey[key]) == bounds
+    assert beds["RT-B7"][0]["Lat"] != beds["RT-B15"][0]["Lat"]
+
+
 def test_kyushu_excavations_share_grid_ties_across_eruptions():
     kika = sections("kikai-akahoya")
     aira = sections("aira-osumi")

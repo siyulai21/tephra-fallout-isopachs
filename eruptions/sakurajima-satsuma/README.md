@@ -4,19 +4,19 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **11.58 km³** · 255 sections, including 214 complete logs and 41 lower bounds. The segmented exponential beyond 9.51 cm contributes 63.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Single) · **12.07 km³** · 261 sections, including 217 complete logs and 44 lower bounds. The segmented exponential beyond 9.51 cm contributes 65.1%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 65 / 65 | 0.635 | 0.759 |
-| Spatial blocks · minimum | 41 / 41 | 0.187 | 0.214 |
-| Spatial blocks · range | 122 / 122 | 0.243 | 0.254 |
-| Spatial blocks · upper | 27 / 27 | 0.007 | 0.007 |
-| Outer quarter · measured | 19 / 19 | 0.517 | 1.315 |
-| Outer quarter · minimum | 5 / 5 | 0.031 | 0.286 |
-| Outer quarter · range | 38 / 38 | 0.278 | 0.577 |
+| Spatial blocks · measured | 65 / 65 | 0.604 | 0.731 |
+| Spatial blocks · minimum | 44 / 44 | 0.110 | 0.137 |
+| Spatial blocks · range | 125 / 125 | 0.232 | 0.244 |
+| Spatial blocks · upper | 27 / 27 | 0.004 | 0.004 |
+| Outer quarter · measured | 19 / 19 | 0.545 | 1.422 |
+| Outer quarter · minimum | 5 / 5 | 0.030 | 0.344 |
+| Outer quarter · range | 39 / 39 | 0.276 | 0.583 |
 | Outer quarter · upper | 2 / 2 | 0.000 | 0.000 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
@@ -29,24 +29,24 @@ Unassigned excess with sparse beds (P14C, P14E, P14F, P14G, P14H, P14I, P14J, P1
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 10.99 | 68.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.267 | 64.5% |
-| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.61 | 52.9% |
-| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.6569 | 75.3% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 9.723 | 68.9% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Joint) | 12.96 | 70.5% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Subtotal) | 1.174 | 64.7% |
+| [P14A](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14A) | 0.5516 | 52.8% |
+| [P14D](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/P14D) | 0.622 | 75.2% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma/Unassigned) | 11.79 | 71.1% |
 
-All 214 complete sections constrained unassigned fallout. 184 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 73.7% weight in log thickness. The estimate uses 187 bounded sections with unresolved beds. This weight describes geometry only. Sparse constraints adjusted the excess field. Fine fallout between the mapped P14A and P14D beds may contribute. The Kiriki ash and pumice have only local correlations. At Kajikibori seven separate cuts replace a general column. Primary IXb beneath secondary IXa gives minima of 4 to 23 cm. These nearby cuts share uncertainties in location and preservation. At Kawakubo only VIIIa constrains the minimum in area A. Kimori, Makiyama and the eastern Mikaeri excavation preserve paired beds totalling 35, 25 and 40 cm. The western Mikaeri profile includes humic material and gives only a ceiling. Six Sekiyama cuts add local ranges for IX, including two cracked beds. Seven Sekiyama-nishi cuts replace the area estimate. At Karao D5 the 35–43 cm band exceeds the whole-deposit estimate of 21 cm. At Karimata the L20 interval lies between two surviving minima. These walls leave the split between P14A and P14D unresolved. Shimohara preserves seven VIII beds. Layer IX varies along the Yamanokuchi cuts and averages 15 cm at Miyawaki. These local markers leave the P14 pulses unresolved. The distal southeast spread is poorly constrained offshore. Buried IX reaches 46–54 cm at Nishiharadan I cut 8. The local thickening over a short distance need not represent a broader lobe. Two deep Kōkotsuka windows expose the base of IX. Their local totals leave the P14A and P14D split unresolved. Nokubi B19 preserves only a minimum beneath graded ground. Nearby intervals come from separate cells on the same wall. At Arazono the full host gives a ceiling if the ash survived intact. Twelve Haramura intervals resolve the local IX band. The excavation stopped within the bed at D6, J31 and Funasako. Takayoshi B supplies a conditional ceiling from ash-bearing soil. The Nagayoshi Tenjindan and 鳴野原 A walls add sixteen intervals and eleven possible truncations. Nearby cuts on each wall share preservation and registration uncertainties. Neither excavation resolves individual pulses. At Kuramagari fourteen intervals constrain local totals. The drawings leave the pulses unresolved. Nishihara and Miyanoue constrain local totals. Multiple cuts through the same deposit share preservation and location uncertainty. The ash-bearing host ceilings assume retention. At Sakuragaoka, the measured fall packages above and below the 5e base surge constrain the total. Their local letters cannot distinguish regional P14A from P14D. At Utoue three exposed VII bands give 9–19 or 13–23 cm, plus a 13 cm minimum on a separate cut. They constrain the southeast flank without distinguishing the named pulses. Valley mixing obscures VII farther north.
+All 217 complete sections constrained unassigned fallout. 185 supplied positive differences for the initial shape. The fit adjusted the initial footprint. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 73.7% weight in log thickness. The estimate uses 190 bounded sections with unresolved beds. This weight describes geometry only. Sparse constraints adjusted the excess field. Fine fallout between the mapped P14A and P14D beds may contribute. The Kiriki ash and pumice have only local correlations. At Kajikibori seven separate cuts replace a general column. Primary IXb beneath secondary IXa gives minima of 4 to 23 cm. These nearby cuts share uncertainties in location and preservation. At Kawakubo only VIIIa constrains the minimum in area A. Kimori, Makiyama and the eastern Mikaeri excavation preserve paired beds totalling 35, 25 and 40 cm. The western Mikaeri profile includes humic material and gives only a ceiling. Six Sekiyama cuts add local ranges for IX, including two cracked beds. Seven Sekiyama-nishi cuts replace the area estimate. At Karao D5 the 35–43 cm band exceeds the whole-deposit estimate of 21 cm. At Karimata the L20 interval lies between two surviving minima. These walls leave the split between P14A and P14D unresolved. Shimohara preserves seven VIII beds. Layer IX varies along the Yamanokuchi cuts and averages 15 cm at Miyawaki. These local markers leave the P14 pulses unresolved. The distal southeast spread is poorly constrained offshore. Buried IX reaches 46–54 cm at Nishiharadan I cut 8. The local thickening over a short distance need not represent a broader lobe. Two deep Kōkotsuka windows expose the base of IX. Their local totals leave the P14A and P14D split unresolved. Nokubi B19 preserves only a minimum beneath graded ground. Nearby intervals come from separate cells on the same wall. At Arazono the full host gives a ceiling if the ash survived intact. Twelve Haramura intervals resolve the local IX band. The excavation stopped within the bed at D6, J31 and Funasako. Takayoshi B supplies a conditional ceiling from ash-bearing soil. The Nagayoshi Tenjindan and 鳴野原 A walls add sixteen intervals and eleven possible truncations. Nearby cuts on each wall share preservation and registration uncertainties. Neither excavation resolves individual pulses. At Kuramagari fourteen intervals constrain local totals. The drawings leave the pulses unresolved. Nishihara and Miyanoue constrain local totals. Multiple cuts through the same deposit share preservation and location uncertainty. The ash-bearing host ceilings assume retention. At Sakuragaoka, the measured fall packages above and below the 5e base surge constrain the total. Their local letters cannot distinguish regional P14A from P14D. At Utoue three exposed VII bands give 9–19 or 13–23 cm, plus a 13 cm minimum on a separate cut. They constrain the southeast flank without distinguishing the named pulses. Valley mixing obscures VII farther north. Three Kanoya and three Kinpō intervals constrain undivided P14. The joint volume rises from 11 to 13 km³, chiefly from the Kanoya sections. Replacing all six intervals with lower limits returns it to 11 km³. Local preservation matters more than small position shifts.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 5.791–23.16 km³, based on the whole-section single field (11.58 km³). It applies once to the sum.
+The soft volume range is 6.037–24.15 km³, based on the whole-section single field (12.07 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 21 / 65 | 0.684 | 0.641 |
-| Outer quarter | 19 / 19 | 0.863 | 1.315 |
+| Spatial blocks | 22 / 65 | 0.705 | 0.639 |
+| Outer quarter | 19 / 19 | 0.915 | 1.422 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -57,4 +57,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-satsuma) · [Field provenance](../../data/audits/sakurajima-satsuma/osumi-provenance.json) · [Field audit and sensitivity](../../data/audits/sakurajima-satsuma/osumi.md)
 
-[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [255 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 214 complete, 41 partial
+[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [261 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 217 complete, 44 partial

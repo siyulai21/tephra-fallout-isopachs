@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Utoue and Waikato checks](../../data/audits/utoue-waikato-checks.md). Six Waikato minima move the Ōruanui tail. Check distal control before attributing the change to extra fall. The [Tapapa 1976 request](https://github.com/siyulai21/tephra-fallout-isopachs/issues/563#issuecomment-8287092829) remains pending. Keep the two mapped cuts separate. At Schurz the road log supports one gravel exposure. Seek a measured fall contact at Marble Creek before fitting.
+[Tecopa, Waikato and Kyushu checks](../../data/audits/tecopa-kyushu-checks.md). Reheis B15 supplies 20–30 cm. Fit B7 at 80–125 cm from both contacts. Its ripples belong to younger ash. Check independent sections for the strong local contrast and sensitivity to focusing. The 1976 Gibbs logs resolve the Tapapa lead. Compare independent east Kyushu sections against the Kanoya intervals before extending the Satsuma fan.
 
 ## Session cadence
 
