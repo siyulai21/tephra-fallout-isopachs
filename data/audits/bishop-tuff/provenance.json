@@ -2,10 +2,10 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "ebec382017f10a6056ce744277c518097fdb50651db36c52dd7f5f75a783cf6f"
+      "sha256": "762f1bfe40a50ae3bdf247365db980a8897e7ae934babe41fea30a081e5c141e"
     }
   },
-  "fitting_sha256": "ecaf4b6b0a7ed69735a0ea194b90934d256fed1bf3555fabec6e864e878ff658",
+  "fitting_sha256": "94975318ff58419a0dda21b3c7c760e785095ee8f13798288f65acb1b3b2a4ca",
   "rows_fitted": 56,
   "distinct_fitted_coordinates": 56,
   "phase_units": [
@@ -194,11 +194,11 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "ebec382017f10a6056ce744277c518097fdb50651db36c52dd7f5f75a783cf6f",
-    "inputs/bishop-tuff-phases.csv": "7967a859fa1734b887ea86e50273b5cf6c7c2eedff265b77b2d8b1def7133d09",
-    "audits/bishop-tuff/register.csv": "06051460f26c0c40dabb0d62ae48c7b50fff7f5284d13f0ce570757674714175",
+    "inputs/bishop-tuff-reported.csv": "762f1bfe40a50ae3bdf247365db980a8897e7ae934babe41fea30a081e5c141e",
+    "inputs/bishop-tuff-phases.csv": "5a8e9f02ab35af93771c265ca636f99a07453cd43b2feeab76fef445a3887215",
+    "audits/bishop-tuff/register.csv": "c4e9135d00d13e7bf40f733651c595a09e8721ed52a4d6b248aa897c8772fd03",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "ab15065082b2e15112b0eb2095b0d22cc59b3acef05c841963d59327d4f8c15b",
+    "audits/bishop-tuff/archive-sites.json": "1cf3ad0dc42108a19597d628709c6c640813e052f7a7cefabe290921c07ea209",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
     "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
     "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994"
@@ -275,5 +275,27 @@
     "Smith (2009), 10.3133/pp1727": "5df22ce465dad0bddd4c81b9a01d72d456e4156944302b32f938629654781974",
     "Hay et al. (1991), 10.1346/CCMN.1991.0390111, author copy": "bed04b841a1bb38c0bec5173c1e8fbae4f30acc19e2c019b74141c26f9477d50",
     "Lowenstein et al. (2016), 10.1130/B31398.1, author copy": "3da3da93c73366cec3ed1ba465c20b5a96250acb26a9ec9850f99dba8f263ec3"
+  },
+  "drill_logs_sha256": {
+    "Oviatt (1989), UGS SS-70": "fe94c1c2348f0d1c4e07ba47976d9d976a1d7e98498949b2363e09c2476547fe",
+    "Oviatt (1991), UGS SS-73": "c6dc5060d6f9ba683c3843a61946e10c0cdfe4c77c96ee98b5a89389d2839e98",
+    "USGS OFR 95-1": "7e08265f3c3a89dddc05aca1ee8437f73bf217e6c33db53a956f2c98029cdc32",
+    "USGS PP 1256": "89c0e659512bf15a5bf9bbd64d30687178d3b2d033734c15d09a064e1e787e1f",
+    "USGS PP 1256 Plate 1": "cb8ab79cf63b76cf987faeef46a03af346fecc6089f368e49e8c804e9451786e",
+    "USGS PP 1256 Plate 2": "172f84b8d3a0af704fcfd7859da2d97a65b1693e50cef3542f9782df83ddc814",
+    "USGS PP 1256 Plate 3": "f6423fd64f95206846215de987c2c04a8c3a7e367dcfe1621bc36d3f20dd233f",
+    "USGS PP 1256 Plate 4": "58e3478c79a61cfdaa08048345e969b852114d5aa140ad8c31fd400136c8b16f",
+    "Liddicoat et al. (1980), 10.1038/286022a0": "e877f34cfa47b9ed5eed7b8f3e8c8e32f3370ed88a5ab62017677fed13f9cbc2",
+    "USGS Bulletin 1045-A": "15bc54825ddd2b263e13879a0c9b93afa14981a43eb3676401e42218fa3b7f15",
+    "USGS Bulletin 1045-A Plate 1": "733498b28455d1a80c09f1f49d4db87637b7f24345b81df2a05ba08f003e5cdb",
+    "USGS Bulletin 1045-C": "b7c10b4bd71c05332ac64460d5d48b6989ce02db323c0ea316a9224e35470465",
+    "USGS Bulletin 1045-C Plate 3": "ca85ddaefed7dd216fadcf9405a7729ee6a362e6aa3b60d94e8912e6d352fc7f",
+    "USGS OFR 82-526": "00a2d9036f8f56d219396de59f5ab96dd050bd24d6ef951b729258f32e566b54",
+    "USGS OFR 82-526 Plate 24": "34a464868f690eb43be36da7a63bfb2c7df38c90b40a2a09288e7c79cd3af820",
+    "USGS OFR 82-526 Plate 25": "68d15dfefbdc4ae71edb7f22a16fbabcd55cacc5b2b73a3b6524dcc2beea0da1",
+    "BLM PLSS CA210130S0150E0SN350, layer 3": "2a28bf4fb21f5effe53eaf21adccb903997aca78f75f5f51a042f13670f32363",
+    "BLM PLSS CA210260S0230E0SN220, layer 3": "83b580919aa24754f8ebe021c1c0ea191b099c39691b0a06d0e63836058f1d43",
+    "BLM PLSS CA210230S0230E0SN330, layer 3": "5216f0993e124f83d3e41d347e8fd7862d4ee28c082d912cabd45bc51c3eb94b",
+    "BLM PLSS CA210250S0430E0SN260, layer 2": "fc672bab720e9048013874da3de069d56820f94d7838df93c4ceb2495f078cd2"
   }
 }

@@ -2,6 +2,10 @@
 
 [Case and scores](../../../eruptions/sakurajima-tenpyo-hoji/README.md) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#sakurajima-tenpyo-hoji/Single) · [Reported](../../inputs/sakurajima-tenpyo-hoji-reported.csv) · [Fitting](../../inputs/sakurajima-tenpyo-hoji-fitting.csv) · [Phase register](../../inputs/sakurajima-tenpyo-hoji-phases.csv) · [Provenance](provenance.json)
 
+## [Kajikibori sections](../kajikibori.md)
+
+The current register has 25 sections. Two buried IIb lenses supply conditional ceilings, with tentative attribution and possible mixing. The original inventory below covers the other 23. [Model checks](../kajikibori-checks.md)
+
 ## Deposit and unit accounting
 
 The 764 phreatomagmatic fallout on the Ōsumi Peninsula records the opening of the 764–766 episode. P4, also called Sz-Tk1 or Takatoge 1, comprises yellow pumice lapilli and white ash. The target includes the lower, middle and upper fall units together. It excludes the Nabeyama cone surges, Nagasakibana lava, reworked material, Bunmei P3, An-ei P2 and older Takatoge 2 (P7). The [GSJ geological map explanation](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/exp01-3.html) and the excavation report below support the flank source. I found no separate measured fall for the later activity.

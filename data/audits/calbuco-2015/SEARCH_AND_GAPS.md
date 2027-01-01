@@ -4,6 +4,14 @@ Reviewed 14 December 2026 UTC. [Audit and numerical decisions](README.md) · [So
 
 The field search went beyond the two tables in the [Mingari archive](https://doi.org/10.5281/zenodo.7259531). It followed dataset identifiers and article references into publisher supplements, Argentine CONICET, Chilean and European institutional repositories, the UK National Geoscience Data Centre, DataCite, Crossref, OpenAlex and field-impact work. Search terms included Calbuco / erupción subpliniana de abril de 2015, espesor, caída de ceniza, isópacas, muestras, tefra, ashfall, thickness, deposit measurements, gravel, grain size and the case-specific names below. The [335-row ledger](localities.csv) covers the two complete feeds and the additional candidate lists specified in the audit. It does not claim an exhaustive inventory of all ash reports or unpublished surveys.
 
+## Northern Patagonian forests and sediments, 1 January 2027 UTC
+
+Searched the Universidad Nacional del Comahue, CONICET, INIA, INFOR and ODEPA repositories for Calbuco with ceniza, erupción volcánica, depositación and tephra. The following records do not add a station or resolve a pulse. A dated surface or log is needed before using a depth.
+
+* [Moguilevsky (2024), p. 4](https://rdi.uncoma.edu.ar/handle/uncomaid/18469) lists the 2015 eruption in a regional introduction. The forest impact study concerns the Puyehue–Cordón Caulle eruption of June 2011. PDF SHA-256 `41ff1dc56d6d64a0110ce73cff0a0dc293c5fced14e527314946a1c4b05748f3`.
+* [Trace element distribution and pollution status of surface sediments in lakes impacted by volcanic activity](https://doi.org/10.1007/s11368-023-03429-7) discusses the June 2011 deposit in the introduction. Calbuco appears in a reference to 1961. [Comahue copy](https://rdi.uncoma.edu.ar/handle/uncomaid/17456), SHA-256 `c23e3bc7b3405a975f2061e75ceb02e63aff721224037575a7da8b5a8bf13968`.
+* [El lago Nahuel Huapi](https://hdl.handle.net/11336/6718) likewise attributes the historical Calbuco fall at Bariloche to 1961, distinguishing the 2011–12 Cordón Caulle ash. PDF SHA-256 `448dfb80b0eb7b4ec20951b266b93557b32eb4a211c7b0cb7fbebc8a9525c669`. The [Grupo GEA review](https://hdl.handle.net/11336/243110) returned 401 for the attached PDF. No inference of local absence follows from these checks.
+
 ## General Roca and the 31 undivided totals, 1 January 2027 UTC
 
 **General Roca, Río Negro, Argentina.** [Vaamonde et al. (2017), pp. 73–77](https://hdl.handle.net/11336/234196) describe very fine greyish brown ash falling in the city on 23 April 2015. The CONICET record includes *Introducción* and *Metodología y resultados esperados* in its abstract field. The separate PDF returned HTTP 401. The 2 mm in the introduction defines an ash particle size. The authors distinguish the June 2011 Cordón Caulle material and give no 2015 deposit depth or collection hour.

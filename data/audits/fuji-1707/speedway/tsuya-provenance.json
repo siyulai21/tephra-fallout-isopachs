@@ -1,27 +1,27 @@
 {
   "cases": {
     "principal": {
-      "sha256": "b20f371e4511bd2475c3bec4a65f493da21ea872c5e4d4bee1d357e67c9f81e5",
-      "definition": "Hōei fallout including Tatsumichi, Hongō Pharmacy, village totals, interim depths and historical village estimates of uncertain duration from the 2006 Cabinet Office report."
+      "sha256": "deeba97521ab8eef31c22e7958ede41cf14a7c6e8efb4c0970bc717c4204e1c8",
+      "definition": "Hōei fallout including Tatsumichi, Hongō Pharmacy, village totals, interim depths and historical village estimates of uncertain duration from the 2006 Cabinet Office report, and the Subashiri trail and connector road profiles of Koyama (1998)."
     }
   },
   "accounts": "audits/fuji-1707/excavations.md",
   "previous_audit": "audits/fuji-1707/speedway/phase-provenance.json",
   "previous_revision": "0b8a42a9f7e4e5f6d40649a024b9cda5441c97cb",
   "phase_register": "inputs/fuji-1707-phases.csv",
-  "phase_sha256": "f04abb15844ee01f31323dc4c473d80f48350370eff575c8beebdc4416b6eda4",
-  "fitting_sha256": "ad2c95352a16d975c7ff96bb40247fc229e8c2a9e813cbfc2b495aca72b2ddd2",
-  "rows_fitted": 252,
+  "phase_sha256": "5cdd2e856bb6aab5849b7d48cc724f1e863f26a97483f95801854d53b7724899",
+  "fitting_sha256": "e010b8610dbd2c8cacf3035c8dc90823d0d1121b7cb19f1b80114f79976a9779",
+  "rows_fitted": 257,
   "reported_events": {
-    "lower_limit": 205,
-    "measurement": 22,
+    "lower_limit": 207,
+    "measurement": 25,
     "interval": 25
   },
-  "distinct_fitted_coordinates": 252,
-  "phase_rows": 605,
+  "distinct_fitted_coordinates": 257,
+  "phase_rows": 615,
   "section_counts": {
-    "complete": 93,
-    "partial": 159
+    "complete": 96,
+    "partial": 161
   },
   "prior_phase_sha256": "858bf43f5484617131920f21f2fe4ef7df5f3a6fa22e8f9a6f70e28e8a831bc1",
   "source_sha256": {
@@ -124,7 +124,10 @@
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%B1%B1%E5%8C%97%E7%94%BA%E5%B7%9D%E8%A5%BF": "55b5245c0fac126f76efea1e77e35bb81ce4bb727d7c82790eb50c196da3a4f5",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%BE%E7%94%B0%E7%94%BA%E6%9D%BE%E7%94%B0%E6%83%A3%E9%A0%98": "0629cdb392793553f8a79c214f481852f4ea348686e35dd8d8524a6e66634f25",
     "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%96%8B%E6%88%90%E7%94%BA%E9%87%91%E4%BA%95%E5%B3%B6": "f5ea508fea4a418b15f9897c540cd078187edd625908d55b1bfa6eb7261f8432",
-    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%96%8B%E6%88%90%E7%94%BA%E5%90%89%E7%94%B0%E5%B3%B6": "4016091337376a4aec19a1d0131a6cd6c3e73f20880baf49f26d03af21d95d20"
+    "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%96%8B%E6%88%90%E7%94%BA%E5%90%89%E7%94%B0%E5%B3%B6": "4016091337376a4aec19a1d0131a6cd6c3e73f20880baf49f26d03af21d95d20",
+    "https://www.jstage.jst.go.jp/article/kazan/43/5/43_KJ00001052598/_pdf": "34145087b741a86c4943b8ee031db1a901366ee3a38506b14281f02c12f0bbf2",
+    "https://doi.org/10.5575/geosoc.2016.0036": "9b3dcbebfad26ca60b405248a10e96318652bcde378e6f31d60c6136f9bf6178",
+    "https://doi.org/10.4294/zisin.2017-17": "da1c42ed5148232097757358044fe5c6084a63d293e0d5217b7035b5ef67f115"
   },
   "files": {
     "audits/fuji-1707/speedway/phase-provenance.json": "6bd9e524382ab27dc717fd75a2daf13d735845397fb5e6b4ca24c8b15e5e7131",
@@ -133,13 +136,16 @@
     "audits/fuji-hoei-revision/southern-trenches/graphic-depths.csv": "b9e44f424c948801ff3a49ceadaf1705fe186a1105787dded30ca3b5eb625c02",
     "audits/fuji-hoei-revision/southern-trenches/positions.csv": "6d1eb8f206b3300e752487d0b67557a09ad17e8d5e6240d596a504f01109ff94",
     "audits/fuji-1707/speedway/tsuya.csv": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
-    "inputs/fuji-1707-tsuya-reported.csv": "b20f371e4511bd2475c3bec4a65f493da21ea872c5e4d4bee1d357e67c9f81e5",
-    "inputs/fuji-1707-tsuya-fitting.csv": "ad2c95352a16d975c7ff96bb40247fc229e8c2a9e813cbfc2b495aca72b2ddd2",
-    "inputs/fuji-1707-phases.csv": "f04abb15844ee01f31323dc4c473d80f48350370eff575c8beebdc4416b6eda4",
-    "audits/fuji-1707/excavations.csv": "9926976e730425cb8cd2525d66bcbe713d344d56b88d94a6094e9bdebdbb84fe",
+    "inputs/fuji-1707-tsuya-reported.csv": "deeba97521ab8eef31c22e7958ede41cf14a7c6e8efb4c0970bc717c4204e1c8",
+    "inputs/fuji-1707-tsuya-fitting.csv": "e010b8610dbd2c8cacf3035c8dc90823d0d1121b7cb19f1b80114f79976a9779",
+    "inputs/fuji-1707-phases.csv": "5cdd2e856bb6aab5849b7d48cc724f1e863f26a97483f95801854d53b7724899",
+    "audits/fuji-1707/excavations.csv": "e6f48acae8ca1ad631fd675e9310362ac635e12ae1aa92796089625a0d537ed3",
     "sources/fuji-hoei-revision/tsuya-1955/juvenile.csv": "365f6b3ef42d67eca4cdc7ea3f43d76dffbd810632315a3c59cb5a1813d50fa9",
     "sources/fuji-hoei-revision/nihon-2011/panels.json": "6b1617d1d8412914fe8f879bdc883fa5ecc9edfb4fefd070cd82be6d10e327cb",
-    "audits/fuji-hoei-revision/gsj-review/observations.csv": "50790a95504a1c9c100c3a7c01a9abb05716930a03f310ac5135cca1f7ba1130"
+    "audits/fuji-hoei-revision/gsj-review/observations.csv": "50790a95504a1c9c100c3a7c01a9abb05716930a03f310ac5135cca1f7ba1130",
+    "audits/fuji-1707/koyama.csv": "1ed25fc71b9db5230930465e7ed5edd9cc401696f3ed4ed740919e209465d37f",
+    "audits/fuji-su-6/koyama.csv": "a0cf1f384c13cb303b05def038a1b7941f0905a338192b703fcdb7a91167242c",
+    "audits/fuji-su-7/controls.csv": "ac5419e3cb0ca9506a33f93f9cde562782895de02ecf9a20922cb40761ffbd9d"
   },
   "ledger": "audits/fuji-1707/speedway/tsuya.csv",
   "ledger_sha256": "31976b96e75696f5a108094bd4dff7878aab89225822415971c70c2b6d1c0b58",
@@ -149,12 +155,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 93,
-      "partial": 159
+      "complete": 96,
+      "partial": 161
     },
     "phase_rows": {
-      "complete": 264,
-      "partial": 341
+      "complete": 270,
+      "partial": 345
     }
   },
   "vent_basis": "Hōei crater 1, GSJ OFR 777 C001 ring 82. Ho-III and IV source used for the full sequence. Ho-I and II had lower vents. See audits/vent-locations.md."

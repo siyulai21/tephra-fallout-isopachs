@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Seven reviewed cases](../../data/audits/soo-deep-checks.md) add 42 readings, remove two likely SU-3 logs from Enryaku, relocate the Tōya pit and narrow the Yakima attribution. Check preservation at Sōo and the western Fuji pair. Both Novarupta fits miss the Douglas churchyard depth. Seek nearby undisturbed upland logs and better island positions. At Fujino, Spfa1 still falls short of its 20 cm minimum. Check the northern limit before interpreting the long southeast wing.
+[Eight revised fits](../../data/audits/kajikibori-checks.md) include 17 partial Akahoya profiles at Kajikibori. Keeping one instead raises the single estimate from 108 to 136 km³. Seek independent sites outside this corridor. Both Bishop fields exceed Miller Canyon Reservoir’s 2–6 cm. Check the Wasco well logs and Coyhaique load discrepancy. At Hōei keep the lahar out of the Subashiri trail minimum.
 
 ## Session cadence
 

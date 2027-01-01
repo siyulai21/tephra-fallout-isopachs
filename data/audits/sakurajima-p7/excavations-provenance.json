@@ -2,17 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Sakurajima Takatoge 2 (P7), all pumice and ash fall with minor lithics.",
-      "sha256": "19ff9c64ec75f0b07660143106b54e1766167b96e173593a6c581276ba18853a"
+      "sha256": "559a215faf745b641605c0d0d650a4a1e75940070d9dfc7a5752b4ef9d5389de"
     }
   },
-  "fitting_sha256": "6071c9a76afc1125cddd9b68d15f1de602d0f55dab549b579d2af7374c5aecd8",
-  "rows_fitted": 36,
-  "distinct_fitted_coordinates": 36,
+  "fitting_sha256": "b79f8743bfbd6118226d4d926feb3b2afcc5039ee407e08f0b9e472e9a9601dd",
+  "rows_fitted": 43,
+  "distinct_fitted_coordinates": 43,
   "reported_events": {
     "measurement": 31,
     "interval": 2,
     "lower_limit": 1,
-    "upper_limit": 2
+    "upper_limit": 9
   },
   "vent_lonlat": [
     130.65666667,
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 35,
+      "complete": 42,
       "partial": 1
     },
     "phase_rows": {
-      "complete": 36,
+      "complete": 43,
       "partial": 1
     }
   },
@@ -36,7 +36,14 @@
   ],
   "ambiguous_phase_rows": [
     "P7-core-A-A-ash",
-    "P7-KAJI"
+    "P7-KAJI",
+    "P7-KJW02",
+    "P7-KJW13",
+    "P7-KJT01U",
+    "P7-KJT02",
+    "P7-KJT04",
+    "P7-KJT09",
+    "P7-KJT16"
   ],
   "source_sha256": {
     "10.3389/feart.2022.988373": "b738cea561c0a5f72d149bcedd2963a85bde0691427399969695aac323a42f0e",
@@ -56,35 +63,36 @@
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0006.pdf": "7d1560e122ce5285dde7c123cd1429485a6505f5d3edea908fa094600d930fbd",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0018-1.pdf": "9bb6d162721bbef4595b23b4e0d35dc7f206954a2c9a87296493a679a5f2659e",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0019-1.pdf": "8dbf24bbaa763b2665ca7c2644de13306c40e16ed4c129079d5b0e4dbe7080af",
-    "sources/sakurajima-p7/excavations.csv": "1a7c142f856dd940a374f4ebca9e029ea55276dc4c7acea87903cc38e5056a26"
+    "sources/sakurajima-p7/excavations.csv": "c456bdb54b75383dd17b80a81e29c7a8de406434930a3fd3c061310efcb14eec"
   },
   "files": {
-    "inputs/sakurajima-p7-reported.csv": "19ff9c64ec75f0b07660143106b54e1766167b96e173593a6c581276ba18853a",
-    "inputs/sakurajima-p7-phases.csv": "83f3d4140e5bdc2085e1780187a85d829908ca8fd47f384fc73f0afea0750346",
+    "inputs/sakurajima-p7-reported.csv": "559a215faf745b641605c0d0d650a4a1e75940070d9dfc7a5752b4ef9d5389de",
+    "inputs/sakurajima-p7-phases.csv": "e210829dee0080f67392a16aaa15f3c315776ac4afbbea3427b289a92c7ca316",
     "audits/sakurajima-p7/stations.csv": "3206b48db91d8f3185f3dada7837a2ae5c75fc54c60aac89287cb16bd373c3d6",
     "audits/sakurajima-p7/cores.csv": "cc8870a6cd57dfccfaf9f2752d469d29882ecf200e26af2bb6ca97d89c1af83a",
     "audits/sakurajima-p7/stations.webp": "bd09ea02c720107047abf71c5c4f784f5688375af71b153fa063826e092d0fc5",
     "audits/sakurajima-p7/cards.webp": "0be6ff7ef462034332e0afc2ed1725183dacdae63d73a8be70c0b8ed0cb12c0f",
-    "inputs/sakurajima-p7-fitting.csv": "6071c9a76afc1125cddd9b68d15f1de602d0f55dab549b579d2af7374c5aecd8",
-    "sources/sakurajima-p7/excavations.csv": "1a7c142f856dd940a374f4ebca9e029ea55276dc4c7acea87903cc38e5056a26",
-    "audits/sakurajima-p7/excavations.md": "85c2aead728b229d424ce3244a244124e2726943e6b9b7cb450b591a199780db",
-    "audits/sakurajima-p7/provenance.json": "68deadfe4127f28bd572db40866d6aa52c0d6664a7a4c9ab3a66e375136f7136"
+    "inputs/sakurajima-p7-fitting.csv": "b79f8743bfbd6118226d4d926feb3b2afcc5039ee407e08f0b9e472e9a9601dd",
+    "sources/sakurajima-p7/excavations.csv": "c456bdb54b75383dd17b80a81e29c7a8de406434930a3fd3c061310efcb14eec",
+    "audits/sakurajima-p7/excavations.md": "3fc41acd5aa96c373381d8df5ec7aac5fac42da80e83ca2d7e6ba46e46045731",
+    "audits/sakurajima-p7/provenance.json": "68deadfe4127f28bd572db40866d6aa52c0d6664a7a4c9ab3a66e375136f7136",
+    "audits/kajikibori.md": "faed2213d8ad0d6aaa6e77ac5ef1ef9f30f99ce19936a4038132b763eaa84249"
   },
-  "previous_revision": "9e653aa23d84b60151911f5a9100dea7180019c7",
-  "previous_audit": "audits/sakurajima-p7/provenance.json",
+  "previous_revision": "2f5dbc4a164c84f356adad6b1036816624d5dc3a",
+  "previous_audit": "audits/sakurajima-p7/excavations-provenance.json",
   "prior_sha256": {
-    "inputs/sakurajima-p7-reported.csv": "fbe956046878fab3a5417789ab0b212f074ceb9afd225bd5bb59dd924a199eb0",
-    "inputs/sakurajima-p7-fitting.csv": "d2a844de5f72e7b2e32fbf1f9c87f3618bcf69afd116449a3d60e4353db63454",
-    "inputs/sakurajima-p7-phases.csv": "ba0844597fe7e3aac030176581c3cc4acd9b4360d85881154ac0f9397c9c9635"
+    "inputs/sakurajima-p7-reported.csv": "19ff9c64ec75f0b07660143106b54e1766167b96e173593a6c581276ba18853a",
+    "inputs/sakurajima-p7-fitting.csv": "6071c9a76afc1125cddd9b68d15f1de602d0f55dab549b579d2af7374c5aecd8",
+    "inputs/sakurajima-p7-phases.csv": "83f3d4140e5bdc2085e1780187a85d829908ca8fd47f384fc73f0afea0750346"
   },
   "accounts": "audits/sakurajima-p7/excavations.md",
   "ledger": "sources/sakurajima-p7/excavations.csv",
-  "ledger_sha256": "1a7c142f856dd940a374f4ebca9e029ea55276dc4c7acea87903cc38e5056a26",
+  "ledger_sha256": "c456bdb54b75383dd17b80a81e29c7a8de406434930a3fd3c061310efcb14eec",
   "phase_register": "inputs/sakurajima-p7-phases.csv",
-  "phase_sha256": "83f3d4140e5bdc2085e1780187a85d829908ca8fd47f384fc73f0afea0750346",
-  "phase_rows": 37,
+  "phase_sha256": "e210829dee0080f67392a16aaa15f3c315776ac4afbbea3427b289a92c7ca316",
+  "phase_rows": 44,
   "section_counts": {
-    "complete": 35,
+    "complete": 42,
     "partial": 1
   },
   "principal_limits": [
@@ -96,7 +104,42 @@
     {
       "evidence_id": "P7-KAJI",
       "interpreted_upper_cm": 55,
-      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, p. 7 Table 2, p. 14 Fig. 9 and pp. 32–34, 7T-1. Site abstract, Tokyo datum converted to WGS84. Probable P7, possible P5. Scaled across IIe (sparse yellow pumice) and III (P7-bearing) between IId and IV at the sample, including pick allowance. Conditional section ceiling from full enclosing soil assuming retention and compatible packing."
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, p. 7 Table 2, p. 14 Fig. 9 and pp. 32–34, 7T-1. Fig. 10 trench plan on Fig. 5 grid, approximate. Probable P7, possible P5. Scaled across IIe (sparse yellow pumice) and III (P7-bearing) between IId and IV at the sample, including pick allowance. Conditional section ceiling from full enclosing soil assuming retention and compatible packing."
+    },
+    {
+      "evidence_id": "P7-KJW02",
+      "interpreted_upper_cm": 72,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 15, Fig. 2, wall 2. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=1480 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P7-KJW13",
+      "interpreted_upper_cm": 66,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 18, Fig. 5, wall 13. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=1300 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P7-KJT01U",
+      "interpreted_upper_cm": 38,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 11, Fig. 6, 1T-2 N. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=875 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P7-KJT02",
+      "interpreted_upper_cm": 40,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 12, Fig. 7, 2T-1. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=640 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P7-KJT04",
+      "interpreted_upper_cm": 28,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 12, Fig. 7, 4T. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=640 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P7-KJT09",
+      "interpreted_upper_cm": 37,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 15, Fig. 10, 9T-1. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=1040 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P7-KJT16",
+      "interpreted_upper_cm": 45,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 16, Fig. 11, 16T. IIe and III between IId and IV. Probable P7, possible P5 (183, pp. 32–34). Conditional on correlation and retention. Grid proxy, x=1110 px. H46001-2-0183."
     }
   ]
 }

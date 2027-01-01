@@ -702,6 +702,7 @@ def build():
                 ("minamimizugasako", "a6edb97d342eb6e7974b97d363565d742d375b1a"),
                 ("kinki", "0a5f2b64796418e24049d911125cc893a81a5e09"),
                 ("karimata", "9fa5c43d3aa2c7e154bddccc3f7270f5350e6241"),
+                ("kajikibori", "2f5dbc4a164c84f356adad6b1036816624d5dc3a"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":
@@ -711,11 +712,14 @@ def build():
                 extra = audit / f"{batch}.csv"
                 reports = audit / f"{batch}-sources.csv"
                 additions = read_csv(extra)
-                if batch == "minamimizugasako":
-                    # Eleven wall logs supersede one site-wide ash interval.
+                if batch in {"minamimizugasako", "kajikibori"}:
+                    # Individual walls supersede each excavation's standard column.
                     prior = list(csv.DictReader(io.StringIO(register.decode())))
-                    summary, = (r for r in prior if r["SectionID"] == "KA-MINB")
-                    if (summary["Lower_cm"], summary["Upper_cm"]) != ("20", "40"):
+                    key = "KA-MINB" if batch == "minamimizugasako" else "KA-KAJI"
+                    summary, = (r for r in prior if r["SectionID"] == key)
+                    if key == "KA-KAJI" and (summary["Thickness"], summary["SectionCompleteness"]) != ("10", "partial"):
+                        raise ValueError("Check the Kajikibori VIb summary")
+                    if key == "KA-MINB" and (summary["Lower_cm"], summary["Upper_cm"]) != ("20", "40"):
                         raise ValueError("Check the Shibushi site summary")
                     register = phase_bytes([r for r in prior if r != summary])
                 register += phase_bytes(additions).split(b"\n", 1)[1]
@@ -740,6 +744,9 @@ def build():
                                shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
                                wall_audit="audits/soo-trenches.md",
                                wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
+                if batch == "kajikibori":
+                    current.update(accounts="audits/kajikibori.md",
+                                   accounts_sha256=sha256((audit.parent / "kajikibori.md").read_bytes()).hexdigest())
                 if batch == "karimata":
                     # The additional Vb occurrences lie outside the original Unit A survey.
                     ledger_path = audit / "karimata-occurrences.csv"

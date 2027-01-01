@@ -978,12 +978,12 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 185 and len({r["SectionID"] for r in p.values()}) == 165
+    assert len(p) == 186 and len({r["SectionID"] for r in p.values()}) == 166
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
     strict = design(table, phases, undifferentiated_as_total=False)
-    assert tuple(strict.direct(i).sum() for i in range(5)) == (7, 7, 6, 4, 4)
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (8, 7, 6, 4, 4)
     assert strict.operators.count(((1, 2, 3, 4),)) == 40
     assert strict.operators.count(((3, 4),)) == 2
     assert strict.operators.count(((2, 3, 4),)) == 1
@@ -1006,15 +1006,17 @@ def test_hudson_two_falls_and_partial_columns():
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 160
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 161
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 53, "interval": 4, "measurement": 101, "upper_limit": 2}
+        "lower_limit": 54, "interval": 4, "measurement": 101, "upper_limit": 2}
     for core, limit in (("LM01a", "11"), ("LM02", "9")):
         key = "H91-C-" + core
         for row in (p[key], survey[key], fit[key]):
             assert (row["Kind"], row["Limit_cm"], row["Thickness"]) == ("upper_limit", limit, "")
+    assert (p["H91-BR4A"]["Thickness"], survey["H91-BR4A"]["Limit_cm"]) == ("0.8", "0.8")
+    assert p["H91-BR4A"]["Lon"] != p["H91-PC"]["Lon"]
     fields = inv.rows(inv.DATA / "audits/hudson-1991/aysen-fields.csv")
-    assert Counter(r["Phases"] for r in fields) == {"I": 4, "+".join(phases[1:]): 17}
+    assert Counter(r["Phases"] for r in fields) == {"I": 5, "+".join(phases[1:]): 17}
     for field in fields:
         key = field["EvidenceID"]
         assert p[key]["SectionCompleteness"] == "partial" and p[key]["PhaseAttribution"] == "certain"
@@ -1199,17 +1201,22 @@ def test_hoei_columns_and_distinct_lake_cores():
     for key in totals:
         assert fields.operators[fields.evidence.index((key,))] == (tuple(range(17)),)
     assert "CD06-KOB" in fields.unresolved
-    assert len(fields.operators) == 395 + len(totals)
+    assert len(fields.operators) == 400 + len(totals)
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:
         assert fields.operators[fields.evidence.index((name,))] == (tuple(range(17)),)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 393 + len(totals)
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 398 + len(totals)
     assert sum(name.startswith("GS732-") and rows[name]["Phases"] == "Ho"
                for name in fields.unresolved) == 16
     for name in ("GS732-020418-3", "GS732-020804-2", "GS732-020804-5"):
         assert fields.operators[fields.evidence.index((name,))] == ((0,), (1,), (0, 1))
     assert "HO-072-later" in fields.unresolved
-    local_beds = {key for key, r in rows.items() if r["Phases"].startswith("Ho_row") or key.endswith("-pumice")}
+    local_beds = {key for key, r in rows.items()
+                  if key.startswith("GS732-") and (r["Phases"].startswith("Ho_row") or key.endswith("-pumice"))}
+    for site in (17, 12, 11, 77, 58):
+        key = f"FJK98-{site}"
+        assert fields.operators[fields.evidence.index((key + "-pumice",))] == ((0,), (1,), (0, 1))
+        assert key + "-scoria" in fields.unresolved
     assert len(local_beds) == 18 and local_beds <= set(fields.unresolved)
     assert fields.direct(9).sum() == 12  # J is missing in the KMZ
     assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
@@ -1223,7 +1230,7 @@ def test_hoei_columns_and_distinct_lake_cores():
     assert rows["YA-1-YA-T29"]["Thickness"] == "2"
     assert rows["YAM14-05-D"]["Limit_cm"] == "6.4"
     assert {r.section for r, flag in zip(table.readings, table.data.reported_minimum) if flag} == {
-        "YAM14-05", "TAT15-II"}
+        "YAM14-05", "TAT15-II", "FJK98-17", "FJK98-58"}
     assert {r.section for r in table.readings if r.phases == "ALL"} == {"NK86"} | totals
 
 

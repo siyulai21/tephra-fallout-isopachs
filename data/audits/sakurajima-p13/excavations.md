@@ -2,7 +2,13 @@
 
 [Changed records](../../sources/sakurajima-p13/excavations.csv) · [Survey](../../inputs/sakurajima-p13-reported.csv) · [Phase register](../../inputs/sakurajima-p13-phases.csv) · [Source hashes and counts](excavations-provenance.json) · [Original station audit](README.md)
 
-The updated survey contains **83 sections** and the register has **88 rows**. The field reports support 3 new conditional upper limits. The limits concern the full local P13 fall, including fines. No individual eruptive phases can be resolved here.
+## [Kajikibori sections](../kajikibori.md)
+
+The register now has 102 rows in 97 sections. Fourteen bounded exposures replace the general occurrence marker. [Model checks](../kajikibori-checks.md)
+
+### Earlier inventory
+
+The previous survey contained **83 sections** and the register had **88 rows**. The field reports support 3 new conditional upper limits. The limits concern the full local P13 fall, including fines. No individual eruptive phases can be resolved here.
 
 ## What the limits mean
 
@@ -34,6 +40,6 @@ Both VI (10 cm) and richer VII (14 cm) carry P13 between primary Akahoya Vc and 
 
 ## Other checks
 
-Tenjindan VII is shared with P12. If both assignments hold the sum must fit the same 50 cm host. The two separate eruption inputs express marginal ceilings, with no allocation between eruptions. By contrast [report 25, p. 128](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf#page=1) does not resolve P12 versus P13. At [Kajikibori, report 183, p. 7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) VIIa contains scattered pumice. The lower extent differs in the earlier [report 154, p. 13](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=30). A matched section demonstrating which material belongs in VIIb and confirming retention would help there.
+Tenjindan VII is shared with P12. If both assignments hold the sum must fit the same 50 cm host. The two separate eruption inputs express marginal ceilings, with no allocation between eruptions. By contrast [report 25, p. 128](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf#page=1) does not resolve P12 versus P13. At [Kajikibori, report 183, p. 7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) VIIa contains scattered pumice. The lower extent differs in the earlier [report 154, p. 13](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=30). Both sublayers now enter the conditional ceiling where the full package is visible. Local retention remains uncertain.
 
 The [receipt](excavations-provenance.json) links the earlier revision and records SHA-256 for the field reports and revised files. It supersedes the earlier counts and decisions for the IDs listed here. All other rows retain their earlier readings.

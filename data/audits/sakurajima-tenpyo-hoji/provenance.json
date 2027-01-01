@@ -2,15 +2,16 @@
   "cases": {
     "principal": {
       "definition": "Sakurajima Tenpyo-hoji P4 (Sz-Tk1), all primary pumice and ash fall including lower, middle and upper units.",
-      "sha256": "8d36078e3fbcb0f2d43d98588982eaa773491373b0055b592641132509ebbb64"
+      "sha256": "ac178e731b8a0e3a1f14ae07a93af8993eb1fc030c719676a3be99277122b934"
     }
   },
-  "fitting_sha256": "d63de024e643bd82e984d7bf1ec3029816334d352f4be506650716596fa08ccb",
-  "rows_fitted": 23,
-  "distinct_fitted_coordinates": 23,
+  "fitting_sha256": "bcc2d9a9fce42ef18f80d6c7d948ac31aecf9daa2570cf4d05ea5fe3ed5954c0",
+  "rows_fitted": 25,
+  "distinct_fitted_coordinates": 25,
   "reported_events": {
     "measurement": 22,
-    "lower_limit": 1
+    "lower_limit": 1,
+    "upper_limit": 2
   },
   "vent_lonlat": [
     130.68934,
@@ -20,16 +21,19 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 22,
+      "complete": 24,
       "partial": 1
     },
     "phase_rows": {
-      "complete": 22,
+      "complete": 24,
       "partial": 1
     }
   },
   "phase_units": [],
-  "ambiguous_phase_rows": [],
+  "ambiguous_phase_rows": [
+    "P4-KJW02",
+    "P4-KJT07S"
+  ],
   "source_sha256": {
     "10.3389/feart.2022.988373": "b738cea561c0a5f72d149bcedd2963a85bde0691427399969695aac323a42f0e",
     "10.3389/feart.2022.988373.s001": "ccdfbef6797bcd1a701577e5b1020ee2137ffa53908feb19ca805edb5dd9f8f1",
@@ -43,14 +47,50 @@
     "10.4116/jaqua.38.163": "071991d6b076043726ba379532d24cd05c2dbc0f24bb67aed3a57a41020e6a20",
     "10.5026/jgeography.126.557": "62ada0283350900f0e9d3b58be18e0027ab0204d10830bf0bc53e9ba0b64afbb",
     "GSJ Sakurajima map explanation §3": "5d5211cc984ed2c71b971758afb6ce165d3be8481ff3927a90eeeaa221b5afbe",
-    "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0032-1.pdf": "60fe5b11ad27e4360c195a1f06d3cb4633d89f51f267e01021149928c60b0283"
+    "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0032-1.pdf": "60fe5b11ad27e4360c195a1f06d3cb4633d89f51f267e01021149928c60b0283",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf": "993619653b982ba87bbd51d6cc68fec21d0db3e57d39bad0459524bf10124995",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf": "1e9e0ab73153b47628bf495de223d4937d36a4dbb145818c9f1f086bf323339f",
+    "sources/sakurajima-tenpyo-hoji/excavations.csv": "61ce9c84401224f5020d18ce80fe88cf63b69045aa4086347010a9ca61c97ca1"
   },
   "files": {
-    "inputs/sakurajima-tenpyo-hoji-reported.csv": "8d36078e3fbcb0f2d43d98588982eaa773491373b0055b592641132509ebbb64",
-    "inputs/sakurajima-tenpyo-hoji-phases.csv": "8e5e85b19496721770a8356a28885bbd295eeca7995bdd002c9bd0ef25fcc0f6",
+    "inputs/sakurajima-tenpyo-hoji-reported.csv": "ac178e731b8a0e3a1f14ae07a93af8993eb1fc030c719676a3be99277122b934",
+    "inputs/sakurajima-tenpyo-hoji-phases.csv": "ff00f35904f486e0749006ec4c0a0c911c590b9c4da393a7eee9aaec71253898",
     "audits/sakurajima-tenpyo-hoji/stations.csv": "4401ad8ee460091ec1e92ca7f51e2c4d3a5d22ba87b512d71a74223420fe5535",
     "audits/sakurajima-tenpyo-hoji/logs.csv": "040e943e533e1e415bd08b466423cf4721b094862b2cbb0b76375923ea545ec5",
     "audits/sakurajima-tenpyo-hoji/stations.webp": "f31391e716d19100969d562e5754db9764603de2fe3e7f97d04043e469e9169f",
-    "audits/sakurajima-tenpyo-hoji/cards.webp": "c764eed0a22cb923d3e2b46ecdb68f8acf63c50f8ad0bbcea4d7e7fb63ef6ca4"
-  }
+    "audits/sakurajima-tenpyo-hoji/cards.webp": "c764eed0a22cb923d3e2b46ecdb68f8acf63c50f8ad0bbcea4d7e7fb63ef6ca4",
+    "inputs/sakurajima-tenpyo-hoji-fitting.csv": "bcc2d9a9fce42ef18f80d6c7d948ac31aecf9daa2570cf4d05ea5fe3ed5954c0",
+    "sources/sakurajima-tenpyo-hoji/excavations.csv": "61ce9c84401224f5020d18ce80fe88cf63b69045aa4086347010a9ca61c97ca1",
+    "audits/kajikibori.md": "faed2213d8ad0d6aaa6e77ac5ef1ef9f30f99ce19936a4038132b763eaa84249",
+    "audits/sakurajima-tenpyo-hoji/archive-sites.json": "e1f0d20cb463ef68ec563365ea47d5bc276bd6c37c16415a83edd93e01014764",
+    "audits/sakurajima-tenpyo-hoji/README.md": "fe9acde0676499117106cb4ffe1265cbd01178e18183c90ec6b8115815f6b730"
+  },
+  "ledger": "sources/sakurajima-tenpyo-hoji/excavations.csv",
+  "accounts": "audits/sakurajima-tenpyo-hoji/README.md",
+  "previous_revision": "2f5dbc4a164c84f356adad6b1036816624d5dc3a",
+  "previous_audit": "audits/sakurajima-tenpyo-hoji/provenance.json",
+  "phase_sha256": "ff00f35904f486e0749006ec4c0a0c911c590b9c4da393a7eee9aaec71253898",
+  "phase_rows": 25,
+  "section_counts": {
+    "complete": 24,
+    "partial": 1
+  },
+  "prior_sha256": {
+    "inputs/sakurajima-tenpyo-hoji-reported.csv": "8d36078e3fbcb0f2d43d98588982eaa773491373b0055b592641132509ebbb64",
+    "inputs/sakurajima-tenpyo-hoji-fitting.csv": "d63de024e643bd82e984d7bf1ec3029816334d352f4be506650716596fa08ccb",
+    "inputs/sakurajima-tenpyo-hoji-phases.csv": "8e5e85b19496721770a8356a28885bbd295eeca7995bdd002c9bd0ef25fcc0f6"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "P4-KJW02",
+      "interpreted_upper_cm": 12,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 15, Fig. 2, wall 2. IIb between IIa and IIc. Probable P4 from 7T (183, pp. 32–34), mixed grains. Conditional on correlation and retention. Grid proxy, x=1480 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P4-KJT07S",
+      "interpreted_upper_cm": 15,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 14, Fig. 9, 7T-1. IIb between IIa and IIc. Probable P4 from 7T (183, pp. 32–34), mixed grains. Conditional on correlation and retention. Grid proxy, x=860 px. H46001-2-0183."
+    }
+  ],
+  "ledger_sha256": "61ce9c84401224f5020d18ce80fe88cf63b69045aa4086347010a9ca61c97ca1"
 }
