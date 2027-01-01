@@ -705,6 +705,7 @@ def build():
                 ("kajikibori", "2f5dbc4a164c84f356adad6b1036816624d5dc3a"),
                 ("haramura", "6feb13eb704e3125edfe302433d2251e77c685ec"),
                 ("utoue", "54ace44767f1ae45f7cba44c45bf1378f611014d"),
+                ("nakatsuno", "69d90302a4a205a2841348cbec8792aaa290406c"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":
@@ -746,11 +747,11 @@ def build():
                                shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
                                wall_audit="audits/soo-trenches.md",
                                wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
-                if batch in {"kajikibori", "haramura", "utoue"}:
+                if batch in {"kajikibori", "haramura", "utoue", "nakatsuno"}:
                     account = audit.parent / "kajikibori.md" if batch == "kajikibori" else audit / f"{batch}.md"
                     current.update(accounts=str(account.relative_to(audit.parent.parent)),
                                    accounts_sha256=sha256(account.read_bytes()).hexdigest())
-                if batch in {"karimata", "utoue"}:
+                if batch in {"karimata", "utoue", "nakatsuno"}:
                     # Keep the occurrence-only localities outside the Unit A survey.
                     if "occurrence_ledger" in current:
                         current.setdefault("prior_occurrence_ledgers", {})[

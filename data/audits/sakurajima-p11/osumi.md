@@ -1,6 +1,8 @@
 # Sueyoshi pumice on the Ōsumi Peninsula
 
-Six [Haramura sections](../kikai-akahoya/haramura.md) replace the area marker. The new ceilings depend on retention in mixed soil and the tentative P11 correlation. The register has 122 readings in 114 sections (76 complete, 38 partial), with 111 survey positions.
+[Takarabe Jōgao](../kikai-akahoya/nakatsuno.md#takarabe-jōgao) adds eleven partial VIb bands. Use their minima in the survey. The register has 133 readings at 125 sections (76 complete, 49 partial) and 122 survey positions.
+
+Six [Haramura sections](../kikai-akahoya/haramura.md) replace the area marker. The new ceilings depend on retention in mixed soil and the tentative P11 correlation. The prior register had 122 readings in 114 sections (76 complete, 38 partial), with 111 survey positions.
 
 ## Previous register
 

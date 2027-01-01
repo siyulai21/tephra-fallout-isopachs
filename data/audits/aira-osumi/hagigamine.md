@@ -1,5 +1,7 @@
 # The floor of the Hagigamine excavation
 
+[Hayama](../kikai-akahoya/nakatsuno.md) adds [one Ōsumi lower bound](hayama.csv) below the Shirasu. The exposed 42 cm constrains AT1 only. The [additional exposure reports](excavation-sites.json) retain Shirasu separately from fall thickness.
+
 [Earlier sections](sueyoshi.md) · [Distal additions](pollen.md) · [Reading](hagigamine.csv) · [Receipt](iyo-provenance.json)
 
 **AT-HAGI is a 30 cm minimum for AT1.** Miyazaki et al. (2024),

@@ -1161,6 +1161,7 @@ def _aira_readings(reported):
     for r in rows(DATA / "audits/aira-osumi/itai.csv"):
         yield reported_bed(r, vent, r["Reference"])
     yield from rows(DATA / "audits/aira-osumi/hikami.csv")
+    yield from rows(DATA / "audits/aira-osumi/hayama.csv")
 
 
 def ulleung_at(path, vent):

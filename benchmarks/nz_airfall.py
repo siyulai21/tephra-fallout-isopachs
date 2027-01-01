@@ -155,7 +155,7 @@ def build(plates=False):
         raise ValueError(f"Unexpected Rn-C evidence inventory: {counts}")
     data = ROOT / "data/replay"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv", data / f"{STEM}-fitting.csv")
-    # Hill's ignimbrite localities are separate from Smith's Rn-C survey.
+    # Additional Waikato and Mamaku occurrences lie outside Smith's Rn-C survey.
     ledger = AUDIT / "mamaku-occurrences.csv"
     archive = AUDIT / "archive-sites.json"
     probes = json.loads(files[archive])
