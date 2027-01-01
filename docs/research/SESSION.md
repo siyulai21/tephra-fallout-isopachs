@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Discovery
 
-[Etna FG, 122 BCE](../../data/audits/etna-122-bce/README.md) adds A–F at 87 sections. The joint estimate is 0.668 km³, with 55% from the tails. The 0.483 km³ single field depends strongly on the Augusta and Priolo ranges. Seek the original station register, especially the 21 visible F marks against 20 in the text, and the Malta Rise box-core coordinates. Keep the M178-18-1 caption conflict open.
+[Rungwe Pumice](../../data/audits/rungwe-pumice/README.md) adds 86 mapped sections across the graded opening and sustained fall. Whole field 2.368 km³, with no firm distal anchor. Seek the 101-locality register, a key to the plus signs and logged contacts in A3 cores. Check RP048 against original notes. Both maps read 10 cm. The field predicts 92 cm. Keep the M96-B range and M98-2P sample span separate from primary measurements.
 
 ## Handover on 1 January 2027 UTC · Expansion
 
