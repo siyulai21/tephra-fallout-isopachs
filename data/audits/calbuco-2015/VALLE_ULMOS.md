@@ -1,8 +1,58 @@
-# Six additional Calbuco sections in the CHF12 survey
+# Calbuco sections in the CHF12 survey
 
-On 29 December 2026 UTC, the [phase register](../../inputs/calbuco-2015-phases.csv) gained four beds at **P6** and the undivided records from five individually labelled stations. The [survey](../../inputs/calbuco-2015-huechulafquen-reported.csv) now covers **280 sites**. All six new sections are interpreted as whole local deposits of the 22–23 April 2015 falls. There is no separate 30 April reading.
+On 29 December 2026 UTC, the [phase register](../../inputs/calbuco-2015-phases.csv) gained four beds at **P6** and the undivided records from five individually labelled stations. This brought the [survey](../../inputs/calbuco-2015-huechulafquen-reported.csv) to **280 sites**. All six new sections are interpreted as whole local deposits of the 22–23 April 2015 falls. There is no separate 30 April reading.
 
 [Field log](romero-p6.csv) · [Mapped labels](romero-chf12.csv) · [Numbered key](romero-chf12.svg) · [Prior audit](CAYUTUE.md) · [Other unresolved reports](SEARCH_AND_GAPS.md)
+
+## Three more measured sections from Figure 3, 1 January 2027 UTC
+
+**283 sites, 364 phase rows.** The [phase register](../../inputs/calbuco-2015-phases.csv) adds three interpreted ranges from [Romero et al. (2021), Fig. 3](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-gr3_lrg.jpg). These are individual stratigraphic logs at named exposures. In the [pre-proof](https://www.academia.edu/49348041/Journal_Pre_proof_Centennial_scale_eruptive_diversity_at_Volc%C3%A1n_Calbuco_41_3_S_Northwest_Patagonia_deduced_from_historic_tephra_cover_bed_and_dendrochronologic_archives), §3.1, pp. 5–6, the authors describe logging the 27 sections immediately after the eruption and systematically measuring the youngest fall. Section 4.1 correlates CHF12 to 2015. The uppermost lapilli units connect along the red CHF12 band. Use only the contacts drawn **inside** each column. No interpolation between columns.
+
+The [earlier search](CAYUTUE.md#search-and-the-romero-register) established that the [station workbook S1](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-mmc3.xlsx), *All data points*, rows 3–29, omits CHF12. We rechecked the six printed positions, the columns and photographs, [P6 with its measured table](#parque-valle-los-ulmos-p6) and the [overprinted CHF12 map](romero-chf12.csv). P5 and P14 have a continuous top package to an older substrate. At P16 the red cap rests on the purple CHF3 package. Its ground surface is **above** the 1.00 tick. At each of these three, infer complete local coverage of the main falls from the exposed surface, basal contact and timing of the survey. Wind loss, compaction or later ash could affect the result. No day of inspection, separately measured 30 April deposit or key to the internal pulse boundaries is given. Retain undifferentiated totals. Grain size alone cannot establish A–D individually.
+
+| Section in Fig. 3 order | Surface and base y, px | Scale ticks y, px | Reading, cm | Decision |
+|---|---|---|---|---|
+| P23, Ruta V623 | — | — | — | Soil over CHF3. No red cap drawn. No absence inferred. |
+| P14, Ruta V623 | 226–353 | 226, 650 | 30 | **15–45 cm** above andic soil. |
+| P5, Río Blanco-Este | 145–404 | 158, 582, 1010 | 61 | **45–75 cm**. Exclude the finer current below the basal contact. The zero tick lies below the drawn surface. Measuring from it gives 58 cm. The photo also labels CHF12. |
+| P6, Valle los Ulmos | 177–309 | 310, 573, 839 | 50 | Keep the four tabulated beds totalling 59 cm. |
+| P15, roadside drain, El Tepú | 676–783 | 676, 888 | 50 | Occurrence only. Unreliable local scale or contacts, discussed below. |
+| P16, Pavez property, El Tepú | 298–345 | 630, 415 | 22 | **5–40 cm**. Exclude all of the underlying CHF3. |
+
+**Scale and uncertainty.** In the 2133 × 2835 publisher JPEG take x right and y down from the upper left, at the nearest pixel. Divide the contact difference by the absolute spacing of the metre ticks, averaging successive spacings, and multiply by 100. Read near the straight left edge, checking the centre and the endpoints of the red band. This gives about 30, 60 and 22 cm at P14, P5 and P16. The zero tick moves between logs. At P6 the independent measured total exceeds the graphical reading by about 9 cm. Fig. 4 also starts its numerical depths below this package.
+
+For a second check use the older **CHF3** in S1 column G. At P14 (row 16), P5 (7), P6 (8) and P16 (18), the purple units span approximately 390–612, 623–856, 623–800 and 345–630 px respectively. Their apparent thicknesses are 52, 55, 67 and 133 cm against 58, 45, 71 and 132 cm. P5's orange CHF2 at about 889–999 px also gives 26 cm against 33.5 in H7 and about 34 in §4.1. These disagreements exceed the line widths. The logs support approximate readings only. Allow **15 cm either side** of the rounded readings, then round endpoints outward to multiples of 5 cm. This assumes deviations comparable with the roughly 10 cm largest discrepancy at these exposures plus several centimetres for the tick and contact choices. These conditional limits are an interpretation of the logs, without a measured error distribution. The largest relative uncertainty is at P16.
+
+**Why withhold P15?** Its purple package is only about 803–858 px, or 26 cm against 46 in G17. Even extending it through the intervening material to y = 783 gives only 35 cm. The drawn red and purple widths could be transposed. The 2015 survey cluster C20 plots about 140 m from this drain with 20–24 cm, close to the apparent *older* width. No station key resolves whether the drain repeats one of those points, whether the drawing has reversed widths or whether local concentration explains the difference. The apparent 50 cm has no reliable direction of bias. Keep the exposure at 41°15′04.8″ S, 72°35′13.3″ W for a field log check. P4's photograph labels CHF12 without the two scaled contacts needed for a reading. The 2015 charcoal by P26 does not identify a thickness of fall. No other S1 position supplies a new measurable CHF12 column here.
+
+**Coordinates and repeats.** Negate degrees + minutes/60 + seconds/3600 in the Fig. 3 headings, assuming WGS84. The [S1 hemisphere check](CAYUTUE.md#search-and-the-romero-register) puts the three independent coordinate transcriptions within 1.4, 1.6 and 47.1 m of P5, P14 and P16 respectively. Use the printed coordinates. Compare against the [prior 280 positions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6feb13eb704e3125edfe302433d2251e77c685ec/data/inputs/calbuco-2015-huechulafquen-reported.csv) using local metres per degree 83,700 east and 111,100 north.
+
+| Log | South, west | Closest survey entry | Projection into [Fig. 6c](#position-checks), px |
+|---|---|---|---|
+| P5 | 41°17′19.9″, 72°33′33.1″ | SA-KAL-57, 537 m | 1629.0, 397.6 |
+| P14 | 41°15′30.3″, 72°33′43.9″ | SA-KAL-29, 320 m | 1621.2, 318.2 |
+| P16 | 41°15′27.7″, 72°35′13.0″ | SA-KAL-11, 990 m | 1556.9, 316.4 |
+
+The nearest quantitative stations are from another survey. All three separations exceed the S1 coordinate disagreements. Do not count any extra point from C20, C22, C29 or C31. The 34 beside the paired C22 marks and 60 in the P5 neighbourhood are compatible in scale, with neither a P-key nor clear separation of all marks. The 60 sits **above** the lower zero mark in that group. Do not place it on the same dot by default. No value is taken from a contour. Check sensitivity by omitting all three additions together, treating each only as a minimum at its lower endpoint, and omitting P16 separately. Consider widening each end by 5 cm, leaving P16 open below a 45 cm ceiling. The [receipt](huechulafquen-provenance.json) identifies the earlier control and source hashes.
+
+**Private visual replay.** Keep publisher images outside Git. From this folder set PLATE to the authorized full Fig. 3 JPEG and CHECK to an existing private output folder. The script saves a numbered overview and the full resolution crops in table order. The measurements above use the unmarked image. Rereading the enlarged sections was a same-reader check.
+
+~~~python
+import hashlib, os
+from pathlib import Path
+from PIL import Image, ImageDraw
+src, out = Path(os.environ["PLATE"]), Path(os.environ["CHECK"])
+assert hashlib.sha256(src.read_bytes()).hexdigest() == "2fac53943031110646336094a21fbbbbfe9642652df093d54d2a9bab755491ea"
+im = Image.open(src).convert("RGB")
+assert im.size == (2133, 2835)
+plate = im.copy()
+pen = ImageDraw.Draw(plate)
+for i, (site, left, right) in enumerate([(23, 0, 350), (14, 360, 726), (5, 730, 1080),
+                                       (6, 1080, 1408), (15, 1408, 1750), (16, 1750, 2133)], 1):
+    im.crop((left, 0, right, 1060)).save(out / f"{i}-P{site}.png")
+    pen.text((left+12, 140), f"{i} P{site}", fill="blue", stroke_width=2, stroke_fill="white")
+plate.save(out / "columns.png")
+~~~
 
 ## Paso Cardenal Samoré, CB20
 

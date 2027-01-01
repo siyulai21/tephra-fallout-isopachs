@@ -655,17 +655,20 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert {k: p[k] for k in offshore} == offshore
     assert {k: (r["Kind"], r["Thickness"] or r["Limit_cm"]) for k, r in offshore.items()} == {
         "TP-U1519D": ("measurement", "2"), "TP-U1519E": ("upper_limit", "3"), "TP-U1520D": ("measurement", "2")}
-    assert len(p) == 1403 and len({r["SectionID"] for r in p.values()}) == 339
-    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 337
+    tapapa, = inv.rows(inv.TAUPO / "tapapa.csv")
+    assert p["TP-TAPAPA"] == tapapa
+    assert (tapapa["Kind"], tapapa["Limit_cm"], tapapa["SectionCompleteness"]) == ("lower_limit", "20", "partial")
+    assert len(p) == 1404 and len({r["SectionID"] for r in p.values()}) == 340
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 338
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1086, "interval": 95, "upper_limit": 79, "lower_limit": 143}
+        "measurement": 1086, "interval": 95, "upper_limit": 79, "lower_limit": 144}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
     strict = design(table, names, undifferentiated_as_total=False)
-    assert len(strict.unresolved) == 32 + len(pullar) and not strict.assumed_totals
+    assert len(strict.unresolved) == 33 + len(pullar) and not strict.assumed_totals
     assert design(table, names).unresolved == ("TP-E4", "TP-LT24-Y6star")
-    assert len(design(table, names).assumed_totals) == 30 + len(pullar)
+    assert len(design(table, names).assumed_totals) == 31 + len(pullar)
     pupuke, = inv.rows(inv.DATA / "audits/taupo-232/pacific.csv")
     assert p["TP-PUP606"] == pupuke and pupuke["Thickness"] == "0.1"
     assert pupuke["PhaseAttribution"] == "unknown"
@@ -734,10 +737,10 @@ def test_taupo_partial_sections_and_shared_coordinates():
     edition = inv.index(datasets(), "slug")["taupo-232"]
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 330
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 331
     assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 269, "measurement": 21, "interval": 6, "upper_limit": 34}
+        "lower_limit": 270, "measurement": 21, "interval": 6, "upper_limit": 34}
     cores = inv.index(inv.rows(inv.TAUPO / "tan0810.csv"), "EvidenceID")
     assert len(cores) == 8
     for key, log in cores.items():

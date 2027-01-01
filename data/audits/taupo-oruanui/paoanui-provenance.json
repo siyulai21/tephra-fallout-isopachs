@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "ead28c12d581dff169a16aa6931461e89aa9598cf46bf1a08a08f233d2014705",
-      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591. At Teviotdale limit primary ash to the enclosing bed. At Tumunui count only the basal ash. Use logged contacts in the two graded Wairarapa beds and bound the rounded contacts at Table Flat. Omit the two partial host ceilings from the total. Retain shower-bedded minima at Poutu, Te Ponanga Saddle and Pukeonake, plus three bounded beds near Ohakune. Include Auckland and offshore cores, limiting 79JPC to the host interval under retention. Include two local Waipara ash readings in fluvial sediments. Keep the conditional ceiling at SO213-79-2. Exclude the redeposited SO213-76-2 ash. Use the 30 cm loess bed and only the 12 cm basal ash as a minimum in core D3 at Poukawa. Locate the same 5 cm bed at Fault Bank by the later field reference BV24 822327. Constrain U1526B to the visible sediment surrounding Vc9 under retention. At Rock Garden include the lower 2 cm primary bed and exclude the upper redeposited bleb."
+      "sha256": "fb76865d5fa2b0c4ecc234dfce08ce0d4d469611abc6c467fac6e3a4533cc302",
+      "definition": "Ōruanui F1–F10 and undivided Kawakawa. Use the full muddy spans only as conditional upper limits at F681 and F595. Retain clean ash widths at F592 and F591. At Teviotdale limit primary ash to the enclosing bed. At Tumunui count only the basal ash. Use logged contacts in the two graded Wairarapa beds and bound the rounded contacts at Table Flat. Omit the two partial host ceilings from the total. Retain shower-bedded minima at Poutu, Te Ponanga Saddle and Pukeonake, plus three bounded beds near Ohakune. Include Auckland and offshore cores, limiting 79JPC to the host interval under retention. Include two local Waipara ash readings in fluvial sediments. Keep the conditional ceiling at SO213-79-2. Exclude the redeposited SO213-76-2 ash. Use the 30 cm loess bed and only the 12 cm basal ash as a minimum in core D3 at Poukawa. Locate the same 5 cm bed at Fault Bank by the later field reference BV24 822327. Constrain U1526B to the visible sediment surrounding Vc9 under retention. At Rock Garden include the lower 2 cm primary bed and exclude the upper redeposited bleb. Use the two discrete Auckland beds at Mt Richmond and Pūkaki. Treat five Mamaku transect Kk markers as conservative minima under possible erosion."
     }
   },
   "accounts": "audits/taupo-oruanui/paoanui.md",
   "previous_audit": "audits/taupo-oruanui/hawke-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/taupo-oruanui-phases.csv",
-  "phase_sha256": "f6521fda7c2b8bef01af7e58d1d9ac61025459846631373fbe8ecf28aec32e57",
-  "fitting_sha256": "122372834cdbbf26a92964021e808d0475c3ec9fbb907875612e903b7c65a77d",
-  "rows_fitted": 84,
+  "phase_sha256": "d2b516f9c805e74cc06cf32a1b84ac353db8e26e5a6777eceed9972f6bb097e5",
+  "fitting_sha256": "618e3c79c4e9c37aeea8674a52de8c3c3084418794363f335512a6ca702d5d4d",
+  "rows_fitted": 91,
   "reported_events": {
-    "measurement": 46,
-    "lower_limit": 27,
+    "measurement": 48,
+    "lower_limit": 32,
     "upper_limit": 7,
     "interval": 4
   },
-  "distinct_fitted_coordinates": 84,
-  "phase_rows": 191,
+  "distinct_fitted_coordinates": 91,
+  "phase_rows": 198,
   "section_counts": {
-    "complete": 57,
-    "partial": 29
+    "complete": 59,
+    "partial": 34
   },
   "prior_phase_sha256": "c87828462e2fe86731636fb6b485403a0ae39b9767bcf9bc1e736d7a0fb116cb",
   "source_sha256": {
@@ -153,14 +153,17 @@
     "https://www.ldf.uni-hamburg.de/sonne/wochenberichte/wochenberichte-sonne/so247-249/so247-scr.pdf": "4c2fea976ff9ff62608f6bf58d4f556ba7d10e0da024885d9071173f53144503",
     "https://epic.awi.de/id/eprint/39725/11/SO247_wr.pdf": "3748594b32d10c84e76453f859a196dbadc5f88f2402c50b9055e3ba1f1300d4",
     "https://sd.copernicus.org/articles/23/29/2017/sd-23-29-2017.pdf": "f2db0837434c4192fa40207c2df7d0f2dede4073594eed3ccec91b63223953f6",
-    "https://archimer.ifremer.fr/doc/00493/60517/63972.pdf": "206e70048c5b979bb7041612bf8f11afe961fa6f76323710c3a772d092e0b734"
+    "https://archimer.ifremer.fr/doc/00493/60517/63972.pdf": "206e70048c5b979bb7041612bf8f11afe961fa6f76323710c3a772d092e0b734",
+    "Hill (1999), hdl 10182/1783": "b8139d7f2804f7a0adce088cc7c309e5be1e36f3010847252a099bd54de67e95",
+    "Sandiford (2001), hdl 2292/2218, part 2": "69b75dd108903b97bfb1b1b84b5bb5a7cca52185d6e3b16164ed23c02991eeb2",
+    "Sandiford (2001), hdl 2292/2218, part 3": "fac5b68010f9fdb33d75f5593c9bfe2f1389a6ef4d473edb8166ce673192d4a3"
   },
   "files": {
     "audits/taupo-oruanui/hawke-provenance.json": "0e4476b0d340ad3f7b5158343d2916f3257c87c129e5c765a99a86b6b19d047d",
     "audits/taupo-oruanui/paoanui.csv": "dee2f018b2e452ddc46c3e13ed7d4378275fa4d0ff1e64e880d882ca486567d4",
-    "inputs/taupo-oruanui-paoanui-reported.csv": "ead28c12d581dff169a16aa6931461e89aa9598cf46bf1a08a08f233d2014705",
-    "inputs/taupo-oruanui-paoanui-fitting.csv": "122372834cdbbf26a92964021e808d0475c3ec9fbb907875612e903b7c65a77d",
-    "inputs/taupo-oruanui-phases.csv": "f6521fda7c2b8bef01af7e58d1d9ac61025459846631373fbe8ecf28aec32e57",
+    "inputs/taupo-oruanui-paoanui-reported.csv": "fb76865d5fa2b0c4ecc234dfce08ce0d4d469611abc6c467fac6e3a4533cc302",
+    "inputs/taupo-oruanui-paoanui-fitting.csv": "618e3c79c4e9c37aeea8674a52de8c3c3084418794363f335512a6ca702d5d4d",
+    "inputs/taupo-oruanui-phases.csv": "d2b516f9c805e74cc06cf32a1b84ac353db8e26e5a6777eceed9972f6bb097e5",
     "audits/taupo-oruanui/tongariro.csv": "204c41ac0a3ebf139b9f96aaa8f9abeb98ed26dbc02e5d3a9aead7898a9b0aba",
     "audits/taupo-oruanui/pacific.csv": "1a7368a8101ce8313455832536d142a6876e4ecb289654af9d9eff74d0b90271",
     "audits/taupo-oruanui/tan1613.png": "1081723c77bb0087f42cb8b4d414b00b07de0891ffc4c49b3e6d1bc17b5f26c8",
@@ -170,7 +173,9 @@
     "audits/taupo-oruanui/u1526b-check.png": "1258d385429bfe75726ad1f5e9be5996272b80e8bdefa968f2a748caf48cb4f5",
     "audits/taupo-oruanui/u1526b-section.jpg": "8d5b0048a9d53a3dea6cb9f15f7ebcd60dbbd91d916f123b64e60854124cc2e6",
     "audits/taupo-oruanui/rock-garden.csv": "a3199e1e865adb9cd3bfa9f8800407bd212f118f99e45a15560dac3d160d2b55",
-    "audits/taupo-oruanui/archive-sites.json": "ee8c37b02290e02ab19dcf8467fe89f9512fc4f59b2120ba25c198346f29da19"
+    "audits/taupo-oruanui/archive-sites.json": "ee8c37b02290e02ab19dcf8467fe89f9512fc4f59b2120ba25c198346f29da19",
+    "audits/taupo-oruanui/sandiford.csv": "10273140bd3ae9c023725920bbf0db8b3c920132e52275946e6c565068ff71eb",
+    "audits/taupo-oruanui/mamaku.csv": "cc1e98ddbb305d73d9ed779c527931a293599375327c7325488650c7a93a6cc6"
   },
   "ambiguous_phase_rows": [
     "W01-2106-F7",
@@ -242,12 +247,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 57,
-      "partial": 29
+      "complete": 59,
+      "partial": 34
     },
     "phase_rows": {
-      "complete": 90,
-      "partial": 101
+      "complete": 92,
+      "partial": 106
     }
   },
   "before_tongariro": {
@@ -330,5 +335,15 @@
     }
   },
   "bounty_review": "audits/taupo-oruanui/waipara.md#the-graded-bed-at-so213-76-2",
-  "gravity_core_review": "audits/taupo-oruanui/PACIFIC.md#gravity-cores-and-other-drilling-at-rock-garden"
+  "gravity_core_review": "audits/taupo-oruanui/PACIFIC.md#gravity-cores-and-other-drilling-at-rock-garden",
+  "before_mamaku": {
+    "revision": "6feb13eb704e3125edfe302433d2251e77c685ec",
+    "files": {
+      "inputs/taupo-oruanui-phases.csv": "f6521fda7c2b8bef01af7e58d1d9ac61025459846631373fbe8ecf28aec32e57",
+      "inputs/taupo-oruanui-paoanui-reported.csv": "ead28c12d581dff169a16aa6931461e89aa9598cf46bf1a08a08f233d2014705",
+      "inputs/taupo-oruanui-paoanui-fitting.csv": "122372834cdbbf26a92964021e808d0475c3ec9fbb907875612e903b7c65a77d",
+      "audits/taupo-oruanui/paoanui-provenance.json": "d7b8d55c225219f3a4140672df68da80821137250fa15cfa8eab759bea5ac47d"
+    }
+  },
+  "mamaku_review": "audits/taupo-oruanui/MAMAKU.md"
 }

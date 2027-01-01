@@ -1,20 +1,20 @@
 {
   "cases": {
     "principal": {
-      "sha256": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates. C32 is a possible match to the undivided B–D measurement at CB20, Paso Cardenal Samoré."
+      "sha256": "50844bcba88d09c323884bbc240657b524b5378b5f85b9693cdc2ef62346b552",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates. C32 is a possible match to the undivided B–D measurement at CB20, Paso Cardenal Samoré. Includes interpreted ranges for the undivided CHF12 columns at P5, P14 and P16."
     }
   },
   "accounts": "audits/calbuco-2015/VALLE_ULMOS.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
-  "fitting_sha256": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7",
-  "rows_fitted": 280,
-  "distinct_fitted_coordinates": 280,
+  "phase_sha256": "a482f83ce19e410998283550099bd831424e706108ed126d06793ce8eefe9b45",
+  "fitting_sha256": "ec168e87c9787ffc7f782e287a647ed7dbecb2a01a56ffbb174a74e6da2ce53d",
+  "rows_fitted": 283,
+  "distinct_fitted_coordinates": 283,
   "reported_events": {
-    "interval": 54,
+    "interval": 57,
     "measurement": 202,
     "lower_limit": 8,
     "upper_limit": 16
@@ -22,15 +22,15 @@
   "acknowledgement": "Contains data supplied by UKRI.",
   "section_completeness": {
     "sections": {
-      "complete": 271,
+      "complete": 274,
       "partial": 9
     },
     "phase_rows": {
-      "complete": 352,
+      "complete": 355,
       "partial": 9
     }
   },
-  "phase_rows": 361,
+  "phase_rows": 364,
   "archive_records": 45,
   "source_document_sha256": {
     "Cottet (2020), UNLP, doi:10.35537/10915/100076, Documento_completo.pdf": "3f68452e1b176855f5486954439ad1c3fcb3f8f4f80a0b505bc6ae7ef011dd81",
@@ -58,7 +58,14 @@
     "Díaz Bouquillard (2019), doi:10.20318/recs.2019.4443, PDF": "9126f9bc07c1a7a3980b253ced19d46c83287520795761e1167e12c03ba00404",
     "Reyes Cortez et al. (2020), doi:10.29393/GS9-3IFIZ30003, PDF": "fb28fafa84d38f8870aafbb735de31201df61fec50e65e3dbab1e31a51a80d3e",
     "Vaamonde et al. (2017), CONICET 11336/234196, dc.description.abstract[0].value, UTF-8": "4209c694132b041f847617c1614adde9916a3dc1843d5c005588cd78f8c617ba",
-    "Georef Argentina, localidades?nombre=general%20roca&provincia=rio%20negro, 1 January 2027": "ba570dcaa67068eabc709ae5c1317462a7af7ab3aa9cfabc3e741af798836148"
+    "Georef Argentina, localidades?nombre=general%20roca&provincia=rio%20negro, 1 January 2027": "ba570dcaa67068eabc709ae5c1317462a7af7ab3aa9cfabc3e741af798836148",
+    "Romero et al. (2021), publisher Fig. 3, 1-s2.0-S0377027321001104-gr3_lrg.jpg": "2fac53943031110646336094a21fbbbbfe9642652df093d54d2a9bab755491ea",
+    "Romero et al. (2021), publisher Fig. 6, 1-s2.0-S0377027321001104-gr6_lrg.jpg": "ec845b430328af93166779d62e1c3c937e473566d82b80443e56cb52fbff95a8",
+    "Romero et al. (2021), publisher S1, 1-s2.0-S0377027321001104-mmc3.xlsx": "d355e58c6678f6b0d361bdf74af90305d71927005b489a98364e34767544f3df",
+    "González et al. (2020), UNRN 20.500.12049/8290, public extract": "0c74086e120724aa020bca2bed45aa4d1db8f6417b8750ff76c544f4fac9cd3c",
+    "Vaamonde et al. (2017), UNRN 20.500.12049/5691": "3a9a68ac1a2d292ea17a0e49d80f2ca723a8b71c80a7e72e2a64d0bccabd05b9",
+    "Vaamonde et al. (2022), UNRN 20.500.12049/11586": "c1b9c3e386bafdd672803a5ade4078128f31bc1512cd1790ce190bdb9e4bb65f",
+    "Georef Argentina, localidades?nombre=piedra%20del%20aguila&provincia=neuquen": "0a4fcc1975a06076a0bc49217780b8b704ae78ff2b2b1c598e273a21de4f6eda"
   },
   "source_sha256": {
     "audits/calbuco-2015/ensenada-provenance.json": "6397d9de5225d90f001f988553a33c5850c4bd37124f19283165658f1f7b5ae3",
@@ -76,14 +83,14 @@
     "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7",
-    "inputs/calbuco-2015-phases.csv": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "50844bcba88d09c323884bbc240657b524b5378b5f85b9693cdc2ef62346b552",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "ec168e87c9787ffc7f782e287a647ed7dbecb2a01a56ffbb174a74e6da2ce53d",
+    "inputs/calbuco-2015-phases.csv": "a482f83ce19e410998283550099bd831424e706108ed126d06793ce8eefe9b45",
     "audits/calbuco-2015/archive-huechulafquen.json": "e589e83df753479c38a0cb9d75346e6be97e5fc5b4ca59eab64cb27c82a3b3a1",
     "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
   },
   "section_counts": {
-    "complete": 271,
+    "complete": 274,
     "partial": 9
   },
   "prior_phase_sha256": "348e82da1449f970d7e0c2c770182b1a08a799c441a26f464d61db46ee560371",
@@ -125,5 +132,11 @@
     "phase_sha256": "9df6c411a30fcc0af04b6f7fb5ad9199083b93d6c0143175e8b281eeb55b84a7",
     "survey_sha256": "975f60f89b5de69519d4c3fa3d839bd33adbfe06dd32ce3e43d60f7de6f95a6a",
     "fitting_sha256": "5e2f78a3896896971b5bc49c74e4b0448d788b2a27ae78da3f9554a31f659c98"
+  },
+  "figure_3_control": {
+    "revision": "6feb13eb704e3125edfe302433d2251e77c685ec",
+    "phase_sha256": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
+    "survey_sha256": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
+    "fitting_sha256": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7"
   }
 }

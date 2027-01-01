@@ -1641,6 +1641,7 @@ def taupo_phases(reported):
     yield from rows(TAUPO / "wairoa.csv")
     yield from rows(TAUPO / "deep-pits.csv")
     yield from rows(TAUPO / "iodp.csv")
+    yield from rows(TAUPO / "tapapa.csv")
 
 
 # Includes two northern Y6* beds bounded by soil on both sides.
