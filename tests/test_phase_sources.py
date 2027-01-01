@@ -258,7 +258,7 @@ def test_serialization_requires_a_binary_section_decision():
     # Kawai adds 10/22/23 direct beds after the KS-13 match. Tatsumi
     # leaves the undivided pool and 12 complete markers enter it.
     ("aira-osumi", ("AT1", "AT3", "AT4"), (210, 40, 41), 380, 134, 357),
-    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 63, 4, 63),
+    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 46, 2), 65, 6, 65),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
     record = inv.index(datasets(), "slug")[slug]
@@ -273,6 +273,13 @@ def test_opening_surveys_and_extended_sections(slug, names, counts, sections, un
     assert len({r.section for r in table.readings}) == sections
     registered = inv.index(inv.rows(path), "EvidenceID")
     if slug == "aniakchak-1931-t1":
+        for n in ("23", "24", "25", "27"):
+            row = registered[f"N03-{n}-T2"]
+            assert (row["PhaseAttribution"], row["SectionCompleteness"]) == ("certain", "partial")
+        for locality in ("UGASHIK", "MESHIK"):
+            remnant = registered[f"N03-{locality}"]
+            assert (remnant["Limit_cm"], remnant["PhaseAttribution"],
+                    remnant["SectionCompleteness"]) == ("0.5", "unknown", "partial")
         dillingham = registered["AN31-COOP-502457"]
         assert (dillingham["Lower_cm"], dillingham["Upper_cm"]) == ("0.3175", "0.47625")
         assert dillingham["SectionCompleteness"] == "partial"
@@ -643,7 +650,7 @@ def test_taupo_unit_y_sections_and_boundaries():
     assert len(p) == 1403 and len({r["SectionID"] for r in p.values()}) == 339
     assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 337
     assert Counter(r["Kind"] for r in p.values()) == {
-        "measurement": 1085, "interval": 97, "upper_limit": 78, "lower_limit": 143}
+        "measurement": 1086, "interval": 95, "upper_limit": 79, "lower_limit": 143}
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN, "umbrella")).split("+"))
     table = read_phases(path)
@@ -722,7 +729,7 @@ def test_taupo_partial_sections_and_shared_coordinates():
     assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 330
     assert survey["DP-P0501"]["Limit_cm"] == str(4 + 2 + 50)
     assert Counter(r["Kind"] for r in survey.values()) == {
-        "lower_limit": 269, "measurement": 20, "interval": 8, "upper_limit": 33}
+        "lower_limit": 269, "measurement": 21, "interval": 6, "upper_limit": 34}
     cores = inv.index(inv.rows(inv.TAUPO / "tan0810.csv"), "EvidenceID")
     assert len(cores) == 8
     for key, log in cores.items():
@@ -733,6 +740,10 @@ def test_taupo_partial_sections_and_shared_coordinates():
         assert float(log["Lower_cm"]) <= float(log["Width_cm"]) <= float(log["Upper_cm"])
         if site["Kind"] == "lower_limit":
             assert site["Limit_cm"] == log["Lower_cm"] and not site["Upper_cm"]
+        elif key == "TP-TAN0810-11":
+            assert site["Kind"] == "upper_limit" and site["Limit_cm"] == log["Upper_cm"] == "3.25"
+        elif key == "TP-TAN0810-12":
+            assert (site["Kind"], site["Thickness"]) == ("measurement", "3")
         else:
             assert (site["Lower_cm"], site["Upper_cm"]) == (log["Lower_cm"], log["Upper_cm"])
     # The thick overlying turbidite is separate from the primary ash.

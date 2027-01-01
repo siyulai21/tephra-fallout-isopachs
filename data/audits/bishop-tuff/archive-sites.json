@@ -2,26 +2,6 @@
   "schema": "tephra-archive-evidence-v1",
   "sites": [
     {
-      "id": "MB09-1BT",
-      "name": "Lake Tecopa, 1BT",
-      "longitude": -116.247,
-      "latitude": 35.973,
-      "reading": "occurrence_only",
-      "confidence": "mapped sampling area",
-      "reference": "Martin & Bindeman (2009), Fig. 2, §4.1 and Table 1, profile 1BT. https://doi.org/10.1016/j.epsl.2009.03.005",
-      "inspection": "Fig. 2 graticule estimate. Ash sampled 0.0–0.8 m above the base. Gradual mixing and local fluvial reworking leave the primary thickness unresolved. Possible overlap with locality 8 near Shoshone."
-    },
-    {
-      "id": "MB09-2BT",
-      "name": "Lake Tecopa, 2BT",
-      "longitude": -116.244,
-      "latitude": 35.972,
-      "reading": "occurrence_only",
-      "confidence": "mapped sampling area",
-      "reference": "Martin & Bindeman (2009), Fig. 2, §4.1 and Table 1, profile 2BT. https://doi.org/10.1016/j.epsl.2009.03.005",
-      "inspection": "Fig. 2 graticule estimate. Ash sampled 0.1–0.7 m above the base. Gradual mixing and local fluvial reworking leave the primary thickness unresolved. Possible overlap with locality 8 near Shoshone."
-    },
-    {
       "id": "MB09-3BT",
       "name": "Lake Tecopa, 3BT",
       "longitude": -116.288,
@@ -84,12 +64,12 @@
     {
       "id": "BUR-43",
       "name": "Burmester core, Tooele County",
-      "longitude": -112.4375,
-      "latitude": 40.6875,
+      "longitude": -112.45,
+      "latitude": 40.65,
       "reading": "unresolved_horizon",
-      "confidence": "7.5-minute quadrangle centre only",
-      "reference": "Izett et al., USGS Bulletin 1675, Plate 2, Table 1, Tooele entry 43. https://doi.org/10.3133/b1675. USGS US Topo Burmester, UT (2017).",
-      "inspection": "About 0.3 m at 86 m in the locality list. The later BUR samples need a depth crosswalk. Position uncertain by up to about 9 km within the sheet. Separate from Saltair."
+      "confidence": "1970 drill site rounded to 0.01°",
+      "reference": "Izett et al. (1988), USGS Bulletin 1675, Plate 2, Table 1, Tooele entry 43, https://doi.org/10.3133/b1675. Oviatt (2023), Table 2 p. 9, https://doi.org/10.31711/ugap.v51i.133.",
+      "inspection": "1970 Burmester, SE¼ sec. 7 T2S R5W. About 0.3 m at 86 m in the locality list. Neither the 90% overall recovery nor the later BUR sample labels verify the bed interval. Separate from Saltair."
     },
     {
       "id": "WM-19",
@@ -100,6 +80,526 @@
       "confidence": "tentative cryptotephra, park proxy",
       "reference": "Newsom (2020), pp. 6–11, 16, Figs. 2–4 and 10, https://oasis.library.unlv.edu/award/45/. GSA abstract (2022), https://doi.org/10.1130/abs/2022CD-374326. City of Henderson, Park Points 355.",
       "inspection": "19WM-11, -12 and -13 each yielded a shard. Basal 19WM-1 likely remobilized. The 10 cm collection step cannot bound fallout. Park location only, exact cliff unknown."
+    },
+    {
+      "id": "WH-705661",
+      "name": "Ig2Ec fall intercalation",
+      "longitude": -118.468599,
+      "latitude": 37.634683,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), p. 422, UTM 11N 705661. https://doi.org/10.1086/515937",
+      "inspection": "Ash interleaved with late flows. No measured fall contacts."
+    },
+    {
+      "id": "WH-706547",
+      "name": "Blind Spring Valley F9",
+      "longitude": -118.465451,
+      "latitude": 37.531976,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), p. 422, UTM 11N 706547. https://doi.org/10.1086/515937",
+      "inspection": "Decimetre to metre dimensions describe the current units in F9."
+    },
+    {
+      "id": "WH03-733421",
+      "name": "Chalk Bluffs, section J",
+      "longitude": -118.432731,
+      "latitude": 37.418814,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (2003), Fig. 10, UTM 11N 733421. https://doi.org/10.1086/378335",
+      "inspection": "Profile starts at the basal contact of the overlying flow. Base of fall obscured."
+    },
+    {
+      "id": "WH03-830529",
+      "name": "White Mountains, F9",
+      "longitude": -118.324856,
+      "latitude": 37.517414,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (2003), pp. 658–659, UTM 11N 830529. https://doi.org/10.1086/378335",
+      "inspection": "The centimetre-scale swash is current material within thick F9. No thickness assigned."
+    },
+    {
+      "id": "DSDP470",
+      "name": "West of Guadalupe Island, DSDP 63-470",
+      "longitude": -117.5185,
+      "latitude": 28.9077,
+      "reading": "occurrence_only",
+      "confidence": "Janus drill position",
+      "reference": "DSDP Leg 63, ch. 5, p. 243. Sarna-Wojcicki et al. (1987), sample 21. https://doi.org/10.1594/PANGAEA.720957",
+      "inspection": "Disrupted ash in core 1 section 6 and scattered patches. Hole 470A washed through this level."
+    },
+    {
+      "id": "STL14-1A",
+      "name": "Stoneman Lake, Arizona",
+      "longitude": -111.5185,
+      "latitude": 34.779,
+      "reading": "occurrence_only",
+      "confidence": "lake proxy for paired cores",
+      "reference": "Staley (2018) p. 49, https://digitalrepository.unm.edu/eps_etds/249/. Staley (2023), Figs. 1B, 8A and 10E, https://digitalrepository.unm.edu/eps_etds/351/.",
+      "inspection": "Slumped 31 cm at 32.03–32.34 m in 1A. A 52 cm interval in 1B contains debris without a separate bed. Possible erosion and import."
+    },
+    {
+      "id": "ST-RT-2",
+      "name": "Bautista Beds north of Anza, California",
+      "longitude": -116.696402,
+      "latitude": 33.60003,
+      "reading": "occurrence_only",
+      "confidence": "historical field position, assumed NAD27",
+      "reference": "Sarna-Wojcicki et al., USGS PP 1293, Table 4, 11, pp. 22–25. https://doi.org/10.3133/pp1293",
+      "inspection": "Bautista alluvium at a separate locality from ST-RT-3. Correlated marker without a local primary width."
+    },
+    {
+      "id": "ELSI-1",
+      "name": "Chaney Hill, Elsinore fault zone, California",
+      "longitude": -117.241138,
+      "latitude": 33.581138,
+      "reading": "occurrence_only",
+      "confidence": "historical field position, assumed NAD27",
+      "reference": "Sarna-Wojcicki et al., USGS PP 1293, Table 4, 10, pp. 22–25. https://doi.org/10.3133/pp1293",
+      "inspection": "Tephra in deformed alluvium. Unresolved primary thickness."
+    },
+    {
+      "id": "PP1293-SALTON",
+      "name": "Durmid, east of the Salton Sea, California",
+      "longitude": -115.769431,
+      "latitude": 33.374765,
+      "reading": "occurrence_only",
+      "confidence": "historical field position, assumed NAD27",
+      "reference": "Sarna-Wojcicki et al., USGS PP 1293, Table 4, 6, 7, 12 and 15, pp. 22–25. https://doi.org/10.3133/pp1293",
+      "inspection": "Salton-2, 2A, 5 and 1 in the same deformed lacustrine section. About 2 m includes sediment interbeds. Possible reworking and different chemical groups. No isolated primary thickness."
+    },
+    {
+      "id": "L06-BW",
+      "name": "Beckman Wash, western Borrego Badlands, California",
+      "longitude": -116.259,
+      "latitude": 33.27,
+      "reading": "occurrence_only",
+      "confidence": "approximate centre of measured traverse",
+      "reference": "Lutz et al. (2006), Figs. 3, 4, 7A and 11, pp. 1388–1390. https://doi.org/10.1130/B25946.1",
+      "inspection": "Bishop ash at about 220 m above the base of the Ocotillo Formation. The plotted line marks a horizon. Adjacent Arroyo Otro shows only a correlated position."
+    },
+    {
+      "id": "ODP1013A",
+      "name": "San Nicolas Basin, ODP 167-1013A",
+      "longitude": -118.898703,
+      "latitude": 32.800663,
+      "reading": "occurrence_only",
+      "confidence": "shipboard position, transferred core",
+      "reference": "Shipboard Scientific Party (1997), Table 2-CD and p. 686, https://doi.org/10.2973/odp.proc.ir.167.107.1997. Zeeden et al. (2014), Table 1, https://doi.org/10.1002/2014GL059899.",
+      "inspection": "Bishop glass at 6–10 cm in the 4–11 cm bed in 6H-7. Sections 4–7 transferred from a broken liner. Keep the logged 7 cm as a cross-check on 1013B."
+    },
+    {
+      "id": "M95-BAG",
+      "name": "Great Salt Lake, Amoco Bridge L, Utah",
+      "longitude": -112.607014,
+      "latitude": 41.1802,
+      "reading": "occurrence_only",
+      "confidence": "registered surface location",
+      "reference": "Moutoux (1995), University of Arizona, Tables 1–2, Fig. 4, Appendix E. http://hdl.handle.net/10150/191347. Utah DOGM, API 4300330010, https://gis.utah.gov/products/sgid/energy/oil-gas-wells/",
+      "inspection": "BAG 1110 ft, 2 shards, similarity 0.80. Correlation depth 1130 ft. Drill cuttings cannot resolve both bed contacts. Especially tentative on two grains."
+    },
+    {
+      "id": "M95-CAR",
+      "name": "Great Salt Lake, Amoco Carrington Island H, Utah",
+      "longitude": -112.501647,
+      "latitude": 41.007252,
+      "reading": "occurrence_only",
+      "confidence": "registered surface location",
+      "reference": "Moutoux (1995), University of Arizona, Tables 1–2, Fig. 4, Appendix E. http://hdl.handle.net/10150/191347. Utah DOGM, API 4304530006, https://gis.utah.gov/products/sgid/energy/oil-gas-wells/",
+      "inspection": "CAR 570 ft, 18 shards, similarity 0.91. Correlation depth 595 ft. Drill cuttings cannot resolve both bed contacts."
+    },
+    {
+      "id": "M95-GUN",
+      "name": "Great Salt Lake, Amoco East Gunnison P, Utah",
+      "longitude": -112.755427,
+      "latitude": 41.347928,
+      "reading": "occurrence_only",
+      "confidence": "registered surface location",
+      "reference": "Moutoux (1995), University of Arizona, Tables 1–2, Fig. 4, Appendix E. http://hdl.handle.net/10150/191347. Utah DOGM, API 4300330016, https://gis.utah.gov/products/sgid/energy/oil-gas-wells/",
+      "inspection": "GUN 730 ft, 20 shards, similarity 0.98. Correlation depth 715 ft. Drill cuttings cannot resolve both bed contacts."
+    },
+    {
+      "id": "M95-IND",
+      "name": "Great Salt Lake, Amoco Indian Cove I, Utah",
+      "longitude": -112.617676,
+      "latitude": 41.305631,
+      "reading": "occurrence_only",
+      "confidence": "registered surface location",
+      "reference": "Moutoux (1995), University of Arizona, Tables 1–2, Fig. 4, Appendix E. http://hdl.handle.net/10150/191347. Utah DOGM, API 4300330002, https://gis.utah.gov/products/sgid/energy/oil-gas-wells/",
+      "inspection": "IND 920 ft, 2 shards, similarity 0.83. Correlation depth 920 ft. Drill cuttings cannot resolve both bed contacts. Especially tentative on two grains."
+    },
+    {
+      "id": "M95-SOR",
+      "name": "Great Salt Lake, Amoco South Rozel J, Utah",
+      "longitude": -112.653816,
+      "latitude": 41.40689,
+      "reading": "occurrence_only",
+      "confidence": "registered surface location",
+      "reference": "Moutoux (1995), University of Arizona, Tables 1–2, Fig. 4, Appendix E. http://hdl.handle.net/10150/191347. Utah DOGM, API 4300330007, https://gis.utah.gov/products/sgid/energy/oil-gas-wells/",
+      "inspection": "SOR 540 ft, 14 shards, similarity 0.97. Correlation depth 560 ft. Drill cuttings cannot resolve both bed contacts."
+    },
+    {
+      "id": "FLV-65-MA",
+      "name": "Fish Lake Valley, McAfee Creek delta",
+      "longitude": -118.083,
+      "latitude": 37.635,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "FLV-65/66-MA. More than 30 m of deltaic deposits with foresets, gravel, scour and transported pumice."
+    },
+    {
+      "id": "FLV-57-CS",
+      "name": "Fish Lake Valley, Emigrant Peak beach",
+      "longitude": -117.915,
+      "latitude": 37.856,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "FLV-57-CS. Sorted pumice and lithics in nearshore sand. The 15 m unit is a sedimentary package."
+    },
+    {
+      "id": "FLV-163-CS",
+      "name": "Fish Lake Valley, Emigrant Peak north",
+      "longitude": -117.909,
+      "latitude": 37.884,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "FLV-163-CS. Reworked beach sand. Figure 4 combines this exposure with 57-CS."
+    },
+    {
+      "id": "FLV-148-CS",
+      "name": "Fish Lake Valley, Spring mound",
+      "longitude": -117.995,
+      "latitude": 37.856,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "FLV-148A-CS (S-2) favors Bishop or Glass Mountain D. Altered 148-CS is unmatched. Transport and cementation obscure primary thickness."
+    },
+    {
+      "id": "FLV-W2",
+      "name": "Fish Lake Valley, Well 2",
+      "longitude": -118.077,
+      "latitude": 37.818,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "Two ash beds total about 7 m within 13 m of sand and clay. Driller report, tentative source."
+    },
+    {
+      "id": "FLV-W7",
+      "name": "Fish Lake Valley, Well 7",
+      "longitude": -117.934,
+      "latitude": 37.542,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "Reported ash or gypsum interval 2–3 m in southern wells. Unverified identity, no isolated primary component."
+    },
+    {
+      "id": "FLV-W8",
+      "name": "Fish Lake Valley, Well 8",
+      "longitude": -117.917,
+      "latitude": 37.512,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "Reported ash or gypsum interval 2–3 m in southern wells. Unverified identity, no isolated primary component."
+    },
+    {
+      "id": "FLV-W9",
+      "name": "Fish Lake Valley, Well 9",
+      "longitude": -117.873,
+      "latitude": 37.474,
+      "reading": "occurrence_only",
+      "confidence": "sketch map, order 1 km",
+      "reference": "Reheis, Slate, Sarna-Wojcicki & Meyer (1991), USGS OFR 91-290, Fig. 2, Table 1 and pp. 74–86. https://doi.org/10.3133/ofr91290",
+      "inspection": "South of Oasis. Gypsum in gravel was suggested as possible ash. No confirmed tephra."
+    },
+    {
+      "id": "EL-21-WL",
+      "name": "North of Thorne Bar, Nevada",
+      "longitude": -118.638,
+      "latitude": 38.712,
+      "reading": "occurrence_only",
+      "confidence": "measured section on Fig. 3, approximate",
+      "reference": "Reheis et al. (2002), Smithsonian Contributions to the Earth Sciences 33, Tables 1–3. https://doi.org/10.5479/si.00810274.33.1 Reheis & Phillips (2010), Fig. 1, https://www.fop.cascadiageo.org/pacific_cell/2010/FOP2010guide.pdf#page=58",
+      "inspection": "Fig. 3, section 1. Probable Bishop in silty sand with fish bones. Glass Mountain remains possible. The cross symbols mark presence. Shore gravel and erosion obscure retention."
+    },
+    {
+      "id": "TB00-04",
+      "name": "Thorne Bar crest, Nevada",
+      "longitude": -118.632,
+      "latitude": 38.676,
+      "reading": "occurrence_only",
+      "confidence": "trench symbol, corrected latitude degree via Reheis et al. (2002) Fig. 3",
+      "reference": "Reheis & Phillips (2010), Fig. 1, https://www.fop.cascadiageo.org/pacific_cell/2010/FOP2010guide.pdf#page=58",
+      "inspection": "Reworked probable Bishop glass at 0.5 m depth in a silty layer at the 1399 m barrier."
+    },
+    {
+      "id": "EL-78-LT",
+      "name": "Lone Tree Mine roadcut, Nevada",
+      "longitude": -117.133,
+      "latitude": 40.903,
+      "reading": "occurrence_only",
+      "confidence": "centre of Table 1 locality range, several km",
+      "reference": "Reheis et al. (2002), Smithsonian Contributions to the Earth Sciences 33, Tables 1–3. https://doi.org/10.5479/si.00810274.33.1",
+      "inspection": "Figs. 15–16. Tephra in the matrix of Ql2L gravel. The lower EL-76A-LT is less likely Bishop. No discrete retained thickness."
+    },
+    {
+      "id": "MP-C1-2",
+      "name": "Mormon Point, Cairn Canyon, California",
+      "longitude": -116.759184,
+      "latitude": 36.048973,
+      "reading": "occurrence_only",
+      "confidence": "approximate stop vicinity, UTM 11N, assumed NAD27",
+      "reference": "Knott et al. (2001), USGS OFR 01-51, chapter C1, Fig. C1-2. https://doi.org/10.3133/ofr0151 Stop C1.2.",
+      "inspection": "White bed in deformed lake and fan sediments. Glass and polarity support Bishop. The 30 m is lateral extent."
+    },
+    {
+      "id": "MP-C1-5",
+      "name": "Mormon Point, Ash Canyon, California",
+      "longitude": -116.758862,
+      "latitude": 36.056149,
+      "reading": "occurrence_only",
+      "confidence": "approximate stop vicinity, UTM 11N, assumed NAD27",
+      "reference": "Knott et al. (2001), USGS OFR 01-51, chapter C1, Fig. C1-2. https://doi.org/10.3133/ofr0151 Stop C1.5.",
+      "inspection": "Fig. C1-6. About 3 m of glass-rich sands near the canyon head. Fault repetition and another outcrop in conglomerates. Neither a primary width nor two independent beds."
+    },
+    {
+      "id": "EB04-CX",
+      "name": "Crucifix, Volcanic Tableland, California",
+      "longitude": -118.427,
+      "latitude": 37.418,
+      "reading": "occurrence_only",
+      "confidence": "published UTM point",
+      "reference": "Evans & Bradbury (2004), Fig. 1b, https://doi.org/10.2136/vzj2004.0602",
+      "inspection": "Fig. 6. Earlier fallout assignment superseded for the fault beds by Glass Mountain and reworked sediments. Preserve the disputed report. See Dinwiddie et al. (2012), Fig. 1, https://doi.org/10.1130/L179.1"
+    },
+    {
+      "id": "EB04-LS",
+      "name": "Chalk Bluff lithologic section, Volcanic Tableland, California",
+      "longitude": -118.43,
+      "latitude": 37.418,
+      "reading": "occurrence_only",
+      "confidence": "approximate fault map, see audit",
+      "reference": "Evans & Bradbury (2004), Fig. 1b, https://doi.org/10.2136/vzj2004.0602",
+      "inspection": "Fig. 2 starts measuring at Unit B. Underlying mixed Unit A varies across the area."
+    },
+    {
+      "id": "EB04-CC",
+      "name": "Chalk Cove fault, Volcanic Tableland, California",
+      "longitude": -118.493,
+      "latitude": 37.407,
+      "reading": "occurrence_only",
+      "confidence": "approximate fault map, see audit",
+      "reference": "Evans & Bradbury (2004), Fig. 1b, https://doi.org/10.2136/vzj2004.0602",
+      "inspection": "Figs. 3 and 9. Massive lower fall in fault contact. The mapped point conflicts with the stated offset from WH57."
+    },
+    {
+      "id": "EB04-HC",
+      "name": "Horton Creek fault, Volcanic Tableland, California",
+      "longitude": -118.487,
+      "latitude": 37.398,
+      "reading": "occurrence_only",
+      "confidence": "approximate fault map, see audit",
+      "reference": "Evans & Bradbury (2004), Fig. 1b, https://doi.org/10.2136/vzj2004.0602",
+      "inspection": "Fig. 11. Mixed ignimbrite and fall in a fault exposure. No scalable pair of fall contacts."
+    },
+    {
+      "id": "EB04-BP",
+      "name": "Borrow Pit, Volcanic Tableland, California",
+      "longitude": -118.397,
+      "latitude": 37.43,
+      "reading": "occurrence_only",
+      "confidence": "approximate fault map, see audit",
+      "reference": "Evans & Bradbury (2004), Fig. 1b, https://doi.org/10.2136/vzj2004.0602",
+      "inspection": "Bishop ignimbrite at the excavation. No isolated airfall thickness."
+    },
+    {
+      "id": "HF17-14",
+      "name": "Chalk Bluff Road, California",
+      "longitude": -118.429325,
+      "latitude": 37.417954,
+      "reading": "occurrence_only",
+      "confidence": "guide stop, 100 m grid",
+      "reference": "Hildreth & Fierstein (2017), Stop 14, https://doi.org/10.3133/sir20175022L",
+      "inspection": "Sediments below the fall. The 2 m measures spacing to the polarity reversal."
+    },
+    {
+      "id": "HF17-20",
+      "name": "Lake Crowley pillars, California",
+      "longitude": -118.720743,
+      "latitude": 37.609644,
+      "reading": "occurrence_only",
+      "confidence": "guide stop, 100 m grid",
+      "reference": "Hildreth & Fierstein (2017), Stop 20, https://doi.org/10.3133/sir20175022L",
+      "inspection": "Ig1Ea intercalations near beach level. No calibrated width and no secure tie to WH2."
+    },
+    {
+      "id": "WH-16",
+      "name": "Volcanic Tableland, locality 16",
+      "longitude": -118.372793,
+      "latitude": 37.47811,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), Figs. 2 and 4. https://doi.org/10.1086/515937",
+      "inspection": "Shared 16/17 composite. Individual thicknesses cannot be assigned."
+    },
+    {
+      "id": "WH-17",
+      "name": "Volcanic Tableland, locality 17",
+      "longitude": -118.36922,
+      "latitude": 37.468237,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), Figs. 2 and 4. https://doi.org/10.1086/515937",
+      "inspection": "Shared 16/17 composite. Individual thicknesses cannot be assigned."
+    },
+    {
+      "id": "WH-640",
+      "name": "Volcanic Tableland, locality 640",
+      "longitude": -118.47695,
+      "latitude": 37.598528,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), Figs. 2 and 4. https://doi.org/10.1086/515937",
+      "inspection": "Unresolved fall contacts within a flow-dominated section."
+    },
+    {
+      "id": "H21-STL",
+      "name": "Saugus Formation, Transmission Line, eastern Ventura Basin, California",
+      "longitude": -118.599,
+      "latitude": 34.407,
+      "reading": "occurrence_only",
+      "confidence": "approximate centre of mapped trace, allow several hundred metres",
+      "reference": "Hughes et al. (2021), Table S2 and Fig. S4 after Levi & Yeats (1993), https://doi.org/10.1130/GSAB.S.17149001.v1 and https://doi.org/10.1029/93TC00133",
+      "inspection": "Bishop correlation on magnetostratigraphic panel. Ash trace below the STL burial sample, distinct from the Ventura River marine marker. No thickness in this source."
+    },
+    {
+      "id": "H00-CR",
+      "name": "Crowley Dam Road, Lake Crowley South, California",
+      "longitude": -118.685,
+      "latitude": 37.585,
+      "reading": "occurrence_only",
+      "confidence": "approximate, 2 km west of GB, order 1 km uncertainty",
+      "reference": "Holt (2000), Caltech dissertation, §2.5.3, Table 2.2, Figs. 2.1 and 2.26, https://doi.org/10.7907/8vdb-7r67. Gee et al. (2010), paragraph 17, https://doi.org/10.1029/2009GC002834",
+      "inspection": "F6 pumice fall between Ig1Ea and Ig1Eb at about 91 m depth. Stipple without paired contacts. Potential overlap with WH444 or WH509."
+    },
+    {
+      "id": "LO19-LT-1",
+      "name": "Lake Tecopa, LT-1",
+      "longitude": -116.260083,
+      "latitude": 35.971574,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-1, Fig. 2, 3, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "The thin band near 14 m lies in channel sediment below tufa pillows. The pillows deform the ash in Larsen (2008), Fig. 4G."
+    },
+    {
+      "id": "LO19-LT-2",
+      "name": "Lake Tecopa, LT-2",
+      "longitude": -116.269262,
+      "latitude": 35.950326,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-2, Fig. 2, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "About 13–14.7 m. The ash lies above a wavy contact on a soil. The top is dashed. Exposure and packing across that top are uncertain."
+    },
+    {
+      "id": "LO19-LT-4",
+      "name": "Lake Tecopa, LT-4",
+      "longitude": -116.271642,
+      "latitude": 35.923582,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-4, Fig. 4, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "About 12.5–14 m. Poor exposures above and below the altered bed prevent bracketing the complete fall."
+    },
+    {
+      "id": "LO19-LT-4B",
+      "name": "Lake Tecopa, LT-4B",
+      "longitude": -116.282168,
+      "latitude": 35.923576,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-4B, Fig. 4, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "About 13.7–14.8 m. Cross-bedding and the top of the measured section leave transport and completeness unresolved."
+    },
+    {
+      "id": "LO19-LT-6",
+      "name": "Lake Tecopa, LT-6",
+      "longitude": -116.269428,
+      "latitude": 35.911012,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-6, Fig. 4, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Laminated shallow-lake ash near 18.5–19.5 m. The section ends in the same facies. The arrow identifies the bed without delimiting primary ash."
+    },
+    {
+      "id": "LO19-LT-6b",
+      "name": "Lake Tecopa, LT-6b",
+      "longitude": -116.272749,
+      "latitude": 35.9112449,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-6b, Fig. 4, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Ash near 11.5 m at the transition from a braided channel to shallow lake. The earlier photo caption has a different height."
+    },
+    {
+      "id": "LO19-LT-7",
+      "name": "Lake Tecopa, LT-7",
+      "longitude": -116.271694,
+      "latitude": 35.876029,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-7, Fig. 2, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Larsen (2008), Plate 1 identifies Bishop near 26 m. Poor exposure above, uncertain shallow-lake facies and alteration. The separate ash near 24 m is unnamed."
+    },
+    {
+      "id": "LO19-LT-8",
+      "name": "Lake Tecopa, LT-8",
+      "longitude": -116.24794,
+      "latitude": 35.970454,
+      "reading": "attribution_uncertain",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-8, Fig. 3, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Larsen (2008), Plate 1 tentatively identifies the rooted alluvial interval near 5–7 m. Fig. 3 shows only ash. Distinct from LT-8B, whose base is higher in the succession."
+    },
+    {
+      "id": "LO19-LT-9C",
+      "name": "Lake Tecopa, LT-9C",
+      "longitude": -116.26442,
+      "latitude": 35.846857,
+      "reading": "occurrence_only",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-9C, Fig. 2, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Ash near 13.5 m directly below cover on the southern margin. The top is unexposed. The date tie in Fig. 14B supports the correlation."
+    },
+    {
+      "id": "LO19-LT-10",
+      "name": "Lake Tecopa, LT-10",
+      "longitude": -116.27277,
+      "latitude": 35.96944,
+      "reading": "attribution_uncertain",
+      "confidence": "published section position, assumed modern datum",
+      "reference": "Larsen & Olson (2019), section LT-10, Fig. 3, pp. 343–344, https://doi.org/10.1130/2019405 and Larsen (2008), https://doi.org/10.1130/GES00152.1",
+      "inspection": "Possible tie near 3.5 m from the LT-1 correlation line. Alluvial channel to distal fan delta, uncertain extent. The rippled bed at 11–11.5 m is Lava Creek B."
+    },
+    {
+      "id": "Teco-4-38c",
+      "name": "Lake Tecopa, Teco-4 sample 38c",
+      "longitude": -116.275304,
+      "latitude": 35.971087,
+      "reading": "attribution_uncertain",
+      "confidence": "parent locality 38, assumed NAD27",
+      "reference": "Sarna-Wojcicki et al. (1984), USGS PP 1293, pp. 18–19, Tables 3–4, Fig. 6, https://doi.org/10.3133/pp1293",
+      "inspection": "5 cm of white ash within the younger Lava Creek B bed. Possible reworked Bishop or another Long Valley eruption. The stratigraphic Bishop horizon lies several metres lower."
     }
   ],
   "scenarios": []

@@ -9,7 +9,7 @@
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "d429a58c1c7eec25758e4782c0ab541c3f58e76c78717da03b3a3a0776bc74f1",
+  "phase_sha256": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
   "fitting_sha256": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
   "rows_fitted": 117,
   "reported_events": {
@@ -19,9 +19,9 @@
     "upper_limit": 2
   },
   "distinct_fitted_coordinates": 117,
-  "phase_rows": 262,
+  "phase_rows": 264,
   "section_counts": {
-    "partial": 59,
+    "partial": 60,
     "complete": 86
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
@@ -43,7 +43,7 @@
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
     "inputs/novarupta-1912-kashvik-reported.csv": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
     "inputs/novarupta-1912-kashvik-fitting.csv": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
-    "inputs/novarupta-1912-phases.csv": "d429a58c1c7eec25758e4782c0ab541c3f58e76c78717da03b3a3a0776bc74f1",
+    "inputs/novarupta-1912-phases.csv": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
@@ -68,11 +68,11 @@
   },
   "section_completeness": {
     "sections": {
-      "partial": 59,
+      "partial": 60,
       "complete": 86
     },
     "phase_rows": {
-      "partial": 135,
+      "partial": 137,
       "complete": 127
     }
   },
@@ -91,5 +91,14 @@
   },
   "soil_screen_revision": "50c7c3ea",
   "road_ledger": "audits/novarupta-1912/road-soils.csv",
-  "road_audit": "audits/novarupta-1912/NORTH-PACIFIC.md"
+  "road_audit": "audits/novarupta-1912/NORTH-PACIFIC.md",
+  "before_contact_review": {
+    "revision": "c9a11629cc3e0855c632070e1bdc6baacbb625e3",
+    "phase_sha256": "d429a58c1c7eec25758e4782c0ab541c3f58e76c78717da03b3a3a0776bc74f1"
+  },
+  "contact_review": {
+    "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
+    "PP24-CDFG": "Conditional minimum of 26 cm from PP1791 Fig. 24, preserving E separately.",
+    "PP117-undifferentiated": "PP1791 Fig. 117, approximate 2 m remaining fall, upper river proxy 5.7 km west, Fig. 5."
+  }
 }

@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 1 January 2027 UTC · Expansion
+
+[Seven field and core reviews](../../data/audits/field-contacts-2027-01-01.md) add 19 phase readings and revise 12. At [Bishop](../../data/audits/bishop-tuff/field.md) five holes in two basins supply five of eight positive residuals. One hole per basin gives Joint 156.9 instead of 530.5 km³. Seek independent southern sites and the Transmission Line contacts. The Tecopa logs now have a crosswalk. Burmester's 86 m and 95.5 m depths still conflict. Seek slope cores near Rock Garden, where the 2 cm bed cuts Ōruanui Single from 287.4 to 260.3 km³ and the outer error grows. Check Lethe and Ninomiya locations and the TAN0810-11 host.
+
 ## Handover on 1 January 2027 UTC · Discovery
 
 [Hua-Hum MC18](../../data/audits/mocho-hua-hum/README.md) adds 42 sections. B and C are currents. The field smooths the two lobes, underestimates CLD153 and relies heavily on the tail. Prioritize southern contacts, Carirriñe replication, the 234/242 and M/Q site identities and the older Ch-3 and XG-272 logs.
-
-## Handover on 31 December 2026 UTC · Expansion
-
-[Field contacts and map checks](../../data/audits/field-contacts-2026-12-31.md) cover 28 new sections, 21 eroded B beds at El Chichón and ten Bishop reports outside the fit. Taupō falls from 45.49 to 27.47 km³. Resolve TAN0810 ash boundaries, especially 6 and 11–13. Using only minima gives 39.63 km³. Akutan rises from .51 to 1.32 km³. Seek southern controls, check W67 and distinguish Nateekin W76 from K216. Spurr's September log drives the joint increase. Check its basal sand and seek eastern measurements beyond S-46. First add the newly returned [2 cm Rock Garden bed](../../data/audits/taupo-oruanui/PACIFIC.md#rock-garden) to Ōruanui. Keep the redeposited 3 cm separate. For Bishop, tie Burmester's depth to the original log before using its 30 cm.
 
 ## Session cadence
 

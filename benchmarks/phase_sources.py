@@ -883,6 +883,13 @@ def aniakchak_phases(reported):
             if n in omit:
                 parts.pop(omit[n])
                 ref += f", omit {omit[n]} (disputed phase or bombs)"
+            if n == "16":
+                parts["S"] = 8 + 14
+                parts["F"] = 6 + 2 + 4
+                ref += ", smaller S subtotal 8 + 14 and F subtotal 6 + 2 + 4"
+            if n == "60":
+                parts["F"] = Decimal("2.5") + Decimal("1.5") + 5 + Decimal("1.5")
+                ref += ", smaller F subtotal 2.5 + 1.5 + 5 + 1.5"
             if n == "44":
                 parts["D"] = Decimal("2.7") + Decimal("2.5")
                 ref += ", smaller D subtotal 2.7 + 2.5"
@@ -893,7 +900,7 @@ def aniakchak_phases(reported):
                 retained = " ".join(f"{k}={v}" for k, v in parts.items())
                 ref = (f"Nicholson (2003), Appendix A p. {r['page']}, site 10, T2 {retained}, "
                        f"omit possibly non-primary G=5 included in Fig. 11 minimum {r['label_cm']} cm")
-            if n in omit or n in {"10", "44"}:
+            if n in omit or n in {"10", "16", "44", "60"}:
                 total, _, _ = summed(" ".join(f"{k}={v}" for k, v in parts.items()))
         if n == "15":
             # A is either T1 or T2. Its entire thickness belongs in the local minimum.
@@ -905,7 +912,9 @@ def aniakchak_phases(reported):
             continue
         if n == "53":
             ref += ", use log location, displaced map symbol near 52"
-        uncertain = r["assignment"] == "map only" or n in ("23", "24", "25", "27")
+        if n in {"23", "24", "25", "27"}:
+            ref += ", T2 on flows and rims, Nicholson et al. (2011) pp. 76, 79, Fig. 6B and §4.1.2"
+        uncertain = r["assignment"] == "map only"
         yield locality_bed(sites["N03-" + n], vent, "-T2", "T2", str(total), ref,
                            kind="lower_limit", attribution="ambiguous" if uncertain else "certain")
 
@@ -954,6 +963,16 @@ def aniakchak_phases(reported):
         "Location inferred from B1 row 28 and Browne et al. (2022) PR126 App. F rows 188–200. "
         "The ~35 cm tape is a scale.", scope="cumulative_all")
     yield from observer_beds(folder / "coop.csv")
+
+    # The two surviving field deposits are separate from the much larger
+    # historical recollections. Neither has a dated phase or a pit position.
+    for place, lon, lat, gnis in (("Ugashik", "-157.3975", "57.5130556", "1411486"),
+                                  ("Meshik", "-158.6819444", "56.9125", "1406252")):
+        key = "N03-" + place.upper()
+        ref = (f"Nicholson (2003), p. 74 §4.4, {place} vicinity. 5 mm remaining ash, conditional "
+               f"on 1931 assignment and wind loss. GNIS {gnis} village proxy.")
+        yield phase_row(key, key, place + " vicinity", lon, lat, vent, "undifferentiated", "0.5",
+                        ref, kind="lower_limit", scope="phase_subset", attribution="unknown")
 
 
 def with_model_origin(slug, beds):

@@ -60,6 +60,13 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     assert (rows["PP24-E"]["Lower_cm"], rows["PP24-E"]["Upper_cm"]) == ("3", "4")
     assert [rows[k]["Thickness"] for k in ("PP15-A", "PP15-B", "PPNM-A")] == ["140", "100", "30"]
     assert rows["PP15-C"]["Limit_cm"] == "160" and not rows["PP15-C"]["Thickness"]
+    remainder = rows["PP24-CDFG"]
+    assert (remainder["Phases"], remainder["Kind"], remainder["Limit_cm"]) == (
+        "C+D+F+G", "lower_limit", "26")
+    assert int(remainder["Limit_cm"]) + int(rows["PP24-E"]["Upper_cm"]) == int(principal["PP24"]["Limit_cm"])
+    lethe = rows["PP117-undifferentiated"]
+    assert (lethe["Thickness"], lethe["PhaseAttribution"], lethe["SectionCompleteness"]) == (
+        "200", "unknown", "partial")
     gorge = rows["PP124-undifferentiated"]
     assert gorge["Thickness"] == "1000" and gorge["SectionID"] not in principal
     assert (gorge["SequenceScope"], gorge["PhaseAttribution"], gorge["SectionCompleteness"]) == (
