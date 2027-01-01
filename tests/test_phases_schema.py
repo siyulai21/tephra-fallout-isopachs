@@ -939,6 +939,16 @@ def test_kikai_components_and_distal_markers():
                and r["Kind"] == "interval" for r in haramura)
     assert endpoints(groups["KA-HRJ23"][0]) == (18, 28)
     osumi.extend(haramura)
+    utoue = read(DATA / "audits/kikai-akahoya/utoue.csv")
+    assert len(utoue) == 21 and len({r["SectionID"] for r in utoue}) == 11
+    assert [endpoints(b) for b in groups["KA-UTUGH18"]] == [(9, 19), (23, 33)]
+    assert groups["KA-UTUGH12"][0]["Limit_cm"] == "12"
+    p14 = sections("sakurajima-satsuma")
+    for cell in ("GH13", "GH17", "GH18"):
+        ash, = p14["P14-UTU" + cell]
+        assert {(b["Lon"], b["Lat"]) for b in groups["KA-UTU" + cell]} == {(ash["Lon"], ash["Lat"])}
+    assert p14["P14-UTUF6"][0]["Limit_cm"] == "13"
+    osumi.extend(utoue)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -1105,8 +1115,10 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
-        assert groups[key][0]["SectionCompleteness"] == "partial"
+    covered = {"KA-NAGA1", "KA-NAGA2"} | {
+        "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
+    }
+    assert {k for k in revised if groups[k][0]["SectionCompleteness"] == "complete"} == covered
     complete = {"KA-FUTAB", "KA-MAKIB", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
     assert {k for k in added if groups[k][0]["SectionCompleteness"] == "complete"} == complete
     for key in added - complete:
@@ -4968,7 +4980,10 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert [r["Thickness"] for r in sandiford] == ["2", "2.2"]
     assert [r["Limit_cm"] for r in mamaku] == ["20", "40", "30", "70", "15"]
     assert all(r["SectionCompleteness"] == "partial" for r in mamaku)
-    additions = waipara + poukawa + iodp + rock_garden + sandiford + mamaku
+    waikato = read(DATA / "audits/taupo-oruanui/waikato.csv")
+    assert [r["Limit_cm"] for r in waikato] == ["15", "7", "10", "7", "15", "10"]
+    assert all(r["Kind"] == "lower_limit" and r["SectionCompleteness"] == "partial" for r in waikato)
+    additions = waipara + poukawa + iodp + rock_garden + sandiford + mamaku + waikato
     assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
     assert endpoints(logs["HR80-TA"][0]) == (30, 30)
     assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"

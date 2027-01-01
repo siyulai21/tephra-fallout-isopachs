@@ -1,8 +1,12 @@
 # Satsuma ash in the Kagoshima excavations
 
+## [Utoue, Shibushi](../kikai-akahoya/utoue.md)
+
+Three bounded VII bands and one exposed minimum in walls 3–5 raise the register to 320 readings at 255 sections (214 complete, 41 partial) with 253 survey positions. The shared wall audit gives the position and contacts for each reading. No individual P14 pulse is resolved.
+
 ## [Kajikibori sections](../kajikibori.md)
 
-The register now has 316 readings in 251 sections, 211 complete and 40 partial. The survey has 249 positions. Seven separate basal IXb intervals replace the earlier 10 cm standard column described below. Only their lower endpoints constrain the survey. [Model checks](../kajikibori-checks.md)
+The previous register had 316 readings in 251 sections, 211 complete and 40 partial. The survey has 249 positions. Seven separate basal IXb intervals replace the earlier 10 cm standard column described below. Only their lower endpoints constrain the survey. [Model checks](../kajikibori-checks.md)
 
 ## Sekiyama-nishi, Karao and Karimata · 1 January 2027
 
