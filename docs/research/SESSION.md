@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Discovery
 
-[Fuji SU-6](../../data/audits/fuji-su-6/README.md) adds 16 sites. Both 35 cm beds at 97 belong to SU-6. Exclude the younger SU-6′. Verify Dainichidō East and Yamanaka road 1 against field notes before changing 124 or 148. Both earlier graphic widths raise volume appreciably. YA-T26 and T27 remain unassigned. The Paetahi.e trial had no supported whole-deposit field with all verified sites. Seek independent peripheral sections.
+[Fuji SU-7](../../data/audits/fuji-su-7/README.md) has 16 sections, including four graphic widths from Koyama. The 4 cm contour covers all 16 but the eastern fan misses the thick connector cut 77. Verify its position and the 4 versus 12 cm Dainichidō readings. Keep Kofuji Sc8 separate. Check the underlying Sb-b profiles against SU-6 and SU-6′ before transferring any older widths.
 
 ## Handover on 1 January 2027 UTC · Expansion
 
