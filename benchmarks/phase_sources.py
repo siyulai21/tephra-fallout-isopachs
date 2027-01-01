@@ -35,6 +35,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/northern-sections.csv",
     DATA / "sources/mazama/wigwam.csv",
     DATA / "sources/mazama/smith-draw-saltese.csv",
+    DATA / "sources/mazama/kachess-klamath.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"

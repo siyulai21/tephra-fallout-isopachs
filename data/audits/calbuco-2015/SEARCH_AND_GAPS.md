@@ -4,6 +4,33 @@ Reviewed 14 December 2026 UTC. [Audit and numerical decisions](README.md) · [So
 
 The field search went beyond the two tables in the [Mingari archive](https://doi.org/10.5281/zenodo.7259531). It followed dataset identifiers and article references into publisher supplements, Argentine CONICET, Chilean and European institutional repositories, the UK National Geoscience Data Centre, DataCite, Crossref, OpenAlex and field-impact work. Search terms included Calbuco / erupción subpliniana de abril de 2015, espesor, caída de ceniza, isópacas, muestras, tefra, ashfall, thickness, deposit measurements, gravel, grain size and the case-specific names below. The [335-row ledger](localities.csv) covers the two complete feeds and the additional candidate lists specified in the audit. It does not claim an exhaustive inventory of all ash reports or unpublished surveys.
 
+## Grain samples outside the thickness table, 1 January 2027 UTC
+
+The [archive](archive-huechulafquen.json) now includes **six more grain samples** and **four field sites with zeroes in the thickness column**. A clast record also changes the interpretation of one previously archived zero. None establishes a numerical constraint on level-ground fallout. The 280 measured or bounded sites and their 361 phase rows stand.
+
+**Contains data supplied by UKRI.** [BGS accession 114389](https://webservices.bgs.ac.uk/accessions/item/114389), *Impacts of the Calbuco eruption, Chile*, NERC NE/N007271/1, [Open Government Licence v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). We checked both [workbook hashes](huechulafquen-provenance.json) and worked back from all **147** records in CalbucoMapLocs, including those without a thickness. Trim IDs, drop the AA- prefix and match both WGS84 axes within 0.00001°. AA-0 at row 134 matches Chile_n.a.14 by position and both zeroes. This gives 116 links to the 163 localities in Table S3, including 111 in the [adopted survey](field-notes.csv), CAL020 and 087 (redistributed), CAL026 (possible repeat), LB230415-1 and Chile_n.a.14. All 61 CalbucoMapDistalGS rows repeat locations and D–F thickness fields. The union has 194 register locations before comparisons with other studies.
+
+| Six additional samples | CalbucoMapLocs / CalbucoMapDistalGS rows | Nearest quantitative site, WGS84 |
+|---|---|---|
+| CAL007 | 8 / 2 | V-CAL006, 9.68 km |
+| CAL033 | 34 / 9 | S-PSM, 0.21 km |
+| JA-PanguiTermas | 142 / 61 | R-C19, 13.17 km |
+| JA-Pucon1 | 143 / 62 | R-C7, 0.27 km |
+| EJ-SanCarlosNuble | 146 / — | R-C11, 58.14 km |
+| EJ-Cochamo | 148 / — | V-Chile_n.a.9, 11.97 km |
+
+The accession describes laser sizing of fallout samples. I and J report particle diameters in mm. D–F are blank at all six. Keep the coordinates of the four decimal-degree records to at most eight decimal places. Rows 146 and 148 calculate south and west as negative degrees plus minutes and seconds converted to degrees, with the sign applied to the whole angle. The latter uses half-minute values on both axes. No surveyed precision follows from the decimal expansion.
+
+* CAL033 and JA-Pucon1 have two grain modes without stratigraphic contacts. Neither the Puerto San Martín range nor R-C7's possible B and C assignment can transfer. At San Carlos, 548 km from the vent, M146 questions contamination of the minor second peak. Keep this a provisional occurrence. At Cochamó, southeast of the volcano, the collection date is unknown. The [6 May tray](#later-collection-and-phase-checks) has no station key linking it to EJ-Cochamo. Neither sample dates a 30 April layer.
+* The other **25** unmatched locations have no grain or bed measurement. CAL001, 004–005, 008–019, 103, 106, 108 and EJ-Talca, EJ-LosAngeles and EJ-Ensenada give positions alone. CAL090 and 092 have question marks in F. CAL115 names currents and CAL116 a heap of pumice, with no identifiable primary layer. Keep those two field observations here. No blank or question mark establishes ash presence or absence.
+* **LB230415-1** has zeroes in Table S3 D153 and CalbucoMapLocs D128–E128, yet G128 (MP) gives 2 mm. The corresponding value for AA-0 in G134 is zero. The positive clast entry supports possible arrival at LB230415-1, even if no continuous bed could be measured. Do not use 2 mm as a thickness or threshold. The visit window in E153 is 27–30 April.
+
+[Segura Acevedo (2016)](https://hdl.handle.net/2250/142799), Table 31, p. 91, reports zeroes at **KAL-31, 35, 36 and 47**. Transform the [field positions](Segura-KAL.csv) from WGS84 UTM 18S to geographic coordinates. Fig. 10D, p. 20, independently supports arrival at KAL-36 with about 3 mm along a leaf midrib. The other three have no stated threshold. KAL-31 lies 17 m from the earlier V-627 measurement. Neither a common exposure nor loss of the April deposit is documented. Retain the [KAL-54 conflict](TEPU.md#chilean-station-registers) with KAL-50 at one metre separation outside the additions.
+
+For the four unresolved KAL totals, the general visibility of levels 1 and 3 described on pp. 18–19 cannot establish both beds in each thin exposure. KAL-39, 40 and 46 total only 0.2, 0.3 and 0.5 cm. Even the 0.3 and 0.5 cm widths of B and D at KAL-41 together exceed any of those totals. KAL-37 gives 1.5 cm without a level-specific sample or width. At KAL-43 the three positive widths sum to 1.6 cm before the fourth (<0.1 cm), against a 1.5 cm total. Keep the [existing package decision](TEPU.md). No percentages or neighbouring widths were assigned to any site.
+
+OpenAlex, OpenAIRE, DataCite and Crossref checks included “Calbuco ceniza 2015 San Carlos Ñuble Talca Los Angeles”, “Calbuco 2015 ceniza espesor Pucón Termas Pangui Pucón Cochamó”, “CAL033” and “CAL007”. Crossref throttled the Pucón query. [Díaz Bouquillard (2019), p. 95](https://doi.org/10.20318/recs.2019.4443) quotes a forecast of millimetric ash. [Reyes Cortez et al. (2020), pp. 18–26](https://doi.org/10.29393/GS9-3IFIZ30003) model lahars. Neither supplies station measurements. A dated collection record, paired bed contacts or calibrated field detection limit could change these decisions.
+
 ## Villa La Angostura collections and Argentine cores, 31 December 2026 UTC
 
 [Tesone et al. (2018), §2.1](https://hdl.handle.net/11336/133302) record Calbuco ash collected in the urban area of Villa La Angostura, Neuquén, in April 2015. Retain a **town-scale occurrence**. The 0.5 mm is a sieve opening. The September 2011 samples concern Cordón Caulle. No street, day, collection area or thickness identifies an additional site or a link to the [c1 measurement and outskirts reports](README.md). The accepted manuscript has SHA-256 `38679515301dda64d2afe45fdba8e17c606aa7194c468b6a970bf7c320b9ec04`.

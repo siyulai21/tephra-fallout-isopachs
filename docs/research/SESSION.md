@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Seven field and core reviews](../../data/audits/field-contacts-2027-01-01.md) add 19 phase readings and revise 12. At [Bishop](../../data/audits/bishop-tuff/field.md) five holes in two basins supply five of eight positive residuals. One hole per basin gives Joint 156.9 instead of 530.5 km³. Seek independent southern sites and the Transmission Line contacts. The Tecopa logs now have a crosswalk. Burmester's 86 m and 95.5 m depths still conflict. Seek slope cores near Rock Garden, where the 2 cm bed cuts Ōruanui Single from 287.4 to 260.3 km³ and the outer error grows. Check Lethe and Ninomiya locations and the TAN0810-11 host.
+[Excavations and cores](../../data/audits/excavations-and-cores-2027-01-01.md) add 33 readings, replace three area summaries and move one turbidite to the archive. Seek independent thicknesses north of Lengai and near Rock Garden. Check K1 recovery and CM2 contacts. At [Bishop](../../data/audits/bishop-tuff/field.md), both Stoneman holes show displaced sediment. Seek a core off the fan. Trace the two Wasco horizons before assigning H-35. Keep the five holes in two basins in mind when interpreting the large Joint tail.
 
 ## Session cadence
 
