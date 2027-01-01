@@ -2,12 +2,12 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "a71573ad3a59b1474ca42811b88fac613fe0753d5d0f18bf96b66088d52d2a95"
+      "sha256": "1e0797a714c1194189f458251c94004374623fc51bd220299947dc00c1b61b99"
     }
   },
-  "fitting_sha256": "e4c695965a30932f4d607576fbd96ab5bf348485db9d2f9bd5853609869ebdde",
-  "rows_fitted": 55,
-  "distinct_fitted_coordinates": 55,
+  "fitting_sha256": "088df5c6d996c1f0350a82e0257ab555d9487df10b1867a2c886177a15c16da8",
+  "rows_fitted": 56,
+  "distinct_fitted_coordinates": 56,
   "phase_units": [
     "F1",
     "F2",
@@ -25,7 +25,7 @@
     "G10-GB-fall"
   ],
   "reported_events": {
-    "lower_limit": 33,
+    "lower_limit": 34,
     "measurement": 7,
     "interval": 4,
     "upper_limit": 11
@@ -38,11 +38,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "partial": 33,
+      "partial": 34,
       "complete": 22
     },
     "phase_rows": {
-      "partial": 103,
+      "partial": 104,
       "complete": 22
     }
   },
@@ -193,14 +193,14 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "a71573ad3a59b1474ca42811b88fac613fe0753d5d0f18bf96b66088d52d2a95",
-    "inputs/bishop-tuff-phases.csv": "77902bc6b1aafba9f4807f1230d7a2c707c1860086f4968e78f00e9a84f1f5db",
-    "audits/bishop-tuff/register.csv": "3f84815eac6d769d01c4a10b9cf51470596fdc99fac8275d243f2ad506b07bf5",
+    "inputs/bishop-tuff-reported.csv": "1e0797a714c1194189f458251c94004374623fc51bd220299947dc00c1b61b99",
+    "inputs/bishop-tuff-phases.csv": "feab5f6da1ec96c49dc95103745e9af4ce3b30a4386ec64ff6013453cfb400b7",
+    "audits/bishop-tuff/register.csv": "8a87462c0e22aac12a84c8a803c95bac600e49e057b2fede87a1a338f3f2628f",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "d8f9855d93f592a78b81830fe097a97f4d5cbd8a14a10d8adff342e1b857c1b3",
+    "audits/bishop-tuff/archive-sites.json": "e350a8dbf7e49c32130db4a6524f9283d4d5d095a412e8602e7938bd4d54163f",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
     "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
-    "audits/bishop-tuff/western-basins.png": "6e291ceb2fb1492589b46461046a72c95be4be825a5ebd87dd8be77eaf1253fe"
+    "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994"
   },
   "saltair_crosswalk": "10.3133/b1675, Plate 2, Table 1, Salt Lake entry 43. Checked 57P133, 197 m and approximately 30 cm directly against the pocket sheet and the locality against 10.3133/ofr82582 scan leaf 39.",
   "prior_ventura_register": {
@@ -248,6 +248,14 @@
     "BLM CA210180S0370E, layer 2 township polygons": "d44c411a174e0ae9b8902044a4e6ff2b2428d5e9a0911b09bf0bf4b667945905",
     "BLM CA210060S0330E, layer 2 township polygons": "0d91d1f0d5f78c133c4d820ed9ceafd4fba172baa749d538c2658ea59c017d36",
     "GNIS Rock Hill, landforms 843280 and surroundings": "8ff1cc477a90ac6fabc5804846413695efcc5532602ac217eaaf5d83b30b5f02",
-    "USGS Bulletin 1675 Plate 2": "6772d036bb5f59d692986e88663d379f2710bbbd50720acc0a16ade0dfe4c30f"
+    "USGS Bulletin 1675 Plate 2": "6772d036bb5f59d692986e88663d379f2710bbbd50720acc0a16ade0dfe4c30f",
+    "Herzig & Elders 1988, 10.1029/JB093iB11p13069": "b0eec9f9503c7508c82a1e9d74ec523eccc65cf31fd282bbe0ab8e931178153e",
+    "UURI 1992, 10.2172/7117310": "3013ec54755a9b22d775dec9ef3ec8f1c7c214b51788bb090194d3b14c1a6133",
+    "Elders, DOE/ER-0376, 10.2172/6322880": "d2a04bab10eefe1af4a99e6a1e69fcf6723f5a1d1a1695ed11683c2fa55546a9",
+    "SSSDP Archival Reference, 10.2172/860634": "aefe44c973ac772c524b30f5127796e394ba2ee79df32129120f13aa6c3fc84c",
+    "CalGEM WellSTAR layer 1, API 02590632, outSR=4326": "e25a88399ee13716f1562d67c3bac21b54fb0160f84c43bf6b753cfea6c575f3",
+    "McNabb et al. 2017, 10.1016/j.tecto.2017.03.021, author PDF": "4e01c22ffe10f9f006223c33ebbed3dafbee021b93a813db1493a94c58924429",
+    "Dimitroff 2015, 10.25710/p5qj-f130": "6c40b32229c25e45434140498332bed07124ce6f5ab71d1de6a5f066b7c23b58",
+    "BLM CA270060S0090E, layer 2 township polygons": "a88f8db684c6df945149998968d31f02dc15152c22f888fcb5cadc513dac14ac"
   }
 }
