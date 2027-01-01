@@ -23,14 +23,13 @@ def render(vent, span, size, name, images):
     # Pixel centres in spherical Web Mercator. Approximate ground distances
     # at the vent affect illumination and DEM selection only.
     world = vent is None
-    lon, lat = vent or (0., 0.)
+    lon, lat = use = vent or (0., 0.)
     centre = np.arcsinh(np.tan(np.radians(lat)))
     half = np.pi if world else span / (2 * RADIUS * np.cos(np.radians(lat)))
     axis = (np.arange(size) + .5) / size - .5
     east = lon + np.degrees(2 * half * axis)
     north = np.degrees(np.arctan(np.sinh(centre - 2 * half * axis)))
     tier = "i" if span > 1000 else "h" if span > 150 else "f"
-    use = vent or (0., 0.)
     image = np.empty((size, size, 3), np.uint8)
     # Bound peak memory on the global background.
     for start in range(0, size, 256 if world else size):
@@ -89,16 +88,17 @@ def main():
     index = DEST / "index.json"
     info = json.loads(index.read_text()) if index.exists() else {}
     previous = {t["name"] for layers in info.values() for t in layers}
-    images = {}
+    images, rendered = {}, {}
     if not args.slug or "world" in args.slug:
         info["world"] = [render(None, 2 * np.pi * RADIUS, 3072, "world", images)]
     for r in sorted(datasets(), key=lambda d: d["slug"]):
         slug = r["slug"]
         if args.slug and slug not in args.slug:
             continue
-        _, meta = read_observations(r["path"])
-        vent = meta["vent_lonlat"]
-        info[slug] = [render(vent, span, 896, f"{slug}-{span}", images) for span in (3900, 560, 76)]
+        vent = tuple(read_observations(r["path"])[1]["vent_lonlat"])
+        if vent not in rendered:
+            rendered[vent] = [render(vent, span, 896, f"{slug}-{span}", images) for span in (3900, 560, 76)]
+        info[slug] = [tile.copy() for tile in rendered[vent]]
         print(slug, flush=True)
     publish_tiles(info, images, previous)
 
