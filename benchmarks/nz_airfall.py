@@ -4,6 +4,7 @@ from collections import Counter
 from decimal import Decimal
 from hashlib import sha256
 from io import BytesIO
+import json
 from math import cos, sin, tau
 from pathlib import Path
 import textwrap
@@ -154,6 +155,19 @@ def build(plates=False):
         raise ValueError(f"Unexpected Rn-C evidence inventory: {counts}")
     data = ROOT / "data/replay"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv", data / f"{STEM}-fitting.csv")
+    # Hill's ignimbrite localities are separate from Smith's Rn-C survey.
+    ledger = AUDIT / "mamaku-occurrences.csv"
+    archive = AUDIT / "archive-sites.json"
+    probes = json.loads(files[archive])
+    extra = read_csv(ledger)
+    probes["sites"].extend(dict(s, longitude=float(s["longitude"]), latitude=float(s["latitude"])) for s in extra)
+    files[archive] = json_bytes(probes)
+    receipt = AUDIT / "provenance.json"
+    info = json.loads(files[receipt])
+    info.update(archive_records=len(probes["sites"]), rows_reviewed=len(rows) + len(extra),
+                occurrence_ledger=f"audits/{SLUG}/{ledger.name}",
+                occurrence_ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
+    files[receipt] = json_bytes(info)
     files[AUDIT / "registration.csv"] = csv_bytes(list(grid[0]), grid)
     with Image.open(SRC / "smith-fig4-14.png") as image:
         files.update(visual_check(image, marks, rows, grid, plates))

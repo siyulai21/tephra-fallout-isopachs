@@ -4,7 +4,7 @@
 
 **[Utah field revision](western-basins.md#utah-exposures-and-the-1993-cores).** Use the collector’s 2–6 cm at Miller Canyon Reservoir and the field positions at Miller Canyon and Black Rock. Five additional drill reports remain outside the fit.
 
-The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Lake Tecopa ceilings remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
+The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Reheis et al. ceilings at Lake Tecopa remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
 
 The [original early fall logs](western-basins.md#early-fall-contact-check) resolve 27 graphic readings as ranges in seven partial sections. This replaces the earlier whole-centimetre estimates for those beds, including three contact corrections at Horton Creek. All printed field measurements stand.
 
@@ -13,16 +13,6 @@ The [January field and core review](field.md) adds ten sections, including 35 cm
 [Station register](register.csv) · [Disjoint beds](../../inputs/bishop-tuff-phases.csv) · [Site totals](../../inputs/bishop-tuff-reported.csv) · [Fitting data](../../inputs/bishop-tuff-fitting.csv) · [Source and file hashes](provenance.json) · [Test design](design.json)
 
 The target is primary bulk fallout in preserved centimetres, including airborne ash from concurrent pyroclastic currents where inseparable. Exclude ignimbrite, surge and subsequent sedimentary redeposition. Retain synfall wind structures in beds identified as fall by [Wilson and Hildreth (1997)](https://doi.org/10.1086/515937), here WH. The age is the youngest-sanidine estimate of [Andersen et al. (2017)](https://doi.org/10.1073/pnas.1709581114), 764.8 ± 0.6 ka using full 2σ uncertainty.
-
-## Section accounting
-
-Count each of the 57 coordinates once. The 34 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections), three further gorge exposures and State 2-14. The other 23 constrain the whole local deposit by interpretation, with seven measurements, four ranges and twelve conditional ceilings. A complete local constraint need not identify individual phases. Of 127 readings, 94 identify individual units, six combine consecutive beds and 27 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
-
-The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51 and [western basin map](western-basins.png) points 1–4 and 25 for sections 52–56. The [Tecopa map](tecopa.png) locates section 57.
-
-[![Station numbers on the regional and local grids](sites.png)](sites.png)
-
-[![Earlier point readings of preserved primary thicknesses, before the early fall contact check](contacts.png)](contacts.png)
 
 ## Lake Tecopa sampling sites
 
@@ -46,17 +36,27 @@ Treat the parting as intervening sediment. Its sand, silt and clay fractions are
 
 [Hillhouse (1976), OFR 76-173 Fig. 5](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=50) locates the eight HH76 records. [Fig. 6](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=56) gives about 2 m in 1A including the mixed upper interval (0–8 m at y 463–253, boundaries near 440 and 388 at x 130). The 1A symbol is only 217 m from RT-L9. An identical exposure is possible. Keep the tabulated bracket there without transferring either graphic contact. The 1B and [2A and 2B](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=59) columns terminate in ash. Lower units at 1C and 2C do not identify B.
 
-At 3 the [reported ~1.5 m](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=75) includes fresh glass. [Fig. 13](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=76) shows tuff over mixed sediment. Roots dragged ash into the next half metre below (p. 63). The symbol lies 37 m from 22-ABT, 73 m from SG68-65 and 138 m from MB09-2BT. Keep the earlier 2BT bracket once. The altered ledge at 4 has opalized mud bands without a measured total. At [5 and 6](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=127) the metre refers to sampled sediment below ash. The four directional samples on p. 58 identify broad east Shoshone, Dublin Hills and Tecopa turnoff exposures without unique additional site ties. The magnetic reversal offsets likewise give no ash width.
+At 3 the [reported ~1.5 m](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=75) includes fresh glass. [Fig. 13](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=76) shows tuff over mixed sediment. Roots dragged ash into the next half metre below (p. 63). The symbol lies 37 m from 22-ABT, 73 m from SG68-65 and 138 m from MB09-2BT. Keep the earlier 2BT bracket once. The altered ledge at 4 has opalized mud bands without a measured total. At [5 and 6](https://pubs.usgs.gov/of/1976/0173/report.pdf#page=127) the metre refers to sampled sediment below ash. The four groups of directional samples on p. 58 identify broad east Shoshone, Dublin Hills and Tecopa turnoff exposures without unique additional site ties. The magnetic reversal offsets likewise give no ash width.
 
 ### Locating the outcrops
 
-The January 2027 search covered the USGS publications and figures, archived scans, the paper library, OSTI, Crossref, DataCite and citation records for Lake Tecopa, Tuff B, D101150, Bishop ash, Shoshone and ceniza de Bishop. OpenAlex searches were rate limited. No further register linking the markers to primary contacts surfaced. The original USGS report.pdf scans retrieved through the Internet Archive have hashes in [provenance](provenance.json). Recheck against any surviving field logs. The [visual check](tecopa.png) uses thresholded excerpts of public USGS work. For the actual pixels use the linked originals. Repeated readings here were self-checks against the scans and companion maps.
+The January 2027 search covered the USGS publications and figures, archived scans, the paper library, OSTI, Crossref, DataCite and citation records for Lake Tecopa, Tuff B, D101150, Bishop ash, Shoshone and ceniza de Bishop. OpenAlex searches were rate limited. No further register linking the markers to primary contacts surfaced. The original USGS report.pdf scans retrieved through the Internet Archive have hashes in [provenance](provenance.json). Recheck against any surviving field logs. The [visual check](tecopa.png) uses thresholded excerpts of public USGS work. The archive contains 25 additional PP 597 records, nine additional PP 1061 records, eight Hillhouse columns and one Teco-5 record. For the actual pixels use the linked originals. Repeated readings here were self-checks against the scans and companion maps.
 
 Use full PDF pages in PyMuPDF at the indicated dpi, no further crop or rotation, x right and y down from the upper left. Coordinates in the archive are for replay. Assume NAD27, convert via Clarke 1866 geocentric coordinates at zero elevation, shift by (−8,159,175) m, and convert to WGS84. Allow several hundred metres, at least 0.5 km on the Hillhouse map. Nearby dots represent reports, not necessarily independent cuts.
 
 * **PP 1061**. [Fig. 1](https://pubs.usgs.gov/pp/1061/report.pdf#page=8), 140 dpi. Set longitude to −116⅓ + (x − 223 + 2(y − 192)/1167)/3708 and latitude to 36 − (y − 481)/4578. The 116°20′ and 116°10′ ticks span x 223–841 at y 192 and 221–839 at y 1359. The 36° and 35°50′ marks sit at y 481 and 1244. The middle ticks agree within 3 px, the 204 px bar gives 4.96 km against 5 km. About 24 m per pixel. The dot at **(351,1047)** gives 35.876343° N, 116.299278° W after the shift. [Fig. 16](https://pubs.usgs.gov/pp/1061/report.pdf#page=35) independently plotted at (332,1032) gives a point 59 m away, using x 204–823, y 467–1231 for the same endpoints. Use Fig. 16 for ST1-5 on the broader ST-1 section. Site 36 is 0.97 km from both SG68-147 and 50, 0.79 km from HH76-4 and 1.18 km from MB09-3BT. No shared station number or measured section ties them.
 * **PP 597**. Fig. 14, 240 dpi, 2045 × 2670 px. Fit separate affine functions of (x,y,1) for longitude and latitude. The same longitude ticks are at (423,316), (1461,313), (418,2264), (1455,2262). The latitude ticks are at (215,800), (215,2083), (1786,803), (1790,2093). Maximum fitted residuals are 4 and 26 m. Withheld 116°15′ and 35°55′ ticks on both sides differ by 14–79 m. The scale gives 4.81 km over 332 px against three miles. Dots span about 8 px or 115 m. The close pair 29 and 30 remains distinct on both maps.
 * **OFR 76-173**. Fig. 5, 121 dpi. Fit the same four longitude controls at (192,48), (678,49), (185,712), (673,712) and latitude controls at (93,46), (84,640), (840,49), (834,645). The central ticks agree within about 0.11 km. The 5–4 and 6–4 separations are 11.22 and 1.27 km against 11.0 and 1.2 km on p. 113. A circle spans roughly 0.25 km.
+
+## Section accounting
+
+Count each of the 57 coordinates once. The 34 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections), three further gorge exposures and State 2-14. The other 23 constrain the whole local deposit by interpretation, with seven measurements, four ranges and twelve conditional ceilings. A complete local constraint need not identify individual phases. Of 127 readings, 94 identify individual units, six combine consecutive beds and 27 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
+
+The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51 and [western basin map](western-basins.png) points 1–4 and 25 for sections 52–56. The [Tecopa map](tecopa.png) locates section 57.
+
+[![Station numbers on the regional and local grids](sites.png)](sites.png)
+
+[![Earlier point readings of preserved primary thicknesses, before the early fall contact check](contacts.png)](contacts.png)
 
 ### Reading the California sections
 

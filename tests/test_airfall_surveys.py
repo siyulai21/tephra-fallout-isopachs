@@ -22,7 +22,7 @@ SURVEYS = {
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
     "mocho-pirehueico": (45, 27, 1, 3, 0, 14),
     "mount-st-helens-1980": (294, 180, 20, 6, 0, 7),
-    "taupo-232": (198, 137, 0, 6, 4, 51),
+    "taupo-232": (198, 137, 0, 6, 4, 54),
     "vesuvius-pollena-472": (573, 37, 86, 0, 0, 60),
 }
 
@@ -47,8 +47,8 @@ def test_complete_register_and_fitting_events(slug):
     assert len({(float(r["Lon"]), float(r["Lat"])) for r in reported}) == len(reported)
     assert [r["id"] for r in ledger if r["kind"]] == [r["EvidenceID"] for r in reported]
     expected = {r["id"] for r in ledger if not r["kind"]}
-    if slug == "kikai-akahoya":
-        # Vb has its own occurrence register, separate from the Unit A ledger.
+    if slug in {"kikai-akahoya", "taupo-232"}:
+        # Vb and Tpi have separate occurrence registers outside the original surveys.
         source = data / receipt["occurrence_ledger"]
         assert sha256(source.read_bytes()).hexdigest() == receipt["occurrence_ledger_sha256"]
         extra = read_csv(source)
