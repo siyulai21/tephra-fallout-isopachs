@@ -2,6 +2,8 @@
 
 ## Chūrui-Bansei excavation
 
+The [current occurrence inventory](archive-occurrences.json) retains the [earlier records](archive-sites.json) and adds H19-3.
+
 The [field map and section logs](bansei.md) move H19-1 about 0.55 km east from the label anchor to the excavation. Its 6 cm measurement remains conditional on preservation. H19-3 adds a [separate occurrence](archive-sites.json) at the same map position. Its 12 cm patchy deposit cannot establish a primary thickness. The survey still has 162 sections. [Receipts](iwanai-provenance.json)
 
 ## Discontinuous beds at Kurikoma and Takushin

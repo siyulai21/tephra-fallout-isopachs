@@ -130,6 +130,7 @@ def test_island_logs_and_lower_mageik_revision():
         "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
         "GR-CHIN", "GR-KAL", "G19-02", "G19-11", "G19-12", "G19-13", "G19-14",
         "G19-15", "G19-16", "G19-20", "EB-1912", "APA-NAK",
+        "M13-DOU", "M13-TAK", "M13-UGA", "M13-MID", "M13-WOM", "M13-SPR", "M13-IZH",
         "RW-S31512", "RW-S31514", "RW-S31516", "RW-S31520", "RW-S31530", "RW-S31533", "RW-SH"}
     for key, inches in {"RW-S31512": 4, "RW-S31514": 7, "RW-S31516": 4, "RW-S31520": 6,
                         "RW-S31530": 3, "RW-S31533": 3, "RW-SH": 1}.items():

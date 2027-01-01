@@ -2712,6 +2712,8 @@ def novarupta_survey(reported, phases):
     survey.extend({field: bed[field] for field in reported[0]}
                   for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-", "G19-"))
                   or bed["EvidenceID"] in {"EB-1912", "APA-NAK"})
+    survey.extend({field: bed[field] for field in reported[0]}
+                  for bed in phases if bed["EvidenceID"].startswith("M13-"))
     return survey
 
 
