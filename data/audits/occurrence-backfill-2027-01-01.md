@@ -6,6 +6,8 @@ In the [Atlas](https://siyulai21.github.io/tephra-fallout-isopachs/), choose **A
 
 The linked inventories contain only additional evidence. Each report retains its own ID, source locator, inspection and location confidence. Repeated accounts of a fitted section are kept together where identifiable. Separate specimens, alternative readings and unconfirmed revisits can share or nearly share a point. No contours were sampled. No new thickness, visibility threshold, negative evidence or model constraint was inferred. The registered measurements, bed partitions, fits and validation sets are unchanged.
 
+The additional [Novarupta review](novarupta-1912/NORTH-PACIFIC.md) adds 498 reports to an existing inventory outside the 64. Combined, the two reviews add **1,676 reports for 60 eruptions**.
+
 ## Audit coverage
 
 The eruption link opens the audit folder. Each nonzero count links to the underlying report file. The final column identifies records checked, exclusions and unresolved leads. Where no defensible position could be recovered, the text or original ledger retains the lead without a map marker.

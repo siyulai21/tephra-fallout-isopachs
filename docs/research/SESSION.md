@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[All data](../../data/audits/occurrence-backfill-2027-01-01.md) now includes 1,178 reports from 59 of 64 reviewed audits. Positions can be approximate and assignments can overlap. Check the Ōmuro primary bed beneath reworked material at MOT15-2 before any fit change.
+[All data](../../data/audits/occurrence-backfill-2027-01-01.md) now includes 1,178 reports from 59 of 64 reviewed audits. [Novarupta](../../data/audits/novarupta-1912/NORTH-PACIFIC.md) adds 498 more, including Vancouver, BC. Vancouver, WA remains unresolved. Positions can be approximate and assignments can overlap. Check the Ōmuro primary bed beneath reworked material at MOT15-2 before any fit change.
 
 [Excavations and cores](../../data/audits/excavations-and-cores-2027-01-01.md) add 33 readings, replace three area summaries and move one turbidite to the archive. Seek independent thicknesses north of Lengai and near Rock Garden. Check K1 recovery and CM2 contacts. At [Bishop](../../data/audits/bishop-tuff/field.md), both Stoneman holes show displaced sediment. Seek a core off the fan. Trace the two Wasco horizons before assigning H-35. Keep the five holes in two basins in mind when interpreting the large Joint tail.
 
