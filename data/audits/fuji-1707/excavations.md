@@ -1,5 +1,64 @@
 # Hōei fallout in historical records and excavations
 
+## Subashiri trail and connector road · 1 January 2027
+
+[Koyama (1998), pp. 351–354, Figs. 2–3](https://www.jstage.jst.go.jp/article/kazan/43/5/43_KJ00001052598/_pdf#page=4) · [All ten columns](koyama.csv) · [Observations](excavations.csv) · [Source hashes](speedway/tsuya-provenance.json)
+
+Five exposures have the pale basal pumice and faintly stratified dark scoria described on p. 352. Three reach the ground surface. Two supply minima. The preceding register at `2f5dbc4a164c84f356adad6b1036816624d5dc3a` (phase SHA-256 `f04abb15844ee01f31323dc4c473d80f48350370eff575c8beebdc4416b6eda4`) had 252 sections. The revised survey has 257, comprising 25 measurements, 25 intervals and 207 minima. There are 615 component records, 270 at 96 complete sections and 345 at 161 partial sections.
+
+| Fig. 3 locality | Basal cm | Dark cm | Combined cm | Field check |
+|---|---:|---:|---:|---|
+| 17, trail entrance | 15 | ≥110 | ≥125 | The top 46 pixels contain the dash and block pattern for lahar. Stop at the lower contact of that cover, below both bands. Erosion is possible. |
+| 12, below fifth station | 15 | 179 | 194 | Ground surface, basal pumice over loam and two older scorias. |
+| 11, Ōmuro Sengen shrine | 15 | 133 | 148 | Distinct cut over lava. Surface drawn. |
+| 77, upper connector | 9 | 137 | 146 | Both contacts drawn. The thick dark bed below the loam belongs to an earlier eruption. |
+| 58, lower connector | 7 | ≥32 | ≥39 | Wavy open top without ground symbol. Read the shortest exposed span near x = 541. A centre pick at x = 565 would give about 46 cm combined. |
+
+Koyama's **150–200 cm** on p. 351 summarizes the fifth station area. It agrees approximately with 12 and 11. Including the lahar at 17 gives about 185 cm, within that range, but the legend separates it from primary fallout. The [earlier SU-6 comparison](../fuji-su-6/README.md) used the full cover to distinguish this section. The complete classifications here concern the preserved local stack. Test opening the three surface sections as minima because p. 351 describes erosion on these slopes.
+
+The basal symbol marks pumice, described as greyish white and abundant near the base. [Miyaji et al. (2011), pp. 221–222](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=3) describe a gradational A/B boundary and mixed pumice and scoria in B. Use the same alternatives A, B or A+B as for pale pumice at GSJ 020804-2 and -5. This assumes a whole opening bed can represent the visible package. The graphic alone cannot exclude a contact inside B. Keep the overlying scoria separate and ambiguous. It can include the late part of B and an unresolved set of subsequent units. Test omitting these five sites and the three trail sites as a group. The scoria measurements do not train a named phase.
+
+**Identity checks.** The ledger gives WGS84 distances to the nearest of the 252 earlier positions. HO-069 at 143 m from 17 gives only 3 cm of A. GSJ 732 Table 3, 020804-5 B5, 193 m away, has only 10 cm of pumice above soil. Sheet 020804-1 B5:B8 has 60 cm including 9 cm of pale pumice and three scoria beds. Neither matches the complete logged succession at 17. At 12 the closest MY84-B025 has only A (20 cm), and HO-001 at 296 m has a 149.5 cm partial sum. At 11, TS55-07 lies 110 m away but the 200 cm basaltic layer alone exceeds the entire shrine stack. None shares a field key or matching log. Keep separate with positional uncertainty. Both road cuts are more than 1.29 km from previous sites and approximately 740 m apart, at 1,420 and 1,320 m elevation. Do not import the 340 cm from 090913-2 or the 130 cm of Yu-2 at 58.
+
+No Hōei is drawn at 67, 64, 42 or 36. At 28 the author explicitly reports it missing. There is no detection threshold or proof of retention. The 150 cm at 28 and open bases at 71 and 75 refer to older scoria. The lava at 37, 41, 74, 92 and 94, the northwestern sections and unkeyed dots in Fig. 2 supply no Hōei depth.
+
+### Checking the figures
+
+I checked the text, profiles, GSJ workbooks and station comparisons before scaling. No station table with individual Hōei depths or surveyed fixes was found. Reuse [Fig. 2 controls and registration](../fuji-su-7/README.md#reading-sb-a-by-locality), after checking each symbol against the original. The 5 km bar spans 254.5 pixels. In EPSG 6676, (x,y) = (0.0509 E − 680.7410136, −0.0509 N − 2887.9288081). The greatest withheld error is 437 m. The eastern cuts lie beyond the controls. Geographic precision is for replay.
+
+Use the linked private replay for the numbered map and site enlargements. Keep copyrighted images local. For Fig. 3 on PDF page 5, use its `columns.png` (3 pixels per point, crop 81, 60, 418, 490). The 2, 1 and 0 m ticks are at y = 1077, 1155 and 1233. I checked line centres visually and with horizontal intensity profiles at the listed column centres. Measure downwards from the top left. Round each component to the nearest cm and add once. Low and High vary the two outer picks by one pixel each and use scale lengths 158 and 154, respectively, rounding outwards. These describe reading sensitivity on the visible span alone. No observation error or finite ceiling on an incomplete deposit follows.
+
+Run after [the SU-7 replay](../fuji-su-7/check_maps.py) from the project root to label the profiles and save unmarked details.
+
+```python
+import csv
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+out = Path("/tmp/su7-review")
+base = Image.open(out / "columns.png").convert("RGB")
+marked = base.copy()
+ink = ImageDraw.Draw(marked)
+with open("data/audits/fuji-1707/koyama.csv", encoding="utf8") as stream:
+    for row in csv.DictReader(stream):
+        x = int(row["Column_x"])
+        loc = row["Loc"]
+        if row["SectionID"]:
+            t, c, b = (float(row[k]) for k in ("Top_y", "Contact_y", "Base_y"))
+            assert round((b-c)*200/156) == int(row["Pumice_cm"])
+            assert round((c-t)*200/156) == int(row["Scoria_cm"])
+            for y in (t, c, b):
+                ink.line((x-46, y, x+46, y), "red", 1)
+        else:
+            t, b = 134, 360
+        ink.text((x-12, t-18), loc, fill="blue", stroke_width=1, stroke_fill="white")
+        clip = base.crop((x-58, int(t)-60, x+58, int(b)+36))
+        clip.resize((clip.width*4, clip.height*4)).save(out / f"Ho-{loc}.png")
+marked.save(out / "Ho-columns.png")
+```
+
+**Other searches.** CiNii searches included 須走口馬返, 富士山 山中林道, 富士山 小富士林道, 宝永スコリア 発掘調査, 宝永テフラ ボーリング and 宝永噴火 古文書. Crossref searches included Subashiriguchi, Takamarubi, Lake Yamanaka, Hoei 1707, thickness, scoria and measured ash fall. [Yamamoto et al. (2016), stops 1–2](https://doi.org/10.5575/geosoc.2016.0036) describe crater pumice and the Tarōbō cover over older scorias, with older exposures increasingly buried by slush flows. Neither stop supplies another width. [Hattori and Nakanishi, Tozan-Hongu-Ki](https://doi.org/10.4294/zisin.2017-17) yielded no identified section depth. The Iisaku record (10.4294/zisin.2017-6), Wakamiya Ōji no. 242 (10.24484/sitereports.147905) and Araku (10.24484/sitereports.21786) returned server errors. A measured primary contact at any of these localities would warrant reopening the comparison.
+
 ## Named village depths · 30 December 2026
 
 The [second village review](village-returns.md#named-villages-without-a-terminal-date) adds 42 partial sections. Of 605 phase rows at 252 sections, 341 rows belong to the 159 partial sections. The survey has 22 measurements, 25 intervals and 205 minima. The cited accounts give no new phase contacts.

@@ -566,13 +566,44 @@ def test_shibushi_walls_preserve_separate_eruption_intervals():
     assert endpoints(satsuma["GSJ-1A-18"][0]) == (12, 12)
 
 
+def test_kajikibori_shared_walls_and_separate_falls():
+    positions = {}
+    for slug, prefix, count in (
+        ("sakurajima-tenpyo-hoji", "P4", 2), ("sakurajima-p7", "P7", 7),
+        ("kikai-akahoya", "KA", 17), ("sakurajima-p13", "P13", 14),
+        ("sakurajima-satsuma", "P14", 7),
+    ):
+        groups = sections(slug)
+        survey = expanded_rows(slug)
+        cuts = {key for key in groups if key.startswith(prefix + "-KJ")}
+        assert len(cuts) == count
+        if prefix == "P7":
+            existing, = groups["P7-KAJI"]
+            assert positions["T07S"] == (existing["Lon"], existing["Lat"])
+        if prefix == "KA":
+            assert "KA-KAJI" not in groups
+        for key in cuts:
+            bed, = groups[key]
+            xy = bed["Lon"], bed["Lat"]
+            assert positions.setdefault(key.split("-KJ")[1], xy) == xy
+            if prefix in {"KA", "P14"}:
+                assert bed["Kind"] == "interval" and bed["SectionCompleteness"] == "partial"
+                if prefix == "KA":
+                    assert key not in survey
+                else:
+                    assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", bed["Lower_cm"])
+            else:
+                assert bed["Kind"] == "upper_limit" and bed["SectionCompleteness"] == "complete"
+                assert endpoints(bed) == endpoints(survey[key])
+    assert len(positions) == len(set(positions.values())) == 23
+
+
 def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
     osumi = read(DATA / "sources/sakurajima-satsuma/osumi.csv")
-    primary, = groups["P14-KAJI"]
-    assert (primary["EvidenceID"], primary["Thickness"]) == ("P14-KAJI-b", "10")
-    for key, floor in (("P14-KAJI", "10"), ("GSJ-1A-01", "11")):
+    assert "P14-KAJI" not in groups and "P14-KAJI" not in survey
+    for key, floor in (("P14-KJT14", "23"), ("GSJ-1A-01", "11")):
         assert groups[key][0]["SectionCompleteness"] == "partial"
         assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", floor)
     for key, limits in (("P14-NISC3", (15, 25)), ("P14-MNUC5", (34, 43)), ("P14-NHBG8", (0, 63))):
@@ -899,6 +930,9 @@ def test_kikai_components_and_distal_markers():
     assert [endpoints(bed) for bed in groups["KA-KAWA-A"]] == [(5, 5), (20, 50)]
     assert {r["SectionCompleteness"] for r in groups["KA-KAWA-A"]} == {"partial"}
     osumi = read(DATA / "audits/kikai-akahoya/osumi.csv")
+    assert "KA-KAJI" not in groups
+    osumi = [r for r in osumi if r["SectionID"] != "KA-KAJI"]
+    osumi.extend(read(DATA / "audits/kikai-akahoya/kajikibori.csv"))
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -2287,7 +2321,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Phases"], b["SequenceScope"]) == ("early-fall", "phase_subset")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 163, 22)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 119, 17), ("fuji-1707", 168, 25)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}

@@ -1,5 +1,9 @@
 # Satsuma ash in the Kagoshima excavations
 
+## [Kajikibori sections](../kajikibori.md)
+
+The register now has 316 readings in 251 sections, 211 complete and 40 partial. The survey has 249 positions. Seven separate basal IXb intervals replace the earlier 10 cm standard column described below. Only their lower endpoints constrain the survey. [Model checks](../kajikibori-checks.md)
+
 ## Sekiyama-nishi, Karao and Karimata · 1 January 2027
 
 The [register](../../inputs/sakurajima-satsuma-phases.csv) has 310 readings in 245 sections, 211 complete and 34 partial. The [survey](../../inputs/sakurajima-satsuma-expanded-reported.csv) has 243 positions. Eleven local IX readings replace the one Sekiyama-nishi site summary. Keep the [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/659807f5c92ad922ae5d764da642068af4b82711/data/inputs) as the alternative. Neither these columns nor the [Bunmei sections](../sakurajima-bunmei/kiriki.md) divide the regional eruptive pulses.

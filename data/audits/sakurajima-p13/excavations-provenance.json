@@ -2,14 +2,14 @@
   "cases": {
     "principal": {
       "definition": "Sakurajima Takatoge 3 (P13), Kitadake, primary fall units P13a, P13b and P13c.",
-      "sha256": "14d229875ea567780e5be1fb2c1a1fd3f41945fccfe05ac2cb36a94225cc3b5f"
+      "sha256": "894cfda685809ca7d80753874d078d52b6ff5085d560ec2e06f65aacbe3d9c09"
     }
   },
-  "fitting_sha256": "7f230a846a6dff49814c6a83344b3c2026a2000f386b1ae13c738ade8c6f8c70",
-  "rows_fitted": 83,
-  "distinct_fitted_coordinates": 83,
+  "fitting_sha256": "b69a40776e961e4504d8f26311adb55f28fd7e8ffdd0f85b6cebfdf9def32e36",
+  "rows_fitted": 97,
+  "distinct_fitted_coordinates": 97,
   "reported_events": {
-    "upper_limit": 5,
+    "upper_limit": 19,
     "measurement": 76,
     "lower_limit": 2
   },
@@ -21,11 +21,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 81,
+      "complete": 95,
       "partial": 2
     },
     "phase_rows": {
-      "complete": 86,
+      "complete": 100,
       "partial": 2
     }
   },
@@ -60,11 +60,11 @@
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0018-1.pdf": "9bb6d162721bbef4595b23b4e0d35dc7f206954a2c9a87296493a679a5f2659e",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0019-1.pdf": "8dbf24bbaa763b2665ca7c2644de13306c40e16ed4c129079d5b0e4dbe7080af",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0025.pdf": "ef123ff5a19bbc253ccb5a655671d1214970c418cbc9305905595b520e299569",
-    "sources/sakurajima-p13/excavations.csv": "be4857870b5d91c8a627b3561661a6eeff9db3aae9732015f45b0cf6ff952ddf"
+    "sources/sakurajima-p13/excavations.csv": "7c26ef029d4e5ea7b3a4569e119aa8b22dc33fe01d293322bc238618513f36dc"
   },
   "files": {
-    "inputs/sakurajima-p13-reported.csv": "14d229875ea567780e5be1fb2c1a1fd3f41945fccfe05ac2cb36a94225cc3b5f",
-    "inputs/sakurajima-p13-phases.csv": "4073e7188508cc604016d8310482806723c24ff7435c2a89df57772b625dcc36",
+    "inputs/sakurajima-p13-reported.csv": "894cfda685809ca7d80753874d078d52b6ff5085d560ec2e06f65aacbe3d9c09",
+    "inputs/sakurajima-p13-phases.csv": "0eb752675ae74d13aa5f8b53c6190e683f39dfbadf1a4a0378815d99b97736e8",
     "audits/sakurajima-p13/stations.csv": "990f13eba162b9a64d17e982fb107ac7d1d30d9a341bc971c4ce85a25d9f22f0",
     "audits/sakurajima-p13/logs.csv": "8cf57b059c6603f8f45c5a1134a79eec56c9d9f06d52211f05d4a07a3a60fb7e",
     "audits/sakurajima-p13/overlay.csv": "be4b53191ec67bf5973015cf1b9f8b6905d642005d814484bb88a75ea20f1a78",
@@ -76,26 +76,28 @@
     "audits/sakurajima-p13/cards-4.webp": "14c9afc3ec1e9e43ae183e90567749150ba453c04a17951b5281e4f8f3309b14",
     "audits/sakurajima-p13/detail.webp": "373dc24fa4387a03ff4e4a23ecfb1e039ce8338e3457cf9e9dab554b75ea39d4",
     "audits/sakurajima-p13/stations.webp": "dc78c6ad7ad50ed31da5f9b4aab7448b4597a441c34b929af7344b93e37e7563",
-    "inputs/sakurajima-p13-fitting.csv": "7f230a846a6dff49814c6a83344b3c2026a2000f386b1ae13c738ade8c6f8c70",
-    "sources/sakurajima-p13/excavations.csv": "be4857870b5d91c8a627b3561661a6eeff9db3aae9732015f45b0cf6ff952ddf",
-    "audits/sakurajima-p13/excavations.md": "184d1080f1a1fc5a9a0a10c2556713ef513b38d9dad85c30321c6d5aee976f1b",
-    "audits/sakurajima-p13/provenance.json": "cb4bffd0a974aa3fcf0b3ff8b3557990abcea9dd7a59e39b57d97a6ca3ecc5fa"
+    "inputs/sakurajima-p13-fitting.csv": "b69a40776e961e4504d8f26311adb55f28fd7e8ffdd0f85b6cebfdf9def32e36",
+    "sources/sakurajima-p13/excavations.csv": "7c26ef029d4e5ea7b3a4569e119aa8b22dc33fe01d293322bc238618513f36dc",
+    "audits/sakurajima-p13/excavations.md": "478d8d4134d0ee74aef5e9fdd99def5b956786a0bfc5f65bc3729499c2993155",
+    "audits/sakurajima-p13/provenance.json": "cb4bffd0a974aa3fcf0b3ff8b3557990abcea9dd7a59e39b57d97a6ca3ecc5fa",
+    "audits/kajikibori.md": "faed2213d8ad0d6aaa6e77ac5ef1ef9f30f99ce19936a4038132b763eaa84249",
+    "audits/sakurajima-p13/archive-sites.json": "a1c0994292595da5cf04657c89443801d570bdf9707ecb0e0e21452a30ff5e73"
   },
-  "previous_revision": "9e653aa23d84b60151911f5a9100dea7180019c7",
-  "previous_audit": "audits/sakurajima-p13/provenance.json",
+  "previous_revision": "2f5dbc4a164c84f356adad6b1036816624d5dc3a",
+  "previous_audit": "audits/sakurajima-p13/excavations-provenance.json",
   "prior_sha256": {
-    "inputs/sakurajima-p13-reported.csv": "65aea8210f19aec085c7b51dae4d4718330eef932e5af3b64831266602c9ec1e",
-    "inputs/sakurajima-p13-fitting.csv": "a50a5aabcd5a9f7602326a4113eba0daa5041c01434822f72bd2244f5921a881",
-    "inputs/sakurajima-p13-phases.csv": "ece6f299c024e91cbca2b0f6964839f9079812656effeffdf0cf7bf4bc37548b"
+    "inputs/sakurajima-p13-reported.csv": "14d229875ea567780e5be1fb2c1a1fd3f41945fccfe05ac2cb36a94225cc3b5f",
+    "inputs/sakurajima-p13-fitting.csv": "7f230a846a6dff49814c6a83344b3c2026a2000f386b1ae13c738ade8c6f8c70",
+    "inputs/sakurajima-p13-phases.csv": "4073e7188508cc604016d8310482806723c24ff7435c2a89df57772b625dcc36"
   },
   "accounts": "audits/sakurajima-p13/excavations.md",
   "ledger": "sources/sakurajima-p13/excavations.csv",
-  "ledger_sha256": "be4857870b5d91c8a627b3561661a6eeff9db3aae9732015f45b0cf6ff952ddf",
+  "ledger_sha256": "7c26ef029d4e5ea7b3a4569e119aa8b22dc33fe01d293322bc238618513f36dc",
   "phase_register": "inputs/sakurajima-p13-phases.csv",
-  "phase_sha256": "4073e7188508cc604016d8310482806723c24ff7435c2a89df57772b625dcc36",
-  "phase_rows": 88,
+  "phase_sha256": "0eb752675ae74d13aa5f8b53c6190e683f39dfbadf1a4a0378815d99b97736e8",
+  "phase_rows": 102,
   "section_counts": {
-    "complete": 81,
+    "complete": 95,
     "partial": 2
   },
   "principal_limits": [
@@ -113,6 +115,76 @@
       "evidence_id": "P13-24",
       "interpreted_upper_cm": 24,
       "derivation": "Kagoshima Prefectural Archaeological Center (2012), report 173, p. 168, Table 2. GSJ 737 V22, site proxy. Both VI (10 cm) and richer VII (14 cm) carry P13 between primary Akahoya Vc and VIII (P14). Conditional same-area mean ceiling from full enclosing soil assuming retention and compatible packing."
+    },
+    {
+      "evidence_id": "P13-KJW05",
+      "interpreted_upper_cm": 60,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 16, Fig. 3, wall 5. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=1420 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P13-KJW10",
+      "interpreted_upper_cm": 56,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 18, Fig. 5, wall 10. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=1100 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P13-KJW11",
+      "interpreted_upper_cm": 66,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2010), report 154, pp. 13–14 and 18, Fig. 5, wall 11. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=570 px. H46001-2-0154."
+    },
+    {
+      "evidence_id": "P13-KJT01D",
+      "interpreted_upper_cm": 51,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 11, Fig. 6, 1T-2 S. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=2460 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT02",
+      "interpreted_upper_cm": 56,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 12, Fig. 7, 2T-1. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=640 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT05",
+      "interpreted_upper_cm": 58,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 13, Fig. 8, 5T-2. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=967 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT06",
+      "interpreted_upper_cm": 51,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 13, Fig. 8, 6T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=2080 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT07D",
+      "interpreted_upper_cm": 56,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 14, Fig. 9, 7T-3. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=1970 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT08",
+      "interpreted_upper_cm": 56,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 15, Fig. 10, 8T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=1215 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT12",
+      "interpreted_upper_cm": 58,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 16, Fig. 11, 12T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=500 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT14",
+      "interpreted_upper_cm": 55,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 16, Fig. 11, 14T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=768 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT15",
+      "interpreted_upper_cm": 59,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 16, Fig. 11, 15T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=1400 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT18",
+      "interpreted_upper_cm": 59,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 17, Fig. 12, 18T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=670 px. H46001-2-0183."
+    },
+    {
+      "evidence_id": "P13-KJT21",
+      "interpreted_upper_cm": 50,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2015), report 183, pp. 7 and 17, Fig. 12, 21T. All of VIIa and VIIb, allowing for scattered P13 and uncertainty in its base. Conditional on local retention. Grid proxy, x=670 px. H46001-2-0183."
     }
   ]
 }

@@ -2,7 +2,13 @@
 
 [Changed records](../../sources/sakurajima-p7/excavations.csv) · [Survey](../../inputs/sakurajima-p7-reported.csv) · [Phase register](../../inputs/sakurajima-p7-phases.csv) · [Source hashes and counts](excavations-provenance.json) · [Original station audit](README.md)
 
-The updated survey contains **36 sections** and the register has **37 rows**. The field reports support 2 new conditional upper limits. The limits concern the full local P7 fall, including fines. No individual eruptive phases can be resolved here.
+## [Kajikibori sections](../kajikibori.md)
+
+The register now has 44 rows in 43 sections. Seven further cuts constrain P7 and the existing sample uses its trench position. [Model checks](../kajikibori-checks.md)
+
+### Earlier inventory
+
+The previous survey contained **36 sections** and the register had **37 rows**. The field reports support 2 new conditional upper limits. The limits concern the full local P7 fall, including fines. No individual eruptive phases can be resolved here.
 
 ## What the limits mean
 
@@ -22,7 +28,7 @@ IVa humic soil (10 cm) and IVb yellow-brown soil (20 cm) both carry P7. Cover II
 
 ### P7-KAJI · Kajikibori 加治木堀遺跡 · ≤ 55 cm
 
-Probable P7, possible P5. Scaled across IIe (sparse yellow pumice) and III (P7-bearing) between IId and IV at the sample, including pick allowance. Site abstract, Tokyo datum converted to WGS84. 130.924055° E, 31.498231° N.
+Probable P7, possible P5. Scaled across IIe (sparse yellow pumice) and III (P7-bearing) between IId and IV at the sample, including pick allowance. The [grid tie](../kajikibori.md) supersedes the site proxy with 7T-1.
 
 [Kajikibori, report 183, p. 7 (PDF 16), §2 and Table 2](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=16) gives 20 cm for III in the standard column, although the prose says about 10 cm, also the order of magnitude in [report 154, p. 13](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=30). The table also gives 10 cm of overlying IIe with sparse yellow pumice. Together they would permit a 30 cm ceiling for that standard column if retained. The surrounding dark soils separate this package from IIb (probably P4) above and V (Ikeda) below. The reports document variable development and local disturbance. Prefer the wall with a specific sample and both contacts clear of roots.
 
@@ -30,7 +36,7 @@ In [Fig. 9, p. 14 (PDF 23), 7T-1](https://www.jomon-no-mori.jp/old/pdf_data/H460
 
 [Palyno Survey, report 183, pp. 32–34, §2, Table 10 and Figs. 33–34](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=41) identifies probable fallout in the trench 7 sample. Slightly altered yellow-orange pumice (2–7 mm) concentrates over about 12 cm in a roughly 20 cm sample block. Neither dimension fixes the bed contacts. Glass n 1.511–1.515 and orthopyroxene γ 1.707–1.712 allow Sz-5 or Sz-7. On p. 34 the investigators favour Sz-7 by stratigraphy above Ikeda and the more northerly dispersal of Sz-5. Sz-6 has a restricted distribution. Retain the alternative correlation and drop this row if P5 is preferred.
 
-Use the [report abstract, PDF 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=5) location checked against [154, PDF 7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=7). Tokyo datum 130°55′35″ E, 31°29′41″ N transformed from EPSG:4301 to EPSG:4326 with the Bessel ellipsoid and geocentric offsets −146.414, +507.337, +680.507 m. Use the site proxy for the roughly 500 m corridor. This is about 0.71 km southwest of the separate 野方前段 B excavation. Do not locate the sample to survey precision or count the two reports separately.
+Use the [report abstract, PDF 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0183.pdf#page=5) location checked against [154, PDF 7](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0154.pdf#page=7). Tokyo datum 130°55′35″ E, 31°29′41″ N transformed from EPSG:4301 to EPSG:4326 with the Bessel ellipsoid and geocentric offsets −146.414, +507.337, +680.507 m. These were the earlier proxy coordinates for the roughly 500 m corridor. That proxy is about 0.71 km southwest of the separate 野方前段 B excavation. Do not locate the sample to survey precision or count the two reports separately.
 
 ## Other checks
 
