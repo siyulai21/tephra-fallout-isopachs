@@ -1,6 +1,6 @@
 # Bishop Tuff, Long Valley caldera
 
-[Lake Tecopa measured sections](western-basins.md#reheis-measured-sections) add the 20–30 cm range at McLain Park and a conditional 125 cm ceiling south of Shoshone. The archive now holds **211 reports** after promoting B7 and recording 12 further localities.
+[Lake Tecopa measured sections](western-basins.md#reheis-measured-sections) add the printed 20–30 cm range at McLain Park and an interpreted 80–125 cm range south of Shoshone. The archive now holds **211 reports** after promoting B7 and recording 12 further localities.
 
 [Western section checks](western-basins.md#walker-lake-marble-creek-and-wasco) previously brought the archive to **200 reports**. The new Marble Creek lens is reworked. The Schurz scarp and conflicting Wasco locations leave the 57 fitted sections unchanged.
 

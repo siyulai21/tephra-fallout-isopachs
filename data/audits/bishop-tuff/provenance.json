@@ -1,11 +1,11 @@
 {
   "cases": {
     "principal": {
-      "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions. At Lake Tecopa include the B15 interval and altered B7 bed ceiling.",
-      "sha256": "63598e2897541c16d2be158520a4d4eff7a602dae639709c85efc8673af71d31"
+      "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions. At Lake Tecopa include the B15 field interval and the scaled B7 interval under limited redistribution.",
+      "sha256": "a045b1c656a483c82790d9fb0634fad28d291ef874f7b9f343d74e5f50994e2a"
     }
   },
-  "fitting_sha256": "09c7d34c129d7912a719d7465fe724970f713beb697e57acdf9d5e4dc9e1cb02",
+  "fitting_sha256": "3f7f58b3cd359a76694f9ff4bcbb55102fe5ea670461a7c8b2f5c6ca04dce458",
   "rows_fitted": 59,
   "distinct_fitted_coordinates": 59,
   "phase_units": [
@@ -27,8 +27,8 @@
   "reported_events": {
     "lower_limit": 34,
     "measurement": 7,
-    "interval": 5,
-    "upper_limit": 13
+    "interval": 6,
+    "upper_limit": 12
   },
   "vent_lonlat": [
     -118.841182,
@@ -106,11 +106,6 @@
       "evidence_id": "SB79-36",
       "interpreted_upper_cm": 220,
       "basis": "Starkey & Blackmon (1979), USGS PP 1061, DOI 10.3133/pp1061, Table 1 p. 7, 36A–D, Figs. 1 and 16. Tuff B is 2.4 m thick including a 20 cm clay parting. Ceiling assumes the parting is nonfall and the remaining package retains local fallout despite mixing and alteration. Bishop tie per Hillhouse (1987), DOI 10.3133/i1728, Table 1."
-    },
-    {
-      "evidence_id": "RT-B7",
-      "interpreted_upper_cm": 125,
-      "basis": "Reheis, Caskey, Bright, Paces, Mahan & Wan (2020), GSA Bulletin, DOI 10.1130/B35282.1, Table 1, Fig. 6, T09-9 (B7). Altered Bishop bed between silty muds. Scaled ~102 cm plus graphical allowance. A 125 cm ceiling assumes retention of the fall despite alteration and any local redistribution. Table DR1, DOI 10.1130/2020016, rows 63–64."
     }
   ],
   "source_sha256": {
@@ -206,9 +201,9 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN300%27&outFields=%2A&outSR=4326&f=geojson": "71ac4a817ed162c96ce8654b43b9fe564be21c8374ea5084be9efb44e602118a"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "63598e2897541c16d2be158520a4d4eff7a602dae639709c85efc8673af71d31",
-    "inputs/bishop-tuff-phases.csv": "a9c5129827c8535894ce0f9c971e83f25fc43a98493274961076df39a98aa608",
-    "audits/bishop-tuff/register.csv": "a1a336c72f5b9be89654d1ef31bd904740b0df758495414da057e9d6f6e873e4",
+    "inputs/bishop-tuff-reported.csv": "a045b1c656a483c82790d9fb0634fad28d291ef874f7b9f343d74e5f50994e2a",
+    "inputs/bishop-tuff-phases.csv": "90544ee3f5fe61b3cb87768667b5e47c3d40cbf794f880fa812e490234def12d",
+    "audits/bishop-tuff/register.csv": "b4ae5dce824300551322647b42c56eef3168911b8be712c78ba9389fcf7dfa3e",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
     "audits/bishop-tuff/archive-sites.json": "979a38f096f8f3c0339760d410839dac87a9b1f4e974b3c34e54f4c8efe9382a",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
