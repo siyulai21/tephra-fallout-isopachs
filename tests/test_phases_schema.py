@@ -469,6 +469,41 @@ def check_section_counts(slug, groups):
     assert Counter(r["SectionCompleteness"] for b in groups.values() for r in b) == counts["phase_rows"]
 
 
+def test_tecopa_reheis_sections_keep_separate_range_evidence():
+    beds = sections("bishop-tuff")
+    survey = expanded_rows("bishop-tuff")
+    for key, bounds in (("RT-B7", (80, 125)), ("RT-B15", (20, 30))):
+        bed, = beds[key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["Phases"] == "undifferentiated"
+        assert endpoints(bed) == endpoints(survey[key]) == bounds
+    assert beds["RT-B7"][0]["Lat"] != beds["RT-B15"][0]["Lat"]
+
+
+def test_kyushu_excavations_share_grid_ties_across_eruptions():
+    kika = sections("kikai-akahoya")
+    aira = sections("aira-osumi")
+    sueyoshi = sections("sakurajima-p11")
+    satsuma = sections("sakurajima-satsuma")
+    for prefix, beds, key, count in (
+        ("KA-TJ", sueyoshi, "P11-", 9), ("KA-FR", satsuma, "P14-", 3),
+    ):
+        shared = {k[3:] for k in kika if k.startswith(prefix) and key + k[3:] in beds}
+        assert len(shared) == count
+        for cell in shared:
+            ash, = kika["KA-" + cell]
+            pumice, = beds[key + cell]
+            assert (ash["Lon"], ash["Lat"]) == (pumice["Lon"], pumice["Lat"])
+    top, = kika["KA-FRHAYA"]
+    base, = aira["AT-HAYA"]
+    assert (base["Phases"], base["Kind"], base["Limit_cm"], base["SectionCompleteness"]) == (
+        "AT1", "lower_limit", "42", "partial")
+    assert (base["Lon"], base["Lat"]) == (top["Lon"], top["Lat"])
+    assert endpoints(kika["KA-TJE6"][0]) == (11, 25)
+    assert endpoints(sueyoshi["P11-TJE6"][0]) == (17, 31)
+    assert expanded_rows("sakurajima-p11")["P11-TJE6"]["Limit_cm"] == "17"
+
+
 def test_sekiyama_wall_contacts_and_positions():
     floors = {"P14-SNG4": "2", "P14-SNG5": "1", "P3-SNG8": "34", "P11-SNE3": "17"}
     positions = {}
@@ -949,6 +984,11 @@ def test_kikai_components_and_distal_markers():
         assert {(b["Lon"], b["Lat"]) for b in groups["KA-UTU" + cell]} == {(ash["Lon"], ash["Lat"])}
     assert p14["P14-UTUF6"][0]["Limit_cm"] == "13"
     osumi.extend(utoue)
+    excavations = read(DATA / "audits/kikai-akahoya/nakatsuno.csv")
+    assert len(excavations) == len({r["SectionID"] for r in excavations}) == 40
+    assert all(r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"
+               for r in excavations)
+    osumi.extend(excavations)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -4981,7 +5021,7 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert [r["Limit_cm"] for r in mamaku] == ["20", "40", "30", "70", "15"]
     assert all(r["SectionCompleteness"] == "partial" for r in mamaku)
     waikato = read(DATA / "audits/taupo-oruanui/waikato.csv")
-    assert [r["Limit_cm"] for r in waikato] == ["15", "7", "10", "7", "15", "10"]
+    assert [r["Limit_cm"] for r in waikato] == ["18", "7", "10", "7", "15", "10", "6", "7", "12", "10", "25"]
     assert all(r["Kind"] == "lower_limit" and r["SectionCompleteness"] == "partial" for r in waikato)
     additions = waipara + poukawa + iodp + rock_garden + sandiford + mamaku + waikato
     assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
@@ -6032,7 +6072,7 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
         {"P11-129", "P11-KIRI-T1", "P11-SNE3"} | {r["SectionID"] for r in tateyama + karimata}
-        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT"))})
+        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT", "P11-TJ"))})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths

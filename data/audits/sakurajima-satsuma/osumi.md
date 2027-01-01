@@ -1,5 +1,7 @@
 # Satsuma ash in the Kagoshima excavations
 
+[Kanoya and Kinpō walls](../kikai-akahoya/nakatsuno.md) add three covered beds and three remnant lenses. Use the remnant lower bounds once each in the survey. The register has 326 readings at 261 sections (217 complete, 44 partial) and 259 survey positions. [Additional reports](archive-sites.json) include mixed and tentatively assigned ash.
+
 ## [Utoue, Shibushi](../kikai-akahoya/utoue.md)
 
 Three bounded VII bands and one exposed minimum in walls 3–5 raise the register to 320 readings at 255 sections (214 complete, 41 partial) with 253 survey positions. The shared wall audit gives the position and contacts for each reading. No individual P14 pulse is resolved.

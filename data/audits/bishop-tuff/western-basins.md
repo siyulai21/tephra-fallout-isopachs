@@ -33,16 +33,54 @@ The log records **bottom depths**. Check the 0.75 ft gravelly surface unit again
 * **Competing base.** Sarna-Wojcicki, Meyer, Wan & Soles, §5.2 (especially PDF 214), describe an extensive Bishop-like interval, samples OL92-1021–1030 from 303.94 to 320.01 m. They propose first arrival near 320 m on the basis of the mineral-rich basal sample, with 20% biotite and 20% feldspar plus quartz. The adjacent analyses at about 308.4 and 311.08 m do not sample the 61 cm bed itself. Smith logs intervening sand and silt, a separate tephra at 311.01–311.69 m and deeper sediment. Do not sum these. [Sarna-Wojcicki, Meyer & Wan (1997), abstract](https://doi.org/10.1130/0-8137-2317-5.79) subsequently put the composite base at 309.2 m and the top at 298.6 m, including wind and water redeposition. This favors the shallower base. It leaves the primary fraction uncertain. The [secondary metre estimate](https://doi.org/10.1016/j.quageo.2010.08.003) still needs checking against the full 1997 chapter.
 * **Different hole.** O.L. 858.5 in the 1953 hole contains disseminated, possibly reworked, tentative Bishop glass at 261.66 m, below Lava Creek B at about 234 m (§5.2, PDF 215 and p. 233). Smith, §2.0 and Fig. 1B, places that hole about 2 km NE. For display only, project 2 km at 45° from OL-92. Keep the two holes separate.
 
-**Position.** Smith §2.0, Woolfenden p. 78 and [Neotoma 20977, collection notes](https://api.neotomadb.org/v2.0/data/downloads/20977) put the drill site 140 m west and 420 m north of the SE corner of sec. 9, T18S R37E, Mount Diablo. In [BLM PLSS layer 2](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2), township CA210180S0370E lacks that lake-bed corner. Extend the nominal grid from two controls using WGS84 geodesics, north then east, with 1 mile = 1609.344 m.
+**Drill position.** [Smith & Bischoff (1997), project abstract, second paragraph](https://www.usgs.gov/publications/core-ol-92-owens-lake-project-rationale-geologic-setting-drilling-procedures-and) ([GSA Special Paper 317](https://doi.org/10.1130/0-8137-2317-5.1)) reports **36°22.85′ N, 117°57.95′ W** for OL-92. Converting decimal minutes gives **36.380833, −117.965833**. Use this project position for the deeper hole. The authors do not specify a datum or separate the adjacent collars. The printed 0.01′ resolution corresponds to about 19 m north–south and 15 m east–west. The last decimal places permit replay only. Allow additional uncertainty for the missing datum and collar separation.
+
+**Independent check.** Smith §2.0, Woolfenden p. 78 and [Neotoma 20977, collection notes](https://api.neotomadb.org/v2.0/data/downloads/20977) put the drill site 140 m west and 420 m north of the SE corner of sec. 9, T18S R37E, Mount Diablo. In [BLM PLSS layer 2](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2), township CA210180S0370E lacks that lake-bed corner. Extend the nominal grid from two controls using WGS84 geodesics, north then east, with 1 mile = 1609.344 m.
 
 | Surveyed SW corner (longitude, latitude) | North, east including offsets (m) | Estimated drill position |
 |---|---|---|
 | Sec. 7 (−118.019492, 36.376696) | 420, 4688.032 | −117.967245, 36.380469 |
 | Sec. 34 (−117.966275, 36.318244) | 6857.376, −140 | −117.967835, 36.380041 |
 
-Both estimates agree within 75 m. Use **36.3803° N, 117.9675° W**, about 158.4 km from the reference vent, and allow roughly 0.5 km for projection across unsurveyed ground. Litwin et al. quote approximately 36°22′50″ N, 117°57′40″ W, about 570 m east. Retain the field team’s offset construction and test that alternate point.
+Both estimates agree within 75 m. The project position lies 161 m ENE of the previous 36.3803° N, 117.9675° W proxy, inside its ~0.5 km projection uncertainty and 425 m from Litwin’s approximate 36°22′50″ N, 117°57′40″ W. The WGS84 geodesic from the reference vent changes from 158.425 to 158.447 km. Compare with [the previous fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/69d90302a/eruptions/bishop-tuff) on the same sections and holdouts. Keep the 61 cm log and all its qualifications fixed.
+
+Reproject the separate 1953 display point from the new position to 36.394° N, 117.950° W. The regional map in [Smith & Pratt (1957), Fig. 1](https://doi.org/10.3133/b1045a) and their Plate 1 core log do not give a more precise collar. Retain roughly 1 km uncertainty and no modeled thickness.
+
+## Reheis measured sections
+
+[Reheis et al. (2020)](https://doi.org/10.1130/B35282.1), Table 1 (advance PDF leaves 7–8), Figs. 6–7, 9 and the Bishop lake discussion, compared with [Table DR1](https://doi.org/10.1130/2020016). The table supplies a width that the ostracode spreadsheet alone did not resolve. No phase partition is visible.
+
+**B15 / T09-11.** Adopt the printed 20–30 cm at McLain Park (35.8626° N, 116.2998° W, 441.1 m). The Bishop bed is thinly bedded with minor deformation in its upper 5–10 cm. The possibly ripple-bedded material at this cut is underlying sand. The authors describe shallow water, local waves and downslope transport elsewhere. Treat this as a complete local range conditional on limited redistribution and compaction. The deformed cap need not be secondary. Subtracting 5–10 cm would impose an unobserved basal thickness. Test a 30 cm ceiling and omission.
+
+Table DR1 row 155 confirms the B15 position. The upper L17 segment in Fig. 6 reaches the Lava Creek ash at 451.6 m, about 36 m west (T09-11B onward, DR1 rows 156–163). Do not stack the two localities. Hillhouse 6 is only 103 m away within map error, but reports a magnetic offset. No second fitted value there. Site 36 is over 1.5 km away.
+
+**B7 / T09-9.** Use **80–125 cm** as a graphical range for undivided fallout, conditional on little net redistribution or change of bulk volume. Table DR1 rows 63–64 locate the section (35.946562° N, 116.269413° W). They place ostracode samples 10 and 20 cm below the ash. These offsets measure sediment below the bed. Both ash contacts are visible in Fig. 6. Nearby SG68-8 and SB79-22 remain archive reports.
+
+**B7 and transport.** Reheis et al. do not identify downslope reworking at B7. In Fig. 6, the ripple-bedded base at this station belongs to **Lava Creek B**, above the green mudstone. Table 1 places about 20 cm of silt below the Bishop bed and about 5 m of mud above it. The Bishop lake discussion cites B6, B11 and B14 for wave ripples and infers downslope reworking during recession across the basin. It uses B6 and B7, both south of the monocline at about 466 and 450 m, to infer water at least 15 m deep. The lower position makes focusing plausible but does not establish it. Alteration alone is also insufficient to infer transport.
+
+**Basis for fitting.** At 295.5 km and bearing 128° from the reference vent, B7 shows a discrete bed between fine sediments. The authors describe neither an erosional break nor current bedding, an intercalation or a separate reworked cap in this bed. The [Martin and Bindeman profiles](field.md#tecopa-sample-series) about 4 km north have ash samples to 70–80 cm and sediment by 80–100 cm. Those profiles and their metre-scale composite provide a check on the scale of the drawn bed only. They do not establish a metre of primary fallout. B15, about 9.7 km away, is much thinner. The contrast could involve focusing at B7 or loss at B15. With both contacts, a regionally plausible width and no local indicator of redeposition, retain B7 as an interpreted range. No explicit primary designation is assumed. The [batch checks](../tecopa-kyushu-checks.md) compare omission, a retention ceiling and an exact reading. The original ceiling treated plausible import as sufficient reason to discard the lower endpoint, a stronger restriction than the site evidence warrants.
+
+### Contact check
+
+Both captions put thickness on the elevation scale. Read the outlines of the patterned ash rectangles in PDF points from the top left of the advance edition. Use the centres of the contact strokes, excluding the correlation lines. In Fig. 6 the 460 and 400 m ticks are y 100.59 and 661.22 (9.34 pt/m). In Fig. 7 the 520 and 480 m ticks are y 116.97 and 375.22 (6.46 pt/m). Widths below describe the drawn package, which can include altered material or end at the limit of exposure.
+
+| Figure | Section | Left x | Roof–base y | Drawn cm | Treatment |
+|---|---|---:|---|---:|---|
+| 6 | B15 | 134.3 | 277.56–281.22 | 39 | Prefer Table 1. The small symbol overstates even the high end. |
+| 6 | B7 | 475.4 | 156.68–166.24 | 102 | Allow ±20 cm for graphical discrepancy and round outwards to 5 cm. |
+| 6 | B12 | 265.3 | 273.37–292.49 | 205 | Convoluted bed at the top of the section with ripples at its base. Neither the true width nor net redistribution can be resolved. |
+| 7 | L9 | 321.7 | 365.78–382.06 | 252 | The first overlying sample lies 290 cm above the base. Keep that independent ceiling once. |
+| 7 | L8 | 388.6 | 363.33–378.34 | 233 | Base of drawing. The 30 cm offset starts above the ash. |
+| 7 | L3 | 464.0 | 283.32–293.48 | 157 | Root casts. The overlying beach gravel and missing substrate leave loss and exposure uncertain. |
+| 7 | T18-12 | 323.5 | 284.69–292.45 | 120 | Root casts. Lower segment of H5. Table 1 groups the two logs under one position. |
+
+The allowance for B7 brackets the 9–19 cm difference at B15 on the same figure. It describes reading tolerance, not statistical precision. The ash-only bottoms in Fig. 7 show no underlying unit. At L9 the 2.9 m offset to the first green sediment is measured from the base and supplies an independent ceiling. The roughly 2.3–2.5 m exposures at L8 and L9 are unusually thick compared with the nearby 1BT and 2BT ash profiles. L3 and T18-12 have root casts. Exposure limits, unusually large widths and possible local accumulation prevent transferring those drawn sections to primary minima. B12 uses the DR1 fix about 34 m from the rounded table position. No contact is spliced between sections.
+
+**Inventory.** B1, B6, B7, B12 and L3, L8, L9 already have DR1 entries. Replace the B7 archive marker with its bounded section. B15 is new. The [archive](archive-sites.json) adds B2–5, B8–11, B13–14, pB1 and H5. At B2 the authors describe at least 1.5 m of thin asymmetrically rippled shard beds. Such a minimum on the package supplies neither a primary minimum nor a ceiling. At pB1 the 1.5 m is overlying mud. pB2–3 record younger sediments without a separate Bishop observation. The deeper beds Ug1–3 belong to a different correlation, including sample T11-1A, which the authors distinguish from Bishop by calcium in Table 2. Fig. 7 also shows Lava Creek beds. Their thicknesses do not enter these Bishop constraints.
 
 ## 2–11 · Lake Tecopa
+
+The following accounts reconstruct the earlier supplement-only reading. The [measured sections](#reheis-measured-sections) supersede the status of B7.
 
 Read [Reheis et al., GSA Bulletin 132 (2020)](https://doi.org/10.1130/B35282.1), [supplement, Table DR1](https://doi.org/10.1130/2020016), [original ostracode spreadsheet](https://ndownloader.figshare.com/files/23317952). Column F supplies the sedimentary context even where no valves were recovered. Rows below refer to Sheet1. Use the authors’ coordinates in C–D. Repeated samples from a section have one location.
 
@@ -60,6 +98,8 @@ All three ceilings assume that the section retained its local fallout and that i
 L3 lies about 27 m from 22-2BT, L8 about 101 m from LT-8, and B1 about 180 m from the approximate 6BT symbol. These may sample the same exposure belts. None of those earlier reports is in the fit. B1 and L9 have no exact tie to either existing Martin & Bindeman fitting profile. The closest of the three new constraints to those two profiles is L9, about 455 m from 2BT. No contacts were transferred between profiles.
 
 ## 12–18 · Fish Lake Valley and the old drainages
+
+**Conflicting sample attribution.** [Reheis et al. (1991), Table 1, p. 72](https://www.fop.cascadiageo.org/pacific_cell/1991/fop_1991.pdf#page=73) put FLV-57-CS and FLV-163-CS (rows 3–4) in the same coarse reworked group. The [Owens Lake comparison list](https://doi.org/10.3133/ofr93683), §5.2 p. 233, instead assigns FLV-57-CS to Glass Mountain. [Sarna-Wojcicki et al. (2005), Table 3 p. 22, Fig. 13 and p. 30](https://pubs.usgs.gov/pp/pp1701/pp1701.pdf#page=28) group both beach sections under reworked Bishop but tabulate only FLV-163-CS there. The underlying Glass Mountain samples have separate identifiers. Flag the FLV-57-CS attribution conflict without moving the entire beach package to Glass Mountain. Neither the 5–15 cm reworked beds in their composite column nor the 15 m nearshore succession constrains local fallout.
 
 [Kurth et al. (2011), pp. 758–759](https://doi.org/10.1130/B30010.1) use deposits up to **8 m** rich in glass and pumice as evidence of deposition close in time to the eruption. Rapid erosion of a freshly mantled catchment can produce very pure deposits. The authors give no 8 m primary contact pair or station in this comparison.
 

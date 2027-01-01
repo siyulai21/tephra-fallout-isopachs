@@ -1,13 +1,13 @@
 {
   "cases": {
     "principal": {
-      "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "e7bfbcdac59cddc8f08eb569fc8ba3f6d57b0ef3e449924e7406537f41869060"
+      "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions. At Lake Tecopa include the B15 field interval and the scaled B7 interval under limited redistribution.",
+      "sha256": "a045b1c656a483c82790d9fb0634fad28d291ef874f7b9f343d74e5f50994e2a"
     }
   },
-  "fitting_sha256": "ee8161820686f56e64077e626e04aecc0739665e4cdaed7fa29acc1ab2a8f19b",
-  "rows_fitted": 57,
-  "distinct_fitted_coordinates": 57,
+  "fitting_sha256": "3f7f58b3cd359a76694f9ff4bcbb55102fe5ea670461a7c8b2f5c6ca04dce458",
+  "rows_fitted": 59,
+  "distinct_fitted_coordinates": 59,
   "phase_units": [
     "F1",
     "F2",
@@ -27,7 +27,7 @@
   "reported_events": {
     "lower_limit": 34,
     "measurement": 7,
-    "interval": 4,
+    "interval": 6,
     "upper_limit": 12
   },
   "vent_lonlat": [
@@ -39,11 +39,11 @@
   "section_completeness": {
     "sections": {
       "partial": 34,
-      "complete": 23
+      "complete": 25
     },
     "phase_rows": {
       "partial": 104,
-      "complete": 23
+      "complete": 25
     }
   },
   "principal_limits": [
@@ -201,11 +201,11 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN300%27&outFields=%2A&outSR=4326&f=geojson": "71ac4a817ed162c96ce8654b43b9fe564be21c8374ea5084be9efb44e602118a"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "e7bfbcdac59cddc8f08eb569fc8ba3f6d57b0ef3e449924e7406537f41869060",
-    "inputs/bishop-tuff-phases.csv": "d19226bab0ac76248b8b308fa6a50752ff46086f27a5de7c568902a5315fb87c",
-    "audits/bishop-tuff/register.csv": "75cf49e1fe100e20a08302c8f33c8c54ce4287389214ab1e22430cee718bffa4",
+    "inputs/bishop-tuff-reported.csv": "a045b1c656a483c82790d9fb0634fad28d291ef874f7b9f343d74e5f50994e2a",
+    "inputs/bishop-tuff-phases.csv": "90544ee3f5fe61b3cb87768667b5e47c3d40cbf794f880fa812e490234def12d",
+    "audits/bishop-tuff/register.csv": "b4ae5dce824300551322647b42c56eef3168911b8be712c78ba9389fcf7dfa3e",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "a20a8e66e5ede0e5012113de9680475ad1a4328f7d50990d63c8be837f18765c",
+    "audits/bishop-tuff/archive-sites.json": "979a38f096f8f3c0339760d410839dac87a9b1f4e974b3c34e54f4c8efe9382a",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
     "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
     "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994",
@@ -309,7 +309,10 @@
     "BLM PLSS CA210130S0150E0SN350, layer 3": "2a28bf4fb21f5effe53eaf21adccb903997aca78f75f5f51a042f13670f32363",
     "BLM PLSS CA210260S0230E0SN220, layer 3": "83b580919aa24754f8ebe021c1c0ea191b099c39691b0a06d0e63836058f1d43",
     "BLM PLSS CA210230S0230E0SN330, layer 3": "5216f0993e124f83d3e41d347e8fd7862d4ee28c082d912cabd45bc51c3eb94b",
-    "BLM PLSS CA210250S0430E0SN260, layer 2": "fc672bab720e9048013874da3de069d56820f94d7838df93c4ceb2495f078cd2"
+    "BLM PLSS CA210250S0430E0SN260, layer 2": "fc672bab720e9048013874da3de069d56820f94d7838df93c4ceb2495f078cd2",
+    "Smith & Bischoff (1997), 10.1130/0-8137-2317-5.1, USGS abstract HTML": "caf0acb4387183a5ae9706aae4d31d841c523db826b54a33f555442c901698f4",
+    "Sarna-Wojcicki et al. (2005), 10.3133/pp1701, pp/pp1701/pp1701.pdf": "f2cf6b3bd95750a44ebe214318a9891bc59122ad7aa332a4ce0f80f42dec554c",
+    "Reheis et al. (1991), Pacific Cell FOP guide, fop_1991.pdf": "b937c513f9efb616b289b484504449b7b00c7badcd03df7d9397727ebd9c2c2a"
   },
   "western_sections_sha256": {
     "Reheis (1996), USGS OFR 96-514": "19d55d5d79dc355e38f5c13b4fe06ebfd02e5f38da5a6ba14422cdfbf9452753",
@@ -325,6 +328,7 @@
     "Sawyer, Plate IIC": "68c4b8a42b57fdcd30d00a707781b167ae1e209eda4c8846bd16217b8591db0c",
     "10.1130/MWR.S.15149043 Table S2, 29107473": "a51bacb6e16cc5cd8dad96190dc63acf0929424cd2f16cc10fa7a246a0847f5a",
     "10.1130/MWR.S.15149043 Table S3, 29107476": "12482ba48e654275183da23934cc0b07ec32b120d888e1f573a0bad090b539e7",
-    "10.1130/MWR.S.15149043 Table S4, 29107479": "59bdf244aa6802cc580ef0ee94aec5dfa764ddcd537ee9356a109c08a43d711c"
+    "10.1130/MWR.S.15149043 Table S4, 29107479": "59bdf244aa6802cc580ef0ee94aec5dfa764ddcd537ee9356a109c08a43d711c",
+    "Reheis et al. (2020), DOI 10.1130/B35282.1, advance PDF": "fedeb0d750bdadccd85100613ef85709751c9f1ef4d5c393bc23555e51d2fc4e"
   }
 }

@@ -377,6 +377,7 @@ aira-osumi,AT-IT-O16,35.1017920,135.1707929,,interval,10.4116/jaqua.36.301,9,13,
 aira-osumi,AT-IT-P11,35.1020228,135.1708964,,interval,10.4116/jaqua.36.301,7,12,Itai-Teragatani excavation P11,356
 aira-osumi,AT-HIKAMI,35.14286,135.05318,20,measurement,10.5110/jjseg.37.48,,,"Hikami Basin 氷上盆地, line I borehole",357
 aira-osumi,AT-NEXCO20,35.56046,135.89981,30,measurement,10.5026/jgeography.119.775,,,"Lake Mikata east shore, NEXCO20",358
+aira-osumi,AT-HAYA,31.4019444,130.7802778,42,lower_limit,,,,Hayama 早山 · C26,359
 akutan-1600,A1487,53.8861000,-166.8363100,2,measurement,10.14509/32059,,,15MKJRS506,2
 akutan-1600,A1669,53.8433800,-166.5040500,1,measurement,10.14509/32059,,,18MKJRS001,3
 akutan-1600,A1888,53.9159650,-166.7899900,0.5,measurement,10.14509/32059,,,23MKJFL564,4
@@ -1196,12 +1197,14 @@ bishop-tuff,ODP1012C,32.282825,-118.383983,,interval,10.2973/odp.proc.ir.167.106
 bishop-tuff,ODP1013C,32.801015,-118.898620,,interval,10.2973/odp.proc.ir.167.107.1997,3,8,"San Nicolas Basin, ODP 167-1013C",50
 bishop-tuff,D02-AW,33.380048,-116.410680,35,measurement,10.1130/0-8137-2365-5.251,,,"Ash Wash, Coyote Badlands, California (near ST-RT-3)",51
 bishop-tuff,G10-GB,37.585027,-118.662749,100,lower_limit,10.1029/2009GC002834,,,"Upper Owens Gorge, north wall GB",52
-bishop-tuff,OL-92,36.380300,-117.967500,61,measurement,10.3133/ofr93683,,,"Owens Lake, core OL-92-2, California",53
+bishop-tuff,OL-92,36.380833,-117.965833,61,measurement,10.3133/ofr93683,,,"Owens Lake, core OL-92-2, California",53
 bishop-tuff,RT-B1,35.975503,-116.260750,150,upper_limit,10.1130/B35282.1,,,"Lake Tecopa, B1, California",54
 bishop-tuff,RT-L9,35.968131,-116.242353,290,upper_limit,10.1130/B35282.1,,,"Lake Tecopa, L9, California",55
 bishop-tuff,RT-25,35.993600,-116.211200,150,upper_limit,10.1130/B35282.1,,,"Lake Tecopa, T15-25, California",56
 bishop-tuff,SSSDP-16,33.208940,-115.580250,25,lower_limit,10.1029/JB093iB11p13069,,,"Salton Sea, State 2-14 Core 16, California",57
 bishop-tuff,SB79-36,35.876343,-116.299278,220,upper_limit,10.3133/pp1061,,,"Lake Tecopa, site 36, California",58
+bishop-tuff,RT-B7,35.946562,-116.269413,,interval,10.1130/B35282.1,80,125,"Lake Tecopa, B7 (T09-9), California",59
+bishop-tuff,RT-B15,35.862600,-116.299800,,interval,10.1130/B35282.1,20,30,"Lake Tecopa, B15 (T09-11), California",60
 calbuco-2015,V-Cz.1,-38.945090,-68.062678,,interval,10.5281/zenodo.7259531,0.1,0.2,Cz.1,2
 calbuco-2015,V-Cz.3-Ag.2,-39.348770,-70.658409,,interval,10.5281/zenodo.7259531,0.1,0.4,Cz.3-Ag.2,3
 calbuco-2015,V-Cz.4,-39.399936,-70.815439,,interval,10.5281/zenodo.7259531,0.2,0.4,Cz.4,4
@@ -7902,6 +7905,17 @@ sakurajima-p11,P11-HRJ16,31.618455,131.046378,50,upper_limit,,,,"Haramura 原村
 sakurajima-p11,P11-HRJ17,31.618407,131.046378,48,upper_limit,,,,"Haramura 原村, J17",110
 sakurajima-p11,P11-HRJ19,31.618175,131.046378,51,upper_limit,,,,"Haramura 原村, J19",111
 sakurajima-p11,P11-HRJ20,31.618139,131.046378,47,upper_limit,,,,"Haramura 原村, J20",112
+sakurajima-p11,P11-TJE3,31.694992,130.937821,10,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E3",113
+sakurajima-p11,P11-TJE4,31.694920,130.937847,8,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E4",114
+sakurajima-p11,P11-TJE6,31.694783,130.937896,17,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E6",115
+sakurajima-p11,P11-TJE7,31.694723,130.937918,11,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E7",116
+sakurajima-p11,P11-TJE11,31.694341,130.938055,8,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E11",117
+sakurajima-p11,P11-TJE12,31.694278,130.938078,16,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E12",118
+sakurajima-p11,P11-TJE14,31.694071,130.938152,13,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E14",119
+sakurajima-p11,P11-TJE15,31.693982,130.938184,7,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E15",120
+sakurajima-p11,P11-TJE16,31.693928,130.938204,8,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, E16",121
+sakurajima-p11,P11-TJC5,31.694940,130.937998,5,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, C5",122
+sakurajima-p11,P11-TJD5,31.694904,130.937861,8,lower_limit,,,,"Takarabe Jōgao 財部城ヶ尾, D5",123
 sakurajima-p12,P12-25,31.643886,130.873772,8,measurement,10.3389/feart.2022.988373.s001,,,1A-12 新原段遺跡,2
 sakurajima-p12,P12-26,31.5546,130.897699,10,measurement,10.3389/feart.2022.988373.s001,,,1A-17 前床遺跡,3
 sakurajima-p12,P12-30,31.55304,130.73942,24,measurement,10.3389/feart.2022.988373.s001,,,Article station 30,4
@@ -8404,6 +8418,12 @@ sakurajima-satsuma,P14-UTUGH13,31.504463,131.085484,,interval,,9,19,"Utoue 宇�
 sakurajima-satsuma,P14-UTUGH17,31.504072,131.085484,,interval,,13,23,"Utoue 宇都上, wall 4, GH17",252
 sakurajima-satsuma,P14-UTUGH18,31.503999,131.085484,,interval,,13,23,"Utoue 宇都上, wall 4, GH18",253
 sakurajima-satsuma,P14-UTUF6,31.505092,131.085327,13,lower_limit,,,,"Utoue 宇都上, wall 5, F6",254
+sakurajima-satsuma,P14-FRINA,31.4000000,130.7800000,,interval,,5,12,Inariyama 稲荷山,255
+sakurajima-satsuma,P14-FRUKE,31.4033333,130.7805556,,interval,,16,23,"Utoue 宇都上, Kanoya",256
+sakurajima-satsuma,P14-FRCJY,31.3955556,130.7841667,,interval,,7,14,Chinjuyama 鎮守山,257
+sakurajima-satsuma,P14-KPSUW,31.4769444,130.3458333,13,lower_limit,,,,"Suwawaki 諏訪脇, F8 west wall",258
+sakurajima-satsuma,P14-KPSEN,31.4752778,130.3438889,8,lower_limit,,,,"Sōenbori 宗円堀, K14 trench",259
+sakurajima-satsuma,P14-KPKSH,31.4744444,130.3408333,11,lower_limit,,,,"Kashitanashi 頭無, V12–13 north wall A",260
 sakurajima-take,P5-17,31.661388,130.846111,,interval,10.3389/feart.2022.988373.s001,20,25,1A-08 中柚木遺跡,2
 sakurajima-take,P5-22,31.6602,130.6019,22,measurement,10.3389/feart.2022.988373.s001,,,1B-16 新牧遺跡,3
 sakurajima-take,P5-23,31.657222,130.5525,20,measurement,10.3389/feart.2022.988373.s001,,,1B-17 加治屋園遺跡,4
@@ -10179,7 +10199,7 @@ taupo-232,DP-P0501,-38.5,176.5166667,56,lower_limit,10.6084/m9.figshare.24635583
 taupo-232,TP-U1519D,-38.7275267,178.6147183,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519D",329
 taupo-232,TP-U1519E,-38.7276200,178.6149150,3,upper_limit,10.14379/iodp.proc.372B375supp.2019,,,"Tuaheni Basin, IODP U1519E",330
 taupo-232,TP-U1520D,-38.9691250,179.1316517,2,measurement,10.14379/iodp.proc.372B375supp.2019,,,"Hikurangi Trough, IODP U1520D",331
-taupo-232,TP-TAPAPA,-37.9947586,175.8846876,20,lower_limit,,,,Tapapa interfluve,332
+taupo-232,TP-TAPAPA,-37.9967694,175.8874433,20,lower_limit,10.1080/00288306.1976.10426313,,,"Tapapa Road, Gibbs profile",332
 taupo-oruanui,W01-1200,-40.655875000,175.758252000,24.9,measurement,10.1016/S0377-0273(01)00239-6,,,Wilson 1200 T25/432575,2
 taupo-oruanui,W01-1893,-40.003569000,175.640325000,31.8,lower_limit,10.1016/S0377-0273(01)00239-6,,,Wilson 1893 T22/354302,3
 taupo-oruanui,W01-2655,-38.914777000,174.768129000,18.9,measurement,10.1016/S0377-0273(01)00239-6,,,Wilson 2655 R18/634529,4
@@ -10271,12 +10291,17 @@ taupo-oruanui,H99-TP,-37.9947586,175.8846876,40,lower_limit,,,,"Tapapa, Mamaku t
 taupo-oruanui,H99-LR,-38.0449876,175.8947295,30,lower_limit,,,,"Leslie Road, Mamaku transect",90
 taupo-oruanui,H99-SR,-38.1919823,175.9624828,70,lower_limit,,,,"Stoat Road, Mamaku transect",91
 taupo-oruanui,H99-RR,-38.2656846,176.0387828,15,lower_limit,,,,"Rahui Road, Mamaku transect",92
-taupo-oruanui,P82-TI,-37.9657592,175.7842636,15,lower_limit,10.7931/DL1S6,,,Tirau reference section,93
+taupo-oruanui,P82-TI,-37.9657592,175.7842636,18,lower_limit,10.1080/00288306.1976.10426313,,,Tirau reference section,93
 taupo-oruanui,O82-KE,-37.7427000,175.6858899,7,lower_limit,10.7931/DL1S6,,,"Kereone, Station Road near Walton",94
 taupo-oruanui,O82-OH,-37.9181038,175.2745265,10,lower_limit,10.7931/DL1S6,,,"Ohaupo, Ngahinapouri Road",95
 taupo-oruanui,O82-MA,-38.3587230,174.9823274,7,lower_limit,10.7931/DL1S6,,,Mairoa roadside,96
 taupo-oruanui,L89-TA,-37.8998924,175.6748721,15,lower_limit,10.7931/DL30-1989_VOL37_4_ORC,,,"Taotaoroa, Waikato",97
 taupo-oruanui,L89-KA,-38.0636893,175.2809255,10,lower_limit,10.7931/DL30-1989_VOL37_4_ORC,,,"Kakepuku, Waikato",98
+taupo-oruanui,HW76-MA,-38.3809587,174.9811224,6,lower_limit,10.1080/00288306.1976.10426313,,,"Mairoa, Gibbs profile",99
+taupo-oruanui,HW76-KA,-38.0622858,175.2834613,7,lower_limit,10.1080/00288306.1976.10426313,,,"Kakepuku, Gibbs profile",100
+taupo-oruanui,HW76-PA,-38.0781265,175.4480771,12,lower_limit,10.1080/00288306.1976.10426313,,,Parawera,101
+taupo-oruanui,HW76-FP,-37.9940235,175.6438408,10,lower_limit,10.1080/00288306.1976.10426313,,,Findlay Park,102
+taupo-oruanui,HW76-TP,-37.9967694,175.8874433,25,lower_limit,10.1080/00288306.1976.10426313,,,"Tapapa Road, Gibbs profile",103
 toya,T001,42.986666671,140.533333300,80,measurement,10.4116/jaqua.26.2_129,,,"Iwanai, Ōhama",2
 toya,T002,42.748333331,140.148333300,10,lower_limit,10.4116/jaqua.26.2_129,,,"Shimamaki, Utashima",3
 toya,T003,42.470000001,140.340000000,40,measurement,10.4116/jaqua.26.2_129,,,"Oshamambe, Nakanosawa",4
