@@ -2,12 +2,12 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "ea996dd7cab3a3d8634e6182f2b45081198079ef8358d51e3ff9e2dc0f451ca1"
+      "sha256": "a71573ad3a59b1474ca42811b88fac613fe0753d5d0f18bf96b66088d52d2a95"
     }
   },
-  "fitting_sha256": "9cec69c1b68a92c9d98b2ab7aebcde2ea0c7548aa9824d4816f7a5c88b4355d4",
-  "rows_fitted": 51,
-  "distinct_fitted_coordinates": 51,
+  "fitting_sha256": "e4c695965a30932f4d607576fbd96ab5bf348485db9d2f9bd5853609869ebdde",
+  "rows_fitted": 55,
+  "distinct_fitted_coordinates": 55,
   "phase_units": [
     "F1",
     "F2",
@@ -26,9 +26,9 @@
   ],
   "reported_events": {
     "lower_limit": 33,
-    "measurement": 6,
+    "measurement": 7,
     "interval": 4,
-    "upper_limit": 8
+    "upper_limit": 11
   },
   "vent_lonlat": [
     -118.841182,
@@ -39,11 +39,11 @@
   "section_completeness": {
     "sections": {
       "partial": 33,
-      "complete": 18
+      "complete": 22
     },
     "phase_rows": {
       "partial": 103,
-      "complete": 18
+      "complete": 22
     }
   },
   "principal_limits": [
@@ -86,6 +86,21 @@
       "evidence_id": "MB09-2BT",
       "interpreted_upper_cm": 105,
       "basis": "Martin & Bindeman (2009), DOI 10.1016/j.epsl.2009.03.005, Fig. 2, Table 1, §§2 and 4.1. 2BT, 0.7 m in ash and 1.0 m in overlying sediment. Ceiling from base to sediment with rounding, conditional on retention within the ash bed despite mixing."
+    },
+    {
+      "evidence_id": "RT-B1",
+      "interpreted_upper_cm": 150,
+      "basis": "Reheis, Caskey, Bright, Paces, Mahan & Wan (2020), GSA Bulletin, DOI 10.1130/B35282.1, supplement https://doi.org/10.1130/2020016, Table DR1, rows 65–67 (T09-5-1). Pre-Bishop ostracode sample 1.5 m below the cemented top of the ash. Ceiling assumes the intervening section retains the fall."
+    },
+    {
+      "evidence_id": "RT-L9",
+      "interpreted_upper_cm": 290,
+      "basis": "Reheis, Caskey, Bright, Paces, Mahan & Wan (2020), GSA Bulletin, DOI 10.1130/B35282.1, supplement https://doi.org/10.1130/2020016, Table DR1, rows 42–43, 133–135 (T09-7A). Green silt and clay between the ashes 2.9 m above the Bishop base. Ceiling includes any intervening deposits and assumes retention."
+    },
+    {
+      "evidence_id": "RT-25",
+      "interpreted_upper_cm": 150,
+      "basis": "Reheis, Caskey, Bright, Paces, Mahan & Wan (2020), GSA Bulletin, DOI 10.1130/B35282.1, supplement https://doi.org/10.1130/2020016, Table DR1, rows 197 (T15-25). Gross 1.5 m Bishop ash in a groundwater discharge deposit pierced by green mud. Ceiling assumes the bed retained the ash despite local disruption."
     }
   ],
   "source_sha256": {
@@ -178,13 +193,14 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "ea996dd7cab3a3d8634e6182f2b45081198079ef8358d51e3ff9e2dc0f451ca1",
-    "inputs/bishop-tuff-phases.csv": "7ae9952cb87ad958f640dcd8840f2726619e6161d029462cbbf84c2326d7a4e6",
-    "audits/bishop-tuff/register.csv": "1254f51f3f4517b45e26c9dad44f878257e69b82d62b5a5491dfc9993c9e1bff",
+    "inputs/bishop-tuff-reported.csv": "a71573ad3a59b1474ca42811b88fac613fe0753d5d0f18bf96b66088d52d2a95",
+    "inputs/bishop-tuff-phases.csv": "77902bc6b1aafba9f4807f1230d7a2c707c1860086f4968e78f00e9a84f1f5db",
+    "audits/bishop-tuff/register.csv": "3f84815eac6d769d01c4a10b9cf51470596fdc99fac8275d243f2ad506b07bf5",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "dad6c2a96536d7ca5d7fca6e1d68fc82bce6d4fc0c0f08526722ddd38367ab7a",
+    "audits/bishop-tuff/archive-sites.json": "d8f9855d93f592a78b81830fe097a97f4d5cbd8a14a10d8adff342e1b857c1b3",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
-    "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006"
+    "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
+    "audits/bishop-tuff/western-basins.png": "6e291ceb2fb1492589b46461046a72c95be4be825a5ebd87dd8be77eaf1253fe"
   },
   "saltair_crosswalk": "10.3133/b1675, Plate 2, Table 1, Salt Lake entry 43. Checked 57P133, 197 m and approximately 30 cm directly against the pocket sheet and the locality against 10.3133/ofr82582 scan leaf 39.",
   "prior_ventura_register": {
@@ -218,5 +234,20 @@
     "10.31711/ugap.v51i.133": "1a1e95f97f8db0b7e954c95ff984b5b73995b3d50f4228b388a827e6aeec8f67",
     "BLM PLSS CA270100S0030E0 layer 2 township check": "47934441e4cc02f7c412513ec425d88088d1991fc2c0c9a04d7a730b8ee7b145",
     "BLM PLSS Stoneman Lake layer 2 envelope": "01cac29f040e9e66fcb7c59cc83ac2056b163dbc6afa150837de5a396d598be8"
+  },
+  "western_basins_sha256": {
+    "Smith 1993 as reproduced in Woolfenden 1996, hdl 10150/282184": "9e504141e31fb78861a4bf17b0b4c178c66672b548db884ae191c8d2f4de29da",
+    "Neotoma 20977 drilling metadata": "ad13df91c07864e95ac58e434e1735b5849a5e57c92010a7a4dfb9119d7a87f5",
+    "Reheis et al. 1993, GSA Bulletin 105, author PDF": "5bd3138f94d904c5c51d98769272261044f34a55c3f7b78b465669bb81ff6df7",
+    "Reheis et al. 2020, 10.1130/2020016 Table DR1": "7c9657e5859975c8da93177710e5f2f24d7ef21f604e3085927dc3a3c0f40d86",
+    "Kurth et al. 2011, 10.1130/2011009": "da64427fda6543df29b6bda32996cceea4a6c1504f58ad8275bb9c37fe2c2645",
+    "Knott et al. 2023, 10.1017/qua.2023.20": "c38c1fafe08d48d46c13d28f1cb607f156482ea9c6d3074fa41c996d542f44b1",
+    "DGM-140 Cottonwood hdl 10150/634888, plate with repository cover": "dadc34cd68f7df935237a28f49464a35a6d3c662ac8c380dc25cf038b82d0c54",
+    "DGM-140 Cottonwood, simple.zip": "1ad0993af38a31f44b1f54cd8178f6e17ef463186a5401292a617829b3908bc5",
+    "DGM-140 Cottonwood, KMZ.zip": "13a5b527720b69fd4a46caaf8896a9747c57b9b6db91db7d784ccdb3ce8240d0",
+    "BLM CA210180S0370E, layer 2 township polygons": "d44c411a174e0ae9b8902044a4e6ff2b2428d5e9a0911b09bf0bf4b667945905",
+    "BLM CA210060S0330E, layer 2 township polygons": "0d91d1f0d5f78c133c4d820ed9ceafd4fba172baa749d538c2658ea59c017d36",
+    "GNIS Rock Hill, landforms 843280 and surroundings": "8ff1cc477a90ac6fabc5804846413695efcc5532602ac217eaaf5d83b30b5f02",
+    "USGS Bulletin 1675 Plate 2": "6772d036bb5f59d692986e88663d379f2710bbbd50720acc0a16ade0dfe4c30f"
   }
 }

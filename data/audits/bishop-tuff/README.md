@@ -1,5 +1,7 @@
 # Bishop Tuff, Long Valley caldera
 
+The [western basin review](western-basins.md) recovers **60 cm of basal fallout in Owens Lake**, three conditional Lake Tecopa ceilings and 18 additional archived reports. It separates the Fish Lake Valley and Walker Lake sediment packages from the direct fallout.
+
 The [January field and core review](field.md) adds ten sections, including 35 cm of basal fallout at Ash Wash in southern California and about 1 m in the Upper Owens Gorge. All nine fall units have observations. No measured column establishes a complete F9. Five holes sample two California Borderland basins. [Testing one hole per basin](field.md#what-changes-the-fit) shows how strongly that clustering affects the joint result.
 
 [Station register](register.csv) · [Disjoint beds](../../inputs/bishop-tuff-phases.csv) · [Site totals](../../inputs/bishop-tuff-reported.csv) · [Fitting data](../../inputs/bishop-tuff-fitting.csv) · [Source and file hashes](provenance.json) · [Test design](design.json)
@@ -8,9 +10,9 @@ The target is primary bulk fallout in preserved centimetres, including airborne 
 
 ## Section accounting
 
-Count each of the 51 coordinates once. The 33 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections) and three further gorge exposures. The other 18 constrain the whole local deposit by interpretation, with six measurements, four ranges and eight conditional ceilings. A complete local constraint need not identify individual phases. Of 121 readings, 94 identify individual units, six combine consecutive beds and 21 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
+Count each of the 55 coordinates once. The 33 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections) and three further gorge exposures. The other 22 constrain the whole local deposit by interpretation, with seven measurements, four ranges and eleven conditional ceilings. A complete local constraint need not identify individual phases. Of 125 readings, 94 identify individual units, six combine consecutive beds and 25 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
 
-The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51.
+The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51 and [western basin map](western-basins.png) points 1–4 for sections 52–55.
 
 [![Station numbers on the regional and local grids](sites.png)](sites.png)
 
