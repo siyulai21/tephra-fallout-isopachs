@@ -67,6 +67,10 @@ def _assert_mazama_retained(current, archived):
         if old["EvidenceID"] in revised:
             assert row == dict(old, **revised[old["EvidenceID"]])
             continue
+        if "hdl:1880/26787" in old["Reference"]:
+            assert row == dict(old, Reference="B. D. Beierle (1997), University of Calgary MSc thesis, "
+                               "doi:10.11575/PRISM/13885, chapter 5 (individual lake profiles).")
+            continue
         if old["EvidenceID"] != "D2008-EFFINGHAM":
             assert row == old
             continue
@@ -213,7 +217,8 @@ def test_mazama_blue_mountains_ceilings_preserve_mineral_depths():
         "K2021-SHADOW-WA": ("interval", "", "", "7", "7.5"),
     }
     fields = ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm")
-    for name, expected in (("sycan.csv", sycan), ("lake-transect.csv", transect)):
+    crowsnest = {"D1978-CR77": ("upper_limit", "", "6.5", "", "")}
+    for name, expected in (("sycan.csv", sycan), ("lake-transect.csv", transect), ("crowsnest.csv", crowsnest)):
         with (root / "sources/mazama" / name).open(newline="") as stream:
             logs = list(csv.DictReader(stream))
         assert len(logs) == len(expected)

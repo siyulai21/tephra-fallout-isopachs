@@ -30,7 +30,7 @@ This compact inventory uses Table 3 section intervals in cm and §§5.2–5.7. P
 |  | 10R-1W | 20–21 R, 25–26 R, 37–40 P of matching unnamed glass |
 |  | 10R-CCW and 11P-CCW | 0–1 P and 0–7 R, unsampled catcher material |
 
-SO247_72-1 at −40.02492°, 178.17825° matches the second core's printed minutes but the event depth is 550 m against 618 m in Table 1. Keep the discrepancy. Section 6.6 also summarizes offshore KOT at ODP 1122–1125, Campbell Island and Antarctic ice. The pooled 5–20 cm range does not allocate values among those holes. The shard depth in ice supplies no thickness.
+SO247_72-1 at −40.02492°, 178.17825° lies 11 m from the second core’s printed position. The [station log](#gravity-cores-and-other-drilling-at-rock-garden) favours Table 1’s 618 m water depth. Section 6.6 also summarizes offshore KOT at ODP 1122–1125, Campbell Island and Antarctic ice. The pooled 5–20 cm range does not allocate values among those holes. The shard depth in ice supplies no thickness.
 
 **Campbell Island / Motu Ihupuku.** Schwarze §6.6 reports 1 cm at about 1,700 km. [Carter et al. (1995), p. 39](https://doi.org/10.1080/00288306.1995.9514637) trace a possible occurrence at about 1,600 km to [Campbell (1986)](https://doi.org/10.1080/00288306.1986.10422164). The coarse glass in peat lacked a confirmed identification. The shared island name cannot establish that these are the same deposit. Retain the 1 cm report as an unresolved occurrence. Without a site or horizon, a confirmed tie and a description of what the centimetre spans, neither an island proxy nor a contour value can recover a local reading.
 
@@ -38,19 +38,30 @@ On 1 January 2027 the full Schwarze and Carter articles and [SO247 station list]
 
 ### Gravity cores and other drilling at Rock Garden
 
-The [SO247 third weekly report, p. 6, Fig. 2](https://epic.awi.de/id/eprint/39725/11/SO247_wr.pdf#page=6) describes tephra interbeds in stiff clayey silt. The [event register](https://www.pangaea.de/expeditions/events/SO247) distinguishes four gravity cores and three drilling attempts. Distances are WGS84 separations of the reported fixes from GeoB20824-4. The report describes the cores collectively. No station-specific KOT assignment or additional limit follows.
+The [SO247 third weekly report, p. 6, Fig. 2](https://epic.awi.de/id/eprint/39725/11/SO247_wr.pdf#page=6) describes tephra interbeds in stiff clayey silt. The [event register](https://www.pangaea.de/expeditions/events/SO247) distinguishes six gravity casts on 6 April and three subsequent drilling attempts at 20824. Distances are WGS84 separations of the reported fixes from GeoB20824-4. The report describes the cores collectively. No station-specific KOT assignment or additional limit follows.
 
 | GeoB | SO247 event | Latitude, longitude | Water depth | Offset | Reported context |
 |---|---|---|---:|---:|---|
 | 20819-1 | 29-1 | −40.03407, 178.16182 | 667 m | 2.6 m | About 1 m sediment cover |
+| 20820-1 | 30-1 | −40.02392, 178.17945 | 607 m | 1,878 m | 151 m from 20846-1. No individual ash log |
 | 20821-1 | 31-1 | −40.03317, 178.16010 | 667 m | 180 m | About 1.6 m coring depth |
+| 20822-1 | 32-1 | −40.05045, 178.15588 | 1,094 m | 1,889 m | No individual ash log |
 | 20823-1 | 34-1 | −39.96878, 178.14730 | 1,021 m | 7,355 m | About 1 m cover in the account. The register places it well away from the drill site |
 | 20824-1 | 35-1 | −40.03398, 178.16175 | 662 m | 13 m | About 1.6 m coring depth |
 | 20824-2 | 36-1 / 36-2 | −40.03403, 178.16169 | 670 m | 14 m | First attempt, 14 m, ash-rich interbeds |
 | 20824-3 | 38-1 / 38-3 | −40.03393, 178.16185 | 670 m | 16 m | Second rotary hole, 35 m, about 25% liner fill |
 | 20824-4 | 43-1 / 43-4 | −40.03407, 178.16185 | 670 m | 0 m | Push coring, local bed above |
 
-Depth reached cannot demonstrate recovery or stratigraphic equivalence at 0.95–0.97 m. Even the nearest gravity fix has no separate ash contacts. [Pape et al. (2017), Table A1](https://sd.copernicus.org/articles/23/29/2017/sd-23-29-2017.pdf#page=7) corroborate 670 m for 20824-4. Their pressure runs 3P and 13P are deeper than the target. They also corroborate 550 m for 20846-1. The latter’s 12P (38.90–40 m) and 13P (40–41 m) have 10% and 0% sediment recovery. Tephra in the lithology description has no KOT tie.
+**Recovery at the first ridge site.** [Huhn, SO247 Short Cruise Report, Fig. 1a and pp. 4, 11–12](https://www.ldf.uni-hamburg.de/sonne/wochenberichte/wochenberichte-sonne/so247-249/so247-scr.pdf#page=4) describes less than a metre recovered at the first sites and 3.5 m of clayey silt in a sediment pond. Neither length has an event ID. Even at GeoB20824-1 the stated 1.6 m penetration cannot establish recovery across 0.95–0.97 m or the presence of Kawakawa. The [fourth weekly report, p. 7, Fig. 1](https://epic.awi.de/id/eprint/39725/11/SO247_wr.pdf#page=7) specifically identifies **GeoB20824-4**. Eight of its eleven liners had over 90% recovery and the remaining three about 50%. The short report adds that four exceeded 100%. Neither allocates these percentages to 1P. Keep the two contacts in the split core as the evidence for the 2 cm local bed.
+
+**Which hole lies on which ridge?** [Week five, p. 10, Fig. 2](https://epic.awi.de/id/eprint/39725/11/SO247_wr.pdf#page=10) and the [short report, Figs. 1a–b and pp. 5, 13–15](https://www.ldf.uni-hamburg.de/sonne/wochenberichte/wochenberichte-sonne/so247-249/so247-scr.pdf#page=14) resolve conflicting names in the weekly text. Use the mapped sites and dated deployments.
+
+* The second ridge-top hole, SO247_72-1 on 20–21 April, is **GeoB20846-1**, 1.73 km northeast of 20824-4. The weekly text calls it “GeoB208-31”, but 20831 was at Tuaheni. The station opened at 40°01.530′ S, 178°10.683′ E in 620.4 m and closed at 40°01.533′ S, 178°10.711′ E in 615 m. These ship fixes lie about 67 and 74 m from the event fix. They favour Schwarze’s **618 m** at this site over the 550 m repeated by PANGAEA and Pape. They do not measure depth at the drill bit. Preserve both readings. The weekly account gives 35.3 m penetration and about 50% recovery. Pape’s deeper pressure runs below have their own logged intervals.
+* The later 28 m hole abandoned after sand inflow near Paoanui Ridge belongs to **GeoB20850-2**, SO247_80-1 on 22–23 April, −39.96965°, 178.14888°, 1,028 m. The weekly text calls it “GeoB208-46”. It lies 166 m from 20823-1, supporting the latter’s separation from the Kawakawa site. The sand problem cannot establish truncation at either of Schwarze’s cores.
+
+[Pape et al. (2017), Table A1](https://sd.copernicus.org/articles/23/29/2017/sd-23-29-2017.pdf#page=7) corroborate 670 m for 20824-4. Their pressure runs 3P and 13P are deeper than the target. They report 550 m for 20846-1. The latter’s 12P (38.90–40 m) and 13P (40–41 m) have 10% and 0% sediment recovery. Tephra in the lithology description has no KOT tie.
+
+**Tuaheni.** The short report (pp. 4–5) mentions multiple ash interbeds during the first drilling campaign at the northern reference site. The March MeBo deployments there were GeoB20802-3, -4 and -5 (7-1, 14-1 and 21-1). The account gives no individual layer depths or correlations. The [archived line scans](https://doi.org/10.1594/PANGAEA.928033) concern the later GeoB20802-6 (66-1). Keep this unnamed ash separate from both the GeoB20831 landslide holes (56-1 and 60-1) and the Rock Garden observations.
 
 On 1 January 2027 UTC PANGAEA queries for GeoB20819, 20821, 20823, 20824, 20824-1 and 20846 yielded no station datasets. SO247 retrieved heat-flow and bathymetric data. OpenAlex searches for GeoB20821 and GeoB20824 found no additional gravity-core section. DataCite confirms the [final report](https://doi.org/10.2312/cr_so247), but access to the landing page was blocked. Seek recovered lengths, core photographs and glass assignments before treating any of these as local replicates.
 

@@ -36,6 +36,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/wigwam.csv",
     DATA / "sources/mazama/smith-draw-saltese.csv",
     DATA / "sources/mazama/kachess-klamath.csv",
+    DATA / "sources/mazama/crowsnest.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -450,6 +451,11 @@ def mazama_retained(reported):
     # deposit cannot bound local open-air fallout.
     omitted = {"W2015-RM-30M", "S2023-CONNLEY2"}
     retained = [r.copy() for r in reported if r["EvidenceID"] not in omitted]
+    # The live edition cites the degree and DOI on the original thesis record.
+    for station in retained:
+        if "hdl:1880/26787" in station["Reference"]:
+            station["Reference"] = ("B. D. Beierle (1997), University of Calgary MSc thesis, "
+                                    "doi:10.11575/PRISM/13885, chapter 5 (individual lake profiles).")
     row = index(retained, "EvidenceID")["Y1990-A104"]
     if row["Kind"] != "lower_limit" or Decimal(row["Limit_cm"]) != 43:
         raise ValueError("Check the original section 104 upper pumice")
