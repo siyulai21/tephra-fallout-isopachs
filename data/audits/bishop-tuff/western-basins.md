@@ -97,3 +97,44 @@ Their source, [Reheis, Slate, Sarna-Wojcicki & Meyer (1993)](https://doi.org/10.
 ## Test design
 
 The Salton Sea lead arrived after the Owens and Tecopa fit. Treat its comparison with that stage as exploratory. Use the recorded minimum for publication. Compare omission, the foot-scale reading and one offshore hole per basin. Use the final spatial blocks and distal split to withhold the same original sites from the 51-section and expanded tables. Compare measured sections, intervals and each type of bound separately. Inspect the vent, southern reach, tails, all nine phases and the undivided residual. No tuning to published volumes.
+
+## Fit and holdout checks
+
+[Published maps and scores](../../../eruptions/bishop-tuff/README.md) · [Before this review](https://github.com/siyulai21/tephra-fallout-isopachs/blob/158e766ad8e4a4cde0fc4faeb020cc05bcecb965/eruptions/bishop-tuff/README.md)
+
+The 56 sections have 126 disjoint readings. Five new constraints enter the whole-deposit fit. The 20 additional reports stay in All data. No vent or named phase assignment changed.
+
+| Evidence, bulk km³ | Single | Joint |
+|---|---:|---:|
+| Previous 51 sections | 290.4 | 530.5 |
+| Add Owens only | 318.9 | 502.2 |
+| Add Owens and three Tecopa ceilings | 313.0 | 499.6 |
+| Adopted 56, including State 2-14 | **301.6** | **528.1** |
+| Use a foot as a minimum at State 2-14 | 307.8 | 532.2 |
+| Treat a foot as a complete bed there | 293.2 | 543.9 |
+| Omit Owens from the 56 | 310.1 | 554.6 |
+| Use 100 cm at Owens | 309.5 | 511.2 |
+| Use 60 cm as a ceiling at Owens | 297.1 | 581.4 |
+| Omit just disrupted T15-25 | 304.8 | 528.0 |
+| Omit all three new Tecopa ceilings | 309.0 | 527.9 |
+| Keep only 1012A and 1013B offshore | 346.8 | 153.5 |
+
+Each sensitivity changes the adopted table as indicated. The first three rows reconstruct earlier stages. The results are nonlinear. The two fits predict 95.2 and 48.6 cm for the 60 cm at Owens, respectively. Both lie below each new Tecopa ceiling. At State 2-14 **both miss the minimum**, predicting 18.2 and 15.0 cm. When the outer quarter is withheld those predictions fall to 2.25 and 1.70 cm. A minimum contributes one-sided evidence without forcing the fitted surface through that value.
+
+The 2 cm Single contour encloses 54 sections and reaches about 1,520 km southeast. About 127.1 km³ lies beyond the thinning join. In Joint, 160.3 km³ comes from F1–F9 and 367.8 km³ from the unassigned residual. Five of nine positive residuals come from two offshore basins. With one hole per basin the residual no longer has enough support to map. Treat the broad southern extension and the 355.5 km³ beyond the component joins as sensitive to extrapolation. All nine individual layers remain mapped. The 64 cm F9 loop rests entirely on partial logs.
+
+### Matched sites
+
+Use the final section IDs in each fold from the publisher. Remove the same IDs present in the previous table before refitting each training set. Compare absolute natural-log errors on the common held-out sections only. Bounds score zero on the allowed side. The [catalogue](../../../eruptions/bishop-tuff/README.md) also scores new rows and each edition uses its own partitions.
+
+| Held-out evidence | n | Single before → after | Joint before → after |
+|---|---:|---:|---:|
+| Spatial blocks, measured | 6 | 2.626 → 2.477 | 3.996 → 2.838 |
+| Spatial blocks, minima | 33 | 0.180 → 0.183 | 0.253 → 0.072 |
+| Spatial blocks, ranges | 4 | 0.870 → 0.824 | 4.426 → 2.910 |
+| Spatial blocks, ceilings | 8 | 0.072 → 0.082 | 0 → 0.094 |
+| Outer quarter, measured | 6 | 2.390 → 2.952 | 3.234 → 3.317 |
+| Outer quarter, ranges | 3 | 1.681 → 2.158 | 5.215 → 5.381 |
+| Outer quarter, ceilings | 4 | 0 → 0 | 0 → 0 |
+
+Geographic blocks improve on the measured sections while distal errors increase. The joint block improvement depends strongly on 1013B, and the new joint ceiling error comes from PICO-15. The largest deterioration in the Single distal measurements is at Payson (I45). The new southern minimum and the high extrapolated volume both warrant independent sections in the intervening basins.
