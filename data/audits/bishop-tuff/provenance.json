@@ -2,10 +2,10 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "1e0797a714c1194189f458251c94004374623fc51bd220299947dc00c1b61b99"
+      "sha256": "20c1cd5b31d60efca47bdb6ba3bf95025c0120e85cbea155b1d80f9a1b8c904e"
     }
   },
-  "fitting_sha256": "088df5c6d996c1f0350a82e0257ab555d9487df10b1867a2c886177a15c16da8",
+  "fitting_sha256": "35c5c96d2c84ce0e0ab802f01591992338451b7a3c356f0a7e346fa13b010a35",
   "rows_fitted": 56,
   "distinct_fitted_coordinates": 56,
   "phase_units": [
@@ -193,11 +193,11 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "1e0797a714c1194189f458251c94004374623fc51bd220299947dc00c1b61b99",
-    "inputs/bishop-tuff-phases.csv": "feab5f6da1ec96c49dc95103745e9af4ce3b30a4386ec64ff6013453cfb400b7",
-    "audits/bishop-tuff/register.csv": "8a87462c0e22aac12a84c8a803c95bac600e49e057b2fede87a1a338f3f2628f",
+    "inputs/bishop-tuff-reported.csv": "20c1cd5b31d60efca47bdb6ba3bf95025c0120e85cbea155b1d80f9a1b8c904e",
+    "inputs/bishop-tuff-phases.csv": "41b4e802693e5c635e6c4bdad5e4bb36f78d407097c94ba13d0b929d9e863da4",
+    "audits/bishop-tuff/register.csv": "95fe2d079e74dfbfd13f8714d521bf32c8f4e36d7935ef8ff43e4e7db4777cb2",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "e350a8dbf7e49c32130db4a6524f9283d4d5d095a412e8602e7938bd4d54163f",
+    "audits/bishop-tuff/archive-sites.json": "95e183b74aeef61f643b39bd463c922a044076afa2448ff4451d707ffa9bc85f",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
     "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
     "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994"
@@ -257,5 +257,18 @@
     "McNabb et al. 2017, 10.1016/j.tecto.2017.03.021, author PDF": "4e01c22ffe10f9f006223c33ebbed3dafbee021b93a813db1493a94c58924429",
     "Dimitroff 2015, 10.25710/p5qj-f130": "6c40b32229c25e45434140498332bed07124ce6f5ab71d1de6a5f066b7c23b58",
     "BLM CA270060S0090E, layer 2 township polygons": "a88f8db684c6df945149998968d31f02dc15152c22f888fcb5cadc513dac14ac"
+  },
+  "lake_transect_sha256": {
+    "Smith & Bischoff (1993), USGS OFR 93-683, 10.3133/ofr93683": "109abbdf668fdd42cce21d6a29a5cc0fe6e5847b24734a29a5d7d41e542eba6e",
+    "Schmitt & Hulen (2008), 10.1016/j.jvolgeores.2008.09.001": "392fbab7b4bac6a2d5aff4fae6ae7cc0c94905ac0db1e2d4aa15db383a8f01ff",
+    "Knott et al. (2008), 10.1130/2008.2439(01), author copy": "cd441f63f57e4036fde8ca28d21a350cca437bb3b00b0ed6038e73ff7b154e86",
+    "Knott et al. (2018), 10.1130/2017396, file 23306417": "b22814222e4ea8965cdd1c4b509686296e16723cf07b4cebd4c6f29e12e6ac2e",
+    "NCGS Tahoe field guide (2011)": "2fad035b5df004d438f6c89d69b86db60d73a2091c23e06a9ddfc11ce9ea53a4",
+    "White (2022), Memphis ETD 3212": "fa05e7ee125de312ade9d228496e5dfdf238c9f437188b923eba9e69ae39f15d",
+    "UGS maps 280DM–282DM (2019), m-280.pdf": "73c6d0a7af197d5ac2a276511f8f19f4f0f48da538b06e4d60184fb88c1a61d6",
+    "Oviatt (1992), UGS SS-79": "d50d3539d6ec6aec6f196babe519a029130e48cce9f1dfab9e4e1b1bfbeb23b0",
+    "Reheis et al. (2002), 10.5479/si.00810274.33.1": "3dd965125b389c92192db46325cafe52c7232c56249a01fcde019967bf44f640",
+    "Desert Symposium 2009, landscape_evolution zip": "e65bf4d91cca72064ad0d33819551e162550e0256616c94d8258297a7fa65b01",
+    "Desert Symposium 2010, Overboard zip": "0325dbcae5af5f1147ecf965a847d196d85fae51da194a578e6abec777ba89f7"
   }
 }
