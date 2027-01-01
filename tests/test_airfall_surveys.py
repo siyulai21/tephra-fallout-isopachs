@@ -11,18 +11,18 @@ from benchmarks.mocho_airfall import CASES as MOCHO, survey
 from src.empirical_isopach.core.catalog import datasets
 
 SURVEYS = {
-    # Reviewed, measurements, minima, intervals, ceilings, located archive probes
+    # Reviewed, measurements, minima, intervals, ceilings, original archive probes
     "askja-1875": (153, 134, 1, 1, 0, 2),
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
     "hudson-1991": (299, 122, 0, 1, 0, 79),
-    "kikai-akahoya": (374, 160, 18, 10, 1, 202),
+    "kikai-akahoya": (374, 160, 18, 10, 1, 184),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
     "mocho-pirehueico": (45, 27, 1, 3, 0, 14),
     "mount-st-helens-1980": (294, 180, 20, 6, 0, 7),
-    "taupo-232": (198, 137, 0, 6, 4, 60),
+    "taupo-232": (198, 137, 0, 6, 4, 51),
     "vesuvius-pollena-472": (573, 37, 86, 0, 0, 60),
 }
 
@@ -38,32 +38,38 @@ def test_complete_register_and_fitting_events(slug):
     receipt = json.loads((data / record["audit"]).read_text())
     events = Counter(r["Kind"] for r in reported)
     sites = json.loads((data / record["archive_evidence"]).read_text())["sites"]
-    assert (len(ledger), events["measurement"], events["lower_limit"], events["interval"],
-            events["upper_limit"], len(sites)) == SURVEYS[slug]
     assert receipt["reported_events"] == events
     assert receipt["fitting_sha256"] == sha256((data / record["file"]).read_bytes()).hexdigest()
     assert receipt["cases"]["principal"]["sha256"] == sha256((data / record["reported_file"]).read_bytes()).hexdigest()
     assert len({r["id"] for r in ledger}) == len(ledger)
     assert len({(float(r["Lon"]), float(r["Lat"])) for r in reported}) == len(reported)
     assert [r["id"] for r in ledger if r["kind"]] == [r["EvidenceID"] for r in reported]
-    expected = {r["id"] for r in ledger if not r["kind"]}
-    if slug in {"kikai-akahoya", "taupo-232"}:
-        # Check every successive occurrence register outside the original surveys.
+    # Keep reviewed additions identifiable even as later ledgers grow.
+    reviewed = {
+        "kikai-akahoya": "KA-SND2 KA-KMTI35 KA-KMTI47 KA-KMTL20 KA-KMTL37 KA-IDH KA-YND "
+                         "KA-KPSUW KA-KPSEN KA-KPKBR KA-KPKSH KA-OTY KA-MKH KA-SMWT KA-KYD KA-TJNE KA-TJSE KA-TJB5",
+        "taupo-232": "TP-TPI-LR TP-TPI-SR TP-TPI-RR TP82-TI TP82-KE TP82-OH TP82-MA TP82-TK TP82-9488",
+    }
+    by_id = {r["id"]: r for r in sites}
+    assert len(by_id) == len(sites)
+    extra = set()
+    if "occurrence_ledger" in receipt:
+        assert receipt["archive_records"] == len(sites)
         ledgers = {**receipt.get("prior_occurrence_ledgers", {}),
                    receipt["occurrence_ledger"]: receipt["occurrence_ledger_sha256"]}
-        extra = []
         for name, digest in ledgers.items():
             source = data / name
             assert sha256(source.read_bytes()).hexdigest() == digest
-            extra.extend(read_csv(source))
-        assert len({r["id"] for r in extra}) == len(extra)
-        assert {r["id"] for r in extra}.isdisjoint(r["id"] for r in ledger)
-        by_id = {r["id"]: r for r in sites}
-        assert len(by_id) == receipt["archive_records"] == len(sites)
-        for row in extra:
-            assert by_id[row["id"]] == dict(row, longitude=float(row["longitude"]), latitude=float(row["latitude"]))
-            expected.add(row["id"])
-    assert {r["id"] for r in sites} <= expected
+            for row in read_csv(source):
+                assert row["id"] not in extra
+                extra.add(row["id"])
+                assert by_id[row["id"]] == dict(row, longitude=float(row["longitude"]), latitude=float(row["latitude"]))
+    assert set(reviewed.get(slug, "").split()) <= extra
+    assert extra.isdisjoint(r["id"] for r in ledger)
+    original = by_id.keys() - extra
+    assert original <= {r["id"] for r in ledger if not r["kind"]}
+    assert (len(ledger), events["measurement"], events["lower_limit"], events["interval"],
+            events["upper_limit"], len(original)) == SURVEYS[slug]
     for entry, model in zip(reported, fitting, strict=True):
         for key in ("EvidenceID", "Site", "Lon", "Lat", "Reference", "Lower_cm", "Upper_cm"):
             assert model[key] == entry[key]
