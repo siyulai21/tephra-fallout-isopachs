@@ -37,6 +37,20 @@ def test_ledger_and_episode_sums():
     assert [float(survey[k]["Thickness"]) for k in ("S8", "S9", "K192")] == [129, 24, 19]
 
 
+def test_historical_reports_stay_out_of_thickness_inputs():
+    inventory = json.loads((nova.AUDIT / "archive-sites.json").read_text())
+    reports = {r["id"]: r for r in inventory["sites"]}
+    additions = nova.read_csv(nova.SOURCE / "occurrences.csv")
+    added = {r["id"] for r in additions}
+    assert len(added) == len(additions) == 498
+    assert len(reports) == len(inventory["sites"]) == 14 + len(added)
+    assert reports["PS12-H59"]["name"] == "Vancouver, British Columbia"
+    assert reports["COOP-CLEARBROOK"]["reading"] == "attribution_uncertain"
+    assert all(reports[k]["reported_fallout_limit_cm"] is None for k in added)
+    assert not inventory["scenarios"]
+    assert added.isdisjoint(r["EvidenceID"] for r in nova.read_csv(nova.PHASES))
+
+
 def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")

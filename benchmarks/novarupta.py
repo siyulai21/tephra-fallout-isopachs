@@ -567,13 +567,12 @@ def build():
         path = Path(tmp) / REPORTED.name
         path.write_bytes(reported)
         fitting = fitting_bytes(path)
-    inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
     hashes = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))
               if p.name not in {"katmai-raws.csv", "katmai-vegetation.csv"}}
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
                  principal_limits=[], fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
                  rows_fitted=len(obs), vent_lonlat=VENT, reported_events=Counter(o["Kind"] for o in obs),
-                 sources_sha256=hashes, plate_sha256=PLATE, archive_sha256=sha256(inventory).hexdigest())
+                 sources_sha256=hashes, plate_sha256=PLATE)
     audit["phases"] = dict(sha256=sha256(phases).hexdigest(), rows=len(parts), sections=len(sections),
                            positions=len({(p["Lon"], p["Lat"]) for p in parts}),
                            scopes=Counter(p["SequenceScope"] for p in parts),
@@ -631,6 +630,17 @@ def build():
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)
+    # Later occurrence reports supplement the 14 original archive entries only.
+    seen = {r["id"] for r in ledger} | {r["SectionID"] for r in current_parts}
+    seen.update(r["EvidenceID"] for r in current_parts)
+    for row in read_csv(SOURCE / "occurrences.csv"):
+        if row["id"] in seen or not all(row.values()):
+            raise ValueError(f"Duplicate or incomplete Novarupta report {row['id']}")
+        seen.add(row["id"])
+        archive.append(dict(row, longitude=float(row["longitude"]), latitude=float(row["latitude"]),
+                            reported_fallout_limit_cm=None))
+    inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
+    audit["archive_sha256"] = sha256(inventory).hexdigest()
     return {REPORTED: reported, FITTING: fitting, historical: phases, PHASES: current,
             AUDIT / "archive-sites.json": inventory,
             AUDIT / "localities.csv": csv_bytes(list(ledger[0]), ledger),
