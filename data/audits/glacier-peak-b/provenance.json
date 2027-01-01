@@ -2,10 +2,10 @@
   "cases": {
     "principal": {
       "definition": "Whole Glacier Peak B eruption. Retain conditional B correlations in the Rockies. Exclude separate G, M and intervening eruptions.",
-      "sha256": "ad23805b0a7f9ed481d512581d8cadd0dbba196f5b2b0d042bc1aafcfcd342c5"
+      "sha256": "a3657eb8bc0e16624de355ab45e2338e43e52995864b89d3db369bca678bebaa"
     }
   },
-  "fitting_sha256": "2a927b25e43ff388e3a2f13dc5fab7c877cb210cf78101173125e3ab92810b2b",
+  "fitting_sha256": "a13d1ade3adc5362901506887332a0669b9de1190fb24e35adf6d4e7030e8db7",
   "rows_fitted": 34,
   "distinct_fitted_coordinates": 32,
   "reported_events": {
@@ -134,14 +134,30 @@
     "Porter 1976, USGS OFR 76-186, Plate 1, doi:10.3133/ofr76186": "1f61fbcfa34efd4a656b97eb4957ab6efa7fc8eb17072113b9ab20fac86f859a",
     "Westgate and Evans 1978, doi:10.1139/e78-161, author PDF": "f94f90fa1130fc33d7423524fc4187e1e37f6a2dfb4d0bdf08c9f078dd4a31a3",
     "Kuehn et al. 2009, ResearchGate 223566586 full text HTML": "ca5bbf9fe191ea17a58becf455f48eee3f0bb4bd93f50578092ae9b8a5d41cfc",
-    "Tabor and Crowder 1969, USGS PP 604, NPS sec3c.htm": "0949707c4f52fd9376b4f6a1c3a464806e96e2420f9f7107c39503bab53b312b"
+    "Tabor and Crowder 1969, USGS PP 604, NPS sec3c.htm": "0949707c4f52fd9376b4f6a1c3a464806e96e2420f9f7107c39503bab53b312b",
+    "Foit, Mehringer and Sheppard (1993), doi:10.1139/e93-042, pp. 536–540, 547": "30ab996f53cd79b13cbac37dfbb1edc1721cb2422940175eb669f738b4267c08",
+    "USGS DomesticNames_MT_Text.zip, GNIS 786910 and 385986": "50eb60d88d04e1c4519719a5c0bc6649903643711bbbb59c33d6d46136d28920",
+    "USGS EPQS, GNIS 786910, WGS84, metres": "aecc5e4f50d089dcff32fe7c324b20496c715798187fc18d7e2b04f3e3985ac4",
+    "USGS EPQS, Kuehn S1 site 51, WGS84, metres": "3529b043d59cc25a23a89b3f19ca651ba5061aa796e9a89dca0b66fd9b16341e",
+    "audits/Mazama/buckland2020-293-localities.csv": "b283f85f9cdfedeeb950d93769b9a9b9925cc9c57f431ceacffe885de6ac75ba"
   },
   "files": {
-    "inputs/glacier-peak-b-reported.csv": "ad23805b0a7f9ed481d512581d8cadd0dbba196f5b2b0d042bc1aafcfcd342c5",
-    "inputs/glacier-peak-b-phases.csv": "067c52473db48a4cc2a761275a95dfdd2e58ed56d8bdb475abc3dce74d61a961",
-    "audits/glacier-peak-b/stations.csv": "24ae6a47ca2591aff8c16794ef103fc25973a484641f63a34f2f2ca1aac5e7e7",
+    "inputs/glacier-peak-b-reported.csv": "a3657eb8bc0e16624de355ab45e2338e43e52995864b89d3db369bca678bebaa",
+    "inputs/glacier-peak-b-phases.csv": "e58ddad6dacd19f5b8709def387c475c1ba2a1fc3b0336b7be9ad3b724ffa5eb",
+    "audits/glacier-peak-b/stations.csv": "ee37d1e763360d96e1a1ecde509a718dd63f83e6c5d1e18c80d973ca63bb9d76",
     "audits/glacier-peak-b/jenny-registration.csv": "cb69eb6530068e2b46d146a7dd6e17738a35ad09f75a5e261246fd53c2ac0b5b",
     "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
     "audits/glacier-peak-b/lake-cores.csv": "a754e91f5a7da1d7e7a44fc27076495ce985ae6c631283c3337ba66f5fc7a3cb"
+  },
+  "prior_marys_pond": {
+    "revision": "089b76367bad07b7ac1077dc459d3c5aa90ce4ce",
+    "files": {
+      "inputs/glacier-peak-b-reported.csv": "ad23805b0a7f9ed481d512581d8cadd0dbba196f5b2b0d042bc1aafcfcd342c5",
+      "inputs/glacier-peak-b-fitting.csv": "2a927b25e43ff388e3a2f13dc5fab7c877cb210cf78101173125e3ab92810b2b",
+      "inputs/glacier-peak-b-phases.csv": "067c52473db48a4cc2a761275a95dfdd2e58ed56d8bdb475abc3dce74d61a961",
+      "audits/glacier-peak-b/stations.csv": "24ae6a47ca2591aff8c16794ef103fc25973a484641f63a34f2f2ca1aac5e7e7",
+      "audits/glacier-peak-b/README.md": "8c4b50ecad77af665f23781527136ac27495b4ba251dabeaf38366492ceff707",
+      "audits/glacier-peak-b/provenance.json": "c4c14253186860d5db3baf9e853cfa21bd94e4e7623bca3442ff6fb9bfbe4077"
+    }
   }
 }

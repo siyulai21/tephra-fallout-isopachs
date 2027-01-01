@@ -4,6 +4,10 @@ On 29 December 2026 UTC, the [phase register](../../inputs/calbuco-2015-phases.c
 
 [Field log](romero-p6.csv) · [Mapped labels](romero-chf12.csv) · [Numbered key](romero-chf12.svg) · [Prior audit](CAYUTUE.md) · [Other unresolved reports](SEARCH_AND_GAPS.md)
 
+## Junín de los Andes, 1 January 2027 UTC
+
+[Four soil pits at Plaza Mis Retoños](CAYUTUE.md#d18-mr-argentina) supply **one** qualified 3–5 cm interval. The [survey](../../inputs/calbuco-2015-huechulafquen-reported.csv) now has **284 locations**, 202 measurements, 58 intervals, eight minima and 16 ceilings. The [365 phase rows](../../inputs/calbuco-2015-phases.csv) cover 275 inferred complete and nine partial sections. The archive retains 48 records.
+
 ## Three more measured sections from Figure 3, 1 January 2027 UTC
 
 **283 sites, 364 phase rows.** The [phase register](../../inputs/calbuco-2015-phases.csv) adds three interpreted ranges from [Romero et al. (2021), Fig. 3](https://ars.els-cdn.com/content/image/1-s2.0-S0377027321001104-gr3_lrg.jpg). These are individual stratigraphic logs at named exposures. In the [pre-proof](https://www.academia.edu/49348041/Journal_Pre_proof_Centennial_scale_eruptive_diversity_at_Volc%C3%A1n_Calbuco_41_3_S_Northwest_Patagonia_deduced_from_historic_tephra_cover_bed_and_dendrochronologic_archives), §3.1, pp. 5–6, the authors describe logging the 27 sections immediately after the eruption and systematically measuring the youngest fall. Section 4.1 correlates CHF12 to 2015. The Fig. 3 caption specifies depth in metres. The uppermost lapilli units connect along the red CHF12 band. Use only the contacts drawn **inside** each column. No interpolation between columns.

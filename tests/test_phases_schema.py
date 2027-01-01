@@ -989,6 +989,19 @@ def test_kikai_components_and_distal_markers():
     assert all(r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"
                for r in excavations)
     osumi.extend(excavations)
+    ichiki = read(DATA / "audits/kikai-akahoya/ichiki.csv")
+    assert len(ichiki) == 25 and len({r["SectionID"] for r in ichiki}) == 14
+    assert endpoints(groups["KA-ICHIKI-B"][0]) == (20, 40)
+    assert [endpoints(b) for b in groups["KA-NT2-28"]] == [(8, 18), (24, 34)]
+    for cell in range(31, 39):
+        ash, = p14[f"P14-NT2-{cell}"]
+        pair = groups[f"KA-NT2-{cell}"]
+        assert [r["Phases"] for r in pair] == ["A0+A1+A2+A3+A4a+A4b", "D"]
+        assert {(r["Lon"], r["Lat"]) for r in pair} == {(ash["Lon"], ash["Lat"])}
+        assert all((r["SectionCompleteness"] == "partial") == (cell in {32, 33, 34})
+                   for r in pair)
+    assert expanded_rows("sakurajima-satsuma")["P14-NT2-32"]["Limit_cm"] == "7"
+    osumi.extend(ichiki)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -2155,7 +2168,8 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert len(rows) == len(survey) == len(phases)
     assert survey["CAY17"]["Thickness"] == "5" and survey["CAY17"]["Measurement_date"] == "March 2017"
     assert (survey["CAY17"]["Lon"], survey["CAY17"]["Lat"]) == ("-72.289949441", "-41.266228083")
-    assert "D18-MR" not in survey
+    assert endpoints(survey["D18-MR"]) == (3, 5)
+    assert endpoints(phases["D18-MR"][0]) == (3, 5)
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -6418,7 +6432,8 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert total[inventory["120"]]["Limit_cm"] == "0.1"
     cores = [total[inventory[k]] for k in ("51-1", "51-2", "51-f")]
     assert len({(r["Lon"], r["Lat"]) for r in cores}) == 1
-    assert [r["Limit_cm"] for r in cores] == ["2", "5", ""]
+    assert {(r["Lon"], r["Lat"]) for r in cores} == {("-114.3506096", "46.7037686")}
+    assert [r["Limit_cm"] for r in cores] == ["0.2", "0.5", ""]
     assert cores[-1]["Thickness"] == "0.4"
     assert {k for k, v in groups.items() if v[0]["SectionCompleteness"] == "partial"} == {
         inventory["51-1"], inventory["51-2"], "M14-TU1", "BE82-G01", "BE82-G02"}
