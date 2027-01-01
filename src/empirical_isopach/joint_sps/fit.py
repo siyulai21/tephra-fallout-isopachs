@@ -258,19 +258,28 @@ def assemble(table, sections, mesh, reference, named, omitted, *, factor=VOLUME_
             reference = reference.segmented()
         named = tuple(c.segmented() for c in named)
     initial = calibrate(table, sections, named)
+    mixed = minimum_seeds in {"mixed", "adaptive"}
+    seed_policy = "direct" if mixed else minimum_seeds
     positive, weight, bounded = excess_evidence(
-        table, sections, named, initial, minimum_seeds=minimum_seeds)
+        table, sections, named, initial, minimum_seeds=seed_policy)
     sharing = None
     count = len(np.unique(positive.xy, axis=0))
     reason = "Insufficient distinct positive excesses" if count else "No supported positive excess"
     components = tuple(named)
     if supported(positive):
         observed = subtotals(table, sections) if positive.reported_minimum.any() else None
-        excess = mesh.one(EXCESS, positive, observed)
+        mixed = mixed and positive.reported_minimum.any()
+        if mixed:
+            from .minimum import mixed_template
+            excess, applied, trace = mixed_template(
+                mesh, positive, observed, reference, weight, adaptive=minimum_seeds == "adaptive")
+            sharing = dict(bounded_sections=bounded, residual_fraction=weight, applied=applied, **trace)
+        else:
+            excess = mesh.one(EXCESS, positive, observed)
         if excess is None:
             reason = "No resolved excess anchor"
         else:
-            if segmented:
+            if segmented and not mixed:
                 excess, applied = share_shape(excess, reference, weight)
                 sharing = dict(bounded_sections=bounded, residual_fraction=weight, applied=applied)
             components += (excess.segmented() if segmented else excess,)

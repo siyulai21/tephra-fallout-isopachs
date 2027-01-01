@@ -1,4 +1,4 @@
-"""Experimental conditional excess when positive floors complete the support."""
+"""Experimental unassigned shapes from positive section floors."""
 
 from dataclasses import replace
 
@@ -170,3 +170,107 @@ def regularized(table, sections, mesh, model, beds):
     return replace(named, components=named.components + (candidate,), offsets=np.r_[named.offsets, offset],
                    positives=len(np.unique(data.xy, axis=0)), reason="", sharing=sharing, reach=None), (
                        "replaced pool" if pool is not None else "added")
+
+
+def mixed_template(mesh, data, subtotals, reference, weight, *, adaptive=False):
+    """Fit one residual field to every eligible positive training constraint.
+
+    The all-seed fit determines the likelihood, observations and support.
+    A separately identifiable bounded-only shape supplies a shrinkage target,
+    never a second set of observations. Neither field comes from another fold.
+    """
+    floors = data.reported_minimum
+    bounded = data.subset(~floors)
+    n = len(np.unique(data.xy[floors], axis=0))
+    b = len(np.unique(bounded.xy, axis=0))
+    trace = dict(minimum_positions=n, bounded_positions=b, mixed_weight=1.,
+                 directional_prior=False)
+    anchored = templates.supported(bounded)
+    if adaptive and anchored:
+        mixed = mesh.one(EXCESS, data, subtotals)
+        if mixed is None:
+            return None, 0., trace
+        mixed, applied = templates.share_shape(mixed, reference, weight)
+        return mixed, applied, trace
+    mixed = mesh.one(EXCESS, data, subtotals, ring_support=True)
+    if mixed is None:
+        return None, 0., trace
+    anchor = mesh.one(EXCESS, bounded) if anchored else None
+    if anchor is None:
+        # Only one spatial template is identifiable. Its vent-centred length
+        # and drift supply the prior, without borrowing survey geometry.
+        trace["directional_prior"] = True
+        return _regularize(mixed), 0., trace
+    # Use half a bounded location per one-sided location for the shape
+    # contrast. This is a prior strength, separate from the event weights.
+    mixed, pulled = templates.share_shape(mixed, anchor, 2. * b / (2. * b + n))
+    trace["mixed_weight"] = 1. - pulled
+    mixed, applied = templates.share_shape(mixed, reference, weight)
+    return mixed, applied, trace
+
+
+def limit_sparse_volume(model):
+    """Only reduce the shared remainder if the actual segmented sum exceeds the envelope."""
+    if EXCESS not in model.owners or model.prior_km3 is None or model.factor is None:
+        return model
+    budget = model.factor * model.prior_km3 - model.named_km3
+    i = model.owners.index(EXCESS)
+    amount = model.components[i].volume(model.offsets[i])
+    # No positive remainder can repair a named sum already over budget.
+    if not 0. < budget < amount:
+        return model
+    offsets = model.offsets.copy()
+    offsets[i] += np.log(budget / amount)
+    return replace(model, offsets=offsets)
+
+
+def turn_counts(model):
+    """Count topology failures and turn runs on the fitted excess alone.
+
+    Probe quarter octaves from 0.125 cm through the peak, plus the 0.1 cm
+    thin check. Invert the segmented continuation before tracing each loop.
+    """
+    from ..publication.segmented import SegmentedMap
+
+    i = model.owners.index(EXCESS)
+    field = SegmentedMap.from_component(model.components[i], model.offsets[i])
+    high = field.log10_cm.max()
+    levels = np.r_[.1, np.exp2(np.arange(-12, np.ceil(4 * high / np.log10(2.))) / 4.)]
+    native = [field.native_cm(cm) for cm in levels if np.log10(cm) < high]
+    counts = np.zeros(10, dtype=int)
+    counts[0] = native.count(0.)
+    for flags in evidence._flags(field.native, [cm for cm in native if cm > 0.]):
+        if flags is None:
+            counts[0] += 1
+        else:
+            counts[1:] += flags
+    return counts
+
+
+def select_shape(first, retry):
+    """Increase regularization only for rough training contours.
+
+    Both fits use the same residual seeds. No validation target, published
+    field or eruption identifier enters the decision.
+    """
+    joint = first[3]
+    if joint is None or EXCESS not in joint.owners:
+        return first
+    sharing = first[4]["joint"].get("shape_sharing", {})
+    if not sharing.get("minimum_positions") or sharing["directional_prior"]:
+        return first
+    before = turn_counts(joint)
+    trace = dict(initial_turns=before.tolist(), shrunk=False)
+    if before.any():
+        other = retry()
+        alternative = other[3]
+        if alternative is not None and EXCESS in alternative.owners:
+            after = turn_counts(alternative)
+            trace["regularized_turns"] = after.tolist()
+            # No trade of an indentation or topology failure for a better
+            # tip count. Require improvement at one or more scales.
+            if (after <= before).all() and (after < before).any():
+                first = other
+                trace["shrunk"] = True
+    first[4]["joint"]["excess_review"] = trace
+    return first

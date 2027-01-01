@@ -167,3 +167,55 @@ Regularization improved 8 of 57 scorable block means and 5 of 56 distal means. N
 All 171 named maps and 31 existing excess maps stayed fixed. The 51 unchanged joint sums include Kikai and Hudson. On the seven additions, 65 resolved excess contours across the union of displayed levels and thin checks each enclosed the vent in one loop. No inward turns of 20° or more were detected at the three review scales. Eight Askja contours had outward tip turns exceeding 90° at the 5% scale only. They are smooth elongated ends on inspection, including at finer resolution, with uncertain distal reach. Cape Thera never reaches the direct trial’s 256 cm level. Upper Scoriae 1 shifts the 0.5 cm residual reach from 1,132 km southwest to 530 km east-southeast.
 
 Keep the experiment separate from publication. Askja and Sunset Crater each have one bounded positive location alongside 42 and 48 minima respectively. Sunset replaces the conditional pool and hits the volume ceiling. Omitting each lone bounded position still yields an addition, with refitted joint totals of 1.016 and 1.267 km³ respectively. The other five additions disappear if all their bounded positive sites are omitted. Nisyros Upper Pumice only qualifies in the full register. Spatial prediction of lower bounds gives limited evidence for absolute volume, distal extent or phase attribution.
+
+### Allow lower bounds to move existing excess maps
+
+Use `minimum_seeds="adaptive"` in `evidence.reconstruct` for this development
+fit. The previous `regularized` comparison asked only about missing maps.
+It cannot test how a minimum changes an established field. Publication
+continues to use `off` while these variants are evaluated.
+
+1. Recompute the named templates and preliminary multipliers on the training
+   register. For an attribution-open section with lower endpoint \(L\), use
+   \(L-\sum_k T_k(x)\) in cm if positive. The difference is a **conditional
+   lower bound** on the remainder. It can change after calibration. Fully
+   accounted named subsets constrain their owners. Preserve the exposure
+   model for partial stacks and the survival likelihood for explicit minima.
+   Keep zero and negative discrepancies in the original event constraints.
+2. Use the same set of residuals as `direct` for every eligible field,
+   including those identifiable from bounded sections alone. Require
+   ordinary spatial support and a resolved join. Only bounded sections
+   estimate survey shape sharing. Lower bounds cannot supply a thin-side
+   bracket. Joint calibration still uses the original section, package,
+   complementary ceiling and sparse-bed constraints. A shared remainder
+   includes the sparse beds once.
+3. When the bounded positions provide spatial support, start with the
+   unrestricted all-seed SPS. Review the **calibrated excess**, separately
+   from the sum, at 0.1 cm and quarter octaves from 0.125 cm to its peak.
+   Invert the segmented volume law to trace each native contour. Count
+   failures of single-loop vent enclosure and, separately at 1%, 2% and
+   5% of perimeter, inward turns of at least 20° and 45° and outward turns
+   of at least 90°. A flag triggers a second fit. Use it only if at least
+   one count falls and none rises, summed over levels within each category.
+   Smooth, elongated ends can flag. Inspect the actual maps as well.
+4. The second fit (`minimum_seeds="mixed"` when used unconditionally)
+   applies SPS directional support to all positive sites. If a bounded-only
+   SPS can be fitted independently, align its mean log thickness at the
+   seed positions. Blend the native log fields, giving the all-seed
+   field weight \(m/(m+2b)\), where \(m\) and \(b\) count distinct minimum
+   and bounded positions respectively. Half weight per one-sided position
+   is an exploratory shape prior. It does not change the likelihood weights.
+   Recompute support and survey sharing on all seeds, project the tail and
+   recalibrate. Neither fit consults a saved map or held-out targets.
+5. Without independent bounded support, use the all-seed directional
+   attenuation described above from the outset. Its prior uses the unique
+   positive positions. Recheck the segmented join. If the fitted total
+   exceeds twice the training section reference and the named sum leaves
+   positive room, reduce only the shared remainder to that room. This
+   assumption limits volume without identifying the distal thickness.
+   If the named sum alone exceeds the limit the remainder cannot repair it.
+
+The two alternatives can have different peaks. Report missing ranks,
+individual contour changes and locations of flagged turns alongside the
+aggregate comparison. The training diagnostic guided development.
+Independent validation of the inferred fallout remains open.

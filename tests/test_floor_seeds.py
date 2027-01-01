@@ -185,3 +185,68 @@ def test_regularized_does_not_double_count_or_discard_a_better_pool():
     incumbent = replace(result, components=model.components + (good,))
     unchanged, status = minimum.regularized(table, sections, mesh, incumbent, beds)
     assert status == "no training gain" and unchanged is incumbent
+
+
+@pytest.mark.parametrize("mode", ["mixed", "adaptive"])
+def test_mixed_refits_an_existing_excess_from_every_eligible_floor(mode):
+    from src.empirical_isopach.joint_sps import evidence
+
+    table = sparse_stack()
+    table = replace(table, data=replace(table.data, reported_minimum=table.data.row_ids >= 18))
+
+    def run(data, policy):
+        return evidence.reconstruct(data, resolution=(161, 240), minimum_seeds=policy)[3]
+
+    published = run(table, "off")
+    mixed = run(table, mode)
+    direct = run(table, "direct")
+    assert published.owners == mixed.owners == direct.owners == ("A", templates.EXCESS)
+    old = published.components[-1]
+    new = mixed.components[-1]
+    d = new.observations
+    assert not old.observations.reported_minimum.any()
+    np.testing.assert_array_equal(d.row_ids, direct.components[-1].observations.row_ids)
+    np.testing.assert_allclose(d.log_value, direct.components[-1].observations.log_value)
+    assert d.reported_minimum.sum() == 2
+    if mode == "mixed":
+        assert mixed.sharing["mixed_weight"] == pytest.approx(2 / (2 + 2 * 8))
+    else:
+        assert mixed.sharing["mixed_weight"] >= 2 / (2 + 2 * 8)
+    # Check native spatial contrast, not just the offsets or metadata.
+    contrast = new.field.log10_cm - old.field.log10_cm
+    assert np.ptp(contrast) > 1.e-4
+    held = run(table.select(table.data.row_ids != 19), mode)
+    assert held.sharing["minimum_positions"] == 1
+    assert held.components[-1].observations.reported_minimum.sum() == 1
+    bounded = table.select(table.data.row_ids < 18)
+    np.testing.assert_array_equal(run(bounded, "off").offsets, run(bounded, mode).offsets)
+
+
+def test_mixed_fits_one_remainder_when_bounded_sites_cannot_identify_the_shape():
+    from src.empirical_isopach.joint_sps import evidence
+
+    _, one, _, model, _ = evidence.reconstruct(sparse_stack(), resolution=(161, 240), minimum_seeds="adaptive")
+    assert model.owners == ("A", templates.EXCESS)
+    assert model.sharing["directional_prior"]
+    assert model.sharing["minimum_positions"] == 4
+    assert model.components[-1].observations.reported_minimum.sum() == 4
+    assert model.volume_km3 <= model.factor * one.volume_km3 * (1 + 1.e-10)
+
+
+def test_adaptive_compares_only_all_seed_shapes_by_training_contour_quality(monkeypatch):
+    from src.empirical_isopach.joint_sps import minimum
+
+    def result(counts):
+        model = SimpleNamespace(owners=("A", templates.EXCESS), counts=np.array(counts))
+        sharing = dict(minimum_positions=4, directional_prior=False)
+        return None, None, None, model, {"joint": {"shape_sharing": sharing}}
+
+    monkeypatch.setattr(minimum, "turn_counts", lambda model: model.counts)
+    clean = result([0, 0, 0])
+    assert minimum.select_shape(clean, lambda: pytest.fail("Unnecessary second fit")) is clean
+    rough = result([0, 1, 0])
+    assert minimum.select_shape(rough, lambda: result([1, 0, 0])) is rough
+    assert minimum.select_shape(rough, lambda: result([0, 0, 1])) is rough
+    assert minimum.select_shape(rough, lambda: result([0, 1, 0])) is rough
+    assert minimum.select_shape(rough, lambda: clean) is clean
+    assert clean[-1]["joint"]["excess_review"]["shrunk"]
