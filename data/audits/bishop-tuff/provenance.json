@@ -2,12 +2,12 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "762f1bfe40a50ae3bdf247365db980a8897e7ae934babe41fea30a081e5c141e"
+      "sha256": "e7bfbcdac59cddc8f08eb569fc8ba3f6d57b0ef3e449924e7406537f41869060"
     }
   },
-  "fitting_sha256": "94975318ff58419a0dda21b3c7c760e785095ee8f13798288f65acb1b3b2a4ca",
-  "rows_fitted": 56,
-  "distinct_fitted_coordinates": 56,
+  "fitting_sha256": "ee8161820686f56e64077e626e04aecc0739665e4cdaed7fa29acc1ab2a8f19b",
+  "rows_fitted": 57,
+  "distinct_fitted_coordinates": 57,
   "phase_units": [
     "F1",
     "F2",
@@ -28,7 +28,7 @@
     "lower_limit": 34,
     "measurement": 7,
     "interval": 4,
-    "upper_limit": 11
+    "upper_limit": 12
   },
   "vent_lonlat": [
     -118.841182,
@@ -39,11 +39,11 @@
   "section_completeness": {
     "sections": {
       "partial": 34,
-      "complete": 22
+      "complete": 23
     },
     "phase_rows": {
       "partial": 104,
-      "complete": 22
+      "complete": 23
     }
   },
   "principal_limits": [
@@ -101,6 +101,11 @@
       "evidence_id": "RT-25",
       "interpreted_upper_cm": 150,
       "basis": "Reheis, Caskey, Bright, Paces, Mahan & Wan (2020), GSA Bulletin, DOI 10.1130/B35282.1, supplement https://doi.org/10.1130/2020016, Table DR1, rows 197 (T15-25). Gross 1.5 m Bishop ash in a groundwater discharge deposit pierced by green mud. Ceiling assumes the bed retained the ash despite local disruption."
+    },
+    {
+      "evidence_id": "SB79-36",
+      "interpreted_upper_cm": 220,
+      "basis": "Starkey & Blackmon (1979), USGS PP 1061, DOI 10.3133/pp1061, Table 1 p. 7, 36A–D, Figs. 1 and 16. Tuff B is 2.4 m thick including a 20 cm clay parting. Ceiling assumes the parting is nonfall and the remaining package retains local fallout despite mixing and alteration. Bishop tie per Hillhouse (1987), DOI 10.3133/i1728, Table 1."
     }
   ],
   "source_sha256": {
@@ -191,17 +196,20 @@
     "AWS elevation-tiles-prod terrarium 13/x/y.png, x 1445-1449 then y 3287-3291, concatenated PNGs": "3d42a87f24b42d4ea4adfbe8138d67a889e1acb78a2bcb790f62486724edf8be",
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2/query?where=FRSTDIVID%3D%27NV210150S0500E0SN210%27&outFields=%2A&outSR=4326&f=geojson": "f2dae21cbe2b452b8ca8e5c4c2a32924b83df8610880f357f04b5f82908148ba",
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27NV210150S0500E0SN210%27&outFields=%2A&outSR=4326&f=geojson": "da9677270a6254534a5015a11ca068a3e80fe26943714369a083d3102ce8cfdb",
-    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270210N0070E0SN060%27&outFields=%2A&outSR=4326&f=geojson": "ef67b2269722760336600b3f7ff04f5cdd04fe7c4315a88b8f507462858fc4cc",
+    "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN300%27&outFields=%2A&outSR=4326&f=geojson": "71ac4a817ed162c96ce8654b43b9fe564be21c8374ea5084be9efb44e602118a"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "762f1bfe40a50ae3bdf247365db980a8897e7ae934babe41fea30a081e5c141e",
-    "inputs/bishop-tuff-phases.csv": "5a8e9f02ab35af93771c265ca636f99a07453cd43b2feeab76fef445a3887215",
-    "audits/bishop-tuff/register.csv": "c4e9135d00d13e7bf40f733651c595a09e8721ed52a4d6b248aa897c8772fd03",
+    "inputs/bishop-tuff-reported.csv": "e7bfbcdac59cddc8f08eb569fc8ba3f6d57b0ef3e449924e7406537f41869060",
+    "inputs/bishop-tuff-phases.csv": "d19226bab0ac76248b8b308fa6a50752ff46086f27a5de7c568902a5315fb87c",
+    "audits/bishop-tuff/register.csv": "75cf49e1fe100e20a08302c8f33c8c54ce4287389214ab1e22430cee718bffa4",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "1cf3ad0dc42108a19597d628709c6c640813e052f7a7cefabe290921c07ea209",
+    "audits/bishop-tuff/archive-sites.json": "fd84e8a95fa3b152e5aeef7e41b031cb845ef43962501ea6e7aae647194c84be",
     "audits/bishop-tuff/figure12d.csv": "1dcbee9bc10a69ae1eaef2533494b700b98738cbdb6ec25f90fbe5f5fc726899",
     "audits/bishop-tuff/figure12d.py": "448fb6cce9e283c42ff8364091db9770b0251257f7b52c28ae6785b1f7f58006",
-    "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994"
+    "audits/bishop-tuff/western-basins.png": "0c04523e990055b54b4b90121efcbe6476182bcec2f0c7ad8bdcae99e64c0994",
+    "audits/bishop-tuff/tecopa.png": "38166d6d6aa8996b2bbbf9aa2b59eb90f161e50fe292a345355d3dd0e584030d"
   },
   "saltair_crosswalk": "10.3133/b1675, Plate 2, Table 1, Salt Lake entry 43. Checked 57P133, 197 m and approximately 30 cm directly against the pocket sheet and the locality against 10.3133/ofr82582 scan leaf 39.",
   "prior_ventura_register": {
@@ -234,7 +242,12 @@
     "10.3133/b1675 text and Fig. 1": "cfd007ba8fee0e273c206d0ee6f3215fe1d1e44cdffe8fd95a8d0acbe13d6711",
     "10.31711/ugap.v51i.133": "1a1e95f97f8db0b7e954c95ff984b5b73995b3d50f4228b388a827e6aeec8f67",
     "BLM PLSS CA270100S0030E0 layer 2 township check": "47934441e4cc02f7c412513ec425d88088d1991fc2c0c9a04d7a730b8ee7b145",
-    "BLM PLSS Stoneman Lake layer 2 envelope": "01cac29f040e9e66fcb7c59cc83ac2056b163dbc6afa150837de5a396d598be8"
+    "BLM PLSS Stoneman Lake layer 2 envelope": "01cac29f040e9e66fcb7c59cc83ac2056b163dbc6afa150837de5a396d598be8",
+    "10.3133/pp597": "9eb271bd66c24f3bff0377038476050f52dbb78227ef0ea7ce6e6e6f3ac41874",
+    "10.3133/pp1061": "ac3c4aaefce060899f0c2d04f0bdb7d4530a94111a221e6be427db4cb28fd1b9",
+    "10.3133/ofr82582": "2c8d4d79b45712eeeb45b79ca5714b79f5d8551a5dd740707596749c6fec6837",
+    "10.3133/i1728 OSTI 60181": "f0a4780cea05f6fbab6ad9a10a33da8c1eb105e157c6f0992dd4cb77e13a0036",
+    "10.3133/ofr76173": "7d05fa94609add0b268c5694b4068831ed708e73d4854991ec70601198524b42"
   },
   "western_basins_sha256": {
     "Smith 1993 as reproduced in Woolfenden 1996, hdl 10150/282184": "9e504141e31fb78861a4bf17b0b4c178c66672b548db884ae191c8d2f4de29da",
