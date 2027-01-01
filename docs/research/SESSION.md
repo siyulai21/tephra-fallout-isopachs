@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Eight revised fits](../../data/audits/kajikibori-checks.md) include 17 partial Akahoya profiles at Kajikibori. Keeping one instead raises the single estimate from 108 to 136 km³. Seek independent sites outside this corridor. Both Bishop fields exceed Miller Canyon Reservoir’s 2–6 cm. Check the Wasco well logs and Coyhaique load discrepancy. At Hōei keep the lahar out of the Subashiri trail minimum.
+[Six revised fits and checks](../../data/audits/tecopa-and-field-sections.md). The two Auckland Kawakawa beds strongly affect Ōruanui. At Tapapa seek Hodder and Wilson’s original context for the 20 cm Tp layer. Both fits fall short there. Lake Tecopa station 36 only bounds the Bishop bed from above. Check the Wasco well logs next. Seek independent opening-fall exposures away from the Haramura and Kajikibori clusters.
 
 ## Session cadence
 
