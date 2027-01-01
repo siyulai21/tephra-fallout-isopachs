@@ -5377,6 +5377,8 @@ mazama,NRCS-FRYREAR,44.3433333,-121.4808333,68.58,upper_limit,,,,"Fryrear pedon,
 mazama,NRCS-VESTER,44.2769444,-118.5183333,71.12,upper_limit,,,,"Vester pedon, Grant County, Oregon",468
 mazama,L22-SD-O,47.942538,-119.688901,25,measurement,,,,"Upper Smith Draw, south wall, Washington",469
 mazama,SF2024,47.6258,-117.1374,71,upper_limit,,,,"Saltese Flats trench, Washington",470
+mazama,KB1992,47.266667,-121.216667,10,measurement,10.1017/S0033822200063815,,,"Kachess Bog, Washington",471
+mazama,B2020-020,42.440233,-121.979117,3,measurement,10.1785/0119990033,,,"Upper Klamath Lake, line 17 (K1), Oregon",472
 mentolat-men1,T-03,-44.975000000,-72.145000000,18,measurement,10.4067/S0716-02082004000200003,,,Río Mañiguales,2
 mentolat-men1,T-36,-45.395000000,-72.483333333,15,measurement,10.4067/S0716-02082004000200003,,,Río Simpson,3
 mentolat-men1,LLM0115B,-44.652335000,-72.397359000,1,measurement,10.5027/andgeoV44n3-a01,,,Laguna Las Mellizas,4
@@ -6792,6 +6794,7 @@ oldoinyo-lengai-2007,OL-N,-2.803,35.873,,interval,10.5479/si.GVP.BGVN200902-2221
 oldoinyo-lengai-2007,OL-A4-W1,-2.75767685,35.87972004,,interval,10.3929/ethz-a-010474108,11.7,34,"West flank, A.4 W1",173
 oldoinyo-lengai-2007,OL-Bo,-2.74469504,35.87754117,5,lower_limit,10.1007/s00445-010-0371-x,,,Lesele boma,174
 oldoinyo-lengai-2007,OL-East,-2.771012,35.950266,1,lower_limit,10.1007/s00445-010-0371-x,,,"Eastern trailhead, 1,200 m (area proxy)",175
+oldoinyo-lengai-2007,OL-Village,-2.6158,35.8791,1,lower_limit,10.1007/s00445-010-0371-x,,,Engare Sero village (area proxy),176
 pelee-p1,MP-9,14.80033,-61.198408,220,lower_limit,10.1007/s00445-012-0655-4,,,"Montagne Pelée, site 9",2
 pelee-p1,MP-10,14.805815,-61.191925,,interval,10.1007/s00445-012-0655-4,268,282,"Montagne Pelée, site 10",3
 pelee-p1,MP-11,14.806632,-61.195166,195,lower_limit,10.1007/s00445-012-0655-4,,,"Montagne Pelée, site 11",4
@@ -7617,26 +7620,43 @@ sakurajima-bunmei,A24-NAG,31.5697,130.7101,10,measurement,10.1029/2023JB028558,,
 sakurajima-bunmei,KURP,31.5837,130.7015,118,lower_limit,,,,"Kurokami Station, KURP excavation",115
 sakurajima-bunmei,IK-MI-SH,31.788556,131.477778,10,upper_limit,10.5575/geosoc.2016.0003,,,"Shirahama, SH3-1, Miyazaki",116
 sakurajima-bunmei,P3-YANA,31.6986111,131.0066667,5,measurement,10.24484/sitereports.142176,,,"Yanagisako · 柳迫遺跡, Sōo",117
-sakurajima-bunmei,P3-KARI,31.6277778,130.9436111,,interval,10.24484/sitereports.22614,10,20,"Karimata · 狩俣遺跡, Sōo",118
-sakurajima-bunmei,P3-SEKI,31.6744444,130.9372222,,interval,,20,30,"Sekiyama-nishi · 関山西遺跡, Sōo",119
-sakurajima-bunmei,P3-ODOR,31.6923763,130.9390489,2,lower_limit,,,,"Odoriba · 踊場遺跡, Takarabe",120
-sakurajima-bunmei,JMA-V45,31.604638889,130.664944444,901,measurement,,,,"Sakurajima, Futamata Amida River 二俣あみだ川",121
-sakurajima-bunmei,P3-SAKA,31.7422,131.0232,,interval,10.11215/nihonkokogaku1994.9.93,10,15,"Sakamoto-A · 坂元A遺跡, Miyakonojō",122
-sakurajima-bunmei,P3-SKY01,31.67141,130.93831,,interval,,9,18,"Sekiyama 関山, trench 1T",123
-sakurajima-bunmei,P3-SKY03,31.67107,130.93817,,interval,,19,29,"Sekiyama 関山, trench 3T",124
-sakurajima-bunmei,P3-SKY06,31.67059,130.93785,,interval,,21,31,"Sekiyama 関山, trench 6T",125
-sakurajima-bunmei,P3-SKY08,31.67033,130.93808,,interval,,38,48,"Sekiyama 関山, trench 8T",126
-sakurajima-bunmei,P3-SKY09,31.66965,130.93779,,interval,,8,18,"Sekiyama 関山, trench 9T",127
-sakurajima-bunmei,P3-SKY19,31.66997,130.93770,,interval,,26,38,"Sekiyama 関山, trench 19T",128
-sakurajima-bunmei,P3-SKYE18,31.67034,130.93775,,interval,,27,39,"Sekiyama 関山, wall E18",129
-sakurajima-bunmei,P3-SKYF30,31.67132,130.93828,15,lower_limit,,,,"Sekiyama 関山, wall F30",130
-sakurajima-bunmei,P3-NHDC2,31.65256,130.93337,,interval,,24,32,"Nishiharadan I 西原段Ⅰ, C, cut 2",131
-sakurajima-bunmei,P3-NHDB9-1,31.65476,130.93495,,interval,,23,31,"Nishiharadan I 西原段Ⅰ, B, cut 9-1",132
-sakurajima-bunmei,P3-NOK2-1,31.64517,130.93150,,interval,,3,10,"Nokakura 野鹿倉, cut 2-1",133
-sakurajima-bunmei,P3-NOK4,31.64499,130.93103,,interval,,3,11,"Nokakura 野鹿倉, cut 4",134
-sakurajima-bunmei,P3-NOK6,31.64497,130.93110,,interval,,7,15,"Nokakura 野鹿倉, cut 6",135
-sakurajima-bunmei,P3-MW8T,31.720000,130.884444,10,lower_limit,,,,"Maeharawada 前原和田, 8T B34/33",136
-sakurajima-bunmei,P3-TAKADA,31.720154,131.085445,10,measurement,,,,"Takada 高田, Miyakonojō",137
+sakurajima-bunmei,P3-ODOR,31.6923763,130.9390489,2,lower_limit,,,,"Odoriba · 踊場遺跡, Takarabe",118
+sakurajima-bunmei,JMA-V45,31.604638889,130.664944444,901,measurement,,,,"Sakurajima, Futamata Amida River 二俣あみだ川",119
+sakurajima-bunmei,P3-SAKA,31.7422,131.0232,,interval,10.11215/nihonkokogaku1994.9.93,10,15,"Sakamoto-A · 坂元A遺跡, Miyakonojō",120
+sakurajima-bunmei,P3-SKY01,31.67141,130.93831,,interval,,9,18,"Sekiyama 関山, trench 1T",121
+sakurajima-bunmei,P3-SKY03,31.67107,130.93817,,interval,,19,29,"Sekiyama 関山, trench 3T",122
+sakurajima-bunmei,P3-SKY06,31.67059,130.93785,,interval,,21,31,"Sekiyama 関山, trench 6T",123
+sakurajima-bunmei,P3-SKY08,31.67033,130.93808,,interval,,38,48,"Sekiyama 関山, trench 8T",124
+sakurajima-bunmei,P3-SKY09,31.66965,130.93779,,interval,,8,18,"Sekiyama 関山, trench 9T",125
+sakurajima-bunmei,P3-SKY19,31.66997,130.93770,,interval,,26,38,"Sekiyama 関山, trench 19T",126
+sakurajima-bunmei,P3-SKYE18,31.67034,130.93775,,interval,,27,39,"Sekiyama 関山, wall E18",127
+sakurajima-bunmei,P3-SKYF30,31.67132,130.93828,15,lower_limit,,,,"Sekiyama 関山, wall F30",128
+sakurajima-bunmei,P3-NHDC2,31.65256,130.93337,,interval,,24,32,"Nishiharadan I 西原段Ⅰ, C, cut 2",129
+sakurajima-bunmei,P3-NHDB9-1,31.65476,130.93495,,interval,,23,31,"Nishiharadan I 西原段Ⅰ, B, cut 9-1",130
+sakurajima-bunmei,P3-NOK2-1,31.64517,130.93150,,interval,,3,10,"Nokakura 野鹿倉, cut 2-1",131
+sakurajima-bunmei,P3-NOK4,31.64499,130.93103,,interval,,3,11,"Nokakura 野鹿倉, cut 4",132
+sakurajima-bunmei,P3-NOK6,31.64497,130.93110,,interval,,7,15,"Nokakura 野鹿倉, cut 6",133
+sakurajima-bunmei,P3-MW8T,31.720000,130.884444,10,lower_limit,,,,"Maeharawada 前原和田, 8T B34/33",134
+sakurajima-bunmei,P3-TAKADA,31.720154,131.085445,10,measurement,,,,"Takada 高田, Miyakonojō",135
+sakurajima-bunmei,P3-SNG1,31.67530,130.93738,,interval,,11,18,"Sekiyama-nishi 関山西, G1",136
+sakurajima-bunmei,P3-SNG3,31.67512,130.93738,,interval,,22,30,"Sekiyama-nishi 関山西, G3",137
+sakurajima-bunmei,P3-SNG4,31.67503,130.93738,,interval,,32,40,"Sekiyama-nishi 関山西, G4",138
+sakurajima-bunmei,P3-SNG5,31.67494,130.93738,,interval,,26,34,"Sekiyama-nishi 関山西, G5",139
+sakurajima-bunmei,P3-SNG6,31.67485,130.93738,,interval,,63,72,"Sekiyama-nishi 関山西, G6",140
+sakurajima-bunmei,P3-SNG8,31.67467,130.93738,34,lower_limit,,,,"Sekiyama-nishi 関山西, G8",141
+sakurajima-bunmei,P3-SNG9,31.67458,130.93738,,interval,,30,38,"Sekiyama-nishi 関山西, G9",142
+sakurajima-bunmei,P3-SNG10,31.67449,130.93738,,interval,,25,33,"Sekiyama-nishi 関山西, G10",143
+sakurajima-bunmei,P3-SNG12,31.67431,130.93738,,interval,,13,21,"Sekiyama-nishi 関山西, G12",144
+sakurajima-bunmei,P3-SNE14,31.67413,130.93717,,interval,,25,32,"Sekiyama-nishi 関山西, E14",145
+sakurajima-bunmei,P3-KMTL24,31.62905,130.94339,9,lower_limit,,,,"Karimata 狩俣, L24",146
+sakurajima-bunmei,P3-KMTH56,31.62631,130.94454,,interval,,11,20,"Karimata 狩俣, H56",147
+sakurajima-bunmei,P3-KMTH57,31.62623,130.94459,,interval,,7,17,"Karimata 狩俣, H57",148
+sakurajima-bunmei,P3-KMTH58,31.62615,130.94464,,interval,,4,14,"Karimata 狩俣, H58",149
+sakurajima-bunmei,P3-KMTH59,31.62607,130.94469,,interval,,12,22,"Karimata 狩俣, H59",150
+sakurajima-bunmei,P3-KMTI62,31.62587,130.94493,,interval,,11,20,"Karimata 狩俣, I62",151
+sakurajima-bunmei,P3-KMTI63,31.62579,130.94497,,interval,,9,18,"Karimata 狩俣, I63",152
+sakurajima-bunmei,P3-KMTI64,31.62571,130.94502,,interval,,8,18,"Karimata 狩俣, I64",153
+sakurajima-bunmei,P3-KMTI66,31.62555,130.94512,,interval,,9,19,"Karimata 狩俣, I66",154
 sakurajima-p11,P11-40,31.72,130.884444,20,measurement,10.3389/feart.2022.988373.s001,,,1A-01 前原和田遺跡,2
 sakurajima-p11,P11-41,31.718641,130.878345,11,measurement,10.3389/feart.2022.988373.s001,,,1A-02 城ヶ尾遺跡,3
 sakurajima-p11,P11-42,31.7149,130.8802,7,measurement,10.3389/feart.2022.988373.s001,,,1A-03 供養の元遺跡,4
@@ -8003,152 +8023,162 @@ sakurajima-satsuma,P14-KIMO,31.464992,131.048763,35,measurement,,,,"Kimori 木�
 sakurajima-satsuma,P14-FUTAB,31.4641667,130.9497222,15,lower_limit,,,,"Futagozuka B 二子塚B, Ōsaki",86
 sakurajima-satsuma,P14-SHIMJ,31.8166667,130.6025,20,lower_limit,,,,"Shimojō 下城跡, Kitayama",87
 sakurajima-satsuma,P14-MAKIY,31.4458333,130.9216667,25,measurement,,,,"Makiyama 牧山, Kanoya",88
-sakurajima-satsuma,P14-SEKI,31.6744444,130.9372222,,interval,,20,25,"Sekiyama-nishi 関山西, Sōo",89
-sakurajima-satsuma,P14-MAKIB,31.6269444,131.0433333,30,measurement,,,,"Maki B 牧B, Sueyoshi",90
-sakurajima-satsuma,P14-YASU,31.4744444,131.0752778,,interval,,30,50,"Yasura 安良, Shibushi",91
-sakurajima-satsuma,P14-TONO,31.4466667,130.9077778,30,lower_limit,,,,"Tachionobori 立小野堀, Kanoya",92
-sakurajima-satsuma,P14-MIKA,31.4906377,131.0855242,40,measurement,,,,"Mikaeri 見帰, Shibushi, G-13 proxy",93
-sakurajima-satsuma,P14-SKY01,31.67141,130.93831,,interval,,15,25,"Sekiyama 関山, trench 1T",94
-sakurajima-satsuma,P14-SKY03,31.67107,130.93817,,interval,,14,24,"Sekiyama 関山, trench 3T",95
-sakurajima-satsuma,P14-SKY05,31.67070,130.93812,,interval,,13,23,"Sekiyama 関山, trench 5T",96
-sakurajima-satsuma,P14-SKY09,31.66965,130.93779,,interval,,12,22,"Sekiyama 関山, trench 9T",97
-sakurajima-satsuma,P14-SKY10,31.67003,130.93750,,interval,,13,23,"Sekiyama 関山, trench 10T",98
-sakurajima-satsuma,P14-SKY14,31.66926,130.93751,,interval,,15,27,"Sekiyama 関山, trench 14T",99
-sakurajima-satsuma,P14-SHM04,31.51831,131.07225,,interval,,11,21,"Shimohara 下原, 4T south",100
-sakurajima-satsuma,P14-SHM05,31.51830,131.07200,,interval,,31,41,"Shimohara 下原, 5T south",101
-sakurajima-satsuma,P14-SHM06,31.51826,131.07170,,interval,,13,23,"Shimohara 下原, 6T south",102
-sakurajima-satsuma,P14-SHM07,31.51833,131.07166,,interval,,22,32,"Shimohara 下原, 7T west",103
-sakurajima-satsuma,P14-SHM08,31.51854,131.07199,,interval,,27,37,"Shimohara 下原, 8T north",104
-sakurajima-satsuma,P14-SHM09,31.51850,131.07212,,interval,,17,27,"Shimohara 下原, 9T east",105
-sakurajima-satsuma,P14-SHMN,31.51902,131.07171,,interval,,21,30,"Shimohara 下原, V20–T18 north",106
-sakurajima-satsuma,P14-YMD20,31.53372,131.04746,,interval,,20,32,"Yamanokuchi 山ノ口, D19–21 east",107
-sakurajima-satsuma,P14-YMD27,31.53321,131.04787,,interval,,25,36,"Yamanokuchi 山ノ口, D28–27 west",108
-sakurajima-satsuma,P14-YME20,31.53382,131.04751,,interval,,17,29,"Yamanokuchi 山ノ口, E19–20 west",109
-sakurajima-satsuma,P14-YME31,31.53298,131.04820,,interval,,4,16,"Yamanokuchi 山ノ口, E31 south",110
-sakurajima-satsuma,P14-MIY88,31.450000000,131.003333333,15,measurement,,,,"Miyawaki 宮脇, Ōsaki",111
-sakurajima-satsuma,P14-NHDC2,31.65256,130.93337,,interval,,25,33,"Nishiharadan I 西原段Ⅰ, C, cut 2",112
-sakurajima-satsuma,P14-NHDA5,31.65289,130.93382,,interval,,29,37,"Nishiharadan I 西原段Ⅰ, A, cut 5",113
-sakurajima-satsuma,P14-NHDA6,31.65294,130.93383,,interval,,24,32,"Nishiharadan I 西原段Ⅰ, A, cut 6",114
-sakurajima-satsuma,P14-NHDA7,31.65299,130.93388,,interval,,17,24,"Nishiharadan I 西原段Ⅰ, A, cut 7",115
-sakurajima-satsuma,P14-NHDA8,31.65315,130.93398,,interval,,46,54,"Nishiharadan I 西原段Ⅰ, A, cut 8",116
-sakurajima-satsuma,P14-NHDB11,31.65470,130.93455,,interval,,23,31,"Nishiharadan I 西原段Ⅰ, B, cut 11",117
-sakurajima-satsuma,P14-NOK1,31.64517,130.93095,,interval,,30,38,"Nokakura 野鹿倉, cut 1",118
-sakurajima-satsuma,P14-NOK2-1,31.64517,130.93150,,interval,,24,32,"Nokakura 野鹿倉, cut 2-1",119
-sakurajima-satsuma,P14-KKTC14,31.62496,130.94612,,interval,,23,33,"Kōkotsuka 高古塚, cut C14",120
-sakurajima-satsuma,P14-KKTC16,31.62486,130.94624,,interval,,23,33,"Kōkotsuka 高古塚, cut C16",121
-sakurajima-satsuma,P14-ANRB,31.475,131.0672222,,interval,,15,20,"Anraku-Komaki B 安楽小牧Ｂ, Shibushi",122
-sakurajima-satsuma,P14-YB12,31.38944,130.79207,,interval,,12,22,"Yamanoue B 山ノ上Ｂ, E12",123
-sakurajima-satsuma,P14-YB10,31.38944,130.79188,,interval,,9,19,"Yamanoue B 山ノ上Ｂ, E10",124
-sakurajima-satsuma,P14-YBH9,31.38977,130.79182,,interval,,17,27,"Yamanoue B 山ノ上Ｂ, H9",125
-sakurajima-satsuma,P14-YBG9,31.38970,130.79182,,interval,,26,36,"Yamanoue B 山ノ上Ｂ, G9",126
-sakurajima-satsuma,P14-AZG16,31.44384,130.99108,28,upper_limit,,,,"Arazono 荒園, G16",127
-sakurajima-satsuma,P14-AZE5,31.44328,130.99003,30,upper_limit,,,,"Arazono 荒園, E5",128
-sakurajima-satsuma,P14-AZE7,31.44342,130.99021,31,upper_limit,,,,"Arazono 荒園, E7",129
-sakurajima-satsuma,P14-MINB,31.48354,131.12168,,interval,,24,34,"Minamimizugasako B 南水ヶ迫Ｂ, I2",130
-sakurajima-satsuma,P14-NKB19,31.48746,131.11191,19,lower_limit,,,,"Nokubi 野首, B19",131
-sakurajima-satsuma,P14-NKB20,31.48746,131.11199,,interval,,33,43,"Nokubi 野首, B20",132
-sakurajima-satsuma,P14-NKC25,31.48730,131.11245,,interval,,36,46,"Nokubi 野首, C25",133
-sakurajima-satsuma,P14-NKD25,31.48720,131.11242,,interval,,23,33,"Nokubi 野首, D25",134
-sakurajima-satsuma,P14-NKE25,31.48711,131.11238,,interval,,44,54,"Nokubi 野首, E25",135
-sakurajima-satsuma,P14-HRD3,31.619652,131.045746,,interval,,22,32,"Haramura 原村, D3",136
-sakurajima-satsuma,P14-HRD5,31.619472,131.045746,,interval,,18,28,"Haramura 原村, D5",137
-sakurajima-satsuma,P14-HRD6,31.619404,131.045746,13,lower_limit,,,,"Haramura 原村, D6",138
-sakurajima-satsuma,P14-HRD7,31.619298,131.045746,,interval,,16,26,"Haramura 原村, D7",139
-sakurajima-satsuma,P14-HRJ11,31.618886,131.046378,,interval,,30,40,"Haramura 原村, J11",140
-sakurajima-satsuma,P14-HRJ12,31.618853,131.046378,,interval,,25,35,"Haramura 原村, J12",141
-sakurajima-satsuma,P14-HRJ13,31.618757,131.046378,,interval,,38,48,"Haramura 原村, J13",142
-sakurajima-satsuma,P14-HRJ14,31.618685,131.046378,,interval,,21,31,"Haramura 原村, J14",143
-sakurajima-satsuma,P14-HRJ15,31.618567,131.046378,,interval,,11,21,"Haramura 原村, J15",144
-sakurajima-satsuma,P14-HRJ18,31.618296,131.046378,,interval,,17,27,"Haramura 原村, J18",145
-sakurajima-satsuma,P14-HRJ19,31.618162,131.046378,,interval,,10,20,"Haramura 原村, J19",146
-sakurajima-satsuma,P14-HRJ20,31.618132,131.046378,,interval,,11,21,"Haramura 原村, J20",147
-sakurajima-satsuma,P14-HRJ24,31.617747,131.046378,,interval,,11,21,"Haramura 原村, J24",148
-sakurajima-satsuma,P14-HRJ31,31.617104,131.046377,5,lower_limit,,,,"Haramura 原村, J31",149
-sakurajima-satsuma,P14-FUN2,31.4961111,131.0855556,14,lower_limit,,,,"Funasako 船迫, cut 2",150
-sakurajima-satsuma,P14-TYBG35,31.5008333,131.0858333,36,upper_limit,,,,"Takayoshi B 高吉Ｂ, G35",151
-sakurajima-satsuma,P14-NTCD4,31.444156,130.979615,,interval,,14,24,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD4",152
-sakurajima-satsuma,P14-NTCD5,31.444137,130.979728,,interval,,12,22,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD5",153
-sakurajima-satsuma,P14-NTCD6,31.444117,130.979841,,interval,,6,16,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD6",154
-sakurajima-satsuma,P14-NTCD7,31.444108,130.979897,,interval,,15,25,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD7",155
-sakurajima-satsuma,P14-NTCD9,31.444076,130.980086,9,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD9",156
-sakurajima-satsuma,P14-NTCD10,31.444056,130.980206,9,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD10",157
-sakurajima-satsuma,P14-NTCD11,31.444039,130.980304,,interval,,16,26,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD11",158
-sakurajima-satsuma,P14-NTCD12,31.444021,130.980409,,interval,,28,38,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD12",159
-sakurajima-satsuma,P14-NTG9,31.443767,130.980088,19,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, G9",160
-sakurajima-satsuma,P14-NTF9,31.443840,130.980105,22,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, F9",161
-sakurajima-satsuma,P14-NTE9,31.443964,130.980134,,interval,,8,18,"Nagayoshi Tenjindan 永吉天神段, locality 3, E9",162
-sakurajima-satsuma,P14-NTD9,31.444006,130.980144,13,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, D9",163
-sakurajima-satsuma,P14-NTB9,31.444241,130.980198,,interval,,28,38,"Nagayoshi Tenjindan 永吉天神段, locality 3, B9",164
-sakurajima-satsuma,P14-NTFG9,31.443809,130.980038,6,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, FG9",165
-sakurajima-satsuma,P14-NTFG10,31.443790,130.980146,,interval,,29,39,"Nagayoshi Tenjindan 永吉天神段, locality 3, FG10",166
-sakurajima-satsuma,P14-NTTC10,31.444101,130.980208,14,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, TC10",167
-sakurajima-satsuma,P14-NTD5,31.444115,130.979740,,interval,,10,20,"Nagayoshi Tenjindan 永吉天神段, locality 3, D5",168
-sakurajima-satsuma,P14-NTC5,31.444163,130.979751,,interval,,23,33,"Nagayoshi Tenjindan 永吉天神段, locality 3, C5",169
-sakurajima-satsuma,P14-NTB5,31.444222,130.979765,,interval,,23,33,"Nagayoshi Tenjindan 永吉天神段, locality 3, B5",170
-sakurajima-satsuma,P14-NTNB6,31.444269,130.979813,,interval,,16,26,"Nagayoshi Tenjindan 永吉天神段, locality 3, NB6",171
-sakurajima-satsuma,P14-NHAT1,31.420121,130.418823,,interval,,39,49,"鳴野原 A, Kawanabe, T1",172
-sakurajima-satsuma,P14-NHAD5,31.420146,130.418875,,interval,,21,31,"鳴野原 A, Kawanabe, D5",173
-sakurajima-satsuma,P14-NHAD6,31.420245,130.418874,,interval,,30,40,"鳴野原 A, Kawanabe, D6",174
-sakurajima-satsuma,P14-NHAD7,31.420315,130.418874,27,lower_limit,,,,"鳴野原 A, Kawanabe, D7",175
-sakurajima-satsuma,P14-NHAD8,31.420395,130.418873,27,lower_limit,,,,"鳴野原 A, Kawanabe, D8",176
-sakurajima-satsuma,P14-NHAD9,31.420491,130.418873,33,lower_limit,,,,"鳴野原 A, Kawanabe, D9",177
-sakurajima-satsuma,P14-NHAD10,31.420582,130.418872,33,lower_limit,,,,"鳴野原 A, Kawanabe, D10",178
-sakurajima-satsuma,P14-KMGD3,31.380449,130.419063,,interval,,19,28,"Kuramagari 鞍曲, D3 north wall",179
-sakurajima-satsuma,P14-KMGC3,31.380464,130.419167,,interval,,23,32,"Kuramagari 鞍曲, C3 north wall",180
-sakurajima-satsuma,P14-KMGB3,31.380479,130.419271,,interval,,8,17,"Kuramagari 鞍曲, B3 north wall",181
-sakurajima-satsuma,P14-KMGB4,31.380390,130.419288,,interval,,25,35,"Kuramagari 鞍曲, B4 east wall",182
-sakurajima-satsuma,P14-KMGB5,31.380301,130.419305,,interval,,25,35,"Kuramagari 鞍曲, B5 east wall",183
-sakurajima-satsuma,P14-KMGE9,31.379901,130.419062,,interval,,24,33,"Kuramagari 鞍曲, E9 west wall",184
-sakurajima-satsuma,P14-KMGE8,31.379990,130.419045,,interval,,23,32,"Kuramagari 鞍曲, E8 west wall",185
-sakurajima-satsuma,P14-KMGE7,31.380079,130.419028,,interval,,27,37,"Kuramagari 鞍曲, E7 west wall",186
-sakurajima-satsuma,P14-KMGE6,31.380168,130.419011,,interval,,25,35,"Kuramagari 鞍曲, E6 west wall",187
-sakurajima-satsuma,P14-KMGE5,31.380257,130.418994,,interval,,32,42,"Kuramagari 鞍曲, E5 west wall",188
-sakurajima-satsuma,P14-KMGE4,31.380346,130.418977,,interval,,16,25,"Kuramagari 鞍曲, E4 west wall",189
-sakurajima-satsuma,P14-KMGE3,31.380435,130.418960,,interval,,26,36,"Kuramagari 鞍曲, E3 west wall",190
-sakurajima-satsuma,P14-KMGE2,31.380524,130.418943,,interval,,36,46,"Kuramagari 鞍曲, E2 west wall",191
-sakurajima-satsuma,P14-KMGD5,31.380271,130.419097,,interval,,35,45,"Kuramagari 鞍曲, D5 north wall",192
-sakurajima-satsuma,P14-NISC3,31.608003,131.045833,,interval,,15,25,"Nishihara 西原, C3",193
-sakurajima-satsuma,P14-NISC5,31.607823,131.045833,,interval,,18,28,"Nishihara 西原, C5",194
-sakurajima-satsuma,P14-NISC6,31.607733,131.045833,,interval,,14,24,"Nishihara 西原, C6",195
-sakurajima-satsuma,P14-NISC7,31.607642,131.045833,,interval,,19,29,"Nishihara 西原, C7",196
-sakurajima-satsuma,P14-NISC9,31.607462,131.045833,,interval,,10,20,"Nishihara 西原, C9",197
-sakurajima-satsuma,P14-MKBE13,31.599820,131.047117,,interval,,25,32,"Makinohara B 牧ノ原B, E13",198
-sakurajima-satsuma,P14-MKBD13,31.599820,131.047222,,interval,,18,25,"Makinohara B 牧ノ原B, D13",199
-sakurajima-satsuma,P14-MKBB10,31.600090,131.047433,,interval,,23,30,"Makinohara B 牧ノ原B, B10",200
-sakurajima-satsuma,P14-MKBB11,31.600000,131.047433,,interval,,21,28,"Makinohara B 牧ノ原B, B11",201
-sakurajima-satsuma,P14-MKBB12,31.599910,131.047433,,interval,,23,30,"Makinohara B 牧ノ原B, B12",202
-sakurajima-satsuma,P14-HRI,31.616667,131.046389,,interval,,21,28,Haramura I 原村I,203
-sakurajima-satsuma,P14-DZBC16,31.417500,130.413889,,interval,,36,50,"Dōzono B 堂園B, C16",204
-sakurajima-satsuma,P14-MNUC2,31.425270,130.416674,,interval,,29,38,"Miyanoue 宮ノ上, Kawanabe, C2",205
-sakurajima-satsuma,P14-MNUC3,31.425233,130.416672,,interval,,21,31,"Miyanoue 宮ノ上, Kawanabe, C3",206
-sakurajima-satsuma,P14-MNUC4,31.425121,130.416668,,interval,,19,29,"Miyanoue 宮ノ上, Kawanabe, C4",207
-sakurajima-satsuma,P14-MNUC5,31.425057,130.416665,,interval,,34,43,"Miyanoue 宮ノ上, Kawanabe, C5",208
-sakurajima-satsuma,P14-MNUC6,31.424965,130.416661,,interval,,24,34,"Miyanoue 宮ノ上, Kawanabe, C6",209
-sakurajima-satsuma,P14-MNUC7,31.424882,130.416658,,interval,,28,37,"Miyanoue 宮ノ上, Kawanabe, C7",210
-sakurajima-satsuma,P14-MNUC10,31.424545,130.416645,,interval,,19,29,"Miyanoue 宮ノ上, Kawanabe, C10",211
-sakurajima-satsuma,P14-MNUC11,31.424459,130.416641,,interval,,23,33,"Miyanoue 宮ノ上, Kawanabe, C11",212
-sakurajima-satsuma,P14-NHBB5,31.411531,130.410652,38,upper_limit,,,,"鳴野原 B, Kawanabe, B5",213
-sakurajima-satsuma,P14-NHBC5,31.411532,130.410757,51,upper_limit,,,,"鳴野原 B, Kawanabe, C5",214
-sakurajima-satsuma,P14-NHBE5,31.411533,130.410967,41,upper_limit,,,,"鳴野原 B, Kawanabe, E5",215
-sakurajima-satsuma,P14-NHBF5,31.411533,130.411072,40,upper_limit,,,,"鳴野原 B, Kawanabe, F5",216
-sakurajima-satsuma,P14-NHBG5,31.411534,130.411178,37,upper_limit,,,,"鳴野原 B, Kawanabe, G5",217
-sakurajima-satsuma,P14-NHBD3,31.411667,130.410809,34,upper_limit,,,,"鳴野原 B, Kawanabe, D3",218
-sakurajima-satsuma,P14-NHBD4,31.411577,130.410809,30,upper_limit,,,,"鳴野原 B, Kawanabe, D4",219
-sakurajima-satsuma,P14-NHBD5,31.411487,130.410810,57,upper_limit,,,,"鳴野原 B, Kawanabe, D5",220
-sakurajima-satsuma,P14-NHBD6,31.411397,130.410810,40,upper_limit,,,,"鳴野原 B, Kawanabe, D6",221
-sakurajima-satsuma,P14-NHBD7,31.411306,130.410811,34,upper_limit,,,,"鳴野原 B, Kawanabe, D7",222
-sakurajima-satsuma,P14-NHBD8,31.411216,130.410811,36,upper_limit,,,,"鳴野原 B, Kawanabe, D8",223
-sakurajima-satsuma,P14-NHBG6,31.411398,130.411126,38,upper_limit,,,,"鳴野原 B, Kawanabe, G6",224
-sakurajima-satsuma,P14-NHBG7,31.411308,130.411126,50,upper_limit,,,,"鳴野原 B, Kawanabe, G7",225
-sakurajima-satsuma,P14-NHBG8,31.411218,130.411127,63,upper_limit,,,,"鳴野原 B, Kawanabe, G8",226
-sakurajima-satsuma,P14-NHBG9,31.411128,130.411128,36,upper_limit,,,,"鳴野原 B, Kawanabe, G9",227
-sakurajima-satsuma,P14-NHBG10,31.411037,130.411128,29,upper_limit,,,,"鳴野原 B, Kawanabe, G10",228
-sakurajima-satsuma,P14-NHBG11,31.410947,130.411129,35,upper_limit,,,,"鳴野原 B, Kawanabe, G11",229
-sakurajima-satsuma,P14-I8N,31.548490,130.526037,,interval,,144,159,"Sakuragaoka 桜ヶ丘 I-8, N",230
-sakurajima-satsuma,P14-I8E1,31.548481,130.526079,,interval,,142,158,"Sakuragaoka 桜ヶ丘 I-8, E1",231
-sakurajima-satsuma,P14-I8E2,31.548391,130.526079,115,lower_limit,,,,"Sakuragaoka 桜ヶ丘 I-8, E2",232
-sakurajima-satsuma,P14-I8E3,31.548346,130.526079,125,lower_limit,,,,"Sakuragaoka 桜ヶ丘 I-8, E3",233
-sakurajima-satsuma,P14-FG10W,31.548192,130.52642,179,upper_limit,,,,"Sakuragaoka 桜ヶ丘 F/G-10, west wall",234
+sakurajima-satsuma,P14-MAKIB,31.6269444,131.0433333,30,measurement,,,,"Maki B 牧B, Sueyoshi",89
+sakurajima-satsuma,P14-YASU,31.4744444,131.0752778,,interval,,30,50,"Yasura 安良, Shibushi",90
+sakurajima-satsuma,P14-TONO,31.4466667,130.9077778,30,lower_limit,,,,"Tachionobori 立小野堀, Kanoya",91
+sakurajima-satsuma,P14-MIKA,31.4906377,131.0855242,40,measurement,,,,"Mikaeri 見帰, Shibushi, G-13 proxy",92
+sakurajima-satsuma,P14-SKY01,31.67141,130.93831,,interval,,15,25,"Sekiyama 関山, trench 1T",93
+sakurajima-satsuma,P14-SKY03,31.67107,130.93817,,interval,,14,24,"Sekiyama 関山, trench 3T",94
+sakurajima-satsuma,P14-SKY05,31.67070,130.93812,,interval,,13,23,"Sekiyama 関山, trench 5T",95
+sakurajima-satsuma,P14-SKY09,31.66965,130.93779,,interval,,12,22,"Sekiyama 関山, trench 9T",96
+sakurajima-satsuma,P14-SKY10,31.67003,130.93750,,interval,,13,23,"Sekiyama 関山, trench 10T",97
+sakurajima-satsuma,P14-SKY14,31.66926,130.93751,,interval,,15,27,"Sekiyama 関山, trench 14T",98
+sakurajima-satsuma,P14-SHM04,31.51831,131.07225,,interval,,11,21,"Shimohara 下原, 4T south",99
+sakurajima-satsuma,P14-SHM05,31.51830,131.07200,,interval,,31,41,"Shimohara 下原, 5T south",100
+sakurajima-satsuma,P14-SHM06,31.51826,131.07170,,interval,,13,23,"Shimohara 下原, 6T south",101
+sakurajima-satsuma,P14-SHM07,31.51833,131.07166,,interval,,22,32,"Shimohara 下原, 7T west",102
+sakurajima-satsuma,P14-SHM08,31.51854,131.07199,,interval,,27,37,"Shimohara 下原, 8T north",103
+sakurajima-satsuma,P14-SHM09,31.51850,131.07212,,interval,,17,27,"Shimohara 下原, 9T east",104
+sakurajima-satsuma,P14-SHMN,31.51902,131.07171,,interval,,21,30,"Shimohara 下原, V20–T18 north",105
+sakurajima-satsuma,P14-YMD20,31.53372,131.04746,,interval,,20,32,"Yamanokuchi 山ノ口, D19–21 east",106
+sakurajima-satsuma,P14-YMD27,31.53321,131.04787,,interval,,25,36,"Yamanokuchi 山ノ口, D28–27 west",107
+sakurajima-satsuma,P14-YME20,31.53382,131.04751,,interval,,17,29,"Yamanokuchi 山ノ口, E19–20 west",108
+sakurajima-satsuma,P14-YME31,31.53298,131.04820,,interval,,4,16,"Yamanokuchi 山ノ口, E31 south",109
+sakurajima-satsuma,P14-MIY88,31.450000000,131.003333333,15,measurement,,,,"Miyawaki 宮脇, Ōsaki",110
+sakurajima-satsuma,P14-NHDC2,31.65256,130.93337,,interval,,25,33,"Nishiharadan I 西原段Ⅰ, C, cut 2",111
+sakurajima-satsuma,P14-NHDA5,31.65289,130.93382,,interval,,29,37,"Nishiharadan I 西原段Ⅰ, A, cut 5",112
+sakurajima-satsuma,P14-NHDA6,31.65294,130.93383,,interval,,24,32,"Nishiharadan I 西原段Ⅰ, A, cut 6",113
+sakurajima-satsuma,P14-NHDA7,31.65299,130.93388,,interval,,17,24,"Nishiharadan I 西原段Ⅰ, A, cut 7",114
+sakurajima-satsuma,P14-NHDA8,31.65315,130.93398,,interval,,46,54,"Nishiharadan I 西原段Ⅰ, A, cut 8",115
+sakurajima-satsuma,P14-NHDB11,31.65470,130.93455,,interval,,23,31,"Nishiharadan I 西原段Ⅰ, B, cut 11",116
+sakurajima-satsuma,P14-NOK1,31.64517,130.93095,,interval,,30,38,"Nokakura 野鹿倉, cut 1",117
+sakurajima-satsuma,P14-NOK2-1,31.64517,130.93150,,interval,,24,32,"Nokakura 野鹿倉, cut 2-1",118
+sakurajima-satsuma,P14-KKTC14,31.62496,130.94612,,interval,,23,33,"Kōkotsuka 高古塚, cut C14",119
+sakurajima-satsuma,P14-KKTC16,31.62486,130.94624,,interval,,23,33,"Kōkotsuka 高古塚, cut C16",120
+sakurajima-satsuma,P14-ANRB,31.475,131.0672222,,interval,,15,20,"Anraku-Komaki B 安楽小牧Ｂ, Shibushi",121
+sakurajima-satsuma,P14-YB12,31.38944,130.79207,,interval,,12,22,"Yamanoue B 山ノ上Ｂ, E12",122
+sakurajima-satsuma,P14-YB10,31.38944,130.79188,,interval,,9,19,"Yamanoue B 山ノ上Ｂ, E10",123
+sakurajima-satsuma,P14-YBH9,31.38977,130.79182,,interval,,17,27,"Yamanoue B 山ノ上Ｂ, H9",124
+sakurajima-satsuma,P14-YBG9,31.38970,130.79182,,interval,,26,36,"Yamanoue B 山ノ上Ｂ, G9",125
+sakurajima-satsuma,P14-AZG16,31.44384,130.99108,28,upper_limit,,,,"Arazono 荒園, G16",126
+sakurajima-satsuma,P14-AZE5,31.44328,130.99003,30,upper_limit,,,,"Arazono 荒園, E5",127
+sakurajima-satsuma,P14-AZE7,31.44342,130.99021,31,upper_limit,,,,"Arazono 荒園, E7",128
+sakurajima-satsuma,P14-MINB,31.48354,131.12168,,interval,,24,34,"Minamimizugasako B 南水ヶ迫Ｂ, I2",129
+sakurajima-satsuma,P14-NKB19,31.48746,131.11191,19,lower_limit,,,,"Nokubi 野首, B19",130
+sakurajima-satsuma,P14-NKB20,31.48746,131.11199,,interval,,33,43,"Nokubi 野首, B20",131
+sakurajima-satsuma,P14-NKC25,31.48730,131.11245,,interval,,36,46,"Nokubi 野首, C25",132
+sakurajima-satsuma,P14-NKD25,31.48720,131.11242,,interval,,23,33,"Nokubi 野首, D25",133
+sakurajima-satsuma,P14-NKE25,31.48711,131.11238,,interval,,44,54,"Nokubi 野首, E25",134
+sakurajima-satsuma,P14-HRD3,31.619652,131.045746,,interval,,22,32,"Haramura 原村, D3",135
+sakurajima-satsuma,P14-HRD5,31.619472,131.045746,,interval,,18,28,"Haramura 原村, D5",136
+sakurajima-satsuma,P14-HRD6,31.619404,131.045746,13,lower_limit,,,,"Haramura 原村, D6",137
+sakurajima-satsuma,P14-HRD7,31.619298,131.045746,,interval,,16,26,"Haramura 原村, D7",138
+sakurajima-satsuma,P14-HRJ11,31.618886,131.046378,,interval,,30,40,"Haramura 原村, J11",139
+sakurajima-satsuma,P14-HRJ12,31.618853,131.046378,,interval,,25,35,"Haramura 原村, J12",140
+sakurajima-satsuma,P14-HRJ13,31.618757,131.046378,,interval,,38,48,"Haramura 原村, J13",141
+sakurajima-satsuma,P14-HRJ14,31.618685,131.046378,,interval,,21,31,"Haramura 原村, J14",142
+sakurajima-satsuma,P14-HRJ15,31.618567,131.046378,,interval,,11,21,"Haramura 原村, J15",143
+sakurajima-satsuma,P14-HRJ18,31.618296,131.046378,,interval,,17,27,"Haramura 原村, J18",144
+sakurajima-satsuma,P14-HRJ19,31.618162,131.046378,,interval,,10,20,"Haramura 原村, J19",145
+sakurajima-satsuma,P14-HRJ20,31.618132,131.046378,,interval,,11,21,"Haramura 原村, J20",146
+sakurajima-satsuma,P14-HRJ24,31.617747,131.046378,,interval,,11,21,"Haramura 原村, J24",147
+sakurajima-satsuma,P14-HRJ31,31.617104,131.046377,5,lower_limit,,,,"Haramura 原村, J31",148
+sakurajima-satsuma,P14-FUN2,31.4961111,131.0855556,14,lower_limit,,,,"Funasako 船迫, cut 2",149
+sakurajima-satsuma,P14-TYBG35,31.5008333,131.0858333,36,upper_limit,,,,"Takayoshi B 高吉Ｂ, G35",150
+sakurajima-satsuma,P14-NTCD4,31.444156,130.979615,,interval,,14,24,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD4",151
+sakurajima-satsuma,P14-NTCD5,31.444137,130.979728,,interval,,12,22,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD5",152
+sakurajima-satsuma,P14-NTCD6,31.444117,130.979841,,interval,,6,16,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD6",153
+sakurajima-satsuma,P14-NTCD7,31.444108,130.979897,,interval,,15,25,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD7",154
+sakurajima-satsuma,P14-NTCD9,31.444076,130.980086,9,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD9",155
+sakurajima-satsuma,P14-NTCD10,31.444056,130.980206,9,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD10",156
+sakurajima-satsuma,P14-NTCD11,31.444039,130.980304,,interval,,16,26,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD11",157
+sakurajima-satsuma,P14-NTCD12,31.444021,130.980409,,interval,,28,38,"Nagayoshi Tenjindan 永吉天神段, locality 3, CD12",158
+sakurajima-satsuma,P14-NTG9,31.443767,130.980088,19,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, G9",159
+sakurajima-satsuma,P14-NTF9,31.443840,130.980105,22,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, F9",160
+sakurajima-satsuma,P14-NTE9,31.443964,130.980134,,interval,,8,18,"Nagayoshi Tenjindan 永吉天神段, locality 3, E9",161
+sakurajima-satsuma,P14-NTD9,31.444006,130.980144,13,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, D9",162
+sakurajima-satsuma,P14-NTB9,31.444241,130.980198,,interval,,28,38,"Nagayoshi Tenjindan 永吉天神段, locality 3, B9",163
+sakurajima-satsuma,P14-NTFG9,31.443809,130.980038,6,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, FG9",164
+sakurajima-satsuma,P14-NTFG10,31.443790,130.980146,,interval,,29,39,"Nagayoshi Tenjindan 永吉天神段, locality 3, FG10",165
+sakurajima-satsuma,P14-NTTC10,31.444101,130.980208,14,lower_limit,,,,"Nagayoshi Tenjindan 永吉天神段, locality 3, TC10",166
+sakurajima-satsuma,P14-NTD5,31.444115,130.979740,,interval,,10,20,"Nagayoshi Tenjindan 永吉天神段, locality 3, D5",167
+sakurajima-satsuma,P14-NTC5,31.444163,130.979751,,interval,,23,33,"Nagayoshi Tenjindan 永吉天神段, locality 3, C5",168
+sakurajima-satsuma,P14-NTB5,31.444222,130.979765,,interval,,23,33,"Nagayoshi Tenjindan 永吉天神段, locality 3, B5",169
+sakurajima-satsuma,P14-NTNB6,31.444269,130.979813,,interval,,16,26,"Nagayoshi Tenjindan 永吉天神段, locality 3, NB6",170
+sakurajima-satsuma,P14-NHAT1,31.420121,130.418823,,interval,,39,49,"鳴野原 A, Kawanabe, T1",171
+sakurajima-satsuma,P14-NHAD5,31.420146,130.418875,,interval,,21,31,"鳴野原 A, Kawanabe, D5",172
+sakurajima-satsuma,P14-NHAD6,31.420245,130.418874,,interval,,30,40,"鳴野原 A, Kawanabe, D6",173
+sakurajima-satsuma,P14-NHAD7,31.420315,130.418874,27,lower_limit,,,,"鳴野原 A, Kawanabe, D7",174
+sakurajima-satsuma,P14-NHAD8,31.420395,130.418873,27,lower_limit,,,,"鳴野原 A, Kawanabe, D8",175
+sakurajima-satsuma,P14-NHAD9,31.420491,130.418873,33,lower_limit,,,,"鳴野原 A, Kawanabe, D9",176
+sakurajima-satsuma,P14-NHAD10,31.420582,130.418872,33,lower_limit,,,,"鳴野原 A, Kawanabe, D10",177
+sakurajima-satsuma,P14-KMGD3,31.380449,130.419063,,interval,,19,28,"Kuramagari 鞍曲, D3 north wall",178
+sakurajima-satsuma,P14-KMGC3,31.380464,130.419167,,interval,,23,32,"Kuramagari 鞍曲, C3 north wall",179
+sakurajima-satsuma,P14-KMGB3,31.380479,130.419271,,interval,,8,17,"Kuramagari 鞍曲, B3 north wall",180
+sakurajima-satsuma,P14-KMGB4,31.380390,130.419288,,interval,,25,35,"Kuramagari 鞍曲, B4 east wall",181
+sakurajima-satsuma,P14-KMGB5,31.380301,130.419305,,interval,,25,35,"Kuramagari 鞍曲, B5 east wall",182
+sakurajima-satsuma,P14-KMGE9,31.379901,130.419062,,interval,,24,33,"Kuramagari 鞍曲, E9 west wall",183
+sakurajima-satsuma,P14-KMGE8,31.379990,130.419045,,interval,,23,32,"Kuramagari 鞍曲, E8 west wall",184
+sakurajima-satsuma,P14-KMGE7,31.380079,130.419028,,interval,,27,37,"Kuramagari 鞍曲, E7 west wall",185
+sakurajima-satsuma,P14-KMGE6,31.380168,130.419011,,interval,,25,35,"Kuramagari 鞍曲, E6 west wall",186
+sakurajima-satsuma,P14-KMGE5,31.380257,130.418994,,interval,,32,42,"Kuramagari 鞍曲, E5 west wall",187
+sakurajima-satsuma,P14-KMGE4,31.380346,130.418977,,interval,,16,25,"Kuramagari 鞍曲, E4 west wall",188
+sakurajima-satsuma,P14-KMGE3,31.380435,130.418960,,interval,,26,36,"Kuramagari 鞍曲, E3 west wall",189
+sakurajima-satsuma,P14-KMGE2,31.380524,130.418943,,interval,,36,46,"Kuramagari 鞍曲, E2 west wall",190
+sakurajima-satsuma,P14-KMGD5,31.380271,130.419097,,interval,,35,45,"Kuramagari 鞍曲, D5 north wall",191
+sakurajima-satsuma,P14-NISC3,31.608003,131.045833,,interval,,15,25,"Nishihara 西原, C3",192
+sakurajima-satsuma,P14-NISC5,31.607823,131.045833,,interval,,18,28,"Nishihara 西原, C5",193
+sakurajima-satsuma,P14-NISC6,31.607733,131.045833,,interval,,14,24,"Nishihara 西原, C6",194
+sakurajima-satsuma,P14-NISC7,31.607642,131.045833,,interval,,19,29,"Nishihara 西原, C7",195
+sakurajima-satsuma,P14-NISC9,31.607462,131.045833,,interval,,10,20,"Nishihara 西原, C9",196
+sakurajima-satsuma,P14-MKBE13,31.599820,131.047117,,interval,,25,32,"Makinohara B 牧ノ原B, E13",197
+sakurajima-satsuma,P14-MKBD13,31.599820,131.047222,,interval,,18,25,"Makinohara B 牧ノ原B, D13",198
+sakurajima-satsuma,P14-MKBB10,31.600090,131.047433,,interval,,23,30,"Makinohara B 牧ノ原B, B10",199
+sakurajima-satsuma,P14-MKBB11,31.600000,131.047433,,interval,,21,28,"Makinohara B 牧ノ原B, B11",200
+sakurajima-satsuma,P14-MKBB12,31.599910,131.047433,,interval,,23,30,"Makinohara B 牧ノ原B, B12",201
+sakurajima-satsuma,P14-HRI,31.616667,131.046389,,interval,,21,28,Haramura I 原村I,202
+sakurajima-satsuma,P14-DZBC16,31.417500,130.413889,,interval,,36,50,"Dōzono B 堂園B, C16",203
+sakurajima-satsuma,P14-MNUC2,31.425270,130.416674,,interval,,29,38,"Miyanoue 宮ノ上, Kawanabe, C2",204
+sakurajima-satsuma,P14-MNUC3,31.425233,130.416672,,interval,,21,31,"Miyanoue 宮ノ上, Kawanabe, C3",205
+sakurajima-satsuma,P14-MNUC4,31.425121,130.416668,,interval,,19,29,"Miyanoue 宮ノ上, Kawanabe, C4",206
+sakurajima-satsuma,P14-MNUC5,31.425057,130.416665,,interval,,34,43,"Miyanoue 宮ノ上, Kawanabe, C5",207
+sakurajima-satsuma,P14-MNUC6,31.424965,130.416661,,interval,,24,34,"Miyanoue 宮ノ上, Kawanabe, C6",208
+sakurajima-satsuma,P14-MNUC7,31.424882,130.416658,,interval,,28,37,"Miyanoue 宮ノ上, Kawanabe, C7",209
+sakurajima-satsuma,P14-MNUC10,31.424545,130.416645,,interval,,19,29,"Miyanoue 宮ノ上, Kawanabe, C10",210
+sakurajima-satsuma,P14-MNUC11,31.424459,130.416641,,interval,,23,33,"Miyanoue 宮ノ上, Kawanabe, C11",211
+sakurajima-satsuma,P14-NHBB5,31.411531,130.410652,38,upper_limit,,,,"鳴野原 B, Kawanabe, B5",212
+sakurajima-satsuma,P14-NHBC5,31.411532,130.410757,51,upper_limit,,,,"鳴野原 B, Kawanabe, C5",213
+sakurajima-satsuma,P14-NHBE5,31.411533,130.410967,41,upper_limit,,,,"鳴野原 B, Kawanabe, E5",214
+sakurajima-satsuma,P14-NHBF5,31.411533,130.411072,40,upper_limit,,,,"鳴野原 B, Kawanabe, F5",215
+sakurajima-satsuma,P14-NHBG5,31.411534,130.411178,37,upper_limit,,,,"鳴野原 B, Kawanabe, G5",216
+sakurajima-satsuma,P14-NHBD3,31.411667,130.410809,34,upper_limit,,,,"鳴野原 B, Kawanabe, D3",217
+sakurajima-satsuma,P14-NHBD4,31.411577,130.410809,30,upper_limit,,,,"鳴野原 B, Kawanabe, D4",218
+sakurajima-satsuma,P14-NHBD5,31.411487,130.410810,57,upper_limit,,,,"鳴野原 B, Kawanabe, D5",219
+sakurajima-satsuma,P14-NHBD6,31.411397,130.410810,40,upper_limit,,,,"鳴野原 B, Kawanabe, D6",220
+sakurajima-satsuma,P14-NHBD7,31.411306,130.410811,34,upper_limit,,,,"鳴野原 B, Kawanabe, D7",221
+sakurajima-satsuma,P14-NHBD8,31.411216,130.410811,36,upper_limit,,,,"鳴野原 B, Kawanabe, D8",222
+sakurajima-satsuma,P14-NHBG6,31.411398,130.411126,38,upper_limit,,,,"鳴野原 B, Kawanabe, G6",223
+sakurajima-satsuma,P14-NHBG7,31.411308,130.411126,50,upper_limit,,,,"鳴野原 B, Kawanabe, G7",224
+sakurajima-satsuma,P14-NHBG8,31.411218,130.411127,63,upper_limit,,,,"鳴野原 B, Kawanabe, G8",225
+sakurajima-satsuma,P14-NHBG9,31.411128,130.411128,36,upper_limit,,,,"鳴野原 B, Kawanabe, G9",226
+sakurajima-satsuma,P14-NHBG10,31.411037,130.411128,29,upper_limit,,,,"鳴野原 B, Kawanabe, G10",227
+sakurajima-satsuma,P14-NHBG11,31.410947,130.411129,35,upper_limit,,,,"鳴野原 B, Kawanabe, G11",228
+sakurajima-satsuma,P14-I8N,31.548490,130.526037,,interval,,144,159,"Sakuragaoka 桜ヶ丘 I-8, N",229
+sakurajima-satsuma,P14-I8E1,31.548481,130.526079,,interval,,142,158,"Sakuragaoka 桜ヶ丘 I-8, E1",230
+sakurajima-satsuma,P14-I8E2,31.548391,130.526079,115,lower_limit,,,,"Sakuragaoka 桜ヶ丘 I-8, E2",231
+sakurajima-satsuma,P14-I8E3,31.548346,130.526079,125,lower_limit,,,,"Sakuragaoka 桜ヶ丘 I-8, E3",232
+sakurajima-satsuma,P14-FG10W,31.548192,130.52642,179,upper_limit,,,,"Sakuragaoka 桜ヶ丘 F/G-10, west wall",233
+sakurajima-satsuma,P14-SNG4,31.67503,130.93738,2,lower_limit,,,,"Sekiyama-nishi 関山西, G4",234
+sakurajima-satsuma,P14-SNG5,31.67494,130.93738,1,lower_limit,,,,"Sekiyama-nishi 関山西, G5",235
+sakurajima-satsuma,P14-SNG6,31.67485,130.93738,10,lower_limit,,,,"Sekiyama-nishi 関山西, G6",236
+sakurajima-satsuma,P14-SNG7,31.67476,130.93738,,interval,,8,16,"Sekiyama-nishi 関山西, G7",237
+sakurajima-satsuma,P14-SNE14,31.67413,130.93717,,interval,,16,24,"Sekiyama-nishi 関山西, E14",238
+sakurajima-satsuma,P14-SNE13,31.67422,130.93717,,interval,,21,29,"Sekiyama-nishi 関山西, E13",239
+sakurajima-satsuma,P14-SND2,31.67521,130.93706,,interval,,5,13,"Sekiyama-nishi 関山西, D2",240
+sakurajima-satsuma,P14-KROD5,31.67056,130.93750,,interval,,35,43,"Karao 唐尾, D5",241
+sakurajima-satsuma,P14-KMTL19,31.62945,130.94315,19,lower_limit,,,,"Karimata 狩俣, L19",242
+sakurajima-satsuma,P14-KMTL20,31.62937,130.94320,,interval,,26,37,"Karimata 狩俣, L20",243
+sakurajima-satsuma,P14-KMTL21,31.62929,130.94324,11,lower_limit,,,,"Karimata 狩俣, L21",244
 sakurajima-take,P5-17,31.661388,130.846111,,interval,10.3389/feart.2022.988373.s001,20,25,1A-08 中柚木遺跡,2
 sakurajima-take,P5-22,31.6602,130.6019,22,measurement,10.3389/feart.2022.988373.s001,,,1B-16 新牧遺跡,3
 sakurajima-take,P5-23,31.657222,130.5525,20,measurement,10.3389/feart.2022.988373.s001,,,1B-17 加治屋園遺跡,4
@@ -10000,12 +10030,11 @@ taupo-oruanui,ZG12-PUK,-36.9825000,174.8100000,0.1,lower_limit,,,,"Pūkaki maar,
 taupo-oruanui,TAN1613-07,-41.77633,175.34000,,interval,10.1016/j.quascirev.2020.106500,0.1,0.2,"Opouawe, TAN1613_7",78
 taupo-oruanui,N94-OMI,-43.05847,172.77277,5,measurement,10.1029/94TC01502,,,"Omihi Stream, Waipara Site A N34/915943",79
 taupo-oruanui,N94-FB,-43.05819,172.78141,5,measurement,10.1029/94TC01502,,,"Fault Bank, Waipara",80
-taupo-oruanui,SO213-76-2,-46.21663,-178.02783,11,upper_limit,10.1038/ncomms11487,,,"Bounty Trough, SO213/2_76-2",81
-taupo-oruanui,SO213-79-2,-45.84480,179.56937,13,upper_limit,10.1038/ncomms11487,,,"Bounty Trough, SO213/2_79-2",82
-taupo-oruanui,HR80-TA,-39.806754719,176.683274165,30,measurement,10.1080/00288306.1980.10424119,,,Te Aute Trust Road N141/108011,83
-taupo-oruanui,HR80-D3,-39.78333,176.7,12,lower_limit,10.1080/00288306.1980.10424119,,,"Poukawa Basin D3, lake proxy",84
-taupo-oruanui,IODP-U1526B,-39.0219100,179.2458017,8,upper_limit,10.1016/j.jvolgeores.2025.108404,,,"Tūranganui Knoll, IODP U1526B",85
-taupo-oruanui,GeoB20824-4,-40.03407,178.16185,2,measurement,10.1016/j.jvolgeores.2022.107476,,,"Rock Garden, SO247 GeoB20824-4",86
+taupo-oruanui,SO213-79-2,-45.84480,179.56937,13,upper_limit,10.1038/ncomms11487,,,"Bounty Trough, SO213/2_79-2",81
+taupo-oruanui,HR80-TA,-39.806754719,176.683274165,30,measurement,10.1080/00288306.1980.10424119,,,Te Aute Trust Road N141/108011,82
+taupo-oruanui,HR80-D3,-39.78333,176.7,12,lower_limit,10.1080/00288306.1980.10424119,,,"Poukawa Basin D3, lake proxy",83
+taupo-oruanui,IODP-U1526B,-39.0219100,179.2458017,8,upper_limit,10.1016/j.jvolgeores.2025.108404,,,"Tūranganui Knoll, IODP U1526B",84
+taupo-oruanui,GeoB20824-4,-40.03407,178.16185,2,measurement,10.1016/j.jvolgeores.2022.107476,,,"Rock Garden, SO247 GeoB20824-4",85
 toya,T001,42.986666671,140.533333300,80,measurement,10.4116/jaqua.26.2_129,,,"Iwanai, Ōhama",2
 toya,T002,42.748333331,140.148333300,10,lower_limit,10.4116/jaqua.26.2_129,,,"Shimamaki, Utashima",3
 toya,T003,42.470000001,140.340000000,40,measurement,10.4116/jaqua.26.2_129,,,"Oshamambe, Nakanosawa",4
