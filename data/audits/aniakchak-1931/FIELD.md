@@ -48,7 +48,9 @@ Use [USGS GNIS populated places](https://prd-tnm.s3.amazonaws.com/StagedProducts
 
 **Source checks.** The [scan ledger](field-pages.csv) gives native image fingerprints including the additional log pages. The [receipt](field-provenance.json) identifies the journal PDF (3,080,766 bytes) and the Alaska GNIS archive. Searches of the paper collection, OpenAlex, Crossref, DataCite and Internet Archive included “Aniakchak 1931 sediment ash”, “Ugashik Matson Meshik ash” and “Аниакчак 1931 пеплопад”. The journal article was available in the collection. Several catalogue requests timed out or were rate limited. The [Hubbard film lead](https://archive.org/details/22464expeditionvalleyoftheshadowofdeathvwr) remains unchecked. No new verified lake or marine contact emerged.
 
-## Two dated ashfalls in the Weather Bureau records · 30 December 2026
+## Two dated ashfalls in the Weather Bureau records
+
+30 December 2026
 
 The December survey had **63 sections and 96 component records**. The two additional stations bring the whole-deposit counts to 60 lower limits, two measurements and one ceiling. Direct T1, T2 and T3 counts remain 37, 42 and two. The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7dee9394bd2fa32bc10fa655fa6167721f021598/data/inputs/aniakchak-1931-t1-phases.csv) retains the local field evidence before adding the station accounts.
 

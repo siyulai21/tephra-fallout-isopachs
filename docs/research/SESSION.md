@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Bishop field records](../../data/audits/bishop-tuff/field.md) add ten fitted sections. At Ash Wash use the 35 cm basal fall. Five holes in two basins supply five of eight positive residuals. Keeping one per basin changes Joint from 530.5 to 156.9 km³, Single from 290.4 to 287.2. Seek independent southern sites, the Transmission Line ash contacts and Tecopa logs. Burmester's collar is resolved but the 86 m and 95.5 m depths still conflict. The [previous field review](../../data/audits/field-contacts-2026-12-31.md) and [Rock Garden](../../data/audits/taupo-oruanui/PACIFIC.md#rock-garden) retain the other leads.
+[Seven field and core reviews](../../data/audits/field-contacts-2027-01-01.md) add 19 phase readings and revise 12. At [Bishop](../../data/audits/bishop-tuff/field.md) five holes in two basins supply five of eight positive residuals. One hole per basin gives Joint 156.9 instead of 530.5 km³. Seek independent southern sites and the Transmission Line contacts. The Tecopa logs now have a crosswalk. Burmester's 86 m and 95.5 m depths still conflict. Seek slope cores near Rock Garden, where the 2 cm bed cuts Ōruanui Single from 287.4 to 260.3 km³ and the outer error grows. Check Lethe and Ninomiya locations and the TAN0810-11 host.
 
 ## Handover on 1 January 2027 UTC · Discovery
 

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Single) · **0.3772 km³** · 62 sections, including 2 complete logs and 60 lower bounds. The segmented exponential beyond 2.83 cm contributes 32.4%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Single) · **0.3777 km³** · 64 sections, including 2 complete logs and 62 lower bounds. The segmented exponential beyond 2.38 cm contributes 33.0%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
@@ -12,12 +12,14 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 1 section supplies no usable sequence bound.
 
+The outer contour encloses 60 of 64 sections.
+
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 2 / 2 | 0.954 | 0.884 |
-| Spatial blocks · minimum | 60 / 60 | 0.425 | 0.736 |
-| Outer quarter · measured | 1 / 1 | 0.661 | 0.167 |
-| Outer quarter · minimum | 15 / 15 | 0.454 | 1.596 |
+| Spatial blocks · measured | 2 / 2 | 0.864 | 0.854 |
+| Spatial blocks · minimum | 62 / 62 | 0.461 | 0.805 |
+| Outer quarter · measured | 1 / 1 | 0.186 | 0.380 |
+| Outer quarter · minimum | 16 / 16 | 0.592 | 1.893 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -29,11 +31,11 @@ Mapped subtotal. Sparse beds (T3) have local constraints only. Their volume is m
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.5341 | 30.0% |
-| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.09177 | 26.5% |
-| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.4423 | 30.8% |
+| [Mapped subtotal (missing phases)](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/Joint) | 0.529 | 32.4% |
+| [T1](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T1) | 0.09171 | 26.5% |
+| [T2](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1/T2) | 0.4373 | 33.6% |
 
-No separate excess map is supported. A subtotal can omit fallout. Two nearby Main Crater minima cannot establish a separate T3 footprint. Bed A at Site 15 could belong to T1 or T2. It counts once. Above Half Cone the pit records about 200 cm total. The 47 cm minimum at Cobweb assumes uninterrupted 1931 fallout. Observers at Dillingham and Chignik recorded accumulated ash within May. These minima constrain the whole deposit without identifying T1, T2 or T3.
+No separate excess map is supported. A subtotal can omit fallout. The Doublet and Slag Heap logs place the surviving beds at sites 23–25 and 27 in T2. Mapped T1 extends north and T2 spreads farther west. The two Main Crater minima are too close to map T3 separately. Bed A at site 15 could belong to T1 or T2 and counts once. The 47 cm minimum at Cobweb assumes uninterrupted 1931 fallout. Dillingham and Chignik observers measured ash within May. The 5 mm remnants near Meshik and Ugashik use village positions and assume loss by wind. Neither map reaches 5 mm at Ugashik.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
@@ -41,12 +43,12 @@ The joint section fit adjusted reach and amounts. Select section totals on a pha
 
 **No resolved thin-side band.** These estimates depend on an assumed missing fraction and model slope for T2.
 
-The soft volume range is 0.1886–0.7545 km³, based on the whole-section single field (0.3772 km³). It applies once to the sum.
+The soft volume range is 0.1888–0.7554 km³, based on the whole-section single field (0.3777 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 2 / 2 | 0.852 | 0.884 |
-| Outer quarter | 1 / 1 | 0.305 | 0.167 |
+| Spatial blocks | 2 / 2 | 0.730 | 0.854 |
+| Outer quarter | 1 / 1 | 0.003 | 0.380 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
 
@@ -57,4 +59,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-field-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#aniakchak-1931-t1) · [Field provenance](../../data/audits/aniakchak-1931/field-provenance.json) · [Field audit and sensitivity](../../data/audits/aniakchak-1931/FIELD.md)
 
-[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [63 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 61 partial
+[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [65 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 63 partial
