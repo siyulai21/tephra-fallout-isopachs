@@ -1,25 +1,25 @@
 {
   "cases": {
     "principal": {
-      "sha256": "5382d5cdaf9dcbe98ca9e69a59f3a13f14c73366236d49c8727ef99ba2f6484d",
-      "definition": "Preserved T1, T2 and T3 fallout at 63 sections, including the approximate Half Cone pit total, a conditional minimum at Cobweb and daily minima at Chignik and Dillingham. Keep A–I at 15 and F, K and BB at 38."
+      "sha256": "fd380efcaf9ab6cd3a89fdc5b733949df909366a936362e78a294b89f1db313a",
+      "definition": "Preserved T1, T2 and T3 fallout at 65 sections, including the approximate Half Cone pit total, a conditional minimum at Cobweb and daily minima at Chignik and Dillingham. Keep A–I at 15 and F, K and BB at 38. Use the smaller sublayer sums at 16, 44 and 60 and conditional minima near Ugashik and Meshik."
     }
   },
   "accounts": "audits/aniakchak-1931/FIELD.md",
   "previous_audit": "audits/aniakchak-1931/main-crater-provenance.json",
   "phase_register": "inputs/aniakchak-1931-t1-phases.csv",
-  "phase_sha256": "67362de5eec7aa933c87f2057ab14440deb8414cbc300c25f8faae4cc994624a",
-  "fitting_sha256": "e704477e8f525b1d16d5e4b302cb0656a9f7b0b12a68d26a674cea2fab043115",
-  "rows_fitted": 63,
+  "phase_sha256": "96291d6a3fd87934e0180d5068347c11afe965d04a49cb0eb629551b9866cc88",
+  "fitting_sha256": "82843221d0a2026ba9808186132c665eefdd528ff17570835d2b80daf90c425a",
+  "rows_fitted": 65,
   "reported_events": {
-    "lower_limit": 60,
+    "lower_limit": 62,
     "upper_limit": 1,
     "measurement": 2
   },
   "files": {
-    "inputs/aniakchak-1931-t1-field-reported.csv": "5382d5cdaf9dcbe98ca9e69a59f3a13f14c73366236d49c8727ef99ba2f6484d",
-    "inputs/aniakchak-1931-t1-phases.csv": "67362de5eec7aa933c87f2057ab14440deb8414cbc300c25f8faae4cc994624a",
-    "audits/aniakchak-1931/field-pages.csv": "a1543403537357f1869de7a5bfc26a91dcbdcf75bb407b78c02ae33c5218d1a0",
+    "inputs/aniakchak-1931-t1-field-reported.csv": "fd380efcaf9ab6cd3a89fdc5b733949df909366a936362e78a294b89f1db313a",
+    "inputs/aniakchak-1931-t1-phases.csv": "96291d6a3fd87934e0180d5068347c11afe965d04a49cb0eb629551b9866cc88",
+    "audits/aniakchak-1931/field-pages.csv": "ba43e2d0ef4474becc40c72ac84c242299daac5ceca73db90cf35ace857f75e1",
     "audits/aniakchak-1931/coop.csv": "0b33b15debf5146dfa57361adec706dab571ee4e9b16879a9c8dd33240f668f6"
   },
   "prior_inputs": {
@@ -33,5 +33,15 @@
     },
     "reported_sha256": "e306a6770a48ae1710d8b1b90e342b4f434e5aeed79b01dc212d538a3197b169",
     "revision": "7dee9394bd2fa32bc10fa655fa6167721f021598"
+  },
+  "before_contact_review": {
+    "revision": "c9a11629cc3e0855c632070e1bdc6baacbb625e3",
+    "phase_sha256": "67362de5eec7aa933c87f2057ab14440deb8414cbc300c25f8faae4cc994624a",
+    "reported_sha256": "5382d5cdaf9dcbe98ca9e69a59f3a13f14c73366236d49c8727ef99ba2f6484d",
+    "fitting_sha256": "e704477e8f525b1d16d5e4b302cb0656a9f7b0b12a68d26a674cea2fab043115"
+  },
+  "contact_review_sources": {
+    "Nicholson et al. 2011, doi:10.1016/j.jvolgeores.2011.08.002": "91baee21b19682a6c88a0f82c2b2c1eae6480573b411a4056816122a1c34220a",
+    "USGS DomesticNames_AK_Text.zip": "f955feecacd4e62edb1b86f55cf490daba3c70c4433b191e5136f567483322ff"
   }
 }

@@ -606,6 +606,28 @@ def build():
     tentative["PhaseAttribution"] = "ambiguous"
     current_parts.extend(coastal_beds())
     current_parts.extend(kodiak_road_soils())
+    # PP1791 Fig. 24. Subtract the largest E reading from the approximate
+    # preserved sum. Keep the disjoint remainder pooled and the top open.
+    e, = (row for row in current_parts if row["EvidenceID"] == "PP24-E")
+    mageik, = (row for row in obs if row["EvidenceID"] == "PP24")
+    if (mageik["Limit_cm"], e["Lower_cm"], e["Upper_cm"]) != ("30", "3", "4"):
+        raise ValueError("Recheck West Mageik Lake package and E")
+    floor = str(int(mageik["Limit_cm"]) - int(e["Upper_cm"]))
+    current_parts.append(dict(
+        e, EvidenceID="PP24-CDFG", Phases="C+D+F+G", SequenceScope="phase_subset",
+        Kind="lower_limit", Limit_cm=floor, Lower_cm="", Upper_cm="", ThicknessCompleteness="minimum",
+        Reference="PP1791 Fig. 24, p. 54. Conditional minimum for labelled C, D, FG from "
+                  "~30 cm II–III less maximum E (4 cm). Exclude underlying R-HEPI."))
+    # Use one upper Lethe exposure. Fig. 116 lacks the river tie in Fig. 117.
+    lethe = record("PP117-undifferentiated", "Upper River Lethe",
+                   GEOD.fwd(*VENT, 270, 5700)[:2],
+                   "Hildreth and Fierstein (2012), PP1791 Fig. 117, pp. 151, 169. "
+                   "~2 m of altered stratified dacite fall over sintered ignimbrite. "
+                   "Upper river proxy (Fig. 5), scouring and original roof uncertain.",
+                   "200", "Partial fall package")
+    current_parts.append(dict(phase(observation(lethe, lethe["reported_cm"]), "PP117",
+                                    "undifferentiated", scope="phase_subset"),
+                              SectionCompleteness="partial"))
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)

@@ -1,16 +1,16 @@
 {
   "cases": {
     "principal": {
-      "sha256": "765285068dbdc6cea0b34e0f4e618979e1ffe428aea23f2eecfab243d6222691",
-      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y. Add the conditional minimum for Tōya at Tomioka 31. Retain competing co-ignimbrite source units in six Ishikari sections without splitting the ash. Add the Chūrui excavation and the 冬部 section beside the Mabechi River. Add five enclosed HP-IV ash intervals from Yoshinaga (1995), Fig. 2."
+      "sha256": "90ef46a66540105d0aee9e82bd6bdf5bbfe15133d810d78b4b9ff3a28af9ae06",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y. Add the conditional minimum for Tōya at Tomioka 31. Retain competing co-ignimbrite source units in six Ishikari sections without splitting the ash. Add the Chūrui excavation and the 冬部 section beside the Mabechi River. Add five enclosed HP-IV ash intervals from Yoshinaga (1995), Fig. 2. Preserve survey readings at Takushin and Kurikoma, but classify both as partial sections from the discontinuous ash in Machida et al. (1987), Fig. 4."
     }
   },
   "accounts": "audits/toya/shakotan-hokuto.md",
   "previous_audit": "audits/toya/nopporo-provenance.json",
   "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "3428a3553d4bff5cd46212edfe38ff2a37d9a1c72836827db91adfa4169a1b0a",
-  "fitting_sha256": "33ce7433157db38e8c520c3020cc95c782b55cc279a7a20320b4234bee5cd26a",
+  "phase_sha256": "0f52fa4652b07d6f26edeb8f21b66cee5f1d3a577284557899408411ea8a91a5",
+  "fitting_sha256": "b43a78e7089f321cab802b420af14b629179a865e403c7417cc2b1f8bd1b0f9a",
   "rows_fitted": 162,
   "reported_events": {
     "measurement": 77,
@@ -21,10 +21,10 @@
   "distinct_fitted_coordinates": 162,
   "phase_rows": 162,
   "section_counts": {
-    "complete": 150,
-    "partial": 12
+    "complete": 148,
+    "partial": 14
   },
-  "prior_phase_sha256": "69922d5261e652628c59f2bb7fcb880c8e76ab8b4ceed238b50dec48861a4262",
+  "prior_phase_sha256": "3428a3553d4bff5cd46212edfe38ff2a37d9a1c72836827db91adfa4169a1b0a",
   "source_sha256": {
     "fall-points.zip": "c7aa01dea9ab742ea170ba36366ed72a24a1a34ffc024e895c91867e51c626e3",
     "ichinohe/field-119.png": "21903fb9eb335f3e591ba01376bdd1619b94a4b171e220479a96517063b2d3d6",
@@ -77,8 +77,8 @@
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "765285068dbdc6cea0b34e0f4e618979e1ffe428aea23f2eecfab243d6222691",
-    "inputs/toya-iwanai-fitting.csv": "33ce7433157db38e8c520c3020cc95c782b55cc279a7a20320b4234bee5cd26a",
+    "inputs/toya-iwanai-reported.csv": "90ef46a66540105d0aee9e82bd6bdf5bbfe15133d810d78b4b9ff3a28af9ae06",
+    "inputs/toya-iwanai-fitting.csv": "b43a78e7089f321cab802b420af14b629179a865e403c7417cc2b1f8bd1b0f9a",
     "inputs/toya-phases.csv": "3428a3553d4bff5cd46212edfe38ff2a37d9a1c72836827db91adfa4169a1b0a",
     "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
     "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983",
@@ -179,12 +179,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 150,
-      "partial": 12
+      "complete": 148,
+      "partial": 14
     },
     "phase_rows": {
-      "complete": 150,
-      "partial": 12
+      "complete": 148,
+      "partial": 14
     }
   },
   "field_review": "audits/toya/fault-cores.md",
@@ -219,11 +219,11 @@
   "ishikari_revision": "52ceffd1dfefbd300329635988a8b314b41f72c3",
   "midorigaoka_revision": "a03d6eb14f021389828a3251f23801af41ca5d84",
   "pre_midorigaoka_phase_sha256": "dece927c52e87adbdf2ea63196b69a72e2c0b5a3aa6edd90b5068163c1c7eb16",
-  "prior_revision": "a6edb97d342eb6e7974b97d363565d742d375b1a",
+  "prior_revision": "c9a11629cc3e0855c632070e1bdc6baacbb625e3",
   "prior_sha256": {
-    "inputs/toya-phases.csv": "69922d5261e652628c59f2bb7fcb880c8e76ab8b4ceed238b50dec48861a4262",
-    "inputs/toya-iwanai-reported.csv": "80475f108262580cb85b0d6cfb155156082db97a95aff1effa0660c3671fa314",
-    "inputs/toya-iwanai-fitting.csv": "c096e20c4f80e08f02c15e9e43db927690318233972ebfc9064e85856fbfe202"
+    "inputs/toya-iwanai-fitting.csv": "33ce7433157db38e8c520c3020cc95c782b55cc279a7a20320b4234bee5cd26a",
+    "inputs/toya-iwanai-reported.csv": "765285068dbdc6cea0b34e0f4e618979e1ffe428aea23f2eecfab243d6222691",
+    "inputs/toya-phases.csv": "3428a3553d4bff5cd46212edfe38ff2a37d9a1c72836827db91adfa4169a1b0a"
   },
   "bansei_review": "audits/toya/bansei.md",
   "bansei_ledger": "audits/toya/bansei.csv",
@@ -232,5 +232,6 @@
     "inputs/toya-iwanai-fitting.csv": "1f1347d3f601b2b3e43b810153d5cc6562c4511960428ad30d72d860d988e1b6",
     "inputs/toya-phases.csv": "20136dc47f358f32236605cf58a516b2ddbd1bdbe5c997eb23f5d707b422d9ff"
   },
-  "tokachi_loam_review": "audits/toya/tokachi-loam.md"
+  "tokachi_loam_review": "audits/toya/tokachi-loam.md",
+  "machida_review": "audits/toya/README.md"
 }

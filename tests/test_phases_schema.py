@@ -1104,6 +1104,14 @@ def test_hokkaido_section_ledgers():
     east, = groups["K59-12"]
     assert (east["Thickness"], east["SectionCompleteness"]) == ("420", "partial")
     assert groups["K59-21"][0]["Limit_cm"] == "80"
+    assert groups["S046"][0]["PhaseAttribution"] == "ambiguous"
+    for key, lo, hi in (("K80-05", 143, 160), ("K80-24", 183, 203)):
+        bed, = groups[key]
+        assert endpoints(bed) == (lo, hi) and bed["SectionCompleteness"] == "complete"
+    for key, floor in (("K80-23", "168"), ("K80-32", "80")):
+        bed, = groups[key]
+        assert (bed["Kind"], bed["Limit_cm"], bed["SectionCompleteness"]) == (
+            "lower_limit", floor, "partial")
 
 
 def test_marine_markers_share_a_core_but_keep_their_own_intervals():
@@ -2491,6 +2499,12 @@ def test_new_registers_cover_every_field_station(slug):
                 assert xy == before
                 xy = after
         assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
+        if slug == "shikotsu-1" and key == "S091":
+            bed, = beds
+            assert endpoints(r) == (300, 420)
+            assert endpoints(bed) == endpoints(expanded_rows(slug)[key]) == (300 + 1 + 1, 420 + 1 + 2)
+            assert (bed["Phases"], bed["PhaseAttribution"]) == ("Spfa1_package", "ambiguous")
+            continue
         if slug == "toya" and key == "T059":
             bed, = beds
             assert r["Kind"] == "upper_limit" and Decimal(r["Limit_cm"]) == 5
@@ -2673,6 +2687,10 @@ def test_joetsu_and_shimokita_horizons():
         assert bed["SequenceScope"] == "phase_subset"
         assert bed["PhaseAttribution"] == "ambiguous" and "|" in bed["Phases"]
     assert toya["T054"][0]["Thickness"] == "6.5"
+    for key, kind, amount in (("T017", "upper_limit", "10"), ("T034", "measurement", "3")):
+        bed, = toya[key]
+        assert (bed["SectionCompleteness"], bed["Kind"], bed["Thickness"] or bed["Limit_cm"]) == (
+            "partial", kind, amount)
     assert endpoints(toya["T050"][0]) == (14, 22)
     shiomi, = sections("shikotsu-1")["S073"]
     assert (shiomi["Phases"], shiomi["PhaseAttribution"], shiomi["Limit_cm"]) == (
@@ -4860,7 +4878,9 @@ def test_oruanui_contacts_and_core_qualifiers():
     poukawa = read(DATA / "audits/taupo-oruanui/poukawa.csv")
     iodp = read(DATA / "audits/taupo-oruanui/iodp.csv")
     assert endpoints(logs["IODP-U1526B"][0]) == (0, 8)
-    additions = waipara + poukawa + iodp
+    rock_garden = read(DATA / "audits/taupo-oruanui/rock-garden.csv")
+    assert endpoints(logs["GeoB20824-4"][0]) == (2, 2)
+    additions = waipara + poukawa + iodp + rock_garden
     assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
     assert endpoints(logs["HR80-TA"][0]) == (30, 30)
     assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"
@@ -4869,7 +4889,7 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert (logs["N94-FB"][0]["Lon"], logs["N94-FB"][0]["Lat"]) == ("172.78141", "-43.05819")
     assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
         (5, 5), (5, 5), (0, 11), (0, 13)]
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara) + len(iodp)
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara) + len(iodp) + len(rock_garden)
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)

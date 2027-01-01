@@ -1,10 +1,56 @@
 # Aniakchak 1931 · all-phase field evidence
 
-30 December 2026 UTC · [Reported](../../inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting](../../inputs/aniakchak-1931-t1-field-fitting.csv) · [Components](../../inputs/aniakchak-1931-t1-phases.csv) · [Receipt](field-provenance.json) · [Contact review](CONTACTS.md)
+1 January 2027 UTC · [Reported](../../inputs/aniakchak-1931-t1-field-reported.csv) · [Fitting](../../inputs/aniakchak-1931-t1-field-fitting.csv) · [Components](../../inputs/aniakchak-1931-t1-phases.csv) · [Receipt](field-provenance.json) · [Contact review](CONTACTS.md)
 
-## Two dated ashfalls in the Weather Bureau records
+## Field contacts and the 2011 revision · 1 January 2027 UTC
 
-The survey now has **63 sections and 96 component records**. The two additional stations bring the whole-deposit counts to 60 lower limits, two measurements and one ceiling. Direct T1, T2 and T3 counts remain 37, 42 and two. The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7dee9394bd2fa32bc10fa655fa6167721f021598/data/inputs/aniakchak-1931-t1-phases.csv) retains the local field evidence before adding the station accounts.
+The [current register](../../inputs/aniakchak-1931-t1-phases.csv) has **98 readings at 65 sections**. Of these, 63 sections preserve only part of the eruption. The [whole-deposit survey](../../inputs/aniakchak-1931-t1-field-reported.csv) has 62 lower limits, two measurements and one ceiling. T1, T2 and T3 have 37, 46 and two direct constraints. The 2011 revision resolves four T2 assignments. Two field observations in the thesis support additional conditional minima. The [prior edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c9a11629cc3e0855c632070e1bdc6baacbb625e3/data/inputs/aniakchak-1931-t1-phases.csv) preserves the earlier choices.
+
+### Doublet Crater and Slag Heap
+
+[Nicholson, Gardner and Neal (2011)](https://doi.org/10.1016/j.jvolgeores.2011.08.002), pp. 76 and 79, Fig. 6 and §§4.1.2 and 4.3, describe T2 on both 1931 lava flows, with neither T1 nor T3 on the flows. Their rim descriptions distinguish basal grey ash and T2 lapilli. The [original logs](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci#page=130), pp. 116–118, label the full packages T2. Retain those assignments. The authors' chronology allows early T2 to predate the local lava surface. Fig. 6 treats T2 as eroded except at the Main Crater wall. Consequently all four remain partial.
+
+| Site and surface | Observations in cm, base upward | Retained T2 |
+|---|---|---|
+| 23 · Doublet lava | One ungraded, possibly stratified bed. The later account specifies 17. Site 22 pools pumice from several locations. | ≥17 |
+| 24 · Doublet rim | Fine grey 3–4 over clay-rich soil, then 13–14 and 12. Omit 5 of surficial material and the separately listed rim bomb ANI-24D. The 29 map label fits A–C, in contrast to the earlier prose value of 34. | ≥28 |
+| 25 · Slag Heap lava | Fine ash 1.5–2, graded beds 4–5, 9–11 and 7–8. Omit surficial E (4–7). The new description gives 26, the high end of A–D. The old prose gave 29. The map labels of 23.8 and 24 are consistent with the same log. | ≥21.5 |
+| 27 · Slag Heap rim | Sandy ash 0–4 on brown clay, then 8 of graded lapilli. The minimum is entirely lapilli. | ≥8 |
+
+Use the log coordinates. The symbols in Fig. 6 carry no section IDs and the 10 cm symbol plots farther southwest than the Site 27 coordinates imply. At 25 and 27 the logs are only about 23 m apart, but the bases and beds differ. Omit the four logs together to test their influence. Dropping the basal grey ash at 24 would reduce its T2 minimum to 25 cm. Sites 17–21 and 26 have only bombs or lava in these logs. The 2011 study reports 97 examined sites on p. 71 without a station concordance. The map alone cannot resolve [other doubtful links](T2.csv). Keep the discontinuous 0.5–1 cm lenses at NA02-7, the 1 cm grey ash at NA02-8 and the 29 cm dacitic fall at 41-BB (pp. 156–157) ambiguous. Their logs omit the phase.
+
+### Site 45 and internal discrepancies
+
+**Keep Site 45 at ≥384 cm.** [Appendix A, pp. 137–139](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci#page=151) gives T1 of 155 + 9 above 1931 ice. T2 B–K adds 81 and L–Q adds 139. The 108 cm Q includes its five parts. Exclude surficial R (13). The northern maximum 3 km from the crater in the 2011 paper and the plain 160 in Fig. 6A are consistent with rounding the 164 cm log. Fig. 6B still gives a minimum of 220. Using the rounded T1 would give ≥380 cm. Neither figure warrants closing the whole section or merging it with the Half Cone pit. The 4,000 cm exception in the caption is the Main Crater wall. Its repeated bomb facies (p. 77) still preclude a 40 m fall thickness.
+
+At three other logs the printed unit and the sum of all its named subdivisions disagree. Apply the smaller reading consistently when forming a minimum. Preserve [the parent readings](T2.csv) for comparison. Fig. 6B rounds the earlier map and gives no independent field measurement of the disputed centimetres.
+
+| Site | Parent and subdivisions in cm | T2 minimum | Whole minimum | Whole using parents |
+|---|---|---|---|---|
+| 16, pp. 113–115 | S 23 versus 14 + 8. F 13 versus 4 + 2 + 6. The bulk sample description repeats 13. Other split beds U, M and I reconcile. | 301 | 320 | 322 |
+| 44, p. 136 | D 5.7 versus 2.7 + 2.5. Retain the [earlier choice](CONTACTS.md). | 25.2 | 74.2 | 74.7 |
+| 60, pp. 146–147 | F 11.5 versus 2.5 + 1.5 + 5 + 1.5. C 3.8 agrees with 1.5 + 2.3. | 67.5 | 75 | 76 |
+
+### Two surviving deposits and the eyewitness record
+
+[Nicholson (2003), p. 74, §4.4](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci#page=88) distinguishes two **5 mm** field remnants from much larger reports of fresh fall. At each site use **≥0.5 cm** for the combined deposit, conditional on 1931 identity and loss by wind without local accumulation of redeposited ash. The author suggests erosion and overestimation. Disturbance of thin beds beyond 10 km is also reported in 2011, p. 77. There is no dated bed, pit coordinate or demonstrated intact roof. The 2011 attribution of all distal accounts to T2 is explicitly an assumption. Leave the phase unknown.
+
+Use [USGS GNIS populated places](https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_AK_Text.zip) as locality proxies. WGS84 distances below are rounded. Omit both proxies as a sensitivity to identification, location, possible overlap or wind concentration.
+
+* **Ugashik** (1411486) is 83.7 km from the vent, consistent with the 85 km locality on p. 71. Site NA02-10 south of Ugashik Bay (p. 156) is 22.7 km from that proxy and has no attributed bed depth. The nearest registered numerical site, NA02-8, is 33.6 km away.
+* **Meshik** (1406252) lies 28.7 km west, consistent with the settlement at 30 km in the text. The 45 km entry in Table 1 refers to Matson's cabin, whose exact location is unresolved. The field check is only tied to the vicinity. The Site 34 position is 3.7 km from this proxy. Page 122 gives a different 2–2.5 cm bed of well-sorted grey T2 between rooted soil and 2 cm of soil and moss. Treat those as separate exposures provisionally. Keep Site 34 alone if the two exposures cannot be distinguished.
+
+**Historical reports.** Compare [the earlier ledger](../../sources/aniakchak-1931-t1/historical.csv) with pp. 71, 74–75 and Table 1 of the 2011 paper. These are revisited accounts, with no extra fitted depth.
+
+* The table's Ugashik 18 cm (7 in, Hubbard 1932b) and Matson 10 cm (4 in, recollection in 2002) lack direct ties to the surviving beds. The authors discuss exaggeration by as much as an order of magnitude as a scenario. The larger estimates cannot bound either remnant reliably.
+* The table gives ≤¼ in (≤0.635 cm) for Kodiak Village, Katmai National Park and Nushagak/Kanakanak. The text says Kodiak Island, locates Nushagak at 190 km rather than the combined row's 240 km and leaves Kanakanak depth unspecified. A broad regional maximum in the [earlier account](SEARCH.md) could underlie all three. Do not replicate it as three station ceilings.
+* Holy Cross has sparse fall. The table attributes a sprinkling at Squaw Harbor and >½ in (>1.27 cm) at Chignik to the 14 May *Fairbanks Daily News-Miner*. The competing [Volcano Letter 375](https://avo.alaska.edu/pdfs/cit1871_5.0.pdf) report still places over half an inch at Squaw Harbor. Leave this dispatch unresolved and keep the distinct 11 May Chignik station entry once.
+
+**Source checks.** The [scan ledger](field-pages.csv) gives native image fingerprints including the additional log pages. The [receipt](field-provenance.json) identifies the journal PDF (3,080,766 bytes) and the Alaska GNIS archive. Searches of the paper collection, OpenAlex, Crossref, DataCite and Internet Archive included “Aniakchak 1931 sediment ash”, “Ugashik Matson Meshik ash” and “Аниакчак 1931 пеплопад”. The journal article was available in the collection. Several catalogue requests timed out or were rate limited. The [Hubbard film lead](https://archive.org/details/22464expeditionvalleyoftheshadowofdeathvwr) remains unchecked. No new verified lake or marine contact emerged.
+
+## Two dated ashfalls in the Weather Bureau records · 30 December 2026
+
+The December survey had **63 sections and 96 component records**. The two additional stations bring the whole-deposit counts to 60 lower limits, two measurements and one ceiling. Direct T1, T2 and T3 counts remain 37, 42 and two. The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7dee9394bd2fa32bc10fa655fa6167721f021598/data/inputs/aniakchak-1931-t1-phases.csv) retains the local field evidence before adding the station accounts.
 
 I screened 15 of the 55 May 1931 forms returned by the [Alaska cooperative inventory](https://www.ncei.noaa.gov/access/services/search/v2/publications/cooperative-weather-observations-publication?startDate=1931-05-01&endDate=1931-05-31&State=AK&limit=100). The [ledger](coop.csv) gives the page, URL, SHA-256 and station history for the readings. The Weather Bureau's [Climatological Data, Alaska, XVII (5), p. 17, Remarks by Observers](https://www.ncei.noaa.gov/nerms/api/document/C648B4B431924F2CBED637AD83514B37/download#page=1) republishes the two station reports. Count each once. Use the NOAA historical station coordinates in effect that May, recorded to whole minutes. These are locality proxies. Decimal conversions and distances on a 6371 km sphere imply no extra field precision.
 

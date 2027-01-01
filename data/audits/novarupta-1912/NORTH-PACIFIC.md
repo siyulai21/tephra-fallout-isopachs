@@ -1,6 +1,40 @@
 # Novarupta ash in Washington and the North Pacific
 
-29 December 2026 UTC · [Two coastal constraints](coastal-readings.csv) · [Previous survey](KASHVIK.md) · [Phase evidence](../../inputs/novarupta-1912-phases.csv) · [SPS results](../../../eruptions/novarupta-1912/README.md)
+1 January 2027 UTC · [Two coastal constraints](coastal-readings.csv) · [Previous survey](KASHVIK.md) · [Phase evidence](../../inputs/novarupta-1912-phases.csv) · [SPS results](../../../eruptions/novarupta-1912/README.md)
+
+## Surviving fall layers in the Katmai district · 1 January 2027 UTC
+
+The [phase register](../../inputs/novarupta-1912-phases.csv) now has **264 readings at 146 sections** (86 complete, 60 partial) and 144 distinct working positions. The [117-site survey](../../inputs/novarupta-1912-kashvik-reported.csv) remains unchanged. The additions recover a disjoint portion of the existing West Mageik Lake section and a previously unregistered partial exposure on the upper River Lethe. The [receipt](kashvik-provenance.json) records the previous digest and the edition of [Hildreth and Fierstein (2012), USGS PP1791](https://doi.org/10.3133/pp1791). The archived copy matched its SHA-256.
+
+### PP24 · West Mageik Lake, p. 54
+
+[Figure 24](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=70) shows **two different deposits about 30 cm thick** at the saddle above the lake, 8 km WSW of Novarupta. The lower, lenticular rhyolitic ignimbrite R-HEPI rests on organic-rich soil. Exclude all of it. The overlying fall sequence of Episodes II and III has labels C, D, E and FG. The caption gives about 30 cm of fall and a 3–4 cm cream E layer.
+
+The [earlier component register](LAYERS.md) kept E alone. Retain E as an interval. For **PP24-CDFG**, subtract the largest E from the nominal fall package to obtain a **conditional minimum of 26 cm**. This pools the other labelled beds without apportioning them by photograph. There is no H label, measured roof or independently specified tolerance on the approximate sum. Use the floor only if the reported 30 cm can represent the preserved thickness and the label set exhausts that amount. A thinner package or an unlabelled contribution to it could invalidate the bound.
+
+Use both component rows together or use the [reported survey minimum of 30 cm](../../sources/novarupta-1912/field.csv) alone. The component endpoints depend on one another. Adding their independent low ends gives a deliberately weaker nominal floor of 29 cm. Do not interpret the 1 cm difference as an extra bed. Omit the derived remainder to recover the earlier treatment. Hold the components out together. K-361 at S80 is a separate H reading with no established tie to this face.
+
+### PP117 · upper River Lethe, pp. 150–151 and 169
+
+[Figure 117](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=167) identifies **about 2 m** of stratified dacite fall above sintered ignimbrite along the river. Fumarolic alteration darkened originally pale fallout. The scoured ignimbrite surface and its cracks supply no fall thickness. Record 200 cm for the exposed package, with unknown phase and partial event coverage. The photograph gives no intact original top or individual phase contacts. At most this exposure supports a lower limit on the full deposit, conditional on the remaining bed preserving primary fall thickness despite alteration and incision.
+
+Use one locality proxy on the upper river. In [Fig. 5](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=24), render PDF page 24 to height 4,440 pixels. Crop from (1210, 1520) with width 770 and height 850. From dome centre (647, 521) to the channel at (245, 521), 402 px west at approximately 355 px per 5 km gives **5.7 km at 270°**. Use a WGS84 direct geodesic from the registered vent, with kilometre-scale uncertainty. This proxy sits downstream of the headwater forks. Page 169 documents stripping by fans at the valley head and localized erosion along the river. The nearest section proxies are S80 (1.3 km) and S68 (1.7 km). Do not transfer their H or E thicknesses to this exposure.
+
+[Figure 116](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=166) records ~3 m of pale fall over indurated tuff at a fumarolic fissure in the upper Lethe arm. The location lacks a river or station tie. Record the occurrence here and consider 300 cm as a replacement sensitivity at the same regional proxy. The photographs do not establish independent positions. Figure 115 locates a draw between Mount Cerberus and Falling Mountain but its 20 m dimension is the width of a fumarolic structure. Keep the entire Lethe addition out in a second check.
+
+### Other exposure checks
+
+| PP1791 location | Evidence and decision |
+|---|---|
+| Upper Knife Creek, Figs. 17, 20 and 46 | The Fig. 17 caption gives 2.4 m C, 1.6 m D, 10–15 cm E, a 2–3 cm C–D parting and a 12 m sequence with most G eroded. C and D match S2. Do not add the photograph, count the parting twice or transfer the eroded top to the drawn log. Fig. 46 gives 14 cm of ash at the photographed face and places 3.5 m C nearby. Retain PP46-AshI alone. |
+| Katmai village and upper Griggs Fork, Figs. 21 and 25 | PP21 records 23 cm A–H between organic soil and wind-reworked cover. PP25 retains 240 cm C–D and 4 cm E above mudflow. The F–G remnants are interrupted by mudflows and overlapped by scree and alluvium. No extra thickness follows. |
+| Southeast of Katmai Pass, Fig. 37 | B2 8 cm below 30 cm of ignimbrite, B3 10 above it and C >1 m. Exclude mixed B1 (8) and the flow. The location 2.5 km SE of the pass and the distinctive succession closely resemble S4 (B2 9.505, B3 9.240, C 116.172 cm from the drawn log). Preserve as a possible alias with S4 and S37 pending a numbered tie. |
+| Near vent, Fig. 47 and p. 121 | Section 94-F repeats 2.8 m for local Fall 2. The separate ~8 m pumice fall above a pair of welded units ~2 km east may overlap 97-6 or 97-7. Keep the [numbered logs](../../sources/novarupta-1912/proximal.csv). Neither flow contributes to fall. |
+| Knife Creek glaciers, pp. 124, 155 | Up to 10 m at the lower lobes and 6.5 m at the rim refer to disrupted supraglacial sections with possible hydrothermal mud or debris flows. Some A–H sections survive but their identity at those depths is unresolved. Keep the west-gorge PP124 bed distinct from those regional observations. |
+
+**Further searches.** Paper collection and catalogue searches included “Katmai 1912 lake tephra”, “Skilak Lake SK16-02C tephra”, “Novarupta 1912 Kodiak marine core”, “Katmai 1912 glacier ash core”, “Катмай 1912 пепел Кадьяк” and “カトマイ 1912 火山灰”. OpenAlex and Crossref returned leads for [Cook Inlet](https://doi.org/10.1016/0377-0273%2894%2990028-0), [St Elias ice cores](https://doi.org/10.1029/2006JD007497) and [Gulf of Alaska sediment](https://doi.org/10.1016/0025-3227%2864%2990058-1). These remain leads until specific 1912 contacts and distinct core identities are established. Internet Archive searches returned no additional measured log. DataCite requests for these regions timed out. The [Skilak sample-depth issue](#nanwalek-sand-spit-and-the-skilak-lake-age-marker) remains open.
+
+## Washington and coastal records · December 2026
 
 **Washington has evidence for deposition at Tatoosh Island on June 10, 11 and by the morning of June 14, 1912. The last observation follows evening transport on June 13.** Clearbrook independently reports ashfall in June without a day. Port Townsend is plausible but less secure. I found no additional securely dated Washington deposit and no defensible numerical depth there. The much stronger case for *occurrence* than for *thickness* matters at this distance.
 

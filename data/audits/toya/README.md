@@ -1,5 +1,20 @@
 # Tōya ash field audit
 
+## Discontinuous beds at Kurikoma and Takushin
+
+The [162-section register](../../inputs/toya-phases.csv) now has 148 complete and 14 partial sections. Both [survey readings](../../inputs/toya-iwanai-reported.csv) stay as reported in the previous edition. [Hashes](iwanai-provenance.json)
+
+[Machida et al. (1987), Table 1 and Fig. 4, pp. 132–133, 136–137](https://www.jstage.jst.go.jp/article/jaqua1957/26/2/26_2_129/_pdf/-char/ja#page=8) distinguish full bands of vitric ash (key 7) from separated patches. Follow the horizontal Tōya tie across the bottom of each bed. It crosses the gaps. The authors do not specify how the gaps arose. They report no involutions at this horizon on p. 141. Incomplete preservation is a working interpretation. Lateral changes in primary deposition or mixing are possible. Do not scale symbol widths into new thicknesses.
+
+* **T034, Kurikoma, 4i.** Two patches occupy opposite sides of the column between NTF and IcP. In adjoining 4g the Hn2WA band spans the column. Retain the measured 3 cm and infer a floor for the sequence conditional on no concentration in the patches. Omission tests that assumption.
+* **T017, Takushin, 3e.** Three isolated bodies lie directly above the terrace material, below the separate K-M marker. The pattern differs from the continuous bands at 3c, 3f and 3g. This supports caution over the conflicting 100 cm in Table 1 and <10 cm in V03. Neither the symbol nor the correlation line resolves the misprint question. Preserve the compiled ceiling on retained material only. A partial section with an upper limit alone has no constraint on the original total. Compare restoring both former complete assignments.
+
+For a close-up render the numbered publisher plate with Poppler `pdftoppm -singlefile -f 8 -scale-to 4300 -x 650 -y 1540 -W 1750 -H 330 -gray`. Inspect the far right. Repeat at leaf 9 with `-scale-to 4660 -x 1470 -y 1780 -W 1400 -H 520`, inspecting x640–720 and y240–255 in this crop. The continuous strip at 5e does not override the published lower limit for T039. The sparse marks at 3m on the second panel do not quantify the T025 trace. No other independent thickness follows from these panels.
+
+On 1 January 2027 UTC CiNii Research searches included 洞爺火山灰 段丘 東北, 洞爺 テフラ 下北, 洞爺テフラ 堆積物 日本海 海底 and Toya tephra Japan Sea core. The [Anden](https://doi.org/10.4116/jaqua.36.183), [Iwami](iwami.md) and [MD179-3312](https://doi.org/10.14866/ajg.2011s.0.142.0) leads repeat existing localities. Exposure photographs or a field key explaining the disconnected symbols would distinguish uneven deposition from loss.
+
+## Earlier field updates
+
 [Five Tokachi terrace columns](tokachi-loam.md) bring the survey to **162 sections**. The Tōya bed is enclosed at each exposure. Assignment to individual eruptive units remains open.
 
 [Chūrui-Bansei and the Mabechi River](bansei.md) · One 6 cm bed and one 8–23 cm interval brought the survey to **157 sections**.
