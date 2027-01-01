@@ -102,5 +102,53 @@ def check(source, output):
     print(len(by_site), "mapped sections", Counter(r["status"] for r in marks))
 
 
+def core_maps(figure, priolo, output):
+    """Locate the independently described outcrops and holes on the authors' maps."""
+    import fitz
+    from PIL import Image, ImageDraw
+
+    audit = json.loads((HERE / "provenance.json").read_bytes())
+    sites = {r["SectionID"]: r for r in read(HERE / "sections.csv")}
+    for path in (figure, priolo):
+        assert hashlib.sha256(path.read_bytes()).hexdigest() in audit["source_sha256"].values()
+    ionian = Image.open(figure).convert("RGB")
+    paper = fitz.open(stream=priolo.read_bytes(), filetype="pdf")
+    page = paper[25]
+    lagoon = page.get_pixmap(matrix=fitz.Matrix(6, 6))
+    full = Image.frombytes("RGB", (lagoon.width, lagoon.height), lagoon.samples)
+    locate = Transformer.from_crs(32633, 4326, always_xy=True).transform
+    for name, panel, marks in [
+        ("Lippert-1", ionian, [("Etna220620-2", 249, 410), ("Etna220620-3", 298, 352),
+                                ("M178-18-1", 626, 436)]),
+        ("Priolo-6", full, [("OPR-S10", 165, 200), ("OPR-S11", 149, 207),
+                             ("OPR-S6", 185, 173), ("OPR-S17", 159, 187)]),
+    ]:
+        copy = panel.copy()
+        draw = ImageDraw.Draw(copy)
+        for k, x, y in marks:
+            if panel is full:
+                if k in sites:
+                    point = locate(519000 + .723*(x-97), 4111000 - .723*(y-186))
+                    assert np.allclose(point, [float(sites[k]["Lon"]), float(sites[k]["Lat"])],
+                                       atol=5.1e-8, rtol=0)
+                x, y = x + 201*6, y + 243*6
+            elif k in sites:
+                point = (15 + (x - 203 + 5*(y-43)/819)/1550, 37.7 - (y-371)/1545)
+                assert np.allclose(point, [float(sites[k]["Lon"]), float(sites[k]["Lat"])],
+                                   atol=8/1545, rtol=0)  # One symbol radius.
+            box = x-50, y-50, x+50, y+50
+            card = panel.crop(box).resize((500, 500), Image.Resampling.NEAREST)
+            card.save(output / (k + ".png"))
+            draw.ellipse((x-10, y-10, x+10, y+10), outline="magenta", width=2)
+            side = -1 if k in {"OPR-S11", "OPR-S17"} else 1
+            end = x + 75*side, y + (50 if k in {"OPR-S11", "OPR-S10"} else -50)
+            draw.line(((x+9*side, y), end), fill="magenta", width=2)
+            draw.text(end, k, fill="black", stroke_width=2, stroke_fill="white",
+                      anchor="lm" if side == 1 else "rm")
+        copy.save(output / (name + "-indexed.png"))
+
+
 if __name__ == "__main__":
     check(Path(sys.argv[1]), Path(sys.argv[2]))
+    if len(sys.argv) == 5:
+        core_maps(Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[2]))
