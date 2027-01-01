@@ -1,6 +1,8 @@
 # Bishop Tuff, Long Valley caldera
 
-The [western basin review](western-basins.md) recovers **60 cm of basal fallout in Owens Lake**, a 25 cm conditional minimum in Salton Sea State 2-14, three conditional Lake Tecopa ceilings and 20 additional archived reports. It separates the Fish Lake Valley and Walker Lake sediment packages from the direct fallout.
+The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Lake Tecopa ceilings remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
+
+The [original early fall logs](western-basins.md#early-fall-contact-check) resolve 27 graphic readings as ranges in seven partial sections. This replaces the earlier whole-centimetre estimates for those beds, including three contact corrections at Horton Creek. All printed field measurements stand.
 
 The [January field and core review](field.md) adds ten sections, including 35 cm of basal fallout at Ash Wash in southern California and about 1 m in the Upper Owens Gorge. All nine fall units have observations. No measured column establishes a complete F9. Five holes sample two California Borderland basins. [Testing one hole per basin](field.md#what-changes-the-fit) shows how strongly that clustering affects the joint result.
 
@@ -16,13 +18,13 @@ The illustrations below show the original 35 sections. The [register](register.c
 
 [![Station numbers on the regional and local grids](sites.png)](sites.png)
 
-[![Preserved primary thicknesses, with ignimbrite intervals removed](contacts.png)](contacts.png)
+[![Earlier point readings of preserved primary thicknesses, before the early fall contact check](contacts.png)](contacts.png)
 
 ### Reading the California sections
 
 The [original columns](https://web.gps.caltech.edu/~jstock/Ge121a/WilsonHildreth1997.pdf) are scaled field sections. First use WH Tables 1 and 3 and explicit totals in captions or text. Table 1 lists unit maxima at named sites. Reuse each reading once at that site. In particular, divide mm by ten for F1–3 and F5 at 19 (30, 35, 12 and 170 cm), F2–4 at 25 (23, 7 and 37), F6 at 57 (187), F7 and F9 at 436 (390 and ≥93), F8 at 24 (43) and F8 at 94 (61). Table 3 note c supplies 94 and 184 cm for F5 and F6 at 94. At 24 the 4.7 m caption in Fig. 14a constrains the whole exposed stack. After reserving F8, distribute the remaining 427 cm over the other eight drawn spans and round jointly. The nine entries sum to 470 cm.
 
-The [register](register.csv) records the figures, calibrated levels and reasoning for the remaining beds. Re-read against the hashed WH PDF. Frame coordinates start at the upper left, increase downward and use the following crops in PDF points (left, top, right, bottom). Heights read to the nearest pixel imply approximate thicknesses even where the CSV contains an integer. Runs connected by a dash indicate selected intervals. Whitespace outside runs is excluded.
+For the previous centre readings, the [register](register.csv) records the figures, calibrated levels and reasoning for the remaining beds. Re-read against the hashed WH PDF. Frame coordinates start at the upper left, increase downward and use the following crops in PDF points (left, top, right, bottom). Heights read to the nearest pixel imply approximate thicknesses even where the CSV contains an integer. Runs connected by a dash indicate selected intervals. Whitespace outside runs is excluded.
 
 | Frame | PDF page, crop and rendering | Vertical calibration |
 |---|---|---|

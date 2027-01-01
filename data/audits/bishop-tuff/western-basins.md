@@ -2,27 +2,27 @@
 
 1 January 2027 · [Sections](register.csv) · [Other reports](archive-sites.json) · [File checks](provenance.json) · [Earlier field review](field.md)
 
-Only the basal **60 cm** in Owens Lake is a new direct measurement. Salton Sea Core 16 gives a conditional 25 cm minimum. Three new Lake Tecopa sections give conditional upper bounds. The metres of nearly pure glass at Fish Lake Valley record sediment transport as well as fallout. The two Walker Lake reports describe different exposures.
+**Owens Lake OL-92-2 preserves a 61 cm bed at 308.53–309.14 m.** The original log resolves the rounded 60 cm used in [#601](https://github.com/siyulai21/tephra-fallout-isopachs/pull/601). The [lake and fan transect](#lake-and-fan-transect) adds 23 georeferenced reports to All data. None supplies a second verified primary width. The Salton Sea 25 cm minimum and three Tecopa ceilings remain conditional. Fish Lake Valley and Walker Lake still lack a primary contact pair.
 
 [![Location key for the basin and section checks](western-basins.png)](western-basins.png)
 
 ## 1 · Owens Lake, OL-92-2
 
-[Woolfenden (1996), pp. 77–79, Figs. 4–5](https://repository.arizona.edu/server/api/core/bitstreams/18368a6e-1e4d-4c18-8c1a-2da77210b0a8/content#page=83) reproduces the field log by G. I. Smith (1993) in [Smith & Bischoff, USGS OFR 93-683](https://doi.org/10.3133/ofr93683). The three holes are adjacent. Only OL-92-2 reaches this level (61.26–322.86 m). The reported recovery above 80% is overall, with no drive-specific percentage given here.
+[Smith & Bischoff (1993), USGS OFR 93-683](https://doi.org/10.3133/ofr93683) contains three interpretations worth separating. The 1992 holes are adjacent. Only OL-92-2 reaches this depth. Read the original scan, including the contact table, independently of the [reproduction by Woolfenden (1996), pp. 77–79](https://repository.arizona.edu/server/api/core/bitstreams/18368a6e-1e4d-4c18-8c1a-2da77210b0a8/content#page=83).
 
-* In the 303.53–309.14 m unit the log identifies basal **0.6 m primary fallout**. Above it are about 5 m of reworked ash and lapilli, with two silt and clay beds in the unit. Count the stated basal thickness directly. Subtracting rounded components from 5.61 m would imply spurious precision. Sand intervenes before the deeper tephra at 311.01 m.
-* [Sarna-Wojcicki, Meyer & Wan (1997), abstract](https://doi.org/10.1130/0-8137-2317-5.79) use 309.2–298.6 m for the composite. The **10.6 m** span includes wind and water redeposition into a lake that first shallowed and then deepened. The similar base and different top are consistent with a broader definition of the composite. Neither gross interval measures the original fall.
-* [Lowe (2011)](https://doi.org/10.1016/j.quageo.2010.08.003) describes a basal metre, citing the 1997 study. The accessible [citation excerpt](https://www.researchgate.net/publication/285825693_Age_and_correlation_of_tephra_layers_position_of_the_Matuyama-Brunhes_chron_boundary_and_effects_of_Bishop_Ash_eruption_on_Owens_Lake_as_determined_from_drill_hole_OL-92_Southeast_California) does not resolve the 40 cm difference. Treat 100 cm as a sensitivity only. The original Sarna-Wojcicki, Meyer, Wan & Soles (1993) chapter, pp. 184–205, and the full 1997 chapter remain to be checked for revised contacts, core gaps and sample descriptions. The 60 cm comes from the reproduced field log.
-* One undivided reading, with no allocation to F1–F9. The log explicitly separates the primary bed. Settling, focusing and compaction remain possible. A deep-water setting alone does not determine the sign of the bias. The alternative ceiling assumes net enrichment and retention.
+* **Thickness.** G. I. Smith, §2.0, Table 2 p. 50 (PDF 59), directly tabulates 0.61 m of fine to medium sand-sized ash. The 0.21 m at 308.32–308.53 m above it is rounded, reworked pumice. The 0.25 m immediately below is biotite-bearing silt and sand. The next core gap begins at 309.49 m, 35 cm below the bed. The composite sample 106B+C spans 307.83–309.49 m (PDF 424), crossing both contacts. Overall recovery cannot establish bed recovery.
+* **Interpretation.** The detailed row compares its material with the reworked layer above. The reason for accepting basal fall is Smith’s Fig. 2 (PDF 13), which assigns the basal 0.6 m of the 5.61 m package to primary fallout, together with Litwin et al., §6.6.2, Age Calibration (PDF 361), who explicitly identify primary fall at 309.1–308.5 m. These interpretations concern the same core. Use one undifferentiated 61 cm reading. Neither account resolves F1–F9.
+* **Competing base.** Sarna-Wojcicki, Meyer, Wan & Soles, §5.2 (especially PDF 214), describe an extensive Bishop-like interval, samples OL92-1021–1030 from 303.94 to 320.01 m. They propose first arrival near 320 m on the basis of the mineral-rich basal sample, with 20% biotite and 20% feldspar plus quartz. The adjacent analyses at about 308.4 and 311.08 m do not sample the 61 cm bed itself. Smith logs intervening sand and silt, a separate tephra at 311.01–311.69 m and deeper sediment. Do not sum these. [Sarna-Wojcicki, Meyer & Wan (1997), abstract](https://doi.org/10.1130/0-8137-2317-5.79) subsequently put the composite base at 309.2 m and the top at 298.6 m, including wind and water redeposition. This favors the shallower base. It leaves the primary fraction uncertain. The [secondary metre estimate](https://doi.org/10.1016/j.quageo.2010.08.003) still needs checking against the full 1997 chapter.
+* **Different hole.** O.L. 858.5 in the 1953 hole contains disseminated, possibly reworked, tentative Bishop glass at 261.66 m, below Lava Creek B at about 234 m (§5.2, PDF 215 and p. 233). Smith, §2.0 and Fig. 1B, places that hole about 2 km NE. For display only, project 2 km at 45° from OL-92. Keep the two holes separate.
 
-**Position.** Woolfenden p. 78 and [Neotoma 20977, collection notes](https://api.neotomadb.org/v2.0/data/downloads/20977) put the drill site 140 m west and 420 m north of the SE corner of sec. 9, T18S R37E, Mount Diablo. In [BLM PLSS layer 2](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2), township CA210180S0370E lacks that lake-bed corner. Extend the nominal grid from two controls using WGS84 geodesics, north then east, with 1 mile = 1609.344 m.
+**Position.** Smith §2.0, Woolfenden p. 78 and [Neotoma 20977, collection notes](https://api.neotomadb.org/v2.0/data/downloads/20977) put the drill site 140 m west and 420 m north of the SE corner of sec. 9, T18S R37E, Mount Diablo. In [BLM PLSS layer 2](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2), township CA210180S0370E lacks that lake-bed corner. Extend the nominal grid from two controls using WGS84 geodesics, north then east, with 1 mile = 1609.344 m.
 
 | Surveyed SW corner (longitude, latitude) | North, east including offsets (m) | Estimated drill position |
 |---|---|---|
 | Sec. 7 (−118.019492, 36.376696) | 420, 4688.032 | −117.967245, 36.380469 |
 | Sec. 34 (−117.966275, 36.318244) | 6857.376, −140 | −117.967835, 36.380041 |
 
-Both estimates agree within 75 m. Use **36.3803° N, 117.9675° W**, about 158.4 km from the reference vent, and allow roughly 0.5 km for projection across unsurveyed ground. Fig. 4 provides a regional check. The lake polygon spans many kilometres.
+Both estimates agree within 75 m. Use **36.3803° N, 117.9675° W**, about 158.4 km from the reference vent, and allow roughly 0.5 km for projection across unsurveyed ground. Litwin et al. quote approximately 36°22′50″ N, 117°57′40″ W, about 570 m east. Retain the field team’s offset construction and test that alternate point.
 
 ## 2–11 · Lake Tecopa
 
@@ -82,7 +82,7 @@ Their source, [Reheis, Slate, Sarna-Wojcicki & Meyer (1993)](https://doi.org/10.
 **SSSDP-16, ≥25 cm of probable fall, undivided and partial.** [Herzig & Elders (1988)](https://doi.org/10.1029/JB093iB11p13069), pp. 13070–13071 and Fig. 2, report 0.25 m of altered silicic tuff with the lower contact at 1,704 m. The tuff lacks the bedding typical of the host. Most quartz consists of clear, fractured volcanic bipyramids. Some grains appear inherited from the underlying sediment. The authors could not pick a reliable top on wireline logs.
 
 * [Ross & Forsgren, eds. (1992), DOE/CE-12429-H1](https://www.osti.gov/servlets/purl/7117310#page=93), p. 72, describe a light gray, very fine grained layer in **Core 16 at 5,590–5,591 ft**. They report a tentative airfall identification by J. Mehegan and subsequent confirmation. Both the one-foot interval (30.48 cm) and the recovered tuff (25 cm) describe the same layer. Table 5.1 and the [drilling chronology](https://www.osti.gov/servlets/purl/860634), Table 1, give 17.5 ft recovered over 5,574–5,591.5 ft on December 7, 1985. The barrel jammed. Full recovery of the run does not resolve two tuff contacts to centimetres. Prefer the directly described recovered width. [Elders (1988), p. 53](https://www.osti.gov/servlets/purl/6322880#page=54) proposed 1–2 m from the logs. Reject that extrapolation given the later explicit warning about the wireline signature.
-* **Identity.** Hydrothermal alteration left no observed fresh glass. Herzig & Elders, pp. 13074–13077, Table 2 and Figs. 5 and 6a, compare the tuffs. State 2-14 has 233 ppm Mn and 4.21 ppm Sm. The three distal Bishop comparison samples have 213–249 ppm Mn and 3.6–4.0 ppm Sm. The Pearlette-like comparison has almost identical Mn (232 ppm) but far higher Sm (12.5 ppm). The rare earth pattern supports the tie despite the smaller Eu depletion. Brines can change Mn, so the match depends on multiple elements. [Schmitt & Hulen (2008), abstract](https://doi.org/10.1016/j.jvolgeores.2008.09.001), independently confirm Bishop by U–Pb zircon dating in State 2-14 at ~1.7 km. Separate the younger buried rhyolites in other wells and the composite Durmid outcrop (PP1293-SALTON).
+* **Identity.** Hydrothermal alteration left no observed fresh glass. Herzig & Elders, pp. 13074–13077, Table 2 and Figs. 5 and 6a, compare the tuffs. State 2-14 has 233 ppm Mn and 4.21 ppm Sm. The three distal Bishop comparison samples have 213–249 ppm Mn and 3.6–4.0 ppm Sm. The Pearlette-like comparison has almost identical Mn (232 ppm) but far higher Sm (12.5 ppm). The rare earth pattern supports the tie despite the smaller Eu depletion. Brines can change Mn, so the match depends on multiple elements. [Schmitt & Hulen (2008), §4.3, Table 1 and Fig. 8](https://doi.org/10.1016/j.jvolgeores.2008.09.001) found three Quaternary zircons with Bishop-compatible U–Pb ages among roughly 80 analysed at 1704 m, one by ion probe and two by laser. Most zircons are detrital. The authors compare that mixture with reworking at Durmid Hill. Their estimate of ~90% detrital zircons concerns the outcrop. Neither grain count measures the fraction of primary ash in the core. Separate the younger buried rhyolites in other wells and the composite Durmid outcrop (PP1293-SALTON).
 * **Transfer.** The airfall interpretation, massive fine tuff and recovered base support a minimum if the local bed represents fallout and neither focusing, replacement nor admixed grains inflated the recovered bulk appreciably. Zircon age alone cannot demonstrate this. Retain the reported core scale. A horizontal bed in a 7° hole would span 24.8 cm vertically, within the reading precision. Bed dip at the actual contact is unknown. Test omission and a 30.48 cm interpretation separately.
 * **Location.** [CalGEM WellSTAR, API 02590632](https://gis.conservation.ca.gov/server/rest/services/WellSTAR/Wells/MapServer/1/query?where=APINumber%3D%2702590632%27&outFields=*&outSR=4326&f=json), State 2-14, sec. 14 T11S R13E San Bernardino, has a wellhead at 33.208511° N, 115.580631° W. P2-14 is a different well. [UURI Fig. 7.3](https://www.osti.gov/servlets/purl/7117310#page=100), pp. 78–79, shows ~92 ft E, 150 ft N at 5,377 ft and ~147 ft E, 164 ft N at 5,842 ft. Interpolating to 5,590.5 ft gives ~117 ft E, 156 ft N (36 m E, 48 m N), consistent with the 7° inclination toward N76°E in this interval. Use **33.20894° N, 115.58025° W** (572.3 km from Long Valley). Allow tens of metres for the collar tie, bearing reference and interpolation.
 
@@ -92,13 +92,169 @@ Their source, [Reheis, Slate, Sarna-Wojcicki & Meyer (1993)](https://doi.org/10.
 
 * **26, MH17-NE.** Arrow near (415, 186), lower Ocotillo Conglomerate. [McNabb (2013)](https://hdl.handle.net/1794/17891), pp. 36–37, attributes the outcrop to M. Rymer and confirms it. The projected ~840–870 m position in Section 1 gives neither a thickness nor a second occurrence. See also [Dimitroff (2015)](https://doi.org/10.25710/p5qj-f130), Fig. 3.
 * **27, MH17-SW.** In the upper Palm Spring Formation, the shared Bishop and Thermal Canyon label points to a trace near (118, 205) and (157, 212). Use one approximate reach midpoint. The line may include the old I13 report. Its centroid lies in the SE quarter of sec. 17 T6S R9E San Bernardino, outside the mapped reach. Preserve both source records pending a sample tie. No independent fall width.
-* In the Manix basin the middle white ash belongs to the broader Long Valley–Glass Mountain family. [USGS PP 1293](https://doi.org/10.3133/pp1293) explicitly describes chemical differences from the Bishop group. Retain no Bishop assignment from family resemblance. In Searles Lake KM-3, the [ash alteration study](https://doi.org/10.1346/CCMN.1987.0350605) and [clay study](https://doi.org/10.1346/CCMN.1991.0390111) abstracts identify a long lacustrine sequence. Neither abstract identifies a Bishop interval. The full logs remain a lead.
 
-## Test design
+## Lake and fan transect
+
+The full station notes and source coordinates are in [archive-sites.json](archive-sites.json). Distinct samples can represent the same deposit. No archive point supplies a zero, a missing phase, or a duplicate thickness.
+
+### Owens to the Salton Trough
+
+**Searles Lake.** Two surface leads can be set aside. [Smith (2009), USGS PP 1727](https://doi.org/10.3133/pp1727), pp. 12–14, records Wilcox’s examination of the discontinuous ash on the Slate Range at G16-h. It differs from both Bishop and Lava Creek. K–Ar dating failed. At Christmas Canyon the ash 1 m below the top of the lake beds is Lava Creek B (about 0.64 Ma). Its depth below the contact gives no thickness.
+
+**KM-3 spans the right age.** Smith correlates the surface lake facies with subsurface unit D+E. [Hay et al. (1991)](https://doi.org/10.1346/CCMN.1991.0390111), Table 1 and text on p. 86, put D+E at 166.4–227.7 m. This 61.3 m interval comprises lake muds with salts. The ~4.6 m of known ash is cumulative across the core. Neither value is an eruption thickness.
+
+[Lowenstein, Dolginko & García-Veigas (2016)](https://doi.org/10.1130/B31398.1), pp. 1557–1558, 1560 and Fig. 2, give D+E an age range of ~570 ka to 1 Ma. Their **Bishop Tuff (767 ka)** line crosses the column at roughly 194 m, in the panel comparing the core with regional volcanism. The text identifies **Lava Creek B at 168.6 m** in KM-3 and uses magnetic reversals below 185 m. Neither the figure caption nor the age discussion identifies a recovered Bishop sample. The original polarity chronology used an older age scale for the reversal. Use the reversal neighborhood and the 185–200 m interval as search guides only. A plotted age cannot establish a layer, its depth or its absence.
+
+The [Hay & Guldman (1987) abstract](https://doi.org/10.1346/CCMN.1987.0350605) reports extensive glass alteration in contact with saline alkaline pore waters in the upper 291 m. Check discrete ash, authigenic K-feldspar and searlesite horizons against the logs in [Smith et al. (1983), PP 1256](https://doi.org/10.3133/pp1256), p. 17 and plates, and the [polarity record](https://doi.org/10.1038/286022a0). Mineral replacement alone cannot identify the eruptive source.
+
+**Panamint Valley.** [Jayko et al. (2008), abstract](https://doi.org/10.1130/2008.2439%2807%29), tentatively place 34–78 m of the 100 m Ballarat DH-1 in oxygen isotope stage 4 by comparison with DH-3 and OL-92. The dated lake and wetland deposits considered there are much younger than Bishop. Extrapolating their sedimentation rate to deeper basin fill would be unsafe. The original [Smith & Pratt logs, Bulletin 1045-A](https://doi.org/10.3133/b1045a) for Panamint, China, Searles and Owens remain a separate priority. No Panamint thickness or negative observation assigned.
+
+**Lake Manix.** The 45 m core and the development of the lake about half a million years ago provide younger records ([Reheis et al. 2012](https://doi.org/10.1016/j.palaeo.2012.09.002) and [2021](https://doi.org/10.1016/j.geomorph.2021.107901), abstracts). The older basin substrate deserves separate treatment. In PP 1293, Table 4 and accompanying discussion, distinguish upper white ash samples 28–29 from middle white ash samples 30–34. The middle ash belongs to the broader Long Valley–Glass Mountain family but differs chemically from Bishop. Its older correlation cannot fill the gap.
+
+**Soda Lake, core 1.** A positive correlation south of Death Valley. [Knott et al. (2008)](https://doi.org/10.1130/2008.2439%2801%29), Tables 1 and 4 and discussion of Soda Lake, identify Bishop in vesicular glass from fine sand at 124 m, in nonlacustrine sediment. JRK-SL-407 has similarity coefficients of 0.9688 with BT8 and 0.9643 with OL92-1021. The logged **0.3 m** bed is at **121 m**. The roughly 3 m discrepancy matters. Check original footage and recovery in [Muessig et al. (1957), Bulletin 1045-C](https://doi.org/10.3133/b1045c), p. 88, before assigning any thickness to 407 ft. The authors favor a possible upper Glass Mountain correlation for the 182 m sample. Use the estimated collar only.
+
+### Death Valley
+
+The best contact to investigate is **JRK-DV-93** at **36.054408° N, 116.758101° W**, Mormon Point. Knott et al. (2008), Tables 1 and 4 and Figs. 9, 13–14, distinguish **2–3 cm of basal white biotite ash** from the rest of a 98 cm tuffaceous sand. Composition supports the eruption. The described base could preserve primary fallout, a sorted lag or redeposited ash. Deposition on a fan permits both loss and addition. Even a one-sided bound needs a defensible direction. Seek an undisturbed basal contact, continuity across the section and evidence for a break in transport before using it. See the two [sensitivity tests](#tests-for-the-61-cm-reading) below.
+
+| Locality | Published sample evidence | Limit on interpretation |
+|---|---|---|
+| Natural Bridge | JRK-DV-42, -43, -62. Unmeasured, 40 cm, 10 cm respectively. | Fault repetition and fan deposition. Separate sample sites, potentially repeated stratigraphy. |
+| Mormon Point | JRK-DV-58, 61–80 cm of lapilli and ash at the lake to fan transition. JRK-DV-93 as above and -99, 180 cm. | Similarity coefficients against -58 are 0.9353 and 0.9375 for -93 and -99. They measure chemical similarity, with no information about the primary fraction. The latter sites are ~205 and ~99 m from [guide stops](field.md) MP-C1-5 and MP-C1-2 respectively. Possible repeat exposures. |
+| Kit Fox Hills | VME-DV-07, 350 cm above VME-KFH-06. JRK-DV-211, 30 cm. JCH-KFH-005, gray biotite ash ~102 m away. | No discrete measured fall component. Keep the latter width missing. |
+| Nova basin | CIT-NOV-01, 180–440 cm of pumiceous material with breccia. | Neither the gross range nor the 3 mm maximum clast size measures a primary fall layer. |
+
+The last two rows follow [Knott et al. (2018)](https://doi.org/10.1130/B31690.1), [supplement](https://doi.org/10.1130/2017396), [Tables 1–2 and Fig. SM8B–C](https://ndownloader.figshare.com/files/23306417). In particular, the 2008 Table 2 grouped VME-DV-07 with the much older Zabriskie Wash tuff. The later Table 1 (PDF 18) places it under Bishop. The dated sample in the figure is labelled **VME-KFH-07**, 0.7720 ± 0.0080 Ma (21 grains), inverse isochron 0.7710 ± 0.0093 Ma. The apparent alias is provisional. Count one site. Conversely, the tentative Slot Canyon lead REK-DV-1 (RKSC-1-Tt, T386-2 at 460334 E, 4100802 N) is upper Glass Mountain in the later listing. Its pure basal 10–15 cm within a lens up to 30 cm stays outside Bishop.
+
+The [2009 Desert Symposium, PDF 203](https://www.desertsymposium.org/publications/2009_landscape_evolution.zip) describes northern playa deposition at Kit Fox Hills. The [2010 proceedings, PDF 284](https://www.desertsymposium.org/publications/2010_Overboard.zip) discuss fans there and at Mormon Point. Basin facies alone cannot settle the origin of a particular sample. For the ten Death Valley samples and Soda Lake, retain each table’s metric position in the archive. Convert NAD27 UTM zone 11 north to WGS84 (EPSG 26711 → 4326, PROJ NAD27 to WGS84 (6)). The S band at these latitudes is in the northern hemisphere. No point was taken from a contour.
+
+### Northern Nevada and California
+
+* **Lake Jonathan, Kobeh Valley (JON-16).** [Reheis et al. (2002)](https://doi.org/10.5479/si.00810274.33.1), p. 95, Table 1 and Fig. 24, section 16 on US 50. Normal polarity supports the link between the altered tephra in the lower lake unit and Davis’s Bishop-like layer. The upper lake unit above colluvium and an unconformity contains Rye Patch Dam ash. Keep section 18 separate. Locate 16 at the midpoint of 39°34.1′–35.3′ N, 116°11.7′–13.3′ W, allowing ~2 km. The marker in the graphic log gives no usable primary width.
+* **Tahoe City (TC-DAM).** [Schweickert et al. (2011), Stop 2, p. 27](https://ncgeolsoc.org/wp-content/uploads/2023/07/2011-1_lake-tahoe-region.pdf#page=28) summarize two dam borings. Three of the horizons at depths of 10–30 m could be Bishop or Glass Mountain. Two others are assigned to Glass Mountain alone. The [lake history](https://doi.org/10.1130/GES01551.1) leaves time for more than one eruption. Keep the three candidates together near the [outlet](https://waterdata.usgs.gov/monitoring-location/USGS-10337500/) until individual depths, logs and analyses are available.
+* **Sherman Lake, Sacramento–San Joaquin Delta (LW-SL3.1.92).** At 2.17 m depth the Wells core has disseminated reworked Bishop or Glass Mountain glass. [USGS OFR 93-683](https://doi.org/10.3133/ofr93683), §5.2, PDF 245–246 and 250–251, also supplies T191-5 (near Darwin, questioned), FLV-130-WP (Westgard Pass) and YJC-1 (Yellowjacket Canyon quarry). These are locality proxies. GNIS feature numbers in the archive identify each proxy. No transfer from nearby FLV-4-WP or the flow overlying quarry fall.
+* **Other comparison samples.** Retain the same chapter’s TECO-30B-2 as reworked Bishop in Lava Creek B near Shoshone. Keep TECO-28A/B distinct. Check D77-2D against I29, PICO-141 and -143 against the Ventura register, FLV-129-DS (tentative Fish Lake Valley), JC-239 (western Coxcomb), TL-111 (Transmission Line), ARCH-88-1 (Arches) and reworked FRIANT-9A before assigning independent positions. The [earlier review](field.md) separates Wasco sample and well records. The depth of 85 m at P5-23 cannot supply a width.
+
+### Other measured sections and unresolved localities
+
+* **Lake Tecopa (W22-LT-18).** [White (2022)](https://digitalcommons.memphis.edu/etd/3212/), p. 34 and Fig. 2, reports Bishop near LT-18 at 461 m elevation. HR is at 450 m. A nearby foundered block at LT-17b and deformation complicate the succession. Neither elevation nor spacing is ash thickness. Locate the report to ~1 km. Render PDF p. 32 at 136 dpi, crop 500 × 710 px from (113,576), resize to 560 px wide. Affine least squares to the LO19 points uses LT-1 (176,218), 2 (150,294), 4a (143,389), 4b (113,389), 6a (152,433), 6b (142,431), 7 (145,558), 8a (211,221), 9c (166,662), 10 (139,226). Residuals ≤61 m on controls. The 124 px bar gives 3.86 km against 4 km. Read (327,402) as 35.919° N, 116.208° W. The outcrop is near the section.
+* **Overton Arm (K97-12-4H-1).** [Howard et al. (2010)](https://doi.org/10.1130/2010.2463%2807%29), Table 1, Fig. 5i and appendix p. 167. A white biotite ash lens up to 1.5 m thick in fan deposits above ancestral Virgin River gravel could be Bishop or younger Glass Mountain. The 1.5 m carbonate soil on the overlying conglomerate is separate. Use the appendix NAD27 location.
+* **Utah.** [McKean & Hylland (2019), Table 5, p. 9](https://ugspub.nr.utah.gov/publications/maps/m-280/m-280.pdf#page=19) distinguish S28 (SC2, 574 ft 6 in or 175.1 m depth) from Saltair (SC1, 646 ft or 196.9 m). The SC1 locator at 40.7879° N, 112.1247° W is approximate. Keep the surveyed description for I43. [Oviatt (1992), Table 2 and Fig. 5](https://ugspub.nr.utah.gov/publications/special_studies/SS-79.pdf#page=10) shows mixed sediment at E and F in Mills basin. The base is unresolved at F and the clean lens at D belongs to another eruption.
+* **Regional field guides, positions unresolved.** [2005 Friends of the Pleistocene, PDF 45 and 95](https://www.fop.cascadiageo.org/pacific_cell/2005/FOP_2005.pdf) describes a Qoa fan at the Hump, airfall west of Ibex Pass and a possible counterpart at Yucca Mountain. [Desert Symposium 2003, PDF 20, stop 3.5](https://www.desertsymposium.org/publications/2003_lost_lakes.zip) places ash in very coarse conglomerate in channels NNE of Vulcan Mine Road. [2014, PDF 7, mile 39.7](https://www.desertsymposium.org/publications/2014_Not_a_drop_left_to_drink.zip) revisits the same western Providence Mountains fans. The road junction is a viewing point. [SBCM 1993, PDF 42](https://www.desertsymposium.org/publications/1993_1_SBCM_Ashes_Faults_Basins.zip) mentions a possible poorly exposed ash in the southern part of the Thousand Palms study area. These remain text records pending an outcrop tie.
+
+**Drill logs still to verify.** Two [research leads](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8278024106) require the original tables. For the Corcoran Clay in the San Joaquin Valley, check cores 13/15-35, 26/23-22C and 23/23-33A individually against [OFR 82-526, p. 96](https://doi.org/10.3133/ofr82526). A regional estimate cannot separate Bishop from Lava Creek B in each hole. At Pit of Death, compare the disturbed interval in [OFR 95-1, Appendix 4](https://doi.org/10.3133/ofr951) with Miller Canyon I40 before treating it as a different section. No measurements transferred.
+
+## Early fall contact check
+
+[Wilson & Hildreth (1997), pp. 409–411 and 419, Tables 1 and 3 and Fig. 2b–d](https://web.gps.caltech.edu/~jstock/Ge121a/WilsonHildreth1997.pdf#page=4) distinguish measured values from scaled columns. Check the early F1–F5 beds individually tied on the southeast and northeast transects, before current interruptions of F6. The archived measurements and the [register](register.csv) were available during the reread. This is a self-check at the original scan resolution.
+
+**Selection.** Of seven individually resolved columns with no fixed stack total, eight of the 35 early widths come from the authors’ numbers, shown in brackets below. Keep them. Replace the other 27 point estimates with intervals. Retain the separate 470 cm constraint at WH24 and the joint rounding there. Keep the undivided early groups at WH95, WH15 and WH371, partial F2 at WH26 and the minimum at WH550 as before. No location, phase identity or section completeness changes. Never add the old centre readings to these intervals.
+
+**Reading.** Use the Caltech copy in [provenance](provenance.json) with hash starting e0403b3c. Its file hash differs from the older pinned copy. The plate has the same numbered columns, UTM references and correlations. Page images are 300 dpi one-bit scans. Render full PDF pages 4–5 at 300 dpi, 2550 × 3300, origin upper left, x and y zero based. With pdftoppm grayscale, count pixels below 128 as ink. Inspect horizontal ties just outside the stipple, following the same contact through the labels and dashed gaps. The x windows give the inclusive strip used for each column. Read the contiguous rows carrying ink on at least 60% of that strip at the identified tie. Avoid label strokes. The sequence runs upward from the original base to the F5–F6 boundary.
+
+| Panel | PDF page | Scale strip x | 0 and 2 m ticks, y | 200 cm span, px |
+|---|---:|---:|---|---:|
+| 2b | 4 | 1439–1445 | 2209–2210 and 1792–1793 | 415–419 |
+| 2c | 5 | 434–440 | 1526–1528 and 1092–1093 | 432–437 |
+| 2d | 5 | 908–912 | 2510–2512 and 2083–2085 | 424–430 |
+
+| WH | Panel | x | Contact bands, y | F1 through F5 in cm, earlier → adopted |
+|---|---|---|---|---|
+| 19 | 2b | 1565–1570 | 2777-2778 2715-2716 2646-2647 2621-2622 2542-2543 2202-2204 | [30] · [35] · [12] · 39→36–40 · [170] |
+| 25 | 2b | 1785–1792 | 2778-2779 2742-2744 2693-2695 2678-2679 2614-2616 2306-2308 | 16→15–19 · [23] · [7] · [37] · 146→145–150 |
+| 437 | 2b | 2084–2093 | 2779-2780 2751-2752 2707-2708 2694-2696 2644-2645 2313-2315 | 14→12–15 · 20→20–23 · 7→4–8 · 25→22–26 · 156→156–161 |
+| 57 | 2c | 740–754 | 1527-1528 1515-1516 1471-1472 1454-1455 1404-1405 1159-1160 | 7→4–7 · 17→19–22 · 5→6–9 · 29→21–25 · 113→111–115 |
+| 94 | 2c | 1056–1068 | 1527-1529 1514-1516 1481-1484 1474-1476 1435-1437 1233-1235 | 7→4–8 · 14→13–17 · 4→1–6 · 18→16–20 · [94] |
+| 54 | 2d | 1039–1045 | 2511-2512 2492-2494 2456-2459 2441-2443 2399-2401 2127-2129 | 8→7–10 · 16→14–19 · 7→5–9 · 20→18–22 · 126→125–130 |
+| 12 | 2d | 1267–1273 | 2512-2514 2498-2500 2475-2476 2462-2464 2422-2423 2233-2235 | 7→5–9 · 10→9–13 · 6→4–8 · 19→17–21 · 87→86–91 |
+
+**Endpoints.** Allow half a pixel outside the first and last ink rows. For base rows b₁–b₂, top rows t₁–t₂ and 200 cm bar length L–H, take the floor of 200(b₁−t₂−1)/H and the ceiling of 200(b₂−t₁+1)/L, in cm. At WH57 F2 the printed span is 42–46 px, giving **19–22 cm**. A second pick on the other side of that column at x 831–856 shows the same basal contact at 1515–1516 and the top at 1470–1472. The two former picks near y 728 and 710 in the lower-resolution edition missed the local ties. At this site the earlier values for F2, F3 and F4 all fall outside the new intervals. The remaining 24 estimates lie inside theirs.
+
+These are **reading intervals on the drawing**. They allow for the printed line and scale precision. The schematic can also differ from field measurements. For instance at WH25 F4, 2678–2679 over 2614–2616 would imply 29–32 cm graphically, whereas Table 3 gives 370 mm. Keep the field value 37 cm. At WH19 the graphic F4 range includes the published maximum at WH25. A shared contact can shift thickness from one unit into the next. The publisher adds disjoint lower endpoints in each partial log, which gives a conservative floor even when the individual minima cannot all occur together. No fall ceiling was imposed on a partial section.
+
+**Comparison fixed before publication.** Compare the revised logs with the 61 cm OL-92-only reconstruction at [dab6bdb21](https://github.com/siyulai21/tephra-fallout-isopachs/commit/dab6bdb21ab1efdcf5239983572b87065ae44548) and with the preceding main edition. Retain the same sections, vent and support policy. Inspect the phase geometry and compare held-out sections, stratifying by observed event. Keep the thresholds and exploratory alternatives below. Check sensitivity to the same scan's midlines and to restoring the three Horton Creek readings, with no parameter selection from scores.
+
+### Published effect of both revisions
+
+The [updated catalogue](../../../eruptions/bishop-tuff/README.md) incorporates the 61 cm OL-92 bed and 27 remeasured early beds. From [#601](https://github.com/siyulai21/tephra-fallout-isopachs/pull/601), Single changes **301.604 → 301.990 km³** and Joint **528.076 → 527.234 km³**. The early log revisions alone move Single by +0.041 and Joint by −0.360 km³ relative to the 61 cm test below. The resulting whole-section minima at WH19, 25, 437, 57, 94, 54 and 12 are 465, 420, 392, 493, 538, 340 and 205 cm respectively. The 56 section predictions move by at most 0.72% in Single (WH2) and 0.69% in Joint (I26).
+
+All nine phases remain mappable. **F2 is sensitive**. Predicted thickness at WH94 rises from 15.12 to 16.32 cm and at WH57 from 15.56 to 16.78 cm. All nine F2 sections now fit inside the 16 cm loop, so the published outline stops there. The previous map extended to 8 cm to reach the 95% coverage target. The 16 cm loop reaches 46.6 km east-southeast. The F2 volume rises from 1.630 to 1.968 km³ (+20.7%), with 1.709 km³ beyond the thinning join. Its innermost and outermost display level coincide. F1, F3 and F4 change from 0.489, 0.575 and 3.242 to 0.410, 0.646 and 2.805 km³. The small change in the total masks uncertainty in the early partition.
+
+The 13 sets of contours remain nested with peaks at the assumed source. Single reaches 1198.3 and 947.7 km at 4 and 8 cm. F1, F3–F6 and F8 remain east to southeast, F7 north of east, and F9 limited to one loop on truncated logs. The named subtotal of 160.321 km³ and residual of 366.914 km³ are individually sensitive to extrapolation. The Single and Joint tails contribute 127.165 and 354.130 km³ respectively. The revised OL-92 predictions are 95.25 cm Single and 81.08 cm Joint, the latter 32.22 cm named plus 48.86 cm unassigned. Both State 2-14 predictions, 18.24 and 15.09 cm, still miss the conditional minimum.
+
+| Sensitivity relative to this edition | Single km³ | Joint km³ |
+|---|---:|---:|
+| Use 300 dpi contact and bar midlines to 0.1 cm for calculation only | 301.968 | 527.686 |
+| Restore just the old WH57 F2–F4 widths | 301.963 | 527.285 |
+| Retain one hole per offshore basin | 347.023 | 153.482, named only |
+| Explore JRK-DV-93 as a 2–3 cm complete bed | 251.982 | 450.549 |
+| Explore JRK-DV-93 as a partial ≥2 cm bed | 284.329 | 549.847 |
+
+Held-out mean absolute natural-log distance to the section event, lower is better. The same IDs and folds are scored in both editions, each against its own readings. No newly mapped report enters either score. The largest improvement in measured Single error occurs in the distal holdout. The seven spatially blocked measurements show small, opposite changes in the two models.
+
+| Held-out evidence | n | Single #601 → published | Joint #601 → published |
+|---|---:|---:|---:|
+| Spatial blocks, measured | 7 | 2.1897 → 2.1858 | 2.5112 → 2.5151 |
+| Spatial blocks, minima | 34 | 0.1977 → 0.1972 | 0.1432 → 0.1416 |
+| Spatial blocks, ranges | 4 | 0.8243 → 0.8245 | 2.9095 → 2.9105 |
+| Spatial blocks, ceilings | 11 | 0.0599 → 0.0603 | 0.0682 → 0.0686 |
+| Outer quarter, measured | 6 | 2.9523 → 2.7448 | 3.3173 → 3.2992 |
+| Outer quarter, minima | 1 | 2.4095 → 2.2152 | 2.6854 → 2.6614 |
+| Outer quarter, ranges | 3 | 2.1584 → 1.9375 | 5.3806 → 5.3473 |
+| Outer quarter, ceilings | 4 | 0.0000 → 0.0000 | 0.0000 → 0.0000 |
+
+## Tests for the 61 cm reading
+
+For the isolated depth correction, freeze the [#601](https://github.com/siyulai21/tephra-fallout-isopachs/commit/51c3765e8) comparison before rebuilding. The only numerical change is 60 to 61 cm. Use the same section IDs in every spatial block and the outer quarter. Score exact, minimum, range and ceiling observations separately. Inspect changes in peak, component support, the 4 and 8 cm reaches, the southern tail and the [standing review flags](design.json). No parameter tuning. Test deleting OL-92, treating it as a 61 cm ceiling, shifting to Litwin’s location, omitting State 2-14, and retaining one hole per offshore basin. Explore JRK-DV-93 as a 2–3 cm bed and as a 2 cm minimum, separately. These two experiments assume local fallout, which the field description does not establish.
+
+### Isolated depth correction and sensitivity
+
+| Evidence, bulk km³ | Single | Joint |
+|---|---:|---:|
+| #601 at 60 cm | 301.604 | 528.076 |
+| **61 cm alone, 56 sections** | **301.949** | **527.594** |
+| Remove OL-92 | 310.123 | 554.636 |
+| Cap OL-92 at 61 cm | 297.241 | 581.324 |
+| Move OL-92 to Litwin’s approximate position | 301.897 | 527.668 |
+| Remove State 2-14 | 313.275 | 499.230 |
+| Keep only holes 1012A and 1013B offshore | 347.247 | 153.592, named only |
+| Add JRK-DV-93 as a complete 2–3 cm interval | 251.829 | 450.011 |
+| Add JRK-DV-93 as a partial ≥2 cm log | 284.275 | 549.990 |
+
+Change one condition at a time. In the last two runs assign one undifferentiated reading at the published position. The sign of the joint response reverses with the assumed completeness. Treating a mixed section as complete would have a large effect on the reconstruction. No test variant enters the catalogue.
+
+At OL-92 the fitted predictions are **95.43 cm Single and 81.17 cm Joint**, the latter comprising 32.25 cm of F1–F9 plus 48.92 cm unassigned. The greatest change in the fitted section predictions is at OL-92, under 0.5%. Both fields still miss the State 2-14 conditional minimum of 25 cm (18.21 and 15.07 cm respectively). No new sample resolves the uncertainty in that southern extension.
+
+The Single 4 and 8 cm maximum geodesic reaches change from 1197.5 to 1197.8 km and 946.9 to 947.2 km respectively. The 2 cm loop reaches about 1520 km southeast. The extrapolated tail contributes 127.1 km³. In Joint the 4 cm loop reaches about 1570 km southeast. Total volume beyond the component joins is 354.5 km³. Unassigned ash accounts for 367.2 km³ of the whole joint estimate, compared with 160.4 km³ from the named phases. Five of nine positive residuals come from two offshore basins. With one hole per basin the residual loses support. The resulting named subtotal cannot be compared as a whole-deposit estimate.
+
+All 13 displayed fields have nested contours and vent-centered peaks. The southeast extension of the 2 cm residual contour (~2077 km) and the eastward 0.5 cm named subtotal (~1780 km) run far beyond the observations. Early F1–F5 favor the eastern to east-southeastern sections. F6 is weakly bracketed where currents interrupt deposition. F7 shifts north of east. F8 and F9 have only the 32 and 64 cm contours respectively. All F9 logs are partial. The 61 cm edit alone crosses none of the standing review thresholds.
+
+### Matched holdouts for the depth correction against #601
+
+Mean absolute natural-log error to each admissible interval, using the published segmented maps. Lower is better. Same folds and section IDs, including the corrected OL-92 value in the seven measured block tests. The outer quarter excludes OL-92 from scoring but includes it in training.
+
+| Held-out evidence | n | Single before → after | Joint before → after |
+|---|---:|---:|---:|
+| Spatial blocks, measured | 7 | 2.1897 → 2.1896 | 2.5112 → 2.5138 |
+| Spatial blocks, minima | 34 | 0.1977 → 0.1975 | 0.1432 → 0.1428 |
+| Spatial blocks, ranges | 4 | 0.8243 → 0.8259 | 2.9095 → 2.9100 |
+| Spatial blocks, ceilings | 11 | 0.0599 → 0.0601 | 0.0682 → 0.0685 |
+| Outer quarter, measured | 6 | 2.9523 → 2.7574 | 3.3173 → 3.2987 |
+| Outer quarter, minima | 1 | 2.4095 → 2.2282 | 2.6854 → 2.6599 |
+| Outer quarter, ranges | 3 | 2.1584 → 1.9521 | 5.3806 → 5.3464 |
+| Outer quarter, ceilings | 4 | 0 → 0 | 0 → 0 |
+
+The improvement in the six distal measurements is larger than the change in the all-site fit. The outer-quarter reconstructions still underpredict State 2-14. No phase, vent, fold or input count changes. The [case page](../../../eruptions/bishop-tuff/README.md) reports both profiles for the edition including the contact refinements.
+
+## Previous edition
+
+The results below are the 60 cm reconstruction at 51c3765e8. They preserve the earlier sensitivity runs.
+
+### Test design
 
 The Salton Sea lead arrived after the Owens and Tecopa fit. Treat its comparison with that stage as exploratory. Use the recorded minimum for publication. Compare omission, the foot-scale reading and one offshore hole per basin. Use the final spatial blocks and distal split to withhold the same original sites from the 51-section and expanded tables. Compare measured sections, intervals and each type of bound separately. Inspect the vent, southern reach, tails, all nine phases and the undivided residual. No tuning to published volumes.
 
-## Fit and holdout checks
+### Fit and holdout checks
 
 [Published maps and scores](../../../eruptions/bishop-tuff/README.md) · [Before this review](https://github.com/siyulai21/tephra-fallout-isopachs/blob/158e766ad8e4a4cde0fc4faeb020cc05bcecb965/eruptions/bishop-tuff/README.md)
 
