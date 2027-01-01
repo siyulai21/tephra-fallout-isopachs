@@ -1,6 +1,40 @@
 # Satsuma ash in the Kagoshima excavations
 
-The register now holds **300 readings at 235 sections**, with 233 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
+## Sekiyama-nishi, Karao and Karimata · 1 January 2027
+
+The [register](../../inputs/sakurajima-satsuma-phases.csv) has 310 readings in 245 sections, 211 complete and 34 partial. The [survey](../../inputs/sakurajima-satsuma-expanded-reported.csv) has 243 positions. Eleven local IX readings replace the one Sekiyama-nishi site summary. Keep the [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/659807f5c92ad922ae5d764da642068af4b82711/data/inputs) as the alternative. Neither these columns nor the [Bunmei sections](../sakurajima-bunmei/kiriki.md) divide the regional eruptive pulses.
+
+**Sekiyama-nishi (SN).** [Report 126, pp. 4–10](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=17) assigns IX to P14. The quoted 20–25 cm across most of the excavation (previously P14-SEKI) is a check. The 3 mm describes basal clasts. The soil key distinguishes a hardened ash cap above the pumice, both included where the stippled band extends from VIII to X. Accept the narrow but continuous section at G7 inside the deeper step, the two E strips and the short oblique cut at D2. At D2 the lower soil group spans X–XIII. The two sides of the E14/13 tick are different stretches of the same wall. In profiles 3 and 4 the excavators stopped within IX. Use G4 and G5 as the common profile proxies for both markers. The IX pick at the right of profile 4 lies across the G5/6 tick, about 4 m into G6. The next pick is on a separate stretch of exposed wall in profile 5. These proxies distinguish the strips to one cell. The two eruptions need not have been measured at identical verticals. Use the visible portion to the dashed edge only. At G6 the discrete patch below VIII and above X gives a floor conditional on survival in place. Compare omission if the blocks have shifted. Avoid the much smaller adjacent piece and do not count the second exposure in G7 at the end of profile 5. In profiles 1–2, 7–11 no further usable IX window appears. Exclude fills of pits cutting IX.
+
+**Karao (KRO).** [Report 127, pp. 7–10](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=18) identifies yellow IX as Satsuma. The schematic Fig. 2 borrows from Kiriki. Use the printed **Fig. 4**, upper strip, at the deep end left of the C5 label on paper. The contacts with VIII and X continue on either side of the reading, left of the narrow intrusion. The other strips either stop too high or touch an irregular IX surface. Fig. 3 starts below the cultivated cover and ends above IX. [Fig. 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=23) places the deep trench near D5. Use the [abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=3) fix directly, 66-169 at 130°56′15″ E and 31°40′14″ N. Allow 200 m. Nearby Sekiyama 66-168 has distinct fieldwork and profiles. Compare omitting Karao for possible spatial dependence.
+
+**Karimata (KMT).** [Report 152, pp. 37–38](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=56) describes a cracked indurated cap and basal pumice. In [Fig. 74](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=133) only the deep L20 window exposes X below the band. L19 and L21 preserve measured portions to a dashed base. The continuation near b, the shallow scrapes at c–e and scattered fragments offer no stronger independent sections. In Figs. 38–39 folded remnants and isolated stipple meet the excavation edge. Figs. 75–78 and 180–181 mostly stop higher or show tiny displaced patches. The two pits on IX mentioned on p. 243 locate the upper contact only. Leave these occurrences outside the fit.
+
+### Reproducing both markers in the Sōo profiles
+
+Searched 関山西, 唐尾, 狩俣, 桜島, 文明ボラ, 薩摩火山灰 and 土層断面図 in the prefectural records. The site descriptions and survey diaries identify the beds and cuts. No table gives widths at these verticals. See [earlier checks](../soo-trenches.md) for the nearby sections and other eruptions. Keep Miike IVb, Kikai Vb and Sueyoshi VIb separate. At Karao the last contains secondary material. The scattered older P15 and P17 grains, secondary Shirasu and basal Ito current supply no primary thickness for these markers. Do not transfer thickness between the walls at the different sites in reports 127 or 152. Prefer field notes if recovered.
+
+Use the PDF hashes in the [receipt](osumi-provenance.json). Render private copies with PyMuPDF at four pixels per point in greyscale. Rotate 90° clockwise for 126 and 152 (3368 × 2380), leave 127 upright (2380 × 3368). The leaves are figure number plus 17 for 126, leaf 21 for 127 and leaves 133, 260 and 261 for 152. For 152 count the strips downward from a, including wrapped segments at the right. Positions below are pixels right and down from the upper left. Check line centres over x ± 4 and avoid the printed fill pattern. To review privately crop x ± 230 and the two y values extended by 90 px, marking each contact from x−30 to x−6. Keep the original pages and annotations private because reproduction rights are unclear.
+
+The 2 m bars span about 383 px for 126, 380 for 127 and 283 for 152. Check against the approximately five bars per 10 m grid interval where both ticks appear. For vertical separation d and bar B take floor(200(d−6)/(B+3)) to ceil(200(d+6)/(B−3)) cm. Allow three pixels each for the two line centres and the scale. Use only the lower endpoint at open edges. The intervals measure drawing precision at one cut. Local redistribution, loss and variation along the trench remain possible.
+
+Use [126 Fig. 8](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=28) and the inset wall keys with the [earlier grid convention](../soo-trenches.md#location-uncertainty). For 152 use [pp. 28–30, Fig. 15](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=47) and site 63-254, 130°56′37″ E and 31°37′40″ N. Place this proxy at the middle of the 74 × 14 grid. From (37.5, 7.5) with A=1, move 10 m per number at approximately 153° and 10 m per letter at 63° from north, consistent with the north arrow and survey stakes. For both sites convert east and north by 94,800 and 110,900 m per degree. Allow a cell for approximate wall positions and common shifts around 200 m at SN and 400 m at KMT. Test each excavation as a cluster. The grids locate cuts within each excavation more reliably than they locate the excavation itself.
+
+| Identifier | Report · figure · profile | x | Top–base y | cm |
+|---|---|---:|---:|---:|
+| P14-SNG4 | 126 · 2 · 3 | 1850 | 2006–2017 | ≥2 |
+| P14-SNG5 | 126 · 3 · 4 | 2670 | 857–866 | ≥1 |
+| P14-SNG6 | 126 · 3 · 5 | 752 | 1457.5–1483.5 | 10–17 (partial) |
+| P14-SNG7 | 126 · 4 · 6 | 630 | 739–762 | 8–16 |
+| P14-SNE14 | 126 · 6 · 12 | 2120 | 564–602 | 16–24 |
+| P14-SNE13 | 126 · 6 · 13 | 1150 | 1397–1444.5 | 21–29 |
+| P14-SND2 | 126 · 6 · 14 | 2820 | 1396.5–1413.5 | 5–13 |
+| P14-KROD5 | 127 · 4 · upper | 419 | 791–864.5 | 35–43 |
+| P14-KMTL19 | 152 · 74 · a | 2020 | 569.5–604 | ≥19 |
+| P14-KMTL20 | 152 · 74 · a | 430 | 606–650.5 | 26–37 |
+| P14-KMTL21 | 152 · 74 · b | 1810 | 946.5–968.5 | ≥11 |
+
+The preceding register held **300 readings at 235 sections**, with 233 positions in the survey. Fourteen intervals come from Kuramagari. Earlier work includes [Sekiyama](../soo-trenches.md), [Shibushi and Ōsaki](../shibushi-walls.md), [Nishiharadan I and Nokakura](../nishiharadan.md) and [Kōkotsuka](../kokotsuka.md).
 
 [Excavation readings](../../sources/sakurajima-satsuma/osumi.csv) · [Report hashes](excavation-reports.csv) · [Input hashes](osumi-provenance.json) · [Register](../../inputs/sakurajima-satsuma-phases.csv)
 

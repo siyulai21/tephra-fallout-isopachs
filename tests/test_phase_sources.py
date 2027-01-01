@@ -39,6 +39,7 @@ WESTERN_LAKES = {"BRI2008-SAN", "BRI2008-CAM", "BRI2008-TAY", "BRI2008-CED", "L1
 GLACIER_PEAK = {"BE82-O02", "BE82-O03", "BE82-O04", "BE82-O12"}
 NORTHERN_SECTIONS = {"F1978-T11", "H2018-DL11B", "L1971-GSC1209", "J1977-S3157557", "J1977-K166744"}
 WASHINGTON_SECTIONS = {"L22-SD-O", "SF2024"}
+KACHESS_KLAMATH = {"KB1992", "B2020-020"}
 BANFF = {"K1980-FAN", "K1980-DUMP", "K1980-CASCADE", "K1980-RIDGE"}
 LAKE_TRANSECT = {"W2008-BG04A", "HER2014-STAR", "G1994-RGL2", "P1994-BEAUVAIS", "K2021-SHADOW-WA"}
 SYCAN_AND_SICAMOUS = {"L2009-BE02", "L2009-BE09", "L2009-BE12", "HB2024-SCL"}
@@ -50,10 +51,10 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 682, {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
+    ("mazama", 684, {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
      CAMP_CREEK.keys() | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
-     CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS |
+     CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
      {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 206),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
@@ -159,9 +160,9 @@ def test_expanded_field_editions():
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 172),
                                ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                                 SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
-                                CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS |
+                                CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
                                 {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B", "M1991-WIG-EX4",
-                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 469)):
+                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 471)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -1099,7 +1100,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 320 + len(PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS)
+    assert len(fields.assumed_totals) == 320 + len(PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH)
     assert len(fields.unresolved) == 23
     assert CAMP_CREEK.keys() <= set(fields.unresolved)
     assert "C2014-SEC5" not in fields.unresolved

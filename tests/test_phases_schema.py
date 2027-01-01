@@ -470,6 +470,7 @@ def check_section_counts(slug, groups):
 
 
 def test_sekiyama_wall_contacts_and_positions():
+    floors = {"P14-SNG4": "2", "P14-SNG5": "1", "P3-SNG8": "34"}
     positions = {}
     for slug, ledger in (("sakurajima-bunmei", "sources/sakurajima-bunmei/sekiyama.csv"),
                          ("sakurajima-satsuma", "sources/sakurajima-satsuma/osumi.csv"),
@@ -484,12 +485,15 @@ def test_sekiyama_wall_contacts_and_positions():
             xy = (row["Lon"], row["Lat"])
             assert xy == positions.setdefault(site, xy)
             assert row["SequenceScope"] == "undifferentiated_distal"
-            if site == "SKYF30":
+            if row["SectionID"] in floors:
+                assert (row["Kind"], row["Limit_cm"], row["SectionCompleteness"]) == (
+                    "lower_limit", floors[row["SectionID"]], "partial")
+            elif site == "SKYF30":
                 assert (row["Kind"], row["Limit_cm"], row["SectionCompleteness"]) == (
                     "lower_limit", "15", "partial")
             else:
                 assert row["Kind"] == "interval"
-    assert len(positions) == len(set(positions.values())) == 14
+    assert len(positions) == len(set(positions.values())) == 24
 
 
 def test_kokotsuka_wall_contacts_and_preservation():
@@ -763,8 +767,16 @@ def test_soo_excavations_distinguish_bunmei_and_akahoya():
     host = expanded_rows("kikai-akahoya")["KA-YANA"]
     assert (host["Lon"], host["Lat"]) == (p3["Lon"], p3["Lat"]) == ("131.0066667", "31.6986111")
     assert p3["Thickness"] == "5"
-    assert endpoints(survey["P3-KARI"]) == (10, 20)
-    assert endpoints(survey["P3-SEKI"]) == (20, 30)
+    assert {"P3-KARI", "P3-SEKI"}.isdisjoint(survey)
+    assert endpoints(survey["P3-KMTH56"]) == (11, 20)
+    assert endpoints(survey["P3-SNG4"]) == (32, 40)
+    assert survey["P3-KMTL24"]["Limit_cm"] == "9"
+    satsuma = expanded_rows("sakurajima-satsuma")
+    assert "P14-SEKI" not in satsuma
+    assert endpoints(satsuma["P14-KROD5"]) == (35, 43)
+    assert endpoints(satsuma["P14-KMTL20"]) == (26, 37)
+    assert endpoints(sections("sakurajima-satsuma")["P14-SNG6"][0]) == (10, 17)
+    assert (satsuma["P14-SNG6"]["Kind"], satsuma["P14-SNG6"]["Limit_cm"]) == ("lower_limit", "10")
     assert (survey["P3-ODOR"]["Kind"], survey["P3-ODOR"]["Limit_cm"]) == ("lower_limit", "2")
 
 
@@ -1197,6 +1209,15 @@ def test_mazama_glacier_bogs_keep_disjoint_holes_and_bulk_ceilings():
         else:
             assert endpoints(bed) == endpoints(survey[key]) == (0, cm)
     assert Decimal(survey["C1989-CL4"]["Lon"]) < Decimal(survey["C1989-CL1"]["Lon"])
+
+
+def test_mazama_bog_and_lake_represent_one_logged_bed_each():
+    groups = sections("mazama")
+    survey = expanded_rows("mazama")
+    for key, cm in (("KB1992", 10), ("B2020-020", 3)):
+        bed, = groups[key]
+        assert endpoints(bed) == endpoints(survey[key]) == (cm, cm)
+        assert (bed["SectionCompleteness"], bed["SequenceScope"]) == ("complete", "undifferentiated_distal")
 
 
 def test_mazama_bounded_sections_exclude_reworked_caps():
@@ -4887,8 +4908,11 @@ def test_oruanui_contacts_and_core_qualifiers():
     for row in additions:
         assert logs[row["SectionID"]] == [row]
     assert (logs["N94-FB"][0]["Lon"], logs["N94-FB"][0]["Lat"]) == ("172.78141", "-43.05819")
-    assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-76-2", "SO213-79-2")] == [
-        (5, 5), (5, 5), (0, 11), (0, 13)]
+    assert [endpoints(logs[k][0]) for k in ("N94-OMI", "N94-FB", "SO213-79-2")] == [
+        (5, 5), (5, 5), (0, 13)]
+    assert "SO213-76-2" not in logs
+    reports = json.loads((DATA / TABLES["taupo-oruanui"]["archive_evidence"]).read_text())["sites"]
+    assert {r["id"]: r["reading"] for r in reports}["SO213-76-2"] == "occurrence_only"
     assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara) + len(iodp) + len(rock_garden)
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]

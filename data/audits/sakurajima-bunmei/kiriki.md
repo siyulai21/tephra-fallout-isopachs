@@ -1,4 +1,40 @@
-# Four Bunmei columns at Kiriki
+# Bunmei pumice at Sōo and Miyakonojō
+
+## Two Sōo excavations · 1 January 2027
+
+The [register](../../inputs/sakurajima-bunmei-phases.csv) now has 168 readings in 157 sections, 148 complete and nine partial. The [survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) has 153 positions. Nineteen local cuts replace P3-SEKI and P3-KARI. Those [earlier estimates](https://github.com/siyulai21/tephra-fallout-isopachs/blob/659807f5c92ad922ae5d764da642068af4b82711/data/inputs/sakurajima-bunmei-futamata-reported.csv) summarize the same excavations. Use them as alternatives to the section groups. Neither report separates individual Bunmei pulses. The historical 1471 assignment identifies the local marker only.
+
+[Reading method, scale bars, grid registration and other marker beds](../sakurajima-satsuma/osumi.md#reproducing-both-markers-in-the-sōo-profiles) · [Logged cuts](../../sources/sakurajima-bunmei/sekiyama.csv) · [Report hashes](kiriki-provenance.json)
+
+**Sekiyama-nishi (SN).** [Report 126, p. 4](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=17) describes the yellow-white P3 pumice and its removal by farmers. Read II between I and IIIa in [Figs. 2–6](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=19). At G8 the top is a dashed excavation edge. The surviving width supports a minimum. At G6 the interval is much thicker than the published average of 20–30 cm. Its full width is visible between the thin dark surface soil and the IIIa boundary in the first segment of profile 5. Across that segment the lower contact rises smoothly to the right. No ditch, pit or fill is labelled there. Retain it as a local observation conditional on survival without concentration. Test omission of G6, and using only minima below cultivated soil. Avoid the deep cut on the left in profile 9. Profiles 10–11 and 13–14 expose older strata without another measurable II section. The overlying soil and fill of the medieval ditches do not bound fallout.
+
+**Karimata (KMT).** [Report 152, pp. 37–39](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=56) gives 10–20 cm mainly on slopes. The authors describe levelling, deliberate removal and burial by slope sediment. [Page 239 and Figs. 179–181](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=258) distinguish the preserved western sequence at 56–60 and 61–64 from the stripped eastern side and redeveloped land to the south. Follow only hatched II above IIIa, below the younger soils. The dotted Ib layer higher up is An-ei. The thin P1 belongs to Taishō. Neither contributes to II. Accept one vertical per selected cell. Both contacts persist through the cuts despite the irregular lower surface. The steep I66 segment has a distinct soil between Ib and II. Omit this position if slope wash or downslope focusing explains the width. Exclude intermittent islands by 60–61, the thin strip under Ia at 65 and places where II appears to touch Ib at 67. The return cut ウ is inside the western traverse footprint and supplies no independent grid position.
+
+In [Fig. 74](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=133) take only the rightmost broad remnant of II on the left pedestal in strip d. The underlying soil continues beneath the adjacent remnants. Cultivation appears to have removed most of II. Keep its surviving interval and a 9 cm floor on the section, conditional on retention in place. Omit if redistributed. The tiny II patches on the first two strips either approach the line-width allowance or lie beside a cut. Figs. 75–78 and 38–39 show further disturbed surfaces. The separate valley sections in Figs. 19–21 have thick slope deposits, intervening hollows and possible concentration of II. Keep these occurrences outside the primary sample pending evidence of local retention. Do not transfer western measurements into valley fill.
+
+**Other checks.** [Karao, report 127, pp. 7–10](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=18) names the 1471 bed in the description. Fig. 2 is based on Kiriki. The measured strips in Figs. 3–4 mainly start at IV or deeper under disturbed surface horizons. The small lens in the bottom strip at B3 is labelled III. No new Bunmei width. A search by 文明ボラ in CiNii and a repeat request for the [Takada scan](https://doi.org/10.24484/sitereports.3975) did not recover a more specific measured site. The original Nara PDF returned HTTP 503. Retain the comparison-table reading below.
+
+| Identifier | Report · figure · profile | x | Top–base y | cm |
+|---|---|---:|---:|---:|
+| P3-SNG1 | 126 · 2 · 1 | 1120 | 267–294.5 | 11–18 |
+| P3-SNG3 | 126 · 2 · 2 | 2370 | 877–926.5 | 22–30 |
+| P3-SNG4 | 126 · 2 · 3 | 1450 | 1517.5–1586.5 | 32–40 |
+| P3-SNG5 | 126 · 3 · 4 | 854 | 348–405.5 | 26–34 |
+| P3-SNG6 | 126 · 3 · 5 | 607 | 951–1080 | 63–72 |
+| P3-SNG8 | 126 · 4 · 6 | 1640 | 248–321.5 | ≥34 |
+| P3-SNG9 | 126 · 4 · 7 | 1680 | 1016–1080.5 | 30–38 |
+| P3-SNG10 | 126 · 4 · 8 | 1450 | 1613.5–1669.5 | 25–33 |
+| P3-SNG12 | 126 · 5 · 9 | 1610 | 307–339.5 | 13–21 |
+| P3-SNE14 | 126 · 6 · 12 | 830 | 268.5–323 | 25–32 |
+| P3-KMTL24 | 152 · 74 · d | 1030 | 1467.5–1486.5 | 9–18 (partial) |
+| P3-KMTH56 | 152 · 180 · b | 840 | 890.5–912.5 | 11–20 |
+| P3-KMTH57 | 152 · 180 · c | 1450 | 1273–1289.5 | 7–17 |
+| P3-KMTH58 | 152 · 180 · c | 710 | 1295.5–1308.5 | 4–14 |
+| P3-KMTH59 | 152 · 180 · d | 2010 | 1630.5–1654.5 | 12–22 |
+| P3-KMTI62 | 152 · 181 · a | 2590 | 336.5–358.5 | 11–20 |
+| P3-KMTI63 | 152 · 181 · a | 1450 | 413.5–432.5 | 9–18 |
+| P3-KMTI64 | 152 · 181 · b | 2710 | 669–687 | 8–18 |
+| P3-KMTI66 | 152 · 181 · c | 2350 | 1149.5–1169.5 | 9–19 |
 
 ## Maeharawada and Takada · 31 December 2026
 

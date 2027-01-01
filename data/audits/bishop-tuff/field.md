@@ -113,6 +113,37 @@ Extract the first native JPEG from each core plate. Calibrate depth linearly bet
 
 At 1013A, keep the [broken-liner section](https://www-odp.tamu.edu/publications/167_IR/CORES/1013A6H.PDF) as a separate observation only. The transfer affects sections 4–7. Its 7 cm and the intact B hole's 7 cm support the correlation. Never extend A or B using the sandy top of C. The impact of assuming a coherent basal fall at C is unusually large.
 
+## Additional sampling localities
+
+The [archive](archive-sites.json) separates mapped reports from the 51 fitted sections. The following checks add 41 reports. Some may revisit the same outcrops. Their locations and duplicate risks matter for finding original sections.
+
+### Tecopa sample series
+
+[Contamine et al. (2025)](https://doi.org/10.1029/2025JB031425), §§2 and 3.1, Figs. 1–2, and [Data set S1](https://doi.org/10.5281/zenodo.16562594), Feuil1, rows 54–83. Convert the four published degree, minute and second fixes to decimal degrees with O (ouest) west. Retain sample prefixes from the 2022 campaign. Comparing each fix with both earlier map estimates gives the following offsets.
+
+| Series | Distance to MB09-1BT / 2BT (m) | Evidence in columns A, B and J |
+|---|---:|---|
+| 22-1BT | 59 / 351 | 67% and 58% ash at 6.40 and 6.90 m |
+| 22-2BT | 193 / 255 | Ash rises from below 2% at 5.90 m to 63% at 6.05 m and reaches 71% at 6.95 m. Still 16% at 8.15 m and 8% at 10.15 m |
+| 22-ABT | 198 / 173 | 69% and 64% at 6.40 and 6.90 m, declining to 1% at 12.40 m |
+| 22-BBT | 1,107 / 1,376 | 10%, 48% and 6% at 5.95, 6.15 and 8 m |
+
+The authors describe a sharp basal rise and about a metre of Bishop ash in a **synthetic** section assembled across outcrops. They also describe redeposition over several metres above it and possible loss of glass through alteration. A sample spacing can include sediment. Using it as a minimum or treating the uppermost glass as the original top would bias the inferred thickness. The close 1BT match is consistent with reoccupation within map precision, but no common sample ID or paired contacts establish that. Keep both original MB09 positions and ceilings. Rows 87–88 are below-bed samples from 22-3BT without a separate fix. LCT and HRT series represent other eruptions.
+
+### Sappa Formation
+
+[Izett, Obradovich and Mehnert (1988)](https://doi.org/10.3133/b1675), Plate 2, Table 1, locality 27, reports 0.7 m in NE¼ SE¼ sec. 26, T3N R8W and cites [Miller et al. (1964)](https://doi.org/10.3133/b1165), p. 79. At that parcel beside a spillway, measured section 7 has 0.2 ft of hard platy ash under 1 ft of massive pumice-bearing ash in units 3 and 4. Together these give **36.6 cm** apparent ash. Unit 2 is 2.3 ft of ash-free silt. Section 6a on the same page belongs to a different township-range parcel.
+
+Miller's G-2872 (sample 47) belongs to unit 4. Tables 4–5 distinguish this ash from Pearlette. They do not match that sample individually to 66W8 or 71W9. The sharp undulating unconformity under unit 3, fragments in the gradational silt above unit 4 and the later channel cutting through the ash in Fig. 8 allow both loss and import. Keep both gross reports under I27. Neither their difference nor their envelope describes original fallout.
+
+### USGS locality reconciliation
+
+Rechecked [Bulletin 1675 Plate 2](https://pubs.usgs.gov/bul/1675/plate-2.pdf), Table 1 against the [earlier register](README.md#remaining-locality-register). The 37 added map records retain locality numbers prefixed with I. Letters distinguish repeated numbers and described exposures. I31 is the Lathrop Wells sand, separate from I31-SW1. I33 carries both reports at one rounded fix. For I25b the ash parcel specifies R38E but the nearby house description gives R37E. Both I47 parcels follow the printed R22E. Treat these positions as provisional. I7a and I7b are flow material. I1 could repeat WH21 and I2 is near the Horton Creek exposures.
+
+For I30, I32, I33 and I50 convert the printed coordinates directly, with precision limited by rounding and unknown datum. For land descriptions the archive gives the [BLM](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer) FRSTDIVID and subdivision, inner quarter first. Query layer 3 in EPSG:4326 for the matching SECDIVID suffix, taking the centroid of the parcel or union of all its sixteenths. For I1, I8b, I15, I16, I27, I41 and I48 where lots or missing subdivisions prevent that choice, use the corresponding fractional centre of the layer 2 section envelope. I46 uses the whole section centroid. Positions can be off by hundreds of metres to over a kilometre. The response digest uses the selected layers only, with query fields in the order where (FRSTDIVID in single quotes after the equals sign), outFields (*), returnGeometry (true), outSR (4326), f (json).
+
+Do not duplicate 9 (Durmid), 12 (Chaney Hill), 14 (Anza), 17 (near ST-RT-3), 20 (Ventura pair), the two 43 entries (Saltair and Burmester), 49 (Friant) or other fitted records. Retain the separate Durmid-area correlation 9b provisionally. No reliable new pin for 5 (J-328, Reds Meadow), 10 (70W4, Corcoran Clay), 11 (disputed H-35), 18 (Warner Basin, sec. 20 T10S R3E, no corresponding polygon returned), or 44 (N-46, about 11 km east of Wendover). Seek well collars and sample keys before mapping them.
+
 ## What changes the fit
 
 The [published case](../../../eruptions/bishop-tuff/README.md) uses the same vent and methods as the 41-section edition at b11756d1a. **The single-field estimate is 290.4 km³.** The joint result is extremely sensitive to the number of nearby holes. Its named layers sum to 163.4 km³. Eight positive excesses now support a separate 367.1 km³ unassigned component. Five come from just two drill sites. The others are I38, I45 and Ash Wash. No new eruptive phase is established by that component. The volume beyond the terminal join is 38.3% for Single, 67.8% for Joint and 93.0% for the named subtotal.

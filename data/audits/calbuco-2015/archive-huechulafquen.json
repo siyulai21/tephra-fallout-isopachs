@@ -46,10 +46,10 @@
       "name": "LB230415-1",
       "longitude": -72.639187,
       "latitude": -41.0818243,
-      "reading": "unclear_thickness",
-      "confidence": "Van Eaton field compilation",
+      "reading": "occurrence_only",
+      "confidence": "Provisional clast record despite zero thickness",
       "reference": "Mingari et al. (2023), https://doi.org/10.5281/zenodo.7259531, POST_DATA/grl54177.csv row 151 (LB230415-1). Van Eaton et al. (2016), https://doi.org/10.1002/2016GL068076, §2. Table S3 D153 (UKRI 114389). CalbucoMapLocs row 128.",
-      "inspection": "Zero in feed. Site inspection and effective detection limit unresolved. The assimilation error convention does not establish a field threshold."
+      "inspection": "Table S3 D153 and CalbucoMapLocs D128–E128 give zero. MP at G128 is 2 mm, consistent with scattered material. This is a clast size. No continuous bed, detection threshold or pulse can be inferred."
     },
     {
       "id": "V-Chile_n.a.14",
@@ -350,6 +350,106 @@
       "confidence": "2015 tephra identified at surveyed geosite",
       "reference": "Sánchez et al. (2024), https://doi.org/10.5027/andgeoV51n2-3651, §5.2.2 and Fig. 7A, p. 365, Table A2, p. 377, VC19-22, WGS84 UTM 18S 702838 E 5423863 N.",
       "inspection": "Fallout covers and smooths the lava surface. The approximately 30 m thickness concerns the 1961 lava. No paired ash contacts or independent thickness scale."
+    },
+    {
+      "id": "V-CAL007",
+      "name": "CAL007",
+      "longitude": -69.75612603,
+      "latitude": -40.57715996,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, phase unresolved",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 8, CalbucoMapDistalGS row 2. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.088217 mm and d90 0.592808 mm. No sampled area, bed thickness or dated contact. CalbucoMapDistalGS repeats this analysis."
+    },
+    {
+      "id": "V-CAL033",
+      "name": "CAL033",
+      "longitude": -71.35859102,
+      "latitude": -40.15977496,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, phase unresolved",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 34, CalbucoMapDistalGS row 9. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.028408 mm and d90 0.170422 mm. The two size modes do not identify two falls. No demonstrated link to Puerto San Martín or a dated thickness."
+    },
+    {
+      "id": "V-JA-PanguiTermas",
+      "name": "JA-PanguiTermas",
+      "longitude": -71.529513,
+      "latitude": -39.248906,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, phase unresolved",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 142, CalbucoMapDistalGS row 61. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.035648 mm and d90 0.093255 mm. A separate grain sample without a deposit thickness or dated contact."
+    },
+    {
+      "id": "V-JA-Pucon1",
+      "name": "JA-Pucon1",
+      "longitude": -71.974384,
+      "latitude": -39.272691,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, phase unresolved",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 143, CalbucoMapDistalGS row 62. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.06595 mm and d90 0.166922 mm. Two size modes. No documented section tie to R-C7 or LB230415-6. Their thicknesses and phase assignments cannot transfer."
+    },
+    {
+      "id": "V-EJ-SanCarlosNuble",
+      "name": "EJ-SanCarlosNuble",
+      "longitude": -71.95805556,
+      "latitude": -36.42472222,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, possible contamination",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 146. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.036634 mm and d90 0.091962 mm. The analyst questions contamination of the minor second peak. Keep a provisional occurrence at the reported locality. No date, ash depth or threshold."
+    },
+    {
+      "id": "V-EJ-Cochamo",
+      "name": "EJ-Cochamo",
+      "longitude": -72.30833333,
+      "latitude": -41.49166667,
+      "reading": "occurrence_only",
+      "confidence": "Grain sample, phase unresolved",
+      "reference": "UKRI, BGS accession 114389, Calbuco 2015 Locations and Grain Size, CalbucoMapLocs row 148. https://webservices.bgs.ac.uk/accessions/item/114389",
+      "inspection": "Particle d50 0.047988 mm and d90 0.14404 mm. No collection date or bed depth. No field key ties this analysis to the 6 May tray sample at Cochamó."
+    },
+    {
+      "id": "SA-KAL-31",
+      "name": "KAL-31",
+      "longitude": -72.66489102,
+      "latitude": -41.22201967,
+      "reading": "unclear_thickness",
+      "confidence": "Uncalibrated survey zero",
+      "reference": "Segura Acevedo (2016), https://hdl.handle.net/2250/142799, Table 31, p. 91, KAL-31, 23 May 2015.",
+      "inspection": "Zero in the total column, no stated recognition limit or phase breakdown. Possible overlap with V-627, about 17 m away. Separate visits. No replacement for its April reading."
+    },
+    {
+      "id": "SA-KAL-35",
+      "name": "KAL-35",
+      "longitude": -72.62418356,
+      "latitude": -41.11267105,
+      "reading": "unclear_thickness",
+      "confidence": "Uncalibrated survey zero",
+      "reference": "Segura Acevedo (2016), https://hdl.handle.net/2250/142799, Table 31, p. 91, KAL-35, 23 May 2015.",
+      "inspection": "Zero in the total column, no stated recognition limit or phase breakdown."
+    },
+    {
+      "id": "SA-KAL-36",
+      "name": "KAL-36",
+      "longitude": -72.55164367,
+      "latitude": -41.01648793,
+      "reading": "occurrence_only",
+      "confidence": "Leaf accumulation",
+      "reference": "Segura Acevedo (2016), https://hdl.handle.net/2250/142799, Table 31, p. 91, KAL-36, 23 May 2015. Fig. 10D, p. 20.",
+      "inspection": "Zero in the total column, no stated recognition limit or phase breakdown. Fig. 10D nevertheless identifies about 3 mm on a leaf. Collection along the midrib does not bound the thickness on level ground."
+    },
+    {
+      "id": "SA-KAL-47",
+      "name": "KAL-47",
+      "longitude": -72.39287484,
+      "latitude": -41.35207911,
+      "reading": "unclear_thickness",
+      "confidence": "Uncalibrated survey zero",
+      "reference": "Segura Acevedo (2016), https://hdl.handle.net/2250/142799, Table 31, p. 91, KAL-47, 24 May 2015.",
+      "inspection": "Zero in the total column, no stated recognition limit or phase breakdown."
     }
   ],
   "scenarios": []
