@@ -405,6 +405,20 @@ def test_published_joint_maps_keep_their_input_rows_and_sum_disjoint_components_
                     assert float(public[key]) == pytest.approx(row[key], rel=1e-12)
 
 
+def test_rebuilding_shared_relief_keeps_other_vents_intact(tmp_path, monkeypatch):
+    from scripts import build_relief as relief
+
+    monkeypatch.setattr(relief, "DEST", tmp_path)
+    shared = tmp_path / "a-76.webp"
+    shared.write_bytes(b"old")
+    old, new = (sha256(data).hexdigest() for data in (b"old", b"new"))
+    layers = {"a": [dict(name="a-76", sha256=new)], "b": [dict(name="a-76", sha256=old)]}
+    relief.publish_tiles(layers, {new: b"new"}, {"a-76"})
+    assert shared.read_bytes() == b"new"
+    assert layers["b"][0]["name"] == "b-76"
+    assert (tmp_path / "b-76.webp").read_bytes() == b"old"
+
+
 def test_atlas_relief_files_and_mercator_registration():
     from PIL import Image
 
@@ -413,6 +427,9 @@ def test_atlas_relief_files_and_mercator_registration():
     catalogue = json.loads((export.DOCS / "atlas-index.json").read_bytes())
     vents = {e["slug"]: e["vent"] for e in catalogue["events"]}
     assert set(index) == set(vents) | {"world"}
+    tiles = {t["name"]: t["sha256"] for layers in index.values() for t in layers}
+    assert len(tiles) == len(set(tiles.values()))
+    assert set(tiles) == {p.stem for p in root.glob("*.webp")}
     for slug, layers in index.items():
         assert len(layers) == (1 if slug == "world" else 3)
         lon, lat = vents.get(slug, (0, 0))

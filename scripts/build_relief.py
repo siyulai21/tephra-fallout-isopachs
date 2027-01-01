@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -18,7 +19,7 @@ DEST = ROOT / "docs/terrain"
 RADIUS = 6378.137
 
 
-def render(vent, span, size, name):
+def render(vent, span, size, name, images):
     # Pixel centres in spherical Web Mercator. Approximate ground distances
     # at the vent affect illumination and DEM selection only.
     world = vent is None
@@ -43,14 +44,41 @@ def render(vent, span, size, name):
     if not world:
         fade = np.clip((.5 - abs(axis)) * 18, 0, 1)
         pic.putalpha(Image.fromarray((255 * np.minimum.outer(fade, fade)).astype(np.uint8)))
-    path = DEST / (name + ".webp")
-    pic.save(path, quality=84, method=4)
-    if path.stat().st_size > 2_000_000:
+    buffer = BytesIO()
+    pic.save(buffer, format="WEBP", quality=84, method=4)
+    data = buffer.getvalue()
+    if len(data) > 2_000_000:
         raise ValueError(f"Reduce terrain image size for {name}")
+    digest = sha256(data).hexdigest()
+    images[digest] = data
     bounds = [[np.degrees(np.arctan(np.sinh(centre + sign * half))),
                lon + sign * np.degrees(half)] for sign in (-1, 1)]
     return dict(name=name, bounds=np.round(bounds, 7).tolist(), source=dem["source"],
-                arcseconds=dem["arcseconds"], sha256=sha256(path.read_bytes()).hexdigest())
+                arcseconds=dem["arcseconds"], sha256=digest)
+
+
+def publish_tiles(info, images, previous):
+    # Read shared tiles before replacing any owner during a partial rebuild.
+    owners = {}
+    for slug, layers in sorted(info.items()):
+        for tile in layers:
+            digest, name = tile["sha256"], tile["name"]
+            if digest not in images:
+                data = (DEST / f"{name}.webp").read_bytes()
+                if sha256(data).hexdigest() != digest:
+                    raise ValueError(f"Corrupt terrain tile {name}")
+                images[digest] = data
+            target = "world" if slug == "world" else f"{slug}-{name.rsplit('-', 1)[1]}"
+            tile["name"] = owners.setdefault(digest, target)
+    for digest, name in owners.items():
+        path = DEST / f"{name}.webp"
+        if not path.exists() or path.read_bytes() != images[digest]:
+            path.write_bytes(images[digest])
+    (DEST / "index.json").write_text(json.dumps(info, sort_keys=True, indent=2) + "\n")
+    retired = previous.difference(owners.values())
+    for path in DEST.glob("*.webp"):
+        if path.stem in retired:
+            path.unlink()
 
 
 def main():
@@ -60,17 +88,19 @@ def main():
     DEST.mkdir(exist_ok=True)
     index = DEST / "index.json"
     info = json.loads(index.read_text()) if index.exists() else {}
+    previous = {t["name"] for layers in info.values() for t in layers}
+    images = {}
     if not args.slug or "world" in args.slug:
-        info["world"] = [render(None, 2 * np.pi * RADIUS, 3072, "world")]
+        info["world"] = [render(None, 2 * np.pi * RADIUS, 3072, "world", images)]
     for r in sorted(datasets(), key=lambda d: d["slug"]):
         slug = r["slug"]
         if args.slug and slug not in args.slug:
             continue
         _, meta = read_observations(r["path"])
         vent = meta["vent_lonlat"]
-        info[slug] = [render(vent, span, 896, f"{slug}-{span}") for span in (3900, 560, 76)]
+        info[slug] = [render(vent, span, 896, f"{slug}-{span}", images) for span in (3900, 560, 76)]
         print(slug, flush=True)
-    index.write_text(json.dumps(info, sort_keys=True, indent=2) + "\n")
+    publish_tiles(info, images, previous)
 
 
 if __name__ == "__main__":

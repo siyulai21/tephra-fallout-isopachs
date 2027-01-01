@@ -54,7 +54,7 @@ Edit only `decision` and `evidence` on every entry. Use `supported` with a geolo
 
 The [phase publisher](publish_phases.py) fits once per slug and writes `docs/sections/`, supported `docs/phases/` maps and the matching `docs/fits/` curves and prediction grids from the same models. Full fits and each holdout use [directional support](../docs/methods/ring-support.md#named-phases-in-the-published-joint-fit) for the single field and separately for every mappable named package. After a register edit the publisher reselects packages and rebuilds each direction from the available training sites. No extra flag is needed. The [overlay builder](build_atlas_fits.py) is only for repairing missing or outdated overlays. Both verifiers are read-only. Volume sorting uses the larger estimate. The default is By phase when available, except that an incomplete sum opens on the larger estimate.
 
-The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild for each new or moved vent. Use `world` for the overview. The browser loads a shared global raster and three progressively finer local views, centered on the same vent as the observations. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
+The [relief builder](build_relief.py) renders Web Mercator directly from the repository DEMs and shoreline masks. Rebuild new or moved vents, or `world` for the overview. The index shares identical tiles across vents at three local scales. Projection, credit and source information accompany the [relief assets](../docs/terrain/index.json).
 
 ### Regional grids and historic review plates
 
