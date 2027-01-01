@@ -1115,8 +1115,10 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    for key in revised - {"KA-NAGA1", "KA-NAGA2"}:
-        assert groups[key][0]["SectionCompleteness"] == "partial"
+    covered = {"KA-NAGA1", "KA-NAGA2"} | {
+        "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
+    }
+    assert {k for k in revised if groups[k][0]["SectionCompleteness"] == "complete"} == covered
     complete = {"KA-FUTAB", "KA-MAKIB", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
     assert {k for k in added if groups[k][0]["SectionCompleteness"] == "complete"} == complete
     for key in added - complete:

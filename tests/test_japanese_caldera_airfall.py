@@ -14,7 +14,7 @@ from src.empirical_isopach.core.catalog import datasets, resolve_dataset
 
 def test_caldera_inputs_replay_and_spatial_coverage():
     for slug, (reviewed, accepted, probes) in {
-        "aira-osumi": (500, 178, 5), "shikotsu-1": (398, 292, 13)
+        "aira-osumi": (503, 178, 8), "shikotsu-1": (398, 292, 13)
     }.items():
         for path, content in build(slug).items():
             assert path.read_bytes() == content
