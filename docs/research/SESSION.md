@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Discovery
 
-[Fuji SU-7](../../data/audits/fuji-su-7/README.md) has 16 sections, including four graphic widths from Koyama. The 4 cm contour covers all 16 but the eastern fan misses the thick connector cut 77. Verify its position and the 4 versus 12 cm Dainichidō readings. Keep Kofuji Sc8 separate. Check the underlying Sb-b profiles against SU-6 and SU-6′ before transferring any older widths.
+[Etna FG, 122 BCE](../../data/audits/etna-122-bce/README.md) adds A–F at 87 sections. The joint estimate is 0.668 km³, with 55% from the tails. The 0.483 km³ single field depends strongly on the Augusta and Priolo ranges. Seek the original station register, especially the 21 visible F marks against 20 in the text, and the Malta Rise box-core coordinates. Keep the M178-18-1 caption conflict open.
 
 ## Handover on 1 January 2027 UTC · Expansion
 

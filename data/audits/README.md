@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 121 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 122 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -33,6 +33,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Deception Island, 1969 | [Mount Pond fallout](deception-island-1969/README.md) · [Station ledger](deception-island-1969/stations.csv) |
 | Deception Island, 1970 | [Goddard Hill and Telefon Bay fallout](deception-island-1970/README.md) · [Station ledger](deception-island-1970/stations.csv) |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
+| Etna, 122 BCE | [FG airfall](etna-122-bce/README.md) · [Six field maps](etna-122-bce/marks.csv) · [Independent logs](etna-122-bce/sections.csv) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | [Tsuya stations and southern Hōei sections](fuji-1707/speedway/tsuya.md) · Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, Aramaki | [Summit and flank sections](fuji-aramaki/README.md) · [GSJ station ledger](fuji-aramaki/localities.csv) |
