@@ -933,6 +933,12 @@ def test_kikai_components_and_distal_markers():
     assert "KA-KAJI" not in groups
     osumi = [r for r in osumi if r["SectionID"] != "KA-KAJI"]
     osumi.extend(read(DATA / "audits/kikai-akahoya/kajikibori.csv"))
+    haramura = read(DATA / "audits/kikai-akahoya/haramura.csv")
+    assert len(haramura) == len({(r["Lon"], r["Lat"]) for r in haramura}) == 25
+    assert all(r["Phases"] == "A0+A1+A2+A3+A4a+A4b" and r["SectionCompleteness"] == "partial"
+               and r["Kind"] == "interval" for r in haramura)
+    assert endpoints(groups["KA-HRJ23"][0]) == (18, 28)
+    osumi.extend(haramura)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -1771,7 +1777,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 @pytest.mark.parametrize("slug,extra", [
     ("calbuco-2015", {"CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
-                       "M-EN02", "TEPU-T5", "RO21-P6", "RO21-C30", "RO21-C34", "RO21-C35",
+                       "M-EN02", "TEPU-T5", "RO21-P5", "RO21-P14", "RO21-P16", "RO21-P6", "RO21-C30", "RO21-C34", "RO21-C35",
                        "RO21-E03", "RO21-E04", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
@@ -2066,7 +2072,11 @@ def test_calbuco_chf12_uses_printed_station_depths_once():
     marks = read(DATA / "audits/calbuco-2015/romero-chf12.csv")
     groups = sections("calbuco-2015")
     used = {r["SectionID"]: r for r in marks if r["Decision"] == "add"}
-    assert set(used) == {k for k in groups if k.startswith("RO21-") and k != "RO21-P6"}
+    profiles = {"RO21-P5": (45, 75), "RO21-P14": (15, 45), "RO21-P16": (5, 40)}
+    for key, bounds in profiles.items():
+        bed, = groups[key]
+        assert endpoints(bed) == bounds and bed["SectionCompleteness"] == "complete"
+    assert set(used) | profiles.keys() | {"RO21-P6"} == {k for k in groups if k.startswith("RO21-")}
     for key, mark in used.items():
         bed, = groups[key]
         x, y = int(mark["PixelX"]), int(mark["PixelY"])
@@ -4953,7 +4963,12 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert endpoints(logs["IODP-U1526B"][0]) == (0, 8)
     rock_garden = read(DATA / "audits/taupo-oruanui/rock-garden.csv")
     assert endpoints(logs["GeoB20824-4"][0]) == (2, 2)
-    additions = waipara + poukawa + iodp + rock_garden
+    sandiford = read(DATA / "audits/taupo-oruanui/sandiford.csv")
+    mamaku = read(DATA / "audits/taupo-oruanui/mamaku.csv")
+    assert [r["Thickness"] for r in sandiford] == ["2", "2.2"]
+    assert [r["Limit_cm"] for r in mamaku] == ["20", "40", "30", "70", "15"]
+    assert all(r["SectionCompleteness"] == "partial" for r in mamaku)
+    additions = waipara + poukawa + iodp + rock_garden + sandiford + mamaku
     assert len(logs) == 79 + len(additions) and sum(map(len, logs.values())) == 184 + len(additions)
     assert endpoints(logs["HR80-TA"][0]) == (30, 30)
     assert logs["HR80-D3"][0]["Limit_cm"] == "12" and logs["HR80-D3"][0]["SectionCompleteness"] == "partial"
@@ -4965,7 +4980,8 @@ def test_oruanui_contacts_and_core_qualifiers():
     assert "SO213-76-2" not in logs
     reports = json.loads((DATA / TABLES["taupo-oruanui"]["archive_evidence"]).read_text())["sites"]
     assert {r["id"]: r["reading"] for r in reports}["SO213-76-2"] == "occurrence_only"
-    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == 52 + len(waipara) + len(iodp) + len(rock_garden)
+    assert sum(beds[0]["SectionCompleteness"] == "complete" for beds in logs.values()) == (
+        52 + len(waipara) + len(iodp) + len(rock_garden) + len(sandiford))
     for bed in read(DATA / "audits/taupo-oruanui/pacific.csv"):
         assert logs[bed["SectionID"]] == [bed]
     assert endpoints(logs["RR0503-79JPC"][0]) == (0, 41)
@@ -6007,8 +6023,15 @@ def test_sakurajima_p11_sueyoshi_sections():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
         "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5", "P11-SNE3": "17",
+        "P11-HRJ12": "41", "P11-HRJ13": "52", "P11-HRJ16": "50",
+        "P11-HRJ17": "48", "P11-HRJ19": "51", "P11-HRJ20": "47",
     }
     assert rows["P11-129"]["Kind"] == "lower_limit"
+    opening = sections("kikai-akahoya")
+    for key in ("HRJ12", "HRJ13", "HRJ16", "HRJ17", "HRJ19", "HRJ20"):
+        host, pumice = rows["P11-" + key], opening["KA-" + key][0]
+        assert (host["Lon"], host["Lat"]) == (pumice["Lon"], pumice["Lat"])
+        assert (host["Kind"], host["PhaseAttribution"]) == ("upper_limit", "ambiguous")
     assert rows["P11-120"]["Phases"] == "ALL" and rows["P11-120"]["Thickness"] == "40"
     assert [rows[f"P11-{i}"]["Thickness"] for i in (109, 111, 117)] == ["120", "130", "450"]
     assert marks[50]["Source"] == "GSJ 737 T14"

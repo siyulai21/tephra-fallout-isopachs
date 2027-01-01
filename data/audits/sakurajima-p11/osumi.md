@@ -1,5 +1,9 @@
 # Sueyoshi pumice on the Ōsumi Peninsula
 
+Six [Haramura sections](../kikai-akahoya/haramura.md) replace the area marker. The new ceilings depend on retention in mixed soil and the tentative P11 correlation. The register has 122 readings in 114 sections (76 complete, 38 partial), with 111 survey positions.
+
+## Previous register
+
 The [Sekiyama-nishi and Karimata wall log](../kikai-akahoya/karimata.md) adds 20 readings in 20 sections. The updated register has 116 readings in 108 sections (70 complete, 38 partial) and 105 survey positions. At Sekiyama-nishi E3 the base lies below the exposed section. At Karimata only the surviving VIb lens contributes to each minimum.
 
 ## Earlier editions
