@@ -4,7 +4,7 @@
 
 ## All data · historical reports and profiles
 
-The [archive](archive-sites.json) adds **498 reports** to the previous 14. The additions comprise 47 historical localities in the published inventory, three further reports in British Columbia and Washington, nine ship accounts, 21 other stratigraphic localities, 294 mapped profiles and 124 Alaska and North Pacific records detailed below. Some positions stand for a region or a moving vessel. Overlapping reports can represent the same material. None adds a model constraint.
+The [archive](archive-sites.json) adds **503 reports** to the previous 14. The additions comprise 47 historical localities in the published inventory, three further reports in British Columbia and Washington, nine ship accounts, 21 other stratigraphic localities, 294 mapped profiles, 124 Alaska and North Pacific records and five additional reports from Martin detailed below. Some positions stand for a region or a moving vessel. Overlapping reports can represent the same material. None adds a model constraint.
 
 ### Vancouver and the southern limit
 
@@ -26,9 +26,52 @@ Resource 1 SHA-256 `b1c8fceafae93e1e8b243099eb46a97ea48e37c53edf0ac5ae1a50b520ab
 
 Resource 2 SHA-256 `14f0652ee8dd686db453b40b355f0223d4f08a4a57ad701a9534d89d59fb6197`
 
+## Martin’s 1912 field observations
+
+The [seven original amounts](martin.csv) extend the [survey](../../inputs/novarupta-1912-kashvik-reported.csv) to 124 positions and the phase table to 271 readings at 153 sections. Use each depth once for the local blanket. A complete reading describes the reported package, without assuming perfect preservation. Rain, settlement and erosion may reduce the depth and drifting may increase it. Check the effect of omission, minimum treatment and uncertain positions. The colours and grades in [Martin (1913), p. 166](https://archive.org/details/nationalgeograph241913nati/page/n187/mode/1up) support successive falls. They leave the corresponding modern A–H assignments unknown.
+
+* **Douglas village, 11 in × 2.54 = 27.94 cm.** [Martin (1913), National Geographic 24, p. 142](https://archive.org/details/nationalgeograph241913nati/page/n163/mode/1up) dates his photograph 14 July. Beach grass emerges through cracks in the ash in front of the church and cemetery. The rooted vegetation supports preservation on land. [Page 174](https://archive.org/details/nationalgeograph241913nati/page/n195/mode/1up) describes soft mud at Douglas after heavy rain, with cracking upon drying. The caption gives the thickness directly without demonstrating an intact upper contact. [NPS, chapter 3, historic properties](https://npshistory.com/publications/katm/hrs/chap3.htm) identifies Douglas with Kaguyak (AFG-043) and records a Russian Orthodox chapel and cemetery. Use the historical settlement GNIS 1404310 on the peninsula as a village-scale proxy. Exclude the Kodiak Island namesake 1404309 and Douglas near Juneau, PS12-H29. Nearest earlier section 525G1 lies about 25 km away.
+* **Takli Island, 3 ft × 12 × 2.54 = 91.44 cm.** [Page 167, both columns](https://archive.org/details/nationalgeograph241913nati/page/n188/mode/1up) identifies the island at the mouth of Amalik Bay, describes Martin’s visit and gives 3 ft. [Page 168](https://archive.org/details/nationalgeograph241913nati/page/n189/mode/1up) shows the land surface on 10 August. [Page 176, column 5](https://archive.org/details/nationalgeograph241913nati/page/n197/mode/1up) independently depicts the layered succession to the 3 ft tick. Use the prose once. GNIS 1410556 is an island proxy about 7.4 km from S82 and 9.4 km from S8. The 55 inches at the bay head (p. 177) repeat AMA. The 3 ft map mark 22 near Russian Anchorage remains unresolved. Exclude hillside drifts, the secondary pumice in the p. 167 photograph and the floating raft on pp. 178–179.
+
+**Island logs.** [Page 132](https://archive.org/details/nationalgeograph241913nati/page/n153/mode/1up) identifies measured depths in inches and refers to [p. 176](https://archive.org/details/nationalgeograph241913nati/page/n197/mode/1up). Match the printed numbers by geography and column height. No dashed contour supplies a value. Rotate both scans clockwise to 3529 × 2403 pixels, origin upper left. Number logs from the left. Check top and base against the foot graduations, allowing 392–405 pixels per foot and four pixels per contact. These windows include each printed value. Decimal centimetres preserve unit conversion only.
+
+| Locality | Log | Label x,y on p. 132 | Log x, top–base y on p. 176 | Inches | cm |
+|---|---:|---|---|---:|---:|
+| Uganik Island | 6 | 1537,1698 | 1440, 1735.5–2129.5 | 12 | 30.48 |
+| Middle Bay | 7 | 1740,1781 | 1644, 1753–2129.5 | 11½ | 29.21 |
+| Womens Bay | 10 | 1713,1688 | 2240, 1844.5–2130 | 8¾ | 22.225 |
+| Spruce Island | 11 | 1737,1646 | 2440, 1899.5–2129 | 7 | 17.78 |
+| Izhut Bay | 14 | 1774,1553 | 3037, 1974.5–2127 | 4¾ | 12.065 |
+
+Use named GNIS features as proxies. Exact shore or pit locations are unknown. Uganik Island lies about 18 km from S9 at Uganik Bay. No particular later Kodiak soil pit can be tied to Martin’s Middle or Womens Bay logs. The Izhut soil series on Kodiak differs geographically from the bay on Afognak. Treat nearby reports as potentially dependent. The adjacent 8 near Kodiak and 4 east of Izhut fail the log-height matches for columns 10 and 14. Keep those marks and unlocated numbers around western Afognak and southern Kodiak (including 10, 6 and 1½) on the original plate only.
+
+**Other sites.** Columns 1–3 show 10¼, 20 and 24 in at Katmai River, Katmai Beach and Katmai village. The spans at x 440, 639 and 842 are about 338, 663 and 800 pixels. Keep these in the archive given uncertain relocation, flood disturbance and the wind scour at Katmai on p. 174. Column 3 may duplicate PP21. Columns 4, 5, 8 and 15 correspond to AMA, M13-TAK, KOD and TON. Fox Island (9, 9½ in), Danger Bay (12, 5 in) and Little Afognak (13, 5 in) lack secure historic name matches. The modern Trinity Islands homonym does not match Fox Island’s 73½ miles S73°E. The diagram’s bearings originate at the historical volcano reference. Keep those three records here without guessing station coordinates.
+
+[Page 139](https://archive.org/details/nationalgeograph241913nati/page/n160/mode/1up) reports light ash at the Larsen Bay cannery, distinct from Anton Larsen Bay. The 10 inches at Kodiak Fisheries cannery on p. 140 lack a separate secure site tie from KOD. [Page 180](https://archive.org/details/nationalgeograph241913nati/page/n201/mode/1up) gives an Iliamna Lake district summary. Preserve the regional report without applying its maximum to individual shores. The five archive additions contribute no fitted values.
+
+**Independent checks.** [Sitka WBAN 25334, PDF p. 6](https://www.ncei.noaa.gov/nerms/api/document/A9C9A82A23B841DE978F78A197F02A75/download#page=6) confirms PS12-H28 on 8–9 June. The 15th records haze, smoke and fumes only. The surviving June returns for Eagle, Tanana and St Paul have gaps and supplied no new depth. A repeated cooperative query returned no June Alaska rows, so the earlier eleven-sheet review remains incomplete. [Griggs (1922), pp. 16–17](https://archive.org/details/valleyoftenthous00grig/page/17/mode/1up) distinguishes the boat account near Cape Kubugakli from the escape from old Savonoski. Retain the original locality proxies. Neither journey defines an additional fixed depth.
+
+SHA-256 of the consulted [Martin scans](https://archive.org/details/nationalgeograph241913nati), fetched as `https://archive.org/download/nationalgeograph241913nati/page/n{page+21}.jpg`, and supporting records. Only reduced facts and interpretations are included.
+
+| Source | SHA-256 |
+|---|---|
+| 132 | `f45c9df86c14166c34540330aa19640af39923a509c77df15fb5709d5a8d67aa` |
+| 139 | `6ceb021a457a81a83582f95e09fcbbe0b3cf64d23dfe5888f475048257cdc08a` |
+| 140 | `ca844f076e3f8216cfa6e9f24345a1c446eee56ea3bd838086ca2eb71c677ebf` |
+| 142 | `79ab6f2158980eda60e957b4dac1a5e414fb49fe378d542f84207e13968e9adb` |
+| 166 | `4e507dfeb02d5bb7313aa7e09a39533c1e5fd84e8c8b771853271abc2394ef07` |
+| 167 | `33ccb6f03dbc25127d863fd6c08caf58728e4e184273a2d4d092bb62f3b8b2e4` |
+| 168 | `48f899ecdf2177f23036460dcf8b7296256c896e9d1de2c095ed7ae6e7b72ead` |
+| 174 | `126c0bebf7b4b61c94957c0d4014d8525cea01e6f85e6086b09dbb53c19464f2` |
+| 176 | `b364cdd420d3167d84b9432f12fbe75392863d1012148615ff2b648a5b576f02` |
+| 180 | `6a477ebcc91fa90ab15e27f0a3a1dec4fec5efca719a303d71ba31611b318fb2` |
+| [Alaska names, 1 January 2027 retrieval](https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_AK_Text.zip) | `d9b26b8ab785984ea6c378e542e0714915fe2d11e6c01a98db1b71509d45386b` |
+| NPS chapter 3 | `bd411de1ae4c7aebe202fbe32a0b9b3eb98111b62ffca3723ba2fbcc6536430b` |
+| Sitka | `f14d5772afec960140fb3b6d9b8f12bf137e7eef07c565b24f06df00ebf44610` |
+
 ## Surviving fall layers in the Katmai district · 1 January 2027 UTC
 
-The [phase register](../../inputs/novarupta-1912-phases.csv) now has **264 readings at 146 sections** (86 complete, 60 partial) and 144 distinct working positions. The [117-site survey](../../inputs/novarupta-1912-kashvik-reported.csv) remains unchanged. The additions recover a disjoint portion of the existing West Mageik Lake section and a previously unregistered partial exposure on the upper River Lethe. The [receipt](kashvik-provenance.json) records the previous digest and the edition of [Hildreth and Fierstein (2012), USGS PP1791](https://doi.org/10.3133/pp1791). The archived copy matched its SHA-256.
+The [phase register](../../inputs/novarupta-1912-phases.csv) before adding Martin had **264 readings at 146 sections** (86 complete, 60 partial) and 144 distinct working positions. That revision left the then 117-site survey unchanged. The additions recover a disjoint portion of the existing West Mageik Lake section and a previously unregistered partial exposure on the upper River Lethe. The [receipt](kashvik-provenance.json) records the previous digest and the edition of [Hildreth and Fierstein (2012), USGS PP1791](https://doi.org/10.3133/pp1791). The archived copy matched its SHA-256.
 
 ### PP24 · West Mageik Lake, p. 54
 
