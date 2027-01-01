@@ -130,6 +130,39 @@ The [archive](archive-sites.json) separates mapped reports from the 51 fitted se
 
 The authors describe a sharp basal rise and about a metre of Bishop ash in a **synthetic** section assembled across outcrops. They also describe redeposition over several metres above it and possible loss of glass through alteration. A sample spacing can include sediment. Using it as a minimum or treating the uppermost glass as the original top would bias the inferred thickness. The close 1BT match is consistent with reoccupation within map precision, but no common sample ID or paired contacts establish that. Keep both original MB09 positions and ceilings. Rows 87–88 are below-bed samples from 22-3BT without a separate fix. LCT and HRT series represent other eruptions.
 
+### Stoneman Lake
+
+**What the core preserves.** The strongest evidence is [Staley (2018), Appendix VIII, p. 121 and Appendix IX, pp. 149 and 198](https://digitalrepository.unm.edu/eps_etds/249/). The 31 cm in the account on p. 49 rounds the thickness of a deformed package in 1A. The logs distinguish the lens from the package. Depths below are centimetres on the composite scale. Do not add parent units to their parts.
+
+| Hole and unit | Top–base | Width | Core description |
+|---|---:|---:|---|
+| 1A 11.3.1 | 3178.5–3203.5 | 25 | Overlying debris flow with tephra lenses, about 30 cm in the text |
+| 1A 11.3.2a | 3203.5–3209 | 5.5 | Small lenses in slumped debris |
+| 1A 11.3.2b | 3209–3219.5 | **10.5** | Slumped tephra lens |
+| 1A 11.3.2c | 3219.5–3234 | 14.5 | Small lenses in slumped debris |
+| 1B 11.3 | 3193–3245 | 52 | One debris flow with rip-up clasts of underlying sediment and no discrete bed |
+
+The lower flow in 1A spans 5.5 + 10.5 + 14.5 = 30.5 cm. The full disturbed interval spans 55.5 cm. Appendix III (p. 87) reverses 1A-21C-1, which was imaged upside down. Section 153 cm is at 31.625 m and 80 cm ties at 32.355 m. Thus the label 112 cm corresponds to about 32.035 m on that alignment. The sheet heading, sample labels and alignment identify drive 21C despite the 18C reference in the sheet note. In 1B the tie at 65 cm on p. 87 differs from a simple addition to the printed 31.80 m top of 20C-1. Use the hole-specific descriptions. Neither the 111% (1A) nor 119% (1B) drive recovery is a bed correction.
+
+[Staley (2023), pp. 11, 23 and 35](https://digitalrepository.unm.edu/eps_etds/351/) correlates the 30 cm marker at 32.35 m to Bishop by glass chemistry and stratigraphic order. Three regional ashes have similar major elements. The marker age is assigned. Fig. 8A explicitly shows slumped tephra below the upper flow, and the discussion allows erosion. The lens could include imported or folded ash. The disturbed base and ripped-up lake mud allow local loss even across both flows. Neither 10.5 nor 30.5 cm supplies a floor or ceiling. The absence of a separate bed in 1B supplies no detection limit. To reopen, seek an intact basal contact and top in another drive, or a section outside the fan with local retention demonstrated. The nearby 8 cm possible Sugarloaf marker in 12.3.4 and the younger Early Rhyolite and Lava Creek B lenses remain separate.
+
+**Locations.** The published 34.7790° N, 111.5185° W represents the lake. For display use the white drilling symbols in Staley (2023), Fig. 1B. On leaf 31 crop (117,292)–(470,533) pt at 4 px/pt, origin upper left, right and down, first centre (0.5,0.5). For longitudes 111.525, 111.517, 111.508 and 111.500° W the x ticks are 233.5, 521.5, 810.5 and 1099.5 at y=42 and 228.5, 517, 805.5 and 1094.5 at y=906. For latitudes 34.783 and 34.775° N the y ticks are 370.5 and 715.5 at x=33 and 377.5 and 721.5 at x=1300. Fit each printed axis by least squares against (x,y,1), assuming WGS84. Rounded ticks give up to 28 m residual horizontally and 1 m vertically. The reconstructed centres (389.5,439.5) and (407.5,462.5) give 34.7814° N, 111.5205° W and 34.7809° N, 111.5200° W. At about 2.65 m/px the 12 px symbols cover roughly 32 m.
+
+The 2018 Fig. 2A check (leaf 16, crop (81,63)–(535,555) at 2 px/pt) uses section 9, T16N R8E, Gila and Salt River meridian. Use the [BLM layer 2](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2) envelope −111.535,34.775,−111.505,34.795, intersects, inSR and outSR 4326, FRSTDIVID and geometry. Fit the four corners SW, SE, NW, NE at (430.5,400), (794.5,402), (431,32), (797.5,34) to the corresponding corners of AZ140160N0080E0SN090 by affine least squares. Leaving out each corner gives errors of 7–8 m. At (349.5,392.5) and (359.5,404.5) the results lie 58 and 64 m from the newer positions. Both maps place 1B southeast of 1A. The symbols are about 68 and 76 m apart in the two editions despite a reported separation of 30 m. Allow at least 100 m for position. Do not treat them as surveyed collars.
+
+**Influence check.** Apply the primary reconstruction described below to one hypothetical undifferentiated distal reading at the mapped 1A position, 729 km from source. Use unknown phase attribution, complete sections for measurements and ceilings and partial sections for floors. Single and Joint predict 12.21 and 14.24 cm there without using the lake. Rerunning at the published lake reference gives 12.20 and 14.23 cm. Agreement with a lens width would not establish preservation.
+
+| Hypothesis at 1A | Single km³ | Joint km³ |
+|---|---:|---:|
+| Omit both holes (retained) | 290.37 | 530.51 |
+| Measure the reported 30 cm | 329.62 | 541.05 |
+| Measure the 10.5 cm lens | 322.33 | 490.68 |
+| Lens as ceiling / floor | 296.30 / 309.51 | 497.41 / 546.75 |
+| Lower flow as ceiling / floor | 321.10 / 350.59 | 523.32 / 577.06 |
+| Both flows as a 55.5 cm ceiling | 289.16 | 528.74 |
+
+These are sensitivity tests only. Adding a site can alter the spatial weighting and extrapolation even when its ceiling exceeds the fitted thickness. The two holes remain in the [occurrence file](archive-sites.json) alone.
+
 ### Sappa Formation
 
 [Izett, Obradovich and Mehnert (1988)](https://doi.org/10.3133/b1675), Plate 2, Table 1, locality 27, reports 0.7 m in NE¼ SE¼ sec. 26, T3N R8W and cites [Miller et al. (1964)](https://doi.org/10.3133/b1165), p. 79. At that parcel beside a spillway, measured section 7 has 0.2 ft of hard platy ash under 1 ft of massive pumice-bearing ash in units 3 and 4. Together these give **36.6 cm** apparent ash. Unit 2 is 2.3 ft of ash-free silt. Section 6a on the same page belongs to a different township-range parcel.
