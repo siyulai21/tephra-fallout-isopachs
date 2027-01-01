@@ -1,5 +1,7 @@
 # Mount St. Helens field audit, 18 May 1980
 
+[Dzurisin’s axial sample north of Yakima](reinspection/TIMING.md#the-axial-station-north-of-yakima) supports an ambiguous attribution for DZ20_20. The 19 mm total remains undivided.
+
 [Airport remarks and the Missoula gauge](HOURLY.md) add eight conditional minima. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 362 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 379 readings at 369 sections.
 
 [Wapato and Bayview](COOP.md#wapato-and-bayview) added two weather station estimates. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) then had 354 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) then had 371 readings at 361 sections.

@@ -2,16 +2,16 @@
   "cases": {
     "principal": {
       "definition": "All primary scoria fall correlated to the Enryaku eruption (SU-5).",
-      "sha256": "638aa59c805c0df3c5be169ace71420df1c7fea9adc7ba316622de087e791c35"
+      "sha256": "9df1b2036a4f6a0453dc130ec28967b2d178540cbb03e6f70898793c1f75d2da"
     }
   },
-  "fitting_sha256": "15874c5d5a50518579726b73e41fe4064b5bed0295cce92ebfb63ade5068c4a9",
-  "rows_fitted": 21,
-  "distinct_fitted_coordinates": 21,
+  "fitting_sha256": "9b0981adeee69c90fb553fdb16dcd7a1ab9125aac8fb0b9ad0d03e1eeba7e39a",
+  "rows_fitted": 19,
+  "distinct_fitted_coordinates": 19,
   "phase_units": [],
   "ambiguous_phase_rows": [],
   "reported_events": {
-    "measurement": 18,
+    "measurement": 16,
     "lower_limit": 3
   },
   "vent_lonlat": [
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 19,
+      "complete": 17,
       "partial": 3
     },
     "phase_rows": {
-      "complete": 19,
+      "complete": 17,
       "partial": 3
     }
   },
@@ -44,7 +44,9 @@
     "10.9795/bullgsj.71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
     "10.9795/bullgsj.62.405": "bc9f06df657b9339e70bbaf2c9c2366a07f16e0881d468e6496e7e0978811cf3",
     "10.9795/bullgsj.57.387": "f6b0b9ab187f44e1d8b8adc76cc7c1c52133b9874af504a2f518db4c62f10c51",
-    "10.9795/bullgsj.57.409": "371daecf93d6bbf7566df4a0ef50af4d98db1bfd3f0c4a2281b571fa3d5d2e5f"
+    "10.9795/bullgsj.57.409": "371daecf93d6bbf7566df4a0ef50af4d98db1bfd3f0c4a2281b571fa3d5d2e5f",
+    "10.18940/kazan.43.5_349": "34145087b741a86c4943b8ee031db1a901366ee3a38506b14281f02c12f0bbf2",
+    "GSJ map 12 (2016)": "6253f2fc9bb96040b0451f44f3ba46a93853d6f707c41e2642e3f8cfd542a9c0"
   },
   "registration": {
     "fig50": [
@@ -87,18 +89,19 @@
     ]
   },
   "files": {
-    "inputs/fuji-enryaku-reported.csv": "638aa59c805c0df3c5be169ace71420df1c7fea9adc7ba316622de087e791c35",
-    "inputs/fuji-enryaku-phases.csv": "477f26e3d5f7adc19acdbbbe85e3cdde8de00724c48d9c928aefaf22209882da",
-    "inputs/fuji-enryaku-fitting.csv": "15874c5d5a50518579726b73e41fe4064b5bed0295cce92ebfb63ade5068c4a9",
+    "inputs/fuji-enryaku-reported.csv": "9df1b2036a4f6a0453dc130ec28967b2d178540cbb03e6f70898793c1f75d2da",
+    "inputs/fuji-enryaku-phases.csv": "2fb8508cf6127ff233bb54d838f7ae9afdbc3bd8d3f6ba63ee92cc379b2030a0",
+    "inputs/fuji-enryaku-fitting.csv": "9b0981adeee69c90fb553fdb16dcd7a1ab9125aac8fb0b9ad0d03e1eeba7e39a",
     "audits/fuji-enryaku/stations.csv": "0c1d9a37506dee45d3516675933594bb39c217f3f8a6235737789205ff81ae76",
-    "audits/fuji-enryaku/maps.csv": "2c5a546987dbab664763bc432eec2d1e11a28d9142362335e789072f9e1862b2",
-    "audits/fuji-enryaku/README.md": "7b110b5198c34cc8ac1e9649eb2e0f70edf695d9dddca2b2faa45e8ffe47577f",
-    "audits/fuji-enryaku/kita-fuji.webp": "0cee58b5c94ccd7d5ae8db84d6e7ff2279887ff9e056b8096de1f81f0aa72637"
+    "audits/fuji-enryaku/maps.csv": "3c3e945bb664d8a3203ebc78b57ab0a24453ab237d83cb1a21f8b0d8fd254e37",
+    "audits/fuji-enryaku/README.md": "d8fd328650ea17d61ee731b984156be593fe01520056c01c240e6c55912c2777",
+    "audits/fuji-enryaku/kita-fuji.webp": "0cee58b5c94ccd7d5ae8db84d6e7ff2279887ff9e056b8096de1f81f0aa72637",
+    "audits/fuji-enryaku/archive-sites.json": "8002b729dc89da42c9fc01657cf1158faaab445881bace7dc25389a696fc188d"
   },
-  "previous_revision": "dbc10275573069bf345b093233acec2e75f64f49",
-  "prior_phase_sha256": "6429c943e03f7fc99693f0d1c473ff85062b5e6dc1d057c0e09aebe44b2307c5",
-  "phase_sha256": "477f26e3d5f7adc19acdbbbe85e3cdde8de00724c48d9c928aefaf22209882da",
-  "phase_rows": 22,
+  "previous_revision": "0858c0e55f7061f82bc376d13a292a681f784520",
+  "prior_phase_sha256": "477f26e3d5f7adc19acdbbbe85e3cdde8de00724c48d9c928aefaf22209882da",
+  "phase_sha256": "2fb8508cf6127ff233bb54d838f7ae9afdbc3bd8d3f6ba63ee92cc379b2030a0",
+  "phase_rows": 20,
   "additional_sections": {
     "FJ07-03101206": {
       "representative": "FJ702-169",
@@ -106,5 +109,10 @@
       "lower_cm": 12,
       "upper_cm": 17
     }
+  },
+  "accounts": "audits/fuji-enryaku/README.md",
+  "removed_sections": {
+    "FJSU5-B10": "reassigned to SU-3, eastern pair",
+    "FJSU5-B11": "probable SU-3, western pair"
   }
 }

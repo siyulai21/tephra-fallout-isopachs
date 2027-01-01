@@ -2,7 +2,11 @@
 
 [Changed records](../../sources/sakurajima-p17/excavations.csv) · [Survey](../../inputs/sakurajima-p17-reported.csv) · [Phase register](../../inputs/sakurajima-p17-phases.csv) · [Source hashes and counts](excavations-provenance.json) · [Original station audit](README.md)
 
-The updated survey contains **36 sections** and the register has **38 rows**. The field reports support 3 new conditional upper limits and one revised ceiling. The limits concern the full local P17 fall, including fines. No individual eruptive phases can be resolved here.
+The survey now has **51 sections** and **53 phase rows**. The [Sōo wall audit](../soo-deep-walls.md) adds 15 conditional ceilings from four excavations. See the [sensitivity and holdout checks](../soo-deep-checks.md).
+
+### Earlier inventory at 0858c0e55
+
+The earlier survey contained **36 sections** and the register had **38 rows**. The field reports support 3 new conditional upper limits and one revised ceiling. The limits concern the full local P17 fall, including fines. No individual eruptive phases can be resolved here.
 
 ## What the limits mean
 
