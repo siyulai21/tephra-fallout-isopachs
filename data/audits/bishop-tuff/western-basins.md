@@ -174,6 +174,35 @@ These are **reading intervals on the drawing**. They allow for the printed line 
 
 **Comparison fixed before publication.** Compare the revised logs with the 61 cm OL-92-only reconstruction at [dab6bdb21](https://github.com/siyulai21/tephra-fallout-isopachs/commit/dab6bdb21ab1efdcf5239983572b87065ae44548) and with the preceding main edition. Retain the same sections, vent and support policy. Inspect the phase geometry and compare held-out sections, stratifying by observed event. Keep the thresholds and exploratory alternatives below. Check sensitivity to the same scan's midlines and to restoring the three Horton Creek readings, with no parameter selection from scores.
 
+### Published effect of both revisions
+
+The [updated catalogue](../../../eruptions/bishop-tuff/README.md) incorporates the 61 cm OL-92 bed and 27 remeasured early beds. From [#601](https://github.com/siyulai21/tephra-fallout-isopachs/pull/601), Single changes **301.604 → 301.990 km³** and Joint **528.076 → 527.234 km³**. The early log revisions alone move Single by +0.041 and Joint by −0.360 km³ relative to the 61 cm test below. The resulting whole-section minima at WH19, 25, 437, 57, 94, 54 and 12 are 465, 420, 392, 493, 538, 340 and 205 cm respectively. The 56 section predictions move by at most 0.72% in Single (WH2) and 0.69% in Joint (I26).
+
+All nine phases remain mappable. **F2 is sensitive**. Predicted thickness at WH94 rises from 15.12 to 16.32 cm and at WH57 from 15.56 to 16.78 cm. All nine F2 sections now fit inside the 16 cm loop, so the published outline stops there. The previous map extended to 8 cm to reach the 95% coverage target. The 16 cm loop reaches 46.6 km east-southeast. The F2 volume rises from 1.630 to 1.968 km³ (+20.7%), with 1.709 km³ beyond the thinning join. Its innermost and outermost display level coincide. F1, F3 and F4 change from 0.489, 0.575 and 3.242 to 0.410, 0.646 and 2.805 km³. The small change in the total masks uncertainty in the early partition.
+
+The 13 sets of contours remain nested with peaks at the assumed source. Single reaches 1198.3 and 947.7 km at 4 and 8 cm. F1, F3–F6 and F8 remain east to southeast, F7 north of east, and F9 limited to one loop on truncated logs. The named subtotal of 160.321 km³ and residual of 366.914 km³ are individually sensitive to extrapolation. The Single and Joint tails contribute 127.165 and 354.130 km³ respectively. The revised OL-92 predictions are 95.25 cm Single and 81.08 cm Joint, the latter 32.22 cm named plus 48.86 cm unassigned. Both State 2-14 predictions, 18.24 and 15.09 cm, still miss the conditional minimum.
+
+| Sensitivity relative to this edition | Single km³ | Joint km³ |
+|---|---:|---:|
+| Use 300 dpi contact and bar midlines to 0.1 cm for calculation only | 301.968 | 527.686 |
+| Restore just the old WH57 F2–F4 widths | 301.963 | 527.285 |
+| Retain one hole per offshore basin | 347.023 | 153.482, named only |
+| Explore JRK-DV-93 as a 2–3 cm complete bed | 251.982 | 450.549 |
+| Explore JRK-DV-93 as a partial ≥2 cm bed | 284.329 | 549.847 |
+
+Held-out mean absolute natural-log distance to the section event, lower is better. The same IDs and folds are scored in both editions, each against its own readings. No newly mapped report enters either score. The largest improvement in measured Single error occurs in the distal holdout. The seven spatially blocked measurements show small, opposite changes in the two models.
+
+| Held-out evidence | n | Single #601 → published | Joint #601 → published |
+|---|---:|---:|---:|
+| Spatial blocks, measured | 7 | 2.1897 → 2.1858 | 2.5112 → 2.5151 |
+| Spatial blocks, minima | 34 | 0.1977 → 0.1972 | 0.1432 → 0.1416 |
+| Spatial blocks, ranges | 4 | 0.8243 → 0.8245 | 2.9095 → 2.9105 |
+| Spatial blocks, ceilings | 11 | 0.0599 → 0.0603 | 0.0682 → 0.0686 |
+| Outer quarter, measured | 6 | 2.9523 → 2.7448 | 3.3173 → 3.2992 |
+| Outer quarter, minima | 1 | 2.4095 → 2.2152 | 2.6854 → 2.6614 |
+| Outer quarter, ranges | 3 | 2.1584 → 1.9375 | 5.3806 → 5.3473 |
+| Outer quarter, ceilings | 4 | 0.0000 → 0.0000 | 0.0000 → 0.0000 |
+
 ## Tests for the 61 cm reading
 
 For the isolated depth correction, freeze the [#601](https://github.com/siyulai21/tephra-fallout-isopachs/commit/51c3765e8) comparison before rebuilding. The only numerical change is 60 to 61 cm. Use the same section IDs in every spatial block and the outer quarter. Score exact, minimum, range and ceiling observations separately. Inspect changes in peak, component support, the 4 and 8 cm reaches, the southern tail and the [standing review flags](design.json). No parameter tuning. Test deleting OL-92, treating it as a 61 cm ceiling, shifting to Litwin’s location, omitting State 2-14, and retaining one hole per offshore basin. Explore JRK-DV-93 as a 2–3 cm bed and as a 2 cm minimum, separately. These two experiments assume local fallout, which the field description does not establish.
@@ -183,7 +212,7 @@ For the isolated depth correction, freeze the [#601](https://github.com/siyulai2
 | Evidence, bulk km³ | Single | Joint |
 |---|---:|---:|
 | #601 at 60 cm | 301.604 | 528.076 |
-| **Adopted 61 cm, 56 sections** | **301.949** | **527.594** |
+| **61 cm alone, 56 sections** | **301.949** | **527.594** |
 | Remove OL-92 | 310.123 | 554.636 |
 | Cap OL-92 at 61 cm | 297.241 | 581.324 |
 | Move OL-92 to Litwin’s approximate position | 301.897 | 527.668 |
@@ -198,7 +227,7 @@ At OL-92 the fitted predictions are **95.43 cm Single and 81.17 cm Joint**, the 
 
 The Single 4 and 8 cm maximum geodesic reaches change from 1197.5 to 1197.8 km and 946.9 to 947.2 km respectively. The 2 cm loop reaches about 1520 km southeast. The extrapolated tail contributes 127.1 km³. In Joint the 4 cm loop reaches about 1570 km southeast. Total volume beyond the component joins is 354.5 km³. Unassigned ash accounts for 367.2 km³ of the whole joint estimate, compared with 160.4 km³ from the named phases. Five of nine positive residuals come from two offshore basins. With one hole per basin the residual loses support. The resulting named subtotal cannot be compared as a whole-deposit estimate.
 
-All 13 displayed fields have nested contours and vent-centered peaks. The southeast extension of the 2 cm residual contour (~2077 km) and the eastward 0.5 cm named subtotal (~1780 km) run far beyond the observations. Early F1–F5 favor the eastern to east-southeastern sections. F6 is weakly bracketed where currents interrupt deposition. F7 shifts north of east. F8 and F9 have only the 32 and 64 cm contours respectively. All F9 logs are partial. The 61 cm edit crosses none of the standing review thresholds.
+All 13 displayed fields have nested contours and vent-centered peaks. The southeast extension of the 2 cm residual contour (~2077 km) and the eastward 0.5 cm named subtotal (~1780 km) run far beyond the observations. Early F1–F5 favor the eastern to east-southeastern sections. F6 is weakly bracketed where currents interrupt deposition. F7 shifts north of east. F8 and F9 have only the 32 and 64 cm contours respectively. All F9 logs are partial. The 61 cm edit alone crosses none of the standing review thresholds.
 
 ### Matched holdouts for the depth correction against #601
 
