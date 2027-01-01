@@ -144,11 +144,41 @@ The [2009 Desert Symposium, PDF 203](https://www.desertsymposium.org/publication
 
 **Drill logs still to verify.** Two [research leads](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8278024106) require the original tables. For the Corcoran Clay in the San Joaquin Valley, check cores 13/15-35, 26/23-22C and 23/23-33A individually against [OFR 82-526, p. 96](https://doi.org/10.3133/ofr82526). A regional estimate cannot separate Bishop from Lava Creek B in each hole. At Pit of Death, compare the disturbed interval in [OFR 95-1, Appendix 4](https://doi.org/10.3133/ofr951) with Miller Canyon I40 before treating it as a different section. No measurements transferred.
 
+## Early fall contact check
+
+[Wilson & Hildreth (1997), pp. 409–411 and 419, Tables 1 and 3 and Fig. 2b–d](https://web.gps.caltech.edu/~jstock/Ge121a/WilsonHildreth1997.pdf#page=4) distinguish measured values from scaled columns. Check the early F1–F5 beds individually tied on the southeast and northeast transects, before current interruptions of F6. The archived measurements and the [register](register.csv) were available during the reread. This is a self-check at the original scan resolution.
+
+**Selection.** Of seven individually resolved columns with no fixed stack total, eight of the 35 early widths come from the authors’ numbers, shown in brackets below. Keep them. Replace the other 27 point estimates with intervals. Retain the separate 470 cm constraint at WH24 and the joint rounding there. Keep the undivided early groups at WH95, WH15 and WH371, partial F2 at WH26 and the minimum at WH550 as before. No location, phase identity or section completeness changes. Never add the old centre readings to these intervals.
+
+**Reading.** Use the Caltech copy in [provenance](provenance.json) with hash starting e0403b3c. Its file hash differs from the older pinned copy. The plate has the same numbered columns, UTM references and correlations. Page images are 300 dpi one-bit scans. Render full PDF pages 4–5 at 300 dpi, 2550 × 3300, origin upper left, x and y zero based. With pdftoppm grayscale, count pixels below 128 as ink. Inspect horizontal ties just outside the stipple, following the same contact through the labels and dashed gaps. The x windows give the inclusive strip used for each column. Read the contiguous rows carrying ink on at least 60% of that strip at the identified tie. Avoid label strokes. The sequence runs upward from the original base to the F5–F6 boundary.
+
+| Panel | PDF page | Scale strip x | 0 and 2 m ticks, y | 200 cm span, px |
+|---|---:|---:|---|---:|
+| 2b | 4 | 1439–1445 | 2209–2210 and 1792–1793 | 415–419 |
+| 2c | 5 | 434–440 | 1526–1528 and 1092–1093 | 432–437 |
+| 2d | 5 | 908–912 | 2510–2512 and 2083–2085 | 424–430 |
+
+| WH | Panel | x | Contact bands, y | F1 through F5 in cm, earlier → adopted |
+|---|---|---|---|---|
+| 19 | 2b | 1565–1570 | 2777-2778 2715-2716 2646-2647 2621-2622 2542-2543 2202-2204 | [30] · [35] · [12] · 39→36–40 · [170] |
+| 25 | 2b | 1785–1792 | 2778-2779 2742-2744 2693-2695 2678-2679 2614-2616 2306-2308 | 16→15–19 · [23] · [7] · [37] · 146→145–150 |
+| 437 | 2b | 2084–2093 | 2779-2780 2751-2752 2707-2708 2694-2696 2644-2645 2313-2315 | 14→12–15 · 20→20–23 · 7→4–8 · 25→22–26 · 156→156–161 |
+| 57 | 2c | 740–754 | 1527-1528 1515-1516 1471-1472 1454-1455 1404-1405 1159-1160 | 7→4–7 · 17→19–22 · 5→6–9 · 29→21–25 · 113→111–115 |
+| 94 | 2c | 1056–1068 | 1527-1529 1514-1516 1481-1484 1474-1476 1435-1437 1233-1235 | 7→4–8 · 14→13–17 · 4→1–6 · 18→16–20 · [94] |
+| 54 | 2d | 1039–1045 | 2511-2512 2492-2494 2456-2459 2441-2443 2399-2401 2127-2129 | 8→7–10 · 16→14–19 · 7→5–9 · 20→18–22 · 126→125–130 |
+| 12 | 2d | 1267–1273 | 2512-2514 2498-2500 2475-2476 2462-2464 2422-2423 2233-2235 | 7→5–9 · 10→9–13 · 6→4–8 · 19→17–21 · 87→86–91 |
+
+**Endpoints.** Allow half a pixel outside the first and last ink rows. For base rows b₁–b₂, top rows t₁–t₂ and 200 cm bar length L–H, take the floor of 200(b₁−t₂−1)/H and the ceiling of 200(b₂−t₁+1)/L, in cm. At WH57 F2 the printed span is 42–46 px, giving **19–22 cm**. A second pick on the other side of that column at x 831–856 shows the same basal contact at 1515–1516 and the top at 1470–1472. The two former picks near y 728 and 710 in the lower-resolution edition missed the local ties. At this site the earlier values for F2, F3 and F4 all fall outside the new intervals. The remaining 24 estimates lie inside theirs.
+
+These are **reading intervals on the drawing**. They allow for the printed line and scale precision. The schematic can also differ from field measurements. For instance at WH25 F4, 2678–2679 over 2614–2616 would imply 29–32 cm graphically, whereas Table 3 gives 370 mm. Keep the field value 37 cm. At WH19 the graphic F4 range includes the published maximum at WH25. A shared contact can shift thickness from one unit into the next. The publisher adds disjoint lower endpoints in each partial log, which gives a conservative floor even when the individual minima cannot all occur together. No fall ceiling was imposed on a partial section.
+
+**Comparison fixed before publication.** Compare the revised logs with the 61 cm OL-92-only reconstruction at [dab6bdb21](https://github.com/siyulai21/tephra-fallout-isopachs/commit/dab6bdb21ab1efdcf5239983572b87065ae44548) and with the preceding main edition. Retain the same sections, vent and support policy. Inspect the phase geometry and compare held-out sections, stratifying by observed event. Keep the thresholds and exploratory alternatives below. Check sensitivity to the same scan's midlines and to restoring the three Horton Creek readings, with no parameter selection from scores.
+
 ## Tests for the 61 cm reading
 
-Freeze the [#601](https://github.com/siyulai21/tephra-fallout-isopachs/commit/51c3765e8) comparison before rebuilding. The only numerical change is 60 to 61 cm. Use the same section IDs in every spatial block and the outer quarter. Score exact, minimum, range and ceiling observations separately. Inspect changes in peak, component support, the 4 and 8 cm reaches, the southern tail and the [standing review flags](design.json). No parameter tuning. Test deleting OL-92, treating it as a 61 cm ceiling, shifting to Litwin’s location, omitting State 2-14, and retaining one hole per offshore basin. Explore JRK-DV-93 as a 2–3 cm bed and as a 2 cm minimum, separately. These two experiments assume local fallout, which the field description does not establish.
+For the isolated depth correction, freeze the [#601](https://github.com/siyulai21/tephra-fallout-isopachs/commit/51c3765e8) comparison before rebuilding. The only numerical change is 60 to 61 cm. Use the same section IDs in every spatial block and the outer quarter. Score exact, minimum, range and ceiling observations separately. Inspect changes in peak, component support, the 4 and 8 cm reaches, the southern tail and the [standing review flags](design.json). No parameter tuning. Test deleting OL-92, treating it as a 61 cm ceiling, shifting to Litwin’s location, omitting State 2-14, and retaining one hole per offshore basin. Explore JRK-DV-93 as a 2–3 cm bed and as a 2 cm minimum, separately. These two experiments assume local fallout, which the field description does not establish.
 
-### Reconstruction and sensitivity
+### Isolated depth correction and sensitivity
 
 | Evidence, bulk km³ | Single | Joint |
 |---|---:|---:|
@@ -170,7 +200,7 @@ The Single 4 and 8 cm maximum geodesic reaches change from 1197.5 to 1197.8 km a
 
 All 13 displayed fields have nested contours and vent-centered peaks. The southeast extension of the 2 cm residual contour (~2077 km) and the eastward 0.5 cm named subtotal (~1780 km) run far beyond the observations. Early F1–F5 favor the eastern to east-southeastern sections. F6 is weakly bracketed where currents interrupt deposition. F7 shifts north of east. F8 and F9 have only the 32 and 64 cm contours respectively. All F9 logs are partial. The 61 cm edit crosses none of the standing review thresholds.
 
-### Matched holdouts against #601
+### Matched holdouts for the depth correction against #601
 
 Mean absolute natural-log error to each admissible interval, using the published segmented maps. Lower is better. Same folds and section IDs, including the corrected OL-92 value in the seven measured block tests. The outer quarter excludes OL-92 from scoring but includes it in training.
 
@@ -185,7 +215,7 @@ Mean absolute natural-log error to each admissible interval, using the published
 | Outer quarter, ranges | 3 | 2.1584 → 1.9521 | 5.3806 → 5.3464 |
 | Outer quarter, ceilings | 4 | 0 → 0 | 0 → 0 |
 
-The improvement in the six distal measurements is larger than the change in the all-site fit. The outer-quarter reconstructions still underpredict State 2-14. No phase, vent, fold or input count changes. The [case page](../../../eruptions/bishop-tuff/README.md) reports both profiles for the current edition.
+The improvement in the six distal measurements is larger than the change in the all-site fit. The outer-quarter reconstructions still underpredict State 2-14. No phase, vent, fold or input count changes. The [case page](../../../eruptions/bishop-tuff/README.md) reports both profiles for the edition including the contact refinements.
 
 ## Previous edition
 
