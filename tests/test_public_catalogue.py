@@ -573,9 +573,14 @@ for (const file of fs.readdirSync("phases").filter(f => f.endsWith(".json"))) {
       assert.doesNotMatch(observed + constraint, /NaN|undefined|Infinity/);
       if (file === "bishop-tuff.json" && row.site_id === "I36" && key === "Joint") {
         assert.match(observed, /10 cm/);
+        assert.equal(row.log[0].section_use, "total measured");
+        assert.equal(constraint, "Measurement · 10 cm");
+      }
+      if (file === "makushin-driftwood.json" && row.site_id === "D0349" && key === "Joint") {
+        assert.match(observed, /10 cm/);
         assert.match(constraint, /Upper bound on the sum of mapped layers · ≤10 cm/);
         const single = JSON.parse(fs.readFileSync("sections/" + file));
-        const site = single.rows.find(r => r.site_id === "I36");
+        const site = single.rows.find(r => r.site_id === row.site_id);
         assert.match(constraintText(site, "Single", data.slug), /Measurement for the whole deposit · 10 cm/);
       }
     }
