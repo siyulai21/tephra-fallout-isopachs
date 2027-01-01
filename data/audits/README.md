@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 118 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 119 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -76,6 +76,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Makushin, Makushin Valley | [CFE1 fallout](makushin-valley/README.md) · [Layer decisions](makushin-valley/layers.csv) |
 | Misti, Sacarosa | [Arequipa field audit](misti-sacarosa/README.md) · [Mapped stations](misti-sacarosa/marks.csv) · [Logged beds](misti-sacarosa/logs.csv) |
 | Mocho-Choshuenco, Enco | MC15C scoria fall separated from later currents, erosion and mixed lake tephra. [Field audit](mocho-enco/README.md) |
+| Mocho-Choshuenco, Hua-Hum | MC18A fall, column and photograph checks, and Carirriñe C-T55. [Field audit](mocho-hua-hum/README.md) |
 | Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |

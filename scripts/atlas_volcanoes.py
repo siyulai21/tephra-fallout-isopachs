@@ -36,6 +36,7 @@ SERIES = {
     ),
     "Mocho–Choshuenco": (
         "mocho-enco",
+        "mocho-hua-hum",
         "mocho-huilo",
         "mocho-neltume",
         "mocho-pirehueico",

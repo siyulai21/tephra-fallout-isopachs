@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 1 January 2027 UTC · Discovery
+
+[Hua-Hum MC18](../../data/audits/mocho-hua-hum/README.md) adds 42 sections. B and C are currents. The field smooths the two lobes, underestimates CLD153 and relies heavily on the tail. Prioritize southern contacts, Carirriñe replication, the 234/242 and M/Q site identities and the older Ch-3 and XG-272 logs.
+
 ## Handover on 31 December 2026 UTC · Expansion
 
 [Field contacts and map checks](../../data/audits/field-contacts-2026-12-31.md) cover 28 new sections, 21 eroded B beds at El Chichón and ten Bishop reports outside the fit. Taupō falls from 45.49 to 27.47 km³. Resolve TAN0810 ash boundaries, especially 6 and 11–13. Using only minima gives 39.63 km³. Akutan rises from .51 to 1.32 km³. Seek southern controls, check W67 and distinguish Nateekin W76 from K216. Spurr's September log drives the joint increase. Check its basal sand and seek eastern measurements beyond S-46. First add the newly returned [2 cm Rock Garden bed](../../data/audits/taupo-oruanui/PACIFIC.md#rock-garden) to Ōruanui. Keep the redeposited 3 cm separate. For Bishop, tie Burmester's depth to the original log before using its 30 cm.
-
-## Handover on 31 December 2026 UTC · Discovery
-
-[Fuji S-19](../../data/audits/fuji-s19/README.md) has 17 sections. Distinguish the northeast C088 fissure from the conflicting summit record. Seek contacts in the west and southeast, a fall-only constraint at Kotaki Bridge and independent ties to the northern beds. About 62% of volume lies beyond the terminal join. Paetahi.e lacks a supported whole field at eight sites and remains local.
 
 ## Session cadence
 
