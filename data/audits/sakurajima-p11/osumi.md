@@ -1,4 +1,8 @@
-# Sueyoshi pumice at Tateyama
+# Sueyoshi pumice on the Ōsumi Peninsula
+
+The [Sekiyama-nishi and Karimata wall log](../kikai-akahoya/karimata.md) adds 20 readings in 20 sections. The updated register has 116 readings in 108 sections (70 complete, 38 partial) and 105 survey positions. At Sekiyama-nishi E3 the base lies below the exposed section. At Karimata only the surviving VIb lens contributes to each minimum.
+
+## Earlier editions
 
 After seven [Nishiharadan I and Nokakura lenses](../nishiharadan.md) and sixteen [Kōkotsuka lenses](../kokotsuka.md), the register has 96 readings in 88 sections. The survey has 85 positions.
 
@@ -10,4 +14,4 @@ The [2009 report, p. 16, Fig. 2](https://www.jomon-no-mori.jp/old/pdf_data/H4600
 
 Use the [common wall picks, controls and error allowance](../sakurajima-satsuma/osumi.md#three-tateyama-walls) for H46001-2-0139, Figs. 4–6. TATE4, TATE5 and TATE6 correspond to grid 8, 34 and 40. A single location never supplies multiple readings within P11. The Tateyama edition had 70 rows at 62 sections and the survey keeps 59 representatives including the original Kiriki selection. Omit the three traverses together if redeposition affected the surviving lenses. Check the converse assumption of intact VIb separately.
 
-The archive search included 末吉, 桜島P11, 黄褐色軽石, VIb and 二次堆積土. Kiriki and Mimitori already have [primary wall logs](kiriki.md). Miyagahara’s 4 cm in report 173 reproduces P11-53. P11-bearing mixed soil reported at Hosoyamada-dan does not isolate a primary package. Generic contact descriptions at Karimata supply no separate VIb thickness. No regional unit split is imposed on these lenses.
+The archive search included 末吉, 桜島P11, 黄褐色軽石, VIb and 二次堆積土. Kiriki and Mimitori already have [primary wall logs](kiriki.md). Miyagahara’s 4 cm in report 173 reproduces P11-53. P11-bearing mixed soil reported at Hosoyamada-dan does not isolate a primary package. At Karimata the later measurements use the scaled profiles alongside the general contact descriptions. No regional unit split is imposed on these lenses.

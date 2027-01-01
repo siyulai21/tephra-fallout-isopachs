@@ -2,19 +2,19 @@
   "cases": {
     "principal": {
       "definition": "All primary scoria fall correlated to the Subashiriguchi-Umagaeshi 6 eruption (SU-6).",
-      "sha256": "ab684f5a07efe61142e6aee3dec4b2b114a50f4dbfdc973abd3532aa0c8d85bb"
+      "sha256": "e9a01c1095dc7d33c0206158acad6870f4d77f1217443e090fc3b2ef60ee2eda"
     }
   },
-  "fitting_sha256": "ab684f5a07efe61142e6aee3dec4b2b114a50f4dbfdc973abd3532aa0c8d85bb",
-  "rows_fitted": 16,
-  "distinct_fitted_coordinates": 16,
+  "fitting_sha256": "e9a01c1095dc7d33c0206158acad6870f4d77f1217443e090fc3b2ef60ee2eda",
+  "rows_fitted": 20,
+  "distinct_fitted_coordinates": 20,
   "phase_units": [
     "Lower",
     "Upper"
   ],
   "ambiguous_phase_rows": [],
   "reported_events": {
-    "measurement": 16
+    "measurement": 20
   },
   "vent_lonlat": [
     138.7491388,
@@ -24,10 +24,10 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 16
+      "complete": 20
     },
     "phase_rows": {
-      "complete": 17
+      "complete": 21
     }
   },
   "source_sha256": {
@@ -44,7 +44,8 @@
     "10.9795/bullgsj.71.517": "ba13dba604cc3bc84ceeffc6507707eea97aea11f07ba65a52bafa8b9b8ca20d",
     "10.9795/bullgsj.62.405": "bc9f06df657b9339e70bbaf2c9c2366a07f16e0881d468e6496e7e0978811cf3",
     "10.9795/bullgsj.57.387": "f6b0b9ab187f44e1d8b8adc76cc7c1c52133b9874af504a2f518db4c62f10c51",
-    "10.9795/bullgsj.57.409": "371daecf93d6bbf7566df4a0ef50af4d98db1bfd3f0c4a2281b571fa3d5d2e5f"
+    "10.9795/bullgsj.57.409": "371daecf93d6bbf7566df4a0ef50af4d98db1bfd3f0c4a2281b571fa3d5d2e5f",
+    "10.18940/kazan.43.5_349": "34145087b741a86c4943b8ee031db1a901366ee3a38506b14281f02c12f0bbf2"
   },
   "registration": {
     "fig51": [
@@ -84,13 +85,30 @@
         138.7568172,
         35.3696795
       ]
+    ],
+    "fig2": [
+      [
+        0.0509,
+        0.0
+      ],
+      [
+        0.0,
+        -0.0509
+      ],
+      [
+        -680.7410135576965,
+        -2887.9288080597917
+      ]
     ]
   },
   "files": {
-    "inputs/fuji-su-6-reported.csv": "ab684f5a07efe61142e6aee3dec4b2b114a50f4dbfdc973abd3532aa0c8d85bb",
-    "inputs/fuji-su-6-phases.csv": "39bae4796dd9bf8ff225d34257305603349c773e7dbab4db2ad0d47e19799d22",
-    "inputs/fuji-su-6-fitting.csv": "ab684f5a07efe61142e6aee3dec4b2b114a50f4dbfdc973abd3532aa0c8d85bb",
+    "inputs/fuji-su-6-reported.csv": "e9a01c1095dc7d33c0206158acad6870f4d77f1217443e090fc3b2ef60ee2eda",
+    "inputs/fuji-su-6-phases.csv": "9720c0014ebabe697c65a9fe775bc3b7065db60ff66ea445d01dd5a32e200113",
+    "inputs/fuji-su-6-fitting.csv": "e9a01c1095dc7d33c0206158acad6870f4d77f1217443e090fc3b2ef60ee2eda",
     "audits/fuji-su-6/stations.csv": "46daa194b67f4876549bf1dffef64b7a1feef49efd15e4b1be15af06b3ddc769",
-    "audits/fuji-su-6/maps.csv": "34c8a8b9537915b5f65a1d0c8fd9eeb53de386f3958940b4863a2a951382845c"
+    "audits/fuji-su-6/maps.csv": "34c8a8b9537915b5f65a1d0c8fd9eeb53de386f3958940b4863a2a951382845c",
+    "audits/fuji-su-6/koyama.csv": "a0cf1f384c13cb303b05def038a1b7941f0905a338192b703fcdb7a91167242c",
+    "audits/fuji-su-6/archive-sites.json": "a795a26a9ede92d3e529b51bbe89f2afc6c87e17b3363692504ba0f3ad116c6e",
+    "audits/fuji-su-7/controls.csv": "ac5419e3cb0ca9506a33f93f9cde562782895de02ecf9a20922cb40761ffbd9d"
   }
 }
