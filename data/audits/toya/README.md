@@ -1,5 +1,9 @@
 # Tōya ash field audit
 
+## Chūrui-Bansei excavation
+
+The [field map and section logs](bansei.md) move H19-1 about 0.55 km east from the label anchor to the excavation. Its 6 cm measurement remains conditional on preservation. H19-3 adds a [separate occurrence](archive-sites.json) at the same map position. Its 12 cm patchy deposit cannot establish a primary thickness. The survey still has 162 sections. [Receipts](iwanai-provenance.json)
+
 ## Discontinuous beds at Kurikoma and Takushin
 
 The [162-section register](../../inputs/toya-phases.csv) now has 148 complete and 14 partial sections. Both [survey readings](../../inputs/toya-iwanai-reported.csv) stay as reported in the previous edition. [Hashes](iwanai-provenance.json)
