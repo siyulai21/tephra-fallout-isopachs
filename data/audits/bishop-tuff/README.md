@@ -1,6 +1,6 @@
 # Bishop Tuff, Long Valley caldera
 
-The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 22 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Lake Tecopa ceilings remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
+The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Lake Tecopa ceilings remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
 
 The [January field and core review](field.md) adds ten sections, including 35 cm of basal fallout at Ash Wash in southern California and about 1 m in the Upper Owens Gorge. All nine fall units have observations. No measured column establishes a complete F9. Five holes sample two California Borderland basins. [Testing one hole per basin](field.md#what-changes-the-fit) shows how strongly that clustering affects the joint result.
 

@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Bishop western basins](../../data/audits/bishop-tuff/western-basins.md) adds the 60 cm Owens basal fall, a conditional ≥25 cm in Salton Sea State 2-14 and three Tecopa ceilings. Check the original OL-92 chapters for the reported 1 m alternative and Rymer’s Mecca Hills sections for contacts. Fish Lake Valley and Walker Lake still lack transferable primary widths. Test new independent southern sections. The fit misses State 2-14 even in sample and the joint residual loses support with one hole per offshore basin.
+[Bishop western basins](../../data/audits/bishop-tuff/western-basins.md) resolves OL-92 to 61 cm at 308.53–309.14 m. Check the basal 2–3 cm at Mormon Point JRK-DV-93 for primary contacts and Soda Lake core 1 for the 121 vs 124 m discrepancy. Seek deeper KM-3 and Panamint logs. The 23 additional reports are archive evidence. Both fits still miss State 2-14 and the joint residual loses support with one hole per offshore basin.
 
 [All data](../../data/audits/occurrence-backfill-2027-01-01.md) includes the prior backfill. Vancouver, BC is documented. Vancouver, WA remains unresolved.
 
