@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 122 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 123 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -97,6 +97,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Raluan Scoria | [New Britain survey](raluan-scoria/README.md) · [Station readings](raluan-scoria/marks.csv) · [Registration](raluan-scoria/controls.csv) |
 | Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 32 sites including three beds at Lago Dorotea and a conditional range at Beef-Penguin. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
+| Rungwe Pumice | [Field and lake audit](rungwe-pumice/README.md) · [Station readings](rungwe-pumice/marks.csv) |
 | Sakurajima An-ei and Bunmei | [Ōiwata](sakurajima-bunmei/oiwata.md) · P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) · [Bunmei excavations](Sakurajima-historical/bunmei/kagoshima.md) |
 | Sakurajima P4 | [Tenpyō-hōji](sakurajima-tenpyo-hoji/README.md) · [Station inventory](sakurajima-tenpyo-hoji/stations.csv) · [Section logs](sakurajima-tenpyo-hoji/logs.csv) |
 | Sakurajima P5 | [Take](sakurajima-take/README.md) · [Stations](sakurajima-take/stations.csv) · [Fall beds](sakurajima-take/logs.csv) |
