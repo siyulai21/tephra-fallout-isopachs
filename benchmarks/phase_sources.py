@@ -2241,6 +2241,15 @@ def package_sources(beds):
     for r in beds:
         key = r["SectionID"]
         field = r["EvidenceID"].removeprefix(key + "-")
+        if key.startswith("FJK98-") and ids == {key + "-pumice", key + "-scoria"}:
+            # Both lithologies share one Koyama log. Keep the top-contact qualification.
+            if field == "pumice":
+                continue
+            pumice = next(b for b in beds if b["EvidenceID"] == key + "-pumice")
+            source, note = r["Reference"].split(" Overlying black scoria. No fixed alphabetic contacts. ")
+            depth = r["Thickness"] or "at least " + r["Limit_cm"]
+            yield f"{source} Pumice {pumice['Thickness']} cm and scoria {depth} cm. {note}"
+            continue
         if r["EvidenceID"] == "RO-DF05-C" and "RO-DF05-B" in ids:
             continue  # DF05-B already cites both values from Table 2.
         if key.startswith("PC-"):
@@ -2489,11 +2498,11 @@ def preserved_survey(slug, phases):
     if slug in published_whole:
         interim = set()
         if slug == "fuji-1707":
-            # Two measured lithologies at one Table II station, or the bounded
+            # Paired lithologies at a Tsuya or Koyama section, or the bounded
             # Akatsuka profile. Include village totals documented at or
             # after cessation. Preserve the earlier time-limited readings.
             published_whole[slug].update(r["SectionID"] for r in phases
-                                         if r["SectionID"].startswith(("TS55-", "TK07-", "CD06-"))
+                                         if r["SectionID"].startswith(("TS55-", "TK07-", "CD06-", "FJK98-"))
                                          and r["SectionCompleteness"] == "complete")
         if slug == "cordon-caulle-2011":
             # The January 2012 forest ranges predate the end of fallout.

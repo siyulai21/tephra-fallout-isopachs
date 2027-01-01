@@ -5884,12 +5884,14 @@ def test_tenpyo_hoji_stations_and_log_picks():
     verify_phase_sums(TABLES[slug])
     audit = DATA / "audits" / slug
     groups = sections(slug)
-    assert len(groups) == 23 and all(len(beds) == 1 for beds in groups.values())
+    assert len(groups) == 25 and all(len(beds) == 1 for beds in groups.values())
     beds = {key: rows[0] for key, rows in groups.items()}
     assert len({(r["Lon"], r["Lat"]) for r in beds.values()}) == len(groups)
     assert {k for k, r in beds.items() if r["SequenceScope"] == "cumulative_all"} == {
         "P4-54", "P4-55", "P4-56"}
     assert {k for k, r in beds.items() if r["SectionCompleteness"] == "partial"} == {"P4-B"}
+    assert {k: r["Limit_cm"] for k, r in beds.items() if r["Kind"] == "upper_limit"} == {
+        "P4-KJW02": "12", "P4-KJT07S": "15"}
     inventory = read(audit / "stations.csv")
     marks = {int(row["Mark"]): row for row in inventory}
     assert len(inventory) == len(marks) == 22
