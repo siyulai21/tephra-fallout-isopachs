@@ -16,7 +16,7 @@ SURVEYS = {
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
     "hudson-1991": (299, 122, 0, 1, 0, 79),
-    "kikai-akahoya": (374, 160, 18, 10, 1, 184),
+    "kikai-akahoya": (374, 160, 18, 10, 1, 189),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
@@ -46,7 +46,19 @@ def test_complete_register_and_fitting_events(slug):
     assert len({r["id"] for r in ledger}) == len(ledger)
     assert len({(float(r["Lon"]), float(r["Lat"])) for r in reported}) == len(reported)
     assert [r["id"] for r in ledger if r["kind"]] == [r["EvidenceID"] for r in reported]
-    assert {r["id"] for r in sites} <= {r["id"] for r in ledger if not r["kind"]}
+    expected = {r["id"] for r in ledger if not r["kind"]}
+    if slug == "kikai-akahoya":
+        # Vb has its own occurrence register, separate from the Unit A ledger.
+        source = data / receipt["occurrence_ledger"]
+        assert sha256(source.read_bytes()).hexdigest() == receipt["occurrence_ledger_sha256"]
+        extra = read_csv(source)
+        assert {r["id"] for r in extra}.isdisjoint(r["id"] for r in ledger)
+        by_id = {r["id"]: r for r in sites}
+        assert len(by_id) == receipt["archive_records"] == len(sites)
+        for row in extra:
+            assert by_id[row["id"]] == dict(row, longitude=float(row["longitude"]), latitude=float(row["latitude"]))
+            expected.add(row["id"])
+    assert {r["id"] for r in sites} <= expected
     for entry, model in zip(reported, fitting, strict=True):
         for key in ("EvidenceID", "Site", "Lon", "Lat", "Reference", "Lower_cm", "Upper_cm"):
             assert model[key] == entry[key]

@@ -740,12 +740,21 @@ def build():
                                shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
                                wall_audit="audits/soo-trenches.md",
                                wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
+                if batch == "karimata":
+                    # The additional Vb occurrences lie outside the original Unit A survey.
+                    ledger_path = audit / "karimata-occurrences.csv"
+                    occurrences = read_csv(ledger_path)
+                    archive = audit / "archive-sites.json"
+                    probes = json.loads(files[archive])
+                    for site in occurrences:
+                        probes["sites"].append(dict(site, longitude=float(site["longitude"]),
+                                                   latitude=float(site["latitude"])))
+                    files[archive] = json_bytes(probes)
+                    current.update(archive_records=len(probes["sites"]),
+                                   rows_reviewed=current["rows_reviewed"] + len(occurrences),
+                                   occurrence_ledger=f"audits/{SLUG}/{ledger_path.name}",
+                                   occurrence_ledger_sha256=sha256(ledger_path.read_bytes()).hexdigest())
         files[audit / f"{edition}-provenance.json"] = json_bytes(current)
-    archive = audit / "archive-sites.json"
-    probes = json.loads(files[archive])
-    for site in read_csv(audit / "karimata-occurrences.csv"):
-        probes["sites"].append(dict(site, longitude=float(site["longitude"]), latitude=float(site["latitude"])))
-    files[archive] = json_bytes(probes)
     files[inputs / f"{SLUG}-phases.csv"] = register
     return files
 

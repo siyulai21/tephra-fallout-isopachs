@@ -34,7 +34,7 @@ OREGON = {"NRCS-STEIGER", "NRCS-SHUKASH", "NRCS-DEEPDISH",
           "NRCS-PISGASPRING", "NRCS-BULLROAR", "NRCS-DEARDORF", "NRCS-RAGGEDROCK", "NRCS-THREECENT",
           "NRCS-TWOBIT", "NRCS-NIBOLOB", "NRCS-NEBOPEAK", "NRCS-PINUSCREEK", "NRCS-POGUEPOINT", "NRCS-KWEO",
           "NRCS-KIDNAPSPRING"}
-THESIS_CORES = {"M2019-UHL", "B2022-DUF20"}
+THESIS_CORES = {"M2019-UHL", "B2022-DUF20", "D1978-CR77"}
 WESTERN_LAKES = {"BRI2008-SAN", "BRI2008-CAM", "BRI2008-TAY", "BRI2008-CED", "L1967-HUNT"}
 GLACIER_PEAK = {"BE82-O02", "BE82-O03", "BE82-O04", "BE82-O12"}
 NORTHERN_SECTIONS = {"F1978-T11", "H2018-DL11B", "L1971-GSC1209", "J1977-S3157557", "J1977-K166744"}
@@ -51,11 +51,11 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 684, {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
+    ("mazama", 685, {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
      CAMP_CREEK.keys() | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
      CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 206),
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 207),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -162,7 +162,7 @@ def test_expanded_field_editions():
                                 SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
                                 CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
                                 {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B", "M1991-WIG-EX4",
-                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 471)):
+                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 472)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -189,8 +189,15 @@ def test_expanded_field_editions():
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
-            assert changed == {"Y1990-A104", "B2020-104", "D2008-EFFINGHAM", "HER2014-DIS",
-                               "BRILES2005-BOLAN", "N2004-CASTOR", "W1993-CC-1A", "W1993-CC-9", "W1993-CC-11"}
+            beierle = {"B2020-217", "B2020-245", "B2020-250", "B1997-COPL1", "B1997-LL1",
+                       "B1997-LBSL2", "B1997-SUML1", "B1997-SIBL1"}
+            for key in beierle:
+                assert "hdl:1880/26787" in base[key]["Reference"]
+                assert "MSc thesis, doi:10.11575/PRISM/13885" in current[key]["Reference"]
+                assert current[key] == dict(base[key], Reference=current[key]["Reference"])
+            assert changed == beierle | {
+                "Y1990-A104", "B2020-104", "D2008-EFFINGHAM", "HER2014-DIS",
+                "BRILES2005-BOLAN", "N2004-CASTOR", "W1993-CC-1A", "W1993-CC-9", "W1993-CC-11"}
             assert len(CAMP_CREEK) == 6
             for key, log in CAMP_CREEK.items():
                 assert current[key] == log
@@ -1120,6 +1127,9 @@ def test_mazama_joint_pumices_and_drill_sites():
     for v in meadow.values():
         assert (v["Phases"], v["PhaseAttribution"], v["SequenceScope"]) == ("UPU", "certain", "single_phase")
         assert (v["Kind"], v["SectionCompleteness"]) == ("lower_limit", "partial")
+    core = r["D1978-CR77"]
+    assert (core["Kind"], core["Limit_cm"], core["PhaseAttribution"]) == ("upper_limit", "6.5", "unknown")
+    assert core["SectionID"] in fields.assumed_totals
     assert r["Y1990-C-NEW-sand"]["PhaseAttribution"] == "ambiguous"
     assert r["Y1990-A086-LPU-UPU"]["Kind"] == "lower_limit"
     assert r["Y1990-A003-BAB"]["Kind"] == "upper_limit"
