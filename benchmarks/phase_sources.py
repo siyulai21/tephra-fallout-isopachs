@@ -37,6 +37,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/smith-draw-saltese.csv",
     DATA / "sources/mazama/kachess-klamath.csv",
     DATA / "sources/mazama/crowsnest.csv",
+    DATA / "sources/mazama/oregon-mantles.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"

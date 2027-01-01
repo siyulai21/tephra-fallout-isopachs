@@ -1,8 +1,12 @@
 # Mazama field evidence
 
+## Oregon soil profiles
+
+[Three covered profiles](BLUES.md#three-covered-oregon-profiles) add conditional ceilings of 10, 17.78 and 20 cm. The [reported survey](../../inputs/mazama-rainier-guide-reported.csv) has 475 positions. The [phase table](../../inputs/mazama-phases.csv) has 688 readings at 484 sections, 334 complete by observation or inference. The [archive](archive-klamath.json) also lists 15 unresolved soil occurrences. All three additions constrain the undivided fall only.
+
 ## Crowsnest Lake and the 1996 Oregon survey
 
-**1 January 2027 UTC.** The [eastern Crowsnest Lake core](../../sources/mazama/crowsnest.csv) gives one conditional ceiling on undivided climactic fallout. The [survey](../../inputs/mazama-rainier-guide-reported.csv) now has **472 positions**, and the [phase table](../../inputs/mazama-phases.csv) has **685 readings at 481 sections**, 331 complete. The lake log does not distinguish individual eruption phases. The [archive inventory](archive-klamath.json) adds the Crowsnest log and one separate occurrence at Upper Cold Lake.
+**1 January 2027 UTC.** The [eastern Crowsnest Lake core](../../sources/mazama/crowsnest.csv) gives one conditional ceiling on undivided climactic fallout. The [survey](../../inputs/mazama-rainier-guide-reported.csv) then had **472 positions**, and the [phase table](../../inputs/mazama-phases.csv) had **685 readings at 481 sections**, 331 complete. The lake log does not distinguish individual eruption phases. The [archive inventory](archive-klamath.json) adds the Crowsnest log and one separate occurrence at Upper Cold Lake.
 
 ### Crowsnest Lake, Alberta
 
