@@ -470,12 +470,13 @@ def check_section_counts(slug, groups):
 
 
 def test_sekiyama_wall_contacts_and_positions():
-    floors = {"P14-SNG4": "2", "P14-SNG5": "1", "P3-SNG8": "34"}
+    floors = {"P14-SNG4": "2", "P14-SNG5": "1", "P3-SNG8": "34", "P11-SNE3": "17"}
     positions = {}
     for slug, ledger in (("sakurajima-bunmei", "sources/sakurajima-bunmei/sekiyama.csv"),
                          ("sakurajima-satsuma", "sources/sakurajima-satsuma/osumi.csv"),
                          ("sakurajima-p11", "sources/sakurajima-p11/osumi.csv"),
-                         ("kikai-akahoya", "audits/kikai-akahoya/futagozuka.csv")):
+                         ("kikai-akahoya", "audits/kikai-akahoya/futagozuka.csv"),
+                         ("kikai-akahoya", "audits/kikai-akahoya/karimata.csv")):
         groups = sections(slug)
         for row in read(DATA / ledger):
             key, site = row["SectionID"].split("-", 1)
@@ -493,7 +494,7 @@ def test_sekiyama_wall_contacts_and_positions():
                     "lower_limit", "15", "partial")
             else:
                 assert row["Kind"] == "interval"
-    assert len(positions) == len(set(positions.values())) == 24
+    assert len(positions) == len(set(positions.values())) == 26
 
 
 def test_kokotsuka_wall_contacts_and_preservation():
@@ -680,6 +681,12 @@ def test_sakurajima_pit_depths_and_bounded_packages():
         assert Decimal(survey[key]["Thickness"]) == Decimal(bed["Thickness"]) == base - top
         assert (bed["Lon"], bed["Lat"]) == (survey[key]["Lon"], survey[key]["Lat"])
         assert bed["SectionCompleteness"] == ("complete" if number == 1 else "partial")
+    bunmei = sections("sakurajima-bunmei")
+    for k, bounds in (("H57", (3, 13)), ("H58", (7, 17)), ("H59", (2, 12))):
+        bed, = groups["P2-KMT" + k]
+        below, = bunmei["P3-KMT" + k]
+        assert endpoints(bed) == bounds and endpoints(survey[bed["SectionID"]]) == bounds
+        assert (bed["Lon"], bed["Lat"]) == (below["Lon"], below["Lat"])
     for bed, in (groups["I16-2701"], sections("sakurajima-bunmei")["S2-I11"]):
         assert (bed["SequenceScope"], bed["SectionCompleteness"], bed["PhaseAttribution"]) == (
             "cumulative_all", "complete", "certain")
@@ -974,7 +981,18 @@ def test_kikai_components_and_distal_markers():
         assert groups[bed["SectionID"]] == [bed]
     assert groups["KA-Y86-K2b"][0]["Thickness"] == "3"
     assert groups["KA-Y86-K2ce"][0]["Thickness"] == "1.5"
-    before = (groups.keys() - sites - {r["SectionID"] for r in pollen + kinki}
+    karimata = read(DATA / "audits/kikai-akahoya/karimata.csv")
+    assert len(karimata) == 17
+    sueyoshi = sections("sakurajima-p11")
+    for bed in karimata:
+        key = bed["SectionID"]
+        assert groups[key] == [bed] and bed["SectionCompleteness"] == "partial"
+        companion, = sueyoshi[key.replace("KA-", "P11-")]
+        assert (bed["Lon"], bed["Lat"]) == (companion["Lon"], companion["Lat"])
+    occurrences = read(DATA / "audits/kikai-akahoya/karimata-occurrences.csv")
+    assert {r["id"] for r in occurrences} == {"KA-SND2", "KA-KMTI35", "KA-KMTI47", "KA-KMTL20", "KA-KMTL37"}
+    assert groups.keys().isdisjoint(r["id"] for r in occurrences)
+    before = (groups.keys() - sites - {r["SectionID"] for r in pollen + kinki + karimata}
               - (revised - {"KA-1A-20"}) - added - walls - tenjindan - minb)
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
@@ -1063,7 +1081,7 @@ def test_kikai_components_and_distal_markers():
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
                     "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2",
-                    "KA-T82-06", "KA-Y86-N3"})
+                    "KA-T82-06", "KA-Y86-N3"} or key in {r["SectionID"] for r in karimata})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -5937,17 +5955,22 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert len(beds) == 67 + len(walls) and len(rows) == 59 + len(walls)
     tateyama = [r for r in walls if r["SectionID"].startswith("P11-TATE")]
     assert [endpoints(r) for r in tateyama] == [(21, 29), (27, 35), (21, 29)]
-    assert [endpoints(r) for r in walls if r["SectionID"].startswith("P11-SN")] == [(21, 29), (31, 38), (13, 20)]
+    sekiyama = [r for r in walls if r["SectionID"].startswith("P11-SN")]
+    assert len(sekiyama) == 14
+    assert [endpoints(r) for r in sekiyama[:3]] == [(21, 29), (31, 38), (13, 20)]
+    assert endpoints(rows["P11-SND2"]) == (19, 26)
+    karimata = [r for r in walls if r["SectionID"].startswith("P11-KMT")]
+    assert len(karimata) == 9 and endpoints(rows["P11-KMTH51"]) == (43, 53)
     assert all(rows[r["SectionID"]] == r for r in walls)
     assert len({(r["Lon"], r["Lat"]) for r in beds}) == 56 + len(walls)
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
-        {"P11-129", "P11-KIRI-T1"} | {r["SectionID"] for r in tateyama}
+        {"P11-129", "P11-KIRI-T1", "P11-SNE3"} | {r["SectionID"] for r in tateyama + karimata}
         | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT"))})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
-        "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5",
+        "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5", "P11-SNE3": "17",
     }
     assert rows["P11-129"]["Kind"] == "lower_limit"
     assert rows["P11-120"]["Phases"] == "ALL" and rows["P11-120"]["Thickness"] == "40"
