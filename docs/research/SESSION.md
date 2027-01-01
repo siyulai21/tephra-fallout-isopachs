@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Six revised fits and checks](../../data/audits/tecopa-and-field-sections.md). The two Auckland Kawakawa beds strongly affect Ōruanui. At Tapapa seek Hodder and Wilson’s original context for the 20 cm Tp layer. Both fits fall short there. Lake Tecopa station 36 only bounds the Bishop bed from above. Check the Wasco well logs next. Seek independent opening-fall exposures away from the Haramura and Kajikibori clusters.
+[Utoue and Waikato checks](../../data/audits/utoue-waikato-checks.md). Six Waikato minima move the Ōruanui tail. Check distal control before attributing the change to extra fall. The [Tapapa 1976 request](https://github.com/siyulai21/tephra-fallout-isopachs/issues/563#issuecomment-8287092829) remains pending. Keep the two mapped cuts separate. At Schurz the road log supports one gravel exposure. Seek a measured fall contact at Marble Creek before fitting.
 
 ## Session cadence
 
