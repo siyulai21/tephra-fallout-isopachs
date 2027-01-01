@@ -20,6 +20,40 @@ from empirical_isopach.visualization.deposit_maps import UNDER
 from scripts import build_catalogue as export
 
 
+def test_publication_dates_require_committed_full_history(monkeypatch, tmp_path):
+    import subprocess
+
+    monkeypatch.setattr(export, "ROOT", tmp_path)
+    with pytest.raises(SystemExit, match="full Git history"):
+        export.check_publication_dates()
+    # An archive can still verify the existing snapshot.
+    added, edited = export.catalogue_dates()
+    assert added.keys() == edited.keys() and added
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+
+    git("init", "-q")
+    table = tmp_path / "data/inputs/example-phases.csv"
+    table.parent.mkdir(parents=True)
+    table.write_text("first")
+    git("add", "data")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "input")
+    export.check_publication_dates()
+    shallow = tmp_path / "shallow"
+    git("clone", "-q", "--depth=1", tmp_path.as_uri(), str(shallow))
+    with monkeypatch.context() as patch:
+        patch.setattr(export, "ROOT", shallow)
+        with pytest.raises(SystemExit, match="full Git history"):
+            export.check_publication_dates()
+    table.write_text("second")
+    with pytest.raises(SystemExit, match="Commit registry"):
+        export.check_publication_dates()
+    git("add", "data")
+    with pytest.raises(SystemExit, match="Commit registry"):
+        export.check_publication_dates()
+
+
 def test_atlas_bootstrap_uses_local_assets():
     """The catalogue and map can start even when a third-party CDN is blocked."""
     docs = export.ROOT / "docs"

@@ -393,22 +393,41 @@ def phase_menu(payload, audit=""):
     return menu
 
 
+DATE_INPUTS = ("data/datasets.json", "data/inputs/*-phases.csv")
+
+
+def has_date_history():
+    return (ROOT / ".git").exists() and subprocess.check_output(
+        ["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True
+    ).strip() == "false"
+
+
+def check_publication_dates():
+    """Never write an index using its own previous dates as the source."""
+    if not has_date_history():
+        raise SystemExit("Publishing Atlas dates requires full Git history. "
+                         "Use a full checkout or run git fetch --unshallow.")
+    if subprocess.check_output(["git", "diff", "--name-only", "HEAD", "--", *DATE_INPUTS], cwd=ROOT):
+        raise SystemExit("Commit registry and phase-table changes before building the Atlas "
+                         "so the added and edited dates include them.")
+
+
 def catalogue_dates():
     """First registry entry and latest phase edit in the published input history."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
     # Release archives and shallow CI checkouts lack full Git history.
-    if not (ROOT / ".git").exists() or git("rev-parse", "--is-shallow-repository").strip() == "true":
+    if not has_date_history():
         events = json.loads((DOCS / "atlas-index.json").read_bytes())["events"]
         return ({e["slug"]: e["added"] for e in events},
                 {e["slug"]: e["edited"] for e in events})
     # Follow a publication merge to the parent supplying its entire input tree.
     # A merge timestamp must not change an otherwise byte-identical export.
-    phases = "data/inputs/*-phases.csv"
-    revision = git("log", "-1", "--format=%H", "--", "data/datasets.json", phases).strip()
+    registry, phases = DATE_INPUTS
+    revision = git("log", "-1", "--format=%H", "--", registry, phases).strip()
     added, edited = {}, {}
-    for line in git("log", "--first-parent", "--format=@%ct", "-U0", revision, "--", "data/datasets.json").splitlines():
+    for line in git("log", "--first-parent", "--format=@%ct", "-U0", revision, "--", registry).splitlines():
         if re.fullmatch(r"@\d+", line):
             stamp = int(line[1:])
         elif match := re.match(r'^\+\s+"slug": "([^"]+)"', line):
@@ -576,6 +595,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
     args = parser.parse_args()
+    if not args.verify:
+        check_publication_dates()
     table, sites, _, sources, tables = compile_catalogue()
     if len(table) >= 2_000_000:
         raise ValueError("Observation table exceeds size limit")
