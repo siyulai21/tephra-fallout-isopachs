@@ -62,6 +62,7 @@ SERIES = {
         "fuji-s13",
         "fuji-s17",
         "fuji-su-1",
+        "fuji-su-6",
     ),
     "Nisyros": (
         "nisyros-lower-pumice",
