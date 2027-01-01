@@ -2,12 +2,12 @@
   "cases": {
     "principal": {
       "definition": "Bishop F1–F9 fallout and undivided ash, including censored exposures, retained-host ceilings and intervals on separately cored marine beds. Exclude current deposits and identified secondary contributions.",
-      "sha256": "9ef4f3427302f54b4a650c33df21ad44dc26f22e168f20b041e937f95cb3564b"
+      "sha256": "ea996dd7cab3a3d8634e6182f2b45081198079ef8358d51e3ff9e2dc0f451ca1"
     }
   },
-  "fitting_sha256": "8505d90b840c2077328b9bb3b74b2514554bd1580f106b58cab3cf2dda05cf2c",
-  "rows_fitted": 50,
-  "distinct_fitted_coordinates": 50,
+  "fitting_sha256": "9cec69c1b68a92c9d98b2ab7aebcde2ea0c7548aa9824d4816f7a5c88b4355d4",
+  "rows_fitted": 51,
+  "distinct_fitted_coordinates": 51,
   "phase_units": [
     "F1",
     "F2",
@@ -21,10 +21,11 @@
   ],
   "ambiguous_phase_rows": [
     "WH208",
-    "WH03-546-fall"
+    "WH03-546-fall",
+    "G10-GB-fall"
   ],
   "reported_events": {
-    "lower_limit": 32,
+    "lower_limit": 33,
     "measurement": 6,
     "interval": 4,
     "upper_limit": 8
@@ -37,11 +38,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "partial": 32,
+      "partial": 33,
       "complete": 18
     },
     "phase_rows": {
-      "partial": 102,
+      "partial": 103,
       "complete": 18
     }
   },
@@ -88,7 +89,7 @@
     }
   ],
   "source_sha256": {
-    "10.1086/515937": "e0403b3ca8b6bb1ea6bd444e34020a47209b2770f267f7bac0a53719d91d0a83",
+    "10.1086/515937": "00d2e55f34df48d10bc1bfa61122cfb518f05a59bce20ae16910a76270742640",
     "10.1093/petrology/egm007": "38ee7663a4587dea5ddb7ca61c17cc7b1ab782e1999670611199f8b7a5f73f66",
     "10.3133/ofr82582": "e757aab6d20049d8bf50487a06442d6e83673d828787b10c3fdc4729730185e5",
     "10.3133/b1675": "cfd007ba8fee0e273c206d0ee6f3215fe1d1e44cdffe8fd95a8d0acbe13d6711",
@@ -126,6 +127,16 @@
     "https://npshistory.com/publications/geology/pp/554-D/sec2.htm": "d9019b0a4f478626475ba9486efca9a2bab9378017cad00e84eaec3d0803fed3",
     "https://npshistory.com/publications/geology/pp/554-D/sec3.htm": "eed6743c93ca98789640bde4ae573edcd9c5f4ab644a022409551a20e708d84c",
     "Janecke, Dorsey and Belgarde, Fig. 7, UO field guide": "385e7da135b8b9b65023ecbca908715026a15ebeeb5e7c302403d9c5c5b49864",
+    "Moutoux 1995": "b75567c082697bca00875affc29f081f14c27326742d9852337b2676ff6d023d",
+    "10.2136/vzj2004.0602": "651b5c395cc2d4a2ab6c19778b6d3a6e1f7beec8e9dae34914ae48fa100925d1",
+    "Hildreth and Fierstein, SIR 2017-5022-L": "6683acef9e14e3ad0a6a90627347af87819e8cfd989c7dd8b7cb996fab12c06a",
+    "Smithsonian Contributions 33, SCES-0033.pdf": "3dd965125b389c92192db46325cafe52c7232c56249a01fcde019967bf44f640",
+    "https://www.fop.cascadiageo.org/pacific_cell/1991/fop_1991.pdf": "b937c513f9efb616b289b484504449b7b00c7badcd03df7d9397727ebd9c2c2a",
+    "10.1029/2009GC002834 (author page 251433859, extracted article text paragraphs 16 through 18)": "aaa373553b48c94ebe3355e808d5cd81dd47e6dfc6b126eeb8e4a7ec86accb00",
+    "https://www.fop.cascadiageo.org/pacific_cell/2001/death_valley/ofr-01-0051.pdf": "1b4a31e724e05fa1971da2cdf973d580f55480d538ed1784850b377181e21045",
+    "https://www.fop.cascadiageo.org/pacific_cell/2005/FOP_2005.pdf": "fca200564f2be4a5b513287d932650683d67e44c710680d8183eb1f9cd76a9e9",
+    "https://www.fop.cascadiageo.org/pacific_cell/2010/FOP2010guide.pdf": "ff9587bf2d11cdf877c6247635f32a5ac1d20bae02db6c0109b0997ebd317643",
+    "https://www.fop.cascadiageo.org/pacific_cell/2026/2026_pac_cell_FOP_guidebook.pdf": "b61573bdc1b6219585f9c553224605fcd32c5aac0ad1bf60030ff66c4b95d5af",
     "10.1130/0-8137-2365-5.251": "f1827504392e080478635f690838001092c48d47b987eefe0e9cca3ff63d2f81",
     "Lutz et al. (2006), 10.1130/B25946.1, UO author copy": "0a60f0d0c15d542314e2753c19021396c8887b848185095f23fb041f699a6498",
     "https://www.osti.gov/servlets/purl/59625": "e228c59bc0322b584e62c1f3e8848fa1f40b7b4ce7a390af15926f1136e4bac1",
@@ -165,11 +176,11 @@
     "https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27CA270220N0070E0SN290%27&outFields=%2A&outSR=4326&f=geojson": "7eb147becb1ec844d6cb14a5420371dd26513cbf19a404aac3fd74de7655179d"
   },
   "files": {
-    "inputs/bishop-tuff-reported.csv": "9ef4f3427302f54b4a650c33df21ad44dc26f22e168f20b041e937f95cb3564b",
-    "inputs/bishop-tuff-phases.csv": "833804e1effba72324159643369a22ea328537ed81ae35271d00462cd103268b",
-    "audits/bishop-tuff/register.csv": "c0dcccc1beefdd33c9a215e7eebc40be29a1f82819a4e9f0e8c15d8e0120ab65",
+    "inputs/bishop-tuff-reported.csv": "ea996dd7cab3a3d8634e6182f2b45081198079ef8358d51e3ff9e2dc0f451ca1",
+    "inputs/bishop-tuff-phases.csv": "7ae9952cb87ad958f640dcd8840f2726619e6161d029462cbbf84c2326d7a4e6",
+    "audits/bishop-tuff/register.csv": "1254f51f3f4517b45e26c9dad44f878257e69b82d62b5a5491dfc9993c9e1bff",
     "audits/bishop-tuff/cowan.png": "67c0fe963581249ded0dfb2d0c93c43d2780caf881dae1cf407b5f9d076f8503",
-    "audits/bishop-tuff/archive-sites.json": "9d3aa8c7e3f3d8200d7fd07a5ba5553653f8227d6d6c3d9f6f1e02a97424b27c"
+    "audits/bishop-tuff/archive-sites.json": "166832b6d0852988ae28b1524dc28746c9cbe5e1f07f45451101f1ee3201c858"
   },
   "saltair_crosswalk": "10.3133/b1675, Plate 2, Table 1, Salt Lake entry 43. Checked 57P133, 197 m and approximately 30 cm directly against the pocket sheet and the locality against 10.3133/ofr82582 scan leaf 39.",
   "prior_ventura_register": {
