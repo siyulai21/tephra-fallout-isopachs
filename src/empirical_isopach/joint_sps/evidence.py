@@ -386,10 +386,12 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
     Minimum seeds are off for publication. Research modes "direct" and
     "anchored" initialize the ordinary joint optimization. "conditional"
     can add a missing excess only after the original sparse-bed accounting.
+    "regularized" can also replace one sparse pool with a common remainder.
     """
-    if minimum_seeds not in {"off", "direct", "anchored", "conditional"}:
+    post_fit = minimum_seeds in {"conditional", "regularized"}
+    if not post_fit and minimum_seeds not in {"off", "direct", "anchored"}:
         raise ValueError("Unknown minimum seed policy")
-    if minimum_seeds == "conditional" and not known_beds:
+    if post_fit and not known_beds:
         raise ValueError("Conditional excess needs sparse-bed accounting")
     prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude,
                            named_directional=named_directional)
@@ -401,7 +403,7 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
     if named:
         _, base = fit.assemble(table, *prepared,
                                published_km3=single.volume_km3 if single else None,
-                               minimum_seeds="off" if minimum_seeds == "conditional" else minimum_seeds)
+                               minimum_seeds="off" if post_fit else minimum_seeds)
         joint, decisions["joint"] = refine(base, table, sections)
         if base.sharing is not None:
             decisions["joint"]["shape_sharing"] = base.sharing
@@ -409,12 +411,13 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
             from . import known
             joint, beds, status = known.complete(table, sections, base, joint,
                                                 exclude=exclude, confirmed=confirmed)
-            if minimum_seeds == "conditional":
-                from .minimum import conditional
-                joint, result = conditional(table, sections, mesh, joint, beds)
+            if post_fit:
+                from . import minimum
+                update = minimum.conditional if minimum_seeds == "conditional" else minimum.regularized
+                joint, result = update(table, sections, mesh, joint, beds)
                 decisions["joint"]["minimum_seeds"] = result
-                if result == "added":
-                    status = "conditional excess from positive lower bounds"
+                if result in {"added", "replaced pool"}:
+                    status = f"{minimum_seeds} excess from positive lower bounds"
                     decisions["joint"]["shape_sharing"] = joint.sharing
             decisions["joint"]["sparse"] = known.description(joint, beds, status, table)
     return sections, single, base, joint, decisions

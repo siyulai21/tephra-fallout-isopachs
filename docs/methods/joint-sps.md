@@ -136,3 +136,34 @@ Full-register conditional additions passed the contour screen without new flagge
 - Nisyros Upper Pumice reaches 12.816 km³. About 71% of the extra volume lies beyond the join. This addition qualified only in the full fit.
 
 Keep these as research scenarios. The current atlas, volume estimates, input registers and publisher defaults are unchanged.
+
+### Directional regularization of missing excess (development only)
+
+Use `minimum_seeds="regularized"` to test a narrower question. Can the positive lower bounds recover missing fallout while preserving every named phase and previously fitted unassigned map? Apply one rule to all registers. First run the publication fit including sparse-bed accounting. Where no excess exists, recompute positive residuals on **final named fields** with the direct policy. Require at least one eligible open minimum and ordinary spatial support. If a sparse pool exists, compare it with one shared remainder that must still carry the sparse floors. Never add the two. The whole-section field supplies a volume prior only.
+
+Fit SPS to those residuals with directional support. To limit off-axis spread, use distinct nonvent positive locations $x_i$ in the vent-centred equal-area coordinates of the polar mesh. Put $n$ equal to their count, $S=\sum_i x_i x_i^T$, $Q=(S+I\,\mathrm{tr}(S)/(2n))/(n+1)$ and $m=\sum_i x_i/(n+1)$. This adds one isotropic contribution with the empirical mean squared range and zero displacement. Multiply the native thickness at $x$ by
+
+$$
+\exp\left[-\tfrac12\left(\sqrt{x^T Q^{-1} x}-x^T Q^{-1}m\right)\right].
+$$
+
+The bracket is positive away from the vent because $Q-mm^T$ is positive definite. The penalty is continuous and increases linearly in log thickness along each ray. It favours directions and lengths represented in the residual sites without encoding unsampled locations as zero thickness. Directional sampling bias remains possible. The half-strength is a development choice. Recompute the support screen and segmented continuation on this attenuated map. Sparse and short brackets are eligible and deserve explicit review.
+
+Fit one log volume against the original training events, including complete-section ceilings and sparse reservations. Use a Gaussian penalty with scale $\log(1.25)$ on the log ratio of joint to same-fold whole-section volume, centred at zero. Cap the total at twice the reference under the default factor. Require lower unpenalized training loss on comparable events than for the incumbent. Where a sparse bed has no previous prediction, include its local constraint in estimation but compare the section terms only. Retain the incumbent when support, volume room, a resolved join or improvement is missing.
+
+#### Paired comparison on the registers at `b11756d`
+
+All 58 joint fits, including the three revised by #590, used the same splits and mesh settings as above. Refit the published controls and check against their registered volumes and validation summaries. Mean absolute natural-log distance to the allowed interval is lower for better predictions.
+
+| Held-out target | Matched | Published | Direct | Regularized |
+| --- | ---: | ---: | ---: | ---: |
+| Spatial blocks, sections | 7,286 | 0.58528 | 0.53846 | 0.53733 |
+| Distal quarter, sections | 1,920 | 1.01775 | 0.98277 | 0.97011 |
+| Spatial blocks, packages | 5,725 | 0.74390 | 0.74247 | 0.74390 |
+| Distal quarter, packages | 692 | 0.73886 | 0.73725 | 0.73886 |
+
+Regularization improved 8 of 57 scorable block means and 5 of 56 distal means. None increased. Individual section losses rose at 14 block and 3 distal targets. Package predictions and availability were identical to publication. Block error fell 28.1% on minima and 1.5% on measured sections. Excluding Askja and Sunset Crater leaves gains of 2.48% and 1.86% on block and distal sections. In a further leave-one-compass-quadrant-out check after choosing the rule, section error fell from 0.83391 to 0.79150 over 6,381 pairs. Cordón Caulle worsened from 1.738 to 1.828 when averaged over quadrants. Holding out the southeast left only 29 readings to train on. This check reuses the development eruptions.
+
+All 171 named maps and 31 existing excess maps stayed fixed. The 51 unchanged joint sums include Kikai and Hudson. On the seven additions, 65 resolved excess contours across the union of displayed levels and thin checks each enclosed the vent in one loop. No inward turns of 20° or more were detected at the three review scales. Eight Askja contours had outward tip turns exceeding 90° at the 5% scale only. They are smooth elongated ends on inspection, including at finer resolution, with uncertain distal reach. Cape Thera never reaches the direct trial’s 256 cm level. Upper Scoriae 1 shifts the 0.5 cm residual reach from 1,132 km southwest to 530 km east-southeast.
+
+Keep the experiment separate from publication. Askja and Sunset Crater each have one bounded positive location alongside 42 and 48 minima respectively. Sunset replaces the conditional pool and hits the volume ceiling. Omitting each lone bounded position still yields an addition, with refitted joint totals of 1.016 and 1.267 km³ respectively. The other five additions disappear if all their bounded positive sites are omitted. Nisyros Upper Pumice only qualifies in the full register. Spatial prediction of lower bounds gives limited evidence for absolute volume, distal extent or phase attribution.

@@ -129,3 +129,59 @@ def test_conditional_fit_changes_only_the_missing_component():
     assert new.components[-1].terminal["thinner_sites"] > 0
     np.testing.assert_allclose(new.log_components(table.data.xy)[:, :-1], ref.log_components(table.data.xy),
                                rtol=0., atol=0.)
+
+
+def test_regularized_distance_is_directional_positive_and_frame_invariant():
+    from src.empirical_isopach.joint_sps.minimum import _distance
+
+    xy = np.array([[1., 0.], [2., 0.], [3., 0.]])
+    rays = np.array([[1., 0.], [-1., 0.], [0., 1.], [0., -1.]])
+    d = _distance(xy, rays)
+    assert 0. < d[0] < min(d[1:]) and d[2] == d[3]
+    angle = .27
+    rot = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    np.testing.assert_allclose(_distance(8. * xy @ rot, rays @ rot) * 8., d)
+    np.testing.assert_allclose(_distance(np.vstack((xy, xy[:1], [0., 0.])), rays), d)
+    with pytest.raises(ValueError, match="nonvent"):
+        _distance(np.zeros((3, 2)), rays)
+
+
+def test_regularized_preserves_named_shapes_and_existing_excess():
+    from src.empirical_isopach.joint_sps import evidence, minimum
+
+    table = sparse_stack()
+    with pytest.raises(ValueError, match="sparse-bed"):
+        evidence.reconstruct(table, known_beds=False, minimum_seeds="regularized")
+    _, _, _, ref, _ = evidence.reconstruct(table, resolution=(161, 240))
+    _, survey, _, new, decision = evidence.reconstruct(table, resolution=(161, 240), minimum_seeds="regularized")
+    assert decision["joint"]["minimum_seeds"] == "added"
+    assert ref.volume_km3 < new.volume_km3 <= survey.volume_km3 * new.factor * (1 + 1.e-10)
+    assert new.owners == ref.owners + (templates.EXCESS,)
+    assert new.components[-1].observations.reported_minimum.any()
+    np.testing.assert_array_equal(new.log_components(table.data.xy)[:, :-1], ref.log_components(table.data.xy))
+    same, why = minimum.regularized(None, None, None, new, None)
+    assert same is new and why == "existing excess"
+    # The lower bounds from the deleted sites cannot leak into a training fold.
+    _, _, _, reduced, d = evidence.reconstruct(table.select(table.data.row_ids < 16),
+                                                resolution=(161, 240), minimum_seeds="regularized")
+    assert d["joint"]["minimum_seeds"] == "insufficient positive support"
+    assert templates.EXCESS not in reduced.owners
+
+
+def test_regularized_does_not_double_count_or_discard_a_better_pool():
+    from src.empirical_isopach.joint_sps import evidence, known, minimum
+
+    table = sparse_stack()
+    sections, _, _, model, _ = evidence.reconstruct(table, resolution=(161, 240))
+    mesh = templates.Mesh(table.data, table.vent[1], (161, 240))
+    beds = known.inventory(table, model.owners)
+    pool = replace(model.components[0], name=known.POOL, owner=known.POOL)
+    pooled = replace(model, components=model.components + (pool,), offsets=np.r_[model.offsets, -36.])
+    result, status = minimum.regularized(table, sections, mesh, pooled, beds)
+    assert status == "replaced pool"
+    assert result.owners == model.owners + (templates.EXCESS,)
+    assert result.components[0] is model.components[0]
+    good = replace(result.components[-1], name=known.POOL, owner=known.POOL)
+    incumbent = replace(result, components=model.components + (good,))
+    unchanged, status = minimum.regularized(table, sections, mesh, incumbent, beds)
+    assert status == "no training gain" and unchanged is incumbent
