@@ -1,0 +1,71 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "All primary Rungwe Pumice fallout, from the graded opening through the sustained Plinian fall.",
+      "sha256": "a7641a824c04fcd299e79b9b31e52cfebf01f43ca76f872f3c9ff260eb8de051"
+    }
+  },
+  "fitting_sha256": "994333c427c550982d5ab8e8bee433a54fe3b8b3adae3449826677112cf38273",
+  "rows_fitted": 86,
+  "distinct_fitted_coordinates": 86,
+  "phase_units": [],
+  "ambiguous_phase_rows": [],
+  "reported_events": {
+    "measurement": 76,
+    "lower_limit": 10
+  },
+  "vent_lonlat": [
+    33.65795,
+    -9.1147
+  ],
+  "vent_basis": "Central summit triangle of Fig. 11, proxy for unknown outlet",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 76,
+      "partial": 10
+    },
+    "phase_rows": {
+      "complete": 76,
+      "partial": 10
+    }
+  },
+  "source_sha256": {
+    "10.1007/s00445-011-0486-8": "d9dbcba08740d417d6c424fd7fafaae70903b5f3c04266a64ed9e5bcc904d101",
+    "10.1016/j.jafrearsci.2011.11.005": "59bbea844bccc7c76b67cc72a18ec95237abaf7af1116427bc5241610c465cbf",
+    "10.30909/vol/bain7754": "5abb7f754d05cc83326bec9759c4a7d149951bd9b62fadc9295ab43d6d7c6ee2",
+    "10.1016/j.quascirev.2018.07.038 accepted": "2e3af240f99476cabb8b4e132f75b0f77a23c722616bcf172d1325ab7d5f4a19",
+    "masoko2006-noaa.txt": "7d070b09a8a6e947d8a9a7ae1c2e7a8a5e5b83911f2e9d621a1d1eb154540045",
+    "malawi2002-m98-1p-noaa.txt": "4870ec1d9c4908c7e66cc09c1f514c627b9efa05d82b03de6267d1cccb8c70c8",
+    "malawi2002-m98-2p-noaa.txt": "606f3b8500bb164957c06133b6cd04ae92633fe0487aa5a3731d629471c8deed",
+    "3503-1_BulkSample_RP.xlsx": "e0359b557e9a308265ff6ab5a9ecf32112fc2b155ec08eb7091961d2c7972c6d",
+    "3503-2_InSitu_MIs-xtals_RP.xlsx": "ab55c507e3d318c0b5638686a54af5e50271fd31366f3a6976f722ad14d81752",
+    "malawi2005-noaa.txt": "bbcadda5da707584435006d86764aedd51dd2d17545dadb45a4a6196dd0957c3"
+  },
+  "registration": {
+    "fig11": [
+      [
+        0.0008578164223484022,
+        1.7945947948794228e-06,
+        33.41012064154475
+      ],
+      [
+        1.7131361725951576e-06,
+        -0.0008528782676225262,
+        -8.94717662900343
+      ]
+    ],
+    "triangle": [
+      288.5,
+      197
+    ]
+  },
+  "files": {
+    "inputs/rungwe-pumice-reported.csv": "a7641a824c04fcd299e79b9b31e52cfebf01f43ca76f872f3c9ff260eb8de051",
+    "inputs/rungwe-pumice-phases.csv": "8735f1248fd1f098e94dcf44905c172541b634ad5d45a5bd38ade3761353bc34",
+    "inputs/rungwe-pumice-fitting.csv": "994333c427c550982d5ab8e8bee433a54fe3b8b3adae3449826677112cf38273",
+    "audits/rungwe-pumice/marks.csv": "8d09ac317d2737349566d19ca70dc51a3f1321db2f7f3360ec32af9b0b26868b",
+    "audits/rungwe-pumice/controls.csv": "3bb38e09900ae8c90b0250a9d6de7d1fef453c099bd163d6e597d7fafe499598",
+    "audits/rungwe-pumice/archive-sites.json": "0116518c867e030baca9d58f3cb8a48d99479458f26513442712016c33b209b2"
+  }
+}
