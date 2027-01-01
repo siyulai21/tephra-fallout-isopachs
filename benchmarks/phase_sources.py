@@ -38,6 +38,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/kachess-klamath.csv",
     DATA / "sources/mazama/crowsnest.csv",
     DATA / "sources/mazama/oregon-mantles.csv",
+    DATA / "sources/mazama/foit-1993.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -2382,6 +2383,10 @@ def calbuco_survey(phases):
             basis = "Lake core bed" if row["Kind"] == "measurement" else "Mixed lake bed"
             date = "February 2017" if key == "C20-CA1-C-T70" else "April 2016"
             qualifier = row["Reference"].split("195–196. ", 1)[1]
+        elif key == "D18-MR":
+            basis = "Upper ash above stony fill in four soil pits"
+            qualifier = ("Single 3–5 cm plot estimate. Photographic dimensions include 2.5 and 6 cm. "
+                         "Probable attribution, uncertain preservation.")
         elif key == "D18-TOT90217-T5":
             basis, date = "Lake core after extrusion", "February 2017"
             qualifier = "0–2 cm gray ash at the core top. Surface recovery uncertain."

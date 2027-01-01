@@ -1,20 +1,20 @@
 {
   "cases": {
     "principal": {
-      "sha256": "50844bcba88d09c323884bbc240657b524b5378b5f85b9693cdc2ef62346b552",
-      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates. C32 is a possible match to the undivided B–D measurement at CB20, Paso Cardenal Samoré. Includes interpreted ranges for the undivided CHF12 columns at P5, P14 and P16."
+      "sha256": "5b7dd4839ff106f7edf727a9901a2ebea4bb67d6eda0676813d3cd4d5cb9a0a3",
+      "definition": "Primary falls of 22–23 April 2015, including a measured bed at Lago Huechulafquen and two conditional ceilings on ash in mixed beds at Huaca Mamuil and Carirriñe. No separate thickness for 30 April. Include the preserved 2015 ash at Cayutué. Include the four beds at P6 and five undivided CHF12 station depths. Seven questioned field thresholds at CAL073–079 replace nominal half-millimetre estimates. C32 is a possible match to the undivided B–D measurement at CB20, Paso Cardenal Samoré. Includes interpreted ranges for the undivided CHF12 columns at P5, P14 and P16. Includes a conditional 3–5 cm plot range at Plaza Mis Retoños (D18-MR)."
     }
   },
   "accounts": "audits/calbuco-2015/VALLE_ULMOS.md",
   "previous_audit": "audits/calbuco-2015/ensenada-provenance.json",
   "previous_revision": "ecd19d9b042d6d702d07dd120a3fc203e53c2bfb",
   "phase_register": "inputs/calbuco-2015-phases.csv",
-  "phase_sha256": "a482f83ce19e410998283550099bd831424e706108ed126d06793ce8eefe9b45",
-  "fitting_sha256": "ec168e87c9787ffc7f782e287a647ed7dbecb2a01a56ffbb174a74e6da2ce53d",
-  "rows_fitted": 283,
-  "distinct_fitted_coordinates": 283,
+  "phase_sha256": "cb3cc9365ec6ff9002ee1395d1060d60e8c5cddb43593efe87233ee87373614c",
+  "fitting_sha256": "7f4ca0ba4cb98cba9013752d3fbbaefa5984760347d034a3e606385c169ad4d9",
+  "rows_fitted": 284,
+  "distinct_fitted_coordinates": 284,
   "reported_events": {
-    "interval": 57,
+    "interval": 58,
     "measurement": 202,
     "lower_limit": 8,
     "upper_limit": 16
@@ -22,15 +22,15 @@
   "acknowledgement": "Contains data supplied by UKRI.",
   "section_completeness": {
     "sections": {
-      "complete": 274,
+      "complete": 275,
       "partial": 9
     },
     "phase_rows": {
-      "complete": 355,
+      "complete": 356,
       "partial": 9
     }
   },
-  "phase_rows": 364,
+  "phase_rows": 365,
   "archive_records": 48,
   "source_document_sha256": {
     "Cottet (2020), UNLP, doi:10.35537/10915/100076, Documento_completo.pdf": "3f68452e1b176855f5486954439ad1c3fcb3f8f4f80a0b505bc6ae7ef011dd81",
@@ -65,7 +65,9 @@
     "González et al. (2020), UNRN 20.500.12049/8290, public extract": "0c74086e120724aa020bca2bed45aa4d1db8f6417b8750ff76c544f4fac9cd3c",
     "Vaamonde et al. (2017), UNRN 20.500.12049/5691": "3a9a68ac1a2d292ea17a0e49d80f2ca723a8b71c80a7e72e2a64d0bccabd05b9",
     "Vaamonde et al. (2022), UNRN 20.500.12049/11586": "c1b9c3e386bafdd672803a5ade4078128f31bc1512cd1790ce190bdb9e4bb65f",
-    "Georef Argentina, localidades?nombre=piedra%20del%20aguila&provincia=neuquen": "0a4fcc1975a06076a0bc49217780b8b704ae78ff2b2b1c598e273a21de4f6eda"
+    "Georef Argentina, localidades?nombre=piedra%20del%20aguila&provincia=neuquen": "0a4fcc1975a06076a0bc49217780b8b704ae78ff2b2b1c598e273a21de4f6eda",
+    "Domínguez (2018), Comahue uncomaid/15501, Dominguez Carla.pdf": "87c7ff4bf8a0e516c6aee2baa2f9b9ca796386305194677e4ebab065ca9d370c",
+    "Georef Argentina, Pire Mahuida y Vidal Perez, localidad 58049010, 1 January 2027": "cfb27df727e5cf3110c13adfcff0d0106ad7417eada6a8328a01c6be09d94f6b"
   },
   "source_sha256": {
     "audits/calbuco-2015/ensenada-provenance.json": "6397d9de5225d90f001f988553a33c5850c4bd37124f19283165658f1f7b5ae3",
@@ -83,11 +85,11 @@
     "audits/calbuco-2015/romero-provenance.json": "00c0c853bbcf9c8df2042b078c5ec62b0bda775c7f0a6071c5c14c02b504cb0e"
   },
   "files": {
-    "inputs/calbuco-2015-huechulafquen-reported.csv": "50844bcba88d09c323884bbc240657b524b5378b5f85b9693cdc2ef62346b552",
-    "inputs/calbuco-2015-huechulafquen-fitting.csv": "ec168e87c9787ffc7f782e287a647ed7dbecb2a01a56ffbb174a74e6da2ce53d",
-    "inputs/calbuco-2015-phases.csv": "a482f83ce19e410998283550099bd831424e706108ed126d06793ce8eefe9b45",
+    "inputs/calbuco-2015-huechulafquen-reported.csv": "5b7dd4839ff106f7edf727a9901a2ebea4bb67d6eda0676813d3cd4d5cb9a0a3",
+    "inputs/calbuco-2015-huechulafquen-fitting.csv": "7f4ca0ba4cb98cba9013752d3fbbaefa5984760347d034a3e606385c169ad4d9",
+    "inputs/calbuco-2015-phases.csv": "cb3cc9365ec6ff9002ee1395d1060d60e8c5cddb43593efe87233ee87373614c",
     "audits/calbuco-2015/archive-huechulafquen.json": "1c3797a73dc4ee9222b63ea9c00edfd87ecd1ce4c522b97a14741f0ef68b011c",
-    "audits/calbuco-2015/forest-soils.csv": "6083fa37127e0ed5a99b996fb7f4b1f0615061d8c1f56e050403b987e3f45581"
+    "audits/calbuco-2015/forest-soils.csv": "b92c88f10a6152b488d4152465ddbbaea6f2f7041c53f9c7d609a6b739017e2f"
   },
   "section_counts": {
     "complete": 274,
@@ -138,5 +140,11 @@
     "phase_sha256": "c72d08a79b1cea4a173ce85bc7fb654c68b986a9a9dbf1967d2d7bbd3a2ef678",
     "survey_sha256": "983fdd642478c6ff3d758ddb0889ec6251d2971506071a0de1413dbce0e70b89",
     "fitting_sha256": "90250cfb6eacd7281dbc1f7f9bd1a0cdb4f3e0bdeca6cbead1ddc1148ebfaba7"
+  },
+  "mis_retonos_control": {
+    "revision": "089b76367bad07b7ac1077dc459d3c5aa90ce4ce",
+    "phase_sha256": "a482f83ce19e410998283550099bd831424e706108ed126d06793ce8eefe9b45",
+    "survey_sha256": "50844bcba88d09c323884bbc240657b524b5378b5f85b9693cdc2ef62346b552",
+    "fitting_sha256": "ec168e87c9787ffc7f782e287a647ed7dbecb2a01a56ffbb174a74e6da2ce53d"
   }
 }

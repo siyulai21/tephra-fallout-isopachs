@@ -1,11 +1,11 @@
 {
   "cases": {
     "principal": {
-      "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded.",
-      "sha256": "99a9e42c5197fcd022f538e2958dffe46f29f7849ee979d99cbc931179a0ac4d"
+      "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded. Use the two lower Glacier Peak remnants at Marys Pond as conditional minima in centimetres from Foit et al. (1993), retaining the complete fen bed separately.",
+      "sha256": "622008dc2352ff47634e9c68fc7756c24fdb10f609b0cfbf0dbff8e30ebc25f8"
     }
   },
-  "fitting_sha256": "7a158751cd8ebe72325b35462075f0f9ac0dec01313a6ec11cee0c7a4131c5a6",
+  "fitting_sha256": "3b73d3b921c2187a06f62f0527642d708973dadd3e4b8fc0087b45f0659f5315",
   "rows_fitted": 63,
   "distinct_fitted_coordinates": 61,
   "reported_events": {
@@ -177,23 +177,27 @@
     "Kuehn et al. 2009, ResearchGate 223566586 full text HTML": "ca5bbf9fe191ea17a58becf455f48eee3f0bb4bd93f50578092ae9b8a5d41cfc",
     "Tabor and Crowder 1969, USGS PP 604, NPS sec3c.htm": "0949707c4f52fd9376b4f6a1c3a464806e96e2420f9f7107c39503bab53b312b",
     "Alberta Township System layer 20 at S1 no. 5": "420d5df00904c897dd325335c1c96c5a584bc41e7e172e04fbae351cda52faa0",
-    "Alberta Township System layer 20 at -110.695,49.390": "13e9546a11e153e8ed28feb1ed72c7ab1bb7c1b3266da94f298671f29b1dda60"
+    "Alberta Township System layer 20 at -110.695,49.390": "13e9546a11e153e8ed28feb1ed72c7ab1bb7c1b3266da94f298671f29b1dda60",
+    "Foit et al. 1993, 10.1139/e93-042": "30ab996f53cd79b13cbac37dfbb1edc1721cb2422940175eb669f738b4267c08",
+    "GNIS DomesticNames_MT_Text.zip": "50eb60d88d04e1c4519719a5c0bc6649903643711bbbb59c33d6d46136d28920",
+    "USGS EPQS Marys Pond GNIS 786910": "aecc5e4f50d089dcff32fe7c324b20496c715798187fc18d7e2b04f3e3985ac4",
+    "USGS EPQS S1 no. 51": "3529b043d59cc25a23a89b3f19ca651ba5061aa796e9a89dca0b66fd9b16341e"
   },
   "files": {
-    "audits/glacier-peak-g/stations.csv": "462bdae46bd8acaf94bd593858c5adfa961cf9db005ba3ec455057b873f92258",
+    "audits/glacier-peak-g/stations.csv": "cfeb8cafb42d5e73f356d65dd85c6fcc8b9fe6bf523293aa836c6faf3955bc15",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
     "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
     "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
     "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b",
-    "inputs/glacier-peak-g-moss-reported.csv": "99a9e42c5197fcd022f538e2958dffe46f29f7849ee979d99cbc931179a0ac4d",
-    "inputs/glacier-peak-g-moss-fitting.csv": "7a158751cd8ebe72325b35462075f0f9ac0dec01313a6ec11cee0c7a4131c5a6",
-    "inputs/glacier-peak-g-phases.csv": "f721f2e39748a91882fb5217faf40cf03de565f86f86f4679050d828bb7d9d38"
+    "inputs/glacier-peak-g-moss-reported.csv": "622008dc2352ff47634e9c68fc7756c24fdb10f609b0cfbf0dbff8e30ebc25f8",
+    "inputs/glacier-peak-g-moss-fitting.csv": "3b73d3b921c2187a06f62f0527642d708973dadd3e4b8fc0087b45f0659f5315",
+    "inputs/glacier-peak-g-phases.csv": "31380977769349cd35c8391d1bfd0b9c835db5ceb5fa343cd9e1764a08dced14"
   },
   "accounts": "audits/glacier-peak-g/README.md",
   "previous_audit": "audits/glacier-peak-g/provenance.json",
   "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
   "phase_register": "inputs/glacier-peak-g-phases.csv",
-  "phase_sha256": "f721f2e39748a91882fb5217faf40cf03de565f86f86f4679050d828bb7d9d38",
+  "phase_sha256": "31380977769349cd35c8391d1bfd0b9c835db5ceb5fa343cd9e1764a08dced14",
   "prior_smith_draw": {
     "inputs/glacier-peak-g-moss-reported.csv": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792",
     "inputs/glacier-peak-g-moss-fitting.csv": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",
@@ -208,5 +212,15 @@
     "inputs/glacier-peak-g-phases.csv": "2188c029c25265461212388782999d67c19222aa8406ff3d40caaba6b0a08d90",
     "audits/glacier-peak-g/moss-provenance.json": "a3ff88016a6c1f03eeaf409d4f555738205742ebe9a97f81b3f20ac2ecfaeb9d",
     "revision": "dbc10275573069bf345b093233acec2e75f64f49"
+  },
+  "prior_marys_pond": {
+    "revision": "089b76367bad07b7ac1077dc459d3c5aa90ce4ce",
+    "files": {
+      "audits/glacier-peak-g/stations.csv": "462bdae46bd8acaf94bd593858c5adfa961cf9db005ba3ec455057b873f92258",
+      "inputs/glacier-peak-g-moss-reported.csv": "99a9e42c5197fcd022f538e2958dffe46f29f7849ee979d99cbc931179a0ac4d",
+      "inputs/glacier-peak-g-moss-fitting.csv": "7a158751cd8ebe72325b35462075f0f9ac0dec01313a6ec11cee0c7a4131c5a6",
+      "inputs/glacier-peak-g-phases.csv": "f721f2e39748a91882fb5217faf40cf03de565f86f86f4679050d828bb7d9d38",
+      "audits/glacier-peak-g/moss-provenance.json": "95cf368cb48dd5440b405dd9aed1a8af09b3fdc874ae397ca36444016295bd5a"
+    }
   }
 }

@@ -989,6 +989,19 @@ def test_kikai_components_and_distal_markers():
     assert all(r["SectionCompleteness"] == "partial" and r["Kind"] == "interval"
                for r in excavations)
     osumi.extend(excavations)
+    ichiki = read(DATA / "audits/kikai-akahoya/ichiki.csv")
+    assert len(ichiki) == 25 and len({r["SectionID"] for r in ichiki}) == 14
+    assert endpoints(groups["KA-ICHIKI-B"][0]) == (20, 40)
+    assert [endpoints(b) for b in groups["KA-NT2-28"]] == [(8, 18), (24, 34)]
+    for cell in range(31, 39):
+        ash, = p14[f"P14-NT2-{cell}"]
+        pair = groups[f"KA-NT2-{cell}"]
+        assert [r["Phases"] for r in pair] == ["A0+A1+A2+A3+A4a+A4b", "D"]
+        assert {(r["Lon"], r["Lat"]) for r in pair} == {(ash["Lon"], ash["Lat"])}
+        assert all((r["SectionCompleteness"] == "partial") == (cell in {32, 33, 34})
+                   for r in pair)
+    assert expanded_rows("sakurajima-satsuma")["P14-NT2-32"]["Limit_cm"] == "7"
+    osumi.extend(ichiki)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -1155,7 +1168,9 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    covered = {"KA-NAGA1", "KA-NAGA2"} | {
+    covered = {"KA-NAGA1", "KA-NAGA2", "KA-ICHIKI-B"} | {
+        f"KA-NT2-{cell}" for cell in (28, 29, 30, 31, 35, 36, 37, 38)
+    } | {
         "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
     }
     assert {k for k in revised if groups[k][0]["SectionCompleteness"] == "complete"} == covered
@@ -1828,14 +1843,14 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
+    ("calbuco-2015", {"D18-MR", "CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
                        "M-EN02", "TEPU-T5", "RO21-P5", "RO21-P14", "RO21-P16", "RO21-P6", "RO21-C30", "RO21-C34", "RO21-C35",
                        "RO21-E03", "RO21-E04", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
-    ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+    ("mount-st-helens-1980", {"MSH-H80-NP", "MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE", "MSH-AND84-W7", "MSH-MFB83-GM",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
@@ -2155,7 +2170,8 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     assert len(rows) == len(survey) == len(phases)
     assert survey["CAY17"]["Thickness"] == "5" and survey["CAY17"]["Measurement_date"] == "March 2017"
     assert (survey["CAY17"]["Lon"], survey["CAY17"]["Lat"]) == ("-72.289949441", "-41.266228083")
-    assert "D18-MR" not in survey
+    assert endpoints(survey["D18-MR"]) == (3, 5)
+    assert endpoints(phases["D18-MR"][0]) == (3, 5)
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
@@ -6418,7 +6434,8 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     assert total[inventory["120"]]["Limit_cm"] == "0.1"
     cores = [total[inventory[k]] for k in ("51-1", "51-2", "51-f")]
     assert len({(r["Lon"], r["Lat"]) for r in cores}) == 1
-    assert [r["Limit_cm"] for r in cores] == ["2", "5", ""]
+    assert {(r["Lon"], r["Lat"]) for r in cores} == {("-114.3506096", "46.7037686")}
+    assert [r["Limit_cm"] for r in cores] == ["0.2", "0.5", ""]
     assert cores[-1]["Thickness"] == "0.4"
     assert {k for k, v in groups.items() if v[0]["SectionCompleteness"] == "partial"} == {
         inventory["51-1"], inventory["51-2"], "M14-TU1", "BE82-G01", "BE82-G02"}

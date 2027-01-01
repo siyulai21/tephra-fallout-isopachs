@@ -14,7 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Tecopa, Waikato and Kyushu checks](../../data/audits/tecopa-kyushu-checks.md). Reheis B15 supplies 20–30 cm. Fit B7 at 80–125 cm from both contacts. Its ripples belong to younger ash. Check independent sections for the strong local contrast and sensitivity to focusing. The 1976 Gibbs logs resolve the Tapapa lead. Compare independent east Kyushu sections against the Kanoya intervals before extending the Satsuma fan.
+[Marys Pond, Kyushu and distal sites](../../data/audits/marys-pond-kyushu.md). Foit et al. (1993) give Glacier Peak G minima of 2 and 5 mm. The revised volume falls from 31.34 to 22.38 km³, with better block and worse distal prediction. Check independent evidence for the G/B split. Seek additional profiles near Kearns Basin, Junín and Pullman where the regional estimates miss local observations. The new I/J cuts share one wall.
 
 ## Session cadence
 
