@@ -933,6 +933,12 @@ def test_kikai_components_and_distal_markers():
     assert "KA-KAJI" not in groups
     osumi = [r for r in osumi if r["SectionID"] != "KA-KAJI"]
     osumi.extend(read(DATA / "audits/kikai-akahoya/kajikibori.csv"))
+    haramura = read(DATA / "audits/kikai-akahoya/haramura.csv")
+    assert len(haramura) == len({(r["Lon"], r["Lat"]) for r in haramura}) == 25
+    assert all(r["Phases"] == "A0+A1+A2+A3+A4a+A4b" and r["SectionCompleteness"] == "partial"
+               and r["Kind"] == "interval" for r in haramura)
+    assert endpoints(groups["KA-HRJ23"][0]) == (18, 28)
+    osumi.extend(haramura)
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -6007,8 +6013,15 @@ def test_sakurajima_p11_sueyoshi_sections():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
         "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5", "P11-SNE3": "17",
+        "P11-HRJ12": "41", "P11-HRJ13": "52", "P11-HRJ16": "50",
+        "P11-HRJ17": "48", "P11-HRJ19": "51", "P11-HRJ20": "47",
     }
     assert rows["P11-129"]["Kind"] == "lower_limit"
+    opening = sections("kikai-akahoya")
+    for key in ("HRJ12", "HRJ13", "HRJ16", "HRJ17", "HRJ19", "HRJ20"):
+        host, pumice = rows["P11-" + key], opening["KA-" + key][0]
+        assert (host["Lon"], host["Lat"]) == (pumice["Lon"], pumice["Lat"])
+        assert (host["Kind"], host["PhaseAttribution"]) == ("upper_limit", "ambiguous")
     assert rows["P11-120"]["Phases"] == "ALL" and rows["P11-120"]["Thickness"] == "40"
     assert [rows[f"P11-{i}"]["Thickness"] for i in (109, 111, 117)] == ["120", "130", "450"]
     assert marks[50]["Source"] == "GSJ 737 T14"
