@@ -14,6 +14,8 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
+[Five revised registers](../../data/audits/field-checks-2027-01-01.md) add 45 readings. At Karimata the seven new Kikai Vb minima influence the whole field together. Check against independent logs west of Kagoshima before interpreting the larger footprint. Crowsnest Lake has an assigned Mazama tie and a conditional 6.5 cm ceiling. On Fuji the Koyama Sb-b profiles at 58, 67, 64 and 42 still need a tie to SU-6 versus SU-6′.
+
 [Bishop western basins](../../data/audits/bishop-tuff/western-basins.md) resolves OL-92 to 61 cm at 308.53–309.14 m. At Horton Creek check F2–F4 against field notebooks if recovered. F2 now reaches every section at 16 cm. Check the basal 2–3 cm at Mormon Point JRK-DV-93 for primary contacts and Soda Lake core 1 for the 121 vs 124 m discrepancy. Seek deeper KM-3 and Panamint logs. The 23 additional reports are archive evidence. Both fits still miss State 2-14 and the joint residual loses support with one hole per offshore basin.
 
 [All data](../../data/audits/occurrence-backfill-2027-01-01.md) includes the prior backfill. Vancouver, BC is documented. Vancouver, WA remains unresolved.

@@ -4,7 +4,7 @@
 
 ## Primary reconstruction
 
-[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Single) · **141.7 km³** · 479 sections, including 330 complete logs and 149 lower bounds. The segmented exponential beyond 1.19 cm contributes 24.2%.
+[Whole-section single field](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Single) · **141.6 km³** · 480 sections, including 331 complete logs and 149 lower bounds. The segmented exponential beyond 1.19 cm contributes 24.3%.
 
 The [section model](../../docs/methods/section-evidence.md) combines disjoint beds at each log. A partial exposure supplies a minimum. The fit allows missing thickness to vary by site. [Directional support](../../docs/methods/ring-support.md) checks whether nearby sites bias the distant axis.
 
@@ -12,14 +12,14 @@ The [section model](../../docs/methods/section-evidence.md) combines disjoint be
 
 | Single field · held-out evidence | Scored / eligible | Native profile | Segmented map |
 |---|---:|---:|---:|
-| Spatial blocks · measured | 97 / 97 | 0.823 | 0.851 |
-| Spatial blocks · minimum | 149 / 149 | 0.127 | 0.127 |
-| Spatial blocks · range | 36 / 36 | 0.792 | 0.841 |
-| Spatial blocks · upper | 197 / 197 | 0.077 | 0.077 |
+| Spatial blocks · measured | 97 / 97 | 0.822 | 0.851 |
+| Spatial blocks · minimum | 149 / 149 | 0.126 | 0.126 |
+| Spatial blocks · range | 36 / 36 | 0.790 | 0.840 |
+| Spatial blocks · upper | 198 / 198 | 0.077 | 0.077 |
 | Outer quarter · measured | 38 / 38 | 0.774 | 0.774 |
 | Outer quarter · minimum | 1 / 1 | 0.000 | 0.000 |
 | Outer quarter · range | 9 / 9 | 0.448 | 0.448 |
-| Outer quarter · upper | 71 / 71 | 0.192 | 0.192 |
+| Outer quarter · upper | 72 / 72 | 0.192 | 0.192 |
 
 Errors average absolute log distance to the measurement or admissible range. The two columns compare the same fitted shape before and after area extrapolation. These are development comparisons.
 
@@ -31,27 +31,27 @@ Unassigned excess with sparse beds (CIA). The same field can carry those beds an
 
 | Interactive layer | Bulk km³ | Beyond the join |
 |---|---:|---:|
-| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 139.9 | 26.4% |
-| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 36.55 | 27.3% |
+| [Joint sum with excess and sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Joint) | 138.1 | 27.7% |
+| [Mapped phases subtotal](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Subtotal) | 36.57 | 27.3% |
 | [BAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/BAB) | 0.2452 | 37.3% |
 | [DAB](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/DAB) | 0.1605 | 48.3% |
 | [ELPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/ELPU) | 4.852 | 0.0% |
 | [Pooled LPU sum](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/LPU) | 8.087 | 5.1% |
-| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.235 | 12.7% |
-| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 28.05 | 33.4% |
-| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 103.3 | 26.1% |
+| [NLPU (inferred)](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/NLPU) | 3.236 | 12.7% |
+| [UPU](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/UPU) | 28.07 | 33.4% |
+| [Unassigned excess with sparse beds](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama/Unassigned) | 101.5 | 27.9% |
 
-All 330 complete sections constrained unassigned fallout. 129 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 89.8% weight in log thickness. The estimate uses 133 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The Klamath profiles and Hunt Point peat cap preserved ash under retention assumptions. Dismal Lake excludes an organic interbed. Peat and lake logs bound the preserved bed. Nine marker widths and the Burnt Knob and Beauty lake records provide conditional ceilings. At Burnt Knob the reported 73 cm includes any focused ash. The 4 cm at Beauty brackets a marker between sediment samples. The two Jasper bog positions represent their basins. Whitebark glass supports the 2 cm correlation. Distal beds seldom separate fine pumice from co-ignimbrite ash. Much of the joint volume remains unassigned. At Kidnapspring the 30.48 cm soil cover can include slope wash. The ceiling assumes retention of the fall above the buried soil. Marl samples bracket the Upper Hogarth marker within 3.1 cm. The broader 46 cm wetland ceiling at Dufurrena depends on a provisional identification and full retention. The Bog A peat bed gives a 6 cm undivided fall. Four further northern records bound the total only under local retention. None independently resolves the succession of fall units. Six Camp Creek cuts preserve 2 cm of basal ash apiece. Each bed gives a section minimum if it escaped local enrichment. No named pulse is secure. The Wigwam River log contributes a 1–10 cm range. Mixed Oregon soil horizons give conditional ceilings under a retention assumption. The 25 cm layer O at Smith Draw is a lake-bed thickness that could include focusing. At Saltese Flats only the 71 cm host ceiling is used. The Kachess peat bed (about 10 cm) and the 3 cm bed in Klamath core K1 constrain the undivided deposit. A shallow reworked horizon at C7-A adds no second thickness. The pooled lower pumice bends where the narrower northern lobe meets the broader eastern lobe. The junction is poorly constrained between sections.
+All 331 complete sections constrained unassigned fallout. 129 supplied positive differences for the initial shape. The proposed change did not improve the regularized joint fit. The [starting shape](../../docs/methods/joint-sps.md#unassigned-shape) gave the single field 89.8% weight in log thickness. The estimate uses 133 bounded sections with unresolved beds. This weight describes geometry only. The sparse constraints left the fitted excess unchanged. The Klamath profiles and Hunt Point peat cap preserved ash under retention assumptions. Dismal Lake excludes an organic interbed. Peat and lake logs bound the preserved bed. Nine marker widths and the Burnt Knob and Beauty lake records provide conditional ceilings. At Burnt Knob the reported 73 cm includes any focused ash. The 4 cm at Beauty brackets a marker between sediment samples. The two Jasper bog positions represent their basins. Whitebark glass supports the 2 cm correlation. Distal beds seldom separate fine pumice from co-ignimbrite ash. Much of the joint volume remains unassigned. At Kidnapspring the 30.48 cm soil cover can include slope wash. The ceiling assumes retention of the fall above the buried soil. Marl samples bracket the Upper Hogarth marker within 3.1 cm. The broader 46 cm wetland ceiling at Dufurrena depends on a provisional identification and full retention. The Bog A peat bed gives a 6 cm undivided fall. Four further northern records bound the total only under local retention. None independently resolves the succession of fall units. Six Camp Creek cuts preserve 2 cm of basal ash apiece. Each bed gives a section minimum if it escaped local enrichment. No named pulse is secure. The Wigwam River log contributes a 1–10 cm range. Mixed Oregon soil horizons give conditional ceilings under a retention assumption. The 25 cm layer O at Smith Draw is a lake-bed thickness that could include focusing. At Saltese Flats only the 71 cm host ceiling is used. The Kachess peat bed (about 10 cm) and the 3 cm bed in Klamath core K1 constrain the undivided deposit. A shallow reworked horizon at C7-A adds no second thickness. The pooled lower pumice bends where the narrower northern lobe meets the broader eastern lobe. The junction is poorly constrained between sections. At Crowsnest Lake the assigned Mazama band gives a conditional 6.5 cm ceiling if retained. Clay separates a thinner unassigned band below. Neither band resolves the lower pumice lobes.
 
 [Sparse-bed accounting](../../docs/methods/known-beds.md) · Local reserves do not add a second volume.
 
 The joint section fit adjusted reach and amounts. Select section totals on a phase map to see each contribution.
 
-The soft volume range is 70.86–283.4 km³, based on the whole-section single field (141.7 km³). It applies once to the sum.
+The soft volume range is 70.78–283.1 km³, based on the whole-section single field (141.6 km³). It applies once to the sum.
 
 | Measured sections | Scored / eligible | Joint error | Single-field error |
 |---|---:|---:|---:|
-| Spatial blocks | 97 / 97 | 1.101 | 0.851 |
+| Spatial blocks | 97 / 97 | 1.100 | 0.851 |
 | Outer quarter | 38 / 38 | 0.749 | 0.774 |
 
 Mean absolute log errors use matched withheld sections and refitted controls. These development scores cannot validate individual contributions. [Joint method](../../docs/methods/joint-sps.md) · [Volumes](../../comparisons/joint-volumes.csv) · [Prediction and coverage](../../comparisons/joint-scores.csv)
@@ -63,4 +63,4 @@ Mean absolute log errors use matched withheld sections and refitted controls. Th
 
 [Reported CSV](../../data/inputs/mazama-rainier-guide-reported.csv) · [Fitting CSV](../../data/inputs/mazama-rainier-guide-fitting.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#mazama) · [Field provenance](../../data/audits/Mazama/rainier-guide-provenance.json) · [Field audit and sensitivity](../../data/audits/Mazama/LAKE-TRANSECT.md)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [480 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 330 complete, 150 partial
+[Phase observations](../../data/inputs/mazama-phases.csv) · [481 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 331 complete, 150 partial
