@@ -123,6 +123,7 @@ SINGLETONS = (
     "corbetti-wkyp",
     "cordon-caulle-2011",
     "el-chichon-1982",
+    "etna-122-bce",
     "hunga-2022",
     "ilopango-tbj",
     "katla-1918",
