@@ -2,7 +2,9 @@
 
 [Field decisions](../../audits/novarupta-1912/README.md) · [Log reading cards](../../audits/novarupta-1912/PLATE.md) · [Localities](../../audits/novarupta-1912/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912)
 
-[Additional occurrences](occurrences.csv) · 1 January 2027. The [North Pacific audit](../../audits/novarupta-1912/NORTH-PACIFIC.md) explains all 498 additions, the Vancouver reports and the approximate map positions. The replay appends these reports to the original 14 archive records. They do not change the survey, phase table or fitting inputs.
+[Additional occurrences](occurrences.csv) · 1 January 2027. The [North Pacific audit](../../audits/novarupta-1912/NORTH-PACIFIC.md) explains all 503 additions, the Vancouver reports and the approximate map positions. The replay appends these reports to the original 14 archive records. They do not change the survey, phase table or fitting inputs.
+
+[Martin’s seven field readings](../../audits/novarupta-1912/martin.csv) separately extend the phase register at Douglas village, Takli Island and five Kodiak archipelago sites. See the [source checks](../../audits/novarupta-1912/NORTH-PACIFIC.md#martins-1912-field-observations).
 
 Search and reconciliation on 18 December 2026. These are reduced site facts and our interpretations. Blank cells mean the field was unavailable or inapplicable. Longitude is negative west except in the explicit **west** degree-minute or degree-minute-second strings. One inch is 2.54 cm and one foot 30.48 cm. [Source and accepted file hashes](../../audits/novarupta-1912/provenance.json) identify this edition.
 

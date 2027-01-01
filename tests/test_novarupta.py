@@ -37,12 +37,27 @@ def test_ledger_and_episode_sums():
     assert [float(survey[k]["Thickness"]) for k in ("S8", "S9", "K192")] == [129, 24, 19]
 
 
+def test_martin_sections_preserve_the_original_depth_once():
+    expected = {"DOU": 27.94, "TAK": 91.44, "UGA": 30.48, "MID": 29.21,
+                "WOM": 22.225, "SPR": 17.78, "IZH": 12.065}
+    phases = [{k: str(v) for k, v in r.items()} for r in nova.martin_beds()]
+    assert [r for r in nova.read_csv(nova.PHASES) if r["EvidenceID"].startswith("M13-")] == phases
+    for path in (nova.PHASES, *(nova.PHASES.parent / f"{nova.SLUG}-kashvik-{role}.csv"
+                                for role in ("reported", "fitting"))):
+        rows = [r for r in nova.read_csv(path) if r["EvidenceID"].startswith("M13-")]
+        assert len(rows) == len(expected)
+        assert {r["EvidenceID"][4:]: float(r["Thickness"]) for r in rows} == expected
+        for row, bed in zip(rows, phases, strict=True):
+            assert all(row[k] == bed[k] for k in ("EvidenceID", "Lon", "Lat", "Kind", "Reference"))
+            assert bed["Phases"] == "undifferentiated" and bed["SectionCompleteness"] == "complete"
+
+
 def test_historical_reports_stay_out_of_thickness_inputs():
     inventory = json.loads((nova.AUDIT / "archive-sites.json").read_text())
     reports = {r["id"]: r for r in inventory["sites"]}
     additions = nova.read_csv(nova.SOURCE / "occurrences.csv")
     added = {r["id"] for r in additions}
-    assert len(added) == len(additions) == 498
+    assert len(added) == len(additions) == 503
     assert len(reports) == len(inventory["sites"]) == 14 + len(added)
     assert reports["PS12-H59"]["name"] == "Vancouver, British Columbia"
     assert reports["COOP-CLEARBROOK"]["reading"] == "attribution_uncertain"
@@ -115,6 +130,7 @@ def test_island_logs_and_lower_mageik_revision():
         "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
         "GR-CHIN", "GR-KAL", "G19-02", "G19-11", "G19-12", "G19-13", "G19-14",
         "G19-15", "G19-16", "G19-20", "EB-1912", "APA-NAK",
+        "M13-DOU", "M13-TAK", "M13-UGA", "M13-MID", "M13-WOM", "M13-SPR", "M13-IZH",
         "RW-S31512", "RW-S31514", "RW-S31516", "RW-S31520", "RW-S31530", "RW-S31533", "RW-SH"}
     for key, inches in {"RW-S31512": 4, "RW-S31514": 7, "RW-S31516": 4, "RW-S31520": 6,
                         "RW-S31530": 3, "RW-S31533": 3, "RW-SH": 1}.items():

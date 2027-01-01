@@ -501,6 +501,17 @@ def kodiak_road_soils():
                    SectionCompleteness="partial")
 
 
+def martin_beds():
+    """Convert nominal depths once per 1912 locality, without splitting the colour bands."""
+    for row in read_csv(AUDIT / "martin.csv"):
+        key = row["EvidenceID"]
+        value = format((Decimal(row["Original_in"]) * Decimal("2.54")).normalize(), "f")
+        obs = observation(dict(id=key, site=row["Site"], longitude=row["Lon"],
+                               latitude=row["Lat"], reference=row["Reference"]), value)
+        yield dict(phase(obs, key, "undifferentiated", scope="undifferentiated_distal"),
+                   SectionCompleteness="complete")
+
+
 def coastal_beds():
     """Keep the scaled English Bay bed separate from the Naknek overnight minimum."""
     for row in read_csv(AUDIT / "coastal-readings.csv"):
@@ -605,6 +616,7 @@ def build():
     tentative["PhaseAttribution"] = "ambiguous"
     current_parts.extend(coastal_beds())
     current_parts.extend(kodiak_road_soils())
+    current_parts.extend(martin_beds())
     # PP1791 Fig. 24. Subtract the largest E reading from the approximate
     # preserved sum. Keep the disjoint remainder pooled and the top open.
     e, = (row for row in current_parts if row["EvidenceID"] == "PP24-E")

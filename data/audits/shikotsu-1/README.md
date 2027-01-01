@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Fujino, Sapporo](fujino.md) · Trench OKP1 adds a 20 cm Spfa1 minimum. The 480-site survey has 492 phase readings at 484 sections, 399 complete and 85 partial.
+
 [Nitapporo, Shinkawa and four Kasugai columns](kasugai.md) · The revised 479-site survey includes both basal ashes at S091. The register contains 491 readings at 483 sections, 399 complete and 84 partial.
 
 [Karumai and Shōro](outcrops.md#karumai-and-shoro) · The Karumai open top adds an 80 cm Spfa1 minimum. The 475-site survey has 487 phase rows at 479 sections, 397 complete and 82 partial.

@@ -14,11 +14,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 1 January 2027 UTC · Expansion
 
-[Five revised registers](../../data/audits/field-checks-2027-01-01.md) add 45 readings. At Karimata the seven new Kikai Vb minima influence the whole field together. Check against independent logs west of Kagoshima before interpreting the larger footprint. Crowsnest Lake has an assigned Mazama tie and a conditional 6.5 cm ceiling. On Fuji the Koyama Sb-b profiles at 58, 67, 64 and 42 still need a tie to SU-6 versus SU-6′.
-
-[Bishop western basins](../../data/audits/bishop-tuff/western-basins.md) resolves OL-92 to 61 cm at 308.53–309.14 m. At Horton Creek check F2–F4 against field notebooks if recovered. F2 now reaches every section at 16 cm. Check the basal 2–3 cm at Mormon Point JRK-DV-93 for primary contacts and Soda Lake core 1 for the 121 vs 124 m discrepancy. Seek deeper KM-3 and Panamint logs. The 23 additional reports are archive evidence. Both fits still miss State 2-14 and the joint residual loses support with one hole per offshore basin.
-
-[All data](../../data/audits/occurrence-backfill-2027-01-01.md) includes the prior backfill. Vancouver, BC is documented. Vancouver, WA remains unresolved.
+[Seven reviewed cases](../../data/audits/soo-deep-checks.md) add 42 readings, remove two likely SU-3 logs from Enryaku, relocate the Tōya pit and narrow the Yakima attribution. Check preservation at Sōo and the western Fuji pair. Both Novarupta fits miss the Douglas churchyard depth. Seek nearby undisturbed upland logs and better island positions. At Fujino, Spfa1 still falls short of its 20 cm minimum. Check the northern limit before interpreting the long southeast wing.
 
 ## Session cadence
 

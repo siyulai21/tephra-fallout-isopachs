@@ -2,14 +2,14 @@
   "cases": {
     "principal": {
       "definition": "Sakurajima Takatoge 4 (P15), complete local pumice and ash fall with associated lithics.",
-      "sha256": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14"
+      "sha256": "de2d479e802856ef5ac30f29c65624ac76ba029a9797da9273f168e517c47179"
     }
   },
-  "fitting_sha256": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14",
-  "rows_fitted": 16,
-  "distinct_fitted_coordinates": 16,
+  "fitting_sha256": "de2d479e802856ef5ac30f29c65624ac76ba029a9797da9273f168e517c47179",
+  "rows_fitted": 35,
+  "distinct_fitted_coordinates": 35,
   "reported_events": {
-    "upper_limit": 5,
+    "upper_limit": 24,
     "measurement": 11
   },
   "vent_lonlat": [
@@ -20,10 +20,10 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 16
+      "complete": 35
     },
     "phase_rows": {
-      "complete": 16
+      "complete": 35
     }
   },
   "phase_units": [],
@@ -48,35 +48,39 @@
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0173.pdf": "6d3381cd5a10093450ce7f0c3635290e662322ca349e82bbf8d6e865223770cd",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0181.pdf": "03c1d965b3c66558ea816ed07c48b8a15f811dc99accd54d85e0efdc3e5b0a09",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-3-0006.pdf": "7d1560e122ce5285dde7c123cd1429485a6505f5d3edea908fa094600d930fbd",
-    "sources/sakurajima-p15/excavations.csv": "cd616cbb2258ebcd8a6332d6fa3685bb6c42183f65e1cc67f596c3b4cce0c504"
+    "sources/sakurajima-p15/excavations.csv": "be7158910ebb29df345570fbccacbacc0279152cff897fe9d22120f8227961c9",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf": "0c160b694a78e415c355c586fc6b7414170b1c14211894bda7aa98819f5dfe35",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf": "f49e254e32b5d5a17e501e76254b24a18414b5d23bbbb80df09f89f9825f154e"
   },
   "files": {
-    "inputs/sakurajima-p15-reported.csv": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14",
-    "inputs/sakurajima-p15-phases.csv": "42f97d020eebf04f28fc9a07422a7ba29372e66c684144e5aeafae9e00623bed",
+    "inputs/sakurajima-p15-reported.csv": "de2d479e802856ef5ac30f29c65624ac76ba029a9797da9273f168e517c47179",
+    "inputs/sakurajima-p15-phases.csv": "e4e3ec8d31b7dcf62a1140bd107ce8ca99ae12434978a3f2065e00eb46cfdb71",
     "audits/sakurajima-p15/stations.csv": "6a2e6613b50fe5656f9437b97c917b406384780cf5326311cc808fcdf5104b99",
     "audits/sakurajima-p15/cores.csv": "e770aeb2450e79db58d9a894aca5e054c1d6382013c82530e7d2ffaf65193f92",
     "audits/sakurajima-p15/stations.webp": "887961c16994d05bb17ece134277f395bfb773edd0f9d8337ea7689125ee6c06",
     "audits/sakurajima-p15/cards.webp": "f6ae8f402f59032cba0f787e5132367abc4cd23607656fd94c59b44793ab09a3",
-    "inputs/sakurajima-p15-fitting.csv": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14",
-    "sources/sakurajima-p15/excavations.csv": "cd616cbb2258ebcd8a6332d6fa3685bb6c42183f65e1cc67f596c3b4cce0c504",
-    "audits/sakurajima-p15/excavations.md": "683d22e2b82ac6148f7398e80f15f59dae4813c63a4cfc9c8a1e586013d72e0d",
-    "audits/sakurajima-p15/provenance.json": "c1234b6b3fc80fd0b70a3b5506737c07ca7bf85b3a435425d528e3728316cba7"
+    "inputs/sakurajima-p15-fitting.csv": "de2d479e802856ef5ac30f29c65624ac76ba029a9797da9273f168e517c47179",
+    "sources/sakurajima-p15/excavations.csv": "be7158910ebb29df345570fbccacbacc0279152cff897fe9d22120f8227961c9",
+    "audits/sakurajima-p15/excavations.md": "82b30c0a8329250721bb10c60157c527e37fe8334d3564a0cc62d32a72b61707",
+    "audits/sakurajima-p15/provenance.json": "c1234b6b3fc80fd0b70a3b5506737c07ca7bf85b3a435425d528e3728316cba7",
+    "audits/sakurajima-p15/archive-sites.json": "f2915ce4ce325d98a01caf323c103b306fd9287bd608c328308f052c400e8826",
+    "audits/soo-deep-walls.md": "51b851b6d3637ce04ff67844d97e6bfa386c8258329183adf2bcb8be68841dd2"
   },
-  "previous_revision": "9e653aa23d84b60151911f5a9100dea7180019c7",
-  "previous_audit": "audits/sakurajima-p15/provenance.json",
+  "previous_revision": "0858c0e55f7061f82bc376d13a292a681f784520",
+  "previous_audit": "audits/sakurajima-p15/excavations-provenance.json",
   "prior_sha256": {
-    "inputs/sakurajima-p15-reported.csv": "5bd9127f5820313d1ea6a02e95c008cad468f07ec84dc96144e15c0c3feacc6a",
-    "inputs/sakurajima-p15-fitting.csv": "5bd9127f5820313d1ea6a02e95c008cad468f07ec84dc96144e15c0c3feacc6a",
-    "inputs/sakurajima-p15-phases.csv": "6f83e5858413f6e1d5c798bea50bf3cce394fbf106ba544b020dd4de623138b3"
+    "inputs/sakurajima-p15-reported.csv": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14",
+    "inputs/sakurajima-p15-fitting.csv": "eb482d5ab6a5fb7a0bc8e21d64999a2329882b2534fde55fd3f2dcb8ccb5cf14",
+    "inputs/sakurajima-p15-phases.csv": "42f97d020eebf04f28fc9a07422a7ba29372e66c684144e5aeafae9e00623bed"
   },
   "accounts": "audits/sakurajima-p15/excavations.md",
   "ledger": "sources/sakurajima-p15/excavations.csv",
-  "ledger_sha256": "cd616cbb2258ebcd8a6332d6fa3685bb6c42183f65e1cc67f596c3b4cce0c504",
+  "ledger_sha256": "be7158910ebb29df345570fbccacbacc0279152cff897fe9d22120f8227961c9",
   "phase_register": "inputs/sakurajima-p15-phases.csv",
-  "phase_sha256": "42f97d020eebf04f28fc9a07422a7ba29372e66c684144e5aeafae9e00623bed",
-  "phase_rows": 16,
+  "phase_sha256": "e4e3ec8d31b7dcf62a1140bd107ce8ca99ae12434978a3f2065e00eb46cfdb71",
+  "phase_rows": 35,
   "section_counts": {
-    "complete": 16
+    "complete": 35
   },
   "principal_limits": [
     {
@@ -93,6 +97,101 @@
       "evidence_id": "P15-22",
       "interpreted_upper_cm": 36,
       "derivation": "Kagoshima Prefectural Archaeological Center (2012), report 173, p. 168, Table 2. GSJ 737 X22, site proxy. Orange P15 pumice in XIII (16 cm, sparse) and XIV (20 cm, dense), bracketed by XII and XV (P17). Conditional same-area mean ceiling from full enclosing soil assuming retention and compatible packing."
+    },
+    {
+      "evidence_id": "P15-TATE4",
+      "interpreted_upper_cm": 23,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 18, Fig. 4, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=32. P15 in soil XIV. Conditional ceiling from the entire host at x=1480 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-TATE5",
+      "interpreted_upper_cm": 25,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 19, Fig. 5, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=33. P15 in soil XIV. Conditional ceiling from the entire host at x=1480 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-TATE6",
+      "interpreted_upper_cm": 14,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 20, Fig. 6, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=34. P15 in soil XIV. Conditional ceiling from the entire host at x=1480 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-TATE79",
+      "interpreted_upper_cm": 20,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 21, Fig. 7, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=35. P15 in soil XIV. Conditional ceiling from the entire host at x=1750 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDA5",
+      "interpreted_upper_cm": 35,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 250, Fig. 5, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=264. P15 in soil XIVa+b. Conditional ceiling from the entire host at x=1780 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDA6",
+      "interpreted_upper_cm": 26,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 250, Fig. 5, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=264. P15 in soil XIVa+b. Conditional ceiling from the entire host at x=1350 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDA7",
+      "interpreted_upper_cm": 39,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 250, Fig. 5, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=264. P15 in soil XIVa+b. Conditional ceiling from the entire host at x=1060 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDA8",
+      "interpreted_upper_cm": 24,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 250, Fig. 5, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=264. P15 in soil XIV. Conditional ceiling from the entire host at x=1130 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDB10",
+      "interpreted_upper_cm": 50,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 251, Fig. 6, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=265. P15 in soil XIVa+b. Conditional ceiling from the entire host at x=1580 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NHDB11",
+      "interpreted_upper_cm": 48,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 251, Fig. 6, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=265. P15 in soil XIVa+b. Conditional ceiling from the entire host at x=1420 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NOK1",
+      "interpreted_upper_cm": 30,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 296, Fig. 3, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=310. P15 in soil XIV. Conditional ceiling from the entire host at x=970 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NOK2-2",
+      "interpreted_upper_cm": 29,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 296, Fig. 3, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=310. P15 in soil XIV. Conditional ceiling from the entire host at x=1280 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-NOK3",
+      "interpreted_upper_cm": 27,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2009), report 139, pp. 16, 297, Fig. 4, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf#page=311. P15 in soil XIV. Conditional ceiling from the entire host at x=1300 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY14",
+      "interpreted_upper_cm": 41,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 30, Fig. 11, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=45. P15 in soil XIV. Conditional ceiling from the entire host at x=925 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY18",
+      "interpreted_upper_cm": 21,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 30, Fig. 11, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=45. P15 in soil XIV. Conditional ceiling from the entire host at x=1470 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY19",
+      "interpreted_upper_cm": 36,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 30, Fig. 11, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=45. P15 in soil XIV. Conditional ceiling from the entire host at x=622 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY05",
+      "interpreted_upper_cm": 17,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 31, Fig. 12, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=46. P15 in soil XIV. Conditional ceiling from the entire host at x=1597 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY06",
+      "interpreted_upper_cm": 12,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 31, Fig. 12, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=46. P15 in soil XIV. Conditional ceiling from the entire host at x=1050 px assuming local retention and compatible packing. Excavation grid proxy."
+    },
+    {
+      "evidence_id": "P15-SKY10",
+      "interpreted_upper_cm": 18,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2008), report 125, pp. 24, 31, Fig. 12, https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=46. P15 in soil XIV. Conditional ceiling from the entire host at x=507 px assuming local retention and compatible packing. Excavation grid proxy."
     }
   ]
 }

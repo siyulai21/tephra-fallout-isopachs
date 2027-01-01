@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
-      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek. Include conditional minima from six Kodiak engineering profiles and the upper Sharatin horizon."
+      "sha256": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
+      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek. Include conditional minima from six Kodiak engineering profiles and the upper Sharatin horizon. Include seven local depths reported by Martin (1913) across the peninsula and islands."
     }
   },
   "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
-  "fitting_sha256": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
-  "rows_fitted": 117,
+  "phase_sha256": "f8dd8acc8e41d772529c208a507ec7d17d09452e8e16ba7213c9b3572c138468",
+  "fitting_sha256": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
+  "rows_fitted": 124,
   "reported_events": {
     "lower_limit": 25,
-    "measurement": 81,
+    "measurement": 88,
     "interval": 9,
     "upper_limit": 2
   },
-  "distinct_fitted_coordinates": 117,
-  "phase_rows": 264,
+  "distinct_fitted_coordinates": 124,
+  "phase_rows": 271,
   "section_counts": {
     "partial": 60,
-    "complete": 86
+    "complete": 93
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
   "source_sha256": {
@@ -36,14 +36,24 @@
     "2024 TIGER Line tl_2024_02150_roads.zip": "1e27a0a6a251b46ad12f8035468202fd3ba428d89b2a85c2031e5a173c73ce55",
     "2024 TIGER Line tl_2024_02150_areawater.zip": "30e887ed8d396311e0b525b4b8b57ad141d5848d3d4aae33decf3800282530af",
     "2024 TIGER Line tl_2024_02150_linearwater.zip": "a2b8514b201cf266628628321ae66247697c5aa3edb9a893119461673489bec6",
-    "FHWA AK24.txt": "5c1abb8194acc98a41619a16a254b62946f74a79f95b6e89efee56198f0137e7"
+    "FHWA AK24.txt": "5c1abb8194acc98a41619a16a254b62946f74a79f95b6e89efee56198f0137e7",
+    "Martin (1913), p. 132, National Geographic 24, Internet Archive n153.jpg": "f45c9df86c14166c34540330aa19640af39923a509c77df15fb5709d5a8d67aa",
+    "Martin (1913), p. 139, National Geographic 24, Internet Archive n160.jpg": "6ceb021a457a81a83582f95e09fcbbe0b3cf64d23dfe5888f475048257cdc08a",
+    "Martin (1913), p. 140, National Geographic 24, Internet Archive n161.jpg": "ca844f076e3f8216cfa6e9f24345a1c446eee56ea3bd838086ca2eb71c677ebf",
+    "Martin (1913), p. 142, National Geographic 24, Internet Archive n163.jpg": "79ab6f2158980eda60e957b4dac1a5e414fb49fe378d542f84207e13968e9adb",
+    "Martin (1913), p. 166, National Geographic 24, Internet Archive n187.jpg": "4e507dfeb02d5bb7313aa7e09a39533c1e5fd84e8c8b771853271abc2394ef07",
+    "Martin (1913), p. 167, National Geographic 24, Internet Archive n188.jpg": "33ccb6f03dbc25127d863fd6c08caf58728e4e184273a2d4d092bb62f3b8b2e4",
+    "Martin (1913), p. 168, National Geographic 24, Internet Archive n189.jpg": "48f899ecdf2177f23036460dcf8b7296256c896e9d1de2c095ed7ae6e7b72ead",
+    "Martin (1913), p. 174, National Geographic 24, Internet Archive n195.jpg": "126c0bebf7b4b61c94957c0d4014d8525cea01e6f85e6086b09dbb53c19464f2",
+    "Martin (1913), p. 176, National Geographic 24, Internet Archive n197.jpg": "b364cdd420d3167d84b9432f12fbe75392863d1012148615ff2b648a5b576f02",
+    "Martin (1913), p. 180, National Geographic 24, Internet Archive n201.jpg": "6a477ebcc91fa90ab15e27f0a3a1dec4fec5efca719a303d71ba31611b318fb2"
   },
   "files": {
     "audits/novarupta-1912/griggs-provenance.json": "8c64bac368c39016d19d34e12f3dd23f707a546d613ce25c692b172d2b01912b",
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
-    "inputs/novarupta-1912-kashvik-reported.csv": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
-    "inputs/novarupta-1912-kashvik-fitting.csv": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744",
-    "inputs/novarupta-1912-phases.csv": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
+    "inputs/novarupta-1912-kashvik-reported.csv": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
+    "inputs/novarupta-1912-kashvik-fitting.csv": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
+    "inputs/novarupta-1912-phases.csv": "f8dd8acc8e41d772529c208a507ec7d17d09452e8e16ba7213c9b3572c138468",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
@@ -52,7 +62,9 @@
     "audits/novarupta-1912/kashvik/marks.jpg": "4698f65b6cd0bc9f0a0658091bb4b65c03143ea8deac255c6a95f71db283f8f3",
     "audits/novarupta-1912/coastal-readings.csv": "c3f10d774163315f41b9a04c1c0cf80e747f50e05c55e7c74176adc32d7e38be",
     "audits/novarupta-1912/road-soils.csv": "873c9499910da3113daa287b08a0450e2feeeaf1bb696257eaf2983e7b0519d4",
-    "sources/novarupta-1912/relief.npz": "bcea85f39bdd3b5101d1454c9f897ad962fcef79edb79982e677fd519a112b44"
+    "sources/novarupta-1912/relief.npz": "bcea85f39bdd3b5101d1454c9f897ad962fcef79edb79982e677fd519a112b44",
+    "audits/novarupta-1912/martin.csv": "3e5fe569e79401179cdea08fc87c5083f0d0f348dca9ec3b79a65549062642f1",
+    "sources/novarupta-1912/occurrences.csv": "710341a8a62b82e7a941f8a4088a2c019f029c263e2f20b0d44406e7b5ebfbeb"
   },
   "phase_review": "audits/novarupta-1912/KASHVIK.md",
   "glacier_review": {
@@ -69,11 +81,11 @@
   "section_completeness": {
     "sections": {
       "partial": 60,
-      "complete": 86
+      "complete": 93
     },
     "phase_rows": {
       "partial": 137,
-      "complete": 127
+      "complete": 134
     }
   },
   "interpreted_intervals": [
@@ -100,5 +112,11 @@
     "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
     "PP24-CDFG": "Conditional minimum of 26 cm from PP1791 Fig. 24, preserving E separately.",
     "PP117-undifferentiated": "PP1791 Fig. 117, approximate 2 m remaining fall, upper river proxy 5.7 km west, Fig. 5."
+  },
+  "before_martin": {
+    "revision": "0858c0e55f7061f82bc376d13a292a681f784520",
+    "phase_sha256": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
+    "reported_sha256": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
+    "fitting_sha256": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744"
   }
 }

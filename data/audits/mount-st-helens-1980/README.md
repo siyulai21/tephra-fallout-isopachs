@@ -1,5 +1,7 @@
 # Mount St. Helens field audit, 18 May 1980
 
+[Dzurisin’s axial sample north of Yakima](reinspection/TIMING.md#the-axial-station-north-of-yakima) supports an ambiguous attribution for DZ20_20. The 19 mm total remains undivided.
+
 [Airport remarks and the Missoula gauge](HOURLY.md) add eight conditional minima. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) has 362 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) has 379 readings at 369 sections.
 
 [Wapato and Bayview](COOP.md#wapato-and-bayview) added two weather station estimates. The [survey](../../inputs/mount-st-helens-1980-freezer-reported.csv) then had 354 locations. The [phase register](../../inputs/mount-st-helens-1980-phases.csv) then had 371 readings at 361 sections.
@@ -34,7 +36,7 @@
 
 **First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. The [current case](../../../eruptions/mount-st-helens-1980/README.md) retains the 276-site edition’s [three lake profiles and eight land minima](preserved-beds.md), [52 further preserved beds](cutler.md), [two Idaho forest stands](bilderback.md), three Forest Service records including [Paradise Falls](PARADISE.md) and [two frozen lake sediment profiles](FREEZER.md). The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
 
-[Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Archive checks](archive-sites.json) · [Checksums](provenance.json)
+[Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Current archive](archive-occurrences.json) · [Map positions](reinspection/TIMING.md#map-positions-for-unmeasured-ash) · [Earlier archive checks](archive-sites.json) · [Checksums](provenance.json)
 
 The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions) assigns **VEI 5 to 18 May** and records subsequent explosions separately. The target is the **1980 survey of 18 May airborne fallout**, including the blast cloud, sustained column and co-ignimbrite plumes. Ground-hugging blast, flow and lahar deposits and the separate May 25, June and later tephras are outside that definition. The source assigns thickness to the combined fall. It cannot resolve each airborne phase at each station. Date of sampling and date of fallout differ.
 
