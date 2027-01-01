@@ -74,7 +74,7 @@ def publish_tiles(info, images, previous):
         path = DEST / f"{name}.webp"
         if not path.exists() or path.read_bytes() != images[digest]:
             path.write_bytes(images[digest])
-    (DEST / "index.json").write_text(json.dumps(info, sort_keys=True, indent=2) + "\n")
+    (DEST / "index.json").write_text(json.dumps(info, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
     retired = previous.difference(owners.values())
     for path in DEST.glob("*.webp"):
         if path.stem in retired:
