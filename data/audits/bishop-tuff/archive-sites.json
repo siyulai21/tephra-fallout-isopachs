@@ -2,26 +2,6 @@
   "schema": "tephra-archive-evidence-v1",
   "sites": [
     {
-      "id": "MB09-1BT",
-      "name": "Lake Tecopa, 1BT",
-      "longitude": -116.247,
-      "latitude": 35.973,
-      "reading": "occurrence_only",
-      "confidence": "mapped sampling area",
-      "reference": "Martin & Bindeman (2009), Fig. 2, §4.1 and Table 1, profile 1BT. https://doi.org/10.1016/j.epsl.2009.03.005",
-      "inspection": "Fig. 2 graticule estimate. Ash sampled 0.0–0.8 m above the base. Gradual mixing and local fluvial reworking leave the primary thickness unresolved. Possible overlap with locality 8 near Shoshone."
-    },
-    {
-      "id": "MB09-2BT",
-      "name": "Lake Tecopa, 2BT",
-      "longitude": -116.244,
-      "latitude": 35.972,
-      "reading": "occurrence_only",
-      "confidence": "mapped sampling area",
-      "reference": "Martin & Bindeman (2009), Fig. 2, §4.1 and Table 1, profile 2BT. https://doi.org/10.1016/j.epsl.2009.03.005",
-      "inspection": "Fig. 2 graticule estimate. Ash sampled 0.1–0.7 m above the base. Gradual mixing and local fluvial reworking leave the primary thickness unresolved. Possible overlap with locality 8 near Shoshone."
-    },
-    {
       "id": "MB09-3BT",
       "name": "Lake Tecopa, 3BT",
       "longitude": -116.288,
@@ -84,12 +64,12 @@
     {
       "id": "BUR-43",
       "name": "Burmester core, Tooele County",
-      "longitude": -112.4375,
-      "latitude": 40.6875,
+      "longitude": -112.45,
+      "latitude": 40.65,
       "reading": "unresolved_horizon",
-      "confidence": "7.5-minute quadrangle centre only",
-      "reference": "Izett et al., USGS Bulletin 1675, Plate 2, Table 1, Tooele entry 43. https://doi.org/10.3133/b1675. USGS US Topo Burmester, UT (2017).",
-      "inspection": "About 0.3 m at 86 m in the locality list. The later BUR samples need a depth crosswalk. Position uncertain by up to about 9 km within the sheet. Separate from Saltair."
+      "confidence": "1970 drill site rounded to 0.01°",
+      "reference": "Izett et al. (1988), USGS Bulletin 1675, Plate 2, Table 1, Tooele entry 43, https://doi.org/10.3133/b1675. Oviatt (2023), Table 2 p. 9, https://doi.org/10.31711/ugap.v51i.133.",
+      "inspection": "1970 Burmester, SE¼ sec. 7 T2S R5W. About 0.3 m at 86 m in the locality list. Neither the 90% overall recovery nor the later BUR sample labels verify the bed interval. Separate from Saltair."
     },
     {
       "id": "WM-19",
@@ -100,6 +80,66 @@
       "confidence": "tentative cryptotephra, park proxy",
       "reference": "Newsom (2020), pp. 6–11, 16, Figs. 2–4 and 10, https://oasis.library.unlv.edu/award/45/. GSA abstract (2022), https://doi.org/10.1130/abs/2022CD-374326. City of Henderson, Park Points 355.",
       "inspection": "19WM-11, -12 and -13 each yielded a shard. Basal 19WM-1 likely remobilized. The 10 cm collection step cannot bound fallout. Park location only, exact cliff unknown."
+    },
+    {
+      "id": "WH-705661",
+      "name": "Ig2Ec fall intercalation",
+      "longitude": -118.468599,
+      "latitude": 37.634683,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), p. 422, UTM 11N 705661. https://doi.org/10.1086/515937",
+      "inspection": "Ash interleaved with late flows. No measured fall contacts."
+    },
+    {
+      "id": "WH-706547",
+      "name": "Blind Spring Valley F9",
+      "longitude": -118.465451,
+      "latitude": 37.531976,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (1997), p. 422, UTM 11N 706547. https://doi.org/10.1086/515937",
+      "inspection": "Decimetre to metre dimensions describe the current units in F9."
+    },
+    {
+      "id": "WH03-733421",
+      "name": "Chalk Bluffs, section J",
+      "longitude": -118.432731,
+      "latitude": 37.418814,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (2003), Fig. 10, UTM 11N 733421. https://doi.org/10.1086/378335",
+      "inspection": "Profile starts at the basal contact of the overlying flow. Base of fall obscured."
+    },
+    {
+      "id": "WH03-830529",
+      "name": "White Mountains, F9",
+      "longitude": -118.324856,
+      "latitude": 37.517414,
+      "reading": "occurrence_only",
+      "confidence": "approximate historical grid",
+      "reference": "Wilson & Hildreth (2003), pp. 658–659, UTM 11N 830529. https://doi.org/10.1086/378335",
+      "inspection": "The centimetre-scale swash is current material within thick F9. No thickness assigned."
+    },
+    {
+      "id": "DSDP470",
+      "name": "West of Guadalupe Island, DSDP 63-470",
+      "longitude": -117.5185,
+      "latitude": 28.9077,
+      "reading": "occurrence_only",
+      "confidence": "Janus drill position",
+      "reference": "DSDP Leg 63, ch. 5, p. 243. Sarna-Wojcicki et al. (1987), sample 21. https://doi.org/10.1594/PANGAEA.720957",
+      "inspection": "Disrupted ash in core 1 section 6 and scattered patches. Hole 470A washed through this level."
+    },
+    {
+      "id": "STL14-1A",
+      "name": "Stoneman Lake, Arizona",
+      "longitude": -111.5185,
+      "latitude": 34.779,
+      "reading": "occurrence_only",
+      "confidence": "lake proxy for paired cores",
+      "reference": "Staley (2018) p. 49, https://digitalrepository.unm.edu/eps_etds/249/. Staley (2023), Figs. 1B, 8A and 10E, https://digitalrepository.unm.edu/eps_etds/351/.",
+      "inspection": "Slumped 31 cm at 32.03–32.34 m in 1A. A 52 cm interval in 1B contains debris without a separate bed. Possible erosion and import."
     }
   ],
   "scenarios": []
