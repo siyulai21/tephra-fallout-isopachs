@@ -1,4 +1,20 @@
-# The first two days of An-ei fallout
+# An-ei fallout at Karimata and historical observations
+
+[Three Ib intervals](karimata.csv) · [Other occurrences](../Sakurajima-historical/anei/archive-probes.json) · [Registration and reading method](../kikai-akahoya/karimata.md)
+
+Karimata, Kagoshima Prefectural Archaeological Center [report 152, p. 37](https://doi.org/10.24484/sitereports.22614) identifies Ib as 安永ボラ (1779). [Pages 239–242, Figs. 180–181](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf#page=258) document P1 through P3, with the upper layers preserved on the west and truncated in the east. Follow the continuous stippled Ib bed between Ia and Ic at the [same three grid stations](../sakurajima-bunmei/kiriki.md) as the hatched Bunmei II bed farther down. They map one exposure in adjacent 10 m cells. Use one vertical per existing station. The P1 ash immediately under the plough soil lies higher. None of the three transects resolves individual pulses.
+
+| Cell | Fig. 180 strip | x px | Ib contacts y px | Width cm |
+|---|---|---:|---:|---:|
+| H57 | c | 1450 | 1208.5–1219.5 | 3–13 |
+| H58 | c | 710 | 1217.5–1234 | 7–17 |
+| H59 | d | 2010 | 1507–1516.5 | 2–12 |
+
+Use the ranges as locally complete on the evidence of both contacts and continuity under cover. This assumes a preserved fallout bed despite slope processes and nearby tillage. At H–I 58 the ridge fill described on p. 254 is secondary and gives no additional reading. In Fig. 181 the short crossing wall offers no secure additional location independent of this grid. H56 and I64 approach the resolution of the strokes. At I66 loss of intervening soil and downslope thickening preclude a directional bound. The old road at L45 and the ridges near J30 also record pumice without a usable width. No plough fill enters a thickness sum.
+
+The current survey covers 105 sections. Check omission of all three, survival as minima, and east or west translation by the shared 400 m allowance. Report volume changes over 20% and factors of two at registered sites. Use the same blocked and distal holdouts on shared readings. Keep the ranges in the register regardless of predictive gain.
+
+## The first two days of An-ei fallout
 
 The [five early measurements](../../sources/sakurajima-anei/katsume.csv) retain their original quantities. Their timing makes them **partial sections** in the [phase register](../../inputs/sakurajima-anei-phases.csv). These five changes bring the register to 87 complete and 15 partial sections at 102 locations. The [reported survey](../../inputs/sakurajima-anei-seto-reported.csv) and [Seto core decision](../Sakurajima-historical/anei/seto.md) stand. The [previous receipt](../Sakurajima-historical/anei/seto-provenance.json) describes the earlier phase edition.
 

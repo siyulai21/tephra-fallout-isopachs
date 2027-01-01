@@ -197,6 +197,12 @@ def build(unit, verify):
         localities = [*rows, dict(current[-1], raw="5.15–8.02 m", location="JMA-V43, No. 1, pp. 357, 363",
                                  decision="Conditional P2 ceiling within an unresolved P1/P2 package.",
                                  accepted_csv_row=len(current) + 1)]
+        with (AUDIT.parent / "sakurajima-anei/karimata.csv").open(encoding="utf-8") as stream:
+            for wall in csv.DictReader(stream):
+                current.append({k: wall[k] for k in FIELDS})
+                localities.append(dict(current[-1], raw=f'{wall["Lower_cm"]}–{wall["Upper_cm"]} cm',
+                                       location=wall["Site"], decision="Trace both contacts of bed Ib.",
+                                       accepted_csv_row=len(current) + 1))
         survey = canonical / "sakurajima-anei-seto-reported.csv"
         publish(survey, csv_bytes(FIELDS, current))
         publish(canonical / "sakurajima-anei-seto-fitting.csv", fitting_bytes(survey))

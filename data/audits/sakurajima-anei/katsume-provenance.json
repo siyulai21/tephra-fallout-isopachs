@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "9faa97e13cbf8da74e64b76c842458fd964bcc796f8536c260b6e8a5d08ab14b",
-      "definition": "P2 fallout including the Akechi range, four numbered soil pits and a conditional P2 ceiling within the unresolved Kurokami Seto pumices. Four village inquiries and the Matsuyama accumulation cover only the early observation windows. Preserve their reported values and use their lower endpoints as section floors."
+      "sha256": "90d7e2dcf3305e5dbeef57c217a5336b257394b47e88b61dd2ac45c25b91d68d",
+      "definition": "P2 fallout including the Akechi range, four numbered soil pits and a conditional P2 ceiling within the unresolved Kurokami Seto pumices. Four village inquiries and the Matsuyama accumulation cover only the early observation windows. Preserve their reported values and use their lower endpoints as section floors. At Karimata use three intervals on the continuous Ib bed."
     }
   },
   "accounts": "audits/sakurajima-anei/katsume.md",
   "previous_audit": "audits/Sakurajima-historical/anei/seto-provenance.json",
-  "previous_revision": "50c7c3ea93204a207a7072a3a944c1cffd742972",
+  "previous_revision": "9fa5c43d3aa2c7e154bddccc3f7270f5350e6241",
   "phase_register": "inputs/sakurajima-anei-phases.csv",
-  "phase_sha256": "a454a1da43f849952229ebfa4429e8dc13fb8af5a00eed05f58afa97d84afb49",
-  "fitting_sha256": "37ecde22158c0ebf5aedaed4817085f7e58be4362b8b2612b0b08b97a6f523bb",
-  "rows_fitted": 102,
+  "phase_sha256": "4a30810cb22dce5cbe02d7e09025f8705617d1617eea49a8b8b06bd556de4bd2",
+  "fitting_sha256": "5c1d1cbb27b2b1194360fdfe83ab43de06bd0c375b500b186ab8c892ee0cad31",
+  "rows_fitted": 105,
   "reported_events": {
     "measurement": 87,
-    "interval": 8,
+    "interval": 11,
     "lower_limit": 5,
     "upper_limit": 2
   },
-  "distinct_fitted_coordinates": 102,
-  "phase_rows": 104,
+  "distinct_fitted_coordinates": 105,
+  "phase_rows": 107,
   "section_counts": {
-    "complete": 87,
+    "complete": 90,
     "partial": 15
   },
-  "prior_phase_sha256": "d1a323421a4021c61f38042c79eb2b1b3634224f9473c02da3b35b97bb729238",
+  "prior_phase_sha256": "a454a1da43f849952229ebfa4429e8dc13fb8af5a00eed05f58afa97d84afb49",
   "source_sha256": {
     "sources/sakurajima-anei/soil-pits.csv": "2238d6b9c0e4b6d16811cacaa4c503f737ee2824f4a7d17645ec7ffc94e7f2cc",
     "sources/sakurajima-anei/registration.json": "184727275698af686515f3a4a6e33c2c2dbc17d8a948785ddb20902571b20382",
@@ -34,7 +34,9 @@
     "https://www.pref.kagoshima.jp/aj01/bosai/saigai/edo/documents/28270_20250829173717-1.pdf": "e4c3eefbb09bfc62fab8716c4b855b848b017e7a6d074b893f98b65b68b9b970",
     "https://www.pref.kagoshima.jp/aj01/bosai/saigai/edo/documents/28270_20250829173807-1.pdf": "89664ff80bbc02dd48f6602f4907f570db714f8d6ae28f0cca63f904fbbad324",
     "https://www.city.kagoshima.lg.jp/kikakuzaisei/kikaku/seisaku-s/shise/shokai/shishi/documents/2012510162537_2.pdf": "cd1421950721f9163ee8c87995c8377aa79fb4449cc4b554eea30d18fd4fe58b",
-    "sources/sakurajima-anei/katsume.csv": "d68f5e160257ffaaa7cc8fb96605799ff98ab3c3f5be0a389c62841e97cdba7b"
+    "sources/sakurajima-anei/katsume.csv": "d68f5e160257ffaaa7cc8fb96605799ff98ab3c3f5be0a389c62841e97cdba7b",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf": "775a258eaf00f3d7059744a757cc0315a7df0faeff5dbf435f3136e73fc34edf",
+    "audits/sakurajima-anei/karimata.csv": "60655e3c2687161525119449aa5e2397fc7c8cb4cbeddac354340d69867118d9"
   },
   "files": {
     "audits/Sakurajima-historical/anei/soil-pits-provenance.json": "b43ca535848fd7d7cf49ca44b66c4e5e08342078299bb2b6460e3b1af230c51d",
@@ -61,11 +63,11 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 87,
+      "complete": 90,
       "partial": 15
     },
     "phase_rows": {
-      "complete": 89,
+      "complete": 92,
       "partial": 15
     }
   }
