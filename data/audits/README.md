@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 119 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 120 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -44,6 +44,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji, S-17 | [Summit and flank fallout](fuji-s17/README.md) · [GSJ register](fuji-s17/stations.csv) |
 | Fuji, S-19 | [Kotakibashi scoria and fissure](fuji-s19/README.md) · [Station crosswalk](fuji-s19/stations.csv) · [Historical logs](fuji-s19/historical.csv) |
 | Fuji, SU-1 | [Eastern scoria fall and cone exclusions](fuji-su-1/README.md) · [GSJ station ledger](fuji-su-1/localities.csv) |
+| Fuji, SU-6 | [Subashiriguchi-Umagaeshi 6 and the younger fall](fuji-su-6/README.md) · [Stations](fuji-su-6/stations.csv) · [Map crosswalk](fuji-su-6/maps.csv) |
 | Fuji, Ōmuro | [Scoria and ash fall](fuji-omuro/README.md) · [GSJ station ledger](fuji-omuro/localities.csv) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Glacier Peak B | [Cascades and Rocky Mountain fallout](glacier-peak-b/README.md) · [Station decisions](glacier-peak-b/stations.csv) · [Sensitivity](glacier-peak-b/sensitivity.csv) |

@@ -78,6 +78,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums glacier-peak-b", ("glacier-peak-b",)),
     Check("minimum_fit_inputs --phase-sums fuji-nishifutatsuzuka", ("fuji-nishifutatsuzuka",)),
     Check("minimum_fit_inputs --phase-sums fuji-su-1", ("fuji-su-1",)),
+    Check("minimum_fit_inputs --phase-sums fuji-su-6", ("fuji-su-6",)),
     Check("minimum_fit_inputs --phase-sums fuji-futatsuzuka", ("fuji-futatsuzuka",)),
     Check("minimum_fit_inputs --phase-sums fuji-aramaki", ("fuji-aramaki",)),
     Check("minimum_fit_inputs --phase-sums whakamaru-rangitawa", ("whakamaru-rangitawa",)),
