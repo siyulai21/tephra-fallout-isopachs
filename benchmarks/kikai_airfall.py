@@ -704,6 +704,7 @@ def build():
                 ("karimata", "9fa5c43d3aa2c7e154bddccc3f7270f5350e6241"),
                 ("kajikibori", "2f5dbc4a164c84f356adad6b1036816624d5dc3a"),
                 ("haramura", "6feb13eb704e3125edfe302433d2251e77c685ec"),
+                ("utoue", "54ace44767f1ae45f7cba44c45bf1378f611014d"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":
@@ -745,13 +746,16 @@ def build():
                                shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
                                wall_audit="audits/soo-trenches.md",
                                wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
-                if batch in {"kajikibori", "haramura"}:
-                    account = audit.parent / "kajikibori.md" if batch == "kajikibori" else audit / "haramura.md"
+                if batch in {"kajikibori", "haramura", "utoue"}:
+                    account = audit.parent / "kajikibori.md" if batch == "kajikibori" else audit / f"{batch}.md"
                     current.update(accounts=str(account.relative_to(audit.parent.parent)),
                                    accounts_sha256=sha256(account.read_bytes()).hexdigest())
-                if batch == "karimata":
-                    # The additional Vb occurrences lie outside the original Unit A survey.
-                    ledger_path = audit / "karimata-occurrences.csv"
+                if batch in {"karimata", "utoue"}:
+                    # Keep the occurrence-only localities outside the Unit A survey.
+                    if "occurrence_ledger" in current:
+                        current.setdefault("prior_occurrence_ledgers", {})[
+                            current["occurrence_ledger"]] = current["occurrence_ledger_sha256"]
+                    ledger_path = audit / f"{batch}-occurrences.csv"
                     occurrences = read_csv(ledger_path)
                     archive = audit / "archive-sites.json"
                     probes = json.loads(files[archive])

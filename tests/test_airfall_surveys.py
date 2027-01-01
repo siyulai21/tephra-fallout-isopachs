@@ -16,7 +16,7 @@ SURVEYS = {
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
     "hudson-1991": (299, 122, 0, 1, 0, 79),
-    "kikai-akahoya": (374, 160, 18, 10, 1, 189),
+    "kikai-akahoya": (374, 160, 18, 10, 1, 191),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
@@ -48,10 +48,15 @@ def test_complete_register_and_fitting_events(slug):
     assert [r["id"] for r in ledger if r["kind"]] == [r["EvidenceID"] for r in reported]
     expected = {r["id"] for r in ledger if not r["kind"]}
     if slug in {"kikai-akahoya", "taupo-232"}:
-        # Vb and Tpi have separate occurrence registers outside the original surveys.
-        source = data / receipt["occurrence_ledger"]
-        assert sha256(source.read_bytes()).hexdigest() == receipt["occurrence_ledger_sha256"]
-        extra = read_csv(source)
+        # Check every successive occurrence register outside the original surveys.
+        ledgers = {**receipt.get("prior_occurrence_ledgers", {}),
+                   receipt["occurrence_ledger"]: receipt["occurrence_ledger_sha256"]}
+        extra = []
+        for name, digest in ledgers.items():
+            source = data / name
+            assert sha256(source.read_bytes()).hexdigest() == digest
+            extra.extend(read_csv(source))
+        assert len({r["id"] for r in extra}) == len(extra)
         assert {r["id"] for r in extra}.isdisjoint(r["id"] for r in ledger)
         by_id = {r["id"]: r for r in sites}
         assert len(by_id) == receipt["archive_records"] == len(sites)

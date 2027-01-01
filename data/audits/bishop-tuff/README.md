@@ -1,5 +1,7 @@
 # Bishop Tuff, Long Valley caldera
 
+[Western section checks](western-basins.md#walker-lake-marble-creek-and-wasco) bring the archive to **200 reports**. The new Marble Creek lens is reworked. The Schurz scarp and conflicting Wasco locations leave the 57 fitted sections unchanged.
+
 **[Lake Tecopa](#lake-tecopa-sampling-sites)** adds a 220 cm conditional ceiling at site 36 and 43 mapped archive reports.
 
 **[Utah field revision](western-basins.md#utah-exposures-and-the-1993-cores).** Use the collector’s 2–6 cm at Miller Canyon Reservoir and the field positions at Miller Canyon and Black Rock. Five additional drill reports remain outside the fit.
