@@ -1,12 +1,14 @@
 # Bishop Tuff, Long Valley caldera
 
-[Western section checks](western-basins.md#walker-lake-marble-creek-and-wasco) bring the archive to **200 reports**. The new Marble Creek lens is reworked. The Schurz scarp and conflicting Wasco locations leave the 57 fitted sections unchanged.
+[Lake Tecopa measured sections](western-basins.md#reheis-measured-sections) add the 20–30 cm range at McLain Park and a conditional 125 cm ceiling south of Shoshone. The archive now holds **211 reports** after promoting B7 and recording 12 further localities.
+
+[Western section checks](western-basins.md#walker-lake-marble-creek-and-wasco) previously brought the archive to **200 reports**. The new Marble Creek lens is reworked. The Schurz scarp and conflicting Wasco locations leave the 57 fitted sections unchanged.
 
 **[Lake Tecopa](#lake-tecopa-sampling-sites)** adds a 220 cm conditional ceiling at site 36 and 43 mapped archive reports.
 
 **[Utah field revision](western-basins.md#utah-exposures-and-the-1993-cores).** Use the collector’s 2–6 cm at Miller Canyon Reservoir and the field positions at Miller Canyon and Black Rock. Five additional drill reports remain outside the fit.
 
-The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Reheis et al. ceilings at Lake Tecopa remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
+The [Owens Lake core log](western-basins.md#1--owens-lake-ol-92-2) gives **61 cm at 308.53–309.14 m**. Use one undivided thickness at the 1997 project position, 161 m ENE of the former cadastral estimate. The [Fish Lake Valley](western-basins.md#1218--fish-lake-valley-and-the-old-drainages) attribution conflict at FLV-57-CS affects an archive record only. The [basin search](western-basins.md#lake-and-fan-transect) adds 23 mapped reports to All data, including ten Death Valley samples. The Salton Sea minimum and the three Reheis et al. ceilings at Lake Tecopa remain conditional. The [older fit](western-basins.md#previous-edition) used the rounded 60 cm.
 
 The [original early fall logs](western-basins.md#early-fall-contact-check) resolve 27 graphic readings as ranges in seven partial sections. This replaces the earlier whole-centimetre estimates for those beds, including three contact corrections at Horton Creek. All printed field measurements stand.
 
@@ -52,9 +54,9 @@ Use full PDF pages in PyMuPDF at the indicated dpi, no further crop or rotation,
 
 ## Section accounting
 
-Count each of the 57 coordinates once. The 34 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections), three further gorge exposures and State 2-14. The other 23 constrain the whole local deposit by interpretation, with seven measurements, four ranges and twelve conditional ceilings. A complete local constraint need not identify individual phases. Of 127 readings, 94 identify individual units, six combine consecutive beds and 27 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
+Count each of the 59 coordinates once. The 34 partial sections include 28 WH and HW columns, [Friant and Cowan](#friant-and-cowan-quarry-sections), three further gorge exposures and State 2-14. The other 25 constrain the whole local deposit by interpretation, with seven measurements, five ranges and thirteen conditional ceilings. A complete local constraint need not identify individual phases. Of 129 readings, 94 identify individual units, six combine consecutive beds and 29 lack a unique phase tie. No phase thickness was assigned by subtraction across sites.
 
-The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51 and [western basin map](western-basins.png) points 1–4 and 25 for sections 52–56. The [Tecopa map](tecopa.png) locates section 57.
+The illustrations below show the original 35 sections. The [register](register.csv) includes subsequent additions. See the [new station checks](revision-sites.png) for sections 42–51 and [western basin map](western-basins.png) points 1–4 and 25 for sections 52–56. The [Tecopa map](tecopa.png) locates section 57. Sections 58–59 are B7 and B15 in [Reheis et al., Fig. 6](https://doi.org/10.1130/B35282.1).
 
 [![Station numbers on the regional and local grids](sites.png)](sites.png)
 
