@@ -1168,7 +1168,9 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    covered = {"KA-NAGA1", "KA-NAGA2"} | {
+    covered = {"KA-NAGA1", "KA-NAGA2", "KA-ICHIKI-B"} | {
+        f"KA-NT2-{cell}" for cell in (28, 29, 30, 31, 35, 36, 37, 38)
+    } | {
         "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
     }
     assert {k for k in revised if groups[k][0]["SectionCompleteness"] == "complete"} == covered
@@ -1841,14 +1843,14 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
+    ("calbuco-2015", {"D18-MR", "CAY17", "C20-HUECHU-E-C2-H-T8", "C20-HUACA1-HM-T14", "C20-CA1-C-T70",
                        "M-EN02", "TEPU-T5", "RO21-P5", "RO21-P14", "RO21-P16", "RO21-P6", "RO21-C30", "RO21-C34", "RO21-C35",
                        "RO21-E03", "RO21-E04", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
                        "RO-DF01", "RO-DF04", "RO-DF13", "RO-DF05", "RO-DF09", "RO-KAL20",
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
-    ("mount-st-helens-1980", {"MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+    ("mount-st-helens-1980", {"MSH-H80-NP", "MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE", "MSH-AND84-W7", "MSH-MFB83-GM",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
